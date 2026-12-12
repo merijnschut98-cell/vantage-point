@@ -2585,6 +2585,32 @@
       "coordinator",
       "manager",
       "bridge"
+    ],
+    "pm.stuck.diagnose": [
+      "kinds",
+      "signs",
+      "fixes",
+      "early"
+    ],
+    "pm.stuck.facts": [
+      "triangulate",
+      "ppc",
+      "patterns",
+      "floor",
+      "pitfalls"
+    ],
+    "pm.stuck.rootcause": [
+      "symptom",
+      "iceberg",
+      "system",
+      "whys",
+      "mistakes"
+    ],
+    "pm.stuck.healthcheck": [
+      "frame",
+      "setup",
+      "verdict",
+      "pitfalls"
     ]
   }
 }
