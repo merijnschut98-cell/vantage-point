@@ -66,7 +66,7 @@ export default {
             'Elke laag voedt meer klanten, en die piekken op andere momenten. Een kantoor piekt overdag en een woonwijk ’s avonds, dus de pieken liggen naast elkaar en de som is lager dan de losse pieken opgeteld.',
           ],
           simpler: [
-            'Denk aan een rivier met zijrivieren. Elke zijrivier heeft een eigen natte periode, en die vallen niet samen. Dicht bij de bron kan het water even hoog staan, maar naarmate meer zijrivieren samenkomen, vlakken de pieken af. Zo dempt elk niveau van het net de pieken verder.',
+            'Een schoonmaakploeg die een kantoor, een school en een sporthal bedient, hoeft niet te rekenen op de drukste momenten van allemaal tegelijk, want ze zijn op andere uren vol. Zo is de piek van een gedeeld deel van het net lager dan de som van de losse pieken, en dempt elk niveau de pieken verder.',
           ],
           ask: ['r0'],
         },
@@ -173,10 +173,10 @@ export default {
       title: 'Loadflow in gewone woorden',
       pre: [
         {
-          q: 'Een HS/MS-onderstation (waar hoogspanning naar middenspanning gaat) zit in de piek op 55% van zijn trafocapaciteit. Een bedrijf vraagt 2,5 MVA aan op één MS-streng, één uitgaande kabelroute uit dat station. Wat kan het dan nog tegenhouden?',
-          options: ['Niks: het station heeft ruimte genoeg', 'Alleen het hoogspanningsnet van TenneT erboven', 'De belasting of de spanning van die ene streng', 'De kWh-meter die bij de klant hangt'],
-          answer: 'De belasting of de spanning van die ene streng',
-          why: 'Het station ziet de som van alle strengen; één streng kan vol zitten terwijl het station ruimte heeft.',
+          q: 'Twee identieke kabels voeren dezelfde stroom: de ene ligt in vochtige grond, de andere in droge grond. Welke wordt het eerst te warm?',
+          options: ['Allebei even snel, want de stroom bepaalt de warmte', 'Die in vochtige grond, want water maakt de kabel warmer', 'Die in droge grond, want de warmte kan er slechter weg', 'Geen van beide, want kabels hebben geen last van de grond'],
+          answer: 'Die in droge grond, want de warmte kan er slechter weg',
+          why: 'Stroom verwarmt de kabel en de warmte moet de grond in. Droge grond voert warmte slecht af, dus die kabel wordt eerder te heet.',
         },
       ],
       parts: [
@@ -235,7 +235,7 @@ export default {
           simpler: [
             'Denk aan een kantine met veel loketten. Er is genoeg eten in de keuken, maar bij het loket waar iedereen heen wil, loopt de rij vast. Zo kan een station nog ruimte hebben terwijl een streng al vol zit: de ruimte telt per kabel, niet als gemiddelde.',
           ],
-          ask: ['r3', 'c0'],
+          ask: ['r3'],
         },
         {
           id: 'moments',
@@ -253,7 +253,7 @@ export default {
             kind: 'worked',
             text: 'Een 10 kV-streng heeft een belastbaarheid van 300 A en piekt op een winteravond op 210 A. Het HS/MS-station erboven heeft 80 MVA aan trafo’s en piekt op 45 MVA. Een voedingsmiddelenfabriek aan het eind van de streng vraagt 2,5 MVA extra afname aan, vooral ’s avonds. Sales zegt: “Het station is amper half vol.”\n\nDie 2,5 MVA hoort bij zo’n 144 A. De streng piekt dan op 354 A, 118% van de belastbaarheid: de streng is de beperking, niet het station. Daarna de spanning aan het eind checken. Opties: het normaal openpunt verleggen zodat de buurstreng een deel overneemt, een eigen kabel vanaf het station, of de 2,5 MVA non-firm of buiten de avondpiek aanbieden tot er verzwaard is.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c0', 'c1'],
         },
       ],
       said: 'Wat engineers zeggen: “Het station heeft ruimte, maar die streng zit in de winterpiek op 95% en de spanning aan het eind zit al tegen de grens.”',
@@ -304,12 +304,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Op de openbare capaciteitskaart is het gebied van een station groen. Een bedrijf vraagt 2,5 MVA aan op één streng van dat station. Wat is de beste eerste vraag van de planner?',
+          q: 'In het voorbeeld komt de streng op 118% van de belastbaarheid, terwijl het station half vol is. Wat is de beste volgende stap van de planner?',
           kind: 'best',
-          options: ['Hoeveel ruimte het hele station nog heeft in de piek', 'Hoe die streng belast is en hoe de spanning aan het eind staat', 'Of er nog meer aanvragen op dezelfde streng in de wachtrij staan', 'Of het bedrijf liever afneemt of invoedt, en op welk moment'],
-          answer: 'Hoe die streng belast is en hoe de spanning aan het eind staat',
-          close: 'Hoeveel ruimte het hele station nog heeft in de piek',
-          why: 'Groen op stationsniveau zegt niets over één streng. De planner kijkt naar de streng en de spanning aan het eind; het station is pas de tweede vraag.',
+          options: ['Een zwaardere trafo in het station laten plaatsen', 'De spanning aan het eind checken en opties voor de streng zoeken', 'De aanvraag afwijzen, want een streng boven 100% kan niets meer aan', 'Wachten tot de volgende winterpiek en dan opnieuw meten'],
+          answer: 'De spanning aan het eind checken en opties voor de streng zoeken',
+          close: 'De aanvraag afwijzen, want een streng boven 100% kan niets meer aan',
+          why: 'De streng is de beperking, niet het station. De planner checkt ook de spanning aan het eind en zoekt opties: het openpunt verleggen, een eigen kabel of de aanvraag non-firm aanbieden. Een zwaardere trafo helpt de streng niet.',
         },
         {
           q: 'Zet de stappen waarmee de planner in het voorbeeld de aanvraag beoordeelt in volgorde.',
@@ -379,7 +379,7 @@ export default {
             'Niemand weet hoe snel mensen warmtepompen en auto’s kopen, dus kiest men samenhangende verhalen over de toekomst. Een scenario houdt zijn aannames bij elkaar, zodat alle netbeheerders vanuit hetzelfde beeld kunnen plannen en verschillen uitlegbaar blijven.',
           ],
           simpler: [
-            'Een reisbureau legt verschillende reisroutes naast elkaar: langs de kust, door de bergen, over zee. Het zegt niet welke je rijdt, maar elke route is een samenhangend plan. Zo geven de landelijke scenario’s elk een beeld van de toekomst, en kiest de netbeheerder er een om mee te plannen.',
+            'Een reisbureau legt verschillende reisroutes naast elkaar: langs de kust, door de bergen, langs de meren. Het zegt niet welke je rijdt, maar elke route is een samenhangend plan. Zo geven de landelijke scenario’s elk een beeld van de toekomst, en kiest de netbeheerder er een om mee te plannen.',
           ],
           ask: ['r4'],
         },
@@ -435,11 +435,11 @@ export default {
       said: 'Wat engineers zeggen: “In het hoge scenario zit hij in 2028 vol, in het lage in 2030. Maar als al die toezeggingen echt komen, is het volgend jaar al.”',
       recall: [
         {
-          q: 'Een planner bouwt de prognose voor een onderstation in lagen op. Welke lagen horen erin? Kies alle juiste.',
+          q: 'Welke uitspraken over de lagen van een stationsprognose kloppen? Kies alle juiste.',
           kind: 'all',
-          options: ['De aanschafprijs van het station', 'De gemeten piek, gecorrigeerd voor temperatuur', 'Een verwacht deel van de toegezegde capaciteit', 'Aanvragen uit de hele regio, voor de zekerheid', 'De autonome groei van bestaande klanten', 'De groei uit scenario’s voor warmtepompen, laadpalen en zonnepanelen'],
-          answers: ['De gemeten piek, gecorrigeerd voor temperatuur', 'Een verwacht deel van de toegezegde capaciteit', 'De autonome groei van bestaande klanten', 'De groei uit scenario’s voor warmtepompen, laadpalen en zonnepanelen'],
-          why: 'De lagen zijn de gemeten piek, de toegezegde capaciteit maal de realisatiefactor, de autonome groei en de scenariogroei. De prijs van het station en aanvragen uit de hele regio horen er niet in.',
+          options: ['Autonome groei komt van nieuwe klanten die nog moeten aansluiten', 'De gemeten piek staat vast, de scenariogroei is een verwachting', 'Wat is toegezegd telt maar voor een deel mee, via de realisatiefactor', 'Toezeggingen en scenariogroei worden het best samengevoegd tot één getal', 'Gescheiden lagen laten zien waar de prognose zeker is en waar niet', 'De gemeten piek wordt gecorrigeerd voor temperatuur en omschakelingen'],
+          answers: ['De gemeten piek staat vast, de scenariogroei is een verwachting', 'Wat is toegezegd telt maar voor een deel mee, via de realisatiefactor', 'Gescheiden lagen laten zien waar de prognose zeker is en waar niet', 'De gemeten piek wordt gecorrigeerd voor temperatuur en omschakelingen'],
+          why: 'De gemeten piek staat vast en de scenariogroei is een verwachting. Toezeggingen tellen via de realisatiefactor maar voor een deel mee, en autonome groei komt van bestaande klanten. Gescheiden lagen laten zien waar de prognose zeker is.',
         },
         {
           q: 'De prognose van een station haalt de grens in het hoge scenario in 2028 en in het lage scenario in 2030. Wat zegt die afstand de planner?',
@@ -556,7 +556,7 @@ export default {
             'Een punt kent meerdere grenzen: stroom die de kabel verhit, spanning die uit de band loopt, beveiliging die niet afschakelt. De strengste grens bepaalt wat erbij kan, aan het eind van een lange streng vaak de spanning.',
           ],
           simpler: [
-            'Denk aan een kanaal met een sluis. Een schip moet door de ondiepste plek en door de smalste sluisdeur. Die strengste grens bepaalt hoeveel er nog bij kan. Zo is hostingcapaciteit: hoeveel er nog bij kan voordat een grens in het net wordt geraakt.',
+            'Denk aan een kanaal met een sluis. Een schip moet door de ondiepste plek en door de smalste sluisdeur. Die strengste grens bepaalt hoe groot een schip mag zijn. Zo is hostingcapaciteit: hoeveel er nog bij kan voordat een grens in het net wordt geraakt.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -599,8 +599,8 @@ export default {
       recall: [
         {
           q: 'Een probabilistische berekening doet 1.000 trekkingen en de planner kiest het 95e percentiel van de jaarpiek. Wat betekent die gekozen piek?',
-          options: ['In 95% van de trekkingen komt de jaarpiek niet hoger uit dan deze waarde', 'Het gemiddelde van de hoogste 95% van de trekkingen', 'De piek van de slechtste trekking, met 5% eraf gehaald', 'In 95% van de trekkingen wordt de grens overschreden'],
-          answer: 'In 95% van de trekkingen komt de jaarpiek niet hoger uit dan deze waarde',
+          options: ['De jaarpiek blijft in 95% van de trekkingen onder deze waarde', 'Het gemiddelde van de hoogste 95% van de trekkingen', 'De piek van de slechtste trekking, met 5% eraf gehaald', 'In 95% van de trekkingen wordt de grens van de asset overschreden'],
+          answer: 'De jaarpiek blijft in 95% van de trekkingen onder deze waarde',
           why: 'Het 95e percentiel is de waarde waar de jaarpiek in 95% van de trekkingen onder blijft; in één op de twintig gevallen zit de echte piek erboven.',
         },
         {
@@ -740,7 +740,7 @@ export default {
             'Bij kortsluiting begrenzen alleen de weerstand van bron en kabel de stroom. Een sterke bron dichtbij geeft een enorme stroom die apparatuur kan beschadigen, een zwakke bron ver weg te weinig om de zekering snel te laten smelten.',
           ],
           simpler: [
-            'Een stuwmeer achter een dam duwt bij een scheur met enorme kracht water door, maar een dun slangetje ver van de pomp geeft maar een straaltje. Zo kan een sterk net apparatuur beschadigen, en geeft een lange, dunne kabel te weinig stroom om de zekering snel te laten werken.',
+            'Bij een storm waait de wind vol door een brede straat vlak bij de kust, maar aan het eind van een lange, smalle steeg is er nog maar een briesje. Zo is de kortsluitstroom bij een sterk net enorm en kan hij apparatuur beschadigen, terwijl een lange, dunne kabel te weinig stroom geeft om de zekering snel te laten werken.',
           ],
           ask: ['r4'],
         },
@@ -786,7 +786,7 @@ export default {
         },
         {
           q: 'Een lange LS-kabel blijft thermisch ruim onder zijn grens, maar klanten aan het eind klagen over flikkerend licht en uitvallende apparaten. Welke toets is hier waarschijnlijk maatgevend?',
-          options: ['De spanning aan het verre einde van deze lange kabel', 'De kortsluitvastheid van het netstation in de straat', 'De belastbaarheid van de trafo', 'De reserve bij een storing'],
+          options: ['De spanning aan het verre einde van deze lange kabel', 'De kortsluitvastheid van het netstation in de straat', 'De belastbaarheid van de trafo in het netstation', 'De reserve bij een storing van een kabel'],
           answer: 'De spanning aan het verre einde van deze lange kabel',
           why: 'Op een lange kabel is de daling aan het eind het grootst; dat knelt vaak eerder dan de stroom.',
         },
@@ -846,7 +846,7 @@ export default {
           q: 'Twee MS-strengen vormen samen een ring en kunnen elk 250 A dragen. Streng A piekt op 170 A, streng B op 140 A. Kan B na een storing aan het begin van A alle klanten van A overnemen?',
           options: ['Ja, want elke streng zit onder de 250 A', 'Ja, mits het omschakelen binnen een uur gebeurt', 'Nee, want samen komen ze boven de 250 A', 'Nee, want ringen kunnen niet omschakelen'],
           answer: 'Nee, want samen komen ze boven de 250 A',
-          why: '190 + 150 = 340 A: meer dan één streng kan dragen.',
+          why: '170 + 140 = 310 A: meer dan één streng van 250 A kan dragen.',
         },
       ],
       parts: [
@@ -860,7 +860,7 @@ export default {
             'De strengen van een ring zijn met elkaar verbonden via een open schakelaar. Valt een stuk uit, dan sluit je die schakelaar en voedt de andere streng het gezonde deel, zonder te wachten op de reparatie.',
           ],
           simpler: [
-            'Denk aan een spoor met een wissel die normaal dicht is. Is het spoor voor je geblokkeerd, dan zet je de wissel om en rijdt de trein over het andere spoor het gezonde deel in. Zo werkt een ring: een open verbinding wordt gesloten zodat de andere streng het gezonde deel voedt.',
+            'Naar de stad lopen sporen, met ertussen een verbinding die normaal ongebruikt blijft. Ligt een stuk van het ene spoor eruit, dan gebruikt de trein de verbinding en rijdt over het andere spoor verder. Zo werkt een ring: het normaal openpunt wordt gesloten en de andere streng voedt het gezonde deel.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -934,17 +934,17 @@ export default {
           why: 'Na een storing moet één streng alles dragen, dus de som van beide mag niet boven de belastbaarheid van één streng komen: elk hooguit zo’n 50%.',
         },
         {
-          q: 'In een ring piekt streng A op 120 A en streng B op 160 A, samen 280 A. Beide strengen kunnen 250 A dragen. Wat is de beste conclusie bij een storing aan het begin van A?',
+          q: 'In een ring piekt streng A op 90 A en streng B op 130 A. Beide strengen kunnen 250 A dragen. Een storing zet heel A zonder voeding. Wat is de beste conclusie?',
           kind: 'best',
-          options: ['B kan alles van A overnemen, want B zit zelf onder de 250 A', 'B kan niet alles overnemen, want de som komt boven wat één streng draagt', 'B hoeft niets over te nemen, want A kan zelf nog dragen', 'B kan de helft van A overnemen, want 160 A is te hoog'],
-          answer: 'B kan niet alles overnemen, want de som komt boven wat één streng draagt',
-          close: 'B kan alles van A overnemen, want B zit zelf onder de 250 A',
-          why: 'Samen 280 A is meer dan één streng van 250 A draagt, dus de reserve is niet volledig. Dat B zelf onder zijn grens zit zegt daar niets over.',
+          options: ['B kan alleen een deel van A overnemen, want B draagt zelf al 130 A', 'B kan alles van A overnemen, want de som blijft onder wat één streng draagt', 'B kan niets overnemen, want een streng draagt nooit de belasting van een andere', 'B kan alles overnemen, maar alleen als B zelf onder de 100 A zit'],
+          answer: 'B kan alles van A overnemen, want de som blijft onder wat één streng draagt',
+          close: 'B kan alleen een deel van A overnemen, want B draagt zelf al 130 A',
+          why: 'Samen 220 A is minder dan één streng van 250 A draagt, dus de reserve is volledig. Dat B zelf al 130 A draagt, doet daar niets aan af.',
         },
         {
           q: 'Eén helft van een MS-ring groeit door nieuwe klanten, de andere niet. Wat is meestal de goedkoopste eerste stap?',
-          options: ['Een nieuwe streng vanaf het onderstation leggen', 'Het normaal openpunt verleggen', 'MS-stations in de ring op afstand bedienbaar maken', 'De trafo in het onderstation vervangen'],
-          answer: 'Het normaal openpunt verleggen',
+          options: ['Een nieuwe streng vanaf het onderstation leggen', 'Het normaal openpunt verleggen naar een andere plek', 'MS-stations in de ring op afstand bedienbaar maken', 'De trafo in het onderstation vervangen'],
+          answer: 'Het normaal openpunt verleggen naar een andere plek',
           why: 'Dat verdeelt de belasting eerlijker over beide strengen, zonder graafwerk.',
         },
         {
@@ -1023,7 +1023,7 @@ export default {
             'Het ontwerp wordt getoetst door een onderdeel weg te denken en te kijken of de rest de belasting draagt. Twee storingen tegelijk, of een storing tijdens onderhoud, is een ander geval: dan ontbreekt meer dan het ontwerp dekt.',
           ],
           simpler: [
-            'Een vliegtuig met meerdere motoren vliegt door als een motor uitvalt. Valt er daarna nog een uit, dan niet meer. N-1 geeft zo’n garantie voor een enkele uitval. Is een deel ook nog in onderhoud, dan ontbreekt de reserve.',
+            'Een vliegtuig kan doorvliegen als de ene motor uitvalt, want de andere neemt het over. Valt ook de andere motor uit, dan niet meer. N-1 geeft zo’n garantie voor een losse uitval. Staat een deel ook nog in onderhoud, dan ontbreekt de reserve.',
           ],
           film: true,
           ask: ['r1', 'c0'],
@@ -1102,10 +1102,10 @@ export default {
           why: 'Valt er één uit, dan moeten de andere twee de belasting dragen: 2 × 25 = 50 MVA.',
         },
         {
-          q: 'Wat garandeert N-1 niet?',
-          options: ['Levering na één kabelstoring in het net', 'Levering bij een tweede uitval terwijl de eerste nog loopt', 'Levering na een storing in één van de trafo’s in het station', 'Dat de rail in het station gevoed blijft'],
-          answer: 'Levering bij een tweede uitval terwijl de eerste nog loopt',
-          why: 'N-1 dekt één uitval; twee tegelijk, of een storing tijdens onderhoud, valt erbuiten.',
+          q: 'Waarom plant een netbeheerder gepland onderhoud op momenten met weinig belasting?',
+          options: ['Omdat monteurs bij weinig belasting sneller en veiliger kunnen werken', 'Omdat de reserve dan even ontbreekt en een uitval dan minder gevolgen heeft', 'Omdat N-1 op drukke momenten niet van toepassing is', 'Omdat de wet gepland onderhoud op drukke momenten verbiedt'],
+          answer: 'Omdat de reserve dan even ontbreekt en een uitval dan minder gevolgen heeft',
+          why: 'Tijdens gepland werk draai je vaak zonder reserve. Valt er dan iets uit, dan zijn de gevolgen bij weinig belasting kleiner.',
         },
         {
           q: 'Wat is in een MS-ring de reserve na een kabelstoring?',
@@ -1132,10 +1132,10 @@ export default {
         {
           q: 'Een commerciële afdeling heeft non-firm contracten verkocht voor de reserve van een station. Wat is de beste volgende stap van de planner?',
           kind: 'best',
-          options: ['Meer non-firm verkopen, zodat de reserve volledig wordt benut', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'In de contracten vastleggen wie het risico draagt bij een storing', 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld'],
+          options: ['Meer non-firm verkopen, zodat de reserve volledig wordt benut', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'Een overzicht van de non-firm klanten aan de directie geven', 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld'],
           answer: 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld',
-          close: 'In de contracten vastleggen wie het risico draagt bij een storing',
-          why: 'Een non-firm contract werkt alleen als de control room het in minuten kan uitvoeren. Vastleggen wie het risico draagt hoort er ook bij, maar zonder test weet niemand of het werkt.',
+          close: 'Een overzicht van de non-firm klanten aan de directie geven',
+          why: 'Een non-firm contract werkt alleen als de control room het in minuten kan uitvoeren. Een overzicht voor de directie helpt daar niet bij: zonder test weet niemand of het werkt.',
         },
       ],
       practice: [
@@ -1203,7 +1203,7 @@ export default {
             'Wat een uur zonder stroom kost, hangt af van wie de stroom mist: een fabriek verliest productie, een huishouden gemak. De VOLL middelt dat tot een bedrag per MWh. Een andere waarde verandert het risico en kan de uitkomst omdraaien.',
           ],
           simpler: [
-            'Wat het kost zonder auto te zitten, hangt af van wie hem nodig heeft: een koerier verliest inkomen, een gepensioneerde een uitje. Een gemiddelde waarde voor een niet-geleverde MWh stopt dat in een enkel bedrag. Neem je een andere waarde, dan verandert de uitkomst.',
+            'Wat een dag zonder internet kost, hangt af van wie het mist: een webwinkel verliest omzet, een gepensioneerde een filmavond. Een gemiddelde waarde voor een niet-geleverde MWh stopt dat in een bedrag. Neem je een andere waarde, dan verandert de uitkomst.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -1225,13 +1225,13 @@ export default {
           id: 'limits',
           title: 'Waar de wet het niet toestaat',
           teach: [
-            'Grenzen. Waar de Energiewet N-1 eist, op 110 kV en hoger inclusief de HS/MS-trafo’s, kan een netbeheerder het niet op eigen rekensom loslaten: daar is een ontheffing (exemption) van de ACM voor nodig. Die gaf de ACM bijvoorbeeld aan TenneT voor Noord-Nederland (2020) en aan Liander.\n\nOp MS en LS is meer ruimte voor eigen afwegingen. En sommige gevolgen ruil je niet tegen geld: een ziekenhuis of een veiligheidsrisico weegt mee buiten de euro’s, zoals bij ALARP.',
+            'Grenzen. Waar de Energiewet N-1 eist, op 110 kV en hoger inclusief de HS/MS-trafo’s, kan een netbeheerder het niet op eigen rekensom loslaten: daar is een ontheffing (exemption) van de ACM voor nodig. Die gaf de ACM bijvoorbeeld aan TenneT en aan Liander.\n\nOp MS en LS is meer ruimte voor eigen afwegingen. En sommige gevolgen ruil je niet tegen geld: een ziekenhuis of een veiligheidsrisico weegt mee buiten de euro’s, zoals bij ALARP.',
           ],
           why: [
             'Een wet kent geen prijs: N-1 op hoogspanning is een eis, geen rekenuitkomst. Wie ervan af wil, heeft toestemming nodig. Sommige gevolgen, zoals een ziekenhuis dat uitvalt, passen bovendien niet in euro’s en wegen extra mee.',
           ],
           simpler: [
-            'Een snelheidsbord is geen uitkomst van een afweging van jou: ook als je weet dat het veilig kan, mag je niet harder zonder ontheffing. Sommige regels ruil je niet tegen geld, zoals een veiligheidsrisico voor een ziekenhuis. Zo is het ook met N-1 op het hoogspanningsnet.',
+            'Een snelheidsbord is geen uitkomst van een afweging van jou: ook als je weet dat het veilig kan, mag je niet harder zonder ontheffing. Sommige regels ruil je niet tegen geld, zoals een veiligheidsrisico. Zo is het ook met N-1 op het hoogspanningsnet.',
           ],
           ask: ['r3'],
         },
@@ -1337,8 +1337,8 @@ export default {
       pre: [
         {
           q: 'Wie toetst onder de Energiewet de investeringsplannen van de Nederlandse netbeheerders?',
-          options: ['Netbeheer Nederland, de branchevereniging', 'Het ministerie van Klimaat en Groene Groei', 'De ACM, als toezichthouder', 'De provincies, voor hun deel van het land'],
-          answer: 'De ACM, als toezichthouder',
+          options: ['Netbeheer Nederland, de branchevereniging', 'Het ministerie van Klimaat en Groene Groei', 'De ACM, de toezichthouder op de netten', 'De provincies, voor hun deel van het land'],
+          answer: 'De ACM, de toezichthouder op de netten',
           why: 'De ACM toetst de plannen elke twee jaar en meldt onderinvesteringen aan de minister.',
         },
       ],
@@ -1347,7 +1347,7 @@ export default {
           id: 'plan',
           title: 'Wat er in het plan staat',
           teach: [
-            'Elke netbeheerder, regionaal en TenneT, maakt elke twee jaar een investeringsplan. Het kijkt minstens tien jaar vooruit, de zichttermijn (planning horizon), en beschrijft de scenario’s, de knelpunten, de maatregelen, wat dat kost en wat niet op tijd lukt.\n\nDe recente rondes heten IP2024 en IP2026; de ontwerpplannen voor 2026 gingen op 5 januari 2026 naar de ACM. Gemeenten en provincies lezen het plan voor hun eigen ruimtelijke plannen.',
+            'Elke netbeheerder, regionaal en TenneT, maakt elke twee jaar een investeringsplan. Het kijkt minstens tien jaar vooruit, de zichttermijn (planning horizon), en beschrijft de scenario’s, de knelpunten, de maatregelen, wat dat kost en wat niet op tijd lukt.\n\nDe recente rondes heten IP2024 en IP2026; de ACM toetste de plannen voor 2026 in april 2026. Gemeenten en provincies lezen het plan voor hun eigen ruimtelijke plannen.',
           ],
           why: [
             'Een net bouw je jaren van tevoren, dus de beheerder moet nu opschrijven wat hij verwacht, gaat doen en niet haalt. Doordat het openbaar is, kunnen gemeenten en toezichthouder het toetsen en er hun eigen plannen op afstemmen.',
@@ -1389,7 +1389,7 @@ export default {
           id: 'money',
           title: 'Geld en de planningscyclus',
           teach: [
-            'Het geld: netbeheerders investeerden ruim €8 miljard in 2024 en verwachten samen meer dan €200 miljard te moeten investeren in de komende decennia. Onder de kostengebaseerde regulering van 2027–2031 krijgen ze efficiënte kosten terug, en toetst de ACM de plannen inhoudelijker.\n\nHet plan is de openbare kant van een interne cyclus: prognose, knelpunten, oplossingen, prioriteren, werkpakket. De volgende lessen lopen die stappen door.',
+            'Het geld: netbeheerders verwachten samen meer dan €200 miljard te moeten investeren in de komende jaren. Onder de kostengebaseerde regulering van 2027–2031 krijgen ze efficiënte kosten terug, en toetst de ACM de plannen inhoudelijker.\n\nHet plan is de openbare kant van een interne cyclus: prognose, knelpunten, oplossingen, prioriteren, werkpakket. De volgende lessen lopen die stappen door.',
           ],
           why: [
             'Een net bouwen kost geld dat de beheerder voorschiet; hij verdient het terug via tarieven die klanten betalen. Daarom bepaalt de regulering welke kosten hij mag terugvragen, en daarom kijkt de toezichthouder naar de inhoud van de plannen.',
@@ -1605,8 +1605,8 @@ export default {
         },
         {
           q: 'Welk soort project gaat onder de prioriteringsregels van de ACM als eerste in de wachtrij voor aansluitingen?',
-          options: ['De oudste aanvraag in de rij, wie eerst komt eerst maalt', 'De grootste aanvraag in MW, omdat die het zwaarst weegt', 'Projecten waarvan de eigenaar het meest betaalt', 'Projecten die congestie verlichten'],
-          answer: 'Projecten die congestie verlichten',
+          options: ['De oudste aanvraag in de rij, wie eerst komt eerst maalt', 'De grootste aanvraag in MW, omdat die het zwaarst weegt', 'Projecten waarvan de eigenaar het meest betaalt', 'Projecten die congestie voor anderen verlichten'],
+          answer: 'Projecten die congestie voor anderen verlichten',
           why: 'Die maken ruimte voor anderen, dus ze gaan voor veiligheid en basisbehoeften; zonder voorrang gaat de oudste aanvraag eerst.',
         },
         {
@@ -1708,7 +1708,7 @@ export default {
             'Elke keer graven en elke keer schakelen kost vaste tijd en overlast, ongeacht hoeveel je in dat gat legt. Doe je verzwaring, vervanging en straatwerk in een klus, dan deel je die vaste kosten.',
           ],
           simpler: [
-            'Een keuken verbouwen terwijl de vloer toch open ligt, is slimmer dan later de leidingen vervangen en weer breken. De overlast en het opruimen komen dan maar bij dezelfde klus. Zo bundelt een netbeheerder verzwaring, vervanging en straatwerk.',
+            'Een badkamer verbouwen terwijl de vloer toch open ligt, is slimmer dan later de leidingen vervangen en weer breken. De overlast en het opruimen komen dan maar bij dezelfde klus. Zo bundelt een netbeheerder verzwaring, vervanging en straatwerk.',
           ],
           ask: ['r4'],
         },
@@ -1786,9 +1786,9 @@ export default {
         {
           q: 'Een planner prioriteert knelpunten in een regio. Welke valkuilen horen daarbij? Kies alle juiste.',
           kind: 'all',
-          options: ['Een kleine set criteria met gewichten die iemand kan uitleggen', 'Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een vast moment per kwartaal om de lijst te wijzigen', 'Een ranglijst die bij ieder kwartaal omgegooid wordt'],
-          answers: ['Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een ranglijst die bij ieder kwartaal omgegooid wordt'],
-          why: 'Valkuilen zijn dat alles urgent is, dat gewichten niemand kan uitleggen en dat de ranglijst steeds wordt omgegooid. Een kleine set criteria en een vast wijzigmoment helpen juist.',
+          options: ['Een kleine set criteria met gewichten die iemand kan uitleggen', 'Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een lijst die pas wordt aangepast als er nieuwe feiten zijn', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
+          answers: ['Projecten worden bijna allemaal als urgent bestempeld', 'Gewichten die niemand kan uitleggen', 'Een ranglijst die telkens opnieuw wordt omgegooid'],
+          why: 'Valkuilen zijn dat alles urgent is, dat gewichten niemand kan uitleggen en dat de ranglijst steeds wordt omgegooid. Een kleine set criteria en een lijst die pas bij nieuwe feiten verandert helpen juist.',
         },
       ],
       practice: [
@@ -1838,8 +1838,8 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder verdubbelt zijn budget voor netuitbreiding. Waarom levert dat niet twee keer zoveel gebouwd net op?',
-          options: ['Mensen en ploegen, niet het geld', 'Aannemers die bij meer werk hun tarieven verhogen', 'De ACM die het extra geld pas na een jaar vrijgeeft', 'Koper en aluminium die door de vraag schaarser worden'],
-          answer: 'Mensen en ploegen, niet het geld',
+          options: ['Het aantal mensen en ploegen dat het werk kan doen', 'Aannemers die bij meer werk hun tarieven verhogen', 'De ACM die het extra geld pas na een jaar vrijgeeft', 'Koper en aluminium die door de vraag schaarser worden'],
+          answer: 'Het aantal mensen en ploegen dat het werk kan doen',
           why: 'Het budget bepaalt niet hoeveel er gebouwd wordt; mensen en ploegen zijn de beperking, en die groeien niet mee met het geld.',
         },
       ],
@@ -2008,10 +2008,10 @@ export default {
       title: 'Slimmer benutten in plaats van bouwen',
       pre: [
         {
-          q: 'Een zonnepark en een windpark vragen allebei aansluiting op dezelfde streng. Zon levert vooral overdag, wind ook ’s nachts. Welke oplossing past zonder nieuwe kabel?',
-          options: ['Elk een eigen aansluiting, zodat hun pieken elkaar niet beïnvloeden', 'Eerst de streng verzwaren, want delen kan pas daarna', 'Bouwen en pas daarna kijken of het op de streng past', 'Één aansluiting delen, omdat ze zelden tegelijk hun piek halen'],
-          answer: 'Één aansluiting delen, omdat ze zelden tegelijk hun piek halen',
-          why: 'Zon en wind halen zelden tegelijk hun piek; samen één aansluiting delen gebruikt de streng beter dan twee volle aansluitingen.',
+          q: 'Een zonnepark wordt aangesloten op 70% van zijn piekvermogen. Wat gebeurt er met de jaaropbrengst van het park?',
+          options: ['Het park levert nog maar 70% van de jaaropbrengst, want de rest wordt afgetopt', 'Het park verliest ongeveer 30% van de jaaropbrengst, want het mist de top', 'Het park mag nog maar in de winter leveren, want in de zomer is de streng vol', 'Het park verliest maar een paar procent, want panelen halen hun piek zelden'],
+          answer: 'Het park verliest maar een paar procent, want panelen halen hun piek zelden',
+          why: 'Panelen halen hun piek zelden, dus afkappen op 70% van het piekvermogen kost maar een paar procent van de jaaropbrengst.',
         },
       ],
       parts: [
@@ -2033,7 +2033,7 @@ export default {
           id: 'clipping',
           title: 'Aftoppen en cable pooling',
           teach: [
-            'Aftoppen (clipping): een zonnepark aansluiten op zo’n 70% van zijn piekvermogen, gangbaar sinds Netbeheer Nederland het in 2019 voorstelde. Panelen halen hun piek zelden, dus het verlies is klein, een paar procent van de jaaropbrengst.\n\nCable pooling: een zonne- en een windpark delen één aansluiting. Zon levert vooral midden op de dag en in de zomer, wind vaker in de winter en ’s nachts, dus de gedeelde aansluiting hoeft veel kleiner te zijn dan de som.',
+            'Aftoppen (clipping): een zonnepark aansluiten op zo’n 70% van zijn piekvermogen, gangbaar bij Nederlandse netbeheerders. Panelen halen hun piek zelden, dus het verlies is klein, een paar procent van de jaaropbrengst.\n\nCable pooling: een zonne- en een windpark delen één aansluiting. Zon levert vooral midden op de dag en in de zomer, wind vaker in de winter en ’s nachts, dus de gedeelde aansluiting hoeft veel kleiner te zijn dan de som.',
           ],
           why: [
             'Een zonnepark haalt zijn volle vermogen maar op enkele momenten. Een iets lagere aansluiting kost dus weinig energie. Wind en zon pieken op andere momenten, dus ze kunnen een aansluiting delen.',
@@ -2047,7 +2047,7 @@ export default {
           id: 'rights',
           title: 'Alternatieve transportrechten',
           teach: [
-            'Alternatieve transportrechten (alternative transport rights): transport dat niet altijd gegarandeerd is. Een tijdsblokgebonden recht geeft capaciteit alleen in vaste blokken, op regionale netten; een tijdsduurgebonden recht in minstens 85% van de uren, op het hoogspanningsnet van TenneT. Beide staan sinds 1 april 2025 in de code. Non-firm geeft transport alleen als er ruimte is.\n\nVoor congestiemanagement is sinds mei 2026 het capaciteitssturingscontract (CSC) het hoofdcontract: de klant beperkt of verhoogt zijn gebruik op afroep of in vaste blokken, tegen een vergoeding.',
+            'Alternatieve transportrechten (alternative transport rights): transport dat niet altijd gegarandeerd is. Een tijdsblokgebonden recht geeft capaciteit alleen in vaste blokken, op regionale netten; een tijdsduurgebonden recht in minstens 85% van de uren, op het hoogspanningsnet van TenneT. Beide staan sinds 1 april 2025 in de code. Non-firm geeft transport alleen als er ruimte is.\n\nVoor congestiemanagement nam de ACM eind 2025 het capaciteitssturingscontract (CSC) op in de code: de klant beperkt of verhoogt zijn gebruik op afroep of in vaste blokken, tegen een vergoeding.',
           ],
           why: [
             'Een gegarandeerd recht moet altijd gedekt zijn, ook op het ergste moment, en vraagt veel reserve. Een recht in bepaalde blokken of een deel van de uren mag de beheerder beperken; de klant ruilt zekerheid voor eerdere toegang.',
@@ -2061,7 +2061,7 @@ export default {
           id: 'groups',
           title: 'Samen één contract',
           teach: [
-            'Klanten kunnen ook samen. Met een groepstransportovereenkomst (GTO) sluiten bedrijven één contract en verdelen ze het vermogen; vanaf 1 januari 2027 moeten netbeheerders hem aanbieden. Energiehubs bundelen vraag, opwek en opslag op één terrein.\n\nVoor de planner telt het verschil tussen de som van de losse pieken en de gezamenlijke piek: dat is de ruimte die het oplevert.',
+            'Klanten kunnen ook samen. Met een groepstransportovereenkomst (GTO) sluiten bedrijven één contract en verdelen ze het vermogen; check de actuele code voor wie hem moet aanbieden. Energiehubs bundelen vraag, opwek en opslag op één terrein.\n\nVoor de planner telt het verschil tussen de som van de losse pieken en de gezamenlijke piek: dat is de ruimte die het oplevert.',
           ],
           why: [
             'Bedrijven piekken niet op hetzelfde moment, dus de gezamenlijke piek ligt onder de som van hun losse pieken. Delen ze een contract, dan hoeft de beheerder alleen die lagere gezamenlijke piek te dekken en komt er ruimte vrij.',
@@ -2165,7 +2165,7 @@ export default {
         { term: 'Aftoppen', def: 'Een zonnepark aansluiten op een deel van zijn piekvermogen, meestal 70%, met weinig verlies aan opbrengst.' },
         { term: 'Cable pooling', def: 'Meerdere opwekinstallaties, zoals zon en wind, die samen één aansluiting delen.' },
         { term: 'Alternatieve transportrechten', def: 'Transport dat niet altijd gegarandeerd is, zoals in vaste tijdsblokken of in minstens 85% van de uren.' },
-        { term: 'Capaciteitssturingscontract', def: 'CSC: een contract waarin een klant zijn gebruik op afroep of in vaste blokken beperkt of verhoogt tegen een vergoeding; sinds mei 2026 het hoofdcontract voor congestiemanagement.' },
+        { term: 'Capaciteitssturingscontract', def: 'CSC: een contract waarin een klant zijn gebruik op afroep of in vaste blokken beperkt of verhoogt tegen een vergoeding; het verruimt wat het CBC kon.' },
         { term: 'Groepstransportovereenkomst', def: 'GTO: één transportcontract voor een groep klanten, die het gecontracteerde vermogen onderling verdelen.' },
       ],
     },
@@ -2177,8 +2177,8 @@ export default {
       pre: [
         {
           q: 'Een MS-streng zit in de piek boven zijn grens. Hoeveel uur per jaar zit een typische congestiestreng ongeveer echt boven de grens?',
-          options: ['Vaak een paar honderd uur of minder', 'Meestal zo’n 1.000 tot 2.000 uur', 'Meestal zo’n 3.000 tot 4.000 uur', 'Meestal zo’n 5.000 tot 6.000 uur'],
-          answer: 'Vaak een paar honderd uur of minder',
+          options: ['Meestal een paar honderd uur of minder', 'Meestal zo’n 2.000 tot 3.000 uur', 'Meestal zo’n 4.000 tot 5.000 uur', 'Meestal zo’n 6.000 tot 7.000 uur'],
+          answer: 'Meestal een paar honderd uur of minder',
           why: 'Pieken zijn kort; een jaar heeft 8.760 uur. Daarom is flexibiliteit zoveel waard.',
         },
       ],
@@ -2293,9 +2293,9 @@ export default {
           pairs: [
             ['Tijdsafhankelijk contract', 'Gegarandeerde capaciteit alleen buiten bepaalde uren, zoals de avondpiek'],
             ['Capaciteitsbeperkingscontract (CBC)', 'De klant krijgt betaald om onder een grens te blijven; kende alleen beperken'],
-            ['Capaciteitssturingscontract (CSC)', 'De klant beperkt of verhoogt zijn gebruik op afroep; sinds mei 2026 grotendeels in de plaats gekomen'],
+            ['Capaciteitssturingscontract (CSC)', 'De klant beperkt of verhoogt zijn gebruik op afroep; verruimt wat het CBC kon'],
           ],
-          why: 'De namen en voorwaarden veranderen, dus check de actuele regels: het CSC is sinds mei 2026 grotendeels in de plaats gekomen van het CBC.',
+          why: 'De namen en voorwaarden veranderen, dus check de actuele regels: het CSC verruimt het CBC, want het kent ook verhogen.',
         },
         {
           q: 'Wat hoort bij redispatch via GOPACS? Kies alle juiste.',
@@ -2335,7 +2335,7 @@ export default {
         { term: 'Redispatch', def: 'Productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten.' },
         { term: 'Terugregelen', def: 'De invoeding of afname van een klant beperken op momenten dat het net vol zit.' },
         { term: 'Tijdsafhankelijk contract', def: 'Capaciteit die alleen buiten bepaalde uren of voor een deel van het jaar gegarandeerd is.' },
-        { term: 'Capaciteitsbeperkingscontract', def: 'CBC: een klant krijgt betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt; sinds mei 2026 grotendeels vervangen door het CSC.' },
+        { term: 'Capaciteitsbeperkingscontract', def: 'CBC: een klant krijgt betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt; verruimd door het CSC.' },
       ],
     },
     {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Waarom kan een netbeheerder niet zelf batterijen bezitten en bedrijven om congestie op te lossen?',
-          options: ['De Europese richtlijn verbiedt dat op smalle uitzonderingen na; hij stuurt via contracten en prijzen', 'De ACM heeft eigendom van batterijen door derden voor netbeheerders in de Energiewet voorgeschreven', 'Batterijen zijn voor een netbeheerder te duur om rendabel te kunnen zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, maar wel afname'],
-          answer: 'De Europese richtlijn verbiedt dat op smalle uitzonderingen na; hij stuurt via contracten en prijzen',
+          options: ['De richtlijn verbiedt dat op smalle uitzonderingen na; de beheerder stuurt via contracten', 'Volgens de Europese richtlijn is batterijbezit voorbehouden aan overheden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, wel afname'],
+          answer: 'De richtlijn verbiedt dat op smalle uitzonderingen na; de beheerder stuurt via contracten',
           why: 'Netbeheerders mogen batterijen volgens de Europese richtlijn (2019/944) op smalle uitzonderingen na niet zelf bezitten of bedrijven. Ze sturen dus via contracten en prijzen, en dan is de vraag wie in het piekuur beslist.',
         },
       ],
@@ -2511,7 +2511,7 @@ export default {
       pre: [
         {
           q: 'Een verzwaring van €6 miljoen kan met flexcontracten drie jaar later. Wat is de belangrijkste winst van dat uitstel?',
-          options: ['De verzwaring blijkt daarna niet meer nodig te zijn, ook niet op termijn', 'De ACM betaalt de flexkosten achteraf grotendeels aan je terug', 'De kabel wordt in drie jaar goedkoper doordat prijzen dalen', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
+          options: ['De verzwaring blijkt daarna niet meer nodig te zijn, ook niet op termijn', 'De ACM betaalt de flexkosten achteraf grotendeels aan je terug', 'Je hebt geen vangnet meer nodig voor als de flex niet komt', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
           answer: 'Het geld wordt later uitgegeven, en dat scheelt rente',
           why: 'Uitstel verschuift de investering; geld dat je later uitgeeft is vandaag minder waard.',
         },
@@ -2527,7 +2527,7 @@ export default {
             'Geld dat je later uitgeeft, kun je tot die tijd laten renderen, dus een uitgestelde investering kost nu minder. Hoe groter het bedrag en hoe hoger de discontovoet, hoe meer uitstel waard is.',
           ],
           simpler: [
-            'Je spaart voor een nieuwe auto. Koop je hem later in plaats van nu, dan blijft het bedrag langer op je rekening staan en groeit het. Zo is uitstel van een investering geld waard: wat je later uitgeeft, kost je vandaag minder.',
+            'Je spaart voor een nieuwe laptop. Koop je die later in plaats van nu, dan blijft het bedrag langer op je rekening staan en groeit het. Zo is uitstel van een investering geld waard: wat je later uitgeeft, kost je vandaag minder.',
           ],
           ask: ['r0'],
         },

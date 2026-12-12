@@ -66,7 +66,7 @@ export default {
             'Each layer feeds more customers, and they peak at different moments. An office peaks by day and a residential area in the evening, so the peaks sit side by side and the total is lower than the separate peaks added.',
           ],
           simpler: [
-            'Think of a river with tributaries. Each tributary has its own wet period, and they do not coincide. Near the source the water can briefly run high, but as more tributaries join, the peaks flatten. In the same way each level of the grid dampens the peaks further.',
+            'A cleaning crew that serves an office, a school and a sports hall need not plan for the busiest moments of all of them at once, because they are full at different hours. In the same way a shared part of the grid peaks lower than the separate peaks added up, and each level dampens the peaks further.',
           ],
           ask: ['r0'],
         },
@@ -173,10 +173,10 @@ export default {
       title: 'Load flow in plain words',
       pre: [
         {
-          q: 'An HV/MV substation (where high voltage steps down to medium voltage) runs at 55% of its transformer capacity at peak. A company asks for 2.5 MVA on one MV feeder, one outgoing cable route from that station. What can still block it?',
-          options: ['Nothing: the station has room enough', 'Only TenneT’s high-voltage grid above it', 'The loading or the voltage on the feeder', 'The kWh meter at the customer’s site'],
-          answer: 'The loading or the voltage on the feeder',
-          why: 'The station sees the sum of all feeders; one feeder can be full while the station has room.',
+          q: 'Two identical cables carry the same current: one lies in moist soil, the other in dry soil. Which gets too hot first?',
+          options: ['Both equally fast, because the current decides the heat', 'The one in moist soil, because water makes the cable hotter', 'The one in dry soil, because the heat escapes less easily', 'Neither, because cables are not affected by the soil'],
+          answer: 'The one in dry soil, because the heat escapes less easily',
+          why: 'Current heats the cable and the heat has to go into the ground. Dry soil carries heat away poorly, so that cable overheats sooner.',
         },
       ],
       parts: [
@@ -235,7 +235,7 @@ export default {
           simpler: [
             'Think of a canteen with many serving hatches. There is enough food in the kitchen, but at the hatch everyone wants, the queue jams. In the same way a substation can have room while a feeder is already full: the room counts per cable, not as an average.',
           ],
-          ask: ['r3', 'c0'],
+          ask: ['r3'],
         },
         {
           id: 'moments',
@@ -253,7 +253,7 @@ export default {
             kind: 'worked',
             text: 'A 10 kV feeder has a rating of 300 A and peaks at 210 A on a winter evening. The HV/MV station above it has 80 MVA of transformers and peaks at 45 MVA. A food factory at the end of the feeder asks for 2.5 MVA of extra offtake, mostly in the evening. Sales says: “The station is barely half full.”\n\nThose 2.5 MVA correspond to about 144 A. The feeder then peaks at 354 A, 118% of its rating: the feeder is the limit, not the station. Then check the voltage at the end. Options: move the normally open point so the neighbouring feeder takes some over, a dedicated cable from the station, or offer the 2.5 MVA non-firm or outside the evening peak until it is reinforced.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c0', 'c1'],
         },
       ],
       said: 'What engineers say: “The station has room, but that feeder is at 95% in the winter peak and the voltage at the end is already at the limit.”',
@@ -304,12 +304,12 @@ export default {
       ],
       practice: [
         {
-          q: 'On the public capacity map the area of a station is green. A company applies for 2.5 MVA on one feeder of that station. What is the planner’s best first question?',
+          q: 'In the example the feeder comes to 118% of its rating while the station is half full. What is the planner’s best next step?',
           kind: 'best',
-          options: ['How much room the whole station still has at peak', 'How that feeder is loaded and what the voltage at its end is', 'Whether more requests are waiting in the queue on the same feeder', 'Whether the company would rather take or feed in, and at what moment'],
-          answer: 'How that feeder is loaded and what the voltage at its end is',
-          close: 'How much room the whole station still has at peak',
-          why: 'Green at station level says nothing about one feeder. The planner looks at the feeder and the voltage at its end; the station is only the second question.',
+          options: ['Have a heavier transformer installed in the station', 'Check the voltage at the end and look for options for the feeder', 'Reject the request, because a feeder above 100% cannot take more', 'Wait for the next winter peak and measure again'],
+          answer: 'Check the voltage at the end and look for options for the feeder',
+          close: 'Reject the request, because a feeder above 100% cannot take more',
+          why: 'The feeder is the limit, not the station. The planner also checks the voltage at the end and looks for options: moving the open point, a dedicated cable or offering the request non-firm. A heavier transformer does not help the feeder.',
         },
         {
           q: 'Put the steps with which the planner assesses the request in the example in order.',
@@ -379,7 +379,7 @@ export default {
             'Nobody knows how fast people will buy heat pumps and cars, so coherent stories about the future are chosen. A scenario keeps its assumptions together, so that all grid operators can plan from the same picture and differences stay explainable.',
           ],
           simpler: [
-            'A travel agency lays different routes side by side: along the coast, through the mountains, across the sea. It does not say which you will drive, but each route is a coherent plan. The national scenarios do the same, each a picture of the future, and a grid operator picks a scenario to plan with.',
+            'A travel agency lays different routes side by side: along the coast, through the mountains, past the lakes. It does not say which you will drive, but each route is a coherent plan. The national scenarios do the same, each a picture of the future, and a grid operator picks a scenario to plan with.',
           ],
           ask: ['r4'],
         },
@@ -435,11 +435,11 @@ export default {
       said: 'What engineers say: “In the high scenario it is full in 2028, in the low one in 2030. But if all those promises really come, it’s next year.”',
       recall: [
         {
-          q: 'A planner builds the forecast for a substation in layers. Which layers belong in it? Select all that apply.',
+          q: 'Which statements about the layers of a substation forecast are correct? Select all that apply.',
           kind: 'all',
-          options: ['The purchase price of the station', 'The measured peak, corrected for temperature', 'An expected share of the promised capacity', 'Requests from the whole region, to be safe', 'The autonomous growth of existing customers', 'Growth from scenarios for heat pumps, chargers and solar panels'],
-          answers: ['The measured peak, corrected for temperature', 'An expected share of the promised capacity', 'The autonomous growth of existing customers', 'Growth from scenarios for heat pumps, chargers and solar panels'],
-          why: 'The layers are the measured peak, the promised capacity times the realisation factor, autonomous growth and scenario growth. The price of the station and requests from the whole region do not belong in it.',
+          options: ['Autonomous growth comes from new customers who have yet to connect', 'The measured peak is fixed, the scenario growth is an expectation', 'What is promised counts for part of it, through the realisation factor', 'Promises and scenario growth are best merged into one number', 'Keeping the layers apart shows where the forecast is certain and where not', 'The measured peak is corrected for temperature and for switching after faults'],
+          answers: ['The measured peak is fixed, the scenario growth is an expectation', 'What is promised counts for part of it, through the realisation factor', 'Keeping the layers apart shows where the forecast is certain and where not', 'The measured peak is corrected for temperature and for switching after faults'],
+          why: 'The measured peak is fixed and the scenario growth is an expectation. Promises count only in part, through the realisation factor, and autonomous growth comes from existing customers. Keeping the layers apart shows where the forecast is certain.',
         },
         {
           q: 'A station’s forecast reaches the limit in 2028 in the high scenario and in 2030 in the low scenario. What does that gap tell the planner?',
@@ -556,7 +556,7 @@ export default {
             'A point has several limits: current that heats the cable, voltage leaving the band, protection that does not trip. The strictest limit decides what can be added, at the end of a long feeder often the voltage.',
           ],
           simpler: [
-            'Think of a canal with a lock. A ship has to get through the shallowest spot and the narrowest lock gate. That strictest limit decides how much more can be added. Hosting capacity is the same: how much can be added before a limit in the grid is reached.',
+            'Think of a canal with a lock. A ship has to get through the shallowest spot and the narrowest lock gate. That strictest limit decides how big a ship may be. Hosting capacity is the same: how much can be added before a limit in the grid is reached.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -599,8 +599,8 @@ export default {
       recall: [
         {
           q: 'A probabilistic calculation makes 1,000 draws and the planner chooses the 95th percentile of the yearly peak. What does that chosen peak mean?',
-          options: ['In 95% of the draws the yearly peak is no higher than this value', 'The average of the highest 95% of the draws', 'The peak of the worst draw, with 5% taken off', 'In 95% of the draws the limit is exceeded'],
-          answer: 'In 95% of the draws the yearly peak is no higher than this value',
+          options: ['The yearly peak stays below this value in 95% of the draws', 'The average of the highest 95% of the draws', 'The peak of the worst draw, with 5% taken off', 'In 95% of the draws the limit of the asset is exceeded'],
+          answer: 'The yearly peak stays below this value in 95% of the draws',
           why: 'The 95th percentile is the value that the yearly peak stays below in 95% of the draws; in one in twenty cases the real peak lies above it.',
         },
         {
@@ -740,7 +740,7 @@ export default {
             'In a short circuit only the resistance of source and cable limits the current. A strong source nearby gives an enormous current that can damage equipment, a weak source far away too little to melt the fuse quickly.',
           ],
           simpler: [
-            'A reservoir behind a dam pushes water through a crack with enormous force, but a thin hose far from the pump gives only a trickle. A strong grid can damage equipment in the same way, and a long, thin cable gives too little current to make the fuse act quickly.',
+            'In a storm the wind blows at full force through a wide street near the coast, but at the end of a long, narrow alley there is only a breeze. In the same way short-circuit current near a strong grid is huge and can damage equipment, while a long, thin cable gives too little to make the fuse act quickly.',
           ],
           ask: ['r4'],
         },
@@ -786,7 +786,7 @@ export default {
         },
         {
           q: 'A long LV cable stays well below its thermal limit, but customers at the end complain about flickering lights and tripping appliances. Which check is probably decisive here?',
-          options: ['The voltage at the far end of that long cable', 'The short-circuit withstand of the substation in the street', 'The rating of the transformer', 'The reserve after a fault'],
+          options: ['The voltage at the far end of that long cable', 'The short-circuit withstand of the substation in the street', 'The rating of the transformer in the substation', 'The reserve after a fault in a cable'],
           answer: 'The voltage at the far end of that long cable',
           why: 'On a long cable the drop at the end is the largest; that often binds before the current does.',
         },
@@ -846,7 +846,7 @@ export default {
           q: 'Two MV feeders form a ring and can each carry 250 A. Feeder A peaks at 170 A, feeder B at 140 A. After a fault at the start of A, can B take over all of A’s customers?',
           options: ['Yes, because each feeder is below 250 A', 'Yes, provided the switching happens within an hour', 'No, because together they exceed 250 A', 'No, because rings cannot switch over'],
           answer: 'No, because together they exceed 250 A',
-          why: '190 + 150 = 340 A: more than one feeder can carry.',
+          why: '170 + 140 = 310 A: more than one 250 A feeder can carry.',
         },
       ],
       parts: [
@@ -860,7 +860,7 @@ export default {
             'The feeders of a ring are connected to each other through an open switch. If a section fails, you close that switch and the other feeder supplies the healthy part, without waiting for the repair.',
           ],
           simpler: [
-            'Think of a railway with a switch that is normally closed. If the track ahead is blocked, you throw the switch and the train takes the other track into the healthy part. A ring works like this: an open connection is closed so that the other feeder supplies the healthy part.',
+            'Railway lines run to the city, with a link between them that normally stays unused. If part of a line is out, the train uses the link and carries on over the other line. A ring works like this: the normally open point is closed and the other feeder supplies the healthy part.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -934,17 +934,17 @@ export default {
           why: 'After a fault one feeder must carry everything, so the sum of both may not exceed the rating of one feeder: each at most about 50%.',
         },
         {
-          q: 'In a ring feeder A peaks at 120 A and feeder B at 160 A, 280 A together. Both feeders can carry 250 A. What is the best conclusion for a fault at the start of A?',
+          q: 'In a ring feeder A peaks at 90 A and feeder B at 130 A. Both feeders can carry 250 A. A fault puts all of A out of supply. What is the best conclusion?',
           kind: 'best',
-          options: ['B can take over all of A, because B itself is below 250 A', 'B cannot take over everything, because the sum is above what one feeder carries', 'B does not need to take over anything, because A can still carry its own load', 'B can take over half of A, because 160 A is too high'],
-          answer: 'B cannot take over everything, because the sum is above what one feeder carries',
-          close: 'B can take over all of A, because B itself is below 250 A',
-          why: 'Together 280 A is more than one 250 A feeder carries, so the reserve is not full. That B itself is below its limit says nothing about it.',
+          options: ['B can take over only part of A, because B already carries 130 A itself', 'B can take over all of A, because the sum stays below what one feeder carries', 'B cannot take over anything, because a feeder never carries another one’s load', 'B can take over all of it, but only if B itself is below 100 A'],
+          answer: 'B can take over all of A, because the sum stays below what one feeder carries',
+          close: 'B can take over only part of A, because B already carries 130 A itself',
+          why: 'Together 220 A is less than one 250 A feeder carries, so the reserve is full. That B already carries 130 A itself does not change that.',
         },
         {
           q: 'One half of an MV ring grows through new customers, the other doesn’t. What is usually the cheapest first step?',
-          options: ['Lay a new feeder from the primary substation', 'Move the normally open point', 'Make the MV stations in the ring remote-controlled', 'Replace the transformer in the primary substation'],
-          answer: 'Move the normally open point',
+          options: ['Lay a new feeder from the primary substation', 'Move the normally open point to another place', 'Make the MV stations in the ring remote-controlled', 'Replace the transformer in the primary substation'],
+          answer: 'Move the normally open point to another place',
           why: 'That spreads the load more evenly over both feeders, without digging.',
         },
         {
@@ -1023,7 +1023,7 @@ export default {
             'The design is tested by removing one component in thought and checking that the rest carries the load. Two faults at once, or a fault during maintenance, is another case: more is missing than the design covers.',
           ],
           simpler: [
-            'An aeroplane with several engines keeps flying if an engine fails. If a further engine then fails, it no longer does. N-1 gives that kind of guarantee for a single failure. If a part is also in maintenance, the reserve is missing.',
+            'An aeroplane can keep flying if either engine fails, because the other takes over. If the other engine fails too, it cannot. N-1 gives that kind of guarantee against a lone failure. If a part is also in maintenance, the reserve is missing.',
           ],
           film: true,
           ask: ['r1', 'c0'],
@@ -1102,10 +1102,10 @@ export default {
           why: 'If one fails, the other two must carry the load: 2 × 25 = 50 MVA.',
         },
         {
-          q: 'What does N-1 not guarantee?',
-          options: ['Supply after one cable fault in the grid', 'Supply if a second outage hits while the first lasts', 'Supply after a fault in one of the two transformers in the station', 'That the station busbar stays energised'],
-          answer: 'Supply if a second outage hits while the first lasts',
-          why: 'N-1 covers one outage; two at once, or a fault during maintenance, is outside it.',
+          q: 'Why does a grid operator schedule planned maintenance at times of low load?',
+          options: ['Because crews can work faster and more safely when the load is low', 'Because the reserve is briefly missing, so an outage matters less', 'Because N-1 does not apply at busy moments', 'Because the law forbids planned maintenance at busy moments'],
+          answer: 'Because the reserve is briefly missing, so an outage matters less',
+          why: 'During planned work you often run without reserve. If something fails then, the consequences are smaller at low load.',
         },
         {
           q: 'In an MV ring, what is the reserve after a cable fault?',
@@ -1132,10 +1132,10 @@ export default {
         {
           q: 'A commercial department has sold non-firm contracts for a station’s reserve. What is the planner’s best next step?',
           kind: 'best',
-          options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Put in the contracts who bears the risk during a fault', 'Test whether the customers can really be curtailed within minutes'],
+          options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Give management an overview of the non-firm customers', 'Test whether the customers can really be curtailed within minutes'],
           answer: 'Test whether the customers can really be curtailed within minutes',
-          close: 'Put in the contracts who bears the risk during a fault',
-          why: 'A non-firm contract only works if the control room can carry it out in minutes. Recording who bears the risk is part of it too, but without a test nobody knows whether it works.',
+          close: 'Give management an overview of the non-firm customers',
+          why: 'A non-firm contract only works if the control room can carry it out in minutes. An overview for management does not help there: without a test nobody knows whether it works.',
         },
       ],
       practice: [
@@ -1203,7 +1203,7 @@ export default {
             'What an hour without power costs depends on who loses it: a factory loses production, a household comfort. The VOLL averages that into one amount per MWh. Another value changes the risk and can flip the outcome.',
           ],
           simpler: [
-            'What being without a car costs depends on who needs it: a courier loses income, a pensioner an outing. An average value for a megawatt-hour not supplied puts that into a single amount. If you take another value, the outcome changes.',
+            'What a day without internet costs depends on who misses it: a web shop loses sales, a pensioner an evening film. An average value for a megawatt-hour not supplied puts that into a figure. If you take another value, the outcome changes.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -1225,13 +1225,13 @@ export default {
           id: 'limits',
           title: 'Where the law says no',
           teach: [
-            'Limits. Where the Energy Act requires N-1, at 110 kV and above including the HV/MV transformers, a grid operator cannot drop it on its own calculation: that needs an exemption from the ACM. The ACM granted such exemptions to TenneT for the north of the Netherlands (2020) and to Liander, for example.\n\nOn MV and LV there is more room for the operator’s own trade-offs. And some consequences you don’t trade for money: a hospital or a safety risk weighs in beyond the euros, as with ALARP.',
+            'Limits. Where the Energy Act requires N-1, at 110 kV and above including the HV/MV transformers, a grid operator cannot drop it on its own calculation: that needs an exemption from the ACM. The ACM granted such exemptions to TenneT and to Liander, for example.\n\nOn MV and LV there is more room for the operator’s own trade-offs. And some consequences you don’t trade for money: a hospital or a safety risk weighs in beyond the euros, as with ALARP.',
           ],
           why: [
             'A law has no price: N-1 at high voltage is a requirement, not a calculation result. Whoever wants out needs permission. Some consequences, such as a hospital going dark, also do not fit in euros and weigh extra.',
           ],
           simpler: [
-            'A speed limit sign is not the result of a trade-off of yours: even if you know it can be done safely, you may not go faster without an exemption. Some rules you do not trade for money, such as a safety risk for a hospital. N-1 on the high-voltage grid is the same.',
+            'A speed limit sign is not the result of a trade-off of yours: even if you know it can be done safely, you may not go faster without an exemption. Some rules you do not trade for money, such as a safety risk. N-1 on the high-voltage grid is the same.',
           ],
           ask: ['r3'],
         },
@@ -1337,8 +1337,8 @@ export default {
       pre: [
         {
           q: 'Under the Energy Act, who reviews the investment plans of the Dutch grid operators?',
-          options: ['Netbeheer Nederland, the grid operators’ association', 'The Ministry of Climate and Green Growth', 'The ACM, as regulator', 'The provinces, for their part of the country'],
-          answer: 'The ACM, as regulator',
+          options: ['Netbeheer Nederland, the grid operators’ association', 'The Ministry of Climate and Green Growth', 'The ACM, the regulator of the grid', 'The provinces, for their part of the country'],
+          answer: 'The ACM, the regulator of the grid',
           why: 'The ACM reviews the plans every two years and reports under-investment to the minister.',
         },
       ],
@@ -1347,7 +1347,7 @@ export default {
           id: 'plan',
           title: 'What the plan contains',
           teach: [
-            'Every grid operator, regional and TenneT, makes an investment plan every two years. It looks at least ten years ahead, the planning horizon, and describes the scenarios, the bottlenecks, the measures, what they cost and what won’t be done in time.\n\nThe recent rounds are called IP2024 and IP2026; the draft plans for 2026 went to the ACM on 5 January 2026. Municipalities and provinces read the plan for their own spatial plans.',
+            'Every grid operator, regional and TenneT, makes an investment plan every two years. It looks at least ten years ahead, the planning horizon, and describes the scenarios, the bottlenecks, the measures, what they cost and what won’t be done in time.\n\nThe recent rounds are called IP2024 and IP2026; the ACM reviewed the plans for 2026 in April 2026. Municipalities and provinces read the plan for their own spatial plans.',
           ],
           why: [
             'A grid is built years ahead, so the operator must write down now what it expects, will do and will not manage. Because it is public, municipalities and the regulator can test it and align their own plans.',
@@ -1389,7 +1389,7 @@ export default {
           id: 'money',
           title: 'Money and the planning cycle',
           teach: [
-            'The money: grid operators invested over €8 billion in 2024 and expect to have to invest more than €200 billion together in the coming decades. Under the cost-based regulation of 2027–2031 they recover efficient costs, and the ACM reviews the plans more on substance.\n\nThe plan is the public face of an internal cycle: forecast, bottlenecks, solutions, prioritisation, work package. The next lessons walk through those steps.',
+            'The money: grid operators expect to have to invest more than €200 billion together in the coming years. Under the cost-based regulation of 2027–2031 they recover efficient costs, and the ACM reviews the plans more on substance.\n\nThe plan is the public face of an internal cycle: forecast, bottlenecks, solutions, prioritisation, work package. The next lessons walk through those steps.',
           ],
           why: [
             'Building a grid costs money the operator advances; it earns it back through tariffs customers pay. That is why regulation decides which costs it may recover, and why the regulator looks at the content of the plans.',
@@ -1605,8 +1605,8 @@ export default {
         },
         {
           q: 'Under the ACM’s prioritisation rules, which kind of project goes first in the connection queue?',
-          options: ['The oldest request in the queue, first come first served', 'The largest request in MW, because it matters most', 'Projects whose owners pay the most for it', 'Projects that relieve congestion'],
-          answer: 'Projects that relieve congestion',
+          options: ['The oldest request in the queue, first come first served', 'The largest request in MW, because it matters most', 'Projects whose owners pay the most for it', 'Projects that relieve congestion for others'],
+          answer: 'Projects that relieve congestion for others',
           why: 'They free room for others, so they come before safety and basic needs; without priority the oldest request goes first.',
         },
         {
@@ -1708,7 +1708,7 @@ export default {
             'Every dig and every switching operation costs fixed time and disruption, no matter how much you put in that hole. If you do reinforcement, replacement and street works in one job, you share those fixed costs.',
           ],
           simpler: [
-            'Renovating a kitchen while the floor is open anyway is smarter than later replacing the pipes and breaking it up again. The disruption and clearing up then come with the same job. A grid operator bundles reinforcement, replacement and street works in the same way.',
+            'Renovating a bathroom while the floor is open anyway is smarter than later replacing the pipes and breaking it up again. The disruption and clearing up then come with the same job. A grid operator bundles reinforcement, replacement and street works in the same way.',
           ],
           ask: ['r4'],
         },
@@ -1786,9 +1786,9 @@ export default {
         {
           q: 'A planner prioritises bottlenecks in a region. Which pitfalls belong to that? Select all that apply.',
           kind: 'all',
-          options: ['A small set of criteria with weights someone can explain', 'Most projects are labelled urgent', 'Weights nobody can explain', 'A fixed moment per quarter to change the list', 'A ranking that is overturned quarter after quarter'],
-          answers: ['Most projects are labelled urgent', 'Weights nobody can explain', 'A ranking that is overturned quarter after quarter'],
-          why: 'Pitfalls are that everything is urgent, that weights nobody can explain and that the ranking is constantly overturned. A small set of criteria and a fixed moment to change the list help instead.',
+          options: ['A small set of criteria with weights someone can explain', 'Most projects are labelled urgent', 'Weights nobody can explain', 'A list that is adjusted once new facts come in', 'A ranking that is overturned over and over'],
+          answers: ['Most projects are labelled urgent', 'Weights nobody can explain', 'A ranking that is overturned over and over'],
+          why: 'Pitfalls are that everything is urgent, that weights nobody can explain and that the ranking is constantly overturned. A small set of criteria and a list that changes once new facts come in help instead.',
         },
       ],
       practice: [
@@ -1838,8 +1838,8 @@ export default {
       pre: [
         {
           q: 'A grid operator doubles its budget for grid expansion. Why does that not give twice as much built grid?',
-          options: ['People and crews, not money', 'Contractors who raise their rates when there is more work', 'The ACM, which only releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
-          answer: 'People and crews, not money',
+          options: ['The number of people and crews that can do the work', 'Contractors who raise their rates when there is more work', 'The ACM, which only releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
+          answer: 'The number of people and crews that can do the work',
           why: 'The budget does not decide how much gets built; people and crews are the limit, and they do not grow with the money.',
         },
       ],
@@ -2008,10 +2008,10 @@ export default {
       title: 'Using the grid smarter instead of building',
       pre: [
         {
-          q: 'A solar farm and a wind farm both ask for a connection on the same feeder. Solar mostly delivers by day, wind also at night. What fits without a new cable?',
-          options: ['Each its own connection, so their peaks do not affect each other', 'First reinforce the feeder, because sharing is only possible afterwards', 'Build first and check afterwards whether it fits on the feeder', 'Share one connection, because they rarely peak at the same time'],
-          answer: 'Share one connection, because they rarely peak at the same time',
-          why: 'Solar and wind rarely peak at the same time; sharing one connection uses the feeder better than two full connections.',
+          q: 'A solar farm is connected at 70% of its peak capacity. What happens to the farm’s yearly yield?',
+          options: ['The farm delivers 70% of its yearly yield, because the rest is cut off', 'The farm loses about 30% of its yearly yield, because it misses the top', 'The farm is restricted to winter deliveries, because the feeder is full in summer', 'The farm loses just a few percent, because panels rarely reach their peak'],
+          answer: 'The farm loses just a few percent, because panels rarely reach their peak',
+          why: 'Panels rarely reach their peak, so capping at 70% of peak capacity costs only a few percent of the yearly yield.',
         },
       ],
       parts: [
@@ -2033,7 +2033,7 @@ export default {
           id: 'clipping',
           title: 'Clipping and cable pooling',
           teach: [
-            'Clipping: connecting a solar farm at about 70% of its peak power, common since Netbeheer Nederland proposed it in 2019. Panels rarely reach their peak, so the loss is small, a few percent of the yearly yield.\n\nCable pooling: a solar and a wind farm share one connection. Sun delivers mostly midday and in summer, wind more often in winter and at night, so the shared connection can be much smaller than the sum.',
+            'Clipping: connecting a solar farm at about 70% of its peak power, common among Dutch grid operators. Panels rarely reach their peak, so the loss is small, a few percent of the yearly yield.\n\nCable pooling: a solar and a wind farm share one connection. Sun delivers mostly midday and in summer, wind more often in winter and at night, so the shared connection can be much smaller than the sum.',
           ],
           why: [
             'A solar park reaches its full output only at a few moments. A slightly lower connection therefore costs little energy. Wind and sun peak at other moments, so they can share a connection.',
@@ -2047,7 +2047,7 @@ export default {
           id: 'rights',
           title: 'Alternative transport rights',
           teach: [
-            'Alternative transport rights: transport that is not always guaranteed. A time-block right gives capacity only in fixed blocks, on regional grids; a time-duration right in at least 85% of the hours, on TenneT’s high-voltage grid. Both are in the code since 1 April 2025. Non-firm gives transport only when there is room.\n\nFor congestion management the capacity steering contract (CSC) has been the main contract since May 2026: the customer lowers or raises its use on call or in fixed blocks, for a fee.',
+            'Alternative transport rights: transport that is not always guaranteed. A time-block right gives capacity only in fixed blocks, on regional grids; a time-duration right in at least 85% of the hours, on TenneT’s high-voltage grid. Both are in the code since 1 April 2025. Non-firm gives transport only when there is room.\n\nFor congestion management the ACM added the capacity steering contract (CSC) to the code at the end of 2025: the customer lowers or raises its use on call or in fixed blocks, for a fee.',
           ],
           why: [
             'A guaranteed right must always be covered, even at the worst moment, and needs a lot of reserve. A right in certain blocks or part of the hours may be restricted; the customer trades certainty for earlier access.',
@@ -2061,7 +2061,7 @@ export default {
           id: 'groups',
           title: 'One contract together',
           teach: [
-            'Customers can also join forces. With a group transport agreement companies sign one contract and share the capacity; from 1 January 2027 grid operators must offer it. Energy hubs pool demand, generation and storage on one site.\n\nFor the planner what counts is the difference between the sum of the individual peaks and the combined peak: that is the room it frees.',
+            'Customers can also join forces. With a group transport agreement companies sign one contract and share the capacity; check the current code for who must offer it. Energy hubs pool demand, generation and storage on one site.\n\nFor the planner what counts is the difference between the sum of the individual peaks and the combined peak: that is the room it frees.',
           ],
           why: [
             'Companies do not peak at the same moment, so the combined peak lies below the sum of their separate peaks. If they share a contract, the operator only has to cover that lower combined peak and room is freed up.',
@@ -2165,7 +2165,7 @@ export default {
         { term: 'Clipping', def: 'Connecting a solar farm at part of its peak power, usually 70%, with little loss of yield.' },
         { term: 'Cable pooling', def: 'Several generation installations, such as solar and wind, sharing one connection.' },
         { term: 'Alternative transport rights', def: 'Transport that is not always guaranteed, such as in fixed time blocks or in at least 85% of the hours.' },
-        { term: 'Capacity steering contract', def: 'CSC: a contract in which a customer lowers or raises its use on call or in fixed blocks for a fee; since May 2026 the main contract for congestion management.' },
+        { term: 'Capacity steering contract', def: 'CSC: a contract in which a customer lowers or raises its use on call or in fixed blocks for a fee; it widens what the CBC could do.' },
         { term: 'Group transport agreement', def: 'One transport contract for a group of customers, who share the contracted capacity among themselves.' },
       ],
     },
@@ -2177,8 +2177,8 @@ export default {
       pre: [
         {
           q: 'An MV feeder is above its limit at peak. Roughly how many hours a year is a typical congested feeder actually over the limit?',
-          options: ['Often a few hundred hours or fewer', 'Usually about 1,000 to 2,000 hours', 'Usually about 3,000 to 4,000 hours', 'Usually about 5,000 to 6,000 hours'],
-          answer: 'Often a few hundred hours or fewer',
+          options: ['Usually a few hundred hours or fewer', 'Usually about 2,000 to 3,000 hours', 'Usually about 4,000 to 5,000 hours', 'Usually about 6,000 to 7,000 hours'],
+          answer: 'Usually a few hundred hours or fewer',
           why: 'Peaks are short; a year has 8,760 hours. That is why flexibility is worth so much.',
         },
       ],
@@ -2293,9 +2293,9 @@ export default {
           pairs: [
             ['Time-dependent contract', 'Guaranteed capacity only outside certain hours, such as the evening peak'],
             ['Capacity-limiting contract (CBC)', 'The customer is paid to stay below a limit; it only knew limiting'],
-            ['Capacity steering contract (CSC)', 'The customer limits or raises use on call; largely replaced it since May 2026'],
+            ['Capacity steering contract (CSC)', 'The customer limits or raises use on call; widens what the CBC could do'],
           ],
-          why: 'Names and terms change, so check the current rules: the CSC has largely replaced the CBC since May 2026.',
+          why: 'Names and terms change, so check the current rules: the CSC widens the CBC, as it also allows raising use.',
         },
         {
           q: 'What belongs to redispatch via GOPACS? Select all that apply.',
@@ -2335,7 +2335,7 @@ export default {
         { term: 'Redispatch', def: 'Moving production or demand from inside a congested area to outside it.' },
         { term: 'Curtailment', def: 'Limiting a customer’s feed-in or offtake at moments when the grid is full.' },
         { term: 'Time-dependent contract', def: 'Capacity guaranteed only outside certain hours or for part of the year.' },
-        { term: 'Capacity-limiting contract', def: 'CBC: a customer is paid to stay below an agreed limit when the grid operator asks; since May 2026 largely replaced by the CSC.' },
+        { term: 'Capacity-limiting contract', def: 'CBC: a customer is paid to stay below an agreed limit when the grid operator asks; widened by the CSC.' },
       ],
     },
     {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Why can a grid operator not own and operate batteries itself to resolve congestion?',
-          options: ['The European directive bars it except for narrow exceptions; he steers by contracts and prices', 'The ACM has made third-party ownership of batteries for grid operators a rule in the Energy Act', 'Batteries are too expensive for a grid operator to be profitable', 'A battery technically cannot relieve feed-in congestion, but it can relieve offtake'],
-          answer: 'The European directive bars it except for narrow exceptions; he steers by contracts and prices',
+          options: ['The directive bars it except for narrow exceptions; the operator steers by contracts', 'Under the European directive battery ownership is reserved for public bodies', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion, though it can relieve offtake'],
+          answer: 'The directive bars it except for narrow exceptions; the operator steers by contracts',
           why: 'Under the European directive (2019/944) grid operators may not own or operate batteries themselves except for narrow exceptions. So they steer through contracts and prices, and the question is who decides in the peak hour.',
         },
       ],
@@ -2511,7 +2511,7 @@ export default {
       pre: [
         {
           q: 'A €6 million reinforcement can be done three years later with flex contracts. What is the main gain from that deferral?',
-          options: ['The reinforcement turns out not to be needed afterwards, not even later', 'The ACM pays the flex costs back to you afterwards, largely', 'The cable gets cheaper in three years because prices fall', 'The money is spent later, and that saves interest'],
+          options: ['The reinforcement turns out not to be needed afterwards, not even later', 'The ACM pays the flex costs back to you afterwards, largely', 'You no longer need a safety net for when the flex does not come', 'The money is spent later, and that saves interest'],
           answer: 'The money is spent later, and that saves interest',
           why: 'Deferral moves the investment; money you spend later is worth less today.',
         },
@@ -2527,7 +2527,7 @@ export default {
             'Money you spend later can earn a return until then, so a postponed investment costs less now. The larger the amount and the higher the discount rate, the more postponement is worth.',
           ],
           simpler: [
-            'You are saving for a new car. If you buy it later instead of now, the amount stays longer in your account and grows. Postponing an investment is worth money in the same way: what you spend later costs you less today.',
+            'You are saving for a new laptop. If you buy it later instead of now, the amount stays longer in your account and grows. Postponing an investment is worth money in the same way: what you spend later costs you less today.',
           ],
           ask: ['r0'],
         },
@@ -2616,8 +2616,8 @@ export default {
         },
         {
           q: 'When does deferring a reinforcement with flex stop paying off?',
-          options: ['When the customer with flex pays a higher tariff', 'When the flex costs more per year than the deferral yields', 'After five years, according to the System Code', 'When the cable is more than 80% loaded'],
-          answer: 'When the flex costs more per year than the deferral yields',
+          options: ['When the customer with flex has to pay a higher tariff', 'When flex costs more per year than the deferral yields', 'After five years, according to the System Code rules', 'When the cable is more than 80% loaded at peak'],
+          answer: 'When flex costs more per year than the deferral yields',
           why: 'From that break-even year, building is cheaper than continuing to shift.',
         },
         {
