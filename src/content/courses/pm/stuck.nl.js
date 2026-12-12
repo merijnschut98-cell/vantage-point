@@ -27,7 +27,7 @@ export default {
             "De snelle diagnose, vier vragen.\n\nZouden de sponsor, de manager die eigenaar is van het project, en het team elk hetzelfde doel in één zin opschrijven? Weten we de volgende drie stappen? Is er iemand wiens steun we nodig hebben en niet hebben? Hebben mensen echt de uren in hun week?\n\nHet eerste “nee” is meestal waar je begint."
           ],
           "why": [
-            "Een project beweegt pas als vier dingen kloppen: het doel, de weg ernaartoe, de mensen die meewerken en de tijd om het te doen. Haperen er één, dan staat alles stil, maar elke oorzaak vraagt een andere oplossing.",
+            "Een project beweegt pas als vier dingen kloppen: het doel, de weg ernaartoe, de mensen die meewerken en de tijd om het te doen. Valt er één uit, dan staat alles stil, maar elke oorzaak vraagt een andere oplossing.",
             "De vragen staan in de volgorde van de keten: zonder helder doel heeft een plan geen zin en zonder plan heeft niemand een taak. Daarom is het eerste “nee” de plek waar het project echt breekt."
           ],
           "simpler": [
@@ -45,7 +45,7 @@ export default {
             "Symptomen helpen.\n\nOnduidelijk doel: lange discussies over oplossingen, een sponsor die van richting wisselt, elke ontwerpsessie (design workshop) die de vorige weer openbreekt. Onduidelijke weg: analyses die rondjes draaien, wachten op meer data. Mensen: de acties van één persoon lopen uit, stilte in overleggen, “we zien wel”. Capaciteit: iedereen loopt uit, overleggen worden afgezegd, het project leeft in de avonduren."
           ],
           "why": [
-            "Elke soort laat een ander spoor na, omdat de oorzaak op een andere plek zit. Zonder doel discussieert iedereen, zonder weg draait iedereen rondjes, zonder steun stokt één persoon en zonder tijd lopen allen uit."
+            "Elke soort laat een ander spoor na, omdat de oorzaak op een andere plek zit. Zonder doel discussieert iedereen, zonder weg draait iedereen rondjes, zonder steun stokt één persoon en zonder tijd loopt iedereen uit."
           ],
           "simpler": [
             "Denk aan een huisarts die naar klachten luistert. Hoofdpijn, koorts en vermoeidheid wijzen elk naar een andere oorzaak. Wie de klacht herkent, hoeft niet blind te behandelen maar kan gericht helpen."
@@ -145,8 +145,8 @@ export default {
           "options": [
             "Onduidelijke weg: het doel is helder, het pad niet",
             "Onduidelijk doel: er zijn geen stappen bedacht",
-            "Mensenprobleem: niemand durft stappen te noemen",
-            "Capaciteitsprobleem: niemand heeft tijd voor stappen"
+            "Mensenprobleem: iemand houdt de stappen tegen",
+            "Capaciteitsprobleem: het team heeft geen uren voor stappen"
           ],
           "answer": "Onduidelijke weg: het doel is helder, het pad niet",
           "why": "Het eerste “nee” staat bij de stappen, niet bij het doel, want dat doel is gedeeld. Dan ontbreekt de weg."
@@ -243,7 +243,7 @@ export default {
           "q": "Je wilt weten waarom acties in je project uitlopen. Wat geeft het eerlijkste beeld?",
           "options": [
             "Het statusrapport van vorige maand nog eens lezen",
-            "De sponsor vragen hoe hij het zelf ziet",
+            "De sponsor naar het eigen beeld vragen",
             "Nagaan wat af is, en met de mensen praten",
             "Een korte enquête naar het hele team sturen"
           ],
@@ -262,7 +262,7 @@ export default {
             "Elke bron laat een ander deel van de werkelijkheid zien: papier wat er gemeld is, de vloer wat er gebeurt, gesprekken wat mensen denken. Eén bron kan afwijken zonder dat je het merkt; drie samen laten dat verschil zien."
           ],
           "simpler": [
-            "Denk aan een rechercheur die de plaats van het delict bekijkt, getuigen hoort en camerabeelden bestudeert. Vertellen ze alle drie hetzelfde, dan klopt het beeld. Spreken ze elkaar tegen, dan weet de rechercheur waar verder gezocht moet worden."
+            "Denk aan een rechercheur die de plaats van het delict bekijkt, getuigen hoort en camerabeelden bestudeert. Vertellen ze allemaal hetzelfde, dan klopt het beeld. Spreken ze elkaar tegen, dan weet de rechercheur waar verder gezocht moet worden."
           ],
           "ask": [
             "r1",
@@ -308,7 +308,7 @@ export default {
             "Wat je ziet: ga naar de gemba, de plek waar het werk gebeurt. Hangt het planbord vol oude kaartjes? Ligt de nieuwe werkinstructie in een la? Dat zijn feiten die geen rapport laat zien.\n\nWat mensen zeggen: korte gesprekken onder vier ogen, niet in de groep. Drie vragen werken goed: “Wat houdt je tegen?”, “Wat zou jij doen als je het project leidde?” en “Wat zegt niemand hardop?”"
           ],
           "why": [
-            "Op de vloer zie je wat niemand in een rapport zet, zoals een bord vol oude kaartjes. In een gesprek onder vier ogen hoeft niemand zijn gezicht te redden, dus mensen zeggen wat in de groep te riskant is."
+            "Op de vloer zie je wat niemand in een rapport zet, zoals een bord vol oude kaartjes. In een gesprek onder vier ogen hoeft niemand gezichtsverlies te vrezen, dus mensen zeggen wat in de groep te riskant is."
           ],
           "simpler": [
             "Denk aan een recensent die niet alleen de menukaart leest, maar ook in de zaal kijkt en met gasten praat. De kaart zegt wat het restaurant belooft; de zaal en de gasten laten zien wat er echt gebeurt."
@@ -402,7 +402,7 @@ export default {
             "De actielijst met wat echt af is",
             "Een vermoeden over het team dat je zelf niet toetst",
             "Wat je ziet op de plek van het werk",
-            "Een statusrapport dat niemand heeft nagelopen",
+            "Een statusrapport dat niet is nagelopen",
             "Wat mensen je onder vier ogen vertellen"
           ],
           "answers": [
@@ -628,11 +628,11 @@ export default {
           "q": "De sponsor roept dat 94% van de problemen aan het systeem ligt. Hoe gebruik je Demings schatting daarvan het best?",
           "options": [
             "Als bewijs dat het systeem schuldig is en mensen niet",
-            "Als vaste meetwaarde die je op al je projecten toepast",
+            "Als vaste meetwaarde voor je eigen projecten",
             "Als argument dat het management zijn werk niet doet",
-            "Als volgorde: eerst het systeem onderzoeken, dan pas een persoon"
+            "Als volgorde: eerst het systeem, dan pas een persoon"
           ],
-          "answer": "Als volgorde: eerst het systeem onderzoeken, dan pas een persoon",
+          "answer": "Als volgorde: eerst het systeem, dan pas een persoon",
           "why": "Het is een schatting uit ervaring die de volgorde van je onderzoek bepaalt, geen meting en geen vrijbrief."
         },
         {
@@ -641,7 +641,7 @@ export default {
             "De cultuur hier is niet gericht op snelheid",
             "Mensen hebben geen tijd voor projectwerk",
             "Alleen de manager mag tekenen en die is vaak weg",
-            "Inkoop is niet gemotiveerd"
+            "Inkoop is gewoon niet gemotiveerd"
           ],
           "answer": "Alleen de manager mag tekenen en die is vaak weg",
           "why": "Een regel die je kunt aanpassen is concreet. “Cultuur”, “geen tijd” en “niet gemotiveerd” vragen nog een waarom."
@@ -781,7 +781,7 @@ export default {
             "Het oordeel: niet alleen een statuskleur voor vandaag, maar een slagingskans (delivery confidence): hoe zeker je bent dat het project zijn doel haalt, op een schaal van “zeer waarschijnlijk” tot “lijkt onhaalbaar”. De Britse overheid gebruikt zo’n schaal, met kleuren van groen tot rood; de stappen veranderden door de jaren.\n\nGroen op papier bij een rood beeld is een “watermeloen”: groen van buiten, rood van binnen. Geef daarna drie tot vijf aanbevelingen met wie, wat en wanneer. Een vuistregel: tien aanbevelingen worden er nul."
           ],
           "why": [
-            "Een kleur zegt hoe het nu staat; een slagingskans kijkt vooruit naar het doel. Een korte lijst met eigenaar en datum wordt opgepakt omdat iedereen weet wat van hem wordt verwacht; bij een lange lijst kiest niemand."
+            "Een kleur zegt hoe het nu staat; een slagingskans kijkt vooruit naar het doel. Een korte lijst met eigenaar en datum wordt opgepakt omdat iedereen weet wat er van de eigenaar wordt verwacht; bij een lange lijst kiest niemand."
           ],
           "simpler": [
             "Denk aan een trainer die niet alleen de snelheid van nu van een marathonloper noemt, maar ook hoe groot de kans is dat de finish gehaald wordt. Een mooie tussentijd zegt weinig als de loper kreupel loopt."
@@ -823,10 +823,10 @@ export default {
           "options": [
             "Zij moet het rapport goedkeuren voordat het naar buiten gaat",
             "Zij kan dan de oordelen nog aanpassen als ze het er niet mee eens is",
-            "De sponsor leest het anders niet goed",
-            "Het voelt dan niet als een afrekening, en feitelijke fouten komen eruit"
+            "De sponsor leest het zorgvuldiger als het verzorgd is",
+            "Het voelt niet als een afrekening, en feitelijke fouten komen eruit"
           ],
-          "answer": "Het voelt dan niet als een afrekening, en feitelijke fouten komen eruit",
+          "answer": "Het voelt niet als een afrekening, en feitelijke fouten komen eruit",
           "why": "Wie weet dat hij niet verrast wordt, geeft eerlijker antwoorden; feitelijke fouten mag zij eruit halen, het oordeel blijft van jou."
         },
         {
@@ -835,7 +835,7 @@ export default {
             "De sponsor en de projectleider",
             "Twee of drie mensen uit het team",
             "Acht tot twaalf, verspreid over alle lagen",
-            "Een dertigtal, om niemand te vergeten"
+            "Een dertigtal, om het hele project te dekken"
           ],
           "answer": "Acht tot twaalf, verspreid over alle lagen",
           "why": "Genoeg om patronen te zien, en van sponsor tot gebruiker, zodat je niet één laag hoort."
@@ -1056,7 +1056,7 @@ export default {
             "Een verzonnen getal is een claim die later kan worden gecontroleerd. Blijkt het fout, dan weet de luisteraar dat jouw getallen niet te vertrouwen zijn en gaat die ze allemaal nalopen."
           ],
           "simpler": [
-            "Denk aan een reisgids die een verzonnen openingstijd noemt. Staat een toerist voor een gesloten deur, dan gelooft de toerist de volgende tip ook niet meer, ook al klopt die."
+            "Denk aan een advertentie voor een vakantiehuisje met een verzonnen zeezicht. Een gast die aankomt en een parkeerplaats ziet, gelooft de andere beweringen in de advertentie ook niet meer, ook al zijn die waar."
           ],
           "ask": [
             "r5"
@@ -1090,8 +1090,8 @@ export default {
         {
           "q": "Een klant vraagt wat de doorlooptijd van een klus wordt, en je hebt alleen een schatting met een lage en een hoge waarde. Wat zeg je?",
           "options": [
-            "Het gemiddelde noemen, alsof het al vaststaat",
-            "Niets zeggen, tot je zeker weet wat het wordt",
+            "Het gemiddelde noemen, alsof het al helemaal vaststaat",
+            "Niets zeggen, totdat je zeker weet wat het gaat worden",
             "De hoogste waarde noemen, zodat de klant tevreden is",
             "De bandbreedte, met waar die van afhangt en wanneer hij krimpt"
           ],
@@ -1126,7 +1126,7 @@ export default {
             "Elk volgend getal dat je noemt wordt betwijfeld",
             "De klant waardeert dat je zekerheid uitstraalt",
             "Het getal wordt pas bij de eindrapportage nagelopen",
-            "Niemand merkt het, want niemand heeft de data"
+            "Het valt niet op, want de data is niet bij de hand"
           ],
           "answer": "Elk volgend getal dat je noemt wordt betwijfeld",
           "why": "Controllers en engineers testen getallen. Eén verzonnen getal dat wordt ontdekt, laat ze al je andere getallen nalopen."
@@ -1254,7 +1254,7 @@ export default {
             "Een drukke senior beslist snel of er tijd is om te helpen. Een vraag met context, poging, vraag en deadline kost geen uitzoekwerk, dus past die in een gaatje in de agenda."
           ],
           "simpler": [
-            "Denk aan iemand die de buurman vraagt een kraan te repareren: “De kraan lekt sinds gisteren, ik heb de ring vervangen, kun je vanavond kijken?” De buurman weet meteen wat er speelt en wat er nodig is."
+            "Denk aan iemand die een oom met een bus vraagt te helpen een kast te verhuizen: “De kast is opgemeten en past in je bus, kun je zaterdagochtend?” De oom weet meteen wat er gevraagd wordt en wat het kost."
           ],
           "example": {
             "kind": "worked",
@@ -1334,7 +1334,7 @@ export default {
             "Een technisch specialist op het onderwerp",
             "Iemand bij de klant die de organisatie kent",
             "Een collega die bij een andere klant werkt",
-            "Niemand, je maakt je eigen beste gok"
+            "De website van de klant, voor je eigen beste gok"
           ],
           "answer": "Iemand bij de klant die de organisatie kent",
           "why": "Voor hoe hun organisatie werkt, is de klant de beste bron."
@@ -1362,7 +1362,7 @@ export default {
           "why": "De lus sluiten laat de senior merken dat het advies zin had, dus helpt die je de volgende keer graag weer."
         },
         {
-          "q": "Je zit vast bij het koppelen van twee gegevensbestanden. Je hebt twee aanpakken geprobeerd en de dag is om. Wat doe je?",
+          "q": "Je zit al twee dagen vast bij het koppelen van twee gegevensbestanden en hebt twee aanpakken geprobeerd. Wat doe je?",
           "options": [
             "Een korte hulpvraag sturen met wat je probeerde",
             "Nog dagen zelf doorzoeken, zodat je niet zwak lijkt",
@@ -1379,19 +1379,19 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "Hoe ga ik om met een sponsor die niet reageert?",
+              "Hoe hard moet ik terugduwen bij een klant die extra scope wil?",
               "Senior collega"
             ],
             [
-              "Waarom valt deze meetwaarde steeds buiten tolerantie?",
+              "Is dit geluid van de pomp normaal of een waarschuwing?",
               "Specialist"
             ],
             [
-              "Wie tekent hier echt voor een extra uitgave?",
+              "Welke afdeling beheert het budget voor de extra training?",
               "Klant"
             ],
             [
-              "Heeft iemand deze opzet eerder voor een startbijeenkomst gebruikt?",
+              "Zijn bij jou de levertijden van de leverancier ook langer dan afgesproken?",
               "Collega op jouw niveau"
             ]
           ],
@@ -1467,9 +1467,9 @@ export default {
         {
           "q": "Je weet niet zeker of een nieuwe planningsregel helpt. Welke aanpak is meestal het best?",
           "options": [
-            "Meer data analyseren tot je het zeker weet",
-            "Het overal invoeren en kijken wat er gebeurt",
-            "De meest senior persoon voor iedereen laten beslissen",
+            "Nog meer data analyseren tot je het zeker weet",
+            "Het overal tegelijk invoeren en kijken wat er gebeurt",
+            "De meest senior persoon voor het team laten beslissen",
             "Klein uitproberen met een duidelijke meting, dan beslissen"
           ],
           "answer": "Klein uitproberen met een duidelijke meting, dan beslissen",
@@ -1894,7 +1894,7 @@ export default {
               "Complex"
             ],
             [
-              "Een brand in de hal waar je eerst moet ingrijpen",
+              "Een drukleiding die lekt terwijl er mensen vlakbij zijn, waar je eerst moet ingrijpen",
               "Chaotisch"
             ]
           ],
@@ -2008,7 +2008,7 @@ export default {
             "Weerstand heeft verschillende oorzaken: ontbrekende informatie, een gevoel van verlies of een slechte relatie. Wie de oorzaak niet onderscheidt, geeft een antwoord op een andere vraag en komt niet verder."
           ],
           "simpler": [
-            "Denk aan iemand die een nieuwe telefoon weigert. Misschien snapt die het menu niet, vindt het ding lelijk of vertrouwt de verkoper niet. Drie redenen vragen drie verschillende antwoorden."
+            "Denk aan iemand die een nieuwe telefoon weigert. Misschien snapt die het menu niet, vindt het ding lelijk of vertrouwt de verkoper niet. Elke reden vraagt een ander antwoord."
           ],
           "ask": [
             "r0",
@@ -2039,7 +2039,7 @@ export default {
             "Het gesprek voer je onder vier ogen, niet in de groep. Open met een feit en een vraag: “De planners zijn nog niet vrijgemaakt. Wat maakt het lastig?” Luister, en vat samen wat je hoort.\n\nEen sterke vraag: “Wat zou er moeten veranderen zodat je dit wel kunt steunen?” Een bezwaar (objection) is vaak een voorwaarde in vermomming. Is het bezwaar terecht, pas dan het plan aan; dat is geen verlies."
           ],
           "why": [
-            "In een groep moet iemand zijn gezicht redden en zegt dus niet wat hem werkelijk tegenhoudt. Onder vier ogen valt dat weg, en een feit met een vraag nodigt uit tot een eerlijk antwoord."
+            "In een groep wil iemand gezichtsverlies voorkomen en zegt dus niet wat echt tegenhoudt. Onder vier ogen valt dat weg, en een feit met een vraag nodigt uit tot een eerlijk antwoord."
           ],
           "simpler": [
             "Denk aan een collega die een afspraak steeds uitstelt. Je loopt samen naar de parkeerplaats en vraagt: “Wat maakt dit lastig?” Dan hoor je een reden die je in de groep nooit hoort."
@@ -2286,7 +2286,7 @@ export default {
             "Afwegingen tussen tijd, scope en risico zijn besluiten van de sponsor. Op de gang beslist een boze manager zonder het hele beeld. Je eigen baas moet het van jou horen, anders hoort die het met de kleur van de klant."
           ],
           "simpler": [
-            "Denk aan een docent die een ouder hoort eisen dat de schoolreis verplaatst wordt. De docent beslist dat niet op de gang, maar brengt het naar de directie en vertelt het de directeur voordat de ouder dat doet."
+            "Denk aan een hotelreceptionist aan wie een gast vraagt een geboekte conferentie naar morgen te verplaatsen. De receptionist beslist dat niet aan de balie, maar legt het voor aan de manager en vertelt het de directeur voordat de gast dat doet."
           ],
           "ask": [
             "r2",
@@ -2532,7 +2532,7 @@ export default {
             "Soms staat iemand achter het besluit, maar niet de baas van die persoon. Zolang je niet weet wie echt beslist, praat je met de verkeerde en blijft de toezegging liggen."
           ],
           "simpler": [
-            "Denk aan een kind dat wil blijven slapen bij een vriendje. De ouder aarzelt, omdat de andere ouder er anders over denkt. Pas als je weet wie echt beslist, weet je met wie je moet praten."
+            "Denk aan een bankmedewerker die ja zegt op een lening, terwijl de kredietcommissie er anders over denkt. Pas als je weet wie echt beslist, weet je met wie je moet praten."
           ],
           "ask": [
             "r6"
@@ -2569,7 +2569,7 @@ export default {
           "q": "Een manager zegt in het overleg “ja, dat regel ik”. Wat maakt van die toezegging een specifieke toezegging?",
           "options": [
             "Dat hij letterlijk in de notulen staat",
-            "Dat iedereen in de kamer instemde",
+            "Dat de kamer ermee instemde",
             "Dat de sponsor erbij aanwezig was",
             "Wie, wat, voor wanneer, en hoe je het ziet"
           ],
@@ -2590,8 +2590,8 @@ export default {
         {
           "q": "Een toezegging blijft liggen, ook na een gesprek onder vier ogen. Hoe breng je het in de stuurgroep?",
           "options": [
-            "Als beschuldiging, zodat iedereen ziet wie het tegenhoudt",
-            "Niet, je lost het buiten de stuurgroep op",
+            "Als beschuldiging, zodat de zaal ziet wie het tegenhoudt",
+            "Niet melden, je lost het buiten de stuurgroep op",
             "Als feit met het gevolg, en de vraag of het besluit blijft",
             "Via een collega van die persoon, om hem te sparen"
           ],
@@ -2632,15 +2632,15 @@ export default {
           "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open."
         },
         {
-          "q": "Je vermoedt dat een manager blokkeert omdat de eigen baas er anders over denkt. Wat doe je eerst?",
+          "q": "Iemand knikt in de stuurgroep, maar je vermoedt dat de eigen baas er anders over denkt. Welke vraag aan die persoon helpt het meest?",
           "options": [
-            "Vragen wie er nog meer achter dit besluit moet staan",
-            "De baas van de manager rechtstreeks benaderen",
-            "De manager in de stuurgroep erop aanspreken",
-            "Het vermoeden delen met collega’s op de gang"
+            "“Wie moet hier nog meer achter staan?”",
+            "“Kun je me beloven dat je het uitvoert?”",
+            "“Waarom zei je dit niet in het overleg?”",
+            "“Zal ik het zelf aan je baas vragen?”"
           ],
-          "answer": "Vragen wie er nog meer achter dit besluit moet staan",
-          "why": "Eerst moet je weten wie echt beslist. Pas dan weet je met wie je moet praten, zonder iemand te omzeilen."
+          "answer": "“Wie moet hier nog meer achter staan?”",
+          "why": "Vragen wie er nog meer achter moet staan brengt de echte beslisser in beeld zonder iemand te beschuldigen; de andere vragen drukken of gaan om de persoon heen."
         }
       ],
       "practice": [
@@ -2741,7 +2741,7 @@ export default {
             "Elke afdeling stuurt op haar eigen getal, en dat getal beloont gedrag dat voor de afdeling goed is. Als de getallen botsen, wint elk deel terwijl het geheel verliest."
           ],
           "simpler": [
-            "Denk aan een wasserij waar de wasafdeling beloond wordt voor snelheid en de strijkafdeling voor foutloos werk. Allebei doen wat de beloning vraagt, maar de klant krijgt snel gewassen kleren vol kreukels."
+            "Denk aan een wasserij waar de wassers beloond worden voor snelheid en de strijkers voor foutloze overhemden. De wassers jakkeren en laten vlekken zitten, de strijkers weigeren elk overhemd met een vlek, en de klant wacht op schone overhemden."
           ],
           "ask": [
             "r0"
@@ -2814,7 +2814,7 @@ export default {
             "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om gebeurd. Een verpakte keuze of wachten op de deadline haalt de eerlijke keuze weg, dus wie moet kiezen krijgt geen eerlijk beeld."
           ],
           "simpler": [
-            "Denk aan een kind dat bij een schoolconflict de juf apart het verhaal vertelt, zonder dat het andere kind het weet. Dat andere kind voelt zich verraden, ook al klopte het verhaal."
+            "Denk aan koks in een drukke keuken. Vertelt een kok de chef-kok in het geheim over een ruzie, zonder dat de andere kok het weet, dan voelt die ander zich verraden, ook al klopte het verhaal."
           ],
           "ask": [
             "r5"
@@ -2870,12 +2870,12 @@ export default {
         {
           "q": "Je loopt dagelijks tussen twee hoofden heen en weer met boodschappen over het project. Wat gaat er vaak mis?",
           "options": [
-            "Elk hoofd hoort een gekleurde versie, en jij wordt het probleem",
+            "Ze horen een gekleurde versie, en jij wordt het probleem",
             "Beide hoofden krijgen te veel overleg met elkaar",
-            "De gezamenlijke baas hoort er te laat van",
+            "De gezamenlijke baas hoort er pas te laat van",
             "Het project krijgt te veel aandacht van het management"
           ],
-          "answer": "Elk hoofd hoort een gekleurde versie, en jij wordt het probleem",
+          "answer": "Ze horen een gekleurde versie, en jij wordt het probleem",
           "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
         },
         {
@@ -3067,7 +3067,7 @@ export default {
             "Slecht nieuws dat laat komt, laat de sponsor geen ruimte meer om bij te sturen. Vragen om “steun” zonder besluit geeft niets om ja of nee op te zeggen, en omzeilen schaadt het vertrouwen dat je nodig hebt."
           ],
           "simpler": [
-            "Denk aan een leerling die alleen de goede cijfers aan de ouders laat zien, tot het rapport komt. Het slechte nieuws komt dan op het slechtst mogelijke moment."
+            "Denk aan een winkelier die de boekhouder alleen de goede maanden laat zien, tot de jaarcijfers komen. Het slechte nieuws komt dan op het slechtst mogelijke moment."
           ],
           "ask": [
             "r5"
@@ -3146,15 +3146,15 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "Twee afdelingen willen een andere aanpak; iemand moet kiezen",
+              "Het team kan het niet eens worden over welke leverancier het wordt",
               "Beslissen"
             ],
             [
-              "De planners krijgen een dag per week vrij",
+              "Aan een afdelingshoofd wordt gevraagd operators uit te lenen voor de pilot",
               "Ruimte maken"
             ],
             [
-              "De sponsor zegt in het overleg dat het project telt",
+              "Een directeur bekritiseert het project en de sponsor antwoordt dat het bij de strategie hoort",
               "Rugdekking geven"
             ]
           ],
@@ -3222,10 +3222,10 @@ export default {
         {
           "q": "Een team zit al weken vast en is moe. Wat geeft volgens het onderzoek van Teresa Amabile de meeste energie terug?",
           "options": [
-            "Een teamuitje na de volgende mijlpaal",
+            "Een teamuitje na het halen van de volgende mijlpaal",
             "Merken dat je vooruitgaat, ook in kleine stappen",
             "Een bonus bij het halen van het eindresultaat",
-            "Een nieuwe, ervaren projectleider"
+            "Een nieuwe, ervaren projectleider erbij halen"
           ],
           "answer": "Merken dat je vooruitgaat, ook in kleine stappen",
           "why": "In haar dagboekonderzoek was vooruitgang in betekenisvol werk de sterkste factor voor een goede werkdag."
@@ -3355,8 +3355,8 @@ export default {
         {
           "q": "Een monteur wacht drie keer per week op gereedschap. Hoe noemen Amabile en Kramer het wegnemen van zo’n obstakel?",
           "options": [
-            "Een quick win",
-            "Een tegenslag",
+            "Een quick win opzetten",
+            "Een tegenslag registreren",
             "Een klein succes vieren",
             "Een katalysator bieden"
           ],
@@ -3377,12 +3377,12 @@ export default {
         {
           "q": "Welke valkuil kan een klein succes tenietdoen?",
           "options": [
-            "Het groter maken dan het is, waardoor mensen erdoorheen prikken",
+            "Het groter maken dan het is: mensen prikken erdoorheen",
             "Het op het bord laten zien voor het hele team",
             "Het kiezen samen met de mensen die het werk doen",
             "Het vieren en dan meteen de volgende stap bepalen"
           ],
-          "answer": "Het groter maken dan het is, waardoor mensen erdoorheen prikken",
+          "answer": "Het groter maken dan het is: mensen prikken erdoorheen",
           "why": "Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder."
         }
       ],
@@ -3521,7 +3521,7 @@ export default {
             "Je manager mag niet verrast worden en kan helpen voorbereiden. Door opties met een advies voor te leggen, kiest de sponsor in plaats van dat je een besluit krijgt opgelegd."
           ],
           "simpler": [
-            "Denk aan een trainer die voor de wedstrijd tegen de spelers zegt: “Zo winnen we niet. Dit zie ik, dit denk ik, kies met mij hoe we verder gaan.” Eerst eerlijk, dan opties."
+            "Denk aan een boer die aan de keukentafel tegen het gezin zegt: “Zo redden we het niet. Dit zie ik, dit denk ik, laten we samen kiezen hoe we verder gaan.” Wees eerlijk en geef dan opties."
           ],
           "example": {
             "kind": "faded",
@@ -3544,7 +3544,7 @@ export default {
             "Een herstart die alleen datums verschuift, behoudt de voorwaarden die het project lieten vastlopen. Nieuwe afspraken over doel, scope, rollen en de sponsor, plus een toetsmoment, veranderen wat het project werkelijk aandrijft."
           ],
           "simpler": [
-            "Denk aan een buurtfeest dat is uitgelopen. De organisatoren leggen een nieuwe datum, nieuwe taken, een budget en een moment om te beslissen of het doorgaat op papier vast. Alleen de datum opschuiven helpt niet."
+            "Denk aan een scheepsverbouwing die is uitgelopen. De werf en de eigenaar leggen een nieuwe datum, nieuwe taken, een budget en een beslismoment over doorgaan op papier vast. Alleen de datum opschuiven helpt niet."
           ],
           "ask": [
             "r2",
@@ -3561,7 +3561,7 @@ export default {
             "Schaamte laat mensen wachten, en wachten kost opties en geld. Wie het gesprek aangaat, ontdekt soms dat de ander het ook voelde en blij is dat iemand het zegt."
           ],
           "simpler": [
-            "Denk aan een collega die een fout toegeeft tegenover het team. Het voelt beschamend, maar soms zijn de anderen opgelucht dat het gezegd is."
+            "Denk aan een trein die tussen de stations stilstaat. Iedereen vraagt zich af wat er aan de hand is, maar niemand vraagt het. Als een reiziger het eindelijk doet, zijn de anderen blij dat iemand het zei."
           ],
           "ask": [
             "r5"
@@ -3587,7 +3587,7 @@ export default {
             "Met een paar sleutelpersonen uit het projectteam",
             "Met de baas van de sponsor",
             "Met je eigen manager",
-            "Met niemand, de sponsor moet het als eerste horen"
+            "Met de klant, zodat die niet wordt verrast"
           ],
           "answer": "Met je eigen manager",
           "why": "Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden."
@@ -3783,7 +3783,7 @@ export default {
             "Een korte, frequente check laat een afwijking zien terwijl die nog klein is. Meten op bewijs per mijlpaal voorkomt dat een percentage gereed ruimte laat voor wishful thinking, en vooraf vastgelegde stopvoorwaarden voorkomen eindeloos doorgaan."
           ],
           "simpler": [
-            "Denk aan een roeiploeg die vlak voor de race vaker en korter oefent in plaats van af en toe lang. Na elke sessie kijkt de trainer wat bewezen beter is."
+            "Denk aan een verpleegkundige die om de paar uur de temperatuur van een patiënt meet in plaats van af en toe. Een verandering valt op zolang die nog klein is, en de thermometer geeft bewijs in plaats van een gok."
           ],
           "ask": [
             "r4",
@@ -3816,7 +3816,7 @@ export default {
             "Oude gewoontes keren terug zodra de druk afneemt. Daarom spreek je vooraf af wanneer het herstel klaar is, en houd je vast aan één prioriteit tot de voorwaarden gehaald zijn."
           ],
           "simpler": [
-            "Denk aan iemand die na twee goede weken met sporten weer op de oude manier eet. Het resultaat verdwijnt snel."
+            "Denk aan iemand die na een paar goede weken met sporten weer op de oude manier eet. Het resultaat verdwijnt snel."
           ],
           "ask": [
             "r5"

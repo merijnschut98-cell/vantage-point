@@ -32,7 +32,7 @@ export default {
           ],
           "simpler": [
             "Think of a car that will not start. It could be an empty tank, a lost key, a broken engine or nobody who can drive. It all feels the same: the car does not go. But each cause needs its own repair.",
-            "Think of a pilot who goes through a checklist before take-off: fuel, route, crew, weight. As soon as one item is not in order, the pilot stops there and fixes it. Carrying on down the list makes no sense."
+            "Think of a pilot who goes through a checklist before take-off: fuel, route, crew, weight. As soon as an item is not in order, the pilot stops there and fixes it. Carrying on down the list makes no sense."
           ],
           "ask": [
             "r4"
@@ -145,8 +145,8 @@ export default {
           "options": [
             "Unclear way: the goal is clear, the route is not",
             "Unclear goal: no steps have been thought of",
-            "People problem: nobody dares to name steps",
-            "Capacity problem: nobody has time for steps"
+            "People problem: someone holds the steps back",
+            "Capacity problem: the team has no hours for steps"
           ],
           "answer": "Unclear way: the goal is clear, the route is not",
           "why": "The first “no” is at the steps, not at the goal, because that goal is shared. So the way is missing."
@@ -243,7 +243,7 @@ export default {
           "q": "You want to know why actions in your project keep slipping. What gives the most honest picture?",
           "options": [
             "Rereading last month’s status report closely",
-            "Asking the sponsor how he sees it himself",
+            "Asking the sponsor for their own view",
             "Checking what is done, and talking to people",
             "Sending a short survey to the whole team"
           ],
@@ -262,7 +262,7 @@ export default {
             "Each source shows a different part of reality: paper what was reported, the floor what happens, conversations what people think. One source can be off without you noticing; three together reveal the gap."
           ],
           "simpler": [
-            "Think of a detective who looks at the crime scene, hears witnesses and studies the camera footage. If all three tell the same story, the picture holds. If they contradict each other, the detective knows where to dig further."
+            "Think of a detective who looks at the crime scene, hears witnesses and studies the camera footage. If they all tell the same story, the picture holds. If they contradict each other, the detective knows where to dig further."
           ],
           "ask": [
             "r1",
@@ -402,7 +402,7 @@ export default {
             "The action list with what is really done",
             "A hunch about the team you do not test yourself",
             "What you see at the place where the work happens",
-            "A status report nobody has checked",
+            "A status report that has not been checked",
             "What people tell you one-on-one"
           ],
           "answers": [
@@ -628,11 +628,11 @@ export default {
           "q": "The sponsor declares that 94% of problems lie in the system. How do you best use Deming’s estimate?",
           "options": [
             "As proof that the system is to blame and people are not",
-            "As a fixed figure to apply to all your projects",
+            "As a fixed figure for your own projects",
             "As an argument that management is not doing its job",
-            "As an order: investigate the system first, a person only after that"
+            "As an order: the system first, a person only after that"
           ],
-          "answer": "As an order: investigate the system first, a person only after that",
+          "answer": "As an order: the system first, a person only after that",
           "why": "It is an estimate from experience that sets the order of your inquiry, not a measurement and not a free pass."
         },
         {
@@ -641,7 +641,7 @@ export default {
             "The culture here is not geared to speed",
             "People have no time for project work",
             "Only the manager may sign and is often away",
-            "Purchasing is not motivated"
+            "Purchasing is simply not motivated"
           ],
           "answer": "Only the manager may sign and is often away",
           "why": "A rule you can change is concrete. “Culture”, “no time” and “not motivated” each call for another why."
@@ -823,7 +823,7 @@ export default {
           "options": [
             "They have to approve the report before it goes out",
             "They can still adjust the verdicts if they disagree with them",
-            "The sponsor won’t read it carefully otherwise",
+            "The sponsor reads it more carefully when it is polished",
             "It does not feel like a reckoning, and factual errors get corrected"
           ],
           "answer": "It does not feel like a reckoning, and factual errors get corrected",
@@ -835,7 +835,7 @@ export default {
             "The sponsor and the project manager",
             "Two or three people from the team",
             "Eight to twelve, spread across all levels",
-            "Around thirty, so nobody is missed"
+            "Around thirty, to cover the whole project"
           ],
           "answer": "Eight to twelve, spread across all levels",
           "why": "Enough to see patterns, and from sponsor to user, so you do not hear just one layer."
@@ -1056,7 +1056,7 @@ export default {
             "A made-up figure is a claim that can be checked later. If it proves wrong, the listener knows your figures cannot be trusted and starts checking them all."
           ],
           "simpler": [
-            "Think of a travel guide that gives an invented opening time. If a tourist stands in front of a closed door, the tourist no longer believes the next tip either, even when it is right."
+            "Think of an advert for a holiday flat with a made-up sea view. A guest who arrives and sees a car park no longer believes the other claims in the advert, even when those are true."
           ],
           "ask": [
             "r5"
@@ -1114,8 +1114,8 @@ export default {
           "options": [
             "Promise a good answer and name when you will come back",
             "Give your best guess, since that beats nothing",
-            "Say that making decisions is not your job",
-            "Push the decision to a later meeting"
+            "Say that making decisions is not your job here",
+            "Push the decision to a later meeting of the group"
           ],
           "answer": "Promise a good answer and name when you will come back",
           "why": "You buy the time to do it well, and the moment turns delay into an agreement. A guess or pushing it on gives no such certainty."
@@ -1125,8 +1125,8 @@ export default {
           "options": [
             "Every later figure you give is doubted",
             "The client appreciates that you radiate certainty",
-            "The figure is only checked at the final report",
-            "Nobody notices, since nobody has the data"
+            "The figure is checked at the final report",
+            "It goes unnoticed, as the data is not at hand"
           ],
           "answer": "Every later figure you give is doubted",
           "why": "Controllers and engineers test figures. One made-up figure that is found out makes them check all your other figures."
@@ -1254,7 +1254,7 @@ export default {
             "A busy senior decides quickly whether there is time to help. A request with context, attempt, question and deadline takes no working out, so it fits into a gap in the diary."
           ],
           "simpler": [
-            "Think of someone asking the neighbour to fix a tap: “The tap has leaked since yesterday, I replaced the washer, can you look tonight?” The neighbour knows right away what is going on and what is needed."
+            "Think of someone who asks an uncle with a van for help moving a wardrobe: “It is measured and it fits in your van, could you do it on Saturday morning?” The uncle knows right away what is asked and what it takes."
           ],
           "example": {
             "kind": "worked",
@@ -1334,7 +1334,7 @@ export default {
             "A technical specialist in the subject matter",
             "A client employee who knows the organisation",
             "A fellow consultant working at another client",
-            "Nobody, you make your own best guess"
+            "The client’s website, for your own best guess"
           ],
           "answer": "A client employee who knows the organisation",
           "why": "For how their organisation works, the client is the best source."
@@ -1362,7 +1362,7 @@ export default {
           "why": "Closing the loop makes them glad to help next time."
         },
         {
-          "q": "You are stuck joining two data files. You have tried two approaches and the day is over. What do you do?",
+          "q": "You have been stuck for two days joining two data files, and you have tried two approaches. What do you do?",
           "options": [
             "Send a short request for help with what you tried",
             "Keep digging alone for days, so you do not look weak",
@@ -1379,19 +1379,19 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "How do I handle a sponsor who does not respond?",
+              "How hard should I push back on a client who wants extra scope?",
               "Senior colleague"
             ],
             [
-              "Why does this reading keep falling outside tolerance?",
+              "Is this noise from the pump normal or a warning sign?",
               "Specialist"
             ],
             [
-              "Who really signs for an extra expense here?",
+              "Which department holds the budget for the extra training?",
               "Client"
             ],
             [
-              "Has anyone used this set-up before for a kick-off?",
+              "Did the supplier’s lead times also turn out longer than quoted for you?",
               "Peer at your level"
             ]
           ],
@@ -1469,7 +1469,7 @@ export default {
           "options": [
             "Analyse more data until you are sure",
             "Roll it out everywhere and see what happens",
-            "Let the most senior person decide for everyone",
+            "Let the most senior person decide for the team",
             "Try it small with a clear measure, then decide"
           ],
           "answer": "Try it small with a clear measure, then decide",
@@ -1789,7 +1789,7 @@ export default {
             "When there is no time to understand, damage grows while you analyse; stabilising first gives room to think afterwards. Analysing a complex problem instead keeps your team going in circles."
           ],
           "simpler": [
-            "Think of a pan that catches fire. You do not first work out why: you cover the pan and turn off the gas. Only afterwards is there time to look at how it happened."
+            "Think of a pan that catches fire. You do not stop to work out why: you cover the pan and turn off the gas. Only afterwards is there time to look at how it happened."
           ],
           "ask": [
             "r2"
@@ -1805,7 +1805,7 @@ export default {
             "A project consists of parts with a different link between cause and effect. One approach for everything fits only one part, so you split it and choose per part."
           ],
           "simpler": [
-            "Think of moving house. Loading furniture follows a fixed set of steps, but how the new neighbours receive you only becomes clear once you live there. Each part calls for its own approach."
+            "Think of moving house. Loading furniture follows a fixed set of steps, but how the new neighbours receive you only becomes clear when you live there. Each part calls for its own approach."
           ],
           "example": {
             "kind": "faded",
@@ -1894,7 +1894,7 @@ export default {
               "Complex"
             ],
             [
-              "A fire in the hall where you must act first",
+              "A pressure leak with people nearby, where you must act first",
               "Chaotic"
             ]
           ],
@@ -2008,7 +2008,7 @@ export default {
             "Resistance has different causes: missing information, a feeling of loss or a poor relationship. Whoever does not tell the causes apart answers a different question and gets nowhere."
           ],
           "simpler": [
-            "Think of someone who refuses a new phone. Maybe the menu makes no sense to them, they think it is ugly or they distrust the seller. Three reasons call for three different answers."
+            "Think of someone who refuses a new phone. Maybe the menu makes no sense to them, they think it is ugly or they distrust the seller. Each reason calls for a different answer."
           ],
           "ask": [
             "r0",
@@ -2286,7 +2286,7 @@ export default {
             "Trade-offs between time, scope and risk are sponsor decisions. In a corridor an angry manager decides without the whole picture. Your own boss should hear it from you, otherwise they hear it with the client’s colouring."
           ],
           "simpler": [
-            "Think of a teacher who hears a parent demand that the school trip be moved. The teacher does not decide that in the corridor, but takes it to the management and tells the head before the parent does."
+            "Think of a hotel receptionist whom a guest asks to move a booked conference to tomorrow. The receptionist does not decide that at the desk, but takes it to the manager and tells the director before the guest does."
           ],
           "ask": [
             "r2",
@@ -2532,7 +2532,7 @@ export default {
             "Sometimes a person backs the decision but their own boss does not. As long as you do not know who really decides, you talk to the wrong person and the commitment stays untouched."
           ],
           "simpler": [
-            "Think of a child who wants to stay overnight at a friend’s house. The parent hesitates, because the other parent thinks differently. Only when you know who really decides do you know whom to talk to."
+            "Think of a bank clerk who says yes to a loan while the loan committee thinks differently. Only when you know who really decides do you know whom to talk to."
           ],
           "ask": [
             "r6"
@@ -2569,7 +2569,7 @@ export default {
           "q": "A manager says in the meeting “yes, I’ll sort that”. What makes that commitment specific?",
           "options": [
             "That it is written word for word in the minutes",
-            "That everyone in the room agreed",
+            "That the room agreed with it",
             "That the sponsor was present at the time",
             "Who, what, by when, and how you will see it"
           ],
@@ -2590,10 +2590,10 @@ export default {
         {
           "q": "A commitment stays untouched, even after a one-on-one conversation. How do you bring it to the steering group?",
           "options": [
-            "As an accusation, so everyone sees who is stopping it",
-            "Don’t, you solve it outside the steering group",
+            "As an accusation, so the room sees who is stopping it",
+            "Don’t bring it up, solve it outside the steering group",
             "As a fact with its consequence, and whether the decision stands",
-            "Through a colleague of that person, to spare them"
+            "Through a colleague of that person, so you spare them"
           ],
           "answer": "As a fact with its consequence, and whether the decision stands",
           "why": "That keeps it about the decision, not the person, and lets the steering group choose."
@@ -2632,15 +2632,15 @@ export default {
           "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open."
         },
         {
-          "q": "You suspect a manager is blocking because their own boss thinks differently. What do you do first?",
+          "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",
           "options": [
-            "Ask who else needs to be behind this decision",
-            "Approach the manager’s boss directly",
-            "Call the manager out in the steering group",
-            "Share the suspicion with colleagues in the corridor"
+            "“Who else needs to be behind this?”",
+            "“Can you promise me you will carry it out?”",
+            "“Why did you not say this in the meeting?”",
+            "“Shall I ask your boss myself?”"
           ],
-          "answer": "Ask who else needs to be behind this decision",
-          "why": "First you have to know who really decides. Only then do you know whom to talk to, without going round anyone."
+          "answer": "“Who else needs to be behind this?”",
+          "why": "Asking who else needs to be behind it brings the real decider into view without blaming anyone; the other questions press or go around the person."
         }
       ],
       "practice": [
@@ -2741,7 +2741,7 @@ export default {
             "Each department steers on its own number, and that number rewards behaviour that is good for the department. When the numbers clash, each part wins while the whole loses."
           ],
           "simpler": [
-            "Think of a laundry where the washing department is rewarded for speed and the ironing department for flawless work. Both do what their reward asks, but the customer gets quickly washed clothes full of creases."
+            "Think of a laundry where the washers are rewarded for speed and the ironers for flawless shirts. The washers rush and leave stains, the ironers refuse every stained shirt, and the customer waits for clean shirts."
           ],
           "ask": [
             "r0"
@@ -2814,7 +2814,7 @@ export default {
             "What someone has not seen and approved feels like it happened behind their back. A packaged choice or waiting for the deadline removes the honest choice, so whoever has to choose gets no fair picture."
           ],
           "simpler": [
-            "Think of a child who tells the teacher their side of a school quarrel in private, without the other child knowing. That other child feels betrayed, even if the story was accurate."
+            "Think of cooks in a busy kitchen. If a cook tells the head chef about a dispute in private, without the other cook knowing, the other cook feels betrayed, even if the account was accurate."
           ],
           "ask": [
             "r5"
@@ -2870,12 +2870,12 @@ export default {
         {
           "q": "You walk between two heads every day carrying messages about the project. What often goes wrong?",
           "options": [
-            "Each head hears a coloured version, and you become the problem",
+            "Each hears a coloured version; you become the problem",
             "The two heads get too much contact with each other",
             "The common boss hears about it too late",
             "The project gets too much attention from management"
           ],
-          "answer": "Each head hears a coloured version, and you become the problem",
+          "answer": "Each hears a coloured version; you become the problem",
           "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
         },
         {
@@ -3067,7 +3067,7 @@ export default {
             "Bad news that comes late leaves the sponsor no room to adjust. Asking for “support” without a decision gives nothing to say yes or no to, and going around damages the trust you need."
           ],
           "simpler": [
-            "Think of a pupil who only shows the parents the good grades, until the report card arrives. The bad news then comes at the worst possible moment."
+            "Think of a shop owner who only shows the accountant the good months, until the year-end figures arrive. The bad news then comes at the worst possible moment."
           ],
           "ask": [
             "r5"
@@ -3146,15 +3146,15 @@ export default {
           "kind": "match",
           "pairs": [
             [
-              "Two departments want a different approach; someone has to choose",
+              "The team cannot agree on which supplier to use",
               "Deciding"
             ],
             [
-              "The planners get one day a week free",
+              "A department head is asked to lend operators for the pilot",
               "Making room"
             ],
             [
-              "The sponsor says in the meeting that the project counts",
+              "A director criticises the project and the sponsor replies that it is part of the strategy",
               "Giving air cover"
             ]
           ],
@@ -3355,8 +3355,8 @@ export default {
         {
           "q": "A technician waits for tools three times a week. What do Amabile and Kramer call removing such an obstacle?",
           "options": [
-            "A quick win",
-            "A setback",
+            "Setting up a quick win",
+            "Registering a setback",
             "Celebrating a small win",
             "Providing a catalyst"
           ],
@@ -3521,7 +3521,7 @@ export default {
             "Your manager must not be surprised and can help you prepare. By presenting options with a recommendation, the sponsor chooses rather than having a decision imposed."
           ],
           "simpler": [
-            "Think of a coach who tells the players before the match: “We will not win like this. This is what I see, this is what I think, choose with me how we continue.” Honest first, then options."
+            "Think of a farmer who tells the family at the kitchen table: “We will not make it this way. This is what I see, this is what I think, let us choose together how we go on.” Be honest, then offer options."
           ],
           "example": {
             "kind": "faded",
@@ -3544,7 +3544,7 @@ export default {
             "A reset that only shifts dates keeps the conditions that made the project stall. New agreements on goal, scope, roles and the sponsor, plus a checkpoint, change what really drives the project."
           ],
           "simpler": [
-            "Think of a street festival that overran. The organisers put a new date, new tasks, a budget and a moment to decide whether it goes ahead on paper. Just moving the date does not help."
+            "Think of a ship refit that overran. The shipyard and the owner write down a new date, new tasks, a budget and a moment to decide whether it continues. Just moving the date does not help."
           ],
           "ask": [
             "r2",
@@ -3561,7 +3561,7 @@ export default {
             "Shame makes people wait, and waiting costs options and money. Whoever starts the conversation sometimes finds the other person felt it too and is glad someone said it."
           ],
           "simpler": [
-            "Think of a colleague who admits a mistake to the team. It feels embarrassing, but sometimes the others are relieved it has been said."
+            "Think of a train that stands still between stations. Everybody wonders what is wrong, but nobody asks. When a passenger finally speaks up, the others are glad someone did."
           ],
           "ask": [
             "r5"
@@ -3587,7 +3587,7 @@ export default {
             "A few key people from the project team",
             "The sponsor’s boss",
             "Your own manager",
-            "Nobody, the sponsor should hear it first"
+            "The client, so they are not surprised"
           ],
           "answer": "Your own manager",
           "why": "Your firm should not be surprised, and your manager can help you prepare."
@@ -3783,7 +3783,7 @@ export default {
             "A short, frequent check shows a deviation while it is still small. Measuring on evidence per milestone prevents percentage complete from leaving room for wishful thinking, and stop conditions set in advance prevent endless carrying on."
           ],
           "simpler": [
-            "Think of a rowing crew that practises more often and shorter just before the race instead of occasionally for long. After every session the coach looks at what is proven better."
+            "Think of a nurse who takes a patient’s temperature every few hours instead of now and then. A change shows while it is still small, and the thermometer gives proof instead of a guess."
           ],
           "ask": [
             "r4",
@@ -3816,7 +3816,7 @@ export default {
             "Old habits return as soon as the pressure eases. That is why you agree in advance when the recovery is done, and hold to one priority until the conditions are met."
           ],
           "simpler": [
-            "Think of someone who goes back to eating the old way after two good weeks of exercise. The result disappears quickly."
+            "Think of someone who goes back to eating the old way after a few good weeks of exercise. The result disappears quickly."
           ],
           "ask": [
             "r5"
