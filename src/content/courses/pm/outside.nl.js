@@ -2017,17 +2017,94 @@ export default {
           "why": "Je controleert het resultaat, niet de code, en je controleert het meest waar het risico het grootst is."
         }
       ],
-      "teach": [
-        "Vertrouwen maar controleren (trust but verify), een oud Russisch spreekwoord dat Ronald Reagan in de jaren tachtig beroemd maakte bij wapenonderhandelingen, is de werkregel met experts. Je vertrouwt hun vakmanschap en bedoelingen; je controleert de resultaten die echt tellen.\n\nControleren is geen wantrouwen. Experts controleren elkaar voortdurend: codereviews, testrapporten, een tweede engineer die een tekening tekent. Jij vraagt hetzelfde.",
-        "Controleer resultaten, geen methodes. Je kunt niet beoordelen hoe een kabel is berekend, maar je kunt vragen: “Wie heeft de berekening gecontroleerd, en waar is die getekend?” Je kunt geen code lezen, maar je kunt bij de test kijken.\n\nHet vier-ogenprincipe betekent dat elk belangrijk stuk werk door een tweede bevoegde persoon wordt gecontroleerd. Jouw taak is zorgen dat dat tweede paar ogen er is, niet het zelf zijn.",
-        "Risicogestuurd controleren: controleer harder waar een fout het meest pijn doet. Veiligheid, geld en alles wat je niet terug kunt draaien krijgen een volledige controle. Routinezaken krijgen een steekproef (spot check): een controle van een klein willekeurig deel in plaats van alles, zoals drie van de veertig tekeningen.\n\nZo vermijd je twee fouten: niks controleren, en alles controleren zodat experts zich bekeken voelen en trager gaan werken.",
-        "Hoe vraag je het zonder te beledigen: maak het over het proces, niet over de persoon, en zeg het vooraf. “In elk project vraag ik om de testresultaten van de veiligheidspunten. Het gaat niet om jou.” Vooraf afgesproken is het routine. Na een probleem ingevoerd voelt het als verdenking.\n\nEen klassieke fout: pas controleren als je iemand al wantrouwt. Dan komt de controle te laat.",
-        "Experts duwen soms terug: “Daar hebben we geen tijd voor, al dat papierwerk.” Vaak hebben ze gelijk dat sommige controles alleen ritueel zijn. Vraag welke controles volgens hen echt problemen vangen, en houd die.\n\nEen scherpe vraag: “Als dit fout was, hoe zouden we daarachter komen, en hoe snel?” Is het antwoord “bij livegang”, dan heb je daarvoor een controle nodig."
+      "parts": [
+        {
+          "id": "verify",
+          "title": "Vertrouwen, maar controleren",
+          "teach": [
+            "Vertrouwen maar controleren (trust but verify), een oud Russisch spreekwoord dat Ronald Reagan in de jaren tachtig beroemd maakte bij wapenonderhandelingen, is de werkregel met experts. Je vertrouwt hun vakmanschap en bedoelingen; je controleert de resultaten die echt tellen.\n\nControleren is geen wantrouwen. Experts controleren elkaar voortdurend: codereviews, testrapporten, een tweede engineer die een tekening tekent. Jij vraagt hetzelfde."
+          ],
+          "why": [
+            "Vertrouwen zonder controle laat fouten pas bij go-live opduiken, en controle zonder vertrouwen maakt experts defensief. Beide doen laat de specialisten werken terwijl een tweede blik opvangt wat doorglipt."
+          ],
+          "simpler": [
+            "Denk aan de badmeester bij het zwembad. Ouders vertrouwen erop dat de zwemmers het kunnen, toch houdt de badmeester het water in de gaten. Opletten is geen wantrouwen; zo blijft het bad veilig."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "results",
+          "title": "Controleer resultaten, geen methodes",
+          "teach": [
+            "Controleer resultaten, geen methodes. Je kunt niet beoordelen hoe een kabel is berekend, maar je kunt vragen: “Wie heeft de berekening gecontroleerd, en waar is die getekend?” Je kunt geen code lezen, maar je kunt bij de test kijken.\n\nHet vier-ogenprincipe betekent dat elk belangrijk stuk werk door een tweede bevoegde persoon wordt gecontroleerd. Jouw taak is zorgen dat dat tweede paar ogen er is, niet het zelf zijn."
+          ],
+          "why": [
+            "Een methode kun je zonder het vak niet beoordelen, maar een resultaat zie je: een test die slaagt, de handtekening van een bevoegde. Een tweede paar ogen vangt fouten waar het eerste paar blind voor is."
+          ],
+          "simpler": [
+            "Denk aan de keuken van het restaurant. Je kunt de saustechniek niet beoordelen, maar je ziet het keuringsbewijs aan de muur en je ziet het bord heet binnenkomen. Je beoordeelt het resultaat, niet de methode."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "risk",
+          "title": "Controleer harder waar het pijn doet",
+          "teach": [
+            "Risicogestuurd controleren: controleer harder waar een fout het meest pijn doet. Veiligheid, geld en alles wat je niet terug kunt draaien krijgen een volledige controle. Routinezaken krijgen een steekproef (spot check): een controle van een klein willekeurig deel in plaats van alles, zoals drie van de veertig tekeningen.\n\nZo vermijd je twee fouten: niks controleren, en alles controleren zodat experts zich bekeken voelen en trager gaan werken."
+          ],
+          "why": [
+            "Alles controleren kost tijd en toont wantrouwen, niets controleren laat dure fouten staan. Inspanning leggen waar een fout duur is of niet terug te draaien geeft de meeste bescherming voor de tijd."
+          ],
+          "simpler": [
+            "Denk aan de bouwkundig keurder die de gasketel, de elektra en het dak scherp bekijkt, maar de verf slechts vluchtig. De inspanning gaat naar waar fouten gevaarlijk zijn of niet te herstellen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "ask",
+          "title": "Vragen zonder te beledigen",
+          "teach": [
+            "Hoe vraag je het zonder te beledigen: maak het over het proces, niet over de persoon, en zeg het vooraf. “In elk project vraag ik om de testresultaten van de veiligheidspunten. Het gaat niet om jou.” Vooraf afgesproken is het routine. Na een probleem ingevoerd voelt het als verdenking.\n\nEen klassieke fout: pas controleren als je iemand al wantrouwt. Dan komt de controle te laat."
+          ],
+          "why": [
+            "Een controle die na een probleem komt voelt als verdenking, terwijl een controle die vooraf is afgesproken gewoon bij het project hoort. Het over het proces laten gaan houdt de verhouding goed."
+          ],
+          "simpler": [
+            "Denk aan de beveiliging op het vliegveld. Iedereen loopt bij elke reis door dezelfde poort, dus niemand voelt zich uitgekozen. Tascontrole na verdachte voorvallen voelt als beschuldiging."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "pushback",
+          "title": "Als experts terugduwen",
+          "teach": [
+            "Experts duwen soms terug: “Daar hebben we geen tijd voor, al dat papierwerk.” Vaak hebben ze gelijk dat sommige controles alleen ritueel zijn. Vraag welke controles volgens hen echt problemen vangen, en houd die.\n\nEen scherpe vraag: “Als dit fout was, hoe zouden we daarachter komen, en hoe snel?” Is het antwoord “bij livegang”, dan heb je daarvoor een controle nodig."
+          ],
+          "why": [
+            "Sommige controles zijn echt ritueel en kosten tijd zonder iets te vangen. Vragen welke controles problemen vangen houdt de nuttige over en toont respect, en vragen hoe snel je het zou merken onthult gaten."
+          ],
+          "simpler": [
+            "Denk aan de rijschool die leerlingen na elke les lange formulieren laat invullen. Sommige vragen helpen; veel zijn ritueel. Vragen welke vragen echt fouten vangen houdt de nuttige over."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Robotcelproject. Veertig punten op de checklist van de leverancier. Geen ervan kun je zelf beoordelen.\n\nStap 1: sorteer op risico met de veiligheidskundige van de klant. Vijf punten zijn veiligheid (noodstoppen; het lichtscherm, een lichtstraal die de robot stopt als iemand erin grijpt; hekvergrendelingen die hem stoppen als een deur opengaat), drie zijn contractprestaties (snelheid, beschikbaarheid), tweeëndertig zijn routine.\nStap 2: veiligheid en prestaties krijgen een volledige controle: jij kijkt bij de test, en de veiligheidskundige tekent.\nStap 3: routine krijgt een steekproef: je kiest er willekeurig drie en vraagt ze te zien.\nStap 4: je spreekt dit bij de start af met de leverancier: “Zo controleer ik, in elk project.”\n\nResultaat: volledige grip op de acht punten die echt tellen, een lichte hand op de rest."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Robotcelproject. Veertig punten op de checklist van de leverancier. Geen ervan kun je zelf beoordelen.\n\nStap 1: sorteer op risico met de veiligheidskundige van de klant. Vijf punten zijn veiligheid (noodstoppen; het lichtscherm, een lichtstraal die de robot stopt als iemand erin grijpt; hekvergrendelingen die hem stoppen als een deur opengaat), drie zijn contractprestaties (snelheid, beschikbaarheid), tweeëndertig zijn routine.\nStap 2: veiligheid en prestaties krijgen een volledige controle: jij kijkt bij de test, en de veiligheidskundige tekent.\nStap 3: routine krijgt een steekproef: je kiest er willekeurig drie en vraagt ze te zien.\nStap 4: je spreekt dit bij de start af met de leverancier: “Zo controleer ik, in elk project.”\n\nResultaat: volledige grip op de acht punten die echt tellen, een lichte hand op de rest."
-      },
       "said": "Wat je hoort in projecten: “Vertrouw ons nou maar, we hebben dit vaker gedaan.” En het antwoord: “Doe ik. Laat me de test toch zien.”",
       "recall": [
         {
@@ -2073,6 +2150,59 @@ export default {
           ],
           "answer": "Bij de start, als routine",
           "why": "Vooraf afgesproken is het normaal; na problemen ingevoerd voelt het als verdenking."
+        },
+        {
+          "q": "Je vraagt een leverancier pas om testrapporten nadat de leverancier een deadline heeft gemist. Wat is er mis met die controle?",
+          "options": [
+            "Het vraagt te veel van een leverancier die al achterloopt",
+            "Het laat de leverancier te weinig tijd om te reageren",
+            "Het komt te laat en voelt als verdenking",
+            "Het legt de schuld voor de gemiste deadline bij jou"
+          ],
+          "answer": "Het komt te laat en voelt als verdenking",
+          "why": "Een controle die na een probleem komt, komt te laat en voelt als verdenking; vooraf afgesproken is hij routine."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Vertrouwen maar controleren",
+              "Vertrouw op vaardigheid en bedoeling, controleer de resultaten die ertoe doen"
+            ],
+            [
+              "Vier-ogenprincipe",
+              "Belangrijk werk wordt door een tweede bevoegde persoon gecontroleerd"
+            ],
+            [
+              "Risicogestuurd controleren",
+              "Controleer harder waar een fout het meest pijn doet"
+            ],
+            [
+              "Steekproef",
+              "Een controle van een kleine willekeurige selectie"
+            ]
+          ],
+          "why": "De vier begrippen zijn vier stappen van dezelfde aanpak: vertrouwen, een tweede persoon, inspanning waar het telt en lichte controles elders."
+        },
+        {
+          "q": "Welke van deze dingen verdienen een volledige controle en geen steekproef? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "De veiligheid van de robotcel",
+            "Routine: de kleur van een etiket",
+            "Een grote betaling aan een leverancier",
+            "Routine: de paginanummers van een document",
+            "Wat je achteraf niet kunt terugdraaien"
+          ],
+          "answers": [
+            "De veiligheid van de robotcel",
+            "Een grote betaling aan een leverancier",
+            "Wat je achteraf niet kunt terugdraaien"
+          ],
+          "why": "Veiligheid, geld en alles wat je niet kunt terugdraaien krijgen een volledige controle. Routine zoals etiketkleuren en paginanummers krijgt een steekproef."
         }
       ],
       "situation": {
@@ -2134,17 +2264,94 @@ export default {
           "why": "Met afgesproken criteria wordt de ruzie een vergelijking die je kunt volgen, geen strijd om gezag."
         }
       ],
-      "teach": [
-        "Als twee experts het oneens zijn, kun je de inhoud niet beoordelen, maar wel het besluit structureren. De meeste meningsverschillen tussen experts gaan niet over feiten; ze gaan over andere aannames of andere prioriteiten.\n\nStap één: zet de besliscriteria op tafel vóór de opties. Besliscriteria zijn de dingen waarop de keuze beoordeeld wordt: kosten, risico, tijd, kwaliteit, hoe makkelijk het te onderhouden is.",
-        "Scheid dan feit en oordeel. Een feit kun je controleren: “de transformator is 42 jaar oud”. Een oordeel is de inschatting van een expert: “hij gaat waarschijnlijk nog tien jaar mee”. Meningsverschillen zitten meestal in de oordelen.\n\nVraag elke expert: “Wat zou jou van mening doen veranderen?” Dat laat zien waar het meningsverschil echt op rust.",
-        "Een gewogen score helpt als er meerdere criteria zijn: geef elk criterium een gewicht, scoor elke optie, vermenigvuldig en tel op. Het is geen toverij, en de gewichten zijn een zakelijke keuze, geen technische, dus stel ze vast met de sponsor.\n\nDe echte waarde: het laat zien waar de opties verschillen, en of de uitkomst verandert als een gewicht een beetje verschuift.",
-        "Een second opinion is een onafhankelijke kijk van een expert buiten de discussie. Gebruik hem voor grote keuzes die moeilijk terug te draaien zijn, en geef de tweede expert de vraag en de criteria mee, niet wie wat zei.\n\nNog een nuttige zet: vraag elke expert het standpunt van de ander zo goed te verwoorden dat die ander het ermee eens is. Dat koelt af en laat vaak zien dat ze dichter bij elkaar zitten dan het klonk.",
-        "Klassieke fouten: beslissen op senioriteit, op wie het hardst praat, of het verschil delen in een oplossing waar geen van beide experts in gelooft. Een andere: het laten slepen, terwijl het project wacht.\n\nEen scherpe vraag: “Als we de optie van je collega kozen, wat zou er dan precies misgaan, en hoe waarschijnlijk is dat?” Zo worden meningen risico’s die je kunt vergelijken."
+      "parts": [
+        {
+          "id": "criteria",
+          "title": "Eerst criteria, dan opties",
+          "teach": [
+            "Als twee experts het oneens zijn, kun je de inhoud niet beoordelen, maar wel het besluit structureren. De meeste meningsverschillen tussen experts gaan niet over feiten; ze gaan over andere aannames of andere prioriteiten.\n\nStap één: zet de besliscriteria op tafel vóór de opties. Besliscriteria zijn de dingen waarop de keuze beoordeeld wordt: kosten, risico, tijd, kwaliteit, hoe makkelijk het te onderhouden is."
+          ],
+          "why": [
+            "Een discussie over opties is vaak een botsing van onuitgesproken prioriteiten: de ene expert weegt kosten, de andere risico. Eerst de criteria noemen toont waarin ze echt verschillen en maakt van de ruzie een vergelijking."
+          ],
+          "simpler": [
+            "Denk aan broers en zussen die de film voor de filmavond kiezen. De oudste wil thrillers, de jongste komedies, dus ze twisten over titels. Als ze afspreken wat telt, zoals lengte, sfeer en wie mag kijken, wordt kiezen vergelijken."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "fact",
+          "title": "Feit tegenover oordeel",
+          "teach": [
+            "Scheid dan feit en oordeel. Een feit kun je controleren: “de transformator is 42 jaar oud”. Een oordeel is de inschatting van een expert: “hij gaat waarschijnlijk nog tien jaar mee”. Meningsverschillen zitten meestal in de oordelen.\n\nVraag elke expert: “Wat zou jou van mening doen veranderen?” Dat laat zien waar het meningsverschil echt op rust."
+          ],
+          "why": [
+            "Feiten kun je controleren en afhandelen, een oordeel rust op ervaring en aannames. Vragen wat iemand van gedachten zou doen veranderen toont welke aanname het gewicht draagt, en daar zit het meningsverschil echt."
+          ],
+          "simpler": [
+            "Denk aan het weer. “Het regende gisteren” is feit dat je kunt nagaan. “Morgen regent het” is oordeel. Weerkundigen kunnen het over de feiten eens zijn en toch verschillen in het oordeel, en vragen wat hun mening zou veranderen toont waarom."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "weights",
+          "title": "De gewogen score",
+          "teach": [
+            "Een gewogen score helpt als er meerdere criteria zijn: geef elk criterium een gewicht, scoor elke optie, vermenigvuldig en tel op. Het is geen toverij, en de gewichten zijn een zakelijke keuze, geen technische, dus stel ze vast met de sponsor.\n\nDe echte waarde: het laat zien waar de opties verschillen, en of de uitkomst verandert als een gewicht een beetje verschuift."
+          ],
+          "why": [
+            "Scores met gewichten vermenigvuldigen maakt de afwegingen zichtbaar, zodat de sponsor ziet waarom een optie wint. De gewichten drukken uit wat het bedrijf waardeert, dus een technische expert hoort ze niet alleen te bepalen."
+          ],
+          "simpler": [
+            "Denk aan de student die de kamer kiest door huur, afstand en geluid te scoren. De scores zijn simpel; de gewichten zijn persoonlijk, want voor sommigen telt korte reistijd het zwaarst. Draait kleine verschuiving in gewichten de winnaar om, dan ligt de keuze dicht bij elkaar."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Second opinions",
+          "teach": [
+            "Een second opinion is een onafhankelijke kijk van een expert buiten de discussie. Gebruik hem voor grote keuzes die moeilijk terug te draaien zijn, en geef de tweede expert de vraag en de criteria mee, niet wie wat zei.\n\nNog een nuttige zet: vraag elke expert het standpunt van de ander zo goed te verwoorden dat die ander het ermee eens is. Dat koelt af en laat vaak zien dat ze dichter bij elkaar zitten dan het klonk."
+          ],
+          "why": [
+            "Iemand buiten de discussie heeft geen belang bij een kant, dus diens blik toetst beide. Briefen op de vraag en de criteria voorkomt dat de second opinion simpelweg het luidste verhaal steunt."
+          ],
+          "simpler": [
+            "Denk aan de huiseigenaar die onafhankelijke experts naar de vochtige muur laat kijken nadat aannemers het oneens zijn. De expert wordt gebriefd op de vraag, niet op wie wat zei, zodat geen kant bevoordeeld wordt."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Fouten en een scherpe vraag",
+          "teach": [
+            "Klassieke fouten: beslissen op senioriteit, op wie het hardst praat, of het verschil delen in een oplossing waar geen van beide experts in gelooft. Een andere: het laten slepen, terwijl het project wacht.\n\nEen scherpe vraag: “Als we de optie van je collega kozen, wat zou er dan precies misgaan, en hoe waarschijnlijk is dat?” Zo worden meningen risico’s die je kunt vergelijken."
+          ],
+          "why": [
+            "Senioriteit, volume en het verschil delen vervangen de echte redenen door iets makkelijkers. De andere optie vertalen naar haar risico’s maakt beide standpunten vergelijkbaar op dezelfde schaal."
+          ],
+          "simpler": [
+            "Denk aan de gemeenteraad die ruzie over de speeltuin beslecht met iets dat beide groepen niet wilden: wat van beide plannen dat niemand past. Vragen wat er mis zou gaan met het plan van de ander maakt de opties vergelijkbaar."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Netproject bij een fabriek. De eigen elektrotechnisch engineer van de fabriek wil de oude transformator houden en reviseren; de installateur wil hem vervangen.\n\nStap 1, criteria met de sponsor: kosten over 10 jaar, risico op ongeplande uitval, stilstand tijdens het werk.\nStap 2, feit versus oordeel: feit, de olietest laat stijgend vocht zien. Oordeel: “hij gaat nog 10 jaar mee” tegenover “hij kan binnen 5 jaar uitvallen”.\nStap 3, wat zou je van mening doen veranderen? De fabrieksengineer: “Een slechtere olietest volgend jaar.” De installateur: “Een schone test.”\nStap 4, een second opinion van een onafhankelijk testbureau op de olieresultaten.\n\nDe second opinion steunt vervangen binnen 3 jaar; de sponsor plant het in de zomerstop van volgend jaar."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Netproject bij een fabriek. De eigen elektrotechnisch engineer van de fabriek wil de oude transformator houden en reviseren; de installateur wil hem vervangen.\n\nStap 1, criteria met de sponsor: kosten over 10 jaar, risico op ongeplande uitval, stilstand tijdens het werk.\nStap 2, feit versus oordeel: feit, de olietest laat stijgend vocht zien. Oordeel: “hij gaat nog 10 jaar mee” tegenover “hij kan binnen 5 jaar uitvallen”.\nStap 3, wat zou je van mening doen veranderen? De fabrieksengineer: “Een slechtere olietest volgend jaar.” De installateur: “Een schone test.”\nStap 4, een second opinion van een onafhankelijk testbureau op de olieresultaten.\n\nDe second opinion steunt vervangen binnen 3 jaar; de sponsor plant het in de zomerstop van volgend jaar."
-      },
       "said": "Wat je hoort in projecten: “Met alle respect voor mijn collega, maar dat is gewoon fout.” Tijd om naar de criteria te vragen.",
       "recall": [
         {
@@ -2190,6 +2397,58 @@ export default {
           ],
           "answer": "Met de vraag en de criteria, niet wie wat zei",
           "why": "Een onafhankelijke kijk helpt alleen als hij niet gestuurd is."
+        },
+        {
+          "q": "Twee experts zijn het oneens over het vervangen van een pomp. Je vraagt ieder: “Wat zou jou van gedachten doen veranderen?” Wat laat dit zien?",
+          "options": [
+            "Welke expert meer ervaring met pompen heeft",
+            "Of de pomp nog onder garantie valt",
+            "Welke expert meer bereid is tot een compromis",
+            "Waar het meningsverschil echt op rust"
+          ],
+          "answer": "Waar het meningsverschil echt op rust",
+          "why": "Hun antwoorden noemen het feit of de aanname die het gewicht draagt, en daar zit het meningsverschil."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Besliscriteria",
+              "De dingen waarop een keuze beoordeeld wordt"
+            ],
+            [
+              "Oordeel",
+              "De inschatting van een expert die nog niet te controleren is"
+            ],
+            [
+              "Gewogen score",
+              "Criteria met gewichten, opties gescoord en opgeteld"
+            ],
+            [
+              "Second opinion",
+              "Een onafhankelijke expertblik van buiten de discussie"
+            ]
+          ],
+          "why": "De vier begrippen zijn de stappen van afspreken wat telt tot een blik van buiten."
+        },
+        {
+          "q": "Welke van deze dingen zijn goede toepassingen van een second opinion? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "Voor een grote keuze die moeilijk terug te draaien is",
+            "Om een kleine keuze te beslechten die terug te draaien is",
+            "Nadat je de expert gebrieft hebt op de vraag en de criteria",
+            "Nadat je de expert verteld hebt welke kant je voorkeur heeft",
+            "Om een stem te krijgen die voor de goedkoopste optie beslist"
+          ],
+          "answers": [
+            "Voor een grote keuze die moeilijk terug te draaien is",
+            "Nadat je de expert gebrieft hebt op de vraag en de criteria"
+          ],
+          "why": "Een second opinion past bij grote keuzes die moeilijk terug te draaien zijn en werkt als de expert gebrieft is op vraag en criteria, niet op kanten."
         }
       ],
       "situation": {
@@ -2251,19 +2510,96 @@ export default {
           "why": "Wisselen tussen taken kost tijd om er weer in te komen; verdeeld over vier projecten verdwijnen er veel uren."
         }
       ],
-      "teach": [
-        "Experts zijn meestal het schaarste middel in een project: weinig mensen kunnen het werk en veel projecten willen ze. Je planning is maar zo echt als hun beschikbaarheid.\n\nContextwisseling (context switching) is wisselen tussen taken of projecten, en tijd verliezen om er weer in te komen. Gerald Weinberg (1992) gaf een vuistregel: op twee projecten verliest iemand ongeveer een vijfde van zijn tijd aan wisselen; op vijf kan het verlies naar driekwart gaan. Een grove richtlijn, geen meting.",
-        "Praktische gevolgen: vraag om blokken, niet om percentages. “Dinsdag en donderdag” is beter dan “40%”. Bereid voor zodat hun uren tellen: vragen opgeschreven, data klaar, besluiten op een rij. Haal ze niet naar overleggen waar ze niet nodig zijn; stuur in plaats daarvan een samenvatting van twee regels.\n\nEen timebox, een vast tijdslot voor een taak dat stopt als de tijd om is, helpt: “Twee uur op donderdag om het koppelingsontwerp te besluiten.”",
-        "Motivatie. Daniel Pink (Drive, 2009), voortbouwend op de zelfdeterminatietheorie van de psychologen Edward Deci en Richard Ryan, noemt drie drijfveren voor kenniswerk: autonomie, meesterschap en zingeving (purpose).\n\nAutonomie is zeggenschap over hoe je het werk doet. Meesterschap is beter worden in iets wat je belangrijk vindt. Zingeving is zien waar het werk voor is.",
-        "Voor jou: geef autonomie over het hoe, en wees stevig over het wat en wanneer. Vertel ze over het probleem, niet alleen de taak: “De operators verliezen hier 20 minuten per dienst aan; jouw koppeling lost dat op.” Noem hun werk bij naam waar de sponsor bij is.\n\nWat motivatie sloopt: prioriteiten veranderen zonder uitleg, overleggen zonder doel, en besluiten waarover ze adviseerden die zonder uitleg anders uitvallen.",
-        "Een klassieke fout: de manager van de expert als enige hefboom zien. Zijn manager verdeelt de uren; zijn aandacht moet je verdienen.\n\nEen scherpe vraag aan een expert bij de start: “Wat zou dit project jouw tijd waard maken?” De een wil een interessant probleem, de ander een nette overdracht, weer een ander gewoon niet ’s nachts gebeld worden. Onthoud dan het antwoord."
+      "parts": [
+        {
+          "id": "scarce",
+          "title": "Experts zijn schaars",
+          "teach": [
+            "Experts zijn meestal het schaarste middel in een project: weinig mensen kunnen het werk en veel projecten willen ze. Je planning is maar zo echt als hun beschikbaarheid.\n\nContextwisseling (context switching) is wisselen tussen taken of projecten, en tijd verliezen om er weer in te komen. Gerald Weinberg (1992) gaf een vuistregel: op twee projecten verliest iemand ongeveer een vijfde van zijn tijd aan wisselen; op vijf kan het verlies naar driekwart gaan. Bronnen noemen wat andere cijfers, dus zie het als een grove richtlijn, geen meting."
+          ],
+          "why": [
+            "Elke taakwissel kost tijd om het beeld in je hoofd weer op te bouwen, dus extra projecten halen uren weg zonder ze toe te voegen. Weinig mensen hebben de vaardigheid, veel projecten willen haar."
+          ],
+          "simpler": [
+            "Denk aan de ouder die tegelijk probeert te koken, de telefoon op te nemen en met huiswerk te helpen. Elke wissel kost even moeite om de draad te vinden, en tegen de avond is weinig af. Meer taken geven niet meer tijd."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "blocks",
+          "title": "Vraag om blokken, bereid voor",
+          "teach": [
+            "Praktische gevolgen: vraag om blokken, niet om percentages. “Dinsdag en donderdag” is beter dan “40%”. Bereid voor zodat hun uren tellen: vragen opgeschreven, data klaar, besluiten op een rij. Haal ze niet naar overleggen waar ze niet nodig zijn; stuur in plaats daarvan een samenvatting van twee regels.\n\nEen timebox, een vast tijdslot voor een taak dat stopt als de tijd om is, helpt: “Twee uur op donderdag om het koppelingsontwerp te besluiten.”"
+          ],
+          "why": [
+            "Blokken laten iemand in diep werk komen en erin blijven, terwijl verspreide percentages korte stukjes geven die vooral aan wisselen verloren gaan. Voorbereiding laat elk uur van een schaars persoon tellen."
+          ],
+          "simpler": [
+            "Denk aan het boeken van de pianostemmer voor vaste ochtenden in plaats van verspreide minuten per dag. De stemmer zet zich neer, luistert goed en maakt het werk af. Verspreide minuten gaan op aan gereedschap uit- en inpakken."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "drivers",
+          "title": "Autonomie, meesterschap, zingeving",
+          "teach": [
+            "Motivatie. Daniel Pink (Drive, 2009), voortbouwend op de zelfdeterminatietheorie van de psychologen Edward Deci en Richard Ryan, noemt drie drijfveren voor kenniswerk: autonomie, meesterschap en zingeving (purpose).\n\nAutonomie is zeggenschap over hoe je het werk doet. Meesterschap is beter worden in iets wat je belangrijk vindt. Zingeving is zien waar het werk voor is."
+          ],
+          "why": [
+            "Mensen steken de meeste inspanning in werk dat ze kunnen sturen, waarin ze beter worden en waarvan ze de zin begrijpen. Deze drijfveren komen uit het werk zelf, dus ze houden langer stand dan een bonus of een deadline."
+          ],
+          "simpler": [
+            "Denk aan het koorlid dat repeteert uit liefde, niet voor geld. Het koorlid bepaalt hoe het oefent, wordt elke week beter en weet dat het concert het doel is. Bonussen zijn niet nodig om terug te komen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "foryou",
+          "title": "Autonomie over het hoe",
+          "teach": [
+            "Voor jou: geef autonomie over het hoe, en wees stevig over het wat en wanneer. Vertel ze over het probleem, niet alleen de taak: “De operators verliezen hier 20 minuten per dienst aan; jouw koppeling lost dat op.” Noem hun werk bij naam waar de sponsor bij is.\n\nWat motivatie sloopt: prioriteiten veranderen zonder uitleg, overleggen zonder doel, en besluiten waarover ze adviseerden die zonder uitleg anders uitvallen."
+          ],
+          "why": [
+            "Experts werken het best als ze het probleem horen en de methode zelf mogen kiezen, want zij kennen de methodes. Een vast wat en wanneer geeft jou nog steeds controle, en hun werk noemen maakt de motivatie zichtbaar."
+          ],
+          "simpler": [
+            "Denk aan de beeldhouwer die hoort waar het standbeeld komt, hoe hoog het mag zijn en wanneer het onthuld wordt. De beeldhouwer kiest steen en stijl. Vaste grenzen voor wat en wanneer laten ruimte voor het hoe."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "lever",
+          "title": "Verdien aandacht, vraag wat telt",
+          "teach": [
+            "Een klassieke fout: de manager van de expert als enige hefboom zien. Zijn manager verdeelt de uren; zijn aandacht moet je verdienen.\n\nEen scherpe vraag aan een expert bij de start: “Wat zou dit project jouw tijd waard maken?” De een wil een interessant probleem, de ander een nette overdracht, weer een ander gewoon niet ’s nachts gebeld worden. Onthoud dan het antwoord."
+          ],
+          "why": [
+            "Het besluit van een manager geeft je de uren; de eigen keuze van de expert geeft je de aandacht. Vragen wat het project hun tijd waard zou maken toont welke van de drijfveren ze belangrijk vinden."
+          ],
+          "simpler": [
+            "Denk aan het vragen aan de lifeboat-vrijwilliger om te helpen op de dorpskermis. Niemand kan het bevelen. Je verdient de hulp door te vragen wat de avond de moeite waard zou maken en door te bedanken met naam."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Robotcelproject. De enige veiligheidsspecialist van de leverancier zit op vier projecten en mist steeds jouw sessies. Je project heeft de komende 8 weken ongeveer 40 uur van hem nodig. Zijn manager zegt: “Hij zit voor 25% op jouw project.”\n\nEen grove vuistregel die vaak aan Weinberg wordt toegeschreven geeft iemand op vier projecten maar ongeveer 10% van zijn tijd per project; de rest gaat op aan wisselen. Ga uit van een werkweek van 40 uur.",
+            "ask": "Hoe regel je zijn tijd en zijn aandacht?",
+            "reveal": "Op papier is 25% van 8 weken × 40 uur 80 uur. Met de grove 10% van Weinberg is het ongeveer 32 uur, minder dan de 40 die je nodig hebt.\n\nVertaal het percentage naar blokken: vraag zijn manager om één vaste dag van 8 uur per twee weken (4 dagen, 32 uur), plus twee halve dagen voor de veiligheidstest (8 uur), nu ingepland. Samen 40 uur aan geconcentreerde tijd.\n\nBereid elke dag voor: vragen, tekeningen en besluiten klaar, zodat er geen uur verloren gaat. Vraag hem wat het project de moeite waard zou maken, misschien minder late telefoontjes van de bouwplaats. Noem zijn werk daarna bij naam in de stuurgroep."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Robotcelproject. De enige veiligheidsspecialist van de leverancier zit op vier projecten en mist steeds jouw sessies. Je project heeft de komende 8 weken ongeveer 40 uur van hem nodig. Zijn manager zegt: “Hij zit voor 25% op jouw project.”\n\nDe grove tabel van Weinberg geeft iemand op vier projecten maar ongeveer 10% van zijn tijd per project; de rest gaat op aan wisselen. Ga uit van een werkweek van 40 uur.",
-        "ask": "Hoe regel je zijn tijd en zijn aandacht?",
-        "reveal": "Op papier is 25% van 8 weken × 40 uur 80 uur. Met de grove 10% van Weinberg is het ongeveer 32 uur, minder dan de 40 die je nodig hebt.\n\nVertaal het percentage naar blokken: vraag zijn manager om één vaste dag van 8 uur per twee weken (4 dagen, 32 uur), plus twee halve dagen voor de veiligheidstest (8 uur), nu ingepland. Samen 40 uur aan geconcentreerde tijd.\n\nBereid elke dag voor: vragen, tekeningen en besluiten klaar, zodat er geen uur verloren gaat. Vraag hem wat het project de moeite waard zou maken, misschien minder late telefoontjes van de bouwplaats. Noem zijn werk daarna bij naam in de stuurgroep."
-      },
       "said": "Wat je hoort in projecten: “Ik zit op vier projecten. Ik kom deze week aan de jouwe toe.” Vertaling: misschien.",
       "recall": [
         {
@@ -2309,6 +2645,59 @@ export default {
           ],
           "answer": "In het hoe, terwijl je stevig bent over het wat en wanneer",
           "why": "De methode is hun vak; het doel en de timing zijn van het project."
+        },
+        {
+          "q": "Je wilt dat een expert zich voor jouw project inzet. Welke openingsvraag past het best bij wat experts motiveert?",
+          "options": [
+            "Hoeveel uur kun je dit project geven?",
+            "Wat zou dit project jouw tijd waard maken?",
+            "Wie bepaalt jouw prioriteiten op dit project?",
+            "Kun je ook avonden werken voor dit project?"
+          ],
+          "answer": "Wat zou dit project jouw tijd waard maken?",
+          "why": "Ze vraagt welke van autonomie, meesterschap of zingeving voor hen telt, en behandelt de expert als mens, niet als middel."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Contextwisseling",
+              "Wisselen tussen taken en tijd verliezen om er weer in te komen"
+            ],
+            [
+              "Timebox",
+              "Een vast blok tijd dat eindigt als de tijd om is"
+            ],
+            [
+              "Autonomie",
+              "Controle over hoe je het werk doet"
+            ],
+            [
+              "Zingeving",
+              "Zien waar het werk voor dient"
+            ]
+          ],
+          "why": "Twee begrippen beschrijven hoe tijd verloren en behouden wordt, en twee wat mensen bij het werk drijft."
+        },
+        {
+          "q": "Welke van deze dingen doden vaak de motivatie van een expert? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "Prioriteiten die zonder uitleg veranderen",
+            "Overleggen met een duidelijk doel",
+            "Advies dat wordt overruled zonder te horen waarom",
+            "Waardering met naam voor de sponsor",
+            "Overleggen die geen doel dienen"
+          ],
+          "answers": [
+            "Prioriteiten die zonder uitleg veranderen",
+            "Advies dat wordt overruled zonder te horen waarom",
+            "Overleggen die geen doel dienen"
+          ],
+          "why": "Onuitgelegde wijzigingen, overruled advies en zinloze overleggen nemen autonomie, meesterschap en zingeving weg. Waardering met naam en nuttige overleggen doen het tegenovergestelde."
         }
       ],
       "situation": {
@@ -2374,19 +2763,96 @@ export default {
           "why": "Wekenlang “bijna klaar” betekent meestal dat het laatste, moeilijkste deel nog niet is aangepakt."
         }
       ],
-      "teach": [
-        "Een rode vlag (red flag) is een waarschuwingsteken dat er iets mis is voordat het in de planning zichtbaar wordt. Buiten je vak zie je het technische probleem niet, maar je ziet de signalen ervan wel in hoe mensen praten en rapporteren.\n\nDrie rode vlaggen dekken veel: altijd “bijna klaar”, vage antwoorden, en geen demo.",
-        "Altijd “bijna klaar”. De negentig-negentigregel, toegeschreven aan Tom Cargill van Bell Labs en in 1985 bekend gemaakt door Jon Bentley, grapt: de eerste 90 procent van de code kost de eerste 90 procent van de ontwikkeltijd; de resterende 10 procent kost de andere 90 procent.\n\nAls het percentage wekenlang nauwelijks beweegt, vraag dan wat er nog over is, punt voor punt, en welk punt het moeilijkst is.",
-        "Vage antwoorden. “We zijn ermee bezig.” “Het zou goed moeten komen.” “Wat kleine issues.” Eén vaag antwoord is normaal; een patroon is een signaal. Vraag om details: “Welke issues, en wat is de volgende stap bij elk?” Wie het in de hand heeft, antwoordt in één zin; wie dat niet heeft, wordt vager.\n\nWatermeloenstatus is een status die van buiten groen is en van binnen rood: gemeld als prima, terwijl het team weet dat het niet zo is.",
-        "Geen demo. Een demo is het ding live laten werken, geen slides erover. Als een team dat al maanden bouwt niets werkends kan laten zien, is dat de sterkste rode vlag van de drie.\n\nAndere signalen: één persoon die alles weet en niks deelt, een leverancier die steeds van contactpersoon wisselt, testen die steeds worden uitgesteld, en slecht nieuws dat altijd de dag voor een deadline komt.",
-        "Let op: één vlag is een reden om te vragen, geen bewijs van problemen. Experts zijn vaak eerlijk optimistisch, en sommige problemen zijn echt bijna opgelost.\n\nReageer met vragen en bewijs, niet met beschuldigingen. En kijk naar jezelf: als slecht nieuws je laat bereikt, voelen mensen zich misschien niet veilig om het te brengen. Een scherpe vraag: “Waar maak je je zorgen over dat je me nog niet verteld hebt?”"
+      "parts": [
+        {
+          "id": "flag",
+          "title": "Wat een rode vlag is",
+          "teach": [
+            "Een rode vlag (red flag) is een waarschuwingsteken dat er iets mis is voordat het in de planning zichtbaar wordt. Buiten je vak zie je het technische probleem niet, maar je ziet de signalen ervan wel in hoe mensen praten en rapporteren.\n\nDrie rode vlaggen dekken veel: altijd “bijna klaar”, vage antwoorden, en geen demo."
+          ],
+          "why": [
+            "Problemen zie je aan hoe mensen praten en rapporteren voordat ze in het plan zichtbaar worden, omdat mensen hun woorden sneller aanpassen dan hun resultaten. Patronen in die woorden herkennen laat je ingrijpen als het probleem nog klein is."
+          ],
+          "simpler": [
+            "Denk aan de rookmelder. Die zegt niet wat er brandt, maar waarschuwt voordat de vlammen zich verspreiden, en dan ga je kijken. Rode vlaggen werken hetzelfde."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "almost",
+          "title": "Altijd “bijna klaar”",
+          "teach": [
+            "Altijd “bijna klaar”. De negentig-negentigregel, toegeschreven aan Tom Cargill van Bell Labs en in 1985 bekend gemaakt door Jon Bentley, grapt: de eerste 90 procent van de code kost de eerste 90 procent van de ontwikkeltijd; de resterende 10 procent kost de andere 90 procent.\n\nAls het percentage wekenlang nauwelijks beweegt, vraag dan wat er nog over is, punt voor punt, en welk punt het moeilijkst is."
+          ],
+          "why": [
+            "Het begin van een klus is zichtbaar en telt snel, terwijl het moeilijke laatste deel verrassingen verbergt die even lang duren als al het voorgaande. Een percentage dat nauwelijks beweegt betekent dus dat het moeilijke deel nog niet is aangepakt."
+          ],
+          "simpler": [
+            "Denk aan het tuinhuisje dat al maanden “bijna af” is. De wanden gingen er snel op; het dak, de deur en de bedrading kosten even veel tijd als al het andere. “Bijna” blijft staan terwijl het moeilijke deel wacht."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "vague",
+          "title": "Vage antwoorden",
+          "teach": [
+            "Vage antwoorden. “We zijn ermee bezig.” “Het zou goed moeten komen.” “Wat kleine issues.” Eén vaag antwoord is normaal; een patroon is een signaal. Vraag om details: “Welke issues, en wat is de volgende stap bij elk?” Wie het in de hand heeft, antwoordt in één zin; wie dat niet heeft, wordt vager.\n\nWatermeloenstatus is een status die van buiten groen is en van binnen rood: gemeld als prima, terwijl het team weet dat het niet zo is."
+          ],
+          "why": [
+            "Wie de controle heeft kent de details en kan in een zin antwoorden; wie die niet heeft verschuilt zich in algemene woorden. Een groene status over rode details houdt stand omdat slecht nieuws ongemakkelijk is om te melden."
+          ],
+          "simpler": [
+            "Denk aan het kind dat “goed” antwoordt op de vraag over school. Vraag welke les en wat er gebeurde. Kinderen zonder iets te verbergen vertellen kort verhaal; kinderen met problemen worden vager."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "demo",
+          "title": "Geen demo",
+          "teach": [
+            "Geen demo. Een demo is het ding live laten werken, geen slides erover. Als een team dat al maanden bouwt niets werkends kan laten zien, is dat de sterkste rode vlag van de drie.\n\nAndere signalen: één persoon die alles weet en niks deelt, een leverancier die steeds van contactpersoon wisselt, testen die steeds worden uitgesteld, en slecht nieuws dat altijd de dag voor een deadline komt."
+          ],
+          "why": [
+            "Alleen een werkend systeem bewijst dat de onderdelen passen; slides kunnen alles zeggen. Na maanden bouwen heeft een team dat niets draaiends kan laten zien waarschijnlijk de moeilijke integratie nog niet bereikt."
+          ],
+          "simpler": [
+            "Denk aan de band die maandenlang over het nieuwe nummer praat maar het nooit speelt. Pas horen laat zien of het werkt. Gesprekken en slides kunnen je dat niet vertellen."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "careful",
+          "title": "Eén vlag: vraag, beschuldig niet",
+          "teach": [
+            "Let op: één vlag is een reden om te vragen, geen bewijs van problemen. Experts zijn vaak eerlijk optimistisch, en sommige problemen zijn echt bijna opgelost.\n\nReageer met vragen en bewijs, niet met beschuldigingen. En kijk naar jezelf: als slecht nieuws je laat bereikt, voelen mensen zich misschien niet veilig om het te brengen. Een scherpe vraag: “Waar maak je je zorgen over dat je me nog niet verteld hebt?”"
+          ],
+          "why": [
+            "Eerlijk optimisme en echte problemen lijken van buiten op elkaar, dus een enkele vlag bewijst niets. Vragen en bewijs scheiden ze, en slecht nieuws dat laat komt zegt vaak dat mensen zich niet veilig voelen om het jou te vertellen."
+          ],
+          "simpler": [
+            "Denk aan buikpijn na de grote maaltijd. Meestal is het onschuldig, dus tekens op zich zijn geen reden tot paniek. Maar je stelt wat vragen en let op of het terugkomt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "MES-project, maand 4. Drie weken achter elkaar meldt de leverancier de module voor labelprinten als “bijna klaar, wat kleine issues”. De status is groen. De demo van afgelopen vrijdag is verschoven “omdat de testomgeving plat lag”. De developer die het bouwde, is net naar een andere klant van de leverancier gegaan.",
+            "ask": "Hoeveel rode vlaggen zie je, en wat zou je deze week doen?",
+            "reveal": "Minstens vier: wekenlang bijna klaar, vage “kleine issues”, een uitgestelde demo, en de sleutelpersoon die vertrekt. De groene status is misschien een watermeloen.\n\nDeze week: vraag de open issues als lijst met bij elk een eigenaar en datum. Vraag de demo op een vaste dag, op elke omgeving die werkt, desnoods een laptop. Vraag wie nu eigenaar is van de module en hoe de overdracht ging. Vertel de sponsor dat het oranje is tot de demo, met de redenen."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "MES-project, maand 4. Drie weken achter elkaar meldt de leverancier de module voor labelprinten als “bijna klaar, wat kleine issues”. De status is groen. De demo van afgelopen vrijdag is verschoven “omdat de testomgeving plat lag”. De developer die het bouwde, is net naar een andere klant van de leverancier gegaan.",
-        "ask": "Hoeveel rode vlaggen zie je, en wat zou je deze week doen?",
-        "reveal": "Minstens vier: wekenlang bijna klaar, vage “kleine issues”, een uitgestelde demo, en de sleutelpersoon die vertrekt. De groene status is misschien een watermeloen.\n\nDeze week: vraag de open issues als lijst met bij elk een eigenaar en datum. Vraag de demo op een vaste dag, op elke omgeving die werkt, desnoods een laptop. Vraag wie nu eigenaar is van de module en hoe de overdracht ging. Vertel de sponsor dat het oranje is tot de demo, met de redenen."
-      },
       "said": "Wat je hoort in projecten: “Het is eigenlijk klaar, alleen nog wat kleine dingen.” Vraag om de lijst.",
       "recall": [
         {
@@ -2432,6 +2898,59 @@ export default {
           ],
           "answer": "Gerichte vragen stellen en om bewijs vragen",
           "why": "Eén vlag is een reden om te vragen, geen bewijs; vragen en bewijs laten zien of er een probleem is."
+        },
+        {
+          "q": "Je hoort voor de derde week op rij “wat kleine issues”. Welke vraag werkt het best?",
+          "options": [
+            "Kun je proberen ze deze week af te ronden?",
+            "Hoeveel uur heeft het team erin gestoken?",
+            "Zou een dagelijks statusoverleg over de issues helpen?",
+            "Welke issues precies, en wat is de volgende stap bij elk?"
+          ],
+          "answer": "Welke issues precies, en wat is de volgende stap bij elk?",
+          "why": "Wie de controle heeft kan de issues en de volgende stap in een zin noemen; vaagheid wordt vager zonder vraag naar details."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Rode vlag",
+              "Een waarschuwingsteken voordat problemen in de planning zichtbaar worden"
+            ],
+            [
+              "Negentig-negentigregel",
+              "Het laatste deel van het werk kost evenveel tijd als de rest"
+            ],
+            [
+              "Watermeloenstatus",
+              "Groen gemeld terwijl het team weet dat het rood is"
+            ],
+            [
+              "Demo",
+              "Het ding live laten werken"
+            ]
+          ],
+          "why": "De vier begrippen zijn de tekens en het antwoord: de vlag, het vastlopende percentage, het valse groen en het werkende bewijs."
+        },
+        {
+          "q": "Welke van deze dingen zijn rode vlaggen waarop je met gerichte vragen reageert? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een sleutelpersoon die het project verlaat zonder duidelijke overdracht",
+            "Tests die telkens worden uitgesteld",
+            "Een team dat regelmatig een werkende demo laat zien",
+            "Een leverancier die zijn contactpersoon blijft wisselen",
+            "Een planning die de volgende stappen van de week noemt"
+          ],
+          "answers": [
+            "Een sleutelpersoon die het project verlaat zonder duidelijke overdracht",
+            "Tests die telkens worden uitgesteld",
+            "Een leverancier die zijn contactpersoon blijft wisselen"
+          ],
+          "why": "Een vertrekkende sleutelpersoon, uitgestelde tests en wisselende contacten waarschuwen voor problemen. Een regelmatige werkende demo en een duidelijke weekplanning zijn goede tekenen."
         }
       ],
       "situation": {

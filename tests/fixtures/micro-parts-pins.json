@@ -2928,6 +2928,34 @@
       "paraphrase",
       "teachback",
       "failures"
+    ],
+    "pm.outside.trust": [
+      "verify",
+      "results",
+      "risk",
+      "ask",
+      "pushback"
+    ],
+    "pm.outside.disagree": [
+      "criteria",
+      "fact",
+      "weights",
+      "second",
+      "failures"
+    ],
+    "pm.outside.time": [
+      "scarce",
+      "blocks",
+      "drivers",
+      "foryou",
+      "lever"
+    ],
+    "pm.outside.redflags": [
+      "flag",
+      "almost",
+      "vague",
+      "demo",
+      "careful"
     ]
   }
 }

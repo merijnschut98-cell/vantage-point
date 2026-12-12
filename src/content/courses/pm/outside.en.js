@@ -2017,17 +2017,94 @@ export default {
           "why": "You check the result, not the code, and you check most where the risk is highest."
         }
       ],
-      "teach": [
-        "Trust but verify, an old Russian proverb that Ronald Reagan made famous in arms talks in the 1980s, is the working rule with experts. You trust their skill and intent; you check the results that matter.\n\nVerifying is not distrust. Experts check each other all the time: code reviews, test reports, a second engineer signing a drawing. You are asking for the same.",
-        "Check results, not methods. You can’t judge how a cable was sized, but you can ask: “Who checked the calculation, and where is it signed?” You can’t read code, but you can watch the test.\n\nThe four-eyes principle means every important piece of work is checked by a second qualified person. Your job is to make sure the second pair of eyes exists, not to be it.",
-        "Risk-based checking: check harder where a mistake would hurt most. Safety, money, and anything you can’t undo get a full check. Routine items get a spot check: a check of a small random sample instead of everything, such as three of the forty drawings.\n\nThis keeps you from two failures: checking nothing, and checking everything so experts feel watched and slow down.",
-        "How to ask without offending: make it about the process, not the person, and say it upfront. “On every project I ask to see the test results for the safety items. It’s not about you.” Agreed at the start, it is routine. Introduced after a problem, it feels like suspicion.\n\nA typical failure: verifying only once you already distrust someone. Then the check comes too late.",
-        "Experts sometimes push back: “We don’t have time for paperwork.” Often they’re right that some checks are just ritual. Ask which checks they think actually catch problems, and keep those.\n\nA sharp question: “If this were wrong, how would we find out, and how soon?” If the answer is “at go-live”, you need a check before then."
+      "parts": [
+        {
+          "id": "verify",
+          "title": "Trust, but verify",
+          "teach": [
+            "Trust but verify, an old Russian proverb that Ronald Reagan made famous in arms talks in the 1980s, is the working rule with experts. You trust their skill and intent; you check the results that matter.\n\nVerifying is not distrust. Experts check each other all the time: code reviews, test reports, a second engineer signing a drawing. You are asking for the same."
+          ],
+          "why": [
+            "Trust without checks lets errors surface only at go-live, and checks without trust make experts defensive. Doing both lets the specialists work while a second look catches what slips through."
+          ],
+          "simpler": [
+            "Think of a lifeguard at a swimming pool. Parents trust the swimmers to be capable, yet the lifeguard still watches the water. Watching is not distrust; it is how the pool stays safe."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "results",
+          "title": "Check results, not methods",
+          "teach": [
+            "Check results, not methods. You can’t judge how a cable was sized, but you can ask: “Who checked the calculation, and where is it signed?” You can’t read code, but you can watch the test.\n\nThe four-eyes principle means every important piece of work is checked by a second qualified person. Your job is to make sure the second pair of eyes exists, not to be it."
+          ],
+          "why": [
+            "You cannot judge a method without the field, but a result can be seen: a test that passes, a signature of someone qualified. A second pair of eyes catches errors the first pair is blind to."
+          ],
+          "simpler": [
+            "Think of a restaurant kitchen. You cannot judge the sauce technique, but you can see the inspection certificate on the wall and watch the plate come out hot. You judge the results, not the method."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "risk",
+          "title": "Check harder where it hurts",
+          "teach": [
+            "Risk-based checking: check harder where a mistake would hurt most. Safety, money, and anything you can’t undo get a full check. Routine items get a spot check: a check of a small random sample instead of everything, such as three of the forty drawings.\n\nThis keeps you from two failures: checking nothing, and checking everything so experts feel watched and slow down."
+          ],
+          "why": [
+            "Checking everything costs time and shows distrust, while checking nothing leaves the costly errors in. Putting effort where an error is expensive or cannot be undone gives the most protection for the time."
+          ],
+          "simpler": [
+            "Think of a home inspector who looks hard at the gas boiler, the electrics and the roof, but only glances at the paint. The effort goes where a mistake is dangerous or cannot be fixed."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "ask",
+          "title": "Asking without offending",
+          "teach": [
+            "How to ask without offending: make it about the process, not the person, and say it upfront. “On every project I ask to see the test results for the safety items. It’s not about you.” Agreed at the start, it is routine. Introduced after a problem, it feels like suspicion.\n\nA typical failure: verifying only once you already distrust someone. Then the check comes too late."
+          ],
+          "why": [
+            "A check introduced after a problem feels like suspicion, while one agreed at the start is just how the project works. Making it about the process keeps the relationship intact."
+          ],
+          "simpler": [
+            "Think of airport security. Everybody walks through the same gate on every trip, so nobody feels singled out. A bag check made after a suspicious incident feels like an accusation."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "pushback",
+          "title": "When experts push back",
+          "teach": [
+            "Experts sometimes push back: “We don’t have time for paperwork.” Often they’re right that some checks are just ritual. Ask which checks they think actually catch problems, and keep those.\n\nA sharp question: “If this were wrong, how would we find out, and how soon?” If the answer is “at go-live”, you need a check before then."
+          ],
+          "why": [
+            "Some checks really are ritual and cost time without catching anything. Asking which checks catch problems keeps the useful ones and shows respect, and asking how soon you would find out reveals gaps."
+          ],
+          "simpler": [
+            "Think of a driving school that makes learners fill in a long form after each lesson. Some questions help; many are ritual. Asking which questions really catch mistakes keeps the useful ones."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Robot cell project. Forty items on the supplier’s checklist. You can’t judge any of them yourself.\n\nStep 1: sort by risk with the client’s safety engineer. Five items are safety (emergency stops; the light curtain, a beam that stops the robot when someone reaches in; fence interlocks that stop it when a gate opens), three are contract performance (speed, uptime), thirty-two are routine.\nStep 2: safety and performance get a full check: you watch the test, and the safety engineer signs.\nStep 3: routine gets a spot check: you pick three at random and ask to see them.\nStep 4: you agree this with the supplier at the start: “This is how I check, on every project.”\n\nResult: full grip on the eight items that matter, a light touch on the rest."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Robot cell project. Forty items on the supplier’s checklist. You can’t judge any of them yourself.\n\nStep 1: sort by risk with the client’s safety engineer. Five items are safety (emergency stops; the light curtain, a beam that stops the robot when someone reaches in; fence interlocks that stop it when a gate opens), three are contract performance (speed, uptime), thirty-two are routine.\nStep 2: safety and performance get a full check: you watch the test, and the safety engineer signs.\nStep 3: routine gets a spot check: you pick three at random and ask to see them.\nStep 4: you agree this with the supplier at the start: “This is how I check, on every project.”\n\nResult: full grip on the eight items that matter, a light touch on the rest."
-      },
       "said": "What you hear in projects: “Just trust us, we’ve done this before.” And the answer: “I do. Show me the test anyway.”",
       "recall": [
         {
@@ -2073,6 +2150,59 @@ export default {
           ],
           "answer": "At the start, as routine",
           "why": "Agreed upfront it is normal; introduced after trouble it feels like suspicion."
+        },
+        {
+          "q": "You only ask a supplier for test reports after the supplier has missed a deadline. What is wrong with that check?",
+          "options": [
+            "It asks too much of a supplier who is already behind",
+            "It leaves the supplier too little time to react",
+            "It comes too late and feels like suspicion",
+            "It puts the blame for the missed deadline on you"
+          ],
+          "answer": "It comes too late and feels like suspicion",
+          "why": "A check introduced after a problem feels like suspicion and arrives too late; agreed at the start, it is routine."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Trust but verify",
+              "Trust skill and intent, check the results that matter"
+            ],
+            [
+              "Four-eyes principle",
+              "Important work is checked by a second qualified person"
+            ],
+            [
+              "Risk-based checking",
+              "Check harder where a mistake hurts most"
+            ],
+            [
+              "Spot check",
+              "A check of a small random sample"
+            ]
+          ],
+          "why": "The four terms are four steps of the same approach: trust, a second person, effort where it counts and light checks elsewhere."
+        },
+        {
+          "q": "Which of these deserve a full check, not a spot check? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The emergency stops on a robot cell",
+            "The colour of a routine label",
+            "A large payment to a supplier",
+            "The page numbers of a routine document",
+            "Anything you cannot undo afterwards"
+          ],
+          "answers": [
+            "The emergency stops on a robot cell",
+            "A large payment to a supplier",
+            "Anything you cannot undo afterwards"
+          ],
+          "why": "Safety, money and anything you cannot undo get a full check. Routine items such as label colours and page numbers get a spot check."
         }
       ],
       "situation": {
@@ -2134,17 +2264,94 @@ export default {
           "why": "With agreed criteria the argument becomes a comparison you can follow, not a battle of authority."
         }
       ],
-      "teach": [
-        "When two experts disagree, you can’t judge the content, but you can structure the decision. Most expert disagreements are not about facts; they’re about different assumptions or different priorities.\n\nStep one: get the decision criteria on the table before the options. Decision criteria are the things the choice will be judged on: cost, risk, time, quality, how easy it is to maintain.",
-        "Then separate fact from judgement. A fact can be checked: “the transformer is 42 years old”. A judgement is an expert’s assessment: “it will probably last another ten years”. Disagreements usually sit in the judgements.\n\nAsk each expert: “What would change your mind?” That shows what the disagreement really rests on.",
-        "A weighted score helps when there are several criteria: give each criterion a weight, score each option, multiply and add up. It’s not magic, and the weights are a business choice, not a technical one, so set them with the sponsor.\n\nIts real value: it shows where the options differ, and whether the outcome changes if a weight moves a little.",
-        "A second opinion is an independent expert view from someone outside the argument. Use it for big, hard-to-undo choices, and brief the second expert on the question and the criteria, not on who said what.\n\nAnother useful move: ask each expert to state the other’s position so well that the other agrees. It cools things down and often reveals they’re closer than they sounded.",
-        "Typical failures: deciding by seniority, by who talks loudest, or by splitting the difference into a solution neither expert believes in. Another: letting it drag on, while the project waits.\n\nA sharp question: “If we chose your colleague’s option, what exactly would go wrong, and how likely is that?” It turns opinions into risks you can compare."
+      "parts": [
+        {
+          "id": "criteria",
+          "title": "Criteria before options",
+          "teach": [
+            "When two experts disagree, you can’t judge the content, but you can structure the decision. Most expert disagreements are not about facts; they’re about different assumptions or different priorities.\n\nStep one: get the decision criteria on the table before the options. Decision criteria are the things the choice will be judged on: cost, risk, time, quality, how easy it is to maintain."
+          ],
+          "why": [
+            "An argument about options is often a clash of unstated priorities: one expert weighs cost, the other risk. Naming the criteria first shows what they actually differ on and turns the fight into a comparison."
+          ],
+          "simpler": [
+            "Think of siblings choosing a film for movie night. The elder wants a thriller, the younger a comedy, so they argue about titles. After agreeing what counts, such as length, mood and who can watch, picking becomes a comparison."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "fact",
+          "title": "Fact versus judgement",
+          "teach": [
+            "Then separate fact from judgement. A fact can be checked: “the transformer is 42 years old”. A judgement is an expert’s assessment: “it will probably last another ten years”. Disagreements usually sit in the judgements.\n\nAsk each expert: “What would change your mind?” That shows what the disagreement really rests on."
+          ],
+          "why": [
+            "Facts can be checked and settled, whereas a judgement rests on experience and assumptions. Asking what would change someone’s mind shows which assumption carries the weight, and that is where the disagreement really sits."
+          ],
+          "simpler": [
+            "Think of the weather. “It rained yesterday” is a fact you can check. “It will rain tomorrow” is a judgement. Forecasters may agree on the facts and still differ on the judgement, and asking what would change their mind shows why."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "weights",
+          "title": "The weighted score",
+          "teach": [
+            "A weighted score helps when there are several criteria: give each criterion a weight, score each option, multiply and add up. It’s not magic, and the weights are a business choice, not a technical one, so set them with the sponsor.\n\nIts real value: it shows where the options differ, and whether the outcome changes if a weight moves a little."
+          ],
+          "why": [
+            "Multiplying scores by weights makes the trade-offs visible, so the sponsor can see why an option wins. The weights express what the business values, which is why a technical expert should not set them alone."
+          ],
+          "simpler": [
+            "Think of a student choosing a flat by scoring rent, distance and noise. The scores are simple; the weights are personal, because for some a short commute counts most. If a small shift in weights flips the winner, the choice is close."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Second opinions",
+          "teach": [
+            "A second opinion is an independent expert view from someone outside the argument. Use it for big, hard-to-undo choices, and brief the second expert on the question and the criteria, not on who said what.\n\nAnother useful move: ask each expert to state the other’s position so well that the other agrees. It cools things down and often reveals they’re closer than they sounded."
+          ],
+          "why": [
+            "Someone outside the argument has no stake in either side, so their view tests both. Briefing on the question and the criteria prevents the second opinion from simply backing the louder story."
+          ],
+          "simpler": [
+            "Think of a homeowner who asks an independent surveyor to look at a damp wall after builders disagree. The surveyor is briefed on the question, not on who said what, so no side is favoured."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Failures and a sharp question",
+          "teach": [
+            "Typical failures: deciding by seniority, by who talks loudest, or by splitting the difference into a solution neither expert believes in. Another: letting it drag on, while the project waits.\n\nA sharp question: “If we chose your colleague’s option, what exactly would go wrong, and how likely is that?” It turns opinions into risks you can compare."
+          ],
+          "why": [
+            "Seniority, loudness and splitting the difference all replace the actual reasons with something easier. Turning the other option into its risks makes both views comparable on the same scale."
+          ],
+          "simpler": [
+            "Think of a village council that settles a quarrel over the playground by building something neither group wanted: a bit of both plans that fits nobody. Asking each side what would go wrong with the other plan makes the options comparable."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Grid project at a factory. The factory’s own electrical engineer wants to keep the old transformer and service it; the installer wants to replace it.\n\nStep 1, criteria with the sponsor: cost over 10 years, risk of unplanned outage, downtime during the work.\nStep 2, fact versus judgement: fact, the oil test shows rising moisture. Judgement: “it will last 10 years” versus “it may fail within 5”.\nStep 3, what would change your mind? The factory engineer: “A worse oil test next year.” The installer: “A clean test.”\nStep 4, a second opinion from an independent test company on the oil results.\n\nThe second opinion supports replacing within 3 years; the sponsor plans it for next summer’s shutdown."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Grid project at a factory. The factory’s own electrical engineer wants to keep the old transformer and service it; the installer wants to replace it.\n\nStep 1, criteria with the sponsor: cost over 10 years, risk of unplanned outage, downtime during the work.\nStep 2, fact versus judgement: fact, the oil test shows rising moisture. Judgement: “it will last 10 years” versus “it may fail within 5”.\nStep 3, what would change your mind? The factory engineer: “A worse oil test next year.” The installer: “A clean test.”\nStep 4, a second opinion from an independent test company on the oil results.\n\nThe second opinion supports replacing within 3 years; the sponsor plans it for next summer’s shutdown."
-      },
       "said": "What you hear in projects: “With all respect to my colleague, that is simply wrong.” Time to ask for the criteria.",
       "recall": [
         {
@@ -2190,6 +2397,58 @@ export default {
           ],
           "answer": "On the question and the criteria, not on who said what",
           "why": "An independent view only helps if it is not steered."
+        },
+        {
+          "q": "Two experts disagree about replacing a pump. You ask each of them: “What would change your mind?” What does this show?",
+          "options": [
+            "Which expert has more experience with pumps",
+            "Whether the pump is still under warranty",
+            "Which expert is more willing to compromise",
+            "What the disagreement really rests on"
+          ],
+          "answer": "What the disagreement really rests on",
+          "why": "Their answers name the fact or assumption that carries the weight, which is where the disagreement sits."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Decision criteria",
+              "The things a choice will be judged on"
+            ],
+            [
+              "Judgement",
+              "An expert’s assessment that cannot be checked yet"
+            ],
+            [
+              "Weighted score",
+              "Criteria with weights, options scored and added up"
+            ],
+            [
+              "Second opinion",
+              "An independent expert view from outside the argument"
+            ]
+          ],
+          "why": "The four terms are the steps from agreeing what counts to getting an outside view."
+        },
+        {
+          "q": "Which of these are good uses of a second opinion? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "For a big choice that is hard to undo",
+            "To settle a small choice that can be undone",
+            "After briefing the expert on the question and the criteria",
+            "After telling the expert which side you favour",
+            "To get a vote that decides in favour of the cheaper option"
+          ],
+          "answers": [
+            "For a big choice that is hard to undo",
+            "After briefing the expert on the question and the criteria"
+          ],
+          "why": "A second opinion fits big, hard-to-undo choices and works when the expert is briefed on the question and criteria, not on sides."
         }
       ],
       "situation": {
@@ -2251,19 +2510,96 @@ export default {
           "why": "Switching between tasks costs time to get back into each one; spread over four projects, a lot of hours disappear."
         }
       ],
-      "teach": [
-        "Experts are usually the scarcest resource on a project: few people can do the work and many projects want them. Your plan is only as real as their availability.\n\nContext switching is moving between tasks or projects, and losing time getting back into each one. Gerald Weinberg (1992) offered a rule of thumb: on two projects someone loses about a fifth of their time to switching; on five, the loss can approach three quarters. A rough guide, not a measurement.",
-        "Practical consequences: ask for blocks, not percentages. “Tuesdays and Thursdays” beats “40%”. Prepare so their hours count: questions written down, data ready, decisions lined up. Don’t pull them into meetings where they’re not needed; send a two-line summary instead.\n\nA timebox, a fixed slot of time for a task that ends when the time is up, helps: “Two hours on Thursday to decide the interface design.”",
-        "Motivation. Daniel Pink (Drive, 2009), building on self-determination theory by the psychologists Edward Deci and Richard Ryan, names three drivers for knowledge work: autonomy, mastery and purpose.\n\nAutonomy is control over how they do the work. Mastery is getting better at something that matters to them. Purpose is seeing what the work is for.",
-        "For you: give autonomy over the how, and be firm on the what and when. Tell them about the problem, not just the task: “The operators lose 20 minutes a shift on this; your interface fixes it.” Credit their work by name in front of the sponsor.\n\nWhat kills motivation: changing priorities without explanation, meetings without purpose, and decisions they advised on that are overruled without being told why.",
-        "A typical failure: treating the expert’s manager as the only lever. Their manager allocates hours; you earn their attention.\n\nA sharp question for an expert at the start: “What would make this project worth your time?” Some want an interesting problem, some a clean handover, some simply not to be called at night. Then remember the answer."
+      "parts": [
+        {
+          "id": "scarce",
+          "title": "Experts are scarce",
+          "teach": [
+            "Experts are usually the scarcest resource on a project: few people can do the work and many projects want them. Your plan is only as real as their availability.\n\nContext switching is moving between tasks or projects, and losing time getting back into each one. Gerald Weinberg (1992) offered a rule of thumb: on two projects someone loses about a fifth of their time to switching; on five, the loss can approach three quarters. Sources quote slightly different figures, so treat it as a rough guide, not a measurement."
+          ],
+          "why": [
+            "Each task switch costs time to rebuild the picture in your head, so adding projects takes hours away without adding any. Few people hold the skill, many projects want it, and a plan is only real when their time is."
+          ],
+          "simpler": [
+            "Think of a parent who tries to cook, answer the phone and help with homework at the same moment. Each switch costs a moment to find the thread again, and by evening little is done. More tasks do not give more time."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "blocks",
+          "title": "Ask for blocks, prepare well",
+          "teach": [
+            "Practical consequences: ask for blocks, not percentages. “Tuesdays and Thursdays” beats “40%”. Prepare so their hours count: questions written down, data ready, decisions lined up. Don’t pull them into meetings where they’re not needed; send a two-line summary instead.\n\nA timebox, a fixed slot of time for a task that ends when the time is up, helps: “Two hours on Thursday to decide the interface design.”"
+          ],
+          "why": [
+            "Blocks let someone get into deep work and stay there, while scattered percentages produce short fragments that are mostly lost to switching. Preparation makes every hour of a scarce person count."
+          ],
+          "simpler": [
+            "Think of booking a piano tuner for a fixed morning instead of scattered minutes each day. The tuner settles in, listens closely and finishes the job. Scattered minutes would go on unpacking and packing the tools."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "drivers",
+          "title": "Autonomy, mastery, purpose",
+          "teach": [
+            "Motivation. Daniel Pink (Drive, 2009), building on self-determination theory by the psychologists Edward Deci and Richard Ryan, names three drivers for knowledge work: autonomy, mastery and purpose.\n\nAutonomy is control over how they do the work. Mastery is getting better at something that matters to them. Purpose is seeing what the work is for."
+          ],
+          "why": [
+            "People put in the most effort for work they can steer, get better at and understand the point of. These drivers come from the work itself, so they last longer than a bonus or a deadline."
+          ],
+          "simpler": [
+            "Think of a choir member who rehearses for love, not money. They decide how to practise, get better each week and know the concert is the aim. No bonus is needed to bring them back."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "foryou",
+          "title": "Autonomy over the how",
+          "teach": [
+            "For you: give autonomy over the how, and be firm on the what and when. Tell them about the problem, not just the task: “The operators lose 20 minutes a shift on this; your interface fixes it.” Credit their work by name in front of the sponsor.\n\nWhat kills motivation: changing priorities without explanation, meetings without purpose, and decisions they advised on that are overruled without being told why."
+          ],
+          "why": [
+            "Experts work best when told the problem and left to choose the method, because they know the methods. A firm what and when still gives you control, and naming their work makes the motivation visible."
+          ],
+          "simpler": [
+            "Think of a sculptor who is told where the statue goes, how tall it may be and when it is unveiled. The sculptor chooses the stone and the style. Firm limits on what and when leave room for the how."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "lever",
+          "title": "Earn attention, ask what matters",
+          "teach": [
+            "A typical failure: treating the expert’s manager as the only lever. Their manager allocates hours; you earn their attention.\n\nA sharp question for an expert at the start: “What would make this project worth your time?” Some want an interesting problem, some a clean handover, some simply not to be called at night. Then remember the answer."
+          ],
+          "why": [
+            "A manager’s decision gives you the hours; the expert’s own choice gives you the attention. Asking what would make the project worth their time shows which of the drivers they care about."
+          ],
+          "simpler": [
+            "Think of asking a lifeboat volunteer to help at the village fair. Nobody can order it. You earn the help by asking what would make it worth their evening and by thanking them by name."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Robot cell project. The supplier’s only safety specialist is on four projects and keeps missing your sessions. Your project needs about 40 hours of his time over the next 8 weeks. His manager says “he’s 25% on your project”.\n\nA rough rule of thumb often quoted from Weinberg gives someone on four projects only about 10% of his time for each one; the rest goes on switching. Assume a 40-hour week.",
+            "ask": "How would you secure his time and his attention?",
+            "reveal": "On paper, 25% of 8 weeks × 40 hours is 80 hours. At Weinberg’s rough 10% it is about 32 hours, short of the 40 you need.\n\nTranslate the percentage into blocks: ask his manager for one fixed 8-hour day every two weeks (4 days, 32 hours), plus two half days for the safety test (8 hours), booked now. That is 40 hours of concentrated time.\n\nPrepare each day: questions, drawings and decisions ready, so no hour is wasted. Ask him what would make the project worth his while, perhaps fewer late calls from the site. Then credit his work in the steering meeting by name."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Robot cell project. The supplier’s only safety specialist is on four projects and keeps missing your sessions. Your project needs about 40 hours of his time over the next 8 weeks. His manager says “he’s 25% on your project”.\n\nWeinberg’s rough table gives someone on four projects only about 10% of his time for each one; the rest goes on switching. Assume a 40-hour week.",
-        "ask": "How would you secure his time and his attention?",
-        "reveal": "On paper, 25% of 8 weeks × 40 hours is 80 hours. At Weinberg’s rough 10% it is about 32 hours, short of the 40 you need.\n\nTranslate the percentage into blocks: ask his manager for one fixed 8-hour day every two weeks (4 days, 32 hours), plus two half days for the safety test (8 hours), booked now. That is 40 hours of concentrated time.\n\nPrepare each day: questions, drawings and decisions ready, so no hour is wasted. Ask him what would make the project worth his while, perhaps fewer late calls from the site. Then credit his work in the steering meeting by name."
-      },
       "said": "What you hear in projects: “I’m on four projects. I’ll get to yours this week.” Translation: maybe.",
       "recall": [
         {
@@ -2309,6 +2645,59 @@ export default {
           ],
           "answer": "On the how, while firm on the what and when",
           "why": "The method is their craft; the goal and timing are the project’s."
+        },
+        {
+          "q": "You want an expert to care about your project. Which opening question fits best with what motivates experts?",
+          "options": [
+            "How many hours can you give this project?",
+            "What would make this project worth your time?",
+            "Who decides your priorities on this project?",
+            "Can you also work evenings on this project?"
+          ],
+          "answer": "What would make this project worth your time?",
+          "why": "It asks which of autonomy, mastery or purpose matters to them, and treats the expert as a person, not a resource."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Context switching",
+              "Moving between tasks and losing time getting back into each"
+            ],
+            [
+              "Timebox",
+              "A fixed slot of time that ends when the time is up"
+            ],
+            [
+              "Autonomy",
+              "Control over how you do the work"
+            ],
+            [
+              "Purpose",
+              "Seeing what the work is for"
+            ]
+          ],
+          "why": "Two terms describe how time is lost and kept, and two describe what drives people at work."
+        },
+        {
+          "q": "Which of these tend to kill an expert’s motivation? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Priorities that change without explanation",
+            "Meetings with a clear purpose",
+            "Advice that is overruled without being told why",
+            "Credit given by name in front of the sponsor",
+            "Meetings that serve no purpose"
+          ],
+          "answers": [
+            "Priorities that change without explanation",
+            "Advice that is overruled without being told why",
+            "Meetings that serve no purpose"
+          ],
+          "why": "Unexplained changes, overruled advice and pointless meetings take away autonomy, mastery and purpose. Credit by name and useful meetings do the opposite."
         }
       ],
       "situation": {
@@ -2374,19 +2763,96 @@ export default {
           "why": "“Almost done” for weeks usually means the last, hardest part hasn’t been faced yet."
         }
       ],
-      "teach": [
-        "A red flag is a warning sign that something is wrong before it shows in the plan. Outside your field you can’t see the technical problem, but you can see its signals in how people talk and report.\n\nThree red flags cover a lot: always “almost done”, vague answers, and no demo.",
-        "Always “almost done”. The ninety-ninety rule, credited to Tom Cargill of Bell Labs and popularised by Jon Bentley in 1985, jokes: “The first 90 percent of the code accounts for the first 90 percent of the development time. The remaining 10 percent accounts for the other 90 percent.”\n\nIf the percentage barely moves for weeks, ask what is left, item by item, and which item is the hardest.",
-        "Vague answers. “We’re working on it.” “It should be fine.” “Some minor issues.” One vague answer is normal; a pattern is a signal. Ask for specifics: “Which issues, and what’s the next step on each?” Someone in control can answer in a sentence; someone who isn’t will get vaguer.\n\nWatermelon status is a status that is green outside and red inside: reported fine, while the team knows it isn’t.",
-        "No demo. A demo is showing the thing working, live, not slides about it. If a team that has been building for months can’t show anything working, that is the strongest red flag of the three.\n\nOther signals: one person who knows everything and won’t share, a supplier who keeps changing contact persons, tests that keep being postponed, and bad news that always comes the day before a deadline.",
-        "Careful: one flag is a reason to ask, not proof of trouble. Experts are often honestly optimistic, and some problems are genuinely almost solved.\n\nRespond with questions and evidence, not accusations. And look at yourself: if bad news reaches you late, maybe people don’t feel safe bringing it. A sharp question: “What are you worried about that you haven’t told me yet?”"
+      "parts": [
+        {
+          "id": "flag",
+          "title": "What a red flag is",
+          "teach": [
+            "A red flag is a warning sign that something is wrong before it shows in the plan. Outside your field you can’t see the technical problem, but you can see its signals in how people talk and report.\n\nThree red flags cover a lot: always “almost done”, vague answers, and no demo."
+          ],
+          "why": [
+            "Trouble shows in how people talk and report before it shows in the plan, because people adjust their words faster than their results. Spotting patterns in those words lets you act while the problem is still small."
+          ],
+          "simpler": [
+            "Think of a smoke detector. It does not tell you what is burning, but it warns you before the flames spread, and then you go and look. A red flag works the same way."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "almost",
+          "title": "Always “almost done”",
+          "teach": [
+            "Always “almost done”. The ninety-ninety rule, credited to Tom Cargill of Bell Labs and popularised by Jon Bentley in 1985, jokes: “The first 90 percent of the code accounts for the first 90 percent of the development time. The remaining 10 percent accounts for the other 90 percent.”\n\nIf the percentage barely moves for weeks, ask what is left, item by item, and which item is the hardest."
+          ],
+          "why": [
+            "The first part of a job is visible and counts quickly, whereas the hard last part hides surprises that take as long as everything before. So a percentage that barely moves means the hard part has not been faced."
+          ],
+          "simpler": [
+            "Think of a garden shed that has been “nearly finished” for months. The walls went up fast; the roof, the door and the wiring take as long as all the rest. “Nearly” stays in place while the hard part waits."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "vague",
+          "title": "Vague answers",
+          "teach": [
+            "Vague answers. “We’re working on it.” “It should be fine.” “Some minor issues.” One vague answer is normal; a pattern is a signal. Ask for specifics: “Which issues, and what’s the next step on each?” Someone in control can answer in a sentence; someone who isn’t will get vaguer.\n\nWatermelon status is a status that is green outside and red inside: reported fine, while the team knows it isn’t."
+          ],
+          "why": [
+            "Someone in control knows the details and can answer in a sentence; someone who is not hides in general words. A green status over red details persists because bad news is uncomfortable to report."
+          ],
+          "simpler": [
+            "Think of a child who answers “okay” when asked about school. Ask which lesson and what happened. A child with nothing to hide tells a short story; a child with a problem gets vaguer."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "demo",
+          "title": "No demo",
+          "teach": [
+            "No demo. A demo is showing the thing working, live, not slides about it. If a team that has been building for months can’t show anything working, that is the strongest red flag of the three.\n\nOther signals: one person who knows everything and won’t share, a supplier who keeps changing contact persons, tests that keep being postponed, and bad news that always comes the day before a deadline."
+          ],
+          "why": [
+            "Only a working system proves that the parts fit together; slides can say anything. After months of building, a team that cannot show anything running has probably not yet reached the hard integration."
+          ],
+          "simpler": [
+            "Think of a band that talks about its new song for months but never plays it. Only hearing the song shows whether it works. Discussions and slides cannot tell you that."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "careful",
+          "title": "One flag: ask, don’t accuse",
+          "teach": [
+            "Careful: one flag is a reason to ask, not proof of trouble. Experts are often honestly optimistic, and some problems are genuinely almost solved.\n\nRespond with questions and evidence, not accusations. And look at yourself: if bad news reaches you late, maybe people don’t feel safe bringing it. A sharp question: “What are you worried about that you haven’t told me yet?”"
+          ],
+          "why": [
+            "Honest optimism and real trouble look alike from outside, so a single flag proves nothing. Questions and evidence separate them, and bad news that arrives late often says people do not feel safe telling you."
+          ],
+          "simpler": [
+            "Think of a stomach ache after a big meal. Usually it is harmless, so a sign on its own is no reason to panic. But you ask questions and notice whether it comes back."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "MES project, month 4. Three weeks in a row the supplier reports the label printing module as “almost done, a few small issues”. The status is green. The demo planned for last Friday was moved “because the test environment was down”. The developer who built it has just moved to another client of the supplier.",
+            "ask": "How many red flags do you see, and what would you do this week?",
+            "reveal": "At least four: almost done for weeks, vague “small issues”, a postponed demo, and the key person leaving. The green status may be a watermelon.\n\nThis week: ask for the open issues as a list with an owner and date each. Ask for the demo on a fixed day, on any environment that works, even a laptop. Ask who now owns the module and how the handover was done. Tell the sponsor it is amber until the demo, with the reasons."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "MES project, month 4. Three weeks in a row the supplier reports the label printing module as “almost done, a few small issues”. The status is green. The demo planned for last Friday was moved “because the test environment was down”. The developer who built it has just moved to another client of the supplier.",
-        "ask": "How many red flags do you see, and what would you do this week?",
-        "reveal": "At least four: almost done for weeks, vague “small issues”, a postponed demo, and the key person leaving. The green status may be a watermelon.\n\nThis week: ask for the open issues as a list with an owner and date each. Ask for the demo on a fixed day, on any environment that works, even a laptop. Ask who now owns the module and how the handover was done. Tell the sponsor it is amber until the demo, with the reasons."
-      },
       "said": "What you hear in projects: “It’s basically done, just some small things left.” Ask for the list.",
       "recall": [
         {
@@ -2432,6 +2898,59 @@ export default {
           ],
           "answer": "Ask specific questions and ask for evidence",
           "why": "One flag is a reason to ask, not proof; questions and evidence show whether there is a problem."
+        },
+        {
+          "q": "You hear “a few small issues” for the third week running. Which question works best?",
+          "options": [
+            "Can you try to wrap them up this week?",
+            "How many hours has the team put in?",
+            "Would a daily status meeting help here?",
+            "Which issues exactly, and what is the next step on each?"
+          ],
+          "answer": "Which issues exactly, and what is the next step on each?",
+          "why": "Someone in control can name the issues and the next step in a sentence; vagueness gets vaguer without a request for specifics."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Red flag",
+              "A warning sign before trouble shows in the plan"
+            ],
+            [
+              "Ninety-ninety rule",
+              "The last part of the work takes as long as the rest"
+            ],
+            [
+              "Watermelon status",
+              "Reported green while the team knows it is red"
+            ],
+            [
+              "Demo",
+              "Showing the thing working, live"
+            ]
+          ],
+          "why": "The four terms are the signs and the answer: the flag, the stalling percentage, the false green and the working proof."
+        },
+        {
+          "q": "Which of these are red flags that call for specific questions? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A key person leaves without a clear handover",
+            "Tests that keep being postponed",
+            "A team that shows a working demo regularly",
+            "A supplier that keeps changing its contact person",
+            "A plan that lists the next steps for the week"
+          ],
+          "answers": [
+            "A key person leaves without a clear handover",
+            "Tests that keep being postponed",
+            "A supplier that keeps changing its contact person"
+          ],
+          "why": "A leaving key person, postponed tests and changing contacts warn of trouble. A regular working demo and a clear weekly plan are good signs."
         }
       ],
       "situation": {
