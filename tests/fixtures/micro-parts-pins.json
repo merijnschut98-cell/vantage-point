@@ -2639,6 +2639,34 @@
       "complex",
       "chaos",
       "cutup"
+    ],
+    "pm.stuck.blocker": [
+      "recognise",
+      "levels",
+      "fit",
+      "talk",
+      "escalate"
+    ],
+    "pm.stuck.pressure": [
+      "slow",
+      "need",
+      "options",
+      "allies",
+      "own"
+    ],
+    "pm.stuck.hidden": [
+      "veto",
+      "signals",
+      "specific",
+      "decider",
+      "back"
+    ],
+    "pm.stuck.turf": [
+      "clash",
+      "nowork",
+      "joint",
+      "measure",
+      "mistakes"
     ]
   }
 }

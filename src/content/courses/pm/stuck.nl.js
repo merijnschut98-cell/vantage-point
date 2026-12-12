@@ -1981,17 +1981,94 @@ export default {
           "why": "Eerst begrijpen waarom hij niet meewerkt; aanspreken in de groep of escaleren maakt het meestal erger."
         }
       ],
-      "teach": [
-        "Een blokkeerder is iemand wiens steun je nodig hebt en die hem niet geeft: een afdelingshoofd dat geen mensen vrijmaakt, een planner die de nieuwe regel negeert. Blokkeren gebeurt zelden met een hard nee. Meestal zie je uitstel, stilte of “goed idee, maar nu even niet”.\n\nDe eerste reflex is duwen, of eromheen werken. Allebei maken het meestal erger. Begin met begrijpen waarom, en sluit eerst gewoon capaciteit uit, zoals in Uitvoeren (Leidinggeven zonder macht).",
-        "Rick Maurer, een Amerikaanse veranderadviseur, onderscheidt drie niveaus van weerstand (resistance), onder meer in zijn boek Why Don’t You Want What I Want? (2002). Weerstand is hier: niet meewerken aan een verandering, openlijk of stil.\n\nNiveau 1, “ik snap het niet”: er ontbreekt informatie. Niveau 2, “ik vind het niks”: een emotionele reactie, zoals angst voor verlies van status of werk. Niveau 3, “ik vertrouw jou niet”: het gaat om de relatie, met jou of met wie je vertegenwoordigt.",
-        "Elk niveau vraagt iets anders. Niveau 1: uitleg, cijfers, laten zien. Niveau 2: luisteren naar wat iemand vreest, en kijken wat je daaraan kunt doen. Niveau 3: vertrouwen opbouwen, kleine afspraken nakomen, of iemand anders het gesprek laten voeren.\n\nDe klassieke fout: niveau 2 of 3 behandelen als niveau 1, en nog een presentatie geven. Meer uitleg aan iemand die zich bedreigd voelt, klinkt als druk.",
-        "Het gesprek voer je onder vier ogen, niet in de groep. Open met een feit en een vraag: “De planners zijn nog niet vrijgemaakt. Wat maakt het lastig?” Luister, en vat samen wat je hoort.\n\nEen sterke vraag: “Wat zou er moeten veranderen zodat je dit wel kunt steunen?” Een bezwaar (objection) is vaak een voorwaarde in vermomming. Is het bezwaar terecht, pas dan het plan aan; dat is geen verlies.",
-        "Werkt het gesprek niet, dan pas escaleer je, en je zegt het hem eerst: “Ik leg dit bij de sponsor neer, omdat we het samen niet oplossen.”\n\nWeerstand op de werkvloer bij een livegang behandelt Landen (Werken met weerstand); hier gaat het om één persoon wiens ja je nodig hebt. Waar experts over twisten: is “weerstand” een nuttig woord, of een etiket dat de schuld bij de ander legt? Een scherpe vraag aan jezelf: “Waarin heeft hij gelijk?”"
+      "parts": [
+        {
+          "id": "recognise",
+          "title": "Zo ziet blokkeren eruit",
+          "teach": [
+            "Een blokkeerder is iemand wiens steun je nodig hebt en die hem niet geeft: een afdelingshoofd dat geen mensen vrijmaakt, een planner die de nieuwe regel negeert. Blokkeren gebeurt zelden met een hard nee. Meestal zie je uitstel, stilte of “goed idee, maar nu even niet”.\n\nDe eerste reflex is duwen, of eromheen werken. Allebei maken het meestal erger. Begin met begrijpen waarom, en sluit eerst gewoon capaciteit uit: heeft de ander wel tijd om mee te werken?"
+          ],
+          "why": [
+            "Wie geen nee durft te zeggen, schuift uit. Uitstel en stilte laten een besluit stranden zonder dat iemand iets afwijst, dus is er niets om op te reageren."
+          ],
+          "simpler": [
+            "Denk aan een bandlid dat bij elke repetitie zegt: “Komt goed, ik leer het nummer,” en het nooit doet. Er komt geen duidelijk nee, maar er gebeurt ook niets."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "levels",
+          "title": "Drie niveaus van weerstand",
+          "teach": [
+            "Rick Maurer, een Amerikaanse veranderadviseur, onderscheidt drie niveaus van weerstand (resistance), onder meer in zijn boek Why Don’t You Want What I Want? (2002). Weerstand is hier: niet meewerken aan een verandering, openlijk of stil.\n\nNiveau 1, “ik snap het niet”: er ontbreekt informatie. Niveau 2, “ik vind het niks”: een emotionele reactie, zoals angst voor verlies van status of werk. Niveau 3, “ik mag jou niet”: het gaat om de relatie, met jou of met wie je vertegenwoordigt."
+          ],
+          "why": [
+            "Weerstand heeft verschillende oorzaken: ontbrekende informatie, een gevoel van verlies of een slechte relatie. Wie de oorzaak niet onderscheidt, geeft een antwoord op een andere vraag en komt niet verder."
+          ],
+          "simpler": [
+            "Denk aan iemand die een nieuwe telefoon weigert. Misschien snapt die het menu niet, vindt het ding lelijk of vertrouwt de verkoper niet. Drie redenen vragen drie verschillende antwoorden."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "Het juiste antwoord per niveau",
+          "teach": [
+            "Elk niveau vraagt iets anders. Niveau 1: uitleg, cijfers, laten zien. Niveau 2: luisteren naar wat iemand vreest, en kijken wat je daaraan kunt doen. Niveau 3: vertrouwen opbouwen, kleine afspraken nakomen, of iemand anders het gesprek laten voeren.\n\nDe klassieke fout: niveau 2 of 3 behandelen als niveau 1, en nog een presentatie geven. Meer uitleg aan iemand die zich bedreigd voelt, klinkt als druk."
+          ],
+          "why": [
+            "Meer uitleg lost alleen onbegrip op. Bij angst of wantrouwen voelt een presentatie als druk, dus de ander trekt zich terug in plaats van mee te denken."
+          ],
+          "simpler": [
+            "Denk aan iemand die bang is voor water en niet wil zwemmen. Nog een uitleg over de diepte helpt niet. Rustig naast het bad zitten en kleine stapjes zetten helpt wel."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "talk",
+          "title": "Het gesprek onder vier ogen",
+          "teach": [
+            "Het gesprek voer je onder vier ogen, niet in de groep. Open met een feit en een vraag: “De planners zijn nog niet vrijgemaakt. Wat maakt het lastig?” Luister, en vat samen wat je hoort.\n\nEen sterke vraag: “Wat zou er moeten veranderen zodat je dit wel kunt steunen?” Een bezwaar (objection) is vaak een voorwaarde in vermomming. Is het bezwaar terecht, pas dan het plan aan; dat is geen verlies."
+          ],
+          "why": [
+            "In een groep moet iemand zijn gezicht redden en zegt dus niet wat hem werkelijk tegenhoudt. Onder vier ogen valt dat weg, en een feit met een vraag nodigt uit tot een eerlijk antwoord."
+          ],
+          "simpler": [
+            "Denk aan een collega die een afspraak steeds uitstelt. Je loopt samen naar de parkeerplaats en vraagt: “Wat maakt dit lastig?” Dan hoor je een reden die je in de groep nooit hoort."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 4 bij een netbeheerder. Je project moet de afzeggingen van geplande klussen verlagen. Het hoofd werkvoorbereiding, Ronald, zou twee werkvoorbereiders (work preparers, die klussen klaarzetten) een dag per week vrijmaken. Drie weken later: niks. In het overleg zegt hij steeds: “Komt goed.”\n\nJe vraagt hem mee voor koffie, onder vier ogen: “De twee werkvoorbereiders zijn nog niet vrijgemaakt. Wat maakt het lastig?” Hij aarzelt, dan: “Mijn mensen krijgen de schuld van elke afzegging. Jullie project gaat dat zwart op wit zetten.”\n\nDat is niveau 2: angst, geen onbegrip. Je vat samen en vraagt wat hij nodig heeft. Afspraak: de cijfers gaan over de keten, niet over personen, en hij ziet ze als eerste. De maandag erna zijn de twee vrijgemaakt."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "escalate",
+          "title": "Eerst zeggen, dan escaleren",
+          "teach": [
+            "Werkt het gesprek niet, dan pas escaleer je, en je zegt het de ander eerst: “Ik leg dit bij de sponsor neer, omdat we het samen niet oplossen.”\n\nHier gaat het niet om weerstand van een hele groep na een livegang, maar om één persoon wiens ja je nodig hebt. Waar experts over twisten: is “weerstand” een nuttig woord, of een etiket dat de schuld bij de ander legt? Een scherpe vraag aan jezelf: “Waarin heeft de ander gelijk?”"
+          ],
+          "why": [
+            "Wie hoort dat het bij de sponsor komt, kan nog reageren en voelt zich niet verrast. Escaleren zonder dit te zeggen schendt het vertrouwen, en dan is de relatie die je nodig hebt weg."
+          ],
+          "simpler": [
+            "Denk aan een huurder die de verhuurder vooraf zegt: “Blijft de overlast, dan stap ik naar de woningcorporatie.” Dat is eerlijk en laat ruimte. Zonder iets te zeggen naar de corporatie stappen voelt als een mes in de rug."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 4 bij een netbeheerder. Je project moet de afzeggingen van geplande klussen verlagen. Het hoofd werkvoorbereiding, Ronald, zou twee werkvoorbereiders (work preparers, die klussen klaarzetten) een dag per week vrijmaken. Drie weken later: niks. In het overleg zegt hij steeds: “Komt goed.”\n\nJe vraagt hem mee voor koffie, onder vier ogen: “De twee werkvoorbereiders zijn nog niet vrijgemaakt. Wat maakt het lastig?” Hij aarzelt, dan: “Mijn mensen krijgen de schuld van elke afzegging. Jullie project gaat dat zwart op wit zetten.”\n\nDat is niveau 2: angst, geen onbegrip. Je vat samen en vraagt wat hij nodig heeft. Afspraak: de cijfers gaan over de keten, niet over personen, en hij ziet ze als eerste. De maandag erna zijn de twee vrijgemaakt."
-      },
       "said": "Wat je hoort in projecten: “Goed idee hoor, echt. Alleen nu even niet, het is bij ons gewoon te druk.”",
       "recall": [
         {
@@ -2037,6 +2114,53 @@ export default {
           ],
           "answer": "Het hem eerst zelf zeggen",
           "why": "Escaleren zonder het hem te zeggen beschadigt het vertrouwen voorgoed."
+        },
+        {
+          "q": "Een planner zegt steeds “goed idee, maar nu even niet” en de nieuwe regel blijft liggen. Wat is dit meestal?",
+          "options": [
+            "Blokkeren met uitstel en stilte, zonder hard nee",
+            "Een open weigering die je recht moet bestrijden",
+            "Een bewijs dat het idee zelf slecht is gekozen",
+            "Een teken dat de planner de regel al kent"
+          ],
+          "answer": "Blokkeren met uitstel en stilte, zonder hard nee",
+          "why": "Wie geen nee durft te zeggen, schuift uit. Uitstel en stilte laten een besluit stranden zonder dat iemand iets afwijst."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke uitspraak aan het antwoord dat het best past.",
+          "kind": "match",
+          "pairs": [
+            [
+              "“Ik zie niet waarom we dit doen”",
+              "Uitleg en cijfers"
+            ],
+            [
+              "“Dit laat mijn afdeling slecht lijken”",
+              "Luisteren naar wat de ander vreest"
+            ],
+            [
+              "“Ik wil dit liever van iemand anders horen”",
+              "Vertrouwen opbouwen met kleine afspraken"
+            ]
+          ],
+          "why": "Elk soort weerstand heeft een eigen oorzaak: ontbrekende informatie, angst of een slechte relatie. Het antwoord moet bij die oorzaak passen."
+        },
+        {
+          "q": "Welke reacties passen bij een blokkeerder die zich bedreigd voelt? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Nog een presentatie met de voordelen",
+            "Luisteren naar wat de ander vreest",
+            "De ander in het overleg erop aanspreken",
+            "Vragen wat er moet veranderen om te steunen"
+          ],
+          "answers": [
+            "Luisteren naar wat de ander vreest",
+            "Vragen wat er moet veranderen om te steunen"
+          ],
+          "why": "Wie zich bedreigd voelt, heeft meer aan gehoord worden dan aan meer uitleg, en een voorwaarde laat zien wat steun mogelijk maakt."
         }
       ],
       "situation": {
@@ -2098,17 +2222,95 @@ export default {
           "why": "Een belofte onder druk die je niet kunt waarmaken, maakt van een lastig moment een gebroken afspraak."
         }
       ],
-      "teach": [
-        "Als een klant flink druk zet, is je eerste taak het tempo eruit halen. Niet verdedigen, niet beloven.\n\nErken de druk: “Ik hoor dat dit voor jou urgent is.” Noem dan een terugbelmoment: “Laat me kijken wat realistisch is, dan bel ik je om 18:00 terug.” Een rustige consultant die terugkomt met opties is meer waard dan een snel ja.",
-        "Eerst de feiten. Wat is er precies afgesproken? Wat is de status? Wat is er veranderd, bij hen of bij jou? Schrijf het op voordat je terugbelt.\n\nVaak komt de druk van boven hen: een bestuursvergadering, een klacht van een klant. Vraag: “Wat moet je maandag kunnen laten zien?” De echte behoefte, wat ze werkelijk moeten bereiken, is vaak kleiner dan de eis.",
-        "Scheid de eis van de opties. Het is zelden alles of niks.\n\nKan een deel live? Kan het bestuur resultaten zien in plaats van een livegang, de dag dat de nieuwe werkwijze echt start? Wat is het risico van sneller gaan, en wie draagt dat?\n\nKom met twee of drie opties en je advies, zoals bij elk besluit.",
-        "De stuurgroep, waar de sponsor en senior managers beslissen, is je bondgenoot. Afwegingen tussen tijd, scope en risico horen daar, niet op de gang met één boze manager.\n\nEn vertel het je eigen manager voordat de klant dat doet. Escaleert de klant naar je partner, de senior mede-eigenaar van je bureau die voor deze klant verantwoordelijk is, dan wil je dat de partner het eerst van jou hoort.",
-        "Soms heeft de klant gelijk en ben jij uitgelopen. Neem dat dan snel en ronduit op je, en zeg wat je eraan doet.\n\nTypische fouten: een ja aan de telefoon waar je maandag spijt van hebt, of zo hard verdedigen dat je de discussie wint en de klant verliest. Een scherpe vraag voor het terugbellen: “Wat gebeurt er maandag als we niks veranderen?”"
+      "parts": [
+        {
+          "id": "slow",
+          "title": "Haal het tempo eruit",
+          "teach": [
+            "Als een klant flink druk zet, is je eerste taak het tempo eruit halen. Niet verdedigen, niet beloven.\n\nErken de druk: “Ik hoor dat dit voor jou urgent is.” Noem dan een terugbelmoment: “Laat me kijken wat realistisch is, dan bel ik je om 18:00 terug.” Een rustige consultant die terugkomt met opties is meer waard dan een snel ja."
+          ],
+          "why": [
+            "Druk dwingt tot een snel antwoord, en een snel antwoord is vaak een belofte die je niet kunt waarmaken. Door te erkennen en een moment te noemen, win je tijd zonder dat de klant zich genegeerd voelt."
+          ],
+          "simpler": [
+            "Denk aan een medewerker bij een vliegveldbalie die een boze reiziger te woord staat. De medewerker verdedigt niets en belooft niets, maar zegt: “Ik hoor dat dit u raakt. Ik zoek uit wat kan en kom bij u terug.” Zo zakt de spanning."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "need",
+          "title": "De echte behoefte",
+          "teach": [
+            "Eerst de feiten. Wat is er precies afgesproken? Wat is de status? Wat is er veranderd, bij hen of bij jou? Schrijf het op voordat je terugbelt.\n\nVaak komt de druk van boven hen: een bestuursvergadering, een klacht van een klant. Vraag: “Wat moet je maandag kunnen laten zien?” De echte behoefte, wat ze werkelijk moeten bereiken, is vaak kleiner dan de eis."
+          ],
+          "why": [
+            "Achter een eis zit vaak iets wat iemand moet laten zien aan een ander. Als je dat weet, kun je dat zelf leveren, en dat is meestal minder dan de eis."
+          ],
+          "simpler": [
+            "Denk aan een klant die roept dat de bestelling vandaag moet komen. Vraag je waarom, dan gaat het om het verjaardagsfeest van zaterdag, en een deel van de bestelling is genoeg."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "options",
+          "title": "Eis en opties scheiden",
+          "teach": [
+            "Scheid de eis van de opties. Het is zelden alles of niks.\n\nKan een deel live? Kan het bestuur resultaten zien in plaats van een livegang, de dag dat de nieuwe werkwijze echt start? Wat is het risico van sneller gaan, en wie draagt dat?\n\nKom met twee of drie opties en je advies, zoals bij elk besluit."
+          ],
+          "why": [
+            "Een eis laat twee uitersten zien: alles of niets. Opties met risico en advies tonen wat daar tussen zit, zodat de klant een keuze maakt in plaats van een bevel geeft."
+          ],
+          "simpler": [
+            "Denk aan een bruiloft die vervroegd moet worden. In plaats van ja of nee stel je voor: alleen de ceremonie nu en het feest later. Dan kiest het bruidspaar uit echte opties."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Vrijdag 16:30. De productiedirecteur van een metaalbedrijf belt: “Maandag vergadert het bestuur. Dan moet de nieuwe planning op lijn 2 live zijn, anders wordt dit project stopgezet.”\n\nVolgens de planning gaat het in week 12 live; het is week 9. De dagploeg is getraind, de nachtploeg niet. Je manager is tot maandag op vakantie.\n\nZeg aan de telefoon geen ja en geen nee. “Ik hoor dat dit voor maandag urgent is. Laat me kijken wat realistisch kan, dan bel ik je om 18:00 terug.” Zoek dan uit wat het drijft: waarschijnlijk moet hij het bestuur voortgang laten zien, niet letterlijk een volledige livegang.\n\nBereid opties voor. A: vanaf maandag alleen in de dagploeg live, met jou op de vloer; de nachtploeg volgt in week 11 na de training. B: geen livegang, maar je geeft hem één A4 voor het bestuur met de pilotresultaten en een vaste datum. Volledig live met een ongetrainde nachtploeg riskeert een slechte week waar het bestuur over hoort.\n\nAdviseer A. Stuur voor 18:00 een bericht aan de vervanger van je manager of je partner. Bel op tijd terug, en bied aan hem voor te bereiden op het bestuur."
+          },
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "allies",
+          "title": "Stuurgroep en je eigen baas",
+          "teach": [
+            "De stuurgroep, waar de sponsor en senior managers beslissen, is je bondgenoot. Afwegingen tussen tijd, scope en risico horen daar, niet op de gang met één boze manager.\n\nEn vertel het je eigen manager voordat de klant dat doet. Escaleert de klant naar je partner, de senior mede-eigenaar van je bureau die voor deze klant verantwoordelijk is, dan wil je dat de partner het eerst van jou hoort."
+          ],
+          "why": [
+            "Afwegingen tussen tijd, scope en risico zijn besluiten van de sponsor. Op de gang beslist een boze manager zonder het hele beeld. Je eigen baas moet het van jou horen, anders hoort die het met de kleur van de klant."
+          ],
+          "simpler": [
+            "Denk aan een docent die een ouder hoort eisen dat de schoolreis verplaatst wordt. De docent beslist dat niet op de gang, maar brengt het naar de directie en vertelt het de directeur voordat de ouder dat doet."
+          ],
+          "ask": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "own",
+          "title": "Als de klant gelijk heeft",
+          "teach": [
+            "Soms heeft de klant gelijk en ben jij uitgelopen. Neem dat dan snel en ronduit op je, en zeg wat je eraan doet.\n\nTypische fouten: een ja aan de telefoon waar je maandag spijt van hebt, of zo hard verdedigen dat je de discussie wint en de klant verliest. Een scherpe vraag voor het terugbellen: “Wat gebeurt er maandag als we niks veranderen?”"
+          ],
+          "why": [
+            "Wie meteen toegeeft wat misging, haalt de strijd weg waar de klant op rekent. Een concreet herstel geeft vertrouwen terug, terwijl verdedigen de discussie wint en de klant verliest."
+          ],
+          "simpler": [
+            "Denk aan een aannemer die de oplevering te laat heeft. Die zegt meteen: “Dat is mijn fout, dit ga ik eraan doen.” De klant is dan sneller bereid mee te denken dan wanneer er eerst wordt gediscussieerd."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Vrijdag 16:30. De productiedirecteur van een metaalbedrijf belt: “Maandag vergadert het bestuur. Dan moet de nieuwe planning op lijn 2 live zijn, anders wordt dit project stopgezet.”\n\nVolgens de planning gaat het in week 12 live; het is week 9. De dagploeg is getraind, de nachtploeg niet. Je manager is tot maandag op vakantie.\n\nZeg aan de telefoon geen ja en geen nee. “Ik hoor dat dit voor maandag urgent is. Laat me kijken wat realistisch kan, dan bel ik je om 18:00 terug.” Zoek dan uit wat het drijft: waarschijnlijk moet hij het bestuur voortgang laten zien, niet letterlijk een volledige livegang.\n\nBereid opties voor. A: vanaf maandag alleen in de dagploeg live, met jou op de vloer; de nachtploeg volgt in week 11 na de training. B: geen livegang, maar je geeft hem één A4 voor het bestuur met de pilotresultaten en een vaste datum. Volledig live met een ongetrainde nachtploeg riskeert een slechte week waar het bestuur over hoort.\n\nAdviseer A. Stuur voor 18:00 een bericht aan de vervanger van je manager of je partner. Bel op tijd terug, en bied aan hem voor te bereiden op het bestuur."
-      },
       "said": "Wat je hoort in projecten: “Het kan me niet schelen hoe, maandag moet dit af zijn. Anders bel ik je baas.”",
       "recall": [
         {
@@ -2154,6 +2356,56 @@ export default {
           ],
           "answer": "Je partner eerst inlichten, met de feiten",
           "why": "Je partner moet het van jou horen, met context, voordat de klant belt."
+        },
+        {
+          "q": "Een klant wil maandag een volledige livegang. Welke aanpak past het best?",
+          "options": [
+            "Twee of drie opties met het risico en je advies",
+            "Volledig ja zeggen en later bijsturen",
+            "Volledig nee zeggen, want de planning staat vast",
+            "Eén optie voorleggen waarvan je zeker weet dat de klant instemt"
+          ],
+          "answer": "Twee of drie opties met het risico en je advies",
+          "why": "Een eis lijkt alles of niets. Opties tonen de tussenvormen, zodat de klant kiest met het risico erbij."
+        },
+        {
+          "q": "De klant heeft gelijk: jij bent uitgelopen. Wat doe je?",
+          "options": [
+            "Het snel en ronduit toegeven, en zeggen wat je eraan doet",
+            "Eerst de redenen opsommen waarom het niet jouw schuld is",
+            "Wachten tot de klant er zelf over begint",
+            "De klant de schuld geven voor de uitloop"
+          ],
+          "answer": "Het snel en ronduit toegeven, en zeggen wat je eraan doet",
+          "why": "Een snelle erkenning haalt de strijd weg waar de klant op rekent, en een concreet herstel geeft hem iets om op te vertrouwen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de eerste stappen bij klantdruk in volgorde.",
+          "kind": "order",
+          "items": [
+            "De druk erkennen",
+            "Een terugbelmoment noemen",
+            "De feiten opschrijven",
+            "Opties met advies voorbereiden"
+          ],
+          "why": "Eerst haal je het tempo eruit, dan gebruik je de tijd om feiten te ordenen, en pas daarna bouw je de opties waar je mee terugbelt."
+        },
+        {
+          "q": "Welke reacties passen bij klantdruk? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "“Ik hoor dat dit urgent is; ik bel je vanmiddag terug”",
+            "“Dit is niet mijn schuld, de planning was niet haalbaar”",
+            "“Wat heeft het bestuur nodig om door te gaan?”",
+            "“Ik regel het, je hoort er niets meer over”"
+          ],
+          "answers": [
+            "“Ik hoor dat dit urgent is; ik bel je vanmiddag terug”",
+            "“Wat heeft het bestuur nodig om door te gaan?”"
+          ],
+          "why": "Erkennen met een terugbelmoment haalt de druk eruit, en vragen naar de behoefte laat zien wat er echt nodig is. Verdedigen of beloven niet."
         }
       ],
       "situation": {
@@ -2219,19 +2471,98 @@ export default {
           "why": "Het besluit staat, maar wie het moet uitvoeren, houdt het tegen door niet te handelen."
         }
       ],
-      "teach": [
-        "Op managementniveau blokkeren mensen zelden openlijk. Ze zeggen ja in het overleg en doen daarna niks. Dat heet wel een stil veto (pocket veto): het besluit is genomen, maar wie het moet uitvoeren, houdt het tegen door niet te handelen.\n\nHet is lastiger dan open weerstand, want er is niks om op te reageren. Ga niet meteen uit van kwade wil: vaak wil iemand in het openbaar geen nee zeggen tegen zijn baas. Op de werkvloer heet dit passieve weerstand, zie Landen (Werken met weerstand).",
-        "Signalen: algemene toezeggingen (“we gaan ermee aan de slag”) zonder naam en datum; besluiten die in het verslag anders klinken dan in de kamer; het overleg na het overleg, waar mensen op de gang hun echte mening delen; steeds nieuwe vragen om “nog even uit te zoeken”.\n\nWat het vaak drijft: het besluit kost die persoon iets (mensen, budget, status), en dat is in het overleg niet besproken.",
-        "Maak toezeggingen specifiek. Na elk besluit: wie doet wat, voor wanneer, en hoe zien we dat het gebeurd is? Lees het hardop voor en zet het dezelfde dag op papier. Een specifieke toezegging maakt van een vage ja een afspraak, of brengt het bezwaar alsnog op tafel.\n\nWerk vooraf. Grote besluiten win je in gesprekken vóór de stuurgroep, met nemawashi, elk lid vooraf even polsen, uit Uitvoeren (De stuurgroep voorbereiden). Vraag daar: “Wat kost dit jouw afdeling?”",
-        "Zoek de echte beslisser. Soms blokkeert iemand omdat zijn eigen baas er anders over denkt. Vraag: “Wie moet hier nog meer achter staan?” Een stakeholdermap met formele en informele invloed, zoals in Intake (Wie beslist, wie kan het stoppen), helpt.\n\nBlijft de toezegging liggen, bespreek het dan eerst onder vier ogen, met feiten: “We spraken af dat de planners op 1 maart vrij waren. Ze zijn er niet. Wat is er veranderd?”",
-        "Komt er dan nog niks, dan gaat het terug naar de stuurgroep als feit, niet als beschuldiging: “Het besluit van februari is niet uitgevoerd; dit is het gevolg. Houden we het besluit, of passen we het aan?”\n\nDe grens: speel zelf geen spelletjes, geen geruchten en geen coalities achter iemands rug. Waar experts over twisten: hoort politiek bij het vak, of is het een teken van een slecht ingericht project? Een scherpe vraag: “Wat verliest hij als dit lukt?”"
+      "parts": [
+        {
+          "id": "veto",
+          "title": "Het stille veto",
+          "teach": [
+            "Op managementniveau blokkeren mensen zelden openlijk. Ze zeggen ja in het overleg en doen daarna niks. Dat heet wel een stil veto (pocket veto): het besluit is genomen, maar wie het moet uitvoeren, houdt het tegen door niet te handelen.\n\nHet is lastiger dan open weerstand, want er is niks om op te reageren. Ga niet meteen uit van kwade wil: vaak wil iemand in het openbaar geen nee zeggen tegen de eigen baas. Op de werkvloer heet dit passieve weerstand."
+          ],
+          "why": [
+            "Wie niet openlijk nee durft te zeggen tegen een baas, zegt ja en doet niets. Er is dan geen bezwaar om op te reageren, dus kost het meer moeite dan open weerstand."
+          ],
+          "simpler": [
+            "Denk aan een koorlid dat op de vergadering instemt met een extra repetitie en daarna nooit komt opdagen. Niemand heeft nee gehoord, en toch gebeurt het niet."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "signals",
+          "title": "Signalen herkennen",
+          "teach": [
+            "Signalen: algemene toezeggingen (“we gaan ermee aan de slag”) zonder naam en datum; besluiten die in het verslag anders klinken dan in de kamer; het overleg na het overleg, waar mensen op de gang hun echte mening delen; steeds nieuwe vragen om “nog even uit te zoeken”.\n\nWat het vaak drijft: het besluit kost die persoon iets (mensen, budget, status), en dat is in het overleg niet besproken."
+          ],
+          "why": [
+            "Een besluit dat iemand iets kost, zonder dat dat in het overleg is besproken, blijft ondergronds bezwaar. Je ziet het aan vage toezeggingen en verschillende versies, omdat het echte gesprek elders gevoerd wordt."
+          ],
+          "simpler": [
+            "Denk aan een vriend die steeds zegt: “Ik kijk of ik kan,” maar nooit een dag noemt. Zonder datum betekent het meestal dat het niet gaat gebeuren."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        },
+        {
+          "id": "specific",
+          "title": "Maak toezeggingen specifiek",
+          "teach": [
+            "Maak toezeggingen specifiek. Na elk besluit: wie doet wat, voor wanneer, en hoe zien we dat het gebeurd is? Lees het hardop voor en zet het dezelfde dag op papier. Een specifieke toezegging maakt van een vage ja een afspraak, of brengt het bezwaar alsnog op tafel.\n\nWerk vooraf. Grote besluiten win je in gesprekken vóór de stuurgroep, met nemawashi (Japans voor: elk lid vooraf even polsen). Vraag daar: “Wat kost dit jouw afdeling?”"
+          ],
+          "why": [
+            "Een naam, een datum en een zichtbaar resultaat maken van een vage ja een afspraak die je kunt controleren. Wie dat niet wil vastleggen, laat zien dat er een bezwaar is dat nog op tafel moet."
+          ],
+          "simpler": [
+            "Denk aan een etentje waar iedereen zegt iets mee te nemen. Wie zegt “ik zorg voor het dessert, vóór het eten” komt ermee. Wie zegt “ik kijk wel” komt met niets."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "decider",
+          "title": "De echte beslisser",
+          "teach": [
+            "Zoek de echte beslisser. Soms blokkeert iemand omdat de eigen baas er anders over denkt. Vraag: “Wie moet hier nog meer achter staan?” Een stakeholdermap, een overzicht van wie formele en informele invloed heeft, helpt.\n\nBlijft de toezegging liggen, bespreek het dan eerst onder vier ogen, met feiten: “We spraken af dat de planners op 1 maart vrij waren. Ze zijn er niet. Wat is er veranderd?”"
+          ],
+          "why": [
+            "Soms staat iemand achter het besluit, maar niet de baas van die persoon. Zolang je niet weet wie echt beslist, praat je met de verkeerde en blijft de toezegging liggen."
+          ],
+          "simpler": [
+            "Denk aan een kind dat wil blijven slapen bij een vriendje. De ouder aarzelt, omdat de andere ouder er anders over denkt. Pas als je weet wie echt beslist, weet je met wie je moet praten."
+          ],
+          "ask": [
+            "r6"
+          ]
+        },
+        {
+          "id": "back",
+          "title": "Terug naar de stuurgroep",
+          "teach": [
+            "Komt er dan nog niks, dan gaat het terug naar de stuurgroep als feit, niet als beschuldiging: “Het besluit van februari is niet uitgevoerd; dit is het gevolg. Houden we het besluit, of passen we het aan?”\n\nDe grens: speel zelf geen spelletjes, geen geruchten en geen coalities achter iemands rug. Waar experts over twisten: hoort politiek bij het vak, of is het een teken van een slecht ingericht project? Een scherpe vraag: “Wat verliest de ander als dit lukt?”"
+          ],
+          "why": [
+            "Een feit met gevolg legt de keuze bij wie mag beslissen, zonder dat iemand wordt beschuldigd. Een beschuldiging of een omweg via roddels schaadt vertrouwen en maakt van het besluit een strijd om personen."
+          ],
+          "simpler": [
+            "Denk aan een tennisclub waar een bestuurslid steeds niet doet wat is afgesproken. Het bestuur bespreekt het als feit: “Dit is afgesproken, dit is er gebeurd. Houden we het besluit?” Zo gaat het over de afspraak, niet over de persoon."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 11 bij een zuivelfabriek. In de stuurgroep van februari besloot het managementteam dat de technische dienst twee monteurs vrijmaakt om de omstellingen op de verpakkingslijnen te verkorten. Het hoofd technische dienst, Erik, knikte. Nu is het half maart. De monteurs zijn er niet. Erik zegt: “We zijn ermee bezig, maar de storingen gaan voor.”\n\nEen ploegleider vertelt je dat Erik na de stuurgroep tegen zijn mensen zei: “Dat project waait wel over.” Eriks baas, de plantmanager, is ook je sponsor.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Dit lijkt een stil veto. Speel het niet via de ploegleider, en ga niet meteen naar de plantmanager.\n\nVraag Erik om een gesprek onder vier ogen, met feiten: “In februari spraken we twee monteurs af vanaf 1 maart. Ze zijn er niet. Wat kost dit jouw dienst?” Waarschijnlijk komt het echte bezwaar dan op tafel: de storingen lopen op en hij wordt daarop afgerekend.\n\nMaak het specifiek: wie, vanaf welke datum, en wat er gebeurt bij een grote storing. Lukt dat niet, zeg hem dan dat je het in de volgende stuurgroep als feit terugbrengt: “Het besluit is niet uitgevoerd. Houden we het, of passen we het aan?” Dan kiest de plantmanager, met Erik erbij."
+          },
+          "ask": [
+            "r2",
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 11 bij een zuivelfabriek. In de stuurgroep van februari besloot het managementteam dat de technische dienst twee monteurs vrijmaakt om de omstellingen op de verpakkingslijnen te verkorten. Het hoofd technische dienst, Erik, knikte. Nu is het half maart. De monteurs zijn er niet. Erik zegt: “We zijn ermee bezig, maar de storingen gaan voor.”\n\nEen ploegleider vertelt je dat Erik na de stuurgroep tegen zijn mensen zei: “Dat project waait wel over.” Eriks baas, de plantmanager, is ook je sponsor.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Dit lijkt een stil veto. Speel het niet via de ploegleider, en ga niet meteen naar de plantmanager.\n\nVraag Erik om een gesprek onder vier ogen, met feiten: “In februari spraken we twee monteurs af vanaf 1 maart. Ze zijn er niet. Wat kost dit jouw dienst?” Waarschijnlijk komt het echte bezwaar dan op tafel: de storingen lopen op en hij wordt daarop afgerekend.\n\nMaak het specifiek: wie, vanaf welke datum, en wat er gebeurt bij een grote storing. Lukt dat niet, zeg hem dan dat je het in de volgende stuurgroep als feit terugbrengt: “Het besluit is niet uitgevoerd. Houden we het, of passen we het aan?” Dan kiest de plantmanager, met Erik erbij."
-      },
       "said": "Wat je hoort in projecten: “Ja, ja, prima, doen we. Stuur me de details maar even.”",
       "recall": [
         {
@@ -2277,6 +2608,67 @@ export default {
           ],
           "answer": "Geen geruchten of coalities achter iemands rug",
           "why": "Gesprekken vooraf zijn open werk; spelletjes achter iemands rug kosten je je geloofwaardigheid."
+        },
+        {
+          "q": "Een manager knikt in de stuurgroep en doet daarna niets. Wat is de nuttigste eerste gedachte?",
+          "options": [
+            "Misschien durft de ander in het openbaar geen nee te zeggen",
+            "Dit is kwade wil en moet meteen worden aangepakt door de sponsor",
+            "Het besluit was blijkbaar niet belangrijk genoeg voor deze afdeling",
+            "Het besluit lost zichzelf wel op als je rustig afwacht"
+          ],
+          "answer": "Misschien durft de ander in het openbaar geen nee te zeggen",
+          "why": "Wie ervan uitgaat dat kwade wil de oorzaak is, gaat de strijd aan. Wie de reden zoekt, vindt vaak een bezwaar dat besproken kan worden."
+        },
+        {
+          "q": "Na een stuurgroep valt je iets op in het gedrag van een manager. Welk signaal past het best bij een stil veto?",
+          "options": [
+            "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
+            "Een open bezwaar met argumenten tijdens de stuurgroep",
+            "Een verslag dat weergeeft wat de kamer heeft besloten",
+            "Een manager die zelf een datum en een naam noemt bij het besluit"
+          ],
+          "answer": "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
+          "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open."
+        },
+        {
+          "q": "Je vermoedt dat een manager blokkeert omdat de eigen baas er anders over denkt. Wat doe je eerst?",
+          "options": [
+            "Vragen wie er nog meer achter dit besluit moet staan",
+            "De baas van de manager rechtstreeks benaderen",
+            "De manager in de stuurgroep erop aanspreken",
+            "Het vermoeden delen met collega’s op de gang"
+          ],
+          "answer": "Vragen wie er nog meer achter dit besluit moet staan",
+          "why": "Eerst moet je weten wie echt beslist. Pas dan weet je met wie je moet praten, zonder iemand te omzeilen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de stappen bij een toezegging die blijft liggen in volgorde.",
+          "kind": "order",
+          "items": [
+            "De toezegging specifiek maken en vastleggen",
+            "Onder vier ogen bespreken, met feiten",
+            "Als feit terugbrengen naar de stuurgroep"
+          ],
+          "why": "Eerst maak je de afspraak scherp, dan geef je de ander de kans om te reageren, en pas daarna ga je openbaar naar de stuurgroep."
+        },
+        {
+          "q": "Welke signalen wijzen op een stil veto? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Besluiten klinken in het verslag anders dan in de kamer",
+            "Een open bezwaar met argumenten",
+            "Toezeggingen zonder naam en datum",
+            "Een manager die voor het besluit al begint",
+            "Een afdeling die de resultaten deelt"
+          ],
+          "answers": [
+            "Besluiten klinken in het verslag anders dan in de kamer",
+            "Toezeggingen zonder naam en datum"
+          ],
+          "why": "Een stil veto laat zich zien in vaagheid en verschillende versies van het besluit, niet in open bezwaar of vooruitlopen op de afspraak."
         }
       ],
       "situation": {
@@ -2338,19 +2730,97 @@ export default {
           "why": "Een keuze tussen de doelen van twee afdelingen hoort bij wie boven beide staat."
         }
       ],
-      "teach": [
-        "Een lastige vorm van vastzitten: twee afdelingen die allebei gelijk hebben. Planning wil stabiele weken, verkoop wil spoed kunnen aannemen. Onderhoud wil stilstand inplannen, productie wil draaien. Dat is geen karakterprobleem: elk stuurt op zijn eigen KPI, het getal waarop hij wordt afgerekend.\n\nHet gevolg heet suboptimalisatie (local optimisation): elk onderdeel doet het beste voor zichzelf, en het geheel lijdt. Hoe verkeerde prikkels ontstaan, behandelt Sturen op prestaties (Gaming en verkeerde prikkels).",
-        "Wat niet werkt: eindeloos bemiddelen, of een compromis dat geen van beiden steunt. Pas ook op voor pendeldiplomatie (shuttle diplomacy): jij die tussen de kamers heen en weer loopt met boodschappen. Dan word jij het probleem, en hoort elk hoofd een gekleurde versie van de ander.\n\nHet gesprek over belangen in plaats van standpunten ken je uit Uitvoeren (Conflict en het lastige gesprek). Lost dat het niet op, dan is het een keuze die boven hen ligt.",
-        "Dan escaleer je samen: beide hoofden gaan met één A4 naar hun gezamenlijke baas, de eerste persoon boven hen allebei. Dat heet gezamenlijk escaleren. Op het A4: beide standpunten in hun eigen woorden, wat elke keuze doet met de doelen van het geheel, en de vraag.\n\nLaat beide hoofden het A4 goedkeuren voordat het naar boven gaat. Dan escaleer je geen persoon, maar een keuze.",
-        "Help de keuze met een gedeelde maatstaf, een getal dat boven beide afdelingen staat, zoals leverbetrouwbaarheid naar de klant of kosten per product. Laat met cijfers zien wat elke optie daarmee doet.\n\nVaak is de echte oplossing structureel: de KPI van een afdeling aanpassen, of een gedeeld doel invoeren. Dat kan alleen de gezamenlijke baas. Jij levert het inzicht; zij besluit.",
-        "Typische fouten: de baas alleen benaderen, zodat een van beiden zich verraden voelt; de keuze zo verpakken dat jouw voorkeur wint; of wachten tot de deadline de keuze maakt.\n\nWaar experts over twisten: geeft een consultant hier advies, of organiseert hij alleen het besluit? Een gangbaar midden: geef je advies, maar apart van de opties, zodat die eerlijk vergeleken worden. Een scherpe vraag: “Welk getal willen ze allebei verbeteren?”"
+      "parts": [
+        {
+          "id": "clash",
+          "title": "Twee afdelingen, beide gelijk",
+          "teach": [
+            "Een lastige vorm van vastzitten: twee afdelingen die allebei gelijk hebben. Planning wil stabiele weken, verkoop wil spoed kunnen aannemen. Onderhoud wil stilstand inplannen, productie wil draaien. Dat is geen karakterprobleem: elk stuurt op zijn eigen KPI, het getal waarop hij wordt afgerekend.\n\nHet gevolg heet suboptimalisatie (local optimisation): elk onderdeel doet het beste voor zichzelf, en het geheel lijdt. Zo’n getal kan mensen aanzetten tot gedrag dat het geheel schaadt: een verkeerde prikkel."
+          ],
+          "why": [
+            "Elke afdeling stuurt op haar eigen getal, en dat getal beloont gedrag dat voor de afdeling goed is. Als de getallen botsen, wint elk deel terwijl het geheel verliest."
+          ],
+          "simpler": [
+            "Denk aan een wasserij waar de wasafdeling beloond wordt voor snelheid en de strijkafdeling voor foutloos werk. Allebei doen wat de beloning vraagt, maar de klant krijgt snel gewassen kleren vol kreukels."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "nowork",
+          "title": "Wat niet werkt",
+          "teach": [
+            "Wat niet werkt: eindeloos bemiddelen, of een compromis dat geen van beiden steunt. Pas ook op voor pendeldiplomatie (shuttle diplomacy): jij die tussen de kamers heen en weer loopt met boodschappen. Dan word jij het probleem, en hoort elk hoofd een gekleurde versie van de ander.\n\nProbeer eerst een gesprek over belangen in plaats van standpunten: wat heeft ieder echt nodig? Lost dat het niet op, dan is het een keuze die boven hen ligt."
+          ],
+          "why": [
+            "Bij pendelen loopt elke boodschap door jouw filter, dus niemand hoort de ander rechtstreeks. Dan groeit het wantrouwen en word jij zelf een partij in het conflict."
+          ],
+          "simpler": [
+            "Denk aan een scheidsrechter die met boodschappen van de ene bankzijde naar de andere loopt. Elke kant hoort een gekleurd verhaal, en de scheidsrechter wordt zelf het probleem."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "joint",
+          "title": "Samen escaleren",
+          "teach": [
+            "Dan escaleer je samen: beide hoofden gaan met één A4 naar hun gezamenlijke baas, de eerste persoon boven hen allebei. Dat heet gezamenlijk escaleren. Op het A4: beide standpunten in hun eigen woorden, wat elke keuze doet met de doelen van het geheel, en de vraag.\n\nLaat beide hoofden het A4 goedkeuren voordat het naar boven gaat. Dan escaleer je geen persoon, maar een keuze."
+          ],
+          "why": [
+            "Alleen wie boven beide afdelingen staat kan kiezen tussen hun doelen. Als beide hoofden de pagina goedkeuren, gaat het over de keuze en voelt niemand zich verraden."
+          ],
+          "simpler": [
+            "Denk aan buren die het oneens zijn over een heg en samen naar de gemeente gaan met een briefje waarop beide standpunten staan. De gemeente ziet beide kanten, en niemand heeft achter de ander om gehandeld."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 9 bij een netbeheerder, in het project om een gereedheidscheck (readiness check) in te voeren, een controle of een klus echt klaar is om uit te voeren. De sponsor koos een doel: afzeggingen onder 8%, vrijgeven hooguit 2 dagen langer. Toch zit het weer vast.\n\nHet hoofd planning wil dat de planners de check doen; het hoofd uitvoering wil dat de ploegleiders hem doen. Elk zegt: “Bij de ander wordt het niks.” Planning wordt afgerekend op vrijgavetijd, uitvoering op productieve uren van de ploegen. Beiden vallen onder de directeur netbeheer.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Stop met heen en weer lopen; dat is pendeldiplomatie. Voer eerst één gesprek met beide hoofden samen over hun belangen: planning vreest langere vrijgavetijd, uitvoering verloren ploeguren.\n\nKomen ze er niet uit, escaleer dan samen. Eén A4 voor de directeur netbeheer, hun gezamenlijke baas: beide opties in hun eigen woorden, en per optie wat het doet met de gedeelde maatstaf, het percentage afzeggingen, plus vrijgavetijd en ploeguren. Beide hoofden keuren het A4 goed.\n\nZet je advies apart onderaan. Wijs erop dat de KPI’s botsen; misschien moeten beide afdelingen ook op afzeggingen worden afgerekend. Dat besluit ligt bij de directeur."
+          },
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Een gedeelde maatstaf",
+          "teach": [
+            "Help de keuze met een gedeelde maatstaf, een getal dat boven beide afdelingen staat, zoals leverbetrouwbaarheid naar de klant of kosten per product. Laat met cijfers zien wat elke optie daarmee doet.\n\nVaak is de echte oplossing structureel: de KPI van een afdeling aanpassen, of een gedeeld doel invoeren. Dat kan alleen de gezamenlijke baas. Jij levert het inzicht; de gezamenlijke baas besluit."
+          ],
+          "why": [
+            "Zolang elk hoofd een eigen getal heeft, vergelijkt niemand dezelfde dingen. Een getal boven beide laat zien wat elke optie voor het geheel doet, en een aangepaste KPI haalt de botsing zelf weg."
+          ],
+          "simpler": [
+            "Denk aan een kookwedstrijd waar de ene jury op smaak let en de andere op uiterlijk. Pas met een gedeeld puntensysteem kunnen de juryleden zinvol kiezen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typische fouten",
+          "teach": [
+            "Typische fouten: de baas alleen benaderen, zodat een van beiden zich verraden voelt; de keuze zo verpakken dat jouw voorkeur wint; of wachten tot de deadline de keuze maakt.\n\nWaar experts over twisten: geeft een consultant hier advies, of organiseert een consultant alleen het besluit? Een gangbaar midden: geef je advies, maar apart van de opties, zodat die eerlijk vergeleken worden. Een scherpe vraag: “Welk getal willen ze allebei verbeteren?”"
+          ],
+          "why": [
+            "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om gebeurd. Een verpakte keuze of wachten op de deadline haalt de eerlijke keuze weg, dus wie moet kiezen krijgt geen eerlijk beeld."
+          ],
+          "simpler": [
+            "Denk aan een kind dat bij een schoolconflict de juf apart het verhaal vertelt, zonder dat het andere kind het weet. Dat andere kind voelt zich verraden, ook al klopte het verhaal."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 9 bij een netbeheerder, in het project over de gereedheidscheck (readiness check) uit Het probleem benoemen. De sponsor koos een doel: afzeggingen onder 8%, vrijgeven hooguit 2 dagen langer. Toch zit het weer vast.\n\nHet hoofd planning wil dat zijn planners de check doen; het hoofd uitvoering wil dat de ploegleiders hem doen. Elk zegt: “Bij de ander wordt het niks.” Planning wordt afgerekend op vrijgavetijd, uitvoering op productieve uren van de ploegen. Beiden vallen onder de directeur netbeheer.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Stop met heen en weer lopen; dat is pendeldiplomatie. Voer eerst één gesprek met beide hoofden samen over hun belangen: planning vreest langere vrijgavetijd, uitvoering verloren ploeguren.\n\nKomen ze er niet uit, escaleer dan samen. Eén A4 voor de directeur netbeheer, hun gezamenlijke baas: beide opties in hun eigen woorden, en per optie wat het doet met de gedeelde maatstaf, het percentage afzeggingen, plus vrijgavetijd en ploeguren. Beide hoofden keuren het A4 goed.\n\nZet je advies apart onderaan. Wijs erop dat de KPI’s botsen; misschien moeten beide afdelingen ook op afzeggingen worden afgerekend. Dat besluit ligt bij de directeur."
-      },
       "said": "Wat je hoort in projecten: “Als het bij mij komt te liggen, wordt het niks. Vraag het hem maar, maar je weet wat hij zegt.”",
       "recall": [
         {
@@ -2396,6 +2866,56 @@ export default {
           ],
           "answer": "Een KPI aanpassen of een gedeeld doel invoeren",
           "why": "Zolang de getallen botsen, blijven de mensen botsen."
+        },
+        {
+          "q": "Je loopt dagelijks tussen twee hoofden heen en weer met boodschappen over het project. Wat gaat er vaak mis?",
+          "options": [
+            "Elk hoofd hoort een gekleurde versie, en jij wordt het probleem",
+            "Beide hoofden krijgen te veel overleg met elkaar",
+            "De gezamenlijke baas hoort er te laat van",
+            "Het project krijgt te veel aandacht van het management"
+          ],
+          "answer": "Elk hoofd hoort een gekleurde versie, en jij wordt het probleem",
+          "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
+        },
+        {
+          "q": "Een van de twee hoofden voelt zich verraden nadat je de keuze bij hun baas hebt neergelegd. Wat is de meest waarschijnlijke oorzaak?",
+          "options": [
+            "Je ging naar de baas zonder dat zij het A4 kenden",
+            "Je hebt de keuze eerlijk met cijfers onderbouwd",
+            "Je gaf je advies apart onder de opties",
+            "De baas stond boven beide afdelingen van het bedrijf"
+          ],
+          "answer": "Je ging naar de baas zonder dat zij het A4 kenden",
+          "why": "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om. Samen escaleren voorkomt dat."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de stappen bij een conflict tussen twee afdelingen in volgorde.",
+          "kind": "order",
+          "items": [
+            "Een gesprek over belangen met beide hoofden",
+            "Samen een A4 opstellen met beide standpunten",
+            "Beide hoofden keuren het A4 goed",
+            "Het A4 naar de gezamenlijke baas brengen"
+          ],
+          "why": "Eerst zoek je of het zonder baas kan, dan leg je de keuze eerlijk vast, dan wordt het gedeeld en pas daarna gaat het omhoog."
+        },
+        {
+          "q": "Welke aanpakken maken het conflict tussen twee afdelingen erger? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Beide hoofden het A4 laten goedkeuren",
+            "Zonder de hoofden naar de baas stappen",
+            "Pendelen tussen de kamers met boodschappen",
+            "Een gedeeld getal gebruiken om te vergelijken"
+          ],
+          "answers": [
+            "Zonder de hoofden naar de baas stappen",
+            "Pendelen tussen de kamers met boodschappen"
+          ],
+          "why": "Wie achter de rug om escaleert of als tussenpersoon boodschappen draagt, maakt het wantrouwen groter in plaats van kleiner."
         }
       ],
       "situation": {

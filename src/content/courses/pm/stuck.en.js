@@ -1972,26 +1972,103 @@ export default {
         {
           "q": "A department head whose support you need says “yes” in every meeting, but does nothing. What is the best first step?",
           "options": [
-            "Call him out on it in the next meeting",
+            "Call them out on it in the next meeting",
             "Go straight to the sponsor with the problem",
-            "Ask him for a one-on-one conversation and listen",
-            "Work around him through his own people"
+            "Ask them for a one-on-one conversation and listen",
+            "Work around them through their own people"
           ],
-          "answer": "Ask him for a one-on-one conversation and listen",
-          "why": "First understand why he is not cooperating; calling him out in the group or escalating usually makes it worse."
+          "answer": "Ask them for a one-on-one conversation and listen",
+          "why": "First understand why they are not cooperating; calling them out in the group or escalating usually makes it worse."
         }
       ],
-      "teach": [
-        "A blocker is someone whose support you need and who does not give it: a department head who frees up nobody, a planner who ignores the new rule. Blocking rarely comes as a hard no. Usually you see delay, silence, or “good idea, but not right now”.\n\nThe first reflex is to push, or to work around them. Both usually make it worse. Start by understanding why, and first rule out plain capacity, as in Run (Leading without authority).",
-        "Rick Maurer, an American change consultant, distinguishes three levels of resistance, among others in his book Why Don’t You Want What I Want? (2002). Resistance here means: not cooperating with a change, openly or quietly.\n\nLevel 1, “I don’t get it”: information is missing. Level 2, “I don’t like it”: an emotional reaction, such as fear of losing status or work. Level 3, “I don’t like you”: it is about the relationship, with you or with whoever you represent.",
-        "Each level asks for something different. Level 1: explanation, numbers, showing. Level 2: listening to what someone fears, and seeing what you can do about it. Level 3: building trust, keeping small promises, or letting someone else have the conversation.\n\nThe classic mistake: treating level 2 or 3 as level 1, and giving yet another presentation. More explanation to someone who feels threatened sounds like pressure.",
-        "You have the conversation one-on-one, not in the group. Open with a fact and a question: “The planners haven’t been freed up yet. What makes it difficult?” Listen, and summarise what you hear.\n\nA strong question: “What would have to change for you to be able to support this?” An objection is often a condition in disguise. If the objection is fair, adjust the plan; that is not a loss.",
-        "Only if the conversation does not work do you escalate, and you tell him first: “I’m taking this to the sponsor, because we aren’t solving it together.”\n\nResistance on the shop floor at a go-live is covered in Land (Working with resistance); here it is about one person whose yes you need. What experts argue about: is “resistance” a useful word, or a label that puts the blame on the other person? A sharp question for yourself: “What is he right about?”"
+      "parts": [
+        {
+          "id": "recognise",
+          "title": "What blocking looks like",
+          "teach": [
+            "A blocker is someone whose support you need and who does not give it: a department head who frees up nobody, a planner who ignores the new rule. Blocking rarely comes as a hard no. Usually you see delay, silence, or “good idea, but not right now”.\n\nThe first reflex is to push, or to work around them. Both usually make it worse. Start by understanding why, and first rule out plain capacity: does the other person even have time to cooperate?"
+          ],
+          "why": [
+            "Whoever does not dare to say no puts things off. Delay and silence let a decision stall without anyone rejecting it, so there is nothing to respond to."
+          ],
+          "simpler": [
+            "Think of a band member who says at every rehearsal: “It’ll be fine, I’ll learn the song,” and never does. No clear no ever comes, but nothing happens either."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "levels",
+          "title": "Three levels of resistance",
+          "teach": [
+            "Rick Maurer, an American change consultant, distinguishes three levels of resistance, among others in his book Why Don’t You Want What I Want? (2002). Resistance here means: not cooperating with a change, openly or quietly.\n\nLevel 1, “I don’t get it”: information is missing. Level 2, “I don’t like it”: an emotional reaction, such as fear of losing status or work. Level 3, “I don’t like you”: it is about the relationship, with you or with whoever you represent."
+          ],
+          "why": [
+            "Resistance has different causes: missing information, a feeling of loss or a poor relationship. Whoever does not tell the causes apart answers a different question and gets nowhere."
+          ],
+          "simpler": [
+            "Think of someone who refuses a new phone. Maybe the menu makes no sense to them, they think it is ugly or they distrust the seller. Three reasons call for three different answers."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "The right answer per level",
+          "teach": [
+            "Each level asks for something different. Level 1: explanation, numbers, showing. Level 2: listening to what someone fears, and seeing what you can do about it. Level 3: building trust, keeping small promises, or letting someone else have the conversation.\n\nThe classic mistake: treating level 2 or 3 as level 1, and giving yet another presentation. More explanation to someone who feels threatened sounds like pressure."
+          ],
+          "why": [
+            "More explanation only fixes lack of understanding. With fear or distrust a presentation feels like pressure, so the other person pulls back instead of thinking along."
+          ],
+          "simpler": [
+            "Think of someone who is afraid of water and will not swim. Another explanation about the depth does not help. Sitting calmly by the pool and taking small steps does."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "talk",
+          "title": "The one-on-one talk",
+          "teach": [
+            "You have the conversation one-on-one, not in the group. Open with a fact and a question: “The planners haven’t been freed up yet. What makes it difficult?” Listen, and summarise what you hear.\n\nA strong question: “What would have to change for you to be able to support this?” An objection is often a condition in disguise. If the objection is fair, adjust the plan; that is not a loss."
+          ],
+          "why": [
+            "In a group someone has to save face and so does not say what really holds them back. One-on-one that pressure falls away, and a fact with a question invites an honest answer."
+          ],
+          "simpler": [
+            "Think of a colleague who keeps postponing an appointment. You walk to the car park together and ask: “What makes this difficult?” Then you hear a reason you never hear in the group."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 4 at a grid operator. Your project should reduce cancellations of planned jobs. The head of work preparation, Ronald, was going to free up two work preparers, who get jobs ready, one day a week. Three weeks later: nothing. In the meeting he keeps saying: “It’ll be fine.”\n\nYou ask him for coffee, one-on-one: “The two work preparers haven’t been freed up yet. What makes it difficult?” He hesitates, then: “My people get blamed for every cancellation. Your project is going to put that in black and white.”\n\nThat is level 2: fear, not lack of understanding. You summarise and ask what he needs. Agreement: the numbers are about the chain, not about individuals, and he sees them first. The following Monday the two are freed up."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "escalate",
+          "title": "Tell first, then escalate",
+          "teach": [
+            "Only if the conversation does not work do you escalate, and you tell them first: “I’m taking this to the sponsor, because we aren’t solving it together.”\n\nThis is not about resistance from a whole group after a go-live, but about one person whose yes you need. What experts argue about: is “resistance” a useful word, or a label that puts the blame on the other person? A sharp question for yourself: “What is the other person right about?”"
+          ],
+          "why": [
+            "Someone who hears it is going to the sponsor can still respond and does not feel ambushed. Escalating without saying so breaks trust, and then the relationship you need is gone."
+          ],
+          "simpler": [
+            "Think of a tenant who tells the landlord in advance: “If the nuisance continues, I will go to the housing association.” That is fair and leaves room. Going to the association without saying anything feels like a stab in the back."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 4 at a grid operator. Your project should reduce cancellations of planned jobs. The head of work preparation, Ronald, was going to free up two work preparers, who get jobs ready, one day a week. Three weeks later: nothing. In the meeting he keeps saying: “It’ll be fine.”\n\nYou ask him for coffee, one-on-one: “The two work preparers haven’t been freed up yet. What makes it difficult?” He hesitates, then: “My people get blamed for every cancellation. Your project is going to put that in black and white.”\n\nThat is level 2: fear, not lack of understanding. You summarise and ask what he needs. Agreement: the numbers are about the chain, not about individuals, and he sees them first. The following Monday the two are freed up."
-      },
       "said": "What you hear on projects: “Good idea, really. Just not right now, we’re simply too busy.”",
       "recall": [
         {
@@ -2006,12 +2083,12 @@ export default {
           "why": "Not understanding points to missing information; explanation and numbers help then."
         },
         {
-          "q": "A manager fears the project will make his department look bad. What helps least?",
+          "q": "A manager fears the project will make their department look bad. What helps least?",
           "options": [
-            "Listening to what he really fears",
+            "Listening to what they really fear",
             "Agreeing how the numbers will be presented",
             "Giving yet another presentation on the benefits",
-            "Letting him see the numbers first"
+            "Letting them see the numbers first"
           ],
           "answer": "Giving yet another presentation on the benefits",
           "why": "This is level 2, fear. More explanation then feels like pressure."
@@ -2022,21 +2099,68 @@ export default {
             "Because it is quicker than in a group",
             "Because the sponsor must not know about it",
             "Because the charter says so",
-            "Because in a group he has to save face"
+            "Because in a group they have to save face"
           ],
-          "answer": "Because in a group he has to save face",
-          "why": "Alone he is more honest about what holds him back."
+          "answer": "Because in a group they have to save face",
+          "why": "Alone they are more honest about what holds them back."
         },
         {
           "q": "The conversation gets you nowhere. What do you do before escalating to the sponsor?",
           "options": [
-            "Tell him yourself first",
-            "Approach his people directly",
+            "Tell them yourself first",
+            "Approach their people directly",
             "Give it a few weeks to see if it improves",
             "Raise it in the team meeting"
           ],
-          "answer": "Tell him yourself first",
-          "why": "Escalating without telling him damages trust for good."
+          "answer": "Tell them yourself first",
+          "why": "Escalating without telling them damages trust for good."
+        },
+        {
+          "q": "A planner keeps saying “good idea, but not right now” and the new rule goes nowhere. What is this usually?",
+          "options": [
+            "Blocking by delay and silence, not a hard no",
+            "An open refusal that you have to fight head on",
+            "Proof that the idea itself was badly chosen",
+            "A sign that the planner already knows the rule"
+          ],
+          "answer": "Blocking by delay and silence, not a hard no",
+          "why": "Whoever does not dare to say no puts things off. Delay and silence let a decision stall without anyone rejecting it."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each statement to the response that fits best.",
+          "kind": "match",
+          "pairs": [
+            [
+              "“I don’t see why we are doing this”",
+              "Explanation and numbers"
+            ],
+            [
+              "“This makes my department look bad”",
+              "Listening to what the other fears"
+            ],
+            [
+              "“I would rather hear this from someone else”",
+              "Building trust with small promises"
+            ]
+          ],
+          "why": "Each kind of resistance has its own cause: missing information, fear or a poor relationship. The response has to fit that cause."
+        },
+        {
+          "q": "Which responses fit a blocker who feels threatened? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "Yet another presentation on the benefits",
+            "Listening to what the other fears",
+            "Calling the other person out in the meeting",
+            "Asking what would have to change to support it"
+          ],
+          "answers": [
+            "Listening to what the other fears",
+            "Asking what would have to change to support it"
+          ],
+          "why": "Someone who feels threatened gains more from being heard than from more explanation, and a condition shows what would make support possible."
         }
       ],
       "situation": {
@@ -2090,25 +2214,103 @@ export default {
           "q": "An angry client director demands you deliver two weeks earlier. What is the riskiest response?",
           "options": [
             "Asking what is driving the new date",
-            "Agreeing on the spot to calm him down",
+            "Agreeing on the spot to calm them down",
             "Saying you’ll come back with options by the end of the day",
             "Checking with your own manager"
           ],
-          "answer": "Agreeing on the spot to calm him down",
+          "answer": "Agreeing on the spot to calm them down",
           "why": "A promise made under pressure that you can’t keep turns a hard moment into a broken commitment."
         }
       ],
-      "teach": [
-        "When a client pushes hard, your first job is to slow down. Don’t defend, don’t promise.\n\nAcknowledge the pressure: “I hear this is urgent for you.” Then name a call-back moment: “Let me look at what’s realistic and call you back at 18:00.” A calm consultant who comes back with options is worth more than a quick yes.",
-        "Facts first. What exactly was agreed? What is the status? What changed, for them or for you? Write it down before you call back.\n\nOften the pressure comes from above them: a board meeting, a customer complaint. Ask: “What do you need to show on Monday?” The real need, what they must actually achieve, is often smaller than the demand.",
-        "Separate the demand from the options. Rarely is it all or nothing.\n\nCan part go live? Can the board see results instead of a go-live, the day the new way of working starts for real? What is the risk of going faster, and who carries it?\n\nBring two or three options with your recommendation, like you would in any decision.",
-        "The steering group, where the sponsor and senior managers decide, is your ally. Trade-offs between time, scope and risk belong there, not in a corridor with one angry manager.\n\nAnd tell your own manager before the client does. If the client escalates to your partner, the senior co-owner of your firm who answers for this client, you want the partner to hear it from you first.",
-        "Sometimes the client is right and you did slip. Then own it quickly and plainly, and say what you’re doing about it.\n\nTypical failures: a yes on the phone that you regret by Monday, or defending so hard you win the argument and lose the client. A sharp question for the call-back: “What happens on Monday if we change nothing?”"
+      "parts": [
+        {
+          "id": "slow",
+          "title": "Slow things down",
+          "teach": [
+            "When a client pushes hard, your first job is to slow down. Don’t defend, don’t promise.\n\nAcknowledge the pressure: “I hear this is urgent for you.” Then name a call-back moment: “Let me look at what’s realistic and call you back at 18:00.” A calm consultant who comes back with options is worth more than a quick yes."
+          ],
+          "why": [
+            "Pressure forces a quick answer, and a quick answer is often a promise you cannot keep. By acknowledging and naming a moment, you win time without the client feeling ignored."
+          ],
+          "simpler": [
+            "Think of an agent at an airport desk dealing with an angry traveller. The agent defends nothing and promises nothing, but says: “I hear this is upsetting. I will find out what is possible and come back to you.” That is how the tension drops."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "need",
+          "title": "The real need",
+          "teach": [
+            "Facts first. What exactly was agreed? What is the status? What changed, for them or for you? Write it down before you call back.\n\nOften the pressure comes from above them: a board meeting, a customer complaint. Ask: “What do you need to show on Monday?” The real need, what they must actually achieve, is often smaller than the demand."
+          ],
+          "why": [
+            "Behind a demand there is often something that someone has to show to someone else. Once you know that, you can deliver that, and it is usually less than the demand."
+          ],
+          "simpler": [
+            "Think of a customer who shouts that the order must come today. If you ask why, it is about the birthday party on Saturday, and part of the order is enough."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "options",
+          "title": "Separate demand and options",
+          "teach": [
+            "Separate the demand from the options. Rarely is it all or nothing.\n\nCan part go live? Can the board see results instead of a go-live, the day the new way of working starts for real? What is the risk of going faster, and who carries it?\n\nBring two or three options with your recommendation, like you would in any decision."
+          ],
+          "why": [
+            "A demand shows two extremes: everything or nothing. Options with risk and advice show what lies between, so the client makes a choice rather than giving an order."
+          ],
+          "simpler": [
+            "Think of a wedding that has to be brought forward. Instead of yes or no you propose: only the ceremony now and the party later. Then the bride and groom choose from real options."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Friday 16:30. The production director of a metal plant calls: “The board meets Monday. I need the new planning live on line 2 by then, or this project is cancelled.”\n\nThe plan says go-live in week 12; it is week 9. Day shift has been trained; night shift hasn’t. Your manager is on holiday until Monday.\n\nDon’t say yes or no on the phone. “I hear this is urgent for Monday. Let me see what’s realistically possible and call you back at 18:00.” Then find what drives it: he probably needs to show the board progress, not literally a full go-live.\n\nPrepare options. A: go live on day shift only from Monday, with you on the floor; night shift follows in week 11 after training. B: no go-live, but give him one page for the board with pilot results and a firm date. Full go-live with an untrained night shift risks a bad week the board will hear about.\n\nRecommend A. Message your manager’s stand-in or your partner before 18:00. Call back on time, and offer to brief him for the board."
+          },
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "allies",
+          "title": "Steering group and your own boss",
+          "teach": [
+            "The steering group, where the sponsor and senior managers decide, is your ally. Trade-offs between time, scope and risk belong there, not in a corridor with one angry manager.\n\nAnd tell your own manager before the client does. If the client escalates to your partner, the senior co-owner of your firm who answers for this client, you want the partner to hear it from you first."
+          ],
+          "why": [
+            "Trade-offs between time, scope and risk are sponsor decisions. In a corridor an angry manager decides without the whole picture. Your own boss should hear it from you, otherwise they hear it with the client’s colouring."
+          ],
+          "simpler": [
+            "Think of a teacher who hears a parent demand that the school trip be moved. The teacher does not decide that in the corridor, but takes it to the management and tells the head before the parent does."
+          ],
+          "ask": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "own",
+          "title": "When the client is right",
+          "teach": [
+            "Sometimes the client is right and you did slip. Then own it quickly and plainly, and say what you’re doing about it.\n\nTypical failures: a yes on the phone that you regret by Monday, or defending so hard you win the argument and lose the client. A sharp question for the call-back: “What happens on Monday if we change nothing?”"
+          ],
+          "why": [
+            "Whoever immediately admits what went wrong removes the fight the client is braced for. A concrete fix restores trust, whereas defending wins the argument and loses the client."
+          ],
+          "simpler": [
+            "Think of a builder whose handover is late. The builder says straight away: “That is my mistake, this is what I will do about it.” The client is then readier to think along than after an argument."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Friday 16:30. The production director of a metal plant calls: “The board meets Monday. I need the new planning live on line 2 by then, or this project is cancelled.”\n\nThe plan says go-live in week 12; it is week 9. Day shift has been trained; night shift hasn’t. Your manager is on holiday until Monday.\n\nDon’t say yes or no on the phone. “I hear this is urgent for Monday. Let me see what’s realistically possible and call you back at 18:00.” Then find what drives it: he probably needs to show the board progress, not literally a full go-live.\n\nPrepare options. A: go live on day shift only from Monday, with you on the floor; night shift follows in week 11 after training. B: no go-live, but give him one page for the board with pilot results and a firm date. Full go-live with an untrained night shift risks a bad week the board will hear about.\n\nRecommend A. Message your manager’s stand-in or your partner before 18:00. Call back on time, and offer to brief him for the board."
-      },
       "said": "What you hear in projects: “I don’t care how, I need this done by Monday. Otherwise I’m calling your boss.”",
       "recall": [
         {
@@ -2117,7 +2319,7 @@ export default {
             "Explain calmly why the delay isn’t your fault",
             "Promise to do your very best to make it work",
             "Slow down, acknowledge it, say when you’ll call back",
-            "Escalate immediately to his boss for his support"
+            "Escalate immediately to their boss for support"
           ],
           "answer": "Slow down, acknowledge it, say when you’ll call back",
           "why": "Calm and a clear moment to return beats defending or promising in the heat of it."
@@ -2147,13 +2349,63 @@ export default {
         {
           "q": "The client threatens to call your partner, the senior co-owner of your firm. What do you do?",
           "options": [
-            "Hope he doesn’t actually make the call",
+            "Hope they don’t actually make the call",
             "Tell your partner first, with the facts",
             "Give in to the demand to calm things",
             "Ask the client not to call your partner"
           ],
           "answer": "Tell your partner first, with the facts",
           "why": "Your partner should hear it from you, with context, before the client calls."
+        },
+        {
+          "q": "A client wants a full go-live on Monday. Which approach fits best?",
+          "options": [
+            "Two or three options with the risk and your advice",
+            "Say a full yes and adjust later",
+            "Say a full no, since the plan is fixed",
+            "Present one option you are sure the client will accept"
+          ],
+          "answer": "Two or three options with the risk and your advice",
+          "why": "A demand looks like all or nothing. Options show the middle ground, so the client chooses with the risk in view."
+        },
+        {
+          "q": "The client is right: you have slipped. What do you do?",
+          "options": [
+            "Admit it plainly and say what you will do",
+            "First list the reasons it was not your fault",
+            "Wait until the client brings it up themselves",
+            "Share the blame with the supplier on the call"
+          ],
+          "answer": "Admit it plainly and say what you will do",
+          "why": "A quick admission removes the fight the client is braced for, and a concrete fix gives them something to trust."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the first steps for client pressure in order.",
+          "kind": "order",
+          "items": [
+            "Acknowledge the pressure",
+            "Name a call-back moment",
+            "Write down the facts",
+            "Prepare options with advice"
+          ],
+          "why": "First you slow things down, then you use the time to order the facts, and only then build the options you call back with."
+        },
+        {
+          "q": "Which responses fit client pressure? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "“I hear this is urgent; I will call you back this afternoon”",
+            "“This is not my fault, the plan was not feasible”",
+            "“What does the board need in order to continue?”",
+            "“I will sort it, you will hear no more about it”"
+          ],
+          "answers": [
+            "“I hear this is urgent; I will call you back this afternoon”",
+            "“What does the board need in order to continue?”"
+          ],
+          "why": "Acknowledging with a call-back moment takes the heat out, and asking about the need shows what is really required. Defending or promising does not."
         }
       ],
       "situation": {
@@ -2208,7 +2460,7 @@ export default {
       "title": "Saying yes, doing no",
       "pre": [
         {
-          "q": "In the steering group a director agrees to the plan. Afterwards nothing happens in his department, and he says it “needs time to land”. What is this behaviour called?",
+          "q": "In the steering group a director agrees to the plan. Afterwards nothing happens in their department, and they say it “needs time to land”. What is this behaviour called?",
           "options": [
             "An open conflict",
             "A pocket veto",
@@ -2219,19 +2471,98 @@ export default {
           "why": "The decision stands, but the person who must carry it out stops it by not acting."
         }
       ],
-      "teach": [
-        "At management level people rarely block openly. They say yes in the meeting and then do nothing. This is sometimes called a pocket veto: the decision has been taken, but the person who must carry it out stops it by not acting.\n\nIt is harder than open resistance, because there is nothing to respond to. Do not assume bad intent straight away: often someone does not want to say no to his boss in public. On the shop floor, Land (Working with resistance) calls this passive resistance.",
-        "Signals: general commitments (“we’ll get on with it”) without a name and date; decisions that sound different in the minutes than in the room; the meeting after the meeting, where people share their real views in the corridor; ever new requests to “look into it a bit more”.\n\nWhat often drives it: the decision costs that person something (people, budget, status), and that was not discussed in the meeting.",
-        "Make commitments specific. After every decision: who does what, by when, and how will we see it has happened? Read it out loud and put it on paper the same day. A specific commitment turns a vague yes into an agreement, or brings the objection to the table after all.\n\nWork in advance. Big decisions are won in conversations before the steering group, with nemawashi, sounding out each member beforehand, from Run (Preparing the steering group). Ask there: “What does this cost your department?”",
-        "Find the real decision-maker. Sometimes someone blocks because his own boss thinks differently. Ask: “Who else needs to be behind this?” A stakeholder map with formal and informal influence, as in Intake (Who decides, who can stop it), helps.\n\nIf the commitment still lies untouched, discuss it one-on-one first, with facts: “We agreed the planners would be free on 1 March. They aren’t. What has changed?”",
-        "If nothing comes of that, it goes back to the steering group as a fact, not an accusation: “The February decision has not been carried out; this is the consequence. Do we keep the decision, or adjust it?”\n\nThe limit: play no games yourself, no rumours and no coalitions behind someone’s back. What experts argue about: are politics part of the job, or a sign of a badly set-up project? A sharp question: “What does he lose if this succeeds?”"
+      "parts": [
+        {
+          "id": "veto",
+          "title": "The pocket veto",
+          "teach": [
+            "At management level people rarely block openly. They say yes in the meeting and then do nothing. This is sometimes called a pocket veto: the decision has been taken, but the person who must carry it out stops it by not acting.\n\nIt is harder than open resistance, because there is nothing to respond to. Do not assume bad intent straight away: often someone does not want to say no to their boss in public. On the shop floor this is called passive resistance."
+          ],
+          "why": [
+            "Whoever does not dare to say no openly to a boss says yes and does nothing. There is then no objection to respond to, so it takes more effort than open resistance."
+          ],
+          "simpler": [
+            "Think of a choir member who agrees at the meeting to an extra rehearsal and then never turns up. Nobody heard a no, and yet it does not happen."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "signals",
+          "title": "Spot the signs",
+          "teach": [
+            "Signals: general commitments (“we’ll get on with it”) without a name and date; decisions that sound different in the minutes than in the room; the meeting after the meeting, where people share their real views in the corridor; ever new requests to “look into it a bit more”.\n\nWhat often drives it: the decision costs that person something (people, budget, status), and that was not discussed in the meeting."
+          ],
+          "why": [
+            "A decision that costs someone something, without that being discussed in the meeting, remains an underground objection. You see it in vague commitments and different versions, because the real conversation is held elsewhere."
+          ],
+          "simpler": [
+            "Think of a friend who keeps saying: “I’ll see if I can,” but never says when. Without a date it usually means it is not going to happen."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        },
+        {
+          "id": "specific",
+          "title": "Make commitments specific",
+          "teach": [
+            "Make commitments specific. After every decision: who does what, by when, and how will we see it has happened? Read it out loud and put it on paper the same day. A specific commitment turns a vague yes into an agreement, or brings the objection to the table after all.\n\nWork in advance. Big decisions are won in conversations before the steering group, with nemawashi (Japanese for sounding out each member beforehand). Ask there: “What does this cost your department?”"
+          ],
+          "why": [
+            "A name, a date and a visible result turn a vague yes into an agreement you can check. Someone who will not commit to that shows there is an objection that still has to be put on the table."
+          ],
+          "simpler": [
+            "Think of a dinner where everybody says they will bring something. Someone who says “I will bring the dessert, before the meal” turns up with it. Someone who says “I’ll see” arrives with nothing."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "decider",
+          "title": "The real decision-maker",
+          "teach": [
+            "Find the real decision-maker. Sometimes someone blocks because their own boss thinks differently. Ask: “Who else needs to be behind this?” A stakeholder map, an overview of who has formal and informal influence, helps.\n\nIf the commitment still lies untouched, discuss it one-on-one first, with facts: “We agreed the planners would be free on 1 March. They aren’t. What has changed?”"
+          ],
+          "why": [
+            "Sometimes a person backs the decision but their own boss does not. As long as you do not know who really decides, you talk to the wrong person and the commitment stays untouched."
+          ],
+          "simpler": [
+            "Think of a child who wants to stay overnight at a friend’s house. The parent hesitates, because the other parent thinks differently. Only when you know who really decides do you know whom to talk to."
+          ],
+          "ask": [
+            "r6"
+          ]
+        },
+        {
+          "id": "back",
+          "title": "Back to the steering group",
+          "teach": [
+            "If nothing comes of that, it goes back to the steering group as a fact, not an accusation: “The February decision has not been carried out; this is the consequence. Do we keep the decision, or adjust it?”\n\nThe limit: play no games yourself, no rumours and no coalitions behind someone’s back. What experts argue about: are politics part of the job, or a sign of a badly set-up project? A sharp question: “What does the other person lose if this succeeds?”"
+          ],
+          "why": [
+            "A fact with a consequence puts the choice with those who may decide, without anyone being accused. An accusation or a detour via gossip damages trust and turns the decision into a fight about people."
+          ],
+          "simpler": [
+            "Think of a tennis club where a board member keeps not doing what was agreed. The board discusses it as a fact: “This was agreed, this is what happened. Do we keep the decision?” That way it is about the agreement, not the person."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 11 at a dairy. In the February steering group the management team decided that the maintenance department frees up two technicians to shorten changeovers on the packing lines. The head of maintenance, Erik, nodded. Now it is mid-March. The technicians are not there. Erik says: “We’re working on it, but breakdowns come first.”\n\nA shift lead tells you that after the steering group Erik told his people: “That project will blow over.” Erik’s boss, the plant manager, is also your sponsor.",
+            "ask": "What would you do now?",
+            "reveal": "This looks like a pocket veto. Do not play it through the shift lead, and do not go straight to the plant manager.\n\nAsk Erik for a one-on-one conversation, with facts: “In February we agreed two technicians from 1 March. They aren’t there. What does this cost your department?” The real objection will probably come out: breakdowns are rising and he is judged on them.\n\nMake it specific: who, from which date, and what happens during a major breakdown. If that fails, tell him you will bring it back to the next steering group as a fact: “The decision has not been carried out. Do we keep it, or adjust it?” Then the plant manager chooses, with Erik present."
+          },
+          "ask": [
+            "r2",
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 11 at a dairy. In the February steering group the management team decided that the maintenance department frees up two technicians to shorten changeovers on the packing lines. The head of maintenance, Erik, nodded. Now it is mid-March. The technicians are not there. Erik says: “We’re working on it, but breakdowns come first.”\n\nA shift lead tells you that after the steering group Erik told his people: “That project will blow over.” Erik’s boss, the plant manager, is also your sponsor.",
-        "ask": "What would you do now?",
-        "reveal": "This looks like a pocket veto. Do not play it through the shift lead, and do not go straight to the plant manager.\n\nAsk Erik for a one-on-one conversation, with facts: “In February we agreed two technicians from 1 March. They aren’t there. What does this cost your department?” The real objection will probably come out: breakdowns are rising and he is judged on them.\n\nMake it specific: who, from which date, and what happens during a major breakdown. If that fails, tell him you will bring it back to the next steering group as a fact: “The decision has not been carried out. Do we keep it, or adjust it?” Then the plant manager chooses, with Erik present."
-      },
       "said": "What you hear on projects: “Yes, yes, fine, we’ll do it. Just send me the details.”",
       "recall": [
         {
@@ -2262,7 +2593,7 @@ export default {
             "As an accusation, so everyone sees who is stopping it",
             "Don’t, you solve it outside the steering group",
             "As a fact with its consequence, and whether the decision stands",
-            "Through a colleague of that person, to spare him"
+            "Through a colleague of that person, to spare them"
           ],
           "answer": "As a fact with its consequence, and whether the decision stands",
           "why": "That keeps it about the decision, not the person, and lets the steering group choose."
@@ -2277,6 +2608,67 @@ export default {
           ],
           "answer": "No rumours or coalitions behind someone’s back",
           "why": "Conversations in advance are open work; games behind someone’s back cost you your credibility."
+        },
+        {
+          "q": "A manager nods in the steering group and then does nothing. What is the most useful first thought?",
+          "options": [
+            "Perhaps the other person dares not say no in public",
+            "This is ill will and must be tackled right away",
+            "The decision apparently was not important enough",
+            "This will sort itself out if you wait"
+          ],
+          "answer": "Perhaps the other person dares not say no in public",
+          "why": "Assuming ill will starts a fight. Looking for the reason often turns up an objection that can be discussed."
+        },
+        {
+          "q": "After a steering group you notice something in a manager’s behaviour. Which signal fits a pocket veto best?",
+          "options": [
+            "A commitment without name and date, with new questions after it",
+            "An open objection with arguments during the steering group",
+            "Minutes that reflect what was decided in the room",
+            "A manager who names a date and a person at the decision"
+          ],
+          "answer": "A commitment without name and date, with new questions after it",
+          "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open."
+        },
+        {
+          "q": "You suspect a manager is blocking because their own boss thinks differently. What do you do first?",
+          "options": [
+            "Ask who else needs to be behind this decision",
+            "Approach the manager’s boss directly",
+            "Call the manager out in the steering group",
+            "Share the suspicion with colleagues in the corridor"
+          ],
+          "answer": "Ask who else needs to be behind this decision",
+          "why": "First you have to know who really decides. Only then do you know whom to talk to, without going round anyone."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the steps for a commitment that stays untouched in order.",
+          "kind": "order",
+          "items": [
+            "Make the commitment specific and write it down",
+            "Discuss it one-on-one, with facts",
+            "Bring it back to the steering group as a fact"
+          ],
+          "why": "First you sharpen the agreement, then you give the other person a chance to respond, and only then do you go public to the steering group."
+        },
+        {
+          "q": "Which signs point to a pocket veto? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "Decisions sound different in the minutes than in the room",
+            "An open objection with arguments",
+            "Commitments without name and date",
+            "A manager who starts before the decision",
+            "A department that shares the results"
+          ],
+          "answers": [
+            "Decisions sound different in the minutes than in the room",
+            "Commitments without name and date"
+          ],
+          "why": "A pocket veto shows in vagueness and different versions of the decision, not in open objection or acting ahead of the agreement."
         }
       ],
       "situation": {
@@ -2327,7 +2719,7 @@ export default {
       "title": "Stuck between two departments",
       "pre": [
         {
-          "q": "Two department heads have disagreed about your project for weeks, and each is right from the point of view of his own goals. What usually works best?",
+          "q": "Two department heads have disagreed about your project for weeks, and each is right from the point of view of their own goals. What usually works best?",
           "options": [
             "Work out a compromise you believe in yourself",
             "Side with the department that has the most influence",
@@ -2338,19 +2730,97 @@ export default {
           "why": "A choice between the goals of two departments belongs with whoever stands above both."
         }
       ],
-      "teach": [
-        "A tricky kind of stuck: two departments that are both right. Planning wants stable weeks, sales wants to accept rush orders. Maintenance wants to schedule downtime, production wants to run. This is not a character problem: each steers on its own KPI, the number it is judged on.\n\nThe result is called local optimisation: each part does what is best for itself, and the whole suffers. How perverse incentives arise is covered in Performance management (Gaming and perverse incentives).",
-        "What does not work: endless mediating, or a compromise neither of them supports. Also beware of shuttle diplomacy: you walking back and forth between the offices carrying messages. Then you become the problem, and each head hears a coloured version of the other.\n\nThe conversation about interests instead of positions is covered in Run (Conflict and the difficult conversation). If that does not solve it, the choice lies above them.",
-        "Then you escalate together: both heads go with one page to their common boss, the first person above them both. This is called joint escalation. On the page: both positions in their own words, what each choice does to the goals of the whole, and the question.\n\nHave both heads approve the page before it goes up. Then you are not escalating a person, but a choice.",
-        "Help the choice with a shared measure, a number that sits above both departments, such as on-time delivery to the customer or cost per product. Show with numbers what each option does to it.\n\nOften the real solution is structural: changing a department’s KPI, or introducing a shared goal. Only the common boss can do that. You supply the insight; she decides.",
-        "Typical mistakes: approaching the boss alone, so one of them feels betrayed; packaging the choice so your preference wins; or waiting until the deadline makes the choice.\n\nWhat experts argue about: does a consultant give advice here, or only organise the decision? A common middle ground: give your advice, but separate from the options, so they are compared fairly. A sharp question: “Which number would they both like to improve?”"
+      "parts": [
+        {
+          "id": "clash",
+          "title": "Two departments, both right",
+          "teach": [
+            "A tricky kind of stuck: two departments that are both right. Planning wants stable weeks, sales wants to accept rush orders. Maintenance wants to schedule downtime, production wants to run. This is not a character problem: each steers on its own KPI, the number it is judged on.\n\nThe result is called local optimisation: each part does what is best for itself, and the whole suffers. Such a number can push people towards behaviour that hurts the whole: a perverse incentive."
+          ],
+          "why": [
+            "Each department steers on its own number, and that number rewards behaviour that is good for the department. When the numbers clash, each part wins while the whole loses."
+          ],
+          "simpler": [
+            "Think of a laundry where the washing department is rewarded for speed and the ironing department for flawless work. Both do what their reward asks, but the customer gets quickly washed clothes full of creases."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "nowork",
+          "title": "What does not work",
+          "teach": [
+            "What does not work: endless mediating, or a compromise neither of them supports. Also beware of shuttle diplomacy: you walking back and forth between the offices carrying messages. Then you become the problem, and each head hears a coloured version of the other.\n\nFirst try a conversation about interests instead of positions: what does each side really need? If that does not solve it, the choice lies above them."
+          ],
+          "why": [
+            "With shuttling every message passes through your filter, so nobody hears the other directly. Then distrust grows and you become a party in the conflict yourself."
+          ],
+          "simpler": [
+            "Think of a referee who walks messages across between the benches. Each side hears a coloured story, and the referee becomes the problem."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "joint",
+          "title": "Escalate together",
+          "teach": [
+            "Then you escalate together: both heads go with one page to their common boss, the first person above them both. This is called joint escalation. On the page: both positions in their own words, what each choice does to the goals of the whole, and the question.\n\nHave both heads approve the page before it goes up. Then you are not escalating a person, but a choice."
+          ],
+          "why": [
+            "Only someone above both departments can choose between their goals. When both heads approve the page, it is about the choice and nobody feels betrayed."
+          ],
+          "simpler": [
+            "Think of neighbours who disagree about a hedge and go to the council together with a note stating both positions. The council sees both sides, and nobody has gone behind the other’s back."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 9 at a grid operator, in the project to introduce a readiness check, a check that a job is really ready to be carried out. The sponsor set a goal: cancellations below 8%, release at most 2 days longer. Yet it is stuck again.\n\nThe head of planning wants the planners to do the check; the head of operations wants the crew leads to do it. Each says: “With the other one it won’t work.” Planning is judged on release time, operations on productive crew hours. Both report to the director of grid operations.",
+            "ask": "What would you do now?",
+            "reveal": "Stop walking back and forth; that is shuttle diplomacy. First hold one conversation with both heads together about their interests: planning fears longer release times, operations lost crew hours.\n\nIf they cannot agree, escalate together. One page for the director of grid operations, their common boss: both options in their own words, and per option what it does to the shared measure, the cancellation rate, plus release time and crew hours. Both heads approve the page.\n\nPut your advice separately at the bottom. Point out that the KPIs clash; perhaps both departments should also be judged on cancellations. That decision lies with the director."
+          },
+          "ask": [
+            "r1",
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "A shared measure",
+          "teach": [
+            "Help the choice with a shared measure, a number that sits above both departments, such as on-time delivery to the customer or cost per product. Show with numbers what each option does to it.\n\nOften the real solution is structural: changing a department’s KPI, or introducing a shared goal. Only the common boss can do that. You supply the insight; the common boss decides."
+          ],
+          "why": [
+            "As long as each head has their own number, nobody compares the same things. A number above both shows what each option does for the whole, and an adjusted KPI removes the clash itself."
+          ],
+          "simpler": [
+            "Think of a cooking contest where the judges disagree because some look at taste and others at appearance. Only with a shared scoring system can the judges choose in a meaningful way."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typical mistakes",
+          "teach": [
+            "Typical mistakes: approaching the boss alone, so one of them feels betrayed; packaging the choice so your preference wins; or waiting until the deadline makes the choice.\n\nWhat experts argue about: does a consultant give advice here, or only organise the decision? A common middle ground: give your advice, but separate from the options, so they are compared fairly. A sharp question: “Which number would they both like to improve?”"
+          ],
+          "why": [
+            "What someone has not seen and approved feels like it happened behind their back. A packaged choice or waiting for the deadline removes the honest choice, so whoever has to choose gets no fair picture."
+          ],
+          "simpler": [
+            "Think of a child who tells the teacher their side of a school quarrel in private, without the other child knowing. That other child feels betrayed, even if the story was accurate."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 9 at a grid operator, in the readiness check project from Naming the problem. The sponsor set a goal: cancellations below 8%, release at most 2 days longer. Yet it is stuck again.\n\nThe head of planning wants his planners to do the check; the head of operations wants the crew leads to do it. Each says: “With the other one it won’t work.” Planning is judged on release time, operations on productive crew hours. Both report to the director of grid operations.",
-        "ask": "What would you do now?",
-        "reveal": "Stop walking back and forth; that is shuttle diplomacy. First hold one conversation with both heads together about their interests: planning fears longer release times, operations lost crew hours.\n\nIf they cannot agree, escalate together. One page for the director of grid operations, their common boss: both options in their own words, and per option what it does to the shared measure, the cancellation rate, plus release time and crew hours. Both heads approve the page.\n\nPut your advice separately at the bottom. Point out that the KPIs clash; perhaps both departments should also be judged on cancellations. That decision lies with the director."
-      },
       "said": "What you hear on projects: “If it lands with me, it won’t work. Ask him by all means, but you know what he’ll say.”",
       "recall": [
         {
@@ -2396,6 +2866,56 @@ export default {
           ],
           "answer": "Changing a KPI or introducing a shared goal",
           "why": "As long as the numbers clash, the people keep clashing."
+        },
+        {
+          "q": "You walk between two heads every day carrying messages about the project. What often goes wrong?",
+          "options": [
+            "Each head hears a coloured version, and you become the problem",
+            "The two heads get too much contact with each other",
+            "The common boss hears about it too late",
+            "The project gets too much attention from management"
+          ],
+          "answer": "Each head hears a coloured version, and you become the problem",
+          "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
+        },
+        {
+          "q": "One of the two heads feels betrayed after you put the choice to their boss. What is the most likely cause?",
+          "options": [
+            "You went to the boss without them knowing the page",
+            "You backed the choice honestly with numbers",
+            "You gave your advice apart, under the options",
+            "The boss was above both departments of the firm"
+          ],
+          "answer": "You went to the boss without them knowing the page",
+          "why": "What someone has not seen and approved feels like it happened behind their back. Escalating together prevents that."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the steps for a clash between two departments in order.",
+          "kind": "order",
+          "items": [
+            "A conversation about interests with both heads",
+            "Draft one page together with both positions",
+            "Both heads approve the page",
+            "Take the page to the common boss"
+          ],
+          "why": "First you see whether it can be solved without the boss, then you record the choice fairly, then it is shared and only then does it go up."
+        },
+        {
+          "q": "Which approaches make the clash between two departments worse? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "Having both heads approve the page",
+            "Going to the boss without the heads",
+            "Shuttling between the offices with messages",
+            "Using a shared number to compare"
+          ],
+          "answers": [
+            "Going to the boss without the heads",
+            "Shuttling between the offices with messages"
+          ],
+          "why": "Escalating behind someone’s back or carrying messages as a go-between increases distrust rather than reducing it."
         }
       ],
       "situation": {
