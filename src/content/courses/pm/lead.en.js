@@ -2338,7 +2338,7 @@ export default {
             'Whoever expected something beforehand learns from the gap with what happened. The learner stays owner of the thinking, otherwise the coach does the work and the learner learns nothing. A smaller question solves being stuck.',
           ],
           simpler: [
-            'Think of a tennis coach at the side of the court who lets the player say what went wrong in the rally. The coach does not point anything out, but asks what the player saw.',
+            'Think of a gymnastics coach at the side of the mat who lets the gymnast say what went wrong in the routine. The coach does not point anything out, but asks what the gymnast saw.',
           ],
           ask: [
             'r3',
@@ -2574,7 +2574,7 @@ export default {
             'In a big step many things change at once, so you do not know what caused the effect. Small steps quickly give an outcome you can attribute. Few experiments usually mean the step was too big.',
           ],
           simpler: [
-            'Think of a driver adjusting the steering to stay on course. A small turn shows straight away what it does. If the driver swings the wheel far, nobody knows why the car starts to weave.',
+            'Think of a sculptor who chips a little off a block. A small tap shows straight away what it does. If the sculptor swings hard, nobody knows which blow caused the crack.',
           ],
           ask: [
             'r1',
@@ -2867,7 +2867,7 @@ export default {
             'A senior or a colleague decides whether to be coached, because you have no authority over them. Asking permission hands that choice back. Offering works, imposing provokes resistance.',
           ],
           simpler: [
-            'Think of a neighbour painting a shed. If you ask, “May I think along?”, you get handed a brush. If you take the paint out of their hands, the shed door closes.',
+            'Think of someone assembling flat-pack furniture. If you ask, “May I think along?”, you get handed the screwdriver. If you take the tool out of their hands, the box closes.',
           ],
           ask: [
             'r5',
@@ -3060,17 +3060,95 @@ export default {
           why: 'Nerves and excitement feel the same in the body; reframing as excitement improved performance (Brooks, 2014).',
         },
       ],
-      teach: [
-        'Being the youngest. First impressions form fast: in one well-known study (Willis and Todorov, 2006), people judged a face as trustworthy or competent after seeing it for a tenth of a second. In a meeting, people size you up early on preparation and calm, not only on age.\n\nWhat works: know your numbers cold, sit at the table rather than along the wall, say something in the first ten minutes, and drop the hedge. Not “Sorry, maybe a stupid question”, but “One question:”.',
-        'Many capable people feel like frauds who will be found out. The psychologists Pauline Clance and Suzanne Imes described this in 1978 as the impostor phenomenon; today most people call it impostor syndrome, though it is not a medical diagnosis. It is common among high achievers and new starters.\n\nThe cure is not to feel confident first. It is to act on evidence: what did I prepare, and what do I know that they don’t?',
-        'Nerves. Your body’s arousal before a big moment feels the same as excitement. In experiments by Alison Wood Brooks (2014), people who said “I’m excited” before a speech or a maths test did better than people who tried to calm down. This reframing works because it uses the energy instead of fighting it.\n\nBreathe out longer than in for a minute or two; it can slow your heart rate. Prepare your first thirty seconds word for word, so you’re on rails when the adrenaline peaks.',
-        'Say it plainly. An assertive statement has three parts: what you see, what you think, what you propose. “The data covers two weeks. I think this is premature. I propose we wait for the full month.”\n\nWhen you don’t know: “I don’t know yet. I’ll come back to you on Thursday.” When a senior pushes back, don’t fold and don’t escalate: “Fair point. What I see in the data is this. How do you see it?” Holding your position once, calmly, is often enough.',
-        'Recovery after a bad meeting. Within 24 hours, write down the facts, your part, and what you would do differently. Then act: a short message to the person, like “I didn’t explain it well yesterday; here’s the one-pager.”\n\nIf you were wrong, say so quickly; that builds credibility too. Talk it through with someone you trust. One bad meeting rarely defines you; how you follow up often does. The sharp question: what one thing will I do differently next time?',
+      parts: [
+        {
+          id: 'youngest',
+          title: 'The youngest in the room',
+          teach: [
+            'Being the youngest. First impressions form fast: in one well-known study (Willis and Todorov, 2006), people judged a face as trustworthy or competent after seeing it for a tenth of a second. In a meeting, people size you up early on preparation and calm, not only on age.\n\nWhat works: know your numbers cold, sit at the table rather than along the wall, say something in the first ten minutes, and drop the hedge. Not “Sorry, maybe a stupid question”, but “One question:”.',
+          ],
+          why: [
+            'People form a picture in a flash and look at preparation and calm, not just age. Figures from memory and a seat at the table show you belong. A disclaimer gives away your doubt before anyone asks about it.',
+          ],
+          simpler: [
+            'Think of a traffic warden at a busy junction. Whoever stands calm and clear is obeyed, even if the warden is new. Authority comes from calm and a clear stance, not from age.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'impostor',
+          title: 'Feeling like a fraud',
+          teach: [
+            'Many capable people feel like frauds who will be found out. The psychologists Pauline Clance and Suzanne Imes described this in 1978 as the impostor phenomenon; today most people call it impostor syndrome, though it is not a medical diagnosis. It is common among high achievers and new starters.\n\nThe cure is not to feel confident first. It is to act on evidence: what did I prepare, and what do I know that they don’t?',
+          ],
+          why: [
+            'The feeling says nothing about your ability, and waiting for it to go keeps you silent. Acting on evidence changes the outcome, and the feeling follows later. That way you use what you prepared instead of what you feel.',
+          ],
+          simpler: [
+            'Think of an accountant who doubts their own work just before delivery. The doubt does not go by waiting for a good feeling, but by reading through the ticked-off items.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'nerves',
+          title: 'Nerves as energy',
+          teach: [
+            'Nerves. Your body’s arousal before a big moment feels the same as excitement. In experiments by Alison Wood Brooks (2014), people who said “I’m excited” before a speech or a maths test did better than people who tried to calm down. This reframing works because it uses the energy instead of fighting it.\n\nBreathe out longer than in for a minute or two; it can slow your heart rate. Prepare your first thirty seconds word for word, so you’re on rails when the adrenaline peaks.',
+          ],
+          why: [
+            'Tension and excitement feel much alike in the body, so you can give the energy another name. Calming down fights it, reframing uses it. A long out-breath and a written-out opening give you something to hold on to.',
+          ],
+          simpler: [
+            'Think of a skier at the top of the slope. The heart pounds. Whoever pushes the tension away fights it. Whoever turns it into “I’m excited” uses the energy for the descent.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'say',
+          title: 'Just say it',
+          teach: [
+            'Say it plainly. An assertive statement has three parts: what you see, what you think, what you propose. “The data covers two weeks. I think this is premature. I propose we wait for the full month.”\n\nWhen you don’t know: “I don’t know yet. I’ll come back to you on Thursday.” When a senior pushes back, don’t fold and don’t escalate: “Fair point. What I see in the data is this. How do you see it?” Holding your position once, calmly, is often enough.',
+          ],
+          why: [
+            'What you see, think and propose separates fact from opinion and gives the other something to answer. Saying you do not know and when you will be back protects your credibility. Holding on calmly is not looking for a fight.',
+          ],
+          simpler: [
+            'Think of a judge. The judge states the facts, weighs them and then gives the ruling. That is short and yet not blunt, because each part can be followed. Build your own statement the same way.',
+          ],
+          ask: [
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'recover',
+          title: 'Recovering after a bad meeting',
+          teach: [
+            'Recovery after a bad meeting. Within 24 hours, write down the facts, your part, and what you would do differently. Then act: a short message to the person, like “I didn’t explain it well yesterday; here’s the one-pager.”\n\nIf you were wrong, say so quickly; that builds credibility too. Talk it through with someone you trust. One bad meeting rarely defines you; how you follow up often does. The sharp question: what one thing will I do differently next time?',
+          ],
+          why: [
+            'What you write down within a day is still fresh and not warped by brooding. A short message repairs the relationship before the story sets. Admitting a mistake quickly builds credibility, because it shows you care about the facts.',
+          ],
+          simpler: [
+            'Think of a carpenter who sees that a plank sits crooked. The carpenter says so straight away and sets the plank straight. That says more about the craftsmanship than the fact that the plank was crooked.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You presented first results to the management team of a manufacturer. After two minutes the finance director cut in: “These numbers don’t match ours.” You lost your thread, rushed through the rest and finished early. Now you’re back at your desk, replaying it.\n\nStep 1, facts: their number and yours differ, most likely a different period or definition. You check: their figure covers the whole plant, yours one line.\n\nStep 2, your part: you didn’t state your source and definitions at the start, and you didn’t pause when they cut in.\n\nStep 3, act today. You e-mail them: “You raised a fair point about the numbers. Ours use the line’s own downtime log for March; I’d like fifteen minutes to align with yours before the next management team meeting.” You ask your manager how it came across, and you write down the line for next time: “Good point. Which figure do you have?”',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You presented first results to the management team of a manufacturer. After two minutes the finance director cut in: “These numbers don’t match ours.” You lost your thread, rushed through the rest and finished early. Now you’re back at your desk, replaying it.\n\nStep 1, facts: his number and yours differ, most likely a different period or definition. You check: his figure covers the whole plant, yours one line.\n\nStep 2, your part: you didn’t state your source and definitions at the start, and you didn’t pause when he cut in.\n\nStep 3, act today. You e-mail him: “You raised a fair point about the numbers. Ours use the line’s own downtime log for March; I’d like fifteen minutes to align with yours before the next management team meeting.” You ask your manager how it came across, and you write down the line for next time: “Good point. Which figure do you have?”',
-      },
       said: 'What you hear in projects: “I don’t know yet. I’ll come back to you on Thursday.”',
       recall: [
         {
@@ -3090,7 +3168,7 @@ export default {
             'Give your best guess with confidence, as if it were a fact',
             '“I don’t know yet. I’ll come back to you on Thursday.”',
             'Change the subject to something you do know',
-            'Refer him to your manager, who knows more',
+            'Refer them to your manager, who knows more',
           ],
           answer: '“I don’t know yet. I’ll come back to you on Thursday.”',
           why: 'It’s honest and comes with a commitment; bluffing gets found out.',
@@ -3117,6 +3195,69 @@ export default {
           answer: 'Write down the facts, your part, and what you’d do differently',
           why: 'Facts calm the replaying in your head and give you a concrete next step.',
         },
+        {
+          kind: 'all',
+          q: 'What helps you come across as the youngest in the meeting? Select all that apply.',
+          options: [
+            'Knowing your figures by heart',
+            'Sitting along the wall so you do not stand out',
+            'Sitting at the table',
+            'Starting your question with an apology for your age',
+            'Asking your question without a disclaimer',
+            'Saying something early in the meeting',
+          ],
+          answers: [
+            'Knowing your figures by heart',
+            'Sitting at the table',
+            'Asking your question without a disclaimer',
+            'Saying something early in the meeting',
+          ],
+          why: 'Preparation, a seat at the table and an early, firm contribution show calm. An apology or a spot along the wall gives away your doubt.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each concept to what it means.',
+          pairs: [
+            [
+              'Impostor syndrome',
+              'You feel like a fraud, even though you perform well',
+            ],
+            [
+              'The remedy',
+              'Acting on evidence instead of waiting for confidence',
+            ],
+            [
+              'Where it is common',
+              'In high performers and in people just starting out',
+            ],
+          ],
+          why: 'The feeling says nothing about your ability. What helps is acting on evidence, and it is mostly found in people who demand much of themselves.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the three parts of an assertive statement in the right order.',
+          items: [
+            'What you see',
+            'What you think',
+            'What you propose',
+          ],
+          why: 'The fact first, then your opinion and then what you want. That way the other cannot wave the fact away and can respond to your proposal.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
+          options: [
+            'Acknowledge the point, say what the data shows and ask how the senior sees it',
+            'Withdraw the proposal at once, since the senior knows better',
+            'Go over the data again at length',
+            'Ask whether a more experienced colleague can present the rest',
+          ],
+          answer: 'Acknowledge the point, say what the data shows and ask how the senior sees it',
+          close: 'Go over the data again at length',
+          why: 'Acknowledging and asking keeps the conversation calm and leaves your facts standing. Only repeating feels like contradicting, and withdrawing or handing over gives away your position.',
+        },
       ],
       situation: {
         scene: 'You’re at a grid operator, about to lead a workshop with eight experienced planners, most of them over 45. In the coffee line one says, half joking: “So you’re going to tell us how to plan?”',
@@ -3134,8 +3275,8 @@ export default {
           ],
           model: '“None taken; that experience is why you’re in the room. I’m not here to tell you how to plan. I bring the data on where jobs get stuck, you tell me what it means. And at the end we pick one thing, with a name and a date on it.”',
           rubric: [
-            'Responds to his experience calmly, not defensively',
-            'Makes his own role clear',
+            'Responds to their experience calmly, not defensively',
+            'Makes their own role clear',
             'Proposes a concrete outcome for the workshop',
           ],
         },
@@ -3181,17 +3322,94 @@ export default {
           why: 'After a polite start, disagreement about methods is a common next phase, and it can be healthy.',
         },
       ],
-      teach: [
-        'Bruce Tuckman reviewed studies of small groups in 1965 and proposed four stages: forming, storming, norming, performing. In 1977, with Mary Ann Jensen, he added a fifth: adjourning.\n\nForming: polite, unsure, looking to the leader. Storming: disagreement about goals, roles and methods. Norming: the team agrees how it works. Performing: the team gets on with the work, largely on its own. Adjourning: the team ends, and people need a proper close.',
-        'What you do per stage. Forming: make the goal and roles clear, and agree working rules early. Storming: don’t smother it; bring the disagreement into the meeting and keep it about the work. Norming: write down the agreements, such as how actions are tracked. Performing: step back and remove obstacles. Adjourning: mark the end and thank people by name; the retrospective is covered in the Close module.',
-        'The critique. Tuckman based the model mostly on therapy, training and laboratory groups, not work teams, and said so himself. Teams don’t always pass the stages in order: they skip storming, fall back when a member changes, or storm and perform at once.\n\nConnie Gersick (1988) followed project teams with a deadline and found another pattern: a stable first half, then a burst of change around the midpoint of their time, when the team realised time was running out.',
-        'So use Tuckman as a vocabulary, not a schedule. “I think we’re storming” is useful in a meeting; “we must be norming by week 4” is not.\n\nFrom Gersick, take the midpoint transition: plan a review at half-time. On a 12-week project, a deliberate check around week 6, “what do we change for the second half?”, uses the moment when the team is ready to change anyway.',
-        'As team captain or project lead, notice when a new member joins: the team often slips back into some forming. Re-explain the goal and the working rules, even if it feels obvious.\n\nTypical failure: treating storming as a disaster and smoothing it over, which pushes it underground; the next lesson calls that artificial harmony. A sharp question: what is this team arguing about, the work or each other?',
+      parts: [
+        {
+          id: 'five',
+          title: 'Tuckman’s five stages',
+          teach: [
+            'Bruce Tuckman reviewed studies of small groups in 1965 and proposed four stages: forming, storming, norming, performing. In 1977, with Mary Ann Jensen, he added a fifth: adjourning.\n\nForming: polite, unsure, looking to the leader. Storming: disagreement about goals, roles and methods. Norming: the team agrees how it works. Performing: the team gets on with the work, largely on its own. Adjourning: the team ends, and people need a proper close.',
+          ],
+          why: [
+            'A group starts polite and unsure, then clashes over goals and roles and then agrees how it works. Only after that does largely independent work appear. The end needs a closing of its own.',
+          ],
+          simpler: [
+            'Think of a tadpole turning into a frog. It changes shape in stages: with a tail, with legs, on land. A team also changes character, and every form asks something different of the leader.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'doing',
+          title: 'What you do per stage',
+          teach: [
+            'What you do per stage. Forming: make the goal and roles clear, and agree working rules early. Storming: don’t smother it; bring the disagreement into the meeting and keep it about the work. Norming: write down the agreements, such as how actions are tracked. Performing: step back and remove obstacles. Adjourning: mark the end and thank people by name.',
+          ],
+          why: [
+            'Every stage has its own bottleneck: vagueness, disagreement, loose agreements or obstacles. Whoever smothers disagreement lets it carry on underground. That is why you bring it into the meeting and keep it about the work.',
+          ],
+          simpler: [
+            'Think of a theatre director. At the read-through the director explains the play and the roles. If actors clash over the interpretation, the director brings that up instead of smothering it. Later the director steps back.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'critique',
+          title: 'The critique of the model',
+          teach: [
+            'The critique. Tuckman based the model mostly on therapy, training and laboratory groups, not work teams, and said so himself. Teams don’t always pass the stages in order: they skip storming, fall back when a member changes, or storm and perform at once.\n\nConnie Gersick (1988) followed project teams with a deadline and found another pattern: a stable first half, then a burst of change around the midpoint of their time, when the team realised time was running out.',
+          ],
+          why: [
+            'A model from groups in therapy and training says little about work teams with a deadline. Gersick saw a different pattern in project teams, with a shift around the middle. So the order is not a law.',
+          ],
+          simpler: [
+            'Think of a scale model of a bridge in a wind tunnel. It shows a lot, but the real bridge stands in rain, traffic and unusual wind. The model is a good guide, not a map of what will happen.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'vocabulary',
+          title: 'Vocabulary, not a plan',
+          teach: [
+            'So use Tuckman as a vocabulary, not a schedule. “I think we’re storming” is useful in a meeting; “we must be norming by week 4” is not.\n\nFrom Gersick, take the midpoint transition: plan a review at half-time. On a 12-week project, a deliberate check around week 6, “what do we change for the second half?”, uses the moment when the team is ready to change anyway.',
+          ],
+          why: [
+            'Stages as words help name what is going on; a fixed schedule does not suit every team. Gersick found a shift around the midpoint: the team notices time pressing and is open to change. A review uses that.',
+          ],
+          simpler: [
+            'Think of a building crew at the highest point of a building. At that moment the crew takes stock and adjusts the plan for the rest. A moment like that in the middle is a natural moment for a team to adjust.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'newcomer',
+          title: 'When someone joins',
+          teach: [
+            'As team captain or project lead, notice when a new member joins: the team often slips back into some forming. Re-explain the goal and the working rules, even if it feels obvious.\n\nTypical failure: treating storming as a disaster and smoothing it over, which pushes it underground. That is called artificial harmony: apparent agreement without real discussion. A sharp question: what is this team arguing about, the work or each other?',
+          ],
+          why: [
+            'A new colleague changes the relationships, so the team searches again for roles and rules. Explaining the goal again puts everyone on the same picture. Smoothing over storming makes the disagreement invisible but not smaller.',
+          ],
+          simpler: [
+            'Think of a rowing crew that gets a new rower on board. The strokes no longer match, so the crew goes back briefly to the rhythm and the commands. That is not failing, but necessary.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a plastics processor, you start a six-person team to cut scrap on the moulding line, for 10 weeks.\n\nWeek 1, forming: you set the goal (scrap from 6% to 4%), the roles, and one rule: every action gets an owner and a date. Week 3, storming: quality and production argue whether scrap is a measuring or a process problem. You put both views on the board and agree a test: measure 50 parts both ways.\n\nWeek 5, the midpoint: a half-time review, as Gersick suggests; the team drops one action and adds a mould check. Week 7, a new planner joins: you re-explain the goal and the rule. Week 10, adjourning: a short retrospective and thanks by name.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a plastics processor, you start a six-person team to cut scrap on the moulding line, for 10 weeks.\n\nWeek 1, forming: you set the goal (scrap from 6% to 4%), the roles, and one rule: every action gets an owner and a date. Week 3, storming: quality and production argue whether scrap is a measuring or a process problem. You put both views on the board and agree a test: measure 50 parts both ways.\n\nWeek 5, the midpoint: a half-time review, as Gersick suggests; the team drops one action and adds a mould check. Week 7, a new planner joins: you re-explain the goal and the rule. Week 10, adjourning: a short retrospective and thanks by name.',
-      },
       said: 'What you hear in projects: “Week three, and suddenly everyone has an opinion. Good, now we’re getting somewhere.”',
       recall: [
         {
@@ -3235,6 +3453,55 @@ export default {
           answer: 'The team slips back into some forming, so you re-explain goal and rules',
           why: 'A new person changes the group, and the working rules have to be shared again.',
         },
+        {
+          kind: 'match',
+          q: 'Match each stage to what happens then.',
+          pairs: [
+            [
+              'Forming',
+              'Polite, unsure, looking to the leader',
+            ],
+            [
+              'Norming',
+              'The team agrees how it works',
+            ],
+            [
+              'Adjourning',
+              'The team ends and people need a proper close',
+            ],
+          ],
+          why: 'Each stage has its own mark, and the end of a team needs a proper close.',
+        },
+        {
+          kind: 'all',
+          q: 'What do you do as a leader in the storming stage? Select all that apply.',
+          options: [
+            'Smooth it over so the team stays calm',
+            'Bring the disagreement into the meeting',
+            'Avoid the quarrel in the team by dropping the subject',
+            'Keep the discussion about the work',
+          ],
+          answers: [
+            'Bring the disagreement into the meeting',
+            'Keep the discussion about the work',
+          ],
+          why: 'Disagreement you smother carries on underground. Open and kept about the work, it can move the team on.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Two managers in a new team clash over who decides what. The project lead wants it to stop. What is the best approach?',
+          options: [
+            'Discuss the clash openly and keep it about the work',
+            'Let them settle the clash in private, outside the meeting',
+            'Drop the subject for now so the team stays calm',
+            'Organise a drink for the team',
+          ],
+          answer: 'Discuss the clash openly and keep it about the work',
+          close: 'Let them settle the clash in private, outside the meeting',
+          why: 'A clash over goals and roles belongs to the team’s work, so it has to become visible. Outside the meeting, dropping it or a drink lets it carry on underground.',
+        },
       ],
       situation: {
         scene: 'At a metal parts maker, your project team argues loudly about whether the bottleneck is the paint line or the welding cell. The client project lead takes you aside: “This is going badly. Shall we cancel next week’s meeting until things calm down?”',
@@ -3252,9 +3519,9 @@ export default {
           ],
           model: '“Then let’s set two rules for the meeting: about the data, not the person, and everyone finishes their point. If it turns personal, I’ll talk to them separately. For your director: ‘The team disagrees on the bottleneck; we settle it with data on Friday.’ That sounds like control.”',
           rubric: [
-            'Takes his worry seriously and sets ground rules',
+            'Takes their worry seriously and sets ground rules',
             'Plans one-on-ones if it gets personal',
-            'Gives him a clear message for his director',
+            'Gives them a clear message for their director',
           ],
         },
       },
@@ -3303,19 +3570,98 @@ export default {
           why: 'If people don’t voice doubts, they don’t commit, and the decision quietly dies after the meeting.',
         },
       ],
-      teach: [
-        'A widely used model comes from Patrick Lencioni’s The Five Dysfunctions of a Team (2002). Trust makes healthy conflict possible; conflict makes real commitment possible; commitment makes accountability and results possible.\n\nTrust here means saying “I don’t know” or “I got that wrong” without paying for it. Commitment means backing a decision, even one you argued against. Accountability means team members hold each other to what was agreed, instead of leaving that to the boss.',
-        'Amy Edmondson’s related term, from her research on work teams (1999), is psychological safety: the shared belief that it is safe to take that kind of risk in this team. Google’s Project Aristotle, an internal study of its own teams (2015, published as a guide, not peer-reviewed), named it the most important of five team dynamics it found.\n\nExperts point out that Lencioni’s pyramid is a business fable with little hard research behind it; Edmondson’s work has much more. Use Lencioni as a map for the conversation, not as science.',
-        'Spot it.\n\nLow trust: people check with their boss after the meeting, nobody admits a mistake. No conflict: what Lencioni calls artificial harmony, where meetings feel smooth and the real discussion happens at the coffee machine. No commitment: “we’ll look into it”, actions without owners, decisions reopened next week. Low accountability: only the consultant chases missed actions.',
-        'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which imagining the failure had already happened made people about 30% better at finding the reasons.',
-        'Lock in commitment. Close every decision with who, what and by when, and ask: “Can everyone live with this?” Silence isn’t yes, so ask the quiet ones by name. Send the decisions the same day.\n\nKnow your limits. If the real problem is two managers in a quiet war, you won’t fix it in the team meeting. Take what you saw, and its effect on the project, to the sponsor one-on-one. A sharp question for yourself: who talks after the meeting, and to whom?',
+      parts: [
+        {
+          id: 'pyramid',
+          title: 'Lencioni’s pyramid',
+          teach: [
+            'A widely used model comes from Patrick Lencioni’s The Five Dysfunctions of a Team (2002). Trust makes healthy conflict possible; conflict makes real commitment possible; commitment makes accountability and results possible.\n\nTrust here means saying “I don’t know” or “I got that wrong” without paying for it. Commitment means backing a decision, even one you argued against. Accountability means team members hold each other to what was agreed, instead of leaving that to the boss.',
+          ],
+          why: [
+            'Whoever does not admit a mistake also keeps their own opinion back. Without real discussion nobody stands behind a decision, and whoever does not stand behind it does not hold others to it. Each layer rests on the one below.',
+          ],
+          simpler: [
+            'Think of a staircase. Each step carries the next: without the bottom step you cannot climb. Without trust there is no real discussion, and without discussion no decision everyone stands behind.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'research',
+          title: 'Safety and evidence',
+          teach: [
+            'Amy Edmondson’s related term, from her research on work teams (1999), is psychological safety: the shared belief that it is safe to take that kind of risk in this team. Google’s Project Aristotle, an internal study of its own teams (2015, published as a guide, not peer-reviewed), named it the most important of five team dynamics it found.\n\nExperts point out that Lencioni’s pyramid is a business fable with little hard research behind it; Edmondson’s work has much more. Use Lencioni as a map for the conversation, not as science.',
+          ],
+          why: [
+            'Lencioni’s pyramid is a business fable with little hard research behind it. Edmondson’s work has far more research, and Project Aristotle was internal and not peer-reviewed. That is why you use the model as a map for the conversation.',
+          ],
+          simpler: [
+            'Think of an old-fashioned tourist map. It points you well to the main streets, but whether an alley really exists only shows to whoever walks there. Lencioni is a map for the conversation in that way, not a measurement.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'recognise',
+          title: 'Recognise it in your team',
+          teach: [
+            'Spot it.\n\nLow trust: people check with their boss after the meeting, nobody admits a mistake. No conflict: what Lencioni calls artificial harmony, where meetings feel smooth and the real discussion happens at the coffee machine. No commitment: “we’ll look into it”, actions without owners, decisions reopened next week. Low accountability: only the consultant chases missed actions.',
+          ],
+          why: [
+            'Each layer has visible signs you can see in behaviour. Smooth meetings with the real discussion at the coffee machine point to missing conflict. Actions without an owner show missing commitment.',
+          ],
+          simpler: [
+            'Think of a damp patch on a wall. You cannot see the leak, but the patch shows something is wrong. In a team you see the consequences the same way: missed actions, silent people, decisions that reopen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'outsider',
+          title: 'Making disagreement safe',
+          teach: [
+            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which imagining the failure had already happened made people about 30% better at finding the reasons.',
+          ],
+          why: [
+            'As an outsider you have no authority, but you shape how the meeting runs. Letting the quiet people start stops them from adapting to the louder voices. A pre-mortem makes criticism safe because it is about an imagined failure.',
+          ],
+          simpler: [
+            'Think of the chair of a neighbourhood meeting who asks: “Who sees it differently?” and gives the floor to whoever has not spoken yet. That way the room hears the quiet voices too, not just the loud ones.',
+          ],
+          ask: [
+            'r2',
+            'r3',
+            'r6',
+          ],
+        },
+        {
+          id: 'commit',
+          title: 'Locking in commitment',
+          teach: [
+            'Lock in commitment. Close every decision with who, what and by when, and ask: “Can everyone live with this?” Silence isn’t yes, so ask the quiet ones by name. Send the decisions the same day.\n\nKnow your limits. If the real problem is two managers in a quiet war, you won’t fix it in the team meeting. Take what you saw, and its effect on the project, to the sponsor one-on-one. A sharp question for yourself: who talks after the meeting, and to whom?',
+          ],
+          why: [
+            'Silence can be doubt or indifference, so you make the yes visible. Who, what and when said aloud makes it checkable. A message the same day fixes what everyone heard.',
+          ],
+          simpler: [
+            'Think of an auctioneer who calls “sold” and brings the gavel down. Until that moment nothing is fixed. A decision needs a moment like that too: aloud, with a name and a date.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A project team at a machine builder: maintenance lead, production lead, two operators, a planner and a quality engineer. Meetings are pleasant and actions get agreed, but 60% aren’t done by the next meeting.\n\nThe operators almost never speak. After meetings, the production lead complains to you about maintenance.',
+            ask: 'What would you do next?',
+            reveal: 'This is artificial harmony and no commitment, with low trust between production and maintenance underneath.\n\nNext meeting: go round the table starting with the operators, and run a pre-mortem on the main action. Close each action with an owner and a date, and ask each person by name if they can live with it.\n\nThen talk to the production lead one-on-one: “You’ve told me this three times now. Are you willing to say it to them, with me in the room?” If it turns out to be a deeper conflict between the two managers, bring it to the sponsor.',
+          },
+          ask: [
+            'r7',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A project team at a machine builder: maintenance lead, production lead, two operators, a planner and a quality engineer. Meetings are pleasant and actions get agreed, but 60% aren’t done by the next meeting.\n\nThe operators almost never speak. After meetings, the production lead complains to you about maintenance.',
-        ask: 'What would you do next?',
-        reveal: 'This is artificial harmony and no commitment, with low trust between production and maintenance underneath.\n\nNext meeting: go round the table starting with the operators, and run a pre-mortem on the main action. Close each action with an owner and a date, and ask each person by name if they can live with it.\n\nThen talk to the production lead one-on-one: “You’ve told me this three times now. Are you willing to say it to him, with me in the room?” If it turns out to be a deeper conflict between the two managers, bring it to the sponsor.',
-      },
       said: 'What you hear in projects: “Everyone nodded on Tuesday. By Thursday, nobody remembered agreeing.”',
       recall: [
         {
@@ -3362,15 +3708,90 @@ export default {
           answer: 'Brings doubts into the open by imagining the plan has already failed',
           why: 'It makes voicing concerns the task, so nobody looks negative for raising them.',
         },
+        {
+          kind: 'match',
+          q: 'Match each part of the model to what it means.',
+          pairs: [
+            [
+              'Trust',
+              'Being able to admit a mistake without paying for it',
+            ],
+            [
+              'Commitment',
+              'Standing behind a decision, even if you were against it',
+            ],
+            [
+              'Accountability',
+              'Team members hold each other to agreements',
+            ],
+          ],
+          why: 'Each layer has its own core: being able to say it safely, standing behind the decision and holding each other to agreements.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about Lencioni and Edmondson are correct? Select all that apply.',
+          options: [
+            'Project Aristotle was peer-reviewed research',
+            'Lencioni’s pyramid is a business fable with little hard research',
+            'Lencioni is the source of psychological safety',
+            'There is more research behind Edmondson’s work',
+          ],
+          answers: [
+            'Lencioni’s pyramid is a business fable with little hard research',
+            'There is more research behind Edmondson’s work',
+          ],
+          why: 'Lencioni gives a map for the conversation, Edmondson has the research. Project Aristotle was internal and not peer-reviewed.',
+        },
+        {
+          kind: 'order',
+          q: 'Put a pre-mortem in the right order.',
+          items: [
+            'Imagine the project has failed months from now',
+            'Have everyone write down how that happened',
+            'Discuss the causes and adjust the plan',
+          ],
+          why: 'The imagined failure comes first, then the causes and then the plan is adjusted. That brings doubts up before it goes wrong.',
+        },
+        {
+          kind: 'all',
+          q: 'How do you lock in commitment after a decision? Select all that apply.',
+          options: [
+            'Close a decision with who, what and when',
+            'Treat silence as a yes',
+            'Ask the quiet people by name if they can live with it',
+            'Send the decisions round the same day',
+          ],
+          answers: [
+            'Close a decision with who, what and when',
+            'Ask the quiet people by name if they can live with it',
+            'Send the decisions round the same day',
+          ],
+          why: 'Writing it down aloud and asking the quiet people make the yes visible. Silence can be doubt and binds nobody.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A decision is made in a meeting, and the operators say nothing. What is the best way to close?',
+          options: [
+            'Summarise the decision with an owner and a date, and ask the operators by name if they can live with it',
+            'Summarise the decision and ask whether there are any objections',
+            'Take silence as agreement and move on',
+            'Confirm the decision by e-mail without reopening the meeting',
+          ],
+          answer: 'Summarise the decision with an owner and a date, and ask the operators by name if they can live with it',
+          close: 'Summarise the decision and ask whether there are any objections',
+          why: 'Silence is not a yes, so you ask the quiet people by name. A general question about objections leaves the silence standing, and taking silence as yes or only e-mailing leaves doubt invisible.',
+        },
       ],
       situation: {
         scene: 'You’re at a grid operator, in a team of planners and work preparers. In meetings, the senior planner speaks first and longest, and the others agree. In the corridor, two preparers tell you the plan won’t work.',
         ask: 'What do you change in the next meeting?',
-        model: 'I’d change the order: “Before we decide, I’d like to hear everyone, starting with the preparers, because they’ll build this.” I’d ask: “What would go wrong with this in practice?” And I’d ask the senior planner beforehand to hold his view until the end, framing it as getting the preparers’ buy-in.',
+        model: 'I’d change the order: “Before we decide, I’d like to hear everyone, starting with the preparers, because they’ll build this.” I’d ask: “What would go wrong with this in practice?” And I’d ask the senior planner beforehand to hold their view until the end, framing it as getting the preparers’ buy-in.',
         rubric: [
           'Changes who speaks first instead of just asking for input',
           'Uses a question that makes doubts safe to voice',
-          'Prepares the dominant person beforehand rather than confronting him in the meeting',
+          'Prepares the dominant person beforehand rather than confronting them in the meeting',
         ],
         pushback: {
           lines: [
@@ -3379,9 +3800,9 @@ export default {
           ],
           model: '“Your twenty years are exactly why I want your view, and you’ll have it. I want to hear everyone first, because some people only speak when there’s room. You close the round; that’s where your experience weighs most. Can we try it for two meetings?”',
           rubric: [
-            'Acknowledges his experience and position',
+            'Acknowledges their experience and position',
             'Holds to giving the others room first',
-            'Proposes a short, concrete trial with a role for him',
+            'Proposes a short, concrete trial with a role for them',
           ],
         },
       },
@@ -3426,19 +3847,97 @@ export default {
           why: 'High standards with low safety: people work hard but stay quiet about what goes wrong.',
         },
       ],
-      teach: [
-        'Psychological safety, as Amy Edmondson uses it, is not being nice. It is the belief that you can speak up with a question, a mistake or a concern without being punished or humiliated. In The Fearless Organization (2018) she pairs it with standards: how demanding the goals are.\n\nLow safety, low standards: the apathy zone. High safety, low standards: the comfort zone. Low safety, high standards: the anxiety zone. Both high: the learning zone, where people stretch and say what they see.',
-        'Edmondson’s toolkit for leaders has three parts. Set the stage: frame the work as a learning problem with real uncertainty, so input is needed (“we haven’t done this on this line before”). Invite participation: admit your own fallibility (“I may be missing something”) and ask real questions. Respond productively: thank people for raising things, treat failure as information, and act on clear rule-breaking.\n\nHow to coach a plant manager on this in his reviews is in Performance management (Coaching the leader in the review).',
-        'The response is where it is won or lost. The first time an operator raises a problem and gets a sigh, the team learns to stay quiet. A useful phrase: “Thanks for raising it. What do you see?”\n\nIt isn’t “anything goes”. Edmondson separates a blameworthy act, such as knowingly skipping a safety step, from honest mistakes and failed experiments. Being clear about that line makes people safer, because they know where it is.',
-        'Measuring it. Edmondson’s 1999 survey used seven statements, such as “If you make a mistake on this team, it is often held against you”. Some are negatively worded, so you reverse them before averaging: on a 1–7 scale, a 6 becomes a 2. Low scores show where to look, not whom to blame.\n\nLater research, including a meta-analysis by Frazier and colleagues (2017), links it to learning behaviour and performance, though effect sizes vary.',
-        'As an outsider you can’t fix a culture, but you shape your own meetings: say “I got that wrong” first. As team captain you can do more: how you react to the first bad news sets the tone for months.\n\nTypical failure: announcing “this is a safe space”, which nobody believes until they see how you respond. Speaking up to seniors: Negotiating module (Disagreeing with someone more senior). A sharp question: when did someone last tell me something unwelcome, and what did I do?',
+      parts: [
+        {
+          id: 'zones',
+          title: 'Safety and standards',
+          teach: [
+            'Psychological safety, as Amy Edmondson uses it, is not being nice. It is the belief that you can speak up with a question, a mistake or a concern without being punished or humiliated. In The Fearless Organization (2018) she pairs it with standards: how demanding the goals are.\n\nLow safety, low standards: the apathy zone. High safety, low standards: the comfort zone. Low safety, high standards: the anxiety zone. Both high: the learning zone, where people stretch and say what they see.',
+          ],
+          why: [
+            'Safety decides whether people speak, standards decide whether there is something to say. Safety alone gives comfort without growth, high standards alone give fear. Only both together let people seek their limits.',
+          ],
+          simpler: [
+            'Think of a trapeze artist with a safety net. With the net the artist dares a bold jump and sometimes a fall. With a net but only a small jump the artist learns nothing. Without a net the artist risks nothing.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'toolkit',
+          title: 'The leaders’ toolkit',
+          teach: [
+            'Edmondson’s toolkit for leaders has three parts. Set the stage: frame the work as a learning problem with real uncertainty, so input is needed (“we haven’t done this on this line before”). Invite participation: admit your own fallibility (“I may be missing something”) and ask real questions. Respond productively: thank people for raising things, treat failure as information, and act on clear rule-breaking.',
+          ],
+          why: [
+            'Whoever frames the work as a learning problem shows that input is needed, not bold. Admitting your own mistake shows that speaking is safe. Thanking and visibly fixing makes reporting worth the effort.',
+          ],
+          simpler: [
+            'Think of a talk-show host. The host sets the topic, invites the guests and responds to what they say without cutting anyone off. That way guests also dare to say what they really think.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'response',
+          title: 'The response counts',
+          teach: [
+            'The response is where it is won or lost. The first time an operator raises a problem and gets a sigh, the team learns to stay quiet. A useful phrase: “Thanks for raising it. What do you see?”\n\nIt isn’t “anything goes”. Edmondson separates a blameworthy act, such as knowingly skipping a safety step, from honest mistakes and failed experiments. Being clear about that line makes people safer, because they know where it is.',
+          ],
+          why: [
+            'People learn from the first reaction whether reporting pays off. A sigh teaches the team to stay silent, a word of thanks the opposite. A clear line for blameworthy behaviour makes honest mistakes safer.',
+          ],
+          simpler: [
+            'Think of a suggestion box on the department. If the answer to submitted ideas is a sigh, everyone stops submitting. If a thank-you and a visible change follow, the box stays full.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'measure',
+          title: 'Measuring and reversing',
+          teach: [
+            'Measuring it. Edmondson’s 1999 survey used seven statements, such as “If you make a mistake on this team, it is often held against you”. Some are negatively worded, so you reverse them before averaging: on a 1–7 scale, a 6 becomes a 2. Low scores show where to look, not whom to blame.\n\nLater research, including a meta-analysis by Frazier and colleagues (2017), links it to learning behaviour and performance, though effect sizes vary.',
+          ],
+          why: [
+            'For some statements a high score means something bad, so you reverse them before averaging. Otherwise good and bad cancel each other out. Low scores point to a place, not to someone to blame.',
+          ],
+          simpler: [
+            'Think of a row of taps of which some turn the wrong way. Whoever adds up the positions without correcting reads the wrong average. Correct the reversed taps before you add up.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'start',
+          title: 'Start with yourself',
+          teach: [
+            'As an outsider you can’t fix a culture, but you shape your own meetings: say “I got that wrong” first. As team captain you can do more: how you react to the first bad news sets the tone for months.\n\nTypical failure: announcing “this is a safe space”, which nobody believes until they see how you respond. Speaking up to seniors takes extra tact: keep it about the shared goal. A sharp question: when did someone last tell me something unwelcome, and what did I do?',
+          ],
+          why: [
+            'The team watches how you react, not what you announce. Admitting a mistake yourself shows what is safe. The reaction to the first bad news sets the tone, because the team infers from it what speaking costs.',
+          ],
+          simpler: [
+            'Think of a beekeeper calmly opening the hive. The bees follow the beekeeper’s calm. A startled reaction makes the whole colony restless, so the beekeeper’s tone sets the tone of the hive.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a food plant, you coach the team leader of the packing hall. Near-misses, incidents that almost caused harm, are rarely reported: three this year, while the safety officer estimates dozens. Last month an operator reported one, and the team leader said in front of the shift: “How could you not see that?”',
+            ask: 'What would you do next?',
+            reveal: 'This is the anxiety zone: high standards, low safety, and the response killed reporting. Coach the team leader privately. Set the stage: “we need the near-misses to prevent the real accident.” Invite: at each start-of-shift meeting they ask “what nearly went wrong yesterday?” and share one of their own. Respond: thank every report and fix one visibly.\n\nDraw the line clearly: skipping lockout, the procedure that locks a machine’s energy off before work, is blameworthy; reporting a near-miss never is. Track reports per week as the signal.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a food plant, you coach the team leader of the packing hall. Near-misses, incidents that almost caused harm, are rarely reported: three this year, while the safety officer estimates dozens. Last month an operator reported one, and the team leader said in front of the shift: “How could you not see that?”',
-        ask: 'What would you do next?',
-        reveal: 'This is the anxiety zone: high standards, low safety, and the response killed reporting. Coach the team leader privately. Set the stage: “we need the near-misses to prevent the real accident.” Invite: at each start-of-shift meeting he asks “what nearly went wrong yesterday?” and shares one of his own. Respond: thank every report and fix one visibly.\n\nDraw the line clearly: skipping lockout, the procedure that locks a machine’s energy off before work, is blameworthy; reporting a near-miss never is. Track reports per week as the signal.',
-      },
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
@@ -3482,22 +3981,81 @@ export default {
           answer: 'No: honest mistakes are safe, knowingly breaking a rule is not',
           why: 'A clear line between honest mistakes and blameworthy acts makes people safer, not less accountable.',
         },
+        {
+          kind: 'match',
+          q: 'Match each zone to what belongs to it.',
+          pairs: [
+            [
+              'Low safety, low standards',
+              'Apathy zone',
+            ],
+            [
+              'Low safety, high standards',
+              'Anxiety zone',
+            ],
+            [
+              'High safety, high standards',
+              'Learning zone',
+            ],
+          ],
+          why: 'The zones follow from the combination of safety and standards. Only when both are high do people seek their limits.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the three parts of Edmondson’s toolkit in the right order.',
+          items: [
+            'Set the stage',
+            'Invite participation',
+            'Respond productively',
+          ],
+          why: 'The stage makes input needed, the invitation draws it out and the response decides whether people do it again.',
+        },
+        {
+          kind: 'all',
+          q: 'What can you do as an outsider or team captain? Select all that apply.',
+          options: [
+            'Be the first to say you got something wrong',
+            'Announce that this is a safe space',
+            'Receive the first bad news calmly and gratefully',
+            'Repair the culture of the whole organisation',
+          ],
+          answers: [
+            'Be the first to say you got something wrong',
+            'Receive the first bad news calmly and gratefully',
+          ],
+          why: 'Your own behaviour and your reaction to bad news are what you control. An announcement is only believed when the reaction matches.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A new employee reports one of their own mistakes in the meeting. What is the best reaction from the team leader?',
+          options: [
+            '“Thanks for reporting this. What did you see?” and then look together at what can improve',
+            'Say first that it is no big deal and then discuss the mistake',
+            'Make clear that such a mistake must not happen again',
+            'Report the incident to the HR department',
+          ],
+          answer: '“Thanks for reporting this. What did you see?” and then look together at what can improve',
+          close: 'Say first that it is no big deal and then discuss the mistake',
+          why: 'Thanking and asking makes reporting worth the effort and yields information. Playing it down yields no information, and punishing or passing it on teaches the team to stay silent.',
+        },
       ],
       situation: {
         scene: 'You are captain of a team of four consultants. In the weekly team meeting, nobody mentions a problem with a client until it has become a crisis. Last week a junior hid for two weeks that a data delivery had slipped.',
         ask: 'What do you change?',
-        model: 'I’d start with myself: open the next meeting with something I got wrong that week. Then a fixed round: “What’s at risk on your client, even if it’s small?” When the junior’s slip comes up, I respond with “Thanks, what do you need?”, not a lecture. Privately, I’d ask him what made it hard to say earlier.',
+        model: 'I’d start with myself: open the next meeting with something I got wrong that week. Then a fixed round: “What’s at risk on your client, even if it’s small?” When the junior’s slip comes up, I respond with “Thanks, what do you need?”, not a lecture. Privately, I’d ask them what made it hard to say earlier.',
         rubric: [
-          'Shows his own fallibility first',
+          'Shows their own fallibility first',
           'Builds in a fixed moment to raise risks',
           'Responds productively and asks privately what got in the way',
         ],
         pushback: {
           lines: [
             '“If we start every meeting with mistakes, we’ll look like amateurs.”',
-            '“He should just have told us. That’s professional behaviour.”',
+            '“They should just have told us. That’s professional behaviour.”',
           ],
-          model: '“It stays inside the team; clients see the result: fewer surprises. And yes, he should have told us, and I’ll tell him that. But if speaking up felt risky, it will happen again with someone else. Let’s try the risk round for a month and see what comes up.”',
+          model: '“It stays inside the team; clients see the result: fewer surprises. And yes, they should have told us, and I’ll tell them that. But if speaking up felt risky, it will happen again with someone else. Let’s try the risk round for a month and see what comes up.”',
           rubric: [
             'Separates the internal meeting from how clients see the team',
             'Holds the junior accountable while addressing the climate',

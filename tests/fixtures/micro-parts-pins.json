@@ -2846,6 +2846,34 @@
       "grow",
       "upwards",
       "choose"
+    ],
+    "pm.lead.self": [
+      "youngest",
+      "impostor",
+      "nerves",
+      "say",
+      "recover"
+    ],
+    "pm.lead.stages": [
+      "five",
+      "doing",
+      "critique",
+      "vocabulary",
+      "newcomer"
+    ],
+    "pm.lead.teams": [
+      "pyramid",
+      "research",
+      "recognise",
+      "outsider",
+      "commit"
+    ],
+    "pm.lead.safety": [
+      "zones",
+      "toolkit",
+      "response",
+      "measure",
+      "start"
     ]
   }
 }

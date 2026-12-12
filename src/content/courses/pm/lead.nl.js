@@ -2338,7 +2338,7 @@ export default {
             'Wie vooraf iets verwachtte, leert van het verschil met wat er gebeurde. De leerling blijft eigenaar van het denken, anders doet de coach het werk en leert de leerling niets. Vastzitten lost een kleinere vraag op.',
           ],
           simpler: [
-            'Denk aan een tenniscoach langs de baan die de speler laat vertellen wat er in de rally misging. De coach wijst niets aan, maar vraagt wat de speler zag.',
+            'Denk aan een turncoach langs de mat die de turner laat vertellen wat er in de oefening misging. De coach wijst niets aan, maar vraagt wat de speler zag.',
           ],
           ask: [
             'r3',
@@ -2574,7 +2574,7 @@ export default {
             'Bij een grote stap veranderen veel dingen tegelijk, dus je weet niet wat het effect veroorzaakte. Kleine stappen geven snel een uitkomst die je kunt toeschrijven. Weinig experimenten betekent meestal dat de stap te groot was.',
           ],
           simpler: [
-            'Denk aan een bestuurder die bijstuurt om op koers te blijven. Een kleine draai toont meteen wat die doet. Zwaait de bestuurder het stuur ver rond, dan weet niemand waardoor de auto gaat slingeren.',
+            'Denk aan een beeldhouwer die een klein stukje van een blok houdt. Een kleine tik toont meteen wat die doet. Haalt de beeldhouwer groot uit, dan weet niemand welke slag de scheur veroorzaakte.',
           ],
           ask: [
             'r1',
@@ -2867,7 +2867,7 @@ export default {
             'Een senior of een collega kiest zelf of er gecoacht wordt, want je hebt er geen gezag over. Toestemming vragen geeft die keuze terug. Aanbieden werkt, opleggen wekt verzet.',
           ],
           simpler: [
-            'Denk aan een buurman die een schuur verft. Vraag je: “Mag ik meedenken?”, dan krijg je een kwast aangereikt. Pak je de verf uit de handen van de buurman, dan is de schuurdeur dicht.',
+            'Denk aan iemand die een kast in elkaar zet. Vraag je: “Mag ik meedenken?”, dan krijg je de schroevendraaier aangereikt. Pak je het gereedschap uit de handen, dan gaat de doos dicht.',
           ],
           ask: [
             'r5',
@@ -3060,17 +3060,95 @@ export default {
           why: 'Zenuwen en opwinding voelen in je lijf hetzelfde; het als opwinding benoemen gaf betere prestaties (Brooks, 2014).',
         },
       ],
-      teach: [
-        'De jongste zijn. Een eerste indruk ontstaat snel: in een bekend onderzoek (Willis en Todorov, 2006) beoordeelden mensen een gezicht als betrouwbaar of competent na het een tiende seconde te zien. In een overleg schatten mensen je vroeg in op voorbereiding en rust, niet alleen op leeftijd.\n\nWat werkt: ken je cijfers uit je hoofd, ga aan tafel zitten en niet langs de muur, zeg in de eerste tien minuten iets, en laat het voorbehoud weg. Niet “Sorry, misschien een domme vraag”, maar “Eén vraag:”.',
-        'Veel capabele mensen voelen zich een bedrieger die door de mand gaat vallen. De psychologen Pauline Clance en Suzanne Imes beschreven dat in 1978 als het impostor phenomenon; nu heet het meestal het impostersyndroom, al is het geen medische diagnose. Het komt veel voor bij mensen die hoog presteren en bij starters.\n\nHet medicijn is niet eerst zelfvertrouwen voelen. Het is handelen op bewijs: wat heb ik voorbereid, en wat weet ik dat zij niet weten?',
-        'Zenuwen. De spanning in je lijf vóór een groot moment voelt als opwinding. In experimenten van Alison Wood Brooks (2014) deden mensen die vóór een toespraak of rekentoets “ik heb er zin in” (I’m excited) zeiden het beter dan mensen die probeerden te kalmeren. Dat herkaderen werkt omdat je de energie gebruikt in plaats van bevecht.\n\nAdem een minuut of twee langer uit dan in; dat kan je hartslag omlaag brengen. Bereid je eerste dertig seconden woord voor woord voor, zodat je op de rails staat als de adrenaline piekt.',
-        'Zeg het gewoon. Een assertieve uitspraak heeft drie delen: wat je ziet, wat je denkt, wat je voorstelt. “De data beslaat twee weken. Ik vind dit te vroeg. Ik stel voor dat we de hele maand afwachten.”\n\nWeet je het niet: “Dat weet ik nog niet. Ik kom er donderdag bij je op terug.” Geeft een senior tegengas, bind dan niet meteen in en escaleer niet: “Terecht punt. Wat ik in de data zie, is dit. Hoe kijk jij daarnaar?” Eén keer rustig vasthouden is vaak genoeg.',
-        'Herstel na een slecht overleg. Schrijf binnen 24 uur de feiten op, jouw aandeel, en wat je anders zou doen. Kom dan in actie: een kort bericht aan de persoon, zoals “Ik heb het gisteren niet goed uitgelegd; hier is het A4’tje.”\n\nHad je het mis, zeg dat dan snel; ook dat bouwt geloofwaardigheid op. Bespreek het met iemand die je vertrouwt. Eén slecht overleg bepaalt zelden wie je bent; hoe je het opvolgt vaak wel. De scherpe vraag: welk ene ding doe ik de volgende keer anders?',
+      parts: [
+        {
+          id: 'youngest',
+          title: 'De jongste in de kamer',
+          teach: [
+            'De jongste zijn. Een eerste indruk ontstaat snel: in een bekend onderzoek (Willis en Todorov, 2006) beoordeelden mensen een gezicht als betrouwbaar of competent na het een tiende seconde te zien. In een overleg schatten mensen je vroeg in op voorbereiding en rust, niet alleen op leeftijd.\n\nWat werkt: ken je cijfers uit je hoofd, ga aan tafel zitten en niet langs de muur, zeg in de eerste tien minuten iets, en laat het voorbehoud weg. Niet “Sorry, misschien een domme vraag”, maar “Eén vraag:”.',
+          ],
+          why: [
+            'Mensen vormen razendsnel een beeld en letten op voorbereiding en rust, niet alleen op leeftijd. Cijfers uit je hoofd en een plek aan tafel tonen dat je erbij hoort. Een voorbehoud geeft je twijfel weg.',
+          ],
+          simpler: [
+            'Denk aan een verkeersregelaar op een drukke kruising. Wie kalm en duidelijk staat, krijgt gehoorzaamd, ook als de regelaar nieuw is. Gezag komt uit rust en een heldere houding, niet uit leeftijd.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'impostor',
+          title: 'Het gevoel een bedrieger te zijn',
+          teach: [
+            'Veel capabele mensen voelen zich een bedrieger die door de mand gaat vallen. De psychologen Pauline Clance en Suzanne Imes beschreven dat in 1978 als het impostor phenomenon; nu heet het meestal het impostersyndroom, al is het geen medische diagnose. Het komt veel voor bij mensen die hoog presteren en bij starters.\n\nHet medicijn is niet eerst zelfvertrouwen voelen. Het is handelen op bewijs: wat heb ik voorbereid, en wat weet ik dat zij niet weten?',
+          ],
+          why: [
+            'Het gevoel zegt niets over je kunnen, en wachten tot het weggaat houdt je stil. Op bewijs handelen verandert de uitkomst, en het gevoel volgt later. Zo gebruik je wat je voorbereidde in plaats van wat je voelt.',
+          ],
+          simpler: [
+            'Denk aan een accountant die vlak voor de oplevering aan het eigen werk twijfelt. De twijfel verdwijnt niet door op een goed gevoel te wachten, maar door de afgevinkte posten door te lezen.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'nerves',
+          title: 'Zenuwen als energie',
+          teach: [
+            'Zenuwen. De spanning in je lijf vóór een groot moment voelt als opwinding. In experimenten van Alison Wood Brooks (2014) deden mensen die vóór een toespraak of rekentoets “ik heb er zin in” (I’m excited) zeiden het beter dan mensen die probeerden te kalmeren. Dat herkaderen werkt omdat je de energie gebruikt in plaats van bevecht.\n\nAdem een minuut of twee langer uit dan in; dat kan je hartslag omlaag brengen. Bereid je eerste dertig seconden woord voor woord voor, zodat je op de rails staat als de adrenaline piekt.',
+          ],
+          why: [
+            'Spanning en opwinding lijken lichamelijk sterk op elkaar, dus je kunt de energie een andere naam geven. Kalmeren vecht ertegen, herkaderen gebruikt haar. Een uitgeademde ademhaling en een uitgeschreven opening geven je houvast.',
+          ],
+          simpler: [
+            'Denk aan een skiër bovenaan de piste. Het hart bonst. Wie de spanning wegduwt, vecht ertegen. Wie er “ik heb zin in” van maakt, gebruikt de energie voor de afdaling.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'say',
+          title: 'Zeg het gewoon',
+          teach: [
+            'Zeg het gewoon. Een assertieve uitspraak heeft drie delen: wat je ziet, wat je denkt, wat je voorstelt. “De data beslaat twee weken. Ik vind dit te vroeg. Ik stel voor dat we de hele maand afwachten.”\n\nWeet je het niet: “Dat weet ik nog niet. Ik kom er donderdag bij je op terug.” Geeft een senior tegengas, bind dan niet meteen in en escaleer niet: “Terecht punt. Wat ik in de data zie, is dit. Hoe kijk jij daarnaar?” Eén keer rustig vasthouden is vaak genoeg.',
+          ],
+          why: [
+            'Wat je ziet, denkt en voorstelt scheidt feit van mening en geeft de ander iets om op te antwoorden. Zeggen dat je het niet weet en wanneer je terugkomt, bewaart je geloofwaardigheid. Rustig vasthouden is geen ruzie zoeken.',
+          ],
+          simpler: [
+            'Denk aan een rechter. De rechter noemt de feiten, weegt af en doet dan de uitspraak. Dat is kort en toch niet bot, want elk deel is te volgen. Zo bouw je ook je eigen uitspraak op.',
+          ],
+          ask: [
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'recover',
+          title: 'Herstel na een slecht overleg',
+          teach: [
+            'Herstel na een slecht overleg. Schrijf binnen 24 uur de feiten op, jouw aandeel, en wat je anders zou doen. Kom dan in actie: een kort bericht aan de persoon, zoals “Ik heb het gisteren niet goed uitgelegd; hier is het A4’tje.”\n\nHad je het mis, zeg dat dan snel; ook dat bouwt geloofwaardigheid op. Bespreek het met iemand die je vertrouwt. Eén slecht overleg bepaalt zelden wie je bent; hoe je het opvolgt vaak wel. De scherpe vraag: welk ene ding doe ik de volgende keer anders?',
+          ],
+          why: [
+            'Wat je opschrijft binnen een dag, is nog vers en niet door piekeren vervormd. Een kort bericht herstelt de relatie voordat het verhaal vastligt. Snel een fout toegeven bouwt geloofwaardigheid, omdat het laat zien dat je aan de feiten hecht.',
+          ],
+          simpler: [
+            'Denk aan een timmerman die ziet dat een plank scheef zit. De timmerman meldt het meteen en zet de plank recht. Dat zegt meer over het vakmanschap dan het feit dat de plank scheef zat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je presenteerde de eerste resultaten aan het MT (managementteam) van een productiebedrijf. Na twee minuten viel de financieel directeur in: “Deze cijfers kloppen niet met de onze.” Je raakte de draad kwijt, raffelde de rest af en was te vroeg klaar. Nu zit je weer achter je bureau en speelt het steeds opnieuw af in je hoofd.\n\nStap 1, de feiten: zijn getal en het jouwe verschillen, waarschijnlijk door een andere periode of definitie. Je checkt het: zijn cijfer gaat over de hele fabriek, het jouwe over één lijn.\n\nStap 2, jouw aandeel: je noemde aan het begin je bron en definities niet, en je nam geen pauze toen hij inviel.\n\nStap 3, vandaag in actie. Je mailt hem: “Je had een terecht punt over de cijfers. Wij gebruiken het eigen stilstandlogboek van de lijn over maart; ik wil graag een kwartier om ze voor het volgende MT met de jouwe gelijk te trekken.” Je vraagt je manager hoe het overkwam, en je schrijft de zin voor de volgende keer op: “Goed punt. Welk cijfer heb jij?”',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je presenteerde de eerste resultaten aan het MT (managementteam) van een productiebedrijf. Na twee minuten viel de financieel directeur in: “Deze cijfers kloppen niet met de onze.” Je raakte de draad kwijt, raffelde de rest af en was te vroeg klaar. Nu zit je weer achter je bureau en speelt het steeds opnieuw af in je hoofd.\n\nStap 1, de feiten: zijn getal en het jouwe verschillen, waarschijnlijk door een andere periode of definitie. Je checkt het: zijn cijfer gaat over de hele fabriek, het jouwe over één lijn.\n\nStap 2, jouw aandeel: je noemde aan het begin je bron en definities niet, en je nam geen pauze toen hij inviel.\n\nStap 3, vandaag in actie. Je mailt hem: “Je had een terecht punt over de cijfers. Wij gebruiken het eigen stilstandlogboek van de lijn over maart; ik wil graag een kwartier om ze voor het volgende MT met de jouwe gelijk te trekken.” Je vraagt je manager hoe het overkwam, en je schrijft de zin voor de volgende keer op: “Goed punt. Welk cijfer heb jij?”',
-      },
       said: 'Wat je hoort in projecten: “Dat weet ik nog niet. Ik kom er donderdag bij je op terug.”',
       recall: [
         {
@@ -3116,6 +3194,69 @@ export default {
           ],
           answer: 'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
           why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat helpt je als jongste in het overleg te overtuigen? Kies alle juiste antwoorden.',
+          options: [
+            'Je cijfers uit je hoofd kennen',
+            'Langs de muur zitten om niet op te vallen',
+            'Aan tafel gaan zitten',
+            'Je vraag beginnen met een excuus voor je leeftijd',
+            'Je vraag zonder voorbehoud stellen',
+            'Vroeg in het overleg iets zeggen',
+          ],
+          answers: [
+            'Je cijfers uit je hoofd kennen',
+            'Aan tafel gaan zitten',
+            'Je vraag zonder voorbehoud stellen',
+            'Vroeg in het overleg iets zeggen',
+          ],
+          why: 'Voorbereiding, een plek aan tafel en een vroege, stellige inbreng tonen rust. Een excuus of een plek langs de muur geeft je twijfel weg.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'Impostersyndroom',
+              'Je voelt je een bedrieger, ook al presteer je goed',
+            ],
+            [
+              'Het medicijn',
+              'Handelen op bewijs in plaats van wachten op zelfvertrouwen',
+            ],
+            [
+              'Waar het veel voorkomt',
+              'Bij mensen die hoog presteren en bij starters',
+            ],
+          ],
+          why: 'Het gevoel zegt niets over je kunnen. Wat helpt is op bewijs handelen, en het komt vooral voor bij wie veel van zichzelf vraagt.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de drie delen van een assertieve uitspraak in de goede volgorde.',
+          items: [
+            'Wat je ziet',
+            'Wat je denkt',
+            'Wat je voorstelt',
+          ],
+          why: 'Eerst het feit, dan je mening en dan wat je wilt. Zo kan de ander het feit niet wegwuiven en kan hij of zij op je voorstel reageren.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt, en jij vindt van niet. Wat is de beste reactie?',
+          options: [
+            'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
+            'Het voorstel meteen inbinden, want de senior weet het beter',
+            'De data nog eens uitgebreid toelichten',
+            'Vragen of een collega met meer ervaring de rest wil presenteren',
+          ],
+          answer: 'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
+          close: 'De data nog eens uitgebreid toelichten',
+          why: 'Erkennen en vragen houdt het gesprek rustig en laat jouw feiten staan. Alleen herhalen voelt als tegenspreken, en inbinden of doorschuiven geeft je positie weg.',
         },
       ],
       situation: {
@@ -3181,17 +3322,94 @@ export default {
           why: 'Na een beleefde start is onenigheid over de aanpak een gewone volgende fase, en die kan gezond zijn.',
         },
       ],
-      teach: [
-        'Bruce Tuckman bekeek in 1965 onderzoek naar kleine groepen en stelde vier fasen voor: forming, storming, norming, performing. In 1977 voegde hij er met Mary Ann Jensen een vijfde aan toe: adjourning.\n\nForming: beleefd, onzeker, kijken naar de leider. Storming: onenigheid over doelen, rollen en aanpak. Norming: het team spreekt af hoe het werkt. Performing: het team doet het werk, grotendeels zelfstandig. Adjourning: het team stopt, en mensen hebben een goede afsluiting nodig.',
-        'Wat je per fase doet. Forming: maak doel en rollen helder, en spreek vroeg werkafspraken af. Storming: smoor het niet; haal de onenigheid het overleg in en houd het bij het werk. Norming: schrijf de afspraken op, zoals hoe acties worden bijgehouden. Performing: stap terug en ruim obstakels op. Adjourning: markeer het einde en bedank mensen bij naam; de terugblik staat in de module Afsluiten.',
-        'De kritiek. Tuckman baseerde het model vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams, en zei dat zelf ook. Teams doorlopen de fasen niet altijd op volgorde: ze slaan storming over, vallen terug als er iemand wisselt, of stormen en presteren tegelijk.\n\nConnie Gersick (1988) volgde projectteams met een deadline en vond een ander patroon: een stabiele eerste helft, en dan rond het midden van hun tijd een uitbarsting van verandering, toen het team besefte dat de tijd begon te dringen.',
-        'Gebruik Tuckman dus als woordenschat, niet als planning. “Volgens mij zitten we in storming” is bruikbaar in een overleg; “in week 4 moeten we in norming zitten” niet.\n\nNeem van Gersick de omslag halverwege (midpoint transition) over: plan een review halverwege. In een project van 12 weken benut een bewuste check rond week 6, “wat veranderen we voor de tweede helft?”, het moment waarop het team toch al klaar is om te veranderen.',
-        'Let als teamcaptain of projectleider op wanneer er iemand bij komt: het team zakt dan vaak een stukje terug naar forming. Leg het doel en de werkafspraken opnieuw uit, ook als het vanzelfsprekend voelt.\n\nTypische valkuil: storming als ramp zien en het gladstrijken, waardoor het ondergronds gaat; de volgende les noemt dat kunstmatige harmonie. Een scherpe vraag: waar gaat de discussie in dit team over, het werk of elkaar?',
+      parts: [
+        {
+          id: 'five',
+          title: 'De vijf fasen van Tuckman',
+          teach: [
+            'Bruce Tuckman bekeek in 1965 onderzoek naar kleine groepen en stelde vier fasen voor: forming, storming, norming, performing. In 1977 voegde hij er met Mary Ann Jensen een vijfde aan toe: adjourning.\n\nForming: beleefd, onzeker, kijken naar de leider. Storming: onenigheid over doelen, rollen en aanpak. Norming: het team spreekt af hoe het werkt. Performing: het team doet het werk, grotendeels zelfstandig. Adjourning: het team stopt, en mensen hebben een goede afsluiting nodig.',
+          ],
+          why: [
+            'Een groep begint beleefd en onzeker, bots daarna over doelen en rollen en spreekt dan af hoe het werkt. Pas daarna ontstaat grotendeels zelfstandig werk. Het einde vraagt een eigen afsluiting.',
+          ],
+          simpler: [
+            'Denk aan een kikkervisje dat een kikker wordt. Het verandert van vorm in fasen: met staart, met poten, aan land. Een team verandert ook van karakter, en elke vorm vraagt iets anders van de leider.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'doing',
+          title: 'Wat je per fase doet',
+          teach: [
+            'Wat je per fase doet. Forming: maak doel en rollen helder, en spreek vroeg werkafspraken af. Storming: smoor het niet; haal de onenigheid het overleg in en houd het bij het werk. Norming: schrijf de afspraken op, zoals hoe acties worden bijgehouden. Performing: stap terug en ruim obstakels op. Adjourning: markeer het einde en bedank mensen bij naam.',
+          ],
+          why: [
+            'Elke fase heeft een eigen knelpunt: onduidelijkheid, onenigheid, losse afspraken of obstakels. Wie de onenigheid smoort, laat ze ondergronds verder gaan. Daarom haal je haar het overleg in en houd je haar bij het werk.',
+          ],
+          simpler: [
+            'Denk aan een regisseur van een toneelstuk. Bij de leesrepetitie legt de regisseur het stuk en de rollen uit. Botsen acteurs over de uitleg, dan haalt de regisseur dat naar boven in plaats van het te smoren. Later treedt de regisseur terug.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'critique',
+          title: 'De kritiek op het model',
+          teach: [
+            'De kritiek. Tuckman baseerde het model vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams, en zei dat zelf ook. Teams doorlopen de fasen niet altijd op volgorde: ze slaan storming over, vallen terug als er iemand wisselt, of stormen en presteren tegelijk.\n\nConnie Gersick (1988) volgde projectteams met een deadline en vond een ander patroon: een stabiele eerste helft, en dan rond het midden van hun tijd een uitbarsting van verandering, toen het team besefte dat de tijd begon te dringen.',
+          ],
+          why: [
+            'Een model uit groepen in therapie en training zegt weinig over werkteams met een deadline. Gersick zag in projectteams een ander patroon, waarbij de omslag valt rond het midden van de tijd. Daarom is volgorde geen wet.',
+          ],
+          simpler: [
+            'Denk aan een schaalmodel van een brug in een windtunnel. Het toont veel, maar de echte brug staat in regen, verkeer en bijzondere wind. Het model is een goede gids, geen plattegrond van wat er gaat gebeuren.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'vocabulary',
+          title: 'Woordenschat, geen planning',
+          teach: [
+            'Gebruik Tuckman dus als woordenschat, niet als planning. “Volgens mij zitten we in storming” is bruikbaar in een overleg; “in week 4 moeten we in norming zitten” niet.\n\nNeem van Gersick de omslag halverwege (midpoint transition) over: plan een review halverwege. In een project van 12 weken benut een bewuste check rond week 6, “wat veranderen we voor de tweede helft?”, het moment waarop het team toch al klaar is om te veranderen.',
+          ],
+          why: [
+            'Fasen als woorden helpen benoemen wat er speelt; een vast schema past niet bij elk team. Gersick vond een omslag rond het midden: het team merkt de tijd dringen en staat open voor verandering. Een review benut dat.',
+          ],
+          simpler: [
+            'Denk aan een bouwploeg bij het hoogste punt van een gebouw. Op dat moment maakt de ploeg de stand op en past het plan voor de rest aan. Zo’n moment halverwege is natuurlijk voor een team om te bijsturen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'newcomer',
+          title: 'Als er iemand bijkomt',
+          teach: [
+            'Let als teamcaptain of projectleider op wanneer er iemand bij komt: het team zakt dan vaak een stukje terug naar forming. Leg het doel en de werkafspraken opnieuw uit, ook als het vanzelfsprekend voelt.\n\nTypische valkuil: storming als ramp zien en het gladstrijken, waardoor het ondergronds gaat. Dat heet kunstmatige harmonie: schijnbare eensgezindheid zonder echte discussie. Een scherpe vraag: waar gaat de discussie in dit team over, het werk of elkaar?',
+          ],
+          why: [
+            'Een nieuwe collega verandert de verhoudingen, dus het team zoekt opnieuw naar rollen en regels. Het doel opnieuw uitleggen zet iedereen weer op hetzelfde beeld. Storming gladstrijken maakt de discussie onzichtbaar maar niet kleiner.',
+          ],
+          simpler: [
+            'Denk aan een roeiploeg die een nieuwe roeier aan boord krijgt. De slagen lopen niet meer gelijk, dus de ploeg gaat even terug naar het ritme en de commando’s. Dat is geen falen, maar nodig.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
-      },
       said: 'Wat je hoort in projecten: “Week drie, en ineens heeft iedereen een mening. Mooi, nu komen we ergens.”',
       recall: [
         {
@@ -3234,6 +3452,55 @@ export default {
           ],
           answer: 'Het zakt een stukje terug naar forming, dus je legt doel en regels opnieuw uit',
           why: 'Een nieuwe persoon verandert de groep, en de werkafspraken moeten opnieuw gedeeld worden.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke fase aan wat er dan gebeurt.',
+          pairs: [
+            [
+              'Forming',
+              'Beleefd, onzeker, kijken naar de leider',
+            ],
+            [
+              'Norming',
+              'Het team spreekt af hoe het werkt',
+            ],
+            [
+              'Adjourning',
+              'Het team stopt en mensen hebben een goede afsluiting nodig',
+            ],
+          ],
+          why: 'Elke fase heeft een eigen kenmerk, en het einde van een team vraagt een afsluiting.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat doe je als leider in de storming-fase? Kies alle juiste antwoorden.',
+          options: [
+            'Het gladstrijken zodat het rustig blijft',
+            'De onenigheid het overleg in halen',
+            'De ruzie vermijden door het onderwerp te laten vallen',
+            'De discussie bij het werk houden',
+          ],
+          answers: [
+            'De onenigheid het overleg in halen',
+            'De discussie bij het werk houden',
+          ],
+          why: 'Onenigheid die je smoort, gaat ondergronds verder. Open en bij het werk gehouden kan ze het team verder helpen.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Twee managers in een nieuw team botsen over wie wat besluit. De projectleider wil dat het stopt. Wat is de beste aanpak?',
+          options: [
+            'De botsing openlijk bespreken en bij het werk houden',
+            'De botsing onder vier ogen laten oplossen, buiten het overleg',
+            'Het onderwerp schrappen zodat het team rustig blijft',
+            'Een borrel voor het team organiseren',
+          ],
+          answer: 'De botsing openlijk bespreken en bij het werk houden',
+          close: 'De botsing onder vier ogen laten oplossen, buiten het overleg',
+          why: 'Een botsing over doelen en rollen hoort bij het werk van het team, dus hij moet zichtbaar worden. Buiten het overleg, schrappen of een borrel laat hem ondergronds doorgaan.',
         },
       ],
       situation: {
@@ -3303,19 +3570,98 @@ export default {
           why: 'Als mensen hun twijfels niet uitspreken, committeren ze zich ook niet, en het besluit sterft na het overleg stilletjes.',
         },
       ],
-      teach: [
-        'Een veelgebruikt model komt uit The Five Dysfunctions of a Team (2002) van Patrick Lencioni. Vertrouwen maakt gezond conflict mogelijk; conflict maakt echt commitment mogelijk; commitment maakt aanspreken en resultaat mogelijk.\n\nVertrouwen betekent hier: “ik weet het niet” of “dat deed ik fout” kunnen zeggen zonder dat je ervoor betaalt. Commitment betekent achter een besluit gaan staan, ook als je ertegen was. Aanspreken (accountability) betekent dat teamleden elkaar op afspraken aanspreken, in plaats van dat aan de baas over te laten.',
-        'Amy Edmondson gebruikt een verwant begrip uit haar onderzoek naar werkteams (1999): psychologische veiligheid, het gedeelde gevoel dat je in dit team dat soort risico kunt nemen. Googles Project Aristotle, een intern onderzoek naar de eigen teams (2015, gepubliceerd als handleiding, niet wetenschappelijk getoetst), noemde het de belangrijkste van vijf teamfactoren die het vond.\n\nExperts wijzen erop dat de piramide van Lencioni een managementfabel is, met weinig hard onderzoek erachter; het werk van Edmondson heeft er veel meer. Gebruik Lencioni als kaart voor het gesprek, niet als wetenschap.',
-        'Herken het.\n\nWeinig vertrouwen: mensen checken na het overleg bij hun baas, niemand geeft een fout toe. Geen conflict: wat Lencioni kunstmatige harmonie noemt, waarbij overleggen soepel lopen en de echte discussie bij de koffieautomaat gebeurt. Geen commitment: “we kijken ernaar”, acties zonder eigenaar, besluiten die de week erna weer opengaan. Niemand spreekt elkaar aan: alleen de consultant loopt achter gemiste acties aan.',
-        'Als buitenstaander ben je niet de baas, maar je bepaalt wel mee hoe het overleg loopt. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen pre-mortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% beter de oorzaken vonden als ze zich voorstelden dat het al mislukt was.',
-        'Zet commitment vast. Sluit elk besluit af met wie, wat en wanneer, en vraag: “Kan iedereen hiermee leven?” Stilte is geen ja, dus vraag de stille mensen bij naam. Stuur de besluiten dezelfde dag rond.\n\nKen je grenzen. Zijn twee managers in een stille oorlog het echte probleem, dan los je dat niet op in het teamoverleg. Breng wat je zag, en wat het met het project doet, één-op-één naar de sponsor. Een scherpe vraag voor jezelf: wie praat er na het overleg, en met wie?',
+      parts: [
+        {
+          id: 'pyramid',
+          title: 'De piramide van Lencioni',
+          teach: [
+            'Een veelgebruikt model komt uit The Five Dysfunctions of a Team (2002) van Patrick Lencioni. Vertrouwen maakt gezond conflict mogelijk; conflict maakt echt commitment mogelijk; commitment maakt aanspreken en resultaat mogelijk.\n\nVertrouwen betekent hier: “ik weet het niet” of “dat deed ik fout” kunnen zeggen zonder dat je ervoor betaalt. Commitment betekent achter een besluit gaan staan, ook als je ertegen was. Aanspreken (accountability) betekent dat teamleden elkaar op afspraken aanspreken, in plaats van dat aan de baas over te laten.',
+          ],
+          why: [
+            'Wie een fout niet toegeeft, houdt ook de eigen mening voor zich. Zonder echte discussie staat niemand achter een besluit, en wie er niet achter staat, spreekt anderen er niet op aan. Elke laag rust op de laag eronder.',
+          ],
+          simpler: [
+            'Denk aan een trap. Elke trede draagt de volgende: zonder onderste trede kom je niet omhoog. Zonder vertrouwen komt er geen echte discussie, en zonder discussie geen besluit waar iedereen achter staat.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'research',
+          title: 'Veiligheid en bewijs',
+          teach: [
+            'Amy Edmondson gebruikt een verwant begrip uit haar onderzoek naar werkteams (1999): psychologische veiligheid, het gedeelde gevoel dat je in dit team dat soort risico kunt nemen. Googles Project Aristotle, een intern onderzoek naar de eigen teams (2015, gepubliceerd als handleiding, niet wetenschappelijk getoetst), noemde het de belangrijkste van vijf teamfactoren die het vond.\n\nExperts wijzen erop dat de piramide van Lencioni een managementfabel is, met weinig hard onderzoek erachter; het werk van Edmondson heeft er veel meer. Gebruik Lencioni als kaart voor het gesprek, niet als wetenschap.',
+          ],
+          why: [
+            'De piramide van Lencioni is een managementfabel met weinig hard onderzoek erachter. Edmondsons werk is veel meer onderzocht, en Project Aristotle was intern en niet getoetst. Daarom gebruik je het model als kaart voor het gesprek.',
+          ],
+          simpler: [
+            'Denk aan een ouderwetse toeristenkaart. De kaart wijst je goed de weg naar de grote straten, maar of een steegje echt bestaat, ziet alleen wie erheen loopt. Zo is Lencioni een kaart voor het gesprek, geen meting.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'recognise',
+          title: 'Herken het in je team',
+          teach: [
+            'Herken het.\n\nWeinig vertrouwen: mensen checken na het overleg bij hun baas, niemand geeft een fout toe. Geen conflict: wat Lencioni kunstmatige harmonie noemt, waarbij overleggen soepel lopen en de echte discussie bij de koffieautomaat gebeurt. Geen commitment: “we kijken ernaar”, acties zonder eigenaar, besluiten die de week erna weer opengaan. Niemand spreekt elkaar aan: alleen de consultant loopt achter gemiste acties aan.',
+          ],
+          why: [
+            'Elke laag heeft zichtbare tekenen die je in gedrag ziet. Soepele overleggen met de echte discussie bij de koffieautomaat wijzen op ontbrekend conflict. Acties zonder eigenaar tonen ontbrekend commitment.',
+          ],
+          simpler: [
+            'Denk aan een vochtplek op een muur. Je ziet de lekkage niet, maar de plek laat zien dat er iets mis is. Zo zie je in een team de gevolgen: gemiste acties, stille mensen, besluiten die weer opengaan.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'outsider',
+          title: 'Onenigheid veilig maken',
+          teach: [
+            'Als buitenstaander ben je niet de baas, maar je bepaalt wel mee hoe het overleg loopt. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen pre-mortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% beter de oorzaken vonden als ze zich voorstelden dat het al mislukt was.',
+          ],
+          why: [
+            'Je hebt als buitenstaander geen gezag, maar je bepaalt hoe het overleg loopt. Stille mensen laten beginnen voorkomt dat zij zich aan de luidere stemmen aanpassen. Een pre-mortem maakt kritiek veilig omdat het om een denkbeeldige mislukking gaat.',
+          ],
+          simpler: [
+            'Denk aan een voorzitter van een buurtvergadering die vraagt: “Wie ziet het anders?” en het woord geeft aan wie nog niets zei. Zo hoort de zaal ook de stille stemmen, niet alleen de luide.',
+          ],
+          ask: [
+            'r2',
+            'r3',
+            'r6',
+          ],
+        },
+        {
+          id: 'commit',
+          title: 'Commitment vastzetten',
+          teach: [
+            'Zet commitment vast. Sluit elk besluit af met wie, wat en wanneer, en vraag: “Kan iedereen hiermee leven?” Stilte is geen ja, dus vraag de stille mensen bij naam. Stuur de besluiten dezelfde dag rond.\n\nKen je grenzen. Zijn twee managers in een stille oorlog het echte probleem, dan los je dat niet op in het teamoverleg. Breng wat je zag, en wat het met het project doet, één-op-één naar de sponsor. Een scherpe vraag voor jezelf: wie praat er na het overleg, en met wie?',
+          ],
+          why: [
+            'Stilte kan twijfel of onverschilligheid zijn, dus je haalt het ja zichtbaar op. Wie, wat en wanneer hardop maakt het controleerbaar. Een bericht dezelfde dag legt vast wat iedereen hoorde.',
+          ],
+          simpler: [
+            'Denk aan een veilingmeester die “verkocht” roept en het hamertje neerlegt. Tot dat moment staat niets vast. Een besluit heeft ook zo’n moment nodig: hardop, met naam en datum.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een projectteam bij een machinebouwer: de teamleider onderhoud, de teamleider productie, twee operators, een planner en een kwaliteitsengineer. De overleggen zijn gezellig en er worden acties afgesproken, maar 60% is bij het volgende overleg niet gedaan.\n\nDe operators zeggen bijna nooit iets. Na afloop klaagt de teamleider productie bij jou over onderhoud.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een pre-mortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
+          },
+          ask: [
+            'r7',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een projectteam bij een machinebouwer: de teamleider onderhoud, de teamleider productie, twee operators, een planner en een kwaliteitsengineer. De overleggen zijn gezellig en er worden acties afgesproken, maar 60% is bij het volgende overleg niet gedaan.\n\nDe operators zeggen bijna nooit iets. Na afloop klaagt de teamleider productie bij jou over onderhoud.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een pre-mortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
-      },
       said: 'Wat je hoort in projecten: “Dinsdag knikte iedereen. Donderdag wist niemand meer dat we het hadden afgesproken.”',
       recall: [
         {
@@ -3361,6 +3707,81 @@ export default {
           ],
           answer: 'Twijfels boven tafel halen door je voor te stellen dat het plan al mislukt is',
           why: 'Zorgen uitspreken wordt de opdracht, dus niemand lijkt negatief als hij ze noemt.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk onderdeel van het model aan wat het inhoudt.',
+          pairs: [
+            [
+              'Vertrouwen',
+              'Een fout kunnen toegeven zonder ervoor te betalen',
+            ],
+            [
+              'Commitment',
+              'Achter een besluit staan, ook als je ertegen was',
+            ],
+            [
+              'Aanspreken',
+              'Teamleden spreken elkaar aan op afspraken',
+            ],
+          ],
+          why: 'Elke laag heeft een eigen kern: veilig kunnen zeggen, achter het besluit staan en elkaar op afspraken houden.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over Lencioni en Edmondson kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Project Aristotle was wetenschappelijk getoetst onderzoek',
+            'De piramide van Lencioni is een managementfabel met weinig hard onderzoek',
+            'Lencioni is de bron van psychologische veiligheid',
+            'Er is meer onderzoek naar het werk van Edmondson',
+          ],
+          answers: [
+            'De piramide van Lencioni is een managementfabel met weinig hard onderzoek',
+            'Er is meer onderzoek naar het werk van Edmondson',
+          ],
+          why: 'Lencioni geeft een kaart voor het gesprek, Edmondson heeft het onderzoek. Project Aristotle was intern en niet getoetst.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet een pre-mortem in de goede volgorde.',
+          items: [
+            'Stel je voor dat het project over maanden mislukt is',
+            'Laat iedereen opschrijven hoe dat kon',
+            'Bespreek de oorzaken en pas het plan aan',
+          ],
+          why: 'Eerst de denkbeeldige mislukking, dan de oorzaken en dan het plan bijstellen. Zo komen twijfels boven voordat het mis gaat.',
+        },
+        {
+          kind: 'all',
+          q: 'Hoe zet je commitment vast na een besluit? Kies alle juiste antwoorden.',
+          options: [
+            'Een besluit afsluiten met wie, wat en wanneer',
+            'Stilte opvatten als ja',
+            'De stille mensen bij naam vragen of ze ermee kunnen leven',
+            'De besluiten dezelfde dag rondsturen',
+          ],
+          answers: [
+            'Een besluit afsluiten met wie, wat en wanneer',
+            'De stille mensen bij naam vragen of ze ermee kunnen leven',
+            'De besluiten dezelfde dag rondsturen',
+          ],
+          why: 'Hardop vastleggen en de stille mensen vragen maken het ja zichtbaar. Stilte kan twijfel zijn en bindt niemand.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'In een overleg wordt een besluit genomen, de operators zeggen niets. Wat is de beste afsluiting?',
+          options: [
+            'Het besluit samenvatten met eigenaar en datum, en de operators bij naam vragen of ze ermee kunnen leven',
+            'Het besluit samenvatten en vragen of er nog bezwaren zijn',
+            'Stilte opvatten als instemming en doorgaan',
+            'Het besluit per mail bevestigen zonder het overleg nog te openen',
+          ],
+          answer: 'Het besluit samenvatten met eigenaar en datum, en de operators bij naam vragen of ze ermee kunnen leven',
+          close: 'Het besluit samenvatten en vragen of er nog bezwaren zijn',
+          why: 'Stilte is geen ja, dus je vraagt de stille mensen bij naam. Een algemene vraag naar bezwaren laat de stilte staan, en stilte opvatten als ja of alleen mailen laat twijfel onzichtbaar.',
         },
       ],
       situation: {
@@ -3426,19 +3847,97 @@ export default {
           why: 'Hoge normen met weinig veiligheid: mensen werken hard maar zwijgen over wat misgaat.',
         },
       ],
-      teach: [
-        'Psychologische veiligheid, zoals Amy Edmondson het bedoelt, is niet aardig doen. Het is het vertrouwen dat je een vraag, een fout of een zorg kunt uitspreken zonder gestraft of vernederd te worden. In The Fearless Organization (2018) zet ze het naast normen (standards): hoe veeleisend de doelen zijn.\n\nWeinig veiligheid, lage normen: de apathiezone (apathy zone). Veel veiligheid, lage normen: de comfortzone (comfort zone). Weinig veiligheid, hoge normen: de angstzone (anxiety zone). Allebei hoog: de leerzone (learning zone), waar mensen hun grenzen opzoeken en zeggen wat ze zien.',
-        'Edmondsons gereedschapskist voor leiders heeft drie delen. Schets het kader (set the stage): breng het werk als leerprobleem met echte onzekerheid, zodat inbreng nodig is (“dit hebben we op deze lijn nog nooit gedaan”). Nodig uit tot meedoen (invite participation): geef je eigen feilbaarheid (fallibility) toe (“misschien mis ik iets”) en stel echte vragen. Reageer productief (respond productively): bedank mensen die iets aankaarten, zie falen als informatie, en treed op bij duidelijke regelovertreding.\n\nEen plantmanager hierop coachen staat in Sturen op prestaties (De leidinggevende coachen in het overleg).',
-        'In de reactie wordt het gewonnen of verloren. De eerste keer dat een operator een probleem meldt en een zucht krijgt, leert het team te zwijgen. Een bruikbare zin: “Dank dat je het zegt. Wat zie je?”\n\nHet is geen “alles mag”. Edmondson onderscheidt verwijtbaar gedrag (blameworthy act), zoals bewust een veiligheidsstap overslaan, van eerlijke fouten en mislukte experimenten. Duidelijk zijn over die grens maakt mensen juist veiliger, omdat ze weten waar hij ligt.',
-        'Meten. Edmondsons vragenlijst uit 1999 gebruikte zeven stellingen, zoals “Als je in dit team een fout maakt, wordt die je vaak kwalijk genomen”. Sommige zijn negatief geformuleerd, dus die draai je om voordat je middelt: op een schaal van 1 tot 7 wordt een 6 een 2. Lage scores laten zien waar je moet kijken, niet wie de schuld heeft.\n\nLater onderzoek, met een meta-analyse van Frazier en collega’s (2017), koppelt het aan leergedrag en prestaties, al verschilt de grootte van het effect.',
-        'Als buitenstaander kun je een cultuur niet repareren, maar je bepaalt je eigen overleggen: zeg als eerste “dat deed ik fout”. Als teamcaptain kun je meer: hoe je op het eerste slechte nieuws reageert, zet maandenlang de toon.\n\nTypische valkuil: aankondigen dat “dit een veilige ruimte is”, wat niemand gelooft tot ze zien hoe je reageert. Tegenspreken naar boven: module Onderhandelen (Het oneens zijn met iemand die hoger staat). Een scherpe vraag: wanneer vertelde iemand me voor het laatst iets wat ik niet wilde horen, en wat deed ik toen?',
+      parts: [
+        {
+          id: 'zones',
+          title: 'Veiligheid en normen',
+          teach: [
+            'Psychologische veiligheid, zoals Amy Edmondson het bedoelt, is niet aardig doen. Het is het vertrouwen dat je een vraag, een fout of een zorg kunt uitspreken zonder gestraft of vernederd te worden. In The Fearless Organization (2018) zet ze het naast normen (standards): hoe veeleisend de doelen zijn.\n\nWeinig veiligheid, lage normen: de apathiezone (apathy zone). Veel veiligheid, lage normen: de comfortzone (comfort zone). Weinig veiligheid, hoge normen: de angstzone (anxiety zone). Allebei hoog: de leerzone (learning zone), waar mensen hun grenzen opzoeken en zeggen wat ze zien.',
+          ],
+          why: [
+            'Veiligheid beslist of mensen spreken, normen beslissen of er iets te zeggen valt. Alleen veiligheid geeft comfort zonder groei, alleen hoge normen geeft angst. Pas allebei samen laat mensen hun grenzen opzoeken.',
+          ],
+          simpler: [
+            'Denk aan een trapezewerker met een vangnet. Met net durft de artiest een gewaagde sprong en soms een val. Met net maar alleen een kleine sprong leert de artiest niets. Zonder net waagt de artiest niets.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'toolkit',
+          title: 'De gereedschapskist voor leiders',
+          teach: [
+            'Edmondsons gereedschapskist voor leiders heeft drie delen. Schets het kader (set the stage): breng het werk als leerprobleem met echte onzekerheid, zodat inbreng nodig is (“dit hebben we op deze lijn nog nooit gedaan”). Nodig uit tot meedoen (invite participation): geef je eigen feilbaarheid (fallibility) toe (“misschien mis ik iets”) en stel echte vragen. Reageer productief (respond productively): bedank mensen die iets aankaarten, zie falen als informatie, en treed op bij duidelijke regelovertreding.',
+          ],
+          why: [
+            'Wie het werk als leerprobleem presenteert, laat zien dat inbreng nodig is en niet brutaal. Een eigen fout toegeven laat zien dat spreken veilig is. Bedanken en zichtbaar oplossen maakt melden de moeite waard.',
+          ],
+          simpler: [
+            'Denk aan de gastvrouw van een talkshow. De gastvrouw zet het onderwerp neer, nodigt de gasten uit en reageert op wat ze zeggen zonder iemand af te kappen. Zo durven gasten ook te zeggen wat ze echt vinden.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'response',
+          title: 'De reactie telt',
+          teach: [
+            'In de reactie wordt het gewonnen of verloren. De eerste keer dat een operator een probleem meldt en een zucht krijgt, leert het team te zwijgen. Een bruikbare zin: “Dank dat je het zegt. Wat zie je?”\n\nHet is geen “alles mag”. Edmondson onderscheidt verwijtbaar gedrag (blameworthy act), zoals bewust een veiligheidsstap overslaan, van eerlijke fouten en mislukte experimenten. Duidelijk zijn over die grens maakt mensen juist veiliger, omdat ze weten waar hij ligt.',
+          ],
+          why: [
+            'Mensen leren van de eerste reactie of melden loont. Een zucht leert het team te zwijgen, een dankwoord het tegenovergestelde. Een duidelijke grens voor verwijtbaar gedrag maakt eerlijke fouten juist veiliger.',
+          ],
+          simpler: [
+            'Denk aan een ideeënbus op de afdeling. Is het antwoord op ingestuurde ideeën een zucht, dan stopt iedereen met insturen. Komt er een bedankje en een zichtbare verandering, dan blijft de bus vol.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'measure',
+          title: 'Meten en omdraaien',
+          teach: [
+            'Meten. Edmondsons vragenlijst uit 1999 gebruikte zeven stellingen, zoals “Als je in dit team een fout maakt, wordt die je vaak kwalijk genomen”. Sommige zijn negatief geformuleerd, dus die draai je om voordat je middelt: op een schaal van 1 tot 7 wordt een 6 een 2. Lage scores laten zien waar je moet kijken, niet wie de schuld heeft.\n\nLater onderzoek, met een meta-analyse van Frazier en collega’s (2017), koppelt het aan leergedrag en prestaties, al verschilt de grootte van het effect.',
+          ],
+          why: [
+            'Bij sommige stellingen betekent een hoge score iets slechts, dus je draait ze om voordat je middelt. Anders heffen goed en slecht elkaar op. Lage scores wijzen een plek aan, niet een schuldige.',
+          ],
+          simpler: [
+            'Denk aan een rij kranen waarvan sommige de verkeerde kant op draaien. Wie de standen optelt zonder te corrigeren, leest het verkeerde gemiddelde. Corrigeer eerst de kranen die omgekeerd werken.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'start',
+          title: 'Bij jezelf beginnen',
+          teach: [
+            'Als buitenstaander kun je een cultuur niet repareren, maar je bepaalt je eigen overleggen: zeg als eerste “dat deed ik fout”. Als teamcaptain kun je meer: hoe je op het eerste slechte nieuws reageert, zet maandenlang de toon.\n\nTypische valkuil: aankondigen dat “dit een veilige ruimte is”, wat niemand gelooft tot ze zien hoe je reageert. Tegenspreken naar boven vraagt extra tact: houd het bij het gezamenlijke doel. Een scherpe vraag: wanneer vertelde iemand me voor het laatst iets wat ik niet wilde horen, en wat deed ik toen?',
+          ],
+          why: [
+            'Het team kijkt hoe jij reageert, niet wat je aankondigt. Zelf een fout toegeven laat zien wat veilig is. De reactie op het eerste slechte nieuws zet de toon, omdat het team daaruit afleidt wat spreken kost.',
+          ],
+          simpler: [
+            'Denk aan een imker die rustig de kast opent. De bijen volgen de rust van de imker. Een schrikreactie maakt het hele volk onrustig, dus de toon van de imker bepaalt de toon van de kast.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een voedingsmiddelenfabriek coach je de teamleider van de inpakhal. Bijna-ongevallen (near-misses), voorvallen die bijna schade gaven, worden zelden gemeld: drie dit jaar, terwijl de veiligheidskundige er tientallen schat. Vorige maand meldde een operator er een, en de teamleider zei waar de ploeg bij stond: “Hoe kon je dat nou niet zien?”',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Dit is de angstzone: hoge normen, weinig veiligheid, en de reactie heeft het melden de kop ingedrukt. Coach de teamleider onder vier ogen. Schets het kader: “we hebben de bijna-ongevallen nodig om het echte ongeluk te voorkomen.” Nodig uit: bij elk startoverleg van de dienst vraagt hij “wat ging er gisteren bijna mis?” en deelt hij er zelf een. Reageer: bedank elke melding en los er zichtbaar één op.\n\nTrek de grens duidelijk: lockout overslaan, de procedure die de energie van een machine vergrendelt voor je eraan werkt, is verwijtbaar; een bijna-ongeval melden nooit. Volg het aantal meldingen per week als signaal.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een voedingsmiddelenfabriek coach je de teamleider van de inpakhal. Bijna-ongevallen (near-misses), voorvallen die bijna schade gaven, worden zelden gemeld: drie dit jaar, terwijl de veiligheidskundige er tientallen schat. Vorige maand meldde een operator er een, en de teamleider zei waar de ploeg bij stond: “Hoe kon je dat nou niet zien?”',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Dit is de angstzone: hoge normen, weinig veiligheid, en de reactie heeft het melden de kop ingedrukt. Coach de teamleider onder vier ogen. Schets het kader: “we hebben de bijna-ongevallen nodig om het echte ongeluk te voorkomen.” Nodig uit: bij elk startoverleg van de dienst vraagt hij “wat ging er gisteren bijna mis?” en deelt hij er zelf een. Reageer: bedank elke melding en los er zichtbaar één op.\n\nTrek de grens duidelijk: lockout overslaan, de procedure die de energie van een machine vergrendelt voor je eraan werkt, is verwijtbaar; een bijna-ongeval melden nooit. Volg het aantal meldingen per week als signaal.',
-      },
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
@@ -3481,6 +3980,65 @@ export default {
           ],
           answer: 'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
           why: 'Een duidelijke grens tussen eerlijke fouten en verwijtbaar gedrag maakt mensen veiliger, niet minder aanspreekbaar.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke zone aan wat erbij hoort.',
+          pairs: [
+            [
+              'Weinig veiligheid, lage normen',
+              'Apathiezone',
+            ],
+            [
+              'Weinig veiligheid, hoge normen',
+              'Angstzone',
+            ],
+            [
+              'Veel veiligheid, hoge normen',
+              'Leerzone',
+            ],
+          ],
+          why: 'De zones volgen uit de combinatie van veiligheid en normen. Alleen bij allebei hoog zoeken mensen hun grenzen op.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de drie delen van Edmondsons gereedschapskist in de goede volgorde.',
+          items: [
+            'Schets het kader',
+            'Nodig uit tot meedoen',
+            'Reageer productief',
+          ],
+          why: 'Het kader maakt inbreng nodig, de uitnodiging haalt haar op en de reactie bepaalt of mensen het weer doen.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat kun je als buitenstaander of teamcaptain doen? Kies alle juiste antwoorden.',
+          options: [
+            'Zelf als eerste zeggen dat je iets fout deed',
+            'Aankondigen dat dit een veilige ruimte is',
+            'Het eerste slechte nieuws rustig en dankbaar ontvangen',
+            'De cultuur van de hele organisatie herstellen',
+          ],
+          answers: [
+            'Zelf als eerste zeggen dat je iets fout deed',
+            'Het eerste slechte nieuws rustig en dankbaar ontvangen',
+          ],
+          why: 'Je eigen gedrag en je reactie op slecht nieuws zijn het deel dat jij bepaalt. Een aankondiging wordt pas geloofd als de reactie klopt.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een nieuwe medewerker meldt in het overleg een fout van zichzelf. Wat is de beste reactie van de teamleider?',
+          options: [
+            '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
+            'Eerst zeggen dat het niet erg is en dan de fout bespreken',
+            'Laten merken dat zo’n fout niet nog eens mag gebeuren',
+            'De medewerker doorverwijzen naar de personeelsafdeling',
+          ],
+          answer: '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
+          close: 'Eerst zeggen dat het niet erg is en dan de fout bespreken',
+          why: 'Bedanken en vragen maakt melden de moeite waard en levert informatie op. Het bagatelliseren geeft geen informatie, en straffen of doorgeven leert het team te zwijgen.',
         },
       ],
       situation: {
