@@ -599,3 +599,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Task 15: performance management subject design | opus | 35 | 7 min | 199k | DONE: design doc, REHOMED table plus idempotent rehomePerf normaliser, 9 MC decisions for Merijn |
 | 2026-12-12 | pm.negotiate as micro lessons | sonnet | 84 | 27 min | 163k | DONE: 16 lessons split (3-5 parts), whys and simpler per block, 2 practice per lesson, claims softened |
 | 2026-12-12 | Review pm.negotiate micro lessons | sonnet | 54 | 16 min | 328k | FIXED: restored sourced umbrage sentence, 6 practice items moved after their teach, repeated and non-holding pictures, recall leaks and duplicates, Sun Tzu removed |
+| 2026-12-12 | pm.outside as micro lessons | sonnet | 87 | 33 min | 91k | DONE: 16 lessons split (5 parts), 80 whys and simpler per language, r4 and 2 practice per lesson, recall keys pinned |
+| 2026-12-12 | Review pm.outside micro lessons | sonnet | 81 | 21 min | 106k | FIXED: MORE PIES restored to the book's version, Pfeffer restored, rule 9 remap in all 16 lessons, 9 r4 leaks/repeats replaced, all nl simpler texts rewritten in natural Dutch, Dunning-Kruger critique added |
