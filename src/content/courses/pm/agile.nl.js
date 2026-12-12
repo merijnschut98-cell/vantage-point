@@ -8,7 +8,12 @@ export default {
       pre: [
         {
           q: 'Een fabriek laat een scherm bouwen dat machinestilstand per oorzaak toont. Bij welke aanpak zien de operators het eerst iets werken?',
-          options: ['Acht maanden specificeren en bouwen, en dan alles in één keer opleveren', 'Wachten tot IT tijd heeft, en het dan in één lange ruk bouwen', 'Een standaardpakket kopen en dat ongewijzigd uitrollen', 'Elke twee weken een klein werkend stuk, bijgestuurd op hun reacties'],
+          options: [
+            'Acht maanden specificeren en bouwen, en dan alles in één keer opleveren',
+            'Wachten tot IT tijd heeft, en het dan in één lange ruk bouwen',
+            'Een standaardpakket kopen en dat ongewijzigd uitrollen',
+            'Elke twee weken een klein werkend stuk, bijgestuurd op hun reacties',
+          ],
           answer: 'Elke twee weken een klein werkend stuk, bijgestuurd op hun reacties',
           why: 'Dat is het kernidee van agile: kort cyclisch werken, met na elke ronde iets wat gebruikers echt kunnen proberen.',
         },
@@ -35,19 +40,34 @@ export default {
         },
         {
           q: 'Welke waarde staat in het Agile Manifesto?',
-          options: ['Een plan volgen boven inspelen op verandering', 'Uitgebreide documentatie boven werkende software', 'Werkende software boven uitgebreide documentatie', 'Processen en tools boven mensen en samenwerking'],
+          options: [
+            'Een plan volgen boven inspelen op verandering',
+            'Uitgebreide documentatie boven werkende software',
+            'Werkende software boven uitgebreide documentatie',
+            'Processen en tools boven mensen en samenwerking',
+          ],
           answer: 'Werkende software boven uitgebreide documentatie',
           why: 'Het is een van de vier waarden. De andere drie draaien waarden om: het manifest zet steeds het linkerdeel voorop. Documentatie heeft volgens de slotzin ook waarde, maar werkende software weegt zwaarder.',
         },
         {
           q: 'Wat is het grootste risico van de watervalaanpak bij software?',
-          options: ['Je merkt pas laat dat het het verkeerde is, als veranderen duur is', 'Gebruikers zien te vroeg werkende stukken en hun commentaar remt het team af', 'Er moet veel meer getest worden dan bij andere aanpakken, dus het is duurder', 'Het is niet te combineren met een vast budget of een vaste einddatum'],
+          options: [
+            'Je merkt pas laat dat het het verkeerde is, als veranderen duur is',
+            'Gebruikers zien te vroeg werkende stukken en hun commentaar remt het team af',
+            'Er moet veel meer getest worden dan bij andere aanpakken, dus het is duurder',
+            'Het is niet te combineren met een vast budget of een vaste einddatum',
+          ],
           answer: 'Je merkt pas laat dat het het verkeerde is, als veranderen duur is',
           why: 'Gebruikers weten vaak pas wat ze willen als ze iets zien. In een waterval zien ze het pas aan het eind.',
         },
         {
           q: 'Welk Lean-idee lijkt het meest op een agile iteratie?',
-          options: ['Een 5S-audit: de werkplek sorteren en opruimen', 'Een grote seriegrootte om omsteltijd te besparen', 'PDCA: klein proberen, kijken, bijsturen', 'Een jaarbudget met een evaluatie per kwartaal'],
+          options: [
+            'Een 5S-audit: de werkplek sorteren en opruimen',
+            'Een grote seriegrootte om omsteltijd te besparen',
+            'PDCA: klein proberen, kijken, bijsturen',
+            'Een jaarbudget met een evaluatie per kwartaal',
+          ],
           answer: 'PDCA: klein proberen, kijken, bijsturen',
           why: 'Allebei zijn het korte leerlussen: je test een idee in het echt en past aan op wat je ziet.',
         },
@@ -76,11 +96,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een productiemanager uit wat agile is, met één voorbeeld uit zijn fabriek.',
       terms: [
-        { term: 'Agile', def: 'Verzamelnaam voor werkwijzen die in korte rondes werken, elke ronde iets werkends opleveren en het plan bijsturen op wat ze leren.' },
-        { term: 'Watervalaanpak', def: 'Fases op volgorde: eerst alle eisen, dan ontwerpen, bouwen, testen en opleveren. Gebruikers zien pas aan het eind iets.' },
-        { term: 'Iteratie', def: 'Een korte ronde van één tot vier weken die eindigt met een klein stuk dat echt werkt.' },
-        { term: 'Agile Manifesto', def: 'Tekst uit 2001 van zeventien softwareontwikkelaars, met vier waarden en twaalf principes voor agile werken.' },
-        { term: 'Feedbacklus', def: 'De cyclus van maken, laten zien aan gebruikers en bijsturen. Hoe korter, hoe minder werk je weggooit.' },
+        {
+          term: 'Agile',
+          def: 'Verzamelnaam voor werkwijzen die in korte rondes werken, elke ronde iets werkends opleveren en het plan bijsturen op wat ze leren.',
+        },
+        {
+          term: 'Watervalaanpak',
+          def: 'Fases op volgorde: eerst alle eisen, dan ontwerpen, bouwen, testen en opleveren. Gebruikers zien pas aan het eind iets.',
+        },
+        {
+          term: 'Iteratie',
+          def: 'Een korte ronde van één tot vier weken die eindigt met een klein stuk dat echt werkt.',
+        },
+        {
+          term: 'Agile Manifesto',
+          def: 'Tekst uit 2001 van zeventien softwareontwikkelaars, met vier waarden en twaalf principes voor agile werken.',
+        },
+        {
+          term: 'Feedbacklus',
+          def: 'De cyclus van maken, laten zien aan gebruikers en bijsturen. Hoe korter, hoe minder werk je weggooit.',
+        },
       ],
     },
     {
@@ -90,7 +125,12 @@ export default {
       pre: [
         {
           q: 'Een softwareteam werkt al drie maanden elk weekend door om een datum te halen. Wat zegt een van de agile principes daarover?',
-          options: ['Prima, zolang de datum gehaald wordt', 'Overwerk hoort bij agile als een sprint in gevaar komt', 'De klant bepaalt de werktijden', 'Het team moet een tempo houden dat het onbeperkt kan volhouden'],
+          options: [
+            'Prima, zolang de datum gehaald wordt',
+            'Overwerk hoort bij agile als een sprint in gevaar komt',
+            'De klant bepaalt de werktijden',
+            'Het team moet een tempo houden dat het onbeperkt kan volhouden',
+          ],
           answer: 'Het team moet een tempo houden dat het onbeperkt kan volhouden',
           why: 'Principe 8 vraagt een duurzaam tempo. Wie maandenlang overwerkt, maakt meer fouten en raakt mensen kwijt.',
         },
@@ -110,25 +150,45 @@ export default {
       recall: [
         {
           q: 'Wat is volgens het Agile Manifesto de belangrijkste maat voor voortgang?',
-          options: ['Het aantal uren dat het team werkt', 'Het percentage gereed in het statusrapport', 'Werkende software', 'Het aantal geschreven regels code'],
+          options: [
+            'Het aantal uren dat het team werkt',
+            'Het percentage gereed in het statusrapport',
+            'Werkende software',
+            'Het aantal geschreven regels code',
+          ],
           answer: 'Werkende software',
           why: 'Principe 7. Iets wat gebruikers nu kunnen gebruiken zegt meer dan elk percentage op papier.',
         },
         {
           q: 'Een rapport heeft 40 velden; gebruikers gebruiken er 12. Welk principe zegt dat je de rest niet moet bouwen?',
-          options: ['Eenvoud: zo veel mogelijk werk níet doen', 'Duurzaam tempo: geen structureel overwerk', 'Zelforganiserende teams bepalen wat er gebouwd wordt', 'Veranderende eisen zijn welkom, ook laat'],
+          options: [
+            'Eenvoud: zo veel mogelijk werk níet doen',
+            'Duurzaam tempo: geen structureel overwerk',
+            'Zelforganiserende teams bepalen wat er gebouwd wordt',
+            'Veranderende eisen zijn welkom, ook laat',
+          ],
           answer: 'Eenvoud: zo veel mogelijk werk níet doen',
           why: 'Principe 10. Elk ongebruikt veld kost bouwen, testen en onderhoud: overbewerking in Lean-termen.',
         },
         {
           q: 'Wat is technische schuld?',
-          options: ['Geld dat IT een leverancier nog schuldig is voor licenties', 'Overuren die het team nog moet opnemen', 'Budgetoverschrijding die naar volgend jaar doorschuift', 'Snelle, rommelige oplossingen die later extra werk kosten'],
+          options: [
+            'Geld dat IT een leverancier nog schuldig is voor licenties',
+            'Overuren die het team nog moet opnemen',
+            'Budgetoverschrijding die naar volgend jaar doorschuift',
+            'Snelle, rommelige oplossingen die later extra werk kosten',
+          ],
           answer: 'Snelle, rommelige oplossingen die later extra werk kosten',
           why: 'Net als rente op een lening: hoe langer je het laat staan, hoe meer elke volgende aanpassing kost.',
         },
         {
           q: 'Een team werkt al maanden over om sprints te halen. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Er wordt structureel te veel werk ingepland', 'Het team is niet gemotiveerd genoeg', 'De sprints zijn te lang om overzicht te houden', 'Er zijn te weinig overleggen om het werk af te stemmen'],
+          options: [
+            'Er wordt structureel te veel werk ingepland',
+            'Het team is niet gemotiveerd genoeg',
+            'De sprints zijn te lang om overzicht te houden',
+            'Er zijn te weinig overleggen om het werk af te stemmen',
+          ],
           answer: 'Er wordt structureel te veel werk ingepland',
           why: 'Duurzaam tempo (principe 8) betekent plannen op wat het team echt kan. Structureel overwerk wijst op te veel werk, niet op te weinig inzet.',
         },
@@ -157,11 +217,26 @@ export default {
       },
       sayIt: 'Kies drie van de twaalf principes en leg in 60 seconden uit wat ze betekenen voor een IT-project in een fabriek.',
       terms: [
-        { term: 'Werkende software', def: 'Software die een gebruiker nu echt kan gebruiken, getest en wel. Volgens het manifest de belangrijkste maat voor voortgang.' },
-        { term: 'Duurzaam tempo', def: 'Een werkritme dat het team onbeperkt kan volhouden, zonder structureel overwerk.' },
-        { term: 'Eenvoud', def: 'De kunst om zo veel mogelijk werk níet te doen: alleen bouwen wat echt gebruikt wordt.' },
-        { term: 'Zelforganiserend team', def: 'Een team dat zelf bepaalt hoe het werk verdeeld en gedaan wordt, binnen een doel dat anderen stellen.' },
-        { term: 'Technische schuld', def: 'Snelle, rommelige oplossingen in software die later extra werk kosten, zoals rente op een lening.' },
+        {
+          term: 'Werkende software',
+          def: 'Software die een gebruiker nu echt kan gebruiken, getest en wel. Volgens het manifest de belangrijkste maat voor voortgang.',
+        },
+        {
+          term: 'Duurzaam tempo',
+          def: 'Een werkritme dat het team onbeperkt kan volhouden, zonder structureel overwerk.',
+        },
+        {
+          term: 'Eenvoud',
+          def: 'De kunst om zo veel mogelijk werk níet te doen: alleen bouwen wat echt gebruikt wordt.',
+        },
+        {
+          term: 'Zelforganiserend team',
+          def: 'Een team dat zelf bepaalt hoe het werk verdeeld en gedaan wordt, binnen een doel dat anderen stellen.',
+        },
+        {
+          term: 'Technische schuld',
+          def: 'Snelle, rommelige oplossingen in software die later extra werk kosten, zoals rente op een lening.',
+        },
       ],
     },
     {
@@ -171,7 +246,12 @@ export default {
       pre: [
         {
           q: 'Scrum, de bekendste agile methode, ontleent zijn naam aan een artikel uit 1986. Waar keken de schrijvers naar?',
-          options: ['Amerikaanse softwarebedrijven in Silicon Valley', 'Rugbyteams en hoe ze trainen voor wedstrijden', 'Commandostructuren in het Amerikaanse leger na de Tweede Wereldoorlog', 'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox'],
+          options: [
+            'Amerikaanse softwarebedrijven in Silicon Valley',
+            'Rugbyteams en hoe ze trainen voor wedstrijden',
+            'Commandostructuren in het Amerikaanse leger na de Tweede Wereldoorlog',
+            'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox',
+          ],
           answer: 'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox',
           why: 'Takeuchi en Nonaka beschreven in Harvard Business Review hoe Japanse fabrikanten nieuwe producten ontwikkelden met kleine teams die samen het hele traject liepen. Rugby was hun beeld daarvoor, niet hun onderwerp.',
         },
@@ -193,25 +273,45 @@ export default {
       recall: [
         {
           q: 'Waar is Scrum volgens de Scrum Guide van 2020 op gebaseerd?',
-          options: ['Op projectmanagement volgens PRINCE2', 'Op empirisme en Lean-denken', 'Op de watervalaanpak', 'Op Six Sigma'],
+          options: [
+            'Op projectmanagement volgens PRINCE2',
+            'Op empirisme en Lean-denken',
+            'Op de watervalaanpak',
+            'Op Six Sigma',
+          ],
           answer: 'Op empirisme en Lean-denken',
           why: 'Letterlijk zo in de Scrum Guide: beslissen op waarneming, en verspilling weghalen.',
         },
         {
           q: 'Welke softwareverspilling hoort volgens de Poppendiecks bij voorraad in de fabriek?',
-          options: ['Fouten: werk dat over moet', 'Overdrachten: werk dat van persoon naar persoon gaat', 'Taakwisselingen: springen tussen klussen', 'Half werk: geschreven maar nog niet in gebruik'],
+          options: [
+            'Fouten: werk dat over moet',
+            'Overdrachten: werk dat van persoon naar persoon gaat',
+            'Taakwisselingen: springen tussen klussen',
+            'Half werk: geschreven maar nog niet in gebruik',
+          ],
           answer: 'Half werk: geschreven maar nog niet in gebruik',
           why: 'Net als voorraad levert het niets op en veroudert het, terwijl het wel geld en aandacht vasthoudt.',
         },
         {
           q: 'Wat is een eerlijk verschil tussen kaizen in de fabriek en een retrospective in een softwareteam?',
-          options: ['Kaizen is voor managers; de retrospective voor het team', 'Er is geen echt verschil, alleen de naam', 'Kaizen bouwt op standaardwerk; software heeft minder vaste standaard', 'Een retrospective gaat alleen over techniek'],
+          options: [
+            'Kaizen is voor managers; de retrospective voor het team',
+            'Er is geen echt verschil, alleen de naam',
+            'Kaizen bouwt op standaardwerk; software heeft minder vaste standaard',
+            'Een retrospective gaat alleen over techniek',
+          ],
           answer: 'Kaizen bouwt op standaardwerk; software heeft minder vaste standaard',
           why: 'Daarom gaat een retrospective vaker over samenwerking en afspraken dan over een vaste werkmethode.',
         },
         {
           q: 'Wat betekent pull?',
-          options: ['Pas nieuw werk beginnen als er ruimte is', 'Werk zo snel mogelijk de keten in duwen', 'De klant betaalt vooraf', 'Elke week een nieuwe planning maken'],
+          options: [
+            'Pas nieuw werk beginnen als er ruimte is',
+            'Werk zo snel mogelijk de keten in duwen',
+            'De klant betaalt vooraf',
+            'Elke week een nieuwe planning maken',
+          ],
           answer: 'Pas nieuw werk beginnen als er ruimte is',
           why: 'De volgende stap trekt werk aan als hij capaciteit heeft. Dat voorkomt stapels half werk.',
         },
@@ -240,11 +340,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een Lean-manager uit wat agile van Lean heeft overgenomen, en waar het echt anders is.',
       terms: [
-        { term: 'Lean', def: 'Het denken achter het Toyota-productiesysteem: waarde zien vanuit de klant, verspilling weghalen en werk laten doorstromen.' },
-        { term: 'Empirisme', def: 'Beslissen op wat je waarneemt en meet, niet op aannames. De basis van Scrum.' },
-        { term: 'Pull', def: 'Pas nieuw werk beginnen als de volgende stap er ruimte voor heeft, in plaats van werk de keten in te duwen.' },
-        { term: 'Kaizen', def: 'Continu verbeteren in kleine stappen door de mensen die het werk doen.' },
-        { term: 'Half werk', def: 'Werk dat begonnen maar niet af is, zoals code die niet getest of in gebruik is. De softwareversie van voorraad.' },
+        {
+          term: 'Lean',
+          def: 'Het denken achter het Toyota-productiesysteem: waarde zien vanuit de klant, verspilling weghalen en werk laten doorstromen.',
+        },
+        {
+          term: 'Empirisme',
+          def: 'Beslissen op wat je waarneemt en meet, niet op aannames. De basis van Scrum.',
+        },
+        {
+          term: 'Pull',
+          def: 'Pas nieuw werk beginnen als de volgende stap er ruimte voor heeft, in plaats van werk de keten in te duwen.',
+        },
+        {
+          term: 'Kaizen',
+          def: 'Continu verbeteren in kleine stappen door de mensen die het werk doen.',
+        },
+        {
+          term: 'Half werk',
+          def: 'Werk dat begonnen maar niet af is, zoals code die niet getest of in gebruik is. De softwareversie van voorraad.',
+        },
       ],
     },
     {
@@ -254,7 +369,12 @@ export default {
       pre: [
         {
           q: 'Een fabriek vervangt op 20 lijnen dezelfde labelprinter door een bekend nieuw type. Welke aanpak past het best?',
-          options: ['Een plan op volgorde met een vaste uitrolplanning', 'Scrum met sprints van twee weken en na elke ronde een review', 'Geen plan: elke printer vervangen als hij kapotgaat', 'Eerst een jaar onderzoek naar printertypes'],
+          options: [
+            'Een plan op volgorde met een vaste uitrolplanning',
+            'Scrum met sprints van twee weken en na elke ronde een review',
+            'Geen plan: elke printer vervangen als hij kapotgaat',
+            'Eerst een jaar onderzoek naar printertypes',
+          ],
           answer: 'Een plan op volgorde met een vaste uitrolplanning',
           why: 'Wat er moet gebeuren en hoe is bekend en herhaalt zich 20 keer. Daar voegen korte leerrondes weinig toe.',
         },
@@ -276,25 +396,45 @@ export default {
       recall: [
         {
           q: 'Wanneer levert agile het meest op?',
-          options: ['Als alles vooraf bekend is', 'Als er veel onzeker is over wat je maakt of hoe', 'Als het contract prijs en scope vastlegt', 'Als het team groot is'],
+          options: [
+            'Als alles vooraf bekend is',
+            'Als er veel onzeker is over wat je maakt of hoe',
+            'Als het contract prijs en scope vastlegt',
+            'Als het team groot is',
+          ],
           answer: 'Als er veel onzeker is over wat je maakt of hoe',
           why: 'Korte feedbacklussen betalen zich terug als je moet leren. Bij bekend werk zijn ze vooral extra overleg.',
         },
         {
           q: 'Een team heeft sprints, borden en stand-ups, maar gebruikers zien pas na een jaar iets. Hoe heet dat?',
-          options: ['Agile theater', 'Een hybride aanpak', 'Stage-gate', 'Kaizen'],
+          options: [
+            'Agile theater',
+            'Een hybride aanpak',
+            'Stage-gate',
+            'Kaizen',
+          ],
           answer: 'Agile theater',
           why: 'De vorm is er, de inhoud niet: geen vroege feedback en geen plan dat verandert door wat je leert.',
         },
         {
           q: 'Wat is een stage-gate-proces?',
-          options: ['Een sprint van vier weken met een vaste scope', 'Een testaanpak die software in fases controleert', 'Fases met bij elke poort een go/no-go-besluit', 'Een contractvorm die de leverancier per fase betaalt'],
+          options: [
+            'Een sprint van vier weken met een vaste scope',
+            'Een testaanpak die software in fases controleert',
+            'Fases met bij elke poort een go/no-go-besluit',
+            'Een contractvorm die de leverancier per fase betaalt',
+          ],
           answer: 'Fases met bij elke poort een go/no-go-besluit',
           why: 'Gangbaar in de maakindustrie voor productontwikkeling, en goed te combineren met iteraties voor software.',
         },
         {
           q: 'Een leverancier wil agile werken tegen een vaste prijs voor een vaste scope. Wat is de beste vraag?',
-          options: ['“Kan het goedkoper als we de documentatie laten vallen?”', '“Hoeveel ontwikkelaars zetten jullie in, en hoe ervaren?”', '“Gebruiken jullie Scrum of Kanban, en welke tool?”', '“Wat staat er in het contract als de scope verandert?”'],
+          options: [
+            '“Kan het goedkoper als we de documentatie laten vallen?”',
+            '“Hoeveel ontwikkelaars zetten jullie in, en hoe ervaren?”',
+            '“Gebruiken jullie Scrum of Kanban, en welke tool?”',
+            '“Wat staat er in het contract als de scope verandert?”',
+          ],
           answer: '“Wat staat er in het contract als de scope verandert?”',
           why: 'Vaste scope en beweeglijke scope botsen. Het contract bepaalt wie dan betaalt en beslist.',
         },
@@ -323,10 +463,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom een machinebouwer vaak hybride werkt, met een voorbeeld van een poort en een iteratie.',
       terms: [
-        { term: 'Hybride aanpak', def: 'Een plan met vaste mijlpalen voor het voorspelbare deel, gecombineerd met korte iteraties voor het onzekere deel.' },
-        { term: 'Stage-gate', def: 'Een proces met fases en bij elke poort een go/no-go-besluit. Gangbaar in productontwikkeling.' },
-        { term: 'Vaste prijs', def: 'Een contract met vooraf afgesproken scope en prijs. Botst met een scope die meebeweegt.' },
-        { term: 'Agile theater', def: 'De vorm van agile zonder de inhoud: sprints en borden, maar geen vroege feedback en geen plan dat verandert.' },
+        {
+          term: 'Hybride aanpak',
+          def: 'Een plan met vaste mijlpalen voor het voorspelbare deel, gecombineerd met korte iteraties voor het onzekere deel.',
+        },
+        {
+          term: 'Stage-gate',
+          def: 'Een proces met fases en bij elke poort een go/no-go-besluit. Gangbaar in productontwikkeling.',
+        },
+        {
+          term: 'Vaste prijs',
+          def: 'Een contract met vooraf afgesproken scope en prijs. Botst met een scope die meebeweegt.',
+        },
+        {
+          term: 'Agile theater',
+          def: 'De vorm van agile zonder de inhoud: sprints en borden, maar geen vroege feedback en geen plan dat verandert.',
+        },
       ],
     },
     {
@@ -336,7 +488,12 @@ export default {
       pre: [
         {
           q: 'Hoe lang duurt een sprint, de vaste werkperiode in Scrum, volgens de Scrum Guide?',
-          options: ['Precies één week', 'Hooguit één maand', 'Drie tot zes maanden', 'Zo lang als het werk duurt'],
+          options: [
+            'Precies één week',
+            'Hooguit één maand',
+            'Drie tot zes maanden',
+            'Zo lang als het werk duurt',
+          ],
           answer: 'Hooguit één maand',
           why: 'De Scrum Guide noemt sprints vaste periodes van één maand of korter. Twee weken is in de praktijk het meest gangbaar.',
         },
@@ -363,19 +520,34 @@ export default {
         },
         {
           q: 'Welke drie verantwoordelijkheden kent de Scrum Guide van 2020?',
-          options: ['Product Owner, projectleider, Developers', 'Product Owner, Scrum Master, Development Team', 'Opdrachtgever, Scrum Master, Development Team', 'Product Owner, Scrum Master, Developers'],
+          options: [
+            'Product Owner, projectleider, Developers',
+            'Product Owner, Scrum Master, Development Team',
+            'Opdrachtgever, Scrum Master, Development Team',
+            'Product Owner, Scrum Master, Developers',
+          ],
           answer: 'Product Owner, Scrum Master, Developers',
           why: '“Development Team” was de term van 2017; sinds 2020 zijn de Developers onderdeel van één Scrum Team. Een projectleider komt in Scrum niet voor.',
         },
         {
           q: 'Wat doet de Product Owner?',
-          options: ['Bewaakt de waarde: wat eerst komt en waarom', 'Schrijft mee aan de code', 'Verdeelt elke dag de taken over de Developers', 'Notuleert en plant de vergaderingen'],
+          options: [
+            'Bewaakt de waarde: wat eerst komt en waarom',
+            'Schrijft mee aan de code',
+            'Verdeelt elke dag de taken over de Developers',
+            'Notuleert en plant de vergaderingen',
+          ],
           answer: 'Bewaakt de waarde: wat eerst komt en waarom',
           why: 'De Product Owner is één persoon die bepaalt wat de meeste waarde heeft en dat uitlegt.',
         },
         {
           q: 'Waarom is één persoon als Product Owner én Scrum Master riskant?',
-          options: ['Het kost te veel, want je betaalt twee salarissen voor één baan', 'De Scrum Guide verbiedt het en certificeerders controleren het', 'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor', 'Je hebt dan twee keer zoveel vergaderingen'],
+          options: [
+            'Het kost te veel, want je betaalt twee salarissen voor één baan',
+            'De Scrum Guide verbiedt het en certificeerders controleren het',
+            'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
+            'Je hebt dan twee keer zoveel vergaderingen',
+          ],
           answer: 'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
           why: 'De rollen trekken verschillende kanten op: waarde en tempo tegenover een gezond proces. Gecombineerd verliest het proces meestal.',
         },
@@ -404,12 +576,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat een sprint is en welke drie verantwoordelijkheden een Scrum Team heeft.',
       terms: [
-        { term: 'Scrum', def: 'Een raamwerk om in een klein team complexe producten te maken, in sprints van hooguit een maand. Beschreven in de Scrum Guide.' },
-        { term: 'Sprint', def: 'Een vaste werkperiode van hooguit een maand, vaak twee weken, waarin het team iets bruikbaars afmaakt.' },
-        { term: 'Scrum Team', def: 'Een klein team, meestal tien mensen of minder: één Product Owner, één Scrum Master en Developers.' },
-        { term: 'Product Owner', def: 'Eén persoon die de waarde van het product bewaakt: wat het team eerst doet en waarom.' },
-        { term: 'Scrum Master', def: 'Helpt team en organisatie Scrum goed te gebruiken en ruimt obstakels op. Geen baas van het team.' },
-        { term: 'Developers', def: 'De mensen in het Scrum Team die het werk maken, zoals programmeurs, testers en analisten.' },
+        {
+          term: 'Scrum',
+          def: 'Een raamwerk om in een klein team complexe producten te maken, in sprints van hooguit een maand. Beschreven in de Scrum Guide.',
+        },
+        {
+          term: 'Sprint',
+          def: 'Een vaste werkperiode van hooguit een maand, vaak twee weken, waarin het team iets bruikbaars afmaakt.',
+        },
+        {
+          term: 'Scrum Team',
+          def: 'Een klein team, meestal tien mensen of minder: één Product Owner, één Scrum Master en Developers.',
+        },
+        {
+          term: 'Product Owner',
+          def: 'Eén persoon die de waarde van het product bewaakt: wat het team eerst doet en waarom.',
+        },
+        {
+          term: 'Scrum Master',
+          def: 'Helpt team en organisatie Scrum goed te gebruiken en ruimt obstakels op. Geen baas van het team.',
+        },
+        {
+          term: 'Developers',
+          def: 'De mensen in het Scrum Team die het werk maken, zoals programmeurs, testers en analisten.',
+        },
       ],
     },
     {
@@ -419,7 +609,12 @@ export default {
       pre: [
         {
           q: 'Hoe lang duurt de Daily Scrum, het dagelijkse overleg van de Developers, volgens de Scrum Guide?',
-          options: ['5 minuten', '15 minuten', '45 minuten', 'Een uur'],
+          options: [
+            '5 minuten',
+            '15 minuten',
+            '45 minuten',
+            'Een uur',
+          ],
           answer: '15 minuten',
           why: 'De Daily Scrum heeft een timebox van 15 minuten, elke werkdag van de sprint op dezelfde tijd en plek.',
         },
@@ -446,19 +641,34 @@ export default {
         },
         {
           q: 'Wat is de maximale duur van de Sprint Planning bij een sprint van een maand?',
-          options: ['1 uur', '4 uur', '8 uur', '2 dagen'],
+          options: [
+            '1 uur',
+            '4 uur',
+            '8 uur',
+            '2 dagen',
+          ],
           answer: '8 uur',
           why: 'De Guide geeft hooguit 8 uur voor een sprint van een maand; bij kortere sprints meestal minder.',
         },
         {
           q: 'Wat is de Sprint Review?',
-          options: ['Een beoordeling waarin de manager de output van elke Developer over de sprint bespreekt', 'Een werksessie met belanghebbenden over wat af is en wat nu komt', 'De goedkeuringspoort waar elke wijziging door moet voordat hij live mag', 'Een presentatie met slides over voortgang, percentages en budget'],
+          options: [
+            'Een beoordeling waarin de manager de output van elke Developer over de sprint bespreekt',
+            'Een werksessie met belanghebbenden over wat af is en wat nu komt',
+            'De goedkeuringspoort waar elke wijziging door moet voordat hij live mag',
+            'Een presentatie met slides over voortgang, percentages en budget',
+          ],
           answer: 'Een werksessie met belanghebbenden over wat af is en wat nu komt',
           why: 'Volgens de Guide een werksessie, en uitdrukkelijk geen poort om iets live te zetten.',
         },
         {
           q: 'Wie bepaalt in de Sprint Planning hoeveel werk de sprint in gaat?',
-          options: ['De Product Owner', 'De manager', 'De Scrum Master', 'De Developers'],
+          options: [
+            'De Product Owner',
+            'De manager',
+            'De Scrum Master',
+            'De Developers',
+          ],
           answer: 'De Developers',
           why: 'De Product Owner zegt wat het belangrijkst is; de Developers kiezen hoeveel ze kunnen afmaken.',
         },
@@ -487,11 +697,26 @@ export default {
       },
       sayIt: 'Noem in 60 seconden de vijf Scrum-events en het doel van elk, met het maximum voor een sprint van een maand en wat gangbaar is bij twee weken.',
       terms: [
-        { term: 'Timebox', def: 'Een vaste maximale duur voor een event. Is de tijd op, dan stopt het event.' },
-        { term: 'Sprint Planning', def: 'Opent de sprint: waarom is deze sprint waardevol, wat kan er af, en hoe gaan we dat doen. Hooguit 8 uur bij een sprint van een maand.' },
-        { term: 'Daily Scrum', def: 'Dagelijks overleg van 15 minuten waarin de Developers hun plan richting het sprintdoel bijstellen.' },
-        { term: 'Sprint Review', def: 'Werksessie aan het eind van de sprint: het team laat zien wat af is en bepaalt met belanghebbenden wat nu het meest waardevol is.' },
-        { term: 'Sprint Retrospective', def: 'Laatste event van de sprint: het team kijkt hoe het werkte en kiest verbeteringen. Hooguit 3 uur bij een sprint van een maand.' },
+        {
+          term: 'Timebox',
+          def: 'Een vaste maximale duur voor een event. Is de tijd op, dan stopt het event.',
+        },
+        {
+          term: 'Sprint Planning',
+          def: 'Opent de sprint: waarom is deze sprint waardevol, wat kan er af, en hoe gaan we dat doen. Hooguit 8 uur bij een sprint van een maand.',
+        },
+        {
+          term: 'Daily Scrum',
+          def: 'Dagelijks overleg van 15 minuten waarin de Developers hun plan richting het sprintdoel bijstellen.',
+        },
+        {
+          term: 'Sprint Review',
+          def: 'Werksessie aan het eind van de sprint: het team laat zien wat af is en bepaalt met belanghebbenden wat nu het meest waardevol is.',
+        },
+        {
+          term: 'Sprint Retrospective',
+          def: 'Laatste event van de sprint: het team kijkt hoe het werkte en kiest verbeteringen. Hooguit 3 uur bij een sprint van een maand.',
+        },
       ],
     },
     {
@@ -501,7 +726,12 @@ export default {
       pre: [
         {
           q: 'Een team heeft vier functies af en één functie “bijna af, alleen nog testen”. Wat mag het team volgens de Scrum Guide in de Sprint Review laten zien?',
-          options: ['Alle vijf, met een duidelijke kanttekening bij die ene in de test', 'Niets, want de sprint heeft niet alles geleverd wat gepland was', 'Alleen de vier die voldoen aan de afspraak over wat af betekent', 'Wat de manager het overtuigendst vindt voor de belanghebbenden'],
+          options: [
+            'Alle vijf, met een duidelijke kanttekening bij die ene in de test',
+            'Niets, want de sprint heeft niet alles geleverd wat gepland was',
+            'Alleen de vier die voldoen aan de afspraak over wat af betekent',
+            'Wat de manager het overtuigendst vindt voor de belanghebbenden',
+          ],
           answer: 'Alleen de vier die voldoen aan de afspraak over wat af betekent',
           why: 'Werk dat niet voldoet aan de Definition of Done mag niet worden opgeleverd en zelfs niet worden getoond in de review. Het gaat terug naar de Product Backlog.',
         },
@@ -523,25 +753,45 @@ export default {
       recall: [
         {
           q: 'Welke toezegging hoort bij de Product Backlog?',
-          options: ['Het Sprint Goal', 'De Definition of Done', 'Het Product Goal', 'De velocity'],
+          options: [
+            'Het Sprint Goal',
+            'De Definition of Done',
+            'Het Product Goal',
+            'De velocity',
+          ],
           answer: 'Het Product Goal',
           why: 'Product Backlog en Product Goal; Sprint Backlog en Sprint Goal; Increment en Definition of Done.',
         },
         {
           q: 'Van wie is de Sprint Backlog?',
-          options: ['Van de Developers', 'Van de Product Owner', 'Van de Scrum Master', 'Van de manager'],
+          options: [
+            'Van de Developers',
+            'Van de Product Owner',
+            'Van de Scrum Master',
+            'Van de manager',
+          ],
           answer: 'Van de Developers',
           why: 'Het is hun plan voor de sprint. Ze passen het aan als ze iets leren.',
         },
         {
           q: 'Wat gebeurt er met werk dat niet voldoet aan de Definition of Done?',
-          options: ['Het wordt toch getoond, met de kanttekening dat het testen nog loopt', 'Het telt voor de helft van zijn punten mee in de velocity', 'Het schuift automatisch door naar de volgende sprint, bovenaan de lijst', 'Het wordt niet getoond en gaat terug naar de Product Backlog'],
+          options: [
+            'Het wordt toch getoond, met de kanttekening dat het testen nog loopt',
+            'Het telt voor de helft van zijn punten mee in de velocity',
+            'Het schuift automatisch door naar de volgende sprint, bovenaan de lijst',
+            'Het wordt niet getoond en gaat terug naar de Product Backlog',
+          ],
           answer: 'Het wordt niet getoond en gaat terug naar de Product Backlog',
           why: 'Het mag niet worden opgeleverd of in de review getoond. Zo blijft half werk zichtbaar als half werk, net als bij een kwaliteitspoort aan het eind van een lijn. De Product Owner bepaalt waar het in de volgorde komt.',
         },
         {
           q: 'Wie mag een sprint afbreken?',
-          options: ['De Scrum Master', 'Alleen de Product Owner', 'De Developers samen', 'De IT-manager'],
+          options: [
+            'De Scrum Master',
+            'Alleen de Product Owner',
+            'De Developers samen',
+            'De IT-manager',
+          ],
           answer: 'Alleen de Product Owner',
           why: 'De Guide geeft die bevoegdheid alleen aan de Product Owner, en alleen als het Sprint Goal zinloos is geworden.',
         },
@@ -570,12 +820,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden de drie artefacten van Scrum uit, elk met zijn toezegging.',
       terms: [
-        { term: 'Product Backlog', def: 'De geordende lijst van alles wat het product beter kan maken. De Product Owner bepaalt de volgorde.' },
-        { term: 'Product Goal', def: 'Het doel van het product op langere termijn; de toezegging bij de Product Backlog.' },
-        { term: 'Sprint Backlog', def: 'Het plan van de Developers voor de sprint: het gekozen werk en hoe ze het doen.' },
-        { term: 'Sprint Goal', def: 'Het ene doel van de sprint; de toezegging bij de Sprint Backlog. Geeft focus en ruimte.' },
-        { term: 'Increment', def: 'Een concreet stuk werkend product dat af is en bijdraagt aan het Product Goal.' },
-        { term: 'Definition of Done', def: 'De gedeelde afspraak wanneer werk echt af is; de toezegging bij het Increment.' },
+        {
+          term: 'Product Backlog',
+          def: 'De geordende lijst van alles wat het product beter kan maken. De Product Owner bepaalt de volgorde.',
+        },
+        {
+          term: 'Product Goal',
+          def: 'Het doel van het product op langere termijn; de toezegging bij de Product Backlog.',
+        },
+        {
+          term: 'Sprint Backlog',
+          def: 'Het plan van de Developers voor de sprint: het gekozen werk en hoe ze het doen.',
+        },
+        {
+          term: 'Sprint Goal',
+          def: 'Het ene doel van de sprint; de toezegging bij de Sprint Backlog. Geeft focus en ruimte.',
+        },
+        {
+          term: 'Increment',
+          def: 'Een concreet stuk werkend product dat af is en bijdraagt aan het Product Goal.',
+        },
+        {
+          term: 'Definition of Done',
+          def: 'De gedeelde afspraak wanneer werk echt af is; de toezegging bij het Increment.',
+        },
       ],
     },
     {
@@ -585,7 +853,12 @@ export default {
       pre: [
         {
           q: 'Staan user stories, story points of velocity in de Scrum Guide van 2020?',
-          options: ['Ja, alle drie zijn verplicht', 'Alleen story points', 'Nee, geen van drieën', 'Alleen user stories'],
+          options: [
+            'Ja, alle drie zijn verplicht',
+            'Alleen story points',
+            'Nee, geen van drieën',
+            'Alleen user stories',
+          ],
           answer: 'Nee, geen van drieën',
           why: 'De Guide spreekt alleen van Product Backlog-items. Stories en points zijn populaire aanvullingen, geen onderdeel van Scrum.',
         },
@@ -607,19 +880,34 @@ export default {
       recall: [
         {
           q: 'Wat werd in de Scrum Guide van 2020 vervangen door “zelfsturend”?',
-          options: ['Zelforganiserend', 'Hiërarchisch', 'Gestuurd door de Product Owner', 'Projectmatig'],
+          options: [
+            'Zelforganiserend',
+            'Hiërarchisch',
+            'Gestuurd door de Product Owner',
+            'Projectmatig',
+          ],
           answer: 'Zelforganiserend',
           why: 'Zelfsturend gaat verder: het team bepaalt wie wat doet, wanneer en hoe.',
         },
         {
           q: 'Wat is een proxy Product Owner?',
-          options: ['Een tweede Product Owner die invalt in de vakanties', 'Iemand zonder mandaat die elke beslissing moet navragen', 'Een Product Owner die bij de leverancier in dienst is in plaats van bij de klant', 'Een tool die de backlog automatisch ordent'],
+          options: [
+            'Een tweede Product Owner die invalt in de vakanties',
+            'Iemand zonder mandaat die elke beslissing moet navragen',
+            'Een Product Owner die bij de leverancier in dienst is in plaats van bij de klant',
+            'Een tool die de backlog automatisch ordent',
+          ],
           answer: 'Iemand zonder mandaat die elke beslissing moet navragen',
           why: 'Elk besluit wacht dan op iemand anders, en het team staat stil of gokt.',
         },
         {
           q: 'Een team analyseert in week 1, bouwt in week 2 en test in de volgende sprint. Hoe heet dat?',
-          options: ['Kanban', 'Een hybride aanpak', 'Refinement', 'Een mini-waterval'],
+          options: [
+            'Kanban',
+            'Een hybride aanpak',
+            'Refinement',
+            'Een mini-waterval',
+          ],
           answer: 'Een mini-waterval',
           why: 'De fases staan nog steeds na elkaar; alleen de hokjes zijn kleiner. Werk is aan het eind van de sprint niet af.',
         },
@@ -655,10 +943,22 @@ export default {
       },
       sayIt: 'Noem in 60 seconden drie signalen dat een team Scrum doet zonder de opbrengst, en wat je bij elk zou vragen.',
       terms: [
-        { term: 'Zelfsturend', def: 'Het team bepaalt zelf wie wat doet, wanneer en hoe. Vervangt sinds 2020 “zelforganiserend” in de Scrum Guide.' },
-        { term: 'Proxy Product Owner', def: 'Iemand die Product Owner heet maar geen mandaat heeft en elke beslissing moet navragen.' },
-        { term: 'Mini-waterval', def: 'Analyseren, bouwen en testen na elkaar binnen of over sprints, zodat werk aan het eind van een sprint niet af is.' },
-        { term: 'ScrumBut', def: '“We doen Scrum, maar…”: Scrum met weggelaten onderdelen, waardoor stukken van de feedbacklus verdwijnen.' },
+        {
+          term: 'Zelfsturend',
+          def: 'Het team bepaalt zelf wie wat doet, wanneer en hoe. Vervangt sinds 2020 “zelforganiserend” in de Scrum Guide.',
+        },
+        {
+          term: 'Proxy Product Owner',
+          def: 'Iemand die Product Owner heet maar geen mandaat heeft en elke beslissing moet navragen.',
+        },
+        {
+          term: 'Mini-waterval',
+          def: 'Analyseren, bouwen en testen na elkaar binnen of over sprints, zodat werk aan het eind van een sprint niet af is.',
+        },
+        {
+          term: 'ScrumBut',
+          def: '“We doen Scrum, maar…”: Scrum met weggelaten onderdelen, waardoor stukken van de feedbacklus verdwijnen.',
+        },
       ],
     },
     {
@@ -668,7 +968,12 @@ export default {
       pre: [
         {
           q: 'Welke beschrijving van werk zegt het meest over waarom het nodig is?',
-          options: ['“Maak een databasetabel voor stilstandsoorzaken met code, omschrijving en lijn”', '“Als ploegleider wil ik de top 3 stopoorzaken, zodat de overdracht kort blijft”', '“Bouw scherm 4 zoals beschreven in hoofdstuk 3 van het eisendocument”', '“Verbeter de stilstandsrapportage zodat die beter en sneller is dan nu”'],
+          options: [
+            '“Maak een databasetabel voor stilstandsoorzaken met code, omschrijving en lijn”',
+            '“Als ploegleider wil ik de top 3 stopoorzaken, zodat de overdracht kort blijft”',
+            '“Bouw scherm 4 zoals beschreven in hoofdstuk 3 van het eisendocument”',
+            '“Verbeter de stilstandsrapportage zodat die beter en sneller is dan nu”',
+          ],
           answer: '“Als ploegleider wil ik de top 3 stopoorzaken, zodat de overdracht kort blijft”',
           why: 'Het zegt wie het nodig heeft, wat die wil en waarom. De laatste optie heeft wel een “zodat”, maar “beter en sneller” is geen reden die iemand kan controleren.',
         },
@@ -688,25 +993,45 @@ export default {
       recall: [
         {
           q: 'Wat is het belangrijkste deel van “Als [rol] wil ik [iets], zodat [waarde]”?',
-          options: ['De rol: wie het wil', 'Het “wil ik”: wat er gebouwd wordt', 'De lengte: het moet op één regel passen', 'Het “zodat”: waarom het nodig is'],
+          options: [
+            'De rol: wie het wil',
+            'Het “wil ik”: wat er gebouwd wordt',
+            'De lengte: het moet op één regel passen',
+            'Het “zodat”: waarom het nodig is',
+          ],
           answer: 'Het “zodat”: waarom het nodig is',
           why: 'Het waarom helpt het team kiezen tussen oplossingen en schrappen wat niet bijdraagt.',
         },
         {
           q: 'Waar staan de drie C’s van Ron Jeffries voor?',
-          options: ['Card, Conversation, Confirmation', 'Cost, Change, Control', 'Customer, Contract, Commitment', 'Code, Check, Close'],
+          options: [
+            'Card, Conversation, Confirmation',
+            'Cost, Change, Control',
+            'Customer, Contract, Commitment',
+            'Code, Check, Close',
+          ],
           answer: 'Card, Conversation, Confirmation',
           why: 'Een kaartje als geheugensteun, de details uit een gesprek, en afspraken hoe je controleert dat het werkt.',
         },
         {
           q: 'Wat zijn acceptatiecriteria?',
-          options: ['De handtekening van de klant onder het contract voor de story', 'Het urenbudget dat het team voor de story afsprak', 'Concrete, toetsbare voorwaarden waaraan een story moet voldoen', 'De plek van de story in de volgorde van de backlog'],
+          options: [
+            'De handtekening van de klant onder het contract voor de story',
+            'Het urenbudget dat het team voor de story afsprak',
+            'Concrete, toetsbare voorwaarden waaraan een story moet voldoen',
+            'De plek van de story in de volgorde van de backlog',
+          ],
           answer: 'Concrete, toetsbare voorwaarden waaraan een story moet voldoen',
           why: 'Ze maken duidelijk wanneer de story af is, nog voordat het team begint.',
         },
         {
           q: 'Wat is een epic?',
-          options: ['Een story die af is en in de review is getoond', 'Een story te groot voor één sprint, die je later knipt', 'Een bug met de hoogste prioriteit op de backlog', 'De naam van het sprintdoel voor een release'],
+          options: [
+            'Een story die af is en in de review is getoond',
+            'Een story te groot voor één sprint, die je later knipt',
+            'Een bug met de hoogste prioriteit op de backlog',
+            'De naam van het sprintdoel voor een release',
+          ],
           answer: 'Een story te groot voor één sprint, die je later knipt',
           why: 'Epics houden het overzicht op hoofdlijnen; de kleinere stories zijn wat het team echt oppakt.',
         },
@@ -735,10 +1060,22 @@ export default {
       },
       sayIt: 'Schrijf hardop een user story met drie acceptatiecriteria voor een operator op een productielijn, en leg uit waarom het zodat-deel ertoe doet.',
       terms: [
-        { term: 'User story', def: 'Een korte beschrijving van wat een gebruiker wil en waarom, vaak als: “Als [rol] wil ik [iets], zodat [waarde].”' },
-        { term: 'Drie C’s', def: 'Card, Conversation, Confirmation: een story is een geheugensteun, details komen uit een gesprek, en er zijn afspraken hoe je controleert.' },
-        { term: 'Acceptatiecriteria', def: 'Concrete, toetsbare voorwaarden waaraan een story moet voldoen om geaccepteerd te worden.' },
-        { term: 'Epic', def: 'Een story die te groot is voor één sprint en later in kleinere stories wordt geknipt.' },
+        {
+          term: 'User story',
+          def: 'Een korte beschrijving van wat een gebruiker wil en waarom, vaak als: “Als [rol] wil ik [iets], zodat [waarde].”',
+        },
+        {
+          term: 'Drie C’s',
+          def: 'Card, Conversation, Confirmation: een story is een geheugensteun, details komen uit een gesprek, en er zijn afspraken hoe je controleert.',
+        },
+        {
+          term: 'Acceptatiecriteria',
+          def: 'Concrete, toetsbare voorwaarden waaraan een story moet voldoen om geaccepteerd te worden.',
+        },
+        {
+          term: 'Epic',
+          def: 'Een story die te groot is voor één sprint en later in kleinere stories wordt geknipt.',
+        },
       ],
     },
     {
@@ -748,7 +1085,12 @@ export default {
       pre: [
         {
           q: 'Een story is zo groot dat het team denkt er drie sprints over te doen. Wat doe je in refinement?',
-          options: ['Laten staan en het team er drie sprints voor geven', 'Aan de meest ervaren ontwikkelaar geven om alleen af te maken', 'Opdelen in een databasedeel, een logicadeel en een schermdeel', 'Knippen in kleinere stories die elk op zichzelf werken'],
+          options: [
+            'Laten staan en het team er drie sprints voor geven',
+            'Aan de meest ervaren ontwikkelaar geven om alleen af te maken',
+            'Opdelen in een databasedeel, een logicadeel en een schermdeel',
+            'Knippen in kleinere stories die elk op zichzelf werken',
+          ],
           answer: 'Knippen in kleinere stories die elk op zichzelf werken',
           why: 'Volgens de Scrum Guide is een item klaar voor selectie als het team het binnen één sprint af kan krijgen. Dus knip je grote stories, maar zo dat elk stuk werkt voor de gebruiker: alleen een databasedeel levert niemand iets op.',
         },
@@ -768,25 +1110,45 @@ export default {
       recall: [
         {
           q: 'Waar staat de S in INVEST voor?',
-          options: ['Small: past ruim in een sprint', 'Specific: duidelijk beschreven', 'Simple: geen technisch risico', 'Sprint-ready: verfijnd en geschat'],
+          options: [
+            'Small: past ruim in een sprint',
+            'Specific: duidelijk beschreven',
+            'Simple: geen technisch risico',
+            'Sprint-ready: verfijnd en geschat',
+          ],
           answer: 'Small: past ruim in een sprint',
           why: 'Independent, Negotiable, Valuable, Estimable, Small, Testable.',
         },
         {
           q: 'Welke manier van knippen levert per stuk iets werkends op?',
-          options: ['Horizontaal: eerst de database, dan de logica, dan het scherm', 'Verticaal: per stap, regel of variant, door alle lagen heen', 'Per ontwikkelaar, zodat iedereen een eigen stuk heeft', 'Per week, zodat elk stuk precies in de agenda past'],
+          options: [
+            'Horizontaal: eerst de database, dan de logica, dan het scherm',
+            'Verticaal: per stap, regel of variant, door alle lagen heen',
+            'Per ontwikkelaar, zodat iedereen een eigen stuk heeft',
+            'Per week, zodat elk stuk precies in de agenda past',
+          ],
           answer: 'Verticaal: per stap, regel of variant, door alle lagen heen',
           why: 'Elk verticaal plakje kan een gebruiker al proberen. Een databaselaag alleen levert niemand iets op.',
         },
         {
           q: 'Staat de Definition of Ready in de Scrum Guide?',
-          options: ['Nee, het is een gangbare aanvulling', 'Ja, als vierde artefact', 'Ja, als toezegging bij de Sprint Backlog', 'Ja, als onderdeel van de Daily Scrum'],
+          options: [
+            'Nee, het is een gangbare aanvulling',
+            'Ja, als vierde artefact',
+            'Ja, als toezegging bij de Sprint Backlog',
+            'Ja, als onderdeel van de Daily Scrum',
+          ],
           answer: 'Nee, het is een gangbare aanvulling',
           why: 'De Guide zegt alleen dat items klaar zijn om te kiezen als ze binnen één sprint af kunnen. De checklist is een teamafspraak.',
         },
         {
           q: 'Wie schat de grootte van backlog-items volgens de Scrum Guide?',
-          options: ['De Product Owner, die de waarde kent', 'De Scrum Master, die het proces bewaakt', 'De Developers die het werk gaan doen', 'De manager, die het budget draagt'],
+          options: [
+            'De Product Owner, die de waarde kent',
+            'De Scrum Master, die het proces bewaakt',
+            'De Developers die het werk gaan doen',
+            'De manager, die het budget draagt',
+          ],
           answer: 'De Developers die het werk gaan doen',
           why: 'Zij weten het best wat het werk inhoudt. De Product Owner kan helpen door afwegingen uit te leggen.',
         },
@@ -815,11 +1177,26 @@ export default {
       },
       sayIt: 'Neem een grote wens uit een fabriek en knip hem hardop in vier verticale stories, eenvoudigste eerst.',
       terms: [
-        { term: 'Refinement', def: 'Doorlopend de Product Backlog verfijnen: knippen, details en criteria toevoegen, grootte inschatten.' },
-        { term: 'INVEST', def: 'Checklist voor een goede story: Independent, Negotiable, Valuable, Estimable, Small, Testable.' },
-        { term: 'Story splitsen', def: 'Een grote story verticaal knippen in kleinere die elk iets werkends opleveren.' },
-        { term: 'Definition of Ready', def: 'Een teamafspraak wanneer een story klaar is om in een sprint te gaan. Staat niet in de Scrum Guide.' },
-        { term: 'Ordenen', def: 'De volgorde van de backlog bepalen op waarde, risico en afhankelijkheden. Taak van de Product Owner.' },
+        {
+          term: 'Refinement',
+          def: 'Doorlopend de Product Backlog verfijnen: knippen, details en criteria toevoegen, grootte inschatten.',
+        },
+        {
+          term: 'INVEST',
+          def: 'Checklist voor een goede story: Independent, Negotiable, Valuable, Estimable, Small, Testable.',
+        },
+        {
+          term: 'Story splitsen',
+          def: 'Een grote story verticaal knippen in kleinere die elk iets werkends opleveren.',
+        },
+        {
+          term: 'Definition of Ready',
+          def: 'Een teamafspraak wanneer een story klaar is om in een sprint te gaan. Staat niet in de Scrum Guide.',
+        },
+        {
+          term: 'Ordenen',
+          def: 'De volgorde van de backlog bepalen op waarde, risico en afhankelijkheden. Taak van de Product Owner.',
+        },
       ],
     },
     {
@@ -829,7 +1206,12 @@ export default {
       pre: [
         {
           q: 'Een team schat stories in story points. Wat meten die punten?',
-          options: ['Uren werk per persoon, afgerond op hele dagen', 'De waarde van de story voor de klant, in euro’s of punten', 'Grootte ten opzichte van andere stories, onzekerheid inbegrepen', 'Het aantal regels code dat de story ongeveer nodig heeft'],
+          options: [
+            'Uren werk per persoon, afgerond op hele dagen',
+            'De waarde van de story voor de klant, in euro’s of punten',
+            'Grootte ten opzichte van andere stories, onzekerheid inbegrepen',
+            'Het aantal regels code dat de story ongeveer nodig heeft',
+          ],
           answer: 'Grootte ten opzichte van andere stories, onzekerheid inbegrepen',
           why: 'Story points zijn relatief: werk, complexiteit en onzekerheid samen, vergeleken met andere stories. Een 5 is ongeveer twee keer zo groot als een 2 of 3. Het zijn bewust geen uren.',
         },
@@ -858,19 +1240,34 @@ export default {
         },
         {
           q: 'Welk getal komt in de gangbare aangepaste Fibonacci-reeks na 8?',
-          options: ['13', '16', '20', '21'],
+          options: [
+            '13',
+            '16',
+            '20',
+            '21',
+          ],
           answer: '13',
           why: 'Het spel is 1, 2, 3, 5, 8, 13, 20, 40, 100. 20 komt na 13; 21 is het volgende getal van de echte Fibonacci-reeks, die planningskaarten afronden op 20.',
         },
         {
           q: 'Bij planning poker kiest de één 3 en de ander 13. Wat gebeurt er?',
-          options: ['Je neemt het gemiddelde, 8, en gaat door', 'De Product Owner beslist', 'De hoogste wint, voor de zekerheid', 'Die twee leggen hun redenen uit, dan schat iedereen opnieuw'],
+          options: [
+            'Je neemt het gemiddelde, 8, en gaat door',
+            'De Product Owner beslist',
+            'De hoogste wint, voor de zekerheid',
+            'Die twee leggen hun redenen uit, dan schat iedereen opnieuw',
+          ],
           answer: 'Die twee leggen hun redenen uit, dan schat iedereen opnieuw',
           why: 'Het verschil wijst op een risico of misverstand. Dat gesprek is de echte waarde van samen schatten.',
         },
         {
           q: 'Waarom kun je de velocity van twee teams niet vergelijken?',
-          options: ['Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere', 'Velocity is vertrouwelijk en alleen voor het team zelf bedoeld', 'Het ene team werkt langere uren, dus de vergelijking is oneerlijk', 'Dat kan wel, zolang beide teams even lange sprints hebben'],
+          options: [
+            'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
+            'Velocity is vertrouwelijk en alleen voor het team zelf bedoeld',
+            'Het ene team werkt langere uren, dus de vergelijking is oneerlijk',
+            'Dat kan wel, zolang beide teams even lange sprints hebben',
+          ],
           answer: 'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
           why: 'Elk team ijkt zijn punten op eigen werk. Vergelijken leidt vooral tot ruimer schatten.',
         },
@@ -899,11 +1296,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een manager uit wat story points zijn en waarom velocity geen productiviteitsmaat is.',
       terms: [
-        { term: 'Relatief schatten', def: 'Nieuw werk schatten door het te vergelijken met werk dat je kent, in plaats van in uren.' },
-        { term: 'Story points', def: 'Een getal voor de relatieve grootte van een story: werk, complexiteit en onzekerheid samen. Per team geijkt.' },
-        { term: 'Fibonacci-reeks', def: 'Bij schatten meestal 1, 2, 3, 5, 8, 13, 20, 40, 100: de gaten groeien mee met de onzekerheid.' },
-        { term: 'Planning poker', def: 'Samen schatten met kaarten: iedereen kiest stil, tegelijk omdraaien, en bij verschil uitleggen en opnieuw.' },
-        { term: 'Velocity', def: 'Het aantal punten dat een team per sprint echt afmaakt. Geeft een bandbreedte voor planning, geen productiviteitsmaat.' },
+        {
+          term: 'Relatief schatten',
+          def: 'Nieuw werk schatten door het te vergelijken met werk dat je kent, in plaats van in uren.',
+        },
+        {
+          term: 'Story points',
+          def: 'Een getal voor de relatieve grootte van een story: werk, complexiteit en onzekerheid samen. Per team geijkt.',
+        },
+        {
+          term: 'Fibonacci-reeks',
+          def: 'Bij schatten meestal 1, 2, 3, 5, 8, 13, 20, 40, 100: de gaten groeien mee met de onzekerheid.',
+        },
+        {
+          term: 'Planning poker',
+          def: 'Samen schatten met kaarten: iedereen kiest stil, tegelijk omdraaien, en bij verschil uitleggen en opnieuw.',
+        },
+        {
+          term: 'Velocity',
+          def: 'Het aantal punten dat een team per sprint echt afmaakt. Geeft een bandbreedte voor planning, geen productiviteitsmaat.',
+        },
       ],
     },
     {
@@ -914,7 +1326,12 @@ export default {
       pre: [
         {
           q: 'Aan het begin van een project schat een team 6 maanden. Hoe nauwkeurig is zo’n vroege schatting volgens het bekende model van de onzekerheidskegel?',
-          options: ['Binnen een week ernaast, als het team ervaren is', 'Plus of min 10%, de gebruikelijke marge in planning', 'Ergens tussen een kwart en vier keer de schatting', 'Precies, zolang de scope niet verandert'],
+          options: [
+            'Binnen een week ernaast, als het team ervaren is',
+            'Plus of min 10%, de gebruikelijke marge in planning',
+            'Ergens tussen een kwart en vier keer de schatting',
+            'Precies, zolang de scope niet verandert',
+          ],
           answer: 'Ergens tussen een kwart en vier keer de schatting',
           why: 'McConnell, op basis van Boehm, geeft bij het eerste idee een bandbreedte van 0,25 tot 4 keer. Die smalt naarmate je meer weet.',
         },
@@ -943,19 +1360,34 @@ export default {
         },
         {
           q: 'Wat is een probabilistische voorspelling?',
-          options: ['Een voorspelling met een kans erbij, zoals 85% vóór 1 maart', 'Een datum die het team zeker haalt, omdat hij op data rust', 'Een schatting in story points, door het team omgerekend naar dagen', 'De beste gok van de Product Owner, gecorrigeerd voor vakanties'],
+          options: [
+            'Een voorspelling met een kans erbij, zoals 85% vóór 1 maart',
+            'Een datum die het team zeker haalt, omdat hij op data rust',
+            'Een schatting in story points, door het team omgerekend naar dagen',
+            'De beste gok van de Product Owner, gecorrigeerd voor vakanties',
+          ],
           answer: 'Een voorspelling met een kans erbij, zoals 85% vóór 1 maart',
           why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid hij nodig heeft.',
         },
         {
           q: 'Wat zegt de wet van Goodhart?',
-          options: ['Werk dijt uit tot de beschikbare tijd', 'Mensen toevoegen aan een softwareproject dat uitloopt, vertraagt het verder', 'Alles wat mis kan gaan, gaat ook mis', 'Zodra een maat een doel wordt, is het geen goede maat meer'],
+          options: [
+            'Werk dijt uit tot de beschikbare tijd',
+            'Mensen toevoegen aan een softwareproject dat uitloopt, vertraagt het verder',
+            'Alles wat mis kan gaan, gaat ook mis',
+            'Zodra een maat een doel wordt, is het geen goede maat meer',
+          ],
           answer: 'Zodra een maat een doel wordt, is het geen goede maat meer',
           why: 'Mensen gaan de maat bedienen, zoals ruimer schatten om de velocity op te krikken. Het eerste antwoord is de wet van Parkinson, het tweede de wet van Brooks, het derde de wet van Murphy.',
         },
         {
           q: 'Waar komen de getallen in een Monte Carlo-simulatie vandaan?',
-          options: ['Het budget gedeeld door de weekkosten', 'Willekeurig getrokken weken uit de eigen historie van het team', 'De schatting van de manager plus marge', 'Een landelijk gemiddelde voor vergelijkbare IT-projecten'],
+          options: [
+            'Het budget gedeeld door de weekkosten',
+            'Willekeurig getrokken weken uit de eigen historie van het team',
+            'De schatting van de manager plus marge',
+            'Een landelijk gemiddelde voor vergelijkbare IT-projecten',
+          ],
           answer: 'Willekeurig getrokken weken uit de eigen historie van het team',
           why: 'De simulatie trekt duizenden keren uit de eigen throughput en telt op tot het werk af is.',
         },
@@ -984,11 +1416,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een stuurgroep uit waarom je een datum met een kans geeft, en hoe je die kans berekent.',
       terms: [
-        { term: 'Onzekerheidskegel', def: 'Model van Boehm en McConnell: hoe vroeger in een project, hoe breder de bandbreedte van een schatting, bij het eerste idee 0,25 tot 4 keer.' },
-        { term: 'Probabilistische voorspelling', def: 'Een voorspelling met een kans erbij, zoals 85% kans klaar voor een datum, op basis van historische data.' },
-        { term: 'Monte Carlo-simulatie', def: 'De computer trekt duizenden keren willekeurige weken uit de historie en telt op tot het werk af is; zo ontstaat een kansverdeling van einddata.' },
-        { term: 'NoEstimates', def: 'Beweging die stopt met schatten per item: werk klein knippen en voorspellen met het aantal afgemaakte items.' },
-        { term: 'Wet van Goodhart', def: 'Zodra een maat een doel wordt, is het geen goede maat meer.' },
+        {
+          term: 'Onzekerheidskegel',
+          def: 'Model van Boehm en McConnell: hoe vroeger in een project, hoe breder de bandbreedte van een schatting, bij het eerste idee 0,25 tot 4 keer.',
+        },
+        {
+          term: 'Probabilistische voorspelling',
+          def: 'Een voorspelling met een kans erbij, zoals 85% kans klaar voor een datum, op basis van historische data.',
+        },
+        {
+          term: 'Monte Carlo-simulatie',
+          def: 'De computer trekt duizenden keren willekeurige weken uit de historie en telt op tot het werk af is; zo ontstaat een kansverdeling van einddata.',
+        },
+        {
+          term: 'NoEstimates',
+          def: 'Beweging die stopt met schatten per item: werk klein knippen en voorspellen met het aantal afgemaakte items.',
+        },
+        {
+          term: 'Wet van Goodhart',
+          def: 'Zodra een maat een doel wordt, is het geen goede maat meer.',
+        },
       ],
     },
     {
@@ -999,7 +1446,12 @@ export default {
       pre: [
         {
           q: 'Kanban komt uit de fabriek. Waar was het oorspronkelijk voor?',
-          options: ['Bij Toyota: een kaart als signaal om onderdelen bij te maken', 'Het bijhouden van vakantiedagen per ploeg', 'Het plannen van de lanceringsdata van nieuwe automodellen', 'Het markeren van onderdelen die bij Toyota door de keuring zakten'],
+          options: [
+            'Bij Toyota: een kaart als signaal om onderdelen bij te maken',
+            'Het bijhouden van vakantiedagen per ploeg',
+            'Het plannen van de lanceringsdata van nieuwe automodellen',
+            'Het markeren van onderdelen die bij Toyota door de keuring zakten',
+          ],
           answer: 'Bij Toyota: een kaart als signaal om onderdelen bij te maken',
           why: 'Kanban betekent ruwweg “kaart” of “bord”. Bij Toyota trok het verbruik van onderdelen nieuwe productie aan: pull.',
         },
@@ -1019,25 +1471,45 @@ export default {
       recall: [
         {
           q: 'Waar diende een kanbankaart bij Toyota oorspronkelijk voor?',
-          options: ['Een kwaliteitslabel dat laat zien dat een onderdeel is goedgekeurd', 'Een werkinstructie die beschrijft hoe je een onderdeel monteert', 'Een signaal om onderdelen te maken of aan te vullen', 'Een prikkaart die de uren per operator vastlegt'],
+          options: [
+            'Een kwaliteitslabel dat laat zien dat een onderdeel is goedgekeurd',
+            'Een werkinstructie die beschrijft hoe je een onderdeel monteert',
+            'Een signaal om onderdelen te maken of aan te vullen',
+            'Een prikkaart die de uren per operator vastlegt',
+          ],
           answer: 'Een signaal om onderdelen te maken of aan te vullen',
           why: 'Verbruik trekt productie aan. Dat is pull: niets maken voordat er vraag is.',
         },
         {
           q: 'Hoe definieert de Kanban Guide Kanban?',
-          options: ['Als methode met vaste rollen, sprints van twee weken en een planningsoverleg', 'Als softwarepakket om taken en tickets op een scherm te beheren', 'Als vorm van projectplanning met een Gantt-chart en mijlpalen', 'Als visuele, op pull gebaseerde strategie om de stroom van waarde te optimaliseren'],
+          options: [
+            'Als methode met vaste rollen, sprints van twee weken en een planningsoverleg',
+            'Als softwarepakket om taken en tickets op een scherm te beheren',
+            'Als vorm van projectplanning met een Gantt-chart en mijlpalen',
+            'Als visuele, op pull gebaseerde strategie om de stroom van waarde te optimaliseren',
+          ],
           answer: 'Als visuele, op pull gebaseerde strategie om de stroom van waarde te optimaliseren',
           why: 'Kanban heeft geen vaste rollen of sprints; het draait om zichtbaar maken en sturen op flow.',
         },
         {
           q: 'Wat leg je vast in de Definition of Workflow?',
-          options: ['De kolommen van het bord en wie op elke kaart staat', 'Wat een werkitem is, begin en klaar, stappen, limieten en regels', 'De prijs en deadline van elk werkitem', 'De namen, rollen en werktijden van de teamleden'],
+          options: [
+            'De kolommen van het bord en wie op elke kaart staat',
+            'Wat een werkitem is, begin en klaar, stappen, limieten en regels',
+            'De prijs en deadline van elk werkitem',
+            'De namen, rollen en werktijden van de teamleden',
+          ],
           answer: 'Wat een werkitem is, begin en klaar, stappen, limieten en regels',
           why: 'Zonder die afspraken betekent elke kaart voor iedereen iets anders. De Kanban Guide voegt er nog één aan toe: hoe lang een item meestal mag duren.',
         },
         {
           q: 'Waarom zijn geblokkeerde kaarten waardevol?',
-          options: ['Ze tellen mee als afgerond werk voor die week', 'Ze geven het team even rust tussen klussen', 'Ze laten zien waar het systeem hapert', 'Ze maken het bord in één oogopslag leesbaarder'],
+          options: [
+            'Ze tellen mee als afgerond werk voor die week',
+            'Ze geven het team even rust tussen klussen',
+            'Ze laten zien waar het systeem hapert',
+            'Ze maken het bord in één oogopslag leesbaarder',
+          ],
           answer: 'Ze laten zien waar het systeem hapert',
           why: 'Net als een andon op de lijn: het probleem wordt zichtbaar, zodat iemand het kan oplossen.',
         },
@@ -1066,11 +1538,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waar Kanban vandaan komt en hoe een kanbanbord in een engineeringafdeling werkt.',
       terms: [
-        { term: 'Kanban', def: 'Een strategie om de stroom van waarde door een proces te optimaliseren met een visueel systeem gebaseerd op pull. Oorspronkelijk de kaart bij Toyota.' },
-        { term: 'Kanbanbord', def: 'Een bord met kolommen voor de stappen in het werk, waarop kaarten van links naar rechts schuiven.' },
-        { term: 'Werkitem', def: 'Een stuk werk op het bord, zoals een wens, een tekening of een storing, meestal als één kaart.' },
-        { term: 'Definition of Workflow', def: 'De gedeelde afspraak over het bord: werkitems, begin en eind, stappen, beperking van onderhanden werk, regels en de verwachte tijd per item.' },
-        { term: 'Geblokkeerd', def: 'Een werkitem dat niet verder kan door een externe oorzaak, zoals wachten op een besluit of leverancier.' },
+        {
+          term: 'Kanban',
+          def: 'Een strategie om de stroom van waarde door een proces te optimaliseren met een visueel systeem gebaseerd op pull. Oorspronkelijk de kaart bij Toyota.',
+        },
+        {
+          term: 'Kanbanbord',
+          def: 'Een bord met kolommen voor de stappen in het werk, waarop kaarten van links naar rechts schuiven.',
+        },
+        {
+          term: 'Werkitem',
+          def: 'Een stuk werk op het bord, zoals een wens, een tekening of een storing, meestal als één kaart.',
+        },
+        {
+          term: 'Definition of Workflow',
+          def: 'De gedeelde afspraak over het bord: werkitems, begin en eind, stappen, beperking van onderhanden werk, regels en de verwachte tijd per item.',
+        },
+        {
+          term: 'Geblokkeerd',
+          def: 'Een werkitem dat niet verder kan door een externe oorzaak, zoals wachten op een besluit of leverancier.',
+        },
       ],
     },
     {
@@ -1081,7 +1568,12 @@ export default {
       pre: [
         {
           q: 'Een team van 5 mensen heeft 15 dingen tegelijk onderhanden. Wat gebeurt er meestal als het team afspreekt hooguit 6 dingen tegelijk te doen?',
-          options: ['Er komt minder af, omdat mensen wachten tot er een kolom vrij is', 'Er verandert niets, want de totale hoeveelheid werk blijft gelijk', 'Werk komt sneller af: minder schakelen, meer helpen', 'Het team verveelt zich en begint aan zijprojecten'],
+          options: [
+            'Er komt minder af, omdat mensen wachten tot er een kolom vrij is',
+            'Er verandert niets, want de totale hoeveelheid werk blijft gelijk',
+            'Werk komt sneller af: minder schakelen, meer helpen',
+            'Het team verveelt zich en begint aan zijprojecten',
+          ],
           answer: 'Werk komt sneller af: minder schakelen, meer helpen',
           why: 'Minder tegelijk betekent minder wachten en schakelen. Elk item gaat sneller door het systeem.',
         },
@@ -1108,19 +1600,34 @@ export default {
         },
         {
           q: 'Wat is een WIP-limiet?',
-          options: ['Een afgesproken maximum aan items tegelijk in een stap', 'Een maximum aan werkuren per week', 'Een deadline waaraan elk werkitem moet voldoen', 'Het aantal mensen dat in het team mag'],
+          options: [
+            'Een afgesproken maximum aan items tegelijk in een stap',
+            'Een maximum aan werkuren per week',
+            'Een deadline waaraan elk werkitem moet voldoen',
+            'Het aantal mensen dat in het team mag',
+          ],
           answer: 'Een afgesproken maximum aan items tegelijk in een stap',
           why: 'Staat de stap vol, dan begin je niets nieuws. Dat maakt het bord een pullsysteem. Een limiet kan ook op het hele systeem staan in plaats van per stap.',
         },
         {
           q: 'De kolom testen zit vol en jij bent klaar met bouwen. Wat doe je?',
-          options: ['Een nieuw item van de backlog pakken om bezig te blijven', 'De WIP-limiet voor bouwen met één verhogen', 'Aan je bureau wachten tot testen jouw item trekt', 'Helpen met testen, zodat er een item afkomt'],
+          options: [
+            'Een nieuw item van de backlog pakken om bezig te blijven',
+            'De WIP-limiet voor bouwen met één verhogen',
+            'Aan je bureau wachten tot testen jouw item trekt',
+            'Helpen met testen, zodat er een item afkomt',
+          ],
           answer: 'Helpen met testen, zodat er een item afkomt',
           why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af.',
         },
         {
           q: 'Waarom maakt een WIP-limiet de bottleneck zichtbaar?',
-          options: ['De manager let beter op de trage stap', 'Werk hoopt zich op vóór de stap die het niet bijhoudt', 'De bottleneck verdwijnt zodra de limiet er is', 'Iedereen werkt dan even snel'],
+          options: [
+            'De manager let beter op de trage stap',
+            'Werk hoopt zich op vóór de stap die het niet bijhoudt',
+            'De bottleneck verdwijnt zodra de limiet er is',
+            'Iedereen werkt dan even snel',
+          ],
           answer: 'Werk hoopt zich op vóór de stap die het niet bijhoudt',
           why: 'Net als voorraad voor een trage machine: waar de stapel staat, zit het probleem.',
         },
@@ -1149,10 +1656,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een teamleider uit waarom minder tegelijk doen meer oplevert, met een voorbeeld uit zijn afdeling.',
       terms: [
-        { term: 'WIP', def: 'Work in progress: werk dat begonnen is maar nog niet af. In de fabriek: onderhanden werk.' },
-        { term: 'WIP-limiet', def: 'Een afgesproken maximum aan werkitems tegelijk in een stap of in het hele systeem.' },
-        { term: 'Contextwisseling', def: 'Steeds schakelen tussen taken; elke wissel kost tijd om er weer in te komen.' },
-        { term: 'Swarming', def: 'Met meerdere mensen tegelijk één werkitem afmaken, in plaats van nieuw werk te beginnen.' },
+        {
+          term: 'WIP',
+          def: 'Work in progress: werk dat begonnen is maar nog niet af. In de fabriek: onderhanden werk.',
+        },
+        {
+          term: 'WIP-limiet',
+          def: 'Een afgesproken maximum aan werkitems tegelijk in een stap of in het hele systeem.',
+        },
+        {
+          term: 'Contextwisseling',
+          def: 'Steeds schakelen tussen taken; elke wissel kost tijd om er weer in te komen.',
+        },
+        {
+          term: 'Swarming',
+          def: 'Met meerdere mensen tegelijk één werkitem afmaken, in plaats van nieuw werk te beginnen.',
+        },
       ],
     },
     {
@@ -1163,7 +1682,12 @@ export default {
       pre: [
         {
           q: 'Een IT-team heeft gemiddeld 12 items onderhanden en maakt er gemiddeld 3 per week af. Hoe lang duurt een item dan gemiddeld van begin tot klaar?',
-          options: ['3 weken', '4 weken', '12 weken', '36 weken'],
+          options: [
+            '3 weken',
+            '4 weken',
+            '12 weken',
+            '36 weken',
+          ],
           answer: '4 weken',
           why: 'Gemiddelde doorlooptijd = gemiddeld onderhanden werk / gemiddelde uitstroom = 12 / 3 = 4 weken. Dat is de wet van Little.',
         },
@@ -1192,19 +1716,34 @@ export default {
         },
         {
           q: 'Wat betekent cycle time in Kanban?',
-          options: ['De tijd per stuk op één station van de lijn', 'Het aantal items dat per week afkomt', 'De tijd van de aanvraag van de klant tot de levering', 'De tijd van begin tot klaar van één item'],
+          options: [
+            'De tijd per stuk op één station van de lijn',
+            'Het aantal items dat per week afkomt',
+            'De tijd van de aanvraag van de klant tot de levering',
+            'De tijd van begin tot klaar van één item',
+          ],
           answer: 'De tijd van begin tot klaar van één item',
           why: 'De eerste optie is Lean-cyclustijd op een station, de derde is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
         },
         {
           q: 'Wat is work item age?',
-          options: ['Hoe lang een afgerond item duurde', 'Hoe lang een item na levering in gebruik blijft', 'Hoe lang een item dat nog niet af is al onderweg is', 'Hoe oud de aanvraag was toen het werk begon'],
+          options: [
+            'Hoe lang een afgerond item duurde',
+            'Hoe lang een item na levering in gebruik blijft',
+            'Hoe lang een item dat nog niet af is al onderweg is',
+            'Hoe oud de aanvraag was toen het werk begon',
+          ],
           answer: 'Hoe lang een item dat nog niet af is al onderweg is',
           why: 'De eerste optie is cycle time, die ken je pas als iets af is; leeftijd laat nu al zien welk item te lang duurt.',
         },
         {
           q: 'Wanneer klopt de wet van Little niet goed?',
-          options: ['Als de WIP flink groeit in de periode', 'Als het team minder dan vijf mensen telt', 'Als de sprints korter dan twee weken zijn', 'Als de items onderling sterk in grootte verschillen'],
+          options: [
+            'Als de WIP flink groeit in de periode',
+            'Als het team minder dan vijf mensen telt',
+            'Als de sprints korter dan twee weken zijn',
+            'Als de items onderling sterk in grootte verschillen',
+          ],
           answer: 'Als de WIP flink groeit in de periode',
           why: 'De wet vraagt een stabiel systeem: wat binnenkomt, gaat er gemiddeld ook uit. Groeit de WIP, dan is die voorwaarde weg. Items van verschillende grootte zijn geen probleem: de wet geldt voor gemiddelden.',
         },
@@ -1233,11 +1772,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden de wet van Little uit aan een IT-manager, met zijn eigen cijfers, en het verschil tussen Lean- en Kanban-cycle time.',
       terms: [
-        { term: 'Throughput', def: 'Het aantal werkitems dat per tijdseenheid afkomt, bijvoorbeeld per week.' },
-        { term: 'Cycle time', def: 'In Kanban: de tijd van begin tot klaar van één afgerond item. In Lean in de fabriek vaak de tijd per stuk op een station.' },
-        { term: 'Lead time', def: 'Bij veel teams de tijd vanaf de aanvraag van de klant tot levering, inclusief wachten voor het werk begint.' },
-        { term: 'Work item age', def: 'Hoe lang een item dat nog niet af is al onderweg is.' },
-        { term: 'Wet van Little', def: 'Gemiddelde cycle time = gemiddelde WIP / gemiddelde throughput, voor een stabiel systeem over een periode.' },
+        {
+          term: 'Throughput',
+          def: 'Het aantal werkitems dat per tijdseenheid afkomt, bijvoorbeeld per week.',
+        },
+        {
+          term: 'Cycle time',
+          def: 'In Kanban: de tijd van begin tot klaar van één afgerond item. In Lean in de fabriek vaak de tijd per stuk op een station.',
+        },
+        {
+          term: 'Lead time',
+          def: 'Bij veel teams de tijd vanaf de aanvraag van de klant tot levering, inclusief wachten voor het werk begint.',
+        },
+        {
+          term: 'Work item age',
+          def: 'Hoe lang een item dat nog niet af is al onderweg is.',
+        },
+        {
+          term: 'Wet van Little',
+          def: 'Gemiddelde cycle time = gemiddelde WIP / gemiddelde throughput, voor een stabiel systeem over een periode.',
+        },
       ],
     },
     {
@@ -1248,7 +1802,12 @@ export default {
       pre: [
         {
           q: 'Een manager wil zijn PLC-programmeurs 100% bezet hebben, zodat er geen minuut verloren gaat. Wat gebeurt er volgens de wachtrijtheorie met de wachttijd voor nieuw werk?',
-          options: ['Die wordt korter, want niemand staat ooit stil', 'Die stijgt sterk, harder naarmate je dichter bij 100% komt', 'Die blijft gelijk, want de capaciteit wordt volledig benut', 'Die wordt nul, want werk begint meteen'],
+          options: [
+            'Die wordt korter, want niemand staat ooit stil',
+            'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
+            'Die blijft gelijk, want de capaciteit wordt volledig benut',
+            'Die wordt nul, want werk begint meteen',
+          ],
           answer: 'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
           why: 'Bij variatie in aankomst en werk groeit de wachttijd steeds sneller naarmate de bezetting richting 100% gaat.',
         },
@@ -1278,19 +1837,34 @@ export default {
         },
         {
           q: 'Wat is een service level expectation?',
-          options: ['Een contract met boeteclausules voor elk te laat item', 'De gemiddelde cycle time over het afgelopen kwartaal', 'Het aantal items dat het team per week belooft', 'Een tijd met een kans: 85% klaar binnen 8 dagen'],
+          options: [
+            'Een contract met boeteclausules voor elk te laat item',
+            'De gemiddelde cycle time over het afgelopen kwartaal',
+            'Het aantal items dat het team per week belooft',
+            'Een tijd met een kans: 85% klaar binnen 8 dagen',
+          ],
           answer: 'Een tijd met een kans: 85% klaar binnen 8 dagen',
           why: 'Zo staat het in de Kanban Guide: een tijd plus een kans, uit de eigen data.',
         },
         {
           q: 'Op een cumulatief stroomdiagram wordt de band van “testen” steeds dikker. Wat betekent dat?',
-          options: ['Testen gaat sneller dan de andere stappen', 'Werk hoopt zich op in testen: waarschijnlijk de bottleneck', 'Er komt minder nieuw werk binnen', 'Het team heeft bijna al het werk af'],
+          options: [
+            'Testen gaat sneller dan de andere stappen',
+            'Werk hoopt zich op in testen: waarschijnlijk de bottleneck',
+            'Er komt minder nieuw werk binnen',
+            'Het team heeft bijna al het werk af',
+          ],
           answer: 'Werk hoopt zich op in testen: waarschijnlijk de bottleneck',
           why: 'Een dikkere band betekent meer items tegelijk in die stap: er gaat meer in dan uit.',
         },
         {
           q: 'Waarom stuur je dagelijks op work item age?',
-          options: ['Het stelt de manager gerust dat iedereen bezig is', 'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder', 'De Scrum Guide eist het als onderdeel van de Daily Scrum', 'Oude items sluiten zich dan na een tijdje vanzelf'],
+          options: [
+            'Het stelt de manager gerust dat iedereen bezig is',
+            'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
+            'De Scrum Guide eist het als onderdeel van de Daily Scrum',
+            'Oude items sluiten zich dan na een tijdje vanzelf',
+          ],
           answer: 'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
           why: 'Zoals een regelkaart: ingrijpen voordat het te laat is.',
         },
@@ -1319,11 +1893,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een directeur uit waarom 100% bezetting de wachttijd voor klanten verlengt.',
       terms: [
-        { term: 'Service level expectation', def: 'Een verwachting voor hoe lang een item duurt, met een kans erbij, zoals 85% binnen 8 dagen. Uit de eigen data.' },
-        { term: 'Percentiel', def: 'De waarde waar een bepaald deel van de metingen onder valt; het 85e percentiel heeft 85% van de metingen eronder.' },
-        { term: 'Cumulatief stroomdiagram', def: 'Grafiek die per dag het aantal items per stap toont als gestapelde banden; een dikker wordende band wijst op ophoping.' },
-        { term: 'Behoud van flow', def: 'Wat begint moet gemiddeld ook afkomen. Een voorwaarde voor de wet van Little.' },
-        { term: 'Bezettingsgraad', def: 'Het deel van de beschikbare tijd dat mensen of machines bezig zijn. Dicht bij 100% lopen wachttijden snel op.' },
+        {
+          term: 'Service level expectation',
+          def: 'Een verwachting voor hoe lang een item duurt, met een kans erbij, zoals 85% binnen 8 dagen. Uit de eigen data.',
+        },
+        {
+          term: 'Percentiel',
+          def: 'De waarde waar een bepaald deel van de metingen onder valt; het 85e percentiel heeft 85% van de metingen eronder.',
+        },
+        {
+          term: 'Cumulatief stroomdiagram',
+          def: 'Grafiek die per dag het aantal items per stap toont als gestapelde banden; een dikker wordende band wijst op ophoping.',
+        },
+        {
+          term: 'Behoud van flow',
+          def: 'Wat begint moet gemiddeld ook afkomen. Een voorwaarde voor de wet van Little.',
+        },
+        {
+          term: 'Bezettingsgraad',
+          def: 'Het deel van de beschikbare tijd dat mensen of machines bezig zijn. Dicht bij 100% lopen wachttijden snel op.',
+        },
       ],
     },
   ],
