@@ -1873,17 +1873,93 @@ export default {
           why: 'That is why environments exist: in-between steps that look more and more like the real situation, so differences show up early.',
         },
       ],
-      teach: [
-        'An environment is a complete set-up on which software runs: servers, database, links and settings. Software doesn’t go from the developer to the factory in one step, but through a few environments that look more and more like the real situation.\n\nThat series is often called DTAP: development, test, acceptance, production. In Dutch companies you will meet the same idea under a Dutch acronym with the same four steps.',
-        'In the development environment the developer builds, often on his own laptop. In the test environment the automated tests run and testers check whether everything works together.\n\nThe acceptance environment is as faithful a copy of production as possible. There users, for example shift leaders or quality staff, check whether the software does what they need. Production is the real situation, with real orders and real machines.',
-        'The difference between environments is often in the configuration: settings that are not in the code, such as the address of the database, which printer is used or which passwords apply. Same code, different configuration.\n\nA well-known fault is that environments grow apart over time: someone once changed something by hand in production that never reached acceptance. Then a test on acceptance proves little.',
-        'In a factory something extra comes in: the real machines. An MES (Manufacturing Execution System, the system that tracks orders and production on the floor) talks to PLCs and scales that exist only once. A full copy is often too expensive.\n\nThen you use a simulation of the machine, a test rig with one real machine, or you test in production during a planned stop. Agree beforehand which of the three it will be.',
-        'Another trap: test data. A copy of the real database in acceptance is handy, but may contain names of employees or customer data. The GDPR (the European privacy law) sets requirements for that. Many companies therefore first make that data unrecognisable.\n\nA sharp question: “How do we know acceptance is set up the same as production?” A silence means: not sure.',
+      parts: [
+        {
+          id: 'otap',
+          title: 'From development to production',
+          teach: [
+            'An environment is a complete set-up on which software runs: servers, database, links and settings. Software doesn’t go from the developer to the factory in one step, but through a few environments that look more and more like the real situation.\n\nThat series is often called DTAP: development, test, acceptance, production. In Dutch companies you will meet the same idea under a Dutch acronym with the same four steps.',
+          ],
+          why: [
+            'Each step looks a bit more like the real situation than the previous one. That way differences between a laptop and the factory surface before users feel them.',
+          ],
+          simpler: [
+            'Think of a play that is rehearsed in the living room, then on stage without an audience, then in a dress rehearsal with costumes, and only then in front of an audience. Each step looks more like the real evening.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'What each environment does',
+          teach: [
+            'In the development environment the developer builds, often on his own laptop. In the test environment the automated tests run and testers check whether everything works together.\n\nThe acceptance environment is as faithful a copy of production as possible. There users, for example shift leaders or quality staff, check whether the software does what they need. Production is the real situation, with real orders and real machines.',
+          ],
+          why: [
+            'Each environment has its own job and its own kind of checker. Developers look for faults in code, testers in cooperation, and users in whether the work can really be done with it.',
+          ],
+          simpler: [
+            'Think of building a sailing boat: the builder tests the rudder in the workshop, the trial sail on a lake shows whether everything works together, and the owner sails a round personally before signing.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'config',
+          title: 'Configuration and drifting apart',
+          teach: [
+            'The difference between environments is often in the configuration: settings that are not in the code, such as the address of the database, which printer is used or which passwords apply. Same code, different configuration.\n\nA well-known fault is that environments grow apart over time: someone once changed something by hand in production that never reached acceptance. Then a test on acceptance proves little.',
+          ],
+          why: [
+            'The same code behaves differently with different settings, such as another database address or another printer. If environments drift apart, you test something on acceptance other than what runs in production.',
+          ],
+          simpler: [
+            'Think of the same radio in two homes: in one home it works perfectly, in the other it crackles, because the socket and the aerial are different. The radio did not change, the surroundings did.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'machines',
+          title: 'Real machines in the factory',
+          teach: [
+            'In a factory something extra comes in: the real machines. An MES (Manufacturing Execution System, the system that tracks orders and production on the floor) talks to PLCs and scales that exist only once. A full copy is often too expensive.\n\nThen you use a simulation of the machine, a test rig with one real machine, or you test in production during a planned stop. Agree beforehand which of the three it will be.',
+          ],
+          why: [
+            'A real machine exists in only one place and costs a lot. So you do not copy it, but replace it with something that behaves enough like it, or test while it stands still anyway.',
+          ],
+          simpler: [
+            'Think of a flight simulator: pilots practise on a rebuilt cockpit instead of on a plane that must carry passengers. Only for the real check do you use the aircraft, at a moment when it is on the ground anyway.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'data',
+          title: 'Test data and the GDPR',
+          teach: [
+            'Another trap: test data. A copy of the real database in acceptance is handy, but may contain names of employees or customer data. The GDPR (the European privacy law) sets requirements for that. Many companies therefore first make that data unrecognisable.\n\nA sharp question: “How do we know acceptance is set up the same as production?” A silence means: not sure.',
+          ],
+          why: [
+            'A copy of the real database also takes the personal data along. Without treatment more people get access to data they were not meant to see, and the GDPR sets requirements for that.',
+          ],
+          simpler: [
+            'Think of a fire brigade exercise with a real address list of residents. You want the streets and house numbers, but nobody needs to read the names. So you leave the names out.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A dairy plant installs a new version of the MES (MES: the system that tracks orders and production on the floor). This is how it runs through DTAP.\n\nDevelopment, at the supplier: the new feature “block allergen changeover” is built. Test, at the supplier: 1 day of automated tests and integration tests with a simulated ERP. Acceptance, at the plant: a copy of production, linked to a test rig of one filling line. Two shift leaders try real order changeovers for 3 days.\n\nThey find one fault: the block doesn’t work for a rush order. It goes back to development. Only after a second round of acceptance does the version go to production at Sunday’s planned stop.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A dairy plant installs a new version of the MES (MES: the system that tracks orders and production on the floor). This is how it runs through DTAP.\n\nDevelopment, at the supplier: the new feature “block allergen changeover” is built. Test, at the supplier: 1 day of automated tests and integration tests with a simulated ERP. Acceptance, at the plant: a copy of production, linked to a test rig of one filling line. Two shift leaders try real order changeovers for 3 days.\n\nThey find one fault: the block doesn’t work for a rush order. It goes back to development. Only after a second round of acceptance does the version go to production at Sunday’s planned stop.',
-      },
       said: 'What you hear from a developer: “It works on my machine.” And from the plant manager: “Then we’ll put your laptop on the line.”',
       recall: [
         {
@@ -1902,7 +1978,7 @@ export default {
           options: [
             'Users check on a copy of production whether it is right',
             'Developers try out new ideas there',
-            'The automated unit tests run there on every commit by a developer',
+            'The automated unit tests run there on a commit by a developer',
             'Old versions are kept there for a rollback',
           ],
           answer: 'Users check on a copy of production whether it is right',
@@ -1929,6 +2005,45 @@ export default {
           ],
           answer: 'Real machines and PLCs exist only once, a copy is expensive',
           why: 'That is why you work with simulations, a test rig or testing during a planned stop.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each environment to what happens there.',
+          pairs: [
+            [
+              'Development',
+              'The developer builds, often on a laptop',
+            ],
+            [
+              'Test',
+              'Automated tests run and testers check that everything works together',
+            ],
+            [
+              'Acceptance',
+              'Users check on the closest possible copy of production',
+            ],
+            [
+              'Production',
+              'The real situation, with real orders and machines',
+            ],
+          ],
+          why: 'The environments look more and more like the real situation: building, testing cooperation, letting users check, and then real production.',
+        },
+        {
+          kind: 'all',
+          q: 'A team wants to put a copy of the production database in acceptance. What is true? Pick all the right answers.',
+          options: [
+            'A copy of production may go into acceptance unchanged, because it is internal',
+            'A copy can contain names of employees or customer data',
+            'The GDPR forbids copying a database completely',
+            'The GDPR sets requirements for the use of such data',
+            'A copy is safe because internal people use the test environment',
+          ],
+          answers: [
+            'A copy can contain names of employees or customer data',
+            'The GDPR sets requirements for the use of such data',
+          ],
+          why: 'A copy holds real personal data and the GDPR sets requirements for its use, so companies make it unrecognisable first. Copying is not forbidden outright.',
         },
       ],
       situation: {
@@ -1985,26 +2100,90 @@ export default {
         {
           q: 'A team puts new code into production on Monday, but users only see the new feature on Friday. How is that possible?',
           options: [
-            'The installation takes four days before all servers are ready',
+            'The deploy takes four days because servers go one by one',
             'The feature is off with a switch and goes on on Friday',
             'The users must first follow a training',
-            'The servers only process the update at the weekend',
+            'The servers process the new code at the weekend',
           ],
           answer: 'The feature is off with a switch and goes on on Friday',
           why: 'Installing and making visible are two separate steps. With a switch you choose yourself when users see something.',
         },
       ],
-      teach: [
-        'Two words are often mixed up. A deploy is the technical installation of a new version in an environment. A release is the moment users can really use a new feature.\n\nThey used to coincide: installing meant everyone saw it at once. By separating them, the team can deploy often and calmly, while the business chooses when to release.',
-        'The tool for that is a feature flag (also feature toggle): a switch in the software that turns a feature on or off without a new deploy. The code is in production, but the new screen is only visible when the flag is on.\n\nThe switch can also be on for part of the users: for example only for line 2, or only for the morning shift.',
-        'That way half-finished work can sit safely in the trunk and even in production, switched off. That makes trunk-based development possible: nobody has to wait weeks to merge.\n\nA dark launch goes further: the new code already runs in production on real data, but the result is not shown. That way you test, for example, whether a new planning calculation comes out the same as the old one, without anyone working with it.',
-        'There are different kinds of flags. Release flags are temporary: they disappear once the feature is on for everyone. Ops flags (operational switches) stay, as an emergency button to switch off a heavy feature when problems arise. Pete Hodgson described this split in 2017 on Martin Fowler’s site.\n\nFor you as a consultant: a flag gives the business control. Production can say “only after the peak week”, without IT having to deploy anything.',
-        'The downside: every flag is an extra path in the code. Ten flags give 1,024 combinations in theory, and nobody tests them all. That is why temporary flags should get an end date.\n\nWhat teams argue about: building flags yourself or buying a tool. With a few flags, building is fine; with dozens you want to see who switched which flag when.\n\nA sharp question: “How many flags are there now, and which can go?”',
+      parts: [
+        {
+          id: 'switch',
+          title: 'Deploy, release and the switch',
+          teach: [
+            'Two words are often mixed up. A deploy is the technical installation of a new version in an environment. A release is the moment users can really use a new feature.\n\nThey used to coincide: installing meant everyone saw it at once. By separating them, the team can deploy often and calmly, while the business chooses when to release.',
+            'The tool for that is a feature flag (also feature toggle): a switch in the software that turns a feature on or off without a new deploy. The code is in production, but the new screen is only visible when the flag is on.\n\nThe switch can also be on for part of the users: for example only for line 2, or only for the morning shift.',
+          ],
+          why: [
+            'Installing and making visible are two different things, but they used to coincide. Whoever separates them can install often and calmly and still choose when users notice something.',
+            'A switch in the code decides whether the new feature is shown. That is why you need not install again to turn something on or off, and it can be on for part of the users.',
+          ],
+          simpler: [
+            'Think of a shop that puts in new shelves on Tuesday but opens the curtains only on Saturday. Putting them in is getting ready, opening the curtains is the moment customers see it.',
+            'Think of a light switch in a house where the lamps already hang: the lamp is there, the switch decides whether it burns. You can turn on the light in one room without the rest of the house.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cheese maker gets a new screen in the MES (MES: the system that tracks orders and production on the floor) on which operators record the brine-bath time per cheese. The plant has 3 lines.\n\nWeek 1, deploy: the code goes into production on Tuesday, flag off. Nobody sees anything.\nWeek 2, release for line 1: the flag goes on for line 1. Operators report the button for “cheese turned” is missing; it is added in week 3, with an ordinary deploy.\nWeek 4: the flag goes on for all 3 lines.\nWeek 6: the team removes the flag from the code, because it is no longer needed.\n\nNot a single evening job, and the risk was always on one line.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'half',
+          title: 'Half-done work and the dark launch',
+          teach: [
+            'That way half-finished work can sit safely in the trunk and even in production, switched off. That makes trunk-based development possible (merging daily into the main line of the code): nobody has to wait weeks.\n\nA dark launch goes further: the new code already runs in production on real data, but the result is not shown. That way you test, for example, whether a new planning calculation comes out the same as the old one, without anyone working with it.',
+          ],
+          why: [
+            'What is switched off does nothing, so unfinished work can safely stay in the trunk. A dark launch lets new code already run on real data, so you can compare the result without anybody working with it.',
+          ],
+          simpler: [
+            'Think of a new traffic light that has been installed and follows the schedule, but still has a bag over it. The engineer sees whether it switches properly, while road users still follow the old light.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'kinds',
+          title: 'Release flags and ops flags',
+          teach: [
+            'There are different kinds of flags. Release flags are temporary: they disappear once the feature is on for everyone. Ops flags (operational switches) stay, as an emergency button to switch off a heavy feature when problems arise. Pete Hodgson described this split in 2017 on Martin Fowler’s site.\n\nFor you as a consultant: a flag gives the business control. Production can say “only after the peak week”, without IT having to deploy anything.',
+          ],
+          why: [
+            'A flag for a rollout is done once everybody has the feature, so it can go. An emergency button is meant to be ready for the moment things go wrong, so it stays.',
+          ],
+          simpler: [
+            'Think of scaffolding at a house and a fire extinguisher in the hall. The scaffolding goes when the facade is finished. The extinguisher stays on the wall, just in case.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debt',
+          title: 'The downside: flags that stay',
+          teach: [
+            'The downside: every flag is an extra path in the code. Each flag doubles the number of combinations in theory, and nobody tests them all. That is why temporary flags should get an end date.\n\nWhat teams argue about: building flags yourself or buying a tool. With a few flags, building is fine; with dozens you want to see who switched which flag when.\n\nA sharp question: “How many flags are there now, and which can go?”',
+          ],
+          why: [
+            'Each flag doubles the number of paths that can occur in theory. The number of combinations then grows faster than anybody can test, and old flags keep causing surprises.',
+          ],
+          simpler: [
+            'Think of a shed full of power strips, each with its own switch. With a few you keep track, but with dozens nobody knows which switch runs which device, and a forgotten switch causes surprises.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cheese maker gets a new screen in the MES (MES: the system that tracks orders and production on the floor) on which operators record the brine-bath time per cheese. The plant has 3 lines.\n\nWeek 1, deploy: the code goes into production on Tuesday, flag off. Nobody sees anything.\nWeek 2, release for line 1: the flag goes on for line 1. Operators report the button for “cheese turned” is missing; it is added in week 3, with an ordinary deploy.\nWeek 4: the flag goes on for all 3 lines.\nWeek 6: the team removes the flag from the code, because it is no longer needed.\n\nNot a single evening job, and the risk was always on one line.',
-      },
       said: 'What you hear in a steering group: “Can we already switch on the new screen for one line, to see what the operators think?” The answer with flags: “Yes, tomorrow.”',
       recall: [
         {
@@ -2018,7 +2197,7 @@ export default {
           q: 'What is the difference between a deploy and a release?',
           options: [
             'A release is installing, a deploy is switching on for users',
-            'They mean the same, only the department differs',
+            'They mean the same, the department picks the word',
             'A deploy is installing, a release is switching on for users',
             'A deploy is for servers, a release for apps',
           ],
@@ -2041,11 +2220,50 @@ export default {
           options: [
             'A release flag, until the next major version of the software',
             'An ops flag, as an emergency button for problems',
-            'A test flag, so testers can always choose',
-            'None, every flag should go within a week',
+            'A test flag, so testers can choose the feature',
+            'Not one of them, they should go within a week',
           ],
           answer: 'An ops flag, as an emergency button for problems',
           why: 'Release flags are temporary and should go once the feature is on for everyone.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Deploy',
+              'Technically installing a new version in an environment',
+            ],
+            [
+              'Release',
+              'The moment users can really use a feature',
+            ],
+            [
+              'Feature flag',
+              'A switch that turns a feature on or off without a new deploy',
+            ],
+            [
+              'Dark launch',
+              'New code runs on real data without the result being shown',
+            ],
+          ],
+          why: 'A deploy installs, a release makes visible, a flag is the switch in between, and a dark launch runs along without anyone seeing it.',
+        },
+        {
+          kind: 'all',
+          q: 'A team uses dozens of feature flags. What is true? Pick all the right answers.',
+          options: [
+            'A temporary flag may stay, because it costs nothing',
+            'A flag is an extra path in the code that has to be tested',
+            'With a flag you need not test the new code',
+            'Temporary flags should get an end date',
+            'Building a flag system yourself is better than buying a tool when there are dozens of flags',
+          ],
+          answers: [
+            'A flag is an extra path in the code that has to be tested',
+            'Temporary flags should get an end date',
+          ],
+          why: 'A flag is an extra path and temporary flags should go. With dozens of flags you want to see who switched which flag when, and a tool gives you that.',
         },
       ],
       situation: {
@@ -2102,7 +2320,7 @@ export default {
         {
           q: 'A team first switches a new version on for 5% of users, watches error reports for an hour, and then continues. What is that called?',
           options: [
-            'A dark launch',
+            'A big-bang release',
             'A rolling update',
             'A canary release',
             'A blue-green deployment',
@@ -2111,32 +2329,108 @@ export default {
           why: 'Named after the canary miners took down as an early warning. A small group notices first.',
         },
       ],
-      teach: [
-        'How do you put a new version live without everyone suffering from a fault at once? Three well-known strategies: blue-green, canary and rolling. They differ in how much extra hardware they need and how fast you can go back.\n\nThe core question for every strategy is the blast radius: if it goes wrong, how many users, lines or orders does it hit?',
-        'In blue-green deployment you have two nearly identical production environments, blue and green. Blue is live. The new version goes on green and is tested there. Then a router (the device that distributes traffic) switches all traffic to green.\n\nIf it goes wrong, you switch back to blue, in seconds. Martin Fowler described this in 2010. Downside: you need twice the hardware, and the database is tricky.',
-        'In a canary release a small part of the traffic gets the new version first, for example 5%. The team watches error reports and speed. If it goes well, 25%, 50%, 100%. If it goes wrong, it only hits that small group.\n\nThis needs good monitoring: automatically measuring how the system behaves, so you actually see a difference between old and new.',
-        'In a rolling update you replace the servers one by one, or in small groups. For a while two versions run side by side. You don’t need double hardware, but going back also happens server by server.\n\nIn a factory the equivalent is: first one line, then the next. An update of SCADA (the system with which operators monitor the plant) you do, for example, on one workstation first, before the control room follows.',
-        'What experts argue about: canary only makes sense if you have enough traffic to see a difference. An MES with thirty users gives one person at 5%; statistically you see nothing there. Then rolling out per line or per shift makes more sense.\n\nA sharp question for every go-live moment: “What is the blast radius if this goes wrong, and how fast are we back?”',
+      parts: [
+        {
+          id: 'radius',
+          title: 'Blast radius as the key question',
+          teach: [
+            'How do you put a new version live without everyone suffering from a fault at once? Three well-known strategies: blue-green, canary and rolling. They differ in how much extra hardware they need and how fast you can go back.\n\nThe core question for every strategy is the blast radius: if it goes wrong, how many users, lines or orders does it hit?',
+          ],
+          why: [
+            'The bigger the part that gets the new version at the same time, the more people notice a fault. Each strategy is a way to keep that part small or the way back short.',
+          ],
+          simpler: [
+            'Think of a firebreak in a forest: if a fire starts, the damage stays limited to the stretch behind the break. The break decides how big the damage can get.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'bg',
+          title: 'Blue-green deployment',
+          teach: [
+            'In blue-green deployment you have two nearly identical production environments, blue and green. Blue is live. The new version goes on green and is tested there. Then a router (the device that distributes traffic) switches all traffic to green.\n\nIf it goes wrong, you switch back to blue, in seconds. Martin Fowler described this in 2010. Downside: you need twice the hardware, and the database is tricky.',
+          ],
+          why: [
+            'With two environments side by side the old version stays intact. Switching back then only means sending the traffic to the old side again.',
+          ],
+          simpler: [
+            'Think of a theatre with a spare hall next door: in one hall the play runs, in the other the new set is built and tried out. When it is ready the audience moves to the other hall. If it goes wrong, they walk back.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'canary',
+          title: 'Canary release',
+          teach: [
+            'In a canary release a small part of the traffic gets the new version first, for example 5%. The team watches error reports and speed. If it goes well, 25%, 50%, 100%. If it goes wrong, it only hits that small group.\n\nThis needs good monitoring: automatically measuring how the system behaves, so you actually see a difference between old and new.',
+          ],
+          why: [
+            'A small group notices a fault first and takes the blow before everybody suffers. That way you discover a problem while the damage is still small, provided you watch closely.',
+          ],
+          simpler: [
+            'Think of new paving tiles that are first tried out in one street. If the neighbourhood notices they get slippery in the rain, the damage is small and the rest of the town is spared.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'rolling',
+          title: 'Rolling update',
+          teach: [
+            'In a rolling update you replace the servers one by one, or in small groups. For a while two versions run side by side. You don’t need double hardware, but going back also happens server by server.\n\nIn a factory the equivalent is: first one line, then the next. An update of SCADA (the system with which operators monitor the plant) you do, for example, on one workstation first, before the control room follows.',
+          ],
+          why: [
+            'By replacing servers after each other there is never a moment when everything is down at once, and you need no double equipment. It does take time, and rolling back also goes step by step.',
+          ],
+          simpler: [
+            'Think of replacing the lamps in a corridor: you swap them in turn, so the corridor is never completely dark. You need no spare corridor, but it takes longer than doing everything at once.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'pick',
+          title: 'Choosing when traffic is low',
+          teach: [
+            'What experts argue about: canary only makes sense if you have enough traffic to see a difference. An MES with thirty users gives one person at 5%; statistically you see nothing there. Then rolling out per line or per shift makes more sense.\n\nA sharp question for every go-live moment: “What is the blast radius if this goes wrong, and how fast are we back?”',
+          ],
+          why: [
+            'A trial can only show something if there is enough traffic to notice a difference. With few users you choose a different split, such as per line or per shift.',
+          ],
+          simpler: [
+            'Think of a satisfaction poll in a small village: a small percentage of the inhabitants is so few people that it says nothing. Then you ask street by street how things are going.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A pet-food producer has a web portal where 2,000 farmers place orders, and an MES in the plant with 4 production lines. Both get an update.\n\nThe portal: many users, traffic day and night. A canary fits: first 5% of the farmers, that is 100. After an hour without extra error reports 25%, then 100%. If it goes wrong, it hits 100 farmers, not 2,000.\n\nThe MES: 4 lines, a few dozen users. 5% of the traffic says nothing here.',
+            ask: 'Which strategy suits the MES, and what must be ready?',
+            reveal: 'Rolling out per line, a form of rolling update: first one line in a planned stop, watch for a shift, then the next lines. Blue-green is possible too if there is a second server, with a fast switch back. Must be ready: the previous version to restore, someone from production who signs off per line, and agreements on which error reports mean a stop. Blast radius: one line instead of four.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A pet-food producer has a web portal where 2,000 farmers place orders, and an MES in the plant with 4 production lines. Both get an update.\n\nThe portal: many users, traffic day and night. A canary fits: first 5% of the farmers, that is 100. After an hour without extra error reports 25%, then 100%. If it goes wrong, it hits 100 farmers, not 2,000.\n\nThe MES: 4 lines, a few dozen users. 5% of the traffic says nothing here.',
-        ask: 'Which strategy suits the MES, and what must be ready?',
-        reveal: 'Rolling out per line, a form of rolling update: first one line in a planned stop, watch for a shift, then the next lines. Blue-green is possible too if there is a second server, with a fast switch back. Must be ready: the previous version to restore, someone from production who signs off per line, and agreements on which error reports mean a stop. Blast radius: one line instead of four.',
-      },
       said: 'What you hear from an IT architect: “Canary? With thirty users that’s one canary. You learn nothing from it.”',
       recall: [
         {
-          q: 'A portal has 2,000 users. A canary release starts at 5%. How many users get the new version first?',
+          q: 'A portal has 5,000 users. A canary release starts at 2%. How many users get the new version first?',
           number: 100,
           tolerance: 0.5,
           unit: 'users',
-          why: '5% of 2,000 = 0.05 × 2,000 = 100 users. If it goes wrong, it only hits them.',
+          why: '2% of 5,000 = 0.02 × 5,000 = 100 users. If it goes wrong, it only hits them.',
         },
         {
-          q: 'What is the biggest advantage of blue-green deployment?',
+          q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
           options: [
-            'You need only one production environment',
+            'You need one production environment',
             'The database doesn’t have to change along',
             'You need fewer automated tests for the new version',
             'You can switch back to the old environment in seconds',
@@ -2145,26 +2439,56 @@ export default {
           why: 'The old version is still running on blue. The downside is double hardware, and the database stays tricky.',
         },
         {
-          q: 'What is the blast radius of an update?',
+          q: 'A team wants to keep the damage of a fault small in an update. What is the blast radius of an update?',
           options: [
             'How many servers get the update at the same time',
             'How many users, lines or orders a fault hits',
-            'How long the deploy takes from start to end',
+            'How long it takes before the update is on the servers',
             'How many lines of code were changed or added in the update',
           ],
           answer: 'How many users, lines or orders a fault hits',
           why: 'Every strategy tries to keep that radius small: a small group, one line, or a fast way back.',
         },
         {
-          q: 'Why does a canary release work badly for an MES with 30 users?',
+          q: 'Why does a canary release work badly for an MES with 40 users?',
           options: [
-            'MES software can only run one version at a time',
+            'MES software can run just one version at a time',
             'With so few users canary is too expensive',
-            'Canary only works for phone apps and websites',
+            'Canary works for phone apps and websites, not for factories',
             'At 5% there are too few users to see anything',
           ],
           answer: 'At 5% there are too few users to see anything',
-          why: '5% of 30 is one and a half people. Rolling out per line or per shift then gives more information.',
+          why: '5% of 40 is two people. Rolling out per line or per shift then gives more information.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each strategy to how it works.',
+          pairs: [
+            [
+              'Blue-green',
+              'Two production environments, the traffic switches over at once',
+            ],
+            [
+              'Canary',
+              'A small part of the traffic gets the new version first',
+            ],
+            [
+              'Rolling',
+              'Servers are replaced one after another, for a while two versions run side by side',
+            ],
+          ],
+          why: 'Blue-green switches between two environments, canary starts small and grows, and rolling replaces servers one after another with no double equipment.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of a canary release in the right order.',
+          items: [
+            'A small part of the traffic gets the new version',
+            'The team watches error reports and speed',
+            'If it goes well, the share grows step by step',
+            'All users have the new version',
+          ],
+          why: 'You start small, watch the signals, let the share grow while it goes well, and end with all users.',
         },
       ],
       situation: {
@@ -2223,41 +2547,117 @@ export default {
           options: [
             'Old versions are deleted automatically after an update',
             'The old version expects the old database, new data doesn’t fit',
-            'Going back is only allowed with the supplier’s written permission',
+            'Going back needs written permission from the supplier',
             'The old version no longer has a licence after the update',
           ],
           answer: 'The old version expects the old database, new data doesn’t fit',
           why: 'Code is easy to put back; data is not. That is why you plan database changes separately and in small steps.',
         },
       ],
-      teach: [
-        'If an update goes wrong, you have two roads. A rollback: going back to the previous version that did work. Or roll forward: quickly making a new version that fixes the fault, and sending it through the pipeline.\n\nRollback is often the safest, because the previous version is proven to work. Roll forward makes sense when the pipeline is fast and the fault small and clear.',
-        'The hard part is in the data. A database migration changes the structure of the database, for example splitting a column. The old code no longer understands the new structure, and data that came in after the migration doesn’t fit back.\n\nThat is why good teams work with expand-contract: first expand the database so old and new code both work, then the new code goes live, and only when everything is stable remove the old part.',
-        'Feature flags have a downside too: flag debt, old switches nobody cleans up. A notorious example is Knight Capital in August 2012: an old flag was reused for new code, but one of the eight servers still had the old code. It went to work. The trading firm lost an estimated 440 to 460 million dollars in about 45 minutes.\n\nThe lesson: clean up temporary flags, and deploy to all servers the same way.',
-        'In the factory the previous working version is often called the last known good version. For PLCs and SCADA it belongs in a fixed place, with a date, and tested that you can restore it.\n\nA rollback plan describes beforehand: who decides to roll back, on which signal, how long it takes and who does it. Whoever only works that out during the outage loses precious time.',
-        'What experts argue about: must every change be reversible? Some say yes, always. Others say: with a fast pipeline fixing forward is often faster and safer, and some changes, such as deleted data, cannot be rolled back.\n\nA sharp question for every go-live: “On which signal do we roll back, who decides, and have we practised going back?”',
+      parts: [
+        {
+          id: 'choice',
+          title: 'Rollback or roll forward',
+          teach: [
+            'If an update goes wrong, you have two roads. A rollback: going back to the previous version that did work. Or roll forward: quickly making a new version that fixes the fault, and sending it through the pipeline.\n\nRollback is often the safest, because the previous version is proven to work. Roll forward makes sense when the pipeline is fast and the fault small and clear.',
+          ],
+          why: [
+            'Going back relies on a version that is already proven, rolling forward on a fast pipeline and a small, clear fault. What is safer depends on how quickly and how surely you can make a new version.',
+          ],
+          simpler: [
+            'Think of a flat tyre on the road: you can fit the spare wheel, which certainly works, or patch the tyre on the spot. The spare wheel is safe, patching is quicker if the hole is small and clear.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'data',
+          title: 'The problem is in the data',
+          teach: [
+            'The hard part is in the data. A database migration changes the structure of the database, for example splitting a column. The old code no longer understands the new structure, and data that came in after the migration doesn’t fit back.\n\nThat is why good teams work with expand-contract: first expand the database so old and new code both work, then the new code goes live, and only when everything is stable remove the old part.',
+          ],
+          why: [
+            'Code can simply be replaced, but data changes through use itself. After a migration there is new data in a form the old code does not know. Expand-contract keeps old and new readable at the same time.',
+          ],
+          simpler: [
+            'Think of a bridge being replaced: the old bridge stays open until the new one is finished and tested. Only then do you demolish the old one. That way traffic can go back as long as needed.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A brewery gets an MES update (MES: the system that tracks orders and production on the floor) in which the field “batch number” is split into “brew” and “tank”. The old plan: convert the database and install the new code in one go.\n\nYou propose expand-contract. Step 1, expand: the two new fields are added, the old field stays. The old code just keeps working; a small program fills the new fields from the old one.\n\nStep 2: the new code goes live and writes to all three fields. If something goes wrong, the old code can come back, because the old field is still filled.',
+            ask: 'What is step 3, and when is it allowed?',
+            reveal: 'Step 3, contract: remove the old field “batch number”, and the code that writes to it. That is only allowed once the new version has run stably for an agreed period, for example two weeks without a rollback, and all reports and links use the new fields. Only after step 3 is going back to the old code no longer possible, and you decide that consciously.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'debt',
+          title: 'Flag debt and Knight Capital',
+          teach: [
+            'Feature flags (switches that turn a feature on or off) have a downside too: flag debt, old switches nobody cleans up. A notorious example is Knight Capital in August 2012: an old flag was reused for new code, but one of the eight servers still had the old code. It went to work. The trading firm lost an estimated 440 to 460 million dollars in about 45 minutes.\n\nThe lesson: clean up temporary flags, and deploy to all servers the same way.',
+          ],
+          why: [
+            'An old flag stays in the code even when nobody thinks about it. If the same flag is later used for something else, it activates code nobody expected. That is why you clean up flags and deploy the same everywhere.',
+          ],
+          simpler: [
+            'Think of an old little key on a bunch that nobody can place any more. You use it by mistake for a new lock, and suddenly the wrong door opens. That is why you label keys and throw away unused ones.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'plan',
+          title: 'Last known good and the plan',
+          teach: [
+            'In the factory the previous working version is often called the last known good version. For PLCs and SCADA it belongs in a fixed place, with a date, and tested that you can restore it.\n\nA rollback plan describes beforehand: who decides to roll back, on which signal, how long it takes and who does it. Whoever only works that out during the outage loses precious time.',
+          ],
+          why: [
+            'During an outage tension is high and there is no time to think. Whoever fixes beforehand who decides, on which signal and how, only has to carry out the plan then.',
+          ],
+          simpler: [
+            'Think of a ferry where the instruction hangs by the lifeboat: who calls what, who lowers the boat. In the middle of the panic nobody has to invent it.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Must everything be reversible?',
+          teach: [
+            'What experts argue about: must every change be reversible? Some say yes, always. Others say: with a fast pipeline fixing forward is often faster and safer, and some changes, such as deleted data, cannot be rolled back.\n\nA sharp question for every go-live: “On which signal do we roll back, who decides, and have we practised going back?”',
+          ],
+          why: [
+            'Some changes cannot be rolled back, such as deleted data, and with a fast pipeline a new version is sometimes ready sooner than a restore. That is why the choice depends on the change.',
+          ],
+          simpler: [
+            'Think of a drawing in pencil and a drawing in pen. Pencil you can rub out, that is rolling back. Pen you cannot; you can only draw over it.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A brewery gets an MES update (MES: the system that tracks orders and production on the floor) in which the field “batch number” is split into “brew” and “tank”. The old plan: convert the database and install the new code in one go.\n\nYou propose expand-contract. Step 1, expand: the two new fields are added, the old field stays. The old code just keeps working; a small program fills the new fields from the old one.\n\nStep 2: the new code goes live and writes to all three fields. If something goes wrong, the old code can come back, because the old field is still filled.',
-        ask: 'What is step 3, and when is it allowed?',
-        reveal: 'Step 3, contract: remove the old field “batch number”, and the code that writes to it. That is only allowed once the new version has run stably for an agreed period, for example two weeks without a rollback, and all reports and links use the new fields. Only after step 3 is going back to the old code no longer possible, and you decide that consciously.',
-      },
       said: 'What you hear after a failed go-live: “Roll back? We never tested that. Nobody knows where the old version is any more.”',
       recall: [
         {
-          q: 'What is the difference between rollback and roll forward?',
+          q: 'After a failed update a team chooses between two ways. What is the difference between rollback and roll forward?',
           options: [
             'Rollback restores the previous version; roll forward quickly makes a new one',
             'Rollback is for servers, roll forward for the database',
             'Roll forward keeps the old version as a reserve, rollback throws it away for good',
-            'They mean the same, only the moment differs',
+            'They are two words for restoring the previous version',
           ],
           answer: 'Rollback restores the previous version; roll forward quickly makes a new one',
           why: 'Rollback leans on a proven version; roll forward on a fast pipeline and a small, clear fault.',
         },
         {
-          q: 'Why do teams use expand-contract for a database migration?',
+          q: 'A team applies a database migration and wants to be able to go back. Why does expand-contract help?',
           options: [
             'Because it is finished faster in one step',
             'Because the database gets smaller from it',
@@ -2268,9 +2668,9 @@ export default {
           why: 'Only when everything is stable do you remove the old part. Until then you can go back.',
         },
         {
-          q: 'What went wrong at Knight Capital in 2012?',
+          q: 'A trading firm lost hundreds of millions in minutes in August 2012. What went wrong at Knight Capital?',
           options: [
-            'A power cut stopped all trading servers at once',
+            'A network fault stopped the trading firm’s servers',
             'A hacker used a leak to switch on a hidden feature in the trading software',
             'A database filled up and refused new orders',
             'A reused flag switched on old code on a server that wasn’t updated',
@@ -2279,15 +2679,54 @@ export default {
           why: 'In about 45 minutes the firm lost an estimated 440 to 460 million dollars. A lesson about flag debt and identical deploys.',
         },
         {
-          q: 'What belongs in a rollback plan?',
+          q: 'A team writes a rollback plan for an MES go-live. What belongs in it?',
           options: [
             'Who decides, on which signal, how long it takes and who does it',
             'The cost of the update and who pays for it',
-            'The list of new features and who tests them',
-            'The supplier’s contact details and the agreements in its SLA',
+            'The list of changes and who tests them',
+            'The list of database users and their rights',
           ],
           answer: 'Who decides, on which signal, how long it takes and who does it',
           why: 'During an outage there is no time to work that out. Recording and practising beforehand saves precious minutes.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Rollback',
+              'Going back to the previous version that did work',
+            ],
+            [
+              'Roll forward',
+              'Quickly making a new version that fixes the fault',
+            ],
+            [
+              'Expand-contract',
+              'First extend the database so old and new work, remove the old part later',
+            ],
+            [
+              'Last known good version',
+              'The previous working version, kept with a date and tested to be restorable',
+            ],
+          ],
+          why: 'Rollback goes back, roll forward goes ahead, expand-contract makes data safe to migrate, and the last known good version is the fixed restore point.',
+        },
+        {
+          kind: 'all',
+          q: 'A team discusses whether every change must be reversible. What is true? Pick all the right answers.',
+          options: [
+            'Practising rollback is unnecessary if the pipeline is fast',
+            'Some changes, such as deleted data, cannot be rolled back',
+            'You are best off devising a rollback plan during the outage',
+            'With a fast pipeline rolling forward is often quicker and safer',
+            'A rollback plan need not be practised if it is on paper',
+          ],
+          answers: [
+            'Some changes, such as deleted data, cannot be rolled back',
+            'With a fast pipeline rolling forward is often quicker and safer',
+          ],
+          why: 'Deleted data does not come back and a fast pipeline makes rolling forward attractive. You devise a plan beforehand, and you do practise going back.',
         },
       ],
       situation: {

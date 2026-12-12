@@ -1873,17 +1873,93 @@ export default {
           why: 'Daarom bestaan omgevingen: tussenstappen die steeds meer op de echte situatie lijken, zodat verschillen vroeg opvallen.',
         },
       ],
-      teach: [
-        'Een omgeving (environment) is een complete opstelling waarop software draait: servers, database, koppelingen en instellingen. Software gaat niet in één stap van de ontwikkelaar naar de fabriek, maar via een paar omgevingen die steeds meer op de echte situatie lijken.\n\nIn Nederland heet die reeks vaak OTAP: Ontwikkeling, Test, Acceptatie, Productie. In het Engels zeg je DTAP: development, test, acceptance, production.',
-        'In de ontwikkelomgeving bouwt de ontwikkelaar, vaak op zijn eigen laptop. In de testomgeving (test environment) draaien de automatische tests en controleren testers of alles samenwerkt.\n\nDe acceptatieomgeving (acceptance environment) is een zo getrouw mogelijke kopie van productie. Daar controleren gebruikers, bijvoorbeeld ploegleiders of kwaliteitsmensen, of de software doet wat ze nodig hebben. Productie is de echte situatie, met echte orders en echte machines.',
-        'Het verschil tussen omgevingen zit vaak in de configuratie: instellingen die niet in de code staan, zoals het adres van de database, welke printer wordt gebruikt of welke wachtwoorden gelden. Zelfde code, andere configuratie.\n\nEen bekende fout is dat omgevingen in de loop der tijd uit elkaar groeien: in productie is ooit met de hand iets aangepast dat nooit in acceptatie kwam. Dan bewijst een test op acceptatie weinig.',
-        'In een fabriek komt er iets bij: de echte machines. Een MES (Manufacturing Execution System, het systeem dat orders en productie op de vloer bijhoudt) praat met PLC’s en weegschalen die er maar één keer zijn. Een volledige kopie is vaak te duur.\n\nDan gebruik je een simulatie van de machine, een testopstelling met één echte machine, of je test in productie tijdens een geplande stop. Spreek vooraf af welke van de drie het wordt.',
-        'Nog een valkuil: testgegevens. Een kopie van de echte database in acceptatie is handig, maar bevat misschien namen van medewerkers of klantgegevens. De AVG (de Europese privacywet, in het Engels GDPR) stelt daar eisen aan. Veel bedrijven maken die gegevens daarom eerst onherkenbaar.\n\nEen scherpe vraag: “Hoe weten we dat acceptatie hetzelfde is ingesteld als productie?” Een stilte betekent: niet zeker.',
+      parts: [
+        {
+          id: 'otap',
+          title: 'Van ontwikkeling naar productie',
+          teach: [
+            'Een omgeving (environment) is een complete opstelling waarop software draait: servers, database, koppelingen en instellingen. Software gaat niet in één stap van de ontwikkelaar naar de fabriek, maar via een paar omgevingen die steeds meer op de echte situatie lijken.\n\nIn Nederland heet die reeks vaak OTAP: Ontwikkeling, Test, Acceptatie, Productie. In het Engels zeg je DTAP: development, test, acceptance, production.',
+          ],
+          why: [
+            'Elke stap lijkt iets meer op de echte situatie dan de vorige. Zo komen verschillen tussen een laptop en de fabriek boven water voordat gebruikers ze voelen.',
+          ],
+          simpler: [
+            'Denk aan een toneelstuk dat in de huiskamer wordt geoefend, daarna op het podium zonder publiek, dan in een generale repetitie met kostuums, en pas dan voor publiek. Elke stap lijkt meer op de echte avond.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Wat elke omgeving doet',
+          teach: [
+            'In de ontwikkelomgeving bouwt de ontwikkelaar, vaak op zijn eigen laptop. In de testomgeving (test environment) draaien de automatische tests en controleren testers of alles samenwerkt.\n\nDe acceptatieomgeving (acceptance environment) is een zo getrouw mogelijke kopie van productie. Daar controleren gebruikers, bijvoorbeeld ploegleiders of kwaliteitsmensen, of de software doet wat ze nodig hebben. Productie is de echte situatie, met echte orders en echte machines.',
+          ],
+          why: [
+            'Elke omgeving heeft een eigen taak en een eigen soort controleur. Ontwikkelaars zoeken fouten in code, testers in samenwerking, en gebruikers in of het werk er echt mee kan.',
+          ],
+          simpler: [
+            'Denk aan het bouwen van een zeilboot: de bouwer test het roer in de werkplaats, de proefvaart op een meer toont of alles samenwerkt, en de eigenaar vaart zelf een rondje voor die tekent.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'config',
+          title: 'Configuratie en uit elkaar groeien',
+          teach: [
+            'Het verschil tussen omgevingen zit vaak in de configuratie: instellingen die niet in de code staan, zoals het adres van de database, welke printer wordt gebruikt of welke wachtwoorden gelden. Zelfde code, andere configuratie.\n\nEen bekende fout is dat omgevingen in de loop der tijd uit elkaar groeien: in productie is ooit met de hand iets aangepast dat nooit in acceptatie kwam. Dan bewijst een test op acceptatie weinig.',
+          ],
+          why: [
+            'Dezelfde code gedraagt zich anders met andere instellingen, zoals een ander databaseadres of een andere printer. Groeien omgevingen uit elkaar, dan test je op acceptatie iets anders dan wat in productie draait.',
+          ],
+          simpler: [
+            'Denk aan dezelfde radio in twee huizen: in het ene huis werkt hij perfect, in het andere kraakt hij, omdat het stopcontact en de antenne anders zijn. De radio is niet veranderd, de omgeving wel.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'machines',
+          title: 'Echte machines in de fabriek',
+          teach: [
+            'In een fabriek komt er iets bij: de echte machines. Een MES (Manufacturing Execution System, het systeem dat orders en productie op de vloer bijhoudt) praat met PLC’s en weegschalen die er maar één keer zijn. Een volledige kopie is vaak te duur.\n\nDan gebruik je een simulatie van de machine, een testopstelling met één echte machine, of je test in productie tijdens een geplande stop. Spreek vooraf af welke van de drie het wordt.',
+          ],
+          why: [
+            'Een echte machine staat maar op een plek en kost veel. Daarom kopieer je haar niet, maar vervang je haar door iets dat zich genoeg zo gedraagt, of test je als ze toch stilstaat.',
+          ],
+          simpler: [
+            'Denk aan een vliegsimulator: piloten oefenen op een nagebouwde cockpit in plaats van op een vliegtuig dat passagiers moet vervoeren. Alleen voor de echte controle gebruik je het toestel op een moment dat het toch aan de grond staat.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'data',
+          title: 'Testgegevens en de AVG',
+          teach: [
+            'Nog een valkuil: testgegevens. Een kopie van de echte database in acceptatie is handig, maar bevat misschien namen van medewerkers of klantgegevens. De AVG (de Europese privacywet, in het Engels GDPR) stelt daar eisen aan. Veel bedrijven maken die gegevens daarom eerst onherkenbaar.\n\nEen scherpe vraag: “Hoe weten we dat acceptatie hetzelfde is ingesteld als productie?” Een stilte betekent: niet zeker.',
+          ],
+          why: [
+            'Een kopie van de echte database neemt ook de persoonsgegevens mee. Zonder bewerking krijgen meer mensen toegang tot gegevens waarvoor ze niet bedoeld zijn, en daar stelt de AVG eisen aan.',
+          ],
+          simpler: [
+            'Denk aan een oefening van de brandweer met een echte adressenlijst van bewoners. Je wilt de straten en huisnummers, maar niemand hoeft de namen te lezen. Dus laat je de namen weg.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een zuivelfabriek installeert een nieuwe versie van het MES (MES: het systeem dat orders en productie op de vloer bijhoudt). Zo loopt die door OTAP.\n\nOntwikkeling, bij de leverancier: de nieuwe functie “allergenenwissel blokkeren” wordt gebouwd. Test, bij de leverancier: 1 dag automatische tests en integratietests met een gesimuleerd ERP. Acceptatie, bij de fabriek: een kopie van productie, gekoppeld aan een testopstelling van één vullijn. Twee ploegleiders proberen 3 dagen lang echte orderwissels.\n\nZe vinden één fout: de blokkade werkt niet bij een spoedorder. Die gaat terug naar ontwikkeling. Pas na een tweede ronde acceptatie gaat de versie bij de geplande stop van zondag naar productie.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een zuivelfabriek installeert een nieuwe versie van het MES (MES: het systeem dat orders en productie op de vloer bijhoudt). Zo loopt die door OTAP.\n\nOntwikkeling, bij de leverancier: de nieuwe functie “allergenenwissel blokkeren” wordt gebouwd. Test, bij de leverancier: 1 dag automatische tests en integratietests met een gesimuleerd ERP. Acceptatie, bij de fabriek: een kopie van productie, gekoppeld aan een testopstelling van één vullijn. Twee ploegleiders proberen 3 dagen lang echte orderwissels.\n\nZe vinden één fout: de blokkade werkt niet bij een spoedorder. Die gaat terug naar ontwikkeling. Pas na een tweede ronde acceptatie gaat de versie bij de geplande stop van zondag naar productie.',
-      },
       said: 'Wat je hoort van een ontwikkelaar: “Bij mij werkt het.” En van de plantmanager: “Dan zetten we jouw laptop wel aan de lijn.”',
       recall: [
         {
@@ -1902,7 +1978,7 @@ export default {
           options: [
             'Gebruikers controleren op een kopie van productie of het klopt',
             'Ontwikkelaars proberen daar nieuwe ideeën uit',
-            'De automatische unittests draaien daar bij elke commit van een ontwikkelaar',
+            'De automatische unittests draaien daar bij een commit van een ontwikkelaar',
             'Oude versies worden daar bewaard voor een rollback',
           ],
           answer: 'Gebruikers controleren op een kopie van productie of het klopt',
@@ -1929,6 +2005,45 @@ export default {
           ],
           answer: 'Echte machines en PLC’s zijn er maar één keer, een kopie is duur',
           why: 'Daarom werk je met simulaties, een testopstelling of testen tijdens een geplande stop.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke omgeving aan wat er gebeurt.',
+          pairs: [
+            [
+              'Ontwikkeling',
+              'De ontwikkelaar bouwt, vaak op een eigen laptop',
+            ],
+            [
+              'Test',
+              'Automatische tests draaien en testers controleren of alles samenwerkt',
+            ],
+            [
+              'Acceptatie',
+              'Gebruikers controleren op een zo getrouw mogelijke kopie van productie',
+            ],
+            [
+              'Productie',
+              'De echte situatie, met echte orders en machines',
+            ],
+          ],
+          why: 'De omgevingen lijken steeds meer op de echte situatie: bouwen, samenwerking testen, gebruikers laten controleren en dan de echte productie.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team wil een kopie van de productiedatabase in acceptatie zetten. Wat is waar? Kies alle juiste antwoorden.',
+          options: [
+            'Een kopie van productie mag zonder aanpassing in acceptatie, want het is intern',
+            'Een kopie kan namen van medewerkers of klantgegevens bevatten',
+            'De AVG verbiedt het kopiëren van een database volledig',
+            'De AVG stelt eisen aan het gebruik van zulke gegevens',
+            'Een kopie is veilig omdat interne mensen de testomgeving gebruiken',
+          ],
+          answers: [
+            'Een kopie kan namen van medewerkers of klantgegevens bevatten',
+            'De AVG stelt eisen aan het gebruik van zulke gegevens',
+          ],
+          why: 'Een kopie bevat echte persoonsgegevens en de AVG stelt eisen aan het gebruik ervan, dus maken bedrijven ze eerst onherkenbaar. Volledig verboden is het kopiëren niet.',
         },
       ],
       situation: {
@@ -1985,26 +2100,90 @@ export default {
         {
           q: 'Een team zet maandag nieuwe code in productie, maar gebruikers zien de nieuwe functie pas vrijdag. Hoe kan dat?',
           options: [
-            'De installatie duurt vier dagen voordat alle servers klaar zijn',
+            'De deploy duurt vier dagen omdat de servers één voor één gaan',
             'De functie staat uit met een schakelaar en gaat vrijdag aan',
             'De gebruikers moeten eerst een training volgen',
-            'De servers verwerken de update pas in het weekend',
+            'De servers verwerken de nieuwe code pas in het weekend',
           ],
           answer: 'De functie staat uit met een schakelaar en gaat vrijdag aan',
           why: 'Installeren en zichtbaar maken zijn twee aparte stappen. Met een schakelaar kies je zelf wanneer gebruikers iets zien.',
         },
       ],
-      teach: [
-        'Twee woorden worden vaak door elkaar gehaald. Een deploy is het technisch installeren van een nieuwe versie in een omgeving. Een release is het moment dat gebruikers een nieuwe functie echt kunnen gebruiken.\n\nVroeger vielen die samen: installeren betekende meteen dat iedereen het zag. Door ze los te koppelen kan het team vaak en rustig deployen, terwijl het bedrijf kiest wanneer het releaset.',
-        'Het gereedschap daarvoor is een feature flag (ook feature toggle): een schakelaar in de software die een functie aan- of uitzet zonder nieuwe deploy. De code staat in productie, maar het nieuwe scherm is pas zichtbaar als de flag aan staat.\n\nDe schakelaar kan ook voor een deel van de gebruikers aan: bijvoorbeeld alleen voor lijn 2, of alleen voor de ochtendploeg.',
-        'Zo kan half afgemaakt werk veilig in de trunk en zelfs in productie staan, uitgeschakeld. Dat maakt trunk-based development mogelijk: niemand hoeft weken te wachten met samenvoegen.\n\nEen dark launch gaat nog verder: de nieuwe code draait al in productie op echte gegevens, maar het resultaat wordt niet getoond. Zo test je bijvoorbeeld of een nieuwe berekening van de planning hetzelfde uitkomt als de oude, zonder dat iemand ermee werkt.',
-        'Er zijn verschillende soorten flags. Release-flags zijn tijdelijk: ze verdwijnen zodra de functie voor iedereen aan staat. Ops-flags (operationele schakelaars) blijven, als noodknop om een zware functie uit te zetten bij problemen. Pete Hodgson beschreef die indeling in 2017 op de site van Martin Fowler.\n\nVoor jou als consultant: een flag geeft het bedrijf de regie. Productie kan zeggen “pas na de piekweek aan”, zonder dat IT iets hoeft te deployen.',
-        'Het nadeel: elke flag is een extra pad in de code. Tien flags geven in theorie 1.024 combinaties, en die test niemand allemaal. Daarom horen tijdelijke flags een einddatum te krijgen.\n\nWaar teams over discussiëren: zelf flags bouwen of een tool kopen. Bij een paar flags is zelf bouwen prima; bij tientallen wil je zien wie welke flag wanneer omzette.\n\nEen scherpe vraag: “Hoeveel flags staan er nu, en welke mogen weg?”',
+      parts: [
+        {
+          id: 'switch',
+          title: 'Deploy, release en de schakelaar',
+          teach: [
+            'Twee woorden worden vaak door elkaar gehaald. Een deploy is het technisch installeren van een nieuwe versie in een omgeving. Een release is het moment dat gebruikers een nieuwe functie echt kunnen gebruiken.\n\nVroeger vielen die samen: installeren betekende meteen dat iedereen het zag. Door ze los te koppelen kan het team vaak en rustig deployen, terwijl het bedrijf kiest wanneer het releaset.',
+            'Het gereedschap daarvoor is een feature flag (ook feature toggle): een schakelaar in de software die een functie aan- of uitzet zonder nieuwe deploy. De code staat in productie, maar het nieuwe scherm is pas zichtbaar als de flag aan staat.\n\nDe schakelaar kan ook voor een deel van de gebruikers aan: bijvoorbeeld alleen voor lijn 2, of alleen voor de ochtendploeg.',
+          ],
+          why: [
+            'Installeren en zichtbaar maken zijn twee verschillende dingen, maar vroeger vielen ze samen. Wie ze scheidt, kan vaak en rustig installeren en toch kiezen wanneer gebruikers iets merken.',
+            'Een schakelaar in de code beslist of de nieuwe functie getoond wordt. Daarom hoef je niet opnieuw te installeren om iets aan of uit te zetten, en kan het voor een deel van de gebruikers aan staan.',
+          ],
+          simpler: [
+            'Denk aan een winkel die dinsdag nieuwe schappen plaatst, maar de gordijnen pas zaterdag opent. Het plaatsen is het klaarzetten, het openen van de gordijnen is het moment waarop klanten het zien.',
+            'Denk aan een lichtschakelaar in een huis waar de lampen al hangen: de lamp zit er al, de schakelaar bepaalt of hij brandt. Je kunt het licht in een kamer aanzetten zonder de rest van het huis.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een kaasmakerij krijgt een nieuw scherm in het MES (MES: het systeem dat orders en productie op de vloer bijhoudt) waarop operators de pekelbadtijd per kaas registreren. De fabriek heeft 3 lijnen.\n\nWeek 1, deploy: de code gaat dinsdag in productie, flag uit. Niemand ziet iets.\nWeek 2, release voor lijn 1: de flag gaat aan voor lijn 1. Operators melden dat de knop voor “kaas omgedraaid” ontbreekt; die wordt in week 3 toegevoegd, met een gewone deploy.\nWeek 4: de flag gaat aan voor alle 3 de lijnen.\nWeek 6: het team haalt de flag uit de code, want hij is niet meer nodig.\n\nGeen enkele avondklus, en het risico zat steeds op één lijn.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'half',
+          title: 'Half werk en de dark launch',
+          teach: [
+            'Zo kan half afgemaakt werk veilig in de trunk en zelfs in productie staan, uitgeschakeld. Dat maakt trunk-based development mogelijk (dagelijks samenvoegen in de hoofdlijn van de code): niemand hoeft weken te wachten.\n\nEen dark launch gaat nog verder: de nieuwe code draait al in productie op echte gegevens, maar het resultaat wordt niet getoond. Zo test je bijvoorbeeld of een nieuwe berekening van de planning hetzelfde uitkomt als de oude, zonder dat iemand ermee werkt.',
+          ],
+          why: [
+            'Wat uitstaat, doet niets, dus onafgemaakt werk kan veilig in de trunk blijven staan. Een dark launch laat nieuwe code al meedraaien op echte gegevens, zodat je het resultaat kunt vergelijken zonder dat iemand ermee werkt.',
+          ],
+          simpler: [
+            'Denk aan een nieuw verkeerslicht dat al is geplaatst en meeloopt in het schema, maar nog met een zak eroverheen hangt. De monteur ziet of het goed schakelt, terwijl weggebruikers nog het oude licht volgen.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'kinds',
+          title: 'Release-flags en ops-flags',
+          teach: [
+            'Er zijn verschillende soorten flags. Release-flags zijn tijdelijk: ze verdwijnen zodra de functie voor iedereen aan staat. Ops-flags (operationele schakelaars) blijven, als noodknop om een zware functie uit te zetten bij problemen. Pete Hodgson beschreef die indeling in 2017 op de site van Martin Fowler.\n\nVoor jou als consultant: een flag geeft het bedrijf de regie. Productie kan zeggen “pas na de piekweek aan”, zonder dat IT iets hoeft te deployen.',
+          ],
+          why: [
+            'Een flag voor een uitrol is klaar als iedereen de functie heeft, dus hij kan weg. Een noodknop is bedoeld om klaar te staan voor het moment dat het misgaat, dus hij blijft.',
+          ],
+          simpler: [
+            'Denk aan een steiger bij een huis en een brandblusser in de gang. De steiger gaat weg als de gevel klaar is. De brandblusser blijft hangen, voor het geval dat.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debt',
+          title: 'Het nadeel: flags die blijven',
+          teach: [
+            'Het nadeel: elke flag is een extra pad in de code. Elke flag verdubbelt in theorie het aantal combinaties, en die test niemand allemaal. Daarom horen tijdelijke flags een einddatum te krijgen.\n\nWaar teams over discussiëren: zelf flags bouwen of een tool kopen. Bij een paar flags is zelf bouwen prima; bij tientallen wil je zien wie welke flag wanneer omzette.\n\nEen scherpe vraag: “Hoeveel flags staan er nu, en welke mogen weg?”',
+          ],
+          why: [
+            'Elke flag verdubbelt het aantal paden dat in theorie kan voorkomen. Daardoor groeit het aantal combinaties sneller dan iemand kan testen, en blijven oude flags voor verrassingen zorgen.',
+          ],
+          simpler: [
+            'Denk aan een schuur vol stekkerdozen met elk een eigen schakelaar. Met een paar houd je overzicht, maar bij tientallen weet niemand meer welke schakelaar welk apparaat bedient, en een vergeten schakelaar geeft verrassingen.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een kaasmakerij krijgt een nieuw scherm in het MES (MES: het systeem dat orders en productie op de vloer bijhoudt) waarop operators de pekelbadtijd per kaas registreren. De fabriek heeft 3 lijnen.\n\nWeek 1, deploy: de code gaat dinsdag in productie, flag uit. Niemand ziet iets.\nWeek 2, release voor lijn 1: de flag gaat aan voor lijn 1. Operators melden dat de knop voor “kaas omgedraaid” ontbreekt; die wordt in week 3 toegevoegd, met een gewone deploy.\nWeek 4: de flag gaat aan voor alle 3 de lijnen.\nWeek 6: het team haalt de flag uit de code, want hij is niet meer nodig.\n\nGeen enkele avondklus, en het risico zat steeds op één lijn.',
-      },
       said: 'Wat je hoort in een stuurgroep: “Kunnen we het nieuwe scherm al aanzetten voor één lijn, om te kijken wat de operators ervan vinden?” Het antwoord met flags: “Ja, morgen.”',
       recall: [
         {
@@ -2018,7 +2197,7 @@ export default {
           q: 'Wat is het verschil tussen een deploy en een release?',
           options: [
             'Een release is installeren, een deploy is aanzetten voor gebruikers',
-            'Ze betekenen hetzelfde, alleen de afdeling verschilt',
+            'Ze betekenen hetzelfde, de afdeling kiest het woord',
             'Een deploy is installeren, een release is aanzetten voor gebruikers',
             'Een deploy is voor servers, een release voor apps',
           ],
@@ -2041,11 +2220,50 @@ export default {
           options: [
             'Een release-flag, tot de volgende grote versie van de software',
             'Een ops-flag, als noodknop bij problemen',
-            'Een testflag, zodat testers altijd kunnen kiezen',
-            'Geen enkele, elke flag hoort binnen een week weg',
+            'Een testflag, zodat testers de functie kunnen kiezen',
+            'Geen van allen, ze horen binnen een week weg',
           ],
           answer: 'Een ops-flag, als noodknop bij problemen',
           why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Deploy',
+              'Een nieuwe versie technisch installeren in een omgeving',
+            ],
+            [
+              'Release',
+              'Het moment waarop gebruikers een functie echt kunnen gebruiken',
+            ],
+            [
+              'Feature flag',
+              'Een schakelaar die een functie aan- of uitzet zonder nieuwe deploy',
+            ],
+            [
+              'Dark launch',
+              'Nieuwe code draait op echte gegevens zonder dat het resultaat getoond wordt',
+            ],
+          ],
+          why: 'Een deploy installeert, een release maakt zichtbaar, een flag is de schakelaar ertussen en een dark launch draait mee zonder dat iemand het ziet.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team gebruikt tientallen feature flags. Wat is waar? Kies alle juiste antwoorden.',
+          options: [
+            'Een tijdelijke flag mag blijven staan, want hij kost niets',
+            'Een flag is een extra pad in de code dat getest moet worden',
+            'Met een flag hoef je de nieuwe code niet te testen',
+            'Tijdelijke flags horen een einddatum te krijgen',
+            'Zelf een flagsysteem bouwen is bij tientallen flags beter dan een tool kopen',
+          ],
+          answers: [
+            'Een flag is een extra pad in de code dat getest moet worden',
+            'Tijdelijke flags horen een einddatum te krijgen',
+          ],
+          why: 'Een flag is een extra pad en tijdelijke flags horen weg. Bij tientallen flags wil je juist zien wie welke flag wanneer omzette, en dat geeft een tool.',
         },
       ],
       situation: {
@@ -2102,7 +2320,7 @@ export default {
         {
           q: 'Een team zet een nieuwe versie eerst aan voor 5% van de gebruikers, kijkt een uur naar foutmeldingen, en gaat dan verder. Hoe heet dat?',
           options: [
-            'Een dark launch',
+            'Een big-bang release',
             'Een rolling update',
             'Een canary release',
             'Een blue-green deployment',
@@ -2111,30 +2329,106 @@ export default {
           why: 'Genoemd naar de kanarie die mijnwerkers meenamen als vroeg waarschuwingssignaal. Een kleine groep merkt het eerst.',
         },
       ],
-      teach: [
-        'Hoe zet je een nieuwe versie live zonder dat iedereen tegelijk last heeft van een fout? Drie bekende strategieën: blue-green, canary en rolling. Ze verschillen in hoeveel extra apparatuur ze vragen en hoe snel je terug kunt.\n\nDe kernvraag bij elke strategie is de impactstraal (blast radius): als het misgaat, hoeveel gebruikers, lijnen of orders raakt het?',
-        'Bij blue-green deployment heb je twee bijna gelijke productieomgevingen, blauw en groen. Blauw draait live. De nieuwe versie gaat op groen en wordt daar getest. Dan schakelt een router (het apparaat dat het verkeer verdeelt) al het verkeer naar groen.\n\nGaat het mis, dan schakel je terug naar blauw, in seconden. Martin Fowler beschreef dit in 2010. Nadeel: je hebt twee keer de apparatuur nodig, en de database is lastig.',
-        'Bij een canary release krijgt eerst een klein deel van het verkeer de nieuwe versie, bijvoorbeeld 5%. Het team bewaakt foutmeldingen en snelheid. Gaat het goed, dan 25%, 50%, 100%. Gaat het mis, dan raakt het alleen die kleine groep.\n\nDit vraagt goede monitoring: automatisch meten hoe het systeem zich gedraagt, zodat je een verschil tussen oud en nieuw ook echt ziet.',
-        'Bij een rolling update vervang je de servers één voor één, of in kleine groepen. Er draaien even twee versies naast elkaar. Je hebt geen dubbele apparatuur nodig, maar terugdraaien gaat ook server voor server.\n\nIn een fabriek is het equivalent: eerst één lijn, dan de volgende. Een update van SCADA (het systeem waarmee operators de installatie bewaken) doe je bijvoorbeeld eerst op één werkstation, voordat de controlekamer volgt.',
-        'Waar experts over discussiëren: canary is alleen zinvol als je genoeg verkeer hebt om een verschil te zien. Een MES met dertig gebruikers geeft bij 5% één persoon; daar zie je statistisch niets aan. Dan is per lijn of per ploeg uitrollen zinvoller.\n\nEen scherpe vraag voor elk live-moment: “Wat is de impactstraal als dit misgaat, en hoe snel zijn we terug?”',
+      parts: [
+        {
+          id: 'radius',
+          title: 'Impactstraal als kernvraag',
+          teach: [
+            'Hoe zet je een nieuwe versie live zonder dat iedereen tegelijk last heeft van een fout? Drie bekende strategieën: blue-green, canary en rolling. Ze verschillen in hoeveel extra apparatuur ze vragen en hoe snel je terug kunt.\n\nDe kernvraag bij elke strategie is de impactstraal (blast radius): als het misgaat, hoeveel gebruikers, lijnen of orders raakt het?',
+          ],
+          why: [
+            'Hoe groter het deel dat tegelijk de nieuwe versie krijgt, hoe meer mensen een fout merken. Elke strategie is een manier om dat deel klein te houden of de weg terug kort.',
+          ],
+          simpler: [
+            'Denk aan een brandgang in een bos: als er vuur ontstaat, blijft de schade beperkt tot het stuk achter de gang. De gang bepaalt hoe groot de schade kan worden.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'bg',
+          title: 'Blue-green deployment',
+          teach: [
+            'Bij blue-green deployment heb je twee bijna gelijke productieomgevingen, blauw en groen. Blauw draait live. De nieuwe versie gaat op groen en wordt daar getest. Dan schakelt een router (het apparaat dat het verkeer verdeelt) al het verkeer naar groen.\n\nGaat het mis, dan schakel je terug naar blauw, in seconden. Martin Fowler beschreef dit in 2010. Nadeel: je hebt twee keer de apparatuur nodig, en de database is lastig.',
+          ],
+          why: [
+            'Met twee omgevingen naast elkaar blijft de oude versie intact staan. Terugschakelen is dan alleen het verkeer weer naar de oude kant sturen.',
+          ],
+          simpler: [
+            'Denk aan een theater met een reservezaal ernaast: in de ene zaal speelt het stuk, in de andere wordt het nieuwe decor opgebouwd en uitgeprobeerd. Is het klaar, dan gaat het publiek naar de andere zaal. Gaat het mis, dan loopt het terug.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'canary',
+          title: 'Canary release',
+          teach: [
+            'Bij een canary release krijgt eerst een klein deel van het verkeer de nieuwe versie, bijvoorbeeld 5%. Het team bewaakt foutmeldingen en snelheid. Gaat het goed, dan 25%, 50%, 100%. Gaat het mis, dan raakt het alleen die kleine groep.\n\nDit vraagt goede monitoring: automatisch meten hoe het systeem zich gedraagt, zodat je een verschil tussen oud en nieuw ook echt ziet.',
+          ],
+          why: [
+            'Een kleine groep merkt een fout het eerst en vangt de klap op voordat iedereen er last van heeft. Zo ontdek je een probleem terwijl de schade nog klein is, mits je goed kijkt.',
+          ],
+          simpler: [
+            'Denk aan nieuwe stoeptegels die eerst in een straat worden uitgeprobeerd. Merkt de buurt dat ze glad worden bij regen, dan is de schade klein en blijft de rest van de stad gespaard.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'rolling',
+          title: 'Rolling update',
+          teach: [
+            'Bij een rolling update vervang je de servers één voor één, of in kleine groepen. Er draaien even twee versies naast elkaar. Je hebt geen dubbele apparatuur nodig, maar terugdraaien gaat ook server voor server.\n\nIn een fabriek is het equivalent: eerst één lijn, dan de volgende. Een update van SCADA (het systeem waarmee operators de installatie bewaken) doe je bijvoorbeeld eerst op één werkstation, voordat de controlekamer volgt.',
+          ],
+          why: [
+            'Door servers na elkaar te vervangen is er nooit een moment waarop alles tegelijk uit de lucht is, en je hebt geen dubbele apparatuur nodig. Het kost wel tijd, en terugdraaien gaat ook stap voor stap.',
+          ],
+          simpler: [
+            'Denk aan het vervangen van de lampen in een gang: je draait ze om de beurt uit en in, zodat de gang nooit helemaal donker is. Je hebt geen reservegang nodig, maar het duurt langer dan alles tegelijk.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'pick',
+          title: 'Kiezen bij weinig verkeer',
+          teach: [
+            'Waar experts over discussiëren: canary is alleen zinvol als je genoeg verkeer hebt om een verschil te zien. Een MES met dertig gebruikers geeft bij 5% één persoon; daar zie je statistisch niets aan. Dan is per lijn of per ploeg uitrollen zinvoller.\n\nEen scherpe vraag voor elk live-moment: “Wat is de impactstraal als dit misgaat, en hoe snel zijn we terug?”',
+          ],
+          why: [
+            'Een proef kan alleen iets laten zien als er genoeg verkeer is om een verschil op te merken. Bij weinig gebruikers kies je daarom een andere indeling, zoals per lijn of per ploeg.',
+          ],
+          simpler: [
+            'Denk aan een tevredenheidspeiling in een klein dorp: een klein percentage van de inwoners is zo weinig mensen dat het niets zegt. Dan vraag je per straat hoe het gaat.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een producent van diervoeding heeft een webportaal waar 2.000 boeren bestellingen plaatsen, en een MES in de fabriek met 4 productielijnen. Beide krijgen een update.\n\nHet portaal: veel gebruikers, verkeer dag en nacht. Een canary past: eerst 5% van de boeren, dat zijn er 100. Na een uur zonder extra foutmeldingen 25%, dan 100%. Gaat het mis, dan raakt het 100 boeren, niet 2.000.\n\nHet MES: 4 lijnen, een paar tientallen gebruikers. 5% van het verkeer zegt hier niets.',
+            ask: 'Welke strategie past bij het MES, en wat moet er klaarstaan?',
+            reveal: 'Uitrollen per lijn, een vorm van rolling update: eerst één lijn in een geplande stop, een ploeg lang kijken, dan de volgende lijnen. Blue-green kan ook als er een tweede server is, met een snelle terugschakeling. Klaar moeten staan: de vorige versie om terug te zetten, iemand van productie die per lijn akkoord geeft, en afspraken over welke foutmeldingen een stop betekenen. Impactstraal: één lijn in plaats van vier.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een producent van diervoeding heeft een webportaal waar 2.000 boeren bestellingen plaatsen, en een MES in de fabriek met 4 productielijnen. Beide krijgen een update.\n\nHet portaal: veel gebruikers, verkeer dag en nacht. Een canary past: eerst 5% van de boeren, dat zijn er 100. Na een uur zonder extra foutmeldingen 25%, dan 100%. Gaat het mis, dan raakt het 100 boeren, niet 2.000.\n\nHet MES: 4 lijnen, een paar tientallen gebruikers. 5% van het verkeer zegt hier niets.',
-        ask: 'Welke strategie past bij het MES, en wat moet er klaarstaan?',
-        reveal: 'Uitrollen per lijn, een vorm van rolling update: eerst één lijn in een geplande stop, een ploeg lang kijken, dan de volgende lijnen. Blue-green kan ook als er een tweede server is, met een snelle terugschakeling. Klaar moeten staan: de vorige versie om terug te zetten, iemand van productie die per lijn akkoord geeft, en afspraken over welke foutmeldingen een stop betekenen. Impactstraal: één lijn in plaats van vier.',
-      },
       said: 'Wat je hoort van een IT-architect: “Canary? Met dertig gebruikers is dat één kanarie. Daar leer je niks van.”',
       recall: [
         {
-          q: 'Een portaal heeft 2.000 gebruikers. Een canary release start bij 5%. Hoeveel gebruikers krijgen de nieuwe versie eerst?',
+          q: 'Een portaal heeft 5.000 gebruikers. Een canary release start bij 2%. Hoeveel gebruikers krijgen de nieuwe versie eerst?',
           number: 100,
           tolerance: 0.5,
           unit: 'gebruikers',
-          why: '5% van 2.000 = 0,05 × 2.000 = 100 gebruikers. Gaat het mis, dan raakt het alleen hen.',
+          why: '2% van 5.000 = 0,02 × 5.000 = 100 gebruikers. Gaat het mis, dan raakt het alleen hen.',
         },
         {
-          q: 'Wat is het grootste voordeel van blue-green deployment?',
+          q: 'Een team kiest voor blue-green deployment boven een rolling update. Wat is het grootste voordeel daarvan?',
           options: [
             'Je hebt maar één productieomgeving nodig',
             'De database hoeft niet mee te veranderen',
@@ -2145,26 +2439,56 @@ export default {
           why: 'De oude versie draait nog op blauw. Het nadeel is dubbele apparatuur, en de database blijft lastig.',
         },
         {
-          q: 'Wat is de impactstraal (blast radius) van een update?',
+          q: 'Een team wil bij een update de schade van een fout klein houden. Wat is de impactstraal (blast radius) van een update?',
           options: [
             'Hoeveel servers de update tegelijk krijgen',
             'Hoeveel gebruikers, lijnen of orders een fout raakt',
-            'Hoe lang de deploy duurt van start tot eind',
+            'Hoe lang het duurt voordat de update op de servers staat',
             'Hoeveel regels code er in de update veranderd of toegevoegd zijn',
           ],
           answer: 'Hoeveel gebruikers, lijnen of orders een fout raakt',
           why: 'Elke strategie probeert die straal klein te houden: een kleine groep, één lijn, of een snelle weg terug.',
         },
         {
-          q: 'Waarom werkt een canary release slecht bij een MES met 30 gebruikers?',
+          q: 'Waarom werkt een canary release slecht bij een MES met 40 gebruikers?',
           options: [
             'MES-software kan maar één versie tegelijk draaien',
             'Bij zo weinig gebruikers is canary te duur',
-            'Canary werkt alleen voor apps op telefoons en websites',
+            'Canary werkt voor apps op telefoons en websites, niet voor fabrieken',
             'Bij 5% zijn er te weinig gebruikers om iets te zien',
           ],
           answer: 'Bij 5% zijn er te weinig gebruikers om iets te zien',
-          why: '5% van 30 is anderhalve persoon. Per lijn of per ploeg uitrollen geeft dan meer informatie.',
+          why: '5% van 40 is twee mensen. Per lijn of per ploeg uitrollen geeft dan meer informatie.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke strategie aan hoe die werkt.',
+          pairs: [
+            [
+              'Blue-green',
+              'Twee productieomgevingen, het verkeer schakelt in een keer over',
+            ],
+            [
+              'Canary',
+              'Eerst krijgt een klein deel van het verkeer de nieuwe versie',
+            ],
+            [
+              'Rolling',
+              'Servers worden na elkaar vervangen, even draaien twee versies naast elkaar',
+            ],
+          ],
+          why: 'Blue-green wisselt tussen twee omgevingen, canary begint klein en groeit, en rolling vervangt de servers na elkaar zonder dubbele apparatuur.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van een canary release in de goede volgorde.',
+          items: [
+            'Een klein deel van het verkeer krijgt de nieuwe versie',
+            'Het team bewaakt foutmeldingen en snelheid',
+            'Gaat het goed, dan groeit het deel stap voor stap',
+            'Alle gebruikers hebben de nieuwe versie',
+          ],
+          why: 'Je begint klein, kijkt naar de signalen, laat het deel groeien zolang het goed gaat, en eindigt bij alle gebruikers.',
         },
       ],
       situation: {
@@ -2223,41 +2547,117 @@ export default {
           options: [
             'Oude versies worden na een update automatisch verwijderd',
             'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
-            'Terugzetten mag alleen met schriftelijke toestemming van de leverancier',
+            'Terugzetten vraagt schriftelijke toestemming van de leverancier',
             'De oude versie heeft geen licentie meer na de update',
           ],
           answer: 'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
           why: 'Code is makkelijk terug te zetten; gegevens niet. Daarom plan je databasewijzigingen apart en in kleine stappen.',
         },
       ],
-      teach: [
-        'Gaat een update mis, dan heb je twee wegen. Een rollback: terugzetten naar de vorige versie die wel werkte. Of roll forward: snel een nieuwe versie maken die de fout oplost, en die door de pipeline sturen.\n\nRollback is vaak het veiligst, omdat de vorige versie bewezen werkt. Roll forward is zinvol als de pipeline snel is en de fout klein en duidelijk.',
-        'Het moeilijke deel zit in de gegevens. Een databasemigratie (database migration) verandert de structuur van de database, bijvoorbeeld een kolom splitsen. De oude code begrijpt de nieuwe structuur niet meer, en gegevens die na de migratie binnenkwamen, passen niet terug.\n\nDaarom werken goede teams met expand-contract: eerst de database uitbreiden zodat oude én nieuwe code werken, dan de nieuwe code live, en pas als alles stabiel is het oude deel weghalen.',
-        'Feature flags hebben ook een keerzijde: flagschuld (flag debt), oude schakelaars die niemand opruimt. Een berucht voorbeeld is Knight Capital in augustus 2012: een oude flag werd hergebruikt voor nieuwe code, maar op één van de acht servers stond nog de oude code. Die ging aan de slag. De handelsfirma verloor in ongeveer 45 minuten naar schatting 440 tot 460 miljoen dollar.\n\nDe les: ruim tijdelijke flags op, en deploy naar alle servers op dezelfde manier.',
-        'In de fabriek heet de vorige werkende versie vaak de laatst bekende goede versie (last known good). Voor PLC’s en SCADA hoort die op een vaste plek bewaard te zijn, met datum, en getest dat je hem kunt terugzetten.\n\nEen rollbackplan beschrijft vooraf: wie besluit tot terugdraaien, op basis van welk signaal, hoe lang het duurt en wie het doet. Wie dat pas tijdens de storing bedenkt, verliest kostbare tijd.',
-        'Waar experts over discussiëren: moet elke wijziging terug te draaien zijn? Sommigen zeggen ja, altijd. Anderen zeggen: bij een snelle pipeline is vooruit herstellen vaak sneller en veiliger, en sommige wijzigingen, zoals verwijderde gegevens, kun je niet terugdraaien.\n\nEen scherpe vraag voor elke go-live: “Op welk signaal draaien we terug, wie besluit dat, en hebben we het teruggaan geoefend?”',
+      parts: [
+        {
+          id: 'choice',
+          title: 'Rollback of roll forward',
+          teach: [
+            'Gaat een update mis, dan heb je twee wegen. Een rollback: terugzetten naar de vorige versie die wel werkte. Of roll forward: snel een nieuwe versie maken die de fout oplost, en die door de pipeline sturen.\n\nRollback is vaak het veiligst, omdat de vorige versie bewezen werkt. Roll forward is zinvol als de pipeline snel is en de fout klein en duidelijk.',
+          ],
+          why: [
+            'Terugzetten leunt op een versie die al bewezen werkt, vooruit herstellen op een snelle pipeline en een kleine, duidelijke fout. Wat veiliger is, hangt dus af van hoe snel en hoe zeker je een nieuwe versie kunt maken.',
+          ],
+          simpler: [
+            'Denk aan een lekke band onderweg: je kunt het reservewiel eronder zetten, dat zeker werkt, of de band ter plekke plakken. Het reservewiel is veilig, plakken is sneller als het gaatje klein en duidelijk is.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'data',
+          title: 'Het probleem zit in de gegevens',
+          teach: [
+            'Het moeilijke deel zit in de gegevens. Een databasemigratie (database migration) verandert de structuur van de database, bijvoorbeeld een kolom splitsen. De oude code begrijpt de nieuwe structuur niet meer, en gegevens die na de migratie binnenkwamen, passen niet terug.\n\nDaarom werken goede teams met expand-contract: eerst de database uitbreiden zodat oude én nieuwe code werken, dan de nieuwe code live, en pas als alles stabiel is het oude deel weghalen.',
+          ],
+          why: [
+            'Code kun je zomaar vervangen, maar gegevens veranderen door het gebruik zelf. Na een migratie staan er nieuwe gegevens in een vorm die de oude code niet kent. Expand-contract houdt oud en nieuw tegelijk leesbaar.',
+          ],
+          simpler: [
+            'Denk aan een brug die wordt vervangen: de oude brug blijft open tot de nieuwe klaar en getest is. Pas dan sloop je de oude. Zo kan het verkeer terug zolang dat nodig is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een brouwerij krijgt een MES-update (MES: het systeem dat orders en productie op de vloer bijhoudt) waarbij het veld “partijnummer” wordt gesplitst in “brouwsel” en “tank”. Het oude plan: in één keer de database omzetten en de nieuwe code installeren.\n\nJe stelt expand-contract voor. Stap 1, uitbreiden: de twee nieuwe velden komen erbij, het oude veld blijft. De oude code werkt gewoon door; een klein programma vult de nieuwe velden vanuit het oude.\n\nStap 2: de nieuwe code gaat live en schrijft in alle drie de velden. Als er iets misgaat, kan de oude code terug, want het oude veld is nog gevuld.',
+            ask: 'Wat is stap 3, en wanneer mag die?',
+            reveal: 'Stap 3, inkrimpen (contract): het oude veld “partijnummer” weghalen, en de code die erin schrijft. Dat mag pas als de nieuwe versie een afgesproken periode stabiel draait, bijvoorbeeld twee weken zonder terugdraaien, en alle rapporten en koppelingen de nieuwe velden gebruiken. Pas na stap 3 is teruggaan naar de oude code niet meer mogelijk, en dat besluit je bewust.',
+          },
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'debt',
+          title: 'Flagschuld en Knight Capital',
+          teach: [
+            'Feature flags (schakelaars die een functie aan- of uitzetten) hebben ook een keerzijde: flagschuld (flag debt), oude schakelaars die niemand opruimt. Een berucht voorbeeld is Knight Capital in augustus 2012: een oude flag werd hergebruikt voor nieuwe code, maar op één van de acht servers stond nog de oude code. Die ging aan de slag. De handelsfirma verloor in ongeveer 45 minuten naar schatting 440 tot 460 miljoen dollar.\n\nDe les: ruim tijdelijke flags op, en deploy naar alle servers op dezelfde manier.',
+          ],
+          why: [
+            'Een oude flag blijft in de code staan, ook als niemand eraan denkt. Wordt dezelfde flag later voor iets anders gebruikt, dan activeert hij code die niemand verwachtte. Daarom ruim je flags op en deploy je overal hetzelfde.',
+          ],
+          simpler: [
+            'Denk aan een oud sleuteltje aan een bos dat niemand meer kan thuisbrengen. Je gebruikt het per ongeluk voor een nieuw slot, en ineens gaat de verkeerde deur open. Daarom label je sleutels en gooi je ongebruikte weg.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'plan',
+          title: 'Laatst bekende goede versie en plan',
+          teach: [
+            'In de fabriek heet de vorige werkende versie vaak de laatst bekende goede versie (last known good). Voor PLC’s en SCADA hoort die op een vaste plek bewaard te zijn, met datum, en getest dat je hem kunt terugzetten.\n\nEen rollbackplan beschrijft vooraf: wie besluit tot terugdraaien, op basis van welk signaal, hoe lang het duurt en wie het doet. Wie dat pas tijdens de storing bedenkt, verliest kostbare tijd.',
+          ],
+          why: [
+            'Tijdens een storing is de spanning hoog en is er geen tijd om na te denken. Wie vooraf vastlegt wie beslist, op welk signaal en hoe, hoeft dan alleen het plan uit te voeren.',
+          ],
+          simpler: [
+            'Denk aan een veerboot waar de instructie bij de reddingsboot hangt: wie roept wat, wie laat de boot te water. Midden in de paniek hoeft niemand het te verzinnen.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Moet alles terug kunnen?',
+          teach: [
+            'Waar experts over discussiëren: moet elke wijziging terug te draaien zijn? Sommigen zeggen ja, altijd. Anderen zeggen: bij een snelle pipeline is vooruit herstellen vaak sneller en veiliger, en sommige wijzigingen, zoals verwijderde gegevens, kun je niet terugdraaien.\n\nEen scherpe vraag voor elke go-live: “Op welk signaal draaien we terug, wie besluit dat, en hebben we het teruggaan geoefend?”',
+          ],
+          why: [
+            'Sommige wijzigingen laten zich niet terugdraaien, zoals verwijderde gegevens, en bij een snelle pipeline is een nieuwe versie soms eerder klaar dan een terugzetactie. Daarom hangt de keuze af van de wijziging.',
+          ],
+          simpler: [
+            'Denk aan een tekening met potlood en een tekening met pen. Potlood kun je uitgummen, dat is terugdraaien. Pen niet; daar kun je alleen overheen tekenen.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een brouwerij krijgt een MES-update (MES: het systeem dat orders en productie op de vloer bijhoudt) waarbij het veld “partijnummer” wordt gesplitst in “brouwsel” en “tank”. Het oude plan: in één keer de database omzetten en de nieuwe code installeren.\n\nJe stelt expand-contract voor. Stap 1, uitbreiden: de twee nieuwe velden komen erbij, het oude veld blijft. De oude code werkt gewoon door; een klein programma vult de nieuwe velden vanuit het oude.\n\nStap 2: de nieuwe code gaat live en schrijft in alle drie de velden. Als er iets misgaat, kan de oude code terug, want het oude veld is nog gevuld.',
-        ask: 'Wat is stap 3, en wanneer mag die?',
-        reveal: 'Stap 3, inkrimpen (contract): het oude veld “partijnummer” weghalen, en de code die erin schrijft. Dat mag pas als de nieuwe versie een afgesproken periode stabiel draait, bijvoorbeeld twee weken zonder terugdraaien, en alle rapporten en koppelingen de nieuwe velden gebruiken. Pas na stap 3 is teruggaan naar de oude code niet meer mogelijk, en dat besluit je bewust.',
-      },
       said: 'Wat je hoort na een mislukte go-live: “Terugdraaien? Dat hebben we nooit getest. Niemand weet meer waar de oude versie staat.”',
       recall: [
         {
-          q: 'Wat is het verschil tussen rollback en roll forward?',
+          q: 'Na een mislukte update kiest een team tussen twee wegen. Wat is het verschil tussen rollback en roll forward?',
           options: [
             'Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe',
             'Rollback is voor servers, roll forward voor de database',
             'Roll forward bewaart de oude versie als reserve, rollback gooit hem definitief weg',
-            'Ze betekenen hetzelfde, alleen het moment verschilt',
+            'Het zijn twee woorden voor het terugzetten van de vorige versie',
           ],
           answer: 'Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe',
           why: 'Rollback leunt op een bewezen versie; roll forward op een snelle pipeline en een kleine, duidelijke fout.',
         },
         {
-          q: 'Waarom werken teams met expand-contract bij een databasemigratie?',
+          q: 'Een team past een databasemigratie toe en wil kunnen terugdraaien. Waarom werkt het met expand-contract?',
           options: [
             'Omdat het in één stap sneller klaar is',
             'Omdat de database er kleiner van wordt',
@@ -2268,9 +2668,9 @@ export default {
           why: 'Pas als alles stabiel is, haal je het oude deel weg. Tot dan kun je terug.',
         },
         {
-          q: 'Wat ging er mis bij Knight Capital in 2012?',
+          q: 'Een handelsfirma verloor in augustus 2012 in minuten honderden miljoenen. Wat ging er mis bij Knight Capital?',
           options: [
-            'Een stroomstoring legde alle handelsservers tegelijk stil',
+            'Een storing in het netwerk legde de servers van de handelsfirma stil',
             'Een hacker zette via een lek een verborgen functie aan in de handelssoftware',
             'Een database liep vol en weigerde nieuwe orders',
             'Een hergebruikte flag zette oude code aan op een niet-bijgewerkte server',
@@ -2279,15 +2679,54 @@ export default {
           why: 'In ongeveer 45 minuten verloor de firma naar schatting 440 tot 460 miljoen dollar. Een les over flagschuld en gelijke deploys.',
         },
         {
-          q: 'Wat hoort in een rollbackplan?',
+          q: 'Een team schrijft een rollbackplan voor een go-live van het MES. Wat hoort daarin?',
           options: [
             'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
             'De kosten van de update en wie die betaalt',
             'De lijst met nieuwe functies en wie ze test',
-            'De contactgegevens van de leverancier en de afspraken uit zijn SLA',
+            'De lijst met gebruikers van de database en hun rechten',
           ],
           answer: 'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
           why: 'Tijdens een storing is geen tijd om dat te bedenken. Vooraf vastleggen en oefenen scheelt kostbare minuten.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Rollback',
+              'Terugzetten naar de vorige versie die wel werkte',
+            ],
+            [
+              'Roll forward',
+              'Snel een nieuwe versie maken die de fout oplost',
+            ],
+            [
+              'Expand-contract',
+              'Eerst de database uitbreiden zodat oud en nieuw werken, later het oude weghalen',
+            ],
+            [
+              'Laatst bekende goede versie',
+              'De vorige werkende versie, bewaard met datum en getest terug te zetten',
+            ],
+          ],
+          why: 'Rollback gaat terug, roll forward gaat vooruit, expand-contract maakt gegevens veilig te migreren, en de laatst bekende goede versie is het vaste terugzetpunt.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team bespreekt of elke wijziging terug te draaien moet zijn. Wat is waar? Kies alle juiste antwoorden.',
+          options: [
+            'Terugdraaien oefenen is overbodig als de pipeline snel is',
+            'Sommige wijzigingen, zoals verwijderde gegevens, zijn niet terug te draaien',
+            'Een rollbackplan bedenk je het best tijdens de storing',
+            'Bij een snelle pipeline is vooruit herstellen vaak sneller en veiliger',
+            'Een rollbackplan hoeft niet geoefend te worden als het op papier staat',
+          ],
+          answers: [
+            'Sommige wijzigingen, zoals verwijderde gegevens, zijn niet terug te draaien',
+            'Bij een snelle pipeline is vooruit herstellen vaak sneller en veiliger',
+          ],
+          why: 'Verwijderde gegevens komen niet terug en een snelle pipeline maakt vooruit herstellen aantrekkelijk. Een plan bedenk je vooraf, en je oefent het teruggaan juist.',
         },
       ],
       situation: {

@@ -3134,6 +3134,33 @@
       "local",
       "jcurve",
       "dash"
+    ],
+    "pm.devops.environments": [
+      "otap",
+      "roles",
+      "config",
+      "machines",
+      "data"
+    ],
+    "pm.devops.flags": [
+      "switch",
+      "half",
+      "kinds",
+      "debt"
+    ],
+    "pm.devops.strategies": [
+      "radius",
+      "bg",
+      "canary",
+      "rolling",
+      "pick"
+    ],
+    "pm.devops.rollback": [
+      "choice",
+      "data",
+      "debt",
+      "plan",
+      "debate"
     ]
   }
 }
