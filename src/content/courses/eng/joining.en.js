@@ -10,40 +10,125 @@ export default {
       pre: [
         {
           q: 'MIG and MAG welding use the same machine and the same kind of wire. What is the difference?',
-          options: ['The wire diameter', 'MAG is manual, MIG is robotic', 'The shielding gas: inert (reacts with nothing) or active', 'The type of current'],
+          options: [
+            'The wire diameter',
+            'MAG is manual, MIG is robotic',
+            'The shielding gas: inert (reacts with nothing) or active',
+            'The type of current',
+          ],
           answer: 'The shielding gas: inert (reacts with nothing) or active',
           why: 'MIG uses an inert gas such as pure argon, for aluminium; MAG adds an active gas such as CO₂, for steel.',
         },
       ],
-      teach: [
-        'Arc welding joins two metal parts by melting their edges together. The heat comes from an electric arc: a continuous spark between the electrode (the live wire or rod) and the part, at about 20 to 35 volts and 100 to 400 amps. A kettle draws about 10 amps.\n\nThe molten metal forms a small glowing puddle, the weld pool, that freezes into the weld. Extra metal, the filler, is melted in to fill the joint; the parts themselves are the base metal.',
-        'Air must stay away from the weld pool: oxygen and nitrogen leave gas bubbles (porosity) and make the weld brittle. So a shielding gas flows out of the torch, the welding gun, around the pool, usually 12 to 18 litres a minute.\n\nOn the floor you can hear it: a good MAG arc crackles steadily, like bacon frying. A popping arc with a lot of spatter (drops of metal flying off) points to wrong settings or missing gas.',
-        'MIG/MAG: a reel of wire, 0.8 to 1.2 mm thick, is pushed continuously through the torch; the wire is both electrode and filler. MAG (metal active gas) is for steel: argon plus 8 to 20% CO₂, often 82% argon and 18% CO₂. The CO₂ is active: it reacts in the arc and gives deeper, steadier melting.\n\nMIG (metal inert gas) uses pure argon, which reacts with nothing, for aluminium. MIG/MAG is fast and easy to automate: robot cells for car parts, frames and trailers.',
-        'TIG: a pointed electrode of tungsten, a metal that only melts at about 3,400 °C, so it stays solid; a separate filler rod the welder dips in by hand, and pure argon. The welder sets the heat with a foot pedal. It is slower, often three to five times, but clean and precise.\n\nTIG is used for stainless steel pipe in food and pharma, thin sheet, aluminium, and the root pass: the first layer at the bottom of a pipe weld. A good TIG welder is scarce and well paid.',
-        'Arc energy is the heat put in per millimetre of weld, in kJ/mm (kilojoules per mm): volts × amps × 60 / (travel speed × 1,000); travel speed is how fast the torch moves, in mm per minute. Heat input is arc energy times the share of heat that reaches the part: 0.8 for MAG, 0.6 for TIG.\n\nToo much heat warps the part and widens the HAZ, the heat-affected zone: steel beside the weld that got hot and weakened. Too little and the weld does not melt in.',
+      parts: [
+        {
+          id: 'arc',
+          title: 'The arc and the weld pool',
+          teach: [
+            'Arc welding joins two metal parts by melting their edges together. The heat comes from an electric arc: a continuous spark between the electrode (the live wire or rod) and the part, at about 20 to 35 volts and 100 to 400 amps. A kettle draws about 10 amps.\n\nThe molten metal forms a small glowing puddle, the weld pool, that freezes into the weld. Extra metal, the filler, is melted in to fill the joint; the parts themselves are the base metal.',
+          ],
+          why: [
+            'The arc is a current jumping through the air that gets hot enough to melt steel. The molten metal of the edges and of the wire runs together and freezes into one piece.',
+          ],
+          simpler: [
+            'Press ice cubes together side by side and warm the join. The ice melts, runs together and freezes as one block. A weld works the same way: the edges turn liquid, the pool flows together and as it freezes everything holds.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'gas',
+          title: 'Shielding gas keeps the air out',
+          teach: [
+            'Air must stay away from the weld pool: oxygen and nitrogen leave gas bubbles (porosity) and make the weld brittle. So a shielding gas flows out of the torch, the welding gun, around the pool, usually 12 to 18 litres a minute.\n\nOn the floor you can hear it: a good MAG arc crackles steadily, like bacon frying. A popping arc with a lot of spatter (drops of metal flying off) points to wrong settings or missing gas.',
+          ],
+          why: [
+            'Liquid steel soaks up oxygen and nitrogen from the air. They form gas bubbles and brittle spots in the weld, so a stream of gas has to seal the pool until it has frozen.',
+          ],
+          simpler: [
+            'Above a shop door there is sometimes an air curtain: a jet of air that holds the outside air back. The shielding gas does that around the weld pool. While the jet holds, no air gets in, and when it breaks, everything pushes through.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'migmag',
+          title: 'MIG and MAG with wire',
+          teach: [
+            'MIG/MAG: a reel of wire, 0.8 to 1.2 mm thick, is pushed continuously through the torch; the wire is both electrode and filler. MAG (metal active gas) is for steel: argon plus 8 to 20% CO₂, often 82% argon and 18% CO₂. The CO₂ is active: it reacts in the arc and gives deeper, steadier melting.\n\nMIG (metal inert gas) uses pure argon, which reacts with nothing, for aluminium. MIG/MAG is fast and easy to automate: robot cells for car parts, frames and trailers.',
+          ],
+          why: [
+            'The wire is fed continuously, carries the current and melts as filler into the pool. Active gas such as CO₂ reacts in the arc and gives deep penetration in steel, while inert argon reacts with nothing and suits aluminium.',
+          ],
+          simpler: [
+            'A sewing machine keeps pulling new thread off the spool, and the same machine works with any kind of thread. A MIG/MAG machine feeds its wire the same way, and the gas decides how the arc behaves.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tig',
+          title: 'TIG with tungsten and a rod',
+          teach: [
+            'TIG: a pointed electrode of tungsten, a metal that only melts at about 3,400 °C, so it stays solid; a separate filler rod the welder dips in by hand, and pure argon. The welder sets the heat with a foot pedal. It is slower, often three to five times, but clean and precise.\n\nTIG is used for stainless steel pipe in food and pharma, thin sheet, aluminium, and the root pass: the first layer at the bottom of a pipe weld. A good TIG welder is scarce and well paid.',
+          ],
+          why: [
+            'The tungsten electrode does not melt off, so the arc only supplies heat. The welder adds metal by hand with a rod and steers the heat with a pedal: slow, but every detail is under control.',
+          ],
+          simpler: [
+            'A painter with a fine brush works more slowly than with a roller, but the edge comes out sharp and tidy. TIG is that brush: you work slowly with your hands and a foot pedal, and in return get a clean, precise weld.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Heat per millimetre of weld',
+          teach: [
+            'Arc energy is the heat put in per millimetre of weld, in kJ/mm (kilojoules per mm): volts × amps × 60 / (travel speed × 1,000); travel speed is how fast the torch moves, in mm per minute. Heat input is arc energy times the share of heat that reaches the part: 0.8 for MAG, 0.6 for TIG.\n\nToo much heat warps the part and widens the HAZ, the heat-affected zone: steel beside the weld that got hot and weakened. Too little and the weld does not melt in.',
+          ],
+          why: [
+            'The arc delivers the same heat every second. If the torch moves slower, that heat sinks into a shorter stretch of seam and the steel there gets hotter and is heated over a wider strip.',
+          ],
+          simpler: [
+            'Move an iron slowly over a shirt and the cloth gets hot, and if it stays too long it scorches. Move it too fast and nothing happens. A weld needs just enough heat: too much warps, too little does not fuse.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'robot',
+          title: 'Porous welds in the robot cell',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A robot MAG-welds a bracket at 24 V, 220 A and a travel speed of 400 mm per minute. Arc energy = 24 × 220 × 60 / (400 × 1,000) = 0.79 kJ/mm. Times the MAG efficiency of 0.8 gives a heat input of 0.63 kJ/mm, inside the 0.5 to 0.9 kJ/mm that the welding procedure (the written recipe for this weld) allows.\n\nOn Tuesday the gas hose gets kinked behind the robot and the gas flow drops from 15 to 5 litres a minute. Within an hour the welds are full of pores (gas bubbles).\n\nThe fix: a gas flow sensor that stops the robot when the flow falls below 10 litres a minute.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A robot MAG-welds a bracket at 24 V, 220 A and a travel speed of 400 mm per minute. Arc energy = 24 × 220 × 60 / (400 × 1,000) = 0.79 kJ/mm. Times the MAG efficiency of 0.8 gives a heat input of 0.63 kJ/mm, inside the 0.5 to 0.9 kJ/mm that the welding procedure (the written recipe for this weld) allows.\n\nOn Tuesday the gas hose gets kinked behind the robot and the gas flow drops from 15 to 5 litres a minute. Within an hour the welds are full of pores (gas bubbles).\n\nThe fix: a gas flow sensor that stops the robot when the flow falls below 10 litres a minute.',
-      },
       said: 'What engineers say: “That’s porosity, gas bubbles, all along the seam. Check the gas first: the flow, the nozzle (the copper cup that steers the gas), a draught from the door. Nine times out of ten it’s the gas.”',
       recall: [
         {
-          q: 'A weld runs at 25 V, 200 A and a travel speed of 300 mm per minute. Using arc energy = V × A × 60 / (speed × 1,000), what is the arc energy, in kJ per mm of weld?',
-          number: 1,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '25 × 200 × 60 / (300 × 1,000) = 300,000 / 300,000 = 1.0 kJ/mm.',
+          q: 'A steel plate has warped after welding and the zone next to the weld is wide. What is the most likely cause?',
+          options: [
+            'The shielding gas was inert instead of active',
+            'The wire was too thin for the torch',
+            'Too much heat went in per millimetre of weld',
+            'The weld froze too quickly',
+          ],
+          answer: 'Too much heat went in per millimetre of weld',
+          why: 'More heat per millimetre warms a wider strip of steel and makes it shrink more as it cools. That warps the part and makes the HAZ wide.',
         },
         {
           q: 'Which process is the usual choice for stainless steel pipe in a dairy, where the inside of the weld must be smooth and clean?',
-          options: ['MAG', 'TIG', 'Spot welding', 'Flux-cored welding (MAG with a powder-filled wire)'],
-          answer: 'TIG',
+          options: ['MAG welding', 'TIG welding', 'Spot welding', 'Flux-cored wire welding'],
+          answer: 'TIG welding',
           why: 'TIG gives clean, precise welds with a smooth inside, which hygienic pipework needs.',
         },
         {
           q: 'What is the main job of the shielding gas?',
-          options: ['Cooling the torch', 'Making the arc brighter', 'Cleaning the part before welding', 'Keeping air away from the weld pool'],
+          options: [
+            'Cooling the torch',
+            'Making the arc brighter',
+            'Cleaning the part before welding',
+            'Keeping air away from the weld pool',
+          ],
           answer: 'Keeping air away from the weld pool',
           why: 'Oxygen and nitrogen in the pool cause porosity and brittle welds.',
         },
@@ -52,6 +137,47 @@ export default {
           options: ['Argon', 'Pure CO₂', 'Argon with 18% CO₂', 'Oxygen'],
           answer: 'Argon',
           why: 'Aluminium needs an inert gas; an active gas would react with it and leave oxide (a hard, rust-like skin) in the weld.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Electrode', 'The wire or rod the current runs through'],
+            ['Weld pool', 'The small puddle of molten metal that freezes into the weld'],
+            ['Filler metal', 'Extra metal that fills the seam'],
+            ['Base metal', 'The parts you are joining'],
+          ],
+          why: 'The electrode carries the current, the weld pool is the liquid puddle, the filler fills the seam and the base metal is the parts themselves.',
+        },
+        {
+          q: 'A manual welder is MAG welding in an open hall. As soon as the big door is open the arc pops and there are gas bubbles in the weld. What is the most likely cause?',
+          options: [
+            'The wire is too thick for the machine',
+            'A draught blows the shielding gas away',
+            'The welder is moving too slowly',
+            'The tungsten electrode is worn',
+          ],
+          answer: 'A draught blows the shielding gas away',
+          why: 'A draught pushes the shielding gas away, so air reaches the weld pool. Oxygen and nitrogen leave gas bubbles and make the arc pop.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which signs point to too little shielding gas in MAG welding? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'The arc pops and a lot of spatter flies',
+            'Gas bubbles (porosity) in the weld',
+            'The arc crackles evenly, like bacon in a pan',
+            'A weld made brittle by oxygen and nitrogen',
+            'A tungsten electrode that melts away',
+          ],
+          answers: [
+            'The arc pops and a lot of spatter flies',
+            'Gas bubbles (porosity) in the weld',
+            'A weld made brittle by oxygen and nitrogen',
+          ],
+          why: 'Too little gas lets air reach the pool, which gives a popping arc with spatter, gas bubbles and a brittle weld. An evenly crackling arc is the sign of a good setting.',
         },
       ],
       situation: {
@@ -66,12 +192,30 @@ export default {
       },
       sayIt: 'Explain to a project manager in 60 seconds the difference between MIG/MAG and TIG and where each is used.',
       terms: [
-        { term: 'MIG/MAG', def: 'Arc welding with a wire that is fed continuously and is also the filler; inert gas (MIG, for aluminium) or active gas (MAG, for steel).' },
-        { term: 'TIG', def: 'Arc welding with a tungsten electrode that does not melt and a separate filler rod, fed by hand.' },
-        { term: 'Weld pool', def: 'The small puddle of molten metal under the arc that freezes into the weld.' },
-        { term: 'Shielding gas', def: 'Gas that flows from the torch and keeps air away from the weld pool.' },
-        { term: 'Arc energy', def: 'Heat put in per mm of weld: volts × amps × 60 / (travel speed × 1,000), in kJ/mm.' },
-        { term: 'HAZ', def: 'Heat-affected zone: the metal next to the weld that got hot and changed, often weaker or more brittle.' },
+        {
+          term: 'MIG/MAG',
+          def: 'Arc welding with a wire that is fed continuously and is also the filler; inert gas (MIG, for aluminium) or active gas (MAG, for steel).',
+        },
+        {
+          term: 'TIG',
+          def: 'Arc welding with a tungsten electrode that does not melt and a separate filler rod, fed by hand.',
+        },
+        {
+          term: 'Weld pool',
+          def: 'The small puddle of molten metal under the arc that freezes into the weld.',
+        },
+        {
+          term: 'Shielding gas',
+          def: 'Gas that flows from the torch and keeps air away from the weld pool.',
+        },
+        {
+          term: 'Arc energy',
+          def: 'Heat put in per mm of weld: volts × amps × 60 / (travel speed × 1,000), in kJ/mm.',
+        },
+        {
+          term: 'HAZ',
+          def: 'Heat-affected zone: the metal next to the weld that got hot and changed, often weaker or more brittle.',
+        },
       ],
     },
     {
@@ -87,31 +231,91 @@ export default {
           why: 'A MAG power source holds the voltage constant; more wire per minute draws more current.',
         },
       ],
-      teach: [
-        'A MAG welder has four knobs: the wire feed speed (metres of wire per minute into the torch), the voltage, the travel speed and the stick-out: the wire between the contact tip, the copper tube that feeds it current, and the arc, about 10 to 20 mm.\n\nThe power source holds the voltage constant, and the current follows the wire feed: more wire per minute draws more amps. Welders say “turn the wire up” for more current. Voltage sets the arc length: higher is longer and wider.',
-        'The way metal moves from wire to pool is the metal transfer. At low settings you get a short arc: the wire dips into the pool tens of times a second. Little heat, so it suits thin sheet and welding in position, up a wall or overhead.\n\nAt high current with an argon-rich gas you get a spray arc: a fine stream of droplets, deep penetration and a lot of weld metal, but only flat or horizontal. Modern machines also offer a pulsed arc, switching between high and low.',
-        'Heat input is the arc energy, the heat per mm of weld, times the efficiency of the process: 0.8 for MAG, 0.6 for TIG, per EN 1011-1. Travel speed is the strongest lever: halve the speed at the same volts and amps and the heat input doubles.\n\nThe welding procedure gives a range, and the welding coordinator, who answers for welding quality, checks it with a meter or in the robot log. Measure the voltage close to the arc: long cables lose some.',
-        'The deposition rate is how many kilos of weld metal go in per hour. For solid wire you can work it out: wire cross-section (π/4 × diameter²) × wire feed speed × density, for steel 7.85 grams per cm³. Take off a few percent for spatter.\n\nThis is the number the production manager pays for: it sets how long a metre of weld takes. A bigger weld needs more kilos, so more time and more heat.',
+      parts: [
+        {
+          id: 'knobs',
+          title: 'The four knobs of MAG',
+          teach: [
+            'A MAG welder has four knobs: the wire feed speed (metres of wire per minute into the torch), the voltage, the travel speed and the stick-out: the wire between the contact tip, the copper tube that feeds it current, and the arc, about 10 to 20 mm.\n\nThe power source holds the voltage constant, and the current follows the wire feed: more wire per minute draws more amps. Welders say “turn the wire up” for more current. Voltage sets the arc length: higher is longer and wider.',
+          ],
+          why: [
+            'The power source holds the voltage and lets the current follow the wire. More wire per minute draws more current, and the voltage decides how long and wide the arc sits.',
+          ],
+          simpler: [
+            'A tap on fixed pressure gives more water the further you open it. The wire speed is that tap for the current: more wire per minute, more current. The voltage is the pressure that decides how the jet runs.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'transfer',
+          title: 'How the metal transfers',
+          teach: [
+            'The way metal moves from wire to pool is the metal transfer. At low settings you get a short arc: the wire dips into the pool tens of times a second. Little heat, so it suits thin sheet and welding in position, up a wall or overhead.\n\nAt high current with an argon-rich gas you get a spray arc: a fine stream of droplets, deep penetration and a lot of weld metal, but only flat or horizontal. Modern machines also offer a pulsed arc, switching between high and low.',
+          ],
+          why: [
+            'At a low setting the wire touches the pool and the current keeps popping the tip free, with little heat. At high current and argon-rich gas the arc is so hot that a fine droplet stream breaks off.',
+          ],
+          simpler: [
+            'A spray can you press briefly gives separate blobs, calm and with little paint. Hold it fully down and a fine mist comes out that soaks in deep and everywhere. That is the difference between short-circuit and spray arc.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'speed',
+          title: 'Travel speed and heat input',
+          teach: [
+            'Heat input is the arc energy, the heat per mm of weld, times the efficiency of the process: 0.8 for MAG, 0.6 for TIG, per EN 1011-1. Travel speed is the strongest lever: halve the speed at the same volts and amps and the heat input doubles.\n\nThe welding procedure gives a range, and the welding coordinator, who answers for welding quality, checks it with a meter or in the robot log. Measure the voltage close to the arc: long cables lose some.',
+          ],
+          why: [
+            'Heat input is heat per millimetre of seam: the same arc heat over less seam is more heat per millimetre. The efficiency allows for arc heat that never enters the workpiece.',
+          ],
+          simpler: [
+            'A hair dryer you move slowly along a wet wall dries each spot thoroughly. Move fast and plenty stays wet. Travel speed works the same way: the slower the torch, the more heat on each bit of seam.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'deposit',
+          title: 'How much weld metal per hour',
+          teach: [
+            'The deposition rate is how many kilos of weld metal are added per hour. It depends on three things: how thick the wire is, how many metres of wire per minute enter the torch and how heavy the metal is. With solid wire a few percent is lost as spatter.\n\nThis figure is what the production manager pays for: it decides how long a metre of weld takes. A bigger weld needs more kilos, so more time and more heat.',
+          ],
+          why: [
+            'What the wire contributes is its cross-section times the length that enters per minute, which is volume. Volume times density gives weight, minus the spatter that never reaches the weld.',
+          ],
+          simpler: [
+            'With a glue gun more glue comes out the harder you squeeze, and a wider nozzle gives a thicker line. Wire thickness and wire speed decide in the same way how much weld metal is added per hour, and so how long a seam takes.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A robot welds a fillet weld with a throat of 5 mm (a5) using 1.2 mm wire at a wire speed of 10 m per minute. That is about 5 kg of weld metal per hour, after spatter loss. An a5 fillet weld needs about 196 grams of weld metal per metre, so the robot reaches a travel speed of about 420 mm per minute.\n\nThe robot log shows 29 V and 300 A. That gives a heat input of about 1.0 kJ/mm. If the production manager raised the travel speed without raising the wire speed, the same amount of metal would spread over more length and the weld would get smaller.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A robot welds a fillet weld with a 5 mm throat (a5), using 1.2 mm wire at a wire feed speed of 10 m per minute. Wire cross-section: π/4 × 1.2² = 1.13 mm². Per minute: 1.13 × 10,000 mm = 11,300 mm³ = 11.3 cm³, times 7.85 = 89 grams, so 5.3 kg per hour. After spatter loss about 5 kg per hour, 83 grams a minute.\n\nAn a5 fillet has a cross-section of about a² = 25 mm², so 25 cm³ and 196 grams per metre. 196 / 83 = 2.4 minutes per metre: a travel speed of about 420 mm per minute.\n\nThe robot log shows 29 V and 300 A. Arc energy = 29 × 300 × 60 / (420 × 1,000) = 1.24 kJ/mm; times 0.8 the heat input is 1.0 kJ/mm.',
-      },
       said: 'What welders say: “It’s on ten metres of wire and twenty-nine volts, nice spray arc. If you want to weld faster, the wire has to go up, or your fillet comes out too small.”',
       recall: [
         {
-          q: 'Solid steel wire of 1.0 mm runs at 8 m per minute. Wire cross-section = π/4 × d², density 7.85 g/cm³, no spatter loss. How many kilos of weld metal per hour is that?',
-          number: 2.96,
-          tolerance: 0.05,
-          unit: 'kg/h',
-          why: 'π/4 × 1.0² = 0.785 mm²; × 8,000 mm = 6,283 mm³ = 6.28 cm³ a minute; × 7.85 = 49.3 g a minute; × 60 = 2.96 kg an hour.',
+          q: 'A welder wants to deposit more weld metal per hour with the same wire. What does he do?',
+          options: [
+            'Increase the shielding gas flow rate',
+            'Raise the wire speed, for more wire per minute',
+            'Raise the travel speed',
+            'Pick a power source with a lower voltage',
+          ],
+          answer: 'Raise the wire speed, for more wire per minute',
+          why: 'The weld metal comes from the wire, so more wire per minute is more weld metal per hour. Moving faster just spreads the same wire over more seam.',
         },
         {
-          q: 'A MAG weld runs at 28 V, 250 A and 350 mm per minute. Heat input = 0.8 × V × A × 60 / (speed × 1,000). What is the heat input, in kJ/mm?',
-          number: 0.96,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '28 × 250 × 60 = 420,000; / 350,000 = 1.2 kJ/mm arc energy; × 0.8 = 0.96 kJ/mm.',
+          q: 'How does the heat input in MAG welding compare with the arc energy?',
+          options: [
+            'The same: the arc heat goes fully into the workpiece',
+            'Higher, because the wire brings extra heat',
+            'Lower: the arc energy times 0.8',
+            'The same for MAG and TIG, the process makes no difference',
+          ],
+          answer: 'Lower: the arc energy times 0.8',
+          why: 'Part of the arc heat is lost to the surroundings. For MAG, EN 1011-1 uses an efficiency of 0.8 and for TIG 0.6.',
         },
         {
           q: 'The welder slows from 400 to 200 mm per minute at the same volts and amps. What happens to the heat input?',
@@ -121,9 +325,45 @@ export default {
         },
         {
           q: 'A welder has to weld 1.5 mm sheet vertically up a wall. Which metal transfer fits?',
-          options: ['Spray arc', 'Short arc', 'Large drops with a lot of spatter', 'It does not matter'],
-          answer: 'Short arc',
+          options: [
+            'Spray arc, with deep penetration',
+            'Short-circuit arc, with little heat',
+            'An arc with large droplets and spatter',
+            'The arc type does not matter for thin sheet',
+          ],
+          answer: 'Short-circuit arc, with little heat',
           why: 'The short arc gives little heat and a small, controllable pool: right for thin sheet and welding in position.',
+        },
+        {
+          q: 'A MAG welder sees the weld is narrow and high with a short arc. Which knob does he turn to make the arc longer and the weld wider and flatter?',
+          options: ['Voltage up', 'Wire speed up', 'Travel speed up', 'Gas flow up'],
+          answer: 'Voltage up',
+          why: 'The voltage sets the arc length: a higher voltage gives a longer arc and so a wider, flatter weld. The wire speed mainly changes the current.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each knob to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Wire speed', 'Sets the current'],
+            ['Voltage', 'Sets the arc length'],
+            ['Travel speed', 'Sets the heat per millimetre of seam'],
+            ['Stick-out', 'The bit of wire between contact tip and arc'],
+          ],
+          why: 'The wire speed drives the current and the voltage the arc length. The travel speed spreads the heat over the seam and the stick-out is the wire section between contact tip and arc.',
+        },
+        {
+          q: 'What goes with the spray arc? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'The wire keeps tapping into the weld pool',
+            'High current and an argon-rich gas',
+            'A fine stream of droplets',
+            'Welding overhead',
+          ],
+          answers: ['High current and an argon-rich gas', 'A fine stream of droplets'],
+          why: 'The spray arc goes with high current and argon-rich gas, with a fine droplet stream and deep penetration. The wire tapping and welding in position go with the short-circuit arc.',
         },
       ],
       situation: {
@@ -138,11 +378,26 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds which knobs a MAG welder has and why travel speed matters so much.',
       terms: [
-        { term: 'Wire feed speed', def: 'How many metres of welding wire per minute go into the torch; in MAG it sets the current.' },
-        { term: 'Short arc', def: 'Metal transfer at low settings: the wire keeps dipping into the pool. Little heat, right for thin sheet and welding in position.' },
-        { term: 'Spray arc', def: 'Metal transfer at high current: a fine stream of droplets, deep penetration, only flat or horizontal.' },
-        { term: 'Heat input', def: 'Arc energy times the process efficiency (0.8 MAG, 0.6 TIG): the heat per mm that really goes into the part, in kJ/mm.' },
-        { term: 'Deposition rate', def: 'How many kilos of weld metal go in per hour; it sets how long a metre of weld takes.' },
+        {
+          term: 'Wire feed speed',
+          def: 'How many metres of welding wire per minute go into the torch; in MAG it sets the current.',
+        },
+        {
+          term: 'Short arc',
+          def: 'Metal transfer at low settings: the wire keeps dipping into the pool. Little heat, right for thin sheet and welding in position.',
+        },
+        {
+          term: 'Spray arc',
+          def: 'Metal transfer at high current: a fine stream of droplets, deep penetration, only flat or horizontal.',
+        },
+        {
+          term: 'Heat input',
+          def: 'Arc energy times the process efficiency (0.8 MAG, 0.6 TIG): the heat per mm that really goes into the part, in kJ/mm.',
+        },
+        {
+          term: 'Deposition rate',
+          def: 'How many kilos of weld metal go in per hour; it sets how long a metre of weld takes.',
+        },
       ],
     },
     {
@@ -153,50 +408,155 @@ export default {
       pre: [
         {
           q: 'A welding procedure was qualified on a 12 mm test plate. Can you simply use it on 30 mm plate?',
-          options: ['Yes, a welding procedure covers any thickness', 'No, the qualification covers a thickness range, and 30 mm is outside it', 'Yes, if the welder is experienced', 'Only with a different wire'],
+          options: [
+            'Yes, a welding procedure covers any thickness',
+            'No, the qualification covers a thickness range, and 30 mm is outside it',
+            'Yes, if the welder is experienced',
+            'Only with a different wire',
+          ],
           answer: 'No, the qualification covers a thickness range, and 30 mm is outside it',
           why: 'A qualification covers a range around what was tested, for thickness up to about twice the test plate.',
         },
       ],
-      teach: [
-        'You cannot fully measure afterwards whether a weld is strong and tough, so standards fix it up front. A preliminary procedure, the pWPS, describes how you want to weld. A test piece is welded with it and tested to ISO 15614-1: visual, NDT (non-destructive testing), tensile, bend and macro tests, sometimes impact and hardness.\n\nIf the lab approves it, you have a WPQR, the test proof. From it follows the WPS (ISO 15609-1), the recipe at the workstation. Light work has shorter routes, such as ISO 15612.',
-        'A WPQR does not cover everything. Every essential variable, such as process, material group, filler, gas, position, thickness and preheat, has a range of qualification around the tested value. Step outside it and you need a new test.\n\nExamples from ISO 15614-1 (2017): a butt test weld in several passes covers up to twice the test thickness; a 12 mm plate covers 3 to 24 mm. With impact requirements, heat input may go up to 25% above the test; with hardness requirements, down to 25% below.',
-        'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Every two or three years it is revalidated, depending on the route chosen.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
-        'The welding coordinator (ISO 14731) is responsible for this paperwork: which WPS belongs to which weld, which welder may make which weld, which material and filler are on the floor. Under EN 1090-2 one is required from execution class EXC2, the second of four strictness classes for steel structures.\n\nA weld that looks good but is not covered by a WPS or a valid certificate can be rejected in an audit. Ask: which WPS goes with this weld, which WPQR is behind it, and who may make it?',
+      parts: [
+        {
+          id: 'route',
+          title: 'From test piece to procedure',
+          teach: [
+            'You cannot fully measure afterwards whether a weld is strong and tough, so standards fix it up front. A preliminary procedure, the pWPS, describes how you want to weld. A test piece is welded with it and tested to ISO 15614-1: visual, NDT (non-destructive testing), tensile, bend and macro tests, sometimes impact and hardness.\n\nIf the lab approves it, you have a WPQR, the test proof. From it follows the WPS (ISO 15609-1), the recipe at the workstation. Light work has shorter routes, such as ISO 15612.',
+          ],
+          why: [
+            'You cannot fully measure a weld afterwards without destroying it. So you prove on a test piece beforehand that the method gives a good weld, and then fix that method as a recipe.',
+          ],
+          simpler: [
+            'A restaurant tests a new dish before it puts the recipe on the menu. A welding procedure goes the same way: a test piece and tests, then the approved recipe next to the weld station.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'range',
+          title: 'What a qualification covers',
+          teach: [
+            'A WPQR does not cover everything. Every essential variable, such as process, material group, filler, gas, position, thickness and preheat, has a range of qualification around the tested value. Step outside it and you need a new test.\n\nExamples from ISO 15614-1 (2017): a butt test weld in several passes covers up to twice the test thickness; a 12 mm plate covers 3 to 24 mm. With impact requirements, heat input may go up to 25% above the test; with hardness requirements, down to 25% below.',
+          ],
+          why: [
+            'A test only proves what was tested and what lies close to it. Go far outside the thickness, gas or heat of the test piece and nobody knows whether the weld is still strong and tough enough.',
+          ],
+          simpler: [
+            'A jacket in size M also fits someone a bit bigger or smaller, but not someone far larger or smaller. A qualification works that way: it covers a range around what was tested, and outside it you must fit again.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'welder',
+          title: 'The qualified welder',
+          teach: [
+            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Every two or three years it is revalidated, depending on the route chosen.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
+          ],
+          why: [
+            'A welder has only been proven for the process, material and position of his test. If he stays away from that work for long, the proof is out of date and has to be confirmed again.',
+          ],
+          simpler: [
+            'A driving licence lets you do what you learned, but someone who has not driven for years has to practise again. A welder certificate lapses in the same way if the welder has not done the work he qualified for for too long.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'coordinator',
+          title: 'The welding coordinator and the audit',
+          teach: [
+            'The welding coordinator (ISO 14731) is responsible for this paperwork: which WPS belongs to which weld, which welder may make which weld, which material and filler are on the floor. Under EN 1090-2 one is required from execution class EXC2, the second of four strictness classes for steel structures.\n\nA weld that looks good but is not covered by a WPS or a valid certificate can be rejected in an audit. Ask: which WPS goes with this weld, which WPQR is behind it, and who may make it?',
+          ],
+          why: [
+            'A good weld is not enough: at an audit you have to show that procedure, welder and material fit together. The coordinator keeps track of that link, so the paperwork covers the weld.',
+          ],
+          simpler: [
+            'At passport control an officer compares the passport with the person and the visa with the trip. The welding coordinator does that for every weld: do welder, material and recipe fit together, and is it right on paper?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A qualification was made on a 12 mm S355 test plate, the common structural steel, MAG, with a measured heat input of 1.2 kJ/mm. The customer demands impact values (toughness, measured by breaking notched test bars) at −20 °C. A new order needs 22 mm plates, and the welders want to weld at 1.6 kJ/mm to need fewer layers.\n\nThickness: the qualification covers 3 to 24 mm, so 22 mm is covered. Heat input: with impact requirements you may go up to 25% above the test, which here is 1.5 kJ/mm.',
+            ask: 'Is 1.6 kJ/mm covered, and what are the options?',
+            reveal: 'No. 1.6 is above the limit of 1.5 kJ/mm. Option one: weld within 1.5 kJ/mm, with a layer plan that fits. Option two: a new qualification at higher heat input, with a test plate and lab tests that take weeks. The choice depends on how many layers it saves and how fast the order must start.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A WPQR was made on a 12 mm test plate of S355, the common structural steel, MAG, with a measured heat input of 1.2 kJ/mm. The customer demands impact values (toughness, measured by breaking notched test bars) at −20 °C. A new order asks for 22 mm plate, and the welders want to run at 1.6 kJ/mm to lay fewer passes.\n\nThickness: the range is 3 to 2 × 12 = 24 mm. The 22 mm is covered.\n\nHeat input: with impact requirements you may go up to 25% above the test.',
-        ask: 'Is 1.6 kJ/mm covered, and what are the options?',
-        reveal: 'No. The upper limit is 1.2 × 1.25 = 1.5 kJ/mm, and 1.6 is outside it. Option one: weld within 1.5 kJ/mm, with a pass plan that fits. Option two: a new WPQR at higher heat input, with a test plate and lab tests that take weeks. The choice depends on how many passes it saves and how soon the order must start.',
-      },
       said: 'What engineers say: “That WPS is qualified on twelve millimetre, so we’re covered up to twenty-four. This order is thirty: we need a new test plate first, not afterwards.”',
       recall: [
         {
-          q: 'A 15 mm butt test plate, welded in several passes, is qualified to ISO 15614-1. Up to what plate thickness does the WPQR cover, in mm?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'mm',
-          why: 'The upper limit is twice the test thickness: 2 × 15 = 30 mm.',
+          q: 'A qualification was made on a butt-welded test plate in several runs. Which plate falls outside its thickness range?',
+          options: [
+            'A plate somewhat thinner than the test plate',
+            'A plate somewhat thicker than the test plate',
+            'A plate more than three times as thick as the test plate',
+            'A plate of the same thickness as the test plate',
+          ],
+          answer: 'A plate more than three times as thick as the test plate',
+          why: 'The thickness range runs from a little below the test thickness up to about twice it. A plate of more than three times the test thickness falls far outside.',
         },
         {
-          q: 'The WPQR was welded at 1.4 kJ/mm heat input and impact requirements apply. What is the highest heat input you may use, in kJ/mm?',
-          number: 1.75,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: 'With impact requirements you may go up to 25% above the test: 1.4 × 1.25 = 1.75 kJ/mm.',
+          q: 'The test plate was welded at a certain heat input and impact requirements apply. What about the heat input in production?',
+          options: [
+            'May not be more than a quarter above the test value',
+            'May be freely higher, because heat makes the weld stronger',
+            'Must equal the heat input of the test',
+            'Does not count for the qualification',
+          ],
+          answer: 'May not be more than a quarter above the test value',
+          why: 'More heat makes the weld and HAZ coarser and less tough. With impact requirements ISO 15614-1 therefore allows at most about 25% above the test value.',
         },
         {
           q: 'A welder with an ISO 9606-1 certificate has not welded with this process for eight months. What does that mean?',
-          options: ['The certificate stays valid until its end date', 'The certificate has lapsed; he must requalify', 'Only the welding coordinator needs to countersign', 'He may only tack weld'],
-          answer: 'The certificate has lapsed; he must requalify',
+          options: [
+            'The certificate stays valid until its end date',
+            'It has lapsed: he must requalify',
+            'The welding coordinator countersigns and then it is fine',
+            'He may still tack weld, nothing more',
+          ],
+          answer: 'It has lapsed: he must requalify',
           why: 'The certificate must be confirmed every six months; a welder who has not welded within the range for more than six months loses it.',
         },
         {
           q: 'Production wants to switch from argon with 18% CO₂ to pure CO₂ on a qualified welding procedure. What does the welding engineer check?',
-          options: ['Nothing, gas is gas', 'Only the price per cylinder', 'Whether the gas is an essential variable and the new gas group falls outside the range of qualification', 'Whether the welders like the gas'],
-          answer: 'Whether the gas is an essential variable and the new gas group falls outside the range of qualification',
+          options: [
+            'Nothing, gas is gas',
+            'Whether the cylinder of gas gets cheaper for the procedure',
+            'Whether the new gas is outside the range',
+            'Whether the welders like the gas',
+          ],
+          answer: 'Whether the new gas is outside the range',
           why: 'Shielding gas is an essential variable; a different gas group often needs a new qualification.',
+        },
+        {
+          q: 'Put the route of a new welding procedure in the right order.',
+          kind: 'order',
+          items: [
+            'Draw up a preliminary procedure (pWPS)',
+            'Weld a test piece to that method',
+            'Test the piece in the lab',
+            'On approval, record the qualification and the procedure',
+          ],
+          why: 'You first write down how you want to weld, weld a test piece that way and have it tested. Only on approval do you record the proof (the qualification) and the recipe (the procedure).',
+        },
+      ],
+      practice: [
+        {
+          q: 'Before a weld counts as covered by the paperwork, which things must you know? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Whether the weld looks good visually',
+            'Which welding procedure belongs to this weld',
+            'Which qualification sits behind it',
+            'Which torch the welder prefers',
+            'Which welder may make this weld',
+          ],
+          answers: [
+            'Which welding procedure belongs to this weld',
+            'Which qualification sits behind it',
+            'Which welder may make this weld',
+          ],
+          why: 'Covered means the weld belongs to a procedure, a qualification supports that procedure and the welder is qualified for this weld. Appearance or torch colour says nothing about that.',
         },
       ],
       situation: {
@@ -211,11 +571,26 @@ export default {
       },
       sayIt: 'Explain to a managing director in 60 seconds why a good weld also has to be right on paper.',
       terms: [
-        { term: 'pWPS', def: 'Preliminary welding procedure specification: the recipe you want to test, before qualification.' },
-        { term: 'Essential variable', def: 'A setting or condition that, changed outside its range, needs a new qualification: process, material, thickness, gas, position.' },
-        { term: 'Range of qualification', def: 'The range around the tested situation that a WPQR or welder certificate covers.' },
-        { term: 'ISO 9606-1', def: 'Standard for qualifying welders for steel, per process, material, position and thickness.' },
-        { term: 'Welding coordinator', def: 'The person responsible for welding quality: procedures, welders, materials (ISO 14731).' },
+        {
+          term: 'pWPS',
+          def: 'Preliminary welding procedure specification: the recipe you want to test, before qualification.',
+        },
+        {
+          term: 'Essential variable',
+          def: 'A setting or condition that, changed outside its range, needs a new qualification: process, material, thickness, gas, position.',
+        },
+        {
+          term: 'Range of qualification',
+          def: 'The range around the tested situation that a WPQR or welder certificate covers.',
+        },
+        {
+          term: 'ISO 9606-1',
+          def: 'Standard for qualifying welders for steel, per process, material, position and thickness.',
+        },
+        {
+          term: 'Welding coordinator',
+          def: 'The person responsible for welding quality: procedures, welders, materials (ISO 14731).',
+        },
       ],
     },
     {
@@ -227,35 +602,107 @@ export default {
       pre: [
         {
           q: 'Why does thick plate get hard, crack-prone welds sooner than thin plate, at the same heat input?',
-          options: ['Thick plate is made of worse steel', 'The mass draws the heat away fast, so the weld cools faster', 'Thick plate is always TIG welded', 'Thick plate contains more zinc'],
+          options: [
+            'Thick plate is made of worse steel',
+            'The mass draws the heat away fast, so the weld cools faster',
+            'Thick plate is always TIG welded',
+            'Thick plate contains more zinc',
+          ],
           answer: 'The mass draws the heat away fast, so the weld cools faster',
           why: 'More cold metal around the weld acts as a heat sink; fast cooling gives a hard structure.',
         },
       ],
-      teach: [
-        'The steel next to the weld, the HAZ (heat-affected zone), gets hot in seconds and then cools. How fast decides what you get. Engineers measure it with t8/5: the time in seconds the weld takes to cool from 800 to 500 °C.\n\nIf t8/5 is short, martensite forms: a hard, brittle kind of steel that cracks easily. If t8/5 is very long, the HAZ goes soft and loses toughness. More heat input and preheating lengthen t8/5; thick plate shortens it, because the mass draws the heat away.',
-        'How quickly a steel hardens is summed up in the carbon equivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in percent from the mill certificate (EN 1011-2 method A).\n\nA hydrogen crack needs hydrogen, a hard structure and stress at once; remove one (dry low-hydrogen filler, preheat, less clamping) and it does not come. It can come days later, so testing waits a hold time, often 16 to 48 hours. EN 1011-2 sets the preheat from CEV, thickness, hydrogen and heat input.',
-        'Austenitic stainless steel, such as 304 and 316, does not harden and has no hydrogen cracking. But it expands about 40% more than plain steel and conducts heat poorly, so it distorts a lot. Keep the interpass temperature low, the temperature of the weld just before the next pass goes on; a maximum around 150 °C is common.\n\nHeat tint, the blue and brown colouring beside the weld, must come off by pickling or brushing, or it rusts there. Pipe is purged inside with argon.',
-        'Aluminium conducts heat well and has an oxide skin that only melts around 2,050 °C, far above the metal (660 °C): brush and degrease just before welding. Moisture gives pores.\n\nHeat-treated alloys such as 6082-T6 lose a lot of strength in the HAZ: designers count on about half the yield strength there, per Eurocode 9. An extra weld “to be safe” makes an aluminium frame weaker. For every difficult material ask: which standard sets the preheat, and who calculated it?',
+      parts: [
+        {
+          id: 'cooling',
+          title: 'Cooling time and hard structure',
+          teach: [
+            'The steel next to the weld, the HAZ (heat-affected zone), gets hot in seconds and then cools. How fast decides what you get. Engineers measure it with t8/5: the time in seconds the weld takes to cool from 800 to 500 °C.\n\nIf t8/5 is short, martensite forms: a hard, brittle kind of steel that cracks easily. If t8/5 is very long, the HAZ goes soft and loses toughness. More heat input and preheating lengthen t8/5; thick plate shortens it, because the mass draws the heat away.',
+          ],
+          why: [
+            'Steel that cools quickly gets no time to stay soft and forms a hard, brittle structure. Thick plate pulls heat away quickly and so cools faster than thin plate, even with the same heat input.',
+          ],
+          simpler: [
+            'Hot caramel poured onto a cold plate quickly sets hard and snaps like glass. Let it cool slowly and it stays tougher. The weld behaves that way: the faster it cools, the harder and more brittle it gets.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hydrogen',
+          title: 'Hydrogen cracks and CEV',
+          teach: [
+            'How quickly a steel hardens is summed up in the carbon equivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in percent from the mill certificate (EN 1011-2 method A).\n\nA hydrogen crack needs hydrogen, a hard structure and stress at once; remove one (dry low-hydrogen filler, preheat, less clamping) and it does not come. It can come days later, so testing waits a hold time, often 16 to 48 hours. EN 1011-2 sets the preheat from CEV, thickness, hydrogen and heat input.',
+          ],
+          why: [
+            'Hydrogen from moisture and filler dissolves in the hot steel and moves to the hard zone. There it builds up pressure and the hard material cracks under stress, sometimes only after days.',
+          ],
+          simpler: [
+            'A fire needs fuel, oxygen and heat. Take one away and it goes out. A hydrogen crack works the same way: it needs hydrogen, a hard structure and stress at the same time, and without any one of them it does not come.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'stainless',
+          title: 'Welding austenitic stainless',
+          teach: [
+            'Austenitic stainless steel, such as 304 and 316, does not harden and has no hydrogen cracking. But it expands about 40% more than plain steel and conducts heat poorly, so it distorts a lot. Keep the interpass temperature low, the temperature of the weld just before the next pass goes on; a maximum around 150 °C is common.\n\nHeat tint, the blue and brown colouring beside the weld, must come off by pickling or brushing, or it rusts there. Pipe is purged inside with argon.',
+          ],
+          why: [
+            'Austenitic stainless has a structure that does not harden, so hydrogen cracks stay away. But it expands a lot and conducts heat poorly, so the heat stays local and the part warps.',
+          ],
+          simpler: [
+            'Hold a plastic ruler over a candle flame and it bends only where the heat arrives, because plastic conducts heat poorly. Stainless does the same to a lesser degree. That is why you keep the heat low and wait between layers.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Welding aluminium',
+          teach: [
+            'Aluminium conducts heat well and has an oxide skin that only melts around 2,050 °C, far above the metal (660 °C): brush and degrease just before welding. Moisture gives pores.\n\nHeat-treated alloys such as 6082-T6 lose a lot of strength in the HAZ: designers count on about half the yield strength there, per Eurocode 9. An extra weld “to be safe” makes an aluminium frame weaker. For every difficult material ask: which standard sets the preheat, and who calculated it?',
+          ],
+          why: [
+            'Aluminium is covered by an oxide skin that melts far above the metal itself, so it has to come off first. The tempering that gives the strength disappears through the welding heat in the HAZ, so that zone is weaker.',
+          ],
+          simpler: [
+            'On a pan of milk a skin forms that does not melt along: you skim it off first. Aluminium has such an oxide skin, so you brush and degrease right before welding. And the heat makes the zone next to the weld weaker.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'Preheating a thick beam',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'A crane builder welds beam flanges of 40 mm S355. The mill certificate gives: C 0.17%, Mn 1.50%, Cr + Mo + V together 0.10%, Ni + Cu together 0.30%.\n\nCEV = 0.17 + 1.50/6 + 0.10/5 + 0.30/15.',
+            ask: 'What is the CEV, and what does it mean for this thick plate?',
+            reveal: 'CEV = 0.17 + 0.25 + 0.02 + 0.02 = 0.46. That is high for S355, and with 40 mm plate EN 1011-2 will almost certainly call for preheat. Preheating costs burners, gas and time per beam. EN 1011-2 lets you trade: a lower-hydrogen wire or a higher heat input within the WPS can lower the preheat temperature. Ask the welding engineer to show the calculation.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A crane builder welds beam flanges of 40 mm S355. The mill certificate gives: C 0.17%, Mn 1.50%, Cr + Mo + V together 0.10%, Ni + Cu together 0.30%.\n\nCEV = 0.17 + 1.50/6 + 0.10/5 + 0.30/15.',
-        ask: 'What is the CEV, and what does it mean for this thick plate?',
-        reveal: 'CEV = 0.17 + 0.25 + 0.02 + 0.02 = 0.46. That is high for S355, and with 40 mm plate EN 1011-2 will almost certainly call for preheat. Preheating costs burners, gas and time per beam. EN 1011-2 lets you trade: a lower-hydrogen wire or a higher heat input within the WPS can lower the preheat temperature. Ask the welding engineer to show the calculation.',
-      },
       said: 'What engineers say: “It’s S690, that HAZ goes hard fast. The preheat stays, wire from the drying cabinet, and no testing before the hold time is over.”',
       recall: [
         {
-          q: 'A steel has C 0.20%, Mn 1.20%, Cr + Mo + V = 0.15% and Ni + Cu = 0.15%. CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15. What is the CEV?',
-          number: 0.44,
-          tolerance: 0.01,
-          unit: '',
-          why: '0.20 + 0.20 + 0.03 + 0.01 = 0.44.',
+          q: 'A steel has a high CEV and you weld a thick plate of it. What do you expect?',
+          options: [
+            'The HAZ stays soft, so preheating can be left out',
+            'It gives less hydrogen in the weld by itself',
+            'It hardens easily, so preheating is needed',
+            'The weld metal gets tougher without extra measures',
+          ],
+          answer: 'It hardens easily, so preheating is needed',
+          why: 'A high CEV means the steel hardens easily on cooling. With thick plate as well the cooling is fast, so you preheat to keep the structure tougher.',
         },
         {
-          q: 'Which three things does a hydrogen crack need at the same time?',
-          options: ['Hydrogen, a hard structure and stress', 'High current, low voltage and a draught', 'Zinc, oil and moisture', 'Thin sheet, TIG and argon'],
+          q: 'A welding engineer investigates why a weld cracked days after welding. Which three things does a hydrogen crack need at the same time?',
+          options: [
+            'Hydrogen, a hard structure and stress',
+            'Oxygen, a soft structure and a draught',
+            'Hydrogen, a thin plate and a lot of argon',
+            'A hard structure, preheating and dry wire',
+          ],
           answer: 'Hydrogen, a hard structure and stress',
           why: 'Remove one, with dry filler, preheating or less restraint, and the crack does not come.',
         },
@@ -267,9 +714,56 @@ export default {
         },
         {
           q: 'A frame of aluminium 6082-T6 is welded. How strong is the HAZ?',
-          options: ['As strong as the base metal', 'Stronger, because of the heat', 'Much weaker: designers use about half', 'Only weaker with TIG'],
-          answer: 'Much weaker: designers use about half',
+          options: [
+            'As strong as the base metal',
+            'Stronger, because of the heat',
+            'Much weaker, about half',
+            'Weaker with TIG but not with MIG',
+          ],
+          answer: 'Much weaker, about half',
           why: 'The heat partly undoes the heat treatment; Eurocode 9 uses about half the yield strength for 6082-T6.',
+        },
+        {
+          q: 'What holds for welding austenitic stainless such as 304 and 316? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Heat tint next to the weld is harmless',
+            'It does not harden and has no hydrogen cracks',
+            'It expands a lot and conducts heat poorly, so it warps',
+            'The interpass temperature has to stay low',
+            'A pipe is purged with argon on the inside',
+          ],
+          answers: [
+            'It does not harden and has no hydrogen cracks',
+            'It expands a lot and conducts heat poorly, so it warps',
+            'The interpass temperature has to stay low',
+            'A pipe is purged with argon on the inside',
+          ],
+          why: 'Austenitic stainless does not harden, but expands a lot and conducts poorly, so you keep the interpass temperature low. Heat tint has to come off and you purge the inside of a pipe with argon.',
+        },
+        {
+          q: 'A company welds thick plate of a steel with a lower CEV than S355. What changes for preheating?',
+          options: [
+            'Less preheating needed, because the steel hardens less easily',
+            'More preheating needed, because a low CEV gives more hydrogen',
+            'The same, because thickness decides on preheating',
+            'Preheating is dropped, thick plate too',
+          ],
+          answer: 'Less preheating needed, because the steel hardens less easily',
+          why: 'The CEV says how quickly a steel hardens. A lower CEV gives a softer HAZ, so EN 1011-2 then asks for a lower preheat temperature or none.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each subject to what you need to know about it.',
+          kind: 'match',
+          pairs: [
+            ['Thick plate', 'The mass pulls the heat away, so the weld cools fast'],
+            ['Hydrogen crack', 'Can come days later, so the check waits out a hold time'],
+            ['Austenitic stainless', 'Does not harden, but warps a lot'],
+            ['Aluminium 6082-T6', 'Loses strength in the HAZ'],
+          ],
+          why: 'Thick plate cools fast, a hydrogen crack can come late, stainless warps without hardening and tempered aluminium gets weaker in the HAZ.',
         },
       ],
       situation: {
@@ -284,11 +778,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why thick steel is preheated and what happens if you skip it.',
       terms: [
-        { term: 't8/5', def: 'The time in seconds for the weld to cool from 800 to 500 °C; short means hard and crack-prone.' },
-        { term: 'Martensite', def: 'A hard, brittle kind of steel that forms when steel cools fast.' },
-        { term: 'Carbon equivalent', def: 'CEV: one number for how quickly a steel hardens when welded, from carbon and alloying elements.' },
-        { term: 'Interpass temperature', def: 'The temperature of the weld just before the next pass goes on; often with a minimum and a maximum.' },
-        { term: 'Heat tint', def: 'Blue and brown colouring beside a stainless weld; it must come off, or it rusts there.' },
+        {
+          term: 't8/5',
+          def: 'The time in seconds for the weld to cool from 800 to 500 °C; short means hard and crack-prone.',
+        },
+        {
+          term: 'Martensite',
+          def: 'A hard, brittle kind of steel that forms when steel cools fast.',
+        },
+        {
+          term: 'Carbon equivalent',
+          def: 'CEV: one number for how quickly a steel hardens when welded, from carbon and alloying elements.',
+        },
+        {
+          term: 'Interpass temperature',
+          def: 'The temperature of the weld just before the next pass goes on; often with a minimum and a maximum.',
+        },
+        {
+          term: 'Heat tint',
+          def: 'Blue and brown colouring beside a stainless weld; it must come off, or it rusts there.',
+        },
       ],
     },
     {

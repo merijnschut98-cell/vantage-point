@@ -10,40 +10,125 @@ export default {
       pre: [
         {
           q: 'MIG- en MAG-lassen gebruiken dezelfde machine en hetzelfde soort draad. Wat is het verschil?',
-          options: ['De draaddiameter', 'MAG is handmatig, MIG is robot', 'Het beschermgas: inert (reageert nergens mee) of actief', 'Het soort stroom'],
+          options: [
+            'De draaddiameter',
+            'MAG is handmatig, MIG is robot',
+            'Het beschermgas: inert (reageert nergens mee) of actief',
+            'Het soort stroom',
+          ],
           answer: 'Het beschermgas: inert (reageert nergens mee) of actief',
           why: 'MIG gebruikt een inert gas zoals zuiver argon, voor aluminium; MAG voegt een actief gas zoals CO₂ toe, voor staal.',
         },
       ],
-      teach: [
-        'Booglassen verbindt twee metalen delen door de randen samen te smelten. De warmte komt van een elektrische boog: een doorlopende vonk tussen de elektrode (de draad of staaf waar de stroom door gaat) en het werkstuk, bij zo’n 20 tot 35 volt en 100 tot 400 ampère. Een waterkoker trekt zo’n 10 ampère.\n\nHet gesmolten metaal vormt een gloeiend plasje, het smeltbad, dat stolt tot de las. Extra metaal, het toevoegmateriaal, vult de naad; de delen zelf heten het basismateriaal.',
-        'Lucht moet weg blijven van het smeltbad: zuurstof en stikstof laten gasbelletjes achter (porositeit) en maken de las bros. Daarom stroomt er beschermgas uit de toorts, het laspistool, rond het smeltbad, meestal 12 tot 18 liter per minuut.\n\nOp de vloer hoor je het: een goede MAG-boog knettert gelijkmatig, als spek in de pan. Een ploppende boog met veel spatten (rondvliegende metaaldruppels) wijst op verkeerde instellingen of te weinig gas.',
-        'MIG/MAG: een draad van 0,8 tot 1,2 mm dik wordt continu van een haspel door de toorts geduwd; de draad is elektrode én toevoegmateriaal. MAG (metal active gas) is voor staal: argon met 8 tot 20% CO₂, vaak 82% argon en 18% CO₂. Het CO₂ is actief: het reageert in de boog, zodat de las dieper en rustiger in het staal smelt.\n\nMIG (metal inert gas) gebruikt zuiver argon, dat nergens mee reageert, voor aluminium. MIG/MAG is snel en goed te automatiseren: lasrobotcellen voor auto-onderdelen, frames en aanhangwagens.',
-        'TIG: een puntige elektrode van wolfraam, een metaal dat pas rond 3.400 °C smelt en dus vast blijft; een losse lasstaaf die de lasser met de hand in het smeltbad dipt, en zuiver argon. De lasser regelt de warmte met een voetpedaal. Het is langzamer, vaak drie tot vijf keer, maar schoon en precies.\n\nTIG gebruik je voor rvs-leidingen (roestvast staal) in voeding en farma, dunne plaat, aluminium en de grondlaag: de eerste laag onderin een pijplas. Een goede TIG-lasser is schaars en goed betaald.',
-        'Booglasenergie is de warmte per millimeter las, in kJ/mm (kilojoule per mm): volt × ampère × 60 / (lassnelheid × 1.000), met de lassnelheid, hoe snel de toorts langs de naad gaat, in mm per minuut. De warmte-inbreng is booglasenergie maal het deel van de warmte dat echt in het werkstuk komt: 0,8 voor MAG, 0,6 voor TIG.\n\nTe veel warmte laat het werkstuk kromtrekken en verbreedt de WBZ, de warmtebeïnvloede zone: staal naast de las dat heet werd en verzwakte. Te weinig en de las smelt niet in.',
+      parts: [
+        {
+          id: 'arc',
+          title: 'De boog en het smeltbad',
+          teach: [
+            'Booglassen verbindt twee metalen delen door de randen samen te smelten. De warmte komt van een elektrische boog: een doorlopende vonk tussen de elektrode (de draad of staaf waar de stroom door gaat) en het werkstuk, bij zo’n 20 tot 35 volt en 100 tot 400 ampère. Een waterkoker trekt zo’n 10 ampère.\n\nHet gesmolten metaal vormt een gloeiend plasje, het smeltbad, dat stolt tot de las. Extra metaal, het toevoegmateriaal, vult de naad; de delen zelf heten het basismateriaal.',
+          ],
+          why: [
+            'De boog is een stroom die door de lucht springt en daar zo heet wordt dat staal smelt. Het gesmolten metaal van de randen en van de draad loopt samen en stolt tot één stuk.',
+          ],
+          simpler: [
+            'Duw ijsblokjes met hun kanten tegen elkaar en verwarm de rand. Het ijs smelt, loopt in elkaar en vriest vast als één blok. Een las werkt zo: de randen worden vloeibaar, het smeltbad vloeit samen en bij het stollen zit alles vast.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'gas',
+          title: 'Beschermgas houdt lucht weg',
+          teach: [
+            'Lucht moet weg blijven van het smeltbad: zuurstof en stikstof laten gasbelletjes achter (porositeit) en maken de las bros. Daarom stroomt er beschermgas uit de toorts, het laspistool, rond het smeltbad, meestal 12 tot 18 liter per minuut.\n\nOp de vloer hoor je het: een goede MAG-boog knettert gelijkmatig, als spek in de pan. Een ploppende boog met veel spatten (rondvliegende metaaldruppels) wijst op verkeerde instellingen of te weinig gas.',
+          ],
+          why: [
+            'Vloeibaar staal neemt gretig zuurstof en stikstof uit de lucht op. Die vormen gasbelletjes en brosse plekjes in de las, dus een gasstroom moet het bad afsluiten tot het gestold is.',
+          ],
+          simpler: [
+            'Boven een winkeldeur hangt soms een luchtgordijn: een straal lucht die de buitenlucht tegenhoudt. Het beschermgas doet dat rond het smeltbad. Zolang de straal blijft staan, komt er geen lucht bij, en breekt de straal, dan dringt alles naar binnen.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'migmag',
+          title: 'MIG en MAG met draad',
+          teach: [
+            'MIG/MAG: een draad van 0,8 tot 1,2 mm dik wordt continu van een haspel door de toorts geduwd; de draad is elektrode én toevoegmateriaal. MAG (metal active gas) is voor staal: argon met 8 tot 20% CO₂, vaak 82% argon en 18% CO₂. Het CO₂ is actief: het reageert in de boog, zodat de las dieper en rustiger in het staal smelt.\n\nMIG (metal inert gas) gebruikt zuiver argon, dat nergens mee reageert, voor aluminium. MIG/MAG is snel en goed te automatiseren: lasrobotcellen voor auto-onderdelen, frames en aanhangwagens.',
+          ],
+          why: [
+            'De draad wordt steeds nagevoerd, voert de stroom en smelt als vulmetaal in het bad. Actief gas zoals CO₂ reageert in de boog en geeft diepe inbranding in staal, inert argon reageert nergens mee en past bij aluminium.',
+          ],
+          simpler: [
+            'Een naaimachine trekt steeds nieuwe draad van de klos, en dezelfde machine werkt met elke soort garen. Zo voert een MIG/MAG-machine de draad door, en het gas bepaalt hoe de boog zich gedraagt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tig',
+          title: 'TIG met wolfraam en staaf',
+          teach: [
+            'TIG: een puntige elektrode van wolfraam, een metaal dat pas rond 3.400 °C smelt en dus vast blijft; een losse lasstaaf die de lasser met de hand in het smeltbad dipt, en zuiver argon. De lasser regelt de warmte met een voetpedaal. Het is langzamer, vaak drie tot vijf keer, maar schoon en precies.\n\nTIG gebruik je voor rvs-leidingen (roestvast staal) in voeding en farma, dunne plaat, aluminium en de grondlaag: de eerste laag onderin een pijplas. Een goede TIG-lasser is schaars en goed betaald.',
+          ],
+          why: [
+            'De wolfraamelektrode smelt niet af, dus de boog levert alleen warmte. De lasser voegt metaal zelf toe met een staaf en stuurt de warmte met een pedaal: dat is traag, maar je beheerst elk detail.',
+          ],
+          simpler: [
+            'Een schilder met een fijn penseel gaat langzamer dan met een roller, maar de rand wordt strak en netjes. TIG is dat penseel: je werkt traag met je handen en een voetpedaal, en krijgt daarvoor een schone, precieze las.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmte per millimeter las',
+          teach: [
+            'Booglasenergie is de warmte per millimeter las, in kJ/mm (kilojoule per mm): volt × ampère × 60 / (lassnelheid × 1.000), met de lassnelheid, hoe snel de toorts langs de naad gaat, in mm per minuut. De warmte-inbreng is booglasenergie maal het deel van de warmte dat echt in het werkstuk komt: 0,8 voor MAG, 0,6 voor TIG.\n\nTe veel warmte laat het werkstuk kromtrekken en verbreedt de WBZ, de warmtebeïnvloede zone: staal naast de las dat heet werd en verzwakte. Te weinig en de las smelt niet in.',
+          ],
+          why: [
+            'De boog levert steeds dezelfde warmte per seconde. Gaat de toorts langzamer, dan zakt die warmte in een korter stuk naad en wordt het staal daar heter en breder verhit.',
+          ],
+          simpler: [
+            'Beweeg een strijkijzer langzaam over een shirt, dan wordt de stof heet, en blijft het te lang liggen, dan verschroeit de stof. Gaat het te snel, dan merk je niets. Een las wil net genoeg warmte: te veel trekt krom, te weinig smelt niet in.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'robot',
+          title: 'Poreuze lassen in de robotcel',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een robot MAG-last een beugel op 24 V, 220 A en een lassnelheid van 400 mm per minuut. Booglasenergie = 24 × 220 × 60 / (400 × 1.000) = 0,79 kJ/mm. Maal het MAG-rendement van 0,8 geeft een warmte-inbreng van 0,63 kJ/mm, binnen de 0,5 tot 0,9 kJ/mm die de lasmethode (het vastgelegde recept voor deze las) toestaat.\n\nOp dinsdag raakt de gasslang achter de robot geknikt en zakt het gasdebiet van 15 naar 5 liter per minuut. Binnen een uur zitten de lassen vol poriën (gasbelletjes).\n\nDe oplossing: een gasdebietsensor die de robot stopt zodra het debiet onder de 10 liter per minuut zakt.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot MAG-last een beugel op 24 V, 220 A en een lassnelheid van 400 mm per minuut. Booglasenergie = 24 × 220 × 60 / (400 × 1.000) = 0,79 kJ/mm. Maal het MAG-rendement van 0,8 geeft een warmte-inbreng van 0,63 kJ/mm, binnen de 0,5 tot 0,9 kJ/mm die de lasmethode (het vastgelegde recept voor deze las) toestaat.\n\nOp dinsdag raakt de gasslang achter de robot geknikt en zakt het gasdebiet van 15 naar 5 liter per minuut. Binnen een uur zitten de lassen vol poriën (gasbelletjes).\n\nDe oplossing: een gasdebietsensor die de robot stopt zodra het debiet onder de 10 liter per minuut zakt.',
-      },
       said: 'Wat engineers zeggen: “Dat is porositeit, gasbelletjes, over de hele naad. Check eerst het gas: het debiet, het gasmondstuk (het koperen kapje dat het gas richt), tocht van de deur. Negen van de tien keer is het het gas.”',
       recall: [
         {
-          q: 'Een las loopt op 25 V, 200 A en een lassnelheid van 300 mm per minuut. Met booglasenergie = V × A × 60 / (snelheid × 1.000): wat is de booglasenergie, in kJ per mm las?',
-          number: 1,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '25 × 200 × 60 / (300 × 1.000) = 300.000 / 300.000 = 1,0 kJ/mm.',
+          q: 'Een stalen plaat is na het lassen krom getrokken en de zone naast de las is breed. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Het beschermgas was inert in plaats van actief',
+            'De lasdraad was te dun voor de toorts',
+            'Er ging te veel warmte per millimeter las in',
+            'De las is te snel gestold',
+          ],
+          answer: 'Er ging te veel warmte per millimeter las in',
+          why: 'Meer warmte per millimeter verhit een bredere strook staal en laat het bij het afkoelen meer krimpen. Daardoor trekt het werkstuk krom en wordt de WBZ breed.',
         },
         {
           q: 'Welk proces is de gebruikelijke keuze voor rvs-leidingwerk in een zuivelfabriek, waar de binnenkant van de las glad en schoon moet zijn?',
-          options: ['MAG', 'TIG', 'Puntlassen', 'Lassen met gevulde draad (MAG met een draad vol poeder)'],
-          answer: 'TIG',
+          options: ['MAG-lassen', 'TIG-lassen', 'Puntlassen', 'Lassen met gevulde draad'],
+          answer: 'TIG-lassen',
           why: 'TIG geeft schone, precieze lassen met een gladde binnenkant, en dat vraagt hygiënisch leidingwerk.',
         },
         {
           q: 'Wat is de belangrijkste taak van het beschermgas?',
-          options: ['De toorts koelen', 'De boog feller maken', 'Het werkstuk schoonmaken voor het lassen', 'De lucht weghouden van het smeltbad'],
+          options: [
+            'De toorts koelen',
+            'De boog feller maken',
+            'Het werkstuk schoonmaken voor het lassen',
+            'De lucht weghouden van het smeltbad',
+          ],
           answer: 'De lucht weghouden van het smeltbad',
           why: 'Zuurstof en stikstof in het smeltbad geven porositeit en brosse lassen.',
         },
@@ -52,6 +137,47 @@ export default {
           options: ['Argon', 'Zuiver CO₂', 'Argon met 18% CO₂', 'Zuurstof'],
           answer: 'Argon',
           why: 'Aluminium vraagt een inert gas; een actief gas reageert ermee en laat oxide (een hard, roestachtig huidje) in de las achter.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Elektrode', 'De draad of staaf waar de stroom doorheen gaat'],
+            ['Smeltbad', 'Het plasje gesmolten metaal dat stolt tot de las'],
+            ['Toevoegmateriaal', 'Extra metaal dat de naad vult'],
+            ['Basismateriaal', 'De delen die je aan elkaar last'],
+          ],
+          why: 'De elektrode voert de stroom, het smeltbad is het vloeibare plasje, het toevoegmateriaal vult de naad en het basismateriaal zijn de delen zelf.',
+        },
+        {
+          q: 'Een handlasser last MAG in een open hal. Zodra de grote deur openstaat ploft de boog en zitten er gasbelletjes in de las. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'De draad is te dik voor de machine',
+            'Tocht blaast het beschermgas weg',
+            'De lasser last te langzaam',
+            'De wolfraamelektrode is versleten',
+          ],
+          answer: 'Tocht blaast het beschermgas weg',
+          why: 'Een tochtstroom duwt het beschermgas weg, waarna lucht bij het smeltbad komt. Zuurstof en stikstof laten gasbelletjes achter en laten de boog ploffen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke tekenen wijzen op te weinig beschermgas bij MAG? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De boog ploft en er vliegen veel spatten',
+            'Gasbelletjes (porositeit) in de las',
+            'De boog knettert gelijkmatig, als spek in de pan',
+            'Een bros geworden las door zuurstof en stikstof',
+            'Een wolfraamelektrode die wegsmelt',
+          ],
+          answers: [
+            'De boog ploft en er vliegen veel spatten',
+            'Gasbelletjes (porositeit) in de las',
+            'Een bros geworden las door zuurstof en stikstof',
+          ],
+          why: 'Te weinig gas laat lucht bij het bad: dat geeft een ploppende boog met spatten, gasbelletjes en een brosse las. Een gelijkmatig knetterende boog is juist het teken van een goede instelling.',
         },
       ],
       situation: {
@@ -66,12 +192,30 @@ export default {
       },
       sayIt: 'Leg een projectmanager in 60 seconden het verschil uit tussen MIG/MAG en TIG en waar je welke gebruikt.',
       terms: [
-        { term: 'MIG/MAG', def: 'Booglassen met een draad die continu wordt aangevoerd en ook het toevoegmateriaal is; inert gas (MIG, voor aluminium) of actief gas (MAG, voor staal).' },
-        { term: 'TIG', def: 'Booglassen met een wolfraamelektrode die niet afsmelt en een losse lasstaaf, met de hand toegevoegd.' },
-        { term: 'Smeltbad', def: 'Het plasje gesmolten metaal onder de boog dat stolt tot de las.' },
-        { term: 'Beschermgas', def: 'Gas dat uit de toorts stroomt en de lucht weghoudt van het smeltbad.' },
-        { term: 'Booglasenergie', def: 'Warmte per mm las: volt × ampère × 60 / (lassnelheid × 1.000), in kJ/mm.' },
-        { term: 'WBZ', def: 'Warmtebeïnvloede zone (Engels: HAZ): het metaal naast de las dat heet werd en veranderde, vaak zwakker of brosser.' },
+        {
+          term: 'MIG/MAG',
+          def: 'Booglassen met een draad die continu wordt aangevoerd en ook het toevoegmateriaal is; inert gas (MIG, voor aluminium) of actief gas (MAG, voor staal).',
+        },
+        {
+          term: 'TIG',
+          def: 'Booglassen met een wolfraamelektrode die niet afsmelt en een losse lasstaaf, met de hand toegevoegd.',
+        },
+        {
+          term: 'Smeltbad',
+          def: 'Het plasje gesmolten metaal onder de boog dat stolt tot de las.',
+        },
+        {
+          term: 'Beschermgas',
+          def: 'Gas dat uit de toorts stroomt en de lucht weghoudt van het smeltbad.',
+        },
+        {
+          term: 'Booglasenergie',
+          def: 'Warmte per mm las: volt × ampère × 60 / (lassnelheid × 1.000), in kJ/mm.',
+        },
+        {
+          term: 'WBZ',
+          def: 'Warmtebeïnvloede zone (Engels: HAZ): het metaal naast de las dat heet werd en veranderde, vaak zwakker of brosser.',
+        },
       ],
     },
     {
@@ -87,43 +231,149 @@ export default {
           why: 'Een MAG-stroombron houdt de spanning vast; meer draad per minuut trekt meer stroom.',
         },
       ],
-      teach: [
-        'Een MAG-lasser heeft vier knoppen: de draadsnelheid (meters draad per minuut de toorts in), de spanning, de lassnelheid (hoe snel de toorts langs de naad gaat) en de vrije draadlengte (stick-out): het stukje draad tussen contactbuis (het koperen buisje dat de stroom op de draad zet) en boog, zo’n 10 tot 20 mm.\n\nDe stroombron houdt de spanning vast en de stroom volgt de draad: meer draad per minuut trekt meer ampère. Lassers zeggen “draad omhoog” voor meer stroom. De spanning bepaalt de booglengte: hoger is langer, breder en platter.',
-        'Hoe het metaal van de draad naar het smeltbad gaat, heet de druppelovergang (metal transfer). Bij lage instellingen krijg je een kortsluitboog: de draad tikt tientallen keren per seconde in het smeltbad. Weinig warmte, dus goed voor dunne plaat en lassen in positie, tegen de wand of boven het hoofd.\n\nBij hoge stroom en argonrijk gas krijg je een sproeiboog: een fijne straal druppeltjes, diepe inbranding en veel lasmetaal, maar alleen vlak of horizontaal. Moderne machines hebben ook een pulsboog (pulsed arc), die tussen hoog en laag wisselt.',
-        'De warmte-inbreng is de booglasenergie, de warmte per mm las, maal het rendement van het proces: 0,8 voor MAG, 0,6 voor TIG, volgens EN 1011-1. De lassnelheid is de sterkste knop: halveer je de snelheid bij dezelfde volt en ampère, dan verdubbelt de warmte-inbreng.\n\nDe lasmethode geeft een bereik, en de lascoördinator, verantwoordelijk voor de laskwaliteit, controleert dat met een meter of in het robotlog. Meet de spanning dicht bij de boog: lange kabels geven verlies.',
-        'De neersmeltsnelheid is hoeveel kilo lasmetaal er per uur bij komt. Bij massieve draad reken je die uit: draaddoorsnede (π/4 × diameter²) × draadsnelheid × dichtheid, voor staal 7,85 gram per cm³. Trek er een paar procent af voor spatten.\n\nDit getal betaalt de productiemanager: het bepaalt hoe lang een meter las duurt. Een grotere las vraagt meer kilo’s, dus meer tijd en meer warmte.',
+      parts: [
+        {
+          id: 'knobs',
+          title: 'De vier knoppen van MAG',
+          teach: [
+            'Een MAG-lasser heeft vier knoppen: de draadsnelheid (meters draad per minuut de toorts in), de spanning, de lassnelheid (hoe snel de toorts langs de naad gaat) en de vrije draadlengte (stick-out): het stukje draad tussen contactbuis (het koperen buisje dat de stroom op de draad zet) en boog, zo’n 10 tot 20 mm.\n\nDe stroombron houdt de spanning vast en de stroom volgt de draad: meer draad per minuut trekt meer ampère. Lassers zeggen “draad omhoog” voor meer stroom. De spanning bepaalt de booglengte: hoger is langer, breder en platter.',
+          ],
+          why: [
+            'De stroombron houdt de spanning vast en laat de stroom de draad volgen. Meer draad per minuut trekt dus meer stroom, en de spanning bepaalt hoe lang en breed de boog staat.',
+          ],
+          simpler: [
+            'Een waterkraan op vaste druk geeft meer water naarmate je hem verder opendraait. De draadsnelheid is die kraan voor de stroom: meer draad per minuut, meer stroom. De spanning is de druk die bepaalt hoe de straal loopt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'transfer',
+          title: 'Hoe het metaal overgaat',
+          teach: [
+            'Hoe het metaal van de draad naar het smeltbad gaat, heet de druppelovergang (metal transfer). Bij lage instellingen krijg je een kortsluitboog: de draad tikt tientallen keren per seconde in het smeltbad. Weinig warmte, dus goed voor dunne plaat en lassen in positie, tegen de wand of boven het hoofd.\n\nBij hoge stroom en argonrijk gas krijg je een sproeiboog: een fijne straal druppeltjes, diepe inbranding en veel lasmetaal, maar alleen vlak of horizontaal. Moderne machines hebben ook een pulsboog (pulsed arc), die tussen hoog en laag wisselt.',
+          ],
+          why: [
+            'Bij lage instelling raakt de draad het bad en schiet de stroom de draadpunt steeds los, met weinig warmte. Bij hoge stroom en argonrijk gas is de boog zo heet dat een fijne druppelstraal loskomt.',
+          ],
+          simpler: [
+            'Een spuitbus die je kort indrukt, geeft losse klodders, rustig en met weinig verf. Houd je hem helemaal ingedrukt, dan komt er een fijne nevel die diep en overal in trekt. Zo verschillen kortsluitboog en sproeiboog.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'speed',
+          title: 'Lassnelheid en warmte-inbreng',
+          teach: [
+            'De warmte-inbreng is de booglasenergie, de warmte per mm las, maal het rendement van het proces: 0,8 voor MAG, 0,6 voor TIG, volgens EN 1011-1. De lassnelheid is de sterkste knop: halveer je de snelheid bij dezelfde volt en ampère, dan verdubbelt de warmte-inbreng.\n\nDe lasmethode geeft een bereik, en de lascoördinator, verantwoordelijk voor de laskwaliteit, controleert dat met een meter of in het robotlog. Meet de spanning dicht bij de boog: lange kabels geven verlies.',
+          ],
+          why: [
+            'Warmte-inbreng is warmte per millimeter naad: dezelfde boogwarmte over minder naad is meer warmte per millimeter. Het rendement houdt rekening met boogwarmte die het werkstuk niet in gaat.',
+          ],
+          simpler: [
+            'Een föhn die je langzaam langs een natte muur beweegt, droogt elke plek flink uit. Ga je snel, dan blijft er veel nat. Lassnelheid werkt net zo: hoe langzamer de toorts, hoe meer warmte op elk stukje naad.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'deposit',
+          title: 'Hoeveel lasmetaal per uur',
+          teach: [
+            'De neersmeltsnelheid is hoeveel kilo lasmetaal er per uur bij komt. Die hangt van drie dingen af: hoe dik de draad is, hoeveel meter draad per minuut de toorts in gaat en hoe zwaar het metaal is. Bij massieve draad gaat een paar procent verloren aan spatten.\n\nDit getal betaalt de productiemanager: het bepaalt hoe lang een meter las duurt. Een grotere las vraagt meer kilo’s, dus meer tijd en meer warmte.',
+          ],
+          why: [
+            'Wat de draad bijdraagt is zijn doorsnede maal de lengte die per minuut binnenkomt, en dat is volume. Volume maal dichtheid geeft gewicht, minus de spatten die niet in de las komen.',
+          ],
+          simpler: [
+            'Met een lijmpistool komt er meer lijm uit naarmate je harder knijpt, en een dikker mondstuk geeft een dikkere streep. Zo bepalen draaddikte en draadsnelheid hoeveel lasmetaal er per uur bij komt, en dus hoe lang een naad duurt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een robot last een hoeklas met een keeldoorsnede van 5 mm (a5) met draad van 1,2 mm op een draadsnelheid van 10 m per minuut. Dat is zo’n 5 kg lasmetaal per uur, na spatverlies. Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter, dus de robot haalt een lassnelheid van zo’n 420 mm per minuut.\n\nHet robotlog toont 29 V en 300 A. Dat geeft een warmte-inbreng van ongeveer 1,0 kJ/mm. Zou de productieleider de lassnelheid verhogen zonder de draad mee te laten gaan, dan komt dezelfde hoeveelheid metaal over meer lengte en wordt de las kleiner.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot last een hoeklas met een keeldoorsnede van 5 mm (a5) met draad van 1,2 mm op een draadsnelheid van 10 m per minuut. Draaddoorsnede: π/4 × 1,2² = 1,13 mm². Per minuut: 1,13 × 10.000 mm = 11.300 mm³ = 11,3 cm³, maal 7,85 = 89 gram, dus 5,3 kg per uur. Na spatverlies zo’n 5 kg per uur, 83 gram per minuut.\n\nEen a5-hoeklas heeft een doorsnede van ongeveer a² = 25 mm², dus 25 cm³ en 196 gram per meter. 196 / 83 = 2,4 minuten per meter: een lassnelheid van zo’n 420 mm per minuut.\n\nHet robotlog toont 29 V en 300 A. Booglasenergie = 29 × 300 × 60 / (420 × 1.000) = 1,24 kJ/mm; maal 0,8 is de warmte-inbreng 1,0 kJ/mm.',
-      },
       said: 'Wat lassers zeggen: “Hij staat op tien meter draad en negenentwintig volt, mooie sproeiboog. Wil je sneller lassen, dan moet de draad omhoog, anders wordt je hoeklas te klein.”',
       recall: [
         {
-          q: 'Massieve stalen draad van 1,0 mm loopt op 8 m per minuut. Draaddoorsnede = π/4 × d², dichtheid 7,85 g/cm³, geen spatverlies. Hoeveel kilo lasmetaal per uur is dat?',
-          number: 2.96,
-          tolerance: 0.05,
-          unit: 'kg/h',
-          why: 'π/4 × 1,0² = 0,785 mm²; × 8.000 mm = 6.283 mm³ = 6,28 cm³ per minuut; × 7,85 = 49,3 g per minuut; × 60 = 2,96 kg per uur.',
+          q: 'Een lasser wil per uur meer lasmetaal neerleggen met dezelfde draad. Wat doet hij?',
+          options: [
+            'Het gasdebiet omhoog zetten',
+            'De draadsnelheid omhoog, voor meer draad per minuut',
+            'De lassnelheid omhoog zetten',
+            'Een stroombron met lagere spanning kiezen',
+          ],
+          answer: 'De draadsnelheid omhoog, voor meer draad per minuut',
+          why: 'Het lasmetaal komt uit de draad, dus meer draad per minuut is meer lasmetaal per uur. Sneller lassen verdeelt dezelfde draad juist over meer naad.',
         },
         {
-          q: 'Een MAG-las loopt op 28 V, 250 A en 350 mm per minuut. Warmte-inbreng = 0,8 × V × A × 60 / (snelheid × 1.000). Wat is de warmte-inbreng, in kJ/mm?',
-          number: 0.96,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '28 × 250 × 60 = 420.000; / 350.000 = 1,2 kJ/mm booglasenergie; × 0,8 = 0,96 kJ/mm.',
+          q: 'Wat is de warmte-inbreng bij MAG ten opzichte van de booglasenergie?',
+          options: [
+            'Gelijk: de boogwarmte gaat helemaal het werkstuk in',
+            'Hoger, omdat de draad extra warmte meebrengt',
+            'Lager: de booglasenergie maal 0,8',
+            'Even hoog bij MAG en TIG, het proces maakt niet uit',
+          ],
+          answer: 'Lager: de booglasenergie maal 0,8',
+          why: 'Een deel van de boogwarmte gaat verloren aan de omgeving. Voor MAG rekent EN 1011-1 met een rendement van 0,8 en voor TIG met 0,6.',
         },
         {
           q: 'De lasser gaat van 400 naar 200 mm per minuut, met dezelfde volt en ampère. Wat gebeurt er met de warmte-inbreng?',
-          options: ['Die halveert', 'Die blijft gelijk', 'Die verdubbelt', 'Die wordt vier keer zo groot'],
+          options: [
+            'Die halveert',
+            'Die blijft gelijk',
+            'Die verdubbelt',
+            'Die wordt vier keer zo groot',
+          ],
           answer: 'Die verdubbelt',
           why: 'De warmte-inbreng is omgekeerd evenredig met de lassnelheid: half zo snel is twee keer zoveel warmte per mm.',
         },
         {
           q: 'Een lasser moet plaat van 1,5 mm verticaal tegen een wand lassen. Welke druppelovergang past?',
-          options: ['Sproeiboog', 'Kortsluitboog', 'Grote druppels met veel spatten', 'Maakt niet uit'],
-          answer: 'Kortsluitboog',
+          options: [
+            'Sproeiboog, met diepe inbranding',
+            'Kortsluitboog, met weinig warmte',
+            'Een boog met grote druppels en spatten',
+            'De boogsoort maakt voor dunne plaat niets uit',
+          ],
+          answer: 'Kortsluitboog, met weinig warmte',
           why: 'De kortsluitboog geeft weinig warmte en een klein, beheersbaar smeltbad: goed voor dunne plaat en lassen in positie.',
+        },
+        {
+          q: 'Een MAG-lasser ziet dat de las smal en hoog ligt met een korte boog. Aan welke knop draait hij om de boog langer en de las breder en platter te maken?',
+          options: [
+            'De spanning omhoog',
+            'De draadsnelheid omhoog',
+            'De lassnelheid omhoog',
+            'Het gasdebiet omhoog',
+          ],
+          answer: 'De spanning omhoog',
+          why: 'De spanning bepaalt de booglengte: een hogere spanning geeft een langere boog en dus een bredere, platte las. De draadsnelheid verandert vooral de stroom.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke knop aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Draadsnelheid', 'Bepaalt de stroom'],
+            ['Spanning', 'Bepaalt de booglengte'],
+            ['Lassnelheid', 'Bepaalt de warmte per millimeter naad'],
+            ['Vrije draadlengte', 'Het stukje draad tussen contactbuis en boog'],
+          ],
+          why: 'De draadsnelheid stuurt de stroom en de spanning de booglengte. De lassnelheid verdeelt de warmte over de naad en de vrije draadlengte is het draadstuk tussen contactbuis en boog.',
+        },
+        {
+          q: 'Wat hoort bij de sproeiboog? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De draad tikt telkens in het smeltbad',
+            'Hoge stroom en een argonrijk gas',
+            'Een fijne straal druppeltjes',
+            'Lassen boven het hoofd',
+          ],
+          answers: ['Hoge stroom en een argonrijk gas', 'Een fijne straal druppeltjes'],
+          why: 'De sproeiboog hoort bij hoge stroom en argonrijk gas, met een fijne druppelstraal en diepe inbranding. Het tikken van de draad en lassen in positie horen bij de kortsluitboog.',
         },
       ],
       situation: {
@@ -138,11 +388,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit welke knoppen een MAG-lasser heeft en waarom de lassnelheid zo belangrijk is.',
       terms: [
-        { term: 'Draadsnelheid', def: 'Hoeveel meter lasdraad per minuut de toorts in gaat; bij MAG bepaalt die de stroom.' },
-        { term: 'Kortsluitboog', def: 'Druppelovergang bij lage instellingen: de draad tikt steeds in het smeltbad. Weinig warmte, goed voor dunne plaat en lassen in positie.' },
-        { term: 'Sproeiboog', def: 'Druppelovergang bij hoge stroom: een fijne straal druppels, diepe inbranding, alleen vlak of horizontaal.' },
-        { term: 'Warmte-inbreng', def: 'Booglasenergie maal het procesrendement (0,8 MAG, 0,6 TIG): de warmte per mm die echt in het werkstuk komt, in kJ/mm.' },
-        { term: 'Neersmeltsnelheid', def: 'Hoeveel kilo lasmetaal er per uur bij komt; bepaalt hoe lang een meter las duurt.' },
+        {
+          term: 'Draadsnelheid',
+          def: 'Hoeveel meter lasdraad per minuut de toorts in gaat; bij MAG bepaalt die de stroom.',
+        },
+        {
+          term: 'Kortsluitboog',
+          def: 'Druppelovergang bij lage instellingen: de draad tikt steeds in het smeltbad. Weinig warmte, goed voor dunne plaat en lassen in positie.',
+        },
+        {
+          term: 'Sproeiboog',
+          def: 'Druppelovergang bij hoge stroom: een fijne straal druppels, diepe inbranding, alleen vlak of horizontaal.',
+        },
+        {
+          term: 'Warmte-inbreng',
+          def: 'Booglasenergie maal het procesrendement (0,8 MAG, 0,6 TIG): de warmte per mm die echt in het werkstuk komt, in kJ/mm.',
+        },
+        {
+          term: 'Neersmeltsnelheid',
+          def: 'Hoeveel kilo lasmetaal er per uur bij komt; bepaalt hoe lang een meter las duurt.',
+        },
       ],
     },
     {
@@ -153,50 +418,155 @@ export default {
       pre: [
         {
           q: 'Een lasmethode is gekwalificeerd op een proefplaat van 12 mm. Mag je er zonder meer platen van 30 mm mee lassen?',
-          options: ['Ja, een lasmethode geldt voor elke dikte', 'Nee, de kwalificatie dekt een diktebereik, en 30 mm valt erbuiten', 'Ja, als de lasser ervaren is', 'Alleen met een andere draad'],
+          options: [
+            'Ja, een lasmethode geldt voor elke dikte',
+            'Nee, de kwalificatie dekt een diktebereik, en 30 mm valt erbuiten',
+            'Ja, als de lasser ervaren is',
+            'Alleen met een andere draad',
+          ],
           answer: 'Nee, de kwalificatie dekt een diktebereik, en 30 mm valt erbuiten',
           why: 'Een kwalificatie geldt voor een bereik rond de geteste situatie, voor dikte tot zo’n twee keer de proefplaat.',
         },
       ],
-      teach: [
-        'Of een las sterk en taai genoeg is, kun je achteraf niet volledig meten. Daarom leggen normen het vooraf vast. Een voorlopige lasmethode, de pLMB, beschrijft hoe je het wilt doen. Daarmee wordt een proefstuk gelast en getest volgens ISO 15614-1: visueel, NDO (niet-destructief onderzoek), trek-, buig- en macroproeven, soms kerfslag (impact test) en hardheid.\n\nKeurt het lab het goed, dan heb je een LMK, het testbewijs. Daaruit volgt de LMB (ISO 15609-1), het recept bij de werkplek. Voor licht werk bestaan kortere routes, zoals een standaardlasmethode (ISO 15612).',
-        'Een LMK geldt niet voor alles. Elke essentiële variabele, zoals proces, materiaalgroep, toevoegmateriaal, gas, positie, dikte en voorwarmen, heeft een geldigheidsgebied rond de geteste waarde. Ga je erbuiten, dan moet er een nieuwe test komen.\n\nVoorbeelden uit ISO 15614-1 (2017): een stompe proeflas in meerdere lagen dekt tot twee keer de proefdikte; een plaat van 12 mm dekt 3 tot 24 mm. Zijn er kerfslageisen, dan mag de warmte-inbreng tot 25% boven de test; met hardheidseisen tot 25% eronder.',
-        'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
-        'De lascoördinator (ISO 14731) is verantwoordelijk voor dit papierwerk: welke LMB bij welke las hoort, welke lasser welke las mag maken, welk materiaal en toevoegmateriaal er op de vloer ligt. Onder EN 1090-2 is hij verplicht vanaf uitvoeringsklasse EXC2, de tweede van vier strengheidsklassen voor staalconstructies.\n\nEen las die er goed uitziet maar niet gedekt is door een LMB of een geldig certificaat, kan bij een audit worden afgekeurd. Vraag dus: welke LMB hoort bij deze las, welke LMK zit erachter, en wie mag hem maken?',
+      parts: [
+        {
+          id: 'route',
+          title: 'Van proefstuk naar lasmethode',
+          teach: [
+            'Of een las sterk en taai genoeg is, kun je achteraf niet volledig meten. Daarom leggen normen het vooraf vast. Een voorlopige lasmethode, de pLMB, beschrijft hoe je het wilt doen. Daarmee wordt een proefstuk gelast en getest volgens ISO 15614-1: visueel, NDO (niet-destructief onderzoek), trek-, buig- en macroproeven, soms kerfslag (impact test) en hardheid.\n\nKeurt het lab het goed, dan heb je een LMK, het testbewijs. Daaruit volgt de LMB (ISO 15609-1), het recept bij de werkplek. Voor licht werk bestaan kortere routes, zoals een standaardlasmethode (ISO 15612).',
+          ],
+          why: [
+            'Je kunt een las achteraf niet volledig doormeten zonder hem kapot te maken. Daarom bewijs je vooraf op een proefstuk dat de methode een goede las geeft, en leg je die methode dan vast als recept.',
+          ],
+          simpler: [
+            'Een restaurant proefkookt een nieuw gerecht voordat het recept op de kaart komt. Zo gaat het met een lasmethode: eerst een proefstuk en testen, daarna het goedgekeurde recept naast de lasplek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'range',
+          title: 'Waar een LMK voor geldt',
+          teach: [
+            'Een LMK geldt niet voor alles. Elke essentiële variabele, zoals proces, materiaalgroep, toevoegmateriaal, gas, positie, dikte en voorwarmen, heeft een geldigheidsgebied rond de geteste waarde. Ga je erbuiten, dan moet er een nieuwe test komen.\n\nVoorbeelden uit ISO 15614-1 (2017): een stompe proeflas in meerdere lagen dekt tot twee keer de proefdikte; een plaat van 12 mm dekt 3 tot 24 mm. Zijn er kerfslageisen, dan mag de warmte-inbreng tot 25% boven de test; met hardheidseisen tot 25% eronder.',
+          ],
+          why: [
+            'Een proef bewijst alleen wat is getest en ongeveer wat daar dichtbij ligt. Ga je ver buiten dikte, gas of warmte van het proefstuk, dan weet niemand of de las nog sterk en taai genoeg is.',
+          ],
+          simpler: [
+            'Een jas in maat M past ook een beetje groter of kleiner, maar niet iemand die er veel groter of kleiner is. Een LMK werkt zo: hij dekt een bereik rond wat getest is, en daarbuiten moet je opnieuw passen.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'welder',
+          title: 'De gekwalificeerde lasser',
+          teach: [
+            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
+          ],
+          why: [
+            'Een lasser is alleen bewezen goed voor het proces, materiaal en de positie waarin hij examen deed. Blijft hij lang weg van dat werk, dan is dat bewijs verouderd en moet het opnieuw worden bevestigd.',
+          ],
+          simpler: [
+            'Met een rijbewijs mag je wat je geleerd hebt, maar wie jarenlang niet reed, moet weer oefenen. Een lassercertificaat vervalt op dezelfde manier als de lasser te lang niet meer lasde waarvoor hij is gekwalificeerd.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'coordinator',
+          title: 'De lascoördinator en de audit',
+          teach: [
+            'De lascoördinator (ISO 14731) is verantwoordelijk voor dit papierwerk: welke LMB bij welke las hoort, welke lasser welke las mag maken, welk materiaal en toevoegmateriaal er op de vloer ligt. Onder EN 1090-2 is hij verplicht vanaf uitvoeringsklasse EXC2, de tweede van vier strengheidsklassen voor staalconstructies.\n\nEen las die er goed uitziet maar niet gedekt is door een LMB of een geldig certificaat, kan bij een audit worden afgekeurd. Vraag dus: welke LMB hoort bij deze las, welke LMK zit erachter, en wie mag hem maken?',
+          ],
+          why: [
+            'Een goede las is niet genoeg: bij een audit moet je kunnen aantonen dat methode, lasser en materiaal bij elkaar passen. De coördinator houdt die koppeling bij, zodat het papier de las dekt.',
+          ],
+          simpler: [
+            'Bij de paspoortcontrole vergelijkt een douanier de pas met de persoon en het visum met de reis. De lascoördinator doet dat bij elke las: past de lasser, het materiaal en het recept bij elkaar, en klopt het op papier?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een LMK is gemaakt op een proefplaat van 12 mm S355, het gangbare constructiestaal, MAG, met een gemeten warmte-inbreng van 1,2 kJ/mm. De klant eist kerfslagwaarden (taaiheid, gemeten door gekerfde proefstaafjes stuk te slaan) bij −20 °C. Een nieuwe order vraagt platen van 22 mm, en de lassers willen op 1,6 kJ/mm lassen om minder lagen te hoeven leggen.\n\nDikte: de LMK dekt 3 tot 24 mm, dus de 22 mm is gedekt. Warmte-inbreng: met kerfslageisen mag je tot 25% boven de test, en dat is hier 1,5 kJ/mm.',
+            ask: 'Is 1,6 kJ/mm gedekt, en wat zijn de opties?',
+            reveal: 'Nee. 1,6 ligt boven de grens van 1,5 kJ/mm. Optie één: lassen binnen 1,5 kJ/mm, met een lagenplan dat daar past. Optie twee: een nieuwe LMK op hogere warmte-inbreng, met een proefplaat en labtests die weken kosten. De keuze hangt af van hoeveel lagen het scheelt en hoe snel de order moet starten.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een LMK is gemaakt op een proefplaat van 12 mm S355, het gangbare constructiestaal, MAG, met een gemeten warmte-inbreng van 1,2 kJ/mm. De klant eist kerfslagwaarden (taaiheid, gemeten door gekerfde proefstaafjes stuk te slaan) bij −20 °C. Een nieuwe order vraagt platen van 22 mm, en de lassers willen op 1,6 kJ/mm lassen om minder lagen te hoeven leggen.\n\nDikte: het bereik is 3 tot 2 × 12 = 24 mm. De 22 mm is gedekt.\n\nWarmte-inbreng: met kerfslageisen mag je tot 25% boven de test.',
-        ask: 'Is 1,6 kJ/mm gedekt, en wat zijn de opties?',
-        reveal: 'Nee. De bovengrens is 1,2 × 1,25 = 1,5 kJ/mm, en 1,6 valt erbuiten. Optie één: lassen binnen 1,5 kJ/mm, met een lagenplan dat daar past. Optie twee: een nieuwe LMK op hogere warmte-inbreng, met een proefplaat en labtests die weken kosten. De keuze hangt af van hoeveel lagen het scheelt en hoe snel de order moet starten.',
-      },
       said: 'Wat engineers zeggen: “Die LMB is gekwalificeerd op twaalf millimeter, dus we zijn gedekt tot vierentwintig. Deze order is dertig: dan hebben we eerst een nieuwe proefplaat nodig, niet achteraf.”',
       recall: [
         {
-          q: 'Een stompe proefplaat van 15 mm, gelast in meerdere lagen, is gekwalificeerd volgens ISO 15614-1. Tot welke plaatdikte dekt de LMK, in mm?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'mm',
-          why: 'De bovengrens is twee keer de proefdikte: 2 × 15 = 30 mm.',
+          q: 'Een LMK is gemaakt op een stompe proefplaat in meerdere lagen. Welke plaat valt buiten zijn dikterbereik?',
+          options: [
+            'Een plaat die iets dunner is dan de proefplaat',
+            'Een plaat die iets dikker is dan de proefplaat',
+            'Een plaat die ruim drie keer zo dik is als de proefplaat',
+            'Een plaat van dezelfde dikte als de proefplaat',
+          ],
+          answer: 'Een plaat die ruim drie keer zo dik is als de proefplaat',
+          why: 'Het dikterbereik loopt van iets onder de proefdikte tot ongeveer twee keer de proefdikte. Een plaat van ruim drie keer de proefdikte valt daar ver buiten.',
         },
         {
-          q: 'De LMK is gelast op 1,4 kJ/mm warmte-inbreng en er gelden kerfslageisen. Wat is de hoogste warmte-inbreng die je mag gebruiken, in kJ/mm?',
-          number: 1.75,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: 'Met kerfslageisen mag je tot 25% boven de test: 1,4 × 1,25 = 1,75 kJ/mm.',
+          q: 'De proefplaat is gelast op een bepaalde warmte-inbreng en er gelden kerfslageisen. Hoe zit het met de warmte-inbreng in productie?',
+          options: [
+            'Mag niet hoger dan een kwart boven de testwaarde',
+            'Mag vrij hoger, want warmte maakt de las sterker',
+            'Moet gelijk zijn aan de warmte-inbreng van de proef',
+            'Telt niet mee voor de kwalificatie',
+          ],
+          answer: 'Mag niet hoger dan een kwart boven de testwaarde',
+          why: 'Meer warmte maakt de las en WBZ grover en minder taai. Met kerfslageisen laat ISO 15614-1 daarom hooguit zo’n 25% boven de testwaarde toe.',
         },
         {
           q: 'Een lasser met een ISO 9606-1-certificaat heeft acht maanden niet met dit proces gelast. Wat betekent dat?',
-          options: ['Het certificaat blijft geldig tot de einddatum', 'Het certificaat is vervallen; hij moet opnieuw kwalificeren', 'Alleen de lascoördinator moet bijtekenen', 'Hij mag alleen nog hechtlassen'],
-          answer: 'Het certificaat is vervallen; hij moet opnieuw kwalificeren',
+          options: [
+            'Het certificaat blijft geldig tot de einddatum',
+            'Het is vervallen: hij moet opnieuw kwalificeren',
+            'De lascoördinator tekent bij en dan is het goed',
+            'Hij mag nog hechtlassen, meer niet',
+          ],
+          answer: 'Het is vervallen: hij moet opnieuw kwalificeren',
           why: 'Het certificaat moet elke zes maanden bevestigd worden; wie langer dan zes maanden niet binnen het bereik last, verliest het.',
         },
         {
           q: 'De productie wil van argon met 18% CO₂ overstappen op zuiver CO₂ bij een gekwalificeerde lasmethode. Wat checkt de lasingenieur?',
-          options: ['Niets, gas is gas', 'Alleen de prijs per fles', 'Of het gas een essentiële variabele is en de nieuwe gasgroep buiten het geldigheidsgebied valt', 'Of de lassers het gas prettig vinden'],
-          answer: 'Of het gas een essentiële variabele is en de nieuwe gasgroep buiten het geldigheidsgebied valt',
+          options: [
+            'Niets, gas is gas',
+            'Of de fles gas goedkoper wordt voor de lasmethode',
+            'Of de andere gasgroep buiten de LMK valt',
+            'Of de lassers het gas prettig vinden',
+          ],
+          answer: 'Of de andere gasgroep buiten de LMK valt',
           why: 'Het beschermgas is een essentiële variabele; een andere gasgroep vraagt vaak een nieuwe kwalificatie.',
+        },
+        {
+          q: 'Zet de route van een nieuwe lasmethode in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Een voorlopige lasmethode (pLMB) opstellen',
+            'Een proefstuk lassen volgens die methode',
+            'Het proefstuk in het lab testen',
+            'Bij goedkeuring de LMK en de LMB vastleggen',
+          ],
+          why: 'Je schrijft eerst op hoe je wilt lassen, last daarmee een proefstuk en laat het testen. Pas bij goedkeuring leg je het bewijs (de LMK) en het recept (de LMB) vast.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat wil je weten voordat een las gedekt is door het papierwerk? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Of de las visueel mooi is',
+            'Welke lasmethode (LMB) bij deze las hoort',
+            'Welke kwalificatie (LMK) erachter zit',
+            'Welke toorts de lasser gebruikt',
+            'Welke lasser deze las mag maken',
+          ],
+          answers: [
+            'Welke lasmethode (LMB) bij deze las hoort',
+            'Welke kwalificatie (LMK) erachter zit',
+            'Welke lasser deze las mag maken',
+          ],
+          why: 'Gedekt betekent dat de las bij een LMB hoort, dat een LMK die LMB onderbouwt en dat de lasser gekwalificeerd is voor deze las. Uiterlijk of toortskleur zegt daar niets over.',
         },
       ],
       situation: {
@@ -211,11 +581,26 @@ export default {
       },
       sayIt: 'Leg een directeur in 60 seconden uit waarom een goede las ook goed op papier moet staan.',
       terms: [
-        { term: 'pLMB', def: 'Voorlopige lasmethodebeschrijving (Engels pWPS): het recept dat je wilt testen, vóór de kwalificatie.' },
-        { term: 'Essentiële variabele', def: 'Een instelling of omstandigheid die, als je hem buiten het bereik verandert, een nieuwe kwalificatie vraagt: proces, materiaal, dikte, gas, positie.' },
-        { term: 'Geldigheidsgebied', def: 'Het bereik rond de geteste situatie waarvoor een LMK of lasserscertificaat geldt.' },
-        { term: 'ISO 9606-1', def: 'Norm voor het kwalificeren van lassers voor staal, per proces, materiaal, positie en dikte.' },
-        { term: 'Lascoördinator', def: 'Degene die verantwoordelijk is voor de laskwaliteit: lasmethodes, lassers, materialen (ISO 14731).' },
+        {
+          term: 'pLMB',
+          def: 'Voorlopige lasmethodebeschrijving (Engels pWPS): het recept dat je wilt testen, vóór de kwalificatie.',
+        },
+        {
+          term: 'Essentiële variabele',
+          def: 'Een instelling of omstandigheid die, als je hem buiten het bereik verandert, een nieuwe kwalificatie vraagt: proces, materiaal, dikte, gas, positie.',
+        },
+        {
+          term: 'Geldigheidsgebied',
+          def: 'Het bereik rond de geteste situatie waarvoor een LMK of lasserscertificaat geldt.',
+        },
+        {
+          term: 'ISO 9606-1',
+          def: 'Norm voor het kwalificeren van lassers voor staal, per proces, materiaal, positie en dikte.',
+        },
+        {
+          term: 'Lascoördinator',
+          def: 'Degene die verantwoordelijk is voor de laskwaliteit: lasmethodes, lassers, materialen (ISO 14731).',
+        },
       ],
     },
     {
@@ -227,35 +612,107 @@ export default {
       pre: [
         {
           q: 'Waarom krijgt dikke plaat eerder harde, scheurgevoelige lassen dan dunne plaat, bij dezelfde warmte-inbreng?',
-          options: ['Dikke plaat is van slechter staal', 'De massa trekt de warmte snel weg, dus de las koelt sneller af', 'Dikke plaat wordt altijd met TIG gelast', 'Dikke plaat bevat meer zink'],
+          options: [
+            'Dikke plaat is van slechter staal',
+            'De massa trekt de warmte snel weg, dus de las koelt sneller af',
+            'Dikke plaat wordt altijd met TIG gelast',
+            'Dikke plaat bevat meer zink',
+          ],
           answer: 'De massa trekt de warmte snel weg, dus de las koelt sneller af',
           why: 'Meer koud metaal rond de las werkt als koellichaam; snel afkoelen geeft een harde structuur.',
         },
       ],
-      teach: [
-        'Het staal naast de las, de WBZ (warmtebeïnvloede zone), wordt in seconden heet en koelt dan af. Hoe snel, bepaalt wat je krijgt. Engineers meten dat met t8/5: de tijd in seconden waarin de las afkoelt van 800 naar 500 °C.\n\nIs t8/5 kort, dan vormt zich martensiet: een hard, bros soort staal dat makkelijk scheurt. Is t8/5 heel lang, dan wordt de WBZ zacht en verliest hij taaiheid. Meer warmte-inbreng en voorwarmen verlengen t8/5; dikke plaat verkort hem, omdat de massa de warmte wegtrekt.',
-        'Hoe snel een staal hard wordt, vat je samen in het koolstofequivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in procent van het materiaalcertificaat (EN 1011-2 methode A).\n\nEen waterstofscheur heeft waterstof, een harde structuur en spanning tegelijk nodig; haal er één weg (droog waterstofarm toevoegmateriaal, voorwarmen, minder inklemming) en hij komt niet. Hij kan dagen later komen, dus de controle wacht een wachttijd af, vaak 16 tot 48 uur. EN 1011-2 bepaalt het voorwarmen uit CEV, dikte, waterstof en warmte-inbreng.',
-        'Austenitisch rvs, zoals 304 en 316, wordt niet hard en kent geen waterstofscheuren. Het zet wel zo’n 40% meer uit dan gewoon staal en geleidt warmte slecht, dus het trekt flink krom. Houd de tussenlaagtemperatuur laag, de temperatuur van de las voordat de volgende laag erop gaat; vaak geldt een maximum rond 150 °C.\n\nAanloopkleuren, de blauwe en bruine verkleuring naast de las, moeten eraf door beitsen (pickling) of borstelen, anders roest het daar. Pijp wordt aan de binnenkant met argon gespoeld.',
-        'Aluminium geleidt warmte goed en heeft een oxidehuid die pas rond 2.050 °C smelt, ver boven het metaal (660 °C): borstelen en ontvetten vlak voor het lassen. Vocht geeft poriën.\n\nVeredelde legeringen zoals 6082-T6 verliezen in de WBZ flink sterkte: ontwerpers rekenen daar volgens Eurocode 9 met ongeveer de helft van de vloeigrens. Een extra las “voor de zekerheid” maakt een aluminium frame dus zwakker. Vraag bij elk lastig materiaal: welke norm bepaalt het voorwarmen, en wie heeft dat uitgerekend?',
+      parts: [
+        {
+          id: 'cooling',
+          title: 'Afkoeltijd en harde structuur',
+          teach: [
+            'Het staal naast de las, de WBZ (warmtebeïnvloede zone), wordt in seconden heet en koelt dan af. Hoe snel, bepaalt wat je krijgt. Engineers meten dat met t8/5: de tijd in seconden waarin de las afkoelt van 800 naar 500 °C.\n\nIs t8/5 kort, dan vormt zich martensiet: een hard, bros soort staal dat makkelijk scheurt. Is t8/5 heel lang, dan wordt de WBZ zacht en verliest hij taaiheid. Meer warmte-inbreng en voorwarmen verlengen t8/5; dikke plaat verkort hem, omdat de massa de warmte wegtrekt.',
+          ],
+          why: [
+            'Staal dat snel afkoelt, krijgt geen tijd om zacht te blijven en vormt een harde, brosse structuur. Dikke plaat trekt de warmte snel weg en koelt dus sneller dan dunne plaat, ook bij dezelfde warmte-inbreng.',
+          ],
+          simpler: [
+            'Hete karamel die je op een koude plaat giet, wordt snel hard en breekt als glas. Laat je hem langzaam afkoelen, dan blijft hij taaier. Zo gedraagt de las zich: hoe sneller hij afkoelt, hoe harder en brosser hij wordt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hydrogen',
+          title: 'Waterstofscheuren en CEV',
+          teach: [
+            'Hoe snel een staal hard wordt, vat je samen in het koolstofequivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in procent van het materiaalcertificaat (EN 1011-2 methode A).\n\nEen waterstofscheur heeft waterstof, een harde structuur en spanning tegelijk nodig; haal er één weg (droog waterstofarm toevoegmateriaal, voorwarmen, minder inklemming) en hij komt niet. Hij kan dagen later komen, dus de controle wacht een wachttijd af, vaak 16 tot 48 uur. EN 1011-2 bepaalt het voorwarmen uit CEV, dikte, waterstof en warmte-inbreng.',
+          ],
+          why: [
+            'Waterstof uit vocht en toevoegmateriaal lost op in het hete staal en trekt naar de harde zone. Daar bouwt het druk op en scheurt het harde materiaal onder spanning, soms pas na dagen.',
+          ],
+          simpler: [
+            'Een vuur heeft brandstof, zuurstof en hitte nodig. Haal er één weg en het dooft. Een waterstofscheur is hetzelfde: hij heeft waterstof, een harde structuur en spanning tegelijk nodig, en zonder één ervan komt hij niet.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'stainless',
+          title: 'Austenitisch rvs lassen',
+          teach: [
+            'Austenitisch rvs, zoals 304 en 316, wordt niet hard en kent geen waterstofscheuren. Het zet wel zo’n 40% meer uit dan gewoon staal en geleidt warmte slecht, dus het trekt flink krom. Houd de tussenlaagtemperatuur laag, de temperatuur van de las voordat de volgende laag erop gaat; vaak geldt een maximum rond 150 °C.\n\nAanloopkleuren, de blauwe en bruine verkleuring naast de las, moeten eraf door beitsen (pickling) of borstelen, anders roest het daar. Pijp wordt aan de binnenkant met argon gespoeld.',
+          ],
+          why: [
+            'Austenitisch rvs heeft een structuur die niet hard wordt, dus waterstofscheuren blijven weg. Het zet echter veel uit en geleidt warmte slecht, zodat de warmte lokaal blijft hangen en het werkstuk krom trekt.',
+          ],
+          simpler: [
+            'Hou een plastic liniaal boven een kaarsvlam en hij buigt alleen op de plek waar de warmte komt, want plastic geleidt warmte slecht. Rvs doet dat in mindere mate ook. Daarom houd je de warmte laag en wacht je tussen de lagen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium lassen',
+          teach: [
+            'Aluminium geleidt warmte goed en heeft een oxidehuid die pas rond 2.050 °C smelt, ver boven het metaal (660 °C): borstelen en ontvetten vlak voor het lassen. Vocht geeft poriën.\n\nVeredelde legeringen zoals 6082-T6 verliezen in de WBZ flink sterkte: ontwerpers rekenen daar volgens Eurocode 9 met ongeveer de helft van de vloeigrens. Een extra las “voor de zekerheid” maakt een aluminium frame dus zwakker. Vraag bij elk lastig materiaal: welke norm bepaalt het voorwarmen, en wie heeft dat uitgerekend?',
+          ],
+          why: [
+            'Aluminium is bedekt met een oxidehuid die pas veel boven het metaal zelf smelt, dus die moet er vooraf af. De veredeling die sterkte geeft, verdwijnt door de lashitte in de WBZ, en dus is die zone zwakker.',
+          ],
+          simpler: [
+            'Op een pan melk vormt zich een vliesje dat niet meesmelt: je schept het eerst weg. Aluminium heeft zo’n oxidehuidje, dus borstelen en ontvetten vlak voor het lassen. En de warmte maakt de zone naast de las zwakker.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'Voorwarmen bij een dikke ligger',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een kraanbouwer last ligger-flenzen van 40 mm S355. Het materiaalcertificaat geeft: C 0,17%, Mn 1,50%, Cr + Mo + V samen 0,10%, Ni + Cu samen 0,30%.\n\nCEV = 0,17 + 1,50/6 + 0,10/5 + 0,30/15.',
+            ask: 'Wat is de CEV, en wat betekent dat voor deze dikke plaat?',
+            reveal: 'CEV = 0,17 + 0,25 + 0,02 + 0,02 = 0,46. Dat is hoog voor S355, en met 40 mm plaat vraagt EN 1011-2 vrijwel zeker voorwarmen. Voorwarmen kost branders, gas en tijd per ligger. EN 1011-2 laat je ruilen: een waterstofarmere draad of een hogere warmte-inbreng binnen de LMB kan de voorwarmtemperatuur verlagen. Vraag de lasingenieur de berekening te laten zien.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kraanbouwer last ligger-flenzen van 40 mm S355. Het materiaalcertificaat geeft: C 0,17%, Mn 1,50%, Cr + Mo + V samen 0,10%, Ni + Cu samen 0,30%.\n\nCEV = 0,17 + 1,50/6 + 0,10/5 + 0,30/15.',
-        ask: 'Wat is de CEV, en wat betekent dat voor deze dikke plaat?',
-        reveal: 'CEV = 0,17 + 0,25 + 0,02 + 0,02 = 0,46. Dat is hoog voor S355, en met 40 mm plaat vraagt EN 1011-2 vrijwel zeker voorwarmen. Voorwarmen kost branders, gas en tijd per ligger. EN 1011-2 laat je ruilen: een waterstofarmere draad of een hogere warmte-inbreng binnen de LMB kan de voorwarmtemperatuur verlagen. Vraag de lasingenieur de berekening te laten zien.',
-      },
       said: 'Wat engineers zeggen: “Het is S690, die WBZ wordt snel hard. Voorwarmen blijft, draad uit de droogkast, en niet testen voordat de wachttijd voorbij is.”',
       recall: [
         {
-          q: 'Een staal heeft C 0,20%, Mn 1,20%, Cr + Mo + V = 0,15% en Ni + Cu = 0,15%. CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15. Wat is de CEV?',
-          number: 0.44,
-          tolerance: 0.01,
-          unit: '',
-          why: '0,20 + 0,20 + 0,03 + 0,01 = 0,44.',
+          q: 'Een staal heeft een hoge CEV en je last er een dikke plaat van. Wat verwacht je?',
+          options: [
+            'De WBZ blijft zacht, dus voorwarmen kan achterwege',
+            'Het geeft vanzelf minder waterstof in de las',
+            'Het wordt makkelijk hard, dus voorwarmen is nodig',
+            'Het lasmetaal wordt taaier zonder extra maatregelen',
+          ],
+          answer: 'Het wordt makkelijk hard, dus voorwarmen is nodig',
+          why: 'Een hoge CEV betekent dat het staal snel hard wordt bij afkoelen. Met dikke plaat erbij is de afkoeling snel, dus je voorwarmt om de structuur taaier te houden.',
         },
         {
-          q: 'Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
-          options: ['Waterstof, een harde structuur en spanning', 'Hoge stroom, lage spanning en tocht', 'Zink, olie en vocht', 'Dunne plaat, TIG en argon'],
+          q: 'Een lasingenieur zoekt waarom een las dagen na het lassen scheurde. Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
+          options: [
+            'Waterstof, een harde structuur en spanning',
+            'Zuurstof, een zachte structuur en tocht',
+            'Waterstof, een dunne plaat en veel argon',
+            'Een harde structuur, voorwarmen en droge draad',
+          ],
           answer: 'Waterstof, een harde structuur en spanning',
           why: 'Haal er één weg, met droog toevoegmateriaal, voorwarmen of minder inklemming, en de scheur komt niet.',
         },
@@ -267,9 +724,56 @@ export default {
         },
         {
           q: 'Een frame van aluminium 6082-T6 wordt gelast. Hoe sterk is de WBZ?',
-          options: ['Even sterk als het basismateriaal', 'Sterker, door de warmte', 'Flink zwakker: ontwerpers rekenen met ongeveer de helft', 'Alleen zwakker bij TIG'],
-          answer: 'Flink zwakker: ontwerpers rekenen met ongeveer de helft',
+          options: [
+            'Even sterk als het basismateriaal',
+            'Sterker, door de warmte',
+            'Flink zwakker, ongeveer de helft',
+            'Zwakker bij TIG, maar niet bij MIG',
+          ],
+          answer: 'Flink zwakker, ongeveer de helft',
           why: 'De warmte maakt de veredeling deels ongedaan; Eurocode 9 rekent voor 6082-T6 met ongeveer de helft van de vloeigrens.',
+        },
+        {
+          q: 'Wat geldt voor het lassen van austenitisch rvs zoals 304 en 316? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aanloopkleuren naast de las zijn onschadelijk',
+            'Het wordt niet hard en kent geen waterstofscheuren',
+            'Het zet flink uit en geleidt warmte slecht, dus het trekt krom',
+            'De tussenlaagtemperatuur moet laag blijven',
+            'Een pijp wordt aan de binnenkant met argon gespoeld',
+          ],
+          answers: [
+            'Het wordt niet hard en kent geen waterstofscheuren',
+            'Het zet flink uit en geleidt warmte slecht, dus het trekt krom',
+            'De tussenlaagtemperatuur moet laag blijven',
+            'Een pijp wordt aan de binnenkant met argon gespoeld',
+          ],
+          why: 'Austenitisch rvs wordt niet hard, maar zet veel uit en geleidt slecht, dus je houdt de tussenlaagtemperatuur laag. Aanloopkleuren moeten eraf en de binnenkant van een pijp spoel je met argon.',
+        },
+        {
+          q: 'Een bedrijf last dikke plaat van een staal met een lager CEV dan S355. Wat verandert er voor het voorwarmen?',
+          options: [
+            'Minder voorwarmen nodig, omdat het staal minder snel hard wordt',
+            'Meer voorwarmen nodig, omdat een lage CEV meer waterstof geeft',
+            'Hetzelfde, want de dikte beslist over het voorwarmen',
+            'Het voorwarmen vervalt, ook bij dikke plaat',
+          ],
+          answer: 'Minder voorwarmen nodig, omdat het staal minder snel hard wordt',
+          why: 'De CEV zegt hoe snel een staal hard wordt. Een lagere CEV geeft een zachtere WBZ, dus EN 1011-2 vraagt dan een lagere voorwarmtemperatuur of helemaal geen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderwerp aan wat je erbij moet weten.',
+          kind: 'match',
+          pairs: [
+            ['Dikke plaat', 'De massa trekt de warmte weg, dus de las koelt snel af'],
+            ['Waterstofscheur', 'Kan dagen later komen, dus de controle wacht een wachttijd'],
+            ['Austenitisch rvs', 'Wordt niet hard, maar trekt flink krom'],
+            ['Aluminium 6082-T6', 'Verliest sterkte in de WBZ'],
+          ],
+          why: 'Dikke plaat koelt snel, een waterstofscheur kan laat komen, rvs trekt krom zonder te harden en veredeld aluminium wordt in de WBZ zwakker.',
         },
       ],
       situation: {
@@ -284,11 +788,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom dik staal wordt voorgewarmd en wat er gebeurt als je het overslaat.',
       terms: [
-        { term: 't8/5', def: 'De afkoeltijd van de las van 800 naar 500 °C, in seconden; kort betekent hard en scheurgevoelig.' },
-        { term: 'Martensiet', def: 'Hard, bros soort staal dat ontstaat als staal snel afkoelt.' },
-        { term: 'Koolstofequivalent', def: 'CEV: één getal voor hoe snel een staal hard wordt bij lassen, uit koolstof en legeringselementen.' },
-        { term: 'Tussenlaagtemperatuur', def: 'De temperatuur van de las vlak voordat de volgende laag erop gaat; vaak met een minimum en een maximum.' },
-        { term: 'Aanloopkleuren', def: 'Blauwe en bruine verkleuring naast een rvs-las; moet eraf, anders roest het daar.' },
+        {
+          term: 't8/5',
+          def: 'De afkoeltijd van de las van 800 naar 500 °C, in seconden; kort betekent hard en scheurgevoelig.',
+        },
+        {
+          term: 'Martensiet',
+          def: 'Hard, bros soort staal dat ontstaat als staal snel afkoelt.',
+        },
+        {
+          term: 'Koolstofequivalent',
+          def: 'CEV: één getal voor hoe snel een staal hard wordt bij lassen, uit koolstof en legeringselementen.',
+        },
+        {
+          term: 'Tussenlaagtemperatuur',
+          def: 'De temperatuur van de las vlak voordat de volgende laag erop gaat; vaak met een minimum en een maximum.',
+        },
+        {
+          term: 'Aanloopkleuren',
+          def: 'Blauwe en bruine verkleuring naast een rvs-las; moet eraf, anders roest het daar.',
+        },
       ],
     },
     {

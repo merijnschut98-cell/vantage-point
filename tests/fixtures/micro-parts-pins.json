@@ -2051,6 +2051,33 @@
       "machining",
       "swap",
       "approval"
+    ],
+    "eng.joining.arc": [
+      "arc",
+      "gas",
+      "migmag",
+      "tig",
+      "heat",
+      "robot"
+    ],
+    "eng.joining.weldparams": [
+      "knobs",
+      "transfer",
+      "speed",
+      "deposit"
+    ],
+    "eng.joining.wps": [
+      "route",
+      "range",
+      "welder",
+      "coordinator"
+    ],
+    "eng.joining.metallurgy": [
+      "cooling",
+      "hydrogen",
+      "stainless",
+      "aluminium",
+      "beam"
     ]
   }
 }
