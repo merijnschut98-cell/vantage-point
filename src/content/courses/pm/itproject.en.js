@@ -8,22 +8,103 @@ export default {
       pre: [
         {
           q: 'A food plant asks its planners what the new MES must do. The list comes back with 240 lines, many of them “just like the old screen, but better”. What is the biggest risk of that list?',
-          options: ['It is too short to give the vendor a fair and complete price quote', 'Planners may not write requirements; that is the job of the IT department', 'It copies the old system instead of describing the new way of working', 'The vendor will refuse to read and price a list of more than 100 lines'],
+          options: [
+            'It is too short to give the vendor a fair and complete price quote',
+            'Planners may not write requirements; that is the job of the IT department',
+            'It copies the old system instead of describing the new way of working',
+            'The vendor will refuse to read and price a list of more than 100 lines',
+          ],
           answer: 'It copies the old system instead of describing the new way of working',
           why: 'A wish list built on the old screens rebuilds the old system, including its detours. Requirements should start from how the work will run after go-live.',
         },
       ],
-      teach: [
-        'A requirement is something the new system must do or must be, written so that you can check it later. It is the basis for the vendor’s quote, the tests and the acceptance.\n\nThere are two kinds. A functional requirement says what the system does: “The system blocks a batch that quality has not released.” A non-functional requirement says how well it does it: speed, availability, security. “A label prints within 3 seconds of the last box being weighed.”',
-        'Start from the process, not from the screens. First describe the to-be process: how the work will run after go-live, step by step. Then ask for each step what the system must do to support it.\n\nIf you start from the old system, you get a wish list: everything the old screens did plus every irritation of the last ten years. That rebuilds the old system with new colours, including its detours.',
-        'A good requirement is testable. “The system must be user-friendly” is not: nobody can say pass or fail. “After one hour of training, a new operator records a line stop in under 30 seconds” is.\n\nGive every requirement an ID, a source (who asked for it and why) and later a priority. The ID comes back in the test scripts and in the contract, so you can always trace where a line came from.',
-        'Requirements are written by the people who know the work, the planners, operators and quality staff, together with a business analyst: the person who translates between the business and IT and writes it down precisely.\n\nWatch out for solutions disguised as requirements. “We need an Excel export of all orders” is a solution. The real need may be: “The planner sees tomorrow’s orders per line with their materials.” The new system may meet that need without any Excel.',
-        'What often goes wrong: requirements are collected in two big workshops, nobody checks them against the to-be process, and the vendor quotes on 300 vague lines. Every vague line later becomes a discussion about whether something was “in scope”, the agreed content of the project.\n\nA sharp question for each requirement: “Which step or decision gets better because of this?” If nobody can answer, it is probably habit, not need.',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a requirement is',
+          teach: [
+            'A requirement is something the new system must do or must be, written so that you can check it later. It is the basis for the vendor’s quote, the tests and the acceptance.\n\nThere are two kinds. A functional requirement says what the system does: “The system blocks a batch that quality has not released.” A non-functional requirement says how well it does it: speed, availability, security. “A label prints within 3 seconds of the last box being weighed.”',
+          ],
+          why: [
+            'The supplier, the tester and the user all read the same line. Only if the line can be checked can they agree on what must be delivered.',
+          ],
+          simpler: [
+            'Think of the order slip at the kitchen shop. It lists which cabinets and which worktop are coming. The shop prices from it, the fitter builds from it, and on delivery the customer compares what it says with what hangs on the wall. What is not on the slip cannot be checked.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'process',
+          title: 'Start from the process',
+          teach: [
+            'Start from the process, not from the screens. First describe the to-be process: how the work will run after go-live, step by step. Then ask for each step what the system must do to support it.\n\nIf you start from the old system, you get a wish list: everything the old screens did plus every irritation of the last ten years. That rebuilds the old system with new colours, including its detours.',
+          ],
+          why: [
+            'The old system was built around the old way of working, detours included. Starting there writes those detours down again as requirements.',
+          ],
+          simpler: [
+            'Think of the move to the new house. Anyone who copies the old room layout puts the sofa against the wall where the stove used to stand, even though the stove is gone. Work out how you will live in the new house, then choose the furniture.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'testable',
+          title: 'A requirement you can test',
+          teach: [
+            'A good requirement is testable. “The system must be user-friendly” is not: nobody can say pass or fail. “After one hour of training, a new operator records a line stop in under 30 seconds” is.\n\nGive every requirement an ID, a source (who asked for it and why) and later a priority. The ID comes back in the test scripts and in the contract, so you can always trace where a line came from.',
+          ],
+          why: [
+            'With a line nobody can answer yes or no to, each party decides for itself whether it is met. That is where the argument comes from later. A number and a source show where the line came from.',
+          ],
+          simpler: [
+            'Think of the running race in the park. With “run as fast as you can” nobody can win or lose. With the finish line and the stopwatch everyone knows whether the time was made. The bib number on the shirt shows whose time it is.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'needs',
+          title: 'Need or solution?',
+          teach: [
+            'Requirements are written by the people who know the work, the planners, operators and quality staff, together with a business analyst: the person who translates between the business and IT and writes it down precisely.\n\nWatch out for solutions disguised as requirements. “We need an Excel export of all orders” is a solution. The real need may be: “The planner sees tomorrow’s orders per line with their materials.” The new system may meet that need without any Excel.',
+          ],
+          why: [
+            'A solution rules out other ways before anyone has written down the need. With the need on paper there is room for a better or cheaper way to meet it.',
+          ],
+          simpler: [
+            'Think of the bike shop. The customer asks for new brake pads, but the real complaint is that the bike squeaks. With the complaint, the mechanic can look for the cause, perhaps the chain. With only the brake pads asked for, the fix is already settled.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: requirements are collected in two big workshops, nobody checks them against the to-be process, and the vendor quotes on 300 vague lines. Every vague line later becomes a discussion about whether something was “in scope”, the agreed content of the project.\n\nA sharp question for each requirement: “Which step or decision gets better because of this?” If nobody can answer, it is probably habit, not need.',
+          ],
+          why: [
+            'Vague lines look harmless in a workshop. Only at quoting and building does it turn out that everyone reads something different into them, and then every explanation costs time and money.',
+          ],
+          simpler: [
+            'Think of clearing the garage for the new car. What is surplus goes out, then whatever belongs to nothing. What stays fits in the cupboards and has a place. A long wish list is cleaned the same way.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3: make it testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
+          },
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3: make it testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
-      },
       said: 'What you hear from a key user: “Just make sure it can do everything the old system could. Then we’ll talk about extras.”',
       recall: [
         {
@@ -35,21 +116,64 @@ export default {
         },
         {
           q: 'Which of these is a non-functional requirement?',
-          options: ['The order screen opens within 2 seconds for 50 users at once', 'The system blocks a batch that quality has not yet released for shipping', 'The system shows the planner tomorrow’s orders per line with their materials', 'The system creates a work order automatically as soon as a customer order comes in'],
+          options: [
+            'The order screen opens within 2 seconds for 50 users at once',
+            'The system blocks a batch that quality has not yet released for shipping',
+            'The system shows the planner tomorrow’s orders per line with their materials',
+            'The system creates a work order automatically as soon as a customer order comes in',
+          ],
           answer: 'The order screen opens within 2 seconds for 50 users at once',
           why: 'It says how well the system works (speed under load), not what it does. The other three describe functions.',
         },
         {
           q: 'Which requirement is testable?',
-          options: ['The system must feel intuitive and logical to the operators on the floor', 'The system supports the planner as well as possible in his work', 'The screens look modern and clear, in the company’s own house style', 'After one hour of training, an operator logs a stop in under 30 seconds'],
+          options: [
+            'The system must feel intuitive and logical to the operators on the floor',
+            'The system supports the planner as well as possible in his work',
+            'The screens look modern and clear, in the company’s own house style',
+            'After one hour of training, an operator logs a stop in under 30 seconds',
+          ],
           answer: 'After one hour of training, an operator logs a stop in under 30 seconds',
           why: 'Only this one gives a measurable result under stated conditions, so a test can say pass or fail.',
         },
         {
           q: 'Why do you describe the to-be process before writing requirements?',
-          options: ['Because the vendor needs the to-be process to calculate the licence price', 'So the requirements support the new way of working, not the old screens', 'Because the ISA-95 standard requires a to-be process before any requirement', 'So the project can skip the user acceptance test at the end'],
+          options: [
+            'Because the vendor needs the to-be process to calculate the licence price',
+            'So the requirements support the new way of working, not the old screens',
+            'Because the ISA-95 standard requires a to-be process before any requirement',
+            'So the project can skip the user acceptance test at the end',
+          ],
           answer: 'So the requirements support the new way of working, not the old screens',
           why: 'Requirements written from the old system rebuild its detours. The to-be process says what the work needs.',
+        },
+        {
+          kind: 'all',
+          q: 'A dairy plant collects wishes for a new planning system. Which lines are a solution disguised as a requirement? Select all that apply.',
+          options: [
+            'The system gets a button that lets the planner print the orders',
+            'The planner sees whether the material is in stock for the order',
+            'We want a dashboard with red and green boxes for the orders',
+            'The shift leader knows before the morning shift which line must change over',
+            'The system prepares a little mail for the planners on weekday mornings',
+          ],
+          answers: [
+            'The system gets a button that lets the planner print the orders',
+            'We want a dashboard with red and green boxes for the orders',
+            'The system prepares a little mail for the planners on weekday mornings',
+          ],
+          why: 'A button, a dashboard and a little mail are ways of doing something, not a need. The need is what the planner or shift leader must know or decide, such as the material in stock or the changeover.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of writing requirements in the right order.',
+          items: [
+            'Describe the to-be process, step by step',
+            'Ask for each step what the system must do',
+            'Write the requirement so that you can test it',
+            'Give the requirement a number and a source',
+          ],
+          why: 'First it must be clear how the work runs, then comes what the system must do for each step. After that you make the requirement testable and give it a number and a source, so you can later trace where it came from.',
         },
       ],
       situation: {
@@ -76,11 +200,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between a functional and a non-functional requirement, and what makes a requirement testable.',
       terms: [
-        { term: 'Requirement', def: 'Something a new system must do or be, written so you can check it later.' },
-        { term: 'Functional requirement', def: 'Requirement that says what the system does, such as blocking a batch that quality has not released.' },
-        { term: 'Non-functional requirement', def: 'Requirement that says how well the system works: speed, availability, security, ease of use.' },
-        { term: 'To-be process', def: 'How the work will run after go-live, step by step; the basis for the requirements.' },
-        { term: 'Business analyst', def: 'Person who translates between the business and IT and writes requirements down precisely.' },
+        {
+          term: 'Requirement',
+          def: 'Something a new system must do or be, written so you can check it later.',
+        },
+        {
+          term: 'Functional requirement',
+          def: 'Requirement that says what the system does, such as blocking a batch that quality has not released.',
+        },
+        {
+          term: 'Non-functional requirement',
+          def: 'Requirement that says how well the system works: speed, availability, security, ease of use.',
+        },
+        {
+          term: 'To-be process',
+          def: 'How the work will run after go-live, step by step; the basis for the requirements.',
+        },
+        {
+          term: 'Business analyst',
+          def: 'Person who translates between the business and IT and writes requirements down precisely.',
+        },
       ],
     },
     {
@@ -90,22 +229,92 @@ export default {
       pre: [
         {
           q: 'In an ERP project, users have labelled 80% of the requirements “essential”. What does that usually mean when the project runs into a setback?',
-          options: ['The project goes faster, because everyone already knows what matters most', 'The vendor has to deliver what is essential at its own cost', 'Testing can be shorter, because the requirements are equally important', 'There is nothing left to drop, so the date or the budget gives way'],
+          options: [
+            'The project goes faster, because everyone already knows what matters most',
+            'The vendor has to deliver what is essential at its own cost',
+            'Testing can be shorter, because the requirements are equally important',
+            'There is nothing left to drop, so the date or the budget gives way',
+          ],
           answer: 'There is nothing left to drop, so the date or the budget gives way',
           why: 'If almost everything is essential, the scope has no room to absorb a setback. Then time or money absorbs it instead.',
         },
       ],
-      teach: [
-        'MoSCoW is a way to sort requirements into four bins: Must have, Should have, Could have and Won’t have this time. The two o’s are only there to make it pronounceable.\n\nDai Clegg devised it in 1994 at Oracle, for development projects with little time. It later became a fixed part of DSDM, an agile project method now kept by the Agile Business Consortium. It is the most common way to prioritise requirements in ERP and MES projects.',
-        'A Must have is something without which go-live makes no sense, or is unsafe or illegal. DSDM calls the Musts the Minimum Usable SubseT. The test question: “If this is missing, do we postpone go-live?” If the answer is “no, we would work around it”, it is not a Must.\n\nA Should have is important, but a workaround is possible for a while. A Could have is nice to have and goes first when time runs short.',
-        'Won’t have this time means: agreed not to deliver now. It goes on the list anyway, so everyone sees it was discussed and it does not creep back in through the side door.\n\nDSDM gives two rules of thumb: Musts typically take no more than 60% of the effort, and Coulds around 20%. The Coulds are your reserve. If everything is a Must, a setback cannot be absorbed by the scope, so the date or the budget breaks.',
-        'MVP stands for minimum viable product. Frank Robinson coined the term in 2001; Eric Ries made it famous with The Lean Startup (2011), as the smallest version that lets you learn the most from real users.\n\nIn ERP and MES projects people use it more loosely: the smallest scope you can go live with on a real line. The MVP cut line is the line in the sorted list above which everything must be ready for go-live.',
-        'An MVP must cover the whole process from start to finish, thin but complete: order in, produce, label, ship, invoice. Half the screens of every step is not an MVP; nobody can work with it.\n\nFor a Lean consultant it is familiar: start small and learn on one line first. Where it differs: legal and safety Musts, such as tracing food batches, are never trimmed. A sharp question: “What do we do on the first Monday if this is not there?”',
+      parts: [
+        {
+          id: 'buckets',
+          title: 'Four bins and the Must test',
+          teach: [
+            'MoSCoW is a way to sort requirements into four bins: Must have, Should have, Could have and Won’t have this time. The two o’s are only there to make it pronounceable.\n\nDai Clegg devised it in 1994 at Oracle, for development projects with little time. It later became a fixed part of DSDM, an agile project method now kept by the Agile Business Consortium. It is the most common way to prioritise requirements in ERP and MES projects.',
+            'A Must have is something without which go-live makes no sense, or is unsafe or illegal. DSDM calls the Musts the Minimum Usable SubseT. The test question: “If this is missing, do we postpone go-live?” If the answer is “no, we would work around it”, it is not a Must.\n\nA Should have is important, but a workaround is possible for a while. A Could have is nice to have and goes first when time runs short.',
+          ],
+          why: [
+            'MoSCoW forces a choice for each line, so that not everything stays “important”. The four bins show what must happen, what can and what comes later.',
+            'The test question turns an opinion into a check: there is a clear test, and any line that fails it is not a Must.',
+          ],
+          simpler: [
+            'Think of setting the table for visitors. The plates and cutlery must be there, or nobody can eat. The napkins matter, but you can use small cloths. The flowers are nice if there is time left.',
+            'Think of packing the rucksack for the mountain hike. The question is always: can I still reach the summit without this? Without sunscreen I can, without water I cannot. The same question for each item gives a clear yes or no.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'wont',
+          title: 'Won’t have and rules of thumb',
+          teach: [
+            'Won’t have this time means: agreed not to deliver now. It goes on the list anyway, so everyone sees it was discussed and it does not creep back in through the side door.\n\nDSDM gives two rules of thumb: Musts typically take no more than 60% of the effort, and Coulds around 20%. The Coulds are your reserve. If everything is a Must, a setback cannot be absorbed by the scope, so the date or the budget breaks.',
+          ],
+          why: [
+            'A line that is deliberately left out but written down cannot creep back unnoticed. The reserve of Coulds absorbs a setback without moving the date.',
+          ],
+          simpler: [
+            'Think of the list on the fridge marked “next time”. What stands there has been discussed and is not forgotten. So nobody asks again next week for the pizza oven. If the bag at the till is already full, the extra sweets stay behind.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A plastics injection moulder is introducing an MES. Until go-live the team has 300 person-days of build capacity. The 40 requirements have been sorted with MoSCoW: Musts 210 days, Shoulds 30 days, Coulds 60 days. Exactly 300, but with no room to spare.\n\nStep 1, check: Musts are 210 / 300 = 70% of the effort, above DSDM’s 60%.\nStep 2, test every Must with “do we postpone go-live without it?”. Six requirements, together 45 days, have a workable workaround, such as a weekly report that the planner can make by hand for a while. They move to Should.\nStep 3, new split: Musts 165 days (55%), Shoulds 75 days (25%), Coulds 60 days (20%).\n\nThe MVP cut line now sits under the Musts: 165 days, covering order to shipment on line 1. The Coulds are the reserve.',
+          },
+          ask: [
+            'r2',
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'term',
+          title: 'What an MVP is',
+          teach: [
+            'MVP stands for minimum viable product. Frank Robinson coined the term in 2001; Eric Ries made it famous with The Lean Startup (2011), as the smallest version that lets you learn the most from real users.\n\nIn ERP and MES projects people use it more loosely: the smallest scope you can go live with on a real line. The MVP cut line is the line in the sorted list above which everything must be ready for go-live.',
+          ],
+          why: [
+            'The term comes from the startup world, where building little teaches a lot. In a plant, learning costs more, so it is about the smallest scope with which you can really go live.',
+          ],
+          simpler: [
+            'Think of the plank across the ditch. The plank is narrow and bare, but it runs from bank to bank. You can cross at once and learn how sturdy it is. The wide bridge with railings comes later.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'whole',
+          title: 'The whole process, thin but complete',
+          teach: [
+            'An MVP must cover the whole process from start to finish, thin but complete: order in, produce, label, ship, invoice. Half the screens of every step is not an MVP; nobody can work with it.\n\nFor a Lean consultant it is familiar: start small and learn on one line first. Where it differs: legal and safety Musts, such as tracing food batches, are never trimmed. A sharp question: “What do we do on the first Monday if this is not there?”',
+          ],
+          why: [
+            'A process is only as good as the step that is missing: if it does not work, the line stops. So the MVP covers every step, however simple.',
+          ],
+          simpler: [
+            'Think of the garden hose from the tap to the sprinkler. If the hose is thin but continuous, water comes out. If a piece is missing in the middle, even the biggest sprinkler does not help. Thin and whole works, thick with a gap does not.',
+          ],
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plastics injection moulder is introducing an MES. Until go-live the team has 300 person-days of build capacity. The 40 requirements have been sorted with MoSCoW: Musts 210 days, Shoulds 30 days, Coulds 60 days. Exactly 300, but with no room to spare.\n\nStep 1, check: Musts are 210 / 300 = 70% of the effort, above DSDM’s 60%.\nStep 2, test every Must with “do we postpone go-live without it?”. Six requirements, together 45 days, have a workable workaround, such as a weekly report that the planner can make by hand for a while. They move to Should.\nStep 3, new split: Musts 165 days (55%), Shoulds 75 days (25%), Coulds 60 days (20%).\n\nThe MVP cut line now sits under the Musts: 165 days, covering order to shipment on line 1. The Coulds are the reserve.',
-      },
       said: 'What you hear in a prioritisation workshop: “Everything on my list is a Must. If it’s not in at go-live, we’ll never get it.”',
       recall: [
         {
@@ -117,21 +326,86 @@ export default {
         },
         {
           q: 'What is the test question for a Must have?',
-          options: ['If it is missing, do we postpone go-live?', 'Did a senior manager ask for it in the workshop?', 'Is it already in the vendor’s standard package?', 'Would users like to have it on the very first day?'],
+          options: [
+            'If it is missing, do we postpone go-live?',
+            'Did a senior manager ask for it in the workshop?',
+            'Is it already in the vendor’s standard package?',
+            'Would users like to have it on the very first day?',
+          ],
           answer: 'If it is missing, do we postpone go-live?',
           why: 'If you would go live anyway with a workaround, it is a Should or Could, not a Must.',
         },
         {
           q: 'Why does a Won’t have this time still go on the list?',
-          options: ['Because the vendor bills per line on the requirements list', 'So it is built on its own in the first sprint after go-live', 'So everyone sees it was discussed and it does not creep back in', 'Because DSDM prescribes that a written-down requirement is not deleted any more'],
+          options: [
+            'Because the vendor bills per line on the requirements list',
+            'So it is built on its own in the first sprint after go-live',
+            'So everyone sees it was discussed and it does not creep back in',
+            'Because DSDM prescribes that a written-down requirement is not deleted any more',
+          ],
           answer: 'So everyone sees it was discussed and it does not creep back in',
           why: 'Writing it down makes the agreement visible and keeps the discussion from starting again every week.',
         },
         {
           q: 'What does an MVP for an MES go-live look like?',
-          options: ['The screens of the new system, but without the reports', 'The whole process thin but complete, from order to shipment', 'The full function set for one department, the other departments later', 'The functions that the partner can build most cheaply and quickly'],
+          options: [
+            'The screens of the new system, but without the reports',
+            'The whole process thin but complete, from order to shipment',
+            'The full function set for one department, the other departments later',
+            'The functions that the partner can build most cheaply and quickly',
+          ],
           answer: 'The whole process thin but complete, from order to shipment',
           why: 'People can only work with it if every step of the process is covered, even in a simple form.',
+        },
+        {
+          kind: 'match',
+          q: 'A meat processor sorts its wishes for a new MES with MoSCoW. Match each wish to the bin where it belongs.',
+          pairs: [
+            [
+              'Without this we postpone go-live',
+              'Must have',
+            ],
+            [
+              'Important, but a temporary workaround will do',
+              'Should have',
+            ],
+            [
+              'Nice to have, the first to drop',
+              'Could have',
+            ],
+            [
+              'Agreed that it will not come in now',
+              'Won’t have',
+            ],
+          ],
+          why: 'The Must test is whether go-live has to wait. A Should has a workaround, a Could is the first to drop, and a Won’t have is deliberately left out but still on the list.',
+        },
+        {
+          q: 'An MES team sorts its list and draws a line under the last item that must be ready for go-live. What is that line?',
+          options: [
+            'The MVP line: what is above it must be ready for go-live',
+            'The Won’t-have line: what is below it is written off',
+            'The price line: what is above it is paid for by the vendor',
+            'The sprint limit: what is above it is for the first sprint',
+          ],
+          answer: 'The MVP line: what is above it must be ready for go-live',
+          why: 'The MVP line is the line in the sorted list. Everything above it must be ready to go live; what is below it can come later and is not written off by that.',
+        },
+        {
+          kind: 'all',
+          q: 'A meat processor decides its Musts for the go-live of a new MES. Which wishes are a Must? Select all that apply.',
+          options: [
+            'Being able to trace the batches to the customer, as the law requires for food',
+            'A weekly report that the planner can make by hand for the first weeks',
+            'Blocking a batch that quality has not released for shipment',
+            'Charts in the company style on the screens of the planner',
+            'An extra colour theme for the screens on the night shift',
+          ],
+          answers: [
+            'Being able to trace the batches to the customer, as the law requires for food',
+            'Blocking a batch that quality has not released for shipment',
+          ],
+          why: 'A Must is something without which go-live is unsafe or illegal. Tracing batches and blocking unreleased batches belong there. A report by hand is a workaround, and charts or a colour theme are the first to drop.',
         },
       ],
       situation: {
@@ -158,12 +432,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what MoSCoW is, why Musts should stay under about 60% of the effort, and what an MVP is in an ERP project.',
       terms: [
-        { term: 'MoSCoW', def: 'Sorting requirements into Must have, Should have, Could have and Won’t have this time; devised by Dai Clegg in 1994.' },
-        { term: 'Must have', def: 'Requirement without which go-live makes no sense or is unsafe or illegal; you would postpone go-live without it.' },
-        { term: 'Should have', def: 'Important requirement for which a workaround is possible for a while.' },
-        { term: 'Could have', def: 'Nice-to-have requirement that is dropped first when time runs short; together the reserve.' },
-        { term: 'Won’t have', def: 'Requirement agreed not to be delivered this time, recorded so it does not creep back in.' },
-        { term: 'MVP', def: 'Minimum viable product; in ERP and MES projects the smallest scope covering the whole process that you can go live with.' },
+        {
+          term: 'MoSCoW',
+          def: 'Sorting requirements into Must have, Should have, Could have and Won’t have this time; devised by Dai Clegg in 1994.',
+        },
+        {
+          term: 'Must have',
+          def: 'Requirement without which go-live makes no sense or is unsafe or illegal; you would postpone go-live without it.',
+        },
+        {
+          term: 'Should have',
+          def: 'Important requirement for which a workaround is possible for a while.',
+        },
+        {
+          term: 'Could have',
+          def: 'Nice-to-have requirement that is dropped first when time runs short; together the reserve.',
+        },
+        {
+          term: 'Won’t have',
+          def: 'Requirement agreed not to be delivered this time, recorded so it does not creep back in.',
+        },
+        {
+          term: 'MVP',
+          def: 'Minimum viable product; in ERP and MES projects the smallest scope covering the whole process that you can go live with.',
+        },
       ],
     },
     {
@@ -173,24 +465,105 @@ export default {
       pre: [
         {
           q: 'A company has its new SaaS ERP adapted with its own code in 40 places. The vendor releases updates twice a year. What does that mean for the next few years?',
-          options: ['Every update has to be checked and tested against those 40 adaptations', 'Nothing changes, because the vendor keeps all custom code up to date for free', 'The updates are skipped automatically for every part that has been adapted', 'Testing stops, because the vendor has already tested its own standard'],
+          options: [
+            'Every update has to be checked and tested against those 40 adaptations',
+            'Nothing changes, because the vendor keeps all custom code up to date for free',
+            'The updates are skipped automatically for every part that has been adapted',
+            'Testing stops, because the vendor has already tested its own standard',
+          ],
           answer: 'Every update has to be checked and tested against those 40 adaptations',
           why: 'Own code sits on top of the standard. Each time the standard changes, someone has to check that the adaptations still work.',
         },
       ],
-      teach: [
-        'An ERP or MES package comes with standard processes that the vendor has built for hundreds of customers. A fit-gap analysis compares your process with that standard, step by step: does it fit (fit) or is there a gap?\n\nFor each gap there are four answers: change your process to the standard; solve it with configuration; add an extension next to the system; or have customisation built, your own code inside the system.',
-        'Configuration means using settings the vendor supports: a field that becomes mandatory, an approval step, your own label layout. It survives updates.\n\nCustomisation means writing your own code to make the system behave differently. That costs money once, and again at every update, because someone has to check and test that it still works. In SaaS, software you rent and the vendor runs, customisation is often limited to extensions through fixed interfaces, precisely because updates come several times a year for every customer.',
-        'Fit-to-standard is SAP’s name, in its implementation method SAP Activate, for workshops in which consultants show the standard process in a sandbox, a practice system with sample data, and users judge it. Gaps go on a list.\n\nThe question turns around. Not “what do you want?” but “why couldn’t you work like this?” Users often find that the standard is good enough, once they see it working instead of reading about it.',
-        'Some gaps are legitimate. Two kinds: what makes your company different in the market, and what law or a major customer demands, such as an automotive customer’s label format or a grid operator’s regulatory report. For the rest, adapting the process is usually cheaper.\n\nLet a design authority decide on each gap: a small group of process owners and an IT architect who weigh the cost over the system’s life, not just the build price.',
-        'For a Lean consultant this goes against instinct: Lean adapts the tool to the process. With ERP the balance differs. Customisation is like a special fixture that costs extra at every changeover, and here every update is a changeover.\n\nOne defensible line: standard unless it is a differentiator, a legal requirement or a major customer’s demand. A sharp question: “What does this customisation cost at every update, and who pays for it in year three?”',
+      parts: [
+        {
+          id: 'gap',
+          title: 'Fit or a gap',
+          teach: [
+            'An ERP or MES package comes with standard processes that the vendor has built for hundreds of customers. A fit-gap analysis compares your process with that standard, step by step: does it fit (fit) or is there a gap?\n\nFor each gap there are four answers: change your process to the standard; solve it with configuration; add an extension next to the system; or have customisation built, your own code inside the system.',
+          ],
+          why: [
+            'A package is built for hundreds of customers at once. If you compare your work step by step with that standard work, you see where it chafes and where it does not.',
+          ],
+          simpler: [
+            'Think of trying on the coat in the clothes shop. If the coat fits, you take it to the till. If the sleeve is too long, you pick another size, have the sleeve shortened or look for a coat that suits you.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'custom',
+          title: 'Configuration or customisation',
+          teach: [
+            'Configuration means using settings the vendor supports: a field that becomes mandatory, an approval step, your own label layout. It survives updates.\n\nCustomisation means writing your own code to make the system behave differently. That costs money once, and again at every update, because someone has to check and test that it still works. In SaaS, software you rent and the vendor runs, customisation is often limited to extensions through fixed interfaces, precisely because updates come several times a year for every customer.',
+          ],
+          why: [
+            'Settings belong to the package, so the vendor carries them along in an update. The vendor does not know your own code, so with each update someone must test again whether it still works.',
+          ],
+          simpler: [
+            'Think of the washing machine. You turn the temperature knob yourself, and new software does not change that. If you rebuild the drum, you have to check after every repair whether everything still runs. Setting stays cheap, rebuilding does not.',
+          ],
+          ask: [
+            'r1',
+            'r0',
+          ],
+        },
+        {
+          id: 'standard',
+          title: 'Fit-to-standard: see it work first',
+          teach: [
+            'Fit-to-standard is SAP’s name, in its implementation method SAP Activate, for workshops in which consultants show the standard process in a sandbox, a practice system with sample data, and users judge it. Gaps go on a list.\n\nThe question turns around. Not “what do you want?” but “why couldn’t you work like this?” Users often find that the standard is good enough, once they see it working instead of reading about it.',
+          ],
+          why: [
+            'Anyone who sees the standard process working for real can judge it by what it does. On paper every difference looks bigger, because you use the old habit as the measure.',
+          ],
+          simpler: [
+            'Think of the test drive in the showroom. In the brochure you find the car odd. Once behind the wheel, you soon notice you get used to it. That is how the workshop works: see how the standard does it, and only then say what really cannot work.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'legit',
+          title: 'When customisation is justified',
+          teach: [
+            'Some gaps are legitimate. Two kinds: what makes your company different in the market, and what law or a major customer demands, such as an automotive customer’s label format or a grid operator’s regulatory report. For the rest, adapting the process is usually cheaper.\n\nLet a design authority decide on each gap: a small group of process owners and an IT architect who weigh the cost over the system’s life, not just the build price.',
+          ],
+          why: [
+            'Customisation only pays when it stands for something that cannot be done otherwise: what makes you different or what the law or a major customer demands. For the rest, the price over the whole lifetime outweighs habit.',
+          ],
+          simpler: [
+            'Think of orthopaedic insoles. For someone with an unusual foot, made-to-measure insoles are worth the trouble. If ordinary shoes fit well, you buy those in the shop. A small group decides in the same way for each gap whether customisation pays.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A metal parts maker has finished its fit-to-standard workshops for a SaaS ERP. There are 60 gaps.\n\nStep 1, sort: 25 can be solved by changing the process to the standard, 20 by configuration, 15 need customisation.\nStep 2, cost of the 15 customisations: building takes about 10 person-days each, 150 days. The vendor updates twice a year; checking and retesting one customisation takes about 1 day per update. Over 5 years that is 15 × 2 × 5 = 150 days. Total: 300 person-days.\nStep 3: the design authority tests each of the 15 against the line “differentiator, legal requirement or major customer demand”. Four pass: two customer label formats, a calculation for the company’s own patented product and a customs report.',
+            ask: 'What does it cost now, and what happens with the other 11?',
+            reveal: 'Four customisations cost 4 × 10 = 40 days to build and 4 × 2 × 5 = 40 days of retesting over 5 years: 80 person-days instead of 300, a saving of 220. The other 11 are solved by changing the process, sometimes with a configuration or a small report. Each decision goes in the decision log with the reason, so the discussion does not return after go-live.',
+          },
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'Lean reflex, standard first',
+          teach: [
+            'For a Lean consultant this goes against instinct: Lean adapts the tool to the process. With ERP the balance differs. Customisation is like a special fixture that costs extra at every changeover, and here every update is a changeover.\n\nOne defensible line: standard unless it is a differentiator, a legal requirement or a major customer’s demand. A sharp question: “What does this customisation cost at every update, and who pays for it in year three?”',
+          ],
+          why: [
+            'In Lean you adapt the tool to the work. With a package that is updated often, it is different, because every adjustment has to go along with each update and so keeps costing.',
+          ],
+          simpler: [
+            'Think of the locksmith. A custom key fits exactly, but with every new lock it has to be ground again. A standard key fits the lock as it comes. Each update is such a new lock.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A metal parts maker has finished its fit-to-standard workshops for a SaaS ERP. There are 60 gaps.\n\nStep 1, sort: 25 can be solved by changing the process to the standard, 20 by configuration, 15 need customisation.\nStep 2, cost of the 15 customisations: building takes about 10 person-days each, 150 days. The vendor updates twice a year; checking and retesting one customisation takes about 1 day per update. Over 5 years that is 15 × 2 × 5 = 150 days. Total: 300 person-days.\nStep 3: the design authority tests each of the 15 against the line “differentiator, legal requirement or major customer demand”. Four pass: two customer label formats, a calculation for the company’s own patented product and a customs report.',
-        ask: 'What does it cost now, and what happens with the other 11?',
-        reveal: 'Four customisations cost 4 × 10 = 40 days to build and 4 × 2 × 5 = 40 days of retesting over 5 years: 80 person-days instead of 300, a saving of 220. The other 11 are solved by changing the process, sometimes with a configuration or a small report. Each decision goes in the decision log with the reason, so the discussion does not return after go-live.',
-      },
       said: 'What you hear from a plant manager: “We’re special. The standard is for companies that don’t know how they work.”',
       recall: [
         {
@@ -202,21 +575,77 @@ export default {
         },
         {
           q: 'The planners want an extra approval step when closing a work order. The vendor says that can be done with a standard setting. What is that, and what does it mean at updates?',
-          options: ['Customisation: you must have it tested again whenever the vendor updates', 'Configuration: a setting you apply yourself, which you must redo after updates', 'Customisation: a change to the vendor’s standard code, which falls outside the updates', 'Configuration: a supported setting, which survives updates'],
+          options: [
+            'Customisation: you must have it tested again whenever the vendor updates',
+            'Configuration: a setting you apply yourself, which you must redo after updates',
+            'Customisation: a change to the vendor’s standard code, which falls outside the updates',
+            'Configuration: a supported setting, which survives updates',
+          ],
           answer: 'Configuration: a supported setting, which survives updates',
           why: 'Settings survive updates; own code has to be checked and tested again at every update.',
         },
         {
           q: 'What changes in a fit-to-standard workshop compared with a classic requirements workshop?',
-          options: ['Users write down their wishes in more detail, per screen and per field', 'Users see the standard working and say why it would not fit', 'The vendor decides on its own which requirements are in scope', 'The workshop is about the technology of the package; users watch without taking part'],
+          options: [
+            'Users write down their wishes in more detail, per screen and per field',
+            'Users see the standard working and say why it would not fit',
+            'The vendor decides on its own which requirements are in scope',
+            'The workshop is about the technology of the package; users watch without taking part',
+          ],
           answer: 'Users see the standard working and say why it would not fit',
           why: 'The question turns from “what do you want?” to “why couldn’t you work like this?”',
         },
         {
           q: 'After the fit-to-standard workshops a metal company reviews 15 gaps that ask for customisation. Which gap is most likely a legitimate reason for that?',
-          options: ['The old system showed the fields on the screen in a different order', 'The planners are used to a different colour scheme on their screens', 'A major automotive customer requires its own label format', 'The standard report has one column more than the planners want'],
+          options: [
+            'The old system showed the fields on the screen in a different order',
+            'The planners are used to a different colour scheme on their screens',
+            'A major automotive customer requires its own label format',
+            'The standard report has one column more than the planners want',
+          ],
           answer: 'A major automotive customer requires its own label format',
           why: 'A demand from a major customer, a legal requirement or a real differentiator can justify customisation. Habit cannot.',
+        },
+        {
+          kind: 'all',
+          q: 'A plastics processor finds a gap in its new SaaS ERP when approving a work order. Which answers from the fit-gap analysis are possible? Select all that apply.',
+          options: [
+            'Leave the gap and give the users a paper workaround',
+            'Adapt its own process to the standard of the package',
+            'Solve it with a setting the vendor supports',
+            'Have an extension built next to the system',
+            'Have customisation built: own code in the system',
+          ],
+          answers: [
+            'Adapt its own process to the standard of the package',
+            'Solve it with a setting the vendor supports',
+            'Have an extension built next to the system',
+            'Have customisation built: own code in the system',
+          ],
+          why: 'For each gap there are four answers: adapt the process, configuration, an extension next to the system, or customisation. Leaving a gap with a paper workaround is none of the four.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'Configuration',
+              'A supported setting that survives updates',
+            ],
+            [
+              'Customisation',
+              'Own code that must be retested at every update',
+            ],
+            [
+              'Sandbox',
+              'A practice system with sample data',
+            ],
+            [
+              'Design authority',
+              'A small group that decides on gaps, with the lifetime cost in mind',
+            ],
+          ],
+          why: 'Configuration is a setting the vendor supports and so it survives updates; customisation is your own code that has to be retested again and again. The sandbox is the practice system where users see the standard working, and the design authority weighs the cost over the whole lifetime.',
         },
       ],
       situation: {
@@ -243,12 +672,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between configuration and customisation, and why customisation keeps costing money after go-live.',
       terms: [
-        { term: 'Fit-gap analysis', def: 'Comparing your process step by step with the standard of a package: where it fits and where there is a gap.' },
-        { term: 'Configuration', def: 'Adapting a system with settings the vendor supports; survives updates.' },
-        { term: 'Customisation', def: 'Own code that makes a package behave differently; has to be checked and tested again at every update.' },
-        { term: 'Fit-to-standard', def: 'Workshops in which users see the standard process working and only record gaps they can justify; SAP’s term.' },
-        { term: 'Sandbox', def: 'A practice system with sample data where you can show and try things without risk.' },
-        { term: 'Design authority', def: 'Small group of process owners and an architect that decides on gaps and design choices, weighing lifetime cost.' },
+        {
+          term: 'Fit-gap analysis',
+          def: 'Comparing your process step by step with the standard of a package: where it fits and where there is a gap.',
+        },
+        {
+          term: 'Configuration',
+          def: 'Adapting a system with settings the vendor supports; survives updates.',
+        },
+        {
+          term: 'Customisation',
+          def: 'Own code that makes a package behave differently; has to be checked and tested again at every update.',
+        },
+        {
+          term: 'Fit-to-standard',
+          def: 'Workshops in which users see the standard process working and only record gaps they can justify; SAP’s term.',
+        },
+        {
+          term: 'Sandbox',
+          def: 'A practice system with sample data where you can show and try things without risk.',
+        },
+        {
+          term: 'Design authority',
+          def: 'Small group of process owners and an architect that decides on gaps and design choices, weighing lifetime cost.',
+        },
       ],
     },
     {
@@ -258,24 +705,106 @@ export default {
       pre: [
         {
           q: 'The old ERP of a grid operator loses support on 31 December, so go-live must be before then. Halfway through, the vendor is four weeks behind. What is usually the most sensible lever?',
-          options: ['Moving go-live to March anyway and paying the old vendor for extra support', 'Adding more consultants to the team so that it still fits in time', 'Shortening the testing phase by four weeks to win the time back', 'Dropping the lowest-priority part of the scope to a later release'],
+          options: [
+            'Moving go-live to March anyway and paying the old vendor for extra support',
+            'Adding more consultants to the team so that it still fits in time',
+            'Shortening the testing phase by four weeks to win the time back',
+            'Dropping the lowest-priority part of the scope to a later release',
+          ],
           answer: 'Dropping the lowest-priority part of the scope to a later release',
           why: 'With a hard date, the scope is the lever. Cutting testing shifts the risk to go-live; more people late in a project rarely helps quickly.',
         },
       ],
-      teach: [
-        'Every project balances time, cost and scope, the iron triangle. Traditional projects fix the scope and let time and money slip when things go wrong.\n\nDSDM turns it around: fix the time and the cost, and let the scope flex. MoSCoW is the instrument for that. In ERP projects this often fits reality, because the date is hard: the old system loses support, the year-end close is coming, or the peak season starts.',
-        'Flexing only works with scope contingency: a planned part of the scope that you may drop. DSDM’s rule of thumb is that Coulds take about 20% of the effort. If a setback comes, you drop Coulds first, then Shoulds, and not the date.\n\nAgree that up front with the sponsor and the implementation partner. And check the contract: a fixed price for a fixed scope makes every dropped line a negotiation.',
-        'A traceability matrix links every requirement to the process step it serves, the test script that proves it, and the outcome it supports, such as a shorter order lead time.\n\nThen you can answer hard questions quickly. Which Musts have no test yet? Which requirements serve no outcome at all? Those are candidates for Won’t have. Go-live is output, what the project delivers; the outcome is the change in performance; the benefit is the money that change earns.',
-        'Watch out for Must inflation close to go-live: users promote Shoulds to Musts because they fear they will never get them. Their fear is often justified.\n\nThe answer is a credible follow-up release: a second release with a date, a budget and a team, agreed in the steering group. “Won’t have this time” is only believed if there really is a next time.',
-        'Where experts differ: some scope cannot flex. A grid operator’s regulatory report or the batch tracing a food plant must show by law is never a Could. Flex the rest.\n\nThe sharp question for the steering group, before anything goes wrong: “If we lose four weeks, which 20% do we drop?” If nobody can answer, the contingency exists only on paper.',
+      parts: [
+        {
+          id: 'triangle',
+          title: 'Time, cost and scope',
+          teach: [
+            'Every project balances time, cost and scope, the iron triangle. Traditional projects fix the scope and let time and money slip when things go wrong.\n\nDSDM turns it around: fix the time and the cost, and let the scope flex. MoSCoW is the instrument for that. In ERP projects this often fits reality, because the date is hard: the old system loses support, the year-end close is coming, or the peak season starts.',
+          ],
+          why: [
+            'Time, cost and scope balance each other: fix one and another has to give. With a hard date that is usually the scope, because time and money often cannot move.',
+          ],
+          simpler: [
+            'Think of the picnic basket for the walk that starts at a fixed time. The basket has a fixed size. You choose in advance what goes in: the drinks, then the sandwiches and then the extra fruit that may stay behind.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'reserve',
+          title: 'The scope contingency',
+          teach: [
+            'Flexing only works with scope contingency: a planned part of the scope that you may drop. DSDM’s rule of thumb is that Coulds take about 20% of the effort. If a setback comes, you drop Coulds first, then Shoulds, and not the date.\n\nAgree that up front with the sponsor and the implementation partner. And check the contract: a fixed price for a fixed scope makes every dropped line a negotiation.',
+          ],
+          why: [
+            'Without a planned part that may drop, every setback is a decision under pressure. With a reserve the decision is already taken: the Coulds drop first, then the Shoulds.',
+          ],
+          simpler: [
+            'Think of the dinner for guests who arrive late. The dessert is the part that is dropped when time gets short. Starter and main course stay. You agree that beforehand, not only when the guests are on the doorstep.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator is replacing its work-order system. Go-live is fixed on 1 January: the old system loses support on 31 December. The build is planned at 1,000 person-days: Musts 58%, Shoulds 22%, Coulds 20%.\n\nIn week 20 of 40 the partner reports a delay of four weeks for a team of 10.\nStep 1, size it: 10 people × 5 days × 4 weeks = 200 person-days.\nStep 2, compare: the Coulds are 20% of 1,000 = 200 person-days. That covers it exactly.',
+            ask: 'What do you propose to the steering group, and what do you check first?',
+            reveal: 'Propose moving all Coulds to a follow-up release with a date, for example April, and keeping 1 January. Check first in the traceability matrix that no Could is linked to a legal report or needed for a Must test. Tell the key users the April date in the same week, so the Coulds do not come back as Musts. Record the decision in the decision log. If the delay grows further, the Shoulds are next, with a risk check on the workarounds.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'matrix',
+          title: 'The traceability matrix',
+          teach: [
+            'A traceability matrix links every requirement to the process step it serves, the test script that proves it, and the outcome it supports, such as a shorter order lead time.\n\nThen you can answer hard questions quickly. Which Musts have no test yet? Which requirements serve no outcome at all? Those are candidates for Won’t have. Go-live is output, what the project delivers; the outcome is the change in performance; the benefit is the money that change earns.',
+          ],
+          why: [
+            'A matrix puts the chain from need to proof in one table. Gaps in that chain, such as a Must without a test, show up at once instead of only at delivery.',
+          ],
+          simpler: [
+            'Think of the library. On the spine of each book is its code. The catalogue shows for that code where the book stands and who has borrowed it. Without the code the book is lost. In the same way each requirement has its step, its test and its outcome.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'inflation',
+          title: 'Must inflation and the follow-up release',
+          teach: [
+            'Watch out for Must inflation close to go-live: users promote Shoulds to Musts because they fear they will never get them. Their fear is often justified.\n\nThe answer is a credible follow-up release: a second release with a date, a budget and a team, agreed in the steering group. “Won’t have this time” is only believed if there really is a next time.',
+          ],
+          why: [
+            'People promote what they think they will not get later. If the next round has a date, nobody has to fight now for a place in this round.',
+          ],
+          simpler: [
+            'Think of the Christmas wish list. A child who thinks there will never be another chance puts everything at the top. If the child knows the birthday comes in spring, the list stays short. Certainty about the next round makes the list shorter.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'legal',
+          title: 'Scope that cannot flex',
+          teach: [
+            'Where experts differ: some scope cannot flex. A grid operator’s regulatory report or the batch tracing a food plant must show by law is never a Could. Flex the rest.\n\nThe sharp question for the steering group, before anything goes wrong: “If we lose four weeks, which 20% do we drop?” If nobody can answer, the contingency exists only on paper.',
+          ],
+          why: [
+            'What the law or the regulator demands cannot be postponed without a fine or a standstill. So that scope belongs to the fixed core, whatever the project goes through.',
+          ],
+          simpler: [
+            'Think of the annual car inspection. However tight the diary, without the inspection the car may not go on the road. The wiper blade with the nice logo can wait, the brakes cannot. What the law asks goes at the top.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator is replacing its work-order system. Go-live is fixed on 1 January: the old system loses support on 31 December. The build is planned at 1,000 person-days: Musts 58%, Shoulds 22%, Coulds 20%.\n\nIn week 20 of 40 the partner reports a delay of four weeks for a team of 10.\nStep 1, size it: 10 people × 5 days × 4 weeks = 200 person-days.\nStep 2, compare: the Coulds are 20% of 1,000 = 200 person-days. That covers it exactly.',
-        ask: 'What do you propose to the steering group, and what do you check first?',
-        reveal: 'Propose moving all Coulds to a follow-up release with a date, for example April, and keeping 1 January. Check first in the traceability matrix that no Could is linked to a legal report or needed for a Must test. Tell the key users the April date in the same week, so the Coulds do not come back as Musts. Record the decision in the decision log. If the delay grows further, the Shoulds are next, with a risk check on the workarounds.',
-      },
       said: 'What you hear from a sponsor: “The date is fixed, the budget is fixed, and I want everything. That’s what we’re paying the partner for.”',
       recall: [
         {
@@ -287,21 +816,87 @@ export default {
         },
         {
           q: 'A sponsor wants to understand the DSDM approach for a project with a hard go-live date. What does DSDM fix and what does it flex?',
-          options: ['It fixes the scope, and lets time and cost move', 'It fixes the cost, and lets time and scope move', 'It fixes time and cost, and flexes the scope', 'It fixes nothing and replans the scope per sprint'],
+          options: [
+            'It fixes the scope, and lets time and cost move',
+            'It fixes the cost, and lets time and scope move',
+            'It fixes time and cost, and flexes the scope',
+            'It fixes nothing and replans the scope per sprint',
+          ],
           answer: 'It fixes time and cost, and flexes the scope',
           why: 'The reverse of the traditional approach. MoSCoW decides what goes when the scope has to flex.',
         },
         {
           q: 'The steering group wants to see quickly where the chain from requirement to test has gaps. What does a traceability matrix give them?',
-          options: ['Which Musts have no test and which requirements serve no outcome', 'Which consultant built which requirement, and how many hours it took', 'How much a requirement adds to the yearly licence or subscription', 'Which users have been trained on which screens before go-live'],
+          options: [
+            'Which Musts have no test and which requirements serve no outcome',
+            'Which consultant built which requirement, and how many hours it took',
+            'How much a requirement adds to the yearly licence or subscription',
+            'Which users have been trained on which screens before go-live',
+          ],
           answer: 'Which Musts have no test and which requirements serve no outcome',
           why: 'It links requirement, process step, test and outcome, so gaps in that chain show up.',
         },
         {
           q: 'Three weeks before go-live, users promote Shoulds to Musts out of fear they will never get them otherwise. How do you counter that Must inflation?',
-          options: ['Freeze the list and forbid any change until go-live', 'Agree a follow-up release with a date, budget and team', 'Accept any promotion to Must, to avoid conflict with the users', 'Let the partner decide which of the Musts are real and which not'],
+          options: [
+            'Freeze the list and forbid any change until go-live',
+            'Agree a follow-up release with a date, budget and team',
+            'Accept any promotion to Must, to avoid conflict with the users',
+            'Let the partner decide which of the Musts are real and which not',
+          ],
           answer: 'Agree a follow-up release with a date, budget and team',
           why: 'Users promote Shoulds because they fear they will never get them. A credible next release takes away that fear.',
+        },
+        {
+          kind: 'match',
+          q: 'A grid operator explains the chain for its work-order system. Match each measure to what it means.',
+          pairs: [
+            [
+              'The go-live of the new system',
+              'Output: what the project delivers',
+            ],
+            [
+              'A shorter order lead time',
+              'Outcome: the change in performance',
+            ],
+            [
+              'The money that shorter lead time brings',
+              'Benefits: the money the change brings',
+            ],
+            [
+              'A planned part of the scope that may drop',
+              'Scope contingency: usually the Coulds',
+            ],
+          ],
+          why: 'Go-live is the output, what the project delivers. The outcome is the change in performance, such as a shorter lead time, and the benefits are the money that brings. The scope contingency is the part of the scope that may drop.',
+        },
+        {
+          kind: 'all',
+          q: 'A project has a fixed date and a fixed budget and is four weeks behind. Which measures fit the DSDM approach? Select all that apply.',
+          options: [
+            'Take the Coulds out of the plan',
+            'Drop the Shoulds if the Coulds are not enough',
+            'Move go-live back by a month',
+            'Raise the budget to add more people',
+            'Agree a follow-up release for what drops',
+          ],
+          answers: [
+            'Take the Coulds out of the plan',
+            'Drop the Shoulds if the Coulds are not enough',
+            'Agree a follow-up release for what drops',
+          ],
+          why: 'DSDM fixes time and cost and lets the scope flex: first the Coulds drop, then the Shoulds. A follow-up release makes that credible. Moving the date or raising the budget turns the approach around.',
+        },
+        {
+          q: 'A grid operator must by law send a report to the regulator every quarter. The project is four weeks behind. How do you treat that report in the scope?',
+          options: [
+            'As fixed core: a Must that does not fall under the reserve',
+            'As a Could: the reserve is meant for this kind of setback',
+            'As a Should: a workaround can do for the first months',
+            'As Won’t have: the report can come in a follow-up release',
+          ],
+          answer: 'As fixed core: a Must that does not fall under the reserve',
+          why: 'What the law or the regulator demands cannot flex and is therefore never a Could. The reserve consists of the Coulds, the part that can drop without consequences.',
         },
       ],
       situation: {
@@ -328,10 +923,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why a project with a hard go-live date should flex the scope, and how you prepare that before anything goes wrong.',
       terms: [
-        { term: 'Iron triangle', def: 'The balance between time, cost and scope: if one is fixed, another has to give.' },
-        { term: 'Scope contingency', def: 'A planned part of the scope, usually the Coulds, that you may drop to keep the date and budget.' },
-        { term: 'Traceability matrix', def: 'Table that links each requirement to its process step, test script and the outcome it supports.' },
-        { term: 'Follow-up release', def: 'A later release with its own date, budget and team, for what was dropped from the first.' },
+        {
+          term: 'Iron triangle',
+          def: 'The balance between time, cost and scope: if one is fixed, another has to give.',
+        },
+        {
+          term: 'Scope contingency',
+          def: 'A planned part of the scope, usually the Coulds, that you may drop to keep the date and budget.',
+        },
+        {
+          term: 'Traceability matrix',
+          def: 'Table that links each requirement to its process step, test script and the outcome it supports.',
+        },
+        {
+          term: 'Follow-up release',
+          def: 'A later release with its own date, budget and team, for what was dropped from the first.',
+        },
       ],
     },
     {
@@ -341,7 +948,12 @@ export default {
       pre: [
         {
           q: 'A bakery group chooses a SaaS ERP. The subscription is about €137,000 a year. The implementation partner quotes €350,000 to set it up. Which is the usual pattern?',
-          options: ['Setting it up costs about as much as several years of subscription', 'Setting it up costs a small fraction of one year’s subscription', 'With SaaS no set-up is needed, so the system works from the first day', 'The software vendor pays the set-up, as part of the subscription'],
+          options: [
+            'Setting it up costs about as much as several years of subscription',
+            'Setting it up costs a small fraction of one year’s subscription',
+            'With SaaS no set-up is needed, so the system works from the first day',
+            'The software vendor pays the set-up, as part of the subscription',
+          ],
           answer: 'Setting it up costs about as much as several years of subscription',
           why: 'Configuring, migrating data, building interfaces, testing and training take months of work. That bill is often in the same order as several years of licences.',
         },
@@ -368,19 +980,34 @@ export default {
         },
         {
           q: 'What does the implementation partner do?',
-          options: ['It develops the software package and releases the updates for it', 'It runs the servers and the data centre for the SaaS vendor', 'It audits the project independently on behalf of the board of directors', 'It fits the package to you: configuration, data, interfaces, training'],
+          options: [
+            'It develops the software package and releases the updates for it',
+            'It runs the servers and the data centre for the SaaS vendor',
+            'It audits the project independently on behalf of the board of directors',
+            'It fits the package to you: configuration, data, interfaces, training',
+          ],
           answer: 'It fits the package to you: configuration, data, interfaces, training',
           why: 'The vendor makes the package; the partner fits it to your company. Often two different companies with two contracts.',
         },
         {
           q: 'How does the cost shift when a company moves from an on-premises licence to SaaS?',
-          options: ['From yearly operating costs to a one-off investment up front', 'Nothing shifts: SaaS is just another name for a licence', 'From a one-off investment to yearly operating costs', 'From the IT budget to the budget of the production department'],
+          options: [
+            'From yearly operating costs to a one-off investment up front',
+            'Nothing shifts: SaaS is just another name for a licence',
+            'From a one-off investment to yearly operating costs',
+            'From the IT budget to the budget of the production department',
+          ],
           answer: 'From a one-off investment to yearly operating costs',
           why: 'A licence is a large payment up front (capex); a subscription is paid each year (opex).',
         },
         {
           q: 'Why does an MES on the floor often keep a local part, even as SaaS?',
-          options: ['Because SaaS software is not allowed to control machines in a factory', 'So the line can carry on when the internet connection drops', 'Because the vendor charges less for data that is stored locally', 'Because operators find local screens easier than a browser'],
+          options: [
+            'Because SaaS software is not allowed to control machines in a factory',
+            'So the line can carry on when the internet connection drops',
+            'Because the vendor charges less for data that is stored locally',
+            'Because operators find local screens easier than a browser',
+          ],
           answer: 'So the line can carry on when the internet connection drops',
           why: 'A line cannot stop for an internet outage. The local part keeps working and sends the data on later.',
         },
@@ -409,12 +1036,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between the software vendor and the implementation partner, and what still stays with you when you choose SaaS.',
       terms: [
-        { term: 'SaaS', def: 'Software as a service: you rent complete software through the browser; the vendor runs it.' },
-        { term: 'Software vendor', def: 'The company that makes the package and releases its updates, such as SAP or an MES maker.' },
-        { term: 'Implementation partner', def: 'The company that configures the package for you, migrates data, builds interfaces and trains people.' },
-        { term: 'Licence', def: 'The right to use software, usually bought with a large payment up front and a yearly maintenance fee.' },
-        { term: 'Subscription', def: 'A fixed amount per user per month for SaaS, including hosting and updates, often for several years.' },
-        { term: 'Opex', def: 'Operating costs that land in each year’s results, as opposed to capex, an investment written off over years.' },
+        {
+          term: 'SaaS',
+          def: 'Software as a service: you rent complete software through the browser; the vendor runs it.',
+        },
+        {
+          term: 'Software vendor',
+          def: 'The company that makes the package and releases its updates, such as SAP or an MES maker.',
+        },
+        {
+          term: 'Implementation partner',
+          def: 'The company that configures the package for you, migrates data, builds interfaces and trains people.',
+        },
+        {
+          term: 'Licence',
+          def: 'The right to use software, usually bought with a large payment up front and a yearly maintenance fee.',
+        },
+        {
+          term: 'Subscription',
+          def: 'A fixed amount per user per month for SaaS, including hosting and updates, often for several years.',
+        },
+        {
+          term: 'Opex',
+          def: 'Operating costs that land in each year’s results, as opposed to capex, an investment written off over years.',
+        },
       ],
     },
     {
@@ -424,7 +1069,12 @@ export default {
       pre: [
         {
           q: 'Two MES vendors score 3.55 and 3.65 out of 5 in a weighted comparison. What does that small gap usually mean?',
-          options: ['The vendor with 3.65 is clearly better and should simply be chosen', 'The comparison must have been done wrong and has to be repeated fully', 'Both vendors are too weak and the search has to start again', 'The gap is within the uncertainty of the scores, so look further'],
+          options: [
+            'The vendor with 3.65 is clearly better and should simply be chosen',
+            'The comparison must have been done wrong and has to be repeated fully',
+            'Both vendors are too weak and the search has to start again',
+            'The gap is within the uncertainty of the scores, so look further',
+          ],
           answer: 'The gap is within the uncertainty of the scores, so look further',
           why: 'Scores of 1 to 5 are judgements. A difference of 0.10 can flip with a small change in the weights, so you look at where they really differ.',
         },
@@ -452,19 +1102,34 @@ export default {
         },
         {
           q: 'What makes a scripted demo different from an ordinary vendor demo?',
-          options: ['Each vendor shows your scenarios with your data, on one script', 'It is shorter than a normal demo and shows the highlights', 'It is given in the vendor’s demo environment, with standard sample data', 'It is given by the implementation partner instead of the vendor'],
+          options: [
+            'Each vendor shows your scenarios with your data, on one script',
+            'It is shorter than a normal demo and shows the highlights',
+            'It is given in the vendor’s demo environment, with standard sample data',
+            'It is given by the implementation partner instead of the vendor',
+          ],
           answer: 'Each vendor shows your scenarios with your data, on one script',
           why: 'That makes vendors comparable and shows what is really in the standard, instead of a polished tour.',
         },
         {
           q: 'Why do you fix the weights of the scoring matrix before you open the proposals?',
-          options: ['Because procurement law prescribes the same weights for any company', 'So nobody can steer the outcome afterwards by changing them', 'Because the vendors need to know the weights to set their price', 'So the scoring takes less time once the proposals come in'],
+          options: [
+            'Because procurement law prescribes the same weights for any company',
+            'So nobody can steer the outcome afterwards by changing them',
+            'Because the vendors need to know the weights to set their price',
+            'So the scoring takes less time once the proposals come in',
+          ],
           answer: 'So nobody can steer the outcome afterwards by changing them',
           why: 'Weights chosen after seeing the scores tend to favour the option someone already wanted.',
         },
         {
           q: 'Which question is most useful on a reference visit?',
-          options: ['How many users and sites do you have on the system today?', 'Are you satisfied with the software and with the vendor?', 'What would you do differently, and how did go-live go?', 'Which version of the software are you running right now?'],
+          options: [
+            'How many users and sites do you have on the system today?',
+            'Are you satisfied with the software and with the vendor?',
+            'What would you do differently, and how did go-live go?',
+            'Which version of the software are you running right now?',
+          ],
           answer: 'What would you do differently, and how did go-live go?',
           why: 'It brings out lessons and problems. “Are you satisfied?” usually gets a polite yes.',
         },
@@ -493,12 +1158,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how you set up a vendor selection, from longlist to choice, and why you fix the scoring matrix first.',
       terms: [
-        { term: 'RFI', def: 'Request for information: a short questionnaire to see which vendors fit at all.' },
-        { term: 'RFP', def: 'Request for proposal: your requirements, scenarios and terms, to which vendors respond with a proposal and a price.' },
-        { term: 'Shortlist', def: 'The few candidates, often about three, left after the first round who get a full comparison.' },
-        { term: 'Scoring matrix', def: 'Criteria with weights and scores of 1 to 5, agreed before the proposals are opened.' },
-        { term: 'Scripted demo', def: 'A demo in which each vendor shows your scenarios with your data, using the same script.' },
-        { term: 'Reference visit', def: 'Visiting or calling a similar customer of the vendor to hear how the project and go-live really went.' },
+        {
+          term: 'RFI',
+          def: 'Request for information: a short questionnaire to see which vendors fit at all.',
+        },
+        {
+          term: 'RFP',
+          def: 'Request for proposal: your requirements, scenarios and terms, to which vendors respond with a proposal and a price.',
+        },
+        {
+          term: 'Shortlist',
+          def: 'The few candidates, often about three, left after the first round who get a full comparison.',
+        },
+        {
+          term: 'Scoring matrix',
+          def: 'Criteria with weights and scores of 1 to 5, agreed before the proposals are opened.',
+        },
+        {
+          term: 'Scripted demo',
+          def: 'A demo in which each vendor shows your scenarios with your data, using the same script.',
+        },
+        {
+          term: 'Reference visit',
+          def: 'Visiting or calling a similar customer of the vendor to hear how the project and go-live really went.',
+        },
       ],
     },
     {
@@ -508,7 +1191,12 @@ export default {
       pre: [
         {
           q: 'An ERP proposal compares vendors on licence price. Which cost is most often missing from such a comparison?',
-          options: ['The VAT on the licences and on the partner’s monthly invoices', 'The hours of your own key users and their replacements', 'The vendor’s own marketing and sales costs for the deal', 'The cost of printing and signing the contracts with both parties'],
+          options: [
+            'The VAT on the licences and on the partner’s monthly invoices',
+            'The hours of your own key users and their replacements',
+            'The vendor’s own marketing and sales costs for the deal',
+            'The cost of printing and signing the contracts with both parties',
+          ],
           answer: 'The hours of your own key users and their replacements',
           why: 'Key users spend months on design, testing and training. If someone has to do their normal job meanwhile, that costs real money, and it is in no vendor’s quote.',
         },
@@ -537,19 +1225,34 @@ export default {
         },
         {
           q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure should he use?',
-          options: ['The licence price per user per month, multiplied by the users', 'The cost of the implementation partner, including travel', 'The yearly maintenance fee that the vendor charges for support', 'The TCO: all costs over the lifetime, usually five years'],
+          options: [
+            'The licence price per user per month, multiplied by the users',
+            'The cost of the implementation partner, including travel',
+            'The yearly maintenance fee that the vendor charges for support',
+            'The TCO: all costs over the lifetime, usually five years',
+          ],
           answer: 'The TCO: all costs over the lifetime, usually five years',
           why: 'Including your own hours, interfaces, training, hosting, upgrades and the cost of leaving.',
         },
         {
           q: 'Two SaaS quotes have the same subscription price in year one. One names no cap on the yearly price increase. Why is that a risk?',
-          options: ['Because every rise stacks on the previous one over five years', 'Because without a cap the vendor may remove functions from the package', 'Because indexation is not allowed in Dutch contracts', 'Because without a cap the number of users is no longer fixed'],
+          options: [
+            'Because every rise stacks on the previous one over five years',
+            'Because without a cap the vendor may remove functions from the package',
+            'Because indexation is not allowed in Dutch contracts',
+            'Because without a cap the number of users is no longer fixed',
+          ],
           answer: 'Because every rise stacks on the previous one over five years',
           why: 'At 4% a year, a €120,000 subscription costs about €50,000 more over five years. A cap limits that.',
         },
         {
           q: 'When do you count your own employees’ hours in the TCO?',
-          options: ['No: they are on the payroll and paid anyway', 'Once the implementation partner asks you to count them', 'When they need backfill or push other work aside', 'Yes for the IT staff, no for the key users from the business'],
+          options: [
+            'No: they are on the payroll and paid anyway',
+            'Once the implementation partner asks you to count them',
+            'When they need backfill or push other work aside',
+            'Yes for the IT staff, no for the key users from the business',
+          ],
           answer: 'When they need backfill or push other work aside',
           why: 'Then the hours cost real money or real capacity, which is almost always so for key users.',
         },
@@ -578,10 +1281,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what TCO is, and which three costs are most often missing from an ERP comparison.',
       terms: [
-        { term: 'TCO', def: 'Total cost of ownership: all costs of a system over its life, usually compared over five years.' },
-        { term: 'Backfill', def: 'Temporary replacement or overtime to do the normal work of employees who are on the project.' },
-        { term: 'Price indexation', def: 'The yearly price increase in a contract, often linked to inflation; ideally with a cap.' },
-        { term: 'Exit costs', def: 'What it costs to leave a system: getting data out, migrating and paying out the rest of a contract.' },
+        {
+          term: 'TCO',
+          def: 'Total cost of ownership: all costs of a system over its life, usually compared over five years.',
+        },
+        {
+          term: 'Backfill',
+          def: 'Temporary replacement or overtime to do the normal work of employees who are on the project.',
+        },
+        {
+          term: 'Price indexation',
+          def: 'The yearly price increase in a contract, often linked to inflation; ideally with a cap.',
+        },
+        {
+          term: 'Exit costs',
+          def: 'What it costs to leave a system: getting data out, migrating and paying out the rest of a contract.',
+        },
       ],
     },
     {
@@ -591,7 +1306,12 @@ export default {
       pre: [
         {
           q: 'An implementation partner proposes to be paid 40% at signing, 40% after the design and 20% at go-live. What is the main risk for the client?',
-          options: ['The partner may not be able to start the project on the agreed date', 'At signing the scope is not yet fixed, so the price can still rise', 'The last 20% at go-live is too small to keep the partner involved to the end', 'Most of the money is paid before anything has been proven to work'],
+          options: [
+            'The partner may not be able to start the project on the agreed date',
+            'At signing the scope is not yet fixed, so the price can still rise',
+            'The last 20% at go-live is too small to keep the partner involved to the end',
+            'Most of the money is paid before anything has been proven to work',
+          ],
           answer: 'Most of the money is paid before anything has been proven to work',
           why: '80% is paid before testing. If the system then fails in testing, the client has little leverage left.',
         },
@@ -620,19 +1340,34 @@ export default {
         },
         {
           q: 'What is the main drawback of a fixed price for an implementation?',
-          options: ['It needs a fixed scope, so every change becomes a negotiation', 'The client carries all the risk if the work takes longer than planned', 'The partner can stop working at any moment without notice', 'It is not allowed for SaaS systems under Dutch contract law'],
+          options: [
+            'It needs a fixed scope, so every change becomes a negotiation',
+            'The client carries all the risk if the work takes longer than planned',
+            'The partner can stop working at any moment without notice',
+            'It is not allowed for SaaS systems under Dutch contract law',
+          ],
           answer: 'It needs a fixed scope, so every change becomes a negotiation',
           why: 'The partner carries the risk, so it defends the scope closely. Changes cost time and money to agree.',
         },
         {
           q: 'After two years a company wants to move from its SaaS ERP to another package, but the vendor delivers the data only in its own format and after months. Which clause should have covered that?',
-          options: ['An SLA: availability and response times of support', 'A data processing agreement: what the vendor may do with personal data', 'An exit clause: format, term, cost and deletion of the data', 'A milestone payment: paying after an accepted result'],
+          options: [
+            'An SLA: availability and response times of support',
+            'A data processing agreement: what the vendor may do with personal data',
+            'An exit clause: format, term, cost and deletion of the data',
+            'A milestone payment: paying after an accepted result',
+          ],
           answer: 'An exit clause: format, term, cost and deletion of the data',
           why: 'Format, time, cost and when the vendor deletes it. Without it, leaving gets expensive: vendor lock-in.',
         },
         {
           q: 'A company buys a SaaS package. Under what condition does the GDPR require a data processing agreement with the vendor?',
-          options: ['For any software package the company buys, even without personal data', 'When the vendor processes personal data on behalf of the company', 'Once the data is stored on servers outside the European Union', 'For systems with more than 250 users or 1,000 records'],
+          options: [
+            'For any software package the company buys, even without personal data',
+            'When the vendor processes personal data on behalf of the company',
+            'Once the data is stored on servers outside the European Union',
+            'For systems with more than 250 users or 1,000 records',
+          ],
           answer: 'When the vendor processes personal data on behalf of the company',
           why: 'Then the vendor is a processor, and the GDPR requires a contract on what it may do with the data and how it protects it.',
         },
@@ -661,11 +1396,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what you fix in an ERP or SaaS contract before signing: payments, data and leaving.',
       terms: [
-        { term: 'Time and materials', def: 'Contract in which you pay per hour worked; flexible, but you have to steer the work yourself.' },
-        { term: 'Milestone payment', def: 'A payment made when a result is accepted, not when a date passes.' },
-        { term: 'Exit clause', def: 'Part of a contract that says how you get your data back when it ends: format, time, cost and deletion.' },
-        { term: 'Vendor lock-in', def: 'Being stuck with a vendor because leaving costs too much, not because it is the best.' },
-        { term: 'Data processing agreement', def: 'Contract required by the GDPR when a vendor processes personal data for you.' },
+        {
+          term: 'Time and materials',
+          def: 'Contract in which you pay per hour worked; flexible, but you have to steer the work yourself.',
+        },
+        {
+          term: 'Milestone payment',
+          def: 'A payment made when a result is accepted, not when a date passes.',
+        },
+        {
+          term: 'Exit clause',
+          def: 'Part of a contract that says how you get your data back when it ends: format, time, cost and deletion.',
+        },
+        {
+          term: 'Vendor lock-in',
+          def: 'Being stuck with a vendor because leaving costs too much, not because it is the best.',
+        },
+        {
+          term: 'Data processing agreement',
+          def: 'Contract required by the GDPR when a vendor processes personal data for you.',
+        },
       ],
     },
     {
@@ -675,7 +1425,12 @@ export default {
       pre: [
         {
           q: 'A dairy group with three plants is introducing a new MES. What is the main advantage of starting at one plant first?',
-          options: ['Less production is at risk at once, and you learn before the rest', 'It is cheaper than switching the plants over simultaneously', 'The vendor gives a large discount on the licences for a pilot plant', 'The old system can be switched off sooner at the three plants'],
+          options: [
+            'Less production is at risk at once, and you learn before the rest',
+            'It is cheaper than switching the plants over simultaneously',
+            'The vendor gives a large discount on the licences for a pilot plant',
+            'The old system can be switched off sooner at the three plants',
+          ],
           answer: 'Less production is at risk at once, and you learn before the rest',
           why: 'A phased start limits the damage of a bad go-live and lets you fix the plan before the bigger plants follow.',
         },
@@ -702,19 +1457,34 @@ export default {
         },
         {
           q: 'What does go-live mean?',
-          options: ['The day the vendor delivers the software and the first licences', 'The day the first test starts in the new test environment', 'The day the contracts with the vendor and partner are signed', 'The day the new system becomes the official one for new work'],
+          options: [
+            'The day the vendor delivers the software and the first licences',
+            'The day the first test starts in the new test environment',
+            'The day the contracts with the vendor and partner are signed',
+            'The day the new system becomes the official one for new work',
+          ],
           answer: 'The day the new system becomes the official one for new work',
           why: 'From go-live, new orders and stock movements go only into the new system; the legacy system is no longer used for new work.',
         },
         {
           q: 'What is the main drawback of a phased rollout?',
-          options: ['The whole company is at risk at once, on a single day', 'Temporary interfaces and a longer project cost extra', 'You cannot learn anything from the first site for the next', 'The users at the later sites get no training'],
+          options: [
+            'The whole company is at risk at once, on a single day',
+            'Temporary interfaces and a longer project cost extra',
+            'You cannot learn anything from the first site for the next',
+            'The users at the later sites get no training',
+          ],
           answer: 'Temporary interfaces and a longer project cost extra',
           why: 'Old and new systems must talk to each other for a while, and the project takes longer. That is the price of a smaller risk.',
         },
         {
           q: 'What is the lesson of Hershey’s go-live in 1999?',
-          options: ['Always use a big bang to keep the pain short', 'Never use one system for orders and stock', 'Never go live in your peak season', 'Always go live on a Monday morning'],
+          options: [
+            'Always use a big bang to keep the pain short',
+            'Never use one system for orders and stock',
+            'Never go live in your peak season',
+            'Always go live on a Monday morning',
+          ],
           answer: 'Never go live in your peak season',
           why: 'Hershey went live as the Halloween orders came in and could not deliver about 100 million dollars of orders that season.',
         },
@@ -743,11 +1513,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between a big bang and a phased rollout, and why the go-live date matters so much.',
       terms: [
-        { term: 'Go-live', def: 'The day the new system becomes the official one: from then on new work goes only into it.' },
-        { term: 'Legacy system', def: 'The old system that the new one replaces.' },
-        { term: 'Big bang', def: 'All sites and departments switch to the new system on the same day.' },
-        { term: 'Phased rollout', def: 'Going live step by step: per site, per line or per module.' },
-        { term: 'Pilot', def: 'The first site or line that goes live, so you learn before the rest follows.' },
+        {
+          term: 'Go-live',
+          def: 'The day the new system becomes the official one: from then on new work goes only into it.',
+        },
+        {
+          term: 'Legacy system',
+          def: 'The old system that the new one replaces.',
+        },
+        {
+          term: 'Big bang',
+          def: 'All sites and departments switch to the new system on the same day.',
+        },
+        {
+          term: 'Phased rollout',
+          def: 'Going live step by step: per site, per line or per module.',
+        },
+        {
+          term: 'Pilot',
+          def: 'The first site or line that goes live, so you learn before the rest follows.',
+        },
       ],
     },
     {
@@ -757,7 +1542,12 @@ export default {
       pre: [
         {
           q: 'In a trial run of an ERP data migration, 79 of 9,950 articles are rejected. What is the right reaction?',
-          options: ['Accept it: more than 99% loaded is good enough to go live with', 'Load the 79 articles by hand during the go-live weekend, one by one', 'Leave them out of the new system for good, since nobody will miss them', 'Find each cause and have the data owners fix it before the next trial'],
+          options: [
+            'Accept it: more than 99% loaded is good enough to go live with',
+            'Load the 79 articles by hand during the go-live weekend, one by one',
+            'Leave them out of the new system for good, since nobody will miss them',
+            'Find each cause and have the data owners fix it before the next trial',
+          ],
           answer: 'Find each cause and have the data owners fix it before the next trial',
           why: 'Each rejected article may have stock or open orders. The cause is usually in the data, and the business has to fix it before the real migration.',
         },
@@ -784,19 +1574,34 @@ export default {
         },
         {
           q: 'Which of these is master data?',
-          options: ['A bill of materials of a product', 'An open customer order for next week', 'The stock on a pallet in the warehouse', 'An unpaid invoice from a supplier'],
+          options: [
+            'A bill of materials of a product',
+            'An open customer order for next week',
+            'The stock on a pallet in the warehouse',
+            'An unpaid invoice from a supplier',
+          ],
           answer: 'A bill of materials of a product',
           why: 'Master data is fixed information that many orders use. Open orders, stock and invoices are open items on the day of go-live.',
         },
         {
           q: 'In the trial migration 2,500 items turn out to be duplicate or unused. Who should do most of the cleansing work?',
-          options: ['The implementation partner, as part of its quote', 'The IT department, because it manages the old system', 'The business, the people who own the data', 'The project manager, because it monitors progress'],
+          options: [
+            'The implementation partner, as part of its quote',
+            'The IT department, because it manages the old system',
+            'The business, the people who own the data',
+            'The project manager, because it monitors progress',
+          ],
           answer: 'The business, the people who own the data',
           why: 'IT can show what is wrong, but only purchasing, engineering and planning know which data is correct.',
         },
         {
           q: 'What do you do in reconciliation?',
-          options: ['Load the data a second time to be sure that it all arrived', 'Compare the numbers in old and new and explain every difference', 'Delete the records that were rejected, so the counts match again', 'Ask the vendor to check and sign off the migrated data for you'],
+          options: [
+            'Load the data a second time to be sure that it all arrived',
+            'Compare the numbers in old and new and explain every difference',
+            'Delete the records that were rejected, so the counts match again',
+            'Ask the vendor to check and sign off the migrated data for you',
+          ],
           answer: 'Compare the numbers in old and new and explain every difference',
           why: 'Counts, quantities and values per warehouse, signed off by the business: that is your proof the data arrived correctly.',
         },
@@ -825,11 +1630,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what data migration involves, from cleaning to reconciliation, and who has to do the work.',
       terms: [
-        { term: 'Data migration', def: 'Moving data from the old system into the new one: master data and open items.' },
-        { term: 'Master data', def: 'Fixed information that many orders use, such as articles, bills of materials, routings and customers.' },
-        { term: 'Data cleansing', def: 'Removing duplicates, unused records, wrong units and empty fields before the migration.' },
-        { term: 'Mock migration', def: 'A trial run of the migration into a test environment; the last one is timed for the go-live plan.' },
-        { term: 'Reconciliation', def: 'Comparing the numbers in old and new systems and explaining every difference.' },
+        {
+          term: 'Data migration',
+          def: 'Moving data from the old system into the new one: master data and open items.',
+        },
+        {
+          term: 'Master data',
+          def: 'Fixed information that many orders use, such as articles, bills of materials, routings and customers.',
+        },
+        {
+          term: 'Data cleansing',
+          def: 'Removing duplicates, unused records, wrong units and empty fields before the migration.',
+        },
+        {
+          term: 'Mock migration',
+          def: 'A trial run of the migration into a test environment; the last one is timed for the go-live plan.',
+        },
+        {
+          term: 'Reconciliation',
+          def: 'Comparing the numbers in old and new systems and explaining every difference.',
+        },
       ],
     },
     {
@@ -839,7 +1659,12 @@ export default {
       pre: [
         {
           q: 'On a go-live weekend, the old system is restored in 10 hours if needed. The first shift starts on Monday at 06:00. Why does the cutover plan name a moment after which you no longer go back?',
-          options: ['After it, a restore would not finish in time and new work would be lost', 'Because the vendor charges a large extra fee for the work after that moment', 'Because Dutch law prescribes a cutover plan with such a moment', 'Because the key users and the partner go home at that moment'],
+          options: [
+            'After it, a restore would not finish in time and new work would be lost',
+            'Because the vendor charges a large extra fee for the work after that moment',
+            'Because Dutch law prescribes a cutover plan with such a moment',
+            'Because the key users and the partner go home at that moment',
+          ],
           answer: 'After it, a restore would not finish in time and new work would be lost',
           why: 'Going back takes time, and work done in the new system after that point would have to be redone. So you fix the last safe moment to decide in advance.',
         },
@@ -868,19 +1693,34 @@ export default {
         },
         {
           q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
-          options: ['The new system goes down once more for a final test round', 'The partner stops the configuration and test work until the go/no-go', 'From that moment nothing new goes into the old system', 'The old system goes down completely, so nobody can look into it any more'],
+          options: [
+            'The new system goes down once more for a final test round',
+            'The partner stops the configuration and test work until the go/no-go',
+            'From that moment nothing new goes into the old system',
+            'The old system goes down completely, so nobody can look into it any more',
+          ],
           answer: 'From that moment nothing new goes into the old system',
           why: 'Then the last data can be counted and moved without it changing underneath you. Weekend production goes on paper.',
         },
         {
           q: 'The go/no-go is planned for Saturday at 12:00. The partner and the vendor both advise going ahead. Who decides?',
-          options: ['The implementation partner, because it knows the system best', 'A named person on the client side, such as the sponsor', 'The software vendor, because it carries the product risk', 'The key users together, by a majority vote in the war room'],
+          options: [
+            'The implementation partner, because it knows the system best',
+            'A named person on the client side, such as the sponsor',
+            'The software vendor, because it carries the product risk',
+            'The key users together, by a majority vote in the war room',
+          ],
           answer: 'A named person on the client side, such as the sponsor',
           why: 'Against criteria agreed in advance. The partner has an interest in going ahead, so it advises but does not decide.',
         },
         {
           q: 'The plan calls Sunday 08:00 the point of no return. What does that mean for a problem that appears after it?',
-          options: ['You restore the old system, even if it costs the first shift on Monday', 'You pause the new system until the vendor has found the cause', 'You start a new go/no-go with the key users, who can then roll back', 'You fix it forward in the new system; restoring would cost more'],
+          options: [
+            'You restore the old system, even if it costs the first shift on Monday',
+            'You pause the new system until the vendor has found the cause',
+            'You start a new go/no-go with the key users, who can then roll back',
+            'You fix it forward in the new system; restoring would cost more',
+          ],
           answer: 'You fix it forward in the new system; restoring would cost more',
           why: 'After it, problems are fixed forward in the new system, because going back would cost more than fixing.',
         },
@@ -909,12 +1749,30 @@ export default {
       },
       sayIt: 'Walk through a cutover weekend in 60 seconds, from the freeze to Monday’s first shift, and say where the go/no-go and the rollback point are.',
       terms: [
-        { term: 'Cutover', def: 'The planned switch from the old system to the new one: stop the old, move the last data, start the new.' },
-        { term: 'Cutover plan', def: 'The hour-by-hour script for the cutover: every task with an owner, start time, duration and check.' },
-        { term: 'Freeze', def: 'The moment from which nothing new is entered in the old system, or no settings are changed.' },
-        { term: 'Go/no-go', def: 'A decision moment where someone decides to go ahead or stop, against criteria agreed in advance.' },
-        { term: 'Rollback point', def: 'The last moment you can go back to the old system without losing work; also called the point of no return.' },
-        { term: 'Dress rehearsal', def: 'A full trial of the cutover in a test environment, timed, before the real weekend.' },
+        {
+          term: 'Cutover',
+          def: 'The planned switch from the old system to the new one: stop the old, move the last data, start the new.',
+        },
+        {
+          term: 'Cutover plan',
+          def: 'The hour-by-hour script for the cutover: every task with an owner, start time, duration and check.',
+        },
+        {
+          term: 'Freeze',
+          def: 'The moment from which nothing new is entered in the old system, or no settings are changed.',
+        },
+        {
+          term: 'Go/no-go',
+          def: 'A decision moment where someone decides to go ahead or stop, against criteria agreed in advance.',
+        },
+        {
+          term: 'Rollback point',
+          def: 'The last moment you can go back to the old system without losing work; also called the point of no return.',
+        },
+        {
+          term: 'Dress rehearsal',
+          def: 'A full trial of the cutover in a test environment, timed, before the real weekend.',
+        },
       ],
     },
     {
@@ -924,7 +1782,12 @@ export default {
       pre: [
         {
           q: 'Four weeks after an ERP go-live, the number of new tickets has fallen by 75%. Is that enough to end hypercare?',
-          options: ['Yes, a drop of 75% in new tickets shows that the system is stable now', 'Yes, as long as the implementation partner also agrees that it is stable', 'Not on its own: check stuck messages and the first month-end close too', 'No, hypercare has to last at least six months after go-live'],
+          options: [
+            'Yes, a drop of 75% in new tickets shows that the system is stable now',
+            'Yes, as long as the implementation partner also agrees that it is stable',
+            'Not on its own: check stuck messages and the first month-end close too',
+            'No, hypercare has to last at least six months after go-live',
+          ],
           answer: 'Not on its own: check stuck messages and the first month-end close too',
           why: 'Fewer tickets can also mean people have found workarounds. The business numbers show whether the work really runs.',
         },
@@ -953,19 +1816,34 @@ export default {
         },
         {
           q: 'After go-live a problem from the night shift goes through emails and waiting for the partner before it is fixed. What do you set up in hypercare to shorten that?',
-          options: ['A war room: key users, partner and IT together in one room or channel', 'An extra steering group that decides weekly on the extra budget', 'A separate training room where users practise before their shift', 'A service agreement with the partner with a fixed response time of two days'],
+          options: [
+            'A war room: key users, partner and IT together in one room or channel',
+            'An extra steering group that decides weekly on the extra budget',
+            'A separate training room where users practise before their shift',
+            'A service agreement with the partner with a fixed response time of two days',
+          ],
           answer: 'A war room: key users, partner and IT together in one room or channel',
           why: 'So a problem goes from report to fix without emails and waiting.',
         },
         {
           q: 'The project team wants to end hypercare after four weeks and asks what the decision should rest on. Which is the best criterion?',
-          options: ['The planned end date in the project plan and the contract has been reached', 'The implementation partner declares in writing that the system is stable', 'The number of new tickets is lower than in the week before', 'No priority-1 tickets for two weeks, first month-end close done'],
+          options: [
+            'The planned end date in the project plan and the contract has been reached',
+            'The implementation partner declares in writing that the system is stable',
+            'The number of new tickets is lower than in the week before',
+            'No priority-1 tickets for two weeks, first month-end close done',
+          ],
           answer: 'No priority-1 tickets for two weeks, first month-end close done',
           why: 'Exit criteria based on what really runs, not a date or a single trend.',
         },
         {
           q: 'Planners type a batch number by hand because the scanner cannot read it, and the work runs. Why do you still log that workaround as a ticket?',
-          options: ['Because the partner sends a separate invoice per logged ticket', 'Because workarounds otherwise quietly become permanent', 'Because the law makes registering workarounds mandatory', 'Because a higher ticket count looks good in the steering group'],
+          options: [
+            'Because the partner sends a separate invoice per logged ticket',
+            'Because workarounds otherwise quietly become permanent',
+            'Because the law makes registering workarounds mandatory',
+            'Because a higher ticket count looks good in the steering group',
+          ],
           answer: 'Because workarounds otherwise quietly become permanent',
           why: 'A workaround is a problem that has not been fixed. Unlogged, nobody fixes it.',
         },
@@ -994,11 +1872,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what IT does in hypercare, and why you end it on exit criteria instead of a date.',
       terms: [
-        { term: 'War room', def: 'One room or channel where key users, partner and IT solve go-live problems together.' },
-        { term: 'Floor support', def: 'People who know the new system standing at the lines and in the warehouse during the first shifts.' },
-        { term: 'Ticket', def: 'A logged report of a problem, with a description, a priority and an owner.' },
-        { term: 'Month-end close', def: 'Closing the books at the end of the month; the first one in a new ERP tests the whole chain.' },
-        { term: 'Application management', def: 'The team, internal or at the partner, that maintains a system after go-live, with agreed response times.' },
+        {
+          term: 'War room',
+          def: 'One room or channel where key users, partner and IT solve go-live problems together.',
+        },
+        {
+          term: 'Floor support',
+          def: 'People who know the new system standing at the lines and in the warehouse during the first shifts.',
+        },
+        {
+          term: 'Ticket',
+          def: 'A logged report of a problem, with a description, a priority and an owner.',
+        },
+        {
+          term: 'Month-end close',
+          def: 'Closing the books at the end of the month; the first one in a new ERP tests the whole chain.',
+        },
+        {
+          term: 'Application management',
+          def: 'The team, internal or at the partner, that maintains a system after go-live, with agreed response times.',
+        },
       ],
     },
     {
@@ -1008,7 +1901,12 @@ export default {
       pre: [
         {
           q: 'In an MES project, who should carry out the user acceptance test?',
-          options: ['The implementation partner, because it knows the system best', 'An external test agency, so that the test stays fully independent', 'The IT department, because it will maintain the system after go-live', 'The future users, such as planners, shift leaders and quality staff'],
+          options: [
+            'The implementation partner, because it knows the system best',
+            'An external test agency, so that the test stays fully independent',
+            'The IT department, because it will maintain the system after go-live',
+            'The future users, such as planners, shift leaders and quality staff',
+          ],
           answer: 'The future users, such as planners, shift leaders and quality staff',
           why: 'Only the people who will do the work can judge whether the system supports it. The partner has already tested its own configuration.',
         },
@@ -1035,19 +1933,34 @@ export default {
         },
         {
           q: 'What does the chain test check?',
-          options: ['Whether a whole process runs across all systems', 'Whether one screen works correctly on its own', 'Whether the server is fast enough for all users at once', 'Whether the users like working with the system'],
+          options: [
+            'Whether a whole process runs across all systems',
+            'Whether one screen works correctly on its own',
+            'Whether the server is fast enough for all users at once',
+            'Whether the users like working with the system',
+          ],
           answer: 'Whether a whole process runs across all systems',
           why: 'For example order to MES to label to shipment to invoice. The UAT then checks whether it supports the users’ work.',
         },
         {
           q: 'Why do you test with data from the mock migration instead of invented data?',
-          options: ['Because invented test data is not allowed under the GDPR', 'Because migrated data is faster to load into the test system', 'Because key users spot errors in data they recognise', 'Because the partner asks for it in its standard test plan'],
+          options: [
+            'Because invented test data is not allowed under the GDPR',
+            'Because migrated data is faster to load into the test system',
+            'Because key users spot errors in data they recognise',
+            'Because the partner asks for it in its standard test plan',
+          ],
           answer: 'Because key users spot errors in data they recognise',
           why: 'A wrong unit or a missing routing step stands out in familiar articles. With invented data it stays hidden.',
         },
         {
           q: 'A key user says during the UAT: “It would be handy if this screen also showed the customer’s phone number.” What happens with that?',
-          options: ['It is logged as a failed test script with severity 1', 'It goes to the change process as a new wish', 'The partner adds it straight away, since it is small', 'The UAT is stopped until the field has been built'],
+          options: [
+            'It is logged as a failed test script with severity 1',
+            'It goes to the change process as a new wish',
+            'The partner adds it straight away, since it is small',
+            'The UAT is stopped until the field has been built',
+          ],
           answer: 'It goes to the change process as a new wish',
           why: 'UAT checks the agreed requirements. New wishes are decided in the change process, with their impact.',
         },
@@ -1076,12 +1989,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what a user acceptance test is, who does it, and with which scenarios and data.',
       terms: [
-        { term: 'UAT', def: 'User acceptance test: the future users check whether the system supports their work, and accept it.' },
-        { term: 'Chain test', def: 'Test of a whole process across all systems, such as order to MES to label to shipment to invoice.' },
-        { term: 'Key user', def: 'Experienced employee from a department who helps design and test the system and later trains colleagues.' },
-        { term: 'Test scenario', def: 'A situation from real work to test, such as a rush order during a material shortage.' },
-        { term: 'Test script', def: 'A scenario spelled out in steps, input data and expected result, on which the tester records pass or fail.' },
-        { term: 'Sign-off', def: 'Formal acceptance by the process owners that a test or delivery met the agreed criteria.' },
+        {
+          term: 'UAT',
+          def: 'User acceptance test: the future users check whether the system supports their work, and accept it.',
+        },
+        {
+          term: 'Chain test',
+          def: 'Test of a whole process across all systems, such as order to MES to label to shipment to invoice.',
+        },
+        {
+          term: 'Key user',
+          def: 'Experienced employee from a department who helps design and test the system and later trains colleagues.',
+        },
+        {
+          term: 'Test scenario',
+          def: 'A situation from real work to test, such as a rush order during a material shortage.',
+        },
+        {
+          term: 'Test script',
+          def: 'A scenario spelled out in steps, input data and expected result, on which the tester records pass or fail.',
+        },
+        {
+          term: 'Sign-off',
+          def: 'Formal acceptance by the process owners that a test or delivery met the agreed criteria.',
+        },
       ],
     },
     {
@@ -1091,7 +2022,12 @@ export default {
       pre: [
         {
           q: 'During a UAT, a key user logs 23 problems. After the daily review, 6 turn out not to be faults in the system. What might those 6 be?',
-          options: ['Wrong test data, a training gap or a new wish', 'Faults that the partner is trying to hide from the client', 'Problems that will solve themselves after go-live', 'Faults in the vendor’s standard that nobody can fix'],
+          options: [
+            'Wrong test data, a training gap or a new wish',
+            'Faults that the partner is trying to hide from the client',
+            'Problems that will solve themselves after go-live',
+            'Faults in the vendor’s standard that nobody can fix',
+          ],
           answer: 'Wrong test data, a training gap or a new wish',
           why: 'Not every deviation is a fault in the system. Sorting them quickly keeps the partner working on real faults.',
         },
@@ -1118,19 +2054,34 @@ export default {
         },
         {
           q: 'What is the difference between severity and priority?',
-          options: ['Severity is set by the partner, priority by the software vendor', 'They are the same: two words for one and the same scale', 'Severity is the impact; priority is how fast it must be fixed', 'Severity applies during the UAT, and priority is for after go-live'],
+          options: [
+            'Severity is set by the partner, priority by the software vendor',
+            'They are the same: two words for one and the same scale',
+            'Severity is the impact; priority is how fast it must be fixed',
+            'Severity applies during the UAT, and priority is for after go-live',
+          ],
           answer: 'Severity is the impact; priority is how fast it must be fixed',
           why: 'Priority usually follows severity, but a date, such as a customer launch, can raise it.',
         },
         {
           q: 'Why run a regression test after a fix?',
-          options: ['To check that the fix itself really works for the defect that was logged', 'To train the users on the changed screens after the fix', 'Because the contract requires two separate test runs per defect', 'To check that the fix has not broken something that passed earlier'],
+          options: [
+            'To check that the fix itself really works for the defect that was logged',
+            'To train the users on the changed screens after the fix',
+            'Because the contract requires two separate test runs per defect',
+            'To check that the fix has not broken something that passed earlier',
+          ],
           answer: 'To check that the fix has not broken something that passed earlier',
           why: 'The retest checks the fix; the regression test checks the rest.',
         },
         {
           q: 'Who should have the last word on the severity of a defect?',
-          options: ['The partner, because it has to fix it', 'The process owner on the client side', 'The test coordinator, because it leads the triage', 'The software vendor, who knows the standard'],
+          options: [
+            'The partner, because it has to fix it',
+            'The process owner on the client side',
+            'The test coordinator, because it leads the triage',
+            'The software vendor, who knows the standard',
+          ],
           answer: 'The process owner on the client side',
           why: 'The process owner knows the impact on the work. If the partner can lower severity alone, the exit criteria lose their force.',
         },
@@ -1159,12 +2110,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how defects are triaged in a UAT, and what exit criteria are for.',
       terms: [
-        { term: 'Defect', def: 'A test result that differs from the expected result, logged so someone else can repeat it.' },
-        { term: 'Severity', def: 'How big the impact of a defect is, from 1 (blocking) to 4 (cosmetic).' },
-        { term: 'Triage', def: 'The daily sorting of defects: is it a fault, how severe, who fixes it and by when.' },
-        { term: 'Retest', def: 'Running a test script again after a fix, to check that the defect is solved.' },
-        { term: 'Regression test', def: 'Running scripts that passed earlier again, to check that a fix did not break anything else.' },
-        { term: 'Exit criteria', def: 'Conditions agreed in advance that say when a test phase or a period of support is finished.' },
+        {
+          term: 'Defect',
+          def: 'A test result that differs from the expected result, logged so someone else can repeat it.',
+        },
+        {
+          term: 'Severity',
+          def: 'How big the impact of a defect is, from 1 (blocking) to 4 (cosmetic).',
+        },
+        {
+          term: 'Triage',
+          def: 'The daily sorting of defects: is it a fault, how severe, who fixes it and by when.',
+        },
+        {
+          term: 'Retest',
+          def: 'Running a test script again after a fix, to check that the defect is solved.',
+        },
+        {
+          term: 'Regression test',
+          def: 'Running scripts that passed earlier again, to check that a fix did not break anything else.',
+        },
+        {
+          term: 'Exit criteria',
+          def: 'Conditions agreed in advance that say when a test phase or a period of support is finished.',
+        },
       ],
     },
     {
@@ -1174,7 +2143,12 @@ export default {
       pre: [
         {
           q: 'On the Monday of an MES go-live, ten operators cannot confirm their orders: “No authorisation.” What was most likely skipped?',
-          options: ['The data migration of the operators’ open orders', 'The training of the operators on the new screens', 'Testing with the real user accounts and their roles', 'The contract clause on user licences with the vendor'],
+          options: [
+            'The data migration of the operators’ open orders',
+            'The training of the operators on the new screens',
+            'Testing with the real user accounts and their roles',
+            'The contract clause on user licences with the vendor',
+          ],
           answer: 'Testing with the real user accounts and their roles',
           why: 'Testers often work with broad test accounts. Whether every real user has the right rights only shows when you test with their own accounts.',
         },
@@ -1203,19 +2177,34 @@ export default {
         },
         {
           q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
-          options: ['Only the tasks and screens of their own role, in the training environment', 'Every function of the system, in case they have to stand in', 'First only the managers, who pass it on to their teams', 'One demo session for the whole department in a classroom, with demo data'],
+          options: [
+            'Only the tasks and screens of their own role, in the training environment',
+            'Every function of the system, in case they have to stand in',
+            'First only the managers, who pass it on to their teams',
+            'One demo session for the whole department in a classroom, with demo data',
+          ],
           answer: 'Only the tasks and screens of their own role, in the training environment',
           why: 'Shorter, more relevant and easier to remember. Backups get extra training for the role they cover.',
         },
         {
           q: 'In the new ERP, an employee can both create a supplier and pay that supplier’s invoice. What is the problem here?',
-          options: ['An authorisation problem: the role has too few rights to finish the work', 'A training problem: people should be able to do the tasks of their own role', 'A testing problem: training and testing were done by the same people', 'Segregation of duties: one person may not do both steps'],
+          options: [
+            'An authorisation problem: the role has too few rights to finish the work',
+            'A training problem: people should be able to do the tasks of their own role',
+            'A testing problem: training and testing were done by the same people',
+            'Segregation of duties: one person may not do both steps',
+          ],
           answer: 'Segregation of duties: one person may not do both steps',
           why: 'Such as creating a supplier and paying it. The roles in the system must keep those apart, and auditors check it.',
         },
         {
           q: 'Why train in a training environment and not on the real system?',
-          options: ['Because the real system is too slow when many people log in at once', 'So practice orders never mix with real ones, on data reset each session', 'Because the vendor charges a fee per training session on the live system', 'Because the real system is not switched on until the go-live weekend'],
+          options: [
+            'Because the real system is too slow when many people log in at once',
+            'So practice orders never mix with real ones, on data reset each session',
+            'Because the vendor charges a fee per training session on the live system',
+            'Because the real system is not switched on until the go-live weekend',
+          ],
           answer: 'So practice orders never mix with real ones, on data reset each session',
           why: 'A copy with your own data gives meaning without risk, and resetting gives every group the same start.',
         },
@@ -1244,12 +2233,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why roles and authorisations matter for training, and what you check before go-live.',
       terms: [
-        { term: 'Role', def: 'A set of tasks with the screens and rights that go with it, such as planner or shift leader.' },
-        { term: 'Authorisation', def: 'A right in the system: what a role may see and do.' },
-        { term: 'Segregation of duties', def: 'Keeping steps that together allow fraud, such as creating and paying a supplier, with different people.' },
-        { term: 'Train-the-trainer', def: 'The partner trains the key users, who then train their colleagues.' },
-        { term: 'Training environment', def: 'A copy of the system with your own recognisable data, reset before every session.' },
-        { term: 'Training readiness', def: 'The share of users per role who are trained and can log in with their own account.' },
+        {
+          term: 'Role',
+          def: 'A set of tasks with the screens and rights that go with it, such as planner or shift leader.',
+        },
+        {
+          term: 'Authorisation',
+          def: 'A right in the system: what a role may see and do.',
+        },
+        {
+          term: 'Segregation of duties',
+          def: 'Keeping steps that together allow fraud, such as creating and paying a supplier, with different people.',
+        },
+        {
+          term: 'Train-the-trainer',
+          def: 'The partner trains the key users, who then train their colleagues.',
+        },
+        {
+          term: 'Training environment',
+          def: 'A copy of the system with your own recognisable data, reset before every session.',
+        },
+        {
+          term: 'Training readiness',
+          def: 'The share of users per role who are trained and can log in with their own account.',
+        },
       ],
     },
     {
@@ -1259,7 +2266,12 @@ export default {
       pre: [
         {
           q: 'Eight weeks after an MES go-live, the planners still keep their own Excel planning next to the new system. What is the most useful first reaction?',
-          options: ['Forbid the Excel file and have IT block it on the company network at once', 'Wait: it will stop by itself once people get used to it', 'Ask the vendor to build an export from the system to the planners’ Excel', 'Ask the planners what the Excel file gives them that the system does not'],
+          options: [
+            'Forbid the Excel file and have IT block it on the company network at once',
+            'Wait: it will stop by itself once people get used to it',
+            'Ask the vendor to build an export from the system to the planners’ Excel',
+            'Ask the planners what the Excel file gives them that the system does not',
+          ],
           answer: 'Ask the planners what the Excel file gives them that the system does not',
           why: 'A shadow file is usually a signal that something is missing or wrong in the system. Find that first, then remove the file.',
         },
@@ -1288,19 +2300,34 @@ export default {
         },
         {
           q: 'Months after go-live the planners still run their own Excel list next to the new MES. What do you call that, and what does it tell you?',
-          options: ['A shadow system: the system lacks something the list provides', 'A test system: the planners are still practising and use the list as a copy', 'A learning phase: the planners are getting used to it and the list will fade out', 'The old system as an archive, kept for the history'],
+          options: [
+            'A shadow system: the system lacks something the list provides',
+            'A test system: the planners are still practising and use the list as a copy',
+            'A learning phase: the planners are getting used to it and the list will fade out',
+            'The old system as an archive, kept for the history',
+          ],
           answer: 'A shadow system: the system lacks something the list provides',
           why: 'A signal that something is missing in the system. Find out what it adds, then fix that.',
         },
         {
           q: 'Why do you give the old system read-only access for a fixed period?',
-          options: ['Because the software vendor requires it in the licence terms', 'So the old system can still serve as a backup if the new one fails', 'People can look up history, but cannot go back to working in it', 'Because old data cannot be archived in any other way'],
+          options: [
+            'Because the software vendor requires it in the licence terms',
+            'So the old system can still serve as a backup if the new one fails',
+            'People can look up history, but cannot go back to working in it',
+            'Because old data cannot be archived in any other way',
+          ],
           answer: 'People can look up history, but cannot go back to working in it',
           why: 'As long as the old system is writable, some people will go back to it. After the period, archive.',
         },
         {
           q: 'What is the best way to deal with users who do not use the new system?',
-          options: ['Block the old system on the very first day, whatever their reasons may be', 'Find them in the data, ask why, fix the top reasons, then set an end date', 'Enforce use among the team leaders first and let the rest follow', 'Make them take a mandatory e-learning and then close access to the old system'],
+          options: [
+            'Block the old system on the very first day, whatever their reasons may be',
+            'Find them in the data, ask why, fix the top reasons, then set an end date',
+            'Enforce use among the team leaders first and let the rest follow',
+            'Make them take a mandatory e-learning and then close access to the old system',
+          ],
           answer: 'Find them in the data, ask why, fix the top reasons, then set an end date',
           why: 'Listening first finds real problems; a date makes sure the old way does end.',
         },
@@ -1329,11 +2356,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how you measure whether a new system is really used, and what you do about shadow systems.',
       terms: [
-        { term: 'Usage data', def: 'What the system logs about who uses it, for what and when; the basis for measuring adoption.' },
-        { term: 'Shadow system', def: 'An Excel list, whiteboard or paper form running next to the new system because it does not fit yet.' },
-        { term: 'Workaround', def: 'A way round a problem in the system, such as typing a batch number by hand.' },
-        { term: 'Decommissioning', def: 'Switching off the old system, usually after a period of read-only access.' },
-        { term: 'Read-only access', def: 'Being able to look up data in a system without being able to change anything.' },
+        {
+          term: 'Usage data',
+          def: 'What the system logs about who uses it, for what and when; the basis for measuring adoption.',
+        },
+        {
+          term: 'Shadow system',
+          def: 'An Excel list, whiteboard or paper form running next to the new system because it does not fit yet.',
+        },
+        {
+          term: 'Workaround',
+          def: 'A way round a problem in the system, such as typing a batch number by hand.',
+        },
+        {
+          term: 'Decommissioning',
+          def: 'Switching off the old system, usually after a period of read-only access.',
+        },
+        {
+          term: 'Read-only access',
+          def: 'Being able to look up data in a system without being able to change anything.',
+        },
       ],
     },
   ],

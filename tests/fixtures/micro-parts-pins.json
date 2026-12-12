@@ -3299,6 +3299,33 @@
       "fair",
       "maasveld",
       "cargo"
+    ],
+    "pm.itproject.requirements": [
+      "what",
+      "process",
+      "testable",
+      "needs",
+      "pitfalls"
+    ],
+    "pm.itproject.mvp": [
+      "buckets",
+      "wont",
+      "term",
+      "whole"
+    ],
+    "pm.itproject.fitgap": [
+      "gap",
+      "custom",
+      "standard",
+      "legit",
+      "lean"
+    ],
+    "pm.itproject.scopegov": [
+      "triangle",
+      "reserve",
+      "matrix",
+      "inflation",
+      "legal"
     ]
   }
 }
