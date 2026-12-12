@@ -2762,6 +2762,101 @@
       "ppap",
       "manager",
       "quotes"
+    ],
+    "pm.negotiate.interests": [
+      "position",
+      "ask",
+      "trade",
+      "fair"
+    ],
+    "pm.negotiate.batna": [
+      "walkaway",
+      "theirs",
+      "improve",
+      "costs"
+    ],
+    "pm.negotiate.prepare": [
+      "sheet",
+      "target",
+      "investigate",
+      "pie"
+    ],
+    "pm.negotiate.leverage": [
+      "value",
+      "leverage",
+      "weakness",
+      "tough"
+    ],
+    "pm.negotiate.anchor": [
+      "anchor",
+      "good",
+      "reply",
+      "frame"
+    ],
+    "pm.negotiate.concede": [
+      "conditional",
+      "pattern",
+      "quickyes",
+      "watch"
+    ],
+    "pm.negotiate.package": [
+      "value",
+      "meso",
+      "build",
+      "traps"
+    ],
+    "pm.negotiate.tactics": [
+      "steps",
+      "balcony",
+      "voss",
+      "caveats"
+    ],
+    "pm.negotiate.scope": [
+      "triangle",
+      "log",
+      "options",
+      "confirm"
+    ],
+    "pm.negotiate.price": [
+      "ask",
+      "rate",
+      "levers"
+    ],
+    "pm.negotiate.terms": [
+      "assume",
+      "accept",
+      "early"
+    ],
+    "pm.negotiate.renegotiate": [
+      "early",
+      "cause",
+      "future",
+      "watch"
+    ],
+    "pm.negotiate.no": [
+      "yesnoyes",
+      "reason",
+      "trade",
+      "lines"
+    ],
+    "pm.negotiate.assert": [
+      "middle",
+      "illusion",
+      "modes",
+      "hedging",
+      "rules"
+    ],
+    "pm.negotiate.senior": [
+      "fvr",
+      "setting",
+      "stop",
+      "traps"
+    ],
+    "pm.negotiate.escalate": [
+      "time",
+      "joint",
+      "bridge",
+      "rare"
     ]
   }
 }
