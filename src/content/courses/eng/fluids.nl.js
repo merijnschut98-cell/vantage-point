@@ -21,6 +21,12 @@ export default {
           teach: [
             'Vloeistof stroomt van hoge naar lage druk. Een pomp maakt de druk; leidingen, bochten, afsluiters (valves), filters en warmtewisselaars (die warmte van de ene vloeistof aan de andere geven) verbruiken die door wrijving.\n\nPompmensen praten in opvoerhoogte: de hoogte in meters tot waar de pomp de vloeistof zou kunnen opstuwen. 10 m water is ongeveer 1 bar. Een centrifugaalpomp, een pomp met een draaiend wiel erin, geeft met elke dunne vloeistof dezelfde opvoerhoogte; de druk die dat oplevert schaalt met de dichtheid (density), de massa per m³.',
           ],
+          why: [
+            'Vloeistof zoekt de weg naar lagere druk, dus de pomp bouwt aan het begin druk op en wrijving neemt die onderweg weg. Een kolom vloeistof drukt met zijn gewicht, daarom kun je druk ook als hoogte in meters uitdrukken.',
+          ],
+          simpler: [
+            'Denk aan een watertoren boven een dorp. Hoe hoger het water staat, hoe harder het uit de kraan komt. Daarom zeggen pompmensen dat een pomp vloeistof zoveel meter kan opstuwen, in plaats van zoveel druk te geven. Onderweg door de buizen gaat een deel van die kracht verloren.',
+          ],
           ask: ['r1', 'r2'],
         },
         {
@@ -28,6 +34,12 @@ export default {
           title: 'Drukval en debiet',
           teach: [
             'De drukval is de druk die tussen twee punten verloren gaat aan wrijving. Bij turbulente stroming, de wervelende stroming in de meeste procesleidingen, groeit die ongeveer met de snelheid in het kwadraat. Verdubbel het debiet (flow) in dezelfde leiding en de drukval wordt ongeveer vier keer zo groot.\n\nDaarom lukt meer door een bestaande leiding duwen vaak niet: de pomp kan die extra druk niet leveren. Eén maat grotere leiding verlaagt de snelheid, en de drukval zakt flink.',
+          ],
+          why: [
+            'Bij turbulente stroming wervelt de vloeistof tegen de wand en tegen zichzelf. Meer snelheid betekent meer vloeistof die per seconde botst, en elke botsing is ook harder, dus de wrijving groeit met het kwadraat.',
+          ],
+          simpler: [
+            'Denk aan een drukke gang na een concert. Als iedereen sneller loopt, stoten mensen vaker en harder tegen elkaar en tegen de muren, en het kost veel meer moeite om vooruit te komen. Een bredere gang geeft iedereen meer ruimte, dus daar is het veel rustiger.',
           ],
           ask: ['r0'],
         },
@@ -37,6 +49,12 @@ export default {
           teach: [
             'Snelheid = debiet / doorsnede van de leiding, het oppervlak van de binnencirkel. Gangbare ontwerpsnelheden voor waterachtige vloeistoffen zijn 1 tot 3 m/s. Daarboven nemen erosie (de vloeistof slijt de leiding weg), geluid en drukval toe; daaronder kunnen vaste deeltjes bezinken.\n\nLeidingmaat wordt gegeven als DN, de nominale diameter in mm: DN50 is ongeveer 50 mm inwendig. De echte binnenmaat hangt af van de wanddikte, dus vraag ernaar als het krap wordt.',
           ],
+          why: [
+            'Dezelfde hoeveelheid vloeistof moet door minder doorsnede, dus de vloeistof stroomt sneller. Snelle vloeistof schuurt en maakt lawaai; langzame vloeistof kan zijn vaste deeltjes niet meer dragen, die zakken dan naar de bodem.',
+          ],
+          simpler: [
+            'Denk aan een beek. Waar de beek breed is, stroomt het water traag en blijft het zand op de bodem liggen. Waar de beek smal wordt, stroomt het snel en schuurt het de oever weg. Een leiding krijgt daarom een maat in het midden: niet te smal, niet te breed.',
+          ],
           ask: ['r4'],
         },
         {
@@ -45,6 +63,12 @@ export default {
           teach: [
             'Langzame, dikke stroming is laminair: lagen schuiven netjes langs elkaar, het snelst in het midden. De meeste stroming van dunne vloeistoffen is turbulent.\n\nHet getal van Reynolds zegt welke: dichtheid × snelheid × diameter / viscositeit (hoe dik de vloeistof is). Onder ongeveer 2.300 laminair, boven ongeveer 4.000 turbulent. Water met 1,4 m/s in een buis van 50 mm geeft zo’n 70.000; een dikke siroop in dezelfde buis kan onder de 100 zakken. Turbulentie mengt goed en draagt warmte goed over; laminaire stroming warmt traag op.',
           ],
+          why: [
+            'Stroperigheid dempt elke verstoring, dus een langzame of dikke vloeistof blijft in nette lagen. Bij hoge snelheid wint de neiging om rechtdoor te stromen en slaan verstoringen om in wervels. Reynolds weegt die twee af.',
+          ],
+          simpler: [
+            'Honing die van een lepel druipt, vloeit in gladde lagen: de dikte dempt elke onrust. Water dat als waterval naar beneden stort, kolkt en spat, omdat het te snel is om rustig te blijven. Dat kolken mengt alles door elkaar, ook de warmte.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -52,6 +76,12 @@ export default {
           title: 'Bochten, filters en leidingkeuze',
           teach: [
             'In de praktijk geeft elke bocht, afsluiter en filter zijn eigen drukval; engineers tellen elk als een stuk rechte leiding dat evenveel verliest. Een verstopt vuilfilter (strainer), een grof filter dat vuil opvangt, kan een paar keer zoveel druk kosten als een schoon.\n\nExperts discussiëren over leidingmaat: een dikkere leiding kost meer bij aanschaf, een dunnere kost twintig jaar pompenergie. Scherpe vraag als een leiding niet levert: “Wat is nu de druk vóór en na elk filter en elke afsluiter?”',
+          ],
+          why: [
+            'Waar de stroming van richting verandert of door een vernauwing moet, laat de stroming los van de wand en wervelt. Dat kost energie net als wrijving. Een dichtgeslibd filter perst alles door een kleiner gat, dus daar groeit het verlies.',
+          ],
+          simpler: [
+            'Denk aan een snelweg. Op het rechte stuk rijdt iedereen soepel door. Bij een scherpe bocht of waar rijstroken samenkomen remmen auto’s af en trekken weer op, en dat kost tijd en brandstof. Een leiding met bochten en filters verliest druk op dezelfde manier.',
           ],
           example: {
             kind: 'worked',
@@ -154,13 +184,25 @@ export default {
           teach: [
             'Engineers rekenen leidingwrijving uit met de Darcy–Weisbach-vergelijking: drukval = f × (L / D) × ρ × v² / 2. L is de leidinglengte, D de binnendiameter, ρ (rho) de dichtheid en v de snelheid.\n\nHet laatste stuk, ρ × v² / 2, is de snelheidshoogte (velocity head) uitgedrukt als druk: voor water met 2 m/s is dat 2.000 Pa, 0,02 bar. Twee keer zo lang verdubbelt de drukval; twee keer zo snel maakt hem vier keer zo groot.',
           ],
+          why: [
+            'Elk stukje leiding wrijft evenveel, dus meer lengte telt gewoon op. Een smallere buis heeft meer wand per liter vloeistof, vandaar L gedeeld door D. De snelheid komt in het kwadraat, omdat meer vloeistof harder tegen de wand botst.',
+          ],
+          simpler: [
+            'Denk aan een fietser tegen de wind. Elke kilometer kost evenveel moeite, dus een langer stuk kost meer. Maar wie sneller trapt, voelt de wind veel sterker: de weerstand groeit sneller dan de snelheid zelf.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'factor',
           title: 'De wrijvingsfactor en het Moody-diagram',
           teach: [
-            'f is de wrijvingsfactor (friction factor), een getal zonder eenheid. Hij hangt af van het getal van Reynolds uit de vorige les, en de ruwheid van de wand vergeleken met de diameter.\n\nBij laminaire stroming is hij gewoon 64 / getal van Reynolds. Bij turbulente stroming lezen engineers hem af uit het Moody-diagram (Moody chart), in 1944 gepubliceerd door Lewis Moody: een grafiek van f tegen het getal van Reynolds, met één lijn per relatieve ruwheid. Voor gewone stalen leidingen met turbulent water is f meestal 0,015 tot 0,03.',
+            'f is de wrijvingsfactor (friction factor), een getal zonder eenheid. Hij hangt af van Reynolds en de ruwheid van de wand vergeleken met de diameter.\n\nBij laminaire stroming is hij gewoon 64 / getal van Reynolds. Bij turbulente stroming lezen engineers hem af uit het Moody-diagram (Moody chart), in 1944 gepubliceerd door Lewis Moody: een grafiek van f tegen het getal van Reynolds, met één lijn per relatieve ruwheid. Voor gewone stalen leidingen met turbulent water is f meestal 0,015 tot 0,03.',
+          ],
+          why: [
+            'Hoe groter de bobbels op de wand vergeleken met de buis, hoe meer wervels erachter en hoe groter f. Bij laminaire stroming glijden de lagen langs de bobbels, dus telt alleen de stroperigheid mee, via Reynolds.',
+          ],
+          simpler: [
+            'Een schaatser op glad ijs glijdt ver; op ruw, korrelig ijs blijf je haken. Hoe groter de bobbels vergeleken met de schaats, hoe meer weerstand. Het Moody-diagram is een kaart die vertelt hoeveel weerstand je bij welke snelheid en welke ruwheid mag verwachten.',
           ],
           ask: ['r1', 'r2', 'c0'],
         },
@@ -170,6 +212,12 @@ export default {
           teach: [
             'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand. Nieuw getrokken rvs, zoals in voedingsfabrieken, zit rond 0,0015 mm; nieuw koolstofstaal rond 0,045 mm. Roest en aanslag (scale) maken oude leidingen veel ruwer en ook nauwer.\n\nDat is het klassieke sluipende verlies: dezelfde pomp levert elk jaar een beetje minder, en niemand merkt het tot er een nieuwe gebruiker bijkomt.',
           ],
+          why: [
+            'Roest en aanslag zijn bobbels op de wand waar de stroming achter loswervelt. De aanslaglaag maakt de buis ook smaller, dus dezelfde vloeistof moet sneller, en snelheid telt in het kwadraat mee.',
+          ],
+          simpler: [
+            'Denk aan een afvoer die jaren niet is schoongemaakt. Aan de wand zit een korst van zeep en vet. Het gat is smaller en de wand is ruw, dus het water loopt moeizamer weg. Niemand ziet het gebeuren, tot de gootsteen vol blijft staan.',
+          ],
           ask: ['r4'],
         },
         {
@@ -177,6 +225,12 @@ export default {
           title: 'Bochten, afsluiters en filters',
           teach: [
             'Bochten, T-stukken, afsluiters en vuilfilters geven een lokale weerstand (minor loss): K × ρ × v² / 2, met K een getal per onderdeel uit tabellen. Een open schuifafsluiter (gate valve) heeft een K van zo’n 0,2; een bocht van 90° ruwweg 0,2 tot 1,5, afhankelijk van type en maat; een volledig open klepafsluiter (globe valve), waar de stroming door een zitting draait, zo’n 5 tot 10.\n\nIn een compacte installatie met veel onderdelen kunnen de lokale weerstanden net zo groot zijn als de rechte leiding.',
+          ],
+          why: [
+            'Een bocht of zitting dwingt de stroming van richting te veranderen. De vloeistof laat dan los van de wand en maakt een wervel, die zijn energie als warmte kwijtraakt. Hoe scherper de omleiding, hoe groter K.',
+          ],
+          simpler: [
+            'Denk aan een winkelwagen door een supermarkt. In een rechte gang rolt de wagen soepel. Bij elke scherpe hoek moet je afremmen en bijsturen, en bij een smal poortje moet je zigzaggen. Hoe scherper de bocht, hoe meer snelheid je kwijtraakt.',
           ],
           example: {
             kind: 'worked',
@@ -190,16 +244,22 @@ export default {
           teach: [
             'Experts weten dat deze getallen schattingen zijn. Leerboeken stromingsleer rekenen wrijvingsfactoren uit het Moody-diagram nauwkeurig tot ruwweg 15%, en de echte ruwheid na tien jaar is gokwerk.\n\nEen berekende drukval is dus een begin, geen feit. Levert een leiding niet, dan wint een gemeten drukval van elke berekening. Scherpe vraag: “Is die drukval berekend, of heeft iemand hem bij dit debiet gemeten?”',
           ],
+          why: [
+            'De wrijvingsfactor komt uit proeven met nette buizen, terwijl echte leidingen elk hun eigen ruwheid, lassen en aanslag hebben. Een meting pakt al die afwijkingen in één keer mee.',
+          ],
+          simpler: [
+            'Een routeplanner schat de reistijd uit de lengte en het wegtype. Maar de echte rit hangt af van werkzaamheden, regen en bruggen die open staan. Wie echt wil weten hoe lang het duurt, rijdt het stuk met een stopwatch.',
+          ],
           ask: ['r5'],
         },
       ],
       said: 'Wat engineers zeggen: “De helft van de drukval in dat skid zit in de onderdelen. Tel eerst de bochten en kijk naar die klepafsluiter voordat je een grotere pomp koopt.”',
       recall: [
         {
-          q: 'Water stroomt door een leiding en de snelheid verdubbelt, met dezelfde leiding en dezelfde wrijvingsfactor. Wat gebeurt er met de wrijvingsdrukval?',
-          options: ['Hij verdubbelt', 'Hij wordt vier keer zo groot', 'Hij wordt acht keer zo groot', 'Hij stijgt met de helft'],
-          answer: 'Hij wordt vier keer zo groot',
-          why: 'De drukval bevat v², dus een verdubbelde snelheid maakt hem vier keer zo groot. Een verdubbelde lengte zou hem maar verdubbelen.',
+          q: 'Twee leidingen hebben dezelfde diameter, dezelfde wrijvingsfactor en dezelfde snelheid, maar de ene is twee keer zo lang. Wat is het verschil in wrijvingsdrukval?',
+          options: ['Even groot, want de snelheid is gelijk', 'De langere leiding heeft twee keer zoveel drukval', 'De langere leiding heeft vier keer zoveel drukval', 'De langere leiding heeft maar een kwart meer drukval'],
+          answer: 'De langere leiding heeft twee keer zoveel drukval',
+          why: 'In de vergelijking staat L alleen in de teller en er verandert verder niets, dus twee keer zo lang geeft twee keer zoveel drukval. De vier keer hoort bij de snelheid, die in het kwadraat staat.',
         },
         {
           q: 'Een glucosestroop stroomt laminair door een leiding. Waar hangt de wrijvingsfactor f dan van af?',
@@ -229,8 +289,8 @@ export default {
         {
           q: 'Een berekening geeft 0,5 bar drukval voor een leiding; een meting bij hetzelfde debiet geeft 0,9 bar. Wat is de beste reactie?',
           kind: 'best',
-          options: ['De berekening aanhouden: het Moody-diagram is nauwkeurig genoeg', 'De meting vertrouwen en uitzoeken waar het extra verlies zit, bijvoorbeeld in aanslag of een filter', 'Het gemiddelde van beide nemen, 0,7 bar, als drukval', 'Een grotere pomp bestellen voor het verschil'],
-          answer: 'De meting vertrouwen en uitzoeken waar het extra verlies zit, bijvoorbeeld in aanslag of een filter',
+          options: ['De berekening aanhouden: het Moody-diagram is nauwkeurig genoeg', 'De meting vertrouwen en uitzoeken waar het extra verlies zit', 'Het gemiddelde van beide nemen, 0,7 bar, als drukval', 'Een grotere pomp bestellen voor het verschil'],
+          answer: 'De meting vertrouwen en uitzoeken waar het extra verlies zit',
           close: 'Het gemiddelde van beide nemen, 0,7 bar, als drukval',
           why: 'Een gemeten drukval wint van elke berekening: de wrijvingsfactoren zijn schattingen en de echte ruwheid na jaren is gokwerk. Een verschil van bijna het dubbele wijst op een verlies dat je kunt vinden en verhelpen, voordat je geld uitgeeft aan een pomp.',
         },
@@ -284,7 +344,13 @@ export default {
           id: 'kv',
           title: 'Kv: de maat van een klep',
           teach: [
-            'Een regelklep verandert het debiet door drukval toe te voegen. Het is het gebruikelijke eindorgaan (final element) van een regelkring (zie Procestechniek: de basis).\n\nDe maat van een klep is de Kv-waarde: het debiet water in m³ per uur door de open klep bij 1 bar drukval. Voor water geldt: debiet = Kv × √(drukval in bar); deel bij andere vloeistoffen de drukval eerst door de relatieve dichtheid. Amerikanen gebruiken Cv, in US gallons per minuut bij 1 psi: Cv ≈ 1,16 × Kv.',
+            'Een regelklep verandert het debiet door drukval toe te voegen. Het is het gebruikelijke eindorgaan (final element) van een regelkring: het onderdeel dat het signaal van de regelaar uitvoert.\n\nDe maat van een klep is de Kv-waarde: het debiet water in m³ per uur door de open klep bij 1 bar drukval. Voor water geldt: debiet = Kv × √(drukval in bar); deel bij andere vloeistoffen de drukval eerst door de relatieve dichtheid. Amerikanen gebruiken Cv, in US gallons per minuut bij 1 psi: Cv ≈ 1,16 × Kv.',
+          ],
+          why: [
+            'Een klep vernauwt de doorgang, en door die vernauwing perst de vloeistof zich met meer snelheid, wat druk kost. Kv is de maat voor hoe ruim de doorgang is: een grotere Kv heeft minder drukval nodig voor hetzelfde debiet.',
+          ],
+          simpler: [
+            'Denk aan de ingang van een festival. Is de poort breed, dan lopen veel mensen soepel door zonder gedrang. Is de poort smal, dan moeten ze duwen om dezelfde stroom erdoor te krijgen. Kv zegt hoe breed de poort is.',
           ],
           ask: ['r0'],
         },
@@ -294,6 +360,12 @@ export default {
           teach: [
             'Klepautoriteit (valve authority) is het deel van de drukval in het circuit dat de klep voor zijn rekening neemt. Te weinig, en de klep verandert het debiet nauwelijks tot hij bijna dicht is; ontwerpers mikken vaak op ruwweg 0,3 tot 0,5.\n\nMaar elke bar in een klep is verstookte pompenergie. Een handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt dat veel regelkleppen normaal minder dan 50% open staan: een teken van overdimensionering. Een klep die onder 20% of boven 80% open leeft, is het bekijken waard.',
           ],
+          why: [
+            'Een klep stuurt het debiet pas als hij een flink deel van de drukval draagt; anders bepaalt de rest van het circuit. Een te grote klep moet daarom bijna dicht en knijpt pompdruk weg.',
+          ],
+          simpler: [
+            'Denk aan een versterker die veel te sterk is voor de kamer. Je draait de volumeknop maar een klein stukje omhoog en het is al luid, dus fijn instellen lukt nauwelijks. Een te grote klep gedraagt zich zo: de klep staat bijna dicht, en de pomp levert kracht die de klep meteen weer wegknijpt.',
+          ],
           ask: ['r4'],
         },
         {
@@ -301,6 +373,12 @@ export default {
           title: 'Het drukprofiel',
           teach: [
             'Een drukprofiel (pressure survey) laat zien waar de druk blijft. Meet bij het echte debiet de druk aan de zuig- en perskant van de pomp en vóór en na elke wisselaar, elk vuilfilter en elke klep. Vergelijk elke drukval met het datablad.\n\nJe vindt snel de verrassing: een vuilfilter dat 1,2 bar verliest waar 0,3 normaal is, een regelklep die 3 bar verstookt, een warmtewisselaar die dichtgeslibd is.',
+          ],
+          why: [
+            'Druk raakt onderweg op in elk onderdeel, en die verliezen zie je alleen als je ze apart meet. Het verschil tussen twee meetpunten is precies wat het onderdeel ertussen opeet.',
+          ],
+          simpler: [
+            'Denk aan je loon dat veel te snel op is. Pas als je je bankafschrift doorloopt, zie je welke posten het opslokken: een abonnement hier, een duur etentje daar. Een drukprofiel is dat afschrift voor de druk van de pomp.',
           ],
           example: {
             kind: 'faded',
@@ -317,6 +395,14 @@ export default {
             'Een drukstoot, waterslag in een vloeistofleiding, volgt op een klep die snel dichtgaat. De vergelijking van Joukowsky geeft de grootte: stijging = dichtheid × golfsnelheid × snelheidsverandering. In een stalen leiding vol water loopt de drukgolf met ruwweg 1.000 tot 1.400 m/s; in kunststof leiding veel langzamer.\n\nWater van 1 m/s stilzetten bij een golfsnelheid van 1.200 m/s geeft een stoot van zo’n 12 bar. Dat blaast pakkingen eruit en schudt leidingsteunen los.',
             'Tegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen.',
           ],
+          why: [
+            'Stromende vloeistof heeft massa en snelheid. Sluit de klep, dan stopt al die beweging in een oogwenk en loopt de stop als drukgolf terug. Water is nauwelijks samendrukbaar, dus de golf is snel en de piek hoog.',
+            'Sluit je de klep langzamer dan de golf nodig heeft om heen en weer te lopen, dan komt de teruggekaatste golf aan terwijl de klep nog open is en dooft de stoot. Een windketel heeft een gaskussen dat meeveert.',
+          ],
+          simpler: [
+            'Denk aan een lange trein die plotseling hard remt. De voorste wagons staan stil, maar de rest rolt nog door en botst erop, en die klap loopt als een golf langs de hele trein. Remt de machinist rustig, dan lopen de wagons zachtjes op elkaar aan.',
+            'Denk aan een springkussen waar kinderen op vallen: de lucht erin veert mee en vangt de klap op, terwijl een stenen vloer meteen terugslaat. Een windketel is zo’n kussen van gas voor een drukstoot. Een klep die langzaam sluit, laat de stroom rustig uitlopen.',
+          ],
           ask: ['r1', 'r3'],
         },
         {
@@ -324,6 +410,12 @@ export default {
           title: 'Klep of toerenregeling',
           teach: [
             'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder. Veel fabrieken combineren ze: de frequentieregelaar zet de druk, de klep regelt fijn bij.\n\nScherpe vraag: “Wat zijn de stand en de drukval van deze klep bij normaal debiet?”',
+          ],
+          why: [
+            'Een klep knijpt druk weg die de pomp eerst heeft gemaakt, dus de pomp werkt even hard door. Een frequentieregelaar laat de pomp zelf minder druk maken. Daarom spaart toerenregeling energie, terwijl een klep wel sneller en fijner regelt.',
+          ],
+          simpler: [
+            'Denk aan een stofzuiger op de hoogste stand waarvan je de slang dichtknijpt om minder zuigkracht te krijgen. Het wordt zachter, maar de motor raast door en het verbruik zakt nauwelijks. Zet je de stand lager, dan werkt de motor zelf minder hard.',
           ],
           ask: ['r5', 'c0'],
         },
@@ -357,7 +449,7 @@ export default {
         {
           q: 'Welke uitspraken over regelkleppen in een koelwatercircuit met een centrifugaalpomp kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Klepautoriteit zegt hoe snel de klep dichtgaat', 'Een klep die op 85% open leeft, is te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat', 'De Kv-waarde is de hoogste druk die de klep aankan'],
+          options: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Klepautoriteit is de tijd die de klep nodig heeft om helemaal te sluiten', 'Een klep die op 85% open leeft, is te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat', 'De Kv-waarde is de hoogste druk waarbij de klep nog veilig blijft werken'],
           answers: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat'],
           why: 'Volgens het DOE-handboek staan veel regelkleppen normaal minder dan de helft open: een teken van overdimensionering. De drukval over de klep is verstookte pompenergie. Klepautoriteit is het deel van de drukval in het circuit dat de klep neemt, Kv is een debietmaat, en een klep die bijna helemaal open staat is eerder te klein dan te groot.',
         },
@@ -421,6 +513,12 @@ export default {
           teach: [
             'Bij hetzelfde debiet schaalt de snelheid met 1 / D², en Darcy–Weisbach deelt v² nog een keer door D. De wrijvingsdrukval schaalt dus met ongeveer 1 / D⁵.\n\nEén maat groter, van 80 naar 100 mm binnenmaat: de drukval zakt met twee derde. In een rekenvoorbeeld uit het pomphandboek van het DOE en het Hydraulic Institute ging een leiding van 6 naar 8 inch, en de jaarlijkse pompkosten voor wrijving werden zo’n vier keer kleiner.',
           ],
+          why: [
+            'Een wijdere buis wint op twee fronten: de doorsnede groeit met het kwadraat van de diameter, dus de snelheid zakt, en wrijving telt die snelheid weer in het kwadraat. Een beetje extra diameter geeft zo een groot verschil.',
+          ],
+          simpler: [
+            'Denk aan limonade door een rietje. Neem je een rietje dat maar een beetje wijder is, dan gaat drinken veel makkelijker: je zuigt minder hard voor dezelfde slok. Een leiding met een maat meer werkt zo: de stroming krijgt veel meer ruimte.',
+          ],
           ask: ['r0'],
         },
         {
@@ -428,6 +526,12 @@ export default {
           title: 'De economische leidingdiameter',
           teach: [
             'Leidingmaat is dus een economische keuze. Een dikkere leiding kost meer aan aanschaf, ondersteuning en isolatie; een dunnere kost elk uur pompenergie, tientallen jaren lang. De economische leidingdiameter (economic pipe diameter) is waar die twee samen het laagst zijn: de laagste levensduurkosten.\n\nDe gebruikelijke ontwerpsnelheden van 1 tot 3 m/s zijn een vuistregel voor die optelsom. Wordt energie duurder, dan schuift het optimum naar dikkere leidingen en lagere snelheden.',
+          ],
+          why: [
+            'De aanschaf van een leiding groeit ongeveer met de maat, terwijl de pompkosten met een hoge macht van de maat dalen. Die lijnen kruisen: eerst win je veel met wat meer diameter, later kost extra staal meer dan het bespaart.',
+          ],
+          simpler: [
+            'Een ledlamp kost meer in de winkel, maar gebruikt veel minder stroom, dus over de jaren is de lamp goedkoper. Een lamp die nog veel duurder is en nauwelijks minder stroom gebruikt, loont niet meer. Bij een leiding zoek je het punt waar kopen en gebruik samen het goedkoopst zijn.',
           ],
           ask: ['r2', 'r5'],
         },
@@ -437,6 +541,12 @@ export default {
           teach: [
             'Wrijvingsvermogen is het vermogen dat een leiding kost: drukval in Pa × debiet in m³ per seconde geeft watt hydraulisch vermogen. Deel door het rendement van net tot water, vaak maar 50 tot 70%, en je hebt het elektrisch vermogen.\n\nVoorbeeld: 0,5 bar extra bij 100 m³ per uur is zo’n 1,4 kW hydraulisch, zo’n 2,1 kW elektrisch bij 65%, zo’n 17.000 kWh per jaar bij 8.000 uur.',
           ],
+          why: [
+            'Vermogen is kracht maal snelheid: de drukval duwt tegen een volume dat per seconde langskomt. Wat de pomp daarvoor moet leveren, moet de motor uit het net halen via een keten van omzettingen die elk wat verliest.',
+          ],
+          simpler: [
+            'Denk aan een kruiwagen vol zand die je een helling op duwt. Wat je levert hangt af van het gewicht van de kruiwagen en van je looptempo. Maar je lichaam moet meer eten dan dat: je spieren halen maar een deel uit je brood.',
+          ],
           ask: ['r1'],
         },
         {
@@ -445,6 +555,12 @@ export default {
           teach: [
             'Dikke voedingsproducten breken de simpele regels. Yoghurt, sauzen en chocolade zijn vaak afschuifverdunnend (shear-thinning): ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.\n\nVoor het dimensioneren heb je reologiedata (rheology data) nodig, metingen van hoe de dikte met de afschuiving verandert, en meestal verdringerpompen.',
           ],
+          why: [
+            'Bij afschuifverdunning richten lange deeltjes zich op als je sneller schuift en glijden dan makkelijker langs elkaar, dus de dikte hangt van de snelheid af. Bij laminaire stroming schuiven alleen lagen langs elkaar, dus de wrijving groeit met de snelheid.',
+          ],
+          simpler: [
+            'Denk aan ketchup in een fles: de saus blijft hangen tot je erop slaat of hard schudt, en dan stroomt het ineens vlot. Ketchup is dun als je het beweegt en dik als het stilligt. Daarom heeft zulk spul geen vaste dikte.',
+          ],
           ask: ['r3'],
         },
         {
@@ -452,6 +568,12 @@ export default {
           title: 'Een bestaande leiding ontknellen',
           teach: [
             'Experts in bestaande fabrieken discussiëren over het ontknellen van een leiding. Vervangen door een dikkere legt de productie stil; een parallelle leiding ernaast verdeelt het debiet, en twee gelijke leidingen dragen elk de helft, dus de drukval zakt naar zo’n kwart.\n\nTypische fout: een project kiest de goedkoopste leiding en geeft de productie een pomprekening mee. Scherpe vraag: “Wat kost deze leiding per jaar aan pompenergie, vergeleken met één maat groter?”',
+          ],
+          why: [
+            'In leidingen naast elkaar stroomt de vloeistof langzamer, en omdat wrijving met het kwadraat van de snelheid gaat, zakt de drukval veel sterker dan het debiet per leiding. Een extra leiding werkt als een bredere, zonder de oude te slopen.',
+          ],
+          simpler: [
+            'Bij een drukke bioscoop staat een rij voor de kaartjesbalie. De balie vervangen door een snellere legt de verkoop stil. Een extra balie naast de bestaande openen verdeelt de wachtenden, en de rijen bij beide worden veel korter.',
           ],
           example: {
             kind: 'faded',
@@ -555,6 +677,12 @@ export default {
           teach: [
             'Twee pompfamilies. Een centrifugaalpomp draait een waaier (impeller) rond, een wiel met gebogen schoepen, en slingert de vloeistof naar buiten. Hij is eenvoudig, goedkoop en ideaal voor dunne vloeistoffen en grote debieten.\n\nZijn debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter roert hij alleen maar: de druk bereikt zijn maximum, het debiet is nul en de ingesloten vloeistof warmt op.',
           ],
+          why: [
+            'De waaier geeft de vloeistof snelheid en het pomphuis zet die om in druk. Bij meer tegendruk glijdt vloeistof terug langs de schoepen, dus zakt het debiet. Tegen een dichte afsluiter blijft alleen roeren over.',
+          ],
+          simpler: [
+            'Draai aan de slinger van een slazwierder. De sla vliegt naar de buitenwand en het water wordt eruit geslingerd. Duw je met de hand tegen die wand om het water tegen te houden, dan komt er steeds minder uit, terwijl de slinger gewoon blijft draaien.',
+          ],
           ask: ['r4'],
         },
         {
@@ -562,6 +690,12 @@ export default {
           title: 'De verdringerpomp en het overdrukventiel',
           teach: [
             'Een verdringerpomp (tandwiel, lob, schroef, zuiger, membraan) duwt per omwenteling een vast volume, dus zijn debiet verandert nauwelijks met de druk. Geschikt voor dikke vloeistoffen, doseren en hoge druk.\n\nMaar tegen een dichte afsluiter loopt de druk op tot er iets breekt. Daarom heeft hij een overdrukventiel (relief valve) nodig: een veerbelaste klep die bij een ingestelde druk opengaat en de vloeistof terugstuurt.',
+          ],
+          why: [
+            'Een verdringerpomp sluit een vast volume in en duwt dat vooruit, wat de tegendruk ook is. Is de uitgang dicht, dan kan de vloeistof nergens heen en stijgt de druk tot iets het begeeft. Een overdrukventiel geeft een uitweg.',
+          ],
+          simpler: [
+            'Denk aan een spuit waarvan je de punt dichthoudt. Je duwt op de zuiger en die geeft niet mee: de druk in de spuit loopt op tot iets scheurt of losschiet. Een overdrukventiel is een zijkanaaltje dat opengaat voordat het zover is, zodat de vloeistof terug kan.',
           ],
           ask: ['r0'],
         },
@@ -571,6 +705,12 @@ export default {
           teach: [
             'Een centrifugaalpomp heeft een pompkarakteristiek: opvoerhoogte tegen debiet, hoog bij weinig debiet en dalend naarmate het debiet stijgt. Het leidingwerk heeft een leidingkarakteristiek: statische opvoerhoogte (hoogteverschil en vatdruk die overwonnen moeten worden) plus wrijving, die met het debiet in het kwadraat groeit.\n\nWaar de twee lijnen elkaar snijden ligt het werkpunt: het debiet en de opvoerhoogte die je echt krijgt. Verander het leidingwerk en het werkpunt schuift over de pompkarakteristiek.',
           ],
+          why: [
+            'De pomp geeft minder druk naarmate er meer doorheen stroomt, terwijl het leidingwerk meer druk vraagt naarmate er meer doorheen moet. Alleen waar die twee gelijk zijn, is de stroming in evenwicht, en daar stelt het debiet zich in.',
+          ],
+          simpler: [
+            'Denk aan een elektrische step op een vlak stuk. Hoe sneller de step gaat, hoe minder de motor nog kan duwen en hoe meer de wind terugduwt. De step stabiliseert op de snelheid waar die krachten even groot zijn. Zo vindt een pomp een debiet in een leidingnet.',
+          ],
           ask: ['r1', 'r5'],
         },
         {
@@ -579,6 +719,12 @@ export default {
           teach: [
             'Elke pomp heeft een best efficiency point (BEP), het debiet waarbij hij het zuinigst en rustigst draait. Ver ervan af, grofweg onder 70% of boven 120% van het BEP-debiet, krijg je trillingen, opwarming en slijtage van afdichtingen en lagers.\n\nDe mechanische afdichting (mechanical seal), waar de draaiende as het pomphuis uit gaat, begeeft het meestal als eerste; trillingsmetingen staan in de module Onderhoud. Veel “slechte pompen” zijn goede pompen op de verkeerde plek op hun karakteristiek.',
           ],
+          why: [
+            'Waaier en pomphuis zijn gemaakt voor een bepaald stroombeeld. Bij ander debiet botst de vloeistof op de verkeerde plek tegen de schoepen en wervelt erachter los, en die onrust schudt aan as, lagers en afdichting.',
+          ],
+          simpler: [
+            'Hardlopers hebben een tempo waarin ze het soepelst lopen. Forceer je het tempo ver erboven of eronder, dan wordt de pas stuntelig en raken knieën en enkels sneller beschadigd. Een pomp heeft zo’n tempo: het BEP.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -586,6 +732,12 @@ export default {
           title: 'Smoren en te grote pompen',
           teach: [
             'Smoren, een afsluiter dichtknijpen om het debiet te verlagen, verschuift het werkpunt door extra wrijving: het werkt, maar je verstookt energie over de afsluiter. Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.\n\nWaarom zijn zoveel pompen te groot? Elke ontwerper telt een veiligheidsmarge op debiet en opvoerhoogte, en die marges stapelen zich op. Scherpe vraag: “Wat zijn nu het echte debiet en de opvoerhoogte, vergeleken met het BEP?”',
+          ],
+          why: [
+            'Smoren verandert niets aan de pomp: bij gelijk toerental blijft de pompcurve dezelfde. De klep vernietigt het overschot aan druk als warmte in de vloeistof. Marges van elke ontwerper stapelen zich op tot een pomp die te groot is.',
+          ],
+          simpler: [
+            'Denk aan een kamer waar de verwarming vol aanstaat en je het raam openzet omdat het te warm wordt. Het werkt, het wordt koeler, maar de verwarming blijft stoken en de warmte gaat naar buiten. Smoren is dat open raam.',
           ],
           example: {
             kind: 'worked',
@@ -610,7 +762,7 @@ export default {
         },
         {
           q: 'Een pomp moet hetzelfde debiet blijven leveren, maar nu tegen twee keer zoveel opvoerhoogte. Wat gebeurt er met het hydraulisch vermogen dat hij aan het water afgeeft?',
-          options: ['Het blijft gelijk, want het debiet verandert niet', 'Het wordt vier keer zo groot', 'Het halveert', 'Het verdubbelt, want het vermogen schaalt met de opvoerhoogte'],
+          options: ['Het blijft gelijk, want het debiet verandert niet', 'Het wordt vier keer zo groot, want de opvoerhoogte telt in het kwadraat', 'Het halveert, want een hogere opvoerhoogte remt de pomp af', 'Het verdubbelt, want het vermogen schaalt met de opvoerhoogte'],
           answer: 'Het verdubbelt, want het vermogen schaalt met de opvoerhoogte',
           why: 'Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte. Bij gelijk debiet en dichtheid verdubbelt het vermogen dus met de opvoerhoogte: het is geen kwadraat.',
         },
@@ -623,8 +775,8 @@ export default {
         {
           q: 'Welke uitspraken over een centrifugaalpomp kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Zijn debiet verandert nauwelijks met de druk', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
-          answers: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten'],
+          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Hij slingert de vloeistof met een draaiende waaier naar buiten', 'Zijn debiet verandert nauwelijks met de druk', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
+          answers: ['Zijn debiet zakt als de tegendruk stijgt', 'Hij slingert de vloeistof met een draaiende waaier naar buiten', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten'],
           why: 'Een centrifugaalpomp slingert de vloeistof naar buiten, dus het debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter loopt de druk niet verder op. Een vast debiet en een overdrukventiel horen bij de verdringerpomp.',
         },
         {
@@ -686,6 +838,12 @@ export default {
           teach: [
             'Een frequentieregelaar verandert het toerental van een motor door de frequentie te veranderen van de stroom die hij de motor geeft: 50 Hz is vol toerental op het Europese net, 40 Hz is 80%.\n\nVoor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.',
           ],
+          why: [
+            'De waaier geeft de vloeistof een snelheid evenredig met het toerental. De druk volgt uit die snelheid in het kwadraat, het debiet groeit met het toerental, en vermogen is druk maal debiet. Zo groeit het vermogen met de derde macht.',
+          ],
+          simpler: [
+            'Denk aan een windmolen. Waait de wind iets zachter, dan haalt de molen veel minder stroom op, want de energie in de wind groeit sneller dan de windsnelheid zelf. Zo gaat het met een pomp: een klein stapje toerental terug geeft een veel groter stapje minder vermogen.',
+          ],
           ask: ['r0', 'r1'],
         },
         {
@@ -693,6 +851,12 @@ export default {
           title: 'Smoren of toerenregeling',
           teach: [
             'Vergelijk dat met smoren: een afsluiter verder dichtdraaien om het debiet te verlagen. Wil je zo 80% debiet, dan blijft de pomp op vol toerental draaien en zakt zijn vermogen maar een beetje, want de afsluiter verstookt de extra opvoerhoogte.\n\nBij systemen die vooral wrijving zijn, zoals circulatiecircuits, ventilatie en koelcircuits, bespaart toerenregeling meestal veel meer.',
+          ],
+          why: [
+            'Smoren laat de pomp op volle druk draaien en knijpt het overschot weg, dus het vermogen zakt amper. Een lager toerental laat de pomp zelf minder druk maken, en het vermogen daalt met de derde macht van het toerental.',
+          ],
+          simpler: [
+            'Denk aan een scooter waarvan je vol gas geeft terwijl de rem half aanstaat om langzamer te gaan. De motor werkt hard en de rem wordt heet, dus de energie gaat verloren. Neem je gas terug, dan verbruikt de scooter veel minder.',
           ],
           ask: ['r4'],
         },
@@ -702,6 +866,12 @@ export default {
           teach: [
             'Het addertje is de statische opvoerhoogte: de hoogte of druk die de pomp ook bij nul debiet moet overwinnen. Moet de pomp vloeistof 30 m omhoog brengen of in een vat van 5 bar duwen, dan moet hij die hoogte eerst halen voordat er überhaupt iets stroomt. Zet je het toerental te ver terug, dan zakt het debiet in tot nul.\n\nIn zulke systemen is de besparing kleiner dan de derdemachtswet suggereert: vraag hoeveel van de opvoerhoogte statisch is.',
           ],
+          why: [
+            'Statische opvoerhoogte is een drempel die de pomp moet halen voordat er iets stroomt. Bij lager toerental ligt de pompdruk onder de drempel, dus de stroming valt weg, terwijl alleen het deel boven de drempel met het toerental meeschaalt.',
+          ],
+          simpler: [
+            'Denk aan een zware deur met een stevige deurdranger. Duw je te zacht, dan beweegt de deur helemaal niet. Pas boven een bepaalde kracht gaat de deur open. Zo heeft een pomp naar een hoog vat een minimum toerental nodig voordat er iets stroomt.',
+          ],
           ask: ['r2'],
         },
         {
@@ -710,6 +880,12 @@ export default {
           teach: [
             'Andere voordelen: rustig opstarten, geen waterslag (de klap als de stroming plots stopt), en druk of debiet direct regelen vanaf een sensor in plaats van met een afsluiter.\n\nKosten: de regelaar zelf, zo’n 3% verlies in de regelaar, harmonischen (harmonics: vervorming van de netspanning die transformatoren kan opwarmen en andere apparatuur kan storen), en lagerstromen: kleine stroompjes door de motorlagers die er putjes in branden. Motoren en regelaars uitgebreid: module Motoren, aandrijvingen en perslucht.',
           ],
+          why: [
+            'Een regelaar bouwt het toerental geleidelijk op, dus de stroming versnelt zacht en er komt geen stoot. De regelaar maakt de spanning met snel schakelende halfgeleiders; dat kost wat warmte, vervormt de stroom en stuurt schakelspanning naar de lagers.',
+          ],
+          simpler: [
+            'Denk aan een dimmer in de woonkamer. Het licht gaat rustig aan in plaats van met een klap, en je regelt precies hoeveel je wilt. Maar de dimmer wordt zelf warm en kan een lamp laten zoemen of storing op de stroom geven. De regelaar van een pomp is zo’n dimmer.',
+          ],
           ask: ['r5'],
         },
         {
@@ -717,6 +893,12 @@ export default {
           title: 'Het belastingprofiel',
           teach: [
             'Experts waarschuwen dat de derdemachtswet te rooskleurig is: bij laag toerental zakt ook het rendement van motor en pomp, dus de echte besparing is kleiner. Veelvoorkomende valkuil: een regelaar die erop zit maar op 50 Hz blijft staan, met de oude afsluiter nog steeds gesmoord.\n\nDaarom rekenen engineers de case door met een belastingprofiel: hoeveel uur per jaar bij welk debiet. Scherpe vraag: “Laat me het toerental en de klepstand over een normale week zien.”',
+          ],
+          why: [
+            'De derdemachtswet geldt voor een ideale pomp. In het echt daalt bij laag toerental ook het rendement van pomp en motor, en dat eet een deel van de winst op. Hoe lang welk debiet draait, bepaalt hoeveel er overblijft.',
+          ],
+          simpler: [
+            'Denk aan een sportabonnement. Of het loont, hangt niet alleen af van de prijs, maar van hoe vaak je echt gaat. Een regelaar is zo’n abonnement: de besparing hangt af van hoe lang de pomp op laag debiet draait.',
           ],
           example: {
             kind: 'worked',
@@ -819,6 +1001,12 @@ export default {
           teach: [
             'Een vloeistof kookt als de druk erop onder zijn dampspanning zakt, en die stijgt met de temperatuur. Water van 20 °C kookt bij ongeveer 0,023 bar absoluut (gemeten vanaf vacuüm); bij 80 °C al bij zo’n 0,47 bar absoluut.\n\nKoken gaat dus niet alleen over warmte. Verlaag de druk genoeg en koud water kookt ook.',
           ],
+          why: [
+            'Moleculen in een vloeistof ontsnappen steeds als damp, en de druk erboven duwt ze terug. Is die druk lager dan de dampspanning, dan winnen de ontsnappende moleculen en vormt zich damp in de vloeistof. Warmte maakt de ontsnappingsdrang groter.',
+          ],
+          simpler: [
+            'Denk aan koken op grote hoogte. Boven op een hoge berg is de luchtdruk lager, dus water kookt er al bij een lagere temperatuur, ver voordat het écht heet is. Een pomp die water aanzuigt, maakt aan de inlaat zo’n gebied met lage druk.',
+          ],
           ask: ['r0'],
         },
         {
@@ -826,6 +1014,12 @@ export default {
           title: 'Cavitatie in de pomp',
           teach: [
             'Bij de pompinlaat is de druk het laagst. Zakt die onder de dampspanning, dan ontstaan daar dampbellen die verderop in de waaier, het draaiende wiel, met geweld imploderen. Dat is cavitatie.\n\nKenmerken: een knetterend geluid alsof er grind doorheen gaat, trillingen, dalend debiet en opvoerhoogte, en een aangevreten, sponsachtige waaier. Ook afdichtingen en lagers lijden eronder. Flinke cavitatie kan een waaier in een paar weken slopen.',
+          ],
+          why: [
+            'De bellen ontstaan waar de druk laag is en worden meegevoerd naar hogere druk in de waaier. Daar klappen ze in elkaar, en het water dat de ruimte opvult, slaat tegen het metaal. Elke klap schilfert metaal af.',
+          ],
+          simpler: [
+            'Denk aan noppenfolie waar je op stapt: de lucht in de noppen wordt samengedrukt en het plastic klapt met een knal in elkaar. Dampbellen in een pomp doen dat telkens opnieuw, vlak tegen het metaal van de waaier, en slaan er stukjes uit.',
           ],
           ask: ['r4'],
         },
@@ -835,6 +1029,12 @@ export default {
           teach: [
             'Engineers checken dit met NPSH, net positive suction head, in meters. NPSHr (required, benodigd) komt van de karakteristiek van de pompfabrikant en stijgt met het debiet.\n\nNPSHa (available, beschikbaar) volgt uit de installatie: de druk op het vloeistofoppervlak als opvoerhoogte, plus de vloeistofhoogte boven de pompinlaat, min de wrijving in de zuigleiding (de leiding van tank naar pomp), min de dampspanning als opvoerhoogte. De regel: NPSHa moet boven NPSHr blijven, met marge.',
           ],
+          why: [
+            'NPSHa is wat er aan druk overblijft bij de inlaat: oppervlaktedruk plus hoogte, min wrijving in de zuigleiding en min dampspanning. NPSHr is wat de pomp zelf nodig heeft, omdat de vloeistof in de waaier nog druk verliest.',
+          ],
+          simpler: [
+            'Denk aan een wandelaar met een volle waterfles. Onderweg gaat een deel verloren door lekken en verdampen. Wat bij de top nog over is, moet genoeg zijn voor wat je daar nodig hebt. NPSHa is het water dat aankomt, NPSHr wat je minimaal nodig hebt.',
+          ],
           ask: ['r1', 'r2', 'c0'],
         },
         {
@@ -843,6 +1043,12 @@ export default {
           teach: [
             'Wat NPSHa verlaagt: een laag tankniveau, hete vloeistof, een lange of nauwe zuigleiding, een verstopt zuigfilter (suction strainer), een half dichte zuigafsluiter, een vat onder vacuüm.\n\nOplossingen: de tank hoger of de pomp lager, een wijdere en kortere zuigleiding, koelere vloeistof, een schoon filter, en nooit aan de zuigkant knijpen. Boven het ontwerpdebiet draaien verhoogt NPSHr.',
           ],
+          why: [
+            'Alles wat druk bij de inlaat weghaalt, laat de marge tegen koken slinken: minder hoogte erboven, meer wrijving in de zuigleiding of een hogere dampspanning door warmte. De oplossingen draaien elk een van die oorzaken terug.',
+          ],
+          simpler: [
+            'Een brandweerwagen die water uit een gracht zuigt, gaat slecht als de slang lang, dun en geknikt is, of als de gracht laag staat. Zet de wagen dichter bij het water en neem een wijde, korte slang, en het gaat weer. Heet water maakt het nog moeilijker.',
+          ],
           ask: ['r3'],
         },
         {
@@ -850,6 +1056,12 @@ export default {
           title: 'Hoeveel marge is genoeg',
           teach: [
             'Een detail dat velen missen: fabrikanten meten NPSHr op het punt waar de opvoerhoogte al 3% is gezakt door cavitatie. Bij NPSHa = NPSHr caviteert de pomp dus al.\n\nExperts verschillen over hoeveel marge genoeg is. De richtlijn van het Hydraulic Institute, de Amerikaanse pompvereniging, adviseert een NPSHa van grofweg 1,1 tot 2 keer NPSHr, afhankelijk van de toepassing: meer voor grote, snelle pompen. Scherpe vraag: “Wat is NPSHa bij het laagste tankniveau en op de heetste dag, niet bij ontwerp?”',
+          ],
+          why: [
+            'Fabrikanten noemen NPSHr het punt waar de opvoerhoogte merkbaar is gezakt, en dan zijn de bellen er al. Bij NPSHa gelijk aan NPSHr slaan ze dus al stukjes uit de waaier, daarom heb je marge nodig.',
+          ],
+          simpler: [
+            'Denk aan een touw waarvan de maker zegt dat het bij een bepaald gewicht al begint te rekken. Dat getal is de grens waarbij de schade begint, niet de veilige last. Een verstandige klimmer hangt er ruim onder, ook op een slechte dag.',
           ],
           example: {
             kind: 'faded',
@@ -898,8 +1110,8 @@ export default {
         {
           q: 'Een pomp heeft bij het ontwerpdebiet een NPSHr van 4,0 m en bij ontwerp een NPSHa van 4,3 m. Wat is de beste conclusie?',
           kind: 'best',
-          options: ['De pomp is veilig, want NPSHa ligt boven NPSHr', 'De pomp heeft meteen een grotere waaier nodig', 'Er is geen risico zolang de pomp niet knettert', 'De marge is krap: toets NPSHa ook bij het laagste niveau en de heetste dag'],
-          answer: 'De marge is krap: toets NPSHa ook bij het laagste niveau en de heetste dag',
+          options: ['De pomp is veilig, want NPSHa ligt boven NPSHr', 'De pomp heeft meteen een grotere waaier nodig', 'Er is geen risico zolang de pomp niet knettert', 'De marge is krap: toets ook bij laagste niveau en heetste dag'],
+          answer: 'De marge is krap: toets ook bij laagste niveau en heetste dag',
           close: 'De pomp is veilig, want NPSHa ligt boven NPSHr',
           why: 'NPSHr is gemeten op het punt waar de opvoerhoogte al 3% is gezakt, dus een marge van enkele procenten is te weinig. Het Hydraulic Institute adviseert grofweg 1,1 tot 2 keer NPSHr, en NPSHa moet gelden voor het slechtste geval, niet voor het ontwerp.',
         },
@@ -955,6 +1167,12 @@ export default {
           teach: [
             'Het systeemrendement (wire-to-water efficiency) is het hydraulisch vermogen dat het water bereikt, gedeeld door de elektriciteit uit het net: motor × frequentieregelaar × pomp. Met 95%, 97% en 70% is dat samen zo’n 64%.\n\nEen handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt pomprendementen van 50 tot 60% of lager gewoon in fabrieken, en zegt dat een pomp 10 tot 25% van zijn rendement kan verliezen voordat hij vervangen wordt, door versleten slijtringen en waaiers.',
           ],
+          why: [
+            'Elke schakel geeft maar een deel door van wat hij krijgt, en het verlies van de ene schakel kan de volgende niet herstellen. Daarom vermenigvuldig je de rendementen: er blijft altijd minder over dan de zwakste schakel afzonderlijk doorlaat.',
+          ],
+          simpler: [
+            'Denk aan mensen die in een rij emmers water doorgeven om een brand te blussen. Bij elke overdracht gaat een scheutje over de rand. Hoe meer schakels in de rij, hoe minder er aan het eind aankomt.',
+          ],
           ask: ['r0'],
         },
         {
@@ -962,6 +1180,12 @@ export default {
           title: 'Specifiek pompenergieverbruik',
           teach: [
             'Een handig fabrieksgetal is het specifiek pompenergieverbruik: kWh per verpompte m³. Het laat afwijkingen over maanden zien, en vergelijkt pompen die hetzelfde werk doen.\n\nHetzelfde handboek noemt twee alarmsignalen: een pomp die 30% of meer van zijn BEP-debiet af draait, en een systeemonbalans boven 20%, waarbij het geleverde hydraulisch vermogen meer dan een vijfde hoger is dan wat de gebruikers nodig hebben.',
+          ],
+          why: [
+            'Een pomp die zijn werk slechter doet, vraagt meer energie voor hetzelfde volume. Door energie door volume te delen, lees je dat direct af, ook als het debiet verandert, en je ziet slijtage groeien lang voor er een storing is.',
+          ],
+          simpler: [
+            'Denk aan het verbruik van een koffiezetapparaat per kop. Zet je steeds meer stroom in voor dezelfde kop, dan is er iets mis. Het getal per kop laat dat zien, ook als je de ene dag veel en de andere dag weinig koffie zet.',
           ],
           ask: ['r1'],
         },
@@ -971,13 +1195,25 @@ export default {
           teach: [
             'De opties, ruwweg op volgorde: uitzetten wat niet nodig is (pompen voor niks, open bypassleidingen); systeemverliezen weghalen (kleppen open, filters schoon); goed dimensioneren (waaier afdraaien, kleinere pomp); toerenregeling; rendement herstellen door revisie.\n\nDe waaier afdraaien (impeller trimming) volgt de affiniteitswetten voor de diameter: debiet met de diameter, opvoerhoogte met het kwadraat, vermogen ruwweg met de derde macht. 2% afdraaien geeft zo’n 2% minder debiet, 4% minder opvoerhoogte en 6 tot 8% minder vermogen (het handboek noemt 8%). Waaiers gaan zelden onder zo’n 70% van hun oorspronkelijke maat.',
           ],
+          why: [
+            'Je begint bij wat het goedkoopst is en het meeste wegneemt: wat je uitzet, hoef je niet efficiënter te maken. Een afgedraaide waaier is kleiner aan de rand, dus krijgt de vloeistof minder snelheid en maakt de pomp minder druk.',
+          ],
+          simpler: [
+            'Denk aan opruimen voor een verhuizing. Je gooit weg wat je niet gebruikt, repareert wat kapot is, kiest dan een passende maat en koopt als laatste nieuwe meubels. De volgorde zorgt dat je niet betaalt voor dingen die je nooit nodig had.',
+          ],
           ask: ['r2', 'r4'],
         },
         {
           id: 'parallel',
           title: 'Pompen parallel',
           teach: [
-            'Parallelle pompen zijn gewoon in koel- en watersystemen. Een tweede identieke pomp bijzetten verdubbelt het debiet niet als het systeem veel wrijving heeft: de leidingkarakteristiek wordt steiler, dus de tweede pomp voegt veel minder toe.\n\nCascaderegeling (staging) betekent zo weinig mogelijk pompen laten draaien, elk dicht bij zijn BEP. Met toerenregeling kunnen twee pompen op lager toerental zuiniger zijn dan één op vol toerental; de karakteristieken beslissen, niet de gewoonte.',
+            'Parallelle pompen zijn gewoon in koel- en watersystemen. Een tweede identieke pomp bijzetten verdubbelt het debiet niet als het systeem veel wrijving heeft: de leidingkarakteristiek loopt steil omhoog, dus de tweede pomp voegt veel minder toe.\n\nCascaderegeling (staging) betekent zo weinig mogelijk pompen laten draaien, elk dicht bij zijn BEP. Met toerenregeling kunnen twee pompen op lager toerental zuiniger zijn dan één op vol toerental; de karakteristieken beslissen, niet de gewoonte.',
+          ],
+          why: [
+            'Bij gelijke opvoerhoogte leveren de pompen samen het dubbele debiet. Maar in een systeem met veel wrijving stijgt de benodigde opvoerhoogte met het debiet in het kwadraat, dus het nieuwe werkpunt ligt hoger, waar elke pomp minder levert.',
+          ],
+          simpler: [
+            'Denk aan een roeiboot waar een extra roeier bij komt. Samen duwen ze harder, maar de boot gaat maar een stukje sneller, want de weerstand van het water neemt snel toe met de snelheid. Hoe hoger de snelheid, hoe minder een extra roeier toevoegt.',
           ],
           ask: ['r3'],
         },
@@ -985,7 +1221,13 @@ export default {
           id: 'measure',
           title: 'Meten voordat je koopt',
           teach: [
-            'Experts meten voordat ze kopen: een opklembare debietmeter (clamp-on), twee drukmeters en een vermogensmeter geven in een dag het echte werkpunt en rendement. In de Amerikaanse maakindustrie gebruiken pompen volgens dezelfde bron zo’n 27% van de elektriciteit van industriële systemen, dus dit telt.\n\nEnergie is meestal de grootste kostenpost over het leven van een pomp die veel uren draait. Scherpe vraag: “Wat is de kWh per m³ van deze pomp, en wat zou die moeten zijn?”',
+            'Experts meten voordat ze kopen: een opklembare debietmeter (clamp-on), twee drukmeters en een vermogensmeter geven in een dag het echte werkpunt en rendement. In de Amerikaanse maakindustrie gebruiken pompen volgens dezelfde bron ruwweg een kwart van de elektriciteit van industriële motorsystemen, dus dit telt.\n\nEnergie is meestal de grootste kostenpost over het leven van een pomp die veel uren draait. Scherpe vraag: “Wat is de kWh per m³ van deze pomp, en wat zou die moeten zijn?”',
+          ],
+          why: [
+            'Met debiet, drukverschil over de pomp en opgenomen vermogen ken je alles wat nodig is: debiet maal drukverschil is wat het water krijgt, en het vermogen is wat het net levert. Hun verhouding is het echte rendement.',
+          ],
+          simpler: [
+            'Wil je afvallen, dan begin je met meten wat je eet en weeg je jezelf, voordat je een dieetplan koopt. Zonder meten weet je niet waar het gewicht vandaan komt. Zo meten engineers eerst debiet, druk en vermogen, voordat ze een pomp kopen.',
           ],
           example: {
             kind: 'faded',
@@ -1020,7 +1262,7 @@ export default {
           q: 'Een koelcircuit met veel wrijving draait op één pomp. Een tweede identieke pomp wordt parallel bijgezet. Wat gebeurt er met het debiet?',
           options: ['Dat stijgt, maar veel minder dan het dubbele', 'Dat verdubbelt, want de pompen zijn gelijk', 'Dat daalt, want de pompen werken elkaar tegen', 'Dat blijft gelijk, want de leiding laat niet meer door'],
           answer: 'Dat stijgt, maar veel minder dan het dubbele',
-          why: 'Meer debiet betekent meer wrijving: de leidingkarakteristiek wordt steiler, dus het werkpunt schuift naar een hogere opvoerhoogte en de tweede pomp voegt veel minder toe.',
+          why: 'Meer debiet betekent meer wrijving: de leidingkarakteristiek loopt steil omhoog, dus het werkpunt schuift naar een hogere opvoerhoogte en de tweede pomp voegt veel minder toe.',
         },
         {
           q: 'Zet de besparingsopties voor een pompsysteem in de volgorde waarin je ze meestal aanpakt.',
@@ -1086,6 +1328,12 @@ export default {
           teach: [
             'Warmte stroomt op drie manieren van warm naar koud. Geleiding (conduction): door een vaste stof of een stilstaande laag, van molecuul naar molecuul. Convectie (convection): een stromende vloeistof of gas voert de warmte mee. Straling (radiation): hete oppervlakken stralen warmte uit, zichtbaar of niet.\n\nVoor wanden en leidingen combineren engineers ze: warmtestroom Q = U × A × ΔT. A is het oppervlak, ΔT het temperatuurverschil en U de U-waarde, in W per m² per °C: hoe makkelijk warmte erdoor gaat.',
           ],
+          why: [
+            'Warmte beweegt van warm naar koud, omdat snelle moleculen hun energie doorgeven aan trage. Hoe groter het verschil, hoe sterker die overdracht. Meer oppervlak laat meer moleculen meedoen, dus Q groeit met zowel A als ΔT.',
+          ],
+          simpler: [
+            'Denk aan een kampvuur. Je gezicht voelt de stralingswarmte zonder iets aan te raken. Een metalen pook in het vuur wordt aan jouw kant ook warm, doordat de warmte door het metaal kruipt. En de hete lucht stijgt op en voert warmte naar boven.',
+          ],
           ask: ['r0', 'r4'],
         },
         {
@@ -1093,6 +1341,12 @@ export default {
           title: 'Geleiding en isolatie',
           teach: [
             'De warmtegeleidingscoëfficiënt (λ, thermal conductivity) zegt hoe goed een materiaal warmte geleidt, in W per meter per °C. Koper zo’n 400, koolstofstaal zo’n 50, rvs zo’n 16, water 0,6, minerale wol zo’n 0,04.\n\nIsolatie werkt omdat ze stilstaande lucht vasthoudt in vezels of schuim. 50 mm minerale wol houdt de warmte ongeveer zo goed tegen als een stalen wand van zo’n 60 m dik zou doen.',
+          ],
+          why: [
+            'In metaal dragen vrije elektronen de warmte razendsnel door. In vezels of schuim zit stilstaande lucht, en gas geleidt slecht omdat de moleculen ver uit elkaar zitten. Isolatie is vooral een manier om lucht stil te houden.',
+          ],
+          simpler: [
+            'Een donsjas houdt warm, niet door het dons zelf, maar doordat het stilstaande lucht vasthoudt tussen de pluisjes. Een metalen bankje voelt in de winter veel kouder dan een houten bankje, ook al hebben ze dezelfde temperatuur, omdat metaal de warmte van je lichaam veel sneller wegvoert.',
           ],
           ask: ['r2'],
         },
@@ -1102,6 +1356,12 @@ export default {
           teach: [
             'Op elk oppervlak kleeft een dun laagje vloeistof of gas dat de warmte tegenhoudt. Stilstaande lucht buiten een leiding voert slecht af, zo’n 10 W per m² per °C inclusief straling; turbulent water binnenin voert duizenden af.\n\nEngineers tellen de weerstanden op als schakels in een ketting: 1 / U = de som van alle laag- en wandweerstanden. Het zwakste laagje bepaalt U, dus verbeter eerst die kant.',
           ],
+          why: [
+            'Vlak bij een wand staat de vloeistof bijna stil, dus de warmte moet daar vooral door geleiding. Die laag is dun maar geleidt slecht. De weerstanden staan achter elkaar, dus de grootste bepaalt vrijwel het geheel.',
+          ],
+          simpler: [
+            'Een pakketje gaat door meerdere schakels en het sorteercentrum is de traagste. Maak je de bezorger sneller, dan merk je niets: de levertijd wordt bepaald door het sorteercentrum. Zo bepaalt het slechtst geleidende laagje de warmteoverdracht.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1109,6 +1369,12 @@ export default {
           title: 'Kale leidingen en afsluiters',
           teach: [
             'Kale hete oppervlakken zijn verspilling die je kunt zien. Een tipblad (tip sheet) over stoom van het Amerikaanse DOE schat het verlies van een kale stoomleiding van 2 inch (zo’n DN50) op ongeveer 10 bar(g) op ruwweg 500 W per meter, het hele jaar door, en zegt dat isolatie zulke verliezen meestal met 90% verlaagt. Het DOE adviseert elk oppervlak boven zo’n 50 °C te isoleren.\n\nEen kale DN100-afsluiter van 150 °C verliest ruwweg 0,7 kW. Afsluiters en flenzen worden vaak gestript voor onderhoud en nooit meer ingepakt.',
+          ],
+          why: [
+            'Een heet oppervlak geeft warmte af aan de lucht en door straling, evenredig met zijn oppervlak en temperatuurverschil, zolang het heet is. Isolatie legt stilstaande lucht om het metaal, dus het buitenoppervlak wordt veel koeler en het verlies zakt sterk.',
+          ],
+          simpler: [
+            'Denk aan thee in een open kop of in een thermoskan. In de open kop koelt de thee vlug af, omdat de warmte vrij naar de lucht gaat. In de thermoskan houdt de isolatie de warmte lang vast. Een kale afsluiter is die open kop, dag en nacht.',
           ],
           example: {
             kind: 'worked',
@@ -1121,6 +1387,12 @@ export default {
           title: 'Isolatiedikte en onderhoud',
           teach: [
             'Experts discussiëren over isolatiedikte: dikker bespaart warmte maar kost meer en neemt ruimte; gratis software zoals 3E Plus zoekt het optimum. Natte isolatie isoleert slecht, en water onder de beplating veroorzaakt corrosie onder isolatie (corrosion under insulation).\n\nIsolatie beschermt mensen ook tegen brandwonden. Scherpe vraag op een rondgang: “Welke hete afsluiters en flenzen zijn bij onderhoud opengemaakt en nooit opnieuw geïsoleerd?”',
+          ],
+          why: [
+            'Water in isolatie neemt de plaats van stilstaande lucht in, en water geleidt warmte veel beter, dus de laag verliest zijn werking. Het blijft bovendien tegen het metaal liggen, waar het ongezien corrosie veroorzaakt onder de beplating.',
+          ],
+          simpler: [
+            'Een natte wollen trui houdt veel minder warm dan een droge, want water neemt de plek van de lucht in de vezels in en voert warmte weg. Blijf je erin lopen, dan wordt het ook nog klam op je huid. Natte isolatie doet hetzelfde met een leiding.',
           ],
           ask: ['r5'],
         },
@@ -1216,6 +1488,12 @@ export default {
           teach: [
             'Een warmtewisselaar brengt warmte van een warme stroom naar een koude via een wand, zonder dat ze mengen.\n\nEen platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes. Een pijpenbundelwarmtewisselaar heeft een bundel buizen in een grote mantel: hij kan hoge druk, hoge temperatuur en vuile stromen aan; veel in chemie en raffinaderijen.',
           ],
+          why: [
+            'Een wand laat warmte door maar geen vloeistof. Veel dunne platen geven per volume veel wand en turbulentie, maar de pakkingen houden alleen lage druk. Een buizenbundel in een mantel is stevig en kan druk en vuil aan.',
+          ],
+          simpler: [
+            'Denk aan een boekje. Elke pagina is een wand waar warmte doorheen gaat, en je kunt het makkelijk openslaan om schoon te maken, maar het houdt geen hoge druk tegen. Een buizenbundel is een stevige pijpenkoker: minder contact per volume, maar stevig genoeg voor hoge druk en vuil.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1223,6 +1501,12 @@ export default {
           title: 'De warmtelast',
           teach: [
             'De warmtelast is de warmte die per seconde wordt overgedragen, in kW. Die volgt uit elk van beide stromen: Q = m × cp × ΔT (massadebiet × soortelijke warmte × temperatuurverschil). In stationaire toestand geeft de warme kant af wat de koude kant opneemt, min kleine verliezen.\n\nWat een wisselaar kán overdragen is Q = U × A × ΔT gemiddeld: U is hoe goed warmte door de wand en de vloeistoflaagjes erop gaat, A het oppervlak, en ΔT gemiddeld het gemiddelde temperatuurverschil tussen de stromen.',
+          ],
+          why: [
+            'Wat de ene stroom aan warmte kwijtraakt, neemt de andere op, want warmte verdwijnt niet. Per kilo vloeistof hoort bij een temperatuurverandering altijd dezelfde hoeveelheid warmte, dus massa, soortelijke warmte en temperatuurverschil bepalen samen de warmtelast.',
+          ],
+          simpler: [
+            'Denk aan het vullen van een badkuip. Elke liter heet water die je erin laat, geeft warmte af aan het koudere water in het bad. De warmte die het hete water kwijtraakt, is precies wat het badwater erbij krijgt.',
           ],
           example: {
             kind: 'worked',
@@ -1236,6 +1520,12 @@ export default {
           teach: [
             'Bij tegenstroom, met de stromen in tegengestelde richting, houd je over de hele lengte een temperatuurverschil. Dat geeft de meeste warmteoverdracht per oppervlak, en de koude stroom kan er warmer uitkomen dan de warme stroom eruit komt.\n\nBij meestroom (parallel flow), beide stromen dezelfde kant op, kan de koude uitlaat nooit boven de warme uitlaat komen.',
           ],
+          why: [
+            'Bij tegenstroom ontmoet het koudste product het koelste deel van de warme stroom, het warmste product het heetste. Zo blijft overal een drijvend verschil. Bij meestroom naderen de temperaturen elkaar en sterft het verschil weg.',
+          ],
+          simpler: [
+            'Denk aan de poten van een eend in koud water. Het bloed op weg naar de voet geeft warmte af aan het bloed dat terugkomt, want ze stromen in tegengestelde richting langs elkaar. Zo wordt de voet koud, maar blijft de warmte in het lichaam.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1244,6 +1534,12 @@ export default {
           teach: [
             'De naderingstemperatuur (approach) is het kleinste temperatuurverschil tussen de twee stromen. Een krappe nadering van 2 tot 5 °C wint veel warmte terug maar vraagt veel oppervlak.\n\nHaalt een wisselaar zijn temperatuur niet meer, vraag dan wat er veranderd is: hoger debiet, vervuiling (fouling) op de wand (aanslag die U verlaagt), een warmer koelmedium, of lucht of condensaat (gecondenseerde stoom) dat een deel van het oppervlak blokkeert.',
           ],
+          why: [
+            'Warmte stroomt alleen bij verschil, en een kleiner verschil gaat langzamer. Wil je de stromen dicht bij elkaar brengen, dan heb je veel wand nodig voor de laatste graden. Vervuiling of warmer koelmedium eet dat verschil op.',
+          ],
+          simpler: [
+            'Denk aan bakken water die met een buisje zijn verbonden. Staat het water in de ene bak veel hoger, dan stroomt het snel over. Zijn de peilen bijna gelijk, dan loopt het steeds trager. Voor het allerlaatste stukje heb je een veel wijder buisje nodig.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -1251,6 +1547,12 @@ export default {
           title: 'Reinigen en een lekveilige kant',
           teach: [
             'Experts discussiëren over reinigen: op een vast schema, of zodra U een afgesproken stuk is gezakt? Te vroeg kost productietijd, te laat kost energie.\n\nKlassieke valkuil in de voeding: een gaatje in een plaat laat rauw product in gepasteuriseerd product lekken. Daarom houd je de gepasteuriseerde kant op hogere druk: een lek stroomt dan de veilige kant op. Scherpe vraag: “Wat is U nu, vergeleken met U vlak na reinigen?”',
+          ],
+          why: [
+            'Een laagje aanslag werkt als isolatie in de wand, dus zolang het groeit, zakt U. Een lek loopt van hoge naar lage druk; houd je de veilige kant op hogere druk, dan lekt schoon product naar het ruwe, niet andersom.',
+          ],
+          simpler: [
+            'Denk aan tandplak. Elke dag groeit er een laagje bij en je voelt het niet. Poets je nooit, dan krijg je gaatjes; poets je alsmaar, dan is het zonde van je tijd. Een wisselaar reinigen is zoeken naar het goede ritme.',
           ],
           ask: ['r5'],
         },
@@ -1351,6 +1653,12 @@ export default {
           teach: [
             'De rekenformule is Q = U × A × LMTD. De LMTD, het logaritmisch gemiddeld temperatuurverschil, is het echte gemiddelde verschil: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), met ΔT1 en ΔT2 de verschillen aan de twee uiteinden.\n\nBij tegenstroom koppelt het ene eind warm-in aan koud-uit, het andere warm-uit aan koud-in. Verschillen van 30 en 10 °C geven een LMTD van zo’n 18,2 °C, niet het gewone gemiddelde van 20.',
           ],
+          why: [
+            'Het verschil tussen de stromen verandert langs de wisselaar niet lineair: waar het groot is, loopt het snel terug, waar het klein is, langzamer. Een gewoon gemiddelde telt het grote verschil te zwaar mee; het logaritmische gemiddelde corrigeert dat.',
+          ],
+          simpler: [
+            'Een hete pan op het aanrecht koelt in het begin snel af, en naarmate de pan lauwer wordt steeds trager. De temperatuur zakt dus niet in een rechte lijn, en een gewoon gemiddelde tussen begin en eind klopt niet. Zo loopt ook het temperatuurverschil in een wisselaar terug.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1358,6 +1666,12 @@ export default {
           title: 'U-waarden en de nadering',
           teach: [
             'Typische U-waarden, als grove ordegrootte: een platenwisselaar water-water zo’n 3.000 tot 7.000 W per m² per °C; pijpenbundel water-water zo’n 800 tot 1.500; alles met een gaskant veel lager.\n\nEen krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien. Dragen beide stromen ongeveer evenveel warmte per graad, dan verdubbelt een halvering van de nadering ruwweg het oppervlak. Dat is de afweging energie tegen oppervlak achter ΔTmin bij pinch-analyse (Procestechniek: de basis).',
+          ],
+          why: [
+            'Een krappe nadering betekent een klein drijvend verschil, en Q = U × A × LMTD moet dezelfde warmte halen met minder LMTD. Meer oppervlak is dan de enige weg. Een gaskant geleidt slecht, dus daar blijft U laag.',
+          ],
+          simpler: [
+            'Denk aan zonnepanelen. Een zonnige dag geeft veel stroom per paneel, een grijze dag veel minder. Wil je op een grijze dag evenveel stroom halen, dan heb je veel meer panelen nodig. Een krappe nadering is die grijze dag.',
           ],
           ask: ['r3', 'r1'],
         },
@@ -1367,6 +1681,12 @@ export default {
           teach: [
             'Vervuiling (fouling) voegt een weerstand toe, de vervuilingsweerstand (fouling resistance): 1 / U vuil = 1 / U schoon + vervuilingsweerstand, in m² °C per W. Ontwerpers geven extra oppervlak als vervuilingsmarge (fouling margin), vaak 10 tot 25%, uit tabellen zoals die van TEMA, de Amerikaanse vereniging van pijpenbundelbouwers.\n\nVervuiling gaat sneller bij lage snelheid en hoge wandtemperatuur; melkeiwit bijvoorbeeld brandt aan op hete platen.',
           ],
+          why: [
+            'Aanslag is een extra laagje in de reeks weerstanden, en laagjes tellen op. Bij lage snelheid spoelt de stroming de deeltjes niet weg, en bij hoge wandtemperatuur bakken stoffen zoals eiwit aan de wand vast.',
+          ],
+          simpler: [
+            'Een waterkoker in een streek met hard water krijgt een korst op het verwarmingselement. De warmte komt moeilijk in het water en het koken duurt steeds langer. Zo werkt aanslag in een wisselaar: een dun laagje houdt de warmte tegen.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1374,6 +1694,12 @@ export default {
           title: 'Een controleberekening uit eigen data',
           teach: [
             'Een controleberekening (rating) gaat na wat een bestaande wisselaar levert: U = Q / (A × LMTD), uitgerekend uit de eigen debieten en temperaturen van de fabriek. Zet die dagelijks in een trend en je ziet de vervuiling groeien en het effect van elke reiniging.\n\nWaarom koelers het in de zomer moeilijk hebben: warmer koelwater verkleint de LMTD, en verder verandert er niks. Minder debiet aan één kant verlaagt ook de warmteoverdracht van dat laagje, dus U zakt mee.',
+          ],
+          why: [
+            'Je kent warmtelast, oppervlak en gemiddeld verschil uit meetwaarden, dus U is wat er overblijft in de vergelijking. Daalt U in de tijd bij dezelfde vloeistoffen, dan zit er een extra weerstand in de wand: aanslag.',
+          ],
+          simpler: [
+            'Denk aan je gasmeter. Uit de meterstanden en het weer kun je uitrekenen hoeveel gas je huis per graad kou nodig heeft. Wordt dat getal door de jaren hoger, dan lekt je huis warmte, bijvoorbeeld door kieren of natte isolatie.',
           ],
           example: {
             kind: 'faded',
@@ -1388,6 +1714,12 @@ export default {
           title: 'Valkuilen in de data',
           teach: [
             'Experts kennen de valkuilen. Temperatuursensoren zitten vaak 0,5 °C ernaast; bij een nadering van 2 °C laat dat alleen al de berekende U een kwart schommelen. Meergangs- en kruisstroomwisselaars hebben een correctiefactor onder 1 op de LMTD nodig.\n\nAls de uitlaattemperaturen onbekend zijn, gebruiken engineers de effectiviteitsmethode (effectiveness method). Scherpe vraag: “Laat me U over de afgelopen zes maanden zien, uit onze eigen temperaturen.”',
+          ],
+          why: [
+            'U komt uit een deling door een klein temperatuurverschil, en een kleine fout in een kleine noemer wordt een grote fout in het antwoord. Bij kruisstroom lopen de stromen niet zuiver tegen elkaar, dus een correctiefactor schaalt de LMTD terug.',
+          ],
+          simpler: [
+            'Denk aan het wegen van een kat door jezelf mét en zónder kat op de weegschaal te wegen. Wijkt de weegschaal maar een beetje af, dan klopt het gewicht van de kat opeens niet meer, omdat je grote getallen van elkaar aftrekt. Een krappe nadering werkt hetzelfde.',
           ],
           ask: ['r5'],
         },
@@ -1484,13 +1816,25 @@ export default {
           teach: [
             'Een pasteur wint warmte terug in zijn regeneratiesectie: de hete gepasteuriseerde melk warmt de koude rauwe melk voor. Regeneratierendement = temperatuurwinst in de regeneratie / totale stijging van rauw naar pasteurisatietemperatuur.\n\nHet Dairy Processing Handbook van Tetra Pak gebruikt 90 tot 94% in zijn ontwerpvoorbeeld voor een melkpasteur. Elk extra procent bespaart twee keer: minder verwarmen aan de warme kant en minder koelen aan de koude kant.',
           ],
+          why: [
+            'De hete melk moet toch gekoeld worden, en de koude melk moet verwarmd worden. Laat je ze elkaar helpen via een wand, dan levert de ene kant de warmte die de andere nodig heeft, zonder externe bron.',
+          ],
+          simpler: [
+            'Denk aan het ventilatiesysteem van een school met warmteterugwinning. De warme lucht die naar buiten gaat, verwarmt in een kastje de koude verse lucht die naar binnen komt, zonder dat ze mengen. Je hoeft zo veel minder bij te stoken.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'cost',
           title: 'Wat extra platen kosten',
           teach: [
-            'Meer regeneratie is niet gratis. Meer platen betekent meer oppervlak, meer drukval, dus een sterkere boosterpomp, en meer product dat in de installatie staat.\n\nDe veiligheidsregel uit de les over warmtewisselaars blijft gelden: de gepasteuriseerde kant moet op de hogere druk blijven, zodat een gaatje de veilige kant op lekt. Daarom worden platenpakketten regelmatig op druk getest.',
+            'Meer regeneratie is niet gratis. Meer platen betekent meer oppervlak, meer drukval, dus een sterkere boosterpomp, en meer product dat in de installatie staat.\n\nEen lek in een plaat mag het product niet vervuilen: de gepasteuriseerde kant moet op de hogere druk blijven, zodat een gaatje de veilige kant op lekt. Daarom worden platenpakketten regelmatig op druk getest.',
+          ],
+          why: [
+            'Meer platen betekent meer wand om de melk langs te dwingen, dus de pomp moet harder werken. Een lek stroomt van hoge naar lage druk, dus met de schone kant onder hogere druk blijft het product schoon.',
+          ],
+          simpler: [
+            'Een mondkapje met een extra laag vangt meer, maar ademen gaat zwaarder, want de lucht moet door meer stof heen. Zo werkt een wisselaar met extra platen: je haalt meer warmte terug, maar de pomp moet harder duwen om de melk er doorheen te krijgen.',
           ],
           ask: ['r4'],
         },
@@ -1500,6 +1844,12 @@ export default {
           teach: [
             'Vervuiling maakt reinigen een kostenafweging. Tussen twee reinigingen zakt U, dus stijgt het verbruik van stoom en ijswater, of zakt de doorzet; een reiniging kost stilstand, water en chemicaliën.\n\nHet reinigingsinterval dat het minst kost, ligt waar de gemiddelde kosten per productie-uur, energieverlies plus reinigen, het laagst zijn. Fabrieken die “elke vrijdag” reinigen, weten zelden waar dat punt ligt.',
           ],
+          why: [
+            'Elke dag nemen de verliezen toe, maar een reiniging kost een vast bedrag. Gemiddeld per dag wint eerst het wachten, omdat de vaste kosten zich verdelen; daarna wint het groeiende verlies. Het minimum ligt waar ze balanceren.',
+          ],
+          simpler: [
+            'Denk aan naar de kapper gaan. Ga je veel te vaak, dan kost het veel tijd en geld. Ga je nooit, dan zit je haar steeds slechter en zie je niets meer. Ergens in het midden heb je de laagste kosten voor een nette kop. Zo is het met reinigen.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1508,6 +1858,12 @@ export default {
           teach: [
             'Verder dan één machine: koppel hete stromen die gekoeld moeten worden aan koude stromen die verwarmd moeten worden, zoals pinch-analyse doet in Procestechniek: de basis. In batchfabrieken past de timing zelden, dus overbrugt warmteopslag, zoals een buffertank met heet water, het gat.\n\nAndere bronnen: rookgas van de ketel via een economiser, een warmtewisselaar die het ketelvoedingswater voorverwarmt en meestal een paar procent brandstof bespaart; compressorwarmte (module Motoren, aandrijvingen en perslucht); warmtepompen voor warmte op lage temperatuur.',
           ],
+          why: [
+            'Warmte gaat alleen van warm naar koud, dus een warme stroom kan alleen verwarmen wat kouder is. Vallen aanbod en vraag niet samen, dan bewaart een geïsoleerde tank de warmte. Een warmtepomp pompt warmte tegen die richting in, met stroom.',
+          ],
+          simpler: [
+            'Denk aan het hete douchewater dat naar het riool stroomt. Een wisselaar in de afvoer geeft de warmte aan het koude water dat naar de douche gaat. Is er geen douche tegelijk, dan bewaar je de warmte in een boiler. Zo gebruik je warmte die anders wegspoelt.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -1515,6 +1871,12 @@ export default {
           title: 'Complexiteit van terugwinlussen',
           teach: [
             'Experts discussiëren over complexiteit: elke terugwinlus voegt pompen, regelingen en een afhankelijkheid tussen twee processtappen toe. Stopt de ene, dan moet de andere nog steeds op stoom of koelwater kunnen draaien.\n\nTypische fout: een terugwinwisselaar die jaren geleden is dichtgeslibd en nu gebypasst wordt, terwijl iedereen denkt dat hij werkt. Scherpe vraag: “Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?”',
+          ],
+          why: [
+            'Een terugwinlus verbindt twee processen die dan van elkaar afhangen. Valt de bron weg, dan mist de gebruiker zijn warmte. Een dichtgeslibde wisselaar valt niet op, omdat de bypass de stroom gewoon doorlaat en het proces blijft draaien.',
+          ],
+          simpler: [
+            'Denk aan een carpoolgroep. Samen rijden bespaart benzine, maar zodra de bestuurder ziek is, moeten alle anderen op een andere manier naar het werk. En als de auto stiekem stuk is en iedereen toch met de bus gaat, merkt niemand dat de carpool niet meer werkt.',
           ],
           example: {
             kind: 'faded',
@@ -1607,7 +1969,7 @@ export default {
       pre: [
         {
           q: 'Waarom verwarmen veel fabrieken met stoom in plaats van met heet water?',
-          options: ['Stoom kost helemaal niks meer zodra de ketel zelf is afbetaald', 'Stoom heeft geen leidingen, kleppen of isolatie nodig', 'Heet water kun je niet boven 60 °C pompen', 'Condenserende stoom geeft veel warmte op vaste temperatuur'],
+          options: ['Stoom kost helemaal niks meer zodra de ketel zelf is afbetaald', 'Stoom is zwaarder dan water en draagt daardoor meer warmte per m³ leiding', 'Heet water stroomt traag door leidingen, dus de warmte komt later aan', 'Condenserende stoom geeft veel warmte op vaste temperatuur'],
           answer: 'Condenserende stoom geeft veel warmte op vaste temperatuur',
           why: 'De meeste warmte in stoom is latente warmte, die vrijkomt als de stoom weer water wordt, bij de condensatietemperatuur die bij de druk hoort.',
         },
@@ -1619,6 +1981,12 @@ export default {
           teach: [
             'Fabrieken gebruiken meestal verzadigde stoom: stoom op het kookpunt dat bij zijn druk hoort. Die draagt zijn warmte vooral als latente warmte (latent heat), de warmte die vrijkomt als hij weer water wordt. Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.\n\nDaardoor is stoom compact te verdelen en makkelijk te regelen: de stoomdruk bepaalt de verwarmingstemperatuur. Druk omhoog, temperatuur omhoog.',
           ],
+          why: [
+            'Om water te laten koken moet je veel energie toevoegen om moleculen uit elkaar te trekken, en die komt weer vrij bij condensatie. Bij een vaste druk gebeurt dat bij een vaste temperatuur, dus de druk stuurt de verwarmingstemperatuur.',
+          ],
+          simpler: [
+            'Denk aan een fluitketel. De stoom die uit de tuit komt, brandt je hand veel erger dan hete lucht van dezelfde temperatuur, omdat stoom bij het condenseren op je huid een enorme hoeveelheid warmte afgeeft. Daarom is stoom zo’n goede verwarmer.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1627,13 +1995,25 @@ export default {
           teach: [
             'Na het condenseren moet het water, het condensaat, de warmtewisselaar uit, anders loopt het oppervlak onder en zakt de verwarming. Daar is een condenspot (steam trap) voor: een automatische klep die condensaat doorlaat en stoom tegenhoudt.\n\nEen condenspot die openstaat blaast verse stoom de condensaatleiding in. Een die dicht zit laat de wisselaar vollopen en kan waterslag geven: stoom slingert proppen water door de leidingen, met klappen die leidingen en pakkingen kapotmaken.',
           ],
+          why: [
+            'Een condenspot werkt op het verschil tussen water en stoom: een vlotter, bimetaal of schijfje reageert op dichtheid of temperatuur. Water laat hij door en de lichtere, hetere stoom sluit hem af.',
+          ],
+          simpler: [
+            'Denk aan de vlotterschakelaar van een kelderpomp. Stijgt het water, dan tilt de vlotter mee en slaat de pomp aan; is het water weg, dan zakt de vlotter en stopt de pomp. Een condenspot werkt zo: water tilt de vlotter en opent de afvoer, stoom laat de vlotter zakken en sluit de afvoer.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'fail',
           title: 'Condenspotten gaan stilletjes stuk',
           teach: [
-            'Condenspotten gaan stilletjes stuk. In systemen zonder testprogramma kan 15 tot 30% van de potten defect zijn: het Amerikaanse DOE noemt die marge voor systemen die drie tot vijf jaar niet onderhouden zijn. Goede fabrieken testen elke pot regelmatig door te luisteren met een ultrasoon tester of de temperatuur aan beide kanten te meten.\n\nCondensaat is heet, schoon water: terug naar de ketel scheelt brandstof, water en chemicaliën voor de waterbehandeling. Het bevat nog zo’n tiende van de warmte die de ketel in de stoom stopte.',
+            'Condenspotten gaan stilletjes stuk. In systemen zonder testprogramma kan 15 tot 30% van de potten defect zijn: het Amerikaanse DOE noemt die marge voor systemen die drie tot vijf jaar niet onderhouden zijn. Goede fabrieken testen elke pot regelmatig door te luisteren met een ultrasoon tester of de temperatuur aan beide kanten te meten.\n\nCondensaat is heet, schoon water: terug naar de ketel scheelt brandstof, water en chemicaliën voor de waterbehandeling. Het bevat nog een groot deel van de warmte die de ketel in de stoom stopte.',
+          ],
+          why: [
+            'Een pot die openblijft laat stoom ontsnappen, vaak zonder lawaai of zichtbaar lek, en een pot die dichtgaat laat alleen het proces verslappen. Niets geeft alarm. Alleen testen laat zien welke pot stuk is.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder waarvan de batterij leeg is. De melder piept niet, er brandt geen lampje, en niemand merkt iets tot er brand is. Een defecte condenspot werkt zo: stilletjes stuk. Alleen wie de pot test, weet of die nog werkt.',
           ],
           ask: ['r2'],
         },
@@ -1641,7 +2021,13 @@ export default {
           id: 'flash',
           title: 'Flashstoom en echte lekken',
           teach: [
-            'Niet elke pluim is een lek. Zakt heet condensaat naar een lagere druk, dan kookt een deel ervan op als flashstoom (ook wel nastoom genoemd): van 7 bar(g) naar de buitenlucht zo’n 13% van het condensaat. Een ontluchting (een open pijp naar buiten) op een condensaattank laat altijd wat zien.\n\nExperts zien het verschil aan de vorm: verse stoom uit een kapotte pot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat.',
+            'Niet elke pluim is een lek. Zakt heet condensaat naar een lagere druk, dan kookt een deel ervan op als flashstoom (ook wel nastoom genoemd): van 7 bar(g) naar de buitenlucht zo’n 13% van het condensaat. Een ontluchting (een open pijp naar buiten) op een condensaattank laat vaak wat zien.\n\nExperts zien het verschil aan de vorm: verse stoom uit een kapotte pot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat.',
+          ],
+          why: [
+            'Condensaat onder hoge druk is heter dan het kookpunt bij lage druk. Valt de druk weg, dan heeft het water te veel energie en een deel kookt weg, waarbij de rest afkoelt tot het nieuwe kookpunt.',
+          ],
+          simpler: [
+            'Denk aan een snelkookpan die je opent terwijl de inhoud nog heet is. De druk valt weg, en de hete inhoud kookt direct een beetje op: de damp komt als wolk eruit zonder dat je iets bijstookt.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -1650,6 +2036,12 @@ export default {
           title: 'De getallen om naar te vragen',
           teach: [
             'Stoomlekken en ongeïsoleerde leidingen en afsluiters zijn zichtbaar geld. De getallen om naar te vragen: ketelrendement, het aandeel condensaat dat terugkomt, en stoomverbruik per ton product.\n\nVervuiling in stoomverwarmde wisselaars, zoals ketelsteen (scale, harde kalkaanslag) of aangebrand product, verlaagt de warmteoverdracht net als in elke wisselaar. Scherpe vraag: “Wanneer is elke condenspot voor het laatst getest, en welk deel was stuk?”',
+          ],
+          why: [
+            'Elk getal laat een andere schakel van de keten zien: het ketelrendement de opwekking, de retour het hergebruik, stoom per ton het eindgebruik. Een afwijking wijst aan waar je moet zoeken, ook zonder te weten wat er mis is.',
+          ],
+          simpler: [
+            'Denk aan een huisarts die een paar cijfers bekijkt: bloeddruk, gewicht en bloedwaarden. Elk cijfer zegt iets anders en samen wijzen ze aan waar het schuurt. Zo kijk je naar een stoomsysteem: rendement, retour en verbruik per ton.',
           ],
           example: {
             kind: 'worked',
@@ -1662,7 +2054,7 @@ export default {
       recall: [
         {
           q: 'Een verwarmer krijgt een twee keer zo grote warmtelast uit condenserende stoom, op dezelfde stoomdruk. Wat gebeurt er ongeveer met zijn stoomverbruik in kg per uur?',
-          options: ['Het blijft gelijk, want de stoomdruk bepaalt het verbruik', 'Het wordt ongeveer vier keer zo groot', 'Het halveert ongeveer', 'Het verdubbelt ongeveer, want elke kg stoom geeft evenveel warmte af'],
+          options: ['Het blijft gelijk, want de stoomdruk bepaalt het verbruik', 'Het wordt ongeveer vier keer zo groot, want warmte schaalt met het kwadraat', 'Het halveert ongeveer, want een grotere last gebruikt stoom zuiniger', 'Het verdubbelt ongeveer, want elke kg stoom geeft evenveel warmte af'],
           answer: 'Het verdubbelt ongeveer, want elke kg stoom geeft evenveel warmte af',
           why: 'Bij een vaste druk geeft elke kg stoom bij condenseren evenveel warmte af, dus het stoomverbruik volgt de warmtelast: dubbele warmtelast, dubbel zoveel kg stoom per uur.',
         },
@@ -1749,6 +2141,12 @@ export default {
           teach: [
             'Fabrieken koelen op vier manieren. Doorstroomkoeling (once-through) gebruikt leidingwater of grondwater één keer en loost het: simpel en verspillend. Een open koeltoren koelt door verdamping. Een droge koeler (dry cooler) blaast lucht over vinnenbuizen en komt nooit onder de luchttemperatuur. Een koelmachine maakt water kouder dan de buitenlucht, ten koste van elektriciteit.\n\nHet zijn allemaal utilities: hulpsystemen die het proces nodig heeft maar niet verkoopt.',
           ],
+          why: [
+            'Hoe lager de gewenste temperatuur, hoe meer je ervoor moet doen. Lucht koelt alleen tot de luchttemperatuur, verdamping gaat daar tot de natteboltemperatuur onder, en alleen een machine met stroom pompt warmte van koud naar warm.',
+          ],
+          simpler: [
+            'Denk aan hete soep die je wilt laten afkoelen. Laat je de soep staan, dan koelt die tot kamertemperatuur. Blaas je erop, dan gaat het sneller doordat een beetje verdampt. Wil je de soep kouder dan de kamer, dan moet die in de koelkast, en die vraagt stroom.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1757,6 +2155,12 @@ export default {
           teach: [
             'Water verdampen kost zo’n 2.400 kJ per kg. Een koeltoren verliest daardoor ruwweg 1% van zijn circulerende water per 6 °C afkoeling. Het koelbereik (range) is de daling van warm water in naar koud water uit.\n\nEen toren kan alleen koelen richting de natteboltemperatuur: de laagste temperatuur die verdamping in de buitenlucht kan halen. Het verschil tussen koud water uit en natteboltemperatuur is de naderingstemperatuur van de toren, net als bij wisselaars, vaak een paar graden.',
           ],
+          why: [
+            'De snelste moleculen ontsnappen bij verdamping en nemen veel energie mee, dus de rest koelt af. Verdamping stopt als de lucht verzadigd is, dus de natteboltemperatuur, die de vochtigheid van de lucht meeneemt, is de ondergrens.',
+          ],
+          simpler: [
+            'Denk aan zweten op een warme dag. Het vocht dat van je huid verdampt, neemt warmte mee en koelt je af. Op een droge dag werkt dat goed, op een zwoele dag met vochtige lucht verdampt er weinig en blijf je plakkerig warm. Een koeltoren werkt zo.',
+          ],
           ask: ['r0', 'r2'],
         },
         {
@@ -1764,6 +2168,12 @@ export default {
           title: 'Indikking en spui',
           teach: [
             'Verdamping laat de zouten achter. De indikkingsfactor (cycles of concentration) zegt hoeveel keer geconcentreerder het torenwater is dan het suppletiewater (make-up water), gemeten via de geleidbaarheid. Om de zouten onder een grens te houden, wordt een deel van het water afgelaten: de spui (blowdown).\n\nSpui = verdamping / (indikkingsfactor − 1). Het Amerikaanse Federal Energy Management Program noemt dat veel systemen op 2 tot 4 draaien, terwijl 6 of meer kan met goede waterbehandeling.',
+          ],
+          why: [
+            'Verdampt water neemt geen zouten mee, dus die blijven achter in het circuit. Voeg je vers water toe, dan loopt de concentratie op tot je een deel aftapt. Hoe hoger de indikking, hoe minder aftappen nodig is voor dezelfde zoutgrens.',
+          ],
+          simpler: [
+            'Denk aan een meer zonder afvoer, zoals de Dode Zee. Rivieren brengen zout aan, de zon verdampt alleen het water, en het zout blijft achter. Het meer wordt steeds zouter. Wil je dat voorkomen, dan moet er water uit en vers water in.',
           ],
           example: {
             kind: 'worked',
@@ -1777,6 +2187,12 @@ export default {
           teach: [
             'De COP (coefficient of performance) van een koelmachine is de geleverde koude per eenheid elektriciteit, vaak zo’n 3 tot 6 voor watergekoelde machines. Elke graad warmer ijswater bespaart meestal een paar procent.\n\nIn Nederland vraagt een natte koeltoren ook een legionella-risicoanalyse, een beheersplan en een logboek, volgens het Besluit activiteiten leefomgeving (Bal). Legionellabacteriën groeien in warm water en verspreiden zich met de nevel.',
           ],
+          why: [
+            'Een koelmachine pompt warmte van koud naar warm en heeft daar minder energie voor nodig naarmate dat temperatuurverschil kleiner is. Daarom is warmer ijswater zuiniger. Legionella gedijt in warm, stilstaand water, en nevel brengt het in de lucht.',
+          ],
+          simpler: [
+            'Denk aan water omhoog pompen naar een dakterras. Hoe hoger het terras, hoe meer kracht dat kost. Een koelmachine pompt warmte omhoog in temperatuur. Hoe minder hoog de machine die warmte hoeft te tillen, hoe zuiniger het werkt.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1784,6 +2200,12 @@ export default {
           title: 'Verspilling in koelwater',
           teach: [
             'Typische verspilling die een Lean-oog ziet: leidingwater dat een vacuümpomp één keer koelt en dan het riool in gaat; ijswater van 7 °C waar torenwater van 28 °C zou volstaan; koelmachines die in de winter draaien terwijl buitenlucht gratis kan koelen (free cooling); torenventilatoren het hele jaar op vol toeren.\n\nExperts discussiëren over de indikking: hoger spaart water, maar kalkaanslag en corrosie vragen betere behandeling. Scherpe vraag: “Welke temperatuur heeft deze gebruiker echt nodig, en waar komt zijn koude vandaan?”',
+          ],
+          why: [
+            'Koude kost energie, en hoe kouder, hoe meer. Gebruik je ijswater voor iets wat warm water ook doet, dan betaal je een machine voor temperatuur die niemand nodig heeft. Gratis buitenlucht kan in de winter dezelfde klus doen zonder compressor.',
+          ],
+          simpler: [
+            'Denk aan een kantoor waar de verwarming en de airco ’s nachts gewoon doorlopen, terwijl het gebouw leeg is. Niemand heeft het zo gewild; het is zo ingesteld en niemand vroeg waarom. Verspilling van koelwater is vaak zo’n gewoonte.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1882,6 +2304,12 @@ export default {
           teach: [
             'Wat een ton stoom kost, volgt uit drie getallen: de warmte in de stoom min de warmte die al in het voedingswater zit, het ketelrendement en de brandstofprijs. Stoom van 10 bar(g) bevat zo’n 2.780 kJ per kg; voedingswater van 80 °C zo’n 335.\n\nElke ton vraagt dus zo’n 2.445 MJ; bij 88% rendement 2.780 MJ gas, zo’n 88 m³ Nederlands aardgas (31,65 MJ per m³). Bij €0,45 per m³ is dat zo’n €40 per ton.',
           ],
+          why: [
+            'Het water moet van voedingswatertemperatuur tot stoom, en die energie komt uit brandstof waarvan de ketel maar een deel in de stoom krijgt. Delen door het rendement geeft wat je inkoopt, maal de prijs wat je betaalt.',
+          ],
+          simpler: [
+            'Denk aan een geiser die koud leidingwater warm maakt. Wat je aan gas verbruikt, hangt af van hoe koud het water begon, hoe warm het moet worden en hoeveel warmte de geiser zelf verliest. Stoom maken is dat, alleen met veel hogere temperaturen.',
+          ],
           ask: ['r0', 'c0'],
         },
         {
@@ -1890,13 +2318,25 @@ export default {
           teach: [
             'In het ketelhuis is het rookgasverlies het grootst: warmte die met de uitlaatgassen weggaat. Een economiser wint daar een deel van terug. De spui, het aflaten van ingedikt ketelwater, kost nog een paar procent.\n\nEen ketel die bij lage last aan en uit pendelt, verspilt ook: bij elke herstart spoelt koude lucht de hete vuurhaard door, en de mantelverliezen blijven bij elke last gelijk. Het ketelrendement is het deel van de brandstofenergie dat in de stoom terechtkomt.',
           ],
+          why: [
+            'Het verbrandingsgas moet heet de schoorsteen uit en neemt dus altijd warmte mee. Bij lage last pendelt de ketel aan en uit, en elke herstart spoelt de hete vuurhaard door met koude lucht, terwijl de mantel evenveel warmte blijft verliezen.',
+          ],
+          simpler: [
+            'Denk aan een open haard. De warmte van de vlammen verwarmt de kamer, maar een groot deel gaat met de hete rook de schoorsteen uit. Telkens als je de haard opnieuw aansteekt, trekt koude lucht erdoor en koelt de haard af.',
+          ],
           ask: ['r3'],
         },
         {
           id: 'distribution',
           title: 'Verliezen in de distributie',
           teach: [
-            'In de distributie: lekken, kapotte condenspotten, kale leidingen en afsluiters (les Hoe warmte beweegt), en dode einden (dead legs), ongebruikte aftakkingen die nog warm gehouden worden. Het DOE adviseert condenspotten wekelijks tot maandelijks te testen bij hoge druk, maandelijks tot per kwartaal bij middeldruk en minstens jaarlijks bij lage druk.\n\nHeet condensaat van hoge druk kan naar een flashvat: een tank op lagere druk waar de flashstoom wordt afgescheiden en gebruikt, bijvoorbeeld voor verwarming op lage druk.',
+            'In de distributie: lekken, kapotte condenspotten, kale leidingen en afsluiters die warmte aan de hal afgeven, en dode einden (dead legs), ongebruikte aftakkingen die nog warm gehouden worden. Het DOE adviseert condenspotten wekelijks tot maandelijks te testen bij hoge druk, maandelijks tot per kwartaal bij middeldruk en minstens jaarlijks bij lage druk.\n\nHeet condensaat van hoge druk kan naar een flashvat: een tank op lagere druk waar de flashstoom wordt afgescheiden en gebruikt, bijvoorbeeld voor verwarming op lage druk.',
+          ],
+          why: [
+            'Stoom verliest overal waar hij kan: door gaten, door het metaal naar de lucht, en in aftakkingen die niemand gebruikt maar die stoom vullen en laten condenseren. Een flashvat laat heet condensaat op lagere druk koken en benut die stoom.',
+          ],
+          simpler: [
+            'Denk aan een lange tuinslang naar de achtertuin met een paar gaatjes. Aan het eind komt minder water aan dan aan het begin inging, en niemand ziet waar het blijft. In een stoomnet zijn de gaatjes lekken en kapotte potten, en ook kale leiding geeft warmte af.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -1905,6 +2345,12 @@ export default {
           title: 'Condensaatretour',
           teach: [
             'De condensaatretour is het deel van het condensaat dat terugkomt bij de ketel. Elke ton die naar het riool gaat, verliest zijn warmte, zo’n 335 MJ bij 90 °C vergeleken met suppletiewater van 10 °C, plus het water, de chemicaliën voor de behandeling en de lozingsheffing.\n\nSommig condensaat wordt geloosd omdat er product in zou kunnen zitten. Een geleidbaarheids- of troebelheidsmeter kan dan alleen de slechte partijen afvoeren in plaats van alles.',
+          ],
+          why: [
+            'Condensaat is al heet water dat door de ketel is behandeld. Gooi je het weg, dan betaal je opnieuw voor opwarmen vanaf koud water, voor de chemicaliën en voor de lozing. Een meter kan bepalen welk deel schoon is.',
+          ],
+          simpler: [
+            'Denk aan frituurolie. Gooi je de olie na elke portie patat weg en vul je koude olie bij, dan moet je alles opnieuw opwarmen. Filter je de olie alleen waar het nodig is en hergebruik je de rest, dan bespaar je veel.',
           ],
           example: {
             kind: 'faded',
@@ -1920,6 +2366,12 @@ export default {
           teach: [
             'Experts maken een stoombalans: geproduceerde stoom tegen verbruikte stoom per afdeling, gemeten, met het gat als verlies. Het onverklaarde gat is vaak groter dan iemand dacht. Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.\n\nScherpe vraag: “Wat kost een ton van onze stoom, en hoeveel daarvan bereikt een product?”',
           ],
+          why: [
+            'Wat de ketel aan stoom maakt, moet ergens aankomen. Meet je elke afdeling afzonderlijk, dan blijft het verschil over als verlies dat niemand wordt toegerekend. Zo wordt een vermoeden een getal en een afdeling.',
+          ],
+          simpler: [
+            'Denk aan een regenton met kraantjes. Je weet hoeveel water erin ging en meet bij elk kraantje wat eruit kwam. Is er minder uitgekomen dan erin ging, dan lekt er ergens iets. Zo vind je het verlies in een stoomnet: wat er niet uit komt, is weg.',
+          ],
           ask: ['r5'],
         },
       ],
@@ -1933,8 +2385,8 @@ export default {
         },
         {
           q: 'Een fabriek heeft 400 condenspotten die al vier jaar niemand heeft getest. Wat verwacht je ongeveer aan defecte potten?',
-          options: ['Waarschijnlijk is er niets mis, want condenspotten zijn robuust', 'Waarschijnlijk is zo’n 15 tot 30% defect: een flink aantal dat testen waard is', 'Waarschijnlijk is zo’n 1 tot 2% defect: een enkele pot', 'Waarschijnlijk is meer dan de helft defect'],
-          answer: 'Waarschijnlijk is zo’n 15 tot 30% defect: een flink aantal dat testen waard is',
+          options: ['Waarschijnlijk is er niets mis, want condenspotten zijn robuust', 'Waarschijnlijk is zo’n 15 tot 30% defect: testen loont', 'Waarschijnlijk is zo’n 1 tot 2% defect: een enkele pot', 'Waarschijnlijk is meer dan de helft defect'],
+          answer: 'Waarschijnlijk is zo’n 15 tot 30% defect: testen loont',
           why: 'Het Amerikaanse DOE noemt 15 tot 30% defecte potten voor systemen die drie tot vijf jaar niet onderhouden zijn. Condenspotten gaan stilletjes stuk, dus zonder testprogramma merkt niemand het.',
         },
         {
@@ -2011,6 +2463,12 @@ export default {
           teach: [
             'Verspilling in de utilities verstopt zich omdat niemand er eigenaar van is. Behandel het als elke verspilling: ga kijken. De weekendtest laat de basislast zien: compressoren die nog laden (lekken, vaak 20 tot 30% van de output in fabrieken zonder lekprogramma; zie Motoren, aandrijvingen en perslucht), stoom die nog stroomt, koelmachines en torenventilatoren die draaien, pompen die voor niks rondpompen.\n\nSchrijf elke vondst op met een schatting van kW en uren.',
           ],
+          why: [
+            'Zonder productie hoeft niets te draaien, dus alles wat nog verbruikt gaat naar lekken, verlies en vergeten apparaten. Dat blijft verborgen op een werkdag, omdat dan het nuttige verbruik er overheen ligt.',
+          ],
+          simpler: [
+            'Denk aan de watermeter van je huis. Zet je alle kranen dicht en draait de meter toch door, dan lekt er ergens een leiding. Een weekendtest is die meterstand bij gesloten kranen: wat er nog loopt, is verlies.',
+          ],
           ask: ['r4'],
         },
         {
@@ -2019,6 +2477,12 @@ export default {
           teach: [
             'Besparingen vragen een energiebaseline (Motoren, aandrijvingen en perslucht laat zien hoe je er besparingen mee bewijst): de energie die een fabriek zonder de verandering had gebruikt, gecorrigeerd voor de productie. Een gangbare vorm is een rechte lijn door maanddata: energie = vast deel + variabel deel × tonnen.\n\nHet vaste deel is de basislast, het variabele deel de kWh per ton. Zakt het vaste deel na een lekcampagne, dan zie je dat; een daling die door een drukkere maand wordt gemaskeerd, zie je niet.',
           ],
+          why: [
+            'Verbruik heeft een deel dat met de productie meegroeit en een deel dat er niet van afhangt. Haal je die uit elkaar met een rechte lijn, dan zie je een daling in het vaste deel, ook in een drukke maand.',
+          ],
+          simpler: [
+            'Denk aan een telefoonabonnement: een vast bedrag plus een tarief per gesprek. Een hogere rekening kan door het vaste bedrag komen of door meer bellen. Wie ze uit elkaar haalt, ziet welk deel is gedaald.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -2026,6 +2490,12 @@ export default {
           title: 'Prioriteren en terugverdientijd',
           teach: [
             'Prioriteer op geld en moeite, en in de goede volgorde: eerst de vraag verlagen (uitzetten, lekken dichten, drukken en temperaturen omlaag), dan de opwekking efficiënt maken, dan de bron veranderen.\n\nDe terugverdientijd, investering gedeeld door de jaarlijkse kasbesparing, is de gangbare eerste zeef; Kostprijs en investeringen behandelt NPV en de rest. Dicht lekken voordat je een nieuwe compressor of ketel dimensioneert, anders koop je capaciteit voor verliezen.',
+          ],
+          why: [
+            'Elke kWh die je niet vraagt, hoef je niet op te wekken, te distribueren en te koelen. Een maatregel vooraan de keten werkt dus door in alles erna. Wie eerst de bron dimensioneert, koopt capaciteit voor verliezen.',
+          ],
+          simpler: [
+            'Denk aan een zwembad dat water lekt. Je kunt een zwaardere pomp en een groter reservoir kopen om het peil op te houden, of het gat dichten. Dicht je het gat, dan hoef je niets groters te kopen.',
           ],
           example: {
             kind: 'faded',
@@ -2042,6 +2512,14 @@ export default {
             'In Nederland geldt de energiebesparingsplicht voor locaties die per jaar 50.000 kWh elektriciteit of 25.000 m³ aardgas (of het equivalent) of meer gebruiken. Zij moeten alle maatregelen nemen met een terugverdientijd van vijf jaar of minder, berekend met een wettelijk vastgelegde methode en prijzen. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland).\n\nZe rapporteren elke vier jaar, met de Erkende maatregelenlijst van RVO met geaccepteerde maatregelen per sector.',
             'Locaties vanaf 10 miljoen kWh of 170.000 m³ gas per jaar hebben mogelijk ook een aparte onderzoeksplicht: een energieonderzoek naar hun processen.',
           ],
+          why: [
+            'De regel vraagt alleen wat zich snel terugverdient, zodat niemand er financieel slechter van wordt. Een vaste terugverdientijd laat bedrijven niet zelf kiezen wat ze meenemen, en vaste prijzen en een lijst maken het controleerbaar.',
+            'Grote verbruikers hebben veel meer te winnen en meer processen waarin verspilling zit, dus voor hen is een algemene lijst niet genoeg. Een onderzoek gaat na waar hun energie echt blijft, in plaats van alleen standaardmaatregelen af te vinken.',
+          ],
+          simpler: [
+            'Denk aan een regel voor huiseigenaren: doe de verbeteringen die zich snel terugbetalen, zoals isolatieglas of spouwmuurisolatie. De eigenaar betaalt niets extra’s, want de besparing dekt de kosten. Alleen maatregelen die zich pas na lange tijd terugbetalen, hoeven niet.',
+            'Denk aan school. Voor een klein vak volstaat een korte toets. Voor een groot vak met veel stof is een uitgebreid examen nodig, omdat een korte toets niet laat zien waar de gaten zitten.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2049,6 +2527,12 @@ export default {
           title: 'Besparingen laten blijven',
           teach: [
             'Experts weten dat besparingen wegzakken: een gedicht lek komt terug, een klep gaat weer dicht. Besparingen blijven met een eigenaar, een dagelijkse of wekelijkse kWh per ton op het bord, en een controle in de routine.\n\nVoorkom dubbeltellingen tussen projecten die dezelfde kWh claimen. Scherpe vraag: “Wie kijkt elke week naar het getal van deze utility, en wat doet die als het stijgt?”',
+          ],
+          why: [
+            'Een gerepareerd lek is niet blijvend: slangen slijten, kleppen worden weer dichtgedraaid en nieuwe lekken ontstaan. Zonder iemand die het getal volgt, drijft het verbruik terug naar waar het was. Een eigenaar en een zichtbaar cijfer houden de aandacht erop.',
+          ],
+          simpler: [
+            'Denk aan een tuin. Je wiedt de tuin en het ziet er mooi uit, maar onkruid groeit door. Zonder iemand die regelmatig kijkt, staat de tuin binnen korte tijd weer vol.',
           ],
           ask: ['r5'],
         },
@@ -2089,7 +2573,7 @@ export default {
         {
           q: 'Een lekcampagne bespaarde vorig jaar veel perslucht, maar dit jaar loopt het verbruik weer op. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Moeten we een nieuwe lekdetectiecampagne starten?', 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?', 'Welke maatregel heeft de langste terugverdientijd?', 'Hoeveel kost de volgende compressor?'],
+          options: ['Moeten we een nieuwe lekdetectiecampagne starten?', 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?', 'Welke maatregel heeft de langste terugverdientijd?', 'Hoeveel kost de volgende compressor als het verbruik zo blijft stijgen?'],
           answer: 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?',
           close: 'Moeten we een nieuwe lekdetectiecampagne starten?',
           why: 'Besparingen zakken weg: een gedicht lek komt terug. Ze blijven alleen met een eigenaar, een getal op het bord en een controle in de routine. Een nieuwe campagne zonder die borging levert hetzelfde verval.',
