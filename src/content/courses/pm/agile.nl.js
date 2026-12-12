@@ -545,7 +545,7 @@ export default {
             'Een fabriek levert alleen goede producten als elk exemplaar gelijk is, dus variatie is daar de vijand. Wie iets nieuws ontwikkelt, zoekt juist verschil en leert van wat afwijkt. Te veel standaard dooft dat.',
           ],
           simpler: [
-            'Denk aan een bakkerij die talloze identieke broden bakt: elk afwijkend brood is een fout. Een kok die een nieuw gerecht bedenkt, proeft juist verschillende varianten en leert van wat anders uitpakt.',
+            'Denk aan een muntslagerij: elke munt moet gelijk zijn, dus een afwijkende munt is een fout. Een kunstenaar die een beeld ontwerpt, probeert juist verschillende vormen en leert van wat anders uitpakt.',
           ],
           example: {
             kind: 'faded',
@@ -721,7 +721,7 @@ export default {
             'Korte feedbacklussen kosten overleg. Dat loont alleen als er iets te leren valt. Is zowel het wat als het hoe bekend, dan voegt elke extra ronde alleen vertraging toe.',
           ],
           simpler: [
-            'Denk aan het koken van een nieuw recept: je proeft onderweg en past aan. Bij een gerecht dat je al ontelbare keren gemaakt hebt, haal je alleen de pan van het vuur als de tijd om is.',
+            'Denk aan de fietsroute naar je werk. Op de bekende route hoef je niet bij elke kruising op de kaart te kijken. In een onbekende stad kijk je wel steeds, en dat kost tijd die zich terugbetaalt.',
           ],
           ask: [
             'r0',
@@ -737,7 +737,7 @@ export default {
             'Staal met maanden levertijd bestel je niet elke ronde opnieuw, dus het fysieke deel heeft een vast plan. Software kan wel snel veranderen. Een hybride aanpak geeft elk deel het ritme dat bij het materiaal past.',
           ],
           simpler: [
-            'Denk aan het bouwen van een huis met een slimme thermostaat. De fundering en de muren worden vooraf getekend, want beton laat zich niet verplaatsen. De instellingen van de thermostaat pas je gedurende de bewoning telkens aan.',
+            'Denk aan een zeilboot. De romp wordt vooraf ontworpen en gebouwd, want die laat zich op zee niet meer veranderen. De zeilen stel je tijdens de reis telkens opnieuw af, naar de wind van dat moment.',
           ],
           ask: [
             'r2',
@@ -924,7 +924,7 @@ export default {
         {
           q: 'Hoe lang duurt een sprint, de vaste werkperiode in Scrum, volgens de Scrum Guide?',
           options: [
-            'Precies één week',
+            'Een week, niet langer',
             'Hooguit één maand',
             'Drie tot zes maanden',
             'Zo lang als het werk duurt',
@@ -933,17 +933,81 @@ export default {
           why: 'De Scrum Guide noemt sprints vaste periodes van één maand of korter. Twee weken is in de praktijk het meest gangbaar.',
         },
       ],
-      teach: [
-        'Scrum is een raamwerk om in een klein team complexe producten te maken. Het is de bekendste agile werkwijze. De officiële beschrijving is de Scrum Guide van Ken Schwaber en Jeff Sutherland; de huidige versie is van november 2020 en telt zo’n dertien pagina’s.\n\nScrum zegt bewust weinig over hoe je het werk doet. Het geeft een paar vaste rollen, momenten en lijsten, en laat de rest aan het team.',
-        'Het werk gebeurt in sprints: vaste periodes van hooguit een maand, vaak twee weken. Een nieuwe sprint begint direct na de vorige.\n\nIn elke sprint maakt het team iets bruikbaars af. Een vaste lengte geeft ritme: elke twee weken weet iedereen wanneer er gepland, getoond en teruggekeken wordt. Te lang is riskant: het doel kan verouderen en problemen blijven langer verborgen.',
-        'Het Scrum Team is klein, volgens de Guide meestal tien mensen of minder. Er is geen hiërarchie en geen subteams. Het team draagt drie verantwoordelijkheden (accountabilities).\n\nDe Product Owner is één persoon, geen commissie, die de waarde van het product bewaakt: wat het team als eerste doet en waarom. De Scrum Master helpt team en organisatie om Scrum goed te gebruiken en ruimt obstakels op. De Developers zijn de mensen die het werk maken: programmeurs, testers, analisten, iedereen die bouwt.',
-        'Let op het woord: de Guide spreekt sinds 2020 van verantwoordelijkheden, niet van functies. Een Developer hoeft geen programmeur te zijn, en de Scrum Master is geen baas van het team.\n\nVoor jou als Lean-consultant: de Product Owner lijkt op de klantstem in een waardestroom, en de Scrum Master op een coach die het systeem verbetert in plaats van taken uit te delen.',
-        'In de fabriek zie je Scrum vooral bij IT-teams voor MES (het systeem voor orders en productie op de vloer), ERP-aanpassingen, data en machinesoftware.\n\nEen veelgemaakte fout: de IT-manager wordt Product Owner én Scrum Master tegelijk. Dan beslist één persoon wat er gebouwd wordt en bewaakt hij ook zelf of het proces gezond is; niemand houdt hem een spiegel voor. Vraag: “Wie beslist hier wat er eerst komt, en wie bewaakt hoe we werken?”',
+      parts: [
+        {
+          id: 'sprint',
+          title: 'Scrum en de sprint',
+          teach: [
+            'Scrum is een raamwerk om in een klein team complexe producten te maken. Het is de bekendste agile werkwijze. De officiële beschrijving is de Scrum Guide van Ken Schwaber en Jeff Sutherland; de huidige versie is van november 2020 en telt zo’n dertien pagina’s.\n\nScrum zegt bewust weinig over hoe je het werk doet. Het geeft een paar vaste rollen, momenten en lijsten, en laat de rest aan het team.',
+            'Het werk gebeurt in sprints: vaste periodes van hooguit een maand, vaak twee weken. Een nieuwe sprint begint direct na de vorige.\n\nIn elke sprint maakt het team iets bruikbaars af. Een vaste lengte geeft ritme: elke twee weken weet iedereen wanneer er gepland, getoond en teruggekeken wordt. Te lang is riskant: het doel kan verouderen en problemen blijven langer verborgen.',
+          ],
+          why: [
+            'Hoe meer regels, hoe minder het team zelf kan aanpassen. Scrum schrijft daarom alleen voor wat samenwerking nodig heeft en laat de rest open.',
+            'Een vaste lengte maakt voorspelbaar wanneer er gepland, getoond en teruggekeken wordt. Een korte sprint houdt het doel actueel en laat problemen snel zien.',
+          ],
+          simpler: [
+            'Denk aan de verkeersregels. Ze zeggen wie voorrang heeft en wat rood licht betekent, maar niet welke route je rijdt. Zo geeft Scrum de spelregels voor samenwerken en laat het team zelf bepalen hoe het werk gebeurt.',
+            'Denk aan een veerboot die op vaste tijden vaart. Reizigers weten wanneer ze kunnen instappen en wanneer er weer een boot gaat. Een boot die vertrekt wanneer de kapitein er zin in heeft, zou niemand kunnen vertrouwen.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'Het Scrum Team',
+          teach: [
+            'Het Scrum Team is klein, volgens de Guide meestal tien mensen of minder. Er is geen hiërarchie en geen subteams. Het team draagt drie verantwoordelijkheden (accountabilities).\n\nDe Product Owner is één persoon, geen commissie, die de waarde van het product bewaakt: wat het team als eerste doet en waarom. De Scrum Master helpt team en organisatie om Scrum goed te gebruiken en ruimt obstakels op. De Developers zijn de mensen die het werk maken: programmeurs, testers, analisten, iedereen die bouwt.',
+          ],
+          why: [
+            'In een klein team lopen afspraken direct van mond tot oor en kent iedereen het hele werk. Drie vaste verantwoordelijkheden zorgen dat waarde, werkwijze en bouwen elk een eigenaar hebben.',
+          ],
+          simpler: [
+            'Denk aan een kleine ploeg die een dak legt. Een persoon bepaalt wat nodig is, een ander ruimt obstakels op en de rest legt de pannen. Is de ploeg te groot, dan lopen mensen elkaar in de weg.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'accountabilities',
+          title: 'Verantwoordelijkheden, geen functies',
+          teach: [
+            'Let op het woord: de Guide spreekt sinds 2020 van verantwoordelijkheden, niet van functies. Een Developer hoeft geen programmeur te zijn, en de Scrum Master is geen baas van het team.\n\nVoor jou als Lean-consultant: de Product Owner lijkt op de klantstem in een waardestroom, en de Scrum Master op een coach die het systeem verbetert in plaats van taken uit te delen.',
+          ],
+          why: [
+            'Een functietitel zegt wie wat mag; een verantwoordelijkheid zegt waarvoor je zorgt. Zo kunnen mensen met verschillende vaardigheden samen Developers zijn, en is niemand baas over de rest.',
+          ],
+          simpler: [
+            'Denk aan een gezin op autovakantie. Iemand heeft de kaart, iemand let op de tijd, iemand regelt de pauzes. Het zijn taken waar je voor zorgt, geen rangen. Ook degene met de kaart is niet de baas van de auto.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'factory',
+          title: 'In de fabriek en een voorbeeld',
+          teach: [
+            'In de fabriek zie je Scrum vooral bij IT-teams voor MES (het systeem voor orders en productie op de vloer), ERP-aanpassingen, data en machinesoftware.\n\nEen veelgemaakte fout: de IT-manager wordt Product Owner én Scrum Master tegelijk. Dan beslist één persoon wat er gebouwd wordt en bewaakt die persoon ook zelf of het proces gezond is; niemand houdt die persoon een spiegel voor. Vraag: “Wie beslist hier wat er eerst komt, en wie bewaakt hoe we werken?”',
+          ],
+          why: [
+            'Wie zowel kiest wat er gebouwd wordt als bewaakt hoe het team werkt, controleert zichzelf. Waarde en tempo staan tegenover een gezond proces, en daarom horen ze bij verschillende mensen.',
+          ],
+          simpler: [
+            'Denk aan een winkel waar dezelfde persoon de kassa bedient en ook de kassa controleert. Fouten vallen niemand op, want niemand kijkt mee. Als verschillende mensen die taken doen, vangen ze fouten sneller af.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een fabrikant van kunststof buizen heeft een MES-team van 7 mensen. Product Owner: de productieleider, vrijgemaakt voor 2 dagen per week, want hij weet wat de vloer nodig heeft. Scrum Master: een procesverbeteraar uit het Lean-team. Developers: 3 programmeurs, 1 tester, 1 data-analist.\n\nSprints van 2 weken, start op maandag. In sprint 5 is het doel: “Operators van extrusielijn 2 melden afkeur (product dat afgekeurd wordt) per oorzaak op het scherm in plaats van op papier.”\n\nNa 2 weken staat het scherm op lijn 2 en gebruiken operators het in alle 3 ploegen. Sprint 6 begint de maandag daarna.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een fabrikant van kunststof buizen heeft een MES-team van 7 mensen. Product Owner: de productieleider, vrijgemaakt voor 2 dagen per week, want hij weet wat de vloer nodig heeft. Scrum Master: een procesverbeteraar uit het Lean-team. Developers: 3 programmeurs, 1 tester, 1 data-analist.\n\nSprints van 2 weken, start op maandag. In sprint 5 is het doel: “Operators van extrusielijn 2 melden afkeur (product dat afgekeurd wordt) per oorzaak op het scherm in plaats van op papier.”\n\nNa 2 weken staat het scherm op lijn 2 en gebruiken operators het in alle 3 ploegen. Sprint 6 begint de maandag daarna.',
-      },
       said: 'Wat je hoort in teams: “Wie is hier eigenlijk de Product Owner? De IT-manager, de productieleider of de leverancier?”',
       recall: [
         {
@@ -985,6 +1049,44 @@ export default {
           ],
           answer: 'Niemand houdt wie beslist wat er gebouwd wordt een spiegel voor',
           why: 'De rollen trekken verschillende kanten op: waarde en tempo tegenover een gezond proces. Gecombineerd verliest het proces meestal.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over de sprint kloppen? Vink alle juiste aan.',
+          options: [
+            'Een nieuwe sprint begint direct na de vorige',
+            'De lengte ligt vast en is hooguit een maand',
+            'Tussen twee sprints zit een week om de volgende voor te bereiden',
+            'Als het werk niet af is, wordt de sprint verlengd',
+            'Het team maakt in de sprint iets bruikbaars af',
+          ],
+          answers: [
+            'Een nieuwe sprint begint direct na de vorige',
+            'De lengte ligt vast en is hooguit een maand',
+            'Het team maakt in de sprint iets bruikbaars af',
+          ],
+          why: 'Een sprint heeft een vaste lengte van hooguit een maand en daarna volgt direct de volgende. In elke sprint wordt iets bruikbaars afgemaakt; een sprint wordt niet verlengd.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elke verantwoordelijkheid aan wat die doet.',
+          pairs: [
+            [
+              'Product Owner',
+              'Bewaakt de waarde van het product: wat eerst komt en waarom',
+            ],
+            [
+              'Scrum Master',
+              'Helpt team en organisatie Scrum goed te gebruiken en ruimt obstakels op',
+            ],
+            [
+              'Developers',
+              'Maken het werk: bouwen, testen en analyseren',
+            ],
+          ],
+          why: 'De Product Owner bewaakt de waarde, de Scrum Master het proces en de Developers maken het werk. Elke verantwoordelijkheid heeft haar eigen focus.',
         },
       ],
       situation: {
@@ -1054,25 +1156,101 @@ export default {
           why: 'De Daily Scrum heeft een timebox van 15 minuten, elke werkdag van de sprint op dezelfde tijd en plek.',
         },
       ],
-      teach: [
-        'Scrum kent vijf events: vaste momenten om te plannen, te inspecteren en bij te sturen. De sprint zelf is het eerste; hij bevat de andere vier.\n\nElk event heeft een timebox: een maximale duur die vastligt. Voor een sprint van een maand geeft de Guide: Sprint Planning hooguit 8 uur, Daily Scrum 15 minuten, Sprint Review hooguit 4 uur, Sprint Retrospective hooguit 3 uur. Bij kortere sprints zijn ze “meestal korter”.',
-        'De Sprint Planning opent de sprint. Het hele Scrum Team beantwoordt drie vragen. Waarom is deze sprint waardevol? Daaruit komt het sprintdoel (Sprint Goal). Wat kan er deze sprint af? De Developers kiezen werk van de lijst. Hoe gaan we dat doen? Ze knippen het in stukken van meestal een dag of minder.\n\nDe Developers bepalen hoeveel ze aannemen. De Product Owner zegt wat het belangrijkst is, niet hoeveel erin moet.',
-        'De Daily Scrum is een overleg van 15 minuten voor de Developers, elke werkdag op dezelfde tijd en plek. Ze kijken hoe het gaat richting het sprintdoel en passen hun plan voor de komende dag aan.\n\nHet is geen statusoverleg voor een manager. De drie vaste vragen “wat deed ik gisteren, wat doe ik vandaag, wat zit in de weg” stonden in oudere versies; sinds 2020 kiest het team zelf de vorm.',
-        'De Sprint Review sluit het werk van de sprint af. Het team laat belanghebbenden (stakeholders) zien wat er af is, en samen bespreken ze wat er nu het meest waardevol is. Het is een werksessie, geen presentatie met slides.\n\nDe Guide zegt er iets belangrijks bij: de review is nooit een poort om iets live te zetten. Wat af is, mag eerder in gebruik.',
-        'De Sprint Retrospective is het laatste event: het team kijkt hoe het werkte, wat goed ging en wat beter kan, en kiest de belangrijkste verbeteringen. Die mogen direct op de lijst voor de volgende sprint.\n\nVoor jou: dit is de kaizenmotor van Scrum. Een retrospective zonder één concrete actie is als een kaizenbord zonder eigenaar. Refinement, het verfijnen van de lijst met werk, is overigens geen event; dat gebeurt doorlopend.',
+      parts: [
+        {
+          id: 'timeboxes',
+          title: 'Vijf events en timeboxes',
+          teach: [
+            'Scrum kent vijf events: vaste momenten om te plannen, te inspecteren en bij te sturen. De sprint zelf is het eerste; die bevat de andere vier.\n\nElk event heeft een timebox: een maximale duur die vastligt. Voor een sprint van een maand geeft de Guide: Sprint Planning hooguit 8 uur, Daily Scrum 15 minuten, Sprint Review hooguit 4 uur, Sprint Retrospective hooguit 3 uur. Bij kortere sprints zijn ze “meestal korter”.',
+          ],
+          why: [
+            'Een vaste maximumduur dwingt een event om bij de kern te blijven. Zonder timebox lopen overleggen uit en blijft er minder tijd over om het werk af te maken.',
+          ],
+          simpler: [
+            'Denk aan een bordspel met een zandloper voor elke beurt. Spelers weten dat ze hun zet moeten doen voordat het zand op is. Zo kan geen beurt eindeloos duren en blijft het spel in beweging.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'planning',
+          title: 'Sprint Planning',
+          teach: [
+            'De Sprint Planning opent de sprint. Het hele Scrum Team beantwoordt drie vragen. Waarom is deze sprint waardevol? Daaruit komt het sprintdoel (Sprint Goal). Wat kan er deze sprint af? De Developers kiezen werk van de lijst. Hoe gaan we dat doen? Ze knippen het in stukken van meestal een dag of minder.\n\nDe Developers bepalen hoeveel ze aannemen. De Product Owner zegt wat het belangrijkst is, niet hoeveel erin moet.',
+          ],
+          why: [
+            'De drie vragen bouwen op elkaar: eerst het doel, dan de keuze, dan de aanpak. De Developers voeren het werk uit, dus zij weten hoeveel erin past; de Product Owner kent de waarde en zegt wat het belangrijkst is.',
+          ],
+          simpler: [
+            'Denk aan het inpakken van een koffer voor een weekend. Je bedenkt wat het doel van de reis is, kiest wat erin moet en ziet hoe het past. Alleen wie de koffer inpakt kent de ruimte, dus een ander kan niet bepalen hoeveel erin gaat.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'daily',
+          title: 'De Daily Scrum',
+          teach: [
+            'De Daily Scrum is een overleg van 15 minuten voor de Developers, elke werkdag op dezelfde tijd en plek. Ze kijken hoe het gaat richting het sprintdoel en passen hun plan voor de komende dag aan.\n\nHet is geen statusoverleg voor een manager. De drie vaste vragen “wat deed ik gisteren, wat doe ik vandaag, wat zit in de weg” stonden in oudere versies; sinds 2020 kiest het team zelf de vorm.',
+          ],
+          why: [
+            'Een kort overleg elke dag houdt het plan dicht bij de werkelijkheid: een afwijking komt binnen een dag aan het licht. Het is voor de Developers zelf, dus het is geen verantwoording aan een manager.',
+          ],
+          simpler: [
+            'Denk aan de korte overdracht op een ziekenhuisafdeling bij het begin van de dienst. Verpleegkundigen zeggen kort wat er speelt en wat vandaag moet. Het is voor het team zelf om de dag te regelen, niet om verslag uit te brengen aan de directeur.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'review',
+          title: 'De Sprint Review',
+          teach: [
+            'De Sprint Review sluit het werk van de sprint af. Het team laat belanghebbenden (stakeholders) zien wat er af is, en samen bespreken ze wat er nu het meest waardevol is. Het is een werksessie, geen presentatie met slides.\n\nDe Guide zegt er iets belangrijks bij: de review is nooit een poort om iets live te zetten. Wat af is, mag eerder in gebruik.',
+          ],
+          why: [
+            'Mensen reageren op iets wat ze kunnen zien en aanraken, niet op een verhaal. Daarom laat het team werkende resultaten zien, en praten belanghebbenden mee over wat nu het meest waard is.',
+          ],
+          simpler: [
+            'Denk aan de pasbeurt bij de kleermaker. Je ziet het pak, voelt waar het knelt en zegt wat anders moet. Een foto van het pak levert nooit dezelfde reactie op.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'retro',
+          title: 'De Retrospective en een voorbeeld',
+          teach: [
+            'De Sprint Retrospective is het laatste event: het team kijkt hoe het werkte, wat goed ging en wat beter kan, en kiest de belangrijkste verbeteringen. Die mogen direct op de lijst voor de volgende sprint.\n\nVoor jou: dit is de kaizenmotor van Scrum. Een retrospective zonder één concrete actie is als een kaizenbord zonder eigenaar. Refinement, het verfijnen van de lijst met werk, is overigens geen event; dat gebeurt doorlopend.',
+          ],
+          why: [
+            'Een team verbetert alleen als het zelf stilstaat bij hoe het werkt en een concrete verandering kiest. Een verbetering die op de lijst voor de volgende sprint komt, wordt ook echt gedaan.',
+          ],
+          simpler: [
+            'Denk aan een bakker die aan het eind van de week opschrijft wat er mis was met het brood en het recept aanpast. Alleen wat is opgeschreven, komt volgende week echt in de oven. Goede voornemens zonder aantekening verdwijnen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een MES-team bij een drankenproducent werkt in sprints van 2 weken, 10 werkdagen. De Guide geeft timeboxes voor een maand en zegt dat ze bij kortere sprints meestal korter zijn. Het team halveert ze, een gangbare vuistregel:\n\nMaandag week 1: Sprint Planning, hooguit 4 uur in plaats van 8. Elke werkdag om 9:00: Daily Scrum, 15 minuten bij het bord. Vrijdag week 2: Sprint Review, hooguit 2 uur, met de ploegleiders van de vullijnen. Daarna de Sprint Retrospective, hooguit 1,5 uur.\n\nTijd in Daily Scrums per sprint: 10 dagen × 15 minuten = 150 minuten, 2,5 uur per persoon.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een MES-team bij een drankenproducent werkt in sprints van 2 weken, 10 werkdagen. De Guide geeft timeboxes voor een maand en zegt dat ze bij kortere sprints meestal korter zijn. Het team halveert ze, een gangbare vuistregel:\n\nMaandag week 1: Sprint Planning, hooguit 4 uur in plaats van 8. Elke werkdag om 9:00: Daily Scrum, 15 minuten bij het bord. Vrijdag week 2: Sprint Review, hooguit 2 uur, met de ploegleiders van de vullijnen. Daarna de Sprint Retrospective, hooguit 1,5 uur.\n\nTijd in Daily Scrums per sprint: 10 dagen × 15 minuten = 150 minuten, 2,5 uur per persoon.',
-      },
       said: 'Wat je hoort in teams: “Die stand-up loopt altijd uit tot drie kwartier, want de manager wil van iedereen een update.”',
       recall: [
         {
-          q: 'Een sprint telt 10 werkdagen, met elke werkdag een Daily Scrum van 15 minuten. Hoeveel minuten Daily Scrum is dat per persoon per sprint?',
-          number: 150,
+          q: 'Een sprint van drie weken telt 15 werkdagen, met elke werkdag een Daily Scrum van 15 minuten. Hoeveel minuten Daily Scrum is dat per persoon per sprint?',
+          number: 225,
           tolerance: 1,
           unit: 'minuten',
-          why: '10 × 15 = 150 minuten, oftewel 2,5 uur per persoon per sprint.',
+          why: '15 × 15 = 225 minuten, bijna vier uur per persoon per sprint voor een overleg van een kwartier per dag.',
         },
         {
           q: 'Wat is de maximale duur van de Sprint Planning bij een sprint van een maand?',
@@ -1088,9 +1266,9 @@ export default {
         {
           q: 'Wat is de Sprint Review?',
           options: [
-            'Een beoordeling waarin de manager de output van elke Developer over de sprint bespreekt',
+            'Een beoordeling waarin de manager de output van de Developers over de sprint bespreekt',
             'Een werksessie met belanghebbenden over wat af is en wat nu komt',
-            'De goedkeuringspoort waar elke wijziging door moet voordat hij live mag',
+            'De goedkeuringspoort waar wijzigingen door moeten voordat ze live mogen',
             'Een presentatie met slides over voortgang, percentages en budget',
           ],
           answer: 'Een werksessie met belanghebbenden over wat af is en wat nu komt',
@@ -1106,6 +1284,50 @@ export default {
           ],
           answer: 'De Developers',
           why: 'De Product Owner zegt wat het belangrijkst is; de Developers kiezen hoeveel ze kunnen afmaken.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over de Sprint Retrospective kloppen? Vink alle juiste aan.',
+          options: [
+            'Refinement is het vijfde event van Scrum',
+            'De Sprint Retrospective is het laatste event van de sprint',
+            'Een retrospective hoeft geen concrete verbetering op te leveren',
+            'Het team kiest de belangrijkste verbeteringen',
+            'Verbeteringen mogen direct op de lijst voor de volgende sprint',
+            'Het team kijkt terug op hoe het werkte: wat goed ging en wat beter kan',
+          ],
+          answers: [
+            'De Sprint Retrospective is het laatste event van de sprint',
+            'Het team kiest de belangrijkste verbeteringen',
+            'Verbeteringen mogen direct op de lijst voor de volgende sprint',
+            'Het team kijkt terug op hoe het werkte: wat goed ging en wat beter kan',
+          ],
+          why: 'De retrospective sluit de sprint af: het team kijkt terug, kiest verbeteringen en zet ze direct op de lijst. Refinement is geen event en een retrospective zonder concrete actie is als een kaizenbord zonder eigenaar.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk event aan wat er gebeurt.',
+          pairs: [
+            [
+              'Sprint Planning',
+              'Het team kiest werk voor de sprint en bedenkt hoe het dat doet',
+            ],
+            [
+              'Daily Scrum',
+              'De Developers passen hun plan voor de komende dag aan',
+            ],
+            [
+              'Sprint Review',
+              'Belanghebbenden en team bespreken wat af is en wat nu het meest waard is',
+            ],
+            [
+              'Sprint Retrospective',
+              'Het team kiest verbeteringen van de eigen werkwijze',
+            ],
+          ],
+          why: 'Elk event heeft een eigen doel: plannen, dagelijks bijsturen, het resultaat bespreken en de werkwijze verbeteren.',
         },
       ],
       situation: {
@@ -1160,30 +1382,106 @@ export default {
       title: 'De drie artefacten en hun toezeggingen',
       pre: [
         {
-          q: 'Een team heeft vier functies af en één functie “bijna af, alleen nog testen”. Wat mag het team volgens de Scrum Guide in de Sprint Review laten zien?',
+          q: 'Een Developer meldt dat een functie “klaar” is: de code is geschreven. Wanneer telt het werk volgens de Scrum Guide echt als af?',
           options: [
-            'Alle vijf, met een duidelijke kanttekening bij die ene in de test',
-            'Niets, want de sprint heeft niet alles geleverd wat gepland was',
-            'Alleen de vier die voldoen aan de afspraak over wat af betekent',
-            'Wat de manager het overtuigendst vindt voor de belanghebbenden',
+            'Als de code is geschreven en de Developer er tevreden over is',
+            'Als de Product Owner de functie persoonlijk heeft goedgekeurd',
+            'Als het voldoet aan de Definition of Done die het team heeft afgesproken',
+            'Als de sprint voorbij is, in welke staat het ook is',
           ],
-          answer: 'Alleen de vier die voldoen aan de afspraak over wat af betekent',
-          why: 'Werk dat niet voldoet aan de Definition of Done mag niet worden opgeleverd en zelfs niet worden getoond in de review. Het gaat terug naar de Product Backlog.',
+          answer: 'Als het voldoet aan de Definition of Done die het team heeft afgesproken',
+          why: 'Af is wat voldoet aan de gedeelde Definition of Done. Alleen zulk werk mag worden opgeleverd.',
         },
       ],
-      teach: [
-        'Scrum kent drie artefacten: lijsten of resultaten die het werk zichtbaar maken. Sinds 2020 hoort bij elk artefact een toezegging (commitment): een doel of afspraak die zegt waar je naar kijkt.\n\nDe Product Backlog is de geordende lijst van alles wat het product beter kan maken; de Product Owner bepaalt de volgorde. De toezegging erbij is het Product Goal: het doel op langere termijn, waar het team sprint na sprint naartoe werkt.',
-        'De Sprint Backlog is het plan van de Developers voor deze sprint: het gekozen werk, plus hoe ze het gaan doen. Het is van de Developers en verandert tijdens de sprint als ze iets leren.\n\nDe toezegging erbij is het Sprint Goal: het ene doel van deze sprint. Het geeft focus en ruimte. Blijkt een gekozen item te groot, dan kan de scope met de Product Owner bijgesteld worden, zolang het sprintdoel overeind blijft.',
-        'Het Increment is een concreet stuk werkend product dat af is en bijdraagt aan het Product Goal. Er kunnen meerdere increments in één sprint ontstaan, en ze mogen eerder in gebruik.\n\nDe toezegging erbij is de Definition of Done: de gedeelde afspraak wanneer werk echt af is, bijvoorbeeld getest, gedocumenteerd en geïnstalleerd op de testomgeving. Werk dat daar niet aan voldoet, mag niet worden opgeleverd of in de review getoond. Het gaat terug naar de Product Backlog.',
-        'Voor jou als Lean-consultant: de Definition of Done is te vergelijken met een kwaliteitspoort aan het eind van een lijn. Wat niet door de poort komt, telt niet als output. Half werk verstoppen kan dan niet meer.\n\nWordt het Sprint Goal zinloos, bijvoorbeeld omdat de fabriek een project stopt, dan mag alleen de Product Owner de sprint afbreken. Dat gebeurt zelden.',
-        'Typische fouten: een Product Backlog van 400 items die niemand overziet; een Sprint Backlog die eigenlijk een takenlijst van de manager is; een Definition of Done die alleen “code geschreven” zegt, zodat testen naar later schuift.\n\nScherpe vragen: “Wat is het Product Goal, in één zin?” “Wat is het doel van deze sprint?” “Mag ik jullie Definition of Done zien, en wordt hij ook gebruikt?”',
+      parts: [
+        {
+          id: 'productbacklog',
+          title: 'Product Backlog en Product Goal',
+          teach: [
+            'Scrum kent drie artefacten: lijsten of resultaten die het werk zichtbaar maken. Sinds 2020 hoort bij elk artefact een toezegging (commitment): een doel of afspraak die zegt waar je naar kijkt.\n\nDe Product Backlog is de geordende lijst van alles wat het product beter kan maken; de Product Owner bepaalt de volgorde. De toezegging erbij is het Product Goal: het doel op langere termijn, waar het team sprint na sprint naartoe werkt.',
+          ],
+          why: [
+            'Een lijst alleen zegt niets over waar je naartoe wilt. Het Product Goal geeft de lijst een richting, en de volgorde laat zien wat het product nu het meest vooruit helpt.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje met een doel erbij: de maaltijd voor het weekend. Zonder doel koop je van alles. Met een doel kun je de lijst ordenen en schrappen wat er niet aan bijdraagt.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'sprintbacklog',
+          title: 'Sprint Backlog en Sprint Goal',
+          teach: [
+            'De Sprint Backlog is het plan van de Developers voor deze sprint: het gekozen werk, plus hoe ze het gaan doen. Het is van de Developers en verandert tijdens de sprint als ze iets leren.\n\nDe toezegging erbij is het Sprint Goal: het ene doel van deze sprint. Het geeft focus en ruimte. Blijkt een gekozen item te groot, dan kan de scope met de Product Owner bijgesteld worden, zolang het sprintdoel overeind blijft.',
+          ],
+          why: [
+            'Een doel geeft richting en een plan geeft de taken. Blijkt een taak niet te passen, dan verandert het plan terwijl het doel overeind blijft; zo houdt het team ruimte zonder de focus te verliezen.',
+          ],
+          simpler: [
+            'Denk aan een vlucht naar het zuiden. De bestemming staat vast, maar de piloot kiest onderweg een andere route als er storm is. Het doel blijft, het plan past zich aan.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'increment',
+          title: 'Increment en Definition of Done',
+          teach: [
+            'Het Increment is een concreet stuk werkend product dat af is en bijdraagt aan het Product Goal. Er kunnen meerdere increments in één sprint ontstaan, en ze mogen eerder in gebruik.\n\nDe toezegging erbij is de Definition of Done: de gedeelde afspraak wanneer werk echt af is, bijvoorbeeld getest, gedocumenteerd en geïnstalleerd op de testomgeving. Werk dat daar niet aan voldoet, mag niet worden opgeleverd of in de review getoond. Het gaat terug naar de Product Backlog.',
+          ],
+          why: [
+            'Zonder gedeelde afspraak over af zegt iedereen iets anders. Wordt alleen werk getoond en opgeleverd dat voldoet, dan is wat zichtbaar is ook echt bruikbaar.',
+          ],
+          simpler: [
+            'Denk aan de bagagecontrole op een luchthaven. Alleen koffers die erdoor komen, gaan het vliegtuig in. Een koffer die niet is gecontroleerd, wordt niet “bijna door” genoemd.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cancel',
+          title: 'Kwaliteitspoort en afbreken',
+          teach: [
+            'Voor jou als Lean-consultant: de Definition of Done is te vergelijken met een kwaliteitspoort aan het eind van een lijn. Wat niet door de poort komt, telt niet als output. Half werk verstoppen kan dan niet meer.\n\nWordt het Sprint Goal zinloos, bijvoorbeeld omdat de fabriek een project stopt, dan mag alleen de Product Owner de sprint afbreken. Dat gebeurt zelden.',
+          ],
+          why: [
+            'Het Sprint Goal is de reden van de sprint. Wordt die reden zinloos, dan is doorwerken verspilling, en alleen wie de waarde bewaakt kan dat beoordelen: de Product Owner.',
+          ],
+          simpler: [
+            'Denk aan een fair om geld in te zamelen voor het schoolplein. Wordt het plein plotseling gesloten, dan heeft de fair geen zin meer. Alleen de organisator beslist om af te blazen.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Fouten, vragen en een voorbeeld',
+          teach: [
+            'Typische fouten: een Product Backlog van 400 items die niemand overziet; een Sprint Backlog die eigenlijk een takenlijst van de manager is; een Definition of Done die alleen “code geschreven” zegt, zodat testen naar later schuift.\n\nScherpe vragen: “Wat is het Product Goal, in één zin?” “Wat is het doel van deze sprint?” “Mag ik jullie Definition of Done zien, en wordt die ook gebruikt?”',
+          ],
+          why: [
+            'Een lijst die niemand overziet en een takenlijst van de manager sturen niets. Een doel in één zin en een gedeelde afspraak over af laten snel zien of de artefacten echt gebruikt worden.',
+          ],
+          simpler: [
+            'Denk aan een garage zo vol dat je niets meer vindt. Vraag je: wat heb ik vandaag nodig, dan weet je wat vooraan hoort. Een berg waar niemand doorheen komt, is geen voorraad maar een probleem.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een team bouwt een koppeling tussen de weegschalen in een vleesverwerkende fabriek en het MES. Product Goal: “Elke partij krijgt automatisch het juiste gewicht in het MES, zonder handwerk.” Sprint Goal van sprint 4: “De weegschaal van lijn 1 stuurt gewichten naar het MES.”\n\nDefinition of Done: getest met echte weegdata, gecontroleerd door kwaliteit, geïnstalleerd op de acceptatieomgeving (een kopie van het echte systeem om op te testen).\n\nEinde sprint: 5 items gekozen. 3 voldoen aan de Definition of Done. Item 4 is geschreven maar niet door kwaliteit gecontroleerd. Item 5 is niet begonnen.',
+            ask: 'Wat laat het team in de Sprint Review zien, wat gebeurt er met items 4 en 5, en is het Sprint Goal gehaald?',
+            reveal: 'Alleen de 3 items die voldoen aan de Definition of Done komen in de review. Items 4 en 5 gaan terug naar de Product Backlog; de Product Owner bepaalt waar ze in de volgorde komen. Of het Sprint Goal gehaald is, hangt af van wat de 3 items doen: sturen de gewichten van lijn 1 al naar het MES, dan is het doel bereikt, ook al ging niet al het gekozen werk mee. Daarom is een sprintdoel sterker dan een lijst met taken.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een team bouwt een koppeling tussen de weegschalen in een vleesverwerkende fabriek en het MES. Product Goal: “Elke partij krijgt automatisch het juiste gewicht in het MES, zonder handwerk.” Sprint Goal van sprint 4: “De weegschaal van lijn 1 stuurt gewichten naar het MES.”\n\nDefinition of Done: getest met echte weegdata, gecontroleerd door kwaliteit, geïnstalleerd op de acceptatieomgeving (een kopie van het echte systeem om op te testen).\n\nEinde sprint: 5 items gekozen. 3 voldoen aan de Definition of Done. Item 4 is geschreven maar niet door kwaliteit gecontroleerd. Item 5 is niet begonnen.',
-        ask: 'Wat laat het team in de Sprint Review zien, wat gebeurt er met items 4 en 5, en is het Sprint Goal gehaald?',
-        reveal: 'Alleen de 3 items die voldoen aan de Definition of Done komen in de review. Items 4 en 5 gaan terug naar de Product Backlog; de Product Owner bepaalt waar ze in de volgorde komen. Of het Sprint Goal gehaald is, hangt af van wat de 3 items doen: sturen de gewichten van lijn 1 al naar het MES, dan is het doel bereikt, ook al ging niet al het gekozen werk mee. Daarom is een sprintdoel sterker dan een lijst met taken.',
-      },
       said: 'Wat je hoort in reviews: “Deze is eigenlijk ook klaar, alleen nog even testen. Zullen we hem toch laten zien?”',
       recall: [
         {
@@ -1212,7 +1510,7 @@ export default {
           q: 'Wat gebeurt er met werk dat niet voldoet aan de Definition of Done?',
           options: [
             'Het wordt toch getoond, met de kanttekening dat het testen nog loopt',
-            'Het telt voor de helft van zijn punten mee in de velocity',
+            'Het telt voor de helft mee in de voortgang van de sprint',
             'Het schuift automatisch door naar de volgende sprint, bovenaan de lijst',
             'Het wordt niet getoond en gaat terug naar de Product Backlog',
           ],
@@ -1229,6 +1527,35 @@ export default {
           ],
           answer: 'Alleen de Product Owner',
           why: 'De Guide geeft die bevoegdheid alleen aan de Product Owner, en alleen als het Sprint Goal zinloos is geworden.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de artefacten in de volgorde waarin werk erdoorheen gaat.',
+          items: [
+            'Product Backlog: de geordende lijst van alles wat het product beter kan maken',
+            'Sprint Backlog: het gekozen werk voor deze sprint',
+            'Increment: een concreet stuk werkend product dat af is',
+          ],
+          why: 'Werk begint op de Product Backlog, de Developers kiezen er een deel van voor de Sprint Backlog, en wat voldoet aan de Definition of Done wordt een Increment.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'Je kijkt naar de artefacten van een team. Welke situaties wijzen op een zwak artefact? Vink alle juiste aan.',
+          options: [
+            'Het Sprint Goal zegt in één zin wat de sprint oplevert',
+            'Niemand overziet de Product Backlog van honderden items',
+            'De Product Owner bepaalt de volgorde van de Product Backlog',
+            'De Sprint Backlog is eigenlijk een takenlijst van de manager',
+            'De Definition of Done bevat geen testen',
+          ],
+          answers: [
+            'Niemand overziet de Product Backlog van honderden items',
+            'De Sprint Backlog is eigenlijk een takenlijst van de manager',
+            'De Definition of Done bevat geen testen',
+          ],
+          why: 'Een backlog die niemand overziet, een Sprint Backlog van de manager en een Definition of Done zonder testen zijn zwakke plekken. Een duidelijk Sprint Goal en een Product Owner die de volgorde bepaalt horen er juist bij.',
         },
       ],
       situation: {
@@ -1298,19 +1625,83 @@ export default {
           why: 'De Guide spreekt alleen van Product Backlog-items. Stories en points zijn populaire aanvullingen, geen onderdeel van Scrum.',
         },
       ],
-      teach: [
-        'De Scrum Guide van 2020 veranderde een paar dingen die je in oudere teams nog tegenkomt. Het aparte “Development Team” verdween: er is één Scrum Team, om wij-zij-denken tussen Product Owner en bouwers te stoppen.\n\nZelforganiserend werd zelfsturend (self-managing): het team bepaalt zelf wie wat doet, wanneer en hoe. Het Product Goal en de drie toezeggingen kwamen erbij. En de Guide werd minder voorschrijvend: de drie vaste vragen van de Daily Scrum en de vuistregel van 10% tijd voor refinement verdwenen.',
-        'Veel populaire praktijken staan níet in de Guide: user stories, story points, velocity, burndown charts. Ze kunnen helpen, maar wie zegt “dat moet volgens Scrum”, heeft het mis.\n\nDe Guide noemt burndowns en vergelijkbare grafieken nuttig, maar zegt dat ze empirisme niet vervangen: kijken naar wat er echt af is.',
-        'Bekende fouten. De proxy Product Owner: iemand zonder mandaat die elke beslissing moet navragen bij de echte baas. Dat vertraagt alles. De Scrum Master als secretaris: notuleert, plant vergaderingen, maar pakt geen obstakels aan.\n\nEn de mini-waterval: week 1 analyseren, week 2 bouwen, en testen schuift naar de volgende sprint. Dan heb je een waterval in hokjes van twee weken, met alle nadelen.',
-        'ScrumBut is de term voor “we doen Scrum, maar…”: maar zonder retrospective, maar met sprints van drie maanden, maar zonder Product Owner. De Guide zegt het zelf: Scrum is onveranderlijk als geheel; alleen delen gebruiken kan, maar dan heet het geen Scrum.\n\nDat is geen dogma om het dogma. Elk weggelaten onderdeel haalt een stuk van de feedbacklus weg: zonder review geen klantreactie, zonder retrospective geen verbetering.',
-        'Waar experts over discussiëren: sommige ervaren coaches vinden dat teams na een paar jaar de Guide moeten ontgroeien; anderen zien dat “ontgroeien” vaak terugvallen betekent. Er is weinig hard onderzoek naar wat Scrum oplevert ten opzichte van andere aanpakken.\n\nVragen die werken: “Wanneer heeft een retrospective voor het laatst iets veranderd?” “Kan de Product Owner zelf beslissen?” “Hoeveel werk uit de vorige sprint was echt af?”',
+      parts: [
+        {
+          id: 'changes',
+          title: 'Wat 2020 veranderde',
+          teach: [
+            'De Scrum Guide van 2020 veranderde een paar dingen die je in oudere teams nog tegenkomt. Het aparte “Development Team” verdween: er is één Scrum Team, om wij-zij-denken tussen Product Owner en bouwers te stoppen.\n\nZelforganiserend werd zelfsturend (self-managing): het team bepaalt zelf wie wat doet, wanneer en hoe. Het Product Goal en de drie toezeggingen kwamen erbij. En de Guide werd minder voorschrijvend: de drie vaste vragen van de Daily Scrum en de vuistregel van 10% tijd voor refinement verdwenen.',
+            'Veel populaire praktijken staan níet in de Guide: user stories, story points, velocity, burndown charts. Ze kunnen helpen, maar wie zegt “dat moet volgens Scrum”, heeft het mis.\n\nDe Guide noemt burndowns en vergelijkbare grafieken nuttig, maar zegt dat ze empirisme niet vervangen: kijken naar wat er echt af is.',
+          ],
+          why: [
+            'Een raamwerk dat minder voorschrijft, laat teams zelf kiezen hoe ze werken. Wat niet in de Guide staat, is dus een keuze van het team en geen regel van Scrum.',
+            'Stories, points en velocity zijn hulpmiddelen die teams er zelf bij pakken. Wie ze een regel noemt, verwart een hulpmiddel met het raamwerk.',
+          ],
+          simpler: [
+            'Denk aan de huisregels van een sportclub die telkens worden bijgewerkt. Oude, gedetailleerde regels die niemand volgde, verdwijnen. De club stuurt op doelen en laat de leden zelf bepalen hoe ze trainen.',
+            'Denk aan een restaurant waar een stropdas niet verplicht is. Veel gasten dragen er toch een omdat dat netjes lijkt. Wie dan zegt dat het van het restaurant moet, heeft het mis.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'faults',
+          title: 'Bekende fouten',
+          teach: [
+            'Bekende fouten. De proxy Product Owner: iemand zonder mandaat die elke beslissing moet navragen bij de echte baas. Dat vertraagt alles. De Scrum Master als secretaris: notuleert, plant vergaderingen, maar pakt geen obstakels aan.\n\nEn de mini-waterval: week 1 analyseren, week 2 bouwen, en testen schuift naar de volgende sprint. Dan heb je een waterval in hokjes van twee weken, met alle nadelen.',
+          ],
+          why: [
+            'Elke afwijking legt het werk of de macht verkeerd: zonder mandaat wacht elk besluit, een secretaris lost niets op, en fases na elkaar zetten het risico weer aan het eind van de sprint.',
+          ],
+          simpler: [
+            'Denk aan een loket waar de medewerker voor elke vraag naar de chef moet lopen. De rij groeit, want elk besluit duurt even lang als een wandeling. De klant heeft niets aan een loket zonder bevoegdheid.',
+          ],
+          ask: [
+            'r1',
+            'r2',
+          ],
+        },
+        {
+          id: 'scrumbut',
+          title: 'ScrumBut',
+          teach: [
+            'ScrumBut is de term voor “we doen Scrum, maar…”: maar zonder retrospective, maar met sprints van drie maanden, maar zonder Product Owner. De Guide zegt het zelf: Scrum is onveranderlijk als geheel; alleen delen gebruiken kan, maar dan heet het geen Scrum.\n\nDat is geen dogma om het dogma. Elk weggelaten onderdeel haalt een stuk van de feedbacklus weg: zonder review geen klantreactie, zonder retrospective geen verbetering.',
+          ],
+          why: [
+            'Elk onderdeel van Scrum sluit een stuk van de feedbacklus: plannen, bouwen, laten zien, terugkijken. Haal je een onderdeel weg, dan ontbreekt precies die vorm van leren, ook al noem je het nog Scrum.',
+          ],
+          simpler: [
+            'Denk aan een brug waar een stuk ontbreekt. Bijna de hele brug staat er nog, maar je kunt er niet overheen. Zo is Scrum zonder onderdelen geen Scrum meer, want het deel dat leert ontbreekt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'scan',
+          title: 'Een team scannen',
+          teach: [
+            'Waar experts over discussiëren: sommige ervaren coaches vinden dat teams na een paar jaar de Guide moeten ontgroeien; anderen zien dat “ontgroeien” vaak terugvallen betekent. Wat Scrum ten opzichte van andere aanpakken oplevert, is lastig te meten; veel van wat je hoort is ervaring, geen bewijs.\n\nVragen die werken: “Wanneer heeft een retrospective voor het laatst iets veranderd?” “Kan de Product Owner zelf beslissen?” “Hoeveel werk uit de vorige sprint was echt af?”',
+          ],
+          why: [
+            'Wie een team scant, wil weten of de feedbacklus echt draait. Vragen over wat de retrospective veranderde, wie beslist en wat echt af was, leggen dat snel bloot.',
+          ],
+          simpler: [
+            'Denk aan de periodieke keuring van een auto. De monteur kijkt niet naar de lak maar naar remmen en verlichting, omdat daar het gevaar zit. Zo kijk je bij een team naar wat echt werkt, niet naar hoe netjes het eruitziet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je doet een korte scan bij het ERP-team van een fabrikant van bouwmaterialen. Ze “doen Scrum” al 6 maanden, maar de directie ziet weinig vooruitgang. Wat je ziet:\n\n1. De Product Owner is een businessanalist die elke keuze voorlegt aan de financieel directeur; dat duurt gemiddeld 8 werkdagen.\n2. Elke sprint: week 1 analyse, week 2 bouwen, testen in de volgende sprint.\n3. De retrospectives leveren al 5 sprints dezelfde punten op: “testomgeving traag”, “eisen onduidelijk”.\n4. De Scrum Master plant vooral vergaderingen.',
+            ask: 'Welke twee punten pak je als eerste aan, en waarom die?',
+            reveal: 'Eerst punt 1, de proxy Product Owner: 8 werkdagen wachten op een besluit, in een sprint van 10 werkdagen, betekent dat bijna elk besluit pas in de volgende sprint komt. Geef de Product Owner mandaat binnen afgesproken grenzen, of maak de financieel directeur Product Owner voor een paar uur per week. Dan punt 3: een retrospective zonder actie is een gebroken verbeterlus. Laat de Scrum Master de trage testomgeving als obstakel boven het team escaleren, met een eigenaar en datum. Punt 2 lost deels op als de testomgeving sneller wordt.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je doet een korte scan bij het ERP-team van een fabrikant van bouwmaterialen. Ze “doen Scrum” al 6 maanden, maar de directie ziet weinig vooruitgang. Wat je ziet:\n\n1. De Product Owner is een businessanalist die elke keuze voorlegt aan de financieel directeur; dat duurt gemiddeld 8 werkdagen.\n2. Elke sprint: week 1 analyse, week 2 bouwen, testen in de volgende sprint.\n3. De retrospectives leveren al 5 sprints dezelfde punten op: “testomgeving traag”, “eisen onduidelijk”.\n4. De Scrum Master plant vooral vergaderingen.',
-        ask: 'Welke twee punten pak je als eerste aan, en waarom die?',
-        reveal: 'Eerst punt 1, de proxy Product Owner: 8 werkdagen wachten op een besluit, in een sprint van 10 werkdagen, betekent dat bijna elk besluit pas in de volgende sprint komt. Geef de Product Owner mandaat binnen afgesproken grenzen, of maak de financieel directeur Product Owner voor een paar uur per week. Dan punt 3: een retrospective zonder actie is een gebroken verbeterlus. Laat de Scrum Master de trage testomgeving als obstakel boven het team escaleren, met een eigenaar en datum. Punt 2 lost deels op als de testomgeving sneller wordt.',
-      },
       said: 'Wat je hoort in teams: “We doen Scrum, maar dan zonder retrospective. Daar hebben we geen tijd voor.”',
       recall: [
         {
@@ -1347,11 +1738,49 @@ export default {
           why: 'De fases staan nog steeds na elkaar; alleen de hokjes zijn kleiner. Werk is aan het eind van de sprint niet af.',
         },
         {
-          q: 'Een Product Owner wacht gemiddeld 8 werkdagen op elk besluit; de sprint telt 10 werkdagen. Welk deel van de sprint is dat, in procent?',
-          number: 80,
+          q: 'Een Product Owner wacht gemiddeld 3 werkdagen op elk besluit; de sprint telt 15 werkdagen. Welk deel van de sprint is dat, in procent?',
+          number: 20,
           tolerance: 1,
           unit: '%',
-          why: '8 / 10 = 0,8 = 80%. Een besluit dat aan het begin van de sprint gevraagd wordt, komt pas in de laatste twee dagen.',
+          why: '3 / 15 = 0,2 = 20%. Een vijfde van de sprint gaat op aan wachten op besluiten.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk weggelaten onderdeel aan wat er dan ontbreekt.',
+          pairs: [
+            [
+              'Geen Sprint Review',
+              'De reactie van belanghebbenden op wat af is',
+            ],
+            [
+              'Geen retrospective',
+              'Verbetering van de eigen werkwijze',
+            ],
+            [
+              'Sprints van drie maanden',
+              'Een kort ritme: het doel veroudert en problemen blijven verborgen',
+            ],
+          ],
+          why: 'Zonder review geen klantreactie, zonder retrospective geen verbetering, en een lange sprint rekt de feedbacklus op.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'Je scant een team dat zegt Scrum te doen. Welke vragen helpen om te zien of het echt werkt? Vink alle juiste aan.',
+          options: [
+            'Wanneer heeft een retrospective voor het laatst iets veranderd?',
+            'Hoeveel story points haalt het team per sprint?',
+            'Kan de Product Owner zelf beslissen?',
+            'Hoeveel werk uit de vorige sprint was echt af?',
+            'Welke tool gebruiken jullie voor het bord?',
+          ],
+          answers: [
+            'Wanneer heeft een retrospective voor het laatst iets veranderd?',
+            'Kan de Product Owner zelf beslissen?',
+            'Hoeveel werk uit de vorige sprint was echt af?',
+          ],
+          why: 'De goede vragen gaan over of de feedbacklus draait: wat de retrospective veranderde, of de Product Owner mandaat heeft en hoeveel echt af was. Punten en tools zeggen daar niets over.',
         },
       ],
       situation: {

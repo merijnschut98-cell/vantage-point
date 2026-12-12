@@ -3011,6 +3011,32 @@
       "contract",
       "theatre",
       "questions"
+    ],
+    "pm.agile.scrumbasics": [
+      "sprint",
+      "team",
+      "accountabilities",
+      "factory"
+    ],
+    "pm.agile.events": [
+      "timeboxes",
+      "planning",
+      "daily",
+      "review",
+      "retro"
+    ],
+    "pm.agile.artefacts": [
+      "productbacklog",
+      "sprintbacklog",
+      "increment",
+      "cancel",
+      "mistakes"
+    ],
+    "pm.agile.scrumfail": [
+      "changes",
+      "faults",
+      "scrumbut",
+      "scan"
     ]
   }
 }

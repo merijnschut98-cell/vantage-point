@@ -545,7 +545,7 @@ export default {
             'A factory only delivers good products if every item is the same, so variation is the enemy there. Whoever develops something new looks for difference and learns from what deviates. Too much standard kills that.',
           ],
           simpler: [
-            'Think of a bakery that bakes countless identical loaves: every deviating loaf is a mistake. A cook who invents a new dish deliberately tastes different versions and learns from what turns out different.',
+            'Think of a mint: every coin must be the same, so a deviating coin is a mistake. An artist designing a statue deliberately tries different shapes and learns from what turns out different.',
           ],
           example: {
             kind: 'faded',
@@ -721,7 +721,7 @@ export default {
             'Short feedback loops cost meetings. That only pays off when there is something to learn. If both the what and the how are known, every extra round only adds delay.',
           ],
           simpler: [
-            'Think of cooking a new recipe: you taste along the way and adjust. With a dish you have made countless times, you only take the pan off the heat when the time is up.',
+            'Think of the cycle route to your work. On the familiar route you do not need to check the map at every crossing. In an unfamiliar city you do check it all the time, and that costs time that pays itself back.',
           ],
           ask: [
             'r0',
@@ -737,7 +737,7 @@ export default {
             'Steel with months of lead time cannot be reordered each round, so the physical part has a fixed plan. Software can change quickly. A hybrid approach gives each part the rhythm that fits its material.',
           ],
           simpler: [
-            'Think of building a house with a smart thermostat. The foundation and walls are drawn up in advance, because concrete cannot be moved. The settings of the thermostat you adjust again and again while living there.',
+            'Think of a sailing boat. The hull is designed and built in advance, because it cannot be changed at sea. The sails you set again and again during the trip, to the wind of that moment.',
           ],
           ask: [
             'r2',
@@ -924,7 +924,7 @@ export default {
         {
           q: 'How long is a sprint, the fixed work period in Scrum, according to the Scrum Guide?',
           options: [
-            'Exactly one week',
+            'One week, no longer',
             'One month or less',
             'Three to six months',
             'As long as the work takes',
@@ -933,17 +933,81 @@ export default {
           why: 'The Scrum Guide calls sprints fixed-length events of one month or less. Two weeks is the most common in practice.',
         },
       ],
-      teach: [
-        'Scrum is a framework for a small team to build complex products. It is the best-known agile way of working. The official description is the Scrum Guide by Ken Schwaber and Jeff Sutherland; the current version is from November 2020 and runs to about thirteen pages.\n\nScrum deliberately says little about how you do the work. It gives a few fixed accountabilities, events and lists, and leaves the rest to the team.',
-        'The work happens in sprints: fixed periods of one month or less, often two weeks. A new sprint starts right after the previous one ends.\n\nIn each sprint the team finishes something usable. A fixed length gives rhythm: every two weeks everyone knows when there is planning, showing and looking back. Too long is risky: the goal can go stale and problems stay hidden longer.',
-        'The Scrum Team is small, by the Guide typically ten people or fewer. There is no hierarchy and there are no sub-teams. The team holds three accountabilities.\n\nThe Product Owner is one person, not a committee, who looks after the value of the product: what the team does first and why. The Scrum Master helps the team and the organisation use Scrum well and removes impediments. The Developers are the people who do the work: programmers, testers, analysts, anyone who builds.',
-        'Note the word: since 2020 the Guide speaks of accountabilities, not job titles. A Developer doesn’t have to be a programmer, and the Scrum Master is not the team’s boss.\n\nFor you as a Lean consultant: the Product Owner resembles the voice of the customer in a value stream, and the Scrum Master a coach who improves the system rather than handing out tasks.',
-        'In factories you mostly see Scrum in IT teams for MES (the system for orders and production on the floor), ERP changes, data and machine software.\n\nA common mistake: the IT manager becomes Product Owner and Scrum Master at once. Then one person decides what gets built and also watches over whether the process is healthy; nobody holds up a mirror to him. Ask: “Who decides here what comes first, and who looks after how we work?”',
+      parts: [
+        {
+          id: 'sprint',
+          title: 'Scrum and the sprint',
+          teach: [
+            'Scrum is a framework for a small team to build complex products. It is the best-known agile way of working. The official description is the Scrum Guide by Ken Schwaber and Jeff Sutherland; the current version is from November 2020 and runs to about thirteen pages.\n\nScrum deliberately says little about how you do the work. It gives a few fixed accountabilities, events and lists, and leaves the rest to the team.',
+            'The work happens in sprints: fixed periods of one month or less, often two weeks. A new sprint starts right after the previous one ends.\n\nIn each sprint the team finishes something usable. A fixed length gives rhythm: every two weeks everyone knows when there is planning, showing and looking back. Too long is risky: the goal can go stale and problems stay hidden longer.',
+          ],
+          why: [
+            'The more rules, the less the team can adapt itself. So Scrum only prescribes what collaboration needs and leaves the rest open.',
+            'A fixed length makes it predictable when planning, showing and looking back happen. A short sprint keeps the goal current and shows problems quickly.',
+          ],
+          simpler: [
+            'Think of the traffic rules. They say who has right of way and what a red light means, but not which route you drive. In the same way Scrum gives the rules for working together and lets the team decide how the work gets done.',
+            'Think of a ferry that sails at fixed times. Travellers know when they can board and when the next boat leaves. A boat that leaves whenever the captain feels like it could not be trusted.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'The Scrum Team',
+          teach: [
+            'The Scrum Team is small, by the Guide typically ten people or fewer. There is no hierarchy and there are no sub-teams. The team holds three accountabilities.\n\nThe Product Owner is one person, not a committee, who looks after the value of the product: what the team does first and why. The Scrum Master helps the team and the organisation use Scrum well and removes impediments. The Developers are the people who do the work: programmers, testers, analysts, anyone who builds.',
+          ],
+          why: [
+            'In a small team agreements pass straight from mouth to ear and everyone knows the whole work. Three fixed accountabilities make sure value, way of working and building each have an owner.',
+          ],
+          simpler: [
+            'Think of a small crew laying a roof. A person decides what is needed next, another clears obstacles and the rest lay the tiles. If the crew is too large, people get in each other’s way.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'accountabilities',
+          title: 'Accountabilities, not job titles',
+          teach: [
+            'Note the word: since 2020 the Guide speaks of accountabilities, not job titles. A Developer doesn’t have to be a programmer, and the Scrum Master is not the team’s boss.\n\nFor you as a Lean consultant: the Product Owner resembles the voice of the customer in a value stream, and the Scrum Master a coach who improves the system rather than handing out tasks.',
+          ],
+          why: [
+            'A job title says who may do what; an accountability says what you take care of. So people with different skills can be Developers together, and nobody is boss over the rest.',
+          ],
+          simpler: [
+            'Think of a family on a car holiday. Someone holds the map, someone watches the time, someone arranges the breaks. These are tasks you take care of, not ranks. The person with the map is not the boss of the car either.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'factory',
+          title: 'In the factory, and an example',
+          teach: [
+            'In factories you mostly see Scrum in IT teams for MES (the system for orders and production on the floor), ERP changes, data and machine software.\n\nA common mistake: the IT manager becomes Product Owner and Scrum Master at once. Then one person decides what gets built and also watches over whether the process is healthy; nobody holds up a mirror to that person. Ask: “Who decides here what comes first, and who looks after how we work?”',
+          ],
+          why: [
+            'Whoever both chooses what gets built and guards how the team works is checking themselves. Value and speed pull against a healthy process, so they belong to different people.',
+          ],
+          simpler: [
+            'Think of a shop where the same person runs the till and also checks the till. Mistakes catch nobody’s eye, because nobody looks along. When different people do those tasks, they catch mistakes sooner.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A maker of plastic pipes has an MES team of 7. Product Owner: the production manager, freed up for 2 days a week, because he knows what the floor needs. Scrum Master: a process improver from the Lean team. Developers: 3 programmers, 1 tester, 1 data analyst.\n\nTwo-week sprints, starting on Monday. In sprint 5 the goal is: “Operators on extrusion line 2 report scrap (rejected product) by cause on the screen instead of on paper.”\n\nAfter 2 weeks the screen is on line 2 and operators use it on all 3 shifts. Sprint 6 starts the following Monday.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A maker of plastic pipes has an MES team of 7. Product Owner: the production manager, freed up for 2 days a week, because he knows what the floor needs. Scrum Master: a process improver from the Lean team. Developers: 3 programmers, 1 tester, 1 data analyst.\n\nTwo-week sprints, starting on Monday. In sprint 5 the goal is: “Operators on extrusion line 2 report scrap (rejected product) by cause on the screen instead of on paper.”\n\nAfter 2 weeks the screen is on line 2 and operators use it on all 3 shifts. Sprint 6 starts the following Monday.',
-      },
       said: 'What you hear in teams: “Who is actually the Product Owner here? The IT manager, the production manager or the supplier?”',
       recall: [
         {
@@ -985,6 +1049,44 @@ export default {
           ],
           answer: 'Nobody holds up a mirror to whoever decides what is built',
           why: 'The roles pull in different directions: value and speed against a healthy process. Combined, the process usually loses.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the sprint are true? Select all that apply.',
+          options: [
+            'A new sprint starts right after the previous one',
+            'The length is fixed and is at most one month',
+            'There is a week between sprints to prepare the next one',
+            'If the work is not done, the sprint is extended',
+            'In the sprint the team finishes something usable',
+          ],
+          answers: [
+            'A new sprint starts right after the previous one',
+            'The length is fixed and is at most one month',
+            'In the sprint the team finishes something usable',
+          ],
+          why: 'A sprint has a fixed length of at most one month and the next one follows directly. In each sprint something usable is finished; a sprint is not extended.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each accountability to what it does.',
+          pairs: [
+            [
+              'Product Owner',
+              'Guards the value of the product: what comes first and why',
+            ],
+            [
+              'Scrum Master',
+              'Helps team and organisation use Scrum well and clears obstacles',
+            ],
+            [
+              'Developers',
+              'Do the work: building, testing and analysing',
+            ],
+          ],
+          why: 'The Product Owner guards the value, the Scrum Master the process and the Developers do the work. Each accountability has its own focus.',
         },
       ],
       situation: {
@@ -1054,25 +1156,101 @@ export default {
           why: 'The Daily Scrum has a 15-minute timebox, every working day of the sprint at the same time and place.',
         },
       ],
-      teach: [
-        'Scrum has five events: fixed moments to plan, inspect and adapt. The sprint itself is the first; it contains the other four.\n\nEach event has a timebox: a fixed maximum duration. For a one-month sprint the Guide gives: Sprint Planning at most 8 hours, Daily Scrum 15 minutes, Sprint Review at most 4 hours, Sprint Retrospective at most 3 hours. For shorter sprints they are “usually shorter”.',
-        'Sprint Planning opens the sprint. The whole Scrum Team answers three questions. Why is this sprint valuable? From that comes the sprint goal. What can be done this sprint? The Developers pick work from the list. How will the chosen work get done? They break it into pieces of usually a day or less.\n\nThe Developers decide how much they take on. The Product Owner says what matters most, not how much must go in.',
-        'The Daily Scrum is a 15-minute meeting for the Developers, every working day at the same time and place. They check progress toward the sprint goal and adjust their plan for the coming day.\n\nIt is not a status meeting for a manager. The three fixed questions “what did I do yesterday, what will I do today, what is in my way” were in older versions; since 2020 the team chooses the format.',
-        'The Sprint Review closes the work of the sprint. The team shows stakeholders what is done, and together they discuss what is now most valuable. It is a working session, not a slide presentation.\n\nThe Guide adds something important: the review is never a gate to releasing value. What is done may go into use earlier.',
-        'The Sprint Retrospective is the last event: the team looks at how it worked, what went well and what could be better, and picks the most important improvements. They may go straight onto the list for the next sprint.\n\nFor you: this is Scrum’s kaizen engine. A retrospective without one concrete action is like a kaizen board without an owner. Refinement, refining the list of work, is not an event, by the way; it happens continuously.',
+      parts: [
+        {
+          id: 'timeboxes',
+          title: 'Five events and timeboxes',
+          teach: [
+            'Scrum has five events: fixed moments to plan, inspect and adapt. The sprint itself is the first; it contains the other four.\n\nEach event has a timebox: a fixed maximum duration. For a one-month sprint the Guide gives: Sprint Planning at most 8 hours, Daily Scrum 15 minutes, Sprint Review at most 4 hours, Sprint Retrospective at most 3 hours. For shorter sprints they are “usually shorter”.',
+          ],
+          why: [
+            'A fixed maximum duration forces an event to stay with the core. Without a timebox meetings overrun and there is less time left to finish the work.',
+          ],
+          simpler: [
+            'Think of a board game with a sand timer for every turn. Players know they must make their move before the sand runs out. So no turn can last forever and the game keeps moving.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'planning',
+          title: 'Sprint Planning',
+          teach: [
+            'Sprint Planning opens the sprint. The whole Scrum Team answers three questions. Why is this sprint valuable? From that comes the sprint goal. What can be done this sprint? The Developers pick work from the list. How will the chosen work get done? They break it into pieces of usually a day or less.\n\nThe Developers decide how much they take on. The Product Owner says what matters most, not how much must go in.',
+          ],
+          why: [
+            'The three questions build on each other: the goal, then the choice, then the approach. The Developers do the work, so they know how much fits; the Product Owner knows the value and says what matters most.',
+          ],
+          simpler: [
+            'Think of packing a suitcase for a weekend. You work out the purpose of the trip, choose what has to go in and see how it fits. Only the person packing knows the space, so someone else cannot decide how much goes in.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'daily',
+          title: 'The Daily Scrum',
+          teach: [
+            'The Daily Scrum is a 15-minute meeting for the Developers, every working day at the same time and place. They check progress toward the sprint goal and adjust their plan for the coming day.\n\nIt is not a status meeting for a manager. The three fixed questions “what did I do yesterday, what will I do today, what is in my way” were in older versions; since 2020 the team chooses the format.',
+          ],
+          why: [
+            'A short meeting every day keeps the plan close to reality: a deviation shows up within a day. It is for the Developers themselves, so it is not an account to a manager.',
+          ],
+          simpler: [
+            'Think of the short handover on a hospital ward at the start of a shift. Nurses say briefly what is going on and what needs doing today. It is for the team itself to organise the day, not to report to the director.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'review',
+          title: 'The Sprint Review',
+          teach: [
+            'The Sprint Review closes the work of the sprint. The team shows stakeholders what is done, and together they discuss what is now most valuable. It is a working session, not a slide presentation.\n\nThe Guide adds something important: the review is never a gate to releasing value. What is done may go into use earlier.',
+          ],
+          why: [
+            'People react to something they can see and touch, not to a story. So the team shows working results, and stakeholders join in on what is worth most now.',
+          ],
+          simpler: [
+            'Think of the fitting at the tailor. You see the suit, feel where it pinches and say what has to change. A photo of the suit never gets the same reaction.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'retro',
+          title: 'The Retrospective, and an example',
+          teach: [
+            'The Sprint Retrospective is the last event: the team looks at how it worked, what went well and what could be better, and picks the most important improvements. They may go straight onto the list for the next sprint.\n\nFor you: this is Scrum’s kaizen engine. A retrospective without one concrete action is like a kaizen board without an owner. Refinement, refining the list of work, is not an event, by the way; it happens continuously.',
+          ],
+          why: [
+            'A team only improves when it pauses at how it works and picks a concrete change. An improvement that goes on the list for the next sprint is really done.',
+          ],
+          simpler: [
+            'Think of a baker who writes down at the end of the week what was wrong with the bread and adjusts the recipe. Only what is written down really goes into the oven next week. Good intentions without a note disappear.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An MES team at a beverage producer works in 2-week sprints, 10 working days. The Guide gives timeboxes for a month and says they are usually shorter for shorter sprints. The team halves them, a common rule of thumb:\n\nMonday week 1: Sprint Planning, at most 4 hours instead of 8. Every working day at 9:00: Daily Scrum, 15 minutes at the board. Friday week 2: Sprint Review, at most 2 hours, with the shift leaders of the filling lines. Then the Sprint Retrospective, at most 1.5 hours.\n\nTime in Daily Scrums per sprint: 10 days × 15 minutes = 150 minutes, 2.5 hours per person.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An MES team at a beverage producer works in 2-week sprints, 10 working days. The Guide gives timeboxes for a month and says they are usually shorter for shorter sprints. The team halves them, a common rule of thumb:\n\nMonday week 1: Sprint Planning, at most 4 hours instead of 8. Every working day at 9:00: Daily Scrum, 15 minutes at the board. Friday week 2: Sprint Review, at most 2 hours, with the shift leaders of the filling lines. Then the Sprint Retrospective, at most 1.5 hours.\n\nTime in Daily Scrums per sprint: 10 days × 15 minutes = 150 minutes, 2.5 hours per person.',
-      },
       said: 'What you hear in teams: “That stand-up always runs to forty-five minutes, because the manager wants an update from everyone.”',
       recall: [
         {
-          q: 'A sprint has 10 working days, with a 15-minute Daily Scrum every working day. How many minutes of Daily Scrum is that per person per sprint?',
-          number: 150,
+          q: 'A three-week sprint has 15 working days, with a 15-minute Daily Scrum every working day. How many minutes of Daily Scrum is that per person per sprint?',
+          number: 225,
           tolerance: 1,
           unit: 'minutes',
-          why: '10 × 15 = 150 minutes, or 2.5 hours per person per sprint.',
+          why: '15 × 15 = 225 minutes, almost four hours per person per sprint for a quarter of an hour a day.',
         },
         {
           q: 'What is the maximum length of Sprint Planning for a one-month sprint?',
@@ -1088,9 +1266,9 @@ export default {
         {
           q: 'What is the Sprint Review?',
           options: [
-            'An appraisal in which the manager reviews each Developer’s output for the sprint',
+            'An appraisal in which the manager reviews the Developers’ output for the sprint',
             'A working session with stakeholders on what is done and what comes next',
-            'The approval gate that every change must pass before it may go live',
+            'The approval gate that changes must pass before they may go live',
             'A slide presentation on progress, percentages and budget',
           ],
           answer: 'A working session with stakeholders on what is done and what comes next',
@@ -1106,6 +1284,50 @@ export default {
           ],
           answer: 'The Developers',
           why: 'The Product Owner says what matters most; the Developers choose how much they can finish.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the Sprint Retrospective are true? Select all that apply.',
+          options: [
+            'Refinement is the fifth event of Scrum',
+            'The Sprint Retrospective is the last event of the sprint',
+            'A retrospective does not have to produce a concrete improvement',
+            'The team picks the most important improvements',
+            'Improvements may go straight onto the list for the next sprint',
+            'The team looks back at how it worked: what went well and what could be better',
+          ],
+          answers: [
+            'The Sprint Retrospective is the last event of the sprint',
+            'The team picks the most important improvements',
+            'Improvements may go straight onto the list for the next sprint',
+            'The team looks back at how it worked: what went well and what could be better',
+          ],
+          why: 'The retrospective closes the sprint: the team looks back, picks improvements and puts them straight on the list. Refinement is not an event, and a retrospective without a concrete action is like a kaizen board without an owner.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each event to what happens.',
+          pairs: [
+            [
+              'Sprint Planning',
+              'The team picks work for the sprint and works out how to do it',
+            ],
+            [
+              'Daily Scrum',
+              'The Developers adjust their plan for the coming day',
+            ],
+            [
+              'Sprint Review',
+              'Stakeholders and team discuss what is done and what is worth most now',
+            ],
+            [
+              'Sprint Retrospective',
+              'The team picks improvements to its own way of working',
+            ],
+          ],
+          why: 'Each event has its own purpose: planning, adjusting daily, discussing the result and improving the way of working.',
         },
       ],
       situation: {
@@ -1160,30 +1382,106 @@ export default {
       title: 'The three artefacts and their commitments',
       pre: [
         {
-          q: 'A team has four features done and one “almost done, just testing left”. What may the team show at the Sprint Review according to the Scrum Guide?',
+          q: 'A Developer reports that a feature is “done”: the code is written. When does the work really count as done according to the Scrum Guide?',
           options: [
-            'All five, with a clear disclaimer for the one still in testing',
-            'None, because the sprint did not deliver everything it planned',
-            'Only the four that meet the agreement on what done means',
-            'Whatever the manager finds most convincing for stakeholders',
+            'When the code is written and the Developer is happy with it',
+            'When the Product Owner has personally approved the feature',
+            'When it meets the Definition of Done the team has agreed',
+            'When the sprint is over, in whatever state it is',
           ],
-          answer: 'Only the four that meet the agreement on what done means',
-          why: 'Work that does not meet the Definition of Done cannot be released or even presented at the review. It goes back to the Product Backlog.',
+          answer: 'When it meets the Definition of Done the team has agreed',
+          why: 'Done is what meets the shared Definition of Done. Only such work may be delivered.',
         },
       ],
-      teach: [
-        'Scrum has three artefacts: lists or results that make the work visible. Since 2020 each artefact has a commitment: a goal or agreement that says what you measure it against.\n\nThe Product Backlog is the ordered list of everything that could improve the product; the Product Owner decides the order. Its commitment is the Product Goal: the longer-term objective the team works toward, sprint after sprint.',
-        'The Sprint Backlog is the Developers’ plan for this sprint: the chosen work, plus how they will do it. It belongs to the Developers and changes during the sprint as they learn.\n\nIts commitment is the Sprint Goal: the single objective of this sprint. It gives focus and room. If a chosen item turns out too big, the scope can be renegotiated with the Product Owner, as long as the sprint goal stands.',
-        'The Increment is a concrete piece of working product that is done and adds to the Product Goal. Several increments can be created in one sprint, and they may go into use earlier.\n\nIts commitment is the Definition of Done: the shared agreement on when work is really done, for example tested, documented and installed on the test environment. Work that does not meet it cannot be released or shown at the review. It goes back to the Product Backlog.',
-        'For you as a Lean consultant: the Definition of Done is like a quality gate at the end of a line. What doesn’t pass the gate doesn’t count as output. Hiding half-done work is no longer possible.\n\nIf the Sprint Goal becomes obsolete, for example because the plant stops a project, only the Product Owner may cancel the sprint. That rarely happens.',
-        'Typical mistakes: a Product Backlog of 400 items nobody can oversee; a Sprint Backlog that is really the manager’s task list; a Definition of Done that only says “code written”, so testing slides to later.\n\nSharp questions: “What is the Product Goal, in one sentence?” “What is the goal of this sprint?” “May I see your Definition of Done, and is it actually used?”',
+      parts: [
+        {
+          id: 'productbacklog',
+          title: 'Product Backlog and Product Goal',
+          teach: [
+            'Scrum has three artefacts: lists or results that make the work visible. Since 2020 each artefact has a commitment: a goal or agreement that says what you measure it against.\n\nThe Product Backlog is the ordered list of everything that could improve the product; the Product Owner decides the order. Its commitment is the Product Goal: the longer-term objective the team works toward, sprint after sprint.',
+          ],
+          why: [
+            'A list alone says nothing about where you want to go. The Product Goal gives the list a direction, and the order shows what moves the product forward most right now.',
+          ],
+          simpler: [
+            'Think of a shopping list with a purpose attached: the meal for the weekend. Without a purpose you buy everything. With a purpose you can order the list and cross out what does not contribute.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'sprintbacklog',
+          title: 'Sprint Backlog and Sprint Goal',
+          teach: [
+            'The Sprint Backlog is the Developers’ plan for this sprint: the chosen work, plus how they will do it. It belongs to the Developers and changes during the sprint as they learn.\n\nIts commitment is the Sprint Goal: the single objective of this sprint. It gives focus and room. If a chosen item turns out too big, the scope can be renegotiated with the Product Owner, as long as the sprint goal stands.',
+          ],
+          why: [
+            'A goal gives direction and a plan gives the tasks. If a task does not fit, the plan changes while the goal stays; so the team keeps room without losing focus.',
+          ],
+          simpler: [
+            'Think of a flight to the south. The destination is fixed, but the pilot picks a different route along the way if there is a storm. The goal stays, the plan adapts.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'increment',
+          title: 'Increment and Definition of Done',
+          teach: [
+            'The Increment is a concrete piece of working product that is done and adds to the Product Goal. Several increments can be created in one sprint, and they may go into use earlier.\n\nIts commitment is the Definition of Done: the shared agreement on when work is really done, for example tested, documented and installed on the test environment. Work that does not meet it cannot be released or shown at the review. It goes back to the Product Backlog.',
+          ],
+          why: [
+            'Without a shared agreement on done, everyone says something different. If only work that meets it is shown and delivered, what is visible is really usable.',
+          ],
+          simpler: [
+            'Think of the baggage check at an airport. Only suitcases that pass go into the plane. A suitcase that has not been checked is not called “almost through”.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cancel',
+          title: 'Quality gate and cancelling',
+          teach: [
+            'For you as a Lean consultant: the Definition of Done is like a quality gate at the end of a line. What doesn’t pass the gate doesn’t count as output. Hiding half-done work is no longer possible.\n\nIf the Sprint Goal becomes obsolete, for example because the plant stops a project, only the Product Owner may cancel the sprint. That rarely happens.',
+          ],
+          why: [
+            'The Sprint Goal is the reason for the sprint. If that reason becomes pointless, carrying on is waste, and only whoever guards the value can judge that: the Product Owner.',
+          ],
+          simpler: [
+            'Think of a fair to raise money for the school playground. If the playground is suddenly closed, the fair no longer makes sense. Only the organiser decides to call it off.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes, questions and an example',
+          teach: [
+            'Typical mistakes: a Product Backlog of 400 items nobody can oversee; a Sprint Backlog that is really the manager’s task list; a Definition of Done that only says “code written”, so testing slides to later.\n\nSharp questions: “What is the Product Goal, in one sentence?” “What is the goal of this sprint?” “May I see your Definition of Done, and is it actually used?”',
+          ],
+          why: [
+            'A list nobody can oversee and a manager’s task list steer nothing. A goal in a sentence and a shared agreement on done quickly show whether the artefacts are really used.',
+          ],
+          simpler: [
+            'Think of a garage so full that you cannot find anything. If you ask what you need today, you know what belongs at the front. A heap nobody can get through is not stock but a problem.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team is building an interface between the scales in a meat-processing plant and the MES. Product Goal: “Every batch gets the right weight in the MES automatically, without manual work.” Sprint Goal of sprint 4: “The scale on line 1 sends weights to the MES.”\n\nDefinition of Done: tested with real weighing data, checked by quality, installed on the acceptance environment (a copy of the real system for testing).\n\nEnd of sprint: 5 items chosen. 3 meet the Definition of Done. Item 4 is written but not checked by quality. Item 5 has not started.',
+            ask: 'What does the team show at the Sprint Review, what happens to items 4 and 5, and was the Sprint Goal met?',
+            reveal: 'Only the 3 items that meet the Definition of Done go into the review. Items 4 and 5 go back to the Product Backlog; the Product Owner decides where they come in the order. Whether the Sprint Goal was met depends on what the 3 items do: if the weights from line 1 already reach the MES, the goal is met, even though not all the chosen work made it. That is why a sprint goal is stronger than a list of tasks.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team is building an interface between the scales in a meat-processing plant and the MES. Product Goal: “Every batch gets the right weight in the MES automatically, without manual work.” Sprint Goal of sprint 4: “The scale on line 1 sends weights to the MES.”\n\nDefinition of Done: tested with real weighing data, checked by quality, installed on the acceptance environment (a copy of the real system for testing).\n\nEnd of sprint: 5 items chosen. 3 meet the Definition of Done. Item 4 is written but not checked by quality. Item 5 has not started.',
-        ask: 'What does the team show at the Sprint Review, what happens to items 4 and 5, and was the Sprint Goal met?',
-        reveal: 'Only the 3 items that meet the Definition of Done go into the review. Items 4 and 5 go back to the Product Backlog; the Product Owner decides where they come in the order. Whether the Sprint Goal was met depends on what the 3 items do: if the weights from line 1 already reach the MES, the goal is met, even though not all the chosen work made it. That is why a sprint goal is stronger than a list of tasks.',
-      },
       said: 'What you hear at reviews: “This one is basically done too, just needs a quick test. Shall we show it anyway?”',
       recall: [
         {
@@ -1212,7 +1510,7 @@ export default {
           q: 'What happens to work that does not meet the Definition of Done?',
           options: [
             'It is shown anyway, with a disclaimer that testing is still running',
-            'It counts for half its points in the velocity of the sprint',
+            'It counts for half in the progress of the sprint',
             'It rolls into the next sprint automatically, at the top of the list',
             'It is not shown and goes back to the Product Backlog',
           ],
@@ -1229,6 +1527,35 @@ export default {
           ],
           answer: 'Only the Product Owner',
           why: 'The Guide gives that authority only to the Product Owner, and only when the Sprint Goal has become obsolete.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the artefacts in the order work moves through them.',
+          items: [
+            'Product Backlog: the ordered list of everything that could improve the product',
+            'Sprint Backlog: the work chosen for this sprint',
+            'Increment: a concrete piece of working product that is done',
+          ],
+          why: 'Work starts on the Product Backlog, the Developers pick part of it for the Sprint Backlog, and what meets the Definition of Done becomes an Increment.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'You look at the artefacts of a team. Which situations point to a weak artefact? Select all that apply.',
+          options: [
+            'The Sprint Goal says in one sentence what the sprint delivers',
+            'Nobody can oversee the Product Backlog of hundreds of items',
+            'The Product Owner decides the order of the Product Backlog',
+            'The Sprint Backlog is really a task list of the manager',
+            'The Definition of Done contains no testing',
+          ],
+          answers: [
+            'Nobody can oversee the Product Backlog of hundreds of items',
+            'The Sprint Backlog is really a task list of the manager',
+            'The Definition of Done contains no testing',
+          ],
+          why: 'A backlog nobody can oversee, a Sprint Backlog owned by the manager and a Definition of Done without testing are weak spots. A clear Sprint Goal and a Product Owner who decides the order belong there.',
         },
       ],
       situation: {
@@ -1298,19 +1625,83 @@ export default {
           why: 'The Guide only speaks of Product Backlog items. Stories and points are popular additions, not part of Scrum.',
         },
       ],
-      teach: [
-        'The 2020 Scrum Guide changed a few things you still meet in older teams. The separate “Development Team” went: there is one Scrum Team, to stop us-and-them thinking between the Product Owner and the builders.\n\nSelf-organising became self-managing: the team decides who does what, when and how. The Product Goal and the three commitments were added. And the Guide became less prescriptive: the three fixed Daily Scrum questions and the rule of thumb of 10% of capacity for refinement were dropped.',
-        'Many popular practices are not in the Guide: user stories, story points, velocity, burn-down charts. They can help, but anyone who says “Scrum requires it” is wrong.\n\nThe Guide calls burn-downs and similar charts useful, but says they do not replace empiricism: looking at what is actually done.',
-        'Known mistakes. The proxy Product Owner: someone without a mandate who has to check every decision with the real boss. That slows everything. The Scrum Master as secretary: takes minutes, books meetings, but does not tackle impediments.\n\nAnd the mini-waterfall: week 1 analysis, week 2 building, and testing slides into the next sprint. Then you have a waterfall in two-week boxes, with all its drawbacks.',
-        'ScrumBut is the name for “we do Scrum, but…”: but without a retrospective, but with three-month sprints, but without a Product Owner. The Guide says it itself: the framework is immutable as a whole; using only parts is possible, but the result is not Scrum.\n\nThat is not dogma for dogma’s sake. Each part you drop removes a piece of the feedback loop: no review, no customer reaction; no retrospective, no improvement.',
-        'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. There is little hard research on what Scrum delivers compared with other approaches.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
+      parts: [
+        {
+          id: 'changes',
+          title: 'What changed in 2020',
+          teach: [
+            'The 2020 Scrum Guide changed a few things you still meet in older teams. The separate “Development Team” went: there is one Scrum Team, to stop us-and-them thinking between the Product Owner and the builders.\n\nSelf-organising became self-managing: the team decides who does what, when and how. The Product Goal and the three commitments were added. And the Guide became less prescriptive: the three fixed Daily Scrum questions and the rule of thumb of 10% of capacity for refinement were dropped.',
+            'Many popular practices are not in the Guide: user stories, story points, velocity, burn-down charts. They can help, but anyone who says “Scrum requires it” is wrong.\n\nThe Guide calls burn-downs and similar charts useful, but says they do not replace empiricism: looking at what is actually done.',
+          ],
+          why: [
+            'A framework that prescribes less lets teams choose how they work. What is not in the Guide is therefore a choice of the team and not a rule of Scrum.',
+            'Stories, points and velocity are aids that teams pick up themselves. Whoever calls them a rule confuses an aid with the framework.',
+          ],
+          simpler: [
+            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers on goals and lets the members decide how they train.',
+            'Think of a restaurant where a tie is not compulsory. Many guests wear a tie anyway because it looks smart. Whoever then says the restaurant demands it is wrong.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'faults',
+          title: 'Well-known mistakes',
+          teach: [
+            'Known mistakes. The proxy Product Owner: someone without a mandate who has to check every decision with the real boss. That slows everything. The Scrum Master as secretary: takes minutes, books meetings, but does not tackle impediments.\n\nAnd the mini-waterfall: week 1 analysis, week 2 building, and testing slides into the next sprint. Then you have a waterfall in two-week boxes, with all its drawbacks.',
+          ],
+          why: [
+            'Each deviation puts the work or the power in the wrong place: without a mandate every decision waits, a secretary solves nothing, and phases one after another put the risk at the end of the sprint again.',
+          ],
+          simpler: [
+            'Think of a counter where the clerk must walk to the boss for every question. The queue grows, because each decision takes as long as a walk. The customer gets nothing from a counter without authority.',
+          ],
+          ask: [
+            'r1',
+            'r2',
+          ],
+        },
+        {
+          id: 'scrumbut',
+          title: 'ScrumBut',
+          teach: [
+            'ScrumBut is the name for “we do Scrum, but…”: but without a retrospective, but with three-month sprints, but without a Product Owner. The Guide says it itself: the framework is immutable as a whole; using only parts is possible, but the result is not Scrum.\n\nThat is not dogma for dogma’s sake. Each part you drop removes a piece of the feedback loop: no review, no customer reaction; no retrospective, no improvement.',
+          ],
+          why: [
+            'Each part of Scrum closes a piece of the feedback loop: planning, building, showing, looking back. Remove a part and exactly that form of learning is missing, even if you still call it Scrum.',
+          ],
+          simpler: [
+            'Think of a bridge with a section missing. Nearly the whole bridge is still there, but you cannot cross it. In the same way Scrum without parts is no longer Scrum, because the part that learns is missing.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'scan',
+          title: 'Scanning a team',
+          teach: [
+            'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. What Scrum delivers compared with other approaches is hard to measure; much of what you hear is experience, not proof.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
+          ],
+          why: [
+            'Whoever scans a team wants to know whether the feedback loop really turns. Questions about what the retrospective changed, who decides and what was really done expose that quickly.',
+          ],
+          simpler: [
+            'Think of the periodic inspection of a car. The inspector does not look at the paint but at brakes and lights, because that is where the danger is. In the same way you look at what really works in a team, not at how tidy it looks.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You do a short scan of the ERP team at a building-materials manufacturer. They have “done Scrum” for 6 months, but the board sees little progress. What you see:\n\n1. The Product Owner is a business analyst who takes every choice to the finance director; that takes 8 working days on average.\n2. Every sprint: week 1 analysis, week 2 building, testing in the next sprint.\n3. The retrospectives have produced the same points for 5 sprints: “test environment slow”, “requirements unclear”.\n4. The Scrum Master mostly books meetings.',
+            ask: 'Which two points do you tackle first, and why those?',
+            reveal: 'First point 1, the proxy Product Owner: waiting 8 working days for a decision, in a sprint of 10 working days, means almost every decision lands in the next sprint. Give the Product Owner a mandate within agreed limits, or make the finance director Product Owner for a few hours a week. Then point 3: a retrospective without action is a broken improvement loop. Have the Scrum Master escalate the slow test environment as an impediment above the team, with an owner and a date. Point 2 partly resolves once the test environment is faster.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You do a short scan of the ERP team at a building-materials manufacturer. They have “done Scrum” for 6 months, but the board sees little progress. What you see:\n\n1. The Product Owner is a business analyst who takes every choice to the finance director; that takes 8 working days on average.\n2. Every sprint: week 1 analysis, week 2 building, testing in the next sprint.\n3. The retrospectives have produced the same points for 5 sprints: “test environment slow”, “requirements unclear”.\n4. The Scrum Master mostly books meetings.',
-        ask: 'Which two points do you tackle first, and why those?',
-        reveal: 'First point 1, the proxy Product Owner: waiting 8 working days for a decision, in a sprint of 10 working days, means almost every decision lands in the next sprint. Give the Product Owner a mandate within agreed limits, or make the finance director Product Owner for a few hours a week. Then point 3: a retrospective without action is a broken improvement loop. Have the Scrum Master escalate the slow test environment as an impediment above the team, with an owner and a date. Point 2 partly resolves once the test environment is faster.',
-      },
       said: 'What you hear in teams: “We do Scrum, but without the retrospective. We don’t have time for that.”',
       recall: [
         {
@@ -1347,11 +1738,49 @@ export default {
           why: 'The phases are still in sequence; only the boxes are smaller. Work is not done at the end of the sprint.',
         },
         {
-          q: 'A Product Owner waits 8 working days on average for each decision; the sprint has 10 working days. What share of the sprint is that, in percent?',
-          number: 80,
+          q: 'A Product Owner waits 3 working days on average for each decision; the sprint has 15 working days. What share of the sprint is that, in percent?',
+          number: 20,
           tolerance: 1,
           unit: '%',
-          why: '8 / 10 = 0.8 = 80%. A decision asked for at the start of the sprint only arrives in the last two days.',
+          why: '3 / 15 = 0.2 = 20%. A fifth of the sprint goes on waiting for decisions.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each omitted part to what is then missing.',
+          pairs: [
+            [
+              'No Sprint Review',
+              'The reaction of stakeholders to what is done',
+            ],
+            [
+              'No retrospective',
+              'Improvement of the team’s own way of working',
+            ],
+            [
+              'Sprints of three months',
+              'A short rhythm: the goal ages and problems stay hidden',
+            ],
+          ],
+          why: 'Without a review no customer reaction, without a retrospective no improvement, and a long sprint stretches the feedback loop.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'You scan a team that says it does Scrum. Which questions help you see whether it really works? Select all that apply.',
+          options: [
+            'When did a retrospective last change something?',
+            'How many story points does the team make per sprint?',
+            'Can the Product Owner decide alone?',
+            'How much work from the previous sprint was really done?',
+            'Which tool do you use for the board?',
+          ],
+          answers: [
+            'When did a retrospective last change something?',
+            'Can the Product Owner decide alone?',
+            'How much work from the previous sprint was really done?',
+          ],
+          why: 'The good questions are about whether the feedback loop turns: what the retrospective changed, whether the Product Owner has a mandate and how much was really done. Points and tools say nothing about that.',
         },
       ],
       situation: {
