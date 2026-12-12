@@ -2872,6 +2872,118 @@
       "rhythm",
       "protect",
       "mistakes"
+    ],
+    "pm.lead.power": [
+      "sources",
+      "junior",
+      "personal",
+      "commit",
+      "pitfalls"
+    ],
+    "pm.lead.persuade": [
+      "seven",
+      "others",
+      "firm",
+      "honest",
+      "phrases"
+    ],
+    "pm.lead.influence": [
+      "trade",
+      "giving",
+      "credible",
+      "map",
+      "onetoone"
+    ],
+    "pm.lead.coalition": [
+      "network",
+      "rings",
+      "blocker",
+      "politics",
+      "sponsor"
+    ],
+    "pm.lead.feedback": [
+      "sbi",
+      "behaviour",
+      "timing",
+      "up",
+      "receive"
+    ],
+    "pm.lead.candor": [
+      "axes",
+      "quadrants",
+      "order",
+      "limits",
+      "sentences"
+    ],
+    "pm.lead.difficult": [
+      "three",
+      "prepare",
+      "open",
+      "impact",
+      "agree"
+    ],
+    "pm.lead.triggers": [
+      "three",
+      "truth",
+      "switch",
+      "kinds",
+      "decide"
+    ],
+    "pm.lead.listen": [
+      "more",
+      "pies",
+      "silence",
+      "questions",
+      "experience"
+    ],
+    "pm.lead.kata": [
+      "shape",
+      "conditions",
+      "five",
+      "roles",
+      "fit"
+    ],
+    "pm.lead.cycle": [
+      "tools",
+      "size",
+      "mistakes",
+      "second",
+      "starter"
+    ],
+    "pm.lead.situational": [
+      "styles",
+      "critique",
+      "grow",
+      "upwards",
+      "choose"
+    ],
+    "pm.lead.self": [
+      "youngest",
+      "impostor",
+      "nerves",
+      "say",
+      "recover"
+    ],
+    "pm.lead.stages": [
+      "five",
+      "doing",
+      "critique",
+      "vocabulary",
+      "newcomer"
+    ],
+    "pm.lead.teams": [
+      "pyramid",
+      "research",
+      "recognise",
+      "outsider",
+      "commit"
+    ],
+    "pm.lead.safety": [
+      "zones",
+      "toolkit",
+      "response",
+      "measure",
+      "start"
     ]
   }
 }
