@@ -280,8 +280,8 @@ export default {
         },
         {
           q: 'Why can one MV feeder be overloaded while the substation still has room?',
-          options: ['Substations are always oversized by law', 'Feeders are built heavier than the transformers', 'Cables, unlike transformers, have no fixed limit', 'Feeders don’t all peak at the same time'],
-          answer: 'Feeders don’t all peak at the same time',
+          options: ['The substation uses a looser limit than the feeders', 'Feeders are built heavier than the transformers', 'Unlike transformers, cables have no fixed limit', 'Feeders do not all peak at the same moment'],
+          answer: 'Feeders do not all peak at the same moment',
           why: 'The station carries the sum of all feeders. Demand and generation are unevenly spread; one feeder can be full while the rest have plenty of room.',
         },
         {
@@ -306,9 +306,9 @@ export default {
         {
           q: 'On the public capacity map the area of a station is green. A company applies for 2.5 MVA on one feeder of that station. What is the planner’s best first question?',
           kind: 'best',
-          options: ['How much room the whole station still has', 'How heavily that feeder is loaded and what the voltage at its end is', 'Whether more requests are waiting on the same feeder', 'Whether the company would rather take or feed in'],
-          answer: 'How heavily that feeder is loaded and what the voltage at its end is',
-          close: 'How much room the whole station still has',
+          options: ['How much room the whole station still has at peak', 'How that feeder is loaded and what the voltage at its end is', 'Whether more requests are waiting in the queue on the same feeder', 'Whether the company would rather take or feed in, and at what moment'],
+          answer: 'How that feeder is loaded and what the voltage at its end is',
+          close: 'How much room the whole station still has at peak',
           why: 'Green at station level says nothing about one feeder. The planner looks at the feeder and the voltage at its end; the station is only the second question.',
         },
         {
@@ -348,9 +348,9 @@ export default {
       title: 'Forecast per station: from scenario to bottleneck',
       pre: [
         {
-          q: 'A substation peaked at 31 MVA last year and can carry 40 MVA. New customers have been promised 8 MVA they don’t use yet. What belongs in this station’s forecast?',
-          options: ['The measurement, an expected share of the promises and growth', 'Only the measured 31 MVA, because that is what really flows', 'Only the 8 MVA promised, on top of 40 MVA', 'The measurement plus every request in the whole region, to be safe'],
-          answer: 'The measurement, an expected share of the promises and growth',
+          q: 'A substation peaked at 36 MVA last year and can carry 45 MVA. New customers have been promised 6 MVA they don’t use yet. What belongs in the forecast?',
+          options: ['The measurement, an expected share of the promise and the growth', 'The measured 36 MVA of last year, because that is what really flows', 'The promised 6 MVA, added on top of the 45 MVA capacity', 'The measurement plus the requests from the whole region, to be safe'],
+          answer: 'The measurement, an expected share of the promise and the growth',
           why: 'Most promised capacity is still coming, and existing customers grow too.',
         },
       ],
@@ -448,10 +448,10 @@ export default {
           why: 'A large gap between low and high scenario shows how uncertain the year is. Then a step that fits in every scenario pays off.',
         },
         {
-          q: 'Charging hubs are already in the queue and also sit in the scenario growth for electric transport. What is the risk?',
-          options: ['Double counting, so a forecast that is too high', 'A forecast that is too low, because the queue isn’t counted', 'No risk: queue and scenario reinforce each other', 'The charging hubs lose their place in the queue'],
-          answer: 'Double counting, so a forecast that is too high',
-          why: 'The same chargers count twice, so the bottleneck seems to come earlier than it does.',
+          q: 'A planner takes only the high scenario as the basis for the plan. What is the biggest risk?',
+          options: ['That the measured peak no longer counts in the forecast', 'That the bottleneck is predicted later than it arrives', 'Overbuilding: building for demand that may not arrive', 'That customers in the queue lose their place'],
+          answer: 'Overbuilding: building for demand that may not arrive',
+          why: 'The high scenario gives the earliest and largest demand; if it does not come, the build was for demand that never arrives.',
         },
         {
           q: 'A 60 MW data centre applies for a connection at a station. How does the planner put that into the forecast?',
@@ -611,15 +611,15 @@ export default {
           why: 'Hosting capacity is the most that can be added before a limit of loading, voltage or protection is reached.',
         },
         {
-          q: 'What does a time-series calculation add to a snapshot?',
-          options: ['How many hours and how much energy are above the limit', 'A higher peak, because more hours are counted', 'The short-circuit current at the end of the cable', 'The cost per kilometre of cable for each design option considered'],
-          answer: 'How many hours and how much energy are above the limit',
-          why: 'You calculate every hour of a year, so you see not only the peak but how often and how much.',
+          q: 'Why do planners still often use a snapshot for a first check?',
+          options: ['A time series cannot calculate voltage or loading', 'It is quick and safe, but often too cautious', 'A snapshot gives a more accurate picture of the year', 'A time series needs no measurement data or profiles'],
+          answer: 'It is quick and safe, but often too cautious',
+          why: 'A snapshot calculates one bad moment: quick and safe, but it does not show how often or how long the limit is reached.',
         },
         {
           q: 'Why is hosting capacity for feed-in usually lowest at the end of a long feeder?',
-          options: ['That is always where the thinnest and oldest cables lie', 'There is no short-circuit protection there', 'That is where the voltage leaves the band first', 'That is where most customers are connected'],
-          answer: 'That is where the voltage leaves the band first',
+          options: ['The thinnest and oldest cables of the network often lie there', 'Protection against short circuits is missing there', 'The voltage is the first to leave its band there', 'Most customers are connected there'],
+          answer: 'The voltage is the first to leave its band there',
           why: 'Feed-in raises the voltage along the whole cable length; at the end the rise is largest.',
         },
         {
@@ -681,9 +681,9 @@ export default {
       title: 'Design criteria: four checks for every grid design',
       pre: [
         {
-          q: 'A new 300 m LV cable to 40 homes stays well below its rating. Can the design still be rejected?',
-          options: ['No: current is the only criterion', 'No, because an LV cable needs no reserve', 'Only if the municipality refuses the digging permit for the route', 'Yes, on voltage or short-circuit current'],
-          answer: 'Yes, on voltage or short-circuit current',
+          q: 'A new LV cable stays well below its rating. Can the design still be rejected?',
+          options: ['No, because the rating is the test that counts for a design', 'No, because an LV cable needs no reserve', 'Yes, on the purchase price of the cable per metre', 'Yes, on the voltage or on the short-circuit current'],
+          answer: 'Yes, on the voltage or on the short-circuit current',
           why: 'A design has to pass more checks than loading alone.',
         },
       ],
@@ -780,7 +780,7 @@ export default {
         },
         {
           q: 'How is a Dutch MV network usually operated?',
-          options: ['As a meshed network with all switches closed', 'As a radial network with no link to neighbours', 'As a ring that is open at one point', 'With two parallel cables to every station'],
+          options: ['As a meshed network with closed switches', 'As a radial network without a link to neighbours', 'As a ring that is open at one point', 'With two parallel cables to a station'],
           answer: 'As a ring that is open at one point',
           why: 'That way each part is fed from one side, and after a fault you can feed from the other side.',
         },
@@ -843,9 +843,9 @@ export default {
       title: 'The MV ring: reserve by switching',
       pre: [
         {
-          q: 'Two MV feeders form a ring and can each carry 300 A. Feeder A peaks at 190 A, feeder B at 150 A. After a fault at the start of A, can B take over all of A’s customers?',
-          options: ['Yes, because each feeder is below 300 A', 'Yes, as long as the switching happens within an hour', 'No, because together it is more than 300 A', 'No, because rings can never switch over'],
-          answer: 'No, because together it is more than 300 A',
+          q: 'Two MV feeders form a ring and can each carry 250 A. Feeder A peaks at 170 A, feeder B at 140 A. After a fault at the start of A, can B take over all of A’s customers?',
+          options: ['Yes, because each feeder is below 250 A', 'Yes, provided the switching happens within an hour', 'No, because together they exceed 250 A', 'No, because rings cannot switch over'],
+          answer: 'No, because together they exceed 250 A',
           why: '190 + 150 = 340 A: more than one feeder can carry.',
         },
       ],
@@ -936,14 +936,14 @@ export default {
         {
           q: 'In a ring feeder A peaks at 120 A and feeder B at 160 A, 280 A together. Both feeders can carry 250 A. What is the best conclusion for a fault at the start of A?',
           kind: 'best',
-          options: ['B can take over all of A’s customers, because B itself is below 250 A', 'B cannot take over all of A’s customers, because the sum is above what one feeder carries', 'B does not need to take over anything, because A can still carry its own load', 'B can take over half of A, because 160 A is too high'],
-          answer: 'B cannot take over all of A’s customers, because the sum is above what one feeder carries',
-          close: 'B can take over all of A’s customers, because B itself is below 250 A',
+          options: ['B can take over all of A, because B itself is below 250 A', 'B cannot take over everything, because the sum is above what one feeder carries', 'B does not need to take over anything, because A can still carry its own load', 'B can take over half of A, because 160 A is too high'],
+          answer: 'B cannot take over everything, because the sum is above what one feeder carries',
+          close: 'B can take over all of A, because B itself is below 250 A',
           why: 'Together 280 A is more than one 250 A feeder carries, so the reserve is not full. That B itself is below its limit says nothing about it.',
         },
         {
           q: 'One half of an MV ring grows through new customers, the other doesn’t. What is usually the cheapest first step?',
-          options: ['Lay a new feeder from the primary substation', 'Move the normally open point', 'Make every MV station remote-controlled', 'Replace the transformer in the primary substation'],
+          options: ['Lay a new feeder from the primary substation', 'Move the normally open point', 'Make the MV stations in the ring remote-controlled', 'Replace the transformer in the primary substation'],
           answer: 'Move the normally open point',
           why: 'That spreads the load more evenly over both feeders, without digging.',
         },
@@ -1006,9 +1006,9 @@ export default {
       title: 'N-1 and redundancy',
       pre: [
         {
-          q: 'An HV/MV substation has two 40 MVA transformers. How much load can it supply firm under strict N-1 (it must keep supplying when any single component fails)?',
-          options: ['80 MVA, the sum of both transformers', '60 MVA, with a quarter as reserve', '20 MVA, half of one transformer', '40 MVA, what one transformer carries'],
-          answer: '40 MVA, what one transformer carries',
+          q: 'An HV/MV substation has two transformers of equal size. How much load can it firmly supply under strict N-1 (the station must keep supplying when any one component fails)?',
+          options: ['The sum of both transformers, because both are in service', 'Three quarters of one transformer, with a quarter as reserve', 'Half of one transformer, so the other can take over', 'What one transformer carries, because the other is the reserve'],
+          answer: 'What one transformer carries, because the other is the reserve',
           why: 'If one transformer fails, the other must carry everything. Half the installed capacity is reserve.',
         },
       ],
@@ -1109,14 +1109,14 @@ export default {
         },
         {
           q: 'In an MV ring, what is the reserve after a cable fault?',
-          options: ['Switching over via the normally open point', 'A second cable that takes over without interruption', 'A battery that sits in every MV station', 'There is none: customers wait for the repair'],
+          options: ['Switching over via the normally open point', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
           answer: 'Switching over via the normally open point',
           why: 'MV rings are operated open; customers lose supply and are then restored by closing the open point.',
         },
         {
           q: 'A customer gets capacity “from the emergency lane”. What does that mean for them?',
-          options: ['They pay double the transport tariff', 'They can never be curtailed, whatever happens in the grid', 'They are curtailed during outages or maintenance', 'They are connected straight to TenneT’s grid'],
-          answer: 'They are curtailed during outages or maintenance',
+          options: ['The customer pays a higher tariff than a firm customer', 'The customer gets priority over firm customers in a fault', 'The customer is curtailed during outages or maintenance', 'The customer is connected straight to TenneT’s grid'],
+          answer: 'The customer is curtailed during outages or maintenance',
           why: 'They use the N-1 reserve, so they give it back when the reserve is needed.',
         },
         {
@@ -1132,9 +1132,9 @@ export default {
         {
           q: 'A commercial department has sold non-firm contracts for a station’s reserve. What is the planner’s best next step?',
           kind: 'best',
-          options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Put in the contracts who bears the risk', 'Test whether the control room can really curtail the customers within minutes'],
-          answer: 'Test whether the control room can really curtail the customers within minutes',
-          close: 'Put in the contracts who bears the risk',
+          options: ['Sell more non-firm, so the reserve is fully used', 'Drop the N-1 requirement for the station now the reserve is sold', 'Put in the contracts who bears the risk during a fault', 'Test whether the customers can really be curtailed within minutes'],
+          answer: 'Test whether the customers can really be curtailed within minutes',
+          close: 'Put in the contracts who bears the risk during a fault',
           why: 'A non-firm contract only works if the control room can carry it out in minutes. Recording who bears the risk is part of it too, but without a test nobody knows whether it works.',
         },
       ],
@@ -1172,9 +1172,9 @@ export default {
       title: 'Risk-based design: when to relax N-1',
       pre: [
         {
-          q: 'A third transformer for a station costs €3 million. Without it there is a small chance that customers are limited for days after a winter fault. How do you decide on a risk basis?',
-          options: ['Always build: N-1 is required everywhere in the grid', 'Never build: the chance is too small to count at all', 'Build once the transformer is over forty years old', 'Risk per year in euros against the yearly cost'],
-          answer: 'Risk per year in euros against the yearly cost',
+          q: 'An extra cable for an MV ring costs €2 million. Without it there is a small chance that customers are limited for days after a winter fault. How do you decide on a risk basis?',
+          options: ['Build, because a risk of limits lasting days is not acceptable', 'Do not build, because the chance is small enough to ignore', 'Build once the cable is over forty years old', 'Put the risk per year in euros next to the yearly cost'],
+          answer: 'Put the risk per year in euros next to the yearly cost',
           why: 'Probability times consequence gives a risk per year; compare it with what the measure costs per year.',
         },
       ],
@@ -1278,8 +1278,8 @@ export default {
         },
         {
           q: 'Why can a regional grid operator not drop N-1 in an HV/MV station based only on its own risk calculation?',
-          options: ['Because the law bars monetised risk from grid decisions', 'Because transformers never fail for longer than a day', 'Because TenneT designs all HV/MV stations itself', 'The law requires it there; deviating needs an exemption'],
-          answer: 'The law requires it there; deviating needs an exemption',
+          options: ['Because the law does not allow monetised risk in grid decisions', 'Because transformers rarely fail for longer than a day', 'Because TenneT designs the HV/MV stations itself', 'Because the law requires it there; deviating needs an exemption'],
+          answer: 'Because the law requires it there; deviating needs an exemption',
           why: 'The Energy Act sets the single-contingency reserve there; the ACM can grant an exemption.',
         },
         {
@@ -1337,7 +1337,7 @@ export default {
       pre: [
         {
           q: 'Under the Energy Act, who reviews the investment plans of the Dutch grid operators?',
-          options: ['Netbeheer Nederland, the grid operators’ association', 'The Ministry of Climate and Green Growth', 'The ACM, as regulator', 'The provinces, each for its own area'],
+          options: ['Netbeheer Nederland, the grid operators’ association', 'The Ministry of Climate and Green Growth', 'The ACM, as regulator', 'The provinces, for their part of the country'],
           answer: 'The ACM, as regulator',
           why: 'The ACM reviews the plans every two years and reports under-investment to the minister.',
         },
@@ -1429,14 +1429,14 @@ export default {
         },
         {
           q: 'How often does the ACM review the investment plans under the Energy Act?',
-          options: ['Every year, with the tariffs', 'Every two years, per plan round', 'Every five years, per regulatory period', 'Only when a customer files a complaint'],
+          options: ['Every year, with the tariffs', 'Every two years, per plan round', 'Every five years, per regulatory period', 'When a customer or municipality files a complaint'],
           answer: 'Every two years, per plan round',
           why: 'The plans come every two years; the ACM reviews every round.',
         },
         {
           q: 'An investment plan shows that the grid operator cannot make all necessary investments in time. What does the ACM do?',
-          options: ['It reports the under-investment to the minister', 'It raises the operator’s tariffs straight away', 'It takes the grid area away from the operator for good', 'Nothing: that is outside the review'],
-          answer: 'It reports the under-investment to the minister',
+          options: ['It reports the underinvestment to the minister', 'It raises the grid operator’s tariffs at once', 'It takes over the grid area from the grid operator for a while', 'Nothing: that is outside the review'],
+          answer: 'It reports the underinvestment to the minister',
           why: 'Article 5.8 of the Energy Act; in April 2026 the ACM made such a report for six grid operators.',
         },
         {
@@ -1459,8 +1459,8 @@ export default {
         },
         {
           q: 'An investment plan promises more than the organisation can build. Which question helps prevent that?',
-          options: ['How many investments the plan contains', 'Whether the plan is also public for municipalities', 'How many municipalities have read the plan', 'Which investments from the previous plan were not done in time, and why'],
-          answer: 'Which investments from the previous plan were not done in time, and why',
+          options: ['How many investments the plan contains in total, and what they cost', 'Whether the plan is also public for municipalities and residents', 'How many municipalities have read and assessed the plan', 'Which investments from the previous plan did not work out, and why'],
+          answer: 'Which investments from the previous plan did not work out, and why',
           why: 'A plan without a look back repeats the mistake. The question about what did not succeed shows what the organisation can really build.',
         },
       ],
@@ -1502,7 +1502,7 @@ export default {
       pre: [
         {
           q: 'Roughly how long does a new HV/MV substation take in the Netherlands, from first plan to energised (switched on for the first time)?',
-          options: ['About 6 months', 'About 1 year', 'Often 5 to 10 years', 'About 2 years, with permit'],
+          options: ['About 6 months to a year', 'About 1 to 2 years', 'Often 5 to 10 years', 'About 2 to 3 years, with a permit'],
           answer: 'Often 5 to 10 years',
           why: 'Finding a site and getting permits takes the most time; building is the shorter part.',
         },
@@ -1592,10 +1592,10 @@ export default {
           why: 'A start date follows from the date something must be ready, minus the lead time. With 5 to 10 years for a substation, the start comes well before the date on which demand is certain.',
         },
         {
-          q: 'Why do grid operators invest before demand is certain?',
-          options: ['The lead time is longer than the time until demand arrives', 'The ACM sets a fixed yearly budget that must all get spent', 'Building in winter is cheaper', 'To use up the yearly budget'],
-          answer: 'The lead time is longer than the time until demand arrives',
-          why: 'If you only start when demand is certain, the grid arrives years late.',
+          q: 'What is the downside of building before demand is certain?',
+          options: ['If demand does not arrive, a station stands unused', 'The operator then loses the ACM’s approval for the plan', 'Building too early makes the grid less reliable', 'The lead time of the project gets longer when it starts early'],
+          answer: 'If demand does not arrive, a station stands unused',
+          why: 'Building for demand that does not arrive costs money without benefit; that is why planners prefer steps that fit every scenario.',
         },
         {
           q: 'What is a no-regret measure in grid planning?',

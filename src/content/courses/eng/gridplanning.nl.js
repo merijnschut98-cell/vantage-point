@@ -280,7 +280,7 @@ export default {
         },
         {
           q: 'Waarom kan één MS-streng overbelast zijn terwijl het onderstation nog ruimte heeft?',
-          options: ['Onderstations zijn wettelijk altijd overgedimensioneerd', 'Strengen zijn zwaarder uitgevoerd dan de trafo’s', 'Kabels hebben, anders dan trafo’s, geen vaste grens', 'Strengen pieken niet allemaal op hetzelfde moment'],
+          options: ['Het onderstation rekent met een ruimere grens dan de strengen', 'Strengen zijn zwaarder uitgevoerd dan de trafo’s', 'Kabels hebben, anders dan trafo’s, geen vaste grens', 'Strengen pieken niet allemaal op hetzelfde moment'],
           answer: 'Strengen pieken niet allemaal op hetzelfde moment',
           why: 'Het station draagt de som van alle strengen. Verbruik en opwek zijn ongelijk verdeeld; één streng kan vol zitten terwijl de rest veel ruimte heeft.',
         },
@@ -306,9 +306,9 @@ export default {
         {
           q: 'Op de openbare capaciteitskaart is het gebied van een station groen. Een bedrijf vraagt 2,5 MVA aan op één streng van dat station. Wat is de beste eerste vraag van de planner?',
           kind: 'best',
-          options: ['Hoeveel ruimte het hele station nog heeft', 'Hoe zwaar die streng belast is en hoe de spanning aan het eind ervoor staat', 'Of er nog meer aanvragen op dezelfde streng liggen', 'Of het bedrijf liever afneemt of invoedt'],
-          answer: 'Hoe zwaar die streng belast is en hoe de spanning aan het eind ervoor staat',
-          close: 'Hoeveel ruimte het hele station nog heeft',
+          options: ['Hoeveel ruimte het hele station nog heeft in de piek', 'Hoe die streng belast is en hoe de spanning aan het eind staat', 'Of er nog meer aanvragen op dezelfde streng in de wachtrij staan', 'Of het bedrijf liever afneemt of invoedt, en op welk moment'],
+          answer: 'Hoe die streng belast is en hoe de spanning aan het eind staat',
+          close: 'Hoeveel ruimte het hele station nog heeft in de piek',
           why: 'Groen op stationsniveau zegt niets over één streng. De planner kijkt naar de streng en de spanning aan het eind; het station is pas de tweede vraag.',
         },
         {
@@ -348,8 +348,8 @@ export default {
       title: 'Prognose per station: van scenario naar knelpunt',
       pre: [
         {
-          q: 'Een onderstation piekte vorig jaar op 31 MVA en kan 40 MVA dragen. Aan nieuwe klanten is 8 MVA toegezegd die nog niet gebruikt wordt. Wat moet in de prognose voor dit station?',
-          options: ['De meting, een verwacht deel van de toezegging en de groei', 'Alleen de gemeten 31 MVA, want dat is wat er echt loopt', 'Alleen de toezegging van 8 MVA, bovenop 40 MVA', 'De meting plus alle aanvragen uit de hele regio, voor de zekerheid'],
+          q: 'Een onderstation piekte vorig jaar op 36 MVA en kan 45 MVA dragen. Aan nieuwe klanten is 6 MVA toegezegd die nog niet gebruikt wordt. Wat hoort in de prognose?',
+          options: ['De meting, een verwacht deel van de toezegging en de groei', 'De gemeten 36 MVA van vorig jaar, want dat loopt er echt', 'De toezegging van 6 MVA, opgeteld bij de 45 MVA capaciteit', 'De meting plus de aanvragen uit de hele regio, voor de zekerheid'],
           answer: 'De meting, een verwacht deel van de toezegging en de groei',
           why: 'Toegezegde capaciteit komt grotendeels nog, en bestaande klanten groeien ook.',
         },
@@ -448,10 +448,10 @@ export default {
           why: 'Een grote afstand tussen laag en hoog scenario laat zien hoe onzeker het jaar is. Dan loont een stap die in elk scenario past.',
         },
         {
-          q: 'Laadpleinen staan al in de wachtrij én zitten in de scenariogroei voor elektrisch vervoer. Wat is het risico?',
-          options: ['Dubbeltelling, waardoor de prognose te hoog uitvalt', 'Een te lage prognose, omdat de wachtrij niet meetelt', 'Geen risico: wachtrij en scenario versterken elkaar', 'De laadpleinen verliezen hun plek in de wachtrij'],
-          answer: 'Dubbeltelling, waardoor de prognose te hoog uitvalt',
-          why: 'Dezelfde laders tellen twee keer mee, dus het knelpunt lijkt eerder te komen dan het doet.',
+          q: 'Een planner neemt alleen het hoge scenario als basis voor het plan. Wat is het grootste risico?',
+          options: ['Dat de gemeten piek niet meer meetelt in de prognose', 'Dat het knelpunt later wordt voorspeld dan het komt', 'Overbouw: er wordt gebouwd voor vraag die misschien uitblijft', 'Dat klanten in de wachtrij hun plek verliezen'],
+          answer: 'Overbouw: er wordt gebouwd voor vraag die misschien uitblijft',
+          why: 'Het hoge scenario geeft de vroegste en grootste vraag; komt die niet, dan is er gebouwd voor vraag die uitblijft.',
         },
         {
           q: 'Een datacenter van 60 MW vraagt aansluiting aan op een station. Hoe neemt de planner dat op in de prognose?',
@@ -611,14 +611,14 @@ export default {
           why: 'De hostingcapaciteit is het ruimste wat er bij kan voordat een grens van belasting, spanning of beveiliging wordt geraakt.',
         },
         {
-          q: 'Wat voegt een tijdreeksberekening toe aan een momentopname?',
-          options: ['Hoeveel uur en energie er boven de grens zit', 'Een hogere piek, omdat er meer uren meetellen', 'De kortsluitstroom aan het eind van de kabel', 'De kosten per kilometer kabel voor elke variant'],
-          answer: 'Hoeveel uur en energie er boven de grens zit',
-          why: 'Je rekent alle uren van een jaar, dus je ziet niet alleen de piek maar ook hoe vaak en hoeveel.',
+          q: 'Waarom gebruiken planners voor een eerste toets vaak nog een momentopname?',
+          options: ['Een tijdreeks kan geen spanning of belasting doorrekenen', 'Het is snel gedaan en veilig, maar vaak te voorzichtig', 'Een momentopname geeft een nauwkeuriger beeld van het jaar', 'Een tijdreeks heeft geen meetdata of profielen nodig'],
+          answer: 'Het is snel gedaan en veilig, maar vaak te voorzichtig',
+          why: 'Een momentopname rekent één slecht moment door: snel en veilig, maar het laat niet zien hoe vaak of hoe lang de grens wordt gehaald.',
         },
         {
           q: 'Waarom is de hostingcapaciteit voor invoeding meestal het laagst aan het eind van een lange streng?',
-          options: ['Daar liggen altijd de dunste en oudste kabels van het net', 'Daar ontbreekt de beveiliging tegen kortsluiting', 'Daar loopt de spanning het eerst buiten de band', 'Daar zijn de meeste klanten aangesloten'],
+          options: ['Daar liggen vaak de dunste en oudste kabels van het net', 'Daar ontbreekt de beveiliging tegen kortsluiting', 'Daar loopt de spanning het eerst buiten de band', 'Daar zijn de meeste klanten aangesloten'],
           answer: 'Daar loopt de spanning het eerst buiten de band',
           why: 'Invoeding verhoogt de spanning over de hele kabellengte; aan het eind is de stijging het grootst.',
         },
@@ -681,8 +681,8 @@ export default {
       title: 'Ontwerpcriteria: vier toetsen voor elk netontwerp',
       pre: [
         {
-          q: 'Een nieuwe LS-kabel van 300 m naar 40 woningen blijft ruim onder zijn belastbaarheid. Kan het ontwerp dan toch afgekeurd worden?',
-          options: ['Nee: de stroom is het enige criterium', 'Nee, want een LS-kabel heeft geen reserve nodig', 'Alleen als de gemeente geen graafvergunning voor het tracé geeft', 'Ja, op de spanning of op de kortsluitstroom'],
+          q: 'Een nieuwe LS-kabel blijft ruim onder zijn belastbaarheid. Kan het ontwerp dan toch worden afgekeurd?',
+          options: ['Nee, want de belastbaarheid is de toets die voor een ontwerp telt', 'Nee, want een LS-kabel heeft geen reserve nodig', 'Ja, op de aanschafprijs van de kabel per meter', 'Ja, op de spanning of op de kortsluitstroom'],
           answer: 'Ja, op de spanning of op de kortsluitstroom',
           why: 'Een ontwerp moet aan meer toetsen voldoen dan alleen de belasting.',
         },
@@ -780,7 +780,7 @@ export default {
         },
         {
           q: 'Hoe wordt een Nederlands MS-net meestal bedreven?',
-          options: ['Als vermaasd net met alle schakelaars dicht', 'Als stralennet zonder enige verbinding met buren', 'Als ring die op één punt openstaat', 'Met twee parallelle kabels naar elk station'],
+          options: ['Als vermaasd net met gesloten schakelaars', 'Als stralennet zonder verbinding met buren', 'Als ring die op één punt openstaat', 'Met twee parallelle kabels naar een station'],
           answer: 'Als ring die op één punt openstaat',
           why: 'Zo wordt elk deel van één kant gevoed, en kun je na een storing van de andere kant voeden.',
         },
@@ -843,9 +843,9 @@ export default {
       title: 'De MS-ring: reserve door omschakelen',
       pre: [
         {
-          q: 'Twee MS-strengen vormen samen een ring en kunnen elk 300 A dragen. Streng A piekt op 190 A, streng B op 150 A. Kan B na een storing aan het begin van A alle klanten van A overnemen?',
-          options: ['Ja, want elke streng zit onder de 300 A', 'Ja, mits het omschakelen binnen een uur gebeurt', 'Nee, want samen komen ze boven de 300 A', 'Nee, want ringen kunnen nooit omschakelen'],
-          answer: 'Nee, want samen komen ze boven de 300 A',
+          q: 'Twee MS-strengen vormen samen een ring en kunnen elk 250 A dragen. Streng A piekt op 170 A, streng B op 140 A. Kan B na een storing aan het begin van A alle klanten van A overnemen?',
+          options: ['Ja, want elke streng zit onder de 250 A', 'Ja, mits het omschakelen binnen een uur gebeurt', 'Nee, want samen komen ze boven de 250 A', 'Nee, want ringen kunnen niet omschakelen'],
+          answer: 'Nee, want samen komen ze boven de 250 A',
           why: '190 + 150 = 340 A: meer dan één streng kan dragen.',
         },
       ],
@@ -936,14 +936,14 @@ export default {
         {
           q: 'In een ring piekt streng A op 120 A en streng B op 160 A, samen 280 A. Beide strengen kunnen 250 A dragen. Wat is de beste conclusie bij een storing aan het begin van A?',
           kind: 'best',
-          options: ['B kan alle klanten van A overnemen, want B zit zelf onder de 250 A', 'B kan niet alle klanten van A overnemen, want de som komt boven wat één streng draagt', 'B hoeft niets over te nemen, want A kan zelf nog dragen', 'B kan de helft van A overnemen, want 160 A is te hoog'],
-          answer: 'B kan niet alle klanten van A overnemen, want de som komt boven wat één streng draagt',
-          close: 'B kan alle klanten van A overnemen, want B zit zelf onder de 250 A',
+          options: ['B kan alles van A overnemen, want B zit zelf onder de 250 A', 'B kan niet alles overnemen, want de som komt boven wat één streng draagt', 'B hoeft niets over te nemen, want A kan zelf nog dragen', 'B kan de helft van A overnemen, want 160 A is te hoog'],
+          answer: 'B kan niet alles overnemen, want de som komt boven wat één streng draagt',
+          close: 'B kan alles van A overnemen, want B zit zelf onder de 250 A',
           why: 'Samen 280 A is meer dan één streng van 250 A draagt, dus de reserve is niet volledig. Dat B zelf onder zijn grens zit zegt daar niets over.',
         },
         {
           q: 'Eén helft van een MS-ring groeit door nieuwe klanten, de andere niet. Wat is meestal de goedkoopste eerste stap?',
-          options: ['Een nieuwe streng vanaf het onderstation leggen', 'Het normaal openpunt verleggen', 'Alle MS-stations op afstand bedienbaar maken', 'De trafo in het onderstation vervangen'],
+          options: ['Een nieuwe streng vanaf het onderstation leggen', 'Het normaal openpunt verleggen', 'MS-stations in de ring op afstand bedienbaar maken', 'De trafo in het onderstation vervangen'],
           answer: 'Het normaal openpunt verleggen',
           why: 'Dat verdeelt de belasting eerlijker over beide strengen, zonder graafwerk.',
         },
@@ -1006,9 +1006,9 @@ export default {
       title: 'N-1 en redundantie',
       pre: [
         {
-          q: 'Een HS/MS-onderstation heeft twee trafo’s van 40 MVA. Hoeveel belasting kan het onder strikte N-1 (het station moet blijven leveren als één willekeurig component uitvalt) vast leveren?',
-          options: ['80 MVA, de som van de twee trafo’s', '60 MVA, met een kwart reserve', '20 MVA, de helft van één trafo', 'Zo’n 40 MVA, wat één trafo draagt'],
-          answer: 'Zo’n 40 MVA, wat één trafo draagt',
+          q: 'Een HS/MS-onderstation heeft twee even grote trafo’s. Hoeveel belasting kan het onder strikte N-1 (het station moet blijven leveren als één willekeurig component uitvalt) vast leveren?',
+          options: ['De som van beide trafo’s, want beide staan in bedrijf', 'Driekwart van één trafo, met een kwart als reserve', 'De helft van één trafo, zodat de ander kan overnemen', 'Wat één trafo draagt, want de andere is de reserve'],
+          answer: 'Wat één trafo draagt, want de andere is de reserve',
           why: 'Valt één trafo uit, dan moet de andere alles dragen. De helft van het opgestelde vermogen is reserve.',
         },
       ],
@@ -1109,14 +1109,14 @@ export default {
         },
         {
           q: 'Wat is in een MS-ring de reserve na een kabelstoring?',
-          options: ['Omschakelen via het normaal openpunt in de ring', 'Een tweede kabel die zonder onderbreking overneemt', 'Een batterij die in elk MS-station staat', 'Die is er niet: klanten wachten op de reparatie'],
+          options: ['Omschakelen via het normaal openpunt in de ring', 'Een tweede kabel die zonder onderbreking overneemt', 'Een batterij die in een MS-station staat', 'Een noodaggregaat bij de getroffen klanten'],
           answer: 'Omschakelen via het normaal openpunt in de ring',
           why: 'MS-ringen worden open bedreven; klanten vallen uit en worden daarna hersteld door het open punt te sluiten.',
         },
         {
-          q: 'Een klant krijgt capaciteit “uit de vluchtstrook”. Wat betekent dat voor hem?',
-          options: ['Hij betaalt het dubbele tarief voor transport', 'Hij kan nooit teruggeregeld worden, wat er ook gebeurt', 'Hij wordt teruggeregeld bij uitval of onderhoud', 'Hij wordt direct op het net van TenneT aangesloten'],
-          answer: 'Hij wordt teruggeregeld bij uitval of onderhoud',
+          q: 'Een klant krijgt capaciteit “uit de vluchtstrook”. Wat betekent dat voor de klant?',
+          options: ['De klant betaalt een hoger tarief dan een vaste klant', 'De klant krijgt bij een storing voorrang boven vaste klanten', 'De klant wordt teruggeregeld bij uitval of onderhoud', 'De klant wordt direct op het net van TenneT aangesloten'],
+          answer: 'De klant wordt teruggeregeld bij uitval of onderhoud',
           why: 'Hij gebruikt de N-1-reserve, dus hij geeft die terug als de reserve nodig is.',
         },
         {
@@ -1132,9 +1132,9 @@ export default {
         {
           q: 'Een commerciële afdeling heeft non-firm contracten verkocht voor de reserve van een station. Wat is de beste volgende stap van de planner?',
           kind: 'best',
-          options: ['Meer non-firm verkopen, zodat de reserve volledig wordt gebruikt', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'In de contracten vastleggen wie het risico draagt', 'Testen of het bedrijfsvoeringscentrum de klanten echt binnen minuten kan terugregelen'],
-          answer: 'Testen of het bedrijfsvoeringscentrum de klanten echt binnen minuten kan terugregelen',
-          close: 'In de contracten vastleggen wie het risico draagt',
+          options: ['Meer non-firm verkopen, zodat de reserve volledig wordt benut', 'De N-1-eis voor het station schrappen, nu de reserve verkocht is', 'In de contracten vastleggen wie het risico draagt bij een storing', 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld'],
+          answer: 'Testen of de klanten echt binnen minuten kunnen worden teruggeregeld',
+          close: 'In de contracten vastleggen wie het risico draagt bij een storing',
           why: 'Een non-firm contract werkt alleen als de control room het in minuten kan uitvoeren. Vastleggen wie het risico draagt hoort er ook bij, maar zonder test weet niemand of het werkt.',
         },
       ],
@@ -1172,9 +1172,9 @@ export default {
       title: 'Risicogestuurd ontwerpen: wanneer N-1 loslaten',
       pre: [
         {
-          q: 'Een derde trafo voor een station kost €3 miljoen. Zonder die trafo is er een kleine kans dat klanten bij een storing in de winter dagenlang beperkt worden. Hoe beslis je risicogestuurd?',
-          options: ['Altijd bouwen: N-1 is overal in het net verplicht', 'Nooit bouwen: de kans is te klein om mee te tellen', 'Bouwen zodra de trafo ouder is dan veertig jaar', 'Risico per jaar in euro’s tegen de jaarkosten'],
-          answer: 'Risico per jaar in euro’s tegen de jaarkosten',
+          q: 'Een extra kabel voor een MS-ring kost €2 miljoen. Zonder die kabel is er een kleine kans dat klanten bij een storing in de winter dagenlang beperkt worden. Hoe beslis je risicogestuurd?',
+          options: ['Bouwen, want een risico op dagenlange beperking is niet acceptabel', 'Niet bouwen, want de kans is klein genoeg om te negeren', 'Bouwen zodra de kabel ouder is dan veertig jaar', 'Het risico per jaar in euro’s naast de jaarkosten leggen'],
+          answer: 'Het risico per jaar in euro’s naast de jaarkosten leggen',
           why: 'Kans maal gevolg geeft een risico per jaar; vergelijk dat met wat de maatregel per jaar kost.',
         },
       ],
@@ -1278,8 +1278,8 @@ export default {
         },
         {
           q: 'Waarom kan een regionale netbeheerder N-1 in een HS/MS-station niet loslaten op basis van alleen een eigen risicoberekening?',
-          options: ['Omdat risico in euro’s volgens de wet niet voor netbesluiten mag', 'Omdat trafo’s nooit langer dan een dag uitvallen', 'Omdat TenneT alle HS/MS-stations zelf ontwerpt', 'De wet eist het daar; afwijken vraagt een ontheffing'],
-          answer: 'De wet eist het daar; afwijken vraagt een ontheffing',
+          options: ['Omdat de wet risico in euro’s niet toestaat bij netbesluiten', 'Omdat trafo’s zelden langer dan een dag uitvallen', 'Omdat TenneT de HS/MS-stations zelf ontwerpt', 'Omdat de wet het daar eist; afwijken vraagt een ontheffing'],
+          answer: 'Omdat de wet het daar eist; afwijken vraagt een ontheffing',
           why: 'De Energiewet legt daar de enkelvoudige storingsreserve vast; de ACM kan ontheffing geven.',
         },
         {
@@ -1337,7 +1337,7 @@ export default {
       pre: [
         {
           q: 'Wie toetst onder de Energiewet de investeringsplannen van de Nederlandse netbeheerders?',
-          options: ['Netbeheer Nederland, de branchevereniging', 'Het ministerie van Klimaat en Groene Groei', 'De ACM, als toezichthouder', 'De provincies, elk voor hun eigen gebied'],
+          options: ['Netbeheer Nederland, de branchevereniging', 'Het ministerie van Klimaat en Groene Groei', 'De ACM, als toezichthouder', 'De provincies, voor hun deel van het land'],
           answer: 'De ACM, als toezichthouder',
           why: 'De ACM toetst de plannen elke twee jaar en meldt onderinvesteringen aan de minister.',
         },
@@ -1429,13 +1429,13 @@ export default {
         },
         {
           q: 'Hoe vaak toetst de ACM onder de Energiewet de investeringsplannen?',
-          options: ['Elk jaar, bij de tarieven', 'Elke twee jaar, per planronde', 'Elke vijf jaar, per reguleringsperiode', 'Alleen als een klant een klacht indient'],
+          options: ['Elk jaar, bij de tarieven', 'Elke twee jaar, per planronde', 'Elke vijf jaar, per reguleringsperiode', 'Bij een klacht van een klant of gemeente'],
           answer: 'Elke twee jaar, per planronde',
           why: 'De plannen komen elke twee jaar; de ACM toetst ze elke ronde.',
         },
         {
           q: 'Een investeringsplan laat zien dat de netbeheerder niet alle noodzakelijke investeringen op tijd kan doen. Wat doet de ACM?',
-          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt meteen de tarieven van de netbeheerder', 'Ze neemt het netgebied voorgoed over van de netbeheerder', 'Niets: dat valt buiten de toetsing'],
+          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt direct de tarieven van de netbeheerder', 'Ze neemt het netgebied tijdelijk over van de netbeheerder', 'Niets: dat valt buiten de toetsing'],
           answer: 'Ze meldt de onderinvestering aan de minister',
           why: 'Artikel 5.8 van de Energiewet; in april 2026 deed de ACM zo’n melding voor zes netbeheerders.',
         },
@@ -1459,8 +1459,8 @@ export default {
         },
         {
           q: 'Een investeringsplan belooft meer dan de organisatie kan bouwen. Welke vraag helpt dat te voorkomen?',
-          options: ['Hoeveel investeringen het plan bevat in totaal', 'Of het plan ook in het openbaar staat voor gemeenten', 'Hoeveel gemeenten het plan hebben gelezen', 'Welke investeringen uit het vorige plan niet op tijd gelukt zijn, en waarom'],
-          answer: 'Welke investeringen uit het vorige plan niet op tijd gelukt zijn, en waarom',
+          options: ['Hoeveel investeringen het plan in totaal bevat, en wat ze kosten', 'Of het plan ook openbaar staat voor gemeenten en bewoners', 'Hoeveel gemeenten het plan hebben gelezen en beoordeeld', 'Welke investeringen uit het vorige plan niet lukten, en waarom'],
+          answer: 'Welke investeringen uit het vorige plan niet lukten, en waarom',
           why: 'Een plan zonder terugblik herhaalt de fout. De vraag naar wat niet gelukt is, laat zien wat de organisatie echt kan bouwen.',
         },
       ],
@@ -1502,7 +1502,7 @@ export default {
       pre: [
         {
           q: 'Hoe lang duurt een nieuw HS/MS-onderstation in Nederland ongeveer, van eerste plan tot onder spanning (voor het eerst ingeschakeld)?',
-          options: ['Zo’n 6 maanden', 'Zo’n 1 jaar', 'Vaak 5 tot 10 jaar', 'Zo’n 2 jaar, met vergunning'],
+          options: ['Zo’n 6 maanden tot een jaar', 'Zo’n 1 tot 2 jaar', 'Vaak 5 tot 10 jaar', 'Zo’n 2 tot 3 jaar, met vergunning'],
           answer: 'Vaak 5 tot 10 jaar',
           why: 'Een locatie vinden en vergunningen krijgen kost het meeste; bouwen is het kortere deel.',
         },
@@ -1592,10 +1592,10 @@ export default {
           why: 'Een startdatum volgt uit de datum waarop iets klaar moet zijn, min de doorlooptijd. Bij 5 tot 10 jaar voor een onderstation ligt de start ruim voor de datum waarop de vraag zeker is.',
         },
         {
-          q: 'Waarom investeren netbeheerders voordat de vraag zeker is?',
-          options: ['De doorlooptijd is langer dan de tijd tot de vraag komt', 'De ACM schrijft elk jaar een vast investeringsbudget voor dat op moet', 'Bouwen in de winter is goedkoper', 'Om het jaarbudget op te maken'],
-          answer: 'De doorlooptijd is langer dan de tijd tot de vraag komt',
-          why: 'Start je pas als de vraag zeker is, dan komt het net jaren te laat.',
+          q: 'Wat is het nadeel van bouwen voordat de vraag zeker is?',
+          options: ['Als de vraag uitblijft, staat er een station dat niet wordt benut', 'De netbeheerder verliest dan de goedkeuring van de ACM voor het plan', 'Het net wordt door te vroeg bouwen minder betrouwbaar', 'De doorlooptijd van het project wordt langer door vroeg te starten'],
+          answer: 'Als de vraag uitblijft, staat er een station dat niet wordt benut',
+          why: 'Bouwen voor vraag die uitblijft kost geld zonder baat; daarom beginnen planners liever met stappen die in elk scenario passen.',
         },
         {
           q: 'Wat is een no-regretmaatregel in netplanning?',
