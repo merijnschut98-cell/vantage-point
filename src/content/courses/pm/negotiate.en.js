@@ -29,7 +29,7 @@ export default {
             "A demand leaves only a yes or a no. The need behind it can usually be met in several ways, and that is where the room for a deal sits."
           ],
           "simpler": [
-            "Think of children arguing over the last orange in the house. The thirsty child wants the juice, the young baker wants the peel for a cake. Hearing only “I want that orange” shows no way out. Asking what for lets you split juice and peel."
+            "Think of children arguing over the orange that is left in the house. The thirsty child wants the juice, the other child wants the peel for a cake. Hearing only “I want that orange” shows no way out. Asking what for lets you split juice and peel."
           ],
           "ask": [
             "r0"
@@ -342,7 +342,7 @@ export default {
             "Accept: a deal is ultimately better than leaving with nothing",
             "Turn it down or negotiate upward: it is below your alternative",
             "Accept now and ask the client for a higher rate next year",
-            "Split the difference at €975, so both sides give a little"
+            "Split the difference at €1,070, so both sides give a little"
           ],
           "answer": "Turn it down or negotiate upward: it is below your alternative",
           "why": "With everything else equal you end up worse off at €1,040 than with your alternative of €1,100. Your BATNA sets your walk-away point."
@@ -573,10 +573,10 @@ export default {
         {
           "q": "“Every euro they win costs us a euro,” says your colleague about the lead time and the price. What is the flaw in that?",
           "options": [
-            "He assumes a deal has to be closed in one meeting",
-            "He assumes both issues weigh the same for both sides",
+            "He assumes a deal has to be closed in a single meeting, with no follow-up",
+            "He assumes both issues weigh the same for both sides of the table",
             "He assumes a fixed pie, while trading can leave both sides better off",
-            "He assumes the first offer already fixes the final price"
+            "He assumes the first offer already fixes the final price for good"
           ],
           "answer": "He assumes a fixed pie, while trading can leave both sides better off",
           "why": "It makes people miss trades across issues that would leave both sides better off."
@@ -711,8 +711,7 @@ export default {
             "Think of a plumber who already knows how the pipes run in your house. A new tradesperson has to work everything out, which costs hours. The familiar plumber’s hourly rate looks higher, but the total bill is lower."
           ],
           "ask": [
-            "r0",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -746,7 +745,8 @@ export default {
             "Think of a car buyer in the showroom who immediately announces that this car is exactly what was needed. The seller then hears there is no reason to lower the price. Whoever keeps looking calmly and shows nothing keeps more room to negotiate."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "c0"
           ]
         },
         {
@@ -819,15 +819,15 @@ export default {
           "why": "Together they carry more weight than each one alone."
         },
         {
-          "q": "The client asks whether you have other jobs, and your alternative is weak. What is the common line?",
+          "q": "You have a confirmed offer from another client for the same days. The buyer asks whether you have other work. What is the common line?",
           "options": [
-            "Invent a stronger alternative, so you come across stronger",
-            "Keep your weak alternative to yourself and do not lie about it",
-            "Explain your weak alternative so the client understands",
-            "Ask for the client’s offer first and answer after that"
+            "Keep quiet about it: your alternative is private",
+            "Mention it calmly, as information and not as a threat",
+            "Make it sound bigger than it is, so it impresses",
+            "Wait to mention it until the client has signed"
           ],
-          "answer": "Keep your weak alternative to yourself and do not lie about it",
-          "why": "You share a strong alternative calmly, you need not reveal a weak one. Lying is never needed and can cost you trust."
+          "answer": "Mention it calmly, as information and not as a threat",
+          "why": "You share a strong alternative calmly, without a threat. It is then a fact the other side must reckon with, not a bluff that can be called."
         }
       ],
       "practice": [
@@ -997,7 +997,7 @@ export default {
           ],
           "simpler": [
             "Think of a gym that says: “it only costs you the price of coffee a day”. The same amount sounds lighter than “a hefty sum per year”. The amount stays the same, the packaging changes how it feels.",
-            "Think of a mountain walker whose strides get shorter the closer the summit comes. The group notices from the shrinking steps that the end is near. Whoever takes a long stride right at the start shows there is plenty of strength left."
+            "Think of a mountain walker whose strides get shorter during the climb. The group sees from the shrinking steps that their strength is nearly gone. Whoever starts with a long stride shows there is plenty of strength left."
           ],
           "ask": [
             "r3",
@@ -1042,12 +1042,12 @@ export default {
           "why": "Countering close to their number or arguing about it keeps their anchor at the centre."
         },
         {
-          "q": "A 26-week support contract costs €15,600 in total. You want to frame it per week. How much is that, in euros per week?",
+          "q": "A 24-week support contract costs €14,400 in total. You want to frame it per week. How much is that, in euros per week?",
           "number": 600,
           "tolerance": 0.5,
           "unit": "€ per week",
           "hint": "Divide the contract total by the number of weeks it runs.",
-          "why": "€15,600 / 26 weeks = €600 per week."
+          "why": "€14,400 / 24 weeks = €600 per week."
         }
       ],
       "practice": [
@@ -1182,7 +1182,7 @@ export default {
             "The other side reads from the size of your steps how much room is left. If they shrink, the limit is in sight, so the other side is more likely to move too."
           ],
           "simpler": [
-            "Think of someone pumping up a football: big strokes first, then ever shorter ones. Anyone watching hears from the rhythm that the ball is nearly full. Shrinking concessions likewise tell the other side your limit is close."
+            "Think of someone pouring water from a watering can: a strong stream first, then ever smaller splashes. Anyone watching sees from the splashes that the can is nearly empty. Shrinking concessions likewise tell the other side your limit is close."
           ],
           "example": {
             "kind": "worked",
@@ -1206,7 +1206,7 @@ export default {
             "The middle between two numbers depends on where both began. A small extra request after the deal costs the other side little effort, but it is extra work, so it deserves its own price."
           ],
           "simpler": [
-            "Think of someone at an auction who wins the very first bid. It gives no satisfaction: could it not have been cheaper? A short pause and a small counter give both sides more peace than an instant yes.",
+            "Think of someone who puts a used guitar up for sale and is immediately offered the full asking price, with no discussion. They wonder: should I have asked for more? A short pause and a small counter give both sides more peace than an instant yes.",
             "Think of the garden centre. The plant has been paid for and then the customer asks whether the pot can come for free. The pot costs money, so that is a new request with its own price and not part of the purchase."
           ],
           "ask": [
@@ -1401,11 +1401,10 @@ export default {
           ],
           "simpler": [
             "Think of a cake you share with a dining companion. There is nothing to win on the size of the cake, but whoever wants the marzipan and whoever wants the cream can both get more by swapping. That way the whole becomes more valuable.",
-            "Think of neighbourhoods that organise a party together. Some have a hall but no music, others a band but no hall. By swapping, each gets what it lacks and it costs each little."
+            "Think of neighbours who organise a party together. Those with a hall have no music, those with a band have no hall. By swapping, each gets what it lacks and it costs each little."
           ],
           "ask": [
-            "r0",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -1418,10 +1417,11 @@ export default {
             "With packages that are worth the same to you, the other side’s choice shows what they value. You can then make a good proposal without having to ask outright."
           ],
           "simpler": [
-            "Think of a baker who offers breakfast boxes with rolls and with croissants at the same price. What the customer picks shows what they like. Without asking, the baker knows what the next box should be."
+            "Think of an ice-cream seller who offers sundaes with strawberry and with chocolate at the same price. What the customer picks shows what they like. Without asking, the seller knows what the next sundae should be."
           ],
           "ask": [
-            "r1"
+            "r1",
+            "c0"
           ]
         },
         {
@@ -1434,7 +1434,7 @@ export default {
             "A score per issue makes visible what each trade is worth to you. Keep the total of every package equal and any choice the other side makes costs you the same, so you cannot regret it."
           ],
           "simpler": [
-            "Think of a couple planning a holiday with a fixed budget. They give points to each part: hotel, food, excursions. Every travel option must reach the same total. Whichever they choose, it fits within what they want."
+            "Think of a couple planning a holiday with a fixed budget. They give points to each part: hotel, food, excursions. Every travel option must reach the same total. Whichever option they choose, the total is the same, so they have no regrets."
           ],
           "example": {
             "kind": "faded",
@@ -1457,7 +1457,7 @@ export default {
             "Whoever settles issues one at a time has nothing left to trade. Whoever shares priorities too freely hands the other side a way to press exactly there."
           ],
           "simpler": [
-            "Think of a card game in which you show all your trumps. Your opponent then plays around them and uses what you show to beat you. Show enough to trade, but keep your last card to yourself."
+            "Think of a card game in which you show all your trumps. Your opponent then plays around them and uses what you show to beat you. Show enough to trade, but keep your best card to yourself."
           ],
           "ask": [
             "r3"
@@ -1702,7 +1702,7 @@ export default {
           "options": [
             "You step back in your mind, so you don’t react on impulse",
             "You lift the talk straight up to a higher level in the organisation",
-            "You ask for a break to phone your manager for advice",
+            "You give in to the new demand at once, so the tension drops",
             "You say openly that you are getting angry, so the other side backs off"
           ],
           "answer": "You step back in your mind, so you don’t react on impulse",
@@ -1711,10 +1711,10 @@ export default {
         {
           "q": "Which of these is a calibrated question in Chris Voss’s sense?",
           "options": [
-            "“Is this really your final offer on the table?”",
+            "“Is this really your final offer that is on the table now?”",
             "“How can I deliver this within the budget we have?”",
-            "“Could you meet us halfway on this point?”",
-            "“Do you agree that this is fair?”"
+            "“Could you meet us halfway on this point, please?”",
+            "“Do you agree with us that this is fair?”"
           ],
           "answer": "“How can I deliver this within the budget we have?”",
           "why": "An open how or what question that asks them to solve your problem. The others can be answered with yes or no."
@@ -1722,9 +1722,9 @@ export default {
         {
           "q": "What is the main caveat when you use Voss’s tools with a client?",
           "options": [
-            "They work mainly when both sides speak English as their first language",
-            "They begin to work once the client already knows Voss’s techniques",
-            "They take much more preparation time than an ordinary talk",
+            "They work mainly when both sides speak English as their first language, or the nuance is lost",
+            "They begin to work once the client already knows and recognises Voss’s techniques",
+            "They take much more preparation time than an ordinary talk and bring little",
             "They come from one-off hostage talks; with a repeat client, tricks cost trust"
           ],
           "answer": "They come from one-off hostage talks; with a repeat client, tricks cost trust",
@@ -1916,20 +1916,20 @@ export default {
       "said": "What you hear in projects: “Happy to add it. Which would you like to move: the date, the scope, or the budget?”",
       "recall": [
         {
-          "q": "A fixed-price project was planned at 40 days of effort. The client added extra requests totalling 10 days, and you did them without changing the price or the plan. By what percentage did the effort grow compared with the plan?",
+          "q": "A fixed-price project was planned at 60 days of effort. The client added extra requests totalling 15 days, and you did them without changing the price or the plan. By what percentage did the effort grow compared with the plan?",
           "number": 25,
           "tolerance": 0.5,
           "unit": "%",
           "hint": "Divide the extra days by the planned days, then write it as a percentage.",
-          "why": "10 extra days on 40 planned days: 10 / 40 = 25% more work for the same price."
+          "why": "15 extra days on 60 planned days: 15 / 60 = 25% more work for the same price."
         },
         {
           "q": "Why keep a change log during a project?",
           "options": [
-            "To bill the client for even the smallest request",
+            "To bill the client for even the smallest request, hour by hour",
             "So the talk is about facts: what was asked, how much work, what was decided",
-            "Because auditors and quality managers demand one on any project",
-            "To build a file that proves the client is difficult"
+            "Because auditors and quality managers demand one on any project they review",
+            "To build a file that proves the client is difficult to work with"
           ],
           "answer": "So the talk is about facts: what was asked, how much work, what was decided",
           "why": "A log shows how small requests add up, without it turning personal."
@@ -2114,7 +2114,7 @@ export default {
           ],
           "simpler": [
             "Think of a campsite that keeps the price per night but gives a discount to guests who stay longer or pay in advance. The rate stays the same, the conditions move. That way the campsite keeps its price and the guest picks what fits best.",
-            "Think of a sign at a swimming pool that gives only the price and the till. No apology, no explanation. Short and sure reads as firm and fair, whereas paragraphs of explanation invite debate."
+            "Think of a sign at a swimming pool with only the price on it. No apology, no explanation. Short and sure reads as firm and fair, whereas paragraphs of explanation invite debate."
           ],
           "ask": [
             "r3",
@@ -2276,19 +2276,18 @@ export default {
           ],
           "simpler": [
             "Think of a rental contract. The rent is just a part. The rest decides who repairs damage, when you pay and what happens when you leave. That is what the argument is about later, not the amount.",
-            "Think of a cook catering a buffet. The price assumes the number of guests that the host passes on in time. If that is written down, a late change is simply extra work and not a reproach."
+            "Think of a caterer providing a buffet. The price assumes the number of guests that the host passes on in time. If that is written down, a late change is simply extra work and not a reproach."
           ],
           "ask": [
             "r0",
-            "r3",
-            "c0"
+            "r3"
           ]
         },
         {
           "id": "accept",
           "title": "Acceptance and payment",
           "teach": [
-            "Acceptance criteria say when a deliverable counts as done: “The report is accepted when the steering group has discussed it, or ten working days after delivery without written comments.” Without them, “one more round” has no end.\n\nPayment terms matter for a small firm: invoicing per phase or per month, paid within 30 days, keeps your cash in line with your work."
+            "Acceptance criteria say when a deliverable counts as done: “The report is accepted when the steering group, the directors on the client side who oversee the project, has discussed it, or ten working days after delivery without written comments.” Without them, “one more round” has no end.\n\nPayment terms matter for a small firm: invoicing per phase or per month, paid within 30 days, keeps your cash in line with your work."
           ],
           "why": [
             "Without an agreed end point, every comment can start a new round. Criteria make done a fact instead of an opinion, and paying per phase keeps your cash in line with your work."
@@ -2323,6 +2322,7 @@ export default {
           ],
           "ask": [
             "r2",
+            "c0",
             "c1"
           ]
         }
@@ -2368,9 +2368,9 @@ export default {
             "Your team’s method for mapping the process",
             "The day rate stated in your proposal",
             "The number of workshops your team wants to give itself",
-            "A steering-group decision on the approach before the next phase starts"
+            "A steering-group decision before the next phase starts"
           ],
-          "answer": "A steering-group decision on the approach before the next phase starts",
+          "answer": "A steering-group decision before the next phase starts",
           "why": "It is something the client must supply for the plan to hold. The others are on your side."
         }
       ],
@@ -2502,11 +2502,10 @@ export default {
             "Talking about blame brings up defences, whereas a shared description of what happened puts both sides at the same point. If you name your own share first, it is easier for the other side to do the same."
           ],
           "simpler": [
-            "Think of housemates who see a wet patch on the ceiling. First they establish where the water comes from, only then do they discuss who does what. If they start with blame, the ceiling keeps leaking."
+            "Think of a family who see a wet patch on the ceiling. They establish where the water comes from before they discuss who does what. If they start with blame, the ceiling keeps leaking."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2532,7 +2531,8 @@ export default {
           },
           "ask": [
             "r2",
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -2600,15 +2600,15 @@ export default {
           "why": "Each side carries what it caused, and naming your own part builds trust."
         },
         {
-          "q": "You see an overrun coming and want to inform the client. Which form fits best?",
+          "q": "You absorb two days of overrun yourself, as goodwill towards a client you want to keep. When does that build trust?",
           "options": [
-            "A claim by email with an invoice for the extra days",
-            "A conversation, together with your engagement manager, with facts and options",
-            "A line in the monthly report, with no explanation to the client",
-            "Waiting until the client asks about progress themselves"
+            "When you do it quietly, so the client is not bothered by it",
+            "When you name it: “These two days are on us”",
+            "When you mention it if the client asks about it",
+            "When you ask for something in return at the next deal"
           ],
-          "answer": "A conversation, together with your engagement manager, with facts and options",
-          "why": "A conversation lets you explain your interests and options and keeps the relationship whole. A claim by email or a silent line feels like a surprise."
+          "answer": "When you name it: “These two days are on us”",
+          "why": "A gesture the client does not see cannot be valued. Naming it turns it into a visible favour."
         }
       ],
       "practice": [
@@ -2736,8 +2736,7 @@ export default {
             "Think of a friend who asks whether you will help in the garden on Saturday. If you say “I have a birthday”, that is clear. If you list all sorts of reasons, the friend finds a solution for each of them."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2777,7 +2776,8 @@ export default {
             "Think of a waiter who says “I’ll have a look” to every order and then rushes about. Only when the food arrives cold does the guest notice what was wrong. Saying honestly what is possible would have been far simpler."
           ],
           "ask": [
-            "r3"
+            "r3",
+            "c0"
           ]
         }
       ],
@@ -2941,7 +2941,7 @@ export default {
           "id": "illusion",
           "title": "The line-crossing illusion",
           "teach": [
-            "The line-crossing illusion: people whom others judged appropriately assertive often believed they had come across as too pushy (Ames and Wazlawek, 2014). From the inside you feel how hard you push; the other side only hears what you say.\n\nFor you that means: when you feel you pushed too hard, check before you apologise. Usually you didn’t."
+            "The line-crossing illusion: people whom others judged appropriately assertive often believed they had come across as too pushy (Ames and Wazlawek, 2014). Part of the cause: the other side sometimes shows displeasure on purpose, to get a better deal.\n\nFor you that means: when you feel you pushed too hard, check before you apologise. Usually you didn’t."
           ],
           "why": [
             "What feels like pushing hard to you often reaches the other side as plain clarity. You know your own effort, but you cannot see how the other side experiences it."
@@ -2982,8 +2982,7 @@ export default {
             "Think of a weather report that says: maybe some sun, I think. Nobody reaches for sunglasses. If it says “it will be sunny”, people hang their coats away. The same forecast, a different effect."
           ],
           "ask": [
-            "r4",
-            "c0"
+            "r4"
           ]
         },
         {
@@ -3004,6 +3003,7 @@ export default {
           },
           "ask": [
             "r3",
+            "c0",
             "c1"
           ]
         }
@@ -3055,15 +3055,15 @@ export default {
           "why": "It thanks for real work and then asks clearly, as an equal. The first two defer; the third withholds appreciation."
         },
         {
-          "q": "Your draft starts: “Sorry to bother you, but maybe we can’t quite manage.” How do you rewrite it following the four writing rules?",
+          "q": "In a court study two witnesses tell the same story: one with “sort of” and “I guess”, the other without. Who did participants find more credible?",
           "options": [
-            "“Sorry, it will probably be too much, but I’ll do my best.”",
-            "“We can’t fully manage this. I propose delivering it in parts.”",
-            "“We can’t. You should have asked about my position sooner.”",
-            "“What a great idea, I really hope this works.”"
+            "The first, because hesitating shows honest doubt",
+            "The second, because hedges and hesitations signal doubt",
+            "Neither differs, because the content is the same",
+            "That depends mostly on who tells the story"
           ],
-          "answer": "“We can’t fully manage this. I propose delivering it in parts.”",
-          "why": "You put your position first, drop the hedging and offer an option at once. A reproach or another apology does not fit the rules."
+          "answer": "The second, because hedges and hesitations signal doubt",
+          "why": "Hedges and hesitations signal doubt, and listeners read that as a lack of certainty. That is why the writing rules put your position first."
         }
       ],
       "practice": [
@@ -3187,7 +3187,7 @@ export default {
           ],
           "simpler": [
             "Think of a classroom where asking questions is safe: pupils say they do not understand something and the lesson improves. Where everyone fears ridicule, mistakes stay undiscussed.",
-            "Think of a neighbour who says: the bin has been outside for days (fact), that attracts rats (view), could you bring it in (request)? The neighbour does not have to decide on everything at once."
+            "Think of a neighbour who says: the bin has been outside for days (fact), that attracts rats (view), could you bring it in (request)? The other person can agree with the fact even while doubting the rats."
           ],
           "ask": [
             "r0",
@@ -3431,8 +3431,8 @@ export default {
             "A shared description with both options shows the decider a fair picture. Because the other side hears it beforehand, nobody has anything to hide and nobody loses face."
           ],
           "simpler": [
-            "Think of members of a society who cannot agree on the fees and go to the board together. Nobody complains behind anyone’s back, and the board hears both sides.",
-            "Think of children who quarrel and go to the teacher together. They both tell their side, so nobody feels they have been told on, and the teacher sees the whole story."
+            "Think of members of a society who cannot agree on the fees and go to the board together. Nobody complains behind anyone’s back, and the board hears the whole story.",
+            "Think of children who quarrel and go to the teacher together. They each tell their side, so nobody feels they have been told on, and the teacher sees the whole story."
           ],
           "ask": [
             "r1",
@@ -3449,7 +3449,7 @@ export default {
             "Whoever can change their mind without losing face does so sooner. Acknowledging their concerns, offering new information as a reason and letting them announce the decision makes saying yes safe."
           ],
           "simpler": [
-            "Think of a child who will not come off the slide. If you say: if you come out now, you can be at the front again later, the child can come down without losing. It gets a way out that feels good."
+            "Think of a child who will not come off the slide. If you say: if you come down now, you can be at the front again later, the child can come down without losing. It gets a way out that feels good."
           ],
           "example": {
             "kind": "faded",
@@ -3512,7 +3512,7 @@ export default {
             "A way out that lets him say yes and keep his dignity"
           ],
           "answer": "A way out that lets him say yes and keep his dignity",
-          "why": "Ury’s image, after Sun Tzu: people agree more easily when they can do so with their dignity intact."
+          "why": "Ury’s image: people agree more easily when they can do so with their dignity intact."
         },
         {
           "q": "When do most experts accept going over someone’s head without telling them first?",

@@ -29,7 +29,7 @@ export default {
             "Een eis laat maar twee uitkomsten toe: ja of nee. De behoefte erachter kun je meestal op meerdere manieren dienen, en daar zit de ruimte voor een afspraak."
           ],
           "simpler": [
-            "Denk aan kinderen die ruzie maken over de laatste sinaasappel in huis. Het dorstige kind wil het sap, de jonge bakker de schil voor de taart. Wie alleen hoort “ik wil die sinaasappel”, ziet geen uitweg. Wie vraagt waarvoor, kan sap en schil verdelen."
+            "Denk aan kinderen die ruzie maken over de sinaasappel die nog over is. Het dorstige kind wil het sap, het andere kind de schil voor een cake. Wie alleen hoort “ik wil die sinaasappel”, ziet geen uitweg. Wie vraagt waarvoor, kan sap en schil verdelen."
           ],
           "ask": [
             "r0"
@@ -62,7 +62,7 @@ export default {
             "Gedeelde en verschillende belangen helpen allebei. Gedeeld: jullie willen allebei dat het project slaagt. Verschillend: de een vindt timing het belangrijkst, de ander de kosten.\n\nDoor verschillen kun je ruilen: geef wat voor jou goedkoop is en voor de ander veel waard. Leg meerdere punten tegelijk op tafel, een pakketdeal, zodat wat je op het ene punt geeft, terugkomt op een ander. Eén punt tegelijk maakt van elke stap winnen of verliezen."
           ],
           "why": [
-            "Wegen beide kanten dezelfde dingen even zwaar, dan is elke winst het verlies van de ander. Wegen ze verschillend, dan kost een toegeving jou weinig en levert zij de ander veel op."
+            "Wegen beide kanten dezelfde dingen even zwaar, dan is elke winst het verlies van de ander. Wegen ze verschillend, dan kost een toegeving jou weinig en levert ze de ander veel op."
           ],
           "simpler": [
             "Denk aan huisgenoten die pizza delen. Wie de korstranden laat liggen en wie ze juist lekker vindt, kunnen ruilen: de randenliefhebber krijgt alle randen en de ander alle vulling. Zo eet iedereen meer van wat die graag eet dan bij een gelijke verdeling."
@@ -342,7 +342,7 @@ export default {
             "Accepteren: een deal is uiteindelijk beter dan helemaal geen deal",
             "Afslaan of omhoog onderhandelen: het ligt onder je alternatief",
             "Nu accepteren en de klant volgend jaar om een hoger tarief vragen",
-            "Het verschil delen op €975, zodat beide kanten wat toegeven"
+            "Het verschil delen op €1.070, zodat beide kanten wat toegeven"
           ],
           "answer": "Afslaan of omhoog onderhandelen: het ligt onder je alternatief",
           "why": "Met verder alles gelijk sta je er met €1.040 slechter voor dan met je alternatief van €1.100. Je BATNA bepaalt je ondergrens."
@@ -707,12 +707,11 @@ export default {
             "De ander vergelijkt aanbieders op wat het hen kost en oplevert. Zeg je wat jou onderscheidt in hun woorden, dan verschuift de vergelijking van alleen prijs naar prijs tegenover hun risico en inwerktijd."
           ],
           "simpler": [
-            "Denk aan een kleine bakker tegenover een grote supermarkt in hetzelfde dorp. De supermarkt kan zonder deze bakker, maar mist de bezoekers die speciaal voor het verse brood komen. Ze hebben dus allebei iets van elkaar nodig.",
+            "Denk aan een kleine bakker tegenover een grote supermarkt in hetzelfde dorp. De supermarkt kan zonder deze bakker, maar mist de bezoekers die speciaal voor het verse brood komen. Ze hebben dus iets van elkaar nodig.",
             "Denk aan een loodgieter die al weet hoe de leidingen in jouw huis lopen. Een nieuwe vakman moet alles nog uitzoeken en dat kost uren. Het uurtarief van de bekende loodgieter lijkt hoger, maar de totale rekening is lager."
           ],
           "ask": [
-            "r0",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -746,7 +745,8 @@ export default {
             "Denk aan een autokoper in de showroom die meteen roept dat deze auto precies is wat nodig was. De verkoper hoort dan dat er geen reden is om de prijs te laten zakken. Wie rustig blijft kijken en niets laat merken, houdt meer onderhandelruimte."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "c0"
           ]
         },
         {
@@ -819,15 +819,15 @@ export default {
           "why": "Samen hebben ze meer gewicht dan elk afzonderlijk."
         },
         {
-          "q": "De klant vraagt of je nog andere opdrachten hebt, en jouw alternatief is zwak. Wat is de gangbare lijn?",
+          "q": "Je hebt een bevestigd aanbod van een andere klant voor dezelfde dagen. De inkoper vraagt of je nog ander werk hebt. Wat is de gangbare lijn?",
           "options": [
-            "Een sterker alternatief verzinnen, zodat je sterker overkomt",
-            "Je zwakke alternatief voor je houden en er niet over liegen",
-            "Je zwakke alternatief uitleggen zodat de klant begrip heeft",
-            "Eerst een bod van de klant vragen en pas daarna antwoorden"
+            "Het verzwijgen: wat je alternatief is, gaat de klant niets aan",
+            "Het rustig noemen, als informatie en niet als dreigement",
+            "Het groter voorstellen dan het is, zodat het indruk maakt",
+            "Het pas noemen als de klant al heeft getekend"
           ],
-          "answer": "Je zwakke alternatief voor je houden en er niet over liegen",
-          "why": "Een sterk alternatief deel je rustig, een zwak hoef je niet te openbaren. Liegen is nooit nodig en kan je vertrouwen kosten."
+          "answer": "Het rustig noemen, als informatie en niet als dreigement",
+          "why": "Een sterk alternatief deel je rustig, zonder dreigement. Zo is het een feit waar de ander rekening mee houdt, en geen bluf die doorgeprikt kan worden."
         }
       ],
       "practice": [
@@ -997,7 +997,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een sportschool die zegt: “het kost je maar de prijs van koffie per dag”. Hetzelfde bedrag klinkt minder zwaar dan “een flink bedrag per jaar”. Het bedrag blijft gelijk, de verpakking verandert hoe het voelt.",
-            "Denk aan een bergwandelaar die de stukken korter maakt naarmate de top dichterbij komt. De groep merkt aan de kleiner wordende stappen dat het einde nadert. Wie vooraan in één keer ver stapt, laat zien dat er nog veel kracht over is."
+            "Denk aan een bergwandelaar die tijdens de klim steeds kortere stappen zet. De groep ziet aan die kleiner wordende stappen dat de krachten bijna op zijn. Wie vooraan met een grote stap begint, laat zien dat er nog veel kracht over is."
           ],
           "ask": [
             "r3",
@@ -1042,12 +1042,12 @@ export default {
           "why": "Een tegenbod vlak bij hun getal of erover in discussie gaan houdt hun anker in het midden."
         },
         {
-          "q": "Een ondersteuningscontract van 26 weken kost in totaal €15.600. Je wilt het per week framen. Hoeveel is dat, in euro per week?",
+          "q": "Een ondersteuningscontract van 24 weken kost in totaal €14.400. Je wilt het per week framen. Hoeveel is dat, in euro per week?",
           "number": 600,
           "tolerance": 0.5,
           "unit": "€ per week",
           "hint": "Deel het totaalbedrag van het contract door het aantal weken dat het loopt.",
-          "why": "€15.600 / 26 weken = €600 per week."
+          "why": "€14.400 / 24 weken = €600 per week."
         }
       ],
       "practice": [
@@ -1182,7 +1182,7 @@ export default {
             "De ander leest uit de grootte van je stappen hoeveel ruimte er nog is. Krimpen ze, dan is de grens in zicht, dus de ander gaat eerder zelf bewegen."
           ],
           "simpler": [
-            "Denk aan iemand die een voetbal oppompt: eerst grote slagen, dan steeds kortere. Wie meekijkt, hoort aan het ritme dat de bal bijna vol is. Zo vertellen kleiner wordende toegevingen dat je grens dichtbij is."
+            "Denk aan iemand die water uit een gieter schenkt: eerst een stevige straal, dan steeds kleinere scheutjes. Wie meekijkt, ziet aan de scheutjes dat de gieter bijna leeg is. Zo vertellen kleiner wordende toegevingen dat je grens dichtbij is."
           ],
           "example": {
             "kind": "worked",
@@ -1206,7 +1206,7 @@ export default {
             "Het midden tussen twee getallen hangt af van waar beide begonnen. Een klein extra verzoek na de deal kost de ander weinig moeite, maar het is wel extra werk, dus het verdient een eigen prijs."
           ],
           "simpler": [
-            "Denk aan iemand die bij een veiling meteen de eerste bieding wint. Het geeft geen voldoening: had het niet goedkoper gekund? Een korte pauze en een klein tegenvoorstel geven beide kanten meer rust dan een direct ja.",
+            "Denk aan iemand die een gebruikte gitaar te koop zet en meteen de volle vraagprijs krijgt, zonder gesprek. Die vraagt zich af: had ik meer moeten vragen? Een korte pauze en een klein tegenvoorstel geven beide kanten meer rust dan een direct ja.",
             "Denk aan het tuincentrum. De plant is afgerekend en dan vraagt de klant of de pot er gratis bij kan. De pot kost geld, dus dat is een nieuw verzoek met een eigen prijs en geen onderdeel van de koop."
           ],
           "ask": [
@@ -1401,11 +1401,10 @@ export default {
           ],
           "simpler": [
             "Denk aan een taart die je met een tafelgenoot deelt. Over de omvang van de taart is er niets te winnen, maar wie het marsepein wil en wie de room, kan door te ruilen allebei meer krijgen. Zo kan het geheel waardevoller worden.",
-            "Denk aan buurten die samen een feest organiseren. De ene heeft een zaal maar geen muziek, de andere een band maar geen zaal. Door te ruilen krijgt elk wat het mist en kost het zelf weinig."
+            "Denk aan buren die samen een feest organiseren. De ene heeft een zaal maar geen muziek, de andere een band maar geen zaal. Door te ruilen krijgt elk wat het mist en kost het zelf weinig."
           ],
           "ask": [
-            "r0",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -1418,10 +1417,11 @@ export default {
             "Met pakketten die jou evenveel waard zijn, laat de keuze van de ander zien wat die belangrijk vindt. Jij kunt dan een goed voorstel doen zonder het hardop te hoeven vragen."
           ],
           "simpler": [
-            "Denk aan een bakker die ontbijtpakketten met broodjes en met croissants aanbiedt, tegen dezelfde prijs. Wat de klant kiest, laat zien wat die lekker vindt. Zonder vraag weet de bakker wat het volgende pakket moet worden."
+            "Denk aan een ijsverkoper die coupes met aardbei en met chocola aanbiedt, tegen dezelfde prijs. Wat de klant kiest, laat zien wat die lekker vindt. Zonder vraag weet de verkoper wat de volgende coupe moet worden."
           ],
           "ask": [
-            "r1"
+            "r1",
+            "c0"
           ]
         },
         {
@@ -1434,7 +1434,7 @@ export default {
             "Een score per punt maakt zichtbaar wat je welke ruil waard vindt. Houd je het totaal van elk pakket gelijk, dan kost je elke keuze van de ander precies hetzelfde en kun je geen spijt krijgen."
           ],
           "simpler": [
-            "Denk aan een stel dat een vakantie met een vast budget plant. Ze geven elk onderdeel punten: hotel, eten, uitstapjes. Elke reisoptie moet hetzelfde totaal halen. Welke ze kiezen, ze zitten ruim binnen wat ze willen."
+            "Denk aan een stel dat een vakantie met een vast budget plant. Ze geven elk onderdeel punten: hotel, eten, uitstapjes. Elke reisoptie moet hetzelfde totaal halen. Welke optie ze ook kiezen, het totaal is gelijk, dus ze krijgen nergens spijt van."
           ],
           "example": {
             "kind": "faded",
@@ -1457,7 +1457,7 @@ export default {
             "Wie punten één voor één afhandelt, heeft niets meer om te ruilen. Wie de eigen prioriteiten te vrij deelt, geeft de ander een manier om precies daar te drukken."
           ],
           "simpler": [
-            "Denk aan een kaartspel waarin je al je troeven toont. Je tegenstander speelt er dan omheen en gebruikt wat je laat zien om je te slaan. Laat genoeg zien om te ruilen, maar houd je laatste kaart voor je."
+            "Denk aan een kaartspel waarin je al je troeven toont. Je tegenstander speelt er dan omheen en gebruikt wat je laat zien om je te slaan. Laat genoeg zien om te ruilen, maar houd je beste kaart voor je."
           ],
           "ask": [
             "r3"
@@ -1702,7 +1702,7 @@ export default {
           "options": [
             "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
             "Je tilt het gesprek meteen naar een hoger niveau in de organisatie",
-            "Je vraagt om een pauze om je manager te bellen voor advies",
+            "Je geeft meteen toe aan de nieuwe eis, zodat de spanning wegvalt",
             "Je zegt openlijk dat je boos wordt, zodat de ander terugkrabbelt"
           ],
           "answer": "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
@@ -1711,10 +1711,10 @@ export default {
         {
           "q": "Welke van deze is een gekalibreerde vraag in de zin van Chris Voss?",
           "options": [
-            "“Is dit echt jullie laatste bod op tafel?”",
+            "“Is dit echt jullie laatste bod dat nu op tafel ligt?”",
             "“Hoe kan ik dit leveren binnen het budget dat er ligt?”",
             "“Kun je ons op dit punt iets tegemoetkomen?”",
-            "“Ben je het eens dat dit eerlijk is?”"
+            "“Ben je het met ons eens dat dit eerlijk is?”"
           ],
           "answer": "“Hoe kan ik dit leveren binnen het budget dat er ligt?”",
           "why": "Een open hoe- of wat-vraag die de ander vraagt jouw probleem op te lossen. De andere kun je met ja of nee beantwoorden."
@@ -1722,9 +1722,9 @@ export default {
         {
           "q": "Wat is de belangrijkste kanttekening als je het gereedschap van Voss bij een klant gebruikt?",
           "options": [
-            "Het werkt vooral als beide kanten Engels als moedertaal spreken",
-            "Het werkt pas bij een klant die de technieken van Voss al kent",
-            "Het kost veel meer voorbereidingstijd dan een gewoon gesprek",
+            "Het werkt vooral als beide kanten Engels als moedertaal spreken, anders gaat de nuance verloren",
+            "Het werkt pas bij een klant die de technieken van Voss zelf al kent en herkent",
+            "Het kost veel meer voorbereidingstijd dan een gewoon gesprek en levert weinig op",
             "Het komt uit eenmalige gijzelingen; bij een vaste klant kost een truc vertrouwen"
           ],
           "answer": "Het komt uit eenmalige gijzelingen; bij een vaste klant kost een truc vertrouwen",
@@ -1904,7 +1904,7 @@ export default {
             "Bij een vaste prijs betaalt de klant hetzelfde, wat er ook bij komt, dus het extra werk kost alleen jou. Bij een dagtarief betaalt de klant mee met elke gewerkte dag en draagt die het risico."
           ],
           "simpler": [
-            "Denk aan een medewerker van een verhuisbedrijf die een extra kamer zou meenemen. Eerst checkt die bij de planner of de wagen niet te vol raakt, en bevestigt het daarna per mail. Zo staat de afspraak vast en loopt het bedrijf geen verrassing op.",
+            "Denk aan een medewerker van een verhuisbedrijf die een extra kamer zou meenemen. Die checkt bij de planner of de wagen niet te vol raakt voor het ja komt, en bevestigt het daarna per mail. Zo staat de afspraak vast en loopt het bedrijf geen verrassing op.",
             "Denk aan een taxirit met een vaste prijs tegenover een rit met een meter. Bij de vaste prijs draagt de chauffeur het risico van omrijden door files. Bij de meter betaal jij elke extra minuut."
           ],
           "ask": [
@@ -1916,12 +1916,12 @@ export default {
       "said": "Wat je hoort in projecten: “Doe ik graag. Wat wil je laten schuiven: de datum, de scope of het budget?”",
       "recall": [
         {
-          "q": "Een project tegen vaste prijs was gepland op 40 dagen werk. De klant voegde extra verzoeken toe van samen 10 dagen, en jij deed ze zonder de prijs of de planning aan te passen. Met hoeveel procent groeide het werk ten opzichte van de planning?",
+          "q": "Een project tegen vaste prijs was gepland op 60 dagen werk. De klant voegde extra verzoeken toe van samen 15 dagen, en jij deed ze zonder de prijs of de planning aan te passen. Met hoeveel procent groeide het werk ten opzichte van de planning?",
           "number": 25,
           "tolerance": 0.5,
           "unit": "%",
           "hint": "Deel de extra dagen door de geplande dagen en schrijf het als percentage.",
-          "why": "10 extra dagen op 40 geplande dagen: 10 / 40 = 25% meer werk voor dezelfde prijs."
+          "why": "15 extra dagen op 60 geplande dagen: 15 / 60 = 25% meer werk voor dezelfde prijs."
         },
         {
           "q": "Waarom houd je tijdens een project een wijzigingslog bij?",
@@ -2074,7 +2074,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een bouwmarkt waar vaste klanten routinematig vragen of de planken wat goedkoper kunnen. Voor de verkoper is dat een gewoonte, geen belediging. Het zegt weinig over de plank en veel over de klant.",
-            "Denk aan een reisbureau waar een klant zegt dat de reis te duur is. De medewerker vraagt eerst: vergeleken met welke reis, en welk budget? Zo blijkt of het om de prijs, de reisduur of het hotel gaat."
+            "Denk aan een reisbureau waar een klant zegt dat de reis te duur is. De medewerker vraagt: vergeleken met welke reis, en welk budget? Zo blijkt of het om de prijs, de reisduur of het hotel gaat."
           ],
           "ask": [
             "r2"
@@ -2114,7 +2114,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een camping die de prijs per nacht laat staan, maar korting geeft aan wie langer blijft of vooraf betaalt. Het tarief blijft gelijk, de voorwaarden bewegen. Zo blijft de camping bij de prijs en kiest de gast wat het best past.",
-            "Denk aan een bord bij een zwembad dat alleen de prijs en de kassa noemt. Geen excuus, geen uitleg. Kort en zeker leest als vast en eerlijk, terwijl alinea’s uitleg uitnodigen tot discussie."
+            "Denk aan een bord bij een zwembad met alleen de prijs erop. Geen excuus, geen uitleg. Kort en zeker leest als vast en eerlijk, terwijl alinea’s uitleg uitnodigen tot discussie."
           ],
           "ask": [
             "r3",
@@ -2276,19 +2276,18 @@ export default {
           ],
           "simpler": [
             "Denk aan een huurcontract. De huurprijs is slechts een deel. De rest bepaalt wie schade herstelt, wanneer je betaalt en wat er gebeurt bij vertrek. Daar gaat het later over, niet over het bedrag.",
-            "Denk aan een kok die een buffet verzorgt. De prijs gaat uit van het aantal gasten dat de gastvrouw op tijd doorgeeft. Staat dat opgeschreven, dan is een late wijziging gewoon extra werk en geen verwijt."
+            "Denk aan een cateraar die een buffet verzorgt. De prijs gaat uit van het aantal gasten dat de gastvrouw op tijd doorgeeft. Staat dat opgeschreven, dan is een late wijziging gewoon extra werk en geen verwijt."
           ],
           "ask": [
             "r0",
-            "r3",
-            "c0"
+            "r3"
           ]
         },
         {
           "id": "accept",
           "title": "Acceptatie en betaling",
           "teach": [
-            "Acceptatiecriteria (acceptance criteria) zeggen wanneer een oplevering af is: “Het rapport is geaccepteerd als de stuurgroep het heeft besproken, of tien werkdagen na oplevering zonder schriftelijk commentaar.” Zonder die criteria heeft “nog één ronde” geen eind.\n\nBetaalafspraken zijn belangrijk voor een klein bureau: factureren per fase of per maand, betaald binnen 30 dagen, houdt je geld in de pas met je werk."
+            "Acceptatiecriteria (acceptance criteria) zeggen wanneer een oplevering af is: “Het rapport is geaccepteerd als de stuurgroep, het groepje directeuren van de klant dat toezicht houdt, het heeft besproken, of tien werkdagen na oplevering zonder schriftelijk commentaar.” Zonder die criteria heeft “nog één ronde” geen eind.\n\nBetaalafspraken zijn belangrijk voor een klein bureau: factureren per fase of per maand, betaald binnen 30 dagen, houdt je geld in de pas met je werk."
           ],
           "why": [
             "Zonder een afgesproken eindpunt kan elke opmerking een nieuwe ronde starten. Criteria maken af-zijn een feit in plaats van een mening, en betalen per fase houdt je geld in de pas met je werk."
@@ -2323,6 +2322,7 @@ export default {
           ],
           "ask": [
             "r2",
+            "c0",
             "c1"
           ]
         }
@@ -2368,9 +2368,9 @@ export default {
             "De methode van jouw team om het proces in kaart te brengen",
             "Het dagtarief dat in je voorstel staat",
             "Het aantal workshops dat jouw team zelf wil geven",
-            "Een besluit van de stuurgroep over de aanpak vóór de start van de volgende fase"
+            "Een besluit van de stuurgroep vóór de volgende fase"
           ],
-          "answer": "Een besluit van de stuurgroep over de aanpak vóór de start van de volgende fase",
+          "answer": "Een besluit van de stuurgroep vóór de volgende fase",
           "why": "Dat moet de klant leveren om de planning te laten kloppen. De andere liggen aan jouw kant."
         }
       ],
@@ -2502,11 +2502,10 @@ export default {
             "Over schuld praten haalt verdedigingen naar boven, terwijl een gedeelde beschrijving van wat er gebeurd is beide kanten op hetzelfde punt zet. Noem je je eigen aandeel eerst, dan is het voor de ander makkelijker dat ook te doen."
           ],
           "simpler": [
-            "Denk aan huisgenoten die een natte plek op het plafond zien. Eerst stellen ze vast waar het water vandaan komt, dan pas bespreken ze wie wat doet. Beginnen ze met schuld, dan blijft het plafond lekken."
+            "Denk aan een gezin dat een natte plek op het plafond ziet. Ze stellen vast waar het water vandaan komt, voordat ze bespreken wie wat doet. Beginnen ze met schuld, dan blijft het plafond lekken."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2532,7 +2531,8 @@ export default {
           },
           "ask": [
             "r2",
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -2600,15 +2600,15 @@ export default {
           "why": "Elke kant draagt wat ze veroorzaakte, en je eigen deel benoemen bouwt vertrouwen."
         },
         {
-          "q": "Je ziet een overschrijding aankomen en wilt de klant informeren. Welke vorm past het best?",
+          "q": "Je vangt twee dagen overschrijding zelf op, als goede wil naar een klant die je wilt houden. Wanneer bouwt dat vertrouwen op?",
           "options": [
-            "Een claim per mail met een factuur voor de extra dagen",
-            "Een gesprek, samen met je engagement manager, met feiten en opties",
-            "Een regel in de maandrapportage, zonder uitleg aan de klant",
-            "Wachten tot de klant zelf naar de voortgang vraagt"
+            "Als je het stil doet, zodat de klant er geen last van heeft",
+            "Als je het benoemt: “Deze twee dagen zijn voor ons”",
+            "Als je het pas noemt wanneer de klant ernaar vraagt",
+            "Als je er bij de volgende deal iets voor terugvraagt"
           ],
-          "answer": "Een gesprek, samen met je engagement manager, met feiten en opties",
-          "why": "Een gesprek laat je belangen en opties uitleggen en houdt de relatie heel. Een claim per mail of een stille regel voelt als verrassing."
+          "answer": "Als je het benoemt: “Deze twee dagen zijn voor ons”",
+          "why": "Een gebaar dat de klant niet ziet, kan hij niet waarderen. Door het te benoemen wordt het een zichtbare gunst."
         }
       ],
       "practice": [
@@ -2736,8 +2736,7 @@ export default {
             "Denk aan een vriend die vraagt of je zaterdag meehelpt in de tuin. Zeg je “ik heb een verjaardag”, dan is dat duidelijk. Som je allerlei redenen op, dan zoekt de vriend bij elke reden een oplossing."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2777,7 +2776,8 @@ export default {
             "Denk aan een ober die bij elke bestelling zegt “ik ga kijken” en daarna gejaagd rent. Pas als het eten koud aankomt, merkt de gast wat er schortte. Eerlijk zeggen wat kan, was veel eenvoudiger geweest."
           ],
           "ask": [
-            "r3"
+            "r3",
+            "c0"
           ]
         }
       ],
@@ -2941,7 +2941,7 @@ export default {
           "id": "illusion",
           "title": "De grensillusie",
           "teach": [
-            "De grensillusie (line-crossing illusion): mensen die anderen juist passend assertief vonden, dachten vaak dat ze te opdringerig waren overgekomen (Ames en Wazlawek, 2014). Je voelt van binnen hoe hard je duwt; de ander hoort alleen wat je zegt.\n\nVoor jou betekent dat: als je het gevoel hebt dat je te hard duwde, check het voordat je je excuses aanbiedt. Meestal deed je dat niet."
+            "De grensillusie (line-crossing illusion): mensen die door anderen als passend assertief werden gezien, dachten vaak dat ze te opdringerig waren overgekomen (Ames en Wazlawek, 2014). Een deel van de oorzaak: de ander laat soms met opzet ongenoegen zien, om een betere deal te krijgen.\n\nVoor jou betekent dat: als je het gevoel hebt dat je te hard duwde, check het voordat je je excuses aanbiedt. Meestal deed je dat niet."
           ],
           "why": [
             "Wat voor jou als hard duwen voelt, komt bij de ander vaak als gewone duidelijkheid aan. Je kent je eigen inspanning, maar je ziet niet hoe de ander die ervaart."
@@ -2982,8 +2982,7 @@ export default {
             "Denk aan een weerbericht dat zegt: er komt misschien wat zon, denk ik. Niemand pakt de zonnebril. Staat er “het wordt zonnig”, dan hangen mensen de jas weg. Dezelfde voorspelling, andere werking."
           ],
           "ask": [
-            "r4",
-            "c0"
+            "r4"
           ]
         },
         {
@@ -3004,6 +3003,7 @@ export default {
           },
           "ask": [
             "r3",
+            "c0",
             "c1"
           ]
         }
@@ -3055,15 +3055,15 @@ export default {
           "why": "Die bedankt voor echt werk en vraagt dan helder, als gelijke. De eerste twee buigen; de derde houdt waardering achter."
         },
         {
-          "q": "Je concept begint met: “Sorry dat ik stoor, maar misschien lukt het niet helemaal.” Hoe schrijf je het om volgens de vier schrijfregels?",
+          "q": "In een onderzoek in de rechtszaal vertellen twee getuigen hetzelfde verhaal: de een met “zeg maar” en “ik denk”, de ander zonder. Wie vonden proefpersonen geloofwaardiger?",
           "options": [
-            "“Sorry hoor, het wordt waarschijnlijk te veel, maar ik doe mijn best.”",
-            "“Dit lukt niet helemaal. Ik stel voor het in delen te leveren.”",
-            "“Het lukt niet. Je had naar mijn standpunt eerder moeten vragen.”",
-            "“Wat een goed idee, ik hoop echt dat dit kan.”"
+            "De eerste, want aarzelen laat zien dat iemand eerlijk twijfelt",
+            "De tweede, want voorbehouden en aarzelingen laten twijfel horen",
+            "Beiden even geloofwaardig, want het verhaal is gelijk",
+            "Dat hangt vooral af van wie het verhaal vertelt"
           ],
-          "answer": "“Dit lukt niet helemaal. Ik stel voor het in delen te leveren.”",
-          "why": "Je zet je standpunt voorop, schrapt het afzwakken en geeft meteen een optie. Een verwijt of nog een verontschuldiging past niet bij de regels."
+          "answer": "De tweede, want voorbehouden en aarzelingen laten twijfel horen",
+          "why": "Voorbehouden en aarzelingen laten twijfel horen, en luisteraars lezen dat als gebrek aan zekerheid. Daarom zetten de schrijfregels je standpunt voorop."
         }
       ],
       "practice": [
@@ -3187,7 +3187,7 @@ export default {
           ],
           "simpler": [
             "Denk aan een klas waar vragen stellen veilig is: leerlingen zeggen dat ze iets niet snappen en de les wordt beter. Waar iedereen bang is voor spot, blijven fouten onbesproken.",
-            "Denk aan een buur die zegt: de afvalbak staat al dagen buiten (feit), dat trekt ratten (visie), kunt u de bak binnenzetten (verzoek)? De buur hoeft niet te kiezen tussen ja en nee op alles tegelijk."
+            "Denk aan een buur die zegt: de afvalbak staat al dagen buiten (feit), dat trekt ratten (visie), kunt u de bak binnenzetten (verzoek)? De ander kan het feit beamen, ook als die nog twijfelt aan de ratten."
           ],
           "ask": [
             "r0",
@@ -3431,8 +3431,8 @@ export default {
             "Een gedeelde beschrijving met beide opties laat degene die beslist een eerlijk beeld zien. Omdat de ander het vooraf hoort, heeft niemand iets te verbergen en verliest niemand gezicht."
           ],
           "simpler": [
-            "Denk aan leden van een vereniging die het niet eens worden over de contributie en samen naar het bestuur stappen. Niemand klaagt achter andermans rug, en het bestuur hoort beide kanten.",
-            "Denk aan kinderen die ruzie hebben en samen naar de juf gaan. Ze vertellen allebei hun kant, dus niemand heeft het gevoel dat er is geklikt, en de juf ziet het hele verhaal."
+            "Denk aan leden van een vereniging die het niet eens worden over de contributie en samen naar het bestuur stappen. Niemand klaagt achter andermans rug, en het bestuur hoort het hele verhaal.",
+            "Denk aan kinderen die ruzie hebben en samen naar de juf gaan. Ze vertellen elk hun kant, dus niemand heeft het gevoel dat er is geklikt, en de juf ziet het hele verhaal."
           ],
           "ask": [
             "r1",
@@ -3449,7 +3449,7 @@ export default {
             "Wie zonder gezichtsverlies van mening kan veranderen, doet dat eerder. Hun zorgen erkennen, nieuwe informatie als reden bieden en hen het besluit laten aankondigen maakt ja zeggen veilig."
           ],
           "simpler": [
-            "Denk aan een kind dat niet van de glijbaan wil af. Zeg je: als je nu eruit komt, mag je straks weer vooraan staan, dan kan het naar beneden zonder te verliezen. Het kind krijgt een uitweg die goed voelt."
+            "Denk aan een kind dat niet van de glijbaan wil af. Zeg je: als je nu naar beneden komt, mag je straks weer vooraan staan, dan kan het naar beneden zonder te verliezen. Het kind krijgt een uitweg die goed voelt."
           ],
           "example": {
             "kind": "faded",
@@ -3512,7 +3512,7 @@ export default {
             "Een uitweg waarmee hij ja kan zeggen en zijn waardigheid behoudt"
           ],
           "answer": "Een uitweg waarmee hij ja kan zeggen en zijn waardigheid behoudt",
-          "why": "Het beeld van Ury, naar Sun Tzu: mensen stemmen makkelijker in als ze dat met hun waardigheid intact kunnen doen."
+          "why": "Het beeld van Ury: mensen stemmen makkelijker in als ze dat met hun waardigheid intact kunnen doen."
         },
         {
           "q": "Wanneer vinden de meeste deskundigen het acceptabel om over iemands hoofd heen te gaan zonder het eerst te zeggen?",
