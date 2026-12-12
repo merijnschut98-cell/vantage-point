@@ -95,14 +95,6 @@
     "echo": 7,
     "length": 1
   },
-  "eng.gridops": {
-    "absolute": 0,
-    "echo": 0,
-    "offtopic": 9,
-    "definition": 0,
-    "shortstem": 0,
-    "nobody": 0
-  },
   "eng.gridplanning": {
     "absolute": 49,
     "offtopic": 30,
