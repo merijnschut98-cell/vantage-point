@@ -10,40 +10,125 @@ export default {
       pre: [
         {
           q: 'MIG- en MAG-lassen gebruiken dezelfde machine en hetzelfde soort draad. Wat is het verschil?',
-          options: ['De draaddiameter', 'MAG is handmatig, MIG is robot', 'Het beschermgas: inert (reageert nergens mee) of actief', 'Het soort stroom'],
-          answer: 'Het beschermgas: inert (reageert nergens mee) of actief',
+          options: [
+            'De draaddiameter in de toorts',
+            'MAG doe je met de hand, MIG met een robot',
+            'Het beschermgas: inert of actief',
+            'Het soort stroom, wissel- of gelijkstroom',
+          ],
+          answer: 'Het beschermgas: inert of actief',
           why: 'MIG gebruikt een inert gas zoals zuiver argon, voor aluminium; MAG voegt een actief gas zoals CO₂ toe, voor staal.',
         },
       ],
-      teach: [
-        'Booglassen verbindt twee metalen delen door de randen samen te smelten. De warmte komt van een elektrische boog: een doorlopende vonk tussen de elektrode (de draad of staaf waar de stroom door gaat) en het werkstuk, bij zo’n 20 tot 35 volt en 100 tot 400 ampère. Een waterkoker trekt zo’n 10 ampère.\n\nHet gesmolten metaal vormt een gloeiend plasje, het smeltbad, dat stolt tot de las. Extra metaal, het toevoegmateriaal, vult de naad; de delen zelf heten het basismateriaal.',
-        'Lucht moet weg blijven van het smeltbad: zuurstof en stikstof laten gasbelletjes achter (porositeit) en maken de las bros. Daarom stroomt er beschermgas uit de toorts, het laspistool, rond het smeltbad, meestal 12 tot 18 liter per minuut.\n\nOp de vloer hoor je het: een goede MAG-boog knettert gelijkmatig, als spek in de pan. Een ploppende boog met veel spatten (rondvliegende metaaldruppels) wijst op verkeerde instellingen of te weinig gas.',
-        'MIG/MAG: een draad van 0,8 tot 1,2 mm dik wordt continu van een haspel door de toorts geduwd; de draad is elektrode én toevoegmateriaal. MAG (metal active gas) is voor staal: argon met 8 tot 20% CO₂, vaak 82% argon en 18% CO₂. Het CO₂ is actief: het reageert in de boog, zodat de las dieper en rustiger in het staal smelt.\n\nMIG (metal inert gas) gebruikt zuiver argon, dat nergens mee reageert, voor aluminium. MIG/MAG is snel en goed te automatiseren: lasrobotcellen voor auto-onderdelen, frames en aanhangwagens.',
-        'TIG: een puntige elektrode van wolfraam, een metaal dat pas rond 3.400 °C smelt en dus vast blijft; een losse lasstaaf die de lasser met de hand in het smeltbad dipt, en zuiver argon. De lasser regelt de warmte met een voetpedaal. Het is langzamer, vaak drie tot vijf keer, maar schoon en precies.\n\nTIG gebruik je voor rvs-leidingen (roestvast staal) in voeding en farma, dunne plaat, aluminium en de grondlaag: de eerste laag onderin een pijplas. Een goede TIG-lasser is schaars en goed betaald.',
-        'Booglasenergie is de warmte per millimeter las, in kJ/mm (kilojoule per mm): volt × ampère × 60 / (lassnelheid × 1.000), met de lassnelheid, hoe snel de toorts langs de naad gaat, in mm per minuut. De warmte-inbreng is booglasenergie maal het deel van de warmte dat echt in het werkstuk komt: 0,8 voor MAG, 0,6 voor TIG.\n\nTe veel warmte laat het werkstuk kromtrekken en verbreedt de WBZ, de warmtebeïnvloede zone: staal naast de las dat heet werd en verzwakte. Te weinig en de las smelt niet in.',
+      parts: [
+        {
+          id: 'arc',
+          title: 'De boog en het smeltbad',
+          teach: [
+            'Booglassen verbindt twee metalen delen door de randen samen te smelten. De warmte komt van een elektrische boog: een doorlopende vonk tussen de elektrode (de draad of staaf waar de stroom door gaat) en het werkstuk, bij zo’n 20 tot 35 volt en 100 tot 400 ampère. Een waterkoker trekt zo’n 10 ampère.\n\nHet gesmolten metaal vormt een gloeiend plasje, het smeltbad, dat stolt tot de las. Extra metaal, het toevoegmateriaal, vult de naad; de delen zelf heten het basismateriaal.',
+          ],
+          why: [
+            'De boog is een stroom die door de lucht springt en daar zo heet wordt dat staal smelt. Het gesmolten metaal van de randen en van de draad loopt samen en stolt tot één stuk.',
+          ],
+          simpler: [
+            'Duw ijsblokjes met hun kanten tegen elkaar en verwarm de rand. Het ijs smelt, loopt in elkaar en vriest vast als één blok. Een las werkt zo: de randen worden vloeibaar, het smeltbad vloeit samen en bij het stollen zit alles vast.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'gas',
+          title: 'Beschermgas houdt lucht weg',
+          teach: [
+            'Lucht moet weg blijven van het smeltbad: zuurstof en stikstof laten gasbelletjes achter (porositeit) en maken de las bros. Daarom stroomt er beschermgas uit de toorts, het laspistool, rond het smeltbad, meestal 12 tot 18 liter per minuut.\n\nOp de vloer hoor je het: een goede MAG-boog knettert gelijkmatig, als spek in de pan. Een ploppende boog met veel spatten (rondvliegende metaaldruppels) wijst op verkeerde instellingen of te weinig gas.',
+          ],
+          why: [
+            'Vloeibaar staal neemt gretig zuurstof en stikstof uit de lucht op. Die vormen gasbelletjes en brosse plekjes in de las, dus een gasstroom moet het bad afsluiten tot het gestold is.',
+          ],
+          simpler: [
+            'Boven een winkeldeur hangt soms een luchtgordijn: een straal lucht die de buitenlucht tegenhoudt. Het beschermgas doet dat rond het smeltbad. Zolang de straal blijft staan, komt er geen lucht bij, en breekt de straal, dan dringt alles naar binnen.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'migmag',
+          title: 'MIG en MAG met draad',
+          teach: [
+            'MIG/MAG: een draad van 0,8 tot 1,2 mm dik wordt continu van een haspel door de toorts geduwd; de draad is elektrode én toevoegmateriaal. MAG (metal active gas) is voor staal: argon met 8 tot 20% CO₂, vaak 82% argon en 18% CO₂. Het CO₂ is actief: het reageert in de boog, zodat de las dieper en rustiger in het staal smelt.\n\nMIG (metal inert gas) gebruikt zuiver argon, dat nergens mee reageert, voor aluminium. MIG/MAG is snel en goed te automatiseren: lasrobotcellen voor auto-onderdelen, frames en aanhangwagens.',
+          ],
+          why: [
+            'De draad wordt steeds nagevoerd, voert de stroom en smelt als vulmetaal in het bad. Actief gas zoals CO₂ reageert in de boog en geeft diepe inbranding in staal, inert argon reageert nergens mee en past bij aluminium.',
+          ],
+          simpler: [
+            'Een naaimachine trekt steeds nieuwe draad van de klos, en dezelfde machine werkt met elke soort garen. Zo voert een MIG/MAG-machine de draad door, en het gas bepaalt hoe de boog zich gedraagt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tig',
+          title: 'TIG met wolfraam en staaf',
+          teach: [
+            'TIG: een puntige elektrode van wolfraam, een metaal dat pas rond 3.400 °C smelt en dus vast blijft; een losse lasstaaf die de lasser met de hand in het smeltbad dipt, en zuiver argon. De lasser regelt de warmte met een voetpedaal. Het is langzamer, vaak drie tot vijf keer, maar schoon en precies.\n\nTIG gebruik je voor rvs-leidingen (roestvast staal) in voeding en farma, dunne plaat, aluminium en de grondlaag: de eerste laag onderin een pijplas. Een goede TIG-lasser is schaars en goed betaald.',
+          ],
+          why: [
+            'De wolfraamelektrode smelt niet af, dus de boog levert alleen warmte. De lasser voegt metaal zelf toe met een staaf en stuurt de warmte met een pedaal: dat is traag, maar je beheerst elk detail.',
+          ],
+          simpler: [
+            'Een schilder met een fijn penseel gaat langzamer dan met een roller, maar de rand wordt strak en netjes. TIG is dat penseel: je werkt traag met je handen en een voetpedaal, en krijgt daarvoor een schone, precieze las.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmte per millimeter las',
+          teach: [
+            'Booglasenergie is de warmte per millimeter las, in kJ/mm (kilojoule per mm): volt × ampère × 60 / (lassnelheid × 1.000), met de lassnelheid, hoe snel de toorts langs de naad gaat, in mm per minuut. De warmte-inbreng is booglasenergie maal het deel van de warmte dat echt in het werkstuk komt: 0,8 voor MAG, 0,6 voor TIG.\n\nTe veel warmte laat het werkstuk kromtrekken en verbreedt de WBZ, de warmtebeïnvloede zone: staal naast de las dat heet werd en verzwakte. Te weinig en de las smelt niet in.',
+          ],
+          why: [
+            'De boog levert steeds dezelfde warmte per seconde. Gaat de toorts langzamer, dan zakt die warmte in een korter stuk naad en wordt het staal daar heter en breder verhit.',
+          ],
+          simpler: [
+            'Beweeg een strijkijzer langzaam over een shirt, dan wordt de stof heet, en blijft het te lang liggen, dan verschroeit de stof. Gaat het te snel, dan merk je niets. Een las wil net genoeg warmte: te veel trekt krom, te weinig smelt niet in.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'robot',
+          title: 'Poreuze lassen in de robotcel',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een robot MAG-last een beugel op 24 V, 220 A en een lassnelheid van 400 mm per minuut. Booglasenergie = 24 × 220 × 60 / (400 × 1.000) = 0,79 kJ/mm. Maal het MAG-rendement van 0,8 geeft een warmte-inbreng van 0,63 kJ/mm, binnen de 0,5 tot 0,9 kJ/mm die de lasmethode (het vastgelegde recept voor deze las) toestaat.\n\nOp dinsdag raakt de gasslang achter de robot geknikt en zakt het gasdebiet van 15 naar 5 liter per minuut. Binnen een uur zitten de lassen vol poriën (gasbelletjes).\n\nDe oplossing: een gasdebietsensor die de robot stopt zodra het debiet onder de 10 liter per minuut zakt.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot MAG-last een beugel op 24 V, 220 A en een lassnelheid van 400 mm per minuut. Booglasenergie = 24 × 220 × 60 / (400 × 1.000) = 0,79 kJ/mm. Maal het MAG-rendement van 0,8 geeft een warmte-inbreng van 0,63 kJ/mm, binnen de 0,5 tot 0,9 kJ/mm die de lasmethode (het vastgelegde recept voor deze las) toestaat.\n\nOp dinsdag raakt de gasslang achter de robot geknikt en zakt het gasdebiet van 15 naar 5 liter per minuut. Binnen een uur zitten de lassen vol poriën (gasbelletjes).\n\nDe oplossing: een gasdebietsensor die de robot stopt zodra het debiet onder de 10 liter per minuut zakt.',
-      },
       said: 'Wat engineers zeggen: “Dat is porositeit, gasbelletjes, over de hele naad. Check eerst het gas: het debiet, het gasmondstuk (het koperen kapje dat het gas richt), tocht van de deur. Negen van de tien keer is het het gas.”',
       recall: [
         {
-          q: 'Een las loopt op 25 V, 200 A en een lassnelheid van 300 mm per minuut. Met booglasenergie = V × A × 60 / (snelheid × 1.000): wat is de booglasenergie, in kJ per mm las?',
-          number: 1,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '25 × 200 × 60 / (300 × 1.000) = 300.000 / 300.000 = 1,0 kJ/mm.',
+          q: 'Een stalen plaat is na het lassen krom getrokken en de zone naast de las is breed. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Het beschermgas was inert in plaats van actief',
+            'De lasdraad was te dun voor de toorts',
+            'Er ging te veel warmte per millimeter las in',
+            'De las is te snel gestold',
+          ],
+          answer: 'Er ging te veel warmte per millimeter las in',
+          why: 'Meer warmte per millimeter verhit een bredere strook staal en laat het bij het afkoelen meer krimpen. Daardoor trekt het werkstuk krom en wordt de WBZ breed.',
         },
         {
           q: 'Welk proces is de gebruikelijke keuze voor rvs-leidingwerk in een zuivelfabriek, waar de binnenkant van de las glad en schoon moet zijn?',
-          options: ['MAG', 'TIG', 'Puntlassen', 'Lassen met gevulde draad (MAG met een draad vol poeder)'],
-          answer: 'TIG',
+          options: ['MAG-lassen', 'TIG-lassen', 'Puntlassen', 'Lassen met gevulde draad'],
+          answer: 'TIG-lassen',
           why: 'TIG geeft schone, precieze lassen met een gladde binnenkant, en dat vraagt hygiënisch leidingwerk.',
         },
         {
           q: 'Wat is de belangrijkste taak van het beschermgas?',
-          options: ['De toorts koelen', 'De boog feller maken', 'Het werkstuk schoonmaken voor het lassen', 'De lucht weghouden van het smeltbad'],
+          options: [
+            'De toorts koelen',
+            'De boog feller maken',
+            'Het werkstuk schoonmaken voor het lassen',
+            'De lucht weghouden van het smeltbad',
+          ],
           answer: 'De lucht weghouden van het smeltbad',
           why: 'Zuurstof en stikstof in het smeltbad geven porositeit en brosse lassen.',
         },
@@ -52,6 +137,47 @@ export default {
           options: ['Argon', 'Zuiver CO₂', 'Argon met 18% CO₂', 'Zuurstof'],
           answer: 'Argon',
           why: 'Aluminium vraagt een inert gas; een actief gas reageert ermee en laat oxide (een hard, roestachtig huidje) in de las achter.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Elektrode', 'De draad of staaf waar de stroom doorheen gaat'],
+            ['Smeltbad', 'Het plasje gesmolten metaal dat stolt tot de las'],
+            ['Toevoegmateriaal', 'Extra metaal dat de naad vult'],
+            ['Basismateriaal', 'De delen die je aan elkaar last'],
+          ],
+          why: 'De elektrode voert de stroom, het smeltbad is het vloeibare plasje, het toevoegmateriaal vult de naad en het basismateriaal zijn de delen zelf.',
+        },
+        {
+          q: 'Een handlasser last MAG in een open hal. Zodra de grote deur openstaat ploft de boog en zitten er gasbelletjes in de las. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'De draad is te dik voor de machine',
+            'Tocht blaast het beschermgas weg',
+            'De lasser last te langzaam',
+            'De wolfraamelektrode is versleten',
+          ],
+          answer: 'Tocht blaast het beschermgas weg',
+          why: 'Een tochtstroom duwt het beschermgas weg, waarna lucht bij het smeltbad komt. Zuurstof en stikstof laten gasbelletjes achter en laten de boog ploffen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke tekenen wijzen op te weinig beschermgas bij MAG? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De boog ploft en er vliegen veel spatten',
+            'Gasbelletjes (porositeit) in de las',
+            'De boog knettert gelijkmatig, als spek in de pan',
+            'Een bros geworden las door zuurstof en stikstof',
+            'Een wolfraamelektrode die wegsmelt',
+          ],
+          answers: [
+            'De boog ploft en er vliegen veel spatten',
+            'Gasbelletjes (porositeit) in de las',
+            'Een bros geworden las door zuurstof en stikstof',
+          ],
+          why: 'Te weinig gas laat lucht bij het bad: dat geeft een ploppende boog met spatten, gasbelletjes en een brosse las. Een gelijkmatig knetterende boog is juist het teken van een goede instelling.',
         },
       ],
       situation: {
@@ -66,12 +192,30 @@ export default {
       },
       sayIt: 'Leg een projectmanager in 60 seconden het verschil uit tussen MIG/MAG en TIG en waar je welke gebruikt.',
       terms: [
-        { term: 'MIG/MAG', def: 'Booglassen met een draad die continu wordt aangevoerd en ook het toevoegmateriaal is; inert gas (MIG, voor aluminium) of actief gas (MAG, voor staal).' },
-        { term: 'TIG', def: 'Booglassen met een wolfraamelektrode die niet afsmelt en een losse lasstaaf, met de hand toegevoegd.' },
-        { term: 'Smeltbad', def: 'Het plasje gesmolten metaal onder de boog dat stolt tot de las.' },
-        { term: 'Beschermgas', def: 'Gas dat uit de toorts stroomt en de lucht weghoudt van het smeltbad.' },
-        { term: 'Booglasenergie', def: 'Warmte per mm las: volt × ampère × 60 / (lassnelheid × 1.000), in kJ/mm.' },
-        { term: 'WBZ', def: 'Warmtebeïnvloede zone (Engels: HAZ): het metaal naast de las dat heet werd en veranderde, vaak zwakker of brosser.' },
+        {
+          term: 'MIG/MAG',
+          def: 'Booglassen met een draad die continu wordt aangevoerd en ook het toevoegmateriaal is; inert gas (MIG, voor aluminium) of actief gas (MAG, voor staal).',
+        },
+        {
+          term: 'TIG',
+          def: 'Booglassen met een wolfraamelektrode die niet afsmelt en een losse lasstaaf, met de hand toegevoegd.',
+        },
+        {
+          term: 'Smeltbad',
+          def: 'Het plasje gesmolten metaal onder de boog dat stolt tot de las.',
+        },
+        {
+          term: 'Beschermgas',
+          def: 'Gas dat uit de toorts stroomt en de lucht weghoudt van het smeltbad.',
+        },
+        {
+          term: 'Booglasenergie',
+          def: 'Warmte per mm las: volt × ampère × 60 / (lassnelheid × 1.000), in kJ/mm.',
+        },
+        {
+          term: 'WBZ',
+          def: 'Warmtebeïnvloede zone (Engels: HAZ): het metaal naast de las dat heet werd en veranderde, vaak zwakker of brosser.',
+        },
       ],
     },
     {
@@ -87,43 +231,149 @@ export default {
           why: 'Een MAG-stroombron houdt de spanning vast; meer draad per minuut trekt meer stroom.',
         },
       ],
-      teach: [
-        'Een MAG-lasser heeft vier knoppen: de draadsnelheid (meters draad per minuut de toorts in), de spanning, de lassnelheid (hoe snel de toorts langs de naad gaat) en de vrije draadlengte (stick-out): het stukje draad tussen contactbuis (het koperen buisje dat de stroom op de draad zet) en boog, zo’n 10 tot 20 mm.\n\nDe stroombron houdt de spanning vast en de stroom volgt de draad: meer draad per minuut trekt meer ampère. Lassers zeggen “draad omhoog” voor meer stroom. De spanning bepaalt de booglengte: hoger is langer, breder en platter.',
-        'Hoe het metaal van de draad naar het smeltbad gaat, heet de druppelovergang (metal transfer). Bij lage instellingen krijg je een kortsluitboog: de draad tikt tientallen keren per seconde in het smeltbad. Weinig warmte, dus goed voor dunne plaat en lassen in positie, tegen de wand of boven het hoofd.\n\nBij hoge stroom en argonrijk gas krijg je een sproeiboog: een fijne straal druppeltjes, diepe inbranding en veel lasmetaal, maar alleen vlak of horizontaal. Moderne machines hebben ook een pulsboog (pulsed arc), die tussen hoog en laag wisselt.',
-        'De warmte-inbreng is de booglasenergie, de warmte per mm las, maal het rendement van het proces: 0,8 voor MAG, 0,6 voor TIG, volgens EN 1011-1. De lassnelheid is de sterkste knop: halveer je de snelheid bij dezelfde volt en ampère, dan verdubbelt de warmte-inbreng.\n\nDe lasmethode geeft een bereik, en de lascoördinator, verantwoordelijk voor de laskwaliteit, controleert dat met een meter of in het robotlog. Meet de spanning dicht bij de boog: lange kabels geven verlies.',
-        'De neersmeltsnelheid is hoeveel kilo lasmetaal er per uur bij komt. Bij massieve draad reken je die uit: draaddoorsnede (π/4 × diameter²) × draadsnelheid × dichtheid, voor staal 7,85 gram per cm³. Trek er een paar procent af voor spatten.\n\nDit getal betaalt de productiemanager: het bepaalt hoe lang een meter las duurt. Een grotere las vraagt meer kilo’s, dus meer tijd en meer warmte.',
+      parts: [
+        {
+          id: 'knobs',
+          title: 'De vier knoppen van MAG',
+          teach: [
+            'Een MAG-lasser heeft vier knoppen: de draadsnelheid (meters draad per minuut de toorts in), de spanning, de lassnelheid (hoe snel de toorts langs de naad gaat) en de vrije draadlengte (stick-out): het stukje draad tussen contactbuis (het koperen buisje dat de stroom op de draad zet) en boog, zo’n 10 tot 20 mm.\n\nDe stroombron houdt de spanning vast en de stroom volgt de draad: meer draad per minuut trekt meer ampère. Lassers zeggen “draad omhoog” voor meer stroom. De spanning bepaalt de booglengte: hoger is langer, breder en platter.',
+          ],
+          why: [
+            'De stroombron houdt de spanning vast en laat de stroom de draad volgen. Meer draad per minuut trekt dus meer stroom, en de spanning bepaalt hoe lang en breed de boog staat.',
+          ],
+          simpler: [
+            'Een waterkraan op vaste druk geeft meer water naarmate je hem verder opendraait. De draadsnelheid is die kraan voor de stroom: meer draad per minuut, meer stroom. De spanning is de druk die bepaalt hoe de straal loopt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'transfer',
+          title: 'Hoe het metaal overgaat',
+          teach: [
+            'Hoe het metaal van de draad naar het smeltbad gaat, heet de druppelovergang (metal transfer). Bij lage instellingen krijg je een kortsluitboog: de draad tikt tientallen keren per seconde in het smeltbad. Weinig warmte, dus goed voor dunne plaat en lassen in positie, tegen de wand of boven het hoofd.\n\nBij hoge stroom en argonrijk gas krijg je een sproeiboog: een fijne straal druppeltjes, diepe inbranding en veel lasmetaal, maar alleen vlak of horizontaal. Moderne machines hebben ook een pulsboog (pulsed arc), die tussen hoog en laag wisselt.',
+          ],
+          why: [
+            'Bij lage instelling raakt de draad het bad en schiet de stroom de draadpunt steeds los, met weinig warmte. Bij hoge stroom en argonrijk gas is de boog zo heet dat een fijne druppelstraal loskomt.',
+          ],
+          simpler: [
+            'Laat honing van een lepel druipen en het valt in losse, trage druppels. Kantel de lepel verder en het loopt als een gestage draad. De kortsluitboog is het druipen, rustig en zacht; de sproeiboog is de draad, gestaag en diep.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'speed',
+          title: 'Lassnelheid en warmte-inbreng',
+          teach: [
+            'De warmte-inbreng is de booglasenergie, de warmte per mm las, maal het rendement van het proces: 0,8 voor MAG, 0,6 voor TIG, volgens EN 1011-1. De lassnelheid is de sterkste knop: halveer je de snelheid bij dezelfde volt en ampère, dan verdubbelt de warmte-inbreng.\n\nDe lasmethode geeft een bereik, en de lascoördinator, verantwoordelijk voor de laskwaliteit, controleert dat met een meter of in het robotlog. Meet de spanning dicht bij de boog: lange kabels geven verlies.',
+          ],
+          why: [
+            'Warmte-inbreng is warmte per millimeter naad: dezelfde boogwarmte over minder naad is meer warmte per millimeter. Het rendement houdt rekening met boogwarmte die het werkstuk niet in gaat.',
+          ],
+          simpler: [
+            'Een föhn die je langzaam langs een natte muur beweegt, droogt elke plek flink uit. Ga je snel, dan blijft er veel nat. Lassnelheid werkt net zo: hoe langzamer de toorts, hoe meer warmte op elk stukje naad.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'deposit',
+          title: 'Hoeveel lasmetaal per uur',
+          teach: [
+            'De neersmeltsnelheid is hoeveel kilo lasmetaal er per uur bij komt. Die hangt van drie dingen af: hoe dik de draad is, hoeveel meter draad per minuut de toorts in gaat en hoe zwaar het metaal is. Bij massieve draad gaat een paar procent verloren aan spatten.\n\nDit getal betaalt de productiemanager: het bepaalt hoe lang een meter las duurt. Een grotere las vraagt meer kilo’s, dus meer tijd en meer warmte.',
+          ],
+          why: [
+            'Wat de draad bijdraagt is zijn doorsnede maal de lengte die per minuut binnenkomt, en dat is volume. Volume maal dichtheid geeft gewicht, minus de spatten die niet in de las komen.',
+          ],
+          simpler: [
+            'Met een lijmpistool komt er meer lijm uit naarmate je harder knijpt, en een dikker mondstuk geeft een dikkere streep. Zo bepalen draaddikte en draadsnelheid hoeveel lasmetaal er per uur bij komt, en dus hoe lang een naad duurt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een robot last een hoeklas met een keeldoorsnede van 5 mm (a5) met draad van 1,2 mm op een draadsnelheid van 10 m per minuut. Dat is zo’n 5 kg lasmetaal per uur, na spatverlies. Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter, dus de robot haalt een lassnelheid van zo’n 420 mm per minuut.\n\nHet robotlog toont 29 V en 300 A. Dat geeft een warmte-inbreng van ongeveer 1,0 kJ/mm. Zou de productieleider de lassnelheid verhogen zonder de draad mee te laten gaan, dan komt dezelfde hoeveelheid metaal over meer lengte en wordt de las kleiner.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot last een hoeklas met een keeldoorsnede van 5 mm (a5) met draad van 1,2 mm op een draadsnelheid van 10 m per minuut. Draaddoorsnede: π/4 × 1,2² = 1,13 mm². Per minuut: 1,13 × 10.000 mm = 11.300 mm³ = 11,3 cm³, maal 7,85 = 89 gram, dus 5,3 kg per uur. Na spatverlies zo’n 5 kg per uur, 83 gram per minuut.\n\nEen a5-hoeklas heeft een doorsnede van ongeveer a² = 25 mm², dus 25 cm³ en 196 gram per meter. 196 / 83 = 2,4 minuten per meter: een lassnelheid van zo’n 420 mm per minuut.\n\nHet robotlog toont 29 V en 300 A. Booglasenergie = 29 × 300 × 60 / (420 × 1.000) = 1,24 kJ/mm; maal 0,8 is de warmte-inbreng 1,0 kJ/mm.',
-      },
       said: 'Wat lassers zeggen: “Hij staat op tien meter draad en negenentwintig volt, mooie sproeiboog. Wil je sneller lassen, dan moet de draad omhoog, anders wordt je hoeklas te klein.”',
       recall: [
         {
-          q: 'Massieve stalen draad van 1,0 mm loopt op 8 m per minuut. Draaddoorsnede = π/4 × d², dichtheid 7,85 g/cm³, geen spatverlies. Hoeveel kilo lasmetaal per uur is dat?',
-          number: 2.96,
-          tolerance: 0.05,
-          unit: 'kg/h',
-          why: 'π/4 × 1,0² = 0,785 mm²; × 8.000 mm = 6.283 mm³ = 6,28 cm³ per minuut; × 7,85 = 49,3 g per minuut; × 60 = 2,96 kg per uur.',
+          q: 'Een bedrijf stapt op dezelfde machine over van draad van 1,0 mm op draad van 1,2 mm, met dezelfde draadsnelheid. Wat gebeurt er met het lasmetaal dat per uur wordt neergelegd?',
+          options: [
+            'Het blijft gelijk, want de draadsnelheid is gelijk',
+            'Het stijgt, want dikkere draad bevat per meter meer metaal',
+            'Het daalt, want de boog moet dikkere draad smelten',
+            'Het hangt van de lassnelheid af, niet van de draad',
+          ],
+          answer: 'Het stijgt, want dikkere draad bevat per meter meer metaal',
+          why: 'Dikkere draad heeft een grotere doorsnede, dus elke meter bevat meer metaal. Bij dezelfde draadsnelheid komt er elke minuut meer metaal in het smeltbad.',
         },
         {
-          q: 'Een MAG-las loopt op 28 V, 250 A en 350 mm per minuut. Warmte-inbreng = 0,8 × V × A × 60 / (snelheid × 1.000). Wat is de warmte-inbreng, in kJ/mm?',
-          number: 0.96,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: '28 × 250 × 60 = 420.000; / 350.000 = 1,2 kJ/mm booglasenergie; × 0,8 = 0,96 kJ/mm.',
+          q: 'Wat is de warmte-inbreng bij MAG ten opzichte van de booglasenergie?',
+          options: [
+            'Gelijk: de boogwarmte gaat helemaal het werkstuk in',
+            'Hoger, omdat de draad extra warmte meebrengt',
+            'Lager: de booglasenergie maal 0,8',
+            'Even hoog bij MAG en TIG, het proces maakt niet uit',
+          ],
+          answer: 'Lager: de booglasenergie maal 0,8',
+          why: 'Een deel van de boogwarmte gaat verloren aan de omgeving. Voor MAG rekent EN 1011-1 met een rendement van 0,8 en voor TIG met 0,6.',
         },
         {
           q: 'De lasser gaat van 400 naar 200 mm per minuut, met dezelfde volt en ampère. Wat gebeurt er met de warmte-inbreng?',
-          options: ['Die halveert', 'Die blijft gelijk', 'Die verdubbelt', 'Die wordt vier keer zo groot'],
+          options: [
+            'Die halveert',
+            'Die blijft gelijk',
+            'Die verdubbelt',
+            'Die wordt vier keer zo groot',
+          ],
           answer: 'Die verdubbelt',
           why: 'De warmte-inbreng is omgekeerd evenredig met de lassnelheid: half zo snel is twee keer zoveel warmte per mm.',
         },
         {
           q: 'Een lasser moet plaat van 1,5 mm verticaal tegen een wand lassen. Welke druppelovergang past?',
-          options: ['Sproeiboog', 'Kortsluitboog', 'Grote druppels met veel spatten', 'Maakt niet uit'],
-          answer: 'Kortsluitboog',
+          options: [
+            'Sproeiboog, met diepe inbranding',
+            'Kortsluitboog, met weinig warmte',
+            'Een boog met grote druppels en spatten',
+            'De boogsoort maakt voor dunne plaat niets uit',
+          ],
+          answer: 'Kortsluitboog, met weinig warmte',
           why: 'De kortsluitboog geeft weinig warmte en een klein, beheersbaar smeltbad: goed voor dunne plaat en lassen in positie.',
+        },
+        {
+          q: 'Een MAG-lasser ziet dat de las smal en hoog ligt met een korte boog. Aan welke knop draait hij om de boog langer en de las breder en platter te maken?',
+          options: [
+            'De spanning omhoog',
+            'De draadsnelheid omhoog',
+            'De lassnelheid omhoog',
+            'Het gasdebiet omhoog',
+          ],
+          answer: 'De spanning omhoog',
+          why: 'De spanning bepaalt de booglengte: een hogere spanning geeft een langere boog en dus een bredere, platte las. De draadsnelheid verandert vooral de stroom.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke knop aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Draadsnelheid', 'Bepaalt de stroom'],
+            ['Spanning', 'Bepaalt de booglengte'],
+            ['Lassnelheid', 'Bepaalt de warmte per millimeter naad'],
+            ['Vrije draadlengte', 'Het stukje draad tussen contactbuis en boog'],
+          ],
+          why: 'De draadsnelheid stuurt de stroom en de spanning de booglengte. De lassnelheid verdeelt de warmte over de naad en de vrije draadlengte is het draadstuk tussen contactbuis en boog.',
+        },
+        {
+          q: 'Wat hoort bij de sproeiboog? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De draad tikt telkens in het smeltbad',
+            'Hoge stroom en een argonrijk gas',
+            'Een fijne straal druppeltjes',
+            'Lassen boven het hoofd',
+          ],
+          answers: ['Hoge stroom en een argonrijk gas', 'Een fijne straal druppeltjes'],
+          why: 'De sproeiboog hoort bij hoge stroom en argonrijk gas, met een fijne druppelstraal en diepe inbranding. Het tikken van de draad en lassen in positie horen bij de kortsluitboog.',
         },
       ],
       situation: {
@@ -138,11 +388,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit welke knoppen een MAG-lasser heeft en waarom de lassnelheid zo belangrijk is.',
       terms: [
-        { term: 'Draadsnelheid', def: 'Hoeveel meter lasdraad per minuut de toorts in gaat; bij MAG bepaalt die de stroom.' },
-        { term: 'Kortsluitboog', def: 'Druppelovergang bij lage instellingen: de draad tikt steeds in het smeltbad. Weinig warmte, goed voor dunne plaat en lassen in positie.' },
-        { term: 'Sproeiboog', def: 'Druppelovergang bij hoge stroom: een fijne straal druppels, diepe inbranding, alleen vlak of horizontaal.' },
-        { term: 'Warmte-inbreng', def: 'Booglasenergie maal het procesrendement (0,8 MAG, 0,6 TIG): de warmte per mm die echt in het werkstuk komt, in kJ/mm.' },
-        { term: 'Neersmeltsnelheid', def: 'Hoeveel kilo lasmetaal er per uur bij komt; bepaalt hoe lang een meter las duurt.' },
+        {
+          term: 'Draadsnelheid',
+          def: 'Hoeveel meter lasdraad per minuut de toorts in gaat; bij MAG bepaalt die de stroom.',
+        },
+        {
+          term: 'Kortsluitboog',
+          def: 'Druppelovergang bij lage instellingen: de draad tikt steeds in het smeltbad. Weinig warmte, goed voor dunne plaat en lassen in positie.',
+        },
+        {
+          term: 'Sproeiboog',
+          def: 'Druppelovergang bij hoge stroom: een fijne straal druppels, diepe inbranding, alleen vlak of horizontaal.',
+        },
+        {
+          term: 'Warmte-inbreng',
+          def: 'Booglasenergie maal het procesrendement (0,8 MAG, 0,6 TIG): de warmte per mm die echt in het werkstuk komt, in kJ/mm.',
+        },
+        {
+          term: 'Neersmeltsnelheid',
+          def: 'Hoeveel kilo lasmetaal er per uur bij komt; bepaalt hoe lang een meter las duurt.',
+        },
       ],
     },
     {
@@ -153,50 +418,155 @@ export default {
       pre: [
         {
           q: 'Een lasmethode is gekwalificeerd op een proefplaat van 12 mm. Mag je er zonder meer platen van 30 mm mee lassen?',
-          options: ['Ja, een lasmethode geldt voor elke dikte', 'Nee, de kwalificatie dekt een diktebereik, en 30 mm valt erbuiten', 'Ja, als de lasser ervaren is', 'Alleen met een andere draad'],
-          answer: 'Nee, de kwalificatie dekt een diktebereik, en 30 mm valt erbuiten',
+          options: [
+            'Ja, een lasmethode geldt voor elke dikte',
+            'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
+            'Ja, zolang de lasser ervaren is',
+            'Alleen als je een andere draad neemt',
+          ],
+          answer: 'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
           why: 'Een kwalificatie geldt voor een bereik rond de geteste situatie, voor dikte tot zo’n twee keer de proefplaat.',
         },
       ],
-      teach: [
-        'Of een las sterk en taai genoeg is, kun je achteraf niet volledig meten. Daarom leggen normen het vooraf vast. Een voorlopige lasmethode, de pLMB, beschrijft hoe je het wilt doen. Daarmee wordt een proefstuk gelast en getest volgens ISO 15614-1: visueel, NDO (niet-destructief onderzoek), trek-, buig- en macroproeven, soms kerfslag (impact test) en hardheid.\n\nKeurt het lab het goed, dan heb je een LMK, het testbewijs. Daaruit volgt de LMB (ISO 15609-1), het recept bij de werkplek. Voor licht werk bestaan kortere routes, zoals een standaardlasmethode (ISO 15612).',
-        'Een LMK geldt niet voor alles. Elke essentiële variabele, zoals proces, materiaalgroep, toevoegmateriaal, gas, positie, dikte en voorwarmen, heeft een geldigheidsgebied rond de geteste waarde. Ga je erbuiten, dan moet er een nieuwe test komen.\n\nVoorbeelden uit ISO 15614-1 (2017): een stompe proeflas in meerdere lagen dekt tot twee keer de proefdikte; een plaat van 12 mm dekt 3 tot 24 mm. Zijn er kerfslageisen, dan mag de warmte-inbreng tot 25% boven de test; met hardheidseisen tot 25% eronder.',
-        'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
-        'De lascoördinator (ISO 14731) is verantwoordelijk voor dit papierwerk: welke LMB bij welke las hoort, welke lasser welke las mag maken, welk materiaal en toevoegmateriaal er op de vloer ligt. Onder EN 1090-2 is hij verplicht vanaf uitvoeringsklasse EXC2, de tweede van vier strengheidsklassen voor staalconstructies.\n\nEen las die er goed uitziet maar niet gedekt is door een LMB of een geldig certificaat, kan bij een audit worden afgekeurd. Vraag dus: welke LMB hoort bij deze las, welke LMK zit erachter, en wie mag hem maken?',
+      parts: [
+        {
+          id: 'route',
+          title: 'Van proefstuk naar lasmethode',
+          teach: [
+            'Of een las sterk en taai genoeg is, kun je achteraf niet volledig meten. Daarom leggen normen het vooraf vast. Een voorlopige lasmethode, de pLMB, beschrijft hoe je het wilt doen. Daarmee wordt een proefstuk gelast en getest volgens ISO 15614-1: visueel, NDO (niet-destructief onderzoek), trek-, buig- en macroproeven, soms kerfslag (impact test) en hardheid.\n\nKeurt het lab het goed, dan heb je een LMK, het testbewijs. Daaruit volgt de LMB (ISO 15609-1), het recept bij de werkplek. Voor licht werk bestaan kortere routes, zoals een standaardlasmethode (ISO 15612).',
+          ],
+          why: [
+            'Je kunt een las achteraf niet volledig doormeten zonder hem kapot te maken. Daarom bewijs je vooraf op een proefstuk dat de methode een goede las geeft, en leg je die methode dan vast als recept.',
+          ],
+          simpler: [
+            'Een restaurant proefkookt een nieuw gerecht voordat het recept op de kaart komt. Zo gaat het met een lasmethode: eerst een proefstuk en testen, daarna het goedgekeurde recept naast de lasplek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'range',
+          title: 'Waar een LMK voor geldt',
+          teach: [
+            'Een LMK geldt niet voor alles. Elke essentiële variabele, zoals proces, materiaalgroep, toevoegmateriaal, gas, positie, dikte en voorwarmen, heeft een geldigheidsgebied rond de geteste waarde. Ga je erbuiten, dan moet er een nieuwe test komen.\n\nVoorbeelden uit ISO 15614-1 (2017): een stompe proeflas in meerdere lagen dekt tot twee keer de proefdikte; een plaat van 12 mm dekt 3 tot 24 mm. Zijn er kerfslageisen, dan mag de warmte-inbreng tot 25% boven de test; met hardheidseisen tot 25% eronder.',
+          ],
+          why: [
+            'Een proef bewijst alleen wat is getest en ongeveer wat daar dichtbij ligt. Ga je ver buiten dikte, gas of warmte van het proefstuk, dan weet niemand of de las nog sterk en taai genoeg is.',
+          ],
+          simpler: [
+            'Een jas in maat M past ook een beetje groter of kleiner, maar niet iemand die er veel groter of kleiner is. Een LMK werkt zo: hij dekt een bereik rond wat getest is, en daarbuiten moet je opnieuw passen.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'welder',
+          title: 'De gekwalificeerde lasser',
+          teach: [
+            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
+          ],
+          why: [
+            'Een lasser is alleen bewezen goed voor het proces, materiaal en de positie waarin hij examen deed. Blijft hij lang weg van dat werk, dan is dat bewijs verouderd en moet het opnieuw worden bevestigd.',
+          ],
+          simpler: [
+            'Met een rijbewijs mag je wat je geleerd hebt, maar wie jarenlang niet reed, moet weer oefenen. Een lassercertificaat vervalt op dezelfde manier als het werk waarvoor het is behaald te lang niet wordt gedaan.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'coordinator',
+          title: 'De lascoördinator en de audit',
+          teach: [
+            'De lascoördinator (ISO 14731) is verantwoordelijk voor dit papierwerk: welke LMB bij welke las hoort, welke lasser welke las mag maken, welk materiaal en toevoegmateriaal er op de vloer ligt. Onder EN 1090-2 is hij verplicht vanaf uitvoeringsklasse EXC2, de tweede van vier strengheidsklassen voor staalconstructies.\n\nEen las die er goed uitziet maar niet gedekt is door een LMB of een geldig certificaat, kan bij een audit worden afgekeurd. Vraag dus: welke LMB hoort bij deze las, welke LMK zit erachter, en wie mag hem maken?',
+          ],
+          why: [
+            'Een las is alleen gedekt als methode, lasser en materiaal alle drie passen bij wat gekwalificeerd is. De coördinator koppelt elke las aan LMB, certificaat en materiaal, zodat een auditor de keten kan volgen.',
+          ],
+          simpler: [
+            'Bij de paspoortcontrole vergelijkt een douanier de pas met de persoon en het visum met de reis. De lascoördinator doet dat bij elke las: past de lasser, het materiaal en het recept bij elkaar, en klopt het op papier?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een LMK is gemaakt op een proefplaat van 12 mm S355, het gangbare constructiestaal, MAG, met een gemeten warmte-inbreng van 1,2 kJ/mm. De klant eist kerfslagwaarden (taaiheid, gemeten door gekerfde proefstaafjes stuk te slaan) bij −20 °C. Een nieuwe order vraagt platen van 22 mm, en de lassers willen op 1,6 kJ/mm lassen om minder lagen te hoeven leggen.\n\nDikte: de LMK dekt 3 tot 24 mm, dus de 22 mm is gedekt. Warmte-inbreng: met kerfslageisen mag je tot 25% boven de test, en dat is hier 1,5 kJ/mm.',
+            ask: 'Is 1,6 kJ/mm gedekt, en wat zijn de opties?',
+            reveal: 'Nee. 1,6 ligt boven de grens van 1,5 kJ/mm. Optie één: lassen binnen 1,5 kJ/mm, met een lagenplan dat daar past. Optie twee: een nieuwe LMK op hogere warmte-inbreng, met een proefplaat en labtests die weken kosten. De keuze hangt af van hoeveel lagen het scheelt en hoe snel de order moet starten.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een LMK is gemaakt op een proefplaat van 12 mm S355, het gangbare constructiestaal, MAG, met een gemeten warmte-inbreng van 1,2 kJ/mm. De klant eist kerfslagwaarden (taaiheid, gemeten door gekerfde proefstaafjes stuk te slaan) bij −20 °C. Een nieuwe order vraagt platen van 22 mm, en de lassers willen op 1,6 kJ/mm lassen om minder lagen te hoeven leggen.\n\nDikte: het bereik is 3 tot 2 × 12 = 24 mm. De 22 mm is gedekt.\n\nWarmte-inbreng: met kerfslageisen mag je tot 25% boven de test.',
-        ask: 'Is 1,6 kJ/mm gedekt, en wat zijn de opties?',
-        reveal: 'Nee. De bovengrens is 1,2 × 1,25 = 1,5 kJ/mm, en 1,6 valt erbuiten. Optie één: lassen binnen 1,5 kJ/mm, met een lagenplan dat daar past. Optie twee: een nieuwe LMK op hogere warmte-inbreng, met een proefplaat en labtests die weken kosten. De keuze hangt af van hoeveel lagen het scheelt en hoe snel de order moet starten.',
-      },
       said: 'Wat engineers zeggen: “Die LMB is gekwalificeerd op twaalf millimeter, dus we zijn gedekt tot vierentwintig. Deze order is dertig: dan hebben we eerst een nieuwe proefplaat nodig, niet achteraf.”',
       recall: [
         {
-          q: 'Een stompe proefplaat van 15 mm, gelast in meerdere lagen, is gekwalificeerd volgens ISO 15614-1. Tot welke plaatdikte dekt de LMK, in mm?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'mm',
-          why: 'De bovengrens is twee keer de proefdikte: 2 × 15 = 30 mm.',
+          q: 'Een LMK is gemaakt op een stompe proefplaat in meerdere lagen. Welke plaat valt buiten het diktebereik?',
+          options: [
+            'Een plaat die iets dunner is dan de proefplaat',
+            'Een plaat die iets dikker is dan de proefplaat',
+            'Een plaat die ruim drie keer zo dik is als de proefplaat',
+            'Een plaat van dezelfde dikte als de proefplaat',
+          ],
+          answer: 'Een plaat die ruim drie keer zo dik is als de proefplaat',
+          why: 'Het bereik loopt tot ongeveer twee keer de proefdikte, dus een plaat van ruim drie keer die dikte valt er ver buiten.',
         },
         {
-          q: 'De LMK is gelast op 1,4 kJ/mm warmte-inbreng en er gelden kerfslageisen. Wat is de hoogste warmte-inbreng die je mag gebruiken, in kJ/mm?',
-          number: 1.75,
-          tolerance: 0.02,
-          unit: 'kJ/mm',
-          why: 'Met kerfslageisen mag je tot 25% boven de test: 1,4 × 1,25 = 1,75 kJ/mm.',
+          q: 'De proefplaat is gelast op een bepaalde warmte-inbreng en er gelden kerfslageisen. Hoe zit het met de warmte-inbreng in productie?',
+          options: [
+            'Mag niet hoger dan een kwart boven de testwaarde',
+            'Mag vrij hoger, want warmte maakt de las sterker',
+            'Moet gelijk zijn aan de warmte-inbreng van de proef',
+            'Telt niet mee voor de kwalificatie',
+          ],
+          answer: 'Mag niet hoger dan een kwart boven de testwaarde',
+          why: 'Meer warmte maakt de las en WBZ grover en minder taai. Met kerfslageisen laat ISO 15614-1 daarom hooguit zo’n 25% boven de testwaarde toe.',
         },
         {
           q: 'Een lasser met een ISO 9606-1-certificaat heeft acht maanden niet met dit proces gelast. Wat betekent dat?',
-          options: ['Het certificaat blijft geldig tot de einddatum', 'Het certificaat is vervallen; hij moet opnieuw kwalificeren', 'Alleen de lascoördinator moet bijtekenen', 'Hij mag alleen nog hechtlassen'],
-          answer: 'Het certificaat is vervallen; hij moet opnieuw kwalificeren',
+          options: [
+            'Het certificaat blijft geldig tot de einddatum',
+            'Het is vervallen: hij moet opnieuw kwalificeren',
+            'De lascoördinator tekent bij en dan is het goed',
+            'Hij mag nog hechtlassen, meer niet',
+          ],
+          answer: 'Het is vervallen: hij moet opnieuw kwalificeren',
           why: 'Het certificaat moet elke zes maanden bevestigd worden; wie langer dan zes maanden niet binnen het bereik last, verliest het.',
         },
         {
           q: 'De productie wil van argon met 18% CO₂ overstappen op zuiver CO₂ bij een gekwalificeerde lasmethode. Wat checkt de lasingenieur?',
-          options: ['Niets, gas is gas', 'Alleen de prijs per fles', 'Of het gas een essentiële variabele is en de nieuwe gasgroep buiten het geldigheidsgebied valt', 'Of de lassers het gas prettig vinden'],
-          answer: 'Of het gas een essentiële variabele is en de nieuwe gasgroep buiten het geldigheidsgebied valt',
+          options: [
+            'Niets: het gas hoort niet bij de lasmethode',
+            'Of de lasstroom nog dezelfde is',
+            'Of de andere gasgroep buiten de LMK valt',
+            'Of het nieuwe gas goedkoper is per fles',
+          ],
+          answer: 'Of de andere gasgroep buiten de LMK valt',
           why: 'Het beschermgas is een essentiële variabele; een andere gasgroep vraagt vaak een nieuwe kwalificatie.',
+        },
+        {
+          q: 'Zet de route van een nieuwe lasmethode in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Een voorlopige lasmethode (pLMB) opstellen',
+            'Een proefstuk lassen volgens die methode',
+            'Het proefstuk in het lab testen',
+            'Bij goedkeuring de LMK en de LMB vastleggen',
+          ],
+          why: 'Je schrijft eerst op hoe je wilt lassen, last daarmee een proefstuk en laat het testen. Pas bij goedkeuring leg je het bewijs (de LMK) en het recept (de LMB) vast.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat wil je weten voordat een las gedekt is door het papierwerk? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Of de las visueel mooi is',
+            'Welke lasmethode (LMB) bij deze las hoort',
+            'Welke kwalificatie (LMK) erachter zit',
+            'Welke toorts de lasser gebruikt',
+            'Welke lasser deze las mag maken',
+          ],
+          answers: [
+            'Welke lasmethode (LMB) bij deze las hoort',
+            'Welke kwalificatie (LMK) erachter zit',
+            'Welke lasser deze las mag maken',
+          ],
+          why: 'Gedekt betekent dat de las bij een LMB hoort, dat een LMK die LMB onderbouwt en dat de lasser gekwalificeerd is voor deze las. Uiterlijk of toortskleur zegt daar niets over.',
         },
       ],
       situation: {
@@ -211,11 +581,26 @@ export default {
       },
       sayIt: 'Leg een directeur in 60 seconden uit waarom een goede las ook goed op papier moet staan.',
       terms: [
-        { term: 'pLMB', def: 'Voorlopige lasmethodebeschrijving (Engels pWPS): het recept dat je wilt testen, vóór de kwalificatie.' },
-        { term: 'Essentiële variabele', def: 'Een instelling of omstandigheid die, als je hem buiten het bereik verandert, een nieuwe kwalificatie vraagt: proces, materiaal, dikte, gas, positie.' },
-        { term: 'Geldigheidsgebied', def: 'Het bereik rond de geteste situatie waarvoor een LMK of lasserscertificaat geldt.' },
-        { term: 'ISO 9606-1', def: 'Norm voor het kwalificeren van lassers voor staal, per proces, materiaal, positie en dikte.' },
-        { term: 'Lascoördinator', def: 'Degene die verantwoordelijk is voor de laskwaliteit: lasmethodes, lassers, materialen (ISO 14731).' },
+        {
+          term: 'pLMB',
+          def: 'Voorlopige lasmethodebeschrijving (Engels pWPS): het recept dat je wilt testen, vóór de kwalificatie.',
+        },
+        {
+          term: 'Essentiële variabele',
+          def: 'Een instelling of omstandigheid die, als je hem buiten het bereik verandert, een nieuwe kwalificatie vraagt: proces, materiaal, dikte, gas, positie.',
+        },
+        {
+          term: 'Geldigheidsgebied',
+          def: 'Het bereik rond de geteste situatie waarvoor een LMK of lasserscertificaat geldt.',
+        },
+        {
+          term: 'ISO 9606-1',
+          def: 'Norm voor het kwalificeren van lassers voor staal, per proces, materiaal, positie en dikte.',
+        },
+        {
+          term: 'Lascoördinator',
+          def: 'Degene die verantwoordelijk is voor de laskwaliteit: lasmethodes, lassers, materialen (ISO 14731).',
+        },
       ],
     },
     {
@@ -227,35 +612,107 @@ export default {
       pre: [
         {
           q: 'Waarom krijgt dikke plaat eerder harde, scheurgevoelige lassen dan dunne plaat, bij dezelfde warmte-inbreng?',
-          options: ['Dikke plaat is van slechter staal', 'De massa trekt de warmte snel weg, dus de las koelt sneller af', 'Dikke plaat wordt altijd met TIG gelast', 'Dikke plaat bevat meer zink'],
-          answer: 'De massa trekt de warmte snel weg, dus de las koelt sneller af',
+          options: [
+            'Dikke plaat is meestal van minder goed staal',
+            'De massa trekt warmte weg, dus de las koelt sneller af',
+            'Dikke plaat vraagt meer stroom en wordt daardoor hard',
+            'Dikke plaat neemt meer waterstof op uit de lucht',
+          ],
+          answer: 'De massa trekt warmte weg, dus de las koelt sneller af',
           why: 'Meer koud metaal rond de las werkt als koellichaam; snel afkoelen geeft een harde structuur.',
         },
       ],
-      teach: [
-        'Het staal naast de las, de WBZ (warmtebeïnvloede zone), wordt in seconden heet en koelt dan af. Hoe snel, bepaalt wat je krijgt. Engineers meten dat met t8/5: de tijd in seconden waarin de las afkoelt van 800 naar 500 °C.\n\nIs t8/5 kort, dan vormt zich martensiet: een hard, bros soort staal dat makkelijk scheurt. Is t8/5 heel lang, dan wordt de WBZ zacht en verliest hij taaiheid. Meer warmte-inbreng en voorwarmen verlengen t8/5; dikke plaat verkort hem, omdat de massa de warmte wegtrekt.',
-        'Hoe snel een staal hard wordt, vat je samen in het koolstofequivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in procent van het materiaalcertificaat (EN 1011-2 methode A).\n\nEen waterstofscheur heeft waterstof, een harde structuur en spanning tegelijk nodig; haal er één weg (droog waterstofarm toevoegmateriaal, voorwarmen, minder inklemming) en hij komt niet. Hij kan dagen later komen, dus de controle wacht een wachttijd af, vaak 16 tot 48 uur. EN 1011-2 bepaalt het voorwarmen uit CEV, dikte, waterstof en warmte-inbreng.',
-        'Austenitisch rvs, zoals 304 en 316, wordt niet hard en kent geen waterstofscheuren. Het zet wel zo’n 40% meer uit dan gewoon staal en geleidt warmte slecht, dus het trekt flink krom. Houd de tussenlaagtemperatuur laag, de temperatuur van de las voordat de volgende laag erop gaat; vaak geldt een maximum rond 150 °C.\n\nAanloopkleuren, de blauwe en bruine verkleuring naast de las, moeten eraf door beitsen (pickling) of borstelen, anders roest het daar. Pijp wordt aan de binnenkant met argon gespoeld.',
-        'Aluminium geleidt warmte goed en heeft een oxidehuid die pas rond 2.050 °C smelt, ver boven het metaal (660 °C): borstelen en ontvetten vlak voor het lassen. Vocht geeft poriën.\n\nVeredelde legeringen zoals 6082-T6 verliezen in de WBZ flink sterkte: ontwerpers rekenen daar volgens Eurocode 9 met ongeveer de helft van de vloeigrens. Een extra las “voor de zekerheid” maakt een aluminium frame dus zwakker. Vraag bij elk lastig materiaal: welke norm bepaalt het voorwarmen, en wie heeft dat uitgerekend?',
+      parts: [
+        {
+          id: 'cooling',
+          title: 'Afkoeltijd en harde structuur',
+          teach: [
+            'Het staal naast de las, de WBZ (warmtebeïnvloede zone), wordt in seconden heet en koelt dan af. Hoe snel, bepaalt wat je krijgt. Engineers meten dat met t8/5: de tijd in seconden waarin de las afkoelt van 800 naar 500 °C.\n\nIs t8/5 kort, dan vormt zich martensiet: een hard, bros soort staal dat makkelijk scheurt. Is t8/5 heel lang, dan wordt de WBZ zacht en verliest hij taaiheid. Meer warmte-inbreng en voorwarmen verlengen t8/5; dikke plaat verkort hem, omdat de massa de warmte wegtrekt.',
+          ],
+          why: [
+            'Staal dat snel afkoelt, krijgt geen tijd om zacht te blijven en vormt een harde, brosse structuur. Dikke plaat trekt de warmte snel weg en koelt dus sneller dan dunne plaat, ook bij dezelfde warmte-inbreng.',
+          ],
+          simpler: [
+            'Hete karamel die je op een koude plaat giet, wordt snel hard en breekt als glas. Laat je hem langzaam afkoelen, dan blijft hij taaier. Zo gedraagt de las zich: hoe sneller hij afkoelt, hoe harder en brosser hij wordt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hydrogen',
+          title: 'Waterstofscheuren en CEV',
+          teach: [
+            'Hoe snel een staal hard wordt, vat je samen in het koolstofequivalent: CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15, in procent van het materiaalcertificaat (EN 1011-2 methode A).\n\nEen waterstofscheur heeft waterstof, een harde structuur en spanning tegelijk nodig; haal er één weg (droog waterstofarm toevoegmateriaal, voorwarmen, minder inklemming) en hij komt niet. Hij kan dagen later komen, dus de controle wacht een wachttijd af, vaak 16 tot 48 uur. EN 1011-2 bepaalt het voorwarmen uit CEV, dikte, waterstof en warmte-inbreng.',
+          ],
+          why: [
+            'Waterstof uit vocht en toevoegmateriaal lost op in het hete staal en trekt naar de harde zone. Daar bouwt het druk op en scheurt het harde materiaal onder spanning, soms pas na dagen.',
+          ],
+          simpler: [
+            'Een vuur heeft brandstof, zuurstof en hitte nodig. Haal er één weg en het dooft. Een waterstofscheur is hetzelfde: hij heeft waterstof, een harde structuur en spanning tegelijk nodig, en zonder één ervan komt hij niet.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'stainless',
+          title: 'Austenitisch rvs lassen',
+          teach: [
+            'Austenitisch rvs, zoals 304 en 316, wordt niet hard en kent geen waterstofscheuren. Het zet wel zo’n 40% meer uit dan gewoon staal en geleidt warmte slecht, dus het trekt flink krom. Houd de tussenlaagtemperatuur laag, de temperatuur van de las voordat de volgende laag erop gaat; vaak geldt een maximum rond 150 °C.\n\nAanloopkleuren, de blauwe en bruine verkleuring naast de las, moeten eraf door beitsen (pickling) of borstelen, anders roest het daar. Pijp wordt aan de binnenkant met argon gespoeld.',
+          ],
+          why: [
+            'Austenitisch rvs heeft een structuur die niet hard wordt, dus waterstofscheuren blijven weg. Het zet echter veel uit en geleidt warmte slecht, zodat de warmte lokaal blijft hangen en het werkstuk krom trekt.',
+          ],
+          simpler: [
+            'Hou een plastic liniaal boven een kaarsvlam en hij buigt alleen op de plek waar de warmte komt, want plastic geleidt warmte slecht. Rvs doet dat in mindere mate ook. Daarom houd je de warmte laag en wacht je tussen de lagen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'aluminium',
+          title: 'Aluminium lassen',
+          teach: [
+            'Aluminium geleidt warmte goed en heeft een oxidehuid die pas rond 2.050 °C smelt, ver boven het metaal (660 °C): borstelen en ontvetten vlak voor het lassen. Vocht geeft poriën.\n\nVeredelde legeringen zoals 6082-T6 verliezen in de WBZ flink sterkte: ontwerpers rekenen daar volgens Eurocode 9 met ongeveer de helft van de vloeigrens. Een extra las “voor de zekerheid” maakt een aluminium frame dus zwakker. Vraag bij elk lastig materiaal: welke norm bepaalt het voorwarmen, en wie heeft dat uitgerekend?',
+          ],
+          why: [
+            'Aluminium is bedekt met een oxidehuid die pas veel boven het metaal zelf smelt, dus die moet er vooraf af. De veredeling die sterkte geeft, verdwijnt door de lashitte in de WBZ, en dus is die zone zwakker.',
+          ],
+          simpler: [
+            'Op afgekoelde vla zit een vliesje dat je eraf haalt voordat je de vla eronder eet. Aluminium heeft zo’n vlies, een oxidelaag die niet meesmelt, dus je borstelt en ontvet vlak voor het lassen. En de warmte maakt de zone naast de las zwakker.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'Voorwarmen bij een dikke ligger',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een kraanbouwer last ligger-flenzen van 40 mm S355. Het materiaalcertificaat geeft: C 0,17%, Mn 1,50%, Cr + Mo + V samen 0,10%, Ni + Cu samen 0,30%.\n\nCEV = 0,17 + 1,50/6 + 0,10/5 + 0,30/15.',
+            ask: 'Wat is de CEV, en wat betekent dat voor deze dikke plaat?',
+            reveal: 'CEV = 0,17 + 0,25 + 0,02 + 0,02 = 0,46. Dat is hoog voor S355, en met 40 mm plaat vraagt EN 1011-2 vrijwel zeker voorwarmen. Voorwarmen kost branders, gas en tijd per ligger. EN 1011-2 laat je ruilen: een waterstofarmere draad of een hogere warmte-inbreng binnen de LMB kan de voorwarmtemperatuur verlagen. Vraag de lasingenieur de berekening te laten zien.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kraanbouwer last ligger-flenzen van 40 mm S355. Het materiaalcertificaat geeft: C 0,17%, Mn 1,50%, Cr + Mo + V samen 0,10%, Ni + Cu samen 0,30%.\n\nCEV = 0,17 + 1,50/6 + 0,10/5 + 0,30/15.',
-        ask: 'Wat is de CEV, en wat betekent dat voor deze dikke plaat?',
-        reveal: 'CEV = 0,17 + 0,25 + 0,02 + 0,02 = 0,46. Dat is hoog voor S355, en met 40 mm plaat vraagt EN 1011-2 vrijwel zeker voorwarmen. Voorwarmen kost branders, gas en tijd per ligger. EN 1011-2 laat je ruilen: een waterstofarmere draad of een hogere warmte-inbreng binnen de LMB kan de voorwarmtemperatuur verlagen. Vraag de lasingenieur de berekening te laten zien.',
-      },
       said: 'Wat engineers zeggen: “Het is S690, die WBZ wordt snel hard. Voorwarmen blijft, draad uit de droogkast, en niet testen voordat de wachttijd voorbij is.”',
       recall: [
         {
-          q: 'Een staal heeft C 0,20%, Mn 1,20%, Cr + Mo + V = 0,15% en Ni + Cu = 0,15%. CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15. Wat is de CEV?',
-          number: 0.44,
-          tolerance: 0.01,
-          unit: '',
-          why: '0,20 + 0,20 + 0,03 + 0,01 = 0,44.',
+          q: 'Wat zegt het koolstofequivalent (CEV) van een staal?',
+          options: [
+            'Hoeveel koolstof het staal in totaal bevat',
+            'Hoe sterk het staal is bij kamertemperatuur',
+            'Hoe makkelijk het staal hard wordt bij afkoelen',
+            'Hoeveel waterstof het staal opneemt bij het lassen',
+          ],
+          answer: 'Hoe makkelijk het staal hard wordt bij afkoelen',
+          why: 'Het koolstofequivalent telt koolstof en andere legeringselementen bij elkaar op, gewogen naar hoeveel elk het harden bevordert. Een hogere waarde betekent een hardere, scheurgevoeliger WBZ.',
         },
         {
-          q: 'Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
-          options: ['Waterstof, een harde structuur en spanning', 'Hoge stroom, lage spanning en tocht', 'Zink, olie en vocht', 'Dunne plaat, TIG en argon'],
+          q: 'Een lasingenieur zoekt waarom een las dagen na het lassen scheurde. Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
+          options: [
+            'Waterstof, een harde structuur en spanning',
+            'Zuurstof, een harde structuur en spanning',
+            'Waterstof, een zachte structuur en spanning',
+            'Een harde structuur, voorwarmen en droge draad',
+          ],
           answer: 'Waterstof, een harde structuur en spanning',
           why: 'Haal er één weg, met droog toevoegmateriaal, voorwarmen of minder inklemming, en de scheur komt niet.',
         },
@@ -267,9 +724,56 @@ export default {
         },
         {
           q: 'Een frame van aluminium 6082-T6 wordt gelast. Hoe sterk is de WBZ?',
-          options: ['Even sterk als het basismateriaal', 'Sterker, door de warmte', 'Flink zwakker: ontwerpers rekenen met ongeveer de helft', 'Alleen zwakker bij TIG'],
-          answer: 'Flink zwakker: ontwerpers rekenen met ongeveer de helft',
+          options: [
+            'Even sterk als het basismateriaal',
+            'Sterker, door de warmte',
+            'Flink zwakker, ongeveer de helft',
+            'Zwakker bij TIG, maar niet bij MIG',
+          ],
+          answer: 'Flink zwakker, ongeveer de helft',
           why: 'De warmte maakt de veredeling deels ongedaan; Eurocode 9 rekent voor 6082-T6 met ongeveer de helft van de vloeigrens.',
+        },
+        {
+          q: 'Wat geldt voor het lassen van austenitisch rvs zoals 304 en 316? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aanloopkleuren naast de las zijn onschadelijk',
+            'Het wordt niet hard en kent geen waterstofscheuren',
+            'Het zet flink uit en geleidt warmte slecht, dus het trekt krom',
+            'De tussenlaagtemperatuur moet laag blijven',
+            'Een pijp wordt aan de binnenkant met argon gespoeld',
+          ],
+          answers: [
+            'Het wordt niet hard en kent geen waterstofscheuren',
+            'Het zet flink uit en geleidt warmte slecht, dus het trekt krom',
+            'De tussenlaagtemperatuur moet laag blijven',
+            'Een pijp wordt aan de binnenkant met argon gespoeld',
+          ],
+          why: 'Austenitisch rvs wordt niet hard, maar zet veel uit en geleidt slecht, dus je houdt de tussenlaagtemperatuur laag. Aanloopkleuren moeten eraf en de binnenkant van een pijp spoel je met argon.',
+        },
+        {
+          q: 'Een bedrijf last dikke plaat van een staal met een lager CEV dan S355. Wat verandert er voor het voorwarmen?',
+          options: [
+            'Minder voorwarmen nodig, omdat het staal minder snel hard wordt',
+            'Meer voorwarmen nodig, omdat een lage CEV meer waterstof geeft',
+            'Hetzelfde, want de dikte beslist over het voorwarmen',
+            'Het voorwarmen vervalt, ook bij dikke plaat',
+          ],
+          answer: 'Minder voorwarmen nodig, omdat het staal minder snel hard wordt',
+          why: 'De CEV zegt hoe snel een staal hard wordt. Een lagere CEV geeft een zachtere WBZ, dus EN 1011-2 vraagt dan een lagere voorwarmtemperatuur of helemaal geen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderwerp aan wat je erbij moet weten.',
+          kind: 'match',
+          pairs: [
+            ['Dikke plaat', 'De massa trekt de warmte weg, dus de las koelt snel af'],
+            ['Waterstofscheur', 'Kan dagen later komen, dus de controle wacht een wachttijd'],
+            ['Austenitisch rvs', 'Wordt niet hard, maar trekt flink krom'],
+            ['Aluminium 6082-T6', 'Verliest sterkte in de WBZ'],
+          ],
+          why: 'Dikke plaat koelt snel, een waterstofscheur kan laat komen, rvs trekt krom zonder te harden en veredeld aluminium wordt in de WBZ zwakker.',
         },
       ],
       situation: {
@@ -284,11 +788,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom dik staal wordt voorgewarmd en wat er gebeurt als je het overslaat.',
       terms: [
-        { term: 't8/5', def: 'De afkoeltijd van de las van 800 naar 500 °C, in seconden; kort betekent hard en scheurgevoelig.' },
-        { term: 'Martensiet', def: 'Hard, bros soort staal dat ontstaat als staal snel afkoelt.' },
-        { term: 'Koolstofequivalent', def: 'CEV: één getal voor hoe snel een staal hard wordt bij lassen, uit koolstof en legeringselementen.' },
-        { term: 'Tussenlaagtemperatuur', def: 'De temperatuur van de las vlak voordat de volgende laag erop gaat; vaak met een minimum en een maximum.' },
-        { term: 'Aanloopkleuren', def: 'Blauwe en bruine verkleuring naast een rvs-las; moet eraf, anders roest het daar.' },
+        {
+          term: 't8/5',
+          def: 'De afkoeltijd van de las van 800 naar 500 °C, in seconden; kort betekent hard en scheurgevoelig.',
+        },
+        {
+          term: 'Martensiet',
+          def: 'Hard, bros soort staal dat ontstaat als staal snel afkoelt.',
+        },
+        {
+          term: 'Koolstofequivalent',
+          def: 'CEV: één getal voor hoe snel een staal hard wordt bij lassen, uit koolstof en legeringselementen.',
+        },
+        {
+          term: 'Tussenlaagtemperatuur',
+          def: 'De temperatuur van de las vlak voordat de volgende laag erop gaat; vaak met een minimum en een maximum.',
+        },
+        {
+          term: 'Aanloopkleuren',
+          def: 'Blauwe en bruine verkleuring naast een rvs-las; moet eraf, anders roest het daar.',
+        },
       ],
     },
     {
@@ -305,17 +824,77 @@ export default {
           why: 'Een body-in-white (de kale carrosserie voor het lakken) heeft meestal duizenden laspunten, bijna allemaal door robots gezet.',
         },
       ],
-      teach: [
-        'Weerstandspuntlassen verbindt twee of drie overlappende stalen platen op losse punten, als steken. Een lastang, een zware tang aan een robot, knijpt de platen tussen twee koperen elektroden en stuurt er een enorme stroom doorheen: 8 tot 12 kA (8.000 tot 12.000 ampère), gedurende 200 tot 400 milliseconden.\n\nHet metaal biedt weerstand en wordt heet waar de platen elkaar raken, tot er een laslens ontstaat: een lensje gesmolten metaal van zo’n 4 tot 7 mm doorsnede dat stolt tot de las. Geen toevoegmateriaal, geen gas.',
-        'De body-in-white, de kale carrosserie voor het lakken, telt 4.000 tot 5.000 laspunten. Op de vloer zie je vonkenregens en hoor je bij elk punt een scherpe klak; om de paar honderd punten zwaait de tang naar de kappenfrees, een kleine frees die de koperen kappen weer in vorm snijdt.\n\nPuntlassen is snel (minder dan een seconde per punt), goedkoop en vraagt geen geschoolde lasser. Maar het werkt alleen op overlappende plaat, meestal 0,6 tot 3 mm dik, en van buiten zie je niet of een punt goed is.',
-        'Drie hoofdinstellingen: stroom, lastijd en elektrodekracht, hoe hard de tang knijpt: zo’n 2 tot 4 kN (kilonewton; 1 kN is ongeveer het gewicht van 100 kg). Warmte = stroom² × weerstand × tijd, dus de stroom telt in het kwadraat: 10% meer stroom geeft zo’n 21% meer warmte.\n\nTe weinig warmte geeft een kleine lens of geen: een plakpunt dat er goed uitziet maar niets houdt. Te veel geeft uitspatten: vonken van weggeslingerd gesmolten metaal, diepe deuken en een zwakkere verbinding.',
-        'De lensdiameter is de kwaliteitsmaat. Een gangbare vuistregel: de lens moet minstens 4√t zijn, met t de dikte van de dunste plaat in mm. Voor 1 mm plaat is dat 4 mm; voor 2 mm plaat zo’n 5,7 mm. Autobouwers verschillen: sommige eisen 5√t, dus kijk in de specificatie.\n\nDe maat ken je alleen door proefstukken uit elkaar te breken (beitel- of peeltest) of door met ultrageluid te meten. Vraag dus: hoe vaak controleren we de lenzen per robot, en wat gebeurt er als er een te klein is?',
-        'De koperen kappen slijten: ze paddenstoelen uit, worden platter en breder, zodat dezelfde stroom zich over een groter vlak verdeelt. De stroom per mm² kapvlak, de stroomdichtheid, daalt en de lens krimpt.\n\nTwee tegenmaatregelen: een stepper, een besturingsfunctie die de stroom verhoogt naarmate het aantal punten oploopt, en kappenfrezen, waarbij een kleine frees de kappen weer in vorm snijdt. Op verzinkt (met zink tegen roest beschermd) staal vaak zo’n om de 200 punten, omdat zink het koper aantast.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat puntlassen is',
+          teach: [
+            'Weerstandspuntlassen verbindt twee of drie overlappende stalen platen op losse punten, als steken. Een lastang, een zware tang aan een robot, knijpt de platen tussen twee koperen elektroden en stuurt er een enorme stroom doorheen: 8 tot 12 kA (8.000 tot 12.000 ampère), gedurende 200 tot 400 milliseconden.\n\nHet metaal biedt weerstand en wordt heet waar de platen elkaar raken, tot er een laslens ontstaat: een lensje gesmolten metaal van zo’n 4 tot 7 mm doorsnede dat stolt tot de las. Geen toevoegmateriaal, geen gas.',
+            'De body-in-white, de kale carrosserie voor het lakken, telt 4.000 tot 5.000 laspunten. Op de vloer zie je vonkenregens en hoor je bij elk punt een scherpe klak; om de paar honderd punten zwaait de tang naar de kappenfrees, een kleine frees die de koperen kappen weer in vorm snijdt.\n\nPuntlassen is snel (minder dan een seconde per punt), goedkoop en vraagt geen geschoolde lasser. Maar het werkt alleen op overlappende plaat, meestal 0,6 tot 3 mm dik, en van buiten zie je niet of een punt goed is.',
+          ],
+          why: [
+            'Stroom die door overlappende platen loopt, vindt de meeste weerstand waar de platen elkaar raken. Daar wordt het heet en smelt een lensje metaal, terwijl de watergekoelde koperen kappen koel blijven.',
+            'De warmte ontstaat precies op de naad, dus er is geen gas, draad of lasser nodig en een punt is snel klaar. Maar de lens zit tussen de platen, daarom zie je van buiten niet hoe goed hij is.',
+          ],
+          simpler: [
+            'Een stekker met een slecht contact wordt warm op de plek waar de stroom moeite heeft om over te gaan. Bij puntlassen gebeurt dat met opzet: de stroom heeft het zwaarst waar de platen elkaar raken, en daar smelt het metaal.',
+            'Een nietmachine drukt in een oogwenk een nietje door papier: snel, goedkoop en zonder vakman. Maar of het nietje aan de binnenkant goed is omgebogen, zie je niet. Een laspunt is net zo: snel gezet, maar de kwaliteit zit verstopt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'settings',
+          title: 'Stroom, tijd en kracht',
+          teach: [
+            'Drie hoofdinstellingen: stroom, lastijd en elektrodekracht, hoe hard de tang knijpt: zo’n 2 tot 4 kN (kilonewton; 1 kN is ongeveer het gewicht van 100 kg). Warmte = stroom² × weerstand × tijd, dus de stroom telt in het kwadraat: 10% meer stroom geeft zo’n 21% meer warmte.\n\nTe weinig warmte geeft een kleine lens of geen: een plakpunt dat er goed uitziet maar niets houdt. Te veel geeft uitspatten: vonken van weggeslingerd gesmolten metaal, diepe deuken en een zwakkere verbinding.',
+          ],
+          why: [
+            'Warmte groeit met het kwadraat van de stroom, dus een klein beetje meer stroom geeft veel meer warmte. De kracht houdt het gesmolten metaal op zijn plek: te weinig kracht en het spat weg.',
+          ],
+          simpler: [
+            'Een broodrooster wordt veel heter als je de stroom door de gloeidraad wat opvoert. Te koud en het brood blijft wit, te heet en het verbrandt. Bij puntlassen zoek je zo ook het gebied tussen een te kleine lens en een weggespatte lens.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'lens',
+          title: 'De lensdiameter als maat',
+          teach: [
+            'De lensdiameter is de kwaliteitsmaat. Een gangbare vuistregel: de lens moet minstens 4√t zijn, met t de dikte van de dunste plaat in mm. Voor 1 mm plaat is dat 4 mm; voor 2 mm plaat zo’n 5,7 mm. Autobouwers verschillen: sommige eisen 5√t, dus kijk in de specificatie.\n\nDe maat ken je alleen door proefstukken uit elkaar te breken (beitel- of peeltest) of door met ultrageluid te meten. Vraag dus: hoe vaak controleren we de lenzen per robot, en wat gebeurt er als er een te klein is?',
+          ],
+          why: [
+            'De sterkte van een punt hangt af van hoeveel metaal echt is samengesmolten: de lens. Dikkere plaat vraagt een grotere lens, en die maat ken je alleen door een punt open te breken of met geluid te meten.',
+          ],
+          simpler: [
+            'Hoe groter het stuk klittenband dat echt vastzit, hoe moeilijker je het lostrekt. Bij een laspunt telt alleen het stukje dat is samengesmolten, de lens. Een groot uitziend punt met een kleine lens houdt dus weinig.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'caps',
+          title: 'Slijtende kappen en de stepper',
+          teach: [
+            'De koperen kappen slijten: ze paddenstoelen uit, worden platter en breder, zodat dezelfde stroom zich over een groter vlak verdeelt. De stroom per mm² kapvlak, de stroomdichtheid, daalt en de lens krimpt.\n\nTwee tegenmaatregelen: een stepper, een besturingsfunctie die de stroom verhoogt naarmate het aantal punten oploopt, en kappenfrezen, waarbij een kleine frees de kappen weer in vorm snijdt. Op verzinkt (met zink tegen roest beschermd) staal vaak zo’n om de 200 punten, omdat zink het koper aantast.',
+          ],
+          why: [
+            'Elk punt perst de koperen kap wat platter en het zink tast het koper aan. Het kapvlak wordt breder en dezelfde stroom verdeelt zich over meer oppervlak: minder stroom per mm², dus een kleinere lens.',
+          ],
+          simpler: [
+            'Een potlood met een stompe punt trekt een dikke, lichte lijn: dezelfde druk verdeelt zich over meer papier. Een afgesleten kap werkt zo. Dezelfde stroom over een groter vlak geeft minder warmte op elke plek.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mill',
+          title: 'Een kappenfrees die vastloopt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een tang last twee verzinkte platen van 1,2 mm op 9,5 kA, 300 ms en 3 kN, met een kapvlak van Ø6 mm (6 mm doorsnede): een oppervlak van 28,3 mm², dus 9.500 / 28,3 = 336 A per mm².\n\nDe kappenfrees loopt vast en niemand merkt het. Na 500 punten is het kapvlak Ø7,5 mm: 44,2 mm², en de stroomdichtheid zakt naar 215 A per mm², 36% minder.\n\nDe lens krimpt van 5,5 naar zo’n 3,8 mm, onder het minimum van de fabriek: 4√1,2 = 4,4 mm. De dagelijkse beiteltest (de platen uit elkaar wrikken en het punt meten) vangt het, maar twee ploegen aan carrosserieën moeten nagekeken worden.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tang last twee verzinkte platen van 1,2 mm op 9,5 kA, 300 ms en 3 kN, met een kapvlak van Ø6 mm (6 mm doorsnede): een oppervlak van 28,3 mm², dus 9.500 / 28,3 = 336 A per mm².\n\nDe kappenfrees loopt vast en niemand merkt het. Na 500 punten is het kapvlak Ø7,5 mm: 44,2 mm², en de stroomdichtheid zakt naar 215 A per mm², 36% minder.\n\nDe lens krimpt van 5,5 naar zo’n 3,8 mm, onder het minimum van de fabriek: 4√1,2 = 4,4 mm. De dagelijkse beiteltest (de platen uit elkaar wrikken en het punt meten) vangt het, maar twee ploegen aan carrosserieën moeten nagekeken worden.',
-      },
       said: 'Wat engineers zeggen: “Niet zomaar de stroom opdraaien. Check eerst de kappenfrees. Als de kappen uitgepaddenstoeld zijn, breed en plat, krijg je met meer ampère alleen maar spatten en een zwakker punt.”',
       recall: [
         {
@@ -326,23 +905,80 @@ export default {
           why: '√2,25 = 1,5; 4 × 1,5 = 6 mm.',
         },
         {
-          q: 'De lasstroom gaat 10% omhoog; weerstand en lastijd blijven gelijk. Warmte = stroom² × weerstand × tijd. Met ongeveer hoeveel % neemt de warmte toe?',
-          number: 21,
-          tolerance: 1,
-          unit: '%',
-          why: 'Warmte schaalt met de stroom in het kwadraat: 1,1² = 1,21, dus zo’n 21% meer.',
+          q: 'Een puntlasser verhoogt de lasstroom met 10%; weerstand en lastijd blijven gelijk. Wat gebeurt er met de warmte in het punt?',
+          options: [
+            'De warmte neemt met hetzelfde percentage toe',
+            'Sneller dan de stroom: die telt in het kwadraat',
+            'Ze neemt af, want meer stroom koelt het metaal',
+            'Ze blijft gelijk, want de tijd verandert niet',
+          ],
+          answer: 'Sneller dan de stroom: die telt in het kwadraat',
+          why: 'Warmte is stroom in het kwadraat maal weerstand maal tijd. Een kleine stijging van de stroom geeft daardoor een grotere stijging van de warmte.',
         },
         {
           q: 'De elektrodekappen zijn uitgepaddenstoeld (breder en platter geworden). Wat gebeurt er met de laspunten?',
-          options: ['De lenzen worden groter', 'Niets, de stroom is gelijk', 'De stroomdichtheid daalt en de lenzen krimpen', 'De punten worden sterker'],
+          options: [
+            'De lenzen worden groter en sterker',
+            'De stroom blijft gelijk, dus de lens ook',
+            'De stroomdichtheid daalt en de lenzen krimpen',
+            'De stroom per mm² stijgt, dus de lens groeit',
+          ],
           answer: 'De stroomdichtheid daalt en de lenzen krimpen',
           why: 'Dezelfde stroom verdeelt zich over een groter contactvlak, dus minder warmte per mm².',
         },
         {
           q: 'Een robottang spuugt bij elk punt flink vonken van gesmolten metaal. Wat is de waarschijnlijke oorzaak?',
-          options: ['Te weinig stroom', 'Te veel stroom of te weinig elektrodekracht', 'Net gefreesde kappen', 'Te dikke platen'],
-          answer: 'Te veel stroom of te weinig elektrodekracht',
+          options: [
+            'Te weinig stroom door de tang',
+            'Te veel stroom of te weinig kracht',
+            'Net gefreesde kappen die nog nieuw zijn',
+            'Platen die te dik zijn voor de tang',
+          ],
+          answer: 'Te veel stroom of te weinig kracht',
           why: 'Uitspatten gebeurt als het gesmolten metaal oververhit raakt of niet genoeg wordt vastgehouden door de kracht.',
+        },
+        {
+          q: 'Wat is waar over weerstandspuntlassen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Van buiten zie je of een punt goed is',
+            'Het heeft geen toevoegmateriaal en geen gas nodig',
+            'Het werkt op overlappende plaat',
+            'Het vraagt een geschoolde lasser bij de tang',
+            'Een punt kost minder dan een seconde',
+          ],
+          answers: [
+            'Het heeft geen toevoegmateriaal en geen gas nodig',
+            'Het werkt op overlappende plaat',
+            'Een punt kost minder dan een seconde',
+          ],
+          why: 'Puntlassen smelt een lens uit de platen zelf, zonder vulmetaal of gas, op overlappende plaat en in minder dan een seconde. Je ziet van buiten niet of een punt goed is en een robot doet het werk.',
+        },
+        {
+          q: 'Twee laspunten zien er van buiten hetzelfde uit: dezelfde deuk, dezelfde kleur. Het ene heeft een goede lens, het andere is een plaklas. Wat is de beste manier om het slechte punt te vinden?',
+          kind: 'best',
+          options: [
+            'Door de deuk en de kleur nauwkeuriger te bekijken',
+            'Door een steekproef te testen: beitel, peel of ultrasoon',
+            'Door met je duim op het punt te drukken',
+            'Door te tellen hoeveel punten de tang heeft gelast',
+          ],
+          answer: 'Door een steekproef te testen: beitel, peel of ultrasoon',
+          close: 'Door met je duim op het punt te drukken',
+          why: 'De lens zit tussen de platen, dus de buitenkant zegt er niets over. Alleen een beitel- of peeltest of een ultrasone meting laat een plaklas zien.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het doet of betekent.',
+          kind: 'match',
+          pairs: [
+            ['Te weinig warmte', 'Een kleine lens of een plakpunt'],
+            ['Te veel warmte', 'Uitspatten en diepe deuken'],
+            ['Stepper', 'Verhoogt de stroom als de kap slijt'],
+            ['Kappenfrees', 'Snijdt de kap weer in vorm'],
+          ],
+          why: 'Te weinig warmte geeft een kleine lens of plakpunt, te veel geeft uitspatten en deuken. De stepper compenseert slijtage met meer stroom en de frees snijdt de kap weer in vorm.',
         },
       ],
       situation: {
@@ -357,12 +993,30 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit hoe een laspunt ontstaat en waarom kappenfrezen ertoe doet.',
       terms: [
-        { term: 'Laslens', def: 'Het lensje samengesmolten metaal tussen de platen dat het laspunt vormt.' },
-        { term: 'Body-in-white', def: 'De kale, gelaste carrosserie voor het lakken.' },
-        { term: 'Uitspatten', def: 'Gesmolten metaal dat als vonken uit de las spat: te veel warmte of te weinig kracht.' },
-        { term: 'Stroomdichtheid', def: 'Stroom per mm² kapvlak; daalt als de kappen breder slijten.' },
-        { term: 'Kappenfrezen', def: 'De koperen elektrodekappen met een kleine frees weer in vorm snijden, zodat het contactvlak klopt.' },
-        { term: 'Stepper', def: 'Besturingsfunctie die de stroom stap voor stap verhoogt naarmate de kappen slijten.' },
+        {
+          term: 'Laslens',
+          def: 'Het lensje samengesmolten metaal tussen de platen dat het laspunt vormt.',
+        },
+        {
+          term: 'Body-in-white',
+          def: 'De kale, gelaste carrosserie voor het lakken.',
+        },
+        {
+          term: 'Uitspatten',
+          def: 'Gesmolten metaal dat als vonken uit de las spat: te veel warmte of te weinig kracht.',
+        },
+        {
+          term: 'Stroomdichtheid',
+          def: 'Stroom per mm² kapvlak; daalt als de kappen breder slijten.',
+        },
+        {
+          term: 'Kappenfrezen',
+          def: 'De koperen elektrodekappen met een kleine frees weer in vorm snijden, zodat het contactvlak klopt.',
+        },
+        {
+          term: 'Stepper',
+          def: 'Besturingsfunctie die de stroom stap voor stap verhoogt naarmate de kappen slijten.',
+        },
       ],
     },
     {
@@ -379,43 +1033,160 @@ export default {
           why: 'Het oppervlak groeit met de diameter in het kwadraat: (6,5/6)² = 1,17.',
         },
       ],
-      teach: [
-        'Elke tang heeft een puntenteller: de besturing telt de punten sinds het laatste kappenfrezen. Na een vast aantal, op verzinkt staal vaak 100 tot 300, zwaait de robot naar de frees. Die snijdt een dun laagje van de koperen kap, zodat het kapvlak weer de juiste maat heeft, bijvoorbeeld Ø6 mm.\n\nNa een aantal keer frezen is de kap te kort. Dan volgt een kappenwissel: een automatische wisselaar trekt de oude kap eraf en drukt een nieuwe op de schacht, de watergekoelde houder.',
-        'Tussen twee keer frezen groeit het kapvlak weer. De stepper verhoogt dan de stroom, zodat de stroomdichtheid, de stroom per mm² kapvlak, gelijk blijft. De regel: nieuwe stroom = oude stroom × (nieuwe diameter / oude diameter)².\n\nNa het frezen springt de stepper terug naar de basisstroom. Een korte stepper-curve betekent: de frees doet zijn werk. Staat de stepper al op een hoog percentage, dan maskeert hij slijtage die de frees had moeten weghalen.',
-        'De insteller controleert het frezen met een kapafdruk: de tang knijpt op een stukje papier met carbon, en de afdruk laat zien of het kapvlak rond, gecentreerd en op maat is. Nieuwere cellen meten dat met een camera na elke freesbeurt.\n\nEn hij checkt het koelwater: de kappen worden van binnen gekoeld. Valt het debiet weg, dan worden ze heet en zacht en paddenstoelen ze in een paar honderd punten uit. Een dichtgeslibd filter is een bekende oorzaak.',
-        'De uitlijning: de twee kappen moeten recht tegenover elkaar staan. Staan ze scheef of verschoven, dan wordt de laslens ovaal en te klein, en slijten de kappen scheef.\n\nZo werkt een goede insteller: eerst kappen, frees, koelwater, uitlijning en tangkracht checken, met een krachtmeter tussen de kappen. Pas daarna gaat hij aan de stroom zitten. Meer stroom op een slechte kap geeft spatten en deuken, geen betere las.',
+      parts: [
+        {
+          id: 'dress',
+          title: 'Frezen en kappen wisselen',
+          teach: [
+            'Elke tang heeft een puntenteller: de besturing telt de punten sinds het laatste kappenfrezen. Na een vast aantal, op verzinkt staal vaak 100 tot 300, zwaait de robot naar de frees. Die snijdt een dun laagje van de koperen kap, zodat het kapvlak weer de juiste maat heeft, bijvoorbeeld Ø6 mm.\n\nNa een aantal keer frezen is de kap te kort. Dan volgt een kappenwissel: een automatische wisselaar trekt de oude kap eraf en drukt een nieuwe op de schacht, de watergekoelde houder.',
+          ],
+          why: [
+            'Frezen snijdt een dun laagje koper weg en maakt het kapvlak weer rond en op maat. Elke keer wordt de kap korter, dus op een dag is hij op en komt er een nieuwe op de schacht.',
+          ],
+          simpler: [
+            'Een auto gaat na een vast aantal kilometers naar de garage voor een beurt, en soms moet een onderdeel zelf worden vervangen. De tang doet hetzelfde met punten: tellen, frezen en op tijd een nieuwe kap.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'stepper',
+          title: 'De stepper houdt de dichtheid gelijk',
+          teach: [
+            'Tussen twee keer frezen groeit het kapvlak weer. De stepper verhoogt dan de stroom, zodat de stroomdichtheid, de stroom per mm² kapvlak, gelijk blijft. De regel: nieuwe stroom = oude stroom × (nieuwe diameter / oude diameter)².\n\nNa het frezen springt de stepper terug naar de basisstroom. Een korte stepper-curve betekent: de frees doet zijn werk. Staat de stepper al op een hoog percentage, dan maskeert hij slijtage die de frees had moeten weghalen.',
+          ],
+          why: [
+            'Een breder kapvlak verdeelt de stroom over meer oppervlak, en de oppervlakte groeit met het kwadraat van de diameter. Daarom moet de stroom met ongeveer dat kwadraat omhoog om per mm² dezelfde stroom te houden.',
+          ],
+          simpler: [
+            'Een zaklamp met een breder wordende bundel geeft per plekje minder licht. Wil je dezelfde helderheid, dan heb je een sterkere lamp nodig. De stepper geeft de lens zo meer stroom naarmate de kap breder wordt, tot de frees alles weer terugzet.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'check',
+          title: 'Kapafdruk en koelwater',
+          teach: [
+            'De insteller controleert het frezen met een kapafdruk: de tang knijpt op een stukje papier met carbon, en de afdruk laat zien of het kapvlak rond, gecentreerd en op maat is. Nieuwere cellen meten dat met een camera na elke freesbeurt.\n\nEn hij checkt het koelwater: de kappen worden van binnen gekoeld. Valt het debiet weg, dan worden ze heet en zacht en paddenstoelen ze in een paar honderd punten uit. Een dichtgeslibd filter is een bekende oorzaak.',
+          ],
+          why: [
+            'Carbonpapier laat zien hoe het kapvlak echt op de plaat drukt, dus ronde en gecentreerde afdrukken tonen een goede kap. Koper blijft alleen hard zolang het koel is, en zonder koelwater zakt het in.',
+          ],
+          simpler: [
+            'Een stempel met inkt laat op papier zien of hij rond en recht drukt. Zo toont de kapafdruk of het kapvlak rond en in het midden zit. En zonder koelwater worden de kappen heet en zacht, en ze zakken dan snel in.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'align',
+          title: 'Uitlijning en de insteller',
+          teach: [
+            'De uitlijning: de twee kappen moeten recht tegenover elkaar staan. Staan ze scheef of verschoven, dan wordt de laslens ovaal en te klein, en slijten de kappen scheef.\n\nZo werkt een goede insteller: eerst kappen, frees, koelwater, uitlijning en tangkracht checken, met een krachtmeter tussen de kappen. Pas daarna gaat hij aan de stroom zitten. Meer stroom op een slechte kap geeft spatten en deuken, geen betere las.',
+          ],
+          why: [
+            'Staan de kappen scheef, dan drukt de kracht ongelijk en loopt de stroom door een ovaal vlak. De lens wordt ovaal en klein, en meer stroom op een slechte kap geeft alleen spatten.',
+          ],
+          simpler: [
+            'Een schaar met bladen die scheef staan knipt slecht, hoe hard je ook knijpt. Bij een tang is dat hetzelfde: staan de kappen scheef, dan lost meer stroom niets op. Eerst de scheve stand rechtzetten, daarna pas aan de instelling.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'blunt',
+          title: 'Een bot geworden freesbeitel',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een tang last op 9,0 kA met een kapvlak van Ø6,0 mm: π × 3² = 28,3 mm², dus 9.000 / 28,3 = 318 A per mm².\n\nNa 250 punten is het kapvlak Ø6,5 mm: π × 3,25² = 33,2 mm². Om 318 A per mm² te houden is 9,0 × 33,2 / 28,3 = 10,6 kA nodig, 17% meer. De stepper loopt daar in stapjes naartoe en springt na het frezen terug naar 9,0 kA.\n\nMaar de freesbeitel is bot en het kapvlak groeit door naar Ø7,5 mm: 44,2 mm². Dan zou 9,0 × 44,2 / 28,3 = 14,1 kA nodig zijn, 56% meer. Dat haalt geen stepper zonder spatten: de oplossing is een nieuwe freesbeitel.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tang last op 9,0 kA met een kapvlak van Ø6,0 mm: π × 3² = 28,3 mm², dus 9.000 / 28,3 = 318 A per mm².\n\nNa 250 punten is het kapvlak Ø6,5 mm: π × 3,25² = 33,2 mm². Om 318 A per mm² te houden is 9,0 × 33,2 / 28,3 = 10,6 kA nodig, 17% meer. De stepper loopt daar in stapjes naartoe en springt na het frezen terug naar 9,0 kA.\n\nMaar de freesbeitel is bot en het kapvlak groeit door naar Ø7,5 mm: 44,2 mm². Dan zou 9,0 × 44,2 / 28,3 = 14,1 kA nodig zijn, 56% meer. Dat haalt geen stepper zonder spatten: de oplossing is een nieuwe freesbeitel.',
-      },
       said: 'Wat instellers zeggen: “Tang zeven zit alweer op plus vijftien procent op de stepper. Kijk eerst naar de frees: als die beitel bot is, worden die kappen niet bijgesneden.”',
       recall: [
         {
-          q: 'Een tang last op 8,0 kA met een kapvlak van Ø5 mm. Het kapvlak slijt naar Ø6 mm. Welke stroom houdt de stroomdichtheid gelijk, in kA?',
-          number: 11.52,
-          tolerance: 0.1,
-          unit: 'kA',
-          why: '8,0 × (6/5)² = 8,0 × 1,44 = 11,52 kA.',
+          q: 'Een kapvlak wordt breder. Hoe verhoudt de extra stroom die de stepper geeft zich tot de toename van de diameter?',
+          options: [
+            'Gelijk aan de toename van de diameter',
+            'Ongeveer het kwadraat van die toename',
+            'De helft van de toename van de diameter',
+            'Niets: de diameter doet er niet toe',
+          ],
+          answer: 'Ongeveer het kwadraat van die toename',
+          why: 'De stroomdichtheid is stroom gedeeld door kapvlakoppervlak, en dat oppervlak groeit met het kwadraat van de diameter. De stroom moet dus met dat kwadraat mee.',
         },
         {
-          q: 'Een kap kan 20 keer gefreesd worden en wordt elke 200 punten gefreesd. Hoeveel punten last één kap?',
-          number: 4000,
-          tolerance: 1,
-          unit: 'punten',
-          why: '20 × 200 = 4.000 punten per kap.',
+          q: 'Waarom wordt een kap na een aantal freesbeurten gewisseld in plaats van oneindig gefreesd?',
+          options: [
+            'Frezen snijdt koper weg, dus de kap wordt kort',
+            'Een gefreesde kap geleidt de stroom slechter',
+            'De stepper werkt slecht op een gefreesde kap',
+            'Koper wordt harder van frezen en breekt',
+          ],
+          answer: 'Frezen snijdt koper weg, dus de kap wordt kort',
+          why: 'Frezen verwijdert koper. Na genoeg keer is er te weinig kap over om te knijpen en te koelen, dus de wisselaar zet er een nieuwe op.',
         },
         {
           q: 'Het koelwaterdebiet naar een tang halveert door een vuil filter. Wat gebeurt er?',
-          options: ['De kappen worden heet en zacht en paddenstoelen sneller uit', 'De laslenzen worden steeds groter', 'Niets, koper geleidt de warmte toch wel weg', 'Er ontstaan minder spatten'],
-          answer: 'De kappen worden heet en zacht en paddenstoelen sneller uit',
+          options: [
+            'De kappen worden zacht en slijten sneller',
+            'De lenzen van de punten worden groter',
+            'Er gebeurt niets: koper voert de warmte toch af',
+            'Er ontstaan minder spatten',
+          ],
+          answer: 'De kappen worden zacht en slijten sneller',
           why: 'Zonder koeling verliest koper zijn hardheid en vervormt het kapvlak snel.',
         },
         {
-          q: 'Wat doet de stepper direct na het kappenfrezen?',
-          options: ['Hij houdt de hoge stroom vast', 'Hij springt terug naar de basisstroom', 'Hij zet de tang uit', 'Hij verdubbelt de tangkracht'],
-          answer: 'Hij springt terug naar de basisstroom',
-          why: 'Na het frezen heeft het kapvlak weer zijn oorspronkelijke maat, dus de basisstroom geeft weer de juiste stroomdichtheid.',
+          q: 'De stepper van een tang staat een week uit. Wat verwacht je tussen twee freesbeurten?',
+          options: [
+            'De lenzen blijven gelijk, dankzij de freesbeitel',
+            'De lenzen worden kleiner naarmate het kapvlak breder wordt',
+            'De lenzen worden groter, omdat de kappen beter koelen',
+            'De tang spat vanaf het begin bij iedere las',
+          ],
+          answer: 'De lenzen worden kleiner naarmate het kapvlak breder wordt',
+          why: 'Tussen twee freesbeurten blijft het kapvlak groeien, dus de stroomdichtheid daalt. Zonder stepper die de stroom verhoogt, wordt de lens steeds kleiner.',
+        },
+        {
+          q: 'Een tang maakt kleine, ovale lenzen. Wat controleert de insteller voordat hij aan de stroom draait? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De stroom omhoog zetten',
+            'De uitlijning van de kappen',
+            'De vorm van de kappen en de frees',
+            'De puntenteller op nul zetten',
+            'De tangkracht met een krachtmeter',
+          ],
+          answers: [
+            'De uitlijning van de kappen',
+            'De vorm van de kappen en de frees',
+            'De tangkracht met een krachtmeter',
+          ],
+          why: 'Een insteller zoekt eerst de oorzaak in kappen, frees, koelwater, uitlijning en tangkracht. Meer stroom op een slechte kap geeft alleen spatten en deuken.',
+        },
+        {
+          q: 'Een fabriek stapt met dezelfde tangen over van kaal naar verzinkt staal en houdt het oude freesinterval aan. Wat gebeurt er waarschijnlijk?',
+          options: [
+            'Niets: zink heeft geen effect op koperen kappen',
+            'De kappen slijten sneller en de lens wordt eerder te klein',
+            'De kappen gaan langer mee omdat zink smeert',
+            'De stepper is niet meer nodig',
+          ],
+          answer: 'De kappen slijten sneller en de lens wordt eerder te klein',
+          why: 'Zink vreet in het koper, dus het kapvlak groeit sneller dan bij kaal staal. Met hetzelfde interval wordt de lens te klein voordat de volgende freesbeurt komt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk verschijnsel aan zijn waarschijnlijke oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Kappen worden snel zacht', 'Het koelwaterdebiet valt weg'],
+            ['Lens is ovaal en klein', 'Kappen staan scheef'],
+            ['Stepper staat op een hoog percentage', 'Frees haalt de slijtage niet weg'],
+            ['Kapafdruk is niet rond', 'Het kapvlak is scheef of ongelijk'],
+          ],
+          why: 'Zonder koelwater worden kappen zacht, scheve kappen geven een ovale lens en een hoge stepper maskeert een frees die niet meer werkt. Een niet-ronde afdruk wijst op een scheef of ongelijk kapvlak.',
         },
       ],
       situation: {
@@ -430,69 +1201,195 @@ export default {
       },
       sayIt: 'Leg een ploegleider in 60 seconden uit waarom je een slijtende kap niet met alleen meer stroom oplost.',
       terms: [
-        { term: 'Puntenteller', def: 'De teller in de lasbesturing die de punten sinds het laatste kappenfrezen telt.' },
-        { term: 'Kappenwissel', def: 'Een versleten kap, na een aantal freesbeurten te kort, vervangen door een nieuwe; vaak automatisch.' },
-        { term: 'Kapafdruk', def: 'Afdruk van het kapvlak op papier met carbon, om te zien of het rond, gecentreerd en op maat is.' },
-        { term: 'Koelwater', def: 'Water dat de kappen van binnen koelt; valt het weg, dan slijten ze snel.' },
-        { term: 'Uitlijning', def: 'Of de twee kappen precies recht tegenover elkaar staan.' },
+        {
+          term: 'Puntenteller',
+          def: 'De teller in de lasbesturing die de punten sinds het laatste kappenfrezen telt.',
+        },
+        {
+          term: 'Kappenwissel',
+          def: 'Een versleten kap, na een aantal freesbeurten te kort, vervangen door een nieuwe; vaak automatisch.',
+        },
+        {
+          term: 'Kapafdruk',
+          def: 'Afdruk van het kapvlak op papier met carbon, om te zien of het rond, gecentreerd en op maat is.',
+        },
+        {
+          term: 'Koelwater',
+          def: 'Water dat de kappen van binnen koelt; valt het weg, dan slijten ze snel.',
+        },
+        {
+          term: 'Uitlijning',
+          def: 'Of de twee kappen precies recht tegenover elkaar staan.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotquality',
       gist: 'Peeltest en ultrasoon controleren de lens; een adaptieve regeling meet elk punt terwijl het gelast wordt, maar vervangt de controle niet.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotquality.button', after: 0, alt: 'De knoop meten in drie stappen: de grootste en de kleinste diameter meten, het gemiddelde nemen en vergelijken met de eis.' },
-        { id: 'eng.joining.spotquality.checks', after: 1, alt: 'Tabel met peeltest en ultrasoon: wat een goed punt laat zien en wat een verdacht punt.' },
-      ],
       title: 'Laspunten controleren: peeltest, ultrasoon en adaptieve regeling',
       pre: [
         {
           q: 'Bij een peeltest scheurt een laspunt dwars door het lasvlak in plaats van een knoopje uit de plaat te trekken. Wat zegt dat?',
-          options: ['Het punt is extra sterk', 'Het punt is verdacht: vaak te klein of te bros', 'De test is fout uitgevoerd', 'Er was te veel stroom'],
-          answer: 'Het punt is verdacht: vaak te klein of te bros',
+          options: [
+            'Het punt is extra sterk',
+            'Het punt is verdacht: te klein of te bros',
+            'De test is verkeerd uitgevoerd en moet over',
+            'Er zat te veel stroom in het punt',
+          ],
+          answer: 'Het punt is verdacht: te klein of te bros',
           why: 'Een goed punt in zacht staal trekt een knoop uit de plaat; een breuk door het lasvlak wijst op een te kleine of te brosse lens.',
         },
       ],
-      teach: [
-        'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Meet de grootste en de kleinste diameter, haaks op elkaar. Neem het gemiddelde en vergelijk dat met de eis.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
-        'Slopen is duur, dus fabrieken meten de meeste punten ultrasoon. Een kleine taster met een waterkussentje staat op het punt. Bij een goede laslens loopt het geluid door beide platen en zie je echo’s op de afstand van het hele pakket. Bij een plakpunt, platen die alleen aan elkaar kleven zonder echte lens, kaatst het geluid terug op het grensvlak, met echo’s op de afstand van de bovenste plaat.\n\nDe operator moet getraind zijn, en zijn metingen worden geregeld vergeleken met gesloopte delen.',
-        'Een adaptieve regeling meet elk punt terwijl het gelast wordt: de dynamische weerstand (hoe de elektrische weerstand verandert als het metaal smelt), uit spanning en stroom, of hoe ver de kappen uit elkaar gaan als de lens uitzet. Wijkt dat af, dan past de besturing stroom of tijd binnen hetzelfde punt aan en logt het resultaat.\n\nDat vervangt de controle niet, maar verandert het plan: minder slopen, en de data laten per tang zien waar het verloopt.',
-        'De proces-engineer beslist over het controleplan. Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen? Hoe vaak meten we per tang? En wat gebeurt er bij een te klein punt: alles sinds de laatste goede meting in quarantaine, vaker meten, de oorzaak zoeken in kappen, kracht of pasvorm (fit-up: hoe goed de platen op elkaar aansluiten).\n\nHoe je bepaalt of een proces stabiel genoeg is om minder te meten, staat in de module Kwaliteit (procesgeschiktheid).',
+      parts: [
+        {
+          id: 'peel',
+          title: 'Peel- en beiteltest',
+          teach: [
+            'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Meet de grootste en de kleinste diameter, haaks op elkaar. Neem het gemiddelde en vergelijk dat met de eis.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
+          ],
+          why: [
+            'Bij een goed punt is de lens sterker dan de plaat eromheen, dus bij het trekken scheurt de plaat en komt er een knoop uit. Scheurt het punt door het lasvlak, dan was de lens te klein of te bros.',
+          ],
+          simpler: [
+            'Plak plakband stevig op papier en trek hem eraf. Zit de plak goed, dan scheurt het papier mee en blijft er een stukje aan de band hangen. Laat de band los zonder papier, dan zat hij niet goed. Zo vertelt de peeltest hoe goed het punt was.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.button',
+              alt: 'De knoop meten in drie stappen: de grootste en de kleinste diameter meten, het gemiddelde nemen en vergelijken met de eis.',
+            },
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ultra',
+          title: 'Ultrasoon meten',
+          teach: [
+            'Slopen is duur, dus fabrieken meten de meeste punten ultrasoon. Een kleine taster met een waterkussentje staat op het punt. Bij een goede laslens loopt het geluid door beide platen en zie je echo’s op de afstand van het hele pakket. Bij een plakpunt, platen die alleen aan elkaar kleven zonder echte lens, kaatst het geluid terug op het grensvlak, met echo’s op de afstand van de bovenste plaat.\n\nDe operator moet getraind zijn, en zijn metingen worden geregeld vergeleken met gesloopte delen.',
+          ],
+          why: [
+            'Geluid gaat door een samengesmolten lens heen en kaatst terug van de onderkant van het pakket. Een plakpunt heeft een grensvlak, daar kaatst het geluid al terug aan de bovenplaat.',
+          ],
+          simpler: [
+            'Een echolood op een boot stuurt geluid naar beneden en meet wanneer de echo terugkomt. Komt hij snel terug, dan is er dichtbij iets hards. Zo laat de echo bij een laspunt zien tot waar het geluid is gekomen: door de lens, of niet.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.checks',
+              alt: 'Tabel met peeltest en ultrasoon: wat een goed punt laat zien en wat een verdacht punt.',
+            },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'adaptive',
+          title: 'Adaptieve regeling',
+          teach: [
+            'Een adaptieve regeling meet elk punt terwijl het gelast wordt: de dynamische weerstand (hoe de elektrische weerstand verandert als het metaal smelt), uit spanning en stroom, of hoe ver de kappen uit elkaar gaan als de lens uitzet. Wijkt dat af, dan past de besturing stroom of tijd binnen hetzelfde punt aan en logt het resultaat.\n\nDat vervangt de controle niet, maar verandert het plan: minder slopen, en de data laten per tang zien waar het verloopt.',
+          ],
+          why: [
+            'Wanneer het metaal smelt, daalt de elektrische weerstand en zetten de platen uit. De besturing leest dat af uit spanning, stroom of kapbeweging en stuurt dan bij binnen hetzelfde punt.',
+          ],
+          simpler: [
+            'Een thermostaat meet tijdens het bakken hoe warm de oven is en stuurt de verwarming bij. Een adaptieve regeling doet dat bij elk punt: hij meet onderweg wat het metaal doet en past de stroom aan, en schrijft op wat er gebeurde.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'plan',
+          title: 'Het controleplan',
+          teach: [
+            'De proces-engineer beslist over het controleplan. Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen? Hoe vaak meten we per tang? En wat gebeurt er bij een te klein punt: alles sinds de laatste goede meting in quarantaine, vaker meten, de oorzaak zoeken in kappen, kracht of pasvorm (fit-up: hoe goed de platen op elkaar aansluiten).\n\nHoe je bepaalt of een proces stabiel genoeg is om minder te meten, staat in de module Kwaliteit (procesgeschiktheid).',
+          ],
+          why: [
+            'Een fout in één punt herhaalt zich in elk onderdeel na de laatste goede meting, want de oorzaak, zoals een versleten kap, blijft werken. Daarom meet je kritische punten vaak en zet je alles sinds die meting vast.',
+          ],
+          simpler: [
+            'Een museumbewaker loopt elke paar minuten langs het onbetaalbare beeld en eens per uur langs de museumwinkel, omdat een verlies daar het zwaarst weegt. Zo kiest ook de proces-engineer welke punten het strengst en het vaakst worden gecontroleerd.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een plaat van 1,5 mm wordt op een plaat van 2,0 mm gelast. De eis is 4√t, met t de dunste plaat: een knoop van minstens 4,9 mm. De ochtendsloop van tang 12 geeft drie punten. Punt 1: knoop van 5,6 en 5,2 mm, gemiddeld 5,4 mm. Punt 2: knoop van 5,1 en 4,5 mm, gemiddeld 4,8 mm. Punt 3 breekt door het lasvlak.',
+            ask: 'Welke punten zijn goed, en wat doe je nu?',
+            reveal: 'Punt 1 is goed. Punt 2 zit net onder 4,9 mm: afkeur. Punt 3 is grensvlakbreuk, afkeur in dit staal. Dus: alle carrosserieën sinds de laatste goede controle van tang 12 in quarantaine en ultrasoon meten. Dan kappen, frees, kracht en uitlijning van tang 12 checken voordat er aan de stroom gedraaid wordt.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een plaat van 1,5 mm wordt op een plaat van 2,0 mm gelast. De eis is 4√t, soms 5√t, met t de dunste plaat: 4 × √1,5 = 4,9 mm.\n\nDe ochtendsloop van tang 12 geeft drie punten: punt 1, knoop van 5,6 en 5,2 mm. Punt 2, knoop van 5,1 en 4,5 mm. Punt 3 breekt door het lasvlak.',
-        ask: 'Welke punten zijn goed, en wat doe je nu?',
-        reveal: 'Punt 1: gemiddeld 5,4 mm, goed. Punt 2: gemiddeld 4,8 mm, net onder 4,9, afkeur. Punt 3: grensvlakbreuk, afkeur in dit staal. Dus: alle carrosserieën sinds de laatste goede controle van tang 12 in quarantaine en ultrasoon meten. Dan kappen, frees, kracht en uitlijning van tang 12 checken voordat er aan de stroom gedraaid wordt.',
-      },
       said: 'Wat engineers zeggen: “Eén knoop onder de 4,9 op tang twaalf en één grensvlakbreuk. Alles sinds de laatste goede meting in quarantaine, en de volgende carrosserie gaat de sloop in.”',
       recall: [
         {
-          q: 'De dunste plaat is 0,8 mm. Wat is de minimale knoopdiameter volgens 4√t, in mm?',
-          number: 3.58,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '√0,8 = 0,894; × 4 = 3,58 mm.',
+          q: 'Een puntgelaste verbinding heeft platen van 0,8 mm en 2,5 mm. Welke plaat bepaalt de minimale knoopdiameter?',
+          options: [
+            'De dikste plaat',
+            'De dunste plaat',
+            'Het gemiddelde van de platen',
+            'De plaat die eerst wordt gelast',
+          ],
+          answer: 'De dunste plaat',
+          why: 'De vuistregel 4√t gebruikt de dunste plaat, want die scheurt als eerste uit. Een lens die te klein is voor de dunste plaat houdt het punt niet bij elkaar.',
         },
         {
-          q: 'Een knoop meet 6,2 mm in de ene richting en 5,4 mm haaks daarop. Wat is de knoopdiameter, in mm?',
-          number: 5.8,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '(6,2 + 5,4) / 2 = 5,8 mm.',
+          q: 'Een knoop is ovaal en meet in de ene richting meer dan in de andere. Hoe bepaal je de knoopdiameter?',
+          options: [
+            'Het gemiddelde van de grootste en de kleinste diameter',
+            'De grootste diameter, dat is de beste meting',
+            'De kleinste diameter, want die houdt het punt vast',
+            'De knoopdiameter gedeeld door de plaatdikte',
+          ],
+          answer: 'Het gemiddelde van de grootste en de kleinste diameter',
+          why: 'Een knoop is zelden perfect rond. Je meet de grootste en de kleinste diameter haaks op elkaar en neemt het gemiddelde om met de eis te vergelijken.',
         },
         {
           q: 'Bij een ultrasone meting zie je alleen echo’s op de afstand van de bovenste plaat. Wat betekent dat?',
-          options: ['Een goede laslens', 'Een plakpunt: het geluid kaatst terug op het grensvlak', 'Te veel stroom', 'Een extra dikke laslens'],
-          answer: 'Een plakpunt: het geluid kaatst terug op het grensvlak',
+          options: [
+            'Een goede, doorgesmolten laslens',
+            'Een plakpunt: het geluid kaatst terug',
+            'Te veel stroom tijdens het lassen',
+            'Een extra dikke laslens',
+          ],
+          answer: 'Een plakpunt: het geluid kaatst terug',
           why: 'Zonder doorgesmolten lens komt het geluid niet in de onderste plaat.',
         },
         {
-          q: 'Wat meet een adaptieve regeling tijdens het puntlassen?',
-          options: ['De weerstand of de beweging van de kappen tijdens het lassen', 'De kleur van het punt', 'De temperatuur in de hal', 'Het aantal carrosserieën per uur'],
-          answer: 'De weerstand of de beweging van de kappen tijdens het lassen',
+          q: 'Een adaptieve regeling stuurt het punt bij terwijl het wordt gelast. Welk signaal gebruikt de regeling daarvoor?',
+          options: [
+            'De weerstand of de kapbeweging',
+            'Het geluid dat de tang maakt',
+            'De kleur van het laspunt',
+            'De temperatuur van de elektrode',
+          ],
+          answer: 'De weerstand of de kapbeweging',
           why: 'Die signalen veranderen als de lens groeit, zodat de besturing binnen het punt kan bijsturen.',
+        },
+        {
+          q: 'Wat hoort in een controleplan voor laspunten? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Welke punten kritisch zijn, zoals bij gordels en stoelen',
+            'Hoe snel de robot tussen de punten beweegt',
+            'Hoe vaak per tang wordt gemeten',
+            'Welke punten je mag overslaan als de lijn achterloopt',
+          ],
+          answers: [
+            'Welke punten kritisch zijn, zoals bij gordels en stoelen',
+            'Hoe vaak per tang wordt gemeten',
+          ],
+          why: 'Een plan bepaalt welke punten kritisch zijn, hoe vaak je per tang meet en wat er bij een te klein punt gebeurt. Controles sla je niet over omdat de lijn achterloopt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke controle aan wat hij laat zien.',
+          kind: 'match',
+          pairs: [
+            ['Peeltest', 'Een goed punt trekt een knoop uit de plaat'],
+            ['Beiteltest', 'Een wig naast het punt, niet-destructief tot een vaste spleet'],
+            ['Ultrasoon', 'Echo’s laten zien of de lens door de platen loopt'],
+            ['Adaptieve regeling', 'Meet elk punt terwijl het wordt gelast'],
+          ],
+          why: 'De peeltest toont de knoop, de beiteltest drijft een wig naast het punt, ultrasoon leest echo’s en de adaptieve regeling meet tijdens het lassen.',
         },
       ],
       situation: {
@@ -507,68 +1404,192 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsmanager in 60 seconden uit hoe je weet of een laspunt goed is zonder elke auto te slopen.',
       terms: [
-        { term: 'Peeltest', def: 'Twee gelaste stroken of delen uit elkaar trekken en de knoop van elk punt meten.' },
-        { term: 'Beiteltest', def: 'Een wig naast het punt tussen de platen drijven; destructief, of niet-destructief tot een vaste spleet.' },
-        { term: 'Knoop', def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt.' },
-        { term: 'Grensvlakbreuk', def: 'Een punt dat dwars door het lasvlak breekt in plaats van een knoop uit te trekken; verdacht.' },
-        { term: 'Adaptieve regeling', def: 'Lasbesturing die elk punt tijdens het lassen meet en stroom of tijd bijstuurt.' },
+        {
+          term: 'Peeltest',
+          def: 'Twee gelaste stroken of delen uit elkaar trekken en de knoop van elk punt meten.',
+        },
+        {
+          term: 'Beiteltest',
+          def: 'Een wig naast het punt tussen de platen drijven; destructief, of niet-destructief tot een vaste spleet.',
+        },
+        {
+          term: 'Knoop',
+          def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt.',
+        },
+        {
+          term: 'Grensvlakbreuk',
+          def: 'Een punt dat dwars door het lasvlak breekt in plaats van een knoop uit te trekken; verdacht.',
+        },
+        {
+          term: 'Adaptieve regeling',
+          def: 'Lasbesturing die elk punt tijdens het lassen meet en stroom of tijd bijstuurt.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotlobe',
       gist: 'Het lasvenster loopt van de stroom voor de minimale lens tot uitspatten; de breedte is je marge, en verzinkt staal maakt het smaller.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Raster van het lasvenster per stroom, zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.' },
-      ],
       title: 'Het lasvenster en lastige materialen',
       pre: [
         {
           q: 'Waarom vraagt puntlassen van aluminium zoveel meer stroom dan staal?',
-          options: ['Aluminium is dikker', 'Aluminium geleidt stroom en warmte veel beter, dus het wordt minder heet', 'Aluminium smelt hoger dan staal', 'Aluminium is magnetisch'],
-          answer: 'Aluminium geleidt stroom en warmte veel beter, dus het wordt minder heet',
+          options: [
+            'Aluminium is veel dikker dan staalplaat',
+            'Aluminium geleidt zo goed dat het minder heet wordt',
+            'Aluminium smelt bij een hogere temperatuur dan staal',
+            'Aluminium is lichter, dus de kappen drukken minder hard',
+          ],
+          answer: 'Aluminium geleidt zo goed dat het minder heet wordt',
           why: 'Lage weerstand betekent weinig warmte per ampère; je hebt grofweg twee tot drie keer de stroom van staal nodig.',
         },
       ],
-      teach: [
-        'Het lasvenster is een grafiek van stroom tegen lastijd. Aan de onderkant ligt de stroom waarbij de lens net de minimummaat haalt; aan de bovenkant de stroom waarbij uitspatten begint. De breedte in kA is je marge tegen kapslijtage, slechte pasvorm en variatie in coating.\n\nEngineers meten het venster op proefstroken voor elke plaatcombinatie, zoals 1,2 mm op 1,0 mm of drie platen op elkaar, volgens ISO 14327 of AWS D8.9. Een smal venster betekent: weinig ruimte voor fouten.',
-        'Verzinkt staal vraagt meer stroom en vaak langere tijd. Het zink smelt vroeg, verlaagt de weerstand tussen de platen en vreet het koper aan; het venster is smaller dan bij onbekleed staal.\n\nAHSS, geavanceerd hogesterktestaal zoals dual-phase-staal (harde korrels in een zachte basis) en warmgevormd boorstaal, heeft een hogere weerstand en sterkte. Het vraagt meer tangkracht en vaak een meerpulsprogramma: een paar stroompulsen achter elkaar, zoals voorpuls, laspuls en nawarmpuls. Grensvlakbreuk komt hier vaker voor, dus de eisen per klant verschillen.',
-        'Aluminium vraagt grofweg twee tot drie keer de stroom van staal, in een kortere tijd: voor 1,2 mm plaat geeft TWI zo’n 22 tot 28 kA. Het aluminium legeert met het koper, dus de kappen slijten veel sneller dan op staal.\n\nDaarom kiezen veel aluminium carrosseriebouwers voor zelfponsende klinknagels of lijm in plaats van puntlassen. Wie toch aluminium puntlast, heeft zware tangen, vaak schuren of frezen en strakke procescontrole nodig.',
-        'Wat een manager weegt: welke plaatcombinatie heeft het smalste venster, en hoe dicht draaien we tegen de rand? Wat gebeurt er als inkoop een andere staalleverancier of coating kiest: meten we het venster opnieuw? Hebben de tangen genoeg stroom en kracht voor het nieuwe materiaal?\n\nEen nieuw model met meer AHSS of aluminium kan betekenen: nieuwe tangen, nieuwe lasprogramma’s en weken aan proeven. Dat hoort in de investering, niet in de aanloopproblemen.',
+      parts: [
+        {
+          id: 'window',
+          title: 'Het lasvenster',
+          teach: [
+            'Het lasvenster is een grafiek van stroom tegen lastijd. Aan de onderkant ligt de stroom waarbij de lens net de minimummaat haalt; aan de bovenkant de stroom waarbij uitspatten begint. De breedte in kA is je marge tegen kapslijtage, slechte pasvorm en variatie in coating.\n\nEngineers meten het venster op proefstroken voor elke plaatcombinatie, zoals 1,2 mm op 1,0 mm of drie platen op elkaar, volgens ISO 14327 of AWS D8.9. Een smal venster betekent: weinig ruimte voor fouten.',
+          ],
+          why: [
+            'Onder een bepaalde stroom smelt er geen lens van de minimummaat, en boven een andere stroom spat het metaal weg. Het gebied ertussen is het venster, en een breed venster vangt slijtage en variatie op.',
+          ],
+          simpler: [
+            'Een radio die op een sterk station staat, klinkt nog goed als je de knop een beetje draait. Bij een zwak station geeft het kleinste draaitje alleen ruis. Het lasvenster is dat bereik voor de stroom: hoe breder, hoe meer ruimte voor fouten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'coated',
+          title: 'Verzinkt staal en AHSS',
+          teach: [
+            'Verzinkt staal vraagt meer stroom en vaak langere tijd. Het zink smelt vroeg, verlaagt de weerstand tussen de platen en vreet het koper aan; het venster is smaller dan bij onbekleed staal.\n\nAHSS, geavanceerd hogesterktestaal zoals dual-phase-staal (harde korrels in een zachte basis) en warmgevormd boorstaal, heeft een hogere weerstand en sterkte. Het vraagt meer tangkracht en vaak een meerpulsprogramma: een paar stroompulsen achter elkaar, zoals voorpuls, laspuls en nawarmpuls. Grensvlakbreuk komt hier vaker voor, dus de eisen per klant verschillen.',
+          ],
+          why: [
+            'Zink smelt vroeg, verlaagt de weerstand tussen de platen en tast de koperen kappen aan. Er is dus meer stroom nodig en het venster wordt smaller, ook omdat hogesterktestaal zelf meer kracht en pulsen vraagt.',
+          ],
+          simpler: [
+            'Strooizout laat ijs op de weg al bij lagere temperatuur smelten, maar het vreet ook aan je auto. Zo gedraagt zink zich: het smelt vroeg, verandert hoe de stroom door de platen gaat en tast het koper van de kappen aan.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'alu',
+          title: 'Aluminium puntlassen',
+          teach: [
+            'Aluminium vraagt grofweg twee tot drie keer de stroom van staal, in een kortere tijd: voor 1,2 mm plaat geeft TWI zo’n 22 tot 28 kA. Het aluminium legeert met het koper, dus de kappen slijten veel sneller dan op staal.\n\nDaarom kiezen veel aluminium carrosseriebouwers voor zelfponsende klinknagels of lijm in plaats van puntlassen. Wie toch aluminium puntlast, heeft zware tangen, vaak schuren of frezen en strakke procescontrole nodig.',
+          ],
+          why: [
+            'Aluminium geleidt stroom en warmte veel beter dan staal, dus er ontstaat minder warmte per ampère en de warmte verdwijnt snel. Daarom is zeer veel stroom nodig, en het aluminium legeert met het koper van de kappen.',
+          ],
+          simpler: [
+            'Op het fornuis warmt een aluminium pan snel op en geeft de warmte meteen weer door, zodat je een flink vuur nodig hebt om een plek echt heet te krijgen. Zo gaat het met stroom in aluminium: veel stroom nodig voor een lens.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een manager weegt',
+          teach: [
+            'Wat een manager weegt: welke plaatcombinatie heeft het smalste venster, en hoe dicht draaien we tegen de rand? Wat gebeurt er als inkoop een andere staalleverancier of coating kiest: meten we het venster opnieuw? Hebben de tangen genoeg stroom en kracht voor het nieuwe materiaal?\n\nEen nieuw model met meer AHSS of aluminium kan betekenen: nieuwe tangen, nieuwe lasprogramma’s en weken aan proeven. Dat hoort in de investering, niet in de aanloopproblemen.',
+          ],
+          why: [
+            'Elke plaatcombinatie heeft een eigen venster, en een ander materiaal verschuift de grenzen. Wie een staalsoort, coating of model wisselt zonder te meten, kan dus buiten het venster lassen zonder het te weten.',
+          ],
+          simpler: [
+            'Wie een winkel een nieuwe soort vloer geeft, merkt dat de oude schuurmachine niet meer past: andere vloer, ander gereedschap en tijd voor proeven. Een nieuw materiaal in de carrosserie vraagt zo ook nieuwe tangen en lasprogramma’s.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotlobe.zinc',
+              alt: 'Raster van het lasvenster per stroom, zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.',
+            },
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA. Onder het venster is de lens te klein, erboven begint uitspatten.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
+            ask: 'Is het venster met zink breder of smaller dan zonder, en waar zet je de stroom?',
+            reveal: 'Smaller: 1,4 kA breed tegen 2,2 kA zonder zink, dus ruim een derde minder marge. Zet de stroom bijvoorbeeld op 8,7 kA: 0,3 kA onder uitspatten en 1,1 kA boven het minimum. Die 1,1 kA is alle ruimte voor slijtage, dus de frees en de stepper moeten strak staan.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA. Onder het venster is de lens te klein, erboven begint uitspatten.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
-        ask: 'Hoe breed is het venster nu, hoeveel smaller dan zonder zink, en waar zet je de stroom?',
-        reveal: 'Breedte: 9,0 − 7,6 = 1,4 kA, tegen 9,1 − 6,9 = 2,2 kA zonder zink: (2,2 − 1,4) / 2,2 = 36% smaller. Zet de stroom bijvoorbeeld op 8,7 kA: 0,3 kA onder uitspatten en 1,1 kA boven het minimum. Die 1,1 kA is alle ruimte voor slijtage, dus de frees en de stepper moeten strak staan.',
-      },
       said: 'Wat engineers zeggen: “Op de oude coating hadden we twee kA venster, op deze amper anderhalf. Zet je hem op 8,7, dan zit je driehonderd ampère van uitspatten: één slechte pasvorm en hij spuugt.”',
       recall: [
         {
-          q: 'Een venstertest geeft: minimummaat bij 8,2 kA, uitspatten vanaf 9,9 kA. Hoe breed is het lasvenster, in kA?',
-          number: 1.7,
-          tolerance: 0.05,
-          unit: 'kA',
-          why: '9,9 − 8,2 = 1,7 kA.',
+          q: 'Een venstertest geeft een kleine marge tussen de stroom voor de minimummaat en de stroom waarbij het uitspat. Wat zegt dat?',
+          options: [
+            'Het lasvenster is breed en het proces stabiel',
+            'Er is weinig ruimte voor slijtage en variatie',
+            'De platen zijn te dik voor de tang',
+            'De kappen moeten juist breder worden',
+          ],
+          answer: 'Er is weinig ruimte voor slijtage en variatie',
+          why: 'De breedte van het venster is je marge. Een smal venster laat weinig ruimte voor kapslijtage, slechte pasvorm en variatie in de coating voordat de lens te klein wordt of uitspat.',
         },
         {
-          q: 'Met de oude coating was het venster 2,0 kA breed, met de nieuwe 1,5 kA. Hoeveel procent smaller is het venster geworden?',
-          number: 25,
-          tolerance: 1,
-          unit: '%',
-          why: '(2,0 − 1,5) / 2,0 = 0,25, dus 25% smaller.',
+          q: 'Een nieuwe coating maakt het lasvenster smaller. Wat betekent dat voor de productie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Er is minder marge tegen kapslijtage',
+            'Er is meer ruimte om de stroom hoog te zetten',
+            'Er is minder marge tegen slechte pasvorm',
+            'Een kleine afwijking raakt eerder de rand van het venster',
+          ],
+          answers: [
+            'Er is minder marge tegen kapslijtage',
+            'Er is minder marge tegen slechte pasvorm',
+            'Een kleine afwijking raakt eerder de rand van het venster',
+          ],
+          why: 'Een smal venster betekent minder marge tegen kapslijtage, slechte pasvorm en variatie, dus een afwijking raakt sneller de rand. Meer ruimte om de stroom hoog te zetten krijg je er niet van.',
         },
         {
-          q: 'Waarom vraagt verzinkt staal meer stroom dan onbekleed staal?',
-          options: ['Zink is harder dan staal', 'De zinklaag isoleert volledig', 'Het zink smelt vroeg en verlaagt de weerstand tussen de platen', 'Verzinkt staal is altijd dikker'],
-          answer: 'Het zink smelt vroeg en verlaagt de weerstand tussen de platen',
+          q: 'Een lasser moet op verzinkt staal meer stroom zetten dan op onbekleed staal. Waarom is dat nodig?',
+          options: [
+            'Zink is een harder metaal dan het staal',
+            'De zinklaag isoleert de platen van elkaar',
+            'Het zink smelt vroeg en verlaagt de weerstand',
+            'Verzinkt staal is dikker dan onbekleed staal',
+          ],
+          answer: 'Het zink smelt vroeg en verlaagt de weerstand',
           why: 'Minder weerstand op het grensvlak betekent minder warmte per ampère.',
         },
         {
-          q: 'Wat is het grootste praktische probleem bij het puntlassen van aluminium?',
-          options: ['Er is te weinig stroom nodig', 'Zeer hoge stroom en snel slijtende kappen', 'Het smelt pas boven staal', 'Er is geen beschermgas'],
-          answer: 'Zeer hoge stroom en snel slijtende kappen',
+          q: 'Een fabriek overweegt aluminium plaat te puntlassen in plaats van staal. Wat is het grootste praktische probleem?',
+          options: [
+            'Er is te weinig stroom nodig',
+            'Zeer veel stroom en snel slijtende kappen',
+            'Het smelt boven het smeltpunt van staal',
+            'Het lasvenster vraagt een beschermgas',
+          ],
+          answer: 'Zeer veel stroom en snel slijtende kappen',
           why: 'Aluminium vraagt twee tot drie keer de stroom, en het legeert met het koper van de kappen.',
+        },
+        {
+          q: 'Inkoop kiest een andere staalleverancier met een andere coating voor dezelfde plaatcombinatie. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'De stroom laten staan: het is toch dezelfde dikte',
+            'Het lasvenster voor die combinatie opnieuw meten',
+            'De kracht van de tang halveren om te compenseren',
+            'Meteen aluminium voor deze plaat overwegen',
+          ],
+          answer: 'Het lasvenster voor die combinatie opnieuw meten',
+          close: 'De stroom laten staan: het is toch dezelfde dikte',
+          why: 'Een andere coating verschuift de grenzen van het venster. Alleen meten laat zien of de huidige stroom nog binnen het venster ligt, voordat de fout in de productie zit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk materiaal aan wat het met puntlassen doet.',
+          kind: 'match',
+          pairs: [
+            ['Onbekleed staal', 'Het breedste venster van de vier'],
+            ['Verzinkt staal', 'Meer stroom nodig en een smaller venster'],
+            ['AHSS', 'Meer tangkracht en vaak meerdere pulsen'],
+            ['Aluminium', 'Zeer veel stroom en snel slijtende kappen'],
+          ],
+          why: 'Onbekleed staal geeft het breedste venster, verzinkt staal vraagt meer stroom bij een smaller venster en AHSS meer kracht en pulsen. Aluminium vraagt veel stroom en slijt de kappen snel.',
         },
       ],
       situation: {
@@ -583,10 +1604,22 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom een andere zinklaag op het staal het puntlassen kan raken.',
       terms: [
-        { term: 'Lasvenster', def: 'Het gebied van stroom en lastijd tussen de minimale lensmaat en het begin van uitspatten; de breedte is je marge.' },
-        { term: 'Plaatcombinatie', def: 'De platen die samen gelast worden, met hun dikte, staalsoort en coating; elk heeft een eigen lasvenster.' },
-        { term: 'AHSS', def: 'Geavanceerd hogesterktestaal (advanced high-strength steel), zoals dual-phase en warmgevormd boorstaal.' },
-        { term: 'Meerpulsprogramma', def: 'Een lasprogramma met meerdere stroompulsen achter elkaar, bijvoorbeeld voor AHSS.' },
+        {
+          term: 'Lasvenster',
+          def: 'Het gebied van stroom en lastijd tussen de minimale lensmaat en het begin van uitspatten; de breedte is je marge.',
+        },
+        {
+          term: 'Plaatcombinatie',
+          def: 'De platen die samen gelast worden, met hun dikte, staalsoort en coating; elk heeft een eigen lasvenster.',
+        },
+        {
+          term: 'AHSS',
+          def: 'Geavanceerd hogesterktestaal (advanced high-strength steel), zoals dual-phase en warmgevormd boorstaal.',
+        },
+        {
+          term: 'Meerpulsprogramma',
+          def: 'Een lasprogramma met meerdere stroompulsen achter elkaar, bijvoorbeeld voor AHSS.',
+        },
       ],
     },
     {
@@ -597,48 +1630,183 @@ export default {
       pre: [
         {
           q: 'Welke lasfout is het gevaarlijkst, omdat je hem vaak van buiten niet ziet?',
-          options: ['Spatten (metaaldruppels naast de las)', 'Verkleuring', 'Randinkarteling (een groefje langs de lasrand)', 'Bindingsfout (las niet in het werkstuk opgesmolten)'],
+          options: [
+            'Spatten (metaaldruppels naast de las)',
+            'Verkleuring (kleurverandering naast de las)',
+            'Randinkarteling (een groefje langs de lasrand)',
+            'Bindingsfout (las niet in het werkstuk opgesmolten)',
+          ],
           answer: 'Bindingsfout (las niet in het werkstuk opgesmolten)',
           why: 'De las kan er perfect uitzien terwijl hij van binnen nooit aan het basismateriaal gehecht is.',
         },
       ],
-      teach: [
-        'Porositeit: gasbelletjes die in de las zijn opgesloten. Oorzaken: het beschermgas viel weg (tocht, te laag debiet, spatten die het gasmondstuk verstoppen), of het metaal was vuil, vettig of nat, of zink van een coating verdampte.\n\nPoriën aan het oppervlak zie je als speldenprikjes; poriën binnenin vragen röntgen- of ultrasoon onderzoek (geluidspulsen die op fouten terugkaatsen). Een paar kleine poriën mag vaak; een hele rij niet.',
-        'Bindingsfout: het lasmetaal ligt op het werkstuk zonder erin op te smelten, als lijm op een vettig vlak. Onvolledige doorlassing: de las kwam niet tot de grondnaad, de onderkant van de naad. Oorzaken: te weinig warmte, te snel lassen, de verkeerde toortshoek, een slecht voorbereide naad.\n\nDit is de meest gevreesde fout: een las kan er van buiten perfect uitzien en binnenin een platte, scheurachtige spleet verbergen. Onder herhaalde belasting groeit die uit tot een scheur.',
-        'Scheuren worden nooit geaccepteerd. Warmscheuren ontstaan tijdens het stollen, midden in de rups (de lijn lasmetaal). Koudscheuren, ook waterstofscheuren genoemd, ontstaan uren na het lassen, in de warmtebeïnvloede zone (het staal naast de las dat heet werd) van hogesterktestaal; vocht brengt de waterstof binnen.\n\nDe remedie: droog toevoegmateriaal en voorwarmen, de delen vooraf opwarmen tot bijvoorbeeld 100 °C. Bij dikke lassen en sterkere staalsoorten laten normen zoals EN 1090 de laatste scheurcontrole wachten, vaak 16 tot 48 uur.',
-        'Vervorming: warmte zet het metaal uit en afkoelen laat het krimpen, dus delen trekken krom en hoeken trekken dicht. Het is meer een fout van het onderdeel dan van de las. Remedies: lasmallen (vasthoudframes) en klemmen, de delen vooraf in de tegengestelde hoek zetten, een uitgebalanceerde lasvolgorde, en minder warmte.\n\nSpatten (metaaldruppels naast de las) en een kleine randinkarteling (een groefje langs de rand van de las) zijn meestal cosmetisch of klein.',
-        'Hoe groot mag een fout zijn? ISO 5817 legt grenzen vast in drie kwaliteitsniveaus: B (het strengst, bijvoorbeeld kranen en drukdelen), C (normaal constructiewerk) en D (licht werk). Op de tekening hoort te staan welk niveau geldt.\n\nDaar wordt over gesteggeld: overal niveau B eisen maakt elke las traag en duur; niveau D op een kraan is gevaarlijk. Een goede vraag: welk kwaliteitsniveau staat op de tekening, en wie heeft dat gekozen?',
+      parts: [
+        {
+          id: 'pores',
+          title: 'Porositeit: gas in de las',
+          teach: [
+            'Porositeit: gasbelletjes die in de las zijn opgesloten. Oorzaken: het beschermgas viel weg (tocht, te laag debiet, spatten die het gasmondstuk verstoppen), of het metaal was vuil, vettig of nat, of zink van een coating verdampte.\n\nPoriën aan het oppervlak zie je als speldenprikjes; poriën binnenin vragen röntgen- of ultrasoon onderzoek (geluidspulsen die op fouten terugkaatsen). Een paar kleine poriën mag vaak; een hele rij niet.',
+          ],
+          why: [
+            'Gas dat in het vloeibare metaal is opgelost, kan niet ontsnappen als het stolt en blijft als bel zitten. Valt het beschermgas weg of is er vocht, vet of zink, dan komt gas of lucht in het smeltbad.',
+          ],
+          simpler: [
+            'Bij een pannenkoek in de pan komen bellen omhoog en blijven er gaatjes achter als het beslag stolt. In een las gebeurt dat ook: gas in het vloeibare metaal kan niet meer ontsnappen zodra het hard wordt, en blijft als gaatje zitten. Vet of vocht op het werkstuk levert extra gas.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fusion',
+          title: 'Bindingsfouten: niet versmolten',
+          teach: [
+            'Bindingsfout: het lasmetaal ligt op het werkstuk zonder erin op te smelten, als lijm op een vettig vlak. Onvolledige doorlassing: de las kwam niet tot de grondnaad, de onderkant van de naad. Oorzaken: te weinig warmte, te snel lassen, de verkeerde toortshoek, een slecht voorbereide naad.\n\nDit is de meest gevreesde fout: een las kan er van buiten perfect uitzien en binnenin een platte, scheurachtige spleet verbergen. Onder herhaalde belasting groeit die uit tot een scheur.',
+          ],
+          why: [
+            'Smelt het lasmetaal het werkstuk niet mee op, dan ligt het er alleen tegenaan zonder te versmelten. Te weinig warmte of te snel lassen laat het werkstuk koud, en van buiten ziet de las er toch vol uit.',
+          ],
+          simpler: [
+            'Een kleedje op een gladde vloer lijkt vast te liggen, maar rust er alleen op en schuift bij een duw. Een bindingsfout is zo: het lasmetaal ligt op het werkstuk zonder erin vast te zitten. Van buiten zie je het niet, en onder wisselende belasting groeit de spleet uit tot een scheur.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cracks',
+          title: 'Scheuren: warm en koud',
+          teach: [
+            'Scheuren worden nooit geaccepteerd. Warmscheuren ontstaan tijdens het stollen, midden in de rups (de lijn lasmetaal). Koudscheuren, ook waterstofscheuren genoemd, ontstaan uren na het lassen, in de warmtebeïnvloede zone (het staal naast de las dat heet werd) van hogesterktestaal; vocht brengt de waterstof binnen.\n\nDe remedie: droog toevoegmateriaal en voorwarmen, de delen vooraf opwarmen tot bijvoorbeeld 100 °C. Bij dikke lassen en sterkere staalsoorten laten normen zoals EN 1090 de laatste scheurcontrole wachten, vaak 16 tot 48 uur.',
+          ],
+          why: [
+            'Warmscheuren ontstaan als het laatste vloeibare metaal in het midden stolt en krimp het uit elkaar trekt. Koudscheuren komen door waterstof uit vocht, die in hard staal blijft zitten en het uren later laat scheuren.',
+          ],
+          simpler: [
+            'Klei dat in de zon droogt, krimpt en barst als de buitenkant sneller droogt dan de binnenkant. Zo trekt ook een stollende las zich samen en scheurt hij soms in het midden. Een waterstofscheur is de sluipende variant: die komt pas als de las allang is afgekoeld.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'distortion',
+          title: 'Vervorming door krimp',
+          teach: [
+            'Vervorming: warmte zet het metaal uit en afkoelen laat het krimpen, dus delen trekken krom en hoeken trekken dicht. Het is meer een fout van het onderdeel dan van de las. Remedies: lasmallen (vasthoudframes) en klemmen, de delen vooraf in de tegengestelde hoek zetten, een uitgebalanceerde lasvolgorde, en minder warmte.\n\nSpatten (metaaldruppels naast de las) en een kleine randinkarteling (een groefje langs de rand van de las) zijn meestal cosmetisch of klein.',
+          ],
+          why: [
+            'Verwarmd metaal zet uit en krimpt weer bij afkoelen, maar het koude metaal eromheen houdt de las tegen. Zo trekt de las het onderdeel krom, en een klem of lasmal houdt het onderdeel op zijn plek.',
+          ],
+          simpler: [
+            'Een houten plank die aan de onderkant nat wordt, buigt krom omdat die kant uitzet en de droge kant niet. Bij lassen warmt alleen de las op, krimpt daarna af en trekt het onderdeel mee. Vooraf tegen de verwachte buiging in klemmen helpt, zoals je de plank vooraf andersom vastzet.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'level',
+          title: 'Hoe groot mag een fout zijn?',
+          teach: [
+            'Hoe groot mag een fout zijn? ISO 5817 legt grenzen vast in drie kwaliteitsniveaus: B (het strengst, bijvoorbeeld kranen en drukdelen), C (normaal constructiewerk) en D (licht werk). Op de tekening hoort te staan welk niveau geldt.\n\nDaar wordt over gesteggeld: overal niveau B eisen maakt elke las traag en duur; niveau D op een kraan is gevaarlijk. Een goede vraag: welk kwaliteitsniveau staat op de tekening, en wie heeft dat gekozen?',
+          ],
+          why: [
+            'Een strenger kwaliteitsniveau laat minder fout toe, dus er is meer inspectie, nauwkeuriger werk en herstel nodig. Dat kost tijd en geld, dus het niveau hoort bij wat een bezwijken kost en moet op de tekening staan.',
+          ],
+          simpler: [
+            'Appels voor de fruitschaal moeten glad en zonder vlekje zijn, voor sap mag een appel gedeukt zijn. Zo hoort bij een las die veel belast wordt een strenge eis, en bij een las die weinig doet een ruimere. Overal de strengste eis maakt alles traag en duur.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'boom',
+          title: 'Een giek met bindingsfouten',
+          example: {
+            kind: 'worked',
+            text: 'Een graafmachinegiek (de lange arm): ultrasoon onderzoek vindt bindingsfouten in 3 van de 40 lassen, allemaal verticaal opgaand gelast door de tweede ploeg.\n\nDe lasmethode zegt een lassnelheid van 300 mm per minuut; gemeten is 405 mm per minuut, 35% te snel, en dat verlaagt de booglasenergie met 26%. De lassers lieten ook de pendelbeweging weg, het heen-en-weer bewegen van de toorts.\n\nWaarom? Na een robotstoring kreeg de ploeg een strakker doel en ging sneller lassen. Elke reparatie betekent de foute las uitgutsen (wegsnijden met een boog en perslucht), opnieuw lassen en opnieuw onderzoeken: zo’n 3,5 uur. De oplossing is een realistische planning en controle op lassnelheid, geen preek over vakmanschap.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een graafmachinegiek (de lange arm): ultrasoon onderzoek vindt bindingsfouten in 3 van de 40 lassen, allemaal verticaal opgaand gelast door de tweede ploeg.\n\nDe lasmethode zegt een lassnelheid van 300 mm per minuut; gemeten is 405 mm per minuut, 35% te snel, en dat verlaagt de booglasenergie met 26%. De lassers lieten ook de pendelbeweging weg, het heen-en-weer bewegen van de toorts.\n\nWaarom? Na een robotstoring kreeg de ploeg een strakker doel en ging sneller lassen. Elke reparatie betekent de foute las uitgutsen (wegsnijden met een boog en perslucht), opnieuw lassen en opnieuw onderzoeken: zo’n 3,5 uur. De oplossing is een realistische planning en controle op lassnelheid, geen preek over vakmanschap.',
-      },
       said: 'Wat engineers zeggen: “Van buiten ziet hij er prachtig uit, maar het ultrasoon onderzoek laat geen binding op de flank zien, de schuine kant van de plaat: de las is daar nooit in opgesmolten. Ze hebben veel te snel gelast.”',
       recall: [
         {
-          q: 'De lasmethode schrijft een lassnelheid van 300 mm per minuut voor; de lasser last op 405 mm per minuut, met dezelfde volt en ampère. Booglasenergie schaalt met 1 / lassnelheid. Met hoeveel % daalt de booglasenergie?',
-          number: 26,
-          tolerance: 1,
-          unit: '%',
-          why: '300 / 405 = 0,74, dus zo’n 26% minder warmte per mm.',
+          q: 'Bij de lassen van één lasser vindt ultrasoon onderzoek bindingsfouten op de flank, terwijl gas en draad in orde zijn. Welke oorzaak past het best?',
+          options: [
+            'De toorts stond van de flank af gericht',
+            'De lasspanning stond te hoog',
+            'De draad was te dik voor de toorts',
+            'De platen waren te veel voorgewarmd',
+          ],
+          answer: 'De toorts stond van de flank af gericht',
+          why: 'Staat de toorts van de flank af, dan verwarmt de boog die flank te weinig om te smelten, en blijft het lasmetaal er alleen tegenaan liggen. Hoe de bovenkant eruitziet zegt daar niets over.',
         },
         {
           q: 'Wat veroorzaakt meestal porositeit (gasbelletjes) bij MAG-lassen?',
-          options: ['Verlies van beschermgas, bijvoorbeeld door tocht', 'Een te lage lassnelheid', 'Het staal voorwarmen', 'Een dikkere draad gebruiken'],
-          answer: 'Verlies van beschermgas, bijvoorbeeld door tocht',
+          options: [
+            'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
+            'Een te lage lassnelheid bij gelijke stroom',
+            'Het staal vooraf voorwarmen voor het lassen',
+            'Een dikkere draad in de toorts gebruiken',
+          ],
+          answer: 'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
           why: 'Lucht die bij het smeltbad komt, laat gasbelletjes in de las achter.',
         },
         {
           q: 'Een dag na het lassen verschijnt een scheur in de warmtebeïnvloede zone van een las in hogesterktestaal. Wat is het waarschijnlijk?',
-          options: ['Een warmscheur', 'Porositeit', 'Een waterstofscheur (koudscheur)', 'Vervorming'],
+          options: [
+            'Een warmscheur in de rups',
+            'Porositeit in de las',
+            'Een waterstofscheur (koudscheur)',
+            'Vervorming van het onderdeel',
+          ],
           answer: 'Een waterstofscheur (koudscheur)',
           why: 'Waterstofscheuren komen vertraagd en ontstaan in de warmtebeïnvloede zone van staalsoorten die hard worden bij snel afkoelen, zoals hogesterktestaal.',
         },
         {
           q: 'Welke maatregel vermindert vervorming (kromtrekken door de laswarmte)?',
-          options: ['Hogere stroom', 'Eerst alles vanaf één kant lassen', 'Langzamer lassen', 'Een uitgebalanceerde lasvolgorde en de delen vooraf zetten'],
-          answer: 'Een uitgebalanceerde lasvolgorde en de delen vooraf zetten',
+          options: [
+            'De stroom flink verhogen om sneller te lassen',
+            'Eerst de naad vanaf één kant lassen',
+            'Langzamer lassen met meer warmte per mm',
+            'Een gebalanceerde lasvolgorde met vooraf zetten',
+          ],
+          answer: 'Een gebalanceerde lasvolgorde met vooraf zetten',
           why: 'De warmte verdelen en vooraf tegen de verwachte krimp in zetten houdt het onderdeel recht.',
+        },
+        {
+          q: 'Wat geldt voor het kwaliteitsniveau uit ISO 5817? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De lasser kiest het niveau terwijl hij last',
+            'Het niveau staat op de tekening of in de specificatie',
+            'Niveau D past bij een kraan omdat het goedkoop is',
+            'Een kraan of drukdeel vraagt een strenger niveau dan licht werk',
+          ],
+          answers: [
+            'Het niveau staat op de tekening of in de specificatie',
+            'Een kraan of drukdeel vraagt een strenger niveau dan licht werk',
+          ],
+          why: 'De ontwerper of klant kiest het niveau en legt het vast op de tekening. Kraan en drukdeel vragen niveau B omdat een fout daar het gevaarlijkst is, licht werk kan met D.',
+        },
+        {
+          q: 'Bindingsfouten komen vooral voor bij de nachtploeg, sinds een nieuw lasprogramma draait. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'De nachtploeg een cursus lassen laten volgen',
+            'De instellingen van het nieuwe programma met de LMB vergelijken',
+            'De kwaliteitseis voor die lassen verlagen',
+            'Meer lassers inzetten om de reparaties bij te benen',
+          ],
+          answer: 'De instellingen van het nieuwe programma met de LMB vergelijken',
+          close: 'De nachtploeg een cursus lassen laten volgen',
+          why: 'De fout volgt de ploeg en het programma, dus de instellingen zijn de verdachte. Vergelijk ze met de LMB voordat je naar mensen of de eis kijkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke lasfout aan een typische oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Porositeit', 'Beschermgas dat wegwaait of een vuil werkstuk'],
+            ['Bindingsfout', 'Te weinig warmte of te snel lassen'],
+            ['Waterstofscheur', 'Vocht in hard staal, uren na het lassen'],
+            ['Vervorming', 'Krimp bij het afkoelen van de laswarmte'],
+          ],
+          why: 'Poriën komen van gasverlies of vuil, bindingsfouten van te weinig warmte, waterstofscheuren van vocht in hard staal en vervorming van krimp na de laswarmte.',
         },
       ],
       situation: {
@@ -653,12 +1821,30 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden de vier belangrijkste lasfouten uit en van welke een lasingenieur wakker ligt.',
       terms: [
-        { term: 'Porositeit', def: 'Gasbelletjes die in de las zijn opgesloten.' },
-        { term: 'Bindingsfout', def: 'Lasmetaal dat niet is opgesmolten in het basismateriaal of de vorige laag; van buiten vaak onzichtbaar.' },
-        { term: 'Waterstofscheur', def: 'Vertraagde scheur in de warmtebeïnvloede zone, door waterstof (uit vocht) en spanning.' },
-        { term: 'Voorwarmen', def: 'De delen vooraf opwarmen zodat ze langzamer afkoelen en waterstof kan ontsnappen.' },
-        { term: 'Vervorming', def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.' },
-        { term: 'ISO 5817', def: 'Norm die vastlegt hoe groot lasfouten mogen zijn, in kwaliteitsniveaus B (streng), C en D.' },
+        {
+          term: 'Porositeit',
+          def: 'Gasbelletjes die in de las zijn opgesloten.',
+        },
+        {
+          term: 'Bindingsfout',
+          def: 'Lasmetaal dat niet is opgesmolten in het basismateriaal of de vorige laag; van buiten vaak onzichtbaar.',
+        },
+        {
+          term: 'Waterstofscheur',
+          def: 'Vertraagde scheur in de warmtebeïnvloede zone, door waterstof (uit vocht) en spanning.',
+        },
+        {
+          term: 'Voorwarmen',
+          def: 'De delen vooraf opwarmen zodat ze langzamer afkoelen en waterstof kan ontsnappen.',
+        },
+        {
+          term: 'Vervorming',
+          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.',
+        },
+        {
+          term: 'ISO 5817',
+          def: 'Norm die vastlegt hoe groot lasfouten mogen zijn, in kwaliteitsniveaus B (streng), C en D.',
+        },
       ],
     },
     {
@@ -669,34 +1855,113 @@ export default {
       pre: [
         {
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
-          options: ['Een lijst met de beste lassers', 'Het inspectierapport van een las', 'De instructie voor hoe een bepaalde las gemaakt moet worden: proces, instellingen, positie', 'De prijslijst voor laswerk'],
-          answer: 'De instructie voor hoe een bepaalde las gemaakt moet worden: proces, instellingen, positie',
+          options: [
+            'Een ranglijst van de beste lassers van de ploeg',
+            'Het keuringsrapport van een afgeronde las',
+            'De instructie hoe een las gemaakt moet worden',
+            'De prijslijst voor laswerk',
+          ],
+          answer: 'De instructie hoe een las gemaakt moet worden',
           why: 'Een LMB vertelt de lasser precies hoe hij die las maakt.',
         },
       ],
-      teach: [
-        'Visueel onderzoek (VT) komt eerst en is het goedkoopst. De inspecteur kijkt naar lasmaat, randinkarteling, oppervlakteporiën, scheuren en spatten. Bij een hoeklas, de driehoekige las in de hoek tussen twee platen, is de maat de keeldoorsnede, de diepte van de hoek tot het lasoppervlak, gemeten met een lasmaat: een klein metalen meetmalletje.\n\nVT ziet alleen het oppervlak. Bij de meeste staalconstructies krijgt elke las het.',
-        'Penetrantonderzoek (PT): een rode vloeistof wordt opgespoten en trekt in oppervlaktescheuren; na afvegen haalt een wit poederlaagje, de ontwikkelaar, hem eruit als rode lijntjes. Magnetisch onderzoek (MT) werkt op magnetisch staal: het onderdeel wordt gemagnetiseerd en fijn ijzerpoeder hoopt zich op bij scheuren, ook net onder het oppervlak.\n\nBeide zijn goedkoop en snel, maar zien alleen de buitenkant. Samen met VT, UT en RT heet dit NDO: niet-destructief onderzoek, in het Engels NDT.',
-        'Ultrasoon onderzoek (UT): een meetkop (taster) op het staal stuurt geluidspulsen naar binnen en luistert naar echo’s van fouten binnenin, zoals bindingsfouten. Er is een getrainde operator nodig die het echobeeld kan lezen.\n\nRadiografie (RT) maakt een röntgenfoto door de las heen; goed voor poriën, maar traag, en het gebied moet ontruimd worden vanwege de straling. Vraag welke methode past bij de fout die je vreest: platte fouten zie je het best met UT, ronde poriën met RT.',
-        'Destructieve testen breken proefstukken. Bij puntlassen wrikken de beiteltest en de peeltest de platen uit elkaar; een goed punt scheurt een knoopje, een rond propje las, uit de plaat, en je meet de diameter.\n\nEen macro-ets (een las doorzagen en het zaagvlak met zuur etsen) laat zien hoe diep hij in het materiaal is gesmolten. Buig- en trekproeven gebruik je om lasmethodes goed te keuren. Allemaal op steekproeven: per ploeg, per robot of per partij.',
-        'Een LMK (lasmethodekwalificatie, Engels WPQR) bewijst dat een recept werkt: er wordt een proefstuk gelast en getest volgens ISO 15614. De LMB (lasmethodebeschrijving, Engels WPS) is het recept dat eruit volgt, bij de werkplek: proces, toevoegmateriaal, gas, bereik voor stroom en spanning, positie, voorwarmen.\n\nLassers worden apart gekwalificeerd volgens ISO 9606, met een certificaat per proces en positie. Voor de meeste dragende staalconstructies onder EN 1090 (de Europese norm voor bouwstaal) is dit verplicht, net als een lascoördinator: degene die verantwoordelijk is voor de laskwaliteit.',
+      parts: [
+        {
+          id: 'vt',
+          title: 'Eerst kijken: visueel onderzoek',
+          teach: [
+            'Visueel onderzoek (VT) komt eerst en is het goedkoopst. De inspecteur kijkt naar lasmaat, randinkarteling, oppervlakteporiën, scheuren en spatten. Bij een hoeklas, de driehoekige las in de hoek tussen twee platen, is de maat de keeldoorsnede, de diepte van de hoek tot het lasoppervlak, gemeten met een lasmaat: een klein metalen meetmalletje.\n\nVT ziet alleen het oppervlak. Bij de meeste staalconstructies krijgt elke las het.',
+          ],
+          why: [
+            'Licht dat van het oppervlak weerkaatst laat maat, randinkarteling en scheuren direct zien, en je meet ze op. Van binnenuit bereikt niets het oog, dus diepere fouten vragen methoden die door het staal kijken.',
+          ],
+          simpler: [
+            'Een huisarts kijkt eerst naar je keel en voelt aan je hals voordat er een scan nodig is. Dat is snel en goedkoop en laat al veel zien. Zo kijkt een lasinspecteur eerst naar de buitenkant van de las, en volgt pas daarna een duurdere methode.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'surface',
+          title: 'Penetrant en magnetisch: het oppervlak',
+          teach: [
+            'Penetrantonderzoek (PT): een rode vloeistof wordt opgespoten en trekt in oppervlaktescheuren; na afvegen haalt een wit poederlaagje, de ontwikkelaar, hem eruit als rode lijntjes. Magnetisch onderzoek (MT) werkt op magnetisch staal: het onderdeel wordt gemagnetiseerd en fijn ijzerpoeder hoopt zich op bij scheuren, ook net onder het oppervlak.\n\nBeide zijn goedkoop en snel, maar zien alleen de buitenkant. Samen met VT, UT en RT heet dit NDO: niet-destructief onderzoek, in het Engels NDT.',
+          ],
+          why: [
+            'Penetrant kruipt door haarvaten in een scheur en blijft er zitten als je het oppervlak afveegt. Een scheur in magnetisch staal verstoort het magnetische veld, en daar blijft ijzerpoeder hangen.',
+          ],
+          simpler: [
+            'Schenk gekleurd water in een kop met een haarscheurtje en veeg de kop af: het gekleurde lijntje blijft zichtbaar. Zo werkt penetrant. Strooi je ijzervijlsel boven een magneet, dan blijft het hangen waar het veld het sterkst is, en bij een scheur gebeurt dat ook.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inside',
+          title: 'Ultrasoon en röntgen: binnenin',
+          teach: [
+            'Ultrasoon onderzoek (UT): een meetkop (taster) op het staal stuurt geluidspulsen naar binnen en luistert naar echo’s van fouten binnenin, zoals bindingsfouten. Er is een getrainde operator nodig die het echobeeld kan lezen.\n\nRadiografie (RT) maakt een röntgenfoto door de las heen; goed voor poriën, maar traag, en het gebied moet ontruimd worden vanwege de straling. Vraag welke methode past bij de fout die je vreest: platte fouten zie je het best met UT, ronde poriën met RT.',
+          ],
+          why: [
+            'Geluid kaatst terug van een grensvlak, dus een platte fout geeft een duidelijke echo. Röntgenstraling wordt door een gat minder gedempt dan door metaal, daarom tonen poriën zich als vlekjes op de opname.',
+          ],
+          simpler: [
+            'Tik met je nagel tegen een keramische mok: een heldere klank betekent heel, een doffe klank een verborgen barst. Zo vindt ultrasoon een platte fout binnenin. Bij een röntgenfoto van de tandarts loopt iedereen de kamer uit, en op de foto zie je holtes als donkere plekjes.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'destructive',
+          title: 'Destructief testen',
+          teach: [
+            'Destructieve testen breken proefstukken. Bij puntlassen wrikken de beiteltest en de peeltest de platen uit elkaar; een goed punt scheurt een knoopje, een rond propje las, uit de plaat, en je meet de diameter.\n\nEen macro-ets (een las doorzagen en het zaagvlak met zuur etsen) laat zien hoe diep hij in het materiaal is gesmolten. Buig- en trekproeven gebruik je om lasmethodes goed te keuren. Allemaal op steekproeven: per ploeg, per robot of per partij.',
+          ],
+          why: [
+            'Je ziet pas hoe sterk een las echt is als je hem laat bezwijken. Daarom breek je proefstukken uit een partij en leid je daaruit af hoe goed de rest is. Elk geteste stuk is daarna weg.',
+          ],
+          simpler: [
+            'Een glasfabriek laat een fles op de grond vallen om te zien hoeveel klap hij aankan. Die fles is daarna kapot, maar je weet wel of de rest van de partij sterk genoeg is. Zo kies je wat je opoffert voor de steekproef.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'qualify',
+          title: 'LMK en LMB: bewijs en recept',
+          teach: [
+            'Een LMK (lasmethodekwalificatie, Engels WPQR) bewijst dat een recept werkt: er wordt een proefstuk gelast en getest volgens ISO 15614. De LMB (lasmethodebeschrijving, Engels WPS) is het recept dat eruit volgt, bij de werkplek: proces, toevoegmateriaal, gas, bereik voor stroom en spanning, positie, voorwarmen.\n\nLassers worden apart gekwalificeerd volgens ISO 9606, met een certificaat per proces en positie. Voor de meeste dragende staalconstructies onder EN 1090 (de Europese norm voor bouwstaal) is dit verplicht, net als een lascoördinator: degene die verantwoordelijk is voor de laskwaliteit.',
+          ],
+          why: [
+            'Een lasmethode wordt eerst op een proefstuk gelast en beproefd, en dat bewijs is de LMK. Het recept met de bereiken voor stroom en spanning volgt daaruit en is de LMB bij de werkplek.',
+          ],
+          simpler: [
+            'Een architect bouwt eerst een proefhuisje en toetst het. Daaruit volgt de bouwtekening die naar de bouwplaats gaat. Het proefhuisje is de LMK die bewijst dat het werkt, en de bouwtekening is de LMB waar de lasser mee werkt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'plant',
+          title: 'Een carrosseriebouwer meet slim',
+          example: {
+            kind: 'worked',
+            text: 'Een carrosseriebouw met 12 lasrobots doet per robot per ploeg een peeltest op één onderdeel: 32 punten, elk knoopje gemeten met een schuifmaat (een meetlat met schuivende bek), minimaal 4,4 mm bij 1,2 mm plaat. De vernielde delen kosten 12 robots × 3 ploegen × €140 = €5.040 per dag.\n\nDus de fabriek voegt handmatige ultrasone controles toe: 200 punten per ploeg zonder iets kapot te maken, met de resultaten in een regelkaart per robot (een grafiek die verloop in de tijd laat zien).\n\nDe peeltests gaan terug naar één keer per dag per robot, en worden nog gebruikt om te checken of de ultrasone metingen kloppen met de echte knoopjes.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een carrosseriebouw met 12 lasrobots doet per robot per ploeg een peeltest op één onderdeel: 32 punten, elk knoopje gemeten met een schuifmaat (een meetlat met schuivende bek), minimaal 4,4 mm bij 1,2 mm plaat. De vernielde delen kosten 12 robots × 3 ploegen × €140 = €5.040 per dag.\n\nDus de fabriek voegt handmatige ultrasone controles toe: 200 punten per ploeg zonder iets kapot te maken, met de resultaten in een regelkaart per robot (een grafiek die verloop in de tijd laat zien).\n\nDe peeltests gaan terug naar één keer per dag per robot, en worden nog gebruikt om te checken of de ultrasone metingen kloppen met de echte knoopjes.',
-      },
       said: 'Wat engineers zeggen: “Is er een LMB, het lasrecept, voor die las, en is die lasser gekwalificeerd voor verticaal opgaand, van onder naar boven lassen op een staande naad? Want de auditor vraagt naar allebei.”',
       recall: [
         {
-          q: 'Een fabriek vernielt per robot per ploeg één onderdeel van €140 voor een peeltest. Er zijn 12 robots en 3 ploegen per dag. Wat kost dat per dag, in €?',
-          number: 5040,
-          tolerance: 1,
-          unit: '€',
-          why: '12 × 3 × €140 = €5.040, en daarom voegen fabrieken niet-destructieve controles toe.',
+          q: 'Waarom wordt destructief testen veel duurder naarmate er meer robots en ploegen zijn?',
+          options: [
+            'Een peeltest vraagt een duurdere meetkop dan ultrasoon',
+            'Peeltests maken de kappen van de robot sneller kapot',
+            'Een peeltest moet door een extern lab gedaan worden',
+            'Het geteste onderdeel is vernield en niet meer te verkopen',
+          ],
+          answer: 'Het geteste onderdeel is vernield en niet meer te verkopen',
+          why: 'Bij een peeltest gaat het geteste onderdeel verloren. Hoe meer robots en ploegen, hoe meer onderdelen je per dag opoffert, en die kosten tellen op.',
         },
         {
           q: 'Je wilt een fijne oppervlaktescheur vinden in een las in rvs 304, dat niet magnetisch is. Welke methode?',
-          options: ['Magnetisch onderzoek', 'Penetrantonderzoek', 'Een trekproef', 'Het onderdeel wegen'],
+          options: ['Magnetisch onderzoek', 'Penetrantonderzoek', 'Röntgenonderzoek', 'Een beiteltest'],
           answer: 'Penetrantonderzoek',
           why: 'Penetrant laat oppervlaktescheuren zien op elk niet-poreus metaal; magnetisch onderzoek vraagt magnetisch staal.',
         },
@@ -708,9 +1973,56 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een LMK (WPQR) en een LMB (WPS)?',
-          options: ['Het is hetzelfde document', 'De LMK bewijst dat de methode werkt; de LMB is de instructie voor de lasser', 'De LMB kwalificeert de lasser; de LMK is de factuur', 'De LMK is alleen nodig voor robots'],
-          answer: 'De LMK bewijst dat de methode werkt; de LMB is de instructie voor de lasser',
+          options: [
+            'Het is hetzelfde document in twee talen',
+            'De LMK bewijst de methode, de LMB is de lasinstructie',
+            'De LMB kwalificeert de lasser, de LMK kwalificeert de robot',
+            'De LMK is nodig voor robots, de LMB voor mensen',
+          ],
+          answer: 'De LMK bewijst de methode, de LMB is de lasinstructie',
           why: 'De kwalificatie onderbouwt de beschrijving die op de vloer gebruikt wordt.',
+        },
+        {
+          q: 'Wat kijkt een inspecteur na bij visueel onderzoek van een las? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De porositeit diep in het midden van de las',
+            'De lasmaat, bijvoorbeeld de keeldoorsnede van een hoeklas',
+            'Een bindingsfout binnenin de las',
+            'Randinkarteling en scheuren aan het oppervlak',
+            'De spanning in de las na het afkoelen',
+          ],
+          answers: [
+            'De lasmaat, bijvoorbeeld de keeldoorsnede van een hoeklas',
+            'Randinkarteling en scheuren aan het oppervlak',
+          ],
+          why: 'Het oog ziet maat, randinkarteling, scheuren en spatten aan het oppervlak. Poriën en bindingsfouten binnenin vragen ultrasoon of röntgen.',
+        },
+        {
+          q: 'Een lasser moet een verbinding verticaal opgaand lassen, maar de enige LMB op de vloer is gekwalificeerd voor de onderhandse positie. Wat is de beste reactie van de lascoördinator?',
+          kind: 'best',
+          options: [
+            'Stoppen: zorg voor een LMB en kwalificatie die verticaal opgaand dekken',
+            'Doorgaan: de positie verandert de lasmethode niet',
+            'Doorgaan: de lasser heeft een certificaat en dat is genoeg',
+            'De onderhandse LMB gebruiken, maar de stroom voor de positie verhogen',
+          ],
+          answer: 'Stoppen: zorg voor een LMB en kwalificatie die verticaal opgaand dekken',
+          close: 'Doorgaan: de positie verandert de lasmethode niet',
+          why: 'De positie is een essentiële variabele: een kwalificatie dekt alleen de geteste posities. Zonder LMB die verticaal opgaand dekt, is de las niet gedekt, hoe goed hij er ook uitziet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke methode aan wat hij het best vindt.',
+          kind: 'match',
+          pairs: [
+            ['Penetrant (PT)', 'Scheuren aan het oppervlak op elk metaal'],
+            ['Magnetisch (MT)', 'Scheuren aan en net onder het oppervlak in magnetisch staal'],
+            ['Ultrasoon (UT)', 'Platte fouten binnenin, zoals bindingsfouten'],
+            ['Radiografie (RT)', 'Ronde fouten binnenin, zoals poriën'],
+          ],
+          why: 'PT vindt oppervlaktescheuren op elk metaal, MT werkt op magnetisch staal, UT vindt platte fouten binnenin en RT ronde fouten zoals poriën.',
         },
       ],
       situation: {
@@ -725,11 +2037,26 @@ export default {
       },
       sayIt: 'Leg een projectsponsor in 60 seconden uit wat een LMB en een lasserskwalificatie zijn, en waarom een audit erom vraagt.',
       terms: [
-        { term: 'NDO', def: 'Niet-destructief onderzoek (Engels NDT): lassen controleren zonder ze kapot te maken (VT, PT, MT, UT, RT).' },
-        { term: 'Penetrantonderzoek', def: 'Rode vloeistof en een witte ontwikkelaar die fijne oppervlaktescheuren zichtbaar maken.' },
-        { term: 'Ultrasoon onderzoek', def: 'Geluidspulsen het staal in sturen; echo’s verraden fouten binnenin de las.' },
-        { term: 'LMB', def: 'Lasmethodebeschrijving (Engels WPS): het recept voor hoe een bepaalde las gemaakt moet worden.' },
-        { term: 'LMK', def: 'Lasmethodekwalificatie (Engels WPQR): het testbewijs achter een LMB.' },
+        {
+          term: 'NDO',
+          def: 'Niet-destructief onderzoek (Engels NDT): lassen controleren zonder ze kapot te maken (VT, PT, MT, UT, RT).',
+        },
+        {
+          term: 'Penetrantonderzoek',
+          def: 'Rode vloeistof en een witte ontwikkelaar die fijne oppervlaktescheuren zichtbaar maken.',
+        },
+        {
+          term: 'Ultrasoon onderzoek',
+          def: 'Geluidspulsen het staal in sturen; echo’s verraden fouten binnenin de las.',
+        },
+        {
+          term: 'LMB',
+          def: 'Lasmethodebeschrijving (Engels WPS): het recept voor hoe een bepaalde las gemaakt moet worden.',
+        },
+        {
+          term: 'LMK',
+          def: 'Lasmethodekwalificatie (Engels WPQR): het testbewijs achter een LMB.',
+        },
       ],
     },
     {
@@ -745,18 +2072,75 @@ export default {
           why: 'EN 1090-2 koppelt EXC1 aan niveau D, EXC2 aan C en EXC3 aan B, tenzij de tekening iets anders zegt.',
         },
       ],
-      teach: [
-        'Wie kiest het kwaliteitsniveau B, C of D uit ISO 5817? De ontwerper of de klant, op de tekening. In de staalbouw geeft de uitvoeringsklasse een standaard: EN 1090-2 deelt constructies in van EXC1 (licht) tot EXC4 (bruggen, stadions), en koppelt EXC1 aan D, EXC2 aan C en EXC3 aan B.\n\nEN 1090-2 legt ook vast hoeveel extra NDO er per lassoort en per klasse nodig is, als percentage van de lassen. Die getallen staan in de projectspecificatie: lees ze daar, niet uit je hoofd.',
-        'Ultrasoon onderzoek in de praktijk: de operator zet een hoekkop naast de las. Die stuurt het geluid schuin het staal in, vaak onder 45, 60 of 70 graden, zodat het de lasflanken raakt. Op het scherm ziet hij een A-scan: een lijn met pieken, waarbij een piek een echo van een fout is.\n\nHij vergelijkt de hoogte van de echo met een referentie uit een ijkblok en meet de lengte. UT vindt platte fouten, zoals bindingsfouten en scheuren, het best, en werkt goed op dikke plaat.',
-        'Radiografie (RT) maakt een opname door de las heen, op film of een digitale plaat. Goed voor ronde fouten zoals poriën en slakinsluitingen, en je hebt een blijvend bewijs. Maar platte fouten die niet in de straalrichting liggen, mis je, en de ruimte moet ontruimd worden; daarom gebeurt het vaak ’s nachts.\n\nMagnetisch onderzoek (MT) werkt met een magneetjuk en ijzerpoeder in vloeistof, alleen op magnetisch staal. Het vindt scheuren aan en net onder het oppervlak, en is snel op hoeklassen.',
-        'Wie test, moet gekwalificeerd zijn volgens ISO 9712: niveau 2 voert de test uit en beoordeelt hem, niveau 3 schrijft de procedures. Een test door iemand zonder certificaat, of te vroeg na het lassen, telt niet: bij hogesterktestaal geldt een wachttijd tegen vertraagde waterstofscheuren.\n\nKeurt de test een las af, dan wordt die gerepareerd en opnieuw getest, en de specificatie zegt hoeveel extra lassen van dezelfde lasser of partij je dan test.',
+      parts: [
+        {
+          id: 'level',
+          title: 'Wie kiest het niveau',
+          teach: [
+            'Wie kiest het kwaliteitsniveau B, C of D uit ISO 5817? De ontwerper of de klant, op de tekening. In de staalbouw geeft de uitvoeringsklasse een standaard: EN 1090-2 deelt constructies in van EXC1 (licht) tot EXC4 (bruggen, stadions), en koppelt EXC1 aan D, EXC2 aan C en EXC3 aan B.\n\nEN 1090-2 legt ook vast hoeveel extra NDO er per lassoort en per klasse nodig is, als percentage van de lassen. Die getallen staan in de projectspecificatie: lees ze daar, niet uit je hoofd.',
+          ],
+          why: [
+            'De ontwerper weet wat een bezwijken kost, dus die kiest het niveau en legt het vast. De uitvoeringsklasse zet een standaard in de norm, en het aantal extra tests staat in de projectspecificatie.',
+          ],
+          simpler: [
+            'Een bord bij een school vraagt een lagere snelheid dan een bord langs de snelweg, omdat een ongeluk daar veel erger is. Zo hoort bij een zwaar belaste constructie een strenger kwaliteitsniveau, en dat leg je vooraf vast op de tekening.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ut',
+          title: 'Ultrasoon met een hoekkop',
+          teach: [
+            'Ultrasoon onderzoek in de praktijk: de operator zet een hoekkop naast de las. Die stuurt het geluid schuin het staal in, vaak onder 45, 60 of 70 graden, zodat het de lasflanken raakt. Op het scherm ziet hij een A-scan: een lijn met pieken, waarbij een piek een echo van een fout is.\n\nHij vergelijkt de hoogte van de echo met een referentie uit een ijkblok en meet de lengte. UT vindt platte fouten, zoals bindingsfouten en scheuren, het best, en werkt goed op dikke plaat.',
+          ],
+          why: [
+            'Een schuin ingestuurde bundel raakt de lasflank, waar bindingsfouten liggen, en kaatst terug naar de kop. De echohoogte is een maat voor de fout, geijkt op een blok met een bekende fout.',
+          ],
+          simpler: [
+            'Een biljarter ziet aan de hoek waaronder de bal terugkaatst waar de band ligt. De hoekkop stuurt geluid schuin het staal in, zodat het tegen de lasflank kaatst. Aan de piek op het scherm leest de operator af of er een fout zit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'rt',
+          title: 'Radiografie en magnetisch',
+          teach: [
+            'Radiografie (RT) maakt een opname door de las heen, op film of een digitale plaat. Goed voor ronde fouten zoals poriën en slakinsluitingen, en je hebt een blijvend bewijs. Maar platte fouten die niet in de straalrichting liggen, mis je, en de ruimte moet ontruimd worden; daarom gebeurt het vaak ’s nachts.\n\nMagnetisch onderzoek (MT) werkt met een magneetjuk en ijzerpoeder in vloeistof, alleen op magnetisch staal. Het vindt scheuren aan en net onder het oppervlak, en is snel op hoeklassen.',
+          ],
+          why: [
+            'Een röntgenbundel laat een ronde porie goed zien, maar een dun plat scheurtje dat dwars op de bundel ligt, dempt de straling nauwelijks. Daarom is een tweede methode nodig voor platte fouten, en de straling vraagt ruimen van het gebied.',
+          ],
+          simpler: [
+            'Een bagagescanner laat een rond voorwerp in een koffer goed zien, maar een dun vel papier dat dwars op de straal ligt, valt bijna weg. Zo kan radiografie een platte fout missen die dwars op de straal ligt, en het gebied wordt ontruimd vanwege de straling.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cert',
+          title: 'Gekwalificeerd testen',
+          teach: [
+            'Wie test, moet gekwalificeerd zijn volgens ISO 9712: niveau 2 voert de test uit en beoordeelt hem, niveau 3 schrijft de procedures. Een test door iemand zonder certificaat, of te vroeg na het lassen, telt niet: bij hogesterktestaal geldt een wachttijd tegen vertraagde waterstofscheuren.\n\nKeurt de test een las af, dan wordt die gerepareerd en opnieuw getest, en de specificatie zegt hoeveel extra lassen van dezelfde lasser of partij je dan test.',
+          ],
+          why: [
+            'Dezelfde piek op een echoscherm kan een fout zijn of een onschuldige weerkaatsing, en alleen een getrainde operator ziet het verschil. Een te vroege test mist bovendien waterstofscheuren die later komen.',
+          ],
+          simpler: [
+            'Een gasleiding mag alleen worden afgenomen door een installateur met een erkenning, en niet door een handige buurman, hoe goed de bedoelingen ook zijn. Zo telt een las-test alleen als de tester gecertificeerd is en op het juiste moment test.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'frame',
+          title: 'Een hallenframe in EXC2',
+          example: {
+            kind: 'faded',
+            text: 'Een hallenframe valt in EXC2. Er zijn 160 stompe lassen die op trek belast worden. De projectspecificatie vraagt 10% extra ultrasoon onderzoek op die lassen, dat zijn 16 lassen, beoordeeld op niveau C, door een operator met ISO 9712 niveau 2, na de wachttijd.',
+            ask: 'Wie mag deze tests uitvoeren en wanneer, en wat gebeurt er als er twee lassen worden afgekeurd?',
+            reveal: '10% van 160 = 16 lassen. Twee afkeuren: die twee worden uitgeslepen, opnieuw gelast en opnieuw getest. Dan breidt het onderzoek uit naar meer lassen van dezelfde lassers, zoals de specificatie voorschrijft. En de lascoördinator zoekt de oorzaak: welke fout, welke positie, welke lasser.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een hallenframe valt in EXC2. Er zijn 160 stompe lassen die op trek belast worden. De projectspecificatie vraagt 10% extra ultrasoon onderzoek op die lassen, beoordeeld op niveau C, door een operator met ISO 9712 niveau 2, na de wachttijd.',
-        ask: 'Hoeveel lassen test de operator in eerste instantie, en wat gebeurt er als er twee worden afgekeurd?',
-        reveal: '10% van 160 = 16 lassen. Twee afkeuren: die twee worden uitgeslepen, opnieuw gelast en opnieuw getest. Dan breidt het onderzoek uit naar meer lassen van dezelfde lassers, zoals de specificatie voorschrijft. En de lascoördinator zoekt de oorzaak: welke fout, welke positie, welke lasser.',
-      },
       said: 'Wat engineers zeggen: “Het is EXC2, dus niveau C, tenzij de tekening anders zegt. De spec vraagt tien procent UT op de trekbelaste stuiklassen; keurt er één af, dan testen we meer werk van die lasser.”',
       recall: [
         {
@@ -767,22 +2151,73 @@ export default {
           why: '0,20 × 240 = 48 lassen.',
         },
         {
-          q: 'Welk kwaliteitsniveau koppelt EN 1090-2 aan uitvoeringsklasse EXC3?',
-          options: ['B', 'D', 'C', 'Geen'],
-          answer: 'B',
-          why: 'EXC1 hoort bij D, EXC2 bij C en EXC3 bij B; EXC4 vraagt nog strengere eisen.',
+          q: 'Wie bepaalt aan welk ISO 5817-kwaliteitsniveau een las moet voldoen?',
+          options: ['De ontwerper of de klant, op de tekening', 'De lasser, tijdens het lassen', 'De NDO-operator, tijdens het testen', 'De lascoördinator, op de tekening'],
+          answer: 'De ontwerper of de klant, op de tekening',
+          why: 'De ontwerper of klant kent de belasting en wat bezwijken kost, en legt het niveau vast op de tekening. De uitvoeringsklasse geeft alleen een standaard.',
         },
         {
           q: 'Je zoekt bindingsfouten in een stompe las van 25 mm dik. Welke methode past het best?',
-          options: ['Radiografie', 'Magnetisch onderzoek', 'Ultrasoon onderzoek met een hoekkop', 'Penetrantonderzoek'],
+          options: [
+            'Radiografie met een stralingsbron',
+            'Magnetisch onderzoek met een juk',
+            'Ultrasoon onderzoek met een hoekkop',
+            'Penetrantonderzoek met rode vloeistof',
+          ],
           answer: 'Ultrasoon onderzoek met een hoekkop',
           why: 'Een hoekkop raakt de lasflank, waar bindingsfouten liggen, en UT vindt platte fouten in dikke plaat het best.',
         },
         {
           q: 'Wie mag een ultrasone meting uitvoeren en beoordelen voor de vrijgave?',
-          options: ['Elke ervaren lasser', 'Een NDO-operator met ISO 9712 niveau 2', 'De planner', 'De klant'],
+          options: [
+            'Een ervaren lasser uit de ploeg',
+            'Een NDO-operator met ISO 9712 niveau 2',
+            'De planner die de lassen inplant',
+            'De klant die de constructie koopt',
+          ],
           answer: 'Een NDO-operator met ISO 9712 niveau 2',
           why: 'Niveau 2 mag testen en beoordelen; niveau 3 schrijft de procedures.',
+        },
+        {
+          q: 'Welke uitspraken over radiografie (RT) van lassen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het is de beste methode voor platte fouten dwars op de straal',
+            'Het geeft een blijvende opname van de las',
+            'Het gebied moet ontruimd worden vanwege de straling',
+            'Het werkt niet op rvs omdat dat niet magnetisch is',
+          ],
+          answers: [
+            'Het geeft een blijvende opname van de las',
+            'Het gebied moet ontruimd worden vanwege de straling',
+          ],
+          why: 'RT geeft een blijvende opname en vraagt een ontruimd gebied. Het kan platte fouten missen die dwars op de straal liggen, en magnetisme speelt er geen rol bij.',
+        },
+        {
+          q: 'Een NDO-test van een las in hogesterktestaal is door een collega zonder certificaat gedaan, vlak na het lassen. Wat is het beste vervolg?',
+          kind: 'best',
+          options: [
+            'De test laten staan: de collega is ervaren',
+            'Opnieuw testen door een gecertificeerde operator',
+            'Een hoger kwaliteitsniveau voor de las kiezen',
+            'De las goedkeuren zonder nieuwe test',
+          ],
+          answer: 'Opnieuw testen door een gecertificeerde operator',
+          close: 'De test laten staan: de collega is ervaren',
+          why: 'Een test zonder certificaat of vlak na het lassen telt niet, want de operator kan het echobeeld verkeerd lezen en een waterstofscheur komt pas later. Een nieuwe test na de wachttijd lost beide op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Een piek op de A-scan', 'De echo van een fout in het staal'],
+            ['Een ijkblok', 'Referentie voor de hoogte van de echo'],
+            ['ISO 9712 niveau 2', 'Voert de test uit en beoordeelt hem'],
+            ['ISO 9712 niveau 3', 'Schrijft de testprocedures'],
+          ],
+          why: 'Een piek is de echo van een fout, het ijkblok geeft de referentie, niveau 2 test en beoordeelt en niveau 3 schrijft de procedures.',
         },
       ],
       situation: {
@@ -797,11 +2232,26 @@ export default {
       },
       sayIt: 'Leg een klant in 60 seconden uit wat kwaliteitsniveau B, C en D betekenen en waarom je ze niet overal op B zet.',
       terms: [
-        { term: 'Uitvoeringsklasse', def: 'EXC1 tot EXC4 volgens EN 1090-2: hoe streng de eisen aan een staalconstructie zijn, van licht tot bruggen.' },
-        { term: 'Hoekkop', def: 'Ultrasone taster die het geluid schuin het staal in stuurt, zodat het de lasflanken raakt.' },
-        { term: 'A-scan', def: 'Het scherm van een ultrasoon toestel: een lijn met pieken, waarbij een piek een echo is.' },
-        { term: 'Magnetisch onderzoek', def: 'MT: het staal magnetiseren en ijzerpoeder laten zien waar scheuren aan of net onder het oppervlak zitten.' },
-        { term: 'ISO 9712', def: 'Norm voor het certificeren van NDO-personeel in niveaus 1, 2 en 3.' },
+        {
+          term: 'Uitvoeringsklasse',
+          def: 'EXC1 tot EXC4 volgens EN 1090-2: hoe streng de eisen aan een staalconstructie zijn, van licht tot bruggen.',
+        },
+        {
+          term: 'Hoekkop',
+          def: 'Ultrasone taster die het geluid schuin het staal in stuurt, zodat het de lasflanken raakt.',
+        },
+        {
+          term: 'A-scan',
+          def: 'Het scherm van een ultrasoon toestel: een lijn met pieken, waarbij een piek een echo is.',
+        },
+        {
+          term: 'Magnetisch onderzoek',
+          def: 'MT: het staal magnetiseren en ijzerpoeder laten zien waar scheuren aan of net onder het oppervlak zitten.',
+        },
+        {
+          term: 'ISO 9712',
+          def: 'Norm voor het certificeren van NDO-personeel in niveaus 1, 2 en 3.',
+        },
       ],
     },
     {
@@ -812,50 +2262,173 @@ export default {
       pre: [
         {
           q: 'Bindingsfouten zitten verspreid over alle lassers, maar bijna alleen in verticaal opgaande lassen. Waar zoek je de oorzaak eerst?',
-          options: ['Bij één slechte lasser', 'In de techniek of de LMB-instellingen voor die positie', 'Bij de draadleverancier', 'In de verf'],
-          answer: 'In de techniek of de LMB-instellingen voor die positie',
+          options: [
+            'Bij één zwakke lasser',
+            'In de techniek of de LMB voor die positie',
+            'Bij de partij draad van de leverancier',
+            'Bij de leverancier van het beschermgas',
+          ],
+          answer: 'In de techniek of de LMB voor die positie',
           why: 'Als de fout de positie volgt en niet de persoon, zit de oorzaak in de manier van lassen in die positie.',
         },
       ],
-      teach: [
-        'De maat van een manager is het reparatiepercentage: de lengte gerepareerde las gedeeld door de lengte die getest is. Om er iets aan te doen, leg je elke fout vast: het soort fout met een code uit ISO 6520-1 (401 is bindingsfout), de lasser, de positie, de verbinding, de ploeg, de LMB en bij robots het programma.\n\nZet dat in een pareto, een staafgrafiek van groot naar klein. Hoe je daarna een oorzaak zoekt, staat in de module Technisch probleemoplossen; hier gaat het om wat lasdata je vertellen.',
-        'Het patroon wijst de richting. Volgt de fout één lasser, dan is het vaardigheid of instructie. Volgt hij een positie, zoals verticaal opgaand, dan is het de techniek of de LMB. Volgt hij één robot of één tijdstip, kijk dan naar apparatuur, gas en mal. Volgt hij een materiaalpartij, dan de leverancier.\n\nLeg daarna het parameterlog naast de LMB. Een cursus voor iedereen, zonder eerst naar de data te kijken, lost zelden iets op.',
-        'Restspanning: na het lassen blijft er spanning in het onderdeel, omdat de las krimpt en het koude metaal eromheen hem tegenhoudt. Bij ingeklemde lassen komt die tot rond de vloeigrens, de spanning waarbij staal blijvend vervormt. Wordt het onderdeel later verspaand, dan komt die spanning vrij en trekt het krom.\n\nRemedies: minder warmte, een gebalanceerde lasvolgorde, onderbroken lassen waar de tekening dat toestaat, en vóór het verspanen spanningsarmgloeien: het hele onderdeel in een oven langzaam opwarmen en afkoelen.',
-        'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal groeit met de keel in het kwadraat: een hoeklas met keel 5 in plaats van 4 kost (5/4)² = 1,56, dus 56% meer draad en tijd, en geeft meer warmte en vervorming.\n\nDe vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
+      parts: [
+        {
+          id: 'data',
+          title: 'Elke fout vastleggen',
+          teach: [
+            'De maat van een manager is het reparatiepercentage: de lengte gerepareerde las gedeeld door de lengte die getest is. Om er iets aan te doen, leg je elke fout vast: het soort fout met een code uit ISO 6520-1 (401 is bindingsfout), de lasser, de positie, de verbinding, de ploeg, de LMB en bij robots het programma.\n\nZet dat in een pareto, een staafgrafiek van groot naar klein. Hoe je daarna een oorzaak zoekt, staat in de module Technisch probleemoplossen; hier gaat het om wat lasdata je vertellen.',
+          ],
+          why: [
+            'Alleen een percentage zegt niet waar het misgaat. Leg je bij elke fout het soort, de lasser, de positie en de ploeg vast, dan kun je ze sorteren en zie je in een pareto welke oorzaak de meeste reparaties geeft.',
+          ],
+          simpler: [
+            'Een fietsenmaker die elke lekke band opschrijft met de plek van het lek, ziet na een tijd dat de meeste banden bij het ventiel lekken. Zonder die lijst zou de fietsenmaker blijven gokken. Zo leg je bij lassen elke fout vast, zodat het patroon zichtbaar wordt.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'pattern',
+          title: 'Het patroon wijst de richting',
+          teach: [
+            'Het patroon wijst de richting. Volgt de fout één lasser, dan is het vaardigheid of instructie. Volgt hij een positie, zoals verticaal opgaand, dan is het de techniek of de LMB. Volgt hij één robot of één tijdstip, kijk dan naar apparatuur, gas en mal. Volgt hij een materiaalpartij, dan de leverancier.\n\nLeg daarna het parameterlog naast de LMB. Een cursus voor iedereen, zonder eerst naar de data te kijken, lost zelden iets op.',
+          ],
+          why: [
+            'Een fout die met één factor meegaat, wijst naar die factor. Gaat hij mee met een lasser, dan zit het bij de mens; met een machine, positie of partij, dan in apparatuur, techniek of materiaal.',
+          ],
+          simpler: [
+            'Raken pakketjes bij alle chauffeurs kwijt op dezelfde bezorgroute, dan ligt het aan de route en niet aan de chauffeur. Zo zoek je bij lasfouten naar wat ze gemeen hebben: dezelfde lasser, dezelfde positie, dezelfde robot of dezelfde partij.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'stress',
+          title: 'Restspanning',
+          teach: [
+            'Restspanning: na het lassen blijft er spanning in het onderdeel, omdat de las krimpt en het koude metaal eromheen hem tegenhoudt. Bij ingeklemde lassen komt die tot rond de vloeigrens, de spanning waarbij staal blijvend vervormt. Wordt het onderdeel later verspaand, dan komt die spanning vrij en trekt het krom.\n\nRemedies: minder warmte, een gebalanceerde lasvolgorde, onderbroken lassen waar de tekening dat toestaat, en vóór het verspanen spanningsarmgloeien: het hele onderdeel in een oven langzaam opwarmen en afkoelen.',
+          ],
+          why: [
+            'Een las krimpt, maar het koude metaal eromheen houdt hem tegen, dus er blijft spanning in het onderdeel zitten. Haal je later materiaal weg, dan verdwijnt het evenwicht en trekt het onderdeel krom.',
+          ],
+          simpler: [
+            'Een tent heeft strak gespannen scheerlijnen. Je ziet niets bewegen zolang alles vastzit, maar maak je een lijn los, dan trekt de paal scheef. Zo zit er spanning verstopt in een gelast onderdeel, en die komt vrij zodra je er iets uit freest.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'overweld',
+          title: 'Overlassen: de stille kostenpost',
+          teach: [
+            'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal in een hoeklas groeit met de keel in het kwadraat: een iets grotere keel kost dus veel meer draad en tijd, en geeft meer warmte en vervorming.\n\nDe vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
+          ],
+          why: [
+            'Het doorsnedeoppervlak van een hoeklas is een driehoek, en een driehoek met een grotere keel wordt in twee richtingen groter. Daarom groeit het lasmetaal sneller dan de keel zelf.',
+          ],
+          simpler: [
+            'Een pizzapunt die iets breder en ook iets hoger wordt, bevat veel meer pizza dan je op het oog verwacht, omdat breedte en hoogte allebei groeien. Zo kost een hoeklas met een iets te grote keel veel meer draad en tijd dan de tekening nodig had.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'quarter',
+          title: 'Een machinebouwer na een kwartaal',
+          example: {
+            kind: 'faded',
+            text: 'Een machinebouwer heeft in een kwartaal 2.400 meter las getest. Er is 62 meter gerepareerd: 41 m bindingsfout, 12 m randinkarteling en 9 m porositeit. Van de 41 m bindingsfout zit 33 m in verticaal opgaande lassen, verdeeld over alle lassers.\n\nDaarnaast meet de inspecteur hoeklassen met een keel die groter is dan de tekening vraagt.',
+            ask: 'Wat is het reparatiepercentage, waar zit de oorzaak, en wat betekent het overlassen?',
+            reveal: 'Het reparatiepercentage is 62 van 2.400 meter: 2,6%. Bindingsfout is 41 van 62 meter, ruim twee derde van de reparaties, en 33 van die 41 meter zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: een iets te grote keel kost veel meer lasmetaal, dus ook daar valt tijd en draad te winnen.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinebouwer heeft in een kwartaal 2.400 meter las getest. Er is 62 meter gerepareerd: 41 m bindingsfout, 12 m randinkarteling en 9 m porositeit. Van de 41 m bindingsfout zit 33 m in verticaal opgaande lassen, verdeeld over alle lassers.\n\nDaarnaast meet de inspecteur hoeklassen met keel 5 waar de tekening keel 4 vraagt.',
-        ask: 'Wat is het reparatiepercentage, waar zit de oorzaak, en wat kost het overlassen?',
-        reveal: 'Reparatiepercentage: 62 / 2.400 = 2,6%. Bindingsfout is 41 / 62 = 66% van de reparaties, en 33 van de 41 m zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: (5/4)² = 1,56, 56% meer lasmetaal op die lassen.',
-      },
       said: 'Wat engineers zeggen: “We zitten op 2,6% reparaties en tweederde is bindingsfout in verticaal opgaand. Het is niet één lasser, het zijn ze allemaal: kijk naar de lassnelheid in die positie.”',
       recall: [
         {
-          q: 'Er is 1.800 meter las getest en 45 meter gerepareerd. Wat is het reparatiepercentage, in %?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '%',
-          why: '45 / 1.800 = 0,025 = 2,5%.',
+          q: 'Een afdeling repareert dit kwartaal meer las dan vorig kwartaal, maar test ook veel meer. Welk getal vergelijkt eerlijk?',
+          options: [
+            'De gerepareerde lengte gedeeld door de geteste lengte',
+            'De totale gerepareerde lengte in meters',
+            'Het aantal lassers dat een reparatie deed',
+            'De geteste lengte gedeeld door het aantal ploegen',
+          ],
+          answer: 'De gerepareerde lengte gedeeld door de geteste lengte',
+          why: 'Een verhouding houdt rekening met hoeveel er is getest. Alleen de totale lengte stijgt vanzelf als je meer test, ook als de kwaliteit gelijk blijft.',
         },
         {
-          q: 'De tekening vraagt een hoeklas met keel 5; de lassers maken keel 6. Hoeveel procent meer lasmetaal kost dat?',
-          number: 44,
-          tolerance: 1,
-          unit: '%',
-          why: 'Lasmetaal groeit met de keel in het kwadraat: (6/5)² = 1,44, dus 44% meer.',
+          q: 'Een hoeklas wordt gemaakt met een iets grotere keel dan de tekening vraagt. Wat gebeurt er met het lasmetaal?',
+          options: [
+            'Het groeit mee met de keel, evenredig',
+            'Het groeit sneller dan de keel zelf',
+            'Het blijft gelijk, maar de lastijd stijgt',
+            'Het lasmetaal neemt af, want de las is dieper',
+          ],
+          answer: 'Het groeit sneller dan de keel zelf',
+          why: 'De doorsnede van een hoeklas is een driehoek en groeit in twee richtingen. Een iets grotere keel kost daardoor veel meer lasmetaal, ook al lijkt het verschil klein.',
         },
         {
-          q: 'Bindingsfouten zitten bij alle lassers, maar alleen in verticaal opgaande lassen. Wat is de waarschijnlijke oorzaak?',
-          options: ['Eén slechte lasser', 'Techniek of LMB-instellingen voor die positie', 'Een slechte partij draad', 'Een te lange wachttijd voor de test'],
-          answer: 'Techniek of LMB-instellingen voor die positie',
-          why: 'De fout volgt de positie, niet de persoon of het materiaal.',
+          q: 'Porositeit komt voor bij robot 3, in alle ploegen, en niet bij de andere robots. Waar zoek je eerst?',
+          options: [
+            'Bij de apparatuur van robot 3: gas, gasmondstuk en mal',
+            'Bij de lasser die vaak bij robot 3 staat',
+            'Bij de leverancier van het staal voor de robots',
+            'Bij de lasmethode die voor de robots gelijk is',
+          ],
+          answer: 'Bij de apparatuur van robot 3: gas, gasmondstuk en mal',
+          why: 'De fout volgt één robot en niet de ploeg of het materiaal, dus de oorzaak zit in die robot. Gas, gasmondstuk en mal zijn de eerste verdachten bij porositeit.',
         },
         {
           q: 'Een gelast frame trekt krom nadat het verspaand is. Wat is de oorzaak, en wat helpt?',
-          options: ['Restspanning; spanningsarmgloeien vóór het verspanen', 'Porositeit; opnieuw lassen', 'Een te koude hal; de hal verwarmen', 'Verkeerde verf; ontvetten'],
-          answer: 'Restspanning; spanningsarmgloeien vóór het verspanen',
+          options: [
+            'Restspanning; spanningsarm gloeien vóór het verspanen',
+            'Porositeit; de las opnieuw lassen',
+            'Bindingsfout; extra lagen lassen',
+            'Een waterstofscheur; langer wachten voor het verspanen',
+          ],
+          answer: 'Restspanning; spanningsarm gloeien vóór het verspanen',
           why: 'Verspanen haalt materiaal weg en laat de restspanning vrij; gloeien vooraf haalt het grootste deel eruit.',
+        },
+        {
+          q: 'Wat leg je vast bij elke lasfout om patronen te zien? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De naam van de klant op de tekening',
+            'Het soort fout, met een code uit ISO 6520-1',
+            'De lasser en de positie van de las',
+            'De kleur van de helm van de lasser',
+            'De ploeg en de LMB, bij robots ook het programma',
+          ],
+          answers: [
+            'Het soort fout, met een code uit ISO 6520-1',
+            'De lasser en de positie van de las',
+            'De ploeg en de LMB, bij robots ook het programma',
+          ],
+          why: 'Soort fout, lasser, positie, ploeg, LMB en robotprogramma maken patronen zichtbaar. De klantnaam en de kleur van de helm zeggen niets over de oorzaak.',
+        },
+        {
+          q: 'Het reparatiepercentage stijgt dit kwartaal. Wat is de beste eerste stap?',
+          kind: 'best',
+          options: [
+            'Een lascursus voor de lassers organiseren',
+            'De reparaties in een pareto zetten per fout en patroon',
+            'Het kwaliteitsniveau van de lassen verlagen',
+            'Het reparatiepercentage uit de rapportage halen',
+          ],
+          answer: 'De reparaties in een pareto zetten per fout en patroon',
+          close: 'Een lascursus voor de lassers organiseren',
+          why: 'Een pareto laat zien welke fout en welk patroon de meeste reparaties geven, dus je pakt eerst wat het meeste oplevert. Een cursus zonder die data lost zelden iets op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk patroon aan de richting van de oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['De fout volgt één lasser', 'Vaardigheid of instructie'],
+            ['De fout volgt een positie', 'De techniek of de LMB'],
+            ['De fout volgt één robot', 'Apparatuur, gas of mal'],
+            ['De fout volgt een materiaalpartij', 'De leverancier'],
+          ],
+          why: 'Volgt de fout een lasser, dan is het vaardigheid; een positie wijst naar techniek of LMB; een robot naar apparatuur, gas of mal; een partij naar de leverancier.',
         },
       ],
       situation: {
@@ -870,62 +2443,199 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit hoe je van reparatiedata naar de echte oorzaak van lasfouten komt.',
       terms: [
-        { term: 'Reparatiepercentage', def: 'De lengte gerepareerde las gedeeld door de lengte die getest is.' },
-        { term: 'ISO 6520-1', def: 'Norm die lasfouten indeelt en nummert, zoals 401 voor bindingsfout.' },
-        { term: 'Restspanning', def: 'Spanning die na het lassen in het onderdeel achterblijft, door krimp die wordt tegengehouden.' },
-        { term: 'Spanningsarmgloeien', def: 'Het onderdeel in een oven langzaam opwarmen en afkoelen om restspanning te verlagen.' },
-        { term: 'Overlassen', def: 'Een las groter maken dan de tekening vraagt; kost draad, tijd en geeft meer vervorming.' },
+        {
+          term: 'Reparatiepercentage',
+          def: 'De lengte gerepareerde las gedeeld door de lengte die getest is.',
+        },
+        {
+          term: 'ISO 6520-1',
+          def: 'Norm die lasfouten indeelt en nummert, zoals 401 voor bindingsfout.',
+        },
+        {
+          term: 'Restspanning',
+          def: 'Spanning die na het lassen in het onderdeel achterblijft, door krimp die wordt tegengehouden.',
+        },
+        {
+          term: 'Spanningsarmgloeien',
+          def: 'Het onderdeel in een oven langzaam opwarmen en afkoelen om restspanning te verlagen.',
+        },
+        {
+          term: 'Overlassen',
+          def: 'Een las groter maken dan de tekening vraagt; kost draad, tijd en geeft meer vervorming.',
+        },
       ],
     },
     {
       id: 'eng.joining.bolts',
-      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.' }],
       gist: 'De sterkteklasse geeft de treksterkte (eerste getal maal 100) en de vloeigrens; een bout bezwijkt in de draad, dus reken je met de spanningsdoorsnede.',
       title: 'Bouten en moeren: wat je ziet en wat de cijfers betekenen',
       pre: [
         {
           q: 'Op de kop van een bout staat 10.9. Wat zegt dat?',
-          options: ['De lengte in mm', 'De sterkte: treksterkte en vloeigrens', 'Het aanhaalmoment in Nm', 'Het productiejaar'],
+          options: [
+            'De lengte van de bout in millimeters',
+            'De sterkte: treksterkte en vloeigrens',
+            'Het aanhaalmoment dat nodig is, in Nm',
+            'Het jaar en de fabriek van productie',
+          ],
           answer: 'De sterkte: treksterkte en vloeigrens',
           why: '10 × 100 = 1.000 MPa treksterkte; 0,9 daarvan, 900 MPa, is de vloeigrens.',
         },
       ],
-      teach: [
-        'Een boutverbinding heeft drie delen: de bout met kop en schroefdraad, de moer, en meestal een sluitring (washer) onder de moer. Draai je de bout in een gat met schroefdraad in het onderdeel zelf, dan heet hij een tapbout (screw).\n\nDe maat staat in de naam. M10 × 1,5 × 40 is een metrische draad van 10 mm doorsnede, met een spoed van 1,5 mm, en 40 mm lang. De spoed is de afstand tussen twee draadtoppen: zoveel schuift de moer op per omwenteling.',
-        'Op de kop staat de sterkteklasse, bijvoorbeeld 8.8 of 10.9, volgens ISO 898-1. Het eerste getal maal 100 is de treksterkte: de spanning waarbij de bout breekt, in MPa (newton per mm²). Het tweede getal is de verhouding tussen vloeigrens en treksterkte. De vloeigrens is de spanning waarbij de bout blijvend gaat rekken.\n\nDus 8.8: 800 MPa en 0,8 × 800 = 640 MPa. En 10.9: 1.000 MPa en 900 MPa. De moer heeft een eigen klasse, 8 of 10, die bij de bout moet passen.',
-        'Een bout breekt niet over zijn volle doorsnede, maar in de schroefdraad, waar minder materiaal zit. Daarom rekenen engineers met de spanningsdoorsnede: de doorsnede die de draad werkelijk draagt, uit een tabel. Voor M10 is dat 58 mm², voor M12 84,3 mm².\n\nKracht = spanning × doorsnede. Een M10 in klasse 8.8 gaat vloeien bij 640 × 58 = 37.100 N, zo’n 37 kN: het gewicht van bijna vier ton.',
-        'Hoe voorkom je dat een moer losloopt? Het beste middel is genoeg voorspanning (preload): de klemkracht van de uitgerekte bout. Daarnaast is er schroefdraadborging, een lijm die in de draad uithardt, en zijn er borgmoeren (lock nuts) met een kunststof ring die tegen draaien remt. Veerringen helpen in trillingsproeven niet.\n\nLet ook op het materiaal en de afwerking: verzinkt, zwart of roestvast (A2-70, waarbij 70 voor 700 MPa staat) vragen elk een eigen aanhaalmoment.',
+      parts: [
+        {
+          id: 'names',
+          title: 'Wat de boutnaam zegt',
+          teach: [
+            'Een boutverbinding heeft drie delen: de bout met kop en schroefdraad, de moer, en meestal een sluitring (washer) onder de moer. Draai je de bout in een gat met schroefdraad in het onderdeel zelf, dan heet hij een tapbout (screw).\n\nDe maat staat in de naam. M10 × 1,5 × 40 is een metrische draad van 10 mm doorsnede, met een spoed van 1,5 mm, en 40 mm lang. De spoed is de afstand tussen twee draadtoppen: zoveel schuift de moer op per omwenteling.',
+          ],
+          why: [
+            'Een metrische draad heeft een vaste afstand tussen de draadtoppen, de spoed. Draai je de moer een omwenteling, dan schuift hij precies zo ver op, dus de naam legt doorsnede, spoed en lengte vast.',
+          ],
+          simpler: [
+            'Op een wenteltrap loop je bij elke ronde een vast stuk omhoog, hoe je ook loopt. Een schroefdraad werkt zo: bij elke omwenteling schuift de moer een vaste afstand op, de spoed. Daarom hoeft de naam van de bout alleen de maat en die afstand te noemen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'class',
+          title: 'De sterkteklasse op de kop',
+          teach: [
+            'Op de kop staat de sterkteklasse, bijvoorbeeld 8.8 of 10.9, volgens ISO 898-1. Het eerste getal maal 100 is de treksterkte: de spanning waarbij de bout breekt, in MPa (newton per mm²). Het tweede getal is de verhouding tussen vloeigrens en treksterkte. De vloeigrens is de spanning waarbij de bout blijvend gaat rekken.\n\nDus 8.8: 800 MPa en 0,8 × 800 = 640 MPa. En 10.9: 1.000 MPa en 900 MPa. De moer heeft een eigen klasse, 8 of 10, die bij de bout moet passen.',
+          ],
+          why: [
+            'Het materiaal en de warmtebehandeling bepalen twee waarden: de treksterkte en de vloeigrens. De klasse zet die in twee getallen op de kop, zodat je niet hoeft te meten.',
+          ],
+          simpler: [
+            'Een paperclip die je een klein beetje buigt, veert terug. Buig je verder, dan blijft hij krom: dat is de vloeigrens. Buig je nog verder, dan breekt hij: dat is de treksterkte. De klasse op de kop van een bout geeft die twee grenzen aan.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.bolts.classes',
+              alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stress',
+          title: 'De spanningsdoorsnede',
+          teach: [
+            'Een bout breekt niet over zijn volle doorsnede, maar in de schroefdraad, waar minder materiaal zit. Daarom rekenen engineers met de spanningsdoorsnede: de doorsnede die de draad werkelijk draagt, uit een tabel.\n\nKracht is spanning maal doorsnede. Een M10 in klasse 8.8 gaat vloeien bij zo’n 37 kN: het gewicht van bijna vier ton.',
+          ],
+          why: [
+            'In de schroefdraad zitten groeven, dus daar is minder materiaal dan in de gladde schacht. Een bout bezwijkt op de zwakste plek, dus je rekent met de doorsnede van de draad en niet met die van de schacht.',
+          ],
+          simpler: [
+            'Een reep chocola breekt langs de groeven, waar hij het dunst is, en niet in het dikke stuk ernaast. Een bout breekt zo ook in de draad, omdat daar groeven in het metaal zitten. Daarom gebruik je voor de kracht de doorsnede van de draad.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'loose',
+          title: 'Een moer die vast blijft zitten',
+          teach: [
+            'Hoe voorkom je dat een moer losloopt? Het beste middel is genoeg voorspanning (preload): de klemkracht van de uitgerekte bout. Daarnaast is er schroefdraadborging, een lijm die in de draad uithardt, en zijn er borgmoeren (lock nuts) met een kunststof ring die tegen draaien remt. Veerringen helpen in trillingsproeven niet.\n\nLet ook op het materiaal en de afwerking: verzinkt, zwart of roestvast (A2-70, waarbij 70 voor 700 MPa staat) vragen elk een eigen aanhaalmoment.',
+          ],
+          why: [
+            'Voorspanning drukt de delen met zoveel kracht op elkaar dat ze niet kunnen schuiven, en dan draait de moer niet terug. Een veerring levert die kracht niet, dus hij helpt niet; borglijm remt de draad extra.',
+          ],
+          simpler: [
+            'Een wasknijper die hard in je washand klemt, glijdt er niet vanaf, ook niet als de lijn trilt. Zo blijft een moer zitten als de bout de delen hard genoeg op elkaar klemt. Een laagje lijm in de draad remt het draaien nog extra.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bin',
+          title: 'Bouten van de verkeerde klasse',
+          example: {
+            kind: 'worked',
+            text: 'Een monteur vindt in de bak bouten M12 met 8.8 op de kop, maar de tekening vraagt 10.9. Hoeveel scheelt dat? De 8.8 gaat vloeien bij zo’n 54 kN, de 10.9 pas bij zo’n 76 kN.\n\nDe 8.8 vloeit dus al bij ruim zeventig procent van wat de ontwerper rekende. Aangedraaid op het moment voor 10.9 kan hij blijvend uitrekken. Conclusie: bouten per klasse scheiden in het magazijn, en de klasse op de kop controleren bij de eerste-stukcontrole.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een monteur vindt in de bak bouten M12 met 8.8 op de kop, maar de tekening vraagt 10.9. Hoeveel scheelt dat? De spanningsdoorsnede van M12 is 84,3 mm².\n\n8.8: vloeigrens 640 MPa, dus 640 × 84,3 = 53.950 N, zo’n 54 kN. 10.9: vloeigrens 900 MPa, dus 900 × 84,3 = 75.870 N, zo’n 76 kN.\n\nDe 8.8 vloeit dus al bij 54 / 76 = 71% van wat de ontwerper rekende. Aangedraaid op het moment voor 10.9 kan hij blijvend uitrekken. Conclusie: bouten per klasse scheiden in het magazijn, en de klasse op de kop controleren bij de eerste-stukcontrole.',
-      },
       said: 'Wat monteurs zeggen: “Kijk even op de kop: staat er 8.8 of 10.9? Ze lijken precies op elkaar, maar de 10.9 mag veel strakker.”',
       recall: [
         {
-          q: 'Een bout M10 heeft sterkteklasse 10.9 en een spanningsdoorsnede van 58 mm². Bij welke kracht gaat hij vloeien, in kN?',
-          number: 52.2,
-          tolerance: 0.5,
-          unit: 'kN',
-          why: 'Vloeigrens 0,9 × 1.000 = 900 MPa; 900 × 58 = 52.200 N = 52,2 kN.',
+          q: 'Een tekening schrijft bouten van sterkteklasse 12.9 voor. Welke treksterkte in MPa hoort bij die klasse?',
+          options: ['1.200 MPa', '129 MPa', '1.080 MPa', '120 MPa'],
+          answer: '1.200 MPa',
+          why: 'Het eerste getal maal honderd is de treksterkte, dus twaalf maal honderd is 1.200 MPa. Het tweede getal gaat over de vloeigrens.',
         },
         {
           q: 'Wat betekent M8 × 1,25 op een tekening?',
-          options: ['Sterkteklasse 8, lengte 1,25 cm', '8 mm lang, 1,25 mm dik', 'Metrische draad van 8 mm doorsnede met een spoed van 1,25 mm', 'Moerklasse 8, aanhaalmoment 1,25 Nm'],
-          answer: 'Metrische draad van 8 mm doorsnede met een spoed van 1,25 mm',
+          options: [
+            'Sterkteklasse 8 en een lengte van 1,25 cm',
+            'Een bout van 8 mm lang en 1,25 mm dik',
+            'Metrische draad van 8 mm met een spoed van 1,25 mm',
+            'Moerklasse 8 met een aanhaalmoment van 1,25 Nm',
+          ],
+          answer: 'Metrische draad van 8 mm met een spoed van 1,25 mm',
           why: 'M staat voor metrisch, het getal erachter voor de doorsnede, en na het maalteken komt de spoed.',
         },
         {
           q: 'Waarom rekent een engineer met de spanningsdoorsnede en niet met de volle doorsnede van de bout?',
-          options: ['Omdat de bout in de schroefdraad bezwijkt, waar minder materiaal zit', 'Omdat de kop zwakker is dan de draad', 'Omdat de norm een veiligheidsfactor wil', 'Omdat de moer de kracht draagt'],
-          answer: 'Omdat de bout in de schroefdraad bezwijkt, waar minder materiaal zit',
+          options: [
+            'Omdat de bout in de draad breekt, waar minder staal zit',
+            'Omdat de kop van de bout zwakker is dan de draad',
+            'Omdat de norm een veiligheidsfactor eist van de bout',
+            'Omdat de moer de kracht van de bout draagt',
+          ],
+          answer: 'Omdat de bout in de draad breekt, waar minder staal zit',
           why: 'De draad heeft minder doorsnede dan de schacht; daar zit de zwakste plek.',
         },
         {
           q: 'Wat houdt een moer het best vast onder trillingen?',
-          options: ['Een veerring', 'Genoeg voorspanning, eventueel met schroefdraadborging', 'Aandraaien tot de bout vloeit', 'Een tweede sluitring'],
-          answer: 'Genoeg voorspanning, eventueel met schroefdraadborging',
+          options: [
+            'Een veerring onder de moer van de bout',
+            'Voldoende voorspanning, eventueel met borglijm',
+            'Aandraaien tot de bout aan het vloeien is',
+            'Een tweede sluitring onder de moer leggen',
+          ],
+          answer: 'Voldoende voorspanning, eventueel met borglijm',
           why: 'Voorspanning houdt de delen tegen schuiven; borglijm helpt extra. Veerringen doen in trillingsproeven niets.',
+        },
+        {
+          q: 'Welke uitspraken over de spanningsdoorsnede van een bout kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij is groter dan de doorsnede van de gladde schacht',
+            'Hij staat in een tabel per draadmaat',
+            'Hij geldt voor de kop van de bout',
+            'Hij is de doorsnede die de draad werkelijk draagt',
+          ],
+          answers: [
+            'Hij staat in een tabel per draadmaat',
+            'Hij is de doorsnede die de draad werkelijk draagt',
+          ],
+          why: 'De spanningsdoorsnede is kleiner dan die van de schacht en geldt voor de draad, waar de bout breekt. Je zoekt hem op in een tabel per maat.',
+        },
+        {
+          q: 'Een monteur vindt een bout met A2-70 in een verbinding waarvan de tekening verzinkt klasse 8.8 toont. Wat is de beste lezing van die stempel?',
+          kind: 'best',
+          options: [
+            'Rvs en sterker dan 8.8, dus hetzelfde moment werkt',
+            'Rvs van 700 MPa, dus het vraagt een eigen moment',
+            'Verzinkt, met een draad van 70 mm lang',
+            'Een moerklasse die bij de 8.8 bout past',
+          ],
+          answer: 'Rvs van 700 MPa, dus het vraagt een eigen moment',
+          close: 'Verzinkt, met een draad van 70 mm lang',
+          why: 'A2 betekent roestvast staal en 70 staat voor een treksterkte van 700 MPa, lager dan de 800 van een 8.8. Rvs wrijft ook anders in de draad, dus het vraagt een eigen aanhaalmoment.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Spoed', 'De afstand tussen twee draadtoppen'],
+            ['Treksterkte', 'De spanning waarbij de bout breekt'],
+            ['Vloeigrens', 'De spanning waarbij de bout blijvend rekt'],
+            ['Spanningsdoorsnede', 'De doorsnede die de draad werkelijk draagt'],
+          ],
+          why: 'De spoed is de afstand tussen draadtoppen, de treksterkte is waar de bout breekt en de vloeigrens waar hij blijvend rekt. De spanningsdoorsnede is wat de draad werkelijk draagt.',
         },
       ],
       situation: {
@@ -940,11 +2650,26 @@ export default {
       },
       sayIt: 'Leg een nieuwe monteur in 60 seconden uit wat M10 × 1,5 en 8.8 op een bout betekenen.',
       terms: [
-        { term: 'Sterkteklasse', def: 'Code op de kop, zoals 8.8 of 10.9: eerste getal × 100 is de treksterkte in MPa, het tweede de verhouding vloeigrens/treksterkte.' },
-        { term: 'Spoed', def: 'Afstand tussen twee draadtoppen; zoveel schuift de moer op per omwenteling.' },
-        { term: 'Vloeigrens', def: 'De spanning waarbij een bout blijvend gaat rekken; bij 8.8 is dat 640 MPa.' },
-        { term: 'Spanningsdoorsnede', def: 'De doorsnede die de schroefdraad werkelijk draagt, uit een tabel; M10 heeft 58 mm².' },
-        { term: 'Schroefdraadborging', def: 'Lijm die in de draad uithardt en de moer tegen losdraaien borgt.' },
+        {
+          term: 'Sterkteklasse',
+          def: 'Code op de kop, zoals 8.8 of 10.9: eerste getal × 100 is de treksterkte in MPa, het tweede de verhouding vloeigrens/treksterkte.',
+        },
+        {
+          term: 'Spoed',
+          def: 'Afstand tussen twee draadtoppen; zoveel schuift de moer op per omwenteling.',
+        },
+        {
+          term: 'Vloeigrens',
+          def: 'De spanning waarbij een bout blijvend gaat rekken; bij 8.8 is dat 640 MPa.',
+        },
+        {
+          term: 'Spanningsdoorsnede',
+          def: 'De doorsnede die de schroefdraad werkelijk draagt, uit een tabel; M10 heeft 58 mm².',
+        },
+        {
+          term: 'Schroefdraadborging',
+          def: 'Lijm die in de draad uithardt en de moer tegen losdraaien borgt.',
+        },
       ],
     },
     {
@@ -961,17 +2686,88 @@ export default {
           why: 'Grofweg de helft gaat verloren aan wrijving onder de kop en zo’n 40% aan wrijving in de schroefdraad.',
         },
       ],
-      teach: [
-        'Een bout werkt als een stijve veer: de moer aandraaien rekt de bout een fractie van een millimeter uit, en die spanning, de voorspanning, klemt de delen op elkaar. Voorspanning, ook klemkracht genoemd, houdt de verbinding bij elkaar, niet het moment.\n\nHet aanhaalmoment is de draaikracht op de sleutel, in Nm (newtonmeter): 50 Nm is een duw van 200 N, zo’n 20 kg, op een sleutel van 25 cm.',
-        'Een M10-bout heeft een metrische schroefdraad van 10 mm doorsnede. Sterkteklasse 8.8, ingeslagen op de kop, betekent een treksterkte, de spanning waarbij hij breekt, van 800 MPa (newton per mm²) en een vloeigrens, waar hij blijvend gaat rekken, op 80% daarvan: 640 MPa.\n\nBij normale wrijving geeft een aanhaalmoment van ongeveer 49 Nm een M10-bout 8.8 zo’n 25 kN voorspanning: ruwweg het gewicht van 2,5 ton. Bij zo’n 37 kN gaat hij vloeien.',
-        'Het aanhaalmoment is maar een indirecte maat. Grofweg 50% gaat op aan wrijving onder de kop, 40% aan wrijving in de schroefdraad, en maar 10% aan het uitrekken van de bout.\n\nVerander de wrijving met olie, een andere coating, vuil of roest, en hetzelfde moment geeft 25 tot 30% meer of minder voorspanning. Een geoliede bout die op een droog moment wordt aangedraaid, kan voorbij zijn vloeigrens worden gerekt. Zelfs onder goede omstandigheden spreidt de voorspanning bij aandraaien op moment meestal zo’n ±25%.',
-        'Gereedschap: klikmomentsleutels voor handwerk, pulsgereedschap (luchtgereedschap dat in korte stoten aandraait) en schroefspindels (nutrunners): elektrische spindels die moment en hoek regelen en vastleggen. In de autoassemblage worden resultaten van veiligheidsverbindingen zoals wielen en remmen per auto opgeslagen.\n\nAandraaien op moment-hoek, eerst een laag moment dat de delen tegen elkaar trekt en dan een vaste hoek verder, is nauwkeuriger. Audits meten het losbreekmoment, het moment waarbij een vastgedraaide bout verder gaat draaien, met een gekalibreerde (regelmatig gecontroleerde) sleutel, of gebruiken verfstrepen over bout en onderdeel.',
-        'Waarom bouten losraken: trillingen die de verbinding zijdelings laten schuiven, waardoor de moer terugdraait; zetting, waarbij ruwe vlakken of verf onder de kop platgedrukt worden en voorspanning verdwijnt; en te weinig voorspanning vanaf het begin.\n\nRemedies: de juiste voorspanning, langere bouten (die rekken meer, dus zetting kost minder), flenskoppen (koppen met een brede kraag), geen verf in de verbinding. Veerringen helpen niet in trillingsproeven; schroefdraadborgmiddel wel. Een goede vraag: welke voorspanning hebben we nodig, en hoe weten we dat we die halen?',
+      parts: [
+        {
+          id: 'preload',
+          title: 'Voorspanning houdt de delen vast',
+          teach: [
+            'Een bout werkt als een stijve veer: de moer aandraaien rekt de bout een fractie van een millimeter uit, en die spanning, de voorspanning, klemt de delen op elkaar. Voorspanning, ook klemkracht genoemd, houdt de verbinding bij elkaar, niet het moment.\n\nHet aanhaalmoment is de draaikracht op de sleutel, in Nm (newtonmeter): 50 Nm is een duw van 200 N, zo’n 20 kg, op een sleutel van 25 cm.',
+          ],
+          why: [
+            'Aandraaien rekt de bout een fractie uit, en die uitgerekte bout trekt als een veer de delen tegen elkaar. Die klemkracht houdt de verbinding bij elkaar, het moment is alleen de draaikracht op de sleutel.',
+          ],
+          simpler: [
+            'Een elastiekje om een bundel pennen rekt iets uit en houdt de bundel daardoor bij elkaar. De bout werkt zo: aandraaien rekt hem uit en dat trekt de delen tegen elkaar. Het rekken telt, niet hoe hard je aan de sleutel trok.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'class',
+          title: 'Een M10 en zijn grenzen',
+          teach: [
+            'Een M10-bout heeft een metrische schroefdraad van 10 mm doorsnede. Sterkteklasse 8.8, ingeslagen op de kop, betekent een treksterkte, de spanning waarbij hij breekt, van 800 MPa (newton per mm²) en een vloeigrens, waar hij blijvend gaat rekken, op 80% daarvan: 640 MPa.\n\nBij normale wrijving geeft een aanhaalmoment van ongeveer 49 Nm een M10-bout 8.8 zo’n 25 kN voorspanning: ruwweg het gewicht van 2,5 ton. Bij zo’n 37 kN gaat hij vloeien.',
+          ],
+          why: [
+            'De sterkteklasse zegt hoeveel spanning de bout aankan, en dat legt vast hoeveel voorspanning er veilig in kan. Je blijft ruim onder de vloeigrens, anders rekt de bout blijvend en verliest hij klemkracht.',
+          ],
+          simpler: [
+            'Op een hijsband staat de maximale last die je mag hijsen, en daar blijf je ruim onder. Op de kop van een bout staat zo de klasse, die zegt hoeveel spanning hij aankan, en de voorspanning houd je daar ruim onder.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'friction',
+          title: 'Wrijving eet het moment op',
+          teach: [
+            'Het aanhaalmoment is maar een indirecte maat. Grofweg 50% gaat op aan wrijving onder de kop, 40% aan wrijving in de schroefdraad, en maar 10% aan het uitrekken van de bout.\n\nVerander de wrijving met olie, een andere coating, vuil of roest, en hetzelfde moment geeft 25 tot 30% meer of minder voorspanning. Een geoliede bout die op een droog moment wordt aangedraaid, kan voorbij zijn vloeigrens worden gerekt. Zelfs onder goede omstandigheden spreidt de voorspanning bij aandraaien op moment meestal zo’n ±25%.',
+          ],
+          why: [
+            'Draad en kopvlak glijden langs elkaar, en die wrijving eet het grootste deel van het moment op. Verandert de wrijving door olie, coating of roest, dan blijft er voor de voorspanning meer of minder over.',
+          ],
+          simpler: [
+            'Een deur met roestige scharnieren duw je hard open, maar hij komt nauwelijks mee: bijna alle kracht gaat in wrijving zitten. Bij een bout gaat het zo: het grootste deel van het moment verdwijnt in wrijving, en wat overblijft maakt de voorspanning.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'tools',
+          title: 'Gereedschap en controle',
+          teach: [
+            'Gereedschap: klikmomentsleutels voor handwerk, pulsgereedschap (luchtgereedschap dat in korte stoten aandraait) en schroefspindels (nutrunners): elektrische spindels die moment en hoek regelen en vastleggen. In de autoassemblage worden resultaten van veiligheidsverbindingen zoals wielen en remmen per auto opgeslagen.\n\nAandraaien op moment-hoek, eerst een laag moment dat de delen tegen elkaar trekt en dan een vaste hoek verder, is nauwkeuriger. Audits meten het losbreekmoment, het moment waarbij een vastgedraaide bout verder gaat draaien, met een gekalibreerde (regelmatig gecontroleerde) sleutel, of gebruiken verfstrepen over bout en onderdeel.',
+          ],
+          why: [
+            'Een schroefspindel meet moment en hoek en legt ze vast, dus je kunt achteraf zien of een verbinding goed is aangedraaid. Het losbreekmoment laat zien welke klemkracht er werkelijk zit.',
+          ],
+          simpler: [
+            'Een keukenweegschaal laat zien hoeveel bloem je echt hebt afgewogen, in plaats van dat je op het oog schept. Zo laat een gekalibreerde sleutel of schroefspindel zien hoe goed een bout is aangedraaid, en bewaart hij de uitslag.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'loosen',
+          title: 'Waarom bouten losraken',
+          teach: [
+            'Waarom bouten losraken: trillingen die de verbinding zijdelings laten schuiven, waardoor de moer terugdraait; zetting, waarbij ruwe vlakken of verf onder de kop platgedrukt worden en voorspanning verdwijnt; en te weinig voorspanning vanaf het begin.\n\nRemedies: de juiste voorspanning, langere bouten (die rekken meer, dus zetting kost minder), flenskoppen (koppen met een brede kraag), geen verf in de verbinding. Veerringen helpen niet in trillingsproeven; schroefdraadborgmiddel wel. Een goede vraag: welke voorspanning hebben we nodig, en hoe weten we dat we die halen?',
+          ],
+          why: [
+            'Trillingen laten de delen zijdelings schuiven, en bij te lage voorspanning draait de moer dan terug. Zetting maakt de bout slap doordat ruwe vlakken of verf platgedrukt worden, en een langere bout rekt meer, dus verliest hij minder.',
+          ],
+          simpler: [
+            'Een kussen in een bankstel zakt in na veel gebruik en de bank zit dan losser. Zo verliest een boutverbinding voorspanning als ruwe vlakken of verf onder de kop platgedrukt worden. Dat merk je het minst als de bout lang is en veel meegeeft.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'audit',
+          title: 'Een stoelframe met een los punt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een autostoelframe zit vast met vier M10-bouten; het ingestelde moment op de schroefspindel is 50 Nm ±10%. De ploegaudit meet het losbreekmoment op vijf auto’s: 53, 52, 31, 54 en 52 Nm. Het losbreekmoment ligt normaal dicht bij het aandraaimoment, vaak iets erboven, dus 31 is een probleem.\n\nHet log van de spindel toont vier keer OK voor die auto, maar twee daarvan op dezelfde bout: de operator draaide een al vastzittende bout nog eens aan, wat direct OK geeft, en de vierde bout was alleen op gevoel aangedraaid met een gewone steeksleutel.\n\nDe oplossing: positiebewaking op het gereedschap, zodat elke boutpositie maar één keer telt.',
+          },
+          ask: ['r7', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een autostoelframe zit vast met vier M10-bouten; het ingestelde moment op de schroefspindel is 50 Nm ±10%. De ploegaudit meet het losbreekmoment op vijf auto’s: 53, 52, 31, 54 en 52 Nm. Het losbreekmoment ligt normaal dicht bij het aandraaimoment, vaak iets erboven, dus 31 is een probleem.\n\nHet log van de spindel toont vier keer OK voor die auto, maar twee daarvan op dezelfde bout: de operator draaide een al vastzittende bout nog eens aan, wat direct OK geeft, en de vierde bout was alleen op gevoel aangedraaid met een gewone steeksleutel.\n\nDe oplossing: positiebewaking op het gereedschap, zodat elke boutpositie maar één keer telt.',
-      },
       said: 'Wat engineers zeggen: “Het gereedschap zegt vijftig newtonmeter, prima, maar wat is de klemkracht, de echte voorspanning? Iemand heeft die bouten geolied, dus we zitten er ver boven.”',
       recall: [
         {
@@ -982,22 +2778,97 @@ export default {
           why: '25 × 0,75 = 18,75 kN.',
         },
         {
-          q: 'Waar gaat het grootste deel van het aanhaalmoment naartoe?',
-          options: ['Naar wrijving onder de kop en in de schroefdraad', 'Naar het uitrekken van de bout', 'Naar het opwarmen van het gereedschap', 'Naar het buigen van het onderdeel'],
-          answer: 'Naar wrijving onder de kop en in de schroefdraad',
-          why: 'Zo’n 90% is wrijving; maar zo’n 10% wordt voorspanning.',
+          q: 'Welke uitspraak over aanhaalmoment en klemkracht klopt?',
+          options: [
+            'Hetzelfde moment kan heel verschillende klemkrachten geven door wrijving',
+            'Hetzelfde moment geeft dezelfde klemkracht op iedere bout van die maat',
+            'Een hoger moment geeft een lagere klemkracht door de wrijving',
+            'De klemkracht volgt uit de sterkteklasse, niet uit wrijving',
+          ],
+          answer: 'Hetzelfde moment kan heel verschillende klemkrachten geven door wrijving',
+          why: 'Het grootste deel van het moment gaat verloren aan wrijving onder de kop en in de draad, en die wrijving verschilt per bout. Hetzelfde moment kan dus heel verschillende voorspanningen geven.',
         },
         {
           q: 'Waarom raken boutverbindingen los door trillingen?',
-          options: ['Het boutmateriaal raakt vermoeid', 'Zijdelings schuiven in de verbinding draait de moer terug', 'Veerringen slijten', 'Momentsleutels raken uit kalibratie'],
-          answer: 'Zijdelings schuiven in de verbinding draait de moer terug',
+          options: [
+            'Het materiaal van de bout raakt vermoeid',
+            'Zijdelings schuiven draait de moer terug',
+            'De veerringen onder de moer slijten',
+            'Momentsleutels raken uit kalibratie',
+          ],
+          answer: 'Zijdelings schuiven draait de moer terug',
           why: 'Zijdelings schuiven laat de schroefdraad losdraaien als de voorspanning te laag is om dat tegen te houden.',
         },
         {
           q: 'Monteurs oliën bouten die droog aangedraaid moeten worden, en draaien ze aan op het droge moment. Wat gebeurt er?',
-          options: ['De voorspanning daalt', 'De voorspanning stijgt, mogelijk tot overbelasting van de bout', 'Er verandert niets', 'De bouten raken eerder los'],
-          answer: 'De voorspanning stijgt, mogelijk tot overbelasting van de bout',
+          options: [
+            'De voorspanning daalt, want olie glijdt weg',
+            'De voorspanning stijgt, soms boven de vloeigrens',
+            'Er verandert niets, want het moment is gelijk',
+            'De bouten raken eerder los door de olie',
+          ],
+          answer: 'De voorspanning stijgt, soms boven de vloeigrens',
           why: 'Minder wrijving betekent dat meer van het moment omgezet wordt in rek.',
+        },
+        {
+          q: 'Welke grootheid klemt de delen van een boutverbinding feitelijk op elkaar?',
+          options: [
+            'Het aanhaalmoment op de sleutel',
+            'De sterkteklasse op de kop van de bout',
+            'De voorspanning van de uitgerekte bout',
+            'De wrijving onder de kop van de bout',
+          ],
+          answer: 'De voorspanning van de uitgerekte bout',
+          why: 'De uitgerekte bout werkt als een veer en trekt de delen tegen elkaar: dat is de voorspanning. Het moment is alleen een indirecte maat daarvoor.',
+        },
+        {
+          q: 'Waarom wordt een M10-bout van klasse 8.8 voorgespannen tot ruim onder zijn vloeigrens?',
+          options: [
+            'Anders past de moer niet meer op de draad',
+            'Anders rekt hij blijvend en verliest hij klemkracht',
+            'Anders wordt de sleutel te zwaar om te bedienen',
+            'Anders is de klasse op de kop niet meer te lezen',
+          ],
+          answer: 'Anders rekt hij blijvend en verliest hij klemkracht',
+          why: 'Voorbij de vloeigrens blijft de bout langer, dus hij trekt de delen niet meer even hard samen. Je blijft er ruim onder om ook de spreiding van het aandraaien op te vangen.',
+        },
+        {
+          q: 'Wat hoort bij een goede borging van de aandraaikwaliteit? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een veerring onder de moer leggen',
+            'Een gekalibreerde sleutel gebruiken',
+            'Het losbreekmoment bij een audit meten',
+            'Een geoliede bout op het droge moment aandraaien',
+          ],
+          answers: ['Een gekalibreerde sleutel gebruiken', 'Het losbreekmoment bij een audit meten'],
+          why: 'Een gekalibreerde sleutel en een audit op het losbreekmoment laten zien welke klemkracht er zit. Een veerring helpt niet in trilling, en een geoliede bout op het droge moment wordt te strak.',
+        },
+        {
+          q: 'Een leverancier levert dezelfde bouten met een nieuwe zwarte coating in plaats van zink. De lijn houdt het oude moment aan. Wat is de beste eerste controle voor de engineer?',
+          kind: 'best',
+          options: [
+            'Welke voorspanning het oude moment nu geeft: de wrijving is anders',
+            'Niets, zolang de sterkteklasse op de kop gelijk is',
+            'Of de bouten er hetzelfde uitzien als de oude',
+            'Of de schroefspindel meer stroom verbruikt dan eerst',
+          ],
+          answer: 'Welke voorspanning het oude moment nu geeft: de wrijving is anders',
+          close: 'Niets, zolang de sterkteklasse op de kop gelijk is',
+          why: 'Een andere coating verandert de wrijving in de draad en onder de kop. Hetzelfde moment geeft dan een andere voorspanning, dus de nieuwe combinatie moet worden gecontroleerd voordat hij de lijn op gaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke oorzaak aan het gevolg.',
+          kind: 'match',
+          pairs: [
+            ['Olie op de draad', 'Meer voorspanning bij hetzelfde moment'],
+            ['Roest op de draad', 'Minder voorspanning bij hetzelfde moment'],
+            ['Zetting', 'Voorspanning die langzaam wegzakt'],
+            ['Zijdelings schuiven', 'De moer draait terug'],
+          ],
+          why: 'Olie verlaagt de wrijving en geeft meer voorspanning, roest verhoogt de wrijving en geeft minder. Zetting laat voorspanning wegzakken en zijdelings schuiven draait de moer terug.',
         },
       ],
       situation: {
@@ -1012,66 +2883,205 @@ export default {
       },
       sayIt: 'Leg een teamleider assemblage in 60 seconden uit waarom aanhaalmoment niet hetzelfde is als klemkracht.',
       terms: [
-        { term: 'Voorspanning', def: 'De spanning in een aangedraaide bout die de verbinding klemt; ook klemkracht genoemd.' },
-        { term: 'Aanhaalmoment', def: 'Draaikracht op de sleutel, kracht × armlengte, in Nm.' },
-        { term: 'Schroefspindel', def: 'Elektrisch aandraaigereedschap (nutrunner) dat moment en hoek per bout regelt en vastlegt.' },
-        { term: 'Moment-hoek', def: 'Aandraaien tot een laag moment dat de delen net tegen elkaar trekt, daarna een vaste hoek verder draaien.' },
-        { term: 'Losbreekmoment', def: 'Moment dat nodig is om een al aangedraaide bout te laten draaien; gebruikt bij audits.' },
-        { term: 'Zetting', def: 'Verlies van voorspanning doordat ruwe vlakken of verf onder de kop platgedrukt worden.' },
+        {
+          term: 'Voorspanning',
+          def: 'De spanning in een aangedraaide bout die de verbinding klemt; ook klemkracht genoemd.',
+        },
+        {
+          term: 'Aanhaalmoment',
+          def: 'Draaikracht op de sleutel, kracht × armlengte, in Nm.',
+        },
+        {
+          term: 'Schroefspindel',
+          def: 'Elektrisch aandraaigereedschap (nutrunner) dat moment en hoek per bout regelt en vastlegt.',
+        },
+        {
+          term: 'Moment-hoek',
+          def: 'Aandraaien tot een laag moment dat de delen net tegen elkaar trekt, daarna een vaste hoek verder draaien.',
+        },
+        {
+          term: 'Losbreekmoment',
+          def: 'Moment dat nodig is om een al aangedraaide bout te laten draaien; gebruikt bij audits.',
+        },
+        {
+          term: 'Zetting',
+          def: 'Verlies van voorspanning doordat ruwe vlakken of verf onder de kop platgedrukt worden.',
+        },
       ],
     },
     {
       id: 'eng.joining.tightening',
-      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.' }],
       gist: 'Hoe indirecter de aandraaimethode, hoe groter de spreiding in voorspanning; de aanhaalfactor is de hoogste gedeeld door de laagste voorspanning.',
       title: 'Aandraaimethoden en de spreiding in voorspanning',
       pre: [
         {
           q: 'Welke aandraaimethode geeft de kleinste spreiding in voorspanning?',
-          options: ['Op moment met een klikmomentsleutel', 'Met een slagmoersleutel', 'Op gevoel', 'Op hoek of vloeigrensgestuurd'],
-          answer: 'Op hoek of vloeigrensgestuurd',
+          options: [
+            'Op moment met een klikmomentsleutel',
+            'Met een slagmoersleutel op een hoge stand',
+            'Op gevoel, met een gewone ratel',
+            'Hoek- of vloeigrensgestuurd',
+          ],
+          answer: 'Hoek- of vloeigrensgestuurd',
           why: 'VDI 2230 geeft voor aandraaien op moment een aanhaalfactor van 1,4 tot 1,6, voor hoek en vloeigrens 1,2 tot 1,4. Lager is minder spreiding.',
         },
       ],
-      teach: [
-        'Voorspanning, de klemkracht in de bout, meet je bijna nooit direct. Je stuurt op iets anders: het moment, de hoek, het vloeipunt of de rek van de bout. Hoe indirecter de maat, hoe groter de spreiding.\n\nVDI 2230, de Duitse richtlijn voor boutberekeningen, vangt die spreiding in één getal: de aanhaalfactor αA, de hoogste gedeeld door de laagste voorspanning die een methode kan geven. Aandraaien op moment, met gemeten wrijving: 1,4 tot 1,6, zo’n ±17 tot ±23%. Met geschatte wrijving: 1,6 tot 2,0.',
-        'Moment-hoek, eerst een laag moment en dan een vaste hoek verder, haalt een aanhaalfactor van 1,2 tot 1,4. De hoek is een maat voor rek: bij een spoed van 1,5 mm schuift de moer bij een kwartslag 0,375 mm op. Die verdeelt zich over het rekken van de bout en het indrukken van de delen; wrijving telt nog maar voor een deel mee.\n\nVaak draait men zo tot voorbij de vloeigrens. Dat geeft een vlakke, voorspelbare voorspanning, maar zo’n bout mag je meestal niet hergebruiken. Denk aan cilinderkopbouten.',
-        'Bij vloeigrensgestuurd aandraaien meet de schroefspindel moment en hoek tegelijk en stopt zodra de curve afbuigt: het teken dat de bout begint te vloeien. Ook een aanhaalfactor van 1,2 tot 1,4.\n\nHet nauwkeurigst is de boutrek zelf meten: een ultrasone meter stuurt geluid door de bout en meet hoeveel langer hij wordt. Dat is duur en traag, dus voor kritische verbindingen, en om een momentspecificatie te valideren.',
-        'Waarom dit telt: de ontwerper heeft de laagste voorspanning nodig om de verbinding dicht te houden, terwijl de bout de hoogste moet overleven. De hoogste is de aanhaalfactor maal de laagste. Een grove methode dwingt dus een dikkere of sterkere bout af.\n\nBij aandraaien op moment bepaalt de wrijvingscoëfficiënt µ het meest: hoe stroef draad en kop lopen. Vraag welke µ in de specificatie zit, en of de coating van de bouten die waarde echt geeft.',
+      parts: [
+        {
+          id: 'spread',
+          title: 'Hoe indirecter, hoe meer spreiding',
+          teach: [
+            'Voorspanning, de klemkracht in de bout, meet je bijna nooit direct. Je stuurt op iets anders: het moment, de hoek, het vloeipunt of de rek van de bout. Hoe indirecter de maat, hoe groter de spreiding.\n\nVDI 2230, de Duitse richtlijn voor boutberekeningen, vangt die spreiding in één getal: de aanhaalfactor αA, de hoogste gedeeld door de laagste voorspanning die een methode kan geven. Aandraaien op moment, met gemeten wrijving: 1,4 tot 1,6, zo’n ±17 tot ±23%. Met geschatte wrijving: 1,6 tot 2,0.',
+          ],
+          why: [
+            'Moment, hoek en rek zijn een afgeleide van de klemkracht, en wrijving en maat verschillen per bout. Hoe indirecter de maat, hoe meer die verschillen meetellen, en dat staat in één getal: de aanhaalfactor.',
+          ],
+          simpler: [
+            'Hoeveel water je op het oog in een pan giet, verschilt steeds. Met een maatbeker verschilt het veel minder. Zo geeft een indirecte maat voor de voorspanning veel spreiding en een directe maat weinig.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.tightening.factors',
+              alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'angle',
+          title: 'Moment-hoek en hergebruik',
+          teach: [
+            'Moment-hoek, eerst een laag moment en dan een vaste hoek verder, haalt een aanhaalfactor van 1,2 tot 1,4. De hoek is een maat voor rek: bij een spoed van 1,5 mm schuift de moer bij een kwartslag 0,375 mm op. Die verdeelt zich over het rekken van de bout en het indrukken van de delen; wrijving telt nog maar voor een deel mee.\n\nVaak draait men zo tot voorbij de vloeigrens. Dat geeft een vlakke, voorspelbare voorspanning, maar zo’n bout mag je meestal niet hergebruiken. Denk aan cilinderkopbouten.',
+          ],
+          why: [
+            'Een kwartslag schuift de moer een vast stuk op, en dat stuk rekt de bout en drukt de delen in. De hoek geeft dus de rek, en wrijving telt nog maar voor een deel mee.',
+          ],
+          simpler: [
+            'Met een kurkentrekker draai je een vast aantal slagen en weet je hoe diep hij zit, wat de kurk ook doet. Zo geeft een vaste hoek de moer een vaste verplaatsing, dus een vaste rek van de bout, grotendeels ongeacht de wrijving.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'yield',
+          title: 'Vloeigrens en rek meten',
+          teach: [
+            'Bij vloeigrensgestuurd aandraaien meet de schroefspindel moment en hoek tegelijk en stopt zodra de curve afbuigt: het teken dat de bout begint te vloeien. Ook een aanhaalfactor van 1,2 tot 1,4.\n\nHet nauwkeurigst is de boutrek zelf meten: een ultrasone meter stuurt geluid door de bout en meet hoeveel langer hij wordt. Dat is duur en traag, dus voor kritische verbindingen, en om een momentspecificatie te valideren.',
+          ],
+          why: [
+            'Zolang staal veert, stijgt het moment evenredig met de hoek. Begint de bout te vloeien, dan buigt die lijn af, en dat is een vast punt in de rek dat niet van de wrijving afhangt.',
+          ],
+          simpler: [
+            'Een gitaarsnaar wordt strakker en de toon stijgt als je aan de stemschroef draait. Stijgt de toon niet meer, hoever je ook draait, dan begint de snaar blijvend te vloeien. Een schroefspindel stopt op dat moment, want de curve van moment en hoek buigt af.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'why',
+          title: 'Waarom spreiding een dikkere bout kost',
+          teach: [
+            'Waarom dit telt: de ontwerper heeft de laagste voorspanning nodig om de verbinding dicht te houden, terwijl de bout de hoogste moet overleven. De hoogste is de aanhaalfactor maal de laagste. Een grove methode dwingt dus een dikkere of sterkere bout af.\n\nBij aandraaien op moment bepaalt de wrijvingscoëfficiënt µ het meest: hoe stroef draad en kop lopen. Vraag welke µ in de specificatie zit, en of de coating van de bouten die waarde echt geeft.',
+          ],
+          why: [
+            'De ontwerper heeft de laagste voorspanning nodig voor de dichtheid, terwijl de bout de hoogste moet overleven. Hoe groter de spreiding, hoe verder die twee uit elkaar liggen en hoe sterker de bout moet zijn.',
+          ],
+          simpler: [
+            'Een ladder moet de zwaarste klusser dragen, niet de gemiddelde. Weet je het gewicht van de klussers niet precies, dan koop je een stevigere ladder. Zo dwingt een grove aandraaimethode een sterkere bout af, omdat de hoogste voorspanning ver boven de laagste kan liggen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flange',
+          title: 'Flens met geschatte wrijving',
+          example: {
+            kind: 'faded',
+            text: 'Een flens met bouten M12 in 10.9 heeft volgens de berekening minimaal 30 kN voorspanning per bout nodig om dicht te blijven. Neem aan dat de bout bij het aandraaien hoogstens 50 kN mag krijgen, een waarde uit dezelfde berekening.\n\nNu draait de lijn op moment met een wrijving uit een tabel: aanhaalfactor 1,8, dus de hoogste voorspanning is 1,8 × 30 = 54 kN. Het voorstel is de wrijving op de echte bouten en flenzen te meten: aanhaalfactor 1,4, wat 1,4 × 30 = 42 kN geeft.',
+            ask: 'Welke optie houdt de bout onder de 50 kN, en wat betekent dat voor de keuze van de aanhaalmethode?',
+            reveal: 'Geschat: 1,8 × 30 = 54 kN, boven de 50 kN. De bout kan overbelast raken, of de ontwerper moet naar een grotere bout. Gemeten: 1,4 × 30 = 42 kN, ruim eronder. Een wrijvingsmeting kost een paar dagen testen, en bespaart hier een boutmaat.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een flens met bouten M12 in 10.9 heeft volgens de berekening minimaal 30 kN voorspanning per bout nodig om dicht te blijven. Neem aan dat de bout bij het aandraaien hoogstens 50 kN mag krijgen, een waarde uit dezelfde berekening.\n\nNu draait de lijn op moment met een wrijving uit een tabel: aanhaalfactor 1,8. Het voorstel is de wrijving op de echte bouten en flenzen te meten: aanhaalfactor 1,4.',
-        ask: 'Wat is in beide gevallen de hoogste voorspanning, en past die onder de 50 kN?',
-        reveal: 'Geschat: 1,8 × 30 = 54 kN, boven de 50 kN. De bout kan overbelast raken, of de ontwerper moet naar een grotere bout. Gemeten: 1,4 × 30 = 42 kN, ruim eronder. De spreiding is dan ±(1,4 − 1) / (1,4 + 1) = ±17%. Een wrijvingsmeting kost een paar dagen testen, en bespaart hier een boutmaat.',
-      },
       said: 'Wat engineers zeggen: “Zolang we op moment draaien met een geschatte mu, zit er een factor 1,8 tussen laag en hoog. Meet de wrijving op de echte bouten, dan kunnen we de M12 houden.”',
       recall: [
         {
-          q: 'Een verbinding heeft minimaal 20 kN voorspanning nodig. De aandraaimethode heeft een aanhaalfactor van 1,6. Welke hoogste voorspanning moet de bout kunnen hebben, in kN?',
-          number: 32,
-          tolerance: 0.3,
-          unit: 'kN',
-          why: '1,6 × 20 = 32 kN.',
+          q: 'Een aandraaimethode heeft een aanhaalfactor van 1,6. Hoe verhoudt zich de hoogste voorspanning tot de laagste die de methode kan geven?',
+          options: [
+            'De hoogste is zestig procent hoger dan de laagste',
+            'De hoogste is zestien procent hoger dan de laagste',
+            'De laagste is zestig procent hoger dan de hoogste',
+            'De hoogste ligt zestig procent onder de laagste',
+          ],
+          answer: 'De hoogste is zestig procent hoger dan de laagste',
+          why: 'De aanhaalfactor is de hoogste gedeeld door de laagste voorspanning. Een factor 1,6 betekent dus dat de hoogste zestig procent boven de laagste ligt.',
         },
         {
-          q: 'De spoed is 1,25 mm. Hoeveel schuift de moer op bij een extra hoek van 180 graden, in mm?',
-          number: 0.625,
-          tolerance: 0.01,
-          unit: 'mm',
-          why: '180 graden is een halve omwenteling: 0,5 × 1,25 = 0,625 mm.',
+          q: 'Waarom is de hoek een maat voor de rek van de bout bij moment-hoek aandraaien?',
+          options: [
+            'De hoek meet hoe warm de draad door de wrijving wordt',
+            'De moer schuift per graad een vast stuk op, en dat rekt de bout',
+            'De hoek is een direct signaal van de wrijving in de draad',
+            'De spoed verandert als de hoek groter wordt',
+          ],
+          answer: 'De moer schuift per graad een vast stuk op, en dat rekt de bout',
+          why: 'De spoed legt vast hoeveel de moer per omwenteling opschuift. Dat stuk verdeelt zich over het rekken van de bout en het indrukken van de delen, dus de hoek geeft de rek.',
         },
         {
           q: 'Waarom mag een bout die tot voorbij de vloeigrens is aangedraaid meestal niet opnieuw gebruikt worden?',
-          options: ['Hij is blijvend uitgerekt; nog eens vloeien maakt hem langer en zwakker', 'De coating is eraf', 'De kop is vervormd', 'De norm verbiedt het hergebruik van alle bouten'],
-          answer: 'Hij is blijvend uitgerekt; nog eens vloeien maakt hem langer en zwakker',
+          options: [
+            'De draad van de moer is beschadigd door het aandraaien',
+            'De kop van de bout is te ver ingedrukt',
+            'De coating van de bout is eraf gesleten',
+            'Hij is blijvend uitgerekt, dus zwakker bij nog eens vloeien',
+          ],
+          answer: 'Hij is blijvend uitgerekt, dus zwakker bij nog eens vloeien',
           why: 'Elke keer vloeien kost rekreserve; na een paar keer breekt hij.',
         },
         {
-          q: 'Een klant wil minder spreiding in voorspanning, zonder nieuw gereedschap. Wat is de eerste stap?',
-          options: ['Het moment met 20% verhogen', 'De wrijving op de echte bouten en onderdelen meten en vastleggen', 'Veerringen toevoegen', 'Een slagmoersleutel gebruiken'],
-          answer: 'De wrijving op de echte bouten en onderdelen meten en vastleggen',
-          why: 'Met gemeten in plaats van geschatte wrijving zakt de aanhaalfactor bij aandraaien op moment van 1,6–2,0 naar 1,4–1,6.',
+          q: 'Bij aandraaien op moment verschilt de voorspanning van bout tot bout. Welke grootheid bepaalt dat verschil het meest?',
+          options: [
+            'De lengte van de sleutel waarmee je draait',
+            'De wrijvingscoëfficiënt van draad en kop',
+            'De kleur van de coating op de bout',
+            'De omgevingstemperatuur rond de bout',
+          ],
+          answer: 'De wrijvingscoëfficiënt van draad en kop',
+          why: 'Het grootste deel van het moment gaat in wrijving op, dus een verschil in wrijving geeft het grootste verschil in voorspanning. Daarom vraag je welke wrijvingscoëfficiënt de specificatie aanneemt.',
+        },
+        {
+          q: 'Welke aandraaimethoden geven een kleinere spreiding dan moment met geschatte wrijving? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aandraaien met een slagmoersleutel',
+            'Moment-hoek aandraaien',
+            'Aandraaien op gevoel',
+            'Vloeigrensgestuurd aandraaien',
+          ],
+          answers: ['Moment-hoek aandraaien', 'Vloeigrensgestuurd aandraaien'],
+          why: 'Moment-hoek en vloeigrensgestuurd sturen op rek en hangen minder van de wrijving af. Een slagmoersleutel en gevoel zijn grover dan moment met geschatte wrijving.',
+        },
+        {
+          q: 'Een kwaliteitsengineer ziet dat de voorspanning van een verbinding twee keer zo veel spreidt als het ontwerp aannam. Wat is het risico?',
+          options: [
+            'Sommige bouten te los, dus de verbinding opent; andere overbelast',
+            'De te strak aangedraaide bouten tellen, de rest is goed',
+            'Geen: de gemiddelde voorspanning klopt nog',
+            'De bouten gaan langer mee doordat de last zich verdeelt',
+          ],
+          answer: 'Sommige bouten te los, dus de verbinding opent; andere overbelast',
+          why: 'Een grote spreiding betekent dat sommige bouten ver onder het gemiddelde uitkomen en andere ver erboven. De lage laten de verbinding openen en de hoge kunnen de vloeigrens bereiken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke aandraaimethode aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Moment met geschatte wrijving', 'De grootste spreiding van de vier'],
+            ['Moment-hoek', 'Kleinere spreiding, vaak voorbij de vloeigrens'],
+            ['Vloeigrensgestuurd', 'Stopt zodra de curve afbuigt'],
+            ['Rek meten met ultrasoon', 'Nauwkeurigst, maar duur en traag'],
+          ],
+          why: 'Moment met geschatte wrijving is het grofst, moment-hoek is nauwkeuriger en gaat vaak voorbij de vloeigrens. Vloeigrensgestuurd stopt bij het afbuigen en ultrasoon is het nauwkeurigst maar duur.',
         },
       ],
       situation: {
@@ -1086,11 +3096,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom de aandraaimethode bepaalt hoe groot de bouten moeten zijn.',
       terms: [
-        { term: 'VDI 2230', def: 'Duitse richtlijn voor het berekenen van boutverbindingen, stap voor stap van klemkracht tot vermoeiing.' },
-        { term: 'Aanhaalfactor', def: 'αA: hoogste gedeeld door laagste voorspanning die een aandraaimethode geeft; 1,4 tot 1,6 op moment.' },
-        { term: 'Vloeigrensgestuurd aandraaien', def: 'De spindel meet moment en hoek en stopt zodra de bout begint te vloeien.' },
-        { term: 'Boutrek', def: 'Hoeveel langer de bout wordt bij het aandraaien; ultrasoon te meten, de directste maat voor voorspanning.' },
-        { term: 'Wrijvingscoëfficiënt', def: 'µ: hoe stroef draad en kop lopen; bepaalt bij aandraaien op moment hoeveel voorspanning je krijgt.' },
+        {
+          term: 'VDI 2230',
+          def: 'Duitse richtlijn voor het berekenen van boutverbindingen, stap voor stap van klemkracht tot vermoeiing.',
+        },
+        {
+          term: 'Aanhaalfactor',
+          def: 'αA: hoogste gedeeld door laagste voorspanning die een aandraaimethode geeft; 1,4 tot 1,6 op moment.',
+        },
+        {
+          term: 'Vloeigrensgestuurd aandraaien',
+          def: 'De spindel meet moment en hoek en stopt zodra de bout begint te vloeien.',
+        },
+        {
+          term: 'Boutrek',
+          def: 'Hoeveel langer de bout wordt bij het aandraaien; ultrasoon te meten, de directste maat voor voorspanning.',
+        },
+        {
+          term: 'Wrijvingscoëfficiënt',
+          def: 'µ: hoe stroef draad en kop lopen; bepaalt bij aandraaien op moment hoeveel voorspanning je krijgt.',
+        },
       ],
     },
     {
@@ -1101,50 +3126,172 @@ export default {
       pre: [
         {
           q: 'Een voorgespannen boutverbinding krijgt van buiten een trekkracht van 10 kN. Hoeveel daarvan komt er extra in de bout?',
-          options: ['Alle 10 kN', 'Niets', 'Een klein deel; de rest haalt klemkracht weg tussen de delen', 'Het dubbele, 20 kN'],
-          answer: 'Een klein deel; de rest haalt klemkracht weg tussen de delen',
+          options: [
+            'Alles: de volle 10 kN extra in de bout',
+            'Niets: de delen nemen de hele kracht op',
+            'Een klein deel; de rest ontlast de delen',
+            'De helft: 5 kN extra in de bout',
+          ],
+          answer: 'Een klein deel; de rest ontlast de delen',
           why: 'Bout en geklemde delen werken als twee veren. De stijve delen nemen het grootste deel op door minder op elkaar te drukken.',
         },
       ],
-      teach: [
-        'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vervorming, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
-        'De krachtfactor Φ is het deel van de externe kracht dat extra in de bout komt: de stijfheid van de bout gedeeld door de som van beide stijfheden. Het deel (1 − Φ) haalt klemkracht weg tussen de delen.\n\nBij Φ = 0,2 en 10 kN trekkracht krijgt de bout er 2 kN bij, en daalt de klemkracht met 8 kN. Wat overblijft is de restklemkracht. Die moet boven nul blijven: gaan de delen open, dan ziet de bout de volle wisselende kracht.',
-        'Bouten breken bijna altijd door vermoeiing: een wisselende belasting laat een scheurtje groeien in de eerste gedragen draadgang onder de moer. De draad verdraagt maar een kleine spanningsamplitude, de helft van de slag tussen hoogste en laagste spanning: een paar tientallen MPa, en die stijgt nauwelijks met de sterkteklasse.\n\nDaarom is een lage Φ goud waard. Een lange, slanke bout met een grote klemlengte, de dikte die hij samenklemt, rekt makkelijk mee: hij krijgt minder van de wisselende kracht en verliest minder voorspanning door zetting.',
-        'VDI 2230, de Duitse rekenrichtlijn, werkt dit stap voor stap uit: benodigde klemkracht, zetting, aanhaalfactor, krachtfactor, toelaatbare voorspanning en de vermoeiingscheck.\n\nWat een manager weegt: een betere aandraaimethode kost gereedschap en validatie, een grotere bout kost gewicht en ruimte, en een sterkere klasse helpt niet tegen vermoeiing. 12.9 kan na galvanisch verzinken bros worden door waterstof (hydrogen embrittlement). Vraag: welke restklemkracht hebben we nodig, en wat is de amplitude in de bout?',
+      parts: [
+        {
+          id: 'springs',
+          title: 'Twee veren in een verbinding',
+          teach: [
+            'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vervorming, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
+          ],
+          why: [
+            'De bout rekt uit en de delen worden ingedrukt: allebei veren, maar de delen zijn veel stijver. Een externe kracht verdeelt zich over die veren naar hun stijfheid.',
+          ],
+          simpler: [
+            'Een lijmtang drukt stukken hout op elkaar: de beugel van de tang rekt een beetje uit, het hout wordt ingedrukt. Zowel de beugel als het hout gedraagt zich als een veer, en wat er extra bij komt, verdeelt zich daarover.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'phi',
+          title: 'De krachtfactor Φ',
+          teach: [
+            'De krachtfactor Φ is het deel van de externe kracht dat extra in de bout komt: de stijfheid van de bout gedeeld door de som van beide stijfheden. Het deel (1 − Φ) haalt klemkracht weg tussen de delen.\n\nBij Φ = 0,2 en 10 kN trekkracht krijgt de bout er 2 kN bij, en daalt de klemkracht met 8 kN. Wat overblijft is de restklemkracht. Die moet boven nul blijven: gaan de delen open, dan ziet de bout de volle wisselende kracht.',
+          ],
+          why: [
+            'Φ is de boutstijfheid gedeeld door de totale stijfheid, dus een slanke bout in stijve delen krijgt maar een klein deel van de externe kracht. De rest ontlast de delen en verlaagt de klemkracht.',
+          ],
+          simpler: [
+            'Onder een zware kist staan een stugge en een zachte veer naast elkaar: de stugge draagt het meeste. Zo draagt de bout een klein deel van een extra kracht als hij zachter is dan de delen, en de rest haalt druk van de delen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Vermoeiing in de eerste draadgang',
+          teach: [
+            'Bouten breken bijna altijd door vermoeiing: een wisselende belasting laat een scheurtje groeien in de eerste gedragen draadgang onder de moer. De draad verdraagt maar een kleine spanningsamplitude, de helft van de slag tussen hoogste en laagste spanning: een paar tientallen MPa, en die stijgt nauwelijks met de sterkteklasse.\n\nDaarom is een lage Φ goud waard. Een lange, slanke bout met een grote klemlengte, de dikte die hij samenklemt, rekt makkelijk mee: hij krijgt minder van de wisselende kracht en verliest minder voorspanning door zetting.',
+          ],
+          why: [
+            'Bij elke wisseling van kracht groeit een scheurtje in de kerf van de eerste gedragen draadgang een stukje door. Een lagere amplitude laat de scheur veel langzamer groeien, en een stevigere klasse verandert dat bijna niet.',
+          ],
+          simpler: [
+            'Vouw je een stuk karton steeds opnieuw heen en weer op dezelfde plek, dan scheurt het na een tijd in de vouw, ook al is het karton stevig. Een bout breekt zo bij wisselende kracht, en een kleinere uitslag laat hem veel langer leven.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een manager weegt',
+          teach: [
+            'VDI 2230, de Duitse rekenrichtlijn, werkt dit stap voor stap uit: benodigde klemkracht, zetting, aanhaalfactor, krachtfactor, toelaatbare voorspanning en de vermoeiingscheck.\n\nWat een manager weegt: een betere aandraaimethode kost gereedschap en validatie, een grotere bout kost gewicht en ruimte, en een sterkere klasse helpt niet tegen vermoeiing. 12.9 kan na galvanisch verzinken bros worden door waterstof (hydrogen embrittlement). Vraag: welke restklemkracht hebben we nodig, en wat is de amplitude in de bout?',
+          ],
+          why: [
+            'Elke maatregel verschuift iets anders: een betere methode kost gereedschap, een grotere bout gewicht en ruimte. Een sterkere klasse verhoogt de statische sterkte, maar de vermoeiingsgrens van de draad blijft vrijwel gelijk.',
+          ],
+          simpler: [
+            'Wie voor een lange tocht een zwaardere slaapzak koopt, draagt meer gewicht in de rugzak. Zo kost elke verbetering van een bout iets: gereedschap, gewicht of ruimte. Een sterkere klasse helpt niet tegen vermoeiing en kan na verzinken zelfs bros worden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mount',
+          title: 'Een motorsteun die dicht blijft',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een motorsteun hangt aan vier bouten M10 in 8.8. Per bout: minimale voorspanning 18,75 kN (25 kN min 25% spreiding), een trekkracht die steeds wisselt tussen 0 en 10 kN, en een krachtfactor Φ = 0,2. De spanningsdoorsnede is 58 mm². Neem aan dat de draad een spanningsamplitude van zo’n 50 MPa verdraagt.',
+            ask: 'Blijft de verbinding dicht, en hoe groot is de spanningsamplitude in de bout?',
+            reveal: 'Klemkrachtverlies bij 10 kN: (1 − 0,2) × 10 = 8 kN. Restklemkracht: 18,75 − 8 = 10,75 kN, dus de verbinding blijft dicht. De extra boutkracht wisselt tussen 0 en 0,2 × 10 = 2 kN: een amplitude van 1 kN, en 1.000 / 58 = 17 MPa. Ruim onder de 50 MPa. Zou de verbinding opengaan, dan ziet de bout de hele wisselende kracht en wordt de amplitude veel groter.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een motorsteun hangt aan vier bouten M10 in 8.8. Per bout: minimale voorspanning 18,75 kN (25 kN min 25% spreiding), een trekkracht die steeds wisselt tussen 0 en 10 kN, en een krachtfactor Φ = 0,2. De spanningsdoorsnede is 58 mm². Neem aan dat de draad een spanningsamplitude van zo’n 50 MPa verdraagt.',
-        ask: 'Blijft de verbinding dicht, en hoe groot is de spanningsamplitude in de bout?',
-        reveal: 'Klemkrachtverlies bij 10 kN: (1 − 0,2) × 10 = 8 kN. Restklemkracht: 18,75 − 8 = 10,75 kN, dus de verbinding blijft dicht. De extra boutkracht wisselt tussen 0 en 0,2 × 10 = 2 kN: een amplitude van 1 kN, en 1.000 / 58 = 17 MPa. Ruim onder de 50 MPa. Zou de verbinding opengaan, dan ziet de bout de hele wisselende kracht en wordt de amplitude veel groter.',
-      },
       said: 'Wat engineers zeggen: “Zolang de verbinding dicht blijft, ziet de bout maar een vijfde van de wisselende last. Gaat hij open, dan breekt hij in de eerste draadgang.”',
       recall: [
         {
-          q: 'Een verbinding heeft Φ = 0,25 en krijgt een externe trekkracht van 12 kN. Hoeveel kN komt er extra in de bout?',
-          number: 3,
-          tolerance: 0.05,
-          unit: 'kN',
-          why: '0,25 × 12 = 3 kN.',
+          q: 'In de verspanningsdriehoek loopt de lijn van de geklemde delen steiler dan die van de bout. Wat zegt dat over de stijfheid?',
+          options: [
+            'De bout is stijver dan de delen',
+            'De bout krijgt meer voorspanning dan de delen',
+            'De delen zijn stijver dan de bout',
+            'De delen zijn zachter dan de bout',
+          ],
+          answer: 'De delen zijn stijver dan de bout',
+          why: 'Een steile lijn betekent veel kracht voor weinig vervorming, dus een stijve veer. De delen zijn stijf en de bout rekt makkelijker mee.',
         },
         {
-          q: 'Minimale voorspanning 20 kN, Φ = 0,25, externe trekkracht 12 kN. Wat is de restklemkracht, in kN?',
-          number: 11,
-          tolerance: 0.1,
-          unit: 'kN',
-          why: 'Klemkrachtverlies (1 − 0,25) × 12 = 9 kN; 20 − 9 = 11 kN.',
+          q: 'Een externe trekkracht haalt klemkracht weg tussen de delen. Wat moet er met de restklemkracht gebeuren om vermoeiing te beperken?',
+          options: [
+            'Boven nul blijven, anders gaan de delen open',
+            'Gelijk worden aan de externe trekkracht',
+            'Nul worden, zodat de bout vrij kan rekken',
+            'Zo klein mogelijk zijn om de bout te sparen',
+          ],
+          answer: 'Boven nul blijven, anders gaan de delen open',
+          why: 'Zodra de delen openen, krijgt de bout de hele wisselende kracht in plaats van een klein deel. De amplitude springt omhoog en de vermoeiingsscheur groeit snel.',
         },
         {
-          q: 'Waarom helpt een langere, slankere bout tegen vermoeiing?',
-          options: ['Hij is sterker', 'Hij is minder stijf, dus krijgt hij een kleiner deel van de wisselende kracht', 'Hij heeft meer draadgangen', 'Hij is goedkoper te vervangen'],
-          answer: 'Hij is minder stijf, dus krijgt hij een kleiner deel van de wisselende kracht',
+          q: 'Waarom helpt een langere en slankere bout tegen vermoeiing van de verbinding?',
+          options: [
+            'Hij is sterker dan een korte, dikke bout van gelijke klasse',
+            'Hij is minder stijf en krijgt een kleiner deel van de kracht',
+            'Hij heeft meer draadgangen onder de moer dan een korte bout',
+            'Hij is goedkoper te vervangen na een breuk in de draad',
+          ],
+          answer: 'Hij is minder stijf en krijgt een kleiner deel van de kracht',
           why: 'Een lagere boutstijfheid geeft een lagere krachtfactor Φ en dus een kleinere amplitude.',
         },
         {
-          q: 'Waar breekt een vermoeide bout meestal?',
-          options: ['Midden in de gladde schacht', 'In de moer zelf', 'Aan het uiteinde voorbij de moer', 'In de eerste gedragen draadgang onder de moer'],
+          q: 'Op welke plek in de bout breekt een vermoeide bout meestal onder wisselende belasting?',
+          options: [
+            'Midden in de gladde schacht van de bout',
+            'In het lichaam van de moer zelf',
+            'Aan het uiteinde van de bout voorbij de moer',
+            'In de eerste gedragen draadgang onder de moer',
+          ],
           answer: 'In de eerste gedragen draadgang onder de moer',
           why: 'Daar komen de kerf van de draad en de grootste kracht samen.',
+        },
+        {
+          q: 'Welke afwegingen horen bij het ontwerp van een boutverbinding? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een sterkere klasse helpt tegen vermoeiing',
+            'Een betere aandraaimethode kost gereedschap en validatie',
+            'Een grotere bout kost gewicht en ruimte',
+            'Verzinken maakt een bout van klasse 12.9 sterker',
+          ],
+          answers: [
+            'Een betere aandraaimethode kost gereedschap en validatie',
+            'Een grotere bout kost gewicht en ruimte',
+          ],
+          why: 'Een betere methode kost gereedschap en validatie, een grotere bout gewicht en ruimte. Een sterkere klasse helpt niet tegen vermoeiing en 12.9 kan na verzinken bros worden door waterstof.',
+        },
+        {
+          q: 'Om gewicht te besparen vervangt een ontwerper in dezelfde verbinding een lange, slanke bout door een korte, dikke van dezelfde klasse. Wat is de beste beschrijving van wat er met de krachtfactor Φ gebeurt?',
+          kind: 'best',
+          options: [
+            'Φ stijgt: de bout neemt meer van de wisselende kracht op',
+            'Φ daalt, want een dikkere bout is sterker',
+            'Φ blijft gelijk, want de klasse is gelijk',
+            'Φ verandert als de voorspanning verandert',
+          ],
+          answer: 'Φ stijgt: de bout neemt meer van de wisselende kracht op',
+          close: 'Φ daalt, want een dikkere bout is sterker',
+          why: 'Φ is de stijfheid van de bout gedeeld door de totale stijfheid. Een korte, dikke bout is stijver, dus Φ stijgt en de bout neemt een groter deel van de wisseling op, waardoor hij sneller vermoeit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Krachtfactor Φ', 'Het deel van de externe kracht dat extra in de bout komt'],
+            ['Restklemkracht', 'Wat aan klemkracht overblijft na de externe kracht'],
+            ['Klemlengte', 'De dikte die de bout samenklemt'],
+            ['Spanningsamplitude', 'De helft van de slag tussen hoogste en laagste spanning'],
+          ],
+          why: 'Φ is het deel van de externe kracht dat in de bout komt, de restklemkracht wat overblijft, de klemlengte wat de bout samenklemt en de amplitude de helft van de slag.',
         },
       ],
       situation: {
@@ -1159,11 +3306,26 @@ export default {
       },
       sayIt: 'Leg een onderhoudsmanager in 60 seconden uit waarom een sterkere bout een vermoeiingsbreuk niet altijd oplost.',
       terms: [
-        { term: 'Verspanningsdriehoek', def: 'Diagram van kracht tegen vervorming voor bout en geklemde delen; laat zien hoe een externe kracht zich verdeelt.' },
-        { term: 'Krachtfactor', def: 'Φ: het deel van een externe kracht dat extra in de bout komt; boutstijfheid gedeeld door de som van beide stijfheden.' },
-        { term: 'Restklemkracht', def: 'De klemkracht die tussen de delen overblijft onder de externe belasting; moet boven nul blijven.' },
-        { term: 'Spanningsamplitude', def: 'De helft van het verschil tussen hoogste en laagste spanning bij een wisselende belasting; bepaalt de vermoeiing.' },
-        { term: 'Klemlengte', def: 'De totale dikte die een bout samenklemt; hoe groter, hoe slanker en soepeler de bout.' },
+        {
+          term: 'Verspanningsdriehoek',
+          def: 'Diagram van kracht tegen vervorming voor bout en geklemde delen; laat zien hoe een externe kracht zich verdeelt.',
+        },
+        {
+          term: 'Krachtfactor',
+          def: 'Φ: het deel van een externe kracht dat extra in de bout komt; boutstijfheid gedeeld door de som van beide stijfheden.',
+        },
+        {
+          term: 'Restklemkracht',
+          def: 'De klemkracht die tussen de delen overblijft onder de externe belasting; moet boven nul blijven.',
+        },
+        {
+          term: 'Spanningsamplitude',
+          def: 'De helft van het verschil tussen hoogste en laagste spanning bij een wisselende belasting; bepaalt de vermoeiing.',
+        },
+        {
+          term: 'Klemlengte',
+          def: 'De totale dikte die een bout samenklemt; hoe groter, hoe slanker en soepeler de bout.',
+        },
       ],
     },
     {
@@ -1175,22 +3337,98 @@ export default {
       pre: [
         {
           q: 'Waarom kun je aluminium niet zomaar aan staal puntlassen?',
-          options: ['Het is te duur', 'Aluminium geleidt geen stroom', 'Ze vormen brosse verbindingen, en aluminium smelt ver onder staal', 'Het mag wel, maar het is te traag'],
-          answer: 'Ze vormen brosse verbindingen, en aluminium smelt ver onder staal',
+          options: [
+            'Het is te duur per las',
+            'Aluminium is te zacht voor een laslens',
+            'Ze vormen een brosse verbinding en smelten ver uit elkaar',
+            'Het mag wel, maar de cyclustijd is te lang',
+          ],
+          answer: 'Ze vormen een brosse verbinding en smelten ver uit elkaar',
           why: 'Aluminium smelt rond 660 °C, staal rond 1.500 °C, en waar ze mengen ontstaan brosse ijzer-aluminiumkristallen.',
         },
       ],
-      teach: [
-        'Constructielijmen zijn dragende lijmen: epoxy’s, polyurethanen en acrylaten, families van kunststoflijm. Ze verbinden verschillende materialen, zoals aluminium aan staal, zonder warmte. Ze dichten ook af tegen water, dempen trillingen en verdelen de belasting over een vlak in plaats van een paar punten, wat helpt tegen vermoeiing: scheuren door belasting die miljoenen keren terugkomt.\n\nZe vragen schone, ontvette oppervlakken en tijd om uit te harden. In de carrosseriebouw hardt epoxy uit in de lakoven op zo’n 180 °C.',
-        'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
-        'Klinknagels. Blindklinknagels (popnagels) zet je vanaf één kant met een handtang. Zelfponsende klinknagels (SPR) worden door de bovenste plaat geperst en spreiden uit in de onderste, zonder voorgeboord gat: een standaardmethode voor aluminium carrosserieën.\n\nMassieve klinknagels zie je nog in de luchtvaart. De kwaliteit controleer je via de kophoogte, de kracht en slag (hoe ver het doorduwde) die het gereedschap vastlegde, en doorgezaagde proefverbindingen.',
-        'Clinchen: een stempel, een harde stalen pen, drukt de platen in een gevormde matrijs (een mal) eronder, tot een knoop die in elkaar haakt, zoals twee papieren bekertjes die je in elkaar drukt. Geen extra onderdeel, geen warmte, geen rook.\n\nGebruikt in ventilatiekanalen, huishoudelijke apparaten en autodeuren. Meestal zwakker dan een laspunt, maar goedkoop, snel en prima met gecoate of gelakte plaat.',
-        'Hoe engineers kiezen. Zelfde materiaal, staal, hoge sterkte, goedkoop: lassen. Gemengde materialen, stijfheid bij een crash, afdichting: lijm plus klinknagels, een hybride verbinding. Moet uit elkaar voor service: bouten.\n\nVragen die je stelt: moet het uit elkaar, welke materialen komen samen, is de belasting afpellen of afschuiving, en hoe controleren we de verbinding in productie?',
+      parts: [
+        {
+          id: 'glue',
+          title: 'Constructielijm verdeelt de last',
+          teach: [
+            'Constructielijmen zijn dragende lijmen: epoxy’s, polyurethanen en acrylaten, families van kunststoflijm. Ze verbinden verschillende materialen, zoals aluminium aan staal, zonder warmte. Ze dichten ook af tegen water, dempen trillingen en verdelen de belasting over een vlak in plaats van een paar punten, wat helpt tegen vermoeiing: scheuren door belasting die miljoenen keren terugkomt.\n\nZe vragen schone, ontvette oppervlakken en tijd om uit te harden. In de carrosseriebouw hardt epoxy uit in de lakoven op zo’n 180 °C.',
+          ],
+          why: [
+            'Een lijm hecht over het hele vlak, dus de kracht verdeelt zich over het oppervlak en niet op losse punten. Daardoor zijn er minder spanningspieken waar een vermoeiingsscheur kan beginnen.',
+          ],
+          simpler: [
+            'Tegels op de vloer liggen met tegellijm over het hele vlak en dragen een zware kast, terwijl ze op losse punten zouden barsten. Een lijmnaad werkt zo: de last wordt over het hele vlak verdeeld, en dat spaart het materiaal bij trillen en slagen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'peel',
+          title: 'Afschuiven is sterk, afpellen zwak',
+          teach: [
+            'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
+          ],
+          why: [
+            'Bij afschuiven werkt het hele lijmvlak tegelijk mee. Bij afpellen komt de hele kracht op een dun lijntje aan de rand, en daar bezwijkt de lijm als eerste.',
+          ],
+          simpler: [
+            'Het foliedeksel van een yoghurtbeker zit rondom dicht, en schuiven doet niets. Til je een hoek op en trek je terug, dan komt het er makkelijk af, omdat alle kracht op een dun lijntje aan de rand zit. Lijm is zo: sterk bij schuiven, zwak bij afpellen.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'rivets',
+          title: 'Klinknagels zonder gat',
+          teach: [
+            'Klinknagels. Blindklinknagels (popnagels) zet je vanaf één kant met een handtang. Zelfponsende klinknagels (SPR) worden door de bovenste plaat geperst en spreiden uit in de onderste, zonder voorgeboord gat: een standaardmethode voor aluminium carrosserieën.\n\nMassieve klinknagels zie je nog in de luchtvaart. De kwaliteit controleer je via de kophoogte, de kracht en slag (hoe ver het doorduwde) die het gereedschap vastlegde, en doorgezaagde proefverbindingen.',
+          ],
+          why: [
+            'Een blindklinknagel spreidt aan de achterkant uit, dus je hoeft maar bij één kant te komen. Een zelfponsende nagel snijdt zelf door de bovenste plaat en haakt in de onderste, zonder boren of warmte.',
+          ],
+          simpler: [
+            'Een splitpen duw je door een gat en dan buig je zijn poten uit elkaar, zodat hij blijft zitten. Een blindklinknagel doet dat aan de achterkant, en een zelfponsende nagel haakt zich zo in de onderste plaat zonder dat er een gat voor nodig is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'clinch',
+          title: 'Clinchen: een knoop in de plaat',
+          teach: [
+            'Clinchen: een stempel, een harde stalen pen, drukt de platen in een gevormde matrijs (een mal) eronder, tot een knoop die in elkaar haakt, zoals twee papieren bekertjes die je in elkaar drukt. Geen extra onderdeel, geen warmte, geen rook.\n\nGebruikt in ventilatiekanalen, huishoudelijke apparaten en autodeuren. Meestal zwakker dan een laspunt, maar goedkoop, snel en prima met gecoate of gelakte plaat.',
+          ],
+          why: [
+            'De stempel perst beide platen in een matrijs, zodat het metaal zijdelings uitvloeit en een knoop vormt die in elkaar haakt. Er is geen extra onderdeel of warmte nodig, dus het is snel en goedkoop.',
+          ],
+          simpler: [
+            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder knoop of nagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'choose',
+          title: 'Hoe engineers kiezen',
+          teach: [
+            'Hoe engineers kiezen. Zelfde materiaal, staal, hoge sterkte, goedkoop: lassen. Gemengde materialen, stijfheid bij een crash, afdichting: lijm plus klinknagels, een hybride verbinding. Moet uit elkaar voor service: bouten.\n\nVragen die je stelt: moet het uit elkaar, welke materialen komen samen, is de belasting afpellen of afschuiving, en hoe controleren we de verbinding in productie?',
+          ],
+          why: [
+            'Elke verbinding lost een ander probleem op: lassen voor sterkte, lijm voor afdichting en gemengde materialen, bouten voor demontage. Je kiest dus naar de eis die het zwaarst weegt, en combineert als er meer tegelijk gelden.',
+          ],
+          simpler: [
+            'Een verhuisbedrijf bindt dozen dicht met touw, gebruikt schroeven voor een kast die weer uit elkaar moet en lijm voor een las die dicht moet blijven. Het kiest per klus wat het zwaarst weegt, net als een engineer bij een verbinding.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tray',
+          title: 'Een batterijbak voor een bus',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een batterijbak voor een elektrische bestelbus verbindt aluminium profielen (lange, door een matrijs geperste staven) met stalen dwarsliggers (de balken dwars door de bak). Lassen kan niet.\n\nHet ontwerp: 96 zelfponsende klinknagels om de 30 mm, plus een rups (een doorlopende streng) constructie-epoxy van 14 meter. De klinknagels houden de delen vast terwijl de lijm in de oven uithardt en vangen het afpellen aan de uiteinden van de rups op; de lijm draagt de afschuiving en houdt water buiten.\n\nIn productie checkt een camera elke rups op onderbrekingen, legt het klinkgereedschap kracht en slag van elke nagel vast, en wordt per ploeg één bak opengezaagd om kophoogte en lijmdekking te controleren.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een batterijbak voor een elektrische bestelbus verbindt aluminium profielen (lange, door een matrijs geperste staven) met stalen dwarsliggers (de balken dwars door de bak). Lassen kan niet.\n\nHet ontwerp: 96 zelfponsende klinknagels om de 30 mm, plus een rups (een doorlopende streng) constructie-epoxy van 14 meter. De klinknagels houden de delen vast terwijl de lijm in de oven uithardt en vangen het afpellen aan de uiteinden van de rups op; de lijm draagt de afschuiving en houdt water buiten.\n\nIn productie checkt een camera elke rups op onderbrekingen, legt het klinkgereedschap kracht en slag van elke nagel vast, en wordt per ploeg één bak opengezaagd om kophoogte en lijmdekking te controleren.',
-      },
       said: 'Wat engineers zeggen: “Lijm is top op afschuiving, maar deze verbinding pelt open bij een crash, één rand trekt omhoog. Zet een klinknagel aan elk eind van de rups om het pellen te stoppen.”',
       recall: [
         {
@@ -1202,21 +3440,85 @@ export default {
         },
         {
           q: 'Bij welk soort belasting is een lijmverbinding het zwakst?',
-          options: ['Afschuiving (delen schuiven langs elkaar)', 'Druk (op elkaar geduwd)', 'Afpellen (één rand opengetrokken)', 'Gelijkmatige trek over het hele vlak'],
+          options: [
+            'Afschuiving (delen schuiven langs elkaar)',
+            'Druk (op elkaar geduwd)',
+            'Afpellen (één rand opengetrokken)',
+            'Gelijkmatige trek over het hele vlak',
+          ],
           answer: 'Afpellen (één rand opengetrokken)',
           why: 'Bij afpellen komt de hele belasting op een dun lijntje aan de rand van de lijmnaad.',
         },
         {
           q: 'Wat is het grootste voordeel van zelfponsende klinknagels in aluminium carrosserieën?',
-          options: ['Geen voorgeboord gat en geen warmte', 'Ze zijn onzichtbaar', 'Ze zijn makkelijk te verwijderen', 'Er is geen speciaal gereedschap voor nodig'],
+          options: [
+            'Geen voorgeboord gat en geen warmte',
+            'Klinknagels zijn aan de buitenkant onzichtbaar',
+            'Ze zijn weer uit de plaat te halen',
+            'Ze zijn te zetten met een gewone handtang',
+          ],
           answer: 'Geen voorgeboord gat en geen warmte',
           why: 'SPR verbindt aluminium en gemengde materialen snel, zonder warmte of boren.',
         },
         {
           q: 'Wanneer kiezen engineers voor bouten in plaats van lassen of lijmen?',
-          options: ['Als de verbinding zo licht mogelijk moet zijn', 'Als de delen van hetzelfde staal zijn', 'Als hij moet afdichten', 'Als de verbinding uit elkaar moet voor service'],
+          options: [
+            'Als de verbinding vooral licht moet zijn',
+            'Als de delen van hetzelfde soort staal zijn',
+            'Als de verbinding ook moet afdichten',
+            'Als de verbinding uit elkaar moet voor service',
+          ],
           answer: 'Als de verbinding uit elkaar moet voor service',
           why: 'Bouten zijn de enige van deze die je kunt losmaken en opnieuw kunt aandraaien.',
+        },
+        {
+          q: 'Een constructielijm verdeelt de belasting over een vlak in plaats van over losse punten. Wat is daarvan het gevolg voor vermoeiing?',
+          options: [
+            'Er zijn minder spanningspieken waar een scheur kan beginnen',
+            'De lijm wordt door de belasting harder en brozer',
+            'De belasting wordt groter omdat het vlak groter is',
+            'Het vlak maakt de lijm gevoeliger voor trilling',
+          ],
+          answer: 'Er zijn minder spanningspieken waar een scheur kan beginnen',
+          why: 'Een scheur begint op een plek met een piek in de spanning. Verdeelt de lijm de kracht over het vlak, dan zijn die pieken kleiner en duurt het veel langer voor er een scheur groeit.',
+        },
+        {
+          q: 'Welke uitspraken over clinchen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het is sterker dan een laspunt',
+            'Er is geen extra onderdeel voor nodig',
+            'Het vraagt een voorgeboord gat',
+            'Het gebeurt zonder warmte',
+          ],
+          answers: ['Er is geen extra onderdeel voor nodig', 'Het gebeurt zonder warmte'],
+          why: 'Clinchen drukt de platen in elkaar, zonder extra onderdeel, gat of warmte. Het is meestal zwakker dan een laspunt, maar goedkoop en snel.',
+        },
+        {
+          q: 'Twee beugels van hetzelfde hogesterktestaal moeten goedkoop worden verbonden. Ze hoeven nooit uit elkaar en hoeven niet af te dichten. Wat is de beste gebruikelijke keuze?',
+          kind: 'best',
+          options: [
+            'Lassen: dat is sterk en de laagste prijs',
+            'Lijm met klinknagels als hybride verbinding',
+            'Bouten met een lage voorspanning in de verbinding',
+            'De platen clinchen zonder las',
+          ],
+          answer: 'Lassen: dat is sterk en de laagste prijs',
+          close: 'De platen clinchen zonder las',
+          why: 'Voor hetzelfde hogesterktestaal zonder behoefte aan afdichten of demonteren geeft lassen de sterkste verbinding tegen de laagste kosten. Lijm met nagels en bouten lossen problemen op die deze verbinding niet heeft.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke verbinding aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Constructielijm', 'Draagt afschuiving en dicht af'],
+            ['Zelfponsende klinknagel', 'Haakt in de onderste plaat zonder voorgeboord gat'],
+            ['Clinchen', 'Een knoop die in elkaar haakt, zonder extra onderdeel'],
+            ['Bouten', 'Kunnen voor service weer los'],
+          ],
+          why: 'Lijm draagt afschuiving en dicht af, een zelfponsende nagel haakt zonder gat, clinchen vormt een knoop zonder extra onderdeel en bouten kunnen voor service weer los.',
         },
       ],
       situation: {
@@ -1231,64 +3533,211 @@ export default {
       },
       sayIt: 'Leg een productmanager in 60 seconden uit wanneer engineers kiezen voor lijm, klinknagels of bouten in plaats van lassen.',
       terms: [
-        { term: 'Constructielijm', def: 'Dragende lijm, sterk op afschuiving, zwak op afpellen.' },
-        { term: 'Afschuiving', def: 'Belasting die twee gelijmde delen langs elkaar laat schuiven; het hele lijmvlak draagt mee.' },
-        { term: 'Afpellen', def: 'Belasting die een verbinding vanaf één rand opentrekt, zodat een dun lijntje alles draagt.' },
-        { term: 'Zelfponsende klinknagels', def: 'Klinknagels die door de bovenste plaat geperst worden en in de onderste uitspreiden, zonder gat.' },
-        { term: 'Clinchen', def: 'Platen verbinden door ze in een matrijs te drukken tot een knoop die in elkaar haakt.' },
+        {
+          term: 'Constructielijm',
+          def: 'Dragende lijm, sterk op afschuiving, zwak op afpellen.',
+        },
+        {
+          term: 'Afschuiving',
+          def: 'Belasting die twee gelijmde delen langs elkaar laat schuiven; het hele lijmvlak draagt mee.',
+        },
+        {
+          term: 'Afpellen',
+          def: 'Belasting die een verbinding vanaf één rand opentrekt, zodat een dun lijntje alles draagt.',
+        },
+        {
+          term: 'Zelfponsende klinknagels',
+          def: 'Klinknagels die door de bovenste plaat geperst worden en in de onderste uitspreiden, zonder gat.',
+        },
+        {
+          term: 'Clinchen',
+          def: 'Platen verbinden door ze in een matrijs te drukken tot een knoop die in elkaar haakt.',
+        },
       ],
     },
     {
       id: 'eng.joining.adhesives',
-      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.' }],
       gist: 'Lijm hecht alleen op een schoon oppervlak, en bij een 2K-lijm moeten de delen binnen de open tijd op elkaar.',
       figure: 'eng.joining.rivet',
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
         {
           q: 'Een lijmverbinding breekt in de test. Op het ene deel zit alle lijm, het andere is kaal. Wat zegt dat?',
-          options: ['De lijm was te sterk', 'De hechting faalde: waarschijnlijk vet, vuil of een slechte voorbehandeling', 'De belasting was te laag', 'De lijmlaag was te dik'],
-          answer: 'De hechting faalde: waarschijnlijk vet, vuil of een slechte voorbehandeling',
+          options: [
+            'De lijm was sterker dan het deel waarop hij zat',
+            'De hechting faalde: vet of een slechte voorbehandeling',
+            'De testbelasting was lager dan de verbinding aankon',
+            'De lijmlaag was dikker dan de datasheet toestaat',
+          ],
+          answer: 'De hechting faalde: vet of een slechte voorbehandeling',
           why: 'Laat de lijm in zijn geheel los van één kant, dan zat het probleem in de hechting aan dat oppervlak, niet in de lijm zelf.',
         },
       ],
-      teach: [
-        'Lijm hecht alleen op een schoon oppervlak. Daarom begint lijmen met voorbehandeling: ontvetten met een reiniger, soms opruwen met schuurvlies of stralen, en bij kunststof of aluminium vaak een primer (een hechtlaag) of een plasmabehandeling.\n\nOlie van het persen of een vingerafdruk kan al genoeg zijn voor een slechte hechting. Vraag dus: wie raakt het lijmvlak aan tussen reinigen en lijmen, en hoe lang mag dat duren?',
-        'Tweecomponentenlijm (2K) bestaat uit hars en harder. Een statische menger, een buisje met schroefvormige elementen op de doseerkop (het mondstuk dat de lijm opbrengt), mengt ze vlak voor het opbrengen. Na het mengen loopt de klok: binnen de open tijd moeten de delen op elkaar, anders is de lijm al te dik om goed te hechten.\n\nStaat de lijn langer stil dan de open tijd, dan hardt de lijm in de menger uit. De doseerkop spuit dan eerst een stuk lijm weg (purge), of de menger gaat eruit.',
-        'Een robot legt de lijm als rups: een doorlopende streng met een vaste diameter. De hoeveelheid volgt uit diameter, lengte en dichtheid. Een camera naast de doseerkop checkt de rups op onderbrekingen en breedte, en per ploeg weegt iemand een proefrups.\n\nConstructieve eencomponentenlijm (1K) hardt meestal uit met warmte, in een oven of de lakoven. 2K-lijm hardt uit op kamertemperatuur, maar trager als het koud is: na een paar uur hanteerbaar, vaak pas na een dag op volle sterkte.',
-        'Controle achteraf: proefstukjes op afschuiving trekken volgens ISO 4587. Twee strips van 25 mm breed met 12,5 mm overlap worden uit elkaar getrokken tot ze breken; breukkracht gedeeld door het lijmvlak geeft de sterkte in MPa.\n\nKijk daarna naar het breukvlak. Cohesieve breuk, lijm op beide delen, betekent dat de lijm zelf brak: de hechting was goed. Adhesieve breuk (adhesive failure), één kale kant, betekent dat de hechting faalde: bijna altijd voorbehandeling of vervuiling.',
+      parts: [
+        {
+          id: 'prep',
+          title: 'Voorbehandelen: eerst schoon',
+          teach: [
+            'Lijm hecht alleen op een schoon oppervlak. Daarom begint lijmen met voorbehandeling: ontvetten met een reiniger, soms opruwen met schuurvlies of stralen, en bij kunststof of aluminium vaak een primer (een hechtlaag) of een plasmabehandeling.\n\nOlie van het persen of een vingerafdruk kan al genoeg zijn voor een slechte hechting. Vraag dus: wie raakt het lijmvlak aan tussen reinigen en lijmen, en hoe lang mag dat duren?',
+          ],
+          why: [
+            'Een lijm hecht aan het oppervlak zelf, en een laagje olie of vuil zit ertussen als een glad papiertje. Daarom ontvet en ruw je op, en geeft een primer of plasma een oppervlak waar de lijm aan kan haken.',
+          ],
+          simpler: [
+            'Behang blijft niet zitten op een vuile, vettige muur: je neemt de muur af voor je plakt en maakt hem soms een beetje ruw. Zo hecht lijm alleen aan een schoon oppervlak, en kan een vingerafdruk of een beetje olie al genoeg zijn om het te laten falen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'twok',
+          title: 'Tweecomponentenlijm en de open tijd',
+          teach: [
+            'Tweecomponentenlijm (2K) bestaat uit hars en harder. Een statische menger, een buisje met schroefvormige elementen op de doseerkop (het mondstuk dat de lijm opbrengt), mengt ze vlak voor het opbrengen. Na het mengen loopt de klok: binnen de open tijd moeten de delen op elkaar, anders is de lijm al te dik om goed te hechten.\n\nStaat de lijn langer stil dan de open tijd, dan hardt de lijm in de menger uit. De doseerkop spuit dan eerst een stuk lijm weg (purge), of de menger gaat eruit.',
+          ],
+          why: [
+            'Hars en harder reageren zodra ze gemengd zijn en de lijm wordt dikker tot hij uithardt. Wacht je langer dan de open tijd, dan hecht hij niet meer aan het tweede deel, en in de menger hardt hij vast.',
+          ],
+          simpler: [
+            'Gips dat je met water hebt aangemaakt, kun je maar even verwerken voordat het hard wordt. Wacht je te lang, dan zit je emmer vol steen. Zo is een menger vol lijm na de open tijd niet meer te gebruiken en moet hij eerst worden doorgespoten of vervangen.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'bead',
+          title: 'De rups doseren en bewaken',
+          teach: [
+            'Een robot legt de lijm als rups: een doorlopende streng met een vaste diameter. De hoeveelheid volgt uit diameter, lengte en dichtheid. Een camera naast de doseerkop checkt de rups op onderbrekingen en breedte, en per ploeg weegt iemand een proefrups.\n\nConstructieve eencomponentenlijm (1K) hardt meestal uit met warmte, in een oven of de lakoven. 2K-lijm hardt uit op kamertemperatuur, maar trager als het koud is: na een paar uur hanteerbaar, vaak pas na een dag op volle sterkte.',
+          ],
+          why: [
+            'De hoeveelheid lijm volgt uit de doorsnede van de rups maal de lengte, en de doorsnede groeit snel met de diameter. Een camera ziet de vorm van de rups, maar niet wat erin zit, dus weeg je er ook een.',
+          ],
+          simpler: [
+            'Een streep tandpasta op een tandenborstel is dikker of dunner, en de hoeveelheid pasta die je gebruikt hangt af van de dikte van de streep en hoe lang hij is. Een camera ziet of de streep doorloopt, maar alleen wegen zegt hoeveel erin zit.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'test',
+          title: 'Controle achteraf en het breukvlak',
+          teach: [
+            'Controle achteraf: proefstukjes op afschuiving trekken volgens ISO 4587. Twee strips van 25 mm breed met 12,5 mm overlap worden uit elkaar getrokken tot ze breken; breukkracht gedeeld door het lijmvlak geeft de sterkte in MPa.\n\nKijk daarna naar het breukvlak. Cohesieve breuk, lijm op beide delen, betekent dat de lijm zelf brak: de hechting was goed. Adhesieve breuk (adhesive failure), één kale kant, betekent dat de hechting faalde: bijna altijd voorbehandeling of vervuiling.',
+          ],
+          why: [
+            'Je trekt een proefstuk kapot en deelt de kracht door het lijmvlak, dus de sterkte is per mm². Daarna laat het breukvlak zien waar het brak: door de lijm zelf, of langs het oppervlak waar de hechting niet goed was.',
+          ],
+          simpler: [
+            'Een koekje met jam breekt in de jam of de jam laat los van het koekje. Breekt hij in de jam, dan hield de jam goed vast aan het koekje. Laat de jam los, dan zat hij niet vast. Zo toont het breukvlak van een lijmnaad of de hechting of de lijm de zwakke plek was.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.adhesives.fracture',
+              alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.',
+            },
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'door',
+          title: 'Een deurrups die te licht is',
+          example: {
+            kind: 'worked',
+            text: 'Een robot legt een rups constructie-epoxy van vier millimeter diameter en 3,2 meter per deur. Dat is zo’n 52 gram lijm per deur.\n\nDe ploegcontrole weegt een proefrups van dezelfde lengte: 44 gram. Dat is ongeveer vijftien procent te weinig. De oorzaak: het vat lijm stond in een koude hal, de lijm was stroperiger, en de pomp doseerde op een vaste druk.\n\nDe oplossing: het vat op temperatuur houden, en doseren op volume in plaats van op druk.',
+          },
+          ask: ['r0', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot legt een rups constructie-epoxy van 4 mm diameter, 3,2 meter per deur. Doorsnede: π × 2² = 12,6 mm². Volume: 12,6 × 3.200 mm = 40.200 mm³ = 40,2 cm³. Neem een dichtheid van 1,3 gram per cm³: 52 gram per deur.\n\nDe ploegcontrole weegt een proefrups van dezelfde lengte: 44 gram. Dat is 44 / 52 = 85%, dus 15% te weinig. De oorzaak: het vat lijm stond in een koude hal, de lijm was stroperiger, en de pomp doseerde op een vaste druk.\n\nDe oplossing: het vat op temperatuur houden, en doseren op volume in plaats van op druk.',
-      },
       said: 'Wat engineers zeggen: “Kijk naar het breukvlak. Eén kant kaal? Dan is het de hechting, niet de lijm. Wie heeft dat vlak aangeraakt na het reinigen?”',
       recall: [
         {
-          q: 'Een rups van 5 mm diameter is 2 meter lang. Dichtheid 1,3 g/cm³. Hoeveel gram lijm is dat?',
-          number: 51,
-          tolerance: 1,
-          unit: 'g',
-          why: 'π × 2,5² = 19,6 mm²; × 2.000 mm = 39.270 mm³ = 39,3 cm³; × 1,3 = 51 gram.',
+          q: 'Een robot maakt de lijmrups iets dikker dan voorgeschreven. Wat gebeurt er met de hoeveelheid lijm?',
+          options: [
+            'Die groeit sneller dan de diameter',
+            'Die groeit even snel als de diameter',
+            'Die blijft gelijk, maar de breedte verandert',
+            'Die daalt, want de rups wordt korter',
+          ],
+          answer: 'Die groeit sneller dan de diameter',
+          why: 'De doorsnede van een ronde rups groeit met het kwadraat van de diameter. Een iets dikkere rups bevat daarom veel meer lijm, en een iets dunnere veel minder.',
         },
         {
-          q: 'Een ISO 4587-proefstuk is 25 mm breed met 12,5 mm overlap. Het breekt bij 6,25 kN. Wat is de afschuifsterkte, in MPa?',
-          number: 20,
-          tolerance: 0.3,
-          unit: 'MPa',
-          why: '25 × 12,5 = 312,5 mm²; 6.250 N / 312,5 mm² = 20 MPa.',
+          q: 'Een lijmproefstuk wordt uit elkaar getrokken tot het breekt. Hoe volgt daaruit de afschuifsterkte?',
+          options: [
+            'Breukkracht gedeeld door het lijmvlak',
+            'Breukkracht maal de breedte van het strookje',
+            'Breukkracht gedeeld door de dikte van de lijmlaag',
+            'De lengte van het strookje gedeeld door de kracht',
+          ],
+          answer: 'Breukkracht gedeeld door het lijmvlak',
+          why: 'Sterkte is kracht per oppervlak. Deel je de breukkracht door het lijmvlak, dan krijg je de spanning in MPa waarbij de lijm brak.',
         },
         {
           q: 'De lijn staat 40 minuten stil. De open tijd van de 2K-lijm is 20 minuten. Wat moet er gebeuren voordat je verder gaat?',
-          options: ['Niets, de lijm in het vat is nog goed', 'De robotsnelheid verhogen', 'De menger uitspuiten of vervangen, want de lijm erin is aan het uitharden', 'De delen langer in de oven laten'],
-          answer: 'De menger uitspuiten of vervangen, want de lijm erin is aan het uitharden',
+          options: [
+            'Gewoon doorgaan, want de lijm in het vat is nog goed',
+            'De robotsnelheid verhogen om de tijd in te halen',
+            'De menger uitspuiten of vervangen, want de lijm erin hardt uit',
+            'De delen langer in de oven laten zitten na het lijmen',
+          ],
+          answer: 'De menger uitspuiten of vervangen, want de lijm erin hardt uit',
           why: 'In de menger zit al gemengde lijm; na de open tijd hecht die niet meer goed.',
         },
         {
           q: 'Een breukvlak toont lijm op beide delen. Wat betekent dat?',
-          options: ['Cohesieve breuk: de hechting was goed, de lijm zelf brak', 'Adhesieve breuk: de voorbehandeling faalde', 'De lijm was niet uitgehard', 'Er zat te weinig lijm in'],
-          answer: 'Cohesieve breuk: de hechting was goed, de lijm zelf brak',
+          options: [
+            'Cohesieve breuk: de lijm zelf brak',
+            'Adhesieve breuk: de voorbehandeling faalde',
+            'De lijm was nog niet helemaal uitgehard',
+            'Er zat te weinig lijm in de naad',
+          ],
+          answer: 'Cohesieve breuk: de lijm zelf brak',
           why: 'Lijm op beide kanten betekent dat de breuk door de lijm liep, niet langs een oppervlak.',
+        },
+        {
+          q: 'Wat hoort bij goede voorbehandeling van een lijmvlak? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het lijmvlak met de vingers gladstrijken',
+            'Ontvetten met een reiniger',
+            'De olie van het persen laten zitten',
+            'Een primer of plasma op kunststof of aluminium',
+          ],
+          answers: ['Ontvetten met een reiniger', 'Een primer of plasma op kunststof of aluminium'],
+          why: 'Je ontvet, ruwt eventueel op en gebruikt bij kunststof of aluminium een primer of plasma. Olie en vingerafdrukken zorgen juist voor een slechte hechting.',
+        },
+        {
+          q: 'Wat is het belangrijkste verschil tussen 1K- en 2K-constructielijm?',
+          options: [
+            '1K heeft een aparte harder nodig, 2K niet',
+            '1K hardt uit met warmte; 2K reageert zodra het gemengd is',
+            '1K droogt aan de lucht, 2K hardt uit onder uv-licht',
+            '2K heeft een oven nodig, 1K hardt uit op kamertemperatuur',
+          ],
+          answer: '1K hardt uit met warmte; 2K reageert zodra het gemengd is',
+          why: 'Een 1K-lijm zit in één verpakking en wacht op warmte, bijvoorbeeld in de verfoven. Een 2K-lijm bewaart hars en harder gescheiden en begint te reageren zodra ze gemengd worden.',
+        },
+        {
+          q: 'Waarom weeg je naast een camera ook een proefrups per ploeg?',
+          options: [
+            'De camera ziet de vorm, maar niet de hoeveelheid lijm',
+            'De camera kan geen lijm zien omdat die doorzichtig is',
+            'Wegen is goedkoper dan een camera onderhouden',
+            'De norm schrijft een weegschaal naast de camera voor',
+          ],
+          answer: 'De camera ziet de vorm, maar niet de hoeveelheid lijm',
+          why: 'Een camera meet de vorm van de rups aan de buitenkant. Een rups die dunner of luchtiger is dan voorgeschreven kan er normaal uitzien, en alleen het gewicht laat zien hoeveel erin zit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Cohesieve breuk', 'Lijm op beide delen: de hechting was goed'],
+            ['Adhesieve breuk', 'Een kale kant: voorbehandeling of vuil'],
+            ['Open tijd', 'De tijd waarin de delen op elkaar moeten'],
+            ['Purge', 'Eerst een stuk lijm wegspuiten voor het doseren'],
+          ],
+          why: 'Cohesieve breuk betekent goede hechting, adhesieve breuk een slechte voorbehandeling. De open tijd is de tijd om te voegen en purgen spuit eerst gemengde lijm weg.',
         },
       ],
       situation: {
@@ -1303,11 +3752,26 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsmanager in 60 seconden uit wat het breukvlak van een lijmverbinding je vertelt.',
       terms: [
-        { term: 'Voorbehandeling', def: 'Het lijmvlak klaarmaken: ontvetten, opruwen, primer of plasma, zodat de lijm hecht.' },
-        { term: 'Statische menger', def: 'Buisje met schroefvormige elementen dat hars en harder van een 2K-lijm vlak voor het opbrengen mengt.' },
-        { term: 'Open tijd', def: 'De tijd na het mengen of opbrengen waarin de delen nog op elkaar moeten om goed te hechten.' },
-        { term: 'Rups', def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd.' },
-        { term: 'Cohesieve breuk', def: 'Breuk door de lijm zelf, met lijm op beide delen: teken dat de hechting goed was.' },
+        {
+          term: 'Voorbehandeling',
+          def: 'Het lijmvlak klaarmaken: ontvetten, opruwen, primer of plasma, zodat de lijm hecht.',
+        },
+        {
+          term: 'Statische menger',
+          def: 'Buisje met schroefvormige elementen dat hars en harder van een 2K-lijm vlak voor het opbrengen mengt.',
+        },
+        {
+          term: 'Open tijd',
+          def: 'De tijd na het mengen of opbrengen waarin de delen nog op elkaar moeten om goed te hechten.',
+        },
+        {
+          term: 'Rups',
+          def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd.',
+        },
+        {
+          term: 'Cohesieve breuk',
+          def: 'Breuk door de lijm zelf, met lijm op beide delen: teken dat de hechting goed was.',
+        },
       ],
     },
     {
@@ -1319,49 +3783,172 @@ export default {
       pre: [
         {
           q: 'Hoe weet je in productie, zonder door te zagen, of een zelfponsende klinknagel goed zit?',
-          options: ['Aan de kleur van de kop', 'Uit de kracht-wegcurve die het gereedschap bij elke nagel vastlegt', 'Dat kun je niet weten', 'Door er met een tang aan te trekken'],
-          answer: 'Uit de kracht-wegcurve die het gereedschap bij elke nagel vastlegt',
+          options: [
+            'Aan de kleur van de kop van de nagel',
+            'Uit de kracht-wegcurve van het gereedschap bij elke nagel',
+            'Door te tellen hoeveel nagels het gereedschap zette',
+            'Door met een tang aan de nagel te trekken',
+          ],
+          answer: 'Uit de kracht-wegcurve van het gereedschap bij elke nagel',
           why: 'Een goede verbinding geeft een vaste curvevorm; de besturing vergelijkt elke curve met een venster.',
         },
       ],
-      teach: [
-        'Een blindklinknagel is een holle nagel met een doorn (mandrel) erin. Je steekt hem door een voorgeboord gat en trekt de doorn terug: de achterkant stuikt op tot een kraag, en bij een vaste kracht breekt de doorn af. Ideaal als je maar bij één kant kunt, zoals bij kokerprofielen.\n\nDe kwaliteit hangt af van het gat, de maat en de braam (de scherpe boorrand), en van de klemdikte, de totale dikte van de platen: die moet binnen het bereik van de nagel vallen, anders zit hij los.',
-        'Een zelfponsende klinknagel snijdt door de bovenste plaat en spreidt uit in de onderste, zonder die te doorboren. In een doorgezaagde en geëtste verbinding, een macroslijp (cross-section), beoordeel je drie maten. De kophoogte: hoe ver de kop boven of onder het plaatoppervlak ligt. De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt. En de restdikte van de onderste plaat onder de nagel.\n\nDe insluiting bepaalt vooral de sterkte; kophoogte en restdikte vooral de corrosie.',
-        'Zagen kan maar een paar keer per ploeg. Daarom legt het gereedschap bij elke nagel de kracht-wegcurve vast: de perskracht tegen de afgelegde weg van de stempel. Een goede verbinding heeft een vaste vorm: snijden, uitspreiden in de matrijs (die), het gevormde aambeeld eronder, en een steile stijging aan het eind.\n\nDe besturing legt elke curve over een venster: een band rond de goede curves uit de validatie. Valt een curve erbuiten, dan stopt de cel of gaat het deel naar een herstelplek.',
-        'Clinchen bewaak je net zo. Daarnaast meet je de bodemdikte: hoe dun de knoop onderin is geperst, de standaardcontrole van een clinchpunt zonder het te breken.\n\nKruipt het gemiddelde langzaam weg, dan is dat meestal slijtage van stempel of matrijs, of een nieuwe partij plaat met een andere dikte of hardheid. Behandel die trend zoals een regelkaart in SPC: grijp in voordat hij de grens raakt, niet erna.',
+      parts: [
+        {
+          id: 'blind',
+          title: 'Blindklinknagels',
+          teach: [
+            'Een blindklinknagel is een holle nagel met een doorn (mandrel) erin. Je steekt hem door een voorgeboord gat en trekt de doorn terug: de achterkant stuikt op tot een kraag, en bij een vaste kracht breekt de doorn af. Ideaal als je maar bij één kant kunt, zoals bij kokerprofielen.\n\nDe kwaliteit hangt af van het gat, de maat en de braam (de scherpe boorrand), en van de klemdikte, de totale dikte van de platen: die moet binnen het bereik van de nagel vallen, anders zit hij los.',
+          ],
+          why: [
+            'De doorn trekt de achterkant van de holle nagel tot een kraag en breekt bij een vaste kracht af. Past de plaatdikte niet in het bereik van de nagel, dan vormt de kraag niet goed en zit hij los.',
+          ],
+          simpler: [
+            'Duw een leeg ballonnetje in een fles en blaas het op: het zwelt binnenin op en kan niet terug door de hals,. Een blindklinknagel laat zijn achterkant zwellen als je de doorn terugtrekt, zodat je alleen aan de voorkant hoeft te komen. Past de nagel niet bij de dikte, dan zit hij los.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'section',
+          title: 'De macroslijp: drie maten',
+          teach: [
+            'Een zelfponsende klinknagel snijdt door de bovenste plaat en spreidt uit in de onderste, zonder die te doorboren. In een doorgezaagde en geëtste verbinding, een macroslijp (cross-section), beoordeel je drie maten. De kophoogte: hoe ver de kop boven of onder het plaatoppervlak ligt. De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt. En de restdikte van de onderste plaat onder de nagel.\n\nDe insluiting bepaalt vooral de sterkte; kophoogte en restdikte vooral de corrosie.',
+          ],
+          why: [
+            'De uitgespreide poot haakt in de onderste plaat en houdt de platen vast, dus de insluiting bepaalt de sterkte. De kophoogte en de restdikte bepalen vooral of er water bij kan, dus de corrosie.',
+          ],
+          simpler: [
+            'Haak je vingers in die van een vriend en trek: hoe verder ze overlappen, hoe moeilijker je ze uit elkaar trekt. De insluiting van een nagel werkt zo op de onderste plaat. De hoogte van de kop en de dikte eronder vertellen vooral of er water bij kan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'curve',
+          title: 'De kracht-wegcurve bewaakt elke nagel',
+          teach: [
+            'Zagen kan maar een paar keer per ploeg. Daarom legt het gereedschap bij elke nagel de kracht-wegcurve vast: de perskracht tegen de afgelegde weg van de stempel. Een goede verbinding heeft een vaste vorm: snijden, uitspreiden in de matrijs (die), het gevormde aambeeld eronder, en een steile stijging aan het eind.\n\nDe besturing legt elke curve over een venster: een band rond de goede curves uit de validatie. Valt een curve erbuiten, dan stopt de cel of gaat het deel naar een herstelplek.',
+          ],
+          why: [
+            'Elke fase van het zetten, snijden, uitspreiden en aandrukken, geeft een eigen stuk in de curve. Een fout in de plaat, de matrijs of de dikte vervormt dat stuk, dus een curve buiten het venster wijst op een slechte nagel.',
+          ],
+          simpler: [
+            'Een hartmonitor in het ziekenhuis laat een vast patroon zien als het hart gezond klopt. Wijkt het patroon af, dan grijpt een verpleegkundige in. Zo legt de curve elke nagel over een venster, en gaat het deel naar herstel als de curve eruit valt.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'trend',
+          title: 'Clinchen en de bodemdikte',
+          teach: [
+            'Clinchen bewaak je net zo. Daarnaast meet je de bodemdikte: hoe dun de knoop onderin is geperst, de standaardcontrole van een clinchpunt zonder het te breken.\n\nKruipt het gemiddelde langzaam weg, dan is dat meestal slijtage van stempel of matrijs, of een nieuwe partij plaat met een andere dikte of hardheid. Behandel die trend zoals een regelkaart in SPC: grijp in voordat hij de grens raakt, niet erna.',
+          ],
+          why: [
+            'Stempel en matrijs slijten langzaam, dus de knoop wordt bij elk punt een beetje minder diep geperst. Het gemiddelde van de bodemdikte kruipt dan weg, en dat zie je voordat een punt buiten de grens valt.',
+          ],
+          simpler: [
+            'Een schoenzool slijt langzaam: je merkt het aan de dikte en je vervangt hem voordat er een gat in komt. Zo meet je de bodemdikte van een clinchpunt, en je grijpt in op het langzame wegkruipen voordat de grens wordt geraakt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'tailgate',
+          title: 'Een achterklep met stijgende kracht',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een cel zet zelfponsende klinknagels in een aluminium achterklep. Het venster voor de eindkracht is 36 tot 44 kN, bepaald in de validatie. Sinds de laatste matrijswissel stijgt het gemiddelde met zo’n 0,4 kN per 1.000 nagels; nu staat het op 42,8 kN. De cel zet 3.000 nagels per ploeg.',
+            ask: 'Na hoeveel nagels raakt het gemiddelde de bovengrens, en wat doe je nu al?',
+            reveal: '(44 − 42,8) / 0,4 = 3, dus 3 × 1.000 = 3.000 nagels: binnen één ploeg. De losse curves spreiden rond het gemiddelde, dus de eerste afkeur komt nog eerder. Wat je nu doet: matrijs en stempel inspecteren, de plaatpartij en dikte checken, een macroslijp maken om kophoogte en insluiting te zien, en vastleggen na hoeveel nagels de matrijs gewisseld wordt.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel zet zelfponsende klinknagels in een aluminium achterklep. Het venster voor de eindkracht is 36 tot 44 kN, bepaald in de validatie. Sinds de laatste matrijswissel stijgt het gemiddelde met zo’n 0,4 kN per 1.000 nagels; nu staat het op 42,8 kN. De cel zet 3.000 nagels per ploeg.',
-        ask: 'Na hoeveel nagels raakt het gemiddelde de bovengrens, en wat doe je nu al?',
-        reveal: '(44 − 42,8) / 0,4 = 3, dus 3 × 1.000 = 3.000 nagels: binnen één ploeg. De losse curves spreiden rond het gemiddelde, dus de eerste afkeur komt nog eerder. Wat je nu doet: matrijs en stempel inspecteren, de plaatpartij en dikte checken, een macroslijp maken om kophoogte en insluiting te zien, en vastleggen na hoeveel nagels de matrijs gewisseld wordt.',
-      },
       said: 'Wat engineers zeggen: “De curves kruipen naar de bovenkant van het venster. Voordat de cel gaat stoppen: maak een macroslijp en kijk naar die matrijs.”',
       recall: [
         {
-          q: 'Venster eindkracht 30 tot 38 kN. Het gemiddelde staat op 35,5 kN en stijgt 0,5 kN per 1.000 nagels. Na hoeveel nagels raakt het gemiddelde de bovengrens?',
-          number: 5000,
-          tolerance: 50,
-          unit: 'nagels',
-          why: '(38 − 35,5) / 0,5 = 5; 5 × 1.000 = 5.000 nagels.',
+          q: 'De bodemdikte van clinchpunten kruipt langzaam weg, nog binnen de grens. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Slijtage van stempel of matrijs, of een nieuwe partij plaat',
+            'Slijtage van de klinknagel zelf',
+            'De klemdikte van de blindklinknagels past niet',
+            'Een verkeerde kleur van de coating op de plaat',
+          ],
+          answer: 'Slijtage van stempel of matrijs, of een nieuwe partij plaat',
+          why: 'Een langzame trend wijst op iets dat langzaam verandert: slijtage van stempel of matrijs, of plaat met een andere dikte of hardheid. Een plotselinge sprong wijst eerder op een enkele fout.',
         },
         {
           q: 'Welke maat in de macroslijp van een zelfponsende klinknagel bepaalt vooral de sterkte?',
-          options: ['De kophoogte', 'De kleur van de coating', 'De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt', 'De lengte van de nagel'],
-          answer: 'De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt',
+          options: [
+            'De kophoogte boven het plaatoppervlak',
+            'De dikte van de nagelkop',
+            'De insluiting van de uitgespreide poot',
+            'De lengte van de nagel voor het zetten',
+          ],
+          answer: 'De insluiting van de uitgespreide poot',
           why: 'De insluiting is het mechanische haakje dat de platen bij elkaar houdt; kophoogte en restdikte gaan vooral over corrosie.',
         },
         {
           q: 'Een blindklinknagel zit los na het zetten. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['De doorn brak te vroeg door vocht', 'De klemdikte valt buiten het bereik van de nagel, of het gat is te groot', 'De nagel is te sterk', 'Het gereedschap was te koud'],
-          answer: 'De klemdikte valt buiten het bereik van de nagel, of het gat is te groot',
+          options: [
+            'De doorn is te ver teruggetrokken',
+            'De klemdikte past niet, of het gat is te ruim',
+            'De nagel is te sterk voor de plaatdikte',
+            'De nagel is vanaf de verkeerde kant gezet',
+          ],
+          answer: 'De klemdikte past niet, of het gat is te ruim',
           why: 'Elke blindklinknagel heeft een klembereik; daarbuiten vormt de kraag zich niet goed tegen de plaat.',
         },
         {
-          q: 'Wat doet de besturing met een kracht-wegcurve die buiten het venster valt?',
-          options: ['Niets, de curve wordt alleen bewaard', 'Het deel tegenhouden: de cel stopt of stuurt het naar een herstelplek', 'Automatisch de kracht verhogen', 'De volgende nagel overslaan'],
-          answer: 'Het deel tegenhouden: de cel stopt of stuurt het naar een herstelplek',
+          q: 'Een kracht-wegcurve van een nagel valt buiten het venster. Hoe gaat de besturing daarmee om?',
+          options: [
+            'De curve gewoon bewaren en het deel laten doorgaan',
+            'Het deel tegenhouden: stoppen of naar herstel',
+            'Automatisch de perskracht van de cel verhogen',
+            'De volgende nagel in het deel overslaan',
+          ],
+          answer: 'Het deel tegenhouden: stoppen of naar herstel',
           why: 'Een curve buiten het venster wijst op een mogelijk foute verbinding; die mag niet ongezien verder.',
+        },
+        {
+          q: 'Wat hoort bij procesbewaking van zelfponsende klinknagels? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De kophoogte van de nagels met het oog schatten',
+            'De kracht-wegcurve van de nagels vastleggen',
+            'Een nagel per ploeg doorzagen en dan stoppen',
+            'De curves over een venster uit de validatie leggen',
+          ],
+          answers: [
+            'De kracht-wegcurve van de nagels vastleggen',
+            'De curves over een venster uit de validatie leggen',
+          ],
+          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets.',
+        },
+        {
+          q: 'Op een doorsnede van een zelfponsende nagel zit de insluiting goed, maar de kop staat ver boven de plaat en onder de nagel blijft weinig dikte over. Waar maak je je het beste zorgen over?',
+          kind: 'best',
+          options: [
+            'Corrosie bij de verbinding, niet de sterkte',
+            'De sterkte van de verbinding, want de insluiting is slecht',
+            'Of de nagel de goede kleur heeft',
+            'De kleur van de nagel',
+          ],
+          answer: 'Corrosie bij de verbinding, niet de sterkte',
+          close: 'De sterkte van de verbinding, want de insluiting is slecht',
+          why: 'De insluiting bepaalt de sterkte, en die is hier goed. Een hoge kop en weinig restdikte bepalen vooral of er water bij kan, dus het risico is corrosie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maat aan wat hij zegt.',
+          kind: 'match',
+          pairs: [
+            ['Kophoogte', 'Hoe ver de kop boven of onder de plaat ligt'],
+            ['Insluiting', 'Hoe ver de poot in de onderste plaat haakt'],
+            ['Restdikte', 'De dikte van de onderste plaat onder de nagel'],
+            ['Bodemdikte', 'Hoe dun de clinchknoop is geperst'],
+          ],
+          why: 'Kophoogte is de ligging van de kop, insluiting het haken van de poot, restdikte wat er onder de nagel overblijft en bodemdikte hoe dun de clinchknoop is.',
         },
       ],
       situation: {
@@ -1376,16 +3963,30 @@ export default {
       },
       sayIt: 'Leg een productieleider in 60 seconden uit wat een kracht-wegcurve bij klinken laat zien.',
       terms: [
-        { term: 'Blindklinknagel', def: 'Holle nagel met een doorn die je vanaf één kant zet; de doorn breekt af bij een vaste kracht.' },
-        { term: 'Kophoogte', def: 'Hoe ver de kop van een klinknagel boven of onder het plaatoppervlak ligt.' },
-        { term: 'Insluiting', def: 'Hoe ver de uitgespreide poot van een zelfponsende klinknagel in de onderste plaat haakt; bepaalt vooral de sterkte.' },
-        { term: 'Kracht-wegcurve', def: 'Perskracht tegen de weg van de stempel, bij elke nagel of elk clinchpunt vastgelegd en vergeleken met een venster.' },
-        { term: 'Bodemdikte', def: 'De dikte van de clinchknoop onderin; de standaardcontrole van een clinchpunt zonder het te breken.' },
+        {
+          term: 'Blindklinknagel',
+          def: 'Holle nagel met een doorn die je vanaf één kant zet; de doorn breekt af bij een vaste kracht.',
+        },
+        {
+          term: 'Kophoogte',
+          def: 'Hoe ver de kop van een klinknagel boven of onder het plaatoppervlak ligt.',
+        },
+        {
+          term: 'Insluiting',
+          def: 'Hoe ver de uitgespreide poot van een zelfponsende klinknagel in de onderste plaat haakt; bepaalt vooral de sterkte.',
+        },
+        {
+          term: 'Kracht-wegcurve',
+          def: 'Perskracht tegen de weg van de stempel, bij elke nagel of elk clinchpunt vastgelegd en vergeleken met een venster.',
+        },
+        {
+          term: 'Bodemdikte',
+          def: 'De dikte van de clinchknoop onderin; de standaardcontrole van een clinchpunt zonder het te breken.',
+        },
       ],
     },
     {
       id: 'eng.joining.choosejoint',
-      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.' }],
       gist: 'Twee verschillende metalen in een natte omgeving geven galvanische corrosie; kies de verbinding ook op demontage en kosten per jaar.',
       figure: 'eng.joining.rivet',
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
@@ -1397,44 +3998,168 @@ export default {
           why: 'Aluminium is minder edel dan staal; het lost op als anode van de batterij die de twee samen vormen.',
         },
       ],
-      teach: [
-        'Bij een multimateriaalontwerp, staal, aluminium, kunststof en koolstofvezel door elkaar, valt lassen vaak af. Dan blijven lijmen, klinken, clinchen, schroeven en bouten over, of combinaties daarvan.\n\nDe eerste vraag is altijd: welke materialen raken elkaar, en komt er vocht bij? Twee metalen die elkaar raken in een natte omgeving vormen een batterij. Het minst edele metaal, dat het makkelijkst corrodeert, lost op: galvanische corrosie.',
-        'De spanningsreeks rangschikt metalen van onedel naar edel. Aluminium staat onder staal, en staal onder roestvast staal en koolstofvezel. Hoe verder uit elkaar, hoe sterker de aantasting.\n\nOok de oppervlakken tellen: een kleine anode (het metaal dat oplost) tegen een grote kathode (het edelere metaal) is het slechtst. Een stalen nagel in een grote aluminium plaat valt mee; een aluminium nagel in een grote stalen plaat niet. Remedies: een isolerende lijmlaag ertussen, gecoate klinknagels, afdichten, en het ontwerp droog houden.',
-        'Demontage telt steeds zwaarder. De Europese richtlijn voor afgedankte auto’s (2000/53/EG) eist dat 95% van het gewicht hergebruikt of nuttig toegepast wordt, en 85% hergebruikt of gerecycled. Verlijmd aluminium en staal zijn lastig te scheiden en vervuilen elkaars schroot.\n\nEn voor service: wat moet een monteur los kunnen halen? Een vloeiboorschroef, een schroef die vanaf één kant zijn eigen gat en draad vormt, kan eruit. Een lijmnaad niet.',
-        'Kosten: weeg per verbinding de investering, de cyclustijd, de verbruiksdelen en de controle. Een laspunt heeft geen verbruiksdeel; een klinknagel of schroef wel, en bij honderden per product en tienduizenden producten per jaar tikt dat aan.\n\nLijm geeft stijfheid en afdichting, maar vraagt een oven of wachttijd, ruimte en een rupscontrole. Een manager vraagt: welke materialen raken elkaar, wat moet los, wat kost het per jaar, en hoe controleren we het in serie?',
+      parts: [
+        {
+          id: 'multi',
+          title: 'Als lassen afvalt',
+          teach: [
+            'Bij een multimateriaalontwerp, staal, aluminium, kunststof en koolstofvezel door elkaar, valt lassen vaak af. Dan blijven lijmen, klinken, clinchen, schroeven en bouten over, of combinaties daarvan.\n\nDe eerste vraag is altijd: welke materialen raken elkaar, en komt er vocht bij? Twee metalen die elkaar raken in een natte omgeving vormen een batterij. Het minst edele metaal, dat het makkelijkst corrodeert, lost op: galvanische corrosie.',
+          ],
+          why: [
+            'Lassen smelt metaal tegen metaal, en dat lukt alleen bij verwante materialen. Staal, aluminium, kunststof en koolstofvezel smelten bij heel verschillende temperaturen of niet, dus verbind je ze zonder smelten.',
+          ],
+          simpler: [
+            'Een houten klomp en een glazen vaas kun je niet aan elkaar smelten, maar wel lijmen of vastschroeven. Zo gaat het met staal naast koolstofvezel of kunststof: lassen lukt niet, dus kies je lijm, nagels of bouten, of een combinatie.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'galvanic',
+          title: 'Galvanische corrosie',
+          teach: [
+            'De spanningsreeks rangschikt metalen van onedel naar edel. Aluminium staat onder staal, en staal onder roestvast staal en koolstofvezel. Hoe verder uit elkaar, hoe sterker de aantasting.\n\nOok de oppervlakken tellen: een kleine anode (het metaal dat oplost) tegen een grote kathode (het edelere metaal) is het slechtst. Een stalen nagel in een grote aluminium plaat valt mee; een aluminium nagel in een grote stalen plaat niet. Remedies: een isolerende lijmlaag ertussen, gecoate klinknagels, afdichten, en het ontwerp droog houden.',
+          ],
+          why: [
+            'Twee verschillende metalen met vocht ertussen vormen een batterij: het onedelste lost op. Staat dat metaal klein tegen een groot edeler vlak, dan loopt alle stroom over weinig oppervlak en gaat het snel.',
+          ],
+          simpler: [
+            'Een spijker en een koperen munt in een citroen maken samen een kleine batterij, en de spijker lost langzaam op. Zo gedraagt aluminium zich naast staal in een natte omgeving, en het gaat het snelst als het aluminium maar een klein stukje is.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'end',
+          title: 'Demontage en recycling',
+          teach: [
+            'Demontage telt steeds zwaarder. De Europese richtlijn voor afgedankte auto’s (2000/53/EG) eist dat 95% van het gewicht hergebruikt of nuttig toegepast wordt, en 85% hergebruikt of gerecycled. Verlijmd aluminium en staal zijn lastig te scheiden en vervuilen elkaars schroot.\n\nEn voor service: wat moet een monteur los kunnen halen? Een vloeiboorschroef, een schroef die vanaf één kant zijn eigen gat en draad vormt, kan eruit. Een lijmnaad niet.',
+          ],
+          why: [
+            'Verlijmde delen laten niet los, dus bij recycling moeten ze samen in de shredder en vervuilen metalen elkaars schroot. Een schroef die je terugdraait, laat de delen heel en zuiver scheiden.',
+          ],
+          simpler: [
+            'Een kauwgompje onder een tafel laat zich niet meer schoon van het hout halen, terwijl je een gewone schroef met een schroevendraaier weghaalt. Zo moeten verlijmde delen aan het eind van de levensduur samen worden vermalen, en dat vervuilt het schroot.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'Kosten per jaar',
+          teach: [
+            'Kosten: weeg per verbinding de investering, de cyclustijd, de verbruiksdelen en de controle. Een laspunt heeft geen verbruiksdeel; een klinknagel of schroef wel, en bij honderden per product en tienduizenden producten per jaar tikt dat aan.\n\nLijm geeft stijfheid en afdichting, maar vraagt een oven of wachttijd, ruimte en een rupscontrole. Een manager vraagt: welke materialen raken elkaar, wat moet los, wat kost het per jaar, en hoe controleren we het in serie?',
+          ],
+          why: [
+            'Een klein bedrag per stuk wordt een groot bedrag als het in elk product zit en je veel producten per jaar maakt. Verbruiksdelen, cyclustijd en controle tellen dus mee naast de aanschaf.',
+          ],
+          simpler: [
+            'Een kleine toeslag per bioscoopkaartje lijkt niets, maar bij een bioscoop met veel bezoekers loopt het in een jaar flink op. Zo telt het prijsje van een klinknagel mee, omdat er zoveel van worden gebruikt.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.choosejoint.questions',
+              alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'floor',
+          title: 'Een vloer van aluminium op staal',
+          example: {
+            kind: 'faded',
+            text: 'Een maker van elektrische bestelbussen kiest de verbinding voor een nieuwe vloer van aluminium op staal. Neem aan: 400 verbindingspunten per vloer, 60.000 vloeren per jaar en deze prijzen. Optie A: zelfponsende klinknagels van € 0,06 per stuk. Optie B: vloeiboorschroeven van € 0,15 per stuk, te zetten vanaf één kant en los te halen voor reparatie. Dat is € 1,44 miljoen per jaar voor A en € 3,6 miljoen per jaar voor B, beide met een lijmlaag ertussen tegen corrosie.',
+            ask: 'Is het verschil van zo’n € 2,2 miljoen per jaar het waard, en wat weeg je naast dat verschil?',
+            reveal: 'A kost aan verbruiksdelen zo’n € 1,4 miljoen per jaar, B zo’n € 3,6 miljoen: een verschil van ruim € 2 miljoen per jaar. Daartegenover: B kan vanaf één kant, wat de opspanning eenvoudiger kan maken, en een schade is te repareren. Vraag ook naar cyclustijd per punt, investering en controle. Een gangbare keuze: A als basis, B alleen waar toegang of reparatie het echt vraagt.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een maker van elektrische bestelbussen kiest de verbinding voor een nieuwe vloer van aluminium op staal. Neem aan: 400 verbindingspunten per vloer, 60.000 vloeren per jaar en deze prijzen. Optie A: zelfponsende klinknagels van € 0,06 per stuk. Optie B: vloeiboorschroeven van € 0,15 per stuk, te zetten vanaf één kant en los te halen voor reparatie. Beide met een lijmlaag ertussen tegen corrosie.',
-        ask: 'Wat kosten de verbruiksdelen per jaar bij A en B, en wat weeg je naast dat verschil?',
-        reveal: 'A: 400 × € 0,06 × 60.000 = € 1.440.000. B: 400 × € 0,15 × 60.000 = € 3.600.000. Verschil: € 2,16 miljoen per jaar. Daartegenover: B kan vanaf één kant, wat de opspanning eenvoudiger kan maken, en een schade is te repareren. Vraag ook naar cyclustijd per punt, investering en controle. Een gangbare keuze: A als basis, B alleen waar toegang of reparatie het echt vraagt.',
-      },
       said: 'Wat engineers zeggen: “Staal op aluminium zonder lijmlaag ertussen? Dan zit er na een paar winters corrosie in de vloer. En zet schroeven alleen waar je er maar van één kant bij kunt.”',
       recall: [
         {
-          q: 'Een product heeft 250 klinknagels van € 0,08. Er worden 40.000 producten per jaar gemaakt. Wat kosten de nagels per jaar, in euro?',
-          number: 800000,
-          tolerance: 1000,
-          unit: '€',
-          why: '250 × € 0,08 = € 20 per product; × 40.000 = € 800.000.',
+          q: 'Een product heeft honderden klinknagels van enkele cent en er worden tienduizenden per jaar gemaakt. Waarom is dat toch een grote kostenpost?',
+          options: [
+            'Kleine bedragen per stuk tellen op bij zoveel stuks',
+            'Klinknagels worden duurder naarmate je er meer gebruikt',
+            'Klinknagels moeten jaarlijks opnieuw gekeurd worden',
+            'De prijs per nagel stijgt bij hogere productietempo’s',
+          ],
+          answer: 'Kleine bedragen per stuk tellen op bij zoveel stuks',
+          why: 'Het aantal nagels per product maal het aantal producten maakt van een paar cent een groot jaarbedrag. Daarom weeg je de verbruiksdelen per jaar mee in de keuze.',
         },
         {
           q: 'Welke combinatie geeft in een natte omgeving het grootste corrosierisico?',
-          options: ['Een stalen nagel in een grote aluminium plaat', 'Een kleine aluminium nagel in een grote stalen plaat', 'Twee stalen platen met een stalen bout', 'Aluminium op aluminium met lijm'],
+          options: [
+            'Een stalen nagel in een grote aluminium plaat',
+            'Een kleine aluminium nagel in een grote stalen plaat',
+            'Twee stalen platen met een stalen bout',
+            'Aluminium op aluminium met lijm',
+          ],
           answer: 'Een kleine aluminium nagel in een grote stalen plaat',
           why: 'Een kleine anode tegen een grote kathode lost snel op; hier is de aluminium nagel de anode.',
         },
         {
           q: 'Waarom zijn verlijmde verbindingen van aluminium en staal lastig aan het eind van de levensduur?',
-          options: ['Ze zijn te zwaar', 'De metalen zijn moeilijk te scheiden en vervuilen elkaars schroot', 'Lijm is giftig', 'Ze roesten niet'],
-          answer: 'De metalen zijn moeilijk te scheiden en vervuilen elkaars schroot',
+          options: [
+            'De verbindingen zijn te zwaar om te recyclen',
+            'Ze zijn lastig te scheiden en vervuilen het schroot',
+            'De lijm is giftig voor mensen in de fabriek',
+            'De verbindingen roesten niet en blijven te lang goed',
+          ],
+          answer: 'Ze zijn lastig te scheiden en vervuilen het schroot',
           why: 'Recycling vraagt zuivere stromen; vastgelijmde mengsels maken dat lastig.',
         },
         {
-          q: 'Een verbinding moet vanaf één kant gezet worden en voor reparatie los kunnen. Welke methode past?',
-          options: ['Constructielijm', 'Puntlassen', 'Clinchen', 'Vloeiboorschroeven'],
-          answer: 'Vloeiboorschroeven',
-          why: 'Ze vormen vanaf één kant hun eigen gat en draad, en je kunt ze eruit draaien.',
+          q: 'Welke verbinding in een repareerbare voertuigvloer kan een monteur niet meer losmaken?',
+          options: ['Een bout en moer door de vloer', 'Een vloeiboorschroef die vanaf één kant is gezet', 'Een bout in een draadbus', 'Een naad met constructielijm verbonden'],
+          answer: 'Een naad met constructielijm verbonden',
+          why: 'Een schroef of bout kun je terugdraaien en laat de delen heel. Een gelijmde naad is één vast geheel over het hele vlak en gaat niet los zonder schade.',
+        },
+        {
+          q: 'Wat helpt tegen galvanische corrosie tussen aluminium en staal? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De metalen zonder laag direct tegen elkaar drukken',
+            'Een isolerende lijmlaag ertussen leggen',
+            'Een aluminium nagel in een grote stalen plaat gebruiken',
+            'Het ontwerp droog houden en afdichten',
+          ],
+          answers: ['Een isolerende lijmlaag ertussen leggen', 'Het ontwerp droog houden en afdichten'],
+          why: 'Een isolerende laag en een droog, afgedicht ontwerp nemen het vocht of het contact weg. Een kleine aluminium nagel in grote stalen plaat is juist het slechtste geval.',
+        },
+        {
+          q: 'Een ontwerper voegt constructielijm toe aan een klinknagelverbinding voor stijfheid en afdichting. Welke kosten brengt dat naast de lijm zelf mee?',
+          options: [
+            'Geen: lijm is goedkoper dan de nagels die ze vervangt',
+            'Uithardtijd of een oven, ruimte en een controle van de rups',
+            'Een zwaardere robot, want lijm is zwaar',
+            'Hogere nagelprijzen, want nagels moeten gecoat worden',
+          ],
+          answer: 'Uithardtijd of een oven, ruimte en een controle van de rups',
+          why: 'Lijm moet uitharden voordat de verbinding sterk is, wat een oven of wachttijd en vloerruimte kost, en de rups moet in productie worden gecontroleerd. Die kosten komen bovenop de prijs van de lijm zelf.',
+        },
+        {
+          q: 'Waarom valt lassen bij een mix van staal, aluminium en kunststof vaak af?',
+          options: [
+            'Het is te duur voor kleine series van een product',
+            'Ze smelten bij te verschillende temperaturen',
+            'Lassers mogen volgens de norm niet met kunststof werken',
+            'Lassen werkt het best op gecoate staalplaat',
+          ],
+          answer: 'Ze smelten bij te verschillende temperaturen',
+          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium of kunststof ontstaan brosse verbindingen of smelt het ene al ver voordat het andere warm wordt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke eis aan een passende methode.',
+          kind: 'match',
+          pairs: [
+            ['Moet uit elkaar voor service', 'Bouten of vloeiboorschroeven'],
+            ['Gemengde materialen met afdichting', 'Lijm plus klinknagels'],
+            ['Zelfde staal, hoge sterkte, goedkoop', 'Lassen'],
+            ['Snel, zonder warmte, op gecoate plaat', 'Clinchen'],
+          ],
+          why: 'Wat uit elkaar moet krijgt bouten of schroeven, gemengde materialen met afdichting lijm plus nagels, hetzelfde staal wordt gelast en gecoate plaat zonder warmte wordt geclincht.',
         },
       ],
       situation: {
@@ -1449,11 +4174,26 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom de goedkoopste verbinding per stuk niet de goedkoopste keuze hoeft te zijn.',
       terms: [
-        { term: 'Multimateriaalontwerp', def: 'Een product waarin verschillende materialen, zoals staal, aluminium en kunststof, met elkaar verbonden worden.' },
-        { term: 'Galvanische corrosie', def: 'Aantasting van het minst edele metaal als twee metalen elkaar raken in een natte omgeving.' },
-        { term: 'Spanningsreeks', def: 'Rangorde van metalen van onedel naar edel; hoe verder uit elkaar, hoe sterker de galvanische corrosie.' },
-        { term: 'Demontage', def: 'Een product uit elkaar halen voor service, reparatie of recycling.' },
-        { term: 'Vloeiboorschroef', def: 'Schroef die vanaf één kant zijn eigen gat en draad vormt; los te draaien voor reparatie.' },
+        {
+          term: 'Multimateriaalontwerp',
+          def: 'Een product waarin verschillende materialen, zoals staal, aluminium en kunststof, met elkaar verbonden worden.',
+        },
+        {
+          term: 'Galvanische corrosie',
+          def: 'Aantasting van het minst edele metaal als twee metalen elkaar raken in een natte omgeving.',
+        },
+        {
+          term: 'Spanningsreeks',
+          def: 'Rangorde van metalen van onedel naar edel; hoe verder uit elkaar, hoe sterker de galvanische corrosie.',
+        },
+        {
+          term: 'Demontage',
+          def: 'Een product uit elkaar halen voor service, reparatie of recycling.',
+        },
+        {
+          term: 'Vloeiboorschroef',
+          def: 'Schroef die vanaf één kant zijn eigen gat en draad vormt; los te draaien voor reparatie.',
+        },
       ],
     },
     {
@@ -1465,48 +4205,178 @@ export default {
       pre: [
         {
           q: 'Waarom hebben veel lasrobotcellen twee stations?',
-          options: ['Voor twee verschillende lasprocessen', 'Zodat de operator het ene station laadt terwijl de robot op het andere last', 'Als reserve als de robot stuk is', 'Omdat de norm dat eist'],
-          answer: 'Zodat de operator het ene station laadt terwijl de robot op het andere last',
+          options: [
+            'Voor twee verschillende lasprocessen tegelijk',
+            'Laden aan de ene kant terwijl de robot aan de andere last',
+            'Als reserve voor het geval de robot stuk gaat',
+            'Omdat de machinenorm twee stations eist',
+          ],
+          answer: 'Laden aan de ene kant terwijl de robot aan de andere last',
           why: 'Dan gebeuren laden en lassen tegelijk, en hoeft de robot niet op de mens te wachten.',
         },
       ],
-      teach: [
-        'Een lasrobotcel is een afgeschermde ruimte waarin een robot last. Het hart is een robotarm met zes assen (six-axis robot), met een MAG-toorts op de pols. Erachter staan de stroombron (power source) en het draadaanvoerapparaat (wire feeder), dat de draad van een haspel of vat naar de toorts duwt.\n\nDe robot volgt een programma: een reeks punten, met per las de instellingen, zoals draadsnelheid en lassnelheid.',
-        'Het werkstuk zit in een lasmal: een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt. De mal staat vaak op een positioner: een draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen, de makkelijkste en snelste positie.\n\nVeel cellen hebben twee stations, of een draaitafel met twee kanten: de operator laadt de ene kant terwijl de robot op de andere last.',
-        'Naast de robot staat een toortsreiniging: een station waar de robot om de paar stukken de spatten, vastgekoekte metaaldruppels, uit het gasmondstuk laat ruimen, er anti-spatvloeistof op laat spuiten en de draad op lengte laat knippen. Zonder die reiniging raakt de gasstroom verstoord, en krijg je porositeit: gasbelletjes in de las.\n\nLassen geeft rook en fel uv-licht. Afzuiging boven de cel of aan de toorts haalt de lasrook weg; lasgordijnen of dichte panelen houden het licht binnen.',
-        'Veiligheid: een hek rond de cel, deuren met een schakelaar die de robot stopt, en bij het laadstation een lichtscherm: een gordijn van onzichtbare lichtstralen. Breekt iemand een straal, dan stopt de beweging aan die kant.\n\nWat een consultant hier meet: hoeveel van de cyclustijd brandt de boog echt, hoe lang laadt de operator, en wacht de robot op de mens of de mens op de robot?',
+      parts: [
+        {
+          id: 'robot',
+          title: 'De robot en zijn voeding',
+          teach: [
+            'Een lasrobotcel is een afgeschermde ruimte waarin een robot last. Het hart is een robotarm met zes assen (six-axis robot), met een MAG-toorts op de pols. Erachter staan de stroombron (power source) en het draadaanvoerapparaat (wire feeder), dat de draad van een haspel of vat naar de toorts duwt.\n\nDe robot volgt een programma: een reeks punten, met per las de instellingen, zoals draadsnelheid en lassnelheid.',
+          ],
+          why: [
+            'Een robotarm met meerdere scharnieren brengt de toorts in elke stand bij de naad, terwijl de stroombron en het draadaanvoerapparaat stroom en draad leveren. Het programma legt de instellingen vast, dus elke las wordt hetzelfde gemaakt.',
+          ],
+          simpler: [
+            'Je arm brengt je hand naar elk punt met schouder, elleboog en pols, en je kunt een geoefende beweging herhalen. Een robotarm doet dat met de lastoorts: de gewrichten brengen de toorts naar elke plek langs de naad, en het programma onthoudt de plekken.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'stations',
+          title: 'Mal, positioner en stations',
+          teach: [
+            'Het werkstuk zit in een lasmal: een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt. De mal staat vaak op een positioner: een draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen, de makkelijkste en snelste positie.\n\nVeel cellen hebben twee stations, of een draaitafel met twee kanten: de operator laadt de ene kant terwijl de robot op de andere last.',
+          ],
+          why: [
+            'De robot last op de ene kant, terwijl de operator aan de andere kant het werkstuk uitneemt en een nieuw in de mal legt. Zo gaan laden en lassen tegelijk, en de cyclustijd is de langste van de twee.',
+          ],
+          simpler: [
+            'Bij de kapper zit de volgende klant al klaar terwijl de kapper de vorige nog knipt. Zo verlies je geen tijd met wisselen. Een cel met twee kanten werkt zo: de robot last aan de ene kant en de operator laadt aan de andere, en de langste van die twee bepaalt het tempo.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'clean',
+          title: 'Toortsreiniging en afzuiging',
+          teach: [
+            'Naast de robot staat een toortsreiniging: een station waar de robot om de paar stukken de spatten, vastgekoekte metaaldruppels, uit het gasmondstuk laat ruimen, er anti-spatvloeistof op laat spuiten en de draad op lengte laat knippen. Zonder die reiniging raakt de gasstroom verstoord, en krijg je porositeit: gasbelletjes in de las.\n\nLassen geeft rook en fel uv-licht. Afzuiging boven de cel of aan de toorts haalt de lasrook weg; lasgordijnen of dichte panelen houden het licht binnen.',
+          ],
+          why: [
+            'Spatten blijven plakken in het gasmondstuk en verstoren de gasstroom, en dan komt lucht bij het smeltbad en ontstaan poriën. Een vast reinigingsstation haalt ze weg voordat dat gebeurt.',
+          ],
+          simpler: [
+            'Een koffiezetapparaat verstopt als je het nooit ontkalkt, en dan loopt het water scheef en komt er geen goede koffie uit. Zo raakt een gasmondstuk vol spatten, en dan stroomt het gas niet goed meer. Een vast schoonmaakmoment voorkomt dat.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'safety',
+          title: 'Hekken en lichtschermen',
+          teach: [
+            'Veiligheid: een hek rond de cel, deuren met een schakelaar die de robot stopt, en bij het laadstation een lichtscherm: een gordijn van onzichtbare lichtstralen. Breekt iemand een straal, dan stopt de beweging aan die kant.\n\nWat een consultant hier meet: hoeveel van de cyclustijd brandt de boog echt, hoe lang laadt de operator, en wacht de robot op de mens of de mens op de robot?',
+          ],
+          why: [
+            'Een bewegende robot kan een mens ernstig raken, dus een hek en deurschakelaars stoppen de robot zodra iemand de cel in wil. Bij het laadstation breekt een lichtscherm de beweging aan die kant af.',
+          ],
+          simpler: [
+            'Een liftdeur gaat niet dicht als er een been tussen zit, en de lift beweegt niet zolang de deur openstaat. Zo stopt een lasrobotcel zodra een deur opengaat of een lichtstraal wordt doorbroken, voordat iemand de robot kan raken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'bed',
+          title: 'Frames voor bedbodems',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een cel last frames voor bedbodems. De robot last 6 minuten per frame. De operator heeft 4 minuten nodig om een frame uit te nemen en een nieuw in te leggen. Het draaien van de tafel kost 0,3 minuten.\n\nMet één station wacht de robot tijdens het laden: 6 + 4 = 10 minuten per frame, dus 6 frames per uur. Met twee stations laadt de operator terwijl de robot last: 6 + 0,3 = 6,3 minuten per frame, en 60 / 6,3 = 9,5 frames per uur.\n\nDat is zo’n 59% meer output met dezelfde robot. Duurt het laden langer dan het lassen, dan wacht de robot op de operator en helpt een tweede station niet meer.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een cel last frames voor bedbodems. De robot last 6 minuten per frame. De operator heeft 4 minuten nodig om een frame uit te nemen en een nieuw in te leggen. Het draaien van de tafel kost 0,3 minuten.\n\nMet één station wacht de robot tijdens het laden: 6 + 4 = 10 minuten per frame, dus 6 frames per uur. Met twee stations laadt de operator terwijl de robot last: 6 + 0,3 = 6,3 minuten per frame, en 60 / 6,3 = 9,5 frames per uur.\n\nDat is zo’n 59% meer output met dezelfde robot. Duurt het laden langer dan het lassen, dan wacht de robot op de operator en helpt een tweede station niet meer.',
-      },
       said: 'Wat operators zeggen: “Ik ben eerder klaar met laden dan hij met lassen. In die minuten pak ik de nabewerking van het vorige frame.”',
       recall: [
         {
-          q: 'Een robot last 5 minuten per stuk, de operator laadt in 3 minuten, en de tafel draait in 0,5 minuten. De cel heeft twee stations. Hoeveel minuten duurt een cyclus per stuk?',
-          number: 5.5,
-          tolerance: 0.05,
-          unit: 'min',
-          why: 'Laden gebeurt tijdens het lassen, en 3 is minder dan 5: 5 + 0,5 = 5,5 minuten.',
+          q: 'Een cel met twee stations last langer per stuk dan de operator nodig heeft om te laden. Wat bepaalt de cyclustijd per stuk?',
+          options: [
+            'De lastijd plus het draaien van de tafel',
+            'De lastijd plus de laadtijd van de operator',
+            'De laadtijd van de operator zelf',
+            'De laadtijd min de lastijd van het werkstuk',
+          ],
+          answer: 'De lastijd plus het draaien van de tafel',
+          why: 'Laden gebeurt tijdens het lassen, dus het kost geen extra tijd zolang het korter duurt. Alleen het draaien van de tafel komt bij de lastijd.',
         },
         {
-          q: 'Dezelfde cel met maar één station: 5 minuten lassen plus 3 minuten laden. Hoeveel stuks per uur?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'stuks/uur',
-          why: '5 + 3 = 8 minuten per stuk; 60 / 8 = 7,5 stuks per uur.',
+          q: 'Een consultant ziet dat de boog maar een klein deel van de cyclustijd van een robotcel brandt. Wat zegt dat haar?',
+          options: [
+            'Een groot deel van de cyclus is wachten of bewegen, niet lassen',
+            'De robot last te snel voor zijn draad',
+            'Het beschermgas wordt verspild tussen de lassen',
+            'De operator laadt de onderdelen te snel',
+          ],
+          answer: 'Een groot deel van de cyclus is wachten of bewegen, niet lassen',
+          why: 'De cyclustijd bestaat uit lassen, laden, wachten en verplaatsen. Brandt de boog maar een klein deel daarvan, dan gaat de rest van de cyclus op aan stappen waarin de robot niet last.',
         },
         {
           q: 'Wat doet een toortsreiniging?',
-          options: ['De robot kalibreren', 'Spatten uit het gasmondstuk ruimen, anti-spatvloeistof spuiten en de draad op lengte knippen', 'De lasrook afzuigen', 'De werkstukken ontvetten'],
-          answer: 'Spatten uit het gasmondstuk ruimen, anti-spatvloeistof spuiten en de draad op lengte knippen',
+          options: [
+            'De robot opnieuw kalibreren na een storing',
+            'Het mondstuk reinigen en de draad knippen',
+            'De lasrook boven de cel afzuigen',
+            'De werkstukken ontvetten voor het lassen',
+          ],
+          answer: 'Het mondstuk reinigen en de draad knippen',
           why: 'Een schoon mondstuk houdt de gasstroom goed en voorkomt porositeit.',
         },
         {
           q: 'Waarvoor dient een positioner?',
-          options: ['Het werkstuk draaien zodat de robot zoveel mogelijk vlak kan lassen', 'De robot naar de volgende cel rijden', 'De draad op de juiste plek houden', 'Het lichtscherm uitlijnen'],
-          answer: 'Het werkstuk draaien zodat de robot zoveel mogelijk vlak kan lassen',
+          options: [
+            'Het werkstuk draaien, zodat de robot vlak last',
+            'De robot naar de volgende cel verplaatsen',
+            'De draad naar de toorts blijven duwen',
+            'Het lichtscherm van het laadstation uitlijnen',
+          ],
+          answer: 'Het werkstuk draaien, zodat de robot vlak last',
           why: 'Vlak lassen is het makkelijkst en snelst; de positioner brengt elke naad in die stand.',
+        },
+        {
+          q: 'Welke voorzieningen horen bij de veiligheid van een lasrobotcel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een extra stroombron naast de robot',
+            'Een hek met deuren die de robot stoppen',
+            'Een lasgordijn zonder schakelaar',
+            'Een lichtscherm bij het laadstation',
+          ],
+          answers: ['Een hek met deuren die de robot stoppen', 'Een lichtscherm bij het laadstation'],
+          why: 'Een hek met deurschakelaars en een lichtscherm stoppen de robot als iemand erbij komt. Een extra stroombron of een gordijn zonder schakelaar beschermt niemand tegen de robotarm.',
+        },
+        {
+          q: 'In een cel met twee stations is de operator altijd klaar met laden voordat de robot is uitgelast. Welke wijziging is de beste om de output per uur te verhogen?',
+          kind: 'best',
+          options: [
+            'De lastijd per onderdeel verkorten',
+            'Een snellere operator op de laadkant zetten',
+            'Een derde station naast de cel bijplaatsen',
+            'De tafel langzamer laten draaien om slijtage te sparen',
+          ],
+          answer: 'De lastijd per onderdeel verkorten',
+          close: 'Een snellere operator op de laadkant zetten',
+          why: 'De robot last langer dan de operator nodig heeft om te laden, dus de lastijd bepaalt het tempo. Alleen een kortere lastijd per onderdeel verhoogt de output; een snellere operator of een extra station geeft alleen meer wachttijd.',
+        },
+        {
+          q: 'Welk onderdeel van de cel duwt de draad van de haspel naar de toorts?',
+          options: [
+            'De stroombron naast de robot',
+            'Het draadaanvoerapparaat van de robot',
+            'De toortsreiniging naast de robot',
+            'De positioner onder het werkstuk',
+          ],
+          answer: 'Het draadaanvoerapparaat van de robot',
+          why: 'Het draadaanvoerapparaat trekt de draad van de haspel of het vat en duwt hem door de toorts. De stroombron levert alleen de stroom.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Draadaanvoerapparaat', 'Duwt de draad naar de toorts'],
+            ['Positioner', 'Draait het werkstuk zodat de robot vlak last'],
+            ['Toortsreiniging', 'Ruimt spatten en knipt de draad op lengte'],
+            ['Lichtscherm', 'Stopt de beweging als een straal wordt doorbroken'],
+          ],
+          why: 'Het draadaanvoerapparaat duwt de draad, de positioner draait het werkstuk, de toortsreiniging ruimt spatten en het lichtscherm stopt de beweging.',
         },
       ],
       situation: {
@@ -1521,11 +4391,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit wat er in een lasrobotcel staat en waarom twee stations vaak lonen.',
       terms: [
-        { term: 'Lasmal', def: 'Opspanmal met aanslagen en klemmen die alle delen van een laswerkstuk op de juiste plek houdt.' },
-        { term: 'Positioner', def: 'Draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen.' },
-        { term: 'Toortsreiniging', def: 'Station waar de robot het gasmondstuk laat schoonmaken, anti-spat laat spuiten en de draad laat knippen.' },
-        { term: 'Afzuiging', def: 'Systeem dat lasrook bij de toorts of boven de cel weghaalt.' },
-        { term: 'Lichtscherm', def: 'Gordijn van onzichtbare lichtstralen; wie het onderbreekt, stopt de robotbeweging aan die kant.' },
+        {
+          term: 'Lasmal',
+          def: 'Opspanmal met aanslagen en klemmen die alle delen van een laswerkstuk op de juiste plek houdt.',
+        },
+        {
+          term: 'Positioner',
+          def: 'Draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen.',
+        },
+        {
+          term: 'Toortsreiniging',
+          def: 'Station waar de robot het gasmondstuk laat schoonmaken, anti-spat laat spuiten en de draad laat knippen.',
+        },
+        {
+          term: 'Afzuiging',
+          def: 'Systeem dat lasrook bij de toorts of boven de cel weghaalt.',
+        },
+        {
+          term: 'Lichtscherm',
+          def: 'Gordijn van onzichtbare lichtstralen; wie het onderbreekt, stopt de robotbeweging aan die kant.',
+        },
       ],
     },
     {
@@ -1537,48 +4422,167 @@ export default {
       pre: [
         {
           q: 'Een robot last een hoeklas met draad van 1,2 mm. Hoe nauwkeurig moet de naad ongeveer op zijn plek liggen?',
-          options: ['Op zo’n 5 mm', 'Op zo’n ±0,6 mm, een halve draaddiameter', 'Maakt niet uit, de robot ziet het', 'Op 0,01 mm'],
+          options: [
+            'Op zo’n 5 mm, een vingertop',
+            'Op zo’n ±0,6 mm, een halve draaddiameter',
+            'Helemaal niet: de robot ziet de naad zelf',
+            'Op 0,01 mm, zoals bij verspanen',
+          ],
           answer: 'Op zo’n ±0,6 mm, een halve draaddiameter',
           why: 'Een vuistregel uit de robotlaspraktijk: binnen ongeveer een halve draaddiameter, anders mist de boog de naad. Sensoren vangen meer af.',
         },
       ],
-      teach: [
-        'Een robot last blind: hij gaat naar de geprogrammeerde punten. Ligt de naad ernaast, dan mist de boog. Een vuistregel: de naad moet binnen zo’n halve draaddiameter liggen, bij draad van 1,2 mm dus ±0,6 mm.\n\nDaarom draait robotlassen om de mal en om maatvaste onderdelen. De lasmal heeft aanslagen die elk deel op één plek leggen, volgens het 3-2-1-principe (zes steunpunten die het deel helemaal vastleggen), en klemmen die het daar houden.',
-        'Wat de mal niet vangt, vangt de robot met sensoren. Naadzoeken: vóór het lassen tikt de draad, onder spanning, het werkstuk op een paar punten aan, en het programma schuift mee. Naadvolgen tijdens het lassen: de robot pendelt een beetje (weaving: heen en weer zwaaien) en leest aan de stroom of hij te dicht bij de ene of de andere wand zit.\n\nBeide kosten cyclustijd op elk stuk. Een goede mal en goede onderdelen zijn bijna altijd goedkoper.',
-        'Lassen vervormt: het lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten zet de delen vooraf vast met korte lasjes. Die houden de spleet gelijk en weerstaan een deel van de krimp.\n\nDe lasvolgorde is de tweede knop: symmetrisch om het midden lassen, van het midden naar de vrije uiteinden, in korte stukken. Bij terugstaplassen (back-step welding) leg je korte stukken tegen de looprichting in. Het doel: de krimpkrachten elkaar zoveel mogelijk laten opheffen.',
-        'Voorzetten is de derde knop: de delen vooraf scheef zetten, zodat de krimp ze recht trekt. Hoeveel, bepaal je met proefstukken; ook TWI noemt het vooraf lastig te voorspellen.\n\nVeel inklemmen heeft een prijs: het werkstuk blijft recht, maar de spanning blijft erin en kan later scheuren of vervormen bij het verspanen. Vraag bij vervorming: wat zegt de meting van de eerste stukken, en is de volgorde vastgelegd in het robotprogramma en de lasmethode?',
+      parts: [
+        {
+          id: 'tolerance',
+          title: 'De naad op de juiste plek',
+          teach: [
+            'Een robot last blind: hij gaat naar de geprogrammeerde punten. Ligt de naad ernaast, dan mist de boog. Een vuistregel: de naad moet binnen zo’n halve draaddiameter liggen, bij draad van 1,2 mm dus ±0,6 mm.\n\nDaarom draait robotlassen om de mal en om maatvaste onderdelen. De lasmal heeft aanslagen die elk deel op één plek leggen, volgens het 3-2-1-principe (zes steunpunten die het deel helemaal vastleggen), en klemmen die het daar houden.',
+          ],
+          why: [
+            'De boog is niet breder dan de draad, dus ligt de naad meer dan een halve draaddiameter ernaast, dan mist hij. Een robot corrigeert niet zelf, dus de mal moet de delen op hun plek leggen.',
+          ],
+          simpler: [
+            'Wie met een stift een lijn volgt op de tast, haalt het niet als de lijn te ver naast de stift ligt. Een robot last zo blind: hij gaat naar een vast punt, dus moeten de onderdelen precies op hun plek liggen. Een mal legt elk deel vast.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'sensors',
+          title: 'Naadzoeken kost tijd',
+          teach: [
+            'Wat de mal niet vangt, vangt de robot met sensoren. Naadzoeken: vóór het lassen tikt de draad, onder spanning, het werkstuk op een paar punten aan, en het programma schuift mee. Naadvolgen tijdens het lassen: de robot pendelt een beetje (weaving: heen en weer zwaaien) en leest aan de stroom of hij te dicht bij de ene of de andere wand zit.\n\nBeide kosten cyclustijd op elk stuk. Een goede mal en goede onderdelen zijn bijna altijd goedkoper.',
+          ],
+          why: [
+            'Een sensor meet waar de naad echt ligt en corrigeert het programma, maar dat kost bij elk stuk tijd. Een mal die de delen goed legt, kost eenmalig geld en geen cyclustijd.',
+          ],
+          simpler: [
+            'Een wandelaar die bij elke kruising de kaart bekijkt, loopt langzamer dan iemand die de route kent. Naadzoeken is die kaart: de robot controleert bij elk stuk eerst de naad, wat tijd kost. Een goede mal is de bekende route.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tack',
+          title: 'Hechten en lasvolgorde',
+          teach: [
+            'Lassen vervormt: het lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten zet de delen vooraf vast met korte lasjes. Die houden de spleet gelijk en weerstaan een deel van de krimp.\n\nDe lasvolgorde is de tweede knop: symmetrisch om het midden lassen, van het midden naar de vrije uiteinden, in korte stukken. Bij terugstaplassen (back-step welding) leg je korte stukken tegen de looprichting in. Het doel: de krimpkrachten elkaar zoveel mogelijk laten opheffen.',
+          ],
+          why: [
+            'Lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten houdt de delen vast en gelijk, en een symmetrische volgorde laat de krimp aan beide kanten tegen elkaar werken.',
+          ],
+          simpler: [
+            'Als je een laken opspant, trek je tegelijk aan tegenover elkaar liggende hoeken, zodat het niet scheef trekt. Zo las je symmetrisch om het midden, en de hechtlassen houden de hoeken eerst op hun plek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'preset',
+          title: 'Voorzetten',
+          teach: [
+            'Voorzetten is de derde knop: de delen vooraf scheef zetten, zodat de krimp ze recht trekt. Hoeveel, bepaal je met proefstukken; ook TWI noemt het vooraf lastig te voorspellen.\n\nVeel inklemmen heeft een prijs: het werkstuk blijft recht, maar de spanning blijft erin en kan later scheuren of vervormen bij het verspanen. Vraag bij vervorming: wat zegt de meting van de eerste stukken, en is de volgorde vastgelegd in het robotprogramma en de lasmethode?',
+          ],
+          why: [
+            'Als de krimp de delen altijd dezelfde kant op trekt, zet je ze vooraf de andere kant op. Na het afkoelen trekt de krimp ze recht, en de juiste hoek vind je met proefstukken.',
+          ],
+          simpler: [
+            'Een boogschutter richt iets boven het doel omdat de pijl onderweg zakt. Bij voorzetten zet je de delen bewust scheef, omdat de krimp ze weer recht trekt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'Een ligger die te kort uitkomt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een ligger van 2 meter is opgebouwd uit zeven delen, met zes stompe lassen ertussen. Elke las krimpt dwars op de naad, dus in de lengte van de ligger. De eerste stukken uit de mal zijn 3 mm te kort. De procesengineer rekent: 3 mm / 6 lassen = 0,5 mm krimp per las.\n\nDe oplossing: de mal en de zaaglengtes zo aanpassen dat de ligger vóór het lassen 3 mm langer is, en de lasvolgorde vastleggen, van het midden naar de uiteinden, zodat de krimp elke keer gelijk is.\n\nNa de aanpassing meet hij vijf liggers: allemaal binnen ±1 mm.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ligger van 2 meter is opgebouwd uit zeven delen, met zes stompe lassen ertussen. Elke las krimpt dwars op de naad, dus in de lengte van de ligger. De eerste stukken uit de mal zijn 3 mm te kort. De procesengineer rekent: 3 mm / 6 lassen = 0,5 mm krimp per las.\n\nDe oplossing: de mal en de zaaglengtes zo aanpassen dat de ligger vóór het lassen 3 mm langer is, en de lasvolgorde vastleggen, van het midden naar de uiteinden, zodat de krimp elke keer gelijk is.\n\nNa de aanpassing meet hij vijf liggers: allemaal binnen ±1 mm.',
-      },
       said: 'Wat lassers zeggen: “Als je aan één kant begint en doorlast, trekt hij krom. Eerst hechten, dan vanuit het midden naar buiten, om en om.”',
       recall: [
         {
-          q: 'Een ligger met vier stompe lassen komt 2 mm te kort uit de mal. Hoeveel krimp is dat per las, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '2 mm / 4 lassen = 0,5 mm per las.',
+          q: 'Een robot last blind. Wat gebeurt er als de naad iets verschoven ligt?',
+          options: [
+            'De boog mist de naad, want de robot volgt vaste punten',
+            'De robot corrigeert de naad vanzelf met de draad',
+            'De boog volgt de naad omdat het metaal warm is',
+            'Het programma stopt omdat de stroom daalt',
+          ],
+          answer: 'De boog mist de naad, want de robot volgt vaste punten',
+          why: 'Een robot volgt de geprogrammeerde punten en ziet de naad niet, tenzij er een sensor is. Ligt de naad meer dan een halve draaddiameter ernaast, dan mist de boog.',
         },
         {
-          q: 'De draaddiameter is 1,0 mm. Vuistregel: de naad moet binnen een halve draaddiameter liggen. Wat is de toelaatbare afwijking, plus of min, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '1,0 / 2 = 0,5 mm, dus ±0,5 mm.',
+          q: 'Wat doen de aanslagen en klemmen van een lasmal?',
+          options: [
+            'Aanslagen leggen elk deel op een plek, klemmen houden het daar',
+            'Aanslagen verwarmen de delen, klemmen koelen ze af',
+            'Aanslagen sturen de robot, klemmen meten de las',
+            'Aanslagen houden de draad, klemmen de toorts',
+          ],
+          answer: 'Aanslagen leggen elk deel op een plek, klemmen houden het daar',
+          why: 'Aanslagen leggen een deel op een vaste plek volgens het 3-2-1-principe, en klemmen houden het daar tijdens het lassen.',
         },
         {
           q: 'Waarom kiest een engineer liever een betere mal dan naadzoeken op elk stuk?',
-          options: ['Naadzoeken werkt niet op staal', 'Naadzoeken kost op elk stuk cyclustijd; een goede mal is een eenmalige investering', 'Een mal maakt de las sterker', 'Naadzoeken is verboden in EN 1090'],
-          answer: 'Naadzoeken kost op elk stuk cyclustijd; een goede mal is een eenmalige investering',
+          options: [
+            'Naadzoeken werkt op rvs',
+            'Naadzoeken kost tijd per stuk; een mal kost eenmalig',
+            'Een lasmal maakt de las zelf sterker en zuiverder',
+            'Naadzoeken heeft een eigen lasmethode nodig',
+          ],
+          answer: 'Naadzoeken kost tijd per stuk; een mal kost eenmalig',
           why: 'Elke zoekbeweging kost seconden, bij elk stuk opnieuw; de mal betaal je één keer.',
         },
         {
-          q: 'Wat is voorzetten?',
-          options: ['De las vooraf verwarmen', 'De delen vooraf scheef zetten, zodat de krimp ze recht trekt', 'Een hechtlas aan het begin zetten', 'De robot vooraf programmeren'],
-          answer: 'De delen vooraf scheef zetten, zodat de krimp ze recht trekt',
+          q: 'Bij het lassen van een ligger zet een engineer de delen vooraf scheef. Wat is het doel daarvan?',
+          options: [
+            'De las vooraf verwarmen tot hij zacht is',
+            'De krimp trekt de delen daarna recht',
+            'Een hechtlas aan het begin van de naad plaatsen',
+            'De robot vooraf laten programmeren',
+          ],
+          answer: 'De krimp trekt de delen daarna recht',
           why: 'Je laat de vervorming het werk doen: de krimp trekt het deel naar de gewenste stand.',
+        },
+        {
+          q: 'Welke maatregelen verkleinen vervorming bij het lassen van een ligger? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Eerst de lassen aan een kant lassen',
+            'De delen vooraf hechten',
+            'De klemmen voor het lassen losmaken',
+            'Van het midden naar de uiteinden lassen',
+          ],
+          answers: ['De delen vooraf hechten', 'Van het midden naar de uiteinden lassen'],
+          why: 'Hechten houdt de delen op hun plek en lassen van het midden naar de uiteinden laat de krimp elkaar opheffen. Eerst een kant lassen of losse klemmen geeft juist meer vervorming.',
+        },
+        {
+          q: 'Een bedrijf last lange liggers in één keer van het ene eind naar het andere, en elke ligger komt even krom uit. Wat is de beste wijziging?',
+          kind: 'best',
+          options: [
+            'Eerst hechten, dan vanuit het midden naar buiten lassen',
+            'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
+            'De hechtlassen weglaten zodat de ligger vrij kan bewegen',
+            'De liggers achteraf rechtrekken met een pers',
+          ],
+          answer: 'Eerst hechten, dan vanuit het midden naar buiten lassen',
+          close: 'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
+          why: 'Lassen in één richting trekt de krimpkrachten één kant op, dus de ligger buigt. Hechten en vanuit het midden naar buiten lassen laat de krachten aan beide kanten elkaar opheffen. Achteraf richten bestrijdt alleen het symptoom, bij elke ligger opnieuw.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke methode aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Naadzoeken', 'Tikt vooraf met de draad het werkstuk aan'],
+            ['Naadvolgen', 'Stuurt tijdens het lassen bij via de stroom'],
+            ['Hechten', 'Zet de delen vooraf vast met korte lasjes'],
+            ['Terugstaplassen', 'Legt korte stukken tegen de looprichting in'],
+          ],
+          why: 'Naadzoeken tikt het werkstuk aan voor het lassen, naadvolgen stuurt bij tijdens het lassen, hechten zet de delen vast en terugstaplassen legt korte stukken tegen de looprichting in.',
         },
       ],
       situation: {
@@ -1593,16 +4597,30 @@ export default {
       },
       sayIt: 'Leg een afdelingsleider in 60 seconden uit waarom een lasrobot een goede mal nodig heeft.',
       terms: [
-        { term: 'Naadzoeken', def: 'De robot tikt vóór het lassen het werkstuk aan met de draad en schuift het programma mee.' },
-        { term: 'Naadvolgen', def: 'De robot pendelt tijdens het lassen en stuurt bij op de stroom, zodat hij in de naad blijft.' },
-        { term: 'Hechten', def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan.' },
-        { term: 'Lasvolgorde', def: 'De vastgelegde volgorde en richting van de lassen, gekozen zodat de krimp elkaar zoveel mogelijk opheft.' },
-        { term: 'Voorzetten', def: 'Delen vooraf scheef zetten, zodat de laskrimp ze recht trekt.' },
+        {
+          term: 'Naadzoeken',
+          def: 'De robot tikt vóór het lassen het werkstuk aan met de draad en schuift het programma mee.',
+        },
+        {
+          term: 'Naadvolgen',
+          def: 'De robot pendelt tijdens het lassen en stuurt bij op de stroom, zodat hij in de naad blijft.',
+        },
+        {
+          term: 'Hechten',
+          def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan.',
+        },
+        {
+          term: 'Lasvolgorde',
+          def: 'De vastgelegde volgorde en richting van de lassen, gekozen zodat de krimp elkaar zoveel mogelijk opheft.',
+        },
+        {
+          term: 'Voorzetten',
+          def: 'Delen vooraf scheef zetten, zodat de laskrimp ze recht trekt.',
+        },
       ],
     },
     {
       id: 'eng.joining.arcon',
-      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.' }],
       gist: 'De bedrijfsfactor is boogbrandtijd gedeeld door betaalde tijd, en arbeid is bijna altijd de grootste post in de kosten per meter las.',
       figure: 'eng.joining.cell',
       title: 'Boogbrandtijd en de kosten van een meter las',
@@ -1614,45 +4632,178 @@ export default {
           why: 'Bij handlassen brandt de boog vaak maar 10 tot 30% van de tijd; de rest is voorbereiden, hechten, slijpen, wachten en lopen.',
         },
       ],
-      teach: [
-        'De boogbrandtijd is de tijd dat de boog echt brandt. De rest van de dag gaat naar onderdelen pakken, hechten, slijpen, draad wisselen, wachten op de kraan en lopen. De bedrijfsfactor is de boogbrandtijd gedeeld door de betaalde tijd.\n\nBij handlassen ligt die vaak tussen 10 en 30%. Een robotcel in serie haalt veel meer; leveranciers noemen tot zo’n 90%. Verwar het niet met de inschakelduur: hoe lang een stroombron op een bepaalde stroom mag lassen, per 10 minuten, voordat hij moet afkoelen.',
-        'De kosten per meter las bouw je op uit vier delen. Arbeid en machine: boogtijd per meter gedeeld door de bedrijfsfactor, maal het uurtarief. Draad: lasmetaal per meter gedeeld door het neersmeltrendement, het deel van de draad dat echt in de las komt, maal de prijs per kilo. Gas: liters per minuut maal minuten boogtijd. En stroom, meestal de kleinste post.\n\nArbeid is bijna altijd de grootste post. Een hogere bedrijfsfactor levert dus meer op dan goedkopere draad.',
-        'Hoe verhoog je de bedrijfsfactor? Met dezelfde ideeën als in een lijn: onderdelen klaarleggen in een set (kitting), een positioner zodat de lasser niet om het werkstuk heen hoeft, draad uit een vat van honderden kilo’s in plaats van een haspel van 15 kg, en hechten in een aparte mal of door een collega.\n\nEn houd de las klein. Overlassen, groter lassen dan de tekening vraagt, kost extra tijd met het kwadraat van de keel.',
-        'Meten is makkelijk geworden: moderne stroombronnen leggen per las de boogtijd, stroom en spanning vast, en een lasdatasysteem telt dat op per lasser, cel of ploeg. Dan zie je de bedrijfsfactor zwart op wit.\n\nGebruik dat getal om te verbeteren, niet om lassers af te rekenen: wie slijpt en voorbereidt, laat geen boog branden maar doet wel nodig werk. De goede vraag is: waar gaat de tijd heen die geen boogtijd is?',
+      parts: [
+        {
+          id: 'factor',
+          title: 'De bedrijfsfactor',
+          teach: [
+            'De boogbrandtijd is de tijd dat de boog echt brandt. De rest van de dag gaat naar onderdelen pakken, hechten, slijpen, draad wisselen, wachten op de kraan en lopen. De bedrijfsfactor is de boogbrandtijd gedeeld door de betaalde tijd.\n\nBij handlassen ligt die vaak tussen 10 en 30%. Een robotcel in serie haalt veel meer; leveranciers noemen tot zo’n 90%. Verwar het niet met de inschakelduur: hoe lang een stroombron op een bepaalde stroom mag lassen, per 10 minuten, voordat hij moet afkoelen.',
+          ],
+          why: [
+            'De boog brandt maar een deel van de dag, want voorbereiden, slijpen en wachten gebeuren zonder boog. De bedrijfsfactor is dat deel, dus een hoge factor betekent dat de betaalde tijd beter wordt benut.',
+          ],
+          simpler: [
+            'Een taxichauffeur is acht uur aan het werk, maar rijdt maar een deel van die tijd met een klant. De rest gaat op aan wachten en rondrijden. De bedrijfsfactor is dat deel voor een lasser: hoe lang er echt een boog brandt.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'De kosten per meter las',
+          teach: [
+            'De kosten per meter las bouw je op uit vier delen. Arbeid en machine: boogtijd per meter gedeeld door de bedrijfsfactor, maal het uurtarief. Draad: lasmetaal per meter gedeeld door het neersmeltrendement, het deel van de draad dat echt in de las komt, maal de prijs per kilo. Gas: liters per minuut maal minuten boogtijd. En stroom, meestal de kleinste post.\n\nArbeid is bijna altijd de grootste post. Een hogere bedrijfsfactor levert dus meer op dan goedkopere draad.',
+          ],
+          why: [
+            'Elke post is een hoeveelheid maal een prijs: tijd maal uurtarief, kilo’s draad maal kiloprijs. Omdat een uur arbeid en machine veel meer kost dan een kilo draad, weegt de tijd per meter het zwaarst.',
+          ],
+          simpler: [
+            'Een schoonmaakbedrijf geeft weinig uit aan zeep en doeken en het meest aan de uren van de schoonmakers. Zo zijn bij een meter las de draad en het gas klein, en weegt de tijd van de lasser en de machine het zwaarst.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.arcon.costparts',
+              alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'raise',
+          title: 'De bedrijfsfactor verhogen',
+          teach: [
+            'Hoe verhoog je de bedrijfsfactor? Met dezelfde ideeën als in een lijn: onderdelen klaarleggen in een set (kitting), een positioner zodat de lasser niet om het werkstuk heen hoeft, draad uit een vat van honderden kilo’s in plaats van een haspel van 15 kg, en hechten in een aparte mal of door een collega.\n\nEn houd de las klein. Overlassen, groter lassen dan de tekening vraagt, kost extra tijd met het kwadraat van de keel.',
+          ],
+          why: [
+            'Elke minuut die niet aan lassen wordt besteed, drukt de factor. Klaarleggen, positioneren en vaten in plaats van haspels halen die minuten weg, en een kleinere las kost minder boogtijd per meter.',
+          ],
+          simpler: [
+            'Een timmerman die het materiaal en het gereedschap klaarlegt, werkt sneller dan een timmerman die steeds naar de auto loopt. Zo haal je bij lassen de tijd weg waarin de boog niet brandt, en dan stijgt het deel waarin de boog wel brandt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten om te verbeteren',
+          teach: [
+            'Meten is makkelijk geworden: moderne stroombronnen leggen per las de boogtijd, stroom en spanning vast, en een lasdatasysteem telt dat op per lasser, cel of ploeg. Dan zie je de bedrijfsfactor zwart op wit.\n\nGebruik dat getal om te verbeteren, niet om lassers af te rekenen: wie slijpt en voorbereidt, laat geen boog branden maar doet wel nodig werk. De goede vraag is: waar gaat de tijd heen die geen boogtijd is?',
+          ],
+          why: [
+            'Een stroombron registreert van elke las boogtijd, stroom en spanning zonder dat iemand iets opschrijft. Die logs optellen per lasser, cel of ploeg maakt van de bedrijfsfactor een gemeten getal dat laat zien waar de minuten blijven.',
+          ],
+          simpler: [
+            'Een stappenteller laat zien waar je tijd heen gaat, en je gebruikt hem om je tijd beter te gebruiken, niet om iemand te straffen. Zo gebruik je het getal van de bedrijfsfactor: om te zien waar de tijd blijft, niet om lassers af te rekenen.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hand',
+          title: 'Hand of robot',
+          example: {
+            kind: 'faded',
+            text: 'Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter. De boog moet daarvoor zo’n 2,4 minuten per meter branden, met de hand en met de robot gelijk. Handlassen: bedrijfsfactor van 30% en een uurtarief van € 60. Robotcel: 70% en € 90 per uur voor robot en operator samen. Draad kost € 2,50 per kilo; het neersmeltrendement is 95%. Per meter komt dat neer op: met de hand 8 minuten betaalde tijd, € 8,00 arbeid en € 0,52 draad; robot 3,4 minuten, € 5,14 arbeid en € 0,52 draad.',
+            ask: 'Wat is goedkoper per meter, welke post bepaalt het verschil, en wat gebeurt er met het voordeel van de robot als de bedrijfsfactor daalt?',
+            reveal: 'Met de hand kost de arbeid € 8,00 per meter, met de robot € 5,14. Draad kost voor beide ongeveer € 0,52. De robot wint door de bedrijfsfactor, niet door sneller te lassen. Haalt hij maar 40%, dan kost hij € 9,00 per meter: duurder dan met de hand. Onder een bedrijfsfactor van zo’n 45% is de robot dus duurder.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter (zie de les over lasparameters). Bij 5 kg per uur neersmelten is dat 2,4 minuten boogtijd per meter; neem aan dat dit voor hand en robot gelijk is. Neem verder aan: handlassen met een bedrijfsfactor van 30% en een uurtarief van € 60, of een robotcel met 70% en € 90 per uur voor robot en operator samen. Draad kost € 2,50 per kilo; het neersmeltrendement is 95%.',
-        ask: 'Wat kosten arbeid en draad per meter, met de hand en met de robot?',
-        reveal: 'Hand: 2,4 / 0,30 = 8 minuten per meter, × € 1 per minuut = € 8,00. Robot: 2,4 / 0,70 = 3,4 minuten, × € 1,50 per minuut = € 5,14. Draad, voor beide gelijk: 0,196 / 0,95 = 0,206 kg × € 2,50 = € 0,52. De robot wint door de bedrijfsfactor, niet door sneller te lassen. Haalt hij maar 40%, dan kost hij 2,4 / 0,40 × € 1,50 = € 9,00 per meter: duurder dan met de hand. Omslagpunt: 2,4 × € 1,50 / € 8,00 = 0,45, dus onder 45% is de robot duurder.',
-      },
       said: 'Wat engineers zeggen: “De robot last niet sneller dan Jan, maar hij staat niet te slijpen of te zoeken. Zakt hij onder de vijfenveertig procent boogtijd, dan is Jan goedkoper.”',
       recall: [
         {
-          q: 'Een las vraagt 3 minuten boogtijd per meter. De bedrijfsfactor is 25%. Hoeveel minuten betaalde tijd kost een meter?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'min',
-          why: '3 / 0,25 = 12 minuten.',
+          q: 'Een las vraagt een vaste boogtijd per meter. Wat gebeurt er met de betaalde tijd per meter als de bedrijfsfactor stijgt?',
+          options: [
+            'Die daalt, want je deelt door een grotere factor',
+            'Die stijgt, want de boog brandt langer per uur',
+            'Die blijft gelijk, want de boogtijd is vast',
+            'Die verdubbelt als de factor met de helft stijgt',
+          ],
+          answer: 'Die daalt, want je deelt door een grotere factor',
+          why: 'Betaalde tijd is boogtijd gedeeld door de bedrijfsfactor. Bij dezelfde boogtijd en een grotere factor blijft er minder betaalde tijd per meter over.',
         },
         {
-          q: 'Een las vraagt 300 gram lasmetaal per meter. Het neersmeltrendement is 90% en draad kost € 3 per kg. Wat kost de draad per meter, in euro?',
-          number: 1,
-          tolerance: 0.02,
-          unit: '€',
-          why: '0,300 / 0,90 = 0,333 kg; × € 3 = € 1,00.',
+          q: 'Het neersmeltrendement van een draad daalt van negentig naar tachtig procent. Wat gebeurt er met de draadkosten per meter las?',
+          options: [
+            'Ze stijgen, want er is meer draad nodig',
+            'Ze dalen, want er komt minder draad in de las',
+            'Ze blijven gelijk, want de las is even groot',
+            'Ze dalen, want de draad wordt goedkoper',
+          ],
+          answer: 'Ze stijgen, want er is meer draad nodig',
+          why: 'Het rendement is het deel van de draad dat in de las komt. Komt er minder in, dan moet je meer draad inkopen voor dezelfde hoeveelheid lasmetaal.',
         },
         {
           q: 'Wat is meestal de grootste post in de kosten per meter las?',
-          options: ['Draad', 'Beschermgas', 'Stroom', 'Arbeid en machinetijd'],
-          answer: 'Arbeid en machinetijd',
+          options: [
+            'De draad per meter las',
+            'Het beschermgas per meter',
+            'De stroom van de stroombron',
+            'Arbeid en machinetijd per meter',
+          ],
+          answer: 'Arbeid en machinetijd per meter',
           why: 'De betaalde tijd per meter is boogtijd gedeeld door de bedrijfsfactor, en die weegt veel zwaarder dan draad of gas.',
         },
         {
           q: 'Een stroombron heeft 60% inschakelduur bij 300 A. Wat betekent dat?',
-          options: ['Hij mag op 300 A zes van elke tien minuten lassen, daarna moet hij afkoelen', 'De lasser haalt 60% boogbrandtijd', 'Hij levert 60% van 300 A', 'Hij gaat na 60 minuten uit'],
-          answer: 'Hij mag op 300 A zes van elke tien minuten lassen, daarna moet hij afkoelen',
+          options: [
+            'De lasser haalt zestig procent boogbrandtijd',
+            'Hij mag op 300 A zes van de tien minuten lassen',
+            'Hij levert zestig procent van de 300 A',
+            'Hij schakelt na zestig minuten lassen uit',
+          ],
+          answer: 'Hij mag op 300 A zes van de tien minuten lassen',
           why: 'Inschakelduur is een eigenschap van de stroombron per cyclus van 10 minuten, geen maat voor de productiviteit.',
+        },
+        {
+          q: 'Wat verhoogt de bedrijfsfactor van een lasser? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Draad uit een kleine haspel gebruiken',
+            'Onderdelen klaarleggen in een set',
+            'De las groter maken dan de tekening vraagt',
+            'Een positioner gebruiken om het werkstuk te draaien',
+          ],
+          answers: [
+            'Onderdelen klaarleggen in een set',
+            'Een positioner gebruiken om het werkstuk te draaien',
+          ],
+          why: 'Klaarleggen en een positioner halen tijd weg waarin de boog niet brandt. Een kleine haspel kost juist meer draadwissels en een te grote las meer tijd.',
+        },
+        {
+          q: 'Waarom gebruik je de bedrijfsfactor om te verbeteren en niet om lassers af te rekenen?',
+          options: [
+            'Slijpen en voorbereiden is nodig werk zonder brandende boog',
+            'De lasser kan de bedrijfsfactor zelf niet meten',
+            'Een hoge bedrijfsfactor betekent een slechte las',
+            'Het getal verandert niet als de lasser sneller werkt',
+          ],
+          answer: 'Slijpen en voorbereiden is nodig werk zonder brandende boog',
+          why: 'Een lasser die slijpt of voorbereidt, doet nodig werk maar laat geen boog branden. De goede vraag is waar de tijd heen gaat die geen boogtijd is.',
+        },
+        {
+          q: 'Een robotcel haalt maar veertig procent bedrijfsfactor. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'Eerst uitzoeken waar de overige tijd heen gaat',
+            'De robot sneller laten lassen per stuk',
+            'De robot door lassers met de hand vervangen',
+            'Het uurtarief van de robotcel verlagen',
+          ],
+          answer: 'Eerst uitzoeken waar de overige tijd heen gaat',
+          close: 'De robot sneller laten lassen per stuk',
+          why: 'De factor is laag door tijd zonder boog, zoals laden, wachten en wisselen. Sneller lassen verandert dat niet, dus eerst zoek je uit waar die tijd heen gaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Bedrijfsfactor', 'Boogbrandtijd gedeeld door betaalde tijd'],
+            ['Inschakelduur', 'Hoe lang een stroombron per cyclus mag lassen voor hij afkoelt'],
+            ['Neersmeltrendement', 'Het deel van de draad dat in de las komt'],
+            ['Overlassen', 'Een las groter maken dan de tekening vraagt'],
+          ],
+          why: 'De bedrijfsfactor gaat over de betaalde tijd, de inschakelduur over de stroombron, het rendement over de draad en overlassen over een te grote las.',
         },
       ],
       situation: {
@@ -1667,16 +4818,30 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom boogbrandtijd meer zegt dan lassnelheid.',
       terms: [
-        { term: 'Boogbrandtijd', def: 'De tijd dat de lasboog echt brandt.' },
-        { term: 'Bedrijfsfactor', def: 'Boogbrandtijd gedeeld door de betaalde tijd; bij handlassen vaak 10 tot 30%.' },
-        { term: 'Inschakelduur', def: 'Hoeveel minuten per 10 een stroombron op een bepaalde stroom mag lassen voordat hij moet afkoelen.' },
-        { term: 'Neersmeltrendement', def: 'Het deel van de draad dat echt in de las komt; de rest is spatten en verlies.' },
-        { term: 'Lasdatasysteem', def: 'Systeem dat per las boogtijd, stroom en spanning uit de stroombronnen verzamelt en optelt.' },
+        {
+          term: 'Boogbrandtijd',
+          def: 'De tijd dat de lasboog echt brandt.',
+        },
+        {
+          term: 'Bedrijfsfactor',
+          def: 'Boogbrandtijd gedeeld door de betaalde tijd; bij handlassen vaak 10 tot 30%.',
+        },
+        {
+          term: 'Inschakelduur',
+          def: 'Hoeveel minuten per 10 een stroombron op een bepaalde stroom mag lassen voordat hij moet afkoelen.',
+        },
+        {
+          term: 'Neersmeltrendement',
+          def: 'Het deel van de draad dat echt in de las komt; de rest is spatten en verlies.',
+        },
+        {
+          term: 'Lasdatasysteem',
+          def: 'Systeem dat per las boogtijd, stroom en spanning uit de stroombronnen verzamelt en optelt.',
+        },
       ],
     },
     {
       id: 'eng.joining.weldsystem',
-      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.' }],
       gist: 'Een las is achteraf maar gedeeltelijk te controleren, dus eisen normen een beheerst proces, met een lascoördinator en een ISO 3834-niveau per uitvoeringsklasse.',
       figure: 'eng.joining.cell',
       title: 'Laskwaliteit als systeem: ISO 3834, EN 1090 en de IWE',
@@ -1688,44 +4853,178 @@ export default {
           why: 'EXC1 hoort bij deel 4, EXC2 bij deel 3, EXC3 en EXC4 bij deel 2.',
         },
       ],
-      teach: [
-        'Een las kun je achteraf maar gedeeltelijk controleren: ook NDO ziet niet alles. Daarom eisen de lasnormen dat het hele proces beheerst is. ISO 3834 beschrijft die kwaliteitseisen voor smeltlassen (lassen door te smelten, zoals MAG en TIG) in drie niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair. Deel 5 noemt de normen die erbij horen.\n\nHet gaat om alles rond de las: contractbeoordeling, ontwerp, personeel, apparatuur en onderhoud, lasmethoden, opslag van toevoegmateriaal, inspectie, afwijkingen, kalibratie en traceerbaarheid.',
-        'In de staalbouw hangt het niveau aan de uitvoeringsklasse uit EN 1090-2, van EXC1 tot EXC4: hoe streng de eisen aan een constructie zijn. EXC1 vraagt ISO 3834 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.\n\nEN 1090-1 regelt de CE-markering van dragende staalconstructies. Een aangewezen instantie certificeert de fabrieksproductiecontrole van de staalbouwer: zijn eigen systeem dat zorgt dat elk product aan de specificatie voldoet. Zonder dat certificaat geen CE-markering.',
-        'De spil is de lascoördinator, de persoon die verantwoordelijk is voor alles wat met lassen te maken heeft. ISO 14731 kent drie niveaus van kennis: uitgebreid, specifiek en basis. In de praktijk horen daar de diploma’s van het IIW (International Institute of Welding) bij: IWE (International Welding Engineer), IWT (technoloog) en IWS (specialist).\n\nEN 1090-2 bepaalt per uitvoeringsklasse, staalsoort en plaatdikte welk niveau nodig is: hoe zwaarder de klasse en hoe dikker of sterker het staal, hoe hoger.',
-        'Wat een manager weegt: een hogere klasse opent nieuwe markten, zoals bruggen en zwaar belaste constructies. Maar ze vraagt een uitgebreider systeem, een coördinator op hoger niveau, strengere kwaliteitsniveaus en meer NDO. Dat moet in elke offerte zitten.\n\nVragen die je stelt: in welke uitvoeringsklasse werken we, wie is de lascoördinator en op welk niveau, wanneer was de laatste audit, en worden lassercertificaten en lasmethoden actueel gehouden?',
+      parts: [
+        {
+          id: 'why',
+          title: 'Een beheerst proces',
+          teach: [
+            'Een las kun je achteraf maar gedeeltelijk controleren: ook NDO ziet niet alles. Daarom eisen de lasnormen dat het hele proces beheerst is. ISO 3834 beschrijft die kwaliteitseisen voor smeltlassen (lassen door te smelten, zoals MAG en TIG) in drie niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair. Deel 5 noemt de normen die erbij horen.\n\nHet gaat om alles rond de las: contractbeoordeling, ontwerp, personeel, apparatuur en onderhoud, lasmethoden, opslag van toevoegmateriaal, inspectie, afwijkingen, kalibratie en traceerbaarheid.',
+          ],
+          why: [
+            'Een las is achteraf maar deels te controleren, dus de kwaliteit moet uit het proces komen. De norm beschrijft daarom alles rond de las, van contract en personeel tot apparatuur, lasmethoden en traceerbaarheid.',
+          ],
+          simpler: [
+            'Een bierbrouwer kan niet in elke fles kijken, dus let de brouwerij op de gist, de temperatuur en de schone tanks. Zo kan een las achteraf maar deels worden gecontroleerd, en daarom eisen normen dat het hele proces eromheen goed geregeld is.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'classes',
+          title: 'Uitvoeringsklasse en ISO 3834',
+          teach: [
+            'In de staalbouw hangt het niveau aan de uitvoeringsklasse uit EN 1090-2, van EXC1 tot EXC4: hoe streng de eisen aan een constructie zijn. EXC1 vraagt ISO 3834 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.\n\nEN 1090-1 regelt de CE-markering van dragende staalconstructies. Een aangewezen instantie certificeert de fabrieksproductiecontrole van de staalbouwer: zijn eigen systeem dat zorgt dat elk product aan de specificatie voldoet. Zonder dat certificaat geen CE-markering.',
+          ],
+          why: [
+            'Een zwaarder belaste constructie vraagt strengere beheersing, dus een hogere uitvoeringsklasse koppelt aan een uitgebreider deel van ISO 3834. De CE-markering hangt aan een gecertificeerd systeem van fabrieksproductiecontrole.',
+          ],
+          simpler: [
+            'Een zwemdiploma wordt zwaarder naarmate het water dieper is, en bij het diepste bad is het strengste diploma nodig. Zo vraagt een zwaarder belaste staalconstructie een hogere uitvoeringsklasse en een uitgebreider deel van de lasnorm.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.weldsystem.classes',
+              alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'coordinator',
+          title: 'De lascoördinator',
+          teach: [
+            'De spil is de lascoördinator, de persoon die verantwoordelijk is voor alles wat met lassen te maken heeft. ISO 14731 kent drie niveaus van kennis: uitgebreid, specifiek en basis. In de praktijk horen daar de diploma’s van het IIW (International Institute of Welding) bij: IWE (International Welding Engineer), IWT (technoloog) en IWS (specialist).\n\nEN 1090-2 bepaalt per uitvoeringsklasse, staalsoort en plaatdikte welk niveau nodig is: hoe zwaarder de klasse en hoe dikker of sterker het staal, hoe hoger.',
+          ],
+          why: [
+            'Lasmethoden, certificaten, inspectie en afwijkingen hangen van elkaar af, dus een gat in één breekt de keten. Eén persoon die ze allemaal kent ziet waar het breekt, en zwaardere klassen vragen meer van die kennis.',
+          ],
+          simpler: [
+            'Een kapitein is verantwoordelijk voor alles aan boord, van de lading tot de bemanning, maar hoeft niet alles zelf te doen. Zo is een lascoördinator verantwoordelijk voor alles wat met lassen te maken heeft, op een niveau dat bij de klasse past.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een hogere klasse kost',
+          teach: [
+            'Wat een manager weegt: een hogere klasse opent nieuwe markten, zoals bruggen en zwaar belaste constructies. Maar ze vraagt een uitgebreider systeem, een coördinator op hoger niveau, strengere kwaliteitsniveaus en meer NDO. Dat moet in elke offerte zitten.\n\nVragen die je stelt: in welke uitvoeringsklasse werken we, wie is de lascoördinator en op welk niveau, wanneer was de laatste audit, en worden lassercertificaten en lasmethoden actueel gehouden?',
+          ],
+          why: [
+            'Elke stap omhoog in klasse zet meer eisen aan: een uitgebreider deel van ISO 3834, een hoger gekwalificeerde coördinator, strengere niveaus en meer NDO. Elke eis kost werk en uren, en een offerte moet die dekken.',
+          ],
+          simpler: [
+            'Een aannemer die een grotere klus aanneemt, heeft meer vergunningen en betere mensen nodig en rekent dat in de offerte. Zo kost een hogere uitvoeringsklasse meer systeem en toezicht, en dat moet de klant in de prijs terugzien.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'bridge',
+          title: 'Een loopbrug in EXC3',
+          example: {
+            kind: 'faded',
+            text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
+            ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
+            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
-        ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
-        reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
-      },
       said: 'Wat engineers zeggen: “EXC3 is niet alleen een strengere tekening. Dat is 3834-2, een IWE achter de schermen en een auditor die je hele administratie doorloopt.”',
       recall: [
         {
-          q: 'Een bedrijf heeft 22 lassers. Elk certificaat moet elke 6 maanden bevestigd worden. Hoeveel bevestigingen zijn dat per jaar?',
-          number: 44,
-          tolerance: 0.5,
-          unit: 'bevestigingen',
-          why: '22 × 2 = 44.',
+          q: 'Een staalbouwer neemt meer lassers aan. Waarom groeit het werk van de lascoördinator mee?',
+          options: [
+            'Hij bevestigt de lassercertificaten regelmatig',
+            'Hij moet de lassen zelf uitvoeren',
+            'Meer lassers vragen een hogere uitvoeringsklasse',
+            'Hij moet de lassers in de ploeg opleiden',
+          ],
+          answer: 'Hij bevestigt de lassercertificaten regelmatig',
+          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Hij hoeft niet zelf te lassen of op te leiden.',
         },
         {
-          q: 'Welk deel van ISO 3834 hoort bij EXC3?',
-          options: ['Deel 4: elementair', 'Deel 3: standaard', 'Deel 2: uitgebreid', 'Deel 5: normenlijst'],
+          q: 'Welk deel van ISO 3834 heeft de strengste kwaliteitseisen?',
+          options: [
+            'Deel 4: elementair',
+            'Deel 3: standaard',
+            'Deel 2: uitgebreid',
+            'Deel 5: normenlijst',
+          ],
           answer: 'Deel 2: uitgebreid',
           why: 'EXC3 en EXC4 vragen de uitgebreide kwaliteitseisen van deel 2.',
         },
         {
           q: 'Wat is nodig voor de CE-markering van een dragende staalconstructie?',
-          options: ['Een IWE-diploma van de directeur', 'Een gecertificeerde fabrieksproductiecontrole volgens EN 1090-1', 'Een röntgenfoto van elke las', 'Alleen een tekening met EXC-klasse'],
-          answer: 'Een gecertificeerde fabrieksproductiecontrole volgens EN 1090-1',
+          options: [
+            'Goedkeuring van de tekeningen door de klant',
+            'Een gecertificeerde fabrieksproductiecontrole',
+            'Een röntgenfoto van de lassen in het werk',
+            'Een tekening met de EXC-klasse erop',
+          ],
+          answer: 'Een gecertificeerde fabrieksproductiecontrole',
           why: 'Een aangewezen instantie moet de fabrieksproductiecontrole certificeren; anders mag er geen CE-markering op.',
         },
         {
           q: 'Waarom eisen de lasnormen een beheerst proces in plaats van alleen een eindcontrole?',
-          options: ['Omdat eindcontrole verboden is', 'Omdat NDO niet alle fouten in een las kan vinden', 'Omdat lassers dat willen', 'Omdat het goedkoper is voor de klant'],
-          answer: 'Omdat NDO niet alle fouten in een las kan vinden',
+          options: [
+            'Omdat eindcontrole verboden is voor lassen',
+            'Omdat NDO niet alle fouten in een las vindt',
+            'Omdat lassers dat zelf graag willen',
+            'Omdat het goedkoper is voor de klant',
+          ],
+          answer: 'Omdat NDO niet alle fouten in een las vindt',
           why: 'Een las is niet volledig achteraf te controleren; de kwaliteit moet uit het proces komen.',
+        },
+        {
+          q: 'Welke uitspraken over de lascoördinator in een staalbouwbedrijf kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij moet de lasser met het mooiste werk zijn',
+            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Zijn niveau is dat van een basislasser',
+            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+          ],
+          answers: [
+            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+          ],
+          why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en zijn niveau volgt uit klasse, staalsoort en plaatdikte. Hij hoeft niet de beste lasser te zijn.',
+        },
+        {
+          q: 'Een staalbouwer wil offreren voor een stadion in een hoge uitvoeringsklasse. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'Meteen offreren en het systeem later aanpassen',
+            'Eerst nagaan welke klasse het stadion vraagt',
+            'De klant vragen de klasse te verlagen om kosten te besparen',
+            'De lassers een nieuw certificaat laten halen',
+          ],
+          answer: 'Eerst nagaan welke klasse het stadion vraagt',
+          close: 'De klant vragen de klasse te verlagen om kosten te besparen',
+          why: 'De klasse bepaalt het deel van ISO 3834, het niveau van de coördinator en de hoeveelheid NDO. Pas als je dat weet, kun je de kosten in de offerte zetten.',
+        },
+        {
+          q: 'Waarom geeft een hogere uitvoeringsklasse meer kosten in de offerte van een staalbouwer?',
+          options: [
+            'Er horen een uitgebreider systeem en meer NDO bij',
+            'De staalprijs stijgt zodra de klasse hoger is',
+            'Lassers vragen meer loon voor een hogere klasse',
+            'De klant betaalt de keuring van de norm zelf',
+          ],
+          answer: 'Er horen een uitgebreider systeem en meer NDO bij',
+          why: 'Een hogere klasse vraagt een uitgebreider deel van ISO 3834, een coördinator op hoger niveau en meer NDO. Elk daarvan kost tijd en geld en hoort dus in de offerte.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke klasse aan het deel van ISO 3834.',
+          kind: 'match',
+          pairs: [
+            ['EXC1', 'Deel 4: elementair'],
+            ['EXC2', 'Deel 3: standaard'],
+            ['EXC3', 'Deel 2: uitgebreid'],
+            ['CE-markering', 'Een gecertificeerde fabrieksproductiecontrole'],
+          ],
+          why: 'EXC1 hoort bij deel 4, EXC2 bij deel 3 en EXC3 bij deel 2. De CE-markering vraagt een gecertificeerde fabrieksproductiecontrole.',
         },
       ],
       situation: {
@@ -1740,11 +5039,26 @@ export default {
       },
       sayIt: 'Leg een directeur in 60 seconden uit wat ISO 3834 en EN 1090 van een lasbedrijf vragen.',
       terms: [
-        { term: 'ISO 3834', def: 'Norm voor kwaliteitseisen bij smeltlassen, in niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair.' },
-        { term: 'CE-markering', def: 'Verklaring dat een product aan de Europese eisen voldoet; voor dragend staal via EN 1090-1.' },
-        { term: 'Aangewezen instantie', def: 'Door de overheid erkende certificerende instelling die onder meer de fabrieksproductiecontrole keurt.' },
-        { term: 'Fabrieksproductiecontrole', def: 'Het eigen systeem van een fabrikant dat zorgt dat elk product aan de specificatie voldoet; gecertificeerd voor CE-markering.' },
-        { term: 'IWE', def: 'International Welding Engineer: IIW-diploma op het hoogste niveau van lascoördinatie.' },
+        {
+          term: 'ISO 3834',
+          def: 'Norm voor kwaliteitseisen bij smeltlassen, in niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair.',
+        },
+        {
+          term: 'CE-markering',
+          def: 'Verklaring dat een product aan de Europese eisen voldoet; voor dragend staal via EN 1090-1.',
+        },
+        {
+          term: 'Aangewezen instantie',
+          def: 'Door de overheid erkende certificerende instelling die onder meer de fabrieksproductiecontrole keurt.',
+        },
+        {
+          term: 'Fabrieksproductiecontrole',
+          def: 'Het eigen systeem van een fabrikant dat zorgt dat elk product aan de specificatie voldoet; gecertificeerd voor CE-markering.',
+        },
+        {
+          term: 'IWE',
+          def: 'International Welding Engineer: IIW-diploma op het hoogste niveau van lascoördinatie.',
+        },
       ],
     },
   ],

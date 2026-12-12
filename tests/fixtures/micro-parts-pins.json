@@ -2416,6 +2416,175 @@
       "patterns",
       "structure",
       "lasting"
+    ],
+    "eng.joining.arc": [
+      "arc",
+      "gas",
+      "migmag",
+      "tig",
+      "heat",
+      "robot"
+    ],
+    "eng.joining.weldparams": [
+      "knobs",
+      "transfer",
+      "speed",
+      "deposit"
+    ],
+    "eng.joining.wps": [
+      "route",
+      "range",
+      "welder",
+      "coordinator"
+    ],
+    "eng.joining.metallurgy": [
+      "cooling",
+      "hydrogen",
+      "stainless",
+      "aluminium",
+      "beam"
+    ],
+    "eng.joining.spot": [
+      "what",
+      "settings",
+      "lens",
+      "caps",
+      "mill"
+    ],
+    "eng.joining.spotwear": [
+      "dress",
+      "stepper",
+      "check",
+      "align",
+      "blunt"
+    ],
+    "eng.joining.spotquality": [
+      "peel",
+      "ultra",
+      "adaptive",
+      "plan"
+    ],
+    "eng.joining.spotlobe": [
+      "window",
+      "coated",
+      "alu",
+      "manager"
+    ],
+    "eng.joining.defects": [
+      "pores",
+      "fusion",
+      "cracks",
+      "distortion",
+      "level",
+      "boom"
+    ],
+    "eng.joining.inspection": [
+      "vt",
+      "surface",
+      "inside",
+      "destructive",
+      "qualify",
+      "plant"
+    ],
+    "eng.joining.ndt": [
+      "level",
+      "ut",
+      "rt",
+      "cert",
+      "frame"
+    ],
+    "eng.joining.weldrca": [
+      "data",
+      "pattern",
+      "stress",
+      "overweld",
+      "quarter"
+    ],
+    "eng.joining.bolts": [
+      "names",
+      "class",
+      "stress",
+      "loose",
+      "bin"
+    ],
+    "eng.joining.bolting": [
+      "preload",
+      "class",
+      "friction",
+      "tools",
+      "loosen",
+      "audit"
+    ],
+    "eng.joining.tightening": [
+      "spread",
+      "angle",
+      "yield",
+      "why",
+      "flange"
+    ],
+    "eng.joining.jointdesign": [
+      "springs",
+      "phi",
+      "fatigue",
+      "manager",
+      "mount"
+    ],
+    "eng.joining.bonding": [
+      "glue",
+      "peel",
+      "rivets",
+      "clinch",
+      "choose",
+      "tray"
+    ],
+    "eng.joining.adhesives": [
+      "prep",
+      "twok",
+      "bead",
+      "test",
+      "door"
+    ],
+    "eng.joining.rivets": [
+      "blind",
+      "section",
+      "curve",
+      "trend",
+      "tailgate"
+    ],
+    "eng.joining.choosejoint": [
+      "multi",
+      "galvanic",
+      "end",
+      "cost",
+      "floor"
+    ],
+    "eng.joining.weldcell": [
+      "robot",
+      "stations",
+      "clean",
+      "safety",
+      "bed"
+    ],
+    "eng.joining.fixturing": [
+      "tolerance",
+      "sensors",
+      "tack",
+      "preset",
+      "beam"
+    ],
+    "eng.joining.arcon": [
+      "factor",
+      "cost",
+      "raise",
+      "measure",
+      "hand"
+    ],
+    "eng.joining.weldsystem": [
+      "why",
+      "classes",
+      "coordinator",
+      "manager",
+      "bridge"
     ]
   }
 }

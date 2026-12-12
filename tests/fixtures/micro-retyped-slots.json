@@ -56,6 +56,10 @@
     "eng.process.batch#r0": "36,000 kg/day sum (24 h / 4 h cycle x 6,000 kg), now: what happens to the daily output when a lab wait is added to every cycle (it falls: capacity is batch size over cycle time)",
     "eng.process.batch#r1": "14.3% output gain sum (cleaning from 60 to 30 minutes in a 240-minute cycle), now: what speeds up the cycle without touching the reaction (a faster lab test or an inline measurement)",
     "eng.drawings.gdt#r0": "0.2 position deviation sum (0.06 in X and 0.08 in Y, Pythagoras, doubled), now: why the X and Y deviations are combined into one distance (the zone is round, so the diagonal counts)",
-    "eng.drawings.plc#r0": "The numeric slot (123 extra cycles in a shift) is retyped to a judgement question: how to weigh a small gain per cycle over a shift against what the changed step protects; Engineering teaches how to spar on a change, not how to calculate it."
+    "eng.drawings.plc#r0": "The numeric slot (123 extra cycles in a shift) is retyped to a judgement question: how to weigh a small gain per cycle over a shift against what the changed step protects; Engineering teaches how to spar on a change, not how to calculate it.",
+    "eng.joining.arc#r0": "1.0 kJ/mm arc energy sum (25 V x 200 A x 60 / (300 x 1,000)), now: what too much heat per millimetre does to the part (it warps and the HAZ gets wide)",
+    "eng.joining.spot#r1": "21 percent more heat sum (10 percent more current, heat = current squared x resistance x time), now: what a small rise in current does to the heat (it grows faster than the current because the current counts squared)",
+    "eng.joining.defects#r0": "26 percent sum (300/405, arc energy goes with 1 / travel speed), now: what welding much too fast does to heat per mm and which defect it risks (less heat, lack of fusion)",
+    "eng.joining.inspection#r0": "5,040 euro per day sum (12 robots x 3 shifts x 140), now: why destructive testing gets expensive (the tested part is destroyed and cannot be sold)"
   }
 }
