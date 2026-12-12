@@ -742,7 +742,7 @@ export default {
       recall: [
         {
           q: 'Een inkoper vraagt waarom netbeheerders jarenlang SF6-installaties kochten, terwijl dat gas zo slecht is voor het klimaat. Wat is het antwoord?',
-          options: ['Het is lichter dan lucht en blijft daardoor boven de contacten hangen', 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact', 'Het breekt in de lucht snel af, dus de netbeheerder zag geen klimaatprobleem', 'Voor MS bestond er lange tijd nog geen ander gas dat goed isoleert'],
+          options: ['Het is lichter dan lucht en blijft daardoor boven de contacten hangen', 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact', 'Het breekt in de lucht snel af, dus de netbeheerder zag geen klimaatprobleem', 'De wet schreef SF6 jarenlang voor in MS-installaties'],
           answer: 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact',
           why: 'SF6 isoleert veel beter dan lucht en dooft vlambogen goed, waardoor een installatie klein kan zijn. Het nadeel is het enorme broeikaseffect per kilo.',
         },
@@ -1007,7 +1007,7 @@ export default {
             'Met de koppeling open staan twee secties los van elkaar, elk met eigen bronnen. Met de koppeling dicht zijn ze één elektrisch geheel. Dat deelt belasting en reserve, maar ook de foutstroom.',
           ],
           simpler: [
-            'Denk aan twee zalen met een schuifwand ertussen. Met de wand dicht heeft elke zaal zijn eigen publiek en geluid. Staat hij open, dan kan de drukte over beide zalen verdeeld worden, maar het lawaai uit de ene zaal hoor je dan ook in de andere.',
+            'Denk aan twee zalen met een schuifwand ertussen. Een open railkoppeling is de wand dicht: elke zaal heeft eigen publiek en geluid. Een gesloten koppeling is de wand open: de drukte verdeelt zich over beide zalen, maar het lawaai uit de ene zaal hoor je dan ook in de andere.',
           ],
           ask: ['r1'],
         },
@@ -1964,7 +1964,7 @@ export default {
             'Elke regel sluit een ander gat: vrijschakelen haalt de bron weg, vergrendelen houdt hem weg, meten bewijst het, aarden vangt wat toch binnenkomt en afschermen dekt wat nog onder spanning staat.',
           ],
           simpler: [
-            'Denk aan een duiker die zijn uitrusting nakijkt voordat hij het water in gaat: lucht open, slangen vast, ventiel getest, reserve klaar. Elke controle vangt iets anders dat mis kan gaan, en geen ervan vervangt een andere.',
+            'Denk aan een duiker die vóór de duik de uitrusting nakijkt: lucht open, slangen vast, ventiel getest, reserve klaar. Elke controle vangt iets anders dat mis kan gaan, en geen ervan vervangt een andere.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1978,7 +1978,7 @@ export default {
             'Terugvoeding, inductie of achtergebleven lading komen niet via de schakelaar die je opende. Aarden en kortsluiten geeft die spanning een weg met zeer lage weerstand naar aarde, zodat ze het deel niet kan opladen en de beveiliging afschakelt.',
           ],
           simpler: [
-            'Een loodgieter sluit de hoofdkraan en haalt toch een leiding open om te zien of er water uit komt, want een andere toevoer kan de leiding nog vullen. Pas als hij dat gezien heeft, begint hij te zagen.',
+            'Een loodgieter sluit de hoofdkraan en haalt toch een leiding open om te zien of er nog water uit komt, want een andere toevoer kan de leiding nog vullen. Pas als de leiding droog blijft, begint de loodgieter te zagen.',
           ],
           ask: ['r3'],
         },
@@ -2006,7 +2006,7 @@ export default {
             'Bekwaamheid is een oordeel over wat iemand kan, de aanwijzing legt vast wat hij hier mag. De werkgever koppelt die twee, zodat niemand werkt buiten wat is getoetst.',
           ],
           simpler: [
-            'Een lasser met een goed diploma mag nog niet elke las op een drukvat zetten: het bedrijf wijst hem aan voor dit soort werk, na controle van wat hij echt kan. Het papier maakt het werk toegestaan, niet het diploma alleen.',
+            'Lassers met een goed diploma mogen nog niet elke las op een drukvat zetten: het bedrijf wijst hen aan voor dit soort werk, na controle van wat ze echt kunnen. Het papier maakt het werk toegestaan, niet het diploma alleen.',
           ],
           ask: ['r2'],
         },
@@ -2020,7 +2020,7 @@ export default {
             'Een verlopen aanwijzing of overgeslagen controle werkt als een ontbrekende schakel: er gebeurt niets tot de situatie erom vraagt. Daarom let je ter plaatse op bewijs, niet op aannames.',
           ],
           simpler: [
-            'Een bouwvakker op de rand van een dak klikt zijn harnas vast voordat hij gaat lopen. Een vergeten haak merk je pas bij de val. Zo gaat het ook met een stap die je overslaat: het gat blijft onzichtbaar tot het misgaat.',
+            'Bouwvakkers op de rand van een dak klikken hun harnas vast voordat ze gaan lopen. Een vergeten haak merk je pas bij de val. Zo gaat het ook met een stap die je overslaat: het gat blijft onzichtbaar tot het misgaat.',
           ],
           example: {
             kind: 'worked',
@@ -2044,9 +2044,9 @@ export default {
           why: 'Eerst scheiden, dan zorgen dat het gescheiden blijft, dan aantonen dat het spanningsloos is. Pas daarna aarden en kortsluiten.',
         },
         {
-          q: 'Wat maakt dat een vakkundige monteur volgens NEN 3140 als VP aan een installatie mag werken?',
-          options: ['Een technisch diploma op het juiste niveau', 'Vijf jaar ervaring met dit type installatie', 'Het oordeel van collega’s dat de monteur het goed kan', 'Een schriftelijke aanwijzing van de werkgever voor bepaalde werkzaamheden'],
-          answer: 'Een schriftelijke aanwijzing van de werkgever voor bepaalde werkzaamheden',
+          q: 'Wat maakt dat een vakkundige monteur in Nederland als VP aan een installatie mag werken?',
+          options: ['Een technisch diploma op het juiste niveau', 'Vijf jaar ervaring met dit type installatie', 'Het oordeel van collega’s dat de monteur het goed kan', 'Een schriftelijke aanwijzing van de werkgever'],
+          answer: 'Een schriftelijke aanwijzing van de werkgever',
           why: 'Opleiding en ervaring zijn nodig, maar pas de schriftelijke aanwijzing van de werkgever maakt iemand VP voor dat werk.',
         },
         {

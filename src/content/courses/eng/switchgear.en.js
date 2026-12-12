@@ -742,7 +742,7 @@ export default {
       recall: [
         {
           q: 'A buyer asks why grid operators bought SF6 installations for years, while the gas is so bad for the climate. What is the answer?',
-          options: ['It is lighter than air and so stays above the contacts', 'It insulates and quenches arcs extremely well, so installations can be compact', 'It breaks down quickly in the air, so the operator saw no climate problem', 'For MV there was for a long time no other gas that insulates well'],
+          options: ['It is lighter than air and so stays above the contacts', 'It insulates and quenches arcs extremely well, so installations can be compact', 'It breaks down quickly in the air, so the operator saw no climate problem', 'The law prescribed SF6 for years in MV installations'],
           answer: 'It insulates and quenches arcs extremely well, so installations can be compact',
           why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
@@ -1007,7 +1007,7 @@ export default {
             'With the coupler open, two sections stand apart, each with its own sources. With it closed they are one electrical whole. That shares load and reserve, but also the fault current.',
           ],
           simpler: [
-            'Think of two halls with a sliding wall between them. With the wall closed each hall has its own audience and sound. With it open the crowd can be spread over both halls, but the noise from one hall is then heard in the other.',
+            'Think of two halls with a sliding wall between them. An open bus coupler is the wall closed: each hall has its own audience and sound. A closed coupler is the wall open: the crowd spreads over both halls, but the noise from one hall is then heard in the other.',
           ],
           ask: ['r1'],
         },
@@ -2044,9 +2044,9 @@ export default {
           why: 'First isolate, then make sure it stays isolated, then prove it is dead. Only then earth and short-circuit.',
         },
         {
-          q: 'Under NEN 3140, what allows a skilled technician to work on an installation as a VP?',
-          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'The judgement of colleagues that the technician does it well', 'A written appointment by the employer for specific work'],
-          answer: 'A written appointment by the employer for specific work',
+          q: 'In the Netherlands, what allows a skilled technician to work on an installation as a VP?',
+          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'The judgement of colleagues that the technician does it well', 'A written appointment by the employer'],
+          answer: 'A written appointment by the employer',
           why: 'Training and experience are needed, but the employer’s written appointment is what makes someone a VP for that work.',
         },
         {
