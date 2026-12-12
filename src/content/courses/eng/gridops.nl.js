@@ -8,7 +8,7 @@ export default {
       title: 'Een aansluiting aanvragen: offerte en termijnen',
       pre: [
         {
-          q: 'Een bakkerij vraagt een aansluiting van 3 × 63 A aan, een zuivelfabriek een aansluiting van 2 MVA op middenspanning. Waar hangt het vooral van af welke regels en termijnen gelden?',
+          q: 'Een kapperszaak vraagt een aansluiting van 3 × 50 A aan, een staalbedrijf een aansluiting van 10 kV op middenspanning. Waar hangt het vooral van af welke regels en termijnen gelden?',
           options: ['Of de aansluiting in de stad of op het platteland ligt', 'Het jaarverbruik van de klant in kWh', 'De aansluitgrootte: tot of boven 3 × 80 A', 'De sector waarin de klant actief is'],
           answer: 'De aansluitgrootte: tot of boven 3 × 80 A',
           why: 'Tot en met 3 × 80 A is het kleinverbruik, met eigen termijnen; daarboven is de klant grootverbruiker, met andere termijnen en vaak eerst een capaciteitsvraag.',
@@ -19,7 +19,13 @@ export default {
           id: 'size',
           title: 'Klein en groot verbruik',
           teach: [
-            'Een aansluiting begint met een aanvraag (request) bij de regionale netbeheerder, zoals Liander, Stedin of Enexis. De eerste splitsing is de grootte. Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat (laagspanning, 400/230 V).\n\nWie meer vraagt, is grootverbruiker: een eigen kabel uit het netstation of een MS-aansluiting (middenspanning, 10 of 20 kV). Hoe die technisch gebouwd wordt, behandelt de module Transformatoren en kabels; hier gaat het om het proces en de regels.',
+            'Een aansluiting begint met een aanvraag (request) bij de regionale netbeheerder, zoals Liander, Stedin of Enexis. De eerste splitsing is de grootte. Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat (laagspanning, 400/230 V).\n\nWie meer vraagt, is grootverbruiker: een eigen kabel uit het netstation of een MS-aansluiting (middenspanning, 10 of 20 kV).',
+          ],
+          why: [
+            'LS-kabels in de straat delen hun beperkte capaciteit met veel aansluitingen. Een grote klant zou de ruimte van de buren opslokken, dus krijgt hij een eigen kabel uit het netstation of een aansluiting op MS.',
+          ],
+          simpler: [
+            'Denk aan een flatgebouw met een gedeelde lift. Gewone bewoners met hun boodschappen passen er gemakkelijk bij. Een bedrijf dat zware machines wil vervoeren, krijgt een eigen goederenlift, anders houdt het de lift voor iedereen bezet. Zo gaat het ook met de straatkabel en een grote klant.',
           ],
           ask: ['r4'],
         },
@@ -29,6 +35,12 @@ export default {
           teach: [
             'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn; de ACM tikte Enexis in 2025 nog op de vingers voor een offerte die vier maanden duurde.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
           ],
+          why: [
+            'Voor een offerte moet de netbeheerder eerst een ontwerp en een prijs maken, en dat lukt alleen met alle gegevens van de klant. Ontbreekt er iets, dan kan dat werk niet beginnen en gaat de aanvraag terug.',
+          ],
+          simpler: [
+            'Een aannemer die een keuken moet prijzen, heeft eerst de maten en de wensen nodig. Zonder tekening valt er niets te rekenen, dus vraagt de aannemer eerst door. Pas als alles op tafel ligt, schrijft de aannemer de prijs op. Daarna volgt akkoord, betaling en het echte werk.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -37,13 +49,25 @@ export default {
           teach: [
             'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. Tot 21 februari 2025 stond in de Elektriciteitswet een vaste termijn van 18 weken; die is geschrapt omdat volgens het Europese Hof de toezichthouder zulke termijnen moet vaststellen, niet de wetgever. Ook de Energiewet, sinds 1 januari 2026, vraagt alleen een redelijke termijn.\n\nVoor kleinverbruik werkt de ACM aan concrete termijnen; in geschillen nam ze 18 tot 22 weken als vertrekpunt.',
           ],
+          why: [
+            'Een vaste termijn in de wet geldt voor elke klus, terwijl een kabel door een weiland veel minder werk is dan een kabel onder een drukke straat. Een toezichthouder kan termijnen per soort klus afwegen en bijstellen.',
+          ],
+          simpler: [
+            'Een verhuizer kan niet voor elke klant dezelfde tijd beloven. Een studio is snel leeg, een huis vol kasten kost veel meer werk. Daarom spreek je af dat de klus binnen een redelijke tijd gebeurt, en bepaalt iemand die het vak kent wat redelijk is per soort verhuizing.',
+          ],
           ask: ['r2'],
         },
         {
           id: 'large',
           title: 'Termijnen voor grote aansluitingen',
           teach: [
-            'Voor grote aansluitingen besloot de ACM in maart 2024 over termijnen; die gelden sinds 1 januari 2025, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode). Na een analyse van de complexiteit: 26 weken voor eenvoudige klussen, 52 voor middelzware; complexe krijgen maatwerk, een termijn die de netbeheerder onderbouwt.\n\nDaarbovenop mag een regionale wachttijd komen, per kwartaal en per regio bepaald uit de voorraad werk. Die was in 2025 begrensd op 40 weken; die grens zakt met twee weken per jaar, naar 20 weken eind 2034.',
+            'Voor grote aansluitingen besloot de ACM in maart 2024 over termijnen; die gelden sinds 1 januari 2025, nu in de Systeemcode elektriciteit (eerder de Netcode). Na een analyse van de complexiteit: 26 weken voor eenvoudige klussen, 52 voor middelzware; complexe krijgen maatwerk, een termijn die de netbeheerder onderbouwt.\n\nDaarbovenop mag een regionale wachttijd komen, per kwartaal en per regio bepaald uit de voorraad werk. Die was in 2025 begrensd op 40 weken; die grens zakt met twee weken per jaar, naar 20 weken eind 2034.',
+          ],
+          why: [
+            'De regio wacht op werk dat al ligt: hoe groter de voorraad, hoe langer een nieuwe klus moet wachten voordat die begint. Daarom komt bovenop de werktijd van een klus een wachttijd die per kwartaal en regio verschilt.',
+          ],
+          simpler: [
+            'Bij de tandarts duurt een vulling korter dan een kroon, dus die behandelingen krijgen een eigen tijd. Daarbovenop wacht je soms op een afspraak, omdat de agenda vol zit. Hoe voller de agenda, hoe langer die wachttijd. Zo is het ook bij grote aansluitingen: eerst de duur van het werk, dan de wachttijd erbovenop.',
           ],
           ask: ['r0'],
         },
@@ -52,6 +76,12 @@ export default {
           title: 'Wachten op werk of capaciteit',
           teach: [
             'Let op twee verschillende dingen: de aansluiting (connection), het fysieke stuk kabel en meter, en transportcapaciteit, het recht om stroom af te nemen of in te voeden. Is er geen transportcapaciteit, dan komt de klant op de wachtrij en schuift de termijn op tot er ruimte is.\n\nVraag in elk gesprek: “Is deze klant aan het wachten op werk, of op capaciteit?” Het antwoord bepaalt wie het kan oplossen.',
+          ],
+          why: [
+            'Een kabel en meter leggen is werk op een plek. Transportcapaciteit is ruimte in het hele net erachter: ligt er al te veel afname of invoeding op, dan past een nieuwe klant er niet bij.',
+          ],
+          simpler: [
+            'Een deur naar een bioscoopzaal is er, maar daarmee kom je nog niet binnen. Zit de zaal vol, dan blijf je buiten staan. De deur is de aansluiting, de vrije stoelen zijn de transportcapaciteit. De deur kun je aanleggen, de stoelen hangen af van de zaal.',
           ],
           example: {
             kind: 'worked',
@@ -88,16 +118,16 @@ export default {
         },
         {
           q: 'Welke van deze klanten valt onder kleinverbruik, met de termijnen die daarbij horen?',
-          options: ['Een fabriek met een eigen kabel uit het netstation', 'Een winkel met een aansluiting van 3 × 80 A op de LS-kabel in de straat', 'Een datacenter met een MS-aansluiting van 10 kV', 'Een bedrijventerrein met een eigen onderstation'],
-          answer: 'Een winkel met een aansluiting van 3 × 80 A op de LS-kabel in de straat',
+          options: ['Een fabriek met een eigen kabel uit het netstation', 'Een winkel met 3 × 80 A op de LS-kabel in de straat', 'Een datacenter met een MS-aansluiting van 10 kV', 'Een bedrijventerrein met een eigen onderstation'],
+          answer: 'Een winkel met 3 × 80 A op de LS-kabel in de straat',
           why: 'Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat. Een eigen kabel uit het netstation of een MS-aansluiting is grootverbruik.',
         },
         {
           q: 'Koppel elke term aan wat hij betekent.',
           kind: 'match',
           pairs: [
-            ['Kleinverbruik', 'Aansluiting tot en met 3 × 80 A, op de LS-kabel in de straat'],
-            ['Grootverbruiker', 'Aansluiting boven 3 × 80 A, met een eigen kabel of op MS'],
+            ['Kleinverbruik', 'Tot en met 3 × 80 A, aan de LS-kabel in de straat'],
+            ['Grootverbruiker', 'Boven 3 × 80 A, met een eigen kabel of op MS'],
             ['Offerte', 'Aanbod met wat er komt, wat het kost en wanneer'],
             ['Regionale wachttijd', 'Extra tijd bovenop de termijn voor grote aansluitingen, per kwartaal en regio'],
           ],
@@ -154,7 +184,15 @@ export default {
           title: 'De keten en de doorlooptijd',
           teach: [
             'De keten: aanvraag, offerte en contract, werkvoorbereiding (ontwerp, schouw ter plaatse, schakelplan), vergunningen (toestemming van de gemeente, en vóór elk graafwerk een KLIC-melding, die laat zien waar andere kabels en leidingen liggen), materiaal, ploegplanning (eigen mensen of aannemer), uitvoering, inbedrijfname, en ten slotte revisie en administratieve afsluiting.\n\nElke stap is vaak een ander team met een ander systeem, en bij elke overdracht gaat informatie verloren.',
-            'Doorlooptijd is de kalendertijd van aanvraag tot werkende aansluiting. Bij een verzwaring is dat vaak maanden tot jaren, terwijl het veldwerk dagen kost.\n\nWelke termijn de netbeheerder heeft, zag je in de vorige les: een redelijke termijn voor kleinverbruik, 26 of 52 weken plus regionale wachttijd voor grootverbruik. Die termijn is een plafond; de vraag hier is waarom de keten zo dicht tegen dat plafond aan zit.',
+            'Doorlooptijd is de kalendertijd van aanvraag tot werkende aansluiting. Bij een verzwaring is dat vaak maanden tot jaren, terwijl het veldwerk dagen kost.\n\nDe termijn die de netbeheerder heeft, is een plafond: een redelijke termijn voor kleinverbruik, 26 of 52 weken plus regionale wachttijd voor grootverbruik. De vraag hier is waarom de keten zo dicht tegen dat plafond aan zit.',
+          ],
+          why: [
+            'Elk team werkt in zijn eigen systeem en geeft de klus door als een bericht of een bestand. Wat niet in dat bericht past, valt bij elke overdracht weg, en het volgende team moet het opnieuw uitzoeken.',
+            'Tussen twee stappen ligt een klus vaak stil in een wachtrij, want het volgende team heeft eerst ander werk. Die stiltes tellen op tot maanden, terwijl het echte werk op de locatie in dagen klaar is.',
+          ],
+          simpler: [
+            'Denk aan stille post: een zin gaat van kind naar kind door te fluisteren. Aan het eind klopt er vaak niets meer van. Zo gaat het ook met een klus die langs veel teams loopt. Elk team geeft door wat het begrepen heeft, en onderweg verdwijnt telkens een stukje.',
+            'Een pakketje van de webwinkel naar jouw deur rijdt maar kort in de bus. De meeste tijd ligt het stil in een depot of sorteercentrum te wachten. Zo gaat het ook met een aansluiting. Het veldwerk is de korte rit, de rest van de maanden is wachten tussen de stappen.',
           ],
           ask: ['r4'],
         },
@@ -164,6 +202,12 @@ export default {
           teach: [
             'Waar de flow breekt: wachtrijen vóór de werkvoorbereiding, vergunningen die weken tot maanden duren, lange levertijden voor transformatoren en MS-installaties, wachten op een schakelmoment, herstelwerk als data of ontwerp veranderen.\n\nKijk naar het wachten, niet alleen naar het werken. Volg tien orders van begin tot eind en schrijf per stap op hoe lang ze wachtten en hoe lang eraan gewerkt werd. Vaak lopen stappen na elkaar die parallel kunnen.',
           ],
+          why: [
+            'Stappen die na elkaar staan, tellen hun wachttijd op. Stappen die niet van elkaar afhangen, kunnen tegelijk lopen, en dan bepaalt alleen de langste de totale tijd.',
+          ],
+          simpler: [
+            'Bij het koken van pasta met saus begin je niet pas aan de saus als de pasta klaar is. Je zet beide tegelijk op het vuur, en het eten is klaar zodra het langzaamste klaar is. Zo is het ook met een vergunning en materiaal: doe ze naast elkaar, niet achter elkaar.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -172,6 +216,12 @@ export default {
           teach: [
             'Geef een klus pas vrij voor uitvoering als alles klaar is: ontwerp, vergunning, materiaal, schakelplan en ploeg. Een eenvoudige gereedheidscheck voorkomt dat ploegen bij klussen aankomen die niet kunnen.\n\nDat voelt eerst trager; het maakt de weekplanning betrouwbaar. Experts discussiëren hoe streng je moet zijn: een klus die voor 90% klaar is, is verleidelijk. Vraag: “Welk deel van de klussen komt in één keer door de check?”',
           ],
+          why: [
+            'Een ploeg die zonder vergunning of materiaal aankomt, kan niet beginnen en haar dag is verloren. De klus schuift door, en de klussen die erna gepland stonden verschuiven mee. Een check vooraf stopt die reeks.',
+          ],
+          simpler: [
+            'Een piloot loopt vóór elke vlucht een checklist af en vertrekt pas als alles is afgevinkt. Dat voelt traag, maar een ontbrekend onderdeel in de lucht ontdekken is veel erger. Bij een klus werkt het zo: eerst afvinken dat alles klaarligt, dan pas de ploeg erheen sturen.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -179,6 +229,12 @@ export default {
           title: 'Inbedrijfname en revisie',
           teach: [
             'Inbedrijfname sluit de lus: testen zoals een isolatietest en een fasecontrole (staan de drie fasen in de goede volgorde?), beveiligingsinstellingen, terugschakelen volgens het plan, en de revisietekeningen in het GIS (de kaartregistratie van het net).\n\nSla die laatste stap over en de volgende klus begint op verkeerde data. Een klassieke fout: de klus is “klaar” voor de ploeg, maar staat maanden open in de administratie.',
+          ],
+          why: [
+            'Een klus is pas af als testen bewijzen dat alles werkt en de tekeningen laten zien wat er echt ligt. Anders baseert de volgende ontwerper zich op de oude kaart, en kost dat opnieuw tijd ter plaatse.',
+          ],
+          simpler: [
+            'Een bibliotheek haalt een teruggebracht boek pas echt van de lijst als het wordt ingescand. Blijft die stap achterwege, dan staat het boek in de computer nog bij de lener, en de volgende bezoeker zoekt vergeefs. Zo staat een klus in de administratie open terwijl de ploeg allang klaar is.',
           ],
           example: {
             kind: 'worked',
@@ -273,6 +329,12 @@ export default {
           teach: [
             'Drie soorten data. Registratie: wat ligt waar, vastgelegd in het GIS, de registratie van het net op kaart: kabeltracés, kabeltypen, moffen (joints, de verbindingen tussen kabelstukken), stations en aansluitingen. Conditiedata: inspecties, metingen van partiële ontladingen (piepkleine vonkjes in verouderende isolatie), olieanalyse van transformatoren, storingshistorie. Belasting: metingen in onderstations, steeds vaker in MS- en LS-stations, en slimmemeterdata.\n\nRegistratie voedt ontwerp, conditie voedt vervanging, belasting voedt capaciteitsbesluiten.',
           ],
+          why: [
+            'Elke soort data beantwoordt een andere vraag: wat ligt waar, hoe gezond is het, hoe zwaar wordt het gebruikt. Voor een ontwerp, een vervanging en een uitbreiding heb je dus telkens een andere soort nodig.',
+          ],
+          simpler: [
+            'Bij een auto horen verschillende soorten gegevens. Het kenteken en het type zeggen welke auto het is, de APK zegt in welke staat de auto is, en de kilometerteller zegt hoe zwaar de auto wordt gebruikt. Voor de vraag welke banden eronder moeten, heb je andere gegevens nodig dan voor de vraag wanneer de auto vervangen moet worden.',
+          ],
           ask: ['r4'],
         },
         {
@@ -280,6 +342,12 @@ export default {
           title: 'Wat een GIS-fout kost',
           teach: [
             'De registratie is in decennia opgebouwd, deels uit papieren tekeningen. Typische fouten: kabeltype onbekend, een mof die niet geregistreerd is, een verkeerd tracé, een huis aan de verkeerde LS-kabel.\n\nDan moet de ontwerper ter plaatse kijken, vindt de graafploeg verrassingen en wordt het schakelplan herschreven. Elke verrassing kost dagen, en planners leren op elke klus speling te zetten. Je hoort het zo: “GIS zegt GPLK, de ploeg vond XLPE”: het register toont de oude kabel met papier en olie, in de grond ligt het nieuwere kunststof type.',
+          ],
+          why: [
+            'Planners vertrouwen op de kaart en ontwerpen daarop. Klopt een kabeltype of tracé niet, dan blijkt dat pas als de ploeg gaat graven, en dan moeten ontwerp en schakelplan opnieuw.',
+          ],
+          simpler: [
+            'Een navigatie-app met een oude kaart stuurt je gerust een straat in die allang is afgesloten. Je ontdekt het pas als je er staat, en dan moet je een andere route zoeken. Zo ontdekt een ploeg pas bij het graven dat de kabel anders ligt dan de registratie zegt.',
           ],
           ask: ['r1'],
         },
@@ -289,6 +357,12 @@ export default {
           teach: [
             'De lus die het erger maakt: na elke klus levert de ploeg revisietekeningen in, die laten zien wat er echt is gelegd. Komen die laat of onvolledig binnen, dan wordt het GIS met elke klus slechter, en de revisieachterstand wordt een verborgen wachtrij.\n\nLos het op bij de bron: maak revisie eenvoudig, met foto’s en een app, en sluit een klus pas als de tekeningen verwerkt zijn. Vraag: “Hoeveel weken revisiewerk ligt er te wachten?”',
           ],
+          why: [
+            'Elke klus die niet in de registratie komt, laat een verschil achter tussen kaart en net. De volgende klus bouwt op dat verschil voort, dus de afwijkingen stapelen zich op.',
+          ],
+          simpler: [
+            'Een tuinier plant bollen en schrijft nergens op waar. In het najaar graaft de tuinier een nieuw bed en raakt de bollen kwijt, of vindt ze pas als de schop erin zit. Elke keer dat er niets wordt opgeschreven, wordt de kaart van de tuin slechter. Zo groeit een achterstand aan revisietekeningen.',
+          ],
           ask: ['r0', 'c0'],
         },
         {
@@ -297,6 +371,12 @@ export default {
           teach: [
             'Een digital twin is een verbonden rekenmodel van het net, topologie plus assetdata plus gemeten belasting, waarmee je belastingen berekent en schakelacties of nieuwe aansluitingen simuleert. Topologie is wat met wat verbonden is: welk huis aan welke kabel, welke kabel aan welk station.\n\nEen twin is zo goed als zijn topologie. Eén die rust op LS-aansluitingen die voor 85% kloppen, geeft voor hele straten verkeerde antwoorden over congestie.',
           ],
+          why: [
+            'Een model rekent uit hoe stroom zich over de verbindingen verdeelt. Zit er een verbinding verkeerd in, dan berekent het de belasting op de verkeerde kabel en klopt het antwoord voor de hele straat niet.',
+          ],
+          simpler: [
+            'Op een metrokaart sluiten lijnen op elkaar aan. Is een overstap verkeerd getekend, dan stuurt de routeplanner reizigers over een verbinding die niet bestaat. Elk advies via die overstap klopt dan niet. Zo is een digital twin alleen zo goed als de verbindingen die erin staan.',
+          ],
           ask: ['r2'],
         },
         {
@@ -304,6 +384,12 @@ export default {
           title: 'Opschonen of repareren',
           teach: [
             'Experts discussiëren of je data in één groot project opschoont of repareert waar het pijn doet. Grote opschoonacties vervallen weer als de instroom niet klopt.\n\nSlimme meters kunnen laten zien welk huis aan welke kabel hangt, maar privacyregels beperken hoe netbeheerders die data mogen gebruiken, dus vaak per straat of station. Vraag: “Hoe compleet is de topologie, en hoe weten jullie dat?”',
+          ],
+          why: [
+            'Fouten blijven binnenkomen zolang de bron ze maakt, bijvoorbeeld een revisie die verkeerd wordt ingevoerd. Een opschoonactie haalt de oude fouten weg, maar de nieuwe stromen er direct weer in.',
+          ],
+          simpler: [
+            'Wie een natte vloer dweilt terwijl de kraan openstaat, is zo weer bezig. Het water blijft komen. Draai eerst de kraan dicht en dweil dan waar het pijn doet. Bij data is de kraan de plek waar de fouten ontstaan.',
           ],
           example: {
             kind: 'faded',
@@ -324,8 +410,8 @@ export default {
         },
         {
           q: 'Een werkvoorbereider ziet vlak voor de uitvoering dat het GIS een ander kabeltype toont dan er in de grond ligt. Wat is daarvan meestal het gevolg voor de klus?',
-          options: ['De klus wordt geannuleerd en de werkvoorbereiding begint opnieuw', 'Het ontwerp en het schakelplan moeten opnieuw, en de klus schuift dagen op', 'De netbeheerder moet de vergunning opnieuw aanvragen', 'De kabel wordt uit voorzorg vervangen'],
-          answer: 'Het ontwerp en het schakelplan moeten opnieuw, en de klus schuift dagen op',
+          options: ['De klus wordt geannuleerd en de werkvoorbereiding begint opnieuw', 'Ontwerp en schakelplan moeten opnieuw, de klus schuift op', 'De netbeheerder moet de vergunning opnieuw aanvragen', 'De kabel wordt uit voorzorg vervangen'],
+          answer: 'Ontwerp en schakelplan moeten opnieuw, de klus schuift op',
           why: 'Een ander kabeltype of tracé betekent opnieuw kijken ter plaatse, het ontwerp en het schakelplan aanpassen en de ploeg opnieuw plannen: dat kost dagen.',
         },
         {
@@ -335,10 +421,10 @@ export default {
           why: 'Hangen huizen in het model aan de verkeerde kabel, dan kloppen de berekende belastingen niet.',
         },
         {
-          q: 'Wat is de beste eerste stap om de datakwaliteit voor de planning te verbeteren?',
-          options: ['De GIS-data in twee jaar tijd regio voor regio opschonen', 'Een nieuw GIS-systeem kopen en de data overzetten', 'De fouten met het meeste herstelwerk bij de bron oplossen', 'Ploegen de data ter plaatse laten nalopen voordat ze gaan graven'],
-          answer: 'De fouten met het meeste herstelwerk bij de bron oplossen',
-          why: 'Gerichte reparaties plus een goede instroom winnen het van een grote opschoning die weer vervalt.',
+          q: 'Een regio heeft een groot opschoonproject voor het GIS afgerond. Een jaar later zitten er weer net zoveel fouten in. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['De opschoonactie had meer tijd moeten krijgen', 'Papieren tekeningen laten zich niet herstellen', 'Nieuwe fouten blijven binnenkomen bij de bron', 'Slimme meters overschrijven de kaart telkens weer'],
+          answer: 'Nieuwe fouten blijven binnenkomen bij de bron',
+          why: 'Een opschoonactie haalt de oude fouten weg, maar zolang de bron fouten blijft maken, komen er nieuwe bij. Gerichte reparaties bij de bron winnen het van een grote opschoning die weer vervalt.',
         },
         {
           q: 'Koppel elk soort data aan waar het voor dient.',
@@ -386,10 +472,10 @@ export default {
       title: 'Werkvoorraad en eerlijke datums',
       pre: [
         {
-          q: 'Een aansluitafdeling heeft 1.200 orders onderhanden en maakt er 60 per week af. Hoe lang wacht een nieuwe order ongeveer, als de volgorde van binnenkomst geldt?',
+          q: 'Een aansluitafdeling heeft 400 orders onderhanden en maakt er 20 per week af. Hoe lang wacht een nieuwe order ongeveer, als de volgorde van binnenkomst geldt?',
           options: ['Ongeveer 2 weken', 'Ongeveer 6 weken', 'Ongeveer 20 weken', 'Ongeveer 60 weken'],
           answer: 'Ongeveer 20 weken',
-          why: 'Bij 60 per week afgerond betekent een voorraad van 1.200 orders dat een nieuwe order zo’n 20 weken wacht: de doorlooptijd is de werkvoorraad gedeeld door wat er per week afkomt.',
+          why: 'Bij 20 per week afgerond betekent een voorraad van 400 orders dat een nieuwe order zo’n 20 weken wacht: de doorlooptijd is de werkvoorraad gedeeld door wat er per week afkomt.',
         },
       ],
       parts: [
@@ -399,13 +485,25 @@ export default {
           teach: [
             'Bij een netbeheerder wachten klanten in twee verschillende rijen. De wachtrij voor transportcapaciteit: wie wacht tot het net ruimte heeft. En de werkvoorraad (work stock): klussen die wel mogen, maar wachten op voorbereiding, ploegen of materiaal.\n\nDe eerste los je op met verzwaren en congestiemanagement, de tweede met flow. Wie ze op één hoop gooit, belooft datums die nergens op slaan.',
           ],
+          why: [
+            'De twee rijen wachten op iets anders: ruimte in het net of werk van mensen en materiaal. Een datum voor de ene rij zegt niets over de andere, dus een gezamenlijke belofte klopt voor geen van beide.',
+          ],
+          simpler: [
+            'In een restaurant wacht je soms op een tafel en soms op het eten uit de keuken. Het zijn verschillende rijen, met een andere oorzaak en een andere oplossing: een groter terras of meer koks. Noem je een gast zomaar een wachttijd, dan klopt die voor geen van beide.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'little',
           title: 'Instroom, doorstroom en doorlooptijd',
           teach: [
-            'Voor de werkvoorraad geldt de wet van Little: gemiddelde doorlooptijd = werkvoorraad / doorstroom (throughput), het aantal orders dat per week afkomt. De module Capaciteit en flow werkt die uit.\n\nDe les voor de planning: zolang de instroom (inflow), het aantal nieuwe orders per week, groter is dan de doorstroom, groeit de voorraad en daarmee de doorlooptijd. Harder werken helpt even; de verhouding tussen instroom en doorstroom beslist.',
+            'Voor de werkvoorraad geldt de wet van Little: gemiddelde doorlooptijd = werkvoorraad / doorstroom (throughput), het aantal orders dat per week afkomt.\n\nDe les voor de planning: zolang de instroom (inflow), het aantal nieuwe orders per week, groter is dan de doorstroom, groeit de voorraad en daarmee de doorlooptijd. Harder werken helpt even; de verhouding tussen instroom en doorstroom beslist.',
+          ],
+          why: [
+            'Het werk dat in huis ligt, verdwijnt in het tempo waarmee orders klaarkomen. Komen er meer binnen dan er afgaan, dan groeit de stapel, en elke nieuwe order staat achter meer werk.',
+          ],
+          simpler: [
+            'Denk aan een badkuip met een afvoer. Loopt er in dezelfde tijd meer water in dan er wegloopt, dan stijgt het peil. Een nieuwe druppel moet dan langer wachten voordat die weg is. De kuip is de werkvoorraad, de kraan de instroom en de afvoer de doorstroom.',
           ],
           ask: ['r0', 'r2'],
         },
@@ -415,6 +513,12 @@ export default {
           teach: [
             'Een datum belooft je op gemeten doorstroom, niet op hoop. Kijk hoe lang vergelijkbare orders de afgelopen kwartalen echt duurden en noem een datum die je in zo’n acht op de tien gevallen haalt. Leverbetrouwbaarheid, het deel van de toegezegde datums dat gehaald wordt, zegt klanten meer dan een snelle belofte.\n\nDe regionale wachttijd in de Systeemcode werkt hetzelfde: per kwartaal bepaald uit de voorraad werk in die regio.',
           ],
+          why: [
+            'Echte doorlooptijden uit het verleden bevatten al het wachten en de herstelrondes die ook nu zullen voorkomen. Een datum op de beste dag laat die vertragingen weg en wordt dus vaak gemist.',
+          ],
+          simpler: [
+            'Vraag een collega naar de reistijd naar kantoor, dan noemt die misschien de tijd van een lege weg. Betrouwbaarder is de tijd die de meeste dagen echt nodig is, met de drukte erbij. Zo noem je ook bij een order de duur die je meestal haalt, niet de beste.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -423,6 +527,12 @@ export default {
           teach: [
             'Faalvraag (failure demand) is vraag die ontstaat doordat iets eerder misging: “Waar blijft mijn aansluiting?”, een onvolledige aanvraag die terugkomt, een datum die opnieuw moet. Bij veel aansluitafdelingen is dat een groot deel van de telefoontjes en mails.\n\nElke faalvraag kost tijd die niet naar echte orders gaat. Een eerlijke datum en een status die de klant zelf kan zien, halen veel van die vraag weg.',
           ],
+          why: [
+            'Een onduidelijke status of een gemiste datum zet klanten aan tot bellen. Die gesprekken kosten dezelfde mensen tijd als de orders zelf, dus de orders gaan trager en er komen weer meer vragen.',
+          ],
+          simpler: [
+            'In een ziekenhuis met slechte bordjes vragen bezoekers de weg aan de balie. De baliemedewerker is de hele dag bezig met uitleggen en komt niet toe aan het eigenlijke werk. Hang je duidelijke bordjes op, dan verdwijnt de vraag zelf. Zo haalt een duidelijke status veel telefoontjes weg.',
+          ],
           ask: ['r4'],
         },
         {
@@ -430,6 +540,12 @@ export default {
           title: 'Volgorde en te veel starten',
           teach: [
             'Waar experts over discussiëren: welke volgorde in de werkvoorraad? De wachtrij voor capaciteit volgt de ACM-regels voor maatschappelijk prioriteren; binnen de werkvoorraad heeft de netbeheerder meer ruimte, maar moet hij klanten gelijk behandelen.\n\nEen typische fout: te veel orders tegelijk starten om iedereen het gevoel te geven dat er iets gebeurt. Vraag: “Hoeveel orders starten we per week, en hoeveel maken we er af?”',
+          ],
+          why: [
+            'Starten gaat sneller dan afmaken, en elke gestarte order eet tijd van dezelfde ploegen. Met te veel orders tegelijk verdeelt die tijd zich over alles en komt niets snel klaar.',
+          ],
+          simpler: [
+            'Een schilder die alle kamers tegelijk begint, zet in elke kamer een laag verf. Aan het eind van de dag is geen kamer af en kun je nergens in. Maakt de schilder een kamer eerst helemaal klaar, dan kun je die meteen gebruiken.',
           ],
           example: {
             kind: 'faded',
@@ -521,7 +637,7 @@ export default {
       pre: [
         {
           q: 'Nederlandse netbeheerders verhogen hun investeringen snel. Wat beperkt meestal hoeveel werk er echt gebeurt?',
-          options: ['Geld, de budgetten zijn te klein', 'Monteurs en werkvoorbereiders', 'Te weinig vraag van klanten', 'Goedkeuring van plannen door de ACM'],
+          options: ['Geld, de budgetten zijn te klein', 'Monteurs en werkvoorbereiders', 'Te weinig vraag van klanten', 'Goedkeuring van plannen door de ACM voor monteurs'],
           answer: 'Monteurs en werkvoorbereiders',
           why: 'De budgetten zijn harder gegroeid dan het aantal gekwalificeerde mensen dat het werk kan voorbereiden en bouwen.',
         },
@@ -534,6 +650,14 @@ export default {
             'Warmtepompen, elektrische auto’s, zonnepanelen en de elektrificatie van de industrie betekenen dat veel wijken en MS-strengen (kabelroutes uit een onderstation) verzwaring nodig hebben: een zwaardere kabel, een extra transformator of een nieuw station. Dat komt bovenop nieuwe aansluitingen en het vervangen van oude assets.\n\nDe investeringsplannen van eind 2025 gaan tot zo’n 15 miljard euro per jaar, maar ruim 400 van de ruim 900 grotere projecten lopen al later dan gepland. Geld is zelden de grens; mensen wel.',
             'Netbeheer Nederland schat dat netbeheerders en aannemers tot 2030 zo’n 30.000 technici extra nodig hebben; met een opschalingsplan (eind 2025) willen ze er 5.000 extra werven. De cijfers verschillen per bron, de richting niet.\n\nIntussen is er in veel regio’s netcongestie: op piekmomenten zou het net meer moeten dragen dan veilig kan. Grote nieuwe of grotere aansluitingen komen dan op een wachtrij voor transportcapaciteit, tot de verzwaring klaar is.',
           ],
+          why: [
+            'Elk nieuw apparaat zoals een warmtepomp of laadpaal trekt stroom door dezelfde kabels. Kabels en stations zijn gebouwd voor de oude belasting, dus waar die samen te hoog wordt, moet er letterlijk meer koper in de grond.',
+            'Verzwaren kan alleen met geschoolde mensen, en die zijn niet snel te kweken. Zolang de vraag naar werk sneller groeit dan het aantal handen, loopt het werk achter en komen klanten in de wachtrij.',
+          ],
+          simpler: [
+            'Een weg is aangelegd voor het verkeer van vroeger. Komen er steeds meer auto’s op af, dan staat het vol en moet de weg breder. Zo is het ook met een straat vol warmtepompen en laadpalen: de kabel van toen is te smal, dus er komt een zwaardere in de grond.',
+            'Een bakkerij die ineens veel meer broden moet leveren, kan niet meteen meer bakkers inzetten, want bakken leer je niet zomaar. De oven en het deeg zijn er, maar zonder handen blijft de rij voor de toonbank groeien. Zo is het ook bij het net.',
+          ],
           ask: ['r4'],
         },
         {
@@ -541,6 +665,12 @@ export default {
           title: 'Wat eerst als het niet past',
           teach: [
             'Als het werk de capaciteit overstijgt, is de vraag niet of werk wacht, maar welk. Veiligheid en wettelijke plichten eerst.\n\nVoor de wachtrij geldt standaard: wie eerst komt, eerst maalt. Met maatschappelijk prioriteren mogen projecten die congestie verlichten voor, dan veiligheid (zoals ziekenhuizen, hulpdiensten en defensie), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde het eerste kader in maart 2025; het herziene kader houdt die volgorde, en sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik.',
+          ],
+          why: [
+            'Zonder regel gaat het werk in volgorde van binnenkomst, en dan kan een klein klusje een gevaarlijke storing blokkeren. Een uitgesproken regel zet gevaar en wettelijke plicht voorop en maakt de keuze uitlegbaar.',
+          ],
+          simpler: [
+            'Een ambulance met zwaailicht krijgt voorrang, ook al stond een andere auto eerder bij het kruispunt. Zonder zo’n regel bepaalt alleen de volgorde van aankomst wie gaat. Bij het werk van een netbeheerder werkt het net zo: gevaar en wettelijke plichten gaan voor, de rest volgt in een uitlegbare volgorde.',
           ],
           ask: ['r3', 'r0'],
         },
@@ -550,6 +680,12 @@ export default {
           teach: [
             'Bundelen: open een straat één keer en doe alles erin: LS-verzwaring, nieuwe aansluitingen, oude kabel vervangen, soms ook gasleidingen en werk van de gemeente.\n\nDat scheelt graven, schakelen, vergunningen en overlast voor bewoners. De prijs is meer afstemming en een langere aanloop om iedereen op één lijn te krijgen. Een typische fout: de vergunning van één partij is te laat en de hele bundel wacht.',
           ],
+          why: [
+            'Een straat openleggen kost vaste moeite: afzetten, vergunningen, schakelen en overlast voor bewoners. Doe je alle klussen in één keer, dan betaal je die vaste moeite maar één keer in plaats van bij elke klus opnieuw.',
+          ],
+          simpler: [
+            'Wie boodschappen nodig heeft, loopt niet voor elk product apart naar de winkel. Je maakt een lijstje en haalt alles tegelijk. De rit zelf kost tijd, dus die deel je met alles wat op het lijstje staat. Zo scheelt het ook als je een straat opent en alle klussen tegelijk doet.',
+          ],
           ask: ['r1'],
         },
         {
@@ -557,6 +693,12 @@ export default {
           title: 'Standaardontwerpen en handwerktijd',
           teach: [
             'Een standaardontwerp is een vast ontwerp voor een veelvoorkomend geval: een standaard MS-station, standaard LS-uitleg, standaard schakelplannen. Minder ontwerp per klus, snellere controle, eenvoudiger opleiden, inkoop in bulk.\n\nEngineers zeggen dat elke situatie anders is. Het antwoord: een standaard voor de 80%, een duidelijke route voor uitzonderingen. En let op de handwerktijd: als 50% van de dag van een monteur echt werk is en dat stijgt naar 60%, krijg je 20% meer output.',
+          ],
+          why: [
+            'Een standaardontwerp is al eens volledig doorgerekend en gecontroleerd. Bij elke volgende klus hoeft niemand het ontwerp opnieuw te bedenken of te toetsen, en weten monteurs wat ze kunnen verwachten.',
+          ],
+          simpler: [
+            'Een kast uit een bouwpakket heeft telkens dezelfde onderdelen en dezelfde handleiding. Wie zo’n kast heeft gebouwd, maakt de volgende sneller en zonder na te denken. Een kast naar maat is mooi, maar elke keer opnieuw ontwerpen kost veel tijd. Zo werkt een standaard voor veelvoorkomende klussen.',
           ],
           example: {
             kind: 'worked',
@@ -575,13 +717,13 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste prijs van bundelen in één straat?',
-          options: ['Hogere materiaalkosten, omdat het materiaal tegelijk wordt ingekocht', 'Meer afstemming en een langere aanloop', 'Meer onderbrekingen voor klanten', 'Het botst met de veiligheidsregels'],
+          options: ['Hogere kosten voor monteurs, omdat het werk tegelijk gebeurt', 'Meer afstemming en een langere aanloop', 'Meer onderbrekingen voor klanten', 'Er zijn meer monteurs nodig voor de veiligheid'],
           answer: 'Meer afstemming en een langere aanloop',
           why: 'Meerdere partijen op één lijn krijgen kost tijd, maar scheelt graven, schakelen en overlast.',
         },
         {
           q: 'Engineers zeggen dat elke situatie anders is, dus standaardontwerpen werken niet. Wat is het beste antwoord?',
-          options: ['Maak van ieder ontwerp een standaardontwerp, ook van uitzonderingen', 'Laat standaarden los in complexe stedelijke gebieden en op het platteland', 'Laat iedere regio zijn eigen standaarden kiezen', 'Een standaard voor de 80%, een route voor uitzonderingen'],
+          options: ['Standaardiseer ook de uitzonderingen', 'Laat standaarden los in complexe stedelijke gebieden en op het platteland', 'Laat regio’s hun eigen standaarden kiezen', 'Een standaard voor de 80%, een route voor uitzonderingen'],
           answer: 'Een standaard voor de 80%, een route voor uitzonderingen',
           why: 'De meeste klussen lijken op elkaar; uitzonderingen krijgen een eigen pad in plaats van de standaard te blokkeren.',
         },
@@ -639,7 +781,7 @@ export default {
       pre: [
         {
           q: 'Wat is bij gepland werk op het MS-net vaak het schaarste middel?',
-          options: ['Kabel en moffen uit het centrale magazijn in de regio', 'Graafmachines en graafploegen van de aannemers', 'Bevoegd schakelpersoneel en schakelmomenten', 'Budget voor materiaal en aannemers in de regio'],
+          options: ['Kabel en moffen uit het centrale magazijn in de regio', 'Ploegen van aannemers voor het graafwerk', 'Bevoegd schakelpersoneel en schakelmomenten', 'Budget voor materiaal en aannemers in de regio'],
           answer: 'Bevoegd schakelpersoneel en schakelmomenten',
           why: 'Ploegen en materiaal kunnen klaarstaan terwijl de klus weken wacht op een moment waarop een bevoegde monteur dat deel uit en weer in kan schakelen.',
         },
@@ -651,13 +793,25 @@ export default {
           teach: [
             'Een schakelplan is het stap-voor-stap-script om een deel van het net uit bedrijf te nemen, veilig te maken om aan te werken, en terug te brengen.\n\nElke stap zegt welke schakelaar, in welk station, open of dicht, door wie, in welke volgorde, en wat je daarna controleert. Volgorde telt: de verkeerde volgorde kan klanten laten uitvallen, of een schakelaar een stroom laten onderbreken waarvoor hij niet gebouwd is. Een lastscheider mag normale belastingstroom onderbreken; een scheider mag alleen open als er geen stroom loopt.',
           ],
+          why: [
+            'Schakelaars in een station kunnen niet allemaal hetzelfde: een lastscheider onderbreekt stroom, een scheider niet. Daarom staat de volgorde vooraf op papier, zodat niemand ter plekke hoeft te bedenken wat veilig kan.',
+          ],
+          simpler: [
+            'Een schutsluis heeft deuren die pas open mogen als het water aan beide kanten even hoog staat. Open je de verkeerde deur te vroeg, dan stort het water door. Daarom ligt de volgorde van handelingen vast. Zo werkt ook het schakelplan: het zegt welke schakelaar wanneer open mag.',
+          ],
           ask: ['r4'],
         },
         {
           id: 'rules',
           title: 'De vijf veiligheidsregels',
           teach: [
-            'Elk plan volgt de vijf veiligheidsregels (NEN-EN 50110): vrijschakelen; beveiligen tegen herinschakelen met een slot en een label; spanningsloosheid vaststellen met een geteste spanningzoeker; aarden en kortsluiten; naastgelegen delen onder spanning afschermen.\n\nAarden komt pas nadat de meting heeft bewezen dat het deel spanningsloos is. Het verbindt de geleiders met aarde en met elkaar, zodat per ongeluk inschakelen de beveiliging laat aanspreken in plaats van de ploeg te raken. De module Schakelinstallaties en beveiliging werkt de regels uit.',
+            'Elk plan volgt de vijf veiligheidsregels (NEN-EN 50110): vrijschakelen; beveiligen tegen herinschakelen met een slot en een label; spanningsloosheid vaststellen met een geteste spanningzoeker; aarden en kortsluiten; naastgelegen delen onder spanning afschermen.\n\nAarden komt pas nadat de meting heeft bewezen dat het deel spanningsloos is. Het verbindt de geleiders met aarde en met elkaar, zodat per ongeluk inschakelen de beveiliging laat aanspreken in plaats van de ploeg te raken.',
+          ],
+          why: [
+            'Elke regel sluit een weg af waarlangs spanning terug kan komen of een monteur ermee in aanraking kan komen. Het aarden zorgt dat een vergissing de beveiliging laat afslaan in plaats van iemand te raken.',
+          ],
+          simpler: [
+            'Wie een keukenmixer wil schoonmaken, trekt eerst de stekker eruit, legt de mixer zo neer dat niemand de stekker erin kan steken, controleert dat de motor echt stilstaat en haalt dan pas het mes eruit. Elke stap sluit een manier af waarop het mis kan gaan. Zo werken de veiligheidsregels bij het net.',
           ],
           ask: ['r0'],
         },
@@ -665,7 +819,13 @@ export default {
           id: 'roles',
           title: 'Normen en rollen: IV en WV',
           teach: [
-            'In Nederland volgt het werk NEN 3140 voor laagspanning en NEN 3840 voor hoogspanning (boven 1 kV, dus ook MS); netbeheerders werken daarbovenop met hun sectorregels, de BEI.\n\nDe IV (installatieverantwoordelijke) is verantwoordelijk voor de installatie en geeft toestemming om eraan te werken. De WV (werkverantwoordelijke) leidt de klus ter plaatse en is verantwoordelijk voor de veiligheid van de ploeg. Iedereen die schakelt, is schriftelijk aangewezen; zie Veilig werken op de vloer en in het station.',
+            'In Nederland volgt het werk NEN 3140 voor laagspanning en NEN 3840 voor hoogspanning (boven 1 kV, dus ook MS); netbeheerders werken daarbovenop met hun sectorregels, de BEI.\n\nDe IV (installatieverantwoordelijke) is verantwoordelijk voor de installatie en geeft toestemming om eraan te werken. De WV (werkverantwoordelijke) leidt de klus ter plaatse en is verantwoordelijk voor de veiligheid van de ploeg. Iedereen die schakelt, is schriftelijk aangewezen.',
+          ],
+          why: [
+            'Wie weet in welke toestand de installatie is, geeft toestemming; wie ter plekke staat, bewaakt de ploeg. Door die twee taken te splitsen controleert de ene persoon wat de andere beslist.',
+          ],
+          simpler: [
+            'In een groot kantoor beheert de gebouwbeheerder de technische ruimte en geeft de sleutel pas als het veilig is. De monteur die binnen werkt, leidt de klus en let op de collega’s. Zo houden de beheerder en de monteur elkaar scherp: de beheerder kijkt naar de installatie, de monteur naar de ploeg.',
           ],
           ask: ['r3'],
         },
@@ -675,6 +835,12 @@ export default {
           teach: [
             'De goedkeuringsketen. Een werkvoorbereider of schakelspecialist schrijft het plan; een tweede bevoegde persoon controleert het. Het bedrijfsvoeringscentrum geeft het vrij en zet het in de schakelagenda. Klanten die zonder stroom komen, krijgen vooraf bericht.\n\nOp de dag voert de schakelmonteur elke stap uit en meldt die aan het bedrijfsvoeringscentrum, dat zo zijn actuele beeld van het net klopt. Een stap gedaan maar niet gemeld is een klassiek bijna-ongeval: het beeld klopt niet meer met het net.',
           ],
+          why: [
+            'Een schrijver ziet de eigen fouten slecht, dus een tweede persoon controleert. Het bedrijfsvoeringscentrum geeft vrij omdat het al het werk in het net overziet, en door terugmelden blijft het beeld in het centrum gelijk aan het net.',
+          ],
+          simpler: [
+            'Op een krantenredactie schrijft een journalist een stuk, maar een eindredacteur leest het voordat het naar de drukker gaat. De drukker print pas na akkoord en meldt dat de krant gedrukt is. Zo weet iedereen op elk moment wat er klaar is, en glipt een fout er minder snel doorheen.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -682,6 +848,12 @@ export default {
           title: 'Schakelen als bottleneck',
           teach: [
             'Waarom het een bottleneck wordt: weinig monteurs mogen schakelen, het bedrijfsvoeringscentrum kan maar een beperkt aantal geplande schakelklussen per dag aan, en onderbrekingen moeten aangekondigd worden. Ploeg klaar, materiaal op locatie, geen schakelmoment tot week 14.\n\nOplossingen: klussen bundelen in één onderbreking, standaardplannen voor standaardsituaties, meer schakelpersoneel opleiden, schakelmomenten net zo serieus plannen als ploegen. Vraag een planner: “Wanneer is het schakelplan goedgekeurd, vergeleken met de datum van de klus?”',
+          ],
+          why: [
+            'De doorvoer van een keten is zo groot als de smalste stap. Mogen maar weinig mensen schakelen, dan kunnen er alleen zoveel klussen per dag door, ook al staan er genoeg ploegen en materiaal klaar.',
+          ],
+          simpler: [
+            'Giet je water uit een fles met een smalle hals, dan komt er maar een beperkte stroom uit, hoe groot de fles ook is. Meer water erin of een sterkere arm helpt niet. Zo is het ook met schakelen: ploegen en materiaal zijn de fles, de schakelmomenten de hals.',
           ],
           example: {
             kind: 'worked',
@@ -700,13 +872,13 @@ export default {
         },
         {
           q: 'Een schakelmonteur voert een stap uit het schakelplan uit, maar meldt die niet terug aan het bedrijfsvoeringscentrum. Wat is daarvan het gevolg?',
-          options: ['Het beeld van het net in het bedrijfsvoeringscentrum klopt niet meer met het net', 'De klus telt niet mee voor de weekplanning', 'De schakelmonteur moet de stap onder toezicht opnieuw uitvoeren', 'Het schakelplan moet opnieuw worden goedgekeurd'],
-          answer: 'Het beeld van het net in het bedrijfsvoeringscentrum klopt niet meer met het net',
+          options: ['Het beeld in het bedrijfsvoeringscentrum klopt niet meer', 'De klus telt niet mee voor de weekplanning', 'De schakelmonteur moet de stap onder toezicht opnieuw uitvoeren', 'Het schakelplan moet opnieuw worden goedgekeurd'],
+          answer: 'Het beeld in het bedrijfsvoeringscentrum klopt niet meer',
           why: 'Het bedrijfsvoeringscentrum werkt met zijn actuele beeld van het net. Een stap die gedaan maar niet gemeld is, laat dat beeld afwijken van de werkelijkheid: een klassiek bijna-ongeval.',
         },
         {
           q: 'Een regio heeft tien klussen op dezelfde MS-ring en schakelmonteurs zijn schaars. Waarom bundel je zoveel mogelijk klussen in één onderbreking?',
-          options: ['Omdat de netbeheerder voor een bundel geen schakelplan nodig heeft', 'Omdat klanten bij één onderbreking geen bericht vooraf hoeven te krijgen', 'Omdat er minder schakelacties en minder onderbrekingen nodig zijn', 'Omdat de aannemer dan goedkoper wordt per uur'],
+          options: ['Omdat de netbeheerder voor een bundel geen schakelplan nodig heeft', 'Omdat klanten bij één onderbreking geen bericht vooraf hoeven te krijgen', 'Omdat er minder schakelacties en minder onderbrekingen nodig zijn', 'Omdat de ploeg dan goedkoper wordt per uur'],
           answer: 'Omdat er minder schakelacties en minder onderbrekingen nodig zijn',
           why: 'Eén keer uitschakelen dient meerdere klussen, dus de schaarse schakelcapaciteit gaat verder en klanten zitten één keer zonder stroom.',
         },
@@ -776,6 +948,12 @@ export default {
           teach: [
             'Veldwerk wordt in lagen gepland. Een jaarplan met projecten en budgetten, een kwartaalplan dat capaciteit en schakelmomenten verdeelt, een rollende planning van zo’n zes weken, en de weekplanning: welke ploeg welke dag welke klus doet.\n\nEen klus komt pas in de weekplanning als hij door de gereedheidscheck is. Daarna geldt een bevroren week (frozen week): het plan voor volgende week verandert alleen nog bij echte nood, zodat ploegen, schakelmonteurs en klanten erop kunnen rekenen.',
           ],
+          why: [
+            'Grove lagen leggen vast wat lang van tevoren moet: budget, schakelmomenten, materiaal. Fijne lagen vullen dat in per week. Door de komende week te bevriezen hoeven klanten, schakelmonteurs en ploegen hun afspraken niet opnieuw te maken.',
+          ],
+          simpler: [
+            'Een theater legt het seizoen vast, kiest daarna de voorstellingen voor de komende periode en stelt kort van tevoren het draaiboek voor de komende week op. Zodra dat draaiboek vaststaat, weten de acteurs, de techniek en het publiek waar ze aan toe zijn. Wijzigen kan nog, maar alleen bij echte nood.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -784,13 +962,25 @@ export default {
           teach: [
             'Een geplande onderbreking (planned interruption) is een moment waarop klanten zonder stroom zitten omdat er gewerkt wordt. Kleinverbruikers moeten dat volgens de ACM minstens 3 werkdagen vooraf horen, grootverbruikers minstens 10 werkdagen. Voor gepland onderhoud krijgen klanten geen storingsvergoeding.\n\nIn de praktijk is het een brief of bericht, soms een aggregaat voor een zorginstelling. Verschuift de klus na die aankondiging, dan begint het opnieuw: een tweede brief en een boze klant.',
           ],
+          why: [
+            'Klanten hebben tijd nodig om een proces stil te zetten of een aggregaat te regelen. Schuift de klus, dan zijn die voorbereidingen voor niets en moet er opnieuw bericht komen.',
+          ],
+          simpler: [
+            'Als de gemeente een straat gaat opbreken, hangt ze borden op dat auto’s er niet mogen staan. Bewoners halen hun auto weg en zoeken een plek. Verschuift het werk, dan staan de borden er nog en moeten ze alles opnieuw regelen. Zo verspilt een uitgestelde onderbreking ieders voorbereiding.',
+          ],
           ask: ['r2'],
         },
         {
           id: 'breakin',
           title: 'Spoedwerk en een buffer',
           teach: [
-            'Spoedwerk (break-in work) dringt de weekplanning binnen: storingen, gevaarlijke situaties, een klant die al maanden wacht en escaleert. Sommige netbeheerders houden aparte storingsploegen, anderen een vaste reserve in elke ploeg.\n\nZonder zo’n buffer blaast elke storing een geplande klus op, met de aangekondigde onderbreking erbij. De module Onderhoud behandelt dezelfde logica voor fabrieken: werkvoorbereiding los van storingswerk, en een weekplanning die gevuld wordt tot de beschikbare uren.',
+            'Spoedwerk (break-in work) dringt de weekplanning binnen: storingen, gevaarlijke situaties, een klant die al maanden wacht en escaleert. Sommige netbeheerders houden aparte storingsploegen, anderen een vaste reserve in elke ploeg.\n\nZonder zo’n buffer blaast elke storing een geplande klus op, met de aangekondigde onderbreking erbij.',
+          ],
+          why: [
+            'Een volle planning heeft geen ruimte voor een storing: de ploeg die ernaartoe gaat, wordt van een geplande klus gehaald. Die klus schuift weg, samen met zijn aankondiging. Een vaste reserve vangt de storing op zonder dat.',
+          ],
+          simpler: [
+            'Een huisarts houdt tijd vrij in het spreekuur voor patiënten die vandaag nog moeten komen. Zou de agenda helemaal vol zitten met afspraken, dan schuift een spoedgeval alle anderen een plaats op. Met vrije ruimte erin blijven de afspraken staan.',
           ],
           ask: ['r3'],
         },
@@ -800,6 +990,12 @@ export default {
           teach: [
             'Schedule compliance is het deel van de ingeplande klussen dat volgens planning is gedaan. Een hoog getal betekent niet dat iedereen hard werkte, maar dat de planning klopte met wat kon. Tel per niet-gedane klus de reden: niet gereed, schakelmoment vervallen, spoedwerk, weer, klant niet thuis.\n\nWaar experts over discussiëren: wie de planning maakt. Ploegleiders kennen het werk, een centrale planning ziet schakelmomenten en materiaal. Vaak werkt het best samen, in een kort weekoverleg.',
           ],
+          why: [
+            'Het percentage vergelijkt plan met uitkomst. Het is hoog als het plan paste bij wat de ploegen aankonden, niet als iemand harder werkte. Per gemiste klus laat de reden zien welke schakel in de planning knelt.',
+          ],
+          simpler: [
+            'Een bus die altijd op tijd is, rijdt niet per se sneller dan de andere. De dienstregeling is gewoon realistisch, met ruimte voor haltes en verkeer. Een bus met een krappe dienstregeling komt te laat, ook als de chauffeur zich inspant. Kijk bij een te late bus dus naar de reden, niet naar de chauffeur.',
+          ],
           ask: ['r0'],
         },
         {
@@ -807,6 +1003,12 @@ export default {
           title: 'Typische fouten in de planning',
           teach: [
             'Een typische fout: de planning vullen tot 100% van de uren. Dan breekt hij bij de eerste storing, en ploegen leren dat de planning niet serieus is.\n\nEen andere fout: meten hoeveel klussen klaar zijn zonder te kijken waarom de rest niet lukte. Dan lijkt elk probleem een ploeg die te traag is. Vraag een ploegleider: “Welke klus van vorige week ging niet door, en wist je dat al op maandag?”',
+          ],
+          why: [
+            'Zonder speling heeft een storing nergens ruimte om op te vangen en schuift ze direct door in alle klussen erna. Zo leert de ploeg dat de planning toch niet klopt.',
+          ],
+          simpler: [
+            'Op een bomvolle snelweg hoeft maar een auto even te remmen om een file te maken die kilometers doorloopt. Er is geen ruimte om het op te vangen. Een planning die tot de laatste minuut gevuld is, werkt zo: een storing schuift alles op.',
           ],
           example: {
             kind: 'faded',
@@ -820,11 +1022,11 @@ export default {
       said: 'Wat engineers zeggen: “De brief naar de klanten is al weg, maar het schakelmoment is eruit. Dan bellen we alle 80 adressen opnieuw.”',
       recall: [
         {
-          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat is de beste conclusie die hij daaruit kan trekken?',
+          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat is de beste conclusie die daaruit te trekken is?',
           kind: 'best',
-          options: ['Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten', 'Dat de ploegen harder werkten dan in andere regio’s', 'Dat er weinig spoedwerk en geen storingen waren', 'Dat de klanten tevreden zijn over de planning'],
-          answer: 'Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten',
-          close: 'Dat er weinig spoedwerk en geen storingen waren',
+          options: ['Dat de planning realistisch was, niet dat ploegen harder werkten', 'Dat de ploegen harder werkten dan de ploegen in andere regio’s', 'Dat er weinig spoedwerk was en dat storingen uitbleven', 'Dat de klanten tevreden zijn over de planning van de regio'],
+          answer: 'Dat de planning realistisch was, niet dat ploegen harder werkten',
+          close: 'Dat er weinig spoedwerk was en dat storingen uitbleven',
           why: 'Schedule compliance zegt hoeveel van de ingeplande klussen volgens plan zijn gedaan. Een hoog getal laat zien dat de planning klopte met wat kon, niet dat iedereen hard werkte.',
         },
         {
@@ -904,6 +1106,12 @@ export default {
           teach: [
             'Wrench time is het deel van een dienst dat een monteur echt aan handwerk besteedt. Bij veldwerk is dat vaak rond de helft of minder: de rest gaat op aan reizen, wachten op een schakelmonteur of de klant, materiaal halen, tekeningen zoeken en administratie.\n\nMet een tekort van tienduizenden technici is elke procent winst een monteur die je niet hoeft te vinden. Van 45% naar 55% handwerk is 22% meer werk met dezelfde mensen.',
           ],
+          why: [
+            'Een dienst heeft een beperkt aantal uren, en alleen handwerk levert werk op. Alles daaromheen, zoals reizen en wachten, is tijd die niet in output verandert. Elk uur dat je daarvan wegneemt, kan naar handwerk.',
+          ],
+          simpler: [
+            'In een kapsalon verdient de kapper alleen met knippen. Wachten op een klant, spoelen, een schaar zoeken en bijpraten gaan van die tijd af. Verkort je de wachttijd, dan knipt dezelfde kapper meer mensen op een dag. Zo levert meer handwerk meer werk op met dezelfde mensen.',
+          ],
           ask: ['r0'],
         },
         {
@@ -911,6 +1119,12 @@ export default {
           title: 'Meten met een multimomentopname',
           teach: [
             'Meten doe je met een multimomentopname (work sampling): op willekeurige momenten noteren wat een monteur doet. Doe het samen met de ploeg en anoniem; het gaat om de obstakels, niet om de mensen.\n\nExperts discussiëren hierover: monteurs ervaren meten snel als controle, en vakbonden letten op. Het helpt als het eerste resultaat iets oplost wat de monteurs zelf irriteerde, zoals wachten bij het magazijn.',
+          ],
+          why: [
+            'Een willekeurige momentopname valt in een activiteit met een kans die gelijk is aan het deel van de tijd dat die activiteit duurt. Met genoeg momenten krijg je dus dezelfde verdeling als een hele dienst volgen.',
+          ],
+          simpler: [
+            'Loop op willekeurige momenten een klaslokaal binnen en tel wat de leerlingen doen: schrijven, praten of kijken. Na genoeg bezoekjes zie je welk deel van de les waaraan opgaat, zonder dat iemand de hele les hoeft te volgen. Zo laat een multimomentopname zien waar de dienst van een monteur heen gaat.',
           ],
           ask: ['r2'],
         },
@@ -920,6 +1134,12 @@ export default {
           teach: [
             'De bekende verspillingen in het veld en hun tegenmiddel. Reizen: klussen per gebied bundelen. Wachten op locatie: de gereedheidscheck en schakelmomenten die vastliggen. Ontbrekend materiaal: kitting, de onderdelen voor een klus vooraf in één kit met een label, ’s nachts klaargezet door het magazijn of een logistieke partner.\n\nZoeken: tekeningen en het schakelplan digitaal op de tablet. Herstelwerk: standaardwerk voor de tien meest voorkomende klussen, zoals een huisaansluiting of een LS-mof.',
           ],
+          why: [
+            'Elke verspilling heeft een eigen oorzaak en dus een eigen middel. Een kit haalt het zoeken en halen weg door alles klaar te zetten voordat de dienst begint, zodat niemand onderweg naar het magazijn hoeft.',
+          ],
+          simpler: [
+            'Voor een picknick pak je de dag ervoor alle spullen in een mand. Onderweg hoef je niemand terug te sturen naar de keuken. Zo werkt kitting: de onderdelen voor een klus liggen vooraf klaar in een kit, zodat de monteur niet heen en weer hoeft naar het magazijn.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -928,13 +1148,25 @@ export default {
           teach: [
             'Veel werk doen aannemers, vaak onder een raamcontract: een langlopend contract voor een stroom klussen tegen vaste afspraken. Lean werkt daar alleen als de netbeheerder de klussen gereed aanlevert; een aannemer die op een niet-gereed werk staat, rekent uren en verliest motivatie.\n\nMeer mensen inzetbaar maken helpt ook: een monteur die zelf mag schakelen of een eenvoudige meting mag doen, hoeft niet te wachten op een collega.',
           ],
+          why: [
+            'Een aannemer rekent per uur en betaalt de ploeg ook als die wacht. Staat de ploeg bij een niet-gereed klus stil, dan betaalt de netbeheerder voor niets en voelt de ploeg dat het werk niet door kan.',
+          ],
+          simpler: [
+            'In een taxi loopt de meter ook als de taxi stilstaat te wachten. Staat de chauffeur voor een deur die niemand opendoet, dan betaal je voor niets. Zo kost een aannemer die op een niet-gereed werk staat geld, terwijl er niets af komt.',
+          ],
           ask: ['r3'],
         },
         {
           id: 'start',
           title: 'De dagstart en de LMRA',
           teach: [
-            'Een korte dagstart per ploeg, 10 tot 15 minuten bij het begin van de dienst: wat doen we vandaag, wat is gisteren misgegaan, wat hebben we nodig? Problemen die de ploeg niet zelf oplost, gaan dezelfde dag omhoog naar de ploegleider en de planning. Zo werkt getrapt overleg (tiered meetings); de module Sturen op prestaties behandelt het bord en het ritme.\n\nDe laatste minuut risicoanalyse (LMRA) bij de klus blijft, wat er ook versneld wordt. Veiligheid is geen verspilling.',
+            'Een korte dagstart per ploeg, 10 tot 15 minuten bij het begin van de dienst: wat doen we vandaag, wat is gisteren misgegaan, wat hebben we nodig? Problemen die de ploeg niet zelf oplost, gaan dezelfde dag omhoog naar de ploegleider en de planning. Zo werkt getrapt overleg (tiered meetings).\n\nDe laatste minuut risicoanalyse (LMRA) bij de klus blijft, wat er ook versneld wordt. Veiligheid is geen verspilling.',
+          ],
+          why: [
+            'Een korte start zet de problemen van gisteren en de wensen van vandaag op tafel zolang er nog iets aan te doen is. Wat de ploeg niet oplost, gaat dezelfde dag omhoog naar iemand met meer bevoegdheid.',
+          ],
+          simpler: [
+            'Voor de wedstrijd bespreekt een voetbalteam in de kleedkamer wat er vorige keer misging en wat nu de bedoeling is. Merkt de trainer dat er iets ontbreekt, dan kan dat nog geregeld worden voor de aftrap. Een korte dagstart doet dat voor een ploeg: problemen komen op tafel voordat het werk begint.',
           ],
           example: {
             kind: 'faded',
@@ -950,14 +1182,14 @@ export default {
         {
           q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat is de beste omschrijving van wat dat de netbeheerder oplevert?',
           kind: 'best',
-          options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn', 'Meer werk, maar pas na het werven van extra monteurs'],
-          answer: 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn',
+          options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig', 'Meer werk, maar pas na het werven van extra monteurs'],
+          answer: 'Meer werk met dezelfde mensen, dus minder extra monteurs nodig',
           close: 'Meer werk, maar pas na het werven van extra monteurs',
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
           q: 'Uit een multimomentopname blijkt dat monteurs veel tijd kwijt zijn aan rijden tussen klussen. Wat helpt het meest?',
-          options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus met meer ruimte voor gereedschap', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
+          options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus voor de monteurs', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
           answer: 'Klussen per gebied bundelen in de planning',
           why: 'Reistijd los je op in de planning, niet in het tempo van de monteur.',
         },
@@ -1037,6 +1269,12 @@ export default {
           teach: [
             'Detectie. Een storing in het middenspanningsnet (MS, internationaal MV: meestal kabels van 10 of 20 kV) zie je als een beveiligingsuitschakeling in het HS/MS-onderstation, waar hoogspanning naar MS gaat. De vermogensschakelaar (circuit breaker) van het veld (feeder), de grote schakelaar aan het begin van één uitgaande kabelroute, valt eruit.\n\nHet bedrijfsvoeringscentrum, dat het net dag en nacht bewaakt en schakelt, ziet het binnen seconden in SCADA, het systeem voor bewaken en bedienen op afstand.',
           ],
+          why: [
+            'Bij een kortsluiting loopt een enorme stroom. De beveiliging in het onderstation meet die en opent de vermogensschakelaar binnen een fractie van een seconde; die stand gaat via een datalink naar SCADA.',
+          ],
+          simpler: [
+            'Bij jou thuis slaat de automaat in de meterkast om als er een kortsluiting is. Dat gebeurt vanzelf, omdat de automaat de te grote stroom voelt. In het onderstation doet de beveiliging hetzelfde voor een hele kabelroute, en een melding gaat meteen naar de meldkamer.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1044,6 +1282,12 @@ export default {
           title: 'Laagspanning: je merkt het laat',
           teach: [
             'Het laagspanningsnet in de straat (LS, 400/230 V) wordt nauwelijks gemeten. LS-storingen merk je vaak pas als klanten het landelijke storingsnummer bellen, of steeds vaker via slimme meters en sensoren in stations.\n\nElke minuut voordat je het weet, telt mee in de storingsduur. Experts discussiëren hoe ver je met sensoren moet gaan: goedkoop voor één station, duur voor tienduizenden. Vraag: “Hoe horen we nu van een LS-storing, en hoe lang duurt dat?”',
+          ],
+          why: [
+            'In de straat liggen veel kleine kabels, en meetapparatuur voor elke kabel is duur. Zonder meting merkt het net niets, tot een klant belt of een slimme meter meldt dat er geen spanning is.',
+          ],
+          simpler: [
+            'Een straatlantaarn die uitvalt, merkt de gemeente niet zelf. Pas als een bewoner belt, weet de beheerder het. Zolang niemand het meldt, blijft het donker. Bij het laagspanningsnet gaat het ook zo: zonder meters op elke kabel komt de melding van klanten of slimme meters.',
           ],
           ask: ['r5'],
         },
@@ -1053,6 +1297,12 @@ export default {
           teach: [
             'MS-netten zijn als ring gebouwd maar worden open bedreven: één schakelaar in de ring, het normaal openpunt, staat open. Dat houdt kortsluitstromen en beveiliging eenvoudig, met een reserveroute achter de hand.\n\nValt een stuk uit, dan lezen het bedrijfsvoeringscentrum en de storingsmonteur de kortsluitverklikkers: kleine indicatoren in elk MS-station die laten zien of er kortsluitstroom langs kwam. De fout zit tussen het laatste station dat aansprak en het eerste dat niet aansprak. De monteur opent de schakelaars aan beide kanten van dat kabelstuk.',
           ],
+          why: [
+            'Een ring geeft elk station twee routes, maar met een open schakelaar loopt de stroom toch van een kant. Een verklikker slaat aan als er kortsluitstroom langs komt, dus de fout zit achter de laatste die aansprak.',
+          ],
+          simpler: [
+            'Langs een lange waterleiding zitten meters die laten zien of er water langs stroomt. Is er een groot lek, dan stroomt er water langs alle meters tot aan het lek en nauwelijks langs de meters daarachter. Zo vind je het lek tussen de laatste meter met flinke stroming en de volgende zonder. Een kortsluitverklikker doet hetzelfde met stroom.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1060,6 +1310,12 @@ export default {
           title: 'Herstellen door te schakelen',
           teach: [
             'Herstellen door te schakelen. Met het defecte deel vrijgeschakeld schakelt het bedrijfsvoeringscentrum het veld weer in en sluit het normaal openpunt, na te controleren dat de andere kant de extra belasting aankan.\n\nDe meeste klanten zijn binnen één tot twee uur terug; met op afstand bedienbare stations is dat minuten. Alleen klanten die binnen het vrijgeschakelde deel zijn aangesloten, wachten op de reparatie: een meetwagen zoekt de fout, de ploeg graaft, maakt één of twee moffen en test. Dat kost vaak een dag, en zolang heeft de ring geen reserve.',
+          ],
+          why: [
+            'Met twee open schakelaars rond de fout is dat stukje van de rest losgekoppeld. De rest van de ring kan dan stroom van de andere kant krijgen, dus alleen wie tussen die twee schakelaars zit, blijft zonder.',
+          ],
+          simpler: [
+            'Is een weg afgesloten voor een reparatie, dan sturen borden het verkeer eromheen. Alleen wie in het afgesloten stuk woont, kan niet weg, de rest komt gewoon aan. Zo schakelt het bedrijfsvoeringscentrum de stroom om het kapotte stuk heen, en wachten alleen de klanten daarbinnen op de reparatie.',
           ],
           example: {
             kind: 'worked',
@@ -1072,6 +1328,12 @@ export default {
           title: 'SAIFI, CAIDI en SAIDI',
           teach: [
             'De cijfers. SAIFI is het aantal onderbrekingen per klant per jaar. CAIDI is de gemiddelde duur van één onderbreking voor de getroffen klanten. SAIDI = SAIFI × CAIDI: de gemiddelde uitvalminuten per klant per jaar.\n\nIn 2025 was de Nederlandse SAIDI voor onvoorziene onderbrekingen 23,4 minuten: 0,316 onderbrekingen van gemiddeld 73,9 minuten (Netbeheer Nederland); gepland werk kwam daar met 27,2 minuten bovenop. Een valkuil: één lange streng op het platteland kan de SAIDI van een hele regio bepalen.',
+          ],
+          why: [
+            'SAIFI en CAIDI zijn gemiddelden over alle klanten, en minuten zonder stroom zijn aantal keren maal duur. Daarom is SAIDI precies SAIFI maal CAIDI: hoe vaak en hoe lang, vermenigvuldigd.',
+          ],
+          simpler: [
+            'Het aantal regenbuien vermenigvuldigd met de gemiddelde duur van een bui geeft het aantal minuten dat je nat wordt. Met stroom werkt het net zo: hoe vaak het uitvalt maal hoe lang het gemiddeld duurt, geeft de minuten zonder stroom per klant.',
           ],
           ask: ['r0', 'r2', 'c0'],
         },
@@ -1100,7 +1362,7 @@ export default {
         },
         {
           q: 'Na vrijschakelen en omschakelen: welke klanten wachten nog op de reparatie?',
-          options: ['Alle klanten op de streng', 'Klanten op de naburige ring', 'Niemand, als het schakelen klaar is', 'Alleen klanten binnen het vrijgeschakelde deel'],
+          options: ['Alle klanten op de streng, tot de reparatie klaar is', 'Klanten op de naburige ring waar het openpunt dichtging', 'Niemand meer, zodra het schakelen klaar is', 'Alleen klanten binnen het vrijgeschakelde deel'],
           answer: 'Alleen klanten binnen het vrijgeschakelde deel',
           why: 'Alles buiten de twee open schakelaars kan van de ene of de andere kant gevoed worden.',
         },
@@ -1117,8 +1379,8 @@ export default {
         },
         {
           q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
-          options: ['Via SCADA, dat de LS-kabels in de straat meet', 'Via klanten die het storingsnummer bellen, en steeds vaker via slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
-          answer: 'Via klanten die het storingsnummer bellen, en steeds vaker via slimme meters en sensoren',
+          options: ['Via SCADA, dat de LS-kabels in elke straat continu meet', 'Via klanten die bellen en steeds vaker slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
+          answer: 'Via klanten die bellen en steeds vaker slimme meters en sensoren',
           why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations.',
         },
       ],
@@ -1173,6 +1435,12 @@ export default {
           teach: [
             'Een storing komt op drie manieren binnen. Uit het net zelf: SCADA meldt een uitschakeling in een onderstation of een op afstand bewaakt station. Van klanten: het landelijke storingsnummer 0800-9009, gratis en dag en nacht bereikbaar, schakelt door naar de netbeheerder in die regio. En steeds vaker uit slimme meters en sensoren die melden dat een straat zonder spanning zit.\n\nDe meldkamer (dispatch), die meldingen aanneemt en monteurs op pad stuurt, legt ze naast elkaar: tien bellers uit één straat zijn één storing.',
           ],
+          why: [
+            'Het net, de klant en de slimme meter zien dezelfde storing van een andere kant. De meldkamer legt ze op een kaart naast elkaar, dus tien bellers uit een straat blijken één kabel te zijn.',
+          ],
+          simpler: [
+            'Als een huis in brand staat, bellen veel mensen het alarmnummer. De meldkamer ziet dat al die meldingen bij dezelfde straat horen en stuurt een brandweerwagen, niet een per beller. Zo legt de meldkamer van een netbeheerder meldingen van klanten, slimme meters en SCADA naast elkaar: het is dezelfde storing.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1180,6 +1448,12 @@ export default {
           title: 'Triage: wat eerst',
           teach: [
             'Dan triage: wat eerst? Gevaar gaat voor alles: een kapotte kabel die bloot ligt, brand, gaslucht. Daarna de grootte: hoeveel klanten, en zitten er kwetsbare klanten tussen, zoals een zorginstelling.\n\nDe storingsdienst (fault service) is de groep monteurs die dag en nacht oproepbaar is. De opkomsttijd (response time) is de tijd van melding tot een monteur ter plaatse; die hangt af van afstand, verkeer en hoeveel storingen er tegelijk lopen.',
+          ],
+          why: [
+            'Een kabel die bloot ligt kan nu iemand doden; wie zonder stroom zit, moet wachten. Daarom gaat gevaar voor, daarna het aantal klanten en wie niet kan wachten, zoals een zorginstelling met apparatuur die stroom nodig heeft.',
+          ],
+          simpler: [
+            'Op de spoedeisende hulp komt niet degene aan de beurt die het langst wacht, maar degene bij wie het gevaar het grootst is. Iemand met een schaafwond wacht langer dan iemand die niet ademt. De meldkamer doet hetzelfde met storingen: eerst gevaar, daarna de grootte van de groep en wie niet kan wachten.',
           ],
           ask: ['r1'],
         },
@@ -1189,6 +1463,12 @@ export default {
           teach: [
             'Een storing heeft fasen: melding, opkomst, lokaliseren, schakelen, repareren. De hersteltijd (restoration time) loopt van het begin van de onderbreking tot de klant weer stroom heeft; voor de meeste klanten eindigt die bij het schakelen, voor een paar pas na de reparatie.\n\nKlantminuten tellen alles op: aantal klanten zonder stroom maal minuten zonder stroom, per groep. Wie de fasen apart meet, ziet waar de minuten zitten: in reizen, zoeken of wachten op materiaal.',
           ],
+          why: [
+            'Klanten krijgen stroom terug bij het schakelen, niet bij de reparatie. De hersteltijd is de som van de fasen ervoor, en elke fase heeft een eigen oorzaak: reistijd, zoeken of wachten op materiaal.',
+          ],
+          simpler: [
+            'Een pizza bezorgen kent stappen: de bestelling aannemen, bakken, rijden en aanbellen. Komt de pizza te laat, dan weet je pas waarom als je elke stap apart bijhoudt: stond de bakker stil, of was het verkeer druk? Zo meet de meldkamer de fasen van een storing apart.',
+          ],
           ask: ['r2', 'r0', 'c0'],
         },
         {
@@ -1197,6 +1477,12 @@ export default {
           teach: [
             'Communicatie telt mee in hoe klanten een storing beleven. Netbeheerders zetten storingen op een kaart op hun website, met een verwachte hersteltijd. Een te optimistische tijd die drie keer verschuift, doet meer kwaad dan een eerlijke ruime schatting.\n\nVraag in de meldkamer: “Hoe vaak klopte de verwachte hersteltijd binnen een halfuur?” Dat getal zegt veel over hoe goed de meldkamer de storingen in de hand heeft.',
           ],
+          why: [
+            'Klanten plannen hun avond of proces rond de genoemde tijd. Een optimistische tijd die opschuift, breekt dat plan telkens opnieuw; een ruime schatting die klopt, laat ze één keer goed plannen.',
+          ],
+          simpler: [
+            'Een omroeper zegt steeds dat de trein zo meteen komt, terwijl de trein blijft staan. Reizigers wachten, lopen weg en komen terug, en vertrouwen de omroeper steeds minder. Zegt de omroeper meteen dat het lang duurt, dan kiezen reizigers zelf een andere route. Zo werkt een eerlijke hersteltijd.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1204,6 +1490,12 @@ export default {
           title: 'De compensatieregeling',
           teach: [
             'De compensatieregeling: bij een onderbreking van 4 tot 8 uur krijgt een kleine aansluiting (tot 3 × 25 A) € 35, plus € 20 voor elke volgende 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Alleen volle periodes van 4 uur tellen. De netbeheerder betaalt binnen 6 maanden, ongevraagd; gepland werk en sommige uitzonderlijke situaties tellen niet (ACM).\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
+          ],
+          why: [
+            'De regeling rekent in volle blokken van vier uur, niet per uur of minuut. Een onderbreking net onder de grens valt in een lager blok dan eentje er net boven, en dat verschil is meteen geld.',
+          ],
+          simpler: [
+            'Op een trap sta je altijd op een trede en nooit ertussen. Pas als je de volgende trede helemaal hebt bereikt, sta je hoger. De vergoeding werkt zo: pas als er een volle trede aan uren voorbij is, wordt het bedrag hoger. Net voor of net na de grens maakt dus verschil.',
           ],
           example: {
             kind: 'worked',
@@ -1248,8 +1540,8 @@ export default {
         {
           q: 'Een storing duurt langer dan de verwachte hersteltijd op de storingskaart, en die tijd is al drie keer verschoven. Wat had de meldkamer het beste kunnen doen?',
           kind: 'best',
-          options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur vertrekt'],
-          answer: 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd',
+          options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur van het depot vertrekt'],
+          answer: 'Een eerlijke, ruime schatting in plaats van een optimistische tijd',
           close: 'De hersteltijd aanpassen telkens als de monteur iets meldt',
           why: 'Een te optimistische tijd die verschuift doet meer kwaad dan een eerlijke ruime schatting. Meten hoe vaak de verwachte hersteltijd binnen een halfuur klopte, laat zien hoe de meldkamer ervoor staat.',
         },
@@ -1306,13 +1598,25 @@ export default {
           teach: [
             'Assetmanagement is beslissen wat je inspecteert, repareert en vervangt, over alle kabels, stations en transformatoren. De kern is risico = faalkans × effect.\n\nDe faalkans is de kans op falen per jaar, uit storingsstatistieken per assettype, leeftijd en conditie. Het effect is wat er gebeurt als het faalt, gescoord op meerdere bedrijfswaarden: veiligheid, betrouwbaarheid (klantminuten), geld, milieu, wet- en regelgeving en reputatie.',
           ],
+          why: [
+            'Een kans en een gevolg wegen allebei mee, want een zeldzame ramp kan meer schade doen dan een veelvoorkomende kleine storing. Het gevolg heeft meer kanten dan geld alleen, dus het wordt per waarde gescoord.',
+          ],
+          simpler: [
+            'Een lekke fietsband komt vaak voor, maar kost je een middag. Een brand in huis komt zelden voor, maar verwoest alles. Wie alleen telt hoe vaak iets gebeurt, vergeet het gevolg. Een assetmanager kijkt daarom naar beide: hoe waarschijnlijk is het, en hoe erg is het als het gebeurt.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'matrix',
           title: 'De risicomatrix en de afweging',
           teach: [
-            'Een risicomatrix maakt daar een score van: kansklassen op de ene as, effectklassen op de andere, ingevuld per bedrijfswaarde. Het bedrijf bepaalt welke cellen acceptabel zijn en welke actie vragen.\n\nExperts discussiëren over de wisselkoers tussen waarden: hoeveel klantminuten wegen even zwaar als één veiligheidsincident? Een goede assetmanager legt die keuze op tafel in plaats van haar te verstoppen in de kleuren van de matrix. De module Betrouwbaarheid en assetstrategie werkt de matrix en kritikaliteit uit.',
+            'Een risicomatrix maakt daar een score van: kansklassen op de ene as, effectklassen op de andere, ingevuld per bedrijfswaarde. Het bedrijf bepaalt welke cellen acceptabel zijn en welke actie vragen.\n\nExperts discussiëren over de wisselkoers tussen waarden: hoeveel klantminuten wegen even zwaar als één veiligheidsincident? Een goede assetmanager legt die keuze op tafel in plaats van haar te verstoppen in de kleuren van de matrix.',
+          ],
+          why: [
+            'Een matrix zet twee schalen tegen elkaar, kans en gevolg, en elke cel is de combinatie van beide. Waar de kleuren de grens trekken, ligt een keuze over hoeveel risico je accepteert, en die keuze moet iemand maken.',
+          ],
+          simpler: [
+            'Het weeralarm geeft kleuren. De kleur hangt af van hoe waarschijnlijk het slechte weer is en hoe erg de schade is als het komt. Een matig onweer kan geel zijn, een zware storm boven een drukke stad rood. Een risicomatrix bij een netbeheerder doet hetzelfde met kabels en stations.',
           ],
           ask: ['r4'],
         },
@@ -1322,6 +1626,12 @@ export default {
           teach: [
             'ISO 55000 in één idee: haal de meeste waarde uit je assets over hun hele levensduur door kosten, risico en prestaties af te wegen, met een duidelijke lijn van bedrijfsdoelen naar elke beslissing over een kabel of transformator.\n\nHet is geen techniek maar een managementsysteem: beleid, strategie, plannen, en leren van elke storing. Nederlandse netbeheerders werken volgens NTA 8120, de Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten, die op dezelfde ideeën bouwt.',
           ],
+          why: [
+            'Een managementsysteem legt vast hoe beslissingen worden genomen: dezelfde afweging van kosten, risico en prestaties voor elke asset, plus het terugkijken na elke storing. Daardoor worden beslissingen onderling vergelijkbaar en beter.',
+          ],
+          simpler: [
+            'Een topsporter wint niet door een goede training, maar door een schema voor het hele seizoen en het terugkijken van elke wedstrijd. Elke keuze past in het plan en wat misgaat, wordt de volgende keer anders. Zo werkt een managementsysteem voor assets.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1330,6 +1640,12 @@ export default {
           teach: [
             'Het effect verschilt vaak meer dan de kans. Een 10/0,4 kV-transformator die 150 huizen voedt en een MS-kabel die een ziekenhuis en 3.000 klanten voedt, kunnen dezelfde faalkans hebben en een heel andere prioriteit.\n\nSommige problemen zijn een typeprobleem: een moftype, een model schakelinstallatie (de kast met schakelaars in een station) of een kabelpartij met een bekende zwakte. Dat krijgt een programma voor de hele populatie, met intussen een tussenmaatregel, zoals alleen op afstand schakelen zodat niemand ervoor staat.',
           ],
+          why: [
+            'De faalkans hangt aan de asset, het effect aan wat eraan hangt: een ziekenhuis of een paar huizen. Een typeprobleem zit in alle exemplaren, dus een programma pakt de hele groep aan, en een tussenmaatregel neemt intussen het risico weg.',
+          ],
+          simpler: [
+            'Een verkeerslicht dat uitvalt op een rustige dorpsweg is lastig, op een drukke kruising gevaarlijk. Hetzelfde apparaat heeft dezelfde kans om kapot te gaan, maar het gevolg verschilt. Is een type licht bekend om de storingen, dan vervang je ze allemaal, en zet je intussen een agent bij de gevaarlijke kruising.',
+          ],
           ask: ['r1', 'r2'],
         },
         {
@@ -1337,6 +1653,12 @@ export default {
           title: 'Vervangen: de afweging',
           teach: [
             'Vervangingsbeslissingen vergelijken opties: doorgaan met meer inspectie, reviseren, nu vervangen, of later vervangen samen met ander werk in die straat.\n\nDe vraag waarmee je serieus genomen wordt: “Wordt deze vervanging gedreven door conditie, door een typeprobleem, of door capaciteit?” Met de energietransitie wordt veel vervanging gedreven doordat assets te klein zijn, niet te oud. Dat verandert waarmee je ze vervangt.',
+          ],
+          why: [
+            'Elke optie ruilt kosten nu tegen kosten of risico later, en wachten kan de klus goedkoper maken als er toch al gegraven wordt. Een asset kan ook te klein zijn zonder versleten te zijn, en dan helpt reviseren niet.',
+          ],
+          simpler: [
+            'Een gezin dat groeit krijgt een koelkast die te klein wordt. Niets is kapot of oud, de koelkast past alleen niet meer bij de boodschappen. Repareren of inspecteren lost dat niet op, een grotere koelkast wel. Zo is een kabel in een straat vol warmtepompen soms niet versleten, maar te klein.',
           ],
           example: {
             kind: 'faded',
@@ -1352,9 +1674,9 @@ export default {
         {
           q: 'Een assetmanager kiest tussen twee kabels. De ene faalt vaak, maar treft weinig klanten. De andere faalt zelden, maar voedt een ziekenhuis. Wat is de beste basis om ze te vergelijken?',
           kind: 'best',
-          options: ['De faalkans per jaar van beide kabels', 'De leeftijd van beide kabels', 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel'],
-          answer: 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden',
-          close: 'De faalkans per jaar van beide kabels',
+          options: ['De faalkans per jaar van beide kabels, uit de storingsstatistiek', 'De leeftijd van beide kabels, volgens de administratie', 'De faalkans maal het effect, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel per meter'],
+          answer: 'De faalkans maal het effect, op meerdere bedrijfswaarden',
+          close: 'De faalkans per jaar van beide kabels, uit de storingsstatistiek',
           why: 'Risico is faalkans maal effect. Een kabel die zelden faalt maar een ziekenhuis voedt, kan een hoger risico hebben dan een kabel die vaak faalt bij weinig klanten.',
         },
         {
@@ -1365,7 +1687,7 @@ export default {
         },
         {
           q: 'Een bepaald moftype faalt vaak in de hele regio. Hoe pak je dat meestal aan?',
-          options: ['Als losse storing, die je na iedere uitval opnieuw repareert', 'Als capaciteitsprobleem, op te lossen met een zwaardere kabel', 'Als typeprobleem, met een programma voor de hele populatie', 'Als conditieprobleem, met extra inspecties van de moffen'],
+          options: ['Als losse storing, die je telkens opnieuw repareert', 'Als capaciteitsprobleem, op te lossen met een zwaardere kabel', 'Als typeprobleem, met een programma voor de hele populatie', 'Als conditieprobleem, met extra inspecties van het moftype'],
           answer: 'Als typeprobleem, met een programma voor de hele populatie',
           why: 'Een bekende zwakte in een type pak je aan voor elk exemplaar van dat type, niet één voor één.',
         },
@@ -1384,8 +1706,8 @@ export default {
         },
         {
           q: 'De energietransitie maakt dat veel kabels en stations te klein worden in plaats van te oud. Wat verandert dat aan de vervangingsbeslissing?',
-          options: ['Je vervangt ze pas als ze 50 jaar oud zijn', 'Capaciteit wordt de drijfveer, en je vervangt ze door een zwaardere variant', 'Je laat ze staan tot ze falen, want ze zijn niet oud', 'Je vervangt ze zonder risicoafweging, omdat het toch moet'],
-          answer: 'Capaciteit wordt de drijfveer, en je vervangt ze door een zwaardere variant',
+          options: ['Je vervangt ze pas zodra ze 50 jaar oud zijn', 'Capaciteit wordt de drijfveer en je vervangt door een zwaardere', 'Je laat ze staan tot ze falen, want ze zijn niet oud', 'Je vervangt ze zonder risicoafweging, omdat het toch moet'],
+          answer: 'Capaciteit wordt de drijfveer en je vervangt door een zwaardere',
           why: 'Met de energietransitie wordt veel vervanging gedreven doordat assets te klein zijn, niet te oud. Dat verandert waarmee je ze vervangt en wanneer.',
         },
       ],
@@ -1440,6 +1762,12 @@ export default {
           teach: [
             'Elke onderbreking wordt geregistreerd: oorzaak, getroffen asset, aantal klanten, duur. Die storingsregistratie (outage registration) voedt het jaarlijkse rapport van Netbeheer Nederland over de betrouwbaarheid van de netten, en vooral de eigen analyses.\n\nDe kwaliteit hangt af van wat de monteur ’s nachts invult. “Oorzaak onbekend” bij een derde van de storingen maakt elke analyse blind. Vraag: “Hoeveel storingen hebben een bekende oorzaak?”',
           ],
+          why: [
+            'Een analyse kan alleen groeperen op wat is vastgelegd. Staat de oorzaak niet of als onbekend in het systeem, dan valt die storing in een restgroep en zie je niet welke oorzaak de minuten kost.',
+          ],
+          simpler: [
+            'Een kasboek waarin alle uitgaven onder overig staan, vertelt je niets. Je ziet dat het geld weg is, maar niet waarheen. Pas als je opschrijft waaraan je het uitgeeft, zie je waar je kunt besparen. Zo is een storing met een bekende oorzaak waardevol voor de analyse.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1447,6 +1775,12 @@ export default {
           title: 'Twee pareto’s: aantallen en minuten',
           teach: [
             'Maak twee pareto’s: storingen per oorzaak, en klantminuten per oorzaak en per streng. Die geven vaak een ander beeld. Graafschade, een graafmachine die een kabel raakt, is de grootste externe oorzaak en komt vaak voor, maar raakt meestal één LS-kabel. Een mof die faalt in een MS-ring kost veel meer minuten.\n\nGraafschade voorkom je samen met aannemers en gemeenten: de KLIC-melding is verplicht onder de WIBON, de wet over informatie van kabels en leidingen, maar handgraven bij kabels gebeurt niet altijd.',
+          ],
+          why: [
+            'Het aantal storingen telt elke storing even zwaar, klantminuten wegen mee hoeveel klanten hoe lang geraakt zijn. Een frequente kleine oorzaak en een zeldzame grote oorzaak staan daardoor op een andere plek in de lijst.',
+          ],
+          simpler: [
+            'Krasjes op je telefoonscherm komen vaak voor en storen nauwelijks. Een gebarsten scherm gebeurt zelden, maar dan doet niets het meer. Tel je alleen hoe vaak iets gebeurt, dan wint het krasje. Kijk je naar hoeveel hinder het geeft, dan wint het gebarsten scherm.',
           ],
           ask: ['r1'],
         },
@@ -1456,6 +1790,12 @@ export default {
           teach: [
             'Een herhaalstoring is dezelfde faalwijze op dezelfde asset die terugkomt, een teken dat de grondoorzaak niet is opgelost. Zie je meerdere storingen in moffen van één type, dan is het een typeprobleem voor het assetmanagement, niet langer een reparatie.\n\nGemiddelden verbergen de slechtst bediende klanten: klanten die vaak of lang zonder stroom zitten, meestal aan één lange streng. Een regio met een prima SAIDI kan een dorp hebben dat vier keer per jaar uitvalt.',
           ],
+          why: [
+            'Komt dezelfde fout op dezelfde plek terug, dan is de oorzaak nog niet weggenomen. Een gemiddelde telt alle klanten bij elkaar, dus een paar klanten met veel storingen verdwijnen erin.',
+          ],
+          simpler: [
+            'Een rivier die gemiddeld tot de knie komt, kan toch een diepe plek hebben waar je verdrinkt. Het gemiddelde mengt ondiep en diep. Zo is het ook met uitvalminuten: een regio kan goed scoren, terwijl een dorp er steeds uit ligt.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1464,13 +1804,25 @@ export default {
           teach: [
             'Geplande uitvalminuten zijn inmiddels groter dan ongeplande: in 2025 27,2 tegen 23,4 minuten per klant, in 2024 nog 23,3 tegen 23,9 (Netbeheer Nederland). Met meer verzwaring en vervanging stijgt het geplande deel vanzelf.\n\nTegenmiddelen: bundelen in één onderbreking, een aggregaat inzetten zodat klanten stroom houden tijdens het werk, en waar het kan schakelen zonder onderbreking. Het is een afweging tussen kosten, werk dat sneller af is, en minuten voor klanten.',
           ],
+          why: [
+            'Vervangen en verzwaren kan alleen met een kabel die tijdelijk uit bedrijf is, dus meer werk geeft meer geplande onderbrekingen. Bundelen en een aggregaat verkorten of verbergen die uitval.',
+          ],
+          simpler: [
+            'Om het spoor te vernieuwen, rijden er tijdens de werkzaamheden geen treinen. Hoe meer spoor wordt vervangen, hoe vaker een stuk dicht is. Je vernieuwt dus voor de toekomst en betaalt met hinder nu. Een busverbinding of werk buiten de spits beperkt de last.',
+          ],
           ask: ['r3'],
         },
         {
           id: 'review',
           title: 'De lerende evaluatie',
           teach: [
-            'Na een grote storing helpt een lerende evaluatie (learning review): wat gebeurde er, wat wisten mensen op dat moment, wat werkte en wat niet? Zonder schuld te zoeken, anders hoor je de helft niet; de module Veilig werken op de vloer en in het station behandelt die cultuur.\n\nDe uitkomst hoort in de planning: meer op afstand bedienbare stations op de strengen met de meeste minuten (zie Schakelinstallaties en beveiliging), een programma voor een moftype, afspraken met een gemeente over graafwerk.',
+            'Na een grote storing helpt een lerende evaluatie (learning review): wat gebeurde er, wat wisten mensen op dat moment, wat werkte en wat niet? Zonder schuld te zoeken, anders hoor je de helft niet.\n\nDe uitkomst hoort in de planning: meer op afstand bedienbare stations op de strengen met de meeste minuten, een programma voor een moftype, afspraken met een gemeente over graafwerk.',
+          ],
+          why: [
+            'Mensen vertellen alleen wat er echt gebeurde als ze niet bang zijn voor straf. Zonder schuld te zoeken krijg je het hele verhaal, en alleen daarmee vind je een oorzaak die je in de planning of de assets kunt aanpakken.',
+          ],
+          simpler: [
+            'Na een grote oefening bespreekt de brandweer wat er gebeurde: wat zagen we, wat dachten we, wat werkte. Wijst de commandant een schuldige aan, dan zwijgt iedereen. Wijst niemand iemand aan, dan komt het volledige verhaal op tafel. De uitkomst gaat daarna in het draaiboek, niet in een la.',
           ],
           example: {
             kind: 'faded',
@@ -1485,15 +1837,15 @@ export default {
       recall: [
         {
           q: 'Bij een groot deel van de storingen in een regio staat als oorzaak “onbekend” geregistreerd. Wat is daarvan het belangrijkste gevolg voor de analyse?',
-          options: ['De klantminuten per oorzaak worden te hoog berekend', 'De storingen tellen niet mee in het jaarrapport', 'Je ziet niet waar de minuten vandaan komen, dus de analyse wordt blind', 'De monteurs krijgen de schuld van de onbekende storingen'],
-          answer: 'Je ziet niet waar de minuten vandaan komen, dus de analyse wordt blind',
+          options: ['De klantminuten per oorzaak worden te hoog berekend', 'De storingen tellen niet mee in het jaarrapport van Netbeheer Nederland', 'Je ziet niet waar de minuten vandaan komen, dus de analyse is blind', 'De monteurs krijgen de schuld van de onbekende storingen'],
+          answer: 'Je ziet niet waar de minuten vandaan komen, dus de analyse is blind',
           why: 'Wat de monteur ’s nachts invult, bepaalt de kwaliteit van elke analyse. Is de oorzaak vaak onbekend, dan kun je niet zien waar de winst zit.',
         },
         {
-          q: 'Waarom kijk je naar klantminuten per oorzaak en niet alleen naar het aantal storingen?',
-          options: ['Klantminuten zijn nauwkeuriger geregistreerd dan het aantal storingen', 'Een oorzaak met weinig storingen kan de meeste minuten kosten', 'Het aantal storingen dient voor de monteursplanning, niet voor analyse', 'Graafschade is de grootste oorzaak, dus daar zit de winst'],
-          answer: 'Een oorzaak met weinig storingen kan de meeste minuten kosten',
-          why: 'Een MS-storing raakt veel meer klanten dan een LS-storing; het aantal alleen zegt niet waar de winst zit.',
+          q: 'Graafschade is de grootste externe oorzaak van storingen. Waarom hoeft dat niet de oorzaak met de meeste klantminuten te zijn?',
+          options: ['Graafschade wordt meestal binnen enkele minuten hersteld', 'Klantminuten tellen externe schade niet mee', 'Het raakt vaak een LS-kabel, dus weinig klanten', 'Graafschade komt vooral voor in MS-ringen'],
+          answer: 'Het raakt vaak een LS-kabel, dus weinig klanten',
+          why: 'Graafschade raakt meestal één LS-kabel en dus weinig klanten, terwijl een mof die faalt in een MS-ring veel meer klantminuten kost. Het aantal storingen alleen zegt niet waar de winst zit.',
         },
         {
           q: 'Een regio heeft een goede SAIDI, maar één dorp valt vier keer per jaar uit. Hoe heet die groep?',
@@ -1569,7 +1921,13 @@ export default {
           id: 'what',
           title: 'Wat congestiemanagement is',
           teach: [
-            'Congestiemanagement betekent afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. De module Het elektriciteitsnet legt uit waarom het net vol zit, Netplanning en de energietransitie welke contractvormen er zijn. Deze les gaat over het dagelijkse werk.\n\nBij veel netbeheerders zit daarvoor een team naast het bedrijfsvoeringscentrum. Het voorspelt elke dag de belasting voor morgen, per station en per kwartier, en grijpt in waar die boven de grens komt.',
+            'Congestiemanagement betekent afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. Deze les gaat over het dagelijkse werk.\n\nBij veel netbeheerders zit daarvoor een team naast het bedrijfsvoeringscentrum. Het voorspelt elke dag de belasting voor morgen, per station en per kwartier, en grijpt in waar die boven de grens komt.',
+          ],
+          why: [
+            'Een kabel is zwaar belast in een paar uur van de dag. Verschuif je het gebruik in die uren naar elders, dan draagt dezelfde kabel meer klanten, omdat de piek lager wordt zonder dat er iets bijgebouwd wordt.',
+          ],
+          simpler: [
+            'Na afloop van een wedstrijd wil een heel stadion tegelijk door de uitgangen, en dan stokt het. Vertrekt een deel later, omdat het nog iets drinkt of de ploeg wil groeten, dan is dezelfde uitgang genoeg. Zo spreidt congestiemanagement de piek, zodat dezelfde kabel meer huizen kan dragen.',
           ],
           ask: ['r4'],
         },
@@ -1579,6 +1937,12 @@ export default {
           teach: [
             'Het eerste middel is redispatch: productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten. Dat gaat via GOPACS, het gezamenlijke platform van TenneT en de regionale netbeheerders, sinds 2019.\n\nDe netbeheerder zet een vraag uit. Een partij binnen het gebied biedt aan om minder af te nemen of minder in te voeden, via een handelsplatform dat op GOPACS is aangesloten, zoals ETPA of EPEX SPOT. GOPACS koppelt dat aan een tegengestelde order buiten het gebied, zodat de landelijke balans gelijk blijft.',
           ],
+          why: [
+            'In het hele net moet productie en verbruik elk moment gelijk zijn. Verschuif je dus binnen het knelpunt iets, dan moet buiten het knelpunt precies het omgekeerde gebeuren, anders raakt de landelijke balans uit evenwicht.',
+          ],
+          simpler: [
+            'Een schip ligt scheef als er te veel gewicht aan de linkerkant zit. De bemanning pompt ballastwater van die kant naar de andere kant. Het schip blijft even zwaar, alleen de verdeling verandert. Zo verplaatst redispatch stroom van binnen naar buiten het knelpunt.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1586,6 +1950,12 @@ export default {
           title: 'CSP en capaciteitscontract',
           teach: [
             'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; sinds mei 2026 heeft het capaciteitssturingscontract (CSC) het grotendeels vervangen. Dat is zekerder dan hopen op biedingen.',
+          ],
+          why: [
+            'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en krijgt de klant er vooraf voor betaald. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
+          ],
+          simpler: [
+            'Een bedrijf houdt een loodgieter op afroep voor een vast bedrag, zodat die komt als het misgaat. Je betaalt ook als er niets gebeurt, maar je weet dat er hulp is. Een bod op een marktplaats is goedkoper, maar niemand garandeert dat iemand reageert. Zo werkt een contract naast redispatch.',
           ],
           ask: ['r2', 'r3', 'c0'],
         },
@@ -1595,6 +1965,12 @@ export default {
           teach: [
             'Wat als de biedingen te duur zijn? Dan mag de netbeheerder, volgens de regels in de Systeemcode, overstappen op een gereguleerde vergoeding in plaats van de marktprijs. Netbeheer Nederland noemt dat niet-marktgebaseerd congestiemanagement.\n\nEen typische fout in de praktijk: een prognose die alleen op vorig jaar leunt, terwijl er sinds dit voorjaar een laadplein en drie warmtepompen bij zijn gekomen. Vraag het team: “Hoe vaak klopte de prognose van gisteren voor vandaag?”',
           ],
+          why: [
+            'Zijn er maar weinig partijen in een klein gebied, dan kan een bieder een hoge prijs vragen, want de netbeheerder heeft die nodig. Een vooraf vastgestelde vergoeding sluit die prijsdruk uit.',
+          ],
+          simpler: [
+            'Als er op een veiling maar een bieder is, kan die elke prijs noemen, want de verkoper heeft die bieder nodig. Dan stelt de organisator een vaste prijs vast. Zo gaat het ook als een gebied weinig aanbieders van flexibiliteit heeft: de netbeheerder stapt dan over op een vaste vergoeding.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1602,6 +1978,12 @@ export default {
           title: 'De dagelijkse cyclus',
           teach: [
             'De dagelijkse cyclus: prognose voor morgen, beslissen of er een tekort is, flexibiliteit inkopen of afroepen, de belasting in de gaten houden, en achteraf controleren of de klant echt leverde en afrekenen.\n\nDat is werk met deadlines: biedingen moeten op tijd binnen zijn, en een afroep onder een contract moet vóór een afgesproken tijdstip. Een team dat dit soepel doet, kan meer klanten op hetzelfde net toelaten.',
+          ],
+          why: [
+            'Elke stap gebruikt het resultaat van de vorige: zonder prognose geen tekort, zonder tekort geen inkoop. En markten sluiten op vaste tijden, dus een stap die te laat is, valt buiten de handel.',
+          ],
+          simpler: [
+            'Een strandtent kijkt de avond ervoor naar de weersverwachting en beslist hoeveel personeel en voorraad er nodig zijn. Overdag kijkt de eigenaar of het klopt, en achteraf rekent de eigenaar af. Bestelt de tent te laat, dan is de groothandel dicht. Zo is de cyclus van het congestieteam een keten van tijdgebonden stappen.',
           ],
           example: {
             kind: 'worked',
@@ -1614,8 +1996,8 @@ export default {
       recall: [
         {
           q: 'De biedingen voor redispatch in een gebied zijn te duur. Wat mag de netbeheerder dan volgens de regels in de Systeemcode doen?',
-          options: ['De biedingen weigeren en de klant op de wachtrij zetten', 'Overstappen op een gereguleerde vergoeding in plaats van de marktprijs', 'De transformator binnen een week laten vervangen', 'Het GOPACS-platform voor dat gebied sluiten'],
-          answer: 'Overstappen op een gereguleerde vergoeding in plaats van de marktprijs',
+          options: ['De biedingen weigeren en de klant op de wachtrij zetten', 'Overstappen op een gereguleerde vergoeding, niet de marktprijs', 'De transformator binnen een week laten vervangen', 'Het GOPACS-platform voor dat gebied sluiten'],
+          answer: 'Overstappen op een gereguleerde vergoeding, niet de marktprijs',
           why: 'Zijn de biedingen te duur, dan mag de netbeheerder een gereguleerde vergoeding gebruiken in plaats van de marktprijs. Netbeheer Nederland noemt dat niet-marktgebaseerd congestiemanagement.',
         },
         {
@@ -1638,8 +2020,8 @@ export default {
         },
         {
           q: 'Welke omschrijving past bij congestiemanagement?',
-          options: ['Een transformator zwaarder maken zodat het net minder vol zit', 'Klanten van het net afkoppelen als het te druk wordt', 'Een nieuw onderstation bouwen zodat de piek past', 'Afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit'],
-          answer: 'Afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit',
+          options: ['Een transformator zwaarder maken zodat het net minder vol zit', 'Klanten van het net afkoppelen zodra het te druk wordt', 'Een nieuw onderstation bouwen zodat de piek erin past', 'Afname of invoeding op pieken sturen, met contracten en flexibiliteit'],
+          answer: 'Afname of invoeding op pieken sturen, met contracten en flexibiliteit',
           why: 'Congestiemanagement stuurt afname of invoeding op piekmomenten met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. Verzwaren is wat het overbrugt.',
         },
         {
@@ -1680,7 +2062,7 @@ export default {
       },
       sayIt: 'Leg een collega van de klantenservice in 60 seconden uit wat er gebeurt als het congestieteam morgen een tekort ziet.',
       terms: [
-        { term: 'Congestiemanagement', def: 'Afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen.' },
+        { term: 'Congestiemanagement', def: 'Afname of invoeding op pieken sturen, met contracten en flexibiliteit, zodat er meer klanten op een vol net passen.' },
         { term: 'GOPACS', def: 'Het gezamenlijke platform van de Nederlandse netbeheerders om flexibiliteit tegen congestie in te kopen, vooral als redispatch.' },
         { term: 'Redispatch', def: 'Productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten.' },
         { term: 'CSP', def: 'Congestion service provider: een partij die het flexibele vermogen van klanten bundelt en aanbiedt voor congestiemanagement.' },
@@ -1706,6 +2088,12 @@ export default {
           teach: [
             'Als de vraag naar transport groter wordt dan het net kan dragen, spreekt de netbeheerder eerst van transportschaarste: de verwachte piek, inclusief toegezegde capaciteit en groei, is groter dan wat het net kan dragen.\n\nVoordat er een wachtrij komt, doet hij een congestieonderzoek (congestion study): kan congestiemanagement het tekort oplossen, en hoeveel ruimte maakt dat vrij? Hij kondigt het onderzoek aan en vraagt klanten in het gebied om hun flexibel vermogen.',
           ],
+          why: [
+            'Een net moet nu en straks genoeg ruimte hebben. Toegezegde capaciteit telt mee, ook als klanten er nog geen gebruik van maken, want zodra ze aansluiten komt hun piek erbij op dezelfde kabel.',
+          ],
+          simpler: [
+            'Een hotel dat meer boekingen heeft aangenomen dan er kamers zijn, merkt het pas als alle gasten komen. De kamers zijn vandaag nog leeg, maar de boekingen tellen al mee. Zo telt de netbeheerder toegezegde capaciteit mee in de verwachte piek.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1713,6 +2101,12 @@ export default {
           title: 'Vrijwillig flexibel vermogen',
           teach: [
             'Flexibel vermogen is vermogen dat een klant op afroep kan verschuiven of verlagen: een koelhuis dat een uur later koelt, een batterij, een fabriek met een gasketel als reserve. Volgens Netbeheer Nederland worden klanten met een aansluiting boven 500 kW gevraagd om aan te bieden; ze bepalen zelf hoeveel en tegen welke prijs.\n\nPas als er te weinig vrijwillig aanbod is, volgt verplichte deelname.',
+          ],
+          why: [
+            'De klant kent de eigen processen en weet het best wat verschuifbaar is en wat dat kost. Door eerst te vragen komt het goedkoopste aanbod boven, en pas als dat tekortschiet is dwang nodig.',
+          ],
+          simpler: [
+            'Als de buurt een opruimdag organiseert, vraag je eerst wie wil meedoen. Wie zich opgeeft, weet zelf welk werk past: harken, tillen of koffie schenken. Komen er te weinig vrijwilligers, dan wijs je buren aan. Zo vraagt de netbeheerder eerst om vrijwillig flexibel vermogen en verplicht pas daarna.',
           ],
           ask: ['r4'],
         },
@@ -1722,6 +2116,12 @@ export default {
           teach: [
             'Verplichte deelname: in een congestiegebied kan de netbeheerder klanten met een aansluiting vanaf 1 MW verplichten om mee te doen; hij legt zelf de ondergrens vast. Bedrijven met 60 MW of meer gecontracteerd vermogen doen altijd mee, ook buiten congestiegebieden. Bedrijven in de vitale infrastructuur zijn vrijgesteld.\n\nOok verplicht bepaalt de klant zelf zijn prijs. In principe biedt hij al zijn gecontracteerd vermogen aan; een afnemer die dat niet kan, legt schriftelijk uit waarom. Producenten krijgen drie maanden voor een aanbod, afnemers zes.',
           ],
+          why: [
+            'De grootste aansluitingen hebben de meeste verschuifbare belasting, dus een grens op aansluitgrootte haalt het meeste vermogen met de minste klanten. Vitale bedrijven zijn vrijgesteld omdat hun werk niet mag stoppen.',
+          ],
+          simpler: [
+            'Bij droogte geldt een sproeiverbod. De regel begint bij de grote verbruikers, want een sportveld verbruikt veel meer dan de tuinen van losse bewoners. Een ziekenhuis mag wel doorgaan met water, want dat kan niet stoppen. Zo verplicht de netbeheerder de grootste aansluitingen eerst en laat vitale bedrijven vrij.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1730,6 +2130,12 @@ export default {
           teach: [
             'De uitkomst. Is congestiemanagement mogelijk, dan maakt het capaciteit vrij die de netbeheerder via de wachtrij uitgeeft, volgens de regels voor maatschappelijk prioriteren. Is het niet mogelijk, dan staat in het rapport waarom, en wanneer de verzwaring klaar is.\n\nZijn de prijzen van het aanbod onredelijk hoog, dan krijgen klanten een gereguleerde vergoeding: een vaste, wettelijk bepaalde prijs in plaats van hun eigen bod.',
           ],
+          why: [
+            'Maakt congestiemanagement ruimte vrij, dan kan die ruimte in de bestaande volgorde aan wachtende klanten worden gegeven. Lukt het niet, dan moeten klanten weten waarom en tot wanneer, zodat ze zelf kunnen plannen.',
+          ],
+          simpler: [
+            'Een gemeente met te weinig parkeerplekken zet bewoners op een wachtlijst. Maakt een nieuwe parkeergarage plekken vrij, dan gaan die naar de bovenste op de lijst. Lukt het niet, dan krijgt iedereen te horen waarom en tot wanneer er gewacht moet worden.',
+          ],
           ask: ['r2', 'r3', 'c0'],
         },
         {
@@ -1737,6 +2143,12 @@ export default {
           title: 'Hoe betrouwbaar is flex',
           teach: [
             'Waar experts over discussiëren: hoe betrouwbaar is aangeboden flexibiliteit? Een bedrijf dat op papier 2 MW kan minderen, doet dat misschien niet op een koude dinsdag in januari met een volle orderportefeuille.\n\nEen goed onderzoek kijkt daarom niet alleen naar het totaal aangeboden, maar naar wat er op het piekmoment zeker is. Vraag het team: “Hoeveel van het aangeboden vermogen hebben we vorige winter echt zien leveren?”',
+          ],
+          why: [
+            'Flexibiliteit werkt alleen als iemand op het piekmoment echt minder gebruikt. Op een koude dag is de eigen vraag van het bedrijf het hoogst, dus de belofte op papier is precies dan het zwakst.',
+          ],
+          simpler: [
+            'Een collega belooft je een powerbank te lenen. Op de dag dat jij de powerbank nodig hebt, is die van de collega zelf leeg of nodig voor eigen gebruik. Tel dus alleen mee wat op het piekmoment zeker beschikbaar is, en niet alles wat op papier kan.',
           ],
           example: {
             kind: 'worked',
@@ -1780,8 +2192,8 @@ export default {
         },
         {
           q: 'Waarom kijkt een goed congestieonderzoek naar wat er op het piekmoment zeker is, en niet naar het totaal aangeboden vermogen?',
-          options: ['Omdat het totaal aangeboden vermogen wettelijk niet openbaar mag zijn', 'Omdat een bedrijf dat op papier 2 MW kan minderen dat op een koude, drukke dag misschien niet doet', 'Omdat de gereguleerde vergoeding voor het zekere deel geldt', 'Omdat het piekmoment bepaalt hoeveel de klant per megawatt krijgt'],
-          answer: 'Omdat een bedrijf dat op papier 2 MW kan minderen dat op een koude, drukke dag misschien niet doet',
+          options: ['Omdat het totaal aangeboden vermogen wettelijk niet openbaar mag zijn', 'Omdat een bod op papier op een koude dag kan wegvallen', 'Omdat de gereguleerde vergoeding voor het zekere deel geldt', 'Omdat het piekmoment bepaalt hoeveel de klant per megawatt krijgt'],
+          answer: 'Omdat een bod op papier op een koude dag kan wegvallen',
           why: 'Aangeboden flexibiliteit is niet gelijk aan geleverde flexibiliteit. Daarom telt wat er op het piekmoment zeker is, en kijk je hoeveel er vorige winter echt werd geleverd.',
         },
       ],
@@ -1836,6 +2248,12 @@ export default {
           teach: [
             'De prognose (forecast) is het begin van alles: de verwachte belasting per station per kwartier voor morgen, uit gemeten kwartierwaarden, het weer, de dag van de week en wat klanten hebben opgegeven.\n\nTe laag, en het station raakt overbelast; te hoog, en je betaalt voor flexibiliteit die niet nodig was. Een goede desk meet elke dag hoe ver de prognose ernaast zat, per station, en leert ervan.',
           ],
+          why: [
+            'De verwachte belasting volgt uit eerdere metingen op dat station, aangepast voor weer, weekdag en opgaven van klanten. Een afwijking werkt direct door: te laag laat het station overbelast raken, te hoog koopt flex die niemand nodig had.',
+          ],
+          simpler: [
+            'Een supermarkt bestelt voor het weekend op basis van wat er de weken ervoor werd verkocht en wat het weer wordt. Bestelt de winkel te weinig, dan zijn de schappen leeg. Te veel, en het ligt te bederven. Zo wil de congestiedesk een prognose die klopt.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1843,6 +2261,12 @@ export default {
           title: 'Inzet: vraag en afroep',
           teach: [
             'Dan de inzet. Via GOPACS zet het team een vraag uit voor een periode, een gebied en een richting. Voor klanten met een capaciteitscontract (CBC of CSC) volgt een afroep (call-off): het verzoek om voor een bepaalde periode onder de afgesproken grens te blijven, vóór een afgesproken tijdstip.\n\nIntraday kan de desk bijsturen als de prognose verschuift. Tijdens de piek kijkt het bedrijfsvoeringscentrum mee naar de echte belasting.',
+          ],
+          why: [
+            'De vraag op GOPACS legt periode, gebied en richting vast, en een afroep geldt voor een afgesproken periode; zo weet elke partij wat er wanneer moet gebeuren. De prognose schuift tijdens de dag, dus bijsturen houdt het plan op koers.',
+          ],
+          simpler: [
+            'Een thermostaat krijgt een gewenste temperatuur en kijkt steeds of het in huis klopt. Wordt het kouder dan verwacht, dan stookt de ketel bij. Zo zet de desk vooraf een plan uit en stuurt bij als de prognose verschuift, terwijl het bedrijfsvoeringscentrum de echte belasting in de gaten houdt.',
           ],
           ask: ['r5'],
         },
@@ -1852,6 +2276,12 @@ export default {
           teach: [
             'Achteraf de controle. De baseline is wat de klant zonder afroep zou hebben afgenomen of ingevoed. Geleverd is baseline min meting; de leveringsgraad (delivery rate) is geleverd gedeeld door besteld.\n\nEen baseline is een schatting, en daar zit de discussie. Een klant die op de dagen vóór een afroep extra afneemt, krijgt een hogere baseline en lijkt meer te leveren dan hij deed. Netbeheerders gebruiken daarom vaste regels en kijken naar patronen.',
           ],
+          why: [
+            'Je kunt niet meten hoeveel er niet is afgenomen, alleen wat er is gemeten. Daarom is geleverd het verschil met wat je zonder afroep verwacht had, en dat verwachte getal is een schatting die iemand kan beïnvloeden.',
+          ],
+          simpler: [
+            'Wie wil weten hoeveel kilo een dieet heeft opgeleverd, vergelijkt het gewicht met wat het zonder dieet zou zijn. Dat gewicht kun je niet wegen, alleen schatten. Eet iemand voor de start extra, dan lijkt het afvallen groter dan het is. Zo werkt de baseline bij een afroep.',
+          ],
           ask: ['r1', 'r0'],
         },
         {
@@ -1860,6 +2290,12 @@ export default {
           teach: [
             'Inc-dec is het risico dat een partij zijn plan zo inricht dat hij betaald wordt om een knelpunt op te lossen dat hij zelf veroorzaakt: eerst veel invoeding opgeven in een vol gebied, dan geld krijgen om die weer terug te nemen. Experts en toezichthouders letten erop; voorkomen doe je met regels voor biedingen en met toezicht op opvallende patronen.\n\nEen ander risico is te weten komen dat je flexibiliteit er niet is op de dag zelf.',
           ],
+          why: [
+            'De vergoeding hangt aan het oplossen van een knelpunt. Kan een partij dat knelpunt eerst zelf vergroten met het eigen plan, dan loont het om het probleem te maken: wie het veroorzaakt, krijgt er ook voor betaald.',
+          ],
+          simpler: [
+            'Een winkel zet de prijs eerst hoog en geeft daarna een grote korting. Klanten denken een koopje te hebben, maar de prijs was nooit zo hoog. Zo werkt inc-dec: een partij creëert zelf het probleem en laat zich betalen voor de oplossing.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1867,6 +2303,12 @@ export default {
           title: 'Veldwerk en KPI’s',
           teach: [
             'Congestiemanagement en het werk in het veld raken elkaar. Een geplande onderbreking voor een verzwaring kan een station tijdelijk minder sterk maken, en dan is er juist meer flexibiliteit nodig. Een goede desk zit dus in het weekoverleg met de planning.\n\nKPI’s die ertoe doen: hoe ver de prognose ernaast zat, de leveringsgraad, de kosten per vermeden overbelasting, en hoe vaak het station toch boven de grens kwam. Vraag: “Hoe vaak kwam het station vorige maand boven de grens, ondanks inzet?”',
+          ],
+          why: [
+            'Wordt een kabel of station tijdelijk uit bedrijf genomen voor werk, dan kan het net minder dragen dan normaal. In die uren is meer flexibiliteit nodig, dus de desk moet weten wanneer het werk valt.',
+          ],
+          simpler: [
+            'In een pretpark staat een attractie in onderhoud, en dan lopen alle bezoekers naar de andere attracties, die daardoor drukker worden. Een goede parkmanager weet dat vooraf en zet extra personeel bij de andere. Zo overlegt de desk met de planning over werk dat het net tijdelijk zwakker maakt.',
           ],
           example: {
             kind: 'faded',
@@ -1880,14 +2322,14 @@ export default {
       said: 'Wat engineers zeggen: “Hij zou vier megawatt minderen, het werden er drie. En onze prognose zat ook nog anderhalf te laag.”',
       recall: [
         {
-          q: 'Een klant moest volgens de afroep een deel van zijn verbruik terugbrengen en leverde maar driekwart daarvan. Wat vertelt zijn leveringsgraad de desk?',
-          options: ['Hoeveel de klant per megawatt aan de afroep heeft verdiend', 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt', 'Hoeveel flexibiliteit de klant maximaal kan aanbieden in het gebied', 'Hoe nauwkeurig de prognose voor het station was'],
-          answer: 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt',
-          why: 'De leveringsgraad is geleverd gedeeld door besteld. Een klant die maar driekwart levert, vraagt om een veiligheidsmarge op zijn levering.',
+          q: 'Een klant moest volgens de afroep een deel van het verbruik terugbrengen en leverde maar de helft daarvan. Wat vertelt de leveringsgraad de desk?',
+          options: ['Hoeveel de klant per megawatt aan de afroep heeft verdiend', 'Hoeveel van de bestelde flexibiliteit echt is geleverd', 'Hoeveel flexibiliteit de klant maximaal kan aanbieden in het gebied', 'Hoe nauwkeurig de prognose voor het station was'],
+          answer: 'Hoeveel van de bestelde flexibiliteit echt is geleverd',
+          why: 'De leveringsgraad is geleverd gedeeld door besteld. Een klant die maar de helft levert, vraagt om een veiligheidsmarge op de levering.',
         },
         {
           q: 'De netbeheerder en een klant twisten over hoeveel flexibiliteit er na een afroep werkelijk is geleverd. Waarom zit die discussie meestal bij de baseline?',
-          options: ['Omdat TenneT hem eenmaal per jaar centraal vaststelt voor het hele land', 'Omdat het een schatting is die een klant kan beïnvloeden', 'Omdat de meter van de klant en die van het station andere waarden geven', 'Omdat hij per kwartier verandert en dat moeilijk te volgen is'],
+          options: ['Omdat de baseline eenmaal per jaar centraal wordt vastgesteld', 'Omdat het een schatting is die een klant kan beïnvloeden', 'Omdat de meter van de klant en die van het station andere waarden geven', 'Omdat hij per kwartier verandert en dat moeilijk te volgen is'],
           answer: 'Omdat het een schatting is die een klant kan beïnvloeden',
           why: 'Wat een klant zonder afroep had gedaan, meet je niet; je schat het, en wie de dagen ervoor meer afneemt, lijkt meer te leveren.',
         },
@@ -1905,8 +2347,8 @@ export default {
         },
         {
           q: 'De prognose van de congestiedesk voor morgen blijkt achteraf te laag te zijn geweest. Wat is daarvan het gevolg?',
-          options: ['De desk betaalt voor flexibiliteit die niet nodig was', 'De baseline van de klanten wordt daardoor automatisch hoger', 'Het station raakt overbelast, want er is te weinig flexibiliteit ingekocht', 'De leveringsgraad van de klanten daalt'],
-          answer: 'Het station raakt overbelast, want er is te weinig flexibiliteit ingekocht',
+          options: ['De desk betaalt voor flexibiliteit die niet nodig was', 'De baseline van de klanten wordt daardoor hoger', 'Het station raakt overbelast door te weinig inkoop', 'De leveringsgraad van de klanten daalt daardoor'],
+          answer: 'Het station raakt overbelast door te weinig inkoop',
           why: 'Een prognose die te laag zit, laat het station overbelast raken omdat er te weinig flexibiliteit is ingekocht. Een prognose die te hoog zit, kost juist geld voor flexibiliteit die niet nodig was.',
         },
         {
@@ -1968,6 +2410,12 @@ export default {
           teach: [
             'Congestiemanagement is een brug, geen eindpunt. De overbruggingsperiode is de tijd tot de verzwaring klaar is; zolang zorgt flexibiliteit ervoor dat klanten niet hoeven te wachten.\n\nDe winst is vrijgespeelde capaciteit: het vermogen dat de netbeheerder dankzij congestiemanagement aan klanten op de wachtrij kan geven. Een fabriek die drie jaar eerder kan elektrificeren, een woonwijk die eerder wordt aangesloten. Dat is wat je afzet tegen de kosten.',
           ],
+          why: [
+            'Flexibiliteit maakt ruimte vrij die nu al aan wachtende klanten kan worden gegeven, terwijl de verzwaring nog onderweg is. Tot die klaar is, zorgt het voor een overbrugging; daarna is het niet meer nodig.',
+          ],
+          simpler: [
+            'Is een brug in aanbouw, dan zet de gemeente een veerpont in. De pont draagt het verkeer in de tussentijd, kost per overtocht geld en verdwijnt als de brug klaar is. Zo overbrugt congestiemanagement de tijd tot de verzwaring: klanten kunnen alvast verder, en het kost iets.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1975,6 +2423,12 @@ export default {
           title: 'Hoe betrouwbaar is de brug',
           teach: [
             'Hoe betrouwbaar is de brug? Flexibiliteit werkt het best bij korte pieken: een paar uur op een zomermiddag met veel zon. Lange winterpieken, uren per avond en dagen achter elkaar, zijn moeilijker: een batterij is na twee uur leeg, en een koelhuis kan niet de hele week later koelen.\n\nDaarom zijn netbeheerders voorzichtig met wat ze uitgeven. Vaak krijgen nieuwe klanten non-firm capaciteit: capaciteit die de netbeheerder mag terugregelen, bijvoorbeeld als de reserve nodig is.',
+          ],
+          why: [
+            'Een batterij heeft een vaste hoeveelheid energie en een proces kan maar even worden uitgesteld. Een korte piek past daarin, een lange niet. Daarom mag de netbeheerder non-firm capaciteit terugregelen, zodat de zekere capaciteit zeker blijft.',
+          ],
+          simpler: [
+            'Een zaklamp met een kleine batterij is prima om even de kelder in te gaan. Moet de zaklamp een hele nacht branden, dan raakt de batterij leeg. Flexibiliteit werkt zo: een korte piek overbrug je makkelijk, een lange winteravond put de energie uit, en processen kunnen ook niet urenlang opschuiven.',
           ],
           ask: ['r1'],
         },
@@ -1984,13 +2438,25 @@ export default {
           teach: [
             'De contracten worden slimmer. In december 2025 nam de ACM het capaciteitssturingscontract (CSC) op in de code: de netbeheerder mag een klant niet alleen vragen minder te gebruiken, maar ook méér in de richting tegengesteld aan de congestie, bijvoorbeeld een batterij die juist laadt als er veel zon wordt ingevoed. Sinds mei 2026 heeft het het CBC grotendeels vervangen; de voorwaarden veranderen nog, dus check de actuele code.\n\nDe ACM zet druk: in juni 2026 maakte ze bindende afspraken met zeven netbeheerders, TenneT inbegrepen, om het net beter te benutten.',
           ],
+          why: [
+            'Bij het capaciteitssturingscontract kan de klant naar beide kanten bewegen: minder gebruiken, of juist meer. Bij een invoedingsknelpunt neemt een batterij bijvoorbeeld het teveel aan zonnestroom op, wat het knelpunt net zo goed verlicht.',
+          ],
+          simpler: [
+            'Het beheer van een stuwmeer kan water vasthouden of juist laten lopen, afhankelijk van wat de rivier nodig heeft. Beide helpen. Een klant met een CSC kan evenzo minder afnemen of juist meer, afhankelijk van waar het net last van heeft.',
+          ],
           ask: ['r2'],
         },
         {
           id: 'reserve',
           title: 'Niet te veel op flex uitgeven',
           teach: [
-            'Een grens die experts noemen: als je te veel capaciteit op flexibiliteit uitgeeft, stapel je risico. Valt op een koude avond een kabel uit en is de reserve al verkocht (N-1, zie Netplanning en de energietransitie), dan heb je geen buffer meer.\n\nDe afweging gaat dus over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid van de flexibiliteit op het piekmoment, en hoeveel reserve het net overhoudt.',
+            'Een grens die experts noemen: als je te veel capaciteit op flexibiliteit uitgeeft, stapel je risico. Valt op een koude avond een kabel uit en is de reserve al verkocht (N-1: het net blijft werken als een onderdeel uitvalt), dan heb je geen buffer meer.\n\nDe afweging gaat dus over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid van de flexibiliteit op het piekmoment, en hoeveel reserve het net overhoudt.',
+          ],
+          why: [
+            'Voor een uitval moet er altijd capaciteit over zijn waarmee een andere route het kan overnemen. Is die reserve als flex uitgegeven, dan blijft er niets over wanneer een kabel op een drukke avond uitvalt.',
+          ],
+          simpler: [
+            'Je auto heeft een reservewiel voor als een band lek raakt. Leen je het uit omdat je het nooit gebruikt, dan sta je langs de weg zodra het gebeurt. Zo is een reserve in het net bedoeld voor een uitval. Geef je die al aan klanten, dan blijft er niets over wanneer een kabel uitvalt.',
           ],
           ask: ['r4'],
         },
@@ -1999,6 +2465,12 @@ export default {
           title: 'Welke KPI’s tellen',
           teach: [
             'KPI’s voor een congestieprogramma: vrijgespeelde MW naar de wachtrij, kosten per vrijgespeelde MW per jaar, leveringsgraad, en hoe vaak het station boven de grens kwam. Euro’s uitgegeven zonder MW vrijgespeeld is het verkeerde doel.\n\nEen fout die je ziet: congestiemanagement als excuus om een verzwaring uit te stellen, tot de flexibiliteit op een winteravond tekortschiet. Vraag: “Wanneer is de verzwaring klaar, en wat doen we als de flex het eerder niet meer haalt?”',
+          ],
+          why: [
+            'Uitgegeven euro’s laten zien wat het kost, niet wat het oplevert. Pas het aantal MW dat naar de wachtrij kan, gedeeld door de kosten, laat zien of het programma loont. De leveringsgraad laat zien of die MW er echt zijn.',
+          ],
+          simpler: [
+            'Een sportschoolabonnement kost een vast bedrag, maar of het de moeite waard is, hangt af van hoe vaak je gaat. Alleen het bedrag zegt niets. Deel je het bedrag door het aantal bezoeken, dan zie je wat een bezoek je kost. Zo toets je een congestieprogramma: euro’s per vrijgespeelde megawatt.',
           ],
           example: {
             kind: 'faded',
@@ -2018,10 +2490,10 @@ export default {
           why: 'Congestiemanagement is een brug, geen eindpunt. Wordt het een excuus om de verzwaring uit te stellen, dan haalt de flexibiliteit op een zware winteravond de piek niet meer en wachten de klanten alsnog.',
         },
         {
-          q: 'Een netbeheerder wil een gebied met flexibiliteit uit een koelhuis en batterijen door de winter helpen, met een piek van vier uur per avond. Waarom is dat minder zeker dan bij een korte zomerpiek?',
-          options: ['Batterijen raken leeg en processen kunnen niet uren schuiven', 'Zonnepanelen leveren in de winter niets, dus de prognose klopt niet', 'De spread op GOPACS is in de winter te hoog om te bieden', 'Er zijn ’s winters minder klanten aangesloten'],
+          q: 'Een netbeheerder wil een gebied met flexibiliteit door een koude januarimaand helpen, met elke avond uren hoge belasting. Waarom is dat minder zeker dan bij een korte zomerpiek?',
+          options: ['Batterijen raken leeg en processen kunnen niet uren schuiven', 'Zonnepanelen leveren in de winter niets, dus de batterijen blijven leeg', 'De flexibiliteit is in de winter te duur om op GOPACS te bieden', 'Er zijn ’s winters minder klanten aangesloten'],
           answer: 'Batterijen raken leeg en processen kunnen niet uren schuiven',
-          why: 'Een batterij levert een paar uur; een piek die elke avond vier uur duurt, vraagt meer dan de meeste flex kan.',
+          why: 'Een batterij levert een paar uur; een piek die elke avond urenlang duurt, vraagt meer dan de meeste flex kan.',
         },
         {
           q: 'Een netbeheerder wil dat een batterij op een zonnige middag juist méér laadt om een invoedingsknelpunt te verlichten. Wat maakt dat mogelijk onder het capaciteitssturingscontract?',
