@@ -2667,6 +2667,34 @@
       "joint",
       "measure",
       "mistakes"
+    ],
+    "pm.stuck.sponsor": [
+      "use",
+      "tasks",
+      "evidence",
+      "rhythm",
+      "mistakes"
+    ],
+    "pm.stuck.smallwins": [
+      "energy",
+      "principle",
+      "plan",
+      "obstacles",
+      "pitfalls"
+    ],
+    "pm.stuck.reset": [
+      "drift",
+      "analysis",
+      "talk",
+      "contract",
+      "uncomfortable"
+    ],
+    "pm.stuck.recovery": [
+      "plan",
+      "scope",
+      "rhythm",
+      "protect",
+      "mistakes"
     ]
   }
 }

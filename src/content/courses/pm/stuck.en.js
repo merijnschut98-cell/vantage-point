@@ -2979,23 +2979,101 @@ export default {
             "Approving the budget on time",
             "Taking part actively and visibly",
             "Choosing the right project manager",
-            "Giving the final presentation himself"
+            "Giving the final presentation in person"
           ],
           "answer": "Taking part actively and visibly",
-          "why": "In every Prosci report since 1998, active and visible sponsorship ranks first."
+          "why": "In the Prosci reports, active and visible sponsorship usually ranks first."
         }
       ],
-      "teach": [
-        "The sponsor is the manager who owns the project: he wants the result, holds the budget and takes the big decisions. When a project is stuck, the sponsor can usually get it moving. But only if you ask for what you need.\n\nJuniors use their sponsor too little, for fear of being a nuisance. A sponsor would rather hear early than late that his project is stuck. His role is set at the start in Plan (Roles and the sponsor) and Intake (Agreements with the sponsor).",
-        "What a sponsor does to get a project moving, in three jobs. Deciding: making choices the team cannot make. Making room: freeing people and hours, letting other priorities give way. Giving air cover: protecting the project against opposition and showing it matters.\n\nAsk concretely, with a name and a date: not “more support”, but “will you say in Monday’s management meeting that the planners are free one day a week?”",
-        "Prosci, the change management firm behind ADKAR from Land (What really drives adoption), has asked large groups of change practitioners since 1998 what determines success. Active and visible sponsorship ranks first in all those reports. They are surveys by a commercial firm, not experiments, but the picture is consistent.\n\nVisible means: coming onto the floor, explaining the goal himself in meetings, asking about progress. A sponsor who only signs is not enough.",
-        "A fixed rhythm helps: a sponsor check-in of twenty minutes, every two weeks. Three questions: what is going well, where are we stuck, what do I need from you? Send one paragraph the day before, starting with the decision you are asking for.\n\nRecord what he commits to, and come back to it. How to escalate through the agreed route is covered in Run (Getting decisions made).",
-        "Typical mistakes: bringing only good news until it is too late; asking for “support” without saying which; working around the sponsor because he is busy.\n\nWhat experts argue about: is an absent sponsor a reason to pause the project? Some say yes: no sponsor, no project. Others first look for a deputy with a mandate. A sharp question for your sponsor: “What do you want to be able to show your boss in three months?”"
+      "parts": [
+        {
+          "id": "use",
+          "title": "Use your sponsor",
+          "teach": [
+            "The sponsor is the manager who owns the project: they want the result, hold the budget and take the big decisions. When a project is stuck, the sponsor can usually get it moving. But only if you ask for what you need.\n\nJuniors use their sponsor too little, for fear of being a nuisance. A sponsor would rather hear early than late that the project is stuck. Their role is set at the start: what they decide, what they free up and how often you talk."
+          ],
+          "why": [
+            "A sponsor can often free a stuck project with a decision, but does not know what you need unless you say so. Whoever waits lets the problem grow while the solution was within reach."
+          ],
+          "simpler": [
+            "Think of a mountaineer who notices the route getting slippery and asks the guide for advice straight away. The guide gladly helps, but only while there is still time to adjust."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "tasks",
+          "title": "What a sponsor does",
+          "teach": [
+            "What a sponsor does to get a project moving, in three jobs. Deciding: making choices the team cannot make. Making room: freeing people and hours, letting other priorities give way. Giving air cover: protecting the project against opposition and showing it matters.\n\nAsk concretely, with a name and a date: not “more support”, but “will you say in Monday’s management meeting that the planners are free one day a week?”"
+          ],
+          "why": [
+            "A sponsor can do three things the team cannot: choose, free up resources and protect the project. A concrete request with name and date lets the sponsor say yes or no, where “more support” asks for nothing."
+          ],
+          "simpler": [
+            "Think of a director of a play. The director chooses which scene is performed, makes sure actors get rehearsal time and defends the play when the audience criticises it."
+          ],
+          "ask": [
+            "r2",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": "Visible sponsorship",
+          "teach": [
+            "Prosci, the change management firm behind ADKAR (a model of how people go through a change), has asked large groups of change practitioners since 1998 what determines success. Active and visible sponsorship usually ranks first in those reports. They are surveys by a commercial firm, not experiments, but the picture is consistent.\n\nVisible means: coming onto the floor, explaining the goal in person in meetings, asking about progress. A sponsor who only signs is not enough."
+          ],
+          "why": [
+            "A sponsor who takes part visibly shows the team and the organisation that the project counts. A signature alone does not. The finding comes from surveys, not experiments, so it is consistent but not proof."
+          ],
+          "simpler": [
+            "Think of a film that many reviewers say has strong acting. It is not an experiment, but when almost all reviews say the same thing, you take it seriously."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "A fixed sponsor rhythm",
+          "teach": [
+            "A fixed rhythm helps: a sponsor check-in of twenty minutes, every two weeks. Three questions: what is going well, where are we stuck, what do I need from you? Send one paragraph the day before, starting with the decision you are asking for.\n\nRecord what they commit to, and come back to it."
+          ],
+          "why": [
+            "A fixed rhythm makes asking normal instead of an exception. With a paragraph beforehand the sponsor can prepare, and recording what was promised turns a conversation into an agreement."
+          ],
+          "simpler": [
+            "Think of a regular session at the physio, short and with the same questions: what is going well, what is stuck, what do I need? Because of the rhythm nobody has to decide whether it is necessary."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 5 at a packaging company. Your project should shorten changeover time on the printing presses. The sponsor is the operations director. The head of engineering was going to free two technicians for four hours a week, but breakdowns keep coming first. You have not spoken to the sponsor since the kick-off.\n\nYou ask for twenty minutes and send one paragraph the day before: “Decision requested: four technician hours a week, fixed in the schedule. Without it we won’t reach the 30% shorter changeover before the summer.”\n\nIn the conversation: what is going well (the first changeover down from 90 to 70 minutes), where it is stuck, what you are asking. He calls the head of engineering while you sit there, and says: “Let’s do this every two weeks.” You put the agreement in an email the same day."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typical mistakes",
+          "teach": [
+            "Typical mistakes: bringing only good news until it is too late; asking for “support” without saying which; working around the sponsor because they are busy.\n\nWhat experts argue about: is an absent sponsor a reason to pause the project? Some say yes: no sponsor, no project. Others first look for a deputy with a mandate. A sharp question for your sponsor: “What do you want to be able to show your boss in three months?”"
+          ],
+          "why": [
+            "Bad news that comes late leaves the sponsor no room to adjust. Asking for “support” without a decision gives nothing to say yes or no to, and going around damages the trust you need."
+          ],
+          "simpler": [
+            "Think of a pupil who only shows the parents the good grades, until the report card arrives. The bad news then comes at the worst possible moment."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 5 at a packaging company. Your project should shorten changeover time on the printing presses. The sponsor is the operations director. The head of engineering was going to free two technicians for four hours a week, but breakdowns keep coming first. You have not spoken to the sponsor since the kick-off.\n\nYou ask for twenty minutes and send one paragraph the day before: “Decision requested: four technician hours a week, fixed in the schedule. Without it we won’t reach the 30% shorter changeover before the summer.”\n\nIn the conversation: what is going well (the first changeover down from 90 to 70 minutes), where it is stuck, what you are asking. He calls the head of engineering while you sit there, and says: “Let’s do this every two weeks.” You put the agreement in an email the same day."
-      },
       "said": "What you hear on projects: “I don’t want to bother him with it. He’s so busy already.”",
       "recall": [
         {
@@ -3015,7 +3093,7 @@ export default {
             "“Would you keep a close eye on the team’s progress?”"
           ],
           "answer": "“Will you say on Monday that the planners are free one day a week?”",
-          "why": "Who, what and when are clear; he can say yes or no."
+          "why": "Who, what and when are clear; they can say yes or no."
         },
         {
           "q": "What is air cover from the sponsor?",
@@ -3038,6 +3116,60 @@ export default {
           ],
           "answer": "Consistent in surveys by a consulting firm",
           "why": "The picture is always the same, but these are surveys by a commercial firm, not experiments."
+        },
+        {
+          "q": "Your project is stuck and the sponsor is busy. What do you do?",
+          "options": [
+            "Ask early for a concrete decision, with name and date",
+            "Wait until you are sure you cannot solve it yourself",
+            "Mention it in the weekly report and wait",
+            "Ask the team to go around the sponsor"
+          ],
+          "answer": "Ask early for a concrete decision, with name and date",
+          "why": "A sponsor who gets a clear question early can free the project with a decision. Waiting lets the problem grow."
+        },
+        {
+          "q": "What is a typical mistake in dealing with your sponsor?",
+          "options": [
+            "Informing the sponsor only when the project can no longer be saved",
+            "Sending a paragraph the day before with the decision you want",
+            "Asking for a decision with a name and date attached",
+            "Recording what the sponsor commits to and coming back to it"
+          ],
+          "answer": "Informing the sponsor only when the project can no longer be saved",
+          "why": "Whoever holds back bad news takes the sponsor out of the game at the moment a decision can still help."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to what the sponsor does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Two departments want a different approach; someone has to choose",
+              "Deciding"
+            ],
+            [
+              "The planners get one day a week free",
+              "Making room"
+            ],
+            [
+              "The sponsor says in the meeting that the project counts",
+              "Giving air cover"
+            ]
+          ],
+          "why": "Deciding is choosing what the team cannot, making room is freeing people and hours, air cover is protecting the project and showing it matters."
+        },
+        {
+          "q": "Put the steps of a good sponsor check-in in order.",
+          "kind": "order",
+          "items": [
+            "Send a paragraph the day before with the decision you want",
+            "Discuss what is going well, where you are stuck and what you need",
+            "Record what the sponsor commits to",
+            "Come back to the commitment"
+          ],
+          "why": "The preparation keeps the talk on the decision, and recording and returning turn the commitment into an agreement."
         }
       ],
       "situation": {
@@ -3099,17 +3231,95 @@ export default {
           "why": "In her diary research, progress in meaningful work was the strongest factor in a good workday."
         }
       ],
-      "teach": [
-        "A stuck project loses energy: people stop coming to meetings, actions get made small or forgotten. A new plan alone does not bring that energy back. What does help: achieving something visible, fast.\n\nTeresa Amabile of Harvard Business School and the psychologist Steven Kramer had 238 people from 26 project teams in seven companies keep a daily diary, nearly 12,000 diary entries in total (The Progress Principle, 2011).",
-        "Their conclusion, the progress principle: of everything that makes a workday good, noticing progress in meaningful work is the strongest, even when the step is small. A setback, in their findings, weighs more heavily than a success of the same size.\n\nA small win is a concrete, visible step that people themselves see as progress: a changeover that really is shorter, a board that works, a week without a cancellation.",
-        "How to plan them. Make the next step so small that it succeeds within one or two weeks. Choose something the people themselves find important, not only the sponsor. And make it visible: on the board, in the start-of-shift meeting, in the weekly update.\n\nIt is the same idea as the quick wins in Intake (The first weeks), now used to restart a team that has lost faith. So choose it for the team, not to impress the steering group.",
-        "Also remove the obstacles that hold people back every day. Amabile and Kramer call what helps the work a catalyst: clear goals, time, help, resources. A technician who waits for a wrench three times a week gets more energy from that wrench than from a speech.\n\nAsk in the stand-up, the short daily meeting: “What held you back yesterday?” and solve one of those the same day.",
-        "Pitfalls: making a small win bigger than it is, because people see through it; doing only easy things that do not bring the goal closer; celebrating without the next step.\n\nWhat experts argue about: the research was on teams in creative knowledge work. Whether it holds as strongly for shop-floor crews is less studied. A sharp question: “What can we finish this week that everyone will see?”"
+      "parts": [
+        {
+          "id": "energy",
+          "title": "Why a plan is not enough",
+          "teach": [
+            "A stuck project loses energy: people stop coming to meetings, actions get made small or forgotten. A new plan alone does not bring that energy back. What does help: achieving something visible, fast.\n\nTeresa Amabile of Harvard Business School and the psychologist Steven Kramer had 238 people from 26 project teams in seven companies keep a daily diary, nearly 12,000 diary entries in total (The Progress Principle, 2011)."
+          ],
+          "why": [
+            "People get energy from noticing that work moves forward, not from a promise that it will. A new plan only promises; a visible step shows it and so gives a reason to take part again."
+          ],
+          "simpler": [
+            "Think of someone knitting a big jumper. A new pattern does not motivate, but the piece of sleeve that is done does. What you see growing makes you want to carry on."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "principle",
+          "title": "The progress principle",
+          "teach": [
+            "Their conclusion, the progress principle: of everything that makes a workday good, noticing progress in meaningful work is the strongest, even when the step is small. A setback, in their findings, weighs more heavily than a success of the same size.\n\nA small win is a concrete, visible step that people themselves see as progress: a changeover that really is shorter, a board that works, a week without a cancellation."
+          ],
+          "why": [
+            "Progress in meaningful work is felt as a reward and gives energy. Because a setback hits the feeling harder than a step strengthens it, you must make small steps visible and limit setbacks."
+          ],
+          "simpler": [
+            "Think of a board game in which you see your points rise. Even small points make the evening more fun, but a loss lowers the mood more than a point lifts it."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "How to plan a small win",
+          "teach": [
+            "How to plan them. Make the next step so small that it succeeds within one or two weeks. Choose something the people themselves find important, not only the sponsor. And make it visible: on the board, in the start-of-shift meeting, in the weekly update.\n\nIt is the same idea as a quick win, a fast visible result, now used to restart a team that has lost faith. So choose it for the team, not to impress the steering group."
+          ],
+          "why": [
+            "A step that people themselves stand behind and that succeeds quickly gives progress they feel at once. Making it visible means the doubters see it too and come back."
+          ],
+          "simpler": [
+            "Think of a big jigsaw puzzle nobody wants to start on any more. You do the corners, a small piece that soon succeeds, and show it on the table. Then others come and sit down."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 9 at a food plant. Your project to reduce film waste has been stuck for four weeks after a conflict about the approach. Only three of the seven team members still come to the weekly meeting.\n\nYou choose one small step: changing the film reel on line 2 with a fixed set-up card, for two weeks, day shift only. The operators had asked for such a card themselves. You remove one obstacle straight away: the tape measure that kept going missing now hangs on the machine.\n\nAfter two weeks: waste per reel change has dropped from 14 to 9 metres. You put it on the board by the line, and the operator who made the card presents it in the weekly meeting. The week after, six people turn up."
+          },
+          "ask": [
+            "r2",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "obstacles",
+          "title": "Remove obstacles",
+          "teach": [
+            "Also remove the obstacles that hold people back every day. Amabile and Kramer call what helps the work a catalyst: clear goals, time, help, resources. A technician who waits for a wrench three times a week gets more energy from that wrench than from a speech.\n\nAsk in the stand-up, the short daily meeting: “What held you back yesterday?” and solve one of those the same day."
+          ],
+          "why": [
+            "What hinders the work every day costs more energy than a speech can give back. An obstacle that disappears is felt immediately, and that is progress people recognise themselves."
+          ],
+          "simpler": [
+            "Think of a cyclist with a flat tyre on every ride. A better tyre gives more energy than a pep talk from the team."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "pitfalls",
+          "title": "Pitfalls",
+          "teach": [
+            "Pitfalls: making a small win bigger than it is, because people see through it; doing only easy things that do not bring the goal closer; celebrating without the next step.\n\nWhat experts argue about: the research was on teams in creative knowledge work. Whether it holds as strongly for shop-floor crews is less studied. A sharp question: “What can we finish this week that everyone will see?”"
+          ],
+          "why": [
+            "People see through an inflated win, and then a real win counts less. Easy things that do not approach the goal give apparent progress that disappears at the first test."
+          ],
+          "simpler": [
+            "Think of someone who tells the whole village about a small victory as if it were a world record. People see through it and believe the next story less."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 9 at a food plant. Your project to reduce film waste has been stuck for four weeks after a conflict about the approach. Only three of the seven team members still come to the weekly meeting.\n\nYou choose one small step: changing the film reel on line 2 with a fixed set-up card, for two weeks, day shift only. The operators had asked for such a card themselves. You remove one obstacle straight away: the tape measure that kept going missing now hangs on the machine.\n\nAfter two weeks: waste per reel change has dropped from 14 to 9 metres. You put it on the board by the line, and the operator who made the card presents it in the weekly meeting. The week after, six people turn up."
-      },
       "said": "What you hear on projects: “What’s the point? Nothing ever changes here anyway.”",
       "recall": [
         {
@@ -3121,15 +3331,15 @@ export default {
             "It differs per person, not per setback"
           ],
           "answer": "More heavily",
-          "why": "A setback weighs more than a success of the same size, so preventing setbacks matters as much as creating wins."
+          "why": "A setback hits the feeling of progress harder than a step forward strengthens it, so a single setback is not quickly outweighed by small wins."
         },
         {
-          "q": "Waste per reel change drops from 14 to 9 metres of film. The line changes 30 reels a week. How many metres of film a week does that save?",
+          "q": "Waste per reel change drops from 16 to 10 metres of film. The line changes 25 reels a week. How many metres of film a week does that save?",
           "number": 150,
           "tolerance": 1,
           "unit": "metres",
           "hint": "First work out the saving per reel, then multiply it by the number of reels per week.",
-          "why": "14 − 9 = 5 metres per reel; 5 × 30 = 150 metres a week."
+          "why": "16 − 10 = 6 metres per reel; 6 × 25 = 150 metres a week."
         },
         {
           "q": "When is a step well chosen to get a stuck team moving again?",
@@ -3152,6 +3362,56 @@ export default {
           ],
           "answer": "Providing a catalyst",
           "why": "Catalysts are what helps the work: goals, time, help and resources."
+        },
+        {
+          "q": "A stuck team gets a new plan. Why does that alone usually not bring back the energy?",
+          "options": [
+            "It shows no progress people can see yet",
+            "The plan is usually too detailed for the team",
+            "People do not read a new plan through",
+            "It costs the team extra work to learn it"
+          ],
+          "answer": "It shows no progress people can see yet",
+          "why": "Energy comes from noticing the work moves forward. A plan only promises that, while a visible step shows it."
+        },
+        {
+          "q": "Which pitfall can undo a small win?",
+          "options": [
+            "Making it bigger than it is, so people see through it",
+            "Showing it on the board for the whole team",
+            "Choosing it together with the people who do the work",
+            "Celebrating it and then setting the next step"
+          ],
+          "answer": "Making it bigger than it is, so people see through it",
+          "why": "An inflated win is found out, and afterwards people believe even a real win less."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which steps are good small wins for a tired team? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "A week without a cancellation on the board",
+            "An obstacle that hindered people daily, removed",
+            "A fine presentation for the steering group",
+            "A step the team itself found important"
+          ],
+          "answers": [
+            "A week without a cancellation on the board",
+            "An obstacle that hindered people daily, removed",
+            "A step the team itself found important"
+          ],
+          "why": "A small win is visible, concrete and seen by the people themselves as progress, not meant to impress anyone."
+        },
+        {
+          "q": "Put the steps of removing an obstacle in order.",
+          "kind": "order",
+          "items": [
+            "Ask in the stand-up what held people back yesterday",
+            "Solve one obstacle the same day",
+            "Make the solution visible on the board"
+          ],
+          "why": "First you bring the obstacle to light, then you solve it fast and finally make it visible so others see the progress too."
         }
       ],
       "situation": {
@@ -3217,19 +3477,97 @@ export default {
           "why": "Stopping a project that can’t deliver frees people and money; continuing it wastes both."
         }
       ],
-      "teach": [
-        "Projects rarely fail suddenly; they drift. Halfway, with the goal clearly out of reach, hoping to catch up is the most common and most expensive choice.\n\nPart of it is the sunk cost trap: what is already spent feels like a reason to go on, while only future costs and benefits should count; Run (Adjust course or stop) covers this trap. A reset means stopping to look honestly and agreeing a new deal.",
-        "The honest assessment, on one page. Plan versus reality on goal, scope, time, people and results. Then the causes, using the four kinds of stuck: goal, way, people, capacity.\n\nCheck the RAG status, the red, amber or green colour in the status report. A status that stays green for weeks while the goal slips is a “watermelon”: green outside, red inside. Amber that never turns red is the same trap. Include your own part: “I should have escalated the capacity issue in week 4.”",
-        "Talk to your own manager first. Then ask the sponsor for 45 minutes.\n\nOpen plainly: “I want to be straight with you: as it’s set up now, this project won’t reach its goal. Here’s what I see, what I think caused it, and three options.” Options usually are: stop and hand over what works; shrink the scope and finish properly; re-plan with new conditions.",
-        "Re-contracting means agreeing the new deal in writing: a new goal sentence, scope, end date, roles, and what the sponsor commits to, like attending every steering group or freeing two planners.\n\nAdd a check-in point, an agreed moment and criterion: “If by week 20 we’re not at X, we stop.” A reset that only moves dates fails a second time.",
-        "It will feel uncomfortable, maybe shameful. Do it anyway. Sponsors are often relieved: they felt it too, and nobody said it.\n\nWhat experts argue about: should a reset bring a new lead? Some say a fresh face makes the restart credible; others that the lead who names the problem honestly has earned trust. A sharp question: “Knowing what we know now, would we start this project today?”"
+      "parts": [
+        {
+          "id": "drift",
+          "title": "Projects drift",
+          "teach": [
+            "Projects rarely fail suddenly; they drift. Halfway, with the goal clearly out of reach, hoping to catch up is the most common and most expensive choice.\n\nPart of it is the sunk cost trap: what is already spent feels like a reason to go on, while only future costs and benefits should count. A reset means stopping to look honestly and agreeing a new deal."
+          ],
+          "why": [
+            "Whoever hopes it will work out postpones the choice while the options shrink each week. Going on because of what is already spent makes it worse, since the past starts to decide the choice."
+          ],
+          "simpler": [
+            "Think of a boat slowly drifting away. Every moment the way back gets longer, and hoping the wind will turn costs more than starting the engine now."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "analysis",
+          "title": "The honest analysis",
+          "teach": [
+            "The honest assessment, on one page. Plan versus reality on goal, scope, time, people and results. Then the causes, using the four kinds of stuck: goal, way, people, capacity.\n\nCheck the RAG status, the red, amber or green colour in the status report. A status that stays green for weeks while the goal slips is a “watermelon”: green outside, red inside. Amber that never turns red is the same trap. Include your own part: “I should have escalated the capacity issue in week 4.”"
+          ],
+          "why": [
+            "An honest picture starts with reality beside the plan. If you also name your own share, the sponsor trusts your view of the rest. A status that stays green while the goal slips hides the problem."
+          ],
+          "simpler": [
+            "Think of a room that feels cold while the thermostat says it is warm. The gauge and the room tell a different story, and whoever only reads the gauge keeps sitting in the cold."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "talk",
+          "title": "The talk with the sponsor",
+          "teach": [
+            "Talk to your own manager first. Then ask the sponsor for 45 minutes.\n\nOpen plainly: “I want to be straight with you: as it’s set up now, this project won’t reach its goal. Here’s what I see, what I think caused it, and three options.” Options usually are: stop and hand over what works; shrink the scope and finish properly; re-plan with new conditions."
+          ],
+          "why": [
+            "Your manager must not be surprised and can help you prepare. By presenting options with a recommendation, the sponsor chooses rather than having a decision imposed."
+          ],
+          "simpler": [
+            "Think of a coach who tells the players before the match: “We will not win like this. This is what I see, this is what I think, choose with me how we continue.” Honest first, then options."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 14 of 20 at a grid operator. Goal: halve the time from job request to release, the moment a job is handed to a crew, in three regions.\n\nReality: the pilot runs in one region; release time is down 10%; the sponsor attended one of four steering groups; two key planners left in month two and weren’t replaced. The team still reports amber: at risk, but not failing.",
+            "ask": "What would you do next?",
+            "reveal": "Write the honest page: plan versus reality, and causes. Mainly capacity (two planners gone) and people (absent sponsor). Add your part: you should have raised the planners leaving in month two.\n\nTalk to your manager. Then ask the sponsor for 45 minutes: “As set up, this project won’t reach its goal.”\n\nThree options. A: stop now and hand over what works in the pilot region. B: shrink to the pilot region, aim for a 40% cut there, finish properly in six weeks. C: all three regions with two extra planners and the sponsor at every steering group, end date ten weeks later.\n\nRecommend B unless the sponsor can really commit to C. Write the new agreement down, with a check-in point."
+          },
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "contract",
+          "title": "Recontract",
+          "teach": [
+            "Re-contracting means agreeing the new deal in writing: a new goal sentence, scope, end date, roles, and what the sponsor commits to, like attending every steering group or freeing two planners.\n\nAdd a check-in point, an agreed moment and criterion: “If by week 20 we’re not at X, we stop.” A reset that only moves dates fails a second time."
+          ],
+          "why": [
+            "A reset that only shifts dates keeps the conditions that made the project stall. New agreements on goal, scope, roles and the sponsor, plus a checkpoint, change what really drives the project."
+          ],
+          "simpler": [
+            "Think of a street festival that overran. The organisers put a new date, new tasks, a budget and a moment to decide whether it goes ahead on paper. Just moving the date does not help."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "uncomfortable",
+          "title": "It feels uncomfortable",
+          "teach": [
+            "It will feel uncomfortable, maybe shameful. Do it anyway. Sponsors can be relieved: sometimes they felt it too, and nobody said it.\n\nWhat experts argue about: should a reset bring a new lead? Some say a fresh face makes the restart credible; others that the lead who names the problem honestly has earned trust. A sharp question: “Knowing what we know now, would we start this project today?”"
+          ],
+          "why": [
+            "Shame makes people wait, and waiting costs options and money. Whoever starts the conversation sometimes finds the other person felt it too and is glad someone said it."
+          ],
+          "simpler": [
+            "Think of a colleague who admits a mistake to the team. It feels embarrassing, but sometimes the others are relieved it has been said."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 14 of 20 at a grid operator. Goal: halve the time from job request to release, the moment a job is handed to a crew, in three regions.\n\nReality: the pilot runs in one region; release time is down 10%; the sponsor attended one of four steering groups; two key planners left in month two and weren’t replaced. The team still reports amber: at risk, but not failing.",
-        "ask": "What would you do next?",
-        "reveal": "Write the honest page: plan versus reality, and causes. Mainly capacity (two planners gone) and people (absent sponsor). Add your part: you should have raised the planners leaving in month two.\n\nTalk to your manager. Then ask the sponsor for 45 minutes: “As set up, this project won’t reach its goal.”\n\nThree options. A: stop now and hand over what works in the pilot region. B: shrink to the pilot region, aim for a 40% cut there, finish properly in six weeks. C: all three regions with two extra planners and the sponsor at every steering group, end date ten weeks later.\n\nRecommend B unless she can really commit to C. Write the new agreement down, with a check-in point."
-      },
       "said": "What you hear in projects: “We’re a bit behind, but if everyone pushes in the last few weeks we’ll still make it.”",
       "recall": [
         {
@@ -3275,6 +3613,60 @@ export default {
           ],
           "answer": "Hoping to catch up in the last weeks",
           "why": "It postpones the problem until there are no options left."
+        },
+        {
+          "q": "Your project’s status report has been green for weeks, but the goal keeps slipping away. What is this?",
+          "options": [
+            "A watermelon: green outside, red inside",
+            "A sign that the project is on course",
+            "A delay in the status reporting of the project",
+            "A temporary dip that will recover by itself"
+          ],
+          "answer": "A watermelon: green outside, red inside",
+          "why": "The colour does not measure what is really happening. If it stays green while the goal slips away, it hides the problem."
+        },
+        {
+          "q": "You hesitate over holding the reset conversation, because it feels shameful. What is the strongest argument to do it anyway?",
+          "options": [
+            "Delay makes the talk costlier and the options fewer",
+            "The sponsor wants you to hold the talk as soon as possible",
+            "The team expects a new project lead to be appointed",
+            "Your firm prescribes such a talk when a project is red"
+          ],
+          "answer": "Delay makes the talk costlier and the options fewer",
+          "why": "A project that drifts further loses options and money, so the conversation only gets harder."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Watermelon",
+              "Green outside, red inside"
+            ],
+            [
+              "Sunk costs",
+              "Money already spent that should not count in the choice"
+            ],
+            [
+              "Checkpoint",
+              "An agreed moment to test against a criterion"
+            ]
+          ],
+          "why": "Each term names a trap or tool in a reset: the appearance of green, going on because of what is already spent, or a fixed moment to test."
+        },
+        {
+          "q": "Put the steps of a reset in order.",
+          "kind": "order",
+          "items": [
+            "Write an honest analysis on one page",
+            "Talk to your own manager",
+            "Put the options to the sponsor",
+            "Record the new agreement with a checkpoint"
+          ],
+          "why": "First you know what is going on, then you align with your manager, then the sponsor decides and finally you record the new agreement."
         }
       ],
       "situation": {
@@ -3340,19 +3732,97 @@ export default {
           "why": "The same people and habits pull the project back into the old pattern if the recovery is not run tightly."
         }
       ],
-      "teach": [
-        "After the reset conversation from Resetting a failing project, the real work starts: the recovery. The new agreement is on paper, but the project still has the same people, the same rhythm and the same habits. Without a tight approach it drifts again within a few weeks.\n\nA recovery plan is short: what must be done in the next four to six weeks, with weekly milestones, who does what, and how we see every week whether it is working.",
-        "First cut the scope with MoSCoW, a way of prioritising made well known by DSDM, an agile project method. Must have: without it, no result. Should have: important, not essential. Could have: nice if it fits. Won’t have: not now.\n\nDSDM advises that the must haves take no more than about 60% of the available effort; the rest is room for setbacks. If everything is a must, you have not chosen.",
-        "Tighten the rhythm: a short weekly check with the sponsor instead of a monthly steering group, and a stand-up two or three times a week. Measure on milestones with evidence, not on a percentage complete.\n\nWinning back time on the critical path, the chain of tasks that sets the end date, by crashing or fast-tracking is covered in Run (Replanning and reserves). Also agree when you stop, with kill criteria, stop conditions set in advance, as in Run (Adjust course or stop).",
-        "Protect the team. Remove work that does not contribute to the must haves, including reports nobody reads. Keep new wishes out until the recovery is done; put them on a list for afterwards.\n\nAlso look honestly at the staffing. Sometimes someone else needs to take a key role, or someone with the right knowledge joins. Do it early and respectfully; delay helps nobody.",
-        "Typical mistakes: announcing a recovery and carrying on the old way; a new priority every week; letting the project run loose again after two good weeks. Agree when the recovery is done and the project returns to its normal rhythm.\n\nWhat experts argue about: how tight? A regime that is too tight wears out a tired team further; too loose and it drifts. A sharp question for every Monday: “What must be done by Friday?”"
+      "parts": [
+        {
+          "id": "plan",
+          "title": "The recovery plan",
+          "teach": [
+            "After the reset conversation, the real work starts: the recovery. The new agreement is on paper, but the project still has the same people, the same rhythm and the same habits. Without a tight approach it drifts again within a few weeks.\n\nA recovery plan is short: what must be done in the next four to six weeks, with weekly milestones, who does what, and how we see every week whether it is working."
+          ],
+          "why": [
+            "With the same people and habits a project quickly drifts back into the old pattern. A short plan with weekly milestones shows each week whether it works, so you steer before it drifts far."
+          ],
+          "simpler": [
+            "Think of a course in which you brush up a language: goals for each stage, a clear schedule and a short test to see whether it works. That way you quickly notice whether you are on course."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "Cut the scope first",
+          "teach": [
+            "First cut the scope with MoSCoW, a way of prioritising made well known by DSDM, an agile project method. Must have: without it, no result. Should have: important, not essential. Could have: nice if it fits. Won’t have: not now.\n\nDSDM advises that the must haves take no more than about 60% of the available effort; the rest is room for setbacks. If everything is a must, you have not chosen."
+          ],
+          "why": [
+            "If everything is a must, there is no room for setbacks and the project stays out of reach. By limiting must haves to about 60% of the effort, you get a plan with slack."
+          ],
+          "simpler": [
+            "Think of packing a suitcase with little room. What you really need goes in, the useful if there is space, the rest stays at home. If you pack everything as “necessary”, the suitcase will not close."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 11 of 16 at a food plant, just after a reset conversation. The sponsor chose: aim for 68% OEE with the current team, same end date. Six weeks are left; the team has about 50 working days available in total.\n\nThe list has twelve actions, estimated at 70 days together, including: quick changeover (SMED) on the two busiest lines, a breakdown analysis, a new dashboard, training for all shifts and an app for the stop logs. The production manager also wants a second pilot on line 5. Everyone calls everything “essential”.",
+            "ask": "What would you do now?",
+            "reveal": "Make a recovery plan for six weeks. Sort the twelve actions with MoSCoW, together with the production manager and the team. Must haves may take about 60% of the 50 days: some 30 days. Probably that is SMED on the two busiest lines and the breakdown analysis, because they do most for OEE. Training for the shifts on those lines is a should; the dashboard and the app are coulds; the line 5 pilot is a won’t, for after the project.\n\nSet a milestone with evidence every week, such as “line 2: three changeovers under 40 minutes”, and a twenty-minute check with the sponsor on Fridays. Agree a check-in point: if OEE is not above 66% in week 14, we discuss stopping and handing over."
+          },
+          "ask": [
+            "r2",
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "A tighter rhythm",
+          "teach": [
+            "Tighten the rhythm: a short weekly check with the sponsor instead of a monthly steering group, and a stand-up two or three times a week. Measure on milestones with evidence, not on a percentage complete.\n\nWinning back time on the critical path, the chain of tasks that sets the end date, can be done by crashing (putting more people on a task) or fast-tracking (doing tasks in parallel that were planned in sequence). Also agree when you stop, with kill criteria, stop conditions set in advance."
+          ],
+          "why": [
+            "A short, frequent check shows a deviation while it is still small. Measuring on evidence per milestone prevents percentage complete from leaving room for wishful thinking, and stop conditions set in advance prevent endless carrying on."
+          ],
+          "simpler": [
+            "Think of a rowing crew that practises more often and shorter just before the race instead of occasionally for long. After every session the coach looks at what is proven better."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "protect",
+          "title": "Protect the team",
+          "teach": [
+            "Protect the team. Remove work that does not contribute to the must haves, including reports nobody reads. Keep new wishes out until the recovery is done; put them on a list for afterwards.\n\nAlso look honestly at the staffing. Sometimes someone else needs to take a key role, or someone with the right knowledge joins. Do it early and respectfully; delay helps nobody."
+          ],
+          "why": [
+            "Work that does not contribute to the must haves takes capacity away from the recovery. Keeping new wishes out protects focus, and looking honestly at the staffing prevents a weak spot from breaking the recovery."
+          ],
+          "simpler": [
+            "Think of an orchestra that takes no requests during the concert. The requests go on a list for afterwards, so the piece is played well."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typical mistakes",
+          "teach": [
+            "Typical mistakes: announcing a recovery and carrying on the old way; a new priority every week; letting the project run loose again after two good weeks. Agree when the recovery is done and the project returns to its normal rhythm.\n\nWhat experts argue about: how tight? A regime that is too tight wears out a tired team further; too loose and it drifts. A sharp question for every Monday: “What must be done by Friday?”"
+          ],
+          "why": [
+            "Old habits return as soon as the pressure eases. That is why you agree in advance when the recovery is done, and hold to one priority until the conditions are met."
+          ],
+          "simpler": [
+            "Think of someone who goes back to eating the old way after two good weeks of exercise. The result disappears quickly."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 11 of 16 at a food plant, just after the reset conversation from Resetting a failing project. The sponsor chose: aim for 68% OEE with the current team, same end date. Six weeks are left; the team has about 50 working days available in total.\n\nThe list has twelve actions, estimated at 70 days together, including: quick changeover (SMED) on the two busiest lines, a breakdown analysis, a new dashboard, training for all shifts and an app for the stop logs. The production manager also wants a second pilot on line 5. Everyone calls everything “essential”.",
-        "ask": "What would you do now?",
-        "reveal": "Make a recovery plan for six weeks. Sort the twelve actions with MoSCoW, together with the production manager and the team. Must haves may take about 60% of the 50 days: some 30 days. Probably that is SMED on the two busiest lines and the breakdown analysis, because they do most for OEE. Training for the shifts on those lines is a should; the dashboard and the app are coulds; the line 5 pilot is a won’t, for after the project.\n\nSet a milestone with evidence every week, such as “line 2: three changeovers under 40 minutes”, and a twenty-minute check with the sponsor on Fridays. Agree a check-in point: if OEE is not above 66% in week 14, we discuss stopping and handing over."
-      },
       "said": "What you hear on projects: “Everything on that list is essential. If we cut anything, the whole project is pointless.”",
       "recall": [
         {
@@ -3395,6 +3865,68 @@ export default {
           ],
           "answer": "Put it on a list for after the recovery",
           "why": "Keeping new wishes out protects the must haves and the team."
+        },
+        {
+          "q": "Which agreement do you make in advance in case the recovery does not work?",
+          "options": [
+            "Kill criteria: conditions agreed beforehand to stop",
+            "An extra budget reserve in case the recovery goes wrong",
+            "A fixed team size until the end date of the project",
+            "A new project lead as soon as the schedule slips"
+          ],
+          "answer": "Kill criteria: conditions agreed beforehand to stop",
+          "why": "Without stop conditions agreed in advance, carrying on stays the default, because stopping in the moment feels like failure."
+        },
+        {
+          "q": "After two good weeks someone wants to drop the recovery rhythm. What do you do?",
+          "options": [
+            "Close the recovery only when the agreed conditions are met",
+            "Go straight back to the normal rhythm, as it is going well",
+            "Wind the rhythm down slowly without an agreement",
+            "Extend the recovery to the end of the project"
+          ],
+          "answer": "Close the recovery only when the agreed conditions are met",
+          "why": "The same habits pull the project back into the old pattern, so the recovery is only truly done when the conditions are met."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each task to the MoSCoW category.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Without this machine set-up the project delivers nothing",
+              "Must have"
+            ],
+            [
+              "A better measuring set-up that helps but is not needed",
+              "Should have"
+            ],
+            [
+              "An extra report for the management",
+              "Could have"
+            ],
+            [
+              "Training for a shift that only starts after the project",
+              "Won’t have"
+            ]
+          ],
+          "why": "The category follows from what happens if the work falls away: no result, a weaker result, nobody notices, or it belongs to later."
+        },
+        {
+          "q": "Which measures belong to a tighter recovery rhythm? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "A short weekly check with the sponsor",
+            "A monthly steering group as the sole check",
+            "Measuring on milestones with evidence",
+            "Measuring on percentage complete"
+          ],
+          "answers": [
+            "A short weekly check with the sponsor",
+            "Measuring on milestones with evidence"
+          ],
+          "why": "A short, frequent check and evidence per milestone show sooner whether it works than a monthly steering group or a percentage."
         }
       ],
       "situation": {

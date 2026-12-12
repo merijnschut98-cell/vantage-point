@@ -2982,20 +2982,98 @@ export default {
             "De eindpresentatie zelf geven"
           ],
           "answer": "Actief en zichtbaar meedoen",
-          "why": "In alle Prosci-rapporten sinds 1998 staat actieve en zichtbare sponsoring op nummer één."
+          "why": "In de Prosci-rapporten staat actieve en zichtbare sponsoring meestal op nummer één."
         }
       ],
-      "teach": [
-        "De sponsor is de manager die eigenaar is van het project: hij wil het resultaat, heeft het budget en neemt de grote besluiten. Zit een project vast, dan kan de sponsor het meestal los krijgen. Maar alleen als jij vraagt wat je nodig hebt.\n\nJunioren gebruiken hun sponsor te weinig, uit angst lastig te zijn. Een sponsor hoort liever vroeg dan laat dat zijn project vastzit. Zijn rol leg je aan het begin vast, in Plannen (Rollen en de sponsor) en Intake (Afspraken met de sponsor).",
-        "Wat een sponsor doet om een project los te krijgen, in drie taken. Beslissen: keuzes maken die het team niet kan maken. Ruimte maken: mensen en uren vrijmaken, andere prioriteiten laten wijken. Rugdekking geven (air cover): het project beschermen tegen tegenwerking en laten zien dat het belangrijk is.\n\nVraag concreet, met naam en datum: niet “meer steun”, maar “zeg jij maandag in het managementteam dat de planners een dag per week vrij zijn?”",
-        "Prosci, het bureau voor verandermanagement achter ADKAR uit Landen (Wat adoptie echt drijft), vraagt sinds 1998 aan grote groepen veranderprofessionals wat succes bepaalt. Actieve en zichtbare sponsoring (active and visible sponsorship) staat in al die rapporten op nummer één. Het zijn enquêtes van een commercieel bureau, geen experimenten, maar het beeld is consistent.\n\nZichtbaar betekent: op de vloer komen, in overleggen zelf het doel uitleggen, naar voortgang vragen. Een sponsor die alleen tekent, is niet genoeg.",
-        "Een vast ritme helpt: een sponsorgesprek van twintig minuten, elke twee weken. Drie vragen: wat gaat goed, waar zitten we vast, wat heb ik van jou nodig? Stuur de dag ervoor één alinea, en begin met het besluit dat je vraagt.\n\nLeg vast wat hij toezegt, en kom erop terug. Hoe je via de vaste route escaleert, behandelt Uitvoeren (Besluiten voor elkaar krijgen).",
-        "Typische fouten: alleen goed nieuws brengen tot het te laat is; vragen om “steun” zonder te zeggen welke; om de sponsor heen werken omdat hij druk is.\n\nWaar experts over twisten: is een afwezige sponsor een reden om het project te pauzeren? Sommigen zeggen ja: zonder sponsor geen project. Anderen zoeken eerst een plaatsvervanger met mandaat. Een scherpe vraag aan je sponsor: “Wat wil jij over drie maanden aan je baas laten zien?”"
+      "parts": [
+        {
+          "id": "use",
+          "title": "Gebruik je sponsor",
+          "teach": [
+            "De sponsor is de manager die eigenaar is van het project: hij wil het resultaat, heeft het budget en neemt de grote besluiten. Zit een project vast, dan kan de sponsor het meestal los krijgen. Maar alleen als jij vraagt wat je nodig hebt.\n\nJunioren gebruiken hun sponsor te weinig, uit angst lastig te zijn. Een sponsor hoort liever vroeg dan laat dat zijn project vastzit. Zijn rol leg je aan het begin vast: wat hij beslist, wat hij vrijmaakt en hoe vaak jullie praten."
+          ],
+          "why": [
+            "Een sponsor kan een vastgelopen project vaak los krijgen met een besluit, maar weet niet wat je nodig hebt tenzij je het zegt. Wie wacht, laat het probleem groeien terwijl de oplossing binnen handbereik was."
+          ],
+          "simpler": [
+            "Denk aan een bergbeklimmer die merkt dat de route glad wordt en meteen de gids om advies vraagt. De gids helpt graag, maar alleen als er nog tijd is om bij te sturen."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "tasks",
+          "title": "Wat een sponsor doet",
+          "teach": [
+            "Wat een sponsor doet om een project los te krijgen, in drie taken. Beslissen: keuzes maken die het team niet kan maken. Ruimte maken: mensen en uren vrijmaken, andere prioriteiten laten wijken. Rugdekking geven (air cover): het project beschermen tegen tegenwerking en laten zien dat het belangrijk is.\n\nVraag concreet, met naam en datum: niet “meer steun”, maar “zeg jij maandag in het managementteam dat de planners een dag per week vrij zijn?”"
+          ],
+          "why": [
+            "Een sponsor kan drie dingen die het team niet kan: kiezen, middelen vrijmaken en het project beschermen. Een concrete vraag met naam en datum laat de sponsor ja of nee zeggen, waar “meer steun” niets vraagt."
+          ],
+          "simpler": [
+            "Denk aan een regisseur van een toneelstuk. De regisseur kiest welke scène gespeeld wordt, regelt dat acteurs repetitietijd krijgen en neemt het stuk in bescherming als de zaal kritiek heeft."
+          ],
+          "ask": [
+            "r2",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": "Zichtbare sponsoring",
+          "teach": [
+            "Prosci, het bureau voor verandermanagement achter ADKAR (een model voor hoe mensen een verandering doormaken), vraagt sinds 1998 aan grote groepen veranderprofessionals wat succes bepaalt. Actieve en zichtbare sponsoring (active and visible sponsorship) staat in die rapporten meestal op nummer één. Het zijn enquêtes van een commercieel bureau, geen experimenten, maar het beeld is consistent.\n\nZichtbaar betekent: op de vloer komen, in overleggen zelf het doel uitleggen, naar voortgang vragen. Een sponsor die alleen tekent, is niet genoeg."
+          ],
+          "why": [
+            "Een sponsor die zichtbaar meedoet, laat het team en de organisatie zien dat het project telt. Een handtekening alleen doet dat niet. De bevinding komt uit enquêtes, geen experimenten, dus is ze consistent maar geen bewijs."
+          ],
+          "simpler": [
+            "Denk aan een film waarover veel recensenten schrijven dat het acteerwerk sterk is. Het is geen experiment, maar als bijna alle recensies hetzelfde zeggen, neem je het serieus."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "Een vast sponsorritme",
+          "teach": [
+            "Een vast ritme helpt: een sponsorgesprek van twintig minuten, elke twee weken. Drie vragen: wat gaat goed, waar zitten we vast, wat heb ik van jou nodig? Stuur de dag ervoor één alinea, en begin met het besluit dat je vraagt.\n\nLeg vast wat hij toezegt, en kom erop terug."
+          ],
+          "why": [
+            "Een vast ritme maakt vragen gewoon in plaats van een uitzondering. Met één alinea vooraf kan de sponsor zich voorbereiden, en vastleggen wat is toegezegd maakt van een gesprek een afspraak."
+          ],
+          "simpler": [
+            "Denk aan een vaste sessie bij de fysio, kort en met dezelfde vragen: wat gaat goed, wat zit vast, wat heb ik nodig? Door het ritme hoeft niemand te bedenken of het nodig is."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 5 bij een verpakkingsbedrijf. Je project moet de omsteltijd op de drukpersen verkorten. De sponsor is de operationeel directeur. Het hoofd techniek zou twee monteurs vier uur per week vrijmaken, maar storingen gaan steeds voor. De sponsor heb je sinds de kick-off niet gesproken.\n\nJe vraagt twintig minuten en stuurt de dag ervoor één alinea: “Besluit gevraagd: vier monteursuren per week, vast in de planning. Zonder dat halen we de 30% kortere omsteltijd niet voor de zomer.”\n\nIn het gesprek: wat goed gaat (de eerste omstelling van 90 naar 70 minuten), waar het vastzit, wat je vraagt. Hij belt het hoofd techniek terwijl je erbij zit, en zegt: “Laten we dit elke twee weken doen.” Je zet de afspraak dezelfde dag in een mail."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typische fouten",
+          "teach": [
+            "Typische fouten: alleen goed nieuws brengen tot het te laat is; vragen om “steun” zonder te zeggen welke; om de sponsor heen werken omdat hij druk is.\n\nWaar experts over twisten: is een afwezige sponsor een reden om het project te pauzeren? Sommigen zeggen ja: zonder sponsor geen project. Anderen zoeken eerst een plaatsvervanger met mandaat. Een scherpe vraag aan je sponsor: “Wat wil jij over drie maanden aan je baas laten zien?”"
+          ],
+          "why": [
+            "Slecht nieuws dat laat komt, laat de sponsor geen ruimte meer om bij te sturen. Vragen om “steun” zonder besluit geeft niets om ja of nee op te zeggen, en omzeilen schaadt het vertrouwen dat je nodig hebt."
+          ],
+          "simpler": [
+            "Denk aan een leerling die alleen de goede cijfers aan de ouders laat zien, tot het rapport komt. Het slechte nieuws komt dan op het slechtst mogelijke moment."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 5 bij een verpakkingsbedrijf. Je project moet de omsteltijd op de drukpersen verkorten. De sponsor is de operationeel directeur. Het hoofd techniek zou twee monteurs vier uur per week vrijmaken, maar storingen gaan steeds voor. De sponsor heb je sinds de kick-off niet gesproken.\n\nJe vraagt twintig minuten en stuurt de dag ervoor één alinea: “Besluit gevraagd: vier monteursuren per week, vast in de planning. Zonder dat halen we de 30% kortere omsteltijd niet voor de zomer.”\n\nIn het gesprek: wat goed gaat (de eerste omstelling van 90 naar 70 minuten), waar het vastzit, wat je vraagt. Hij belt het hoofd techniek terwijl je erbij zit, en zegt: “Laten we dit elke twee weken doen.” Je zet de afspraak dezelfde dag in een mail."
-      },
       "said": "Wat je hoort in projecten: “Ik wil hem er niet mee lastigvallen. Hij heeft het al zo druk.”",
       "recall": [
         {
@@ -3038,6 +3116,60 @@ export default {
           ],
           "answer": "Consistent in enquêtes van een adviesbureau",
           "why": "Het beeld is steeds hetzelfde, maar het zijn enquêtes van een commercieel bureau, geen experimenten."
+        },
+        {
+          "q": "Je project zit vast en de sponsor heeft het druk. Wat doe je?",
+          "options": [
+            "Vroeg een concreet besluit vragen, met naam en datum",
+            "Wachten tot je zeker weet dat je het zelf niet kunt oplossen",
+            "Het project in de weekrapportage noemen en afwachten",
+            "Het team vragen om de sponsor te omzeilen"
+          ],
+          "answer": "Vroeg een concreet besluit vragen, met naam en datum",
+          "why": "Een sponsor die vroeg een duidelijke vraag krijgt, kan met een besluit het project los krijgen. Wachten laat het probleem groeien."
+        },
+        {
+          "q": "Wat is een typische fout in de omgang met je sponsor?",
+          "options": [
+            "De sponsor pas informeren als het project niet meer te redden is",
+            "Een dag vooraf een alinea sturen met het gevraagde besluit",
+            "Vragen om een besluit met naam en datum erbij",
+            "Leggen wat de sponsor toezegt vast en erop terugkomen"
+          ],
+          "answer": "De sponsor pas informeren als het project niet meer te redden is",
+          "why": "Wie slecht nieuws achterhoudt, haalt de sponsor uit het spel op het moment dat een besluit nog helpt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan wat de sponsor doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Twee afdelingen willen een andere aanpak; iemand moet kiezen",
+              "Beslissen"
+            ],
+            [
+              "De planners krijgen een dag per week vrij",
+              "Ruimte maken"
+            ],
+            [
+              "De sponsor zegt in het overleg dat het project telt",
+              "Rugdekking geven"
+            ]
+          ],
+          "why": "Beslissen is kiezen wat het team niet kan, ruimte maken is mensen en uren vrijmaken, rugdekking is het project beschermen en belang tonen."
+        },
+        {
+          "q": "Zet de stappen van een goed sponsorgesprek in volgorde.",
+          "kind": "order",
+          "items": [
+            "Een dag vooraf een alinea sturen met het gevraagde besluit",
+            "Bespreken wat goed gaat, waar het vastzit en wat je nodig hebt",
+            "Vastleggen wat de sponsor toezegt",
+            "Terugkomen op de toezegging"
+          ],
+          "why": "De voorbereiding zorgt dat het gesprek op het besluit gaat, en vastleggen en terugkomen maken van de toezegging een afspraak."
         }
       ],
       "situation": {
@@ -3099,17 +3231,95 @@ export default {
           "why": "In haar dagboekonderzoek was vooruitgang in betekenisvol werk de sterkste factor voor een goede werkdag."
         }
       ],
-      "teach": [
-        "Een vastgelopen project verliest energie: mensen komen niet meer naar overleggen, acties worden klein gemaakt of vergeten. Een nieuw plan alleen brengt die energie niet terug. Wat wel helpt: snel iets zichtbaars bereiken.\n\nTeresa Amabile van Harvard Business School en psycholoog Steven Kramer lieten 238 mensen uit 26 projectteams in zeven bedrijven dagelijks een dagboek bijhouden, bijna 12.000 dagboekverslagen in totaal (The Progress Principle, 2011).",
-        "Hun conclusie, het vooruitgangsprincipe (progress principle): van alles wat een werkdag goed maakt, is vooruitgang merken in betekenisvol werk het sterkst, ook als de stap klein is. Een tegenslag (setback) weegt volgens hen zwaarder dan een even groot succes.\n\nEen klein succes (small win) is een concrete, zichtbare stap die mensen zelf als vooruitgang zien: een omstelling die echt korter is, een bord dat werkt, een week zonder afzegging.",
-        "Zo plan je ze. Maak de volgende stap zo klein dat hij binnen één à twee weken lukt. Kies iets wat de mensen zelf belangrijk vinden, niet alleen de sponsor. En maak het zichtbaar: op het bord, in de dagstart, in het weekbericht.\n\nHet is hetzelfde idee als de quick wins uit Intake (De eerste weken), nu om een team dat het geloof kwijt is weer op gang te krijgen. Kies het dus voor het team, niet om de stuurgroep te imponeren.",
-        "Haal ook de obstakels weg die mensen elke dag tegenhouden. Amabile en Kramer noemen wat het werk helpt een katalysator (catalyst): duidelijke doelen, tijd, hulp, middelen. Een monteur die drie keer per week op een sleutel wacht, krijgt meer energie van die sleutel dan van een toespraak.\n\nVraag in de stand-up, het korte dagelijkse overleg: “Wat hield je gisteren tegen?” en los er dezelfde dag één op.",
-        "Valkuilen: een klein succes groter maken dan het is, want mensen prikken daar doorheen; alleen makkelijke dingen doen die het doel niet dichterbij brengen; vieren zonder de volgende stap.\n\nWaar experts over twisten: het onderzoek ging over teams in creatief kenniswerk. Of het even sterk geldt voor ploegen op de werkvloer, is minder onderzocht. Een scherpe vraag: “Wat kunnen we deze week afmaken dat iedereen ziet?”"
+      "parts": [
+        {
+          "id": "energy",
+          "title": "Waarom een plan niet genoeg is",
+          "teach": [
+            "Een vastgelopen project verliest energie: mensen komen niet meer naar overleggen, acties worden klein gemaakt of vergeten. Een nieuw plan alleen brengt die energie niet terug. Wat wel helpt: snel iets zichtbaars bereiken.\n\nTeresa Amabile van Harvard Business School en psycholoog Steven Kramer lieten 238 mensen uit 26 projectteams in zeven bedrijven dagelijks een dagboek bijhouden, bijna 12.000 dagboekverslagen in totaal (The Progress Principle, 2011)."
+          ],
+          "why": [
+            "Mensen krijgen energie van merken dat werk vordert, niet van een belofte dat het gaat vorderen. Een nieuw plan belooft alleen; een zichtbare stap laat het zien en geeft zo weer reden om mee te doen."
+          ],
+          "simpler": [
+            "Denk aan iemand die een grote trui breit. Een nieuw patroon motiveert niet, maar het stuk mouw dat af is wel. Wat je ziet groeien, geeft zin om door te gaan."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "principle",
+          "title": "Het vooruitgangsprincipe",
+          "teach": [
+            "Hun conclusie, het vooruitgangsprincipe (progress principle): van alles wat een werkdag goed maakt, is vooruitgang merken in betekenisvol werk het sterkst, ook als de stap klein is. Een tegenslag (setback) weegt volgens hen zwaarder dan een even groot succes.\n\nEen klein succes (small win) is een concrete, zichtbare stap die mensen zelf als vooruitgang zien: een omstelling die echt korter is, een bord dat werkt, een week zonder afzegging."
+          ],
+          "why": [
+            "Vooruitgang in betekenisvol werk wordt als beloning ervaren en geeft energie. Omdat een tegenslag het gevoel harder raakt dan een stap het versterkt, moet je kleine stappen zichtbaar maken en tegenslagen beperken."
+          ],
+          "simpler": [
+            "Denk aan een bordspel waarin je punten ziet stijgen. Zelfs kleine punten maken de avond leuker, maar een verlies drukt de stemming meer dan een punt de stemming verbetert."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "Zo plan je een klein succes",
+          "teach": [
+            "Zo plan je ze. Maak de volgende stap zo klein dat hij binnen één à twee weken lukt. Kies iets wat de mensen zelf belangrijk vinden, niet alleen de sponsor. En maak het zichtbaar: op het bord, in de dagstart, in het weekbericht.\n\nHet is hetzelfde idee als een quick win, een snel zichtbaar resultaat, nu om een team dat het geloof kwijt is weer op gang te krijgen. Kies het dus voor het team, niet om de stuurgroep te imponeren."
+          ],
+          "why": [
+            "Een stap waar mensen zelf achter staan en die snel lukt, geeft direct vooruitgang die ze voelen. Zichtbaar maken zorgt dat ook de twijfelaars het zien en terugkomen."
+          ],
+          "simpler": [
+            "Denk aan een grote legpuzzel waar niemand meer aan wil beginnen. Je legt de hoeken, een klein stuk dat snel lukt, en laat het op tafel zien. Dan komen anderen erbij zitten."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 9 bij een levensmiddelenfabriek. Je project om de verspilling van folie te verminderen ligt al vier weken stil na een conflict over de aanpak. Nog maar drie van de zeven teamleden komen naar het weekoverleg.\n\nJe kiest één kleine stap: de folierol op lijn 2 wisselen met een vaste instelkaart, twee weken lang, alleen in de dagploeg. De operators hadden zelf om zo’n kaart gevraagd. Je lost meteen één obstakel op: het meetlint dat steeds kwijt was, hangt nu aan de machine.\n\nNa twee weken: de verspilling bij een rolwissel is gedaald van 14 naar 9 meter. Je zet het op het bord bij de lijn, en de operator die de kaart maakte, vertelt het in het weekoverleg. De week erna zitten er zes mensen."
+          },
+          "ask": [
+            "r2",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "obstacles",
+          "title": "Haal obstakels weg",
+          "teach": [
+            "Haal ook de obstakels weg die mensen elke dag tegenhouden. Amabile en Kramer noemen wat het werk helpt een katalysator (catalyst): duidelijke doelen, tijd, hulp, middelen. Een monteur die drie keer per week op een sleutel wacht, krijgt meer energie van die sleutel dan van een toespraak.\n\nVraag in de stand-up, het korte dagelijkse overleg: “Wat hield je gisteren tegen?” en los er dezelfde dag één op."
+          ],
+          "why": [
+            "Wat het werk elke dag hindert, kost meer energie dan een toespraak kan teruggeven. Een obstakel dat verdwijnt voel je meteen, en dat is vooruitgang die mensen zelf herkennen."
+          ],
+          "simpler": [
+            "Denk aan een wielrenner met een lekke band bij elke rit. Een betere band geeft meer energie dan een peptalk van het team."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "pitfalls",
+          "title": "Valkuilen",
+          "teach": [
+            "Valkuilen: een klein succes groter maken dan het is, want mensen prikken daar doorheen; alleen makkelijke dingen doen die het doel niet dichterbij brengen; vieren zonder de volgende stap.\n\nWaar experts over twisten: het onderzoek ging over teams in creatief kenniswerk. Of het even sterk geldt voor ploegen op de werkvloer, is minder onderzocht. Een scherpe vraag: “Wat kunnen we deze week afmaken dat iedereen ziet?”"
+          ],
+          "why": [
+            "Mensen prikken door een opgeblazen succes heen, en dan telt een echt succes minder. Makkelijke dingen die het doel niet naderen, geven schijnvooruitgang die bij de eerste test verdwijnt."
+          ],
+          "simpler": [
+            "Denk aan iemand die een kleine overwinning aan het hele dorp vertelt alsof het een wereldrecord is. Mensen prikken erdoorheen en geloven het volgende bericht minder."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 9 bij een levensmiddelenfabriek. Je project om de verspilling van folie te verminderen ligt al vier weken stil na een conflict over de aanpak. Nog maar drie van de zeven teamleden komen naar het weekoverleg.\n\nJe kiest één kleine stap: de folierol op lijn 2 wisselen met een vaste instelkaart, twee weken lang, alleen in de dagploeg. De operators hadden zelf om zo’n kaart gevraagd. Je lost meteen één obstakel op: het meetlint dat steeds kwijt was, hangt nu aan de machine.\n\nNa twee weken: de verspilling bij een rolwissel is gedaald van 14 naar 9 meter. Je zet het op het bord bij de lijn, en de operator die de kaart maakte, vertelt het in het weekoverleg. De week erna zitten er zes mensen."
-      },
       "said": "Wat je hoort in projecten: “Wat heeft het voor zin? Er verandert hier toch nooit iets.”",
       "recall": [
         {
@@ -3121,15 +3331,15 @@ export default {
             "Dat verschilt per persoon, niet per tegenslag"
           ],
           "answer": "Zwaarder",
-          "why": "Een tegenslag weegt zwaarder dan een even groot succes, dus tegenslagen voorkomen is net zo belangrijk als successen boeken."
+          "why": "Een tegenslag raakt het gevoel van vooruitgang harder dan een stap vooruit het versterkt, dus een enkele tegenslag wegen kleine successen niet snel op."
         },
         {
-          "q": "De verspilling bij een rolwissel daalt van 14 naar 9 meter folie. De lijn wisselt 30 rollen per week. Hoeveel meter folie per week bespaart dat?",
+          "q": "De verspilling bij een rolwissel daalt van 16 naar 10 meter folie. De lijn wisselt 25 rollen per week. Hoeveel meter folie per week bespaart dat?",
           "number": 150,
           "tolerance": 1,
           "unit": "meter",
           "hint": "Bereken eerst de besparing per rol, en vermenigvuldig die met het aantal rollen per week.",
-          "why": "14 − 9 = 5 meter per rol; 5 × 30 = 150 meter per week."
+          "why": "16 − 10 = 6 meter per rol; 6 × 25 = 150 meter per week."
         },
         {
           "q": "Wanneer is een stap goed gekozen om een vastgelopen team weer op gang te krijgen?",
@@ -3152,6 +3362,56 @@ export default {
           ],
           "answer": "Een katalysator bieden",
           "why": "Katalysatoren zijn wat het werk helpt: doelen, tijd, hulp en middelen."
+        },
+        {
+          "q": "Een vastgelopen team krijgt een nieuw plan. Waarom brengt dat alleen de energie meestal niet terug?",
+          "options": [
+            "Het geeft nog geen vooruitgang die mensen zien",
+            "Het plan is meestal te gedetailleerd voor het team",
+            "Mensen lezen een nieuw plan meestal niet door",
+            "Het kost het team extra werk om het te leren"
+          ],
+          "answer": "Het geeft nog geen vooruitgang die mensen zien",
+          "why": "Energie komt van merken dat het werk vordert. Een plan belooft dat alleen, terwijl een zichtbare stap het laat zien."
+        },
+        {
+          "q": "Welke valkuil kan een klein succes tenietdoen?",
+          "options": [
+            "Het groter maken dan het is, waardoor mensen erdoorheen prikken",
+            "Het op het bord laten zien voor het hele team",
+            "Het kiezen samen met de mensen die het werk doen",
+            "Het vieren en dan meteen de volgende stap bepalen"
+          ],
+          "answer": "Het groter maken dan het is, waardoor mensen erdoorheen prikken",
+          "why": "Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke stappen zijn goede kleine successen voor een moe team? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een week zonder afzegging op het bord",
+            "Een obstakel dat mensen dagelijks hinderde, weg",
+            "Een mooie presentatie voor de stuurgroep",
+            "Een stap die het team zelf belangrijk vond"
+          ],
+          "answers": [
+            "Een week zonder afzegging op het bord",
+            "Een obstakel dat mensen dagelijks hinderde, weg",
+            "Een stap die het team zelf belangrijk vond"
+          ],
+          "why": "Een klein succes is zichtbaar, concreet en wordt door de mensen zelf als vooruitgang gezien, niet bedoeld om iemand te imponeren."
+        },
+        {
+          "q": "Zet de stappen om een obstakel weg te nemen in volgorde.",
+          "kind": "order",
+          "items": [
+            "In de stand-up vragen wat gisteren tegenhield",
+            "Dezelfde dag één obstakel oplossen",
+            "De oplossing zichtbaar maken op het bord"
+          ],
+          "why": "Eerst haal je het obstakel boven water, dan los je het snel op en tot slot maak je het zichtbaar zodat anderen de vooruitgang ook zien."
         }
       ],
       "situation": {
@@ -3217,19 +3477,97 @@ export default {
           "why": "Een project stoppen dat niet kan leveren maakt mensen en geld vrij; doorgaan verspilt allebei."
         }
       ],
-      "teach": [
-        "Projecten mislukken zelden plotseling; ze drijven af. Halverwege, met het doel duidelijk buiten bereik, is hopen het nog in te halen de meest gemaakte en duurste keuze.\n\nDeels is dat de valkuil van verzonken kosten: wat al is uitgegeven voelt als reden om door te gaan, terwijl alleen toekomstige kosten en baten zouden moeten tellen; Uitvoeren (Bijsturen of stoppen) behandelt die valkuil. Een herstart betekent stoppen om eerlijk te kijken en een nieuwe afspraak maken.",
-        "De eerlijke analyse, op één A4. Plan tegenover werkelijkheid op doel, scope, tijd, mensen en resultaten. Dan de oorzaken, met de vier soorten vastzitten: doel, weg, mensen, capaciteit.\n\nCheck de RAG-status, de kleur rood, oranje of groen in het statusrapport. Blijft die wekenlang groen terwijl het doel wegglijdt, dan is het een “watermeloen”: groen van buiten, rood van binnen. Oranje dat nooit rood wordt, is dezelfde valkuil. Benoem je eigen aandeel: “Ik had het capaciteitsprobleem in week 4 moeten escaleren.”",
-        "Praat eerst met je eigen manager. Vraag dan de sponsor om 45 minuten.\n\nOpen ronduit: “Ik wil eerlijk tegen je zijn: zoals het nu is opgezet, haalt dit project zijn doel niet. Dit zie ik, dit denk ik dat de oorzaak is, en dit zijn drie opties.” De opties zijn meestal: stoppen en overdragen wat werkt; de scope verkleinen en het goed afmaken; opnieuw plannen onder nieuwe voorwaarden.",
-        "Opnieuw contracteren is de nieuwe afspraak op papier zetten: een nieuwe doelzin, scope, einddatum, rollen, en waar de sponsor zich aan verbindt, zoals bij elke stuurgroep zijn of twee planners vrijmaken.\n\nVoeg een ijkmoment toe, een afgesproken moment en criterium: “Als we in week 20 niet op X zitten, stoppen we.” Een herstart die alleen datums verschuift, mislukt een tweede keer.",
-        "Het voelt ongemakkelijk, misschien zelfs beschamend. Doe het toch. Sponsors zijn vaak opgelucht: zij voelden het ook, en niemand zei het.\n\nWaar experts over twisten: hoort bij een herstart een nieuwe projectleider? Sommigen zeggen dat een nieuw gezicht de herstart geloofwaardig maakt; anderen dat de leider die het probleem eerlijk benoemt juist vertrouwen heeft verdiend. Een scherpe vraag: “Met wat we nu weten, zouden we dit project vandaag starten?”"
+      "parts": [
+        {
+          "id": "drift",
+          "title": "Projecten drijven af",
+          "teach": [
+            "Projecten mislukken zelden plotseling; ze drijven af. Halverwege, met het doel duidelijk buiten bereik, is hopen het nog in te halen de meest gemaakte en duurste keuze.\n\nDeels is dat de valkuil van verzonken kosten: wat al is uitgegeven voelt als reden om door te gaan, terwijl alleen toekomstige kosten en baten zouden moeten tellen. Een herstart betekent stoppen om eerlijk te kijken en een nieuwe afspraak maken."
+          ],
+          "why": [
+            "Wie hoopt dat het wel goed komt, stelt de keuze uit terwijl elke week de opties kleiner worden. Doorgaan om wat al is uitgegeven maakt dat nog erger, omdat het verleden de keuze gaat bepalen."
+          ],
+          "simpler": [
+            "Denk aan een boot die langzaam afdrijft. Elk moment wordt de weg terug langer, en hopen dat de wind draait kost meer dan nu de motor starten."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "analysis",
+          "title": "De eerlijke analyse",
+          "teach": [
+            "De eerlijke analyse, op één A4. Plan tegenover werkelijkheid op doel, scope, tijd, mensen en resultaten. Dan de oorzaken, met de vier soorten vastzitten: doel, weg, mensen, capaciteit.\n\nCheck de RAG-status, de kleur rood, oranje of groen in het statusrapport. Blijft die wekenlang groen terwijl het doel wegglijdt, dan is het een “watermeloen”: groen van buiten, rood van binnen. Oranje dat nooit rood wordt, is dezelfde valkuil. Benoem je eigen aandeel: “Ik had het capaciteitsprobleem in week 4 moeten escaleren.”"
+          ],
+          "why": [
+            "Een eerlijk beeld begint bij de werkelijkheid naast het plan. Als je ook je eigen aandeel noemt, vertrouwt de sponsor je kijk op de rest. Een status die groen blijft terwijl het doel wegglijdt, verbergt het probleem."
+          ],
+          "simpler": [
+            "Denk aan een kamer die koud aanvoelt terwijl de thermostaat zegt dat het warm is. De meter en de kamer vertellen een ander verhaal, en wie alleen de meter leest, blijft koud zitten."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "talk",
+          "title": "Het gesprek met de sponsor",
+          "teach": [
+            "Praat eerst met je eigen manager. Vraag dan de sponsor om 45 minuten.\n\nOpen ronduit: “Ik wil eerlijk tegen je zijn: zoals het nu is opgezet, haalt dit project zijn doel niet. Dit zie ik, dit denk ik dat de oorzaak is, en dit zijn drie opties.” De opties zijn meestal: stoppen en overdragen wat werkt; de scope verkleinen en het goed afmaken; opnieuw plannen onder nieuwe voorwaarden."
+          ],
+          "why": [
+            "Je manager mag niet verrast worden en kan helpen voorbereiden. Door opties met een advies voor te leggen, kiest de sponsor in plaats van dat je een besluit krijgt opgelegd."
+          ],
+          "simpler": [
+            "Denk aan een trainer die voor de wedstrijd tegen de spelers zegt: “Zo winnen we niet. Dit zie ik, dit denk ik, kies met mij hoe we verder gaan.” Eerst eerlijk, dan opties."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 14 van 20 bij een netbeheerder. Doel: de tijd van klusaanvraag tot vrijgave (release), het moment dat een klus aan een ploeg wordt overgedragen, halveren in drie regio’s.\n\nWerkelijkheid: de pilot draait in één regio; de vrijgavetijd is 10% korter; de sponsor was bij één van de vier stuurgroepen; twee belangrijke planners vertrokken in maand twee en zijn niet vervangen. Het team rapporteert nog steeds oranje: risico, maar niet mislukt.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Schrijf het eerlijke A4: plan tegenover werkelijkheid, en de oorzaken. Vooral capaciteit (twee planners weg) en mensen (een afwezige sponsor). Benoem je eigen aandeel: je had het vertrek van de planners in maand twee moeten aankaarten.\n\nPraat met je manager. Vraag dan de sponsor om 45 minuten: “Zoals het nu is opgezet, haalt dit project zijn doel niet.”\n\nDrie opties. A: nu stoppen en overdragen wat in de pilotregio werkt. B: terug naar de pilotregio, daar 40% korter als doel, in zes weken goed afronden. C: alle drie de regio’s met twee extra planners en de sponsor bij elke stuurgroep, einddatum tien weken later.\n\nAdviseer B, tenzij de sponsor zich echt aan C kan verbinden. Leg de nieuwe afspraak vast, met een ijkmoment."
+          },
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "contract",
+          "title": "Opnieuw contracteren",
+          "teach": [
+            "Opnieuw contracteren is de nieuwe afspraak op papier zetten: een nieuwe doelzin, scope, einddatum, rollen, en waar de sponsor zich aan verbindt, zoals bij elke stuurgroep zijn of twee planners vrijmaken.\n\nVoeg een ijkmoment toe, een afgesproken moment en criterium: “Als we in week 20 niet op X zitten, stoppen we.” Een herstart die alleen datums verschuift, mislukt een tweede keer."
+          ],
+          "why": [
+            "Een herstart die alleen datums verschuift, behoudt de voorwaarden die het project lieten vastlopen. Nieuwe afspraken over doel, scope, rollen en de sponsor, plus een toetsmoment, veranderen wat het project werkelijk aandrijft."
+          ],
+          "simpler": [
+            "Denk aan een buurtfeest dat is uitgelopen. De organisatoren leggen een nieuwe datum, nieuwe taken, een budget en een moment om te beslissen of het doorgaat op papier vast. Alleen de datum opschuiven helpt niet."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "uncomfortable",
+          "title": "Het voelt ongemakkelijk",
+          "teach": [
+            "Het voelt ongemakkelijk, misschien zelfs beschamend. Doe het toch. Sponsors kunnen opgelucht zijn: soms voelden zij het ook, en zei niemand het.\n\nWaar experts over twisten: hoort bij een herstart een nieuwe projectleider? Sommigen zeggen dat een nieuw gezicht de herstart geloofwaardig maakt; anderen dat de leider die het probleem eerlijk benoemt juist vertrouwen heeft verdiend. Een scherpe vraag: “Met wat we nu weten, zouden we dit project vandaag starten?”"
+          ],
+          "why": [
+            "Schaamte laat mensen wachten, en wachten kost opties en geld. Wie het gesprek aangaat, ontdekt soms dat de ander het ook voelde en blij is dat iemand het zegt."
+          ],
+          "simpler": [
+            "Denk aan een collega die een fout toegeeft tegenover het team. Het voelt beschamend, maar soms zijn de anderen opgelucht dat het gezegd is."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 14 van 20 bij een netbeheerder. Doel: de tijd van klusaanvraag tot vrijgave (release), het moment dat een klus aan een ploeg wordt overgedragen, halveren in drie regio’s.\n\nWerkelijkheid: de pilot draait in één regio; de vrijgavetijd is 10% korter; de sponsor was bij één van de vier stuurgroepen; twee belangrijke planners vertrokken in maand twee en zijn niet vervangen. Het team rapporteert nog steeds oranje: risico, maar niet mislukt.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Schrijf het eerlijke A4: plan tegenover werkelijkheid, en de oorzaken. Vooral capaciteit (twee planners weg) en mensen (een afwezige sponsor). Benoem je eigen aandeel: je had het vertrek van de planners in maand twee moeten aankaarten.\n\nPraat met je manager. Vraag dan de sponsor om 45 minuten: “Zoals het nu is opgezet, haalt dit project zijn doel niet.”\n\nDrie opties. A: nu stoppen en overdragen wat in de pilotregio werkt. B: terug naar de pilotregio, daar 40% korter als doel, in zes weken goed afronden. C: alle drie de regio’s met twee extra planners en de sponsor bij elke stuurgroep, einddatum tien weken later.\n\nAdviseer B, tenzij zij zich echt aan C kan verbinden. Leg de nieuwe afspraak vast, met een ijkmoment."
-      },
       "said": "Wat je hoort in projecten: “We lopen wat achter, maar als iedereen de laatste weken even doorpakt, halen we het nog.”",
       "recall": [
         {
@@ -3275,6 +3613,60 @@ export default {
           ],
           "answer": "Hopen het in de laatste weken in te halen",
           "why": "Het schuift het probleem door tot er geen opties meer zijn."
+        },
+        {
+          "q": "Het statusrapport van je project staat al weken op groen, maar het doel schuift steeds verder weg. Wat is dit?",
+          "options": [
+            "Een watermeloen: groen van buiten, rood van binnen",
+            "Een teken dat het project goed op koers ligt",
+            "Een vertraging in de statusrapportage van het project",
+            "Een tijdelijke dip in het project die vanzelf herstelt"
+          ],
+          "answer": "Een watermeloen: groen van buiten, rood van binnen",
+          "why": "De kleur meet niet wat er werkelijk gebeurt. Blijft hij groen terwijl het doel wegglijdt, dan verbergt hij het probleem."
+        },
+        {
+          "q": "Je twijfelt of je het herstartgesprek voert, omdat het beschamend voelt. Wat is het sterkste argument om het toch te doen?",
+          "options": [
+            "Uitstel maakt het gesprek duurder en de opties kleiner",
+            "De sponsor wil dat je het gesprek zo snel mogelijk voert",
+            "Het team verwacht dat er een nieuwe projectleider komt",
+            "Je bureau schrijft zo’n gesprek voor bij een rood project"
+          ],
+          "answer": "Uitstel maakt het gesprek duurder en de opties kleiner",
+          "why": "Een project dat verder afdrijft, verliest opties en geld, en dus wordt het gesprek alleen maar moeilijker."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Watermeloen",
+              "Groen van buiten, rood van binnen"
+            ],
+            [
+              "Verzonken kosten",
+              "Eerder uitgegeven geld dat niet meetelt voor de keuze"
+            ],
+            [
+              "IJkmoment",
+              "Een afgesproken moment om aan een criterium te toetsen"
+            ]
+          ],
+          "why": "Elke term benoemt een valkuil of hulpmiddel bij een herstart: schijn van groen, doorgaan om wat al is uitgegeven, of een vast toetsmoment."
+        },
+        {
+          "q": "Zet de stappen van een herstart in volgorde.",
+          "kind": "order",
+          "items": [
+            "Een eerlijke analyse op een A4 schrijven",
+            "Met je eigen manager praten",
+            "De sponsor de opties voorleggen",
+            "De nieuwe afspraak vastleggen met een ijkmoment"
+          ],
+          "why": "Eerst weet je wat er speelt, dan stem je af met je manager, dan beslist de sponsor en tot slot leg je de nieuwe afspraak vast."
         }
       ],
       "situation": {
@@ -3340,19 +3732,97 @@ export default {
           "why": "Dezelfde mensen en gewoontes trekken het project terug in het oude patroon als het herstel niet strak wordt aangepakt."
         }
       ],
-      "teach": [
-        "Na het herstartgesprek uit Een vastgelopen project herstarten begint het echte werk: het herstel (recovery). De nieuwe afspraak staat op papier, maar het project heeft nog dezelfde mensen, hetzelfde ritme en dezelfde gewoontes. Zonder strakke aanpak drijft het binnen een paar weken weer af.\n\nEen herstelplan is kort: wat er in de komende vier tot zes weken af moet, met wekelijkse mijlpalen, wie wat doet, en hoe we elke week zien of het lukt.",
-        "Snijd eerst in de scope met MoSCoW, een manier van prioriteren die bekend werd via DSDM, een agile projectmethode. Must have: zonder dit geen resultaat. Should have: belangrijk, niet essentieel. Could have: mooi als het lukt. Won’t have: nu niet.\n\nDSDM raadt aan dat de must haves niet meer dan ongeveer 60% van de beschikbare inspanning vragen; de rest is ruimte voor tegenvallers. Is alles must, dan heb je niet gekozen.",
-        "Zet het ritme strakker: een korte wekelijkse check met de sponsor in plaats van een maandelijkse stuurgroep, en een stand-up twee of drie keer per week. Meet op mijlpalen met bewijs, niet op een percentage gereed.\n\nTijd terugwinnen op het kritieke pad, de keten van taken die de einddatum bepaalt, met crashen of fast-tracken behandelt Uitvoeren (Herplannen en reserves). Spreek ook af wanneer je stopt, met stopcriteria (kill criteria), vooraf vastgelegde stopvoorwaarden, zoals in Uitvoeren (Bijsturen of stoppen).",
-        "Bescherm het team. Haal werk weg dat niet bijdraagt aan de must haves, ook rapportages die niemand leest. Houd nieuwe wensen buiten de deur tot het herstel klaar is; zet ze op een lijst voor daarna.\n\nKijk ook eerlijk naar de bezetting. Soms moet iemand anders op een sleutelrol, of komt er iemand bij met de juiste kennis. Doe dat vroeg en met respect; uitstel helpt niemand.",
-        "Typische fouten: herstel aankondigen en op de oude manier doorwerken; elke week een nieuwe prioriteit; het project na twee goede weken weer los laten lopen. Spreek af wanneer het herstel klaar is en het project terug naar het normale ritme gaat.\n\nWaar experts over twisten: hoe strak? Een te strak regime put een moe team verder uit; te los en het drijft af. Een scherpe vraag voor elke maandag: “Wat moet er vrijdag af zijn?”"
+      "parts": [
+        {
+          "id": "plan",
+          "title": "Het herstelplan",
+          "teach": [
+            "Na het herstartgesprek begint het echte werk: het herstel (recovery). De nieuwe afspraak staat op papier, maar het project heeft nog dezelfde mensen, hetzelfde ritme en dezelfde gewoontes. Zonder strakke aanpak drijft het binnen een paar weken weer af.\n\nEen herstelplan is kort: wat er in de komende vier tot zes weken af moet, met wekelijkse mijlpalen, wie wat doet, en hoe we elke week zien of het lukt."
+          ],
+          "why": [
+            "Met dezelfde mensen en gewoontes drijft een project snel terug in het oude patroon. Een kort plan met weekmijlpalen laat elke week zien of het werkt, zodat je bijstuurt voordat het ver afdrijft."
+          ],
+          "simpler": [
+            "Denk aan een cursus waarin je een taal bijspijkert: doelen voor elke stap, een duidelijke planning en een korte toets om te zien of het lukt. Zo merk je snel of je op koers ligt."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "Eerst de scope snijden",
+          "teach": [
+            "Snijd eerst in de scope met MoSCoW, een manier van prioriteren die bekend werd via DSDM, een agile projectmethode. Must have: zonder dit geen resultaat. Should have: belangrijk, niet essentieel. Could have: mooi als het lukt. Won’t have: nu niet.\n\nDSDM raadt aan dat de must haves niet meer dan ongeveer 60% van de beschikbare inspanning vragen; de rest is ruimte voor tegenvallers. Is alles must, dan heb je niet gekozen."
+          ],
+          "why": [
+            "Als alles must is, is er geen ruimte voor tegenvallers en blijft het project onhaalbaar. Door must haves tot ongeveer 60% van de inspanning te beperken, krijg je een plan met lucht."
+          ],
+          "simpler": [
+            "Denk aan een koffer pakken met weinig ruimte. Wat je echt nodig hebt gaat erin, het nuttige als er plek is, de rest blijft thuis. Pak je alles in als “nodig”, dan sluit de koffer niet."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 11 van 16 bij een levensmiddelenfabriek, net na een herstartgesprek. De sponsor koos: mikken op 68% OEE met het huidige team, einddatum gelijk. Er zijn nog zes weken; het team heeft samen ongeveer 50 werkdagen beschikbaar.\n\nOp de lijst staan twaalf acties, samen geschat op 70 dagen, onder meer: snel omstellen (SMED) op de twee drukste lijnen, een storingsanalyse, een nieuw dashboard, training voor alle ploegen en een app voor de stoplogs. De productiemanager wil ook een tweede pilot op lijn 5. Iedereen noemt alles “essentieel”.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Maak een herstelplan voor zes weken. Sorteer de twaalf acties met MoSCoW, samen met de productiemanager en het team. Must haves mogen ongeveer 60% van de 50 dagen vragen: zo’n 30 dagen. Waarschijnlijk zijn dat SMED op de twee drukste lijnen en de storingsanalyse, omdat die het meest aan de OEE doen. Training voor de ploegen van die lijnen is should; het dashboard en de app zijn could; de pilot op lijn 5 is won’t, voor na het project.\n\nZet elke week een mijlpaal met bewijs, zoals “lijn 2: drie omstellingen onder 40 minuten”, en een check van twintig minuten met de sponsor op vrijdag. Spreek een ijkmoment af: zit de OEE in week 14 niet boven 66%, dan bespreken we stoppen en overdragen."
+          },
+          "ask": [
+            "r2",
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "Het ritme strakker",
+          "teach": [
+            "Zet het ritme strakker: een korte wekelijkse check met de sponsor in plaats van een maandelijkse stuurgroep, en een stand-up twee of drie keer per week. Meet op mijlpalen met bewijs, niet op een percentage gereed.\n\nTijd terugwinnen op het kritieke pad, de keten van taken die de einddatum bepaalt, kan door crashen (meer mensen op een taak zetten) of fast-tracken (taken die achter elkaar gepland waren deels tegelijk doen). Spreek ook af wanneer je stopt, met stopcriteria (kill criteria), vooraf vastgelegde stopvoorwaarden."
+          ],
+          "why": [
+            "Een korte, frequente check laat een afwijking zien terwijl die nog klein is. Meten op bewijs per mijlpaal voorkomt dat een percentage gereed ruimte laat voor wishful thinking, en vooraf vastgelegde stopvoorwaarden voorkomen eindeloos doorgaan."
+          ],
+          "simpler": [
+            "Denk aan een roeiploeg die vlak voor de race vaker en korter oefent in plaats van af en toe lang. Na elke sessie kijkt de trainer wat bewezen beter is."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "protect",
+          "title": "Bescherm het team",
+          "teach": [
+            "Bescherm het team. Haal werk weg dat niet bijdraagt aan de must haves, ook rapportages die niemand leest. Houd nieuwe wensen buiten de deur tot het herstel klaar is; zet ze op een lijst voor daarna.\n\nKijk ook eerlijk naar de bezetting. Soms moet iemand anders op een sleutelrol, of komt er iemand bij met de juiste kennis. Doe dat vroeg en met respect; uitstel helpt niemand."
+          ],
+          "why": [
+            "Werk dat niet bijdraagt aan de must haves, haalt capaciteit weg van het herstel. Nieuwe wensen buiten de deur houden beschermt de focus, en eerlijk naar de bezetting kijken voorkomt dat een zwakke plek het herstel breekt."
+          ],
+          "simpler": [
+            "Denk aan een orkest dat tijdens het concert geen verzoeknummers aanneemt. De verzoeken gaan op een lijst voor na afloop, zodat het stuk goed gespeeld wordt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mistakes",
+          "title": "Typische fouten",
+          "teach": [
+            "Typische fouten: herstel aankondigen en op de oude manier doorwerken; elke week een nieuwe prioriteit; het project na twee goede weken weer los laten lopen. Spreek af wanneer het herstel klaar is en het project terug naar het normale ritme gaat.\n\nWaar experts over twisten: hoe strak? Een te strak regime put een moe team verder uit; te los en het drijft af. Een scherpe vraag voor elke maandag: “Wat moet er vrijdag af zijn?”"
+          ],
+          "why": [
+            "Oude gewoontes keren terug zodra de druk afneemt. Daarom spreek je vooraf af wanneer het herstel klaar is, en houd je vast aan één prioriteit tot de voorwaarden gehaald zijn."
+          ],
+          "simpler": [
+            "Denk aan iemand die na twee goede weken met sporten weer op de oude manier eet. Het resultaat verdwijnt snel."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 11 van 16 bij een levensmiddelenfabriek, net na het herstartgesprek uit Een vastgelopen project herstarten. De sponsor koos: mikken op 68% OEE met het huidige team, einddatum gelijk. Er zijn nog zes weken; het team heeft samen ongeveer 50 werkdagen beschikbaar.\n\nOp de lijst staan twaalf acties, samen geschat op 70 dagen, onder meer: snel omstellen (SMED) op de twee drukste lijnen, een storingsanalyse, een nieuw dashboard, training voor alle ploegen en een app voor de stoplogs. De productiemanager wil ook een tweede pilot op lijn 5. Iedereen noemt alles “essentieel”.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Maak een herstelplan voor zes weken. Sorteer de twaalf acties met MoSCoW, samen met de productiemanager en het team. Must haves mogen ongeveer 60% van de 50 dagen vragen: zo’n 30 dagen. Waarschijnlijk zijn dat SMED op de twee drukste lijnen en de storingsanalyse, omdat die het meest aan de OEE doen. Training voor de ploegen van die lijnen is should; het dashboard en de app zijn could; de pilot op lijn 5 is won’t, voor na het project.\n\nZet elke week een mijlpaal met bewijs, zoals “lijn 2: drie omstellingen onder 40 minuten”, en een check van twintig minuten met de sponsor op vrijdag. Spreek een ijkmoment af: zit de OEE in week 14 niet boven 66%, dan bespreken we stoppen en overdragen."
-      },
       "said": "Wat je hoort in projecten: “Alles op die lijst is essentieel. Als we iets schrappen, heeft het hele project geen zin.”",
       "recall": [
         {
@@ -3395,6 +3865,68 @@ export default {
           ],
           "answer": "Op een lijst zetten voor na het herstel",
           "why": "Nieuwe wensen buiten de deur houden beschermt de must haves en het team."
+        },
+        {
+          "q": "Welke afspraak maak je vooraf voor het geval het herstel niet werkt?",
+          "options": [
+            "Stopcriteria: vooraf afgesproken voorwaarden om te stoppen",
+            "Een extra budgetreserve voor het geval het herstel misgaat",
+            "Een vaste teamgrootte tot aan de einddatum van het project",
+            "Een nieuwe projectleider zodra de planning begint te slippen"
+          ],
+          "answer": "Stopcriteria: vooraf afgesproken voorwaarden om te stoppen",
+          "why": "Zonder vooraf afgesproken stopvoorwaarden blijft doorgaan de standaardkeuze, omdat stoppen op het moment zelf als falen voelt."
+        },
+        {
+          "q": "Na twee goede weken wil iemand het herstelritme loslaten. Wat doe je?",
+          "options": [
+            "Het herstel afronden als de afgesproken voorwaarden gehaald zijn",
+            "Direct terug naar het normale ritme, want het gaat nu goed",
+            "Het ritme langzaam afbouwen zonder dat daar iets over wordt afgesproken",
+            "Het herstel verlengen tot het einde van het hele project"
+          ],
+          "answer": "Het herstel afronden als de afgesproken voorwaarden gehaald zijn",
+          "why": "Dezelfde gewoontes trekken het project terug in het oude patroon, dus pas bij gehaalde voorwaarden is het herstel echt klaar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke taak aan de MoSCoW-categorie.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Zonder deze machine-instelling levert het project niets op",
+              "Must have"
+            ],
+            [
+              "Een betere meetopstelling die helpt maar niet nodig is",
+              "Should have"
+            ],
+            [
+              "Een extra rapport voor de directie",
+              "Could have"
+            ],
+            [
+              "Training voor een ploeg die pas na het project start",
+              "Won’t have"
+            ]
+          ],
+          "why": "De categorie volgt uit wat er gebeurt als het werk wegvalt: geen resultaat, minder goed resultaat, niemand merkt het, of het hoort bij later."
+        },
+        {
+          "q": "Welke maatregelen horen bij een strakker herstelritme? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een korte wekelijkse check met de sponsor",
+            "Een maandelijkse stuurgroep als enige check",
+            "Meten op mijlpalen met bewijs",
+            "Meten op het percentage gereed"
+          ],
+          "answers": [
+            "Een korte wekelijkse check met de sponsor",
+            "Meten op mijlpalen met bewijs"
+          ],
+          "why": "Een korte, frequente check en bewijs per mijlpaal laten sneller zien of het werkt dan een maandelijkse stuurgroep of een percentage."
         }
       ],
       "situation": {
