@@ -3065,6 +3065,34 @@
       "montecarlo",
       "goodhart",
       "steering"
+    ],
+    "pm.agile.board": [
+      "toyota",
+      "board",
+      "workflow",
+      "blocked",
+      "mistakes"
+    ],
+    "pm.agile.wip": [
+      "limit",
+      "switching",
+      "swarming",
+      "start",
+      "mistakes"
+    ],
+    "pm.agile.flowmetrics": [
+      "measures",
+      "words",
+      "little",
+      "conditions",
+      "mistakes"
+    ],
+    "pm.agile.flowsteer": [
+      "sle",
+      "age",
+      "cfd",
+      "util",
+      "mistakes"
     ]
   }
 }

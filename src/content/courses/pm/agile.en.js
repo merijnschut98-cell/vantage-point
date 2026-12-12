@@ -2747,28 +2747,105 @@ export default {
       title: 'Kanban: making the work visible',
       pre: [
         {
-          q: 'Kanban comes from the factory. What was it originally for?',
+          q: 'A factory makes a part only when the next step asks for it, not on a forecast. What is that principle called?',
           options: [
-            'At Toyota: a card signalling to make more parts',
-            'Tracking the holiday days of workers per shift',
-            'Planning the launch dates of new car models',
-            'Marking parts that failed the quality inspection at Toyota',
+            'Push: a plan decides what gets made',
+            'Pull: consumption drives the production',
+            'Batch production: make as much as possible at once',
+            'Buffering: a large stock to be safe',
           ],
-          answer: 'At Toyota: a card signalling to make more parts',
-          why: 'Kanban roughly means “card” or “signboard”. At Toyota the use of parts pulled new production: pull.',
+          answer: 'Pull: consumption drives the production',
+          why: 'With pull a step starts only when the next step asks for it. That prevents overproduction and is the basis of Kanban.',
         },
       ],
-      teach: [
-        'Kanban comes from Taiichi Ohno’s Toyota Production System: a card with a bin of parts. When the bin is empty, the card goes back and that is the signal to make more. So consumption pulls production, and there is no overproduction.\n\nIn knowledge work, such as IT and engineering, Kanban is a way of making the flow of work visible and steering it. David Anderson made it known from 2004; his book came out in 2010.',
-        'The 2020 Kanban Guide defines Kanban as a strategy for optimising the flow of value through a process using a visual, pull-based system.\n\nAt its heart is the Kanban board: a board with columns for the steps in the work, for example “to do”, “analysis”, “build”, “test”, “done”. Each work item, a piece of work such as a request or a fault, is a card that moves from left to right.',
-        'Kanban starts where you are. You draw the work as it really flows, not as it should on paper. There are no fixed roles or sprints; you can also use Kanban alongside Scrum.\n\nThe Definition of Workflow is the shared agreement about the board: what a work item is, when work starts and finishes, which steps there are, how you limit work in progress, which rules apply, and how long an item should usually take.',
-        'A card that can’t move on, because it waits for a supplier, a decision or a test environment, you mark as blocked, often with a red sticker. Blocked cards are the gold mine of the board: they show where the system stutters.\n\nFor you as a Lean consultant: this is a visual management board, and a blocked card is like an andon, the signal that a line has stopped.',
-        'An honest difference from Toyota: there a kanban card signals a standard part that is always the same. In knowledge work each item is different, and the work per item varies hugely. The card describes work, not stock.\n\nTypical mistake: a board full of cards with no limit on how much work runs at once. Then it is a to-do list on the wall, not yet a pull system. Ask: “When does work count as started here, and when as done?”',
+      parts: [
+        {
+          id: 'toyota',
+          title: 'From Toyota to knowledge work',
+          teach: [
+            'Kanban comes from Taiichi Ohno’s Toyota Production System: a card with a bin of parts. When the bin is empty, the card goes back and that is the signal to make more. So consumption pulls production, and there is no overproduction.\n\nIn knowledge work, such as IT and engineering, Kanban is a way of making the flow of work visible and steering it. David Anderson made it known from 2004; his book came out in 2010.',
+          ],
+          why: [
+            'An empty bin is a reliable signal that there is demand. That way only what was used gets replaced, and no stock piles up that nobody needs.',
+          ],
+          simpler: [
+            'Think of a spice jar in the kitchen with a note inside. When the jar is empty, the note goes to the shop with you and you buy more. You buy nothing on spec: only what has really run out gets replaced.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'board',
+          title: 'The kanban board',
+          teach: [
+            'The 2020 Kanban Guide defines Kanban as a strategy for optimising the flow of value through a process using a visual, pull-based system.\n\nAt its heart is the Kanban board: a board with columns for the steps in the work, for example “to do”, “analysis”, “build”, “test”, “done”. Each work item, a piece of work such as a request or a fault, is a card that moves from left to right.',
+          ],
+          why: [
+            'A card that slides from left to right shows at a glance where the work stands. That way the team talks about the flow of work instead of separate tasks.',
+          ],
+          simpler: [
+            'Think of the kitchen whiteboard with the weekly menu, with columns for shopping, cooking and clearing up. Whoever walks past sees straight away what still has to happen and what is done, without asking.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workflow',
+          title: 'Start where you are',
+          teach: [
+            'Kanban starts where you are. You draw the work as it really flows, not as it should on paper. There are no fixed roles or sprints; you can also use Kanban alongside Scrum.\n\nThe Definition of Workflow is the shared agreement about the board: what a work item is, when work starts and finishes, which steps there are, how you limit work in progress, which rules apply, and how long an item should usually take.',
+          ],
+          why: [
+            'Without shared rules everyone reads the board differently: one person calls a card done at the drawing, another only at delivery. The agreements make the cards comparable.',
+          ],
+          simpler: [
+            'Think of a hiking map that shows how the path really runs, with a legend for what each sign means. Whoever reads the map knows where the path starts, where you can rest and where it ends.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'blocked',
+          title: 'Blocked cards',
+          teach: [
+            'A card that can’t move on, because it waits for a supplier, a decision or a test environment, you mark as blocked, often with a red sticker. Blocked cards are the gold mine of the board: they show where the system stutters.\n\nFor you as a Lean consultant: this is a visual management board, and a blocked card is like an andon, the signal that a line has stopped.',
+          ],
+          why: [
+            'A card that stands still is a symptom of a bottleneck in the system, not of a lazy colleague. Marking it red lets the team tackle the cause, such as a late supplier.',
+          ],
+          simpler: [
+            'Think of a traffic jam on the motorway that starts at a closed lane. Cars stand still, not because of the drivers, but because of the place where it jams. See where the queue begins and you know where to go.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'A pitfall and an example',
+          teach: [
+            'An honest difference from Toyota: there a kanban card signals a standard part that is always the same. In knowledge work each item is different, and the work per item varies hugely. The card describes work, not stock.\n\nTypical mistake: a board full of cards with no limit on how much work runs at once. Then it is a to-do list on the wall, not yet a pull system. Ask: “When does work count as started here, and when as done?”',
+          ],
+          why: [
+            'Without a limit on running work nothing pulls production and it piles up. The board is then only an overview, not a system that lets work flow.',
+          ],
+          simpler: [
+            'Think of a laundry basket that only gets fuller. A photo of the pile shows how much there is, but not when you wash. Only with an agreement, such as a full basket means washing, does the pile start moving.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a machine builder the engineering department has a whiteboard with 40 loose sticky notes. Nobody knows what is really in progress. You help the team build a Kanban board.\n\nColumns, as the work really flows: “requested”, “design”, “check” (a second engineer reviews), “waiting for customer”, “released” (the drawing goes to production).\n\nAfter an hour all 40 cards are up. 12 are in “design”, 9 in “waiting for customer”, 6 of them for more than 3 weeks. 4 cards are blocked by a missing customer specification. Agreement: started is when an engineer takes the card; done is when the drawing is released.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a machine builder the engineering department has a whiteboard with 40 loose sticky notes. Nobody knows what is really in progress. You help the team build a Kanban board.\n\nColumns, as the work really flows: “requested”, “design”, “check” (a second engineer reviews), “waiting for customer”, “released” (the drawing goes to production).\n\nAfter an hour all 40 cards are up. 12 are in “design”, 9 in “waiting for customer”, 6 of them for more than 3 weeks. 4 cards are blocked by a missing customer specification. Agreement: started is when an engineer takes the card; done is when the drawing is released.',
-      },
       said: 'What engineers say: “We already have that board, but nobody updates it. It’s there for the audit.”',
       recall: [
         {
@@ -2814,6 +2891,46 @@ export default {
           ],
           answer: 'They show where the system stutters',
           why: 'Like an andon on the line: the problem becomes visible, so someone can solve it.',
+        },
+        {
+          kind: 'all',
+          q: 'Which signs show that a board is not yet a pull system? Select all that apply.',
+          options: [
+            'There is no limit on the work running at the same time',
+            'The cards slide from left to right',
+            'Nobody knows when work counts as started or finished',
+            'Blocked cards get a red sticker',
+          ],
+          answers: [
+            'There is no limit on the work running at the same time',
+            'Nobody knows when work counts as started or finished',
+          ],
+          why: 'Without a limit and without an agreement on start and finish the board is a task list on the wall. Left to right and red stickers belong on a good board.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to its description.',
+          pairs: [
+            [
+              'Kanban board',
+              'Columns with steps where cards slide from left to right',
+            ],
+            [
+              'Work item',
+              'A piece of work, such as a request or a fault',
+            ],
+            [
+              'Definition of Workflow',
+              'The shared agreement on how the board works',
+            ],
+            [
+              'Blocked',
+              'A card that cannot move on',
+            ],
+          ],
+          why: 'The board shows the steps, a work item is a card, the Definition of Workflow sets the rules and blocked is a card that stands still.',
         },
       ],
       situation: {
@@ -2869,7 +2986,7 @@ export default {
       title: 'WIP limits: start less, finish more',
       pre: [
         {
-          q: 'A team of 5 people has 15 things in progress at once. What usually happens if the team agrees to do at most 6 things at once?',
+          q: 'A team of 6 people has 20 things in progress at once. What usually happens if the team agrees to do at most 8 things at once?',
           options: [
             'Less gets done, because people sit waiting for free columns',
             'Nothing changes, because the total amount of work stays the same',
@@ -2880,25 +2997,102 @@ export default {
           why: 'Less at once means less waiting and switching. Each item goes through the system faster.',
         },
       ],
-      teach: [
-        'WIP stands for work in progress: work that has started but is not yet done. In the factory it is the same term. It costs money, hides problems and makes everything slower.\n\nA WIP limit is an agreed maximum number of work items at once in a column or in the whole system, for example “test: at most 2”. When the column is full, you may not start anything new. That is what makes the board a pull system.',
-        'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb that someone loses about 20% of their time to switching for each extra project; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
-        'What do you do when a column is full? Not pick something new, but look at what you can help finish further right on the board. That is called swarming: several people finishing one item together.\n\nA developer helps test; an engineer does the check for a colleague. It feels strange at first, because you are not doing “your own work”. But the team delivers more.',
-        'The starting number doesn’t have to be perfect. A common start is about the number of people in the step, or slightly fewer, and then adjust. Too loose and nothing changes; too tight and people wait.\n\nFor you as a Lean consultant: this is the same as a supermarket stock or a fixed buffer between two machines. The limit makes the bottleneck visible, because work piles up there.',
-        'Typical mistakes: limits that are stretched whenever it gets busy; limits per person instead of per step; and no agreement on what you do when a column is full.\n\nWhat experts argue about: some start with one limit on the whole system instead of per column, because that is simpler. Ask a team: “What do you do when you are finished and the next column is full?”',
+      parts: [
+        {
+          id: 'limit',
+          title: 'What a WIP limit is',
+          teach: [
+            'WIP stands for work in progress: work that has started but is not yet done. In the factory it is the same term. It costs money, hides problems and makes everything slower.\n\nA WIP limit is an agreed maximum number of work items at once in a column or in the whole system, for example “test: at most 2”. When the column is full, you may not start anything new. That is what makes the board a pull system.',
+          ],
+          why: [
+            'Work in progress is attention and money tied up without anyone getting anything from it. A maximum forces something to get done before something new begins.',
+          ],
+          simpler: [
+            'Think of your browser with very many tabs open. Each tab is partly read and demands attention, and you finish none of them properly. If you agree to keep only few open, you read them through.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'switching',
+          title: 'Why it works',
+          teach: [
+            'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb that someone loses about 20% of their time to switching for each extra project; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
+          ],
+          why: [
+            'Every time you return to a task you have to restart: where was I, what was the plan. That restarting yields nothing, and meanwhile each item keeps lying still.',
+          ],
+          simpler: [
+            'Whoever reads several books at once has to page back in each book to know where the story was. Reading time is lost on that, and no book gets finished quickly.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'swarming',
+          title: 'Finishing together',
+          teach: [
+            'What do you do when a column is full? Not pick something new, but look at what you can help finish further right on the board. That is called swarming: several people finishing one item together.\n\nA developer helps test; an engineer does the check for a colleague. It feels strange at first, because you are not doing “your own work”. But the team delivers more.',
+          ],
+          why: [
+            'An item that is nearly done delivers value; a new item is still far from that. Finishing together clears the work from the step that is full.',
+          ],
+          simpler: [
+            'Think of a pit crew at a car race. If a tyre has to be changed, everyone stands around the car: someone lifts, another turns the nuts, and the car is soon off again. Nobody starts on something else.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'start',
+          title: 'The starting number and the bottleneck',
+          teach: [
+            'The starting number doesn’t have to be perfect. A common start is about the number of people in the step, or slightly fewer, and then adjust. Too loose and nothing changes; too tight and people wait.\n\nFor you as a Lean consultant: this is the same as a supermarket stock or a fixed buffer between two machines. The limit makes the bottleneck visible, because work piles up there.',
+          ],
+          why: [
+            'A limit that is too loose does not intervene, one that is too tight makes people wait. So you adjust to what you see: where work piles up, the bottleneck is.',
+          ],
+          simpler: [
+            'Think of a tray with cups. Put too many on and everything wobbles and spills. Too few and you walk back and forth more often. You adjust until the tray is stable and carries easily.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes and an example',
+          teach: [
+            'Typical mistakes: limits that are stretched whenever it gets busy; limits per person instead of per step; and no agreement on what you do when a column is full.\n\nWhat experts argue about: some start with one limit on the whole system instead of per column, because that is simpler. Ask a team: “What do you do when you are finished and the next column is full?”',
+          ],
+          why: [
+            'A limit that bends at every busy moment restricts nothing any more. And a limit per person still lets work pile up between the steps.',
+          ],
+          simpler: [
+            'Think of a diet where you raise the allowed number of calories as soon as you feel hungry. Then the diet holds nothing back any more. Only when the limit stays put do you notice what you really need.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An IT team of 5 at a dairy plant has 15 work items in progress: 3 per person. A request takes 6 weeks on average from start to done. The team agrees WIP limits: build at most 4, test at most 2.\n\nWeek 1: test is full with 2 items. A developer finishes building and wants to pick a new item, but that would put a fifth in build. Instead he helps with testing. One item goes to done the same day.\n\nAfter 6 weeks 6 items are in progress at once instead of 15, and a request takes about 2.5 weeks on average.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An IT team of 5 at a dairy plant has 15 work items in progress: 3 per person. A request takes 6 weeks on average from start to done. The team agrees WIP limits: build at most 4, test at most 2.\n\nWeek 1: test is full with 2 items. A developer finishes building and wants to pick a new item, but that would put a fifth in build. Instead he helps with testing. One item goes to done the same day.\n\nAfter 6 weeks 6 items are in progress at once instead of 15, and a request takes about 2.5 weeks on average.',
-      },
       said: 'What you hear in teams: “If I’m not allowed to start anything new, I’ll just be sitting around waiting, won’t I?”',
       recall: [
         {
-          q: 'A team of 5 people has 15 work items in progress. How many is that on average per person?',
-          number: 3,
+          q: 'A team of 6 people has 30 work items in progress. How many is that on average per person?',
+          number: 5,
           tolerance: 0.05,
           unit: 'items per person',
-          why: '15 / 5 = 3 items per person, so a lot of switching and a lot of work lying idle.',
+          why: '30 / 6 = 5 items per person, so a lot of switching and a lot of work lying idle.',
         },
         {
           q: 'What is a WIP limit?',
@@ -2912,14 +3106,14 @@ export default {
           why: 'When the step is full, you start nothing new. That makes the board a pull system. A limit can also be set on the whole system instead of per step.',
         },
         {
-          q: 'The test column is full and you have finished building. What do you do?',
+          q: 'The review column is full and you have finished designing. What do you do?',
           options: [
             'Pick a new item from the backlog to keep busy',
-            'Raise the WIP limit for building by one',
-            'Wait at your desk until test pulls your item',
-            'Help with testing, so an item gets done',
+            'Raise the WIP limit for design by one',
+            'Wait at your desk until review pulls your item',
+            'Help with review, so an item gets done',
           ],
-          answer: 'Help with testing, so an item gets done',
+          answer: 'Help with review, so an item gets done',
           why: 'Swarming: finishing together instead of starting something new. That way something gets done sooner.',
         },
         {
@@ -2932,6 +3126,48 @@ export default {
           ],
           answer: 'Work piles up before the step that can’t keep up',
           why: 'Like stock in front of a slow machine: where the pile is, the problem is.',
+        },
+        {
+          kind: 'all',
+          q: 'Which habits undermine WIP limits? Select all that apply.',
+          options: [
+            'Stretching limits when it is busy',
+            'A limit the team chose itself per step',
+            'Limits per person instead of per step',
+            'Finishing before you start new work',
+            'No agreement for when a column is full',
+          ],
+          answers: [
+            'Stretching limits when it is busy',
+            'Limits per person instead of per step',
+            'No agreement for when a column is full',
+          ],
+          why: 'Stretching when busy, limits per person and no agreement for a full column undermine the system. A self-chosen limit per step and finishing before you start belong to it.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to its description.',
+          pairs: [
+            [
+              'WIP',
+              'Work that has started but is not finished',
+            ],
+            [
+              'WIP limit',
+              'An agreed maximum of items at once',
+            ],
+            [
+              'Context switching',
+              'The time it takes to get back into a task',
+            ],
+            [
+              'Swarming',
+              'Finishing an item with several people',
+            ],
+          ],
+          why: 'WIP is unfinished work, the limit is the maximum, context switching is the restart time on returning and swarming is finishing together.',
         },
       ],
       situation: {
@@ -2983,38 +3219,115 @@ export default {
       title: 'Cycle time, throughput and Little’s law',
       pre: [
         {
-          q: 'An IT team has on average 12 items in progress and finishes on average 3 a week. How long does an item take on average from start to done?',
+          q: 'An IT team has on average 15 items in progress and finishes on average 5 a week. How long does an item take on average from start to done?',
           options: [
+            '2 weeks',
             '3 weeks',
-            '4 weeks',
-            '12 weeks',
-            '36 weeks',
+            '15 weeks',
+            '75 weeks',
           ],
-          answer: '4 weeks',
-          why: 'Average time in the system = average work in progress / average output = 12 / 3 = 4 weeks. That is Little’s law.',
+          answer: '3 weeks',
+          why: 'Average time in the system = average work in progress / average output = 15 / 5 = 3 weeks. That is Little’s law.',
         },
       ],
-      teach: [
-        'The Kanban Guide names four flow measures every Kanban system tracks at a minimum. WIP: the number of items started but not finished. Throughput: the number of items finished per unit of time, for example per week. Work item age: how long an unfinished item has been under way. Cycle time: the time from start to finish of a completed item.\n\nStart and finish are the points you agreed in the Definition of Workflow.',
-        'Watch out for a trap in the words. In Lean in the factory, cycle time usually means the time per unit at one station, for example 45 seconds per product on a machine.\n\nIn Kanban, cycle time means the whole time from start to finish of one item, which in the factory would rather be called throughput time. Many teams use lead time for the time from the customer’s request, including waiting before work starts. Agree in every conversation which definition you mean.',
-        'Little’s law, proved by John Little in 1961, connects the three measures: average cycle time = average WIP / average throughput.\n\nExample: 12 items in progress, 3 items a week done, so an item takes on average 12 / 3 = 4 weeks. You know the same law from the factory: work in progress divided by output gives the throughput time. It holds for averages over a period, not for a single item.',
-        'What the law shows: at equal throughput, halving the WIP halves the average cycle time. That is why WIP limits work.\n\nBut it has conditions. The system must be stable: what comes in also goes out on average, and the WIP is roughly the same at the start and end of the period. If the pile of work in progress grows, the sum no longer holds. Vacanti stresses: it is a relationship between averages after the fact, not a forecasting machine.',
-        'For you: this is where Lean and Kanban are most alike. Whether it is orders in a factory or requests in an IT team, less work in progress gives shorter throughput times.\n\nTypical mistake: reporting only the average cycle time. A few items that take months hide inside a tidy average. Look at the spread. Ask: “Where does the clock start and stop for you?”',
+      parts: [
+        {
+          id: 'measures',
+          title: 'The flow measures',
+          teach: [
+            'The Kanban Guide names four flow measures every Kanban system tracks at a minimum. WIP: the number of items started but not finished. Throughput: the number of items finished per unit of time, for example per week. Work item age: how long an unfinished item has been under way. Cycle time: the time from start to finish of a completed item.\n\nStart and finish are the points you agreed in the Definition of Workflow.',
+          ],
+          why: [
+            'WIP and throughput count items, work item age and cycle time measure time. Start and finish are the limits the team sets in the Definition of Workflow, the shared agreement about the board.',
+          ],
+          simpler: [
+            'Think of a swimming pool. How many people are in the water now, how many leave per hour, how long someone has been swimming and how long a visit lasted: those are separate things, and you can measure them all.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'words',
+          title: 'A pitfall in words',
+          teach: [
+            'Watch out for a trap in the words. In Lean in the factory, cycle time usually means the time per unit at one station, for example 45 seconds per product on a machine.\n\nIn Kanban, cycle time means the whole time from start to finish of one item, which in the factory would rather be called throughput time. Many teams use lead time for the time from the customer’s request, including waiting before work starts. Agree in every conversation which definition you mean.',
+          ],
+          why: [
+            'The same word can mean a short step or the whole journey. Whoever does not agree where the clock starts and stops compares figures that cannot be compared.',
+          ],
+          simpler: [
+            'Think of a relay race. The time of each separate runner is something different from the time of the whole team over the finish line. So always ask which time someone means.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'little',
+          title: 'Little’s law',
+          teach: [
+            'Little’s law, proved by John Little in 1961, connects the three measures: average cycle time = average WIP / average throughput.\n\nExample: 12 items in progress, 3 items a week done, so an item takes on average 12 / 3 = 4 weeks. You know the same law from the factory: work in progress divided by output gives the throughput time. It holds for averages over a period, not for a single item.',
+          ],
+          why: [
+            'How much stays inside, divided by what leaves per period, is the time it takes. It is a relation between averages and so says nothing about a single item.',
+          ],
+          simpler: [
+            'Think of a bathtub with an open drain. If there is a lot of water and it flows away slowly, emptying takes long. If there is little water or it drains quickly, it is fast. Water divided by drain decides the time.',
+          ],
+          film: true,
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'conditions',
+          title: 'Conditions of the law',
+          teach: [
+            'What the law shows: at equal throughput, halving the WIP halves the average cycle time. That is why WIP limits work.\n\nBut it has conditions. The system must be stable: what comes in also goes out on average, and the WIP is roughly the same at the start and end of the period. If the pile of work in progress grows, the sum no longer holds. Vacanti stresses: it is a relationship between averages after the fact, not a forecasting machine.',
+          ],
+          why: [
+            'The relation only holds if what comes in also goes out again. If the pile of work in progress grows, more goes in than out and the sum gives too rosy a picture.',
+          ],
+          simpler: [
+            'Think of a tunnel that cars drive through. If more cars keep driving in than come out, it fills up and the sum goes out of step. Only when as many go in as out can you estimate the time in the tunnel.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Spread and an example',
+          teach: [
+            'For you: this is where Lean and Kanban are most alike. Whether it is orders in a factory or requests in an IT team, less work in progress gives shorter throughput times.\n\nTypical mistake: reporting only the average cycle time. A few items that take months hide inside a tidy average. Look at the spread. Ask: “Where does the clock start and stop for you?”',
+          ],
+          why: [
+            'An average says nothing about the outliers, and those are exactly what hurts customers. Lower the WIP and the cycle time drops, provided inflow and outflow keep matching.',
+          ],
+          simpler: [
+            'Whoever only says that seeds in the vegetable garden come up quickly on average does not see the spots that stay empty for long. So look at the seeds that take longest, not only at the average.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The IT team of an office-furniture manufacturer measures over the last 8 weeks. On average 12 items in progress, about as many at the start as at the end. Throughput: on average 3 items a week. On average 3 a week also come in, so the system is stable.\n\nLittle’s law: average cycle time = 12 / 3 = 4 weeks. The measured cycle time of the completed items is 4.2 weeks: a reasonable match.\n\nThe plant manager finds 4 weeks too long for small requests.',
+            ask: 'The team lowers the WIP limit to 6 items and keeps finishing 3 a week. What does the average cycle time become, and which condition must you watch?',
+            reveal: 'Average cycle time = 6 / 3 = 2 weeks, half. Condition: throughput must really stay at 3 a week, and no work may run off the board on the quiet. Arrivals must fit too: if more than 3 a week come in, the queue in front of the board grows. That waiting time doesn’t show in the cycle time, but it does in the lead time the customer experiences. Measure again after 4 weeks.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The IT team of an office-furniture manufacturer measures over the last 8 weeks. On average 12 items in progress, about as many at the start as at the end. Throughput: on average 3 items a week. On average 3 a week also come in, so the system is stable.\n\nLittle’s law: average cycle time = 12 / 3 = 4 weeks. The measured cycle time of the completed items is 4.2 weeks: a reasonable match.\n\nThe plant manager finds 4 weeks too long for small requests.',
-        ask: 'The team lowers the WIP limit to 6 items and keeps finishing 3 a week. What does the average cycle time become, and which condition must you watch?',
-        reveal: 'Average cycle time = 6 / 3 = 2 weeks, half. Condition: throughput must really stay at 3 a week, and no work may run off the board on the quiet. Arrivals must fit too: if more than 3 a week come in, the queue in front of the board grows. That waiting time doesn’t show in the cycle time, but it does in the lead time the customer experiences. Measure again after 4 weeks.',
-      },
       said: 'What you hear in teams: “Our average throughput time is fine, but that one customer has been waiting four months.”',
       recall: [
         {
-          q: 'A team has on average 20 items in progress and finishes on average 5 a week, in a stable system. What is the average cycle time, in weeks?',
-          number: 4,
+          q: 'A team has on average 30 items in progress and finishes on average 6 a week, in a stable system. What is the average cycle time, in weeks?',
+          number: 5,
           tolerance: 0.05,
           unit: 'weeks',
-          why: 'Little’s law: 20 / 5 = 4 weeks.',
+          why: 'Little’s law: 30 / 6 = 5 weeks.',
         },
         {
           q: 'What does cycle time mean in Kanban?',
@@ -3048,6 +3361,48 @@ export default {
           ],
           answer: 'When WIP grows substantially over the period',
           why: 'The law needs a stable system: what comes in goes out on average. If WIP grows, that condition is broken. Items of different sizes are fine: the law holds for averages.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about Little’s law are true? Select all that apply.',
+          options: [
+            'The law holds for averages over a period',
+            'The law predicts how long one specific item takes',
+            'The system must be stable for the law to hold',
+            'The law is meant for teams that run sprints',
+            'At equal throughput the cycle time drops when the WIP drops',
+          ],
+          answers: [
+            'The law holds for averages over a period',
+            'The system must be stable for the law to hold',
+            'At equal throughput the cycle time drops when the WIP drops',
+          ],
+          why: 'The law links averages in a stable system; less WIP gives a shorter cycle time at equal throughput. It says nothing about one item and is not tied to sprints.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each flow measure to its description.',
+          pairs: [
+            [
+              'WIP',
+              'Items that have started but are not finished',
+            ],
+            [
+              'Throughput',
+              'Items finished per week',
+            ],
+            [
+              'Work item age',
+              'How long an unfinished item has been under way',
+            ],
+            [
+              'Cycle time',
+              'Time from start to finish of a finished item',
+            ],
+          ],
+          why: 'WIP and throughput count items; work item age and cycle time measure time, of unfinished and finished work respectively.',
         },
       ],
       situation: {
@@ -3114,28 +3469,105 @@ export default {
           why: 'With variation in arrivals and work, waiting time grows faster and faster as utilisation approaches 100%.',
         },
       ],
-      teach: [
-        'A service level expectation (SLE) is, by the Kanban Guide, an expectation of how long an item takes, with a probability attached: for example “85% of items are done within 8 days”.\n\nYou take it from your own data with a percentile: the value below which a given share of the measurements falls. The 85th percentile of cycle times is the time within which 85% of items were done. That tells a customer more than an average.',
-        'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
-        'A cumulative flow diagram shows per day how many items are in each step, stacked as coloured bands. If a band gets thicker, work is piling up there: that is your bottleneck. If the lines for arrivals and done drift apart, work in progress is growing.\n\nThat touches on conservation of flow: what starts must on average also finish. It is a condition for using Little’s law.',
-        'Utilisation is the share of available time that people or machines are busy. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation): at 80% that is 4, at 90% 9, at 95% 19.\n\nThe exact numbers only hold for that model, but the shape holds widely: Donald Reinertsen showed that product development at high utilisation gets stuck in queues. A team at 100% has no room for the unexpected.',
-        'For you as a Lean consultant: you know this as the reason for buffers and heijunka, level scheduling. The difference is that variation in knowledge work is much bigger than on a line.\n\nWhat experts argue about: some say you must plan well below 100%, others that you should rather reduce variation by making work smaller. Questions that make you credible: “What is our SLE, and how many items are now past half of it?” “Which band on the diagram is growing?”',
+      parts: [
+        {
+          id: 'sle',
+          title: 'The service level expectation',
+          teach: [
+            'A service level expectation (SLE) is, by the Kanban Guide, an expectation of how long an item takes, with a probability attached: for example “85% of items are done within 8 days”.\n\nYou take it from your own data with a percentile: the value below which a given share of the measurements falls. The 85th percentile of cycle times is the time within which 85% of items were done. That tells a customer more than an average.',
+          ],
+          why: [
+            'A time with a probability is more honest than a promise without reservation, because your data shows that outliers exist. The customer can choose how much risk fits.',
+          ],
+          simpler: [
+            'Think of a library that says: usually your reserved book is ready soon, and in nearly all cases within the time posted at the desk. You know what to expect and how sure that is.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'age',
+          title: 'Steering on work item age',
+          teach: [
+            'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
+          ],
+          why: [
+            'Only when an item is done do you know its cycle time, and then it is too late to steer. The age of unfinished work already shows what is entering the danger zone.',
+          ],
+          simpler: [
+            'Think of a fruit bowl where you look every day at the fruit that has been lying longest. If you see a pear is nearly too ripe, you eat it today and throw nothing away. Waiting until it is spoiled helps nobody.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'cfd',
+          title: 'The cumulative flow diagram',
+          teach: [
+            'A cumulative flow diagram shows per day how many items are in each step, stacked as coloured bands. If a band gets thicker, work is piling up there: that is your bottleneck. If the lines for arrivals and done drift apart, work in progress is growing.\n\nThat touches on conservation of flow: what starts must on average also finish. It is a condition for using Little’s law.',
+          ],
+          why: [
+            'Each band is a step, and its thickness is the number of items there. Getting thicker means more goes in than out, so that is where the flow stalls.',
+          ],
+          simpler: [
+            'Think of a lock in a canal where boats wait their turn. If you take a photo of the queue every day, you see the queue in front of the lock grow. That growing queue shows where it stalls.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'util',
+          title: 'Utilisation and waiting time',
+          teach: [
+            'Utilisation is the share of available time that people or machines are busy. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation): at 80% that is 4, at 90% 9, at 95% 19.\n\nThe exact numbers only hold for that model, but the shape holds widely: Donald Reinertsen showed that product development at high utilisation gets stuck in queues. A team at 100% has no room for the unexpected.',
+          ],
+          why: [
+            'With little room nothing absorbs the swings: a queue that grows for a moment does not shrink again. So the waiting time does not rise in a straight line but faster and faster.',
+          ],
+          simpler: [
+            'Think of a motorway. If few cars drive on it, you hardly notice a braking driver. If the road is nearly full, a sudden brake causes a jam that lingers for a long time.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Steering credibly',
+          teach: [
+            'For you as a Lean consultant: you know this as the reason for buffers and heijunka, level scheduling. The difference is that variation in knowledge work is much bigger than on a line.\n\nWhat experts argue about: some say you must plan well below 100%, others that you should rather reduce variation by making work smaller. Questions that make you credible: “What is our SLE, and how many items are now past half of it?” “Which band on the diagram is growing?”',
+          ],
+          why: [
+            'Buffers and even planning (heijunka) absorb swings, but knowledge work swings more. So you ask about the SLE and the growing band, instead of about utilisation.',
+          ],
+          simpler: [
+            'Think of a fire station. The engines often stand idle, and that is the point: on a call they must leave at once. A station that is always fully occupied arrives late at the next alarm.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine-software team at a maker of sorting machines looks at the cycle times of the last 20 completed items, in working days, from short to long: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nThe average is 160 / 20 = 8 days. But the customer wants to know what he can count on.\n\nOne item has now been in “testing on the machine” for 9 working days.',
+            ask: 'What is the 85th percentile of these 20 cycle times, which SLE do you agree, and what do you do with the 9-day item?',
+            reveal: '85% of 20 is 17: the 17th item in the sorted row is 11 days. SLE: “85% of items are done within 11 working days.” The 9-day item is nearing that limit; discuss it today at the team meeting: what is holding it up, can someone help? Look at the tail too: 14, 18 and 25 days. See what those items had in common, for example waiting for a machine to test on. That is often the real improvement.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine-software team at a maker of sorting machines looks at the cycle times of the last 20 completed items, in working days, from short to long: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nThe average is 160 / 20 = 8 days. But the customer wants to know what he can count on.\n\nOne item has now been in “testing on the machine” for 9 working days.',
-        ask: 'What is the 85th percentile of these 20 cycle times, which SLE do you agree, and what do you do with the 9-day item?',
-        reveal: '85% of 20 is 17: the 17th item in the sorted row is 11 days. SLE: “85% of items are done within 11 working days.” The 9-day item is nearing that limit; discuss it today at the team meeting: what is holding it up, can someone help? Look at the tail too: 14, 18 and 25 days. See what those items had in common, for example waiting for a machine to test on. That is often the real improvement.',
-      },
       said: 'What you hear from managers: “I don’t pay those programmers to sit around. I want them planned at 100%.”',
       recall: [
         {
-          q: 'In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor at 90% utilisation?',
+          q: 'In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor at 75% utilisation?',
           hint: 'Write utilisation as a decimal and divide it by (1 minus that decimal).',
-          number: 9,
+          number: 3,
           tolerance: 0.05,
           unit: '',
-          why: '0.9 / (1 − 0.9) = 0.9 / 0.1 = 9. At 80% it is 4, at 95% already 19.',
+          why: '0.75 / (1 − 0.75) = 0.75 / 0.25 = 3. At 50% it is 1.',
         },
         {
           q: 'What is a service level expectation?',
@@ -3169,6 +3601,34 @@ export default {
           ],
           answer: 'Cycle time comes only at the end; age warns earlier',
           why: 'Like a control chart: step in before it is too late.',
+        },
+        {
+          kind: 'all',
+          q: 'Which questions make you credible when steering on flow? Select all that apply.',
+          options: [
+            'How do we schedule everybody fully?',
+            'What is our SLE and how many items are above half of it?',
+            'Who has finished the most cards?',
+            'Which band on the flow diagram is growing?',
+          ],
+          answers: [
+            'What is our SLE and how many items are above half of it?',
+            'Which band on the flow diagram is growing?',
+          ],
+          why: 'The SLE and the growing band steer on the flow of work. Scheduling everybody fully and comparing persons steer on utilisation and on people, not on flow.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps for getting an SLE from your own data in the right order.',
+          items: [
+            'Measure the cycle times of finished items',
+            'Find the 85th percentile of those times',
+            'Agree the SLE: 85% done within that time',
+            'Discuss items nearing the limit',
+          ],
+          why: 'You start from your own measurements, read off the percentile, state the SLE and then steer on items nearing the limit.',
         },
       ],
       situation: {

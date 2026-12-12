@@ -2747,28 +2747,105 @@ export default {
       title: 'Kanban: het werk zichtbaar maken',
       pre: [
         {
-          q: 'Kanban komt uit de fabriek. Waar was het oorspronkelijk voor?',
+          q: 'Een fabriek maakt een onderdeel pas als de volgende stap erom vraagt, niet op voorspelling. Hoe heet dat principe?',
           options: [
-            'Bij Toyota: een kaart als signaal om onderdelen bij te maken',
-            'Het bijhouden van vakantiedagen per ploeg',
-            'Het plannen van de lanceringsdata van nieuwe automodellen',
-            'Het markeren van onderdelen die bij Toyota door de keuring zakten',
+            'Push: een plan bepaalt wat er gemaakt wordt',
+            'Pull: de afname trekt de productie aan',
+            'Batchproductie: zoveel mogelijk in één keer maken',
+            'Buffering: een grote voorraad voor de zekerheid',
           ],
-          answer: 'Bij Toyota: een kaart als signaal om onderdelen bij te maken',
-          why: 'Kanban betekent ruwweg “kaart” of “bord”. Bij Toyota trok het verbruik van onderdelen nieuwe productie aan: pull.',
+          answer: 'Pull: de afname trekt de productie aan',
+          why: 'Bij pull begint een stap pas als de volgende stap erom vraagt. Dat voorkomt overproductie en is de basis van Kanban.',
         },
       ],
-      teach: [
-        'Kanban komt uit het Toyota-productiesysteem van Taiichi Ohno: een kaart bij een bak onderdelen. Is de bak leeg, dan gaat de kaart terug en is dat het signaal om bij te maken. Zo trekt verbruik de productie aan, pull, en ontstaat er geen overproductie.\n\nIn kenniswerk, zoals IT en engineering, is Kanban een werkwijze om de stroom van werk zichtbaar te maken en te sturen. David Anderson maakte die vanaf 2004 bekend; zijn boek verscheen in 2010.',
-        'De Kanban Guide van 2020 definieert Kanban als een strategie om de stroom van waarde door een proces te optimaliseren, met een visueel systeem gebaseerd op pull.\n\nHet hart is het kanbanbord: een bord met kolommen voor de stappen in het werk, bijvoorbeeld “te doen”, “analyse”, “bouwen”, “testen”, “klaar”. Elk werkitem, een stuk werk zoals een wens of een storing, is een kaart die van links naar rechts schuift.',
-        'Kanban begint waar je nu bent. Je tekent het werk zoals het echt loopt, niet zoals het op papier hoort. Er zijn geen vaste rollen of sprints; je kunt Kanban ook naast Scrum gebruiken.\n\nDe Definition of Workflow is de gedeelde afspraak over het bord: wat een werkitem is, wanneer werk begint en klaar is, welke stappen er zijn, hoe je onderhanden werk beperkt, welke regels er gelden, en hoe lang een item meestal mag duren.',
-        'Een kaart die niet verder kan, door wachten op een leverancier, een besluit of een testomgeving, markeer je als geblokkeerd, vaak met een rode sticker. Geblokkeerde kaarten zijn de goudmijn van het bord: ze laten zien waar het systeem hapert.\n\nVoor jou als Lean-consultant: dit is een visueel managementbord, en een geblokkeerde kaart is als een andon, het signaal dat een lijn stilstaat.',
-        'Een eerlijk verschil met Toyota: daar is een kanbankaart een signaal voor een standaardonderdeel dat steeds hetzelfde is. In kenniswerk is elk item anders, en verschilt het werk per item enorm. De kaart beschrijft werk, geen voorraad.\n\nTypische fout: een bord vol kaarten zonder grens aan hoeveel werk er tegelijk loopt. Dan is het een takenlijst aan de muur, nog geen pullsysteem. Vraag: “Wanneer telt werk hier als begonnen, en wanneer als klaar?”',
+      parts: [
+        {
+          id: 'toyota',
+          title: 'Van Toyota naar kenniswerk',
+          teach: [
+            'Kanban komt uit het Toyota-productiesysteem van Taiichi Ohno: een kaart bij een bak onderdelen. Is de bak leeg, dan gaat de kaart terug en is dat het signaal om bij te maken. Zo trekt verbruik de productie aan, pull, en ontstaat er geen overproductie.\n\nIn kenniswerk, zoals IT en engineering, is Kanban een werkwijze om de stroom van werk zichtbaar te maken en te sturen. David Anderson maakte die vanaf 2004 bekend; zijn boek verscheen in 2010.',
+          ],
+          why: [
+            'Een lege bak is een betrouwbaar signaal dat er vraag is. Zo wordt alleen bijgemaakt wat verbruikt is, en stapelt er geen voorraad op die niemand nodig heeft.',
+          ],
+          simpler: [
+            'Denk aan een kruidenpotje in de keuken met een briefje erin. Is de pot leeg, dan gaat het briefje mee naar de winkel en koop je bij. Je koopt niets op voorraad: alleen wat echt op is, wordt aangevuld.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'board',
+          title: 'Het kanbanbord',
+          teach: [
+            'De Kanban Guide van 2020 definieert Kanban als een strategie om de stroom van waarde door een proces te optimaliseren, met een visueel systeem gebaseerd op pull.\n\nHet hart is het kanbanbord: een bord met kolommen voor de stappen in het werk, bijvoorbeeld “te doen”, “analyse”, “bouwen”, “testen”, “klaar”. Elk werkitem, een stuk werk zoals een wens of een storing, is een kaart die van links naar rechts schuift.',
+          ],
+          why: [
+            'Een kaart die van links naar rechts schuift, laat in één oogopslag zien waar het werk staat. Zo praat het team over de stroom van werk in plaats van over losse taken.',
+          ],
+          simpler: [
+            'Denk aan het whiteboard in de keuken waarop het weekmenu staat, met kolommen voor boodschappen halen, koken en opruimen. Wie langsloopt ziet direct wat nog moet gebeuren en wat al klaar is, zonder te vragen.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workflow',
+          title: 'Begin waar je bent',
+          teach: [
+            'Kanban begint waar je nu bent. Je tekent het werk zoals het echt loopt, niet zoals het op papier hoort. Er zijn geen vaste rollen of sprints; je kunt Kanban ook naast Scrum gebruiken.\n\nDe Definition of Workflow is de gedeelde afspraak over het bord: wat een werkitem is, wanneer werk begint en klaar is, welke stappen er zijn, hoe je onderhanden werk beperkt, welke regels er gelden, en hoe lang een item meestal mag duren.',
+          ],
+          why: [
+            'Zonder gedeelde spelregels leest iedereen het bord anders: de ene noemt een kaart klaar bij de tekening, de ander pas bij de oplevering. De afspraken maken de kaarten vergelijkbaar.',
+          ],
+          simpler: [
+            'Denk aan een wandelkaart die tekent hoe het pad echt loopt, met een legenda voor wat elk teken betekent. Wie de kaart leest, weet waar het pad begint, waar je kunt rusten en waar het eindigt.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'blocked',
+          title: 'Geblokkeerde kaarten',
+          teach: [
+            'Een kaart die niet verder kan, door wachten op een leverancier, een besluit of een testomgeving, markeer je als geblokkeerd, vaak met een rode sticker. Geblokkeerde kaarten zijn de goudmijn van het bord: ze laten zien waar het systeem hapert.\n\nVoor jou als Lean-consultant: dit is een visueel managementbord, en een geblokkeerde kaart is als een andon, het signaal dat een lijn stilstaat.',
+          ],
+          why: [
+            'Een kaart die stilstaat is een symptoom van een knelpunt in het systeem, niet van een luie medewerker. Door het rood te markeren kan het team de oorzaak aanpakken, zoals een leverancier die te laat is.',
+          ],
+          simpler: [
+            'Denk aan een file op de snelweg die bij een afgesloten rijstrook begint. Auto’s staan stil, niet door de bestuurders, maar door de plek waar het stokt. Zie je waar de rij begint, dan weet je waar je moet zijn.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Een valkuil en een voorbeeld',
+          teach: [
+            'Een eerlijk verschil met Toyota: daar is een kanbankaart een signaal voor een standaardonderdeel dat steeds hetzelfde is. In kenniswerk is elk item anders, en verschilt het werk per item enorm. De kaart beschrijft werk, geen voorraad.\n\nTypische fout: een bord vol kaarten zonder grens aan hoeveel werk er tegelijk loopt. Dan is het een takenlijst aan de muur, nog geen pullsysteem. Vraag: “Wanneer telt werk hier als begonnen, en wanneer als klaar?”',
+          ],
+          why: [
+            'Zonder grens aan het lopende werk trekt niets de productie aan en hoopt het zich op. Het bord is dan alleen een overzicht, geen systeem dat werk laat doorstromen.',
+          ],
+          simpler: [
+            'Denk aan een wasmand die alleen maar voller raakt. Een foto van de stapel laat zien hoeveel er ligt, maar zegt niet wanneer je wast. Pas met een afspraak, zoals een volle mand betekent wassen, komt de stapel in beweging.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een machinebouwer heeft de afdeling engineering een whiteboard met 40 losse post-its. Niemand weet wat er echt loopt. Je helpt het team een kanbanbord te maken.\n\nKolommen, zoals het werk echt loopt: “aangevraagd”, “ontwerp”, “controle” (een tweede engineer kijkt mee), “wacht op klant”, “vrijgegeven” (de tekening gaat naar productie).\n\nNa een uur hangen alle 40 kaarten. 12 staan in “ontwerp”, 9 in “wacht op klant”, waarvan 6 al langer dan 3 weken. 4 kaarten zijn geblokkeerd door een missende klantspecificatie. Afspraak: begonnen is als een engineer de kaart pakt; klaar is als de tekening vrijgegeven is.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een machinebouwer heeft de afdeling engineering een whiteboard met 40 losse post-its. Niemand weet wat er echt loopt. Je helpt het team een kanbanbord te maken.\n\nKolommen, zoals het werk echt loopt: “aangevraagd”, “ontwerp”, “controle” (een tweede engineer kijkt mee), “wacht op klant”, “vrijgegeven” (de tekening gaat naar productie).\n\nNa een uur hangen alle 40 kaarten. 12 staan in “ontwerp”, 9 in “wacht op klant”, waarvan 6 al langer dan 3 weken. 4 kaarten zijn geblokkeerd door een missende klantspecificatie. Afspraak: begonnen is als een engineer de kaart pakt; klaar is als de tekening vrijgegeven is.',
-      },
       said: 'Wat engineers zeggen: “Dat bord hebben we al, maar niemand werkt het bij. Het hangt er voor de audit.”',
       recall: [
         {
@@ -2814,6 +2891,46 @@ export default {
           ],
           answer: 'Ze laten zien waar het systeem hapert',
           why: 'Net als een andon op de lijn: het probleem wordt zichtbaar, zodat iemand het kan oplossen.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke signalen laten zien dat een bord nog geen pullsysteem is? Vink alle juiste aan.',
+          options: [
+            'Er is geen grens aan het werk dat tegelijk loopt',
+            'De kaarten schuiven van links naar rechts',
+            'Niemand weet wanneer werk als begonnen of klaar telt',
+            'Geblokkeerde kaarten krijgen een rode sticker',
+          ],
+          answers: [
+            'Er is geen grens aan het werk dat tegelijk loopt',
+            'Niemand weet wanneer werk als begonnen of klaar telt',
+          ],
+          why: 'Zonder limiet en zonder afspraak over begin en klaar is het bord een takenlijst aan de muur. Links naar rechts en rode stickers horen juist bij een goed bord.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan de omschrijving.',
+          pairs: [
+            [
+              'Kanbanbord',
+              'Kolommen met stappen waar kaarten van links naar rechts schuiven',
+            ],
+            [
+              'Werkitem',
+              'Een stuk werk, zoals een wens of een storing',
+            ],
+            [
+              'Definition of Workflow',
+              'De gedeelde afspraak over hoe het bord werkt',
+            ],
+            [
+              'Geblokkeerd',
+              'Een kaart die niet verder kan',
+            ],
+          ],
+          why: 'Het bord laat de stappen zien, een werkitem is een kaart, de Definition of Workflow legt de spelregels vast en geblokkeerd is een kaart die stilstaat.',
         },
       ],
       situation: {
@@ -2869,7 +2986,7 @@ export default {
       title: 'WIP-limieten: minder beginnen, meer afmaken',
       pre: [
         {
-          q: 'Een team van 5 mensen heeft 15 dingen tegelijk onderhanden. Wat gebeurt er meestal als het team afspreekt hooguit 6 dingen tegelijk te doen?',
+          q: 'Een team van 6 mensen heeft 20 dingen tegelijk onderhanden. Wat gebeurt er meestal als het team afspreekt hooguit 8 dingen tegelijk te doen?',
           options: [
             'Er komt minder af, omdat mensen wachten tot er een kolom vrij is',
             'Er verandert niets, want de totale hoeveelheid werk blijft gelijk',
@@ -2880,25 +2997,102 @@ export default {
           why: 'Minder tegelijk betekent minder wachten en schakelen. Elk item gaat sneller door het systeem.',
         },
       ],
-      teach: [
-        'WIP staat voor work in progress: werk dat begonnen is maar nog niet af. In de fabriek heet dat onderhanden werk. Het kost geld, verbergt problemen en maakt alles trager.\n\nEen WIP-limiet is een afgesproken maximum aan werkitems tegelijk in een kolom of in het hele systeem, bijvoorbeeld “testen: hooguit 2”. Staat de kolom vol, dan mag je niets nieuws beginnen. Dat maakt het bord pas een pullsysteem.',
-        'Waarom het werkt: een mens die vijf dingen tegelijk doet, schakelt steeds tussen taken. Die contextwisseling kost tijd om weer in te komen. Gerald Weinberg gaf in 1992 als vuistregel dat iemand bij elk extra project zo’n 20% van zijn tijd verliest aan schakelen; dat is een schatting uit ervaring, geen meting.\n\nBelangrijker nog: elk item ligt langer stil, omdat iedereen aan iets anders werkt. Klanten wachten langer, ook al is iedereen druk.',
-        'Wat doe je als een kolom vol zit? Niet iets nieuws pakken, maar kijken wat je rechts op het bord kunt helpen afmaken. Dat heet swarming: met meerdere mensen tegelijk één item afmaken.\n\nEen ontwikkelaar helpt testen; een engineer doet de controle voor een collega. Dat voelt eerst onwennig, want je doet niet “je eigen werk”. Maar het team levert meer op.',
-        'Het startgetal hoeft niet perfect te zijn. Een gangbare start is ongeveer het aantal mensen in de stap, of iets minder, en dan bijstellen. Te ruim en er verandert niets; te krap en mensen wachten.\n\nVoor jou als Lean-consultant: dit is hetzelfde als een supermarktvoorraad of een vaste buffer tussen twee machines. De limiet maakt de bottleneck zichtbaar, omdat het werk zich daar ophoopt.',
-        'Typische fouten: limieten die bij elke drukte worden opgerekt; limieten per persoon in plaats van per stap; en geen afspraak wat je doet als een kolom vol zit.\n\nWaar experts over discussiëren: sommigen beginnen met een limiet op het hele systeem in plaats van per kolom, omdat dat eenvoudiger is. Vraag aan een team: “Wat doe jij als je klaar bent en de volgende kolom zit vol?”',
+      parts: [
+        {
+          id: 'limit',
+          title: 'Wat een WIP-limiet is',
+          teach: [
+            'WIP staat voor work in progress: werk dat begonnen is maar nog niet af. In de fabriek heet dat onderhanden werk. Het kost geld, verbergt problemen en maakt alles trager.\n\nEen WIP-limiet is een afgesproken maximum aan werkitems tegelijk in een kolom of in het hele systeem, bijvoorbeeld “testen: hooguit 2”. Staat de kolom vol, dan mag je niets nieuws beginnen. Dat maakt het bord pas een pullsysteem.',
+          ],
+          why: [
+            'Onderhanden werk is aandacht en geld die vastzit zonder dat iemand er iets van ontvangt. Een maximum dwingt af dat er iets afkomt voordat er iets nieuws begint.',
+          ],
+          simpler: [
+            'Denk aan je browser met heel veel tabbladen open. Elk tabblad is deels gelezen en vraagt aandacht, en geen tabblad lees je goed uit. Spreek je af dat je er hooguit weinig open houdt, dan lees je ze af.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'switching',
+          title: 'Waarom het werkt',
+          teach: [
+            'Waarom het werkt: een mens die vijf dingen tegelijk doet, schakelt steeds tussen taken. Die contextwisseling kost tijd om weer in te komen. Gerald Weinberg gaf in 1992 als vuistregel dat iemand bij elk extra project zo’n 20% van zijn tijd verliest aan schakelen; dat is een schatting uit ervaring, geen meting.\n\nBelangrijker nog: elk item ligt langer stil, omdat iedereen aan iets anders werkt. Klanten wachten langer, ook al is iedereen druk.',
+          ],
+          why: [
+            'Elke keer dat je terugkeert naar een taak, moet je opstarten: waar was ik, wat was het plan. Dat opstarten levert niets op, en elk item blijft ondertussen liggen.',
+          ],
+          simpler: [
+            'Wie meerdere boeken tegelijk leest, moet bij elk boek terugbladeren om te weten waar het verhaal was. Daar gaat leestijd aan op, en geen boek komt snel uit.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'swarming',
+          title: 'Samen afmaken',
+          teach: [
+            'Wat doe je als een kolom vol zit? Niet iets nieuws pakken, maar kijken wat je rechts op het bord kunt helpen afmaken. Dat heet swarming: met meerdere mensen tegelijk één item afmaken.\n\nEen ontwikkelaar helpt testen; een engineer doet de controle voor een collega. Dat voelt eerst onwennig, want je doet niet “je eigen werk”. Maar het team levert meer op.',
+          ],
+          why: [
+            'Een item dat bijna klaar is, levert waarde op; een nieuw item is daar nog ver van af. Samen afmaken haalt het werk weg bij de stap die vol zit.',
+          ],
+          simpler: [
+            'Denk aan een pitcrew bij een autorace. Moet een band worden gewisseld, dan staat iedereen om de auto: de een tilt, de ander draait de moeren, en de wagen is snel weer weg. Niemand begint aan iets anders.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'start',
+          title: 'Het startgetal en de bottleneck',
+          teach: [
+            'Het startgetal hoeft niet perfect te zijn. Een gangbare start is ongeveer het aantal mensen in de stap, of iets minder, en dan bijstellen. Te ruim en er verandert niets; te krap en mensen wachten.\n\nVoor jou als Lean-consultant: dit is hetzelfde als een supermarktvoorraad of een vaste buffer tussen twee machines. De limiet maakt de bottleneck zichtbaar, omdat het werk zich daar ophoopt.',
+          ],
+          why: [
+            'Een te ruime limiet grijpt niet in, een te krappe laat mensen wachten. Daarom stel je bij op wat je ziet: waar het werk zich ophoopt, zit het knelpunt.',
+          ],
+          simpler: [
+            'Denk aan een dienblad met kopjes. Zet je er te veel op, dan wiebelt alles en morst het. Te weinig en je loopt vaker heen en weer. Je past aan tot het blad stabiel is en gemakkelijk draagt.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Fouten en een voorbeeld',
+          teach: [
+            'Typische fouten: limieten die bij elke drukte worden opgerekt; limieten per persoon in plaats van per stap; en geen afspraak wat je doet als een kolom vol zit.\n\nWaar experts over discussiëren: sommigen beginnen met een limiet op het hele systeem in plaats van per kolom, omdat dat eenvoudiger is. Vraag aan een team: “Wat doe jij als je klaar bent en de volgende kolom zit vol?”',
+          ],
+          why: [
+            'Een limiet die bij elke drukte meebuigt, beperkt niets meer. En een limiet per persoon laat het werk tussen de stappen nog steeds ophopen.',
+          ],
+          simpler: [
+            'Denk aan een dieet waarbij je het toegestane aantal calorieën verhoogt zodra je trek hebt. Dan houdt het dieet niets meer tegen. Pas als de grens blijft staan, merk je wat je echt nodig hebt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een IT-team van 5 mensen bij een zuivelfabriek heeft 15 werkitems onderhanden: 3 per persoon. Een wens doet er gemiddeld 6 weken over van begin tot klaar. Het team spreekt WIP-limieten af: bouwen hooguit 4, testen hooguit 2.\n\nWeek 1: testen zit vol met 2 items. Een ontwikkelaar is klaar met bouwen en wil een nieuw item pakken, maar dan staat er een vijfde in bouwen. Hij helpt in plaats daarvan met testen. Eén item gaat dezelfde dag naar klaar.\n\nNa 6 weken staan er nog 6 items tegelijk onderhanden in plaats van 15, en een wens doet er gemiddeld zo’n 2,5 weken over.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een IT-team van 5 mensen bij een zuivelfabriek heeft 15 werkitems onderhanden: 3 per persoon. Een wens doet er gemiddeld 6 weken over van begin tot klaar. Het team spreekt WIP-limieten af: bouwen hooguit 4, testen hooguit 2.\n\nWeek 1: testen zit vol met 2 items. Een ontwikkelaar is klaar met bouwen en wil een nieuw item pakken, maar dan staat er een vijfde in bouwen. Hij helpt in plaats daarvan met testen. Eén item gaat dezelfde dag naar klaar.\n\nNa 6 weken staan er nog 6 items tegelijk onderhanden in plaats van 15, en een wens doet er gemiddeld zo’n 2,5 weken over.',
-      },
       said: 'Wat je hoort in teams: “Als ik niks nieuws mag beginnen, zit ik toch maar te wachten?”',
       recall: [
         {
-          q: 'Een team van 5 mensen heeft 15 werkitems onderhanden. Hoeveel is dat gemiddeld per persoon?',
-          number: 3,
+          q: 'Een team van 6 mensen heeft 30 werkitems onderhanden. Hoeveel is dat gemiddeld per persoon?',
+          number: 5,
           tolerance: 0.05,
           unit: 'items per persoon',
-          why: '15 / 5 = 3 items per persoon, dus veel schakelen en veel werk dat stilligt.',
+          why: '30 / 6 = 5 items per persoon, dus veel schakelen en veel werk dat stilligt.',
         },
         {
           q: 'Wat is een WIP-limiet?',
@@ -2912,14 +3106,14 @@ export default {
           why: 'Staat de stap vol, dan begin je niets nieuws. Dat maakt het bord een pullsysteem. Een limiet kan ook op het hele systeem staan in plaats van per stap.',
         },
         {
-          q: 'De kolom testen zit vol en jij bent klaar met bouwen. Wat doe je?',
+          q: 'De kolom controle zit vol en jij bent klaar met ontwerpen. Wat doe je?',
           options: [
             'Een nieuw item van de backlog pakken om bezig te blijven',
-            'De WIP-limiet voor bouwen met één verhogen',
-            'Aan je bureau wachten tot testen jouw item trekt',
-            'Helpen met testen, zodat er een item afkomt',
+            'De WIP-limiet voor ontwerpen met één verhogen',
+            'Aan je bureau wachten tot controle jouw item trekt',
+            'Helpen met controle, zodat er een item afkomt',
           ],
-          answer: 'Helpen met testen, zodat er een item afkomt',
+          answer: 'Helpen met controle, zodat er een item afkomt',
           why: 'Swarming: samen afmaken in plaats van nieuw beginnen. Zo komt er sneller iets af.',
         },
         {
@@ -2932,6 +3126,48 @@ export default {
           ],
           answer: 'Werk hoopt zich op vóór de stap die het niet bijhoudt',
           why: 'Net als voorraad voor een trage machine: waar de stapel staat, zit het probleem.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke gewoonten ondermijnen WIP-limieten? Vink alle juiste aan.',
+          options: [
+            'Limieten oprekken bij drukte',
+            'Een limiet die het team zelf per stap koos',
+            'Limieten per persoon in plaats van per stap',
+            'Afmaken voordat je nieuw werk begint',
+            'Geen afspraak voor als een kolom vol zit',
+          ],
+          answers: [
+            'Limieten oprekken bij drukte',
+            'Limieten per persoon in plaats van per stap',
+            'Geen afspraak voor als een kolom vol zit',
+          ],
+          why: 'Oprekken bij drukte, limieten per persoon en geen afspraak bij een volle kolom ondermijnen het systeem. Een eigen limiet per stap en afmaken voor je begint horen er juist bij.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan de omschrijving.',
+          pairs: [
+            [
+              'WIP',
+              'Werk dat begonnen is maar nog niet af',
+            ],
+            [
+              'WIP-limiet',
+              'Een afgesproken maximum aan items tegelijk',
+            ],
+            [
+              'Contextwisseling',
+              'De tijd die het kost om weer in een taak te komen',
+            ],
+            [
+              'Swarming',
+              'Met meerdere mensen één item afmaken',
+            ],
+          ],
+          why: 'WIP is onaf werk, de limiet is het maximum, contextwisseling is de opstarttijd bij het terugkeren en swarming is samen afmaken.',
         },
       ],
       situation: {
@@ -2983,38 +3219,115 @@ export default {
       title: 'Cycle time, throughput en de wet van Little',
       pre: [
         {
-          q: 'Een IT-team heeft gemiddeld 12 items onderhanden en maakt er gemiddeld 3 per week af. Hoe lang duurt een item dan gemiddeld van begin tot klaar?',
+          q: 'Een IT-team heeft gemiddeld 15 items onderhanden en maakt er gemiddeld 5 per week af. Hoe lang duurt een item dan gemiddeld van begin tot klaar?',
           options: [
+            '2 weken',
             '3 weken',
-            '4 weken',
-            '12 weken',
-            '36 weken',
+            '15 weken',
+            '75 weken',
           ],
-          answer: '4 weken',
-          why: 'Gemiddelde doorlooptijd = gemiddeld onderhanden werk / gemiddelde uitstroom = 12 / 3 = 4 weken. Dat is de wet van Little.',
+          answer: '3 weken',
+          why: 'Gemiddelde doorlooptijd = gemiddeld onderhanden werk / gemiddelde uitstroom = 15 / 5 = 3 weken. Dat is de wet van Little.',
         },
       ],
-      teach: [
-        'De Kanban Guide noemt vier flowmaten die elk Kanban-systeem minimaal bijhoudt. WIP: het aantal items dat begonnen is maar niet af. Throughput: het aantal items dat per tijdseenheid afkomt, bijvoorbeeld per week. Work item age: hoe lang een item dat nog niet af is al onderweg is. Cycle time: de tijd van begin tot klaar van een afgerond item.\n\nBegin en klaar zijn de punten die je in de Definition of Workflow hebt afgesproken.',
-        'Let op een valkuil in woorden. In Lean in de fabriek betekent cyclustijd (cycle time) meestal de tijd per stuk op één station, bijvoorbeeld 45 seconden per product op een machine.\n\nIn Kanban betekent cycle time de hele tijd van begin tot klaar van één item, wat in de fabriek eerder doorlooptijd heet. Lead time gebruiken veel teams voor de tijd vanaf de aanvraag van de klant, inclusief wachten voordat het werk begint. Spreek in elk gesprek af welke definitie je bedoelt.',
-        'De wet van Little, in 1961 bewezen door John Little, verbindt de drie maten: gemiddelde cycle time = gemiddelde WIP / gemiddelde throughput.\n\nVoorbeeld: 12 items onderhanden, 3 items per week af, dan duurt een item gemiddeld 12 / 3 = 4 weken. Dezelfde wet ken je uit de fabriek: onderhanden werk gedeeld door uitstroom geeft de doorlooptijd. Hij geldt voor gemiddelden over een periode, niet voor één item.',
-        'Wat de wet laat zien: bij gelijke throughput halveert de gemiddelde cycle time als je de WIP halveert. Daarom werken WIP-limieten.\n\nMaar hij heeft voorwaarden. Het systeem moet stabiel zijn: wat binnenkomt, gaat er gemiddeld ook weer uit, en de WIP is aan het begin en eind van de periode ongeveer gelijk. Groeit de stapel onderhanden werk, dan klopt de som niet meer. Vacanti benadrukt: het is een verband tussen gemiddelden achteraf, geen voorspelmachine.',
-        'Voor jou: dit is waar Lean en Kanban het meest op elkaar lijken. Of het nu orders in een fabriek zijn of wensen in een IT-team, minder onderhanden werk geeft kortere doorlooptijden.\n\nTypische fout: alleen het gemiddelde van cycle time rapporteren. Een paar items die maanden duren, verstoppen zich in een net gemiddelde. Kijk naar de spreiding. Vraag: “Waar begint en eindigt bij jullie de klok?”',
+      parts: [
+        {
+          id: 'measures',
+          title: 'De flowmaten',
+          teach: [
+            'De Kanban Guide noemt vier flowmaten die elk Kanban-systeem minimaal bijhoudt. WIP: het aantal items dat begonnen is maar niet af. Throughput: het aantal items dat per tijdseenheid afkomt, bijvoorbeeld per week. Work item age: hoe lang een item dat nog niet af is al onderweg is. Cycle time: de tijd van begin tot klaar van een afgerond item.\n\nBegin en klaar zijn de punten die je in de Definition of Workflow hebt afgesproken.',
+          ],
+          why: [
+            'WIP en throughput tellen items, work item age en cycle time meten tijd. Begin en klaar zijn de grenzen die het team in de Definition of Workflow afspreekt, de gedeelde afspraak over het bord.',
+          ],
+          simpler: [
+            'Denk aan een zwembad. Hoeveel mensen er nu in het water zijn, hoeveel er per uur vertrekken, hoe lang iemand al zwemt en hoe lang een bezoek duurde: dat zijn aparte dingen, en je kunt ze alle meten.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'words',
+          title: 'Valkuil in woorden',
+          teach: [
+            'Let op een valkuil in woorden. In Lean in de fabriek betekent cyclustijd (cycle time) meestal de tijd per stuk op één station, bijvoorbeeld 45 seconden per product op een machine.\n\nIn Kanban betekent cycle time de hele tijd van begin tot klaar van één item, wat in de fabriek eerder doorlooptijd heet. Lead time gebruiken veel teams voor de tijd vanaf de aanvraag van de klant, inclusief wachten voordat het werk begint. Spreek in elk gesprek af welke definitie je bedoelt.',
+          ],
+          why: [
+            'Hetzelfde woord kan een korte stap of de hele reis betekenen. Wie niet afspreekt waar de klok begint en eindigt, vergelijkt cijfers die niet vergelijkbaar zijn.',
+          ],
+          simpler: [
+            'Denk aan een estafette. De tijd van elke afzonderlijke loper is iets anders dan de tijd van het hele team over de finish. Vraag dus altijd welke tijd iemand bedoelt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'little',
+          title: 'De wet van Little',
+          teach: [
+            'De wet van Little, in 1961 bewezen door John Little, verbindt de drie maten: gemiddelde cycle time = gemiddelde WIP / gemiddelde throughput.\n\nVoorbeeld: 12 items onderhanden, 3 items per week af, dan duurt een item gemiddeld 12 / 3 = 4 weken. Dezelfde wet ken je uit de fabriek: onderhanden werk gedeeld door uitstroom geeft de doorlooptijd. Hij geldt voor gemiddelden over een periode, niet voor één item.',
+          ],
+          why: [
+            'Hoeveel er binnen blijft, gedeeld door wat er per periode uitgaat, is de tijd die het duurt. Het is een verband tussen gemiddelden en zegt dus niets over een enkel item.',
+          ],
+          simpler: [
+            'Denk aan een badkuip met een open afvoer. Staat er veel water in en stroomt het langzaam weg, dan duurt leeglopen lang. Is er weinig water of loopt het snel weg, dan gaat het snel. Water gedeeld door afvoer bepaalt de tijd.',
+          ],
+          film: true,
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'conditions',
+          title: 'Voorwaarden van de wet',
+          teach: [
+            'Wat de wet laat zien: bij gelijke throughput halveert de gemiddelde cycle time als je de WIP halveert. Daarom werken WIP-limieten.\n\nMaar hij heeft voorwaarden. Het systeem moet stabiel zijn: wat binnenkomt, gaat er gemiddeld ook weer uit, en de WIP is aan het begin en eind van de periode ongeveer gelijk. Groeit de stapel onderhanden werk, dan klopt de som niet meer. Vacanti benadrukt: het is een verband tussen gemiddelden achteraf, geen voorspelmachine.',
+          ],
+          why: [
+            'Het verband klopt alleen als wat binnenkomt ook weer uitgaat. Groeit de stapel onderhanden werk, dan gaat er meer in dan uit en geeft de som een te rooskleurig beeld.',
+          ],
+          simpler: [
+            'Denk aan een tunnel waar auto’s doorheen rijden. Rijden er telkens meer auto’s de tunnel in dan eruit komen, dan vult de tunnel zich en loopt de som uit de pas. Alleen bij evenveel in als uit kun je de tijd in de tunnel schatten.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Spreiding en een voorbeeld',
+          teach: [
+            'Voor jou: dit is waar Lean en Kanban het meest op elkaar lijken. Of het nu orders in een fabriek zijn of wensen in een IT-team, minder onderhanden werk geeft kortere doorlooptijden.\n\nTypische fout: alleen het gemiddelde van cycle time rapporteren. Een paar items die maanden duren, verstoppen zich in een net gemiddelde. Kijk naar de spreiding. Vraag: “Waar begint en eindigt bij jullie de klok?”',
+          ],
+          why: [
+            'Een gemiddelde zegt niets over de uitschieters, en juist die zijn voor klanten pijnlijk. Verlaag je de WIP, dan zakt de cycle time, mits instroom en uitstroom op elkaar blijven passen.',
+          ],
+          simpler: [
+            'Wie alleen zegt dat zaadjes in de moestuin gemiddeld snel opkomen, ziet de plekjes niet die nog lang leeg blijven. Kijk dus naar de zaadjes die er het langst over doen, niet alleen naar het gemiddelde.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het IT-team van een fabrikant van kantoormeubelen meet over de laatste 8 weken. Gemiddeld 12 items onderhanden, ongeveer even veel aan het begin als aan het eind. Throughput: gemiddeld 3 items per week. Er komen ook gemiddeld 3 per week binnen, dus het systeem is stabiel.\n\nWet van Little: gemiddelde cycle time = 12 / 3 = 4 weken. De gemeten cycle time van de afgeronde items is 4,2 weken: dat klopt redelijk.\n\nDe plantmanager vindt 4 weken te lang voor kleine wensen.',
+            ask: 'Het team verlaagt de WIP-limiet naar 6 items en blijft er 3 per week afmaken. Wat wordt de gemiddelde cycle time, en welke voorwaarde moet je bewaken?',
+            reveal: 'Gemiddelde cycle time = 6 / 3 = 2 weken, de helft. Voorwaarde: de throughput moet echt op 3 per week blijven en er mag niet stiekem werk buiten het bord om lopen. Ook moet de instroom passen: komen er meer dan 3 per week binnen, dan groeit de rij vóór het bord. Die wachttijd zie je niet in de cycle time, wel in de lead time die de klant ervaart. Meet na 4 weken opnieuw.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het IT-team van een fabrikant van kantoormeubelen meet over de laatste 8 weken. Gemiddeld 12 items onderhanden, ongeveer even veel aan het begin als aan het eind. Throughput: gemiddeld 3 items per week. Er komen ook gemiddeld 3 per week binnen, dus het systeem is stabiel.\n\nWet van Little: gemiddelde cycle time = 12 / 3 = 4 weken. De gemeten cycle time van de afgeronde items is 4,2 weken: dat klopt redelijk.\n\nDe plantmanager vindt 4 weken te lang voor kleine wensen.',
-        ask: 'Het team verlaagt de WIP-limiet naar 6 items en blijft er 3 per week afmaken. Wat wordt de gemiddelde cycle time, en welke voorwaarde moet je bewaken?',
-        reveal: 'Gemiddelde cycle time = 6 / 3 = 2 weken, de helft. Voorwaarde: de throughput moet echt op 3 per week blijven en er mag niet stiekem werk buiten het bord om lopen. Ook moet de instroom passen: komen er meer dan 3 per week binnen, dan groeit de rij vóór het bord. Die wachttijd zie je niet in de cycle time, wel in de lead time die de klant ervaart. Meet na 4 weken opnieuw.',
-      },
       said: 'Wat je hoort in teams: “Onze gemiddelde doorlooptijd is prima, maar die ene klant wacht al vier maanden.”',
       recall: [
         {
-          q: 'Een team heeft gemiddeld 20 items onderhanden en maakt er gemiddeld 5 per week af, in een stabiel systeem. Wat is de gemiddelde cycle time, in weken?',
-          number: 4,
+          q: 'Een team heeft gemiddeld 30 items onderhanden en maakt er gemiddeld 6 per week af, in een stabiel systeem. Wat is de gemiddelde cycle time, in weken?',
+          number: 5,
           tolerance: 0.05,
           unit: 'weken',
-          why: 'Wet van Little: 20 / 5 = 4 weken.',
+          why: 'Wet van Little: 30 / 6 = 5 weken.',
         },
         {
           q: 'Wat betekent cycle time in Kanban?',
@@ -3048,6 +3361,48 @@ export default {
           ],
           answer: 'Als de WIP flink groeit in de periode',
           why: 'De wet vraagt een stabiel systeem: wat binnenkomt, gaat er gemiddeld ook uit. Groeit de WIP, dan is die voorwaarde weg. Items van verschillende grootte zijn geen probleem: de wet geldt voor gemiddelden.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over de wet van Little kloppen? Vink alle juiste aan.',
+          options: [
+            'De wet geldt voor gemiddelden over een periode',
+            'De wet voorspelt hoe lang één specifiek item duurt',
+            'Het systeem moet stabiel zijn voor de wet klopt',
+            'De wet is bedoeld voor teams die sprints draaien',
+            'Bij gelijke throughput daalt de cycle time als de WIP daalt',
+          ],
+          answers: [
+            'De wet geldt voor gemiddelden over een periode',
+            'Het systeem moet stabiel zijn voor de wet klopt',
+            'Bij gelijke throughput daalt de cycle time als de WIP daalt',
+          ],
+          why: 'De wet verbindt gemiddelden in een stabiel systeem; minder WIP geeft bij gelijke throughput een kortere cycle time. Ze zegt niets over één item en is niet aan sprints gebonden.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elke flowmaat aan de omschrijving.',
+          pairs: [
+            [
+              'WIP',
+              'Items die begonnen maar nog niet af zijn',
+            ],
+            [
+              'Throughput',
+              'Items die per week afkomen',
+            ],
+            [
+              'Work item age',
+              'Hoe lang een onaf item al onderweg is',
+            ],
+            [
+              'Cycle time',
+              'Tijd van begin tot klaar van een afgerond item',
+            ],
+          ],
+          why: 'WIP en throughput tellen items; work item age en cycle time meten tijd, van onaf respectievelijk afgerond werk.',
         },
       ],
       situation: {
@@ -3114,28 +3469,105 @@ export default {
           why: 'Bij variatie in aankomst en werk groeit de wachttijd steeds sneller naarmate de bezetting richting 100% gaat.',
         },
       ],
-      teach: [
-        'Een service level expectation (SLE) is volgens de Kanban Guide een verwachting voor hoe lang een item duurt, met een kans erbij: bijvoorbeeld “85% van de items is binnen 8 dagen klaar”.\n\nJe haalt hem uit je eigen data met een percentiel: de waarde waar een bepaald deel van de metingen onder valt. Het 85e percentiel van de cycle times is de tijd waarbinnen 85% van de items klaar was. Dat zegt een klant meer dan een gemiddelde.',
-        'Met de SLE stuur je dagelijks op work item age, de leeftijd van items die nog onderweg zijn. Nadert een item de grens, bijvoorbeeld 7 van de 8 dagen, dan bespreek je het nu, niet als het al te laat is.\n\nDat is een vroeg signaal, vergelijkbaar met een regelkaart: je grijpt in voordat het product buiten de specificatie valt.',
-        'Een cumulatief stroomdiagram (cumulative flow diagram) toont per dag hoeveel items er in elke stap zitten, gestapeld als gekleurde banden. Wordt een band dikker, dan hoopt werk zich daar op: daar zit je bottleneck. Lopen de lijnen voor binnenkomst en klaar uit elkaar, dan groeit het onderhanden werk.\n\nDat raakt aan behoud van flow (conservation of flow): wat begint moet gemiddeld ook afkomen. Dat is een voorwaarde om de wet van Little te mogen gebruiken.',
-        'Bezettingsgraad is het deel van de beschikbare tijd dat mensen of machines bezig zijn. In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting): bij 80% is dat 4, bij 90% 9, bij 95% 19.\n\nDe precieze getallen gelden alleen voor dat model, maar de vorm geldt breed: Donald Reinertsen liet zien dat productontwikkeling bij hoge bezetting vastloopt in wachtrijen. Een team op 100% heeft geen ruimte voor het onverwachte.',
-        'Voor jou als Lean-consultant: dit ken je als de reden voor buffers en heijunka, gelijkmatig plannen. Het verschil is dat variatie in kenniswerk veel groter is dan op een lijn.\n\nWaar experts over discussiëren: sommigen zeggen dat je ver onder 100% moet plannen, anderen dat je beter variatie verkleint door werk kleiner te maken. Vragen die je geloofwaardig maken: “Wat is onze SLE, en hoeveel items staan er nu boven de helft ervan?” “Welke band op het diagram groeit?”',
+      parts: [
+        {
+          id: 'sle',
+          title: 'De service level expectation',
+          teach: [
+            'Een service level expectation (SLE) is volgens de Kanban Guide een verwachting voor hoe lang een item duurt, met een kans erbij: bijvoorbeeld “85% van de items is binnen 8 dagen klaar”.\n\nJe haalt hem uit je eigen data met een percentiel: de waarde waar een bepaald deel van de metingen onder valt. Het 85e percentiel van de cycle times is de tijd waarbinnen 85% van de items klaar was. Dat zegt een klant meer dan een gemiddelde.',
+          ],
+          why: [
+            'Een tijd met een kans is eerlijker dan een belofte zonder voorbehoud, want je data laat zien dat uitschieters bestaan. De klant kan zelf kiezen hoeveel risico past.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheek die zegt: meestal ligt je gereserveerde boek snel klaar, en in bijna alle gevallen binnen de tijd die bij de balie hangt. Je weet wat je kunt verwachten én hoe zeker dat is.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'age',
+          title: 'Sturen op work item age',
+          teach: [
+            'Met de SLE stuur je dagelijks op work item age, de leeftijd van items die nog onderweg zijn. Nadert een item de grens, bijvoorbeeld 7 van de 8 dagen, dan bespreek je het nu, niet als het al te laat is.\n\nDat is een vroeg signaal, vergelijkbaar met een regelkaart: je grijpt in voordat het product buiten de specificatie valt.',
+          ],
+          why: [
+            'Pas als een item af is, weet je de cycle time, en dan is het te laat om bij te sturen. De leeftijd van onafgemaakt werk laat nu al zien wat in de gevarenzone komt.',
+          ],
+          simpler: [
+            'Denk aan een fruitschaal waar je elke dag kijkt naar het fruit dat het langst ligt. Zie je dat een peer bijna te rijp is, dan eet je die vandaag en gooi je niets weg. Wachten tot het bedorven is, helpt niemand.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'cfd',
+          title: 'Het cumulatief stroomdiagram',
+          teach: [
+            'Een cumulatief stroomdiagram (cumulative flow diagram) toont per dag hoeveel items er in elke stap zitten, gestapeld als gekleurde banden. Wordt een band dikker, dan hoopt werk zich daar op: daar zit je bottleneck. Lopen de lijnen voor binnenkomst en klaar uit elkaar, dan groeit het onderhanden werk.\n\nDat raakt aan behoud van flow (conservation of flow): wat begint moet gemiddeld ook afkomen. Dat is een voorwaarde om de wet van Little te mogen gebruiken.',
+          ],
+          why: [
+            'Elke band is een stap, en de dikte is het aantal items daar. Dikker worden betekent dat er meer in gaat dan uit, dus daar stokt de stroom.',
+          ],
+          simpler: [
+            'Denk aan een sluis in een kanaal waar schepen op hun beurt wachten. Maak je elke dag een foto van de rij, dan zie je de rij voor de sluis aangroeien. Die groeiende rij laat zien waar het stokt.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'util',
+          title: 'Bezetting en wachttijd',
+          teach: [
+            'Bezettingsgraad is het deel van de beschikbare tijd dat mensen of machines bezig zijn. In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting): bij 80% is dat 4, bij 90% 9, bij 95% 19.\n\nDe precieze getallen gelden alleen voor dat model, maar de vorm geldt breed: Donald Reinertsen liet zien dat productontwikkeling bij hoge bezetting vastloopt in wachtrijen. Een team op 100% heeft geen ruimte voor het onverwachte.',
+          ],
+          why: [
+            'Bij weinig ruimte vangt niets de schommelingen op: een rij die even groeit, krimpt niet meer. Daarom loopt de wachttijd niet recht omhoog maar steeds sneller.',
+          ],
+          simpler: [
+            'Denk aan een snelweg. Rijden er weinig auto’s, dan merk je niets van een remmende bestuurder. Zit de weg bijna vol, dan veroorzaakt een plotselinge rem een file die nog lang blijft hangen.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Geloofwaardig sturen',
+          teach: [
+            'Voor jou als Lean-consultant: dit ken je als de reden voor buffers en heijunka, gelijkmatig plannen. Het verschil is dat variatie in kenniswerk veel groter is dan op een lijn.\n\nWaar experts over discussiëren: sommigen zeggen dat je ver onder 100% moet plannen, anderen dat je beter variatie verkleint door werk kleiner te maken. Vragen die je geloofwaardig maken: “Wat is onze SLE, en hoeveel items staan er nu boven de helft ervan?” “Welke band op het diagram groeit?”',
+          ],
+          why: [
+            'Buffers en gelijkmatig inplannen (heijunka) vangen schommelingen op, maar kenniswerk schommelt meer. Daarom vraag je naar de SLE en de groeiende band, in plaats van naar bezetting.',
+          ],
+          simpler: [
+            'Denk aan een brandweerkazerne. De wagens staan vaak stil, en dat is de bedoeling: bij een melding moeten ze meteen weg. Een kazerne die altijd volledig bezet is, komt te laat bij het volgende alarm.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een team voor machinesoftware bij een fabrikant van sorteermachines kijkt naar de cycle times van de laatste 20 afgeronde items, in werkdagen, van kort naar lang: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nHet gemiddelde is 160 / 20 = 8 dagen. Maar de klant wil weten waar hij op kan rekenen.\n\nEén item staat nu al 9 werkdagen in “testen op de machine”.',
+            ask: 'Wat is het 85e percentiel van deze 20 cycle times, welke SLE spreek je af, en wat doe je met het item van 9 dagen?',
+            reveal: '85% van 20 is 17: het 17e item in de gesorteerde rij is 11 dagen. SLE: “85% van de items is binnen 11 werkdagen klaar.” Het item van 9 dagen nadert die grens; bespreek het vandaag in het teamoverleg: wat houdt het op, kan iemand helpen? Let ook op de staart: 14, 18 en 25 dagen. Kijk wat die items gemeen hadden, bijvoorbeeld wachten op een machine om op te testen. Dat is vaak de echte verbetering.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een team voor machinesoftware bij een fabrikant van sorteermachines kijkt naar de cycle times van de laatste 20 afgeronde items, in werkdagen, van kort naar lang: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nHet gemiddelde is 160 / 20 = 8 dagen. Maar de klant wil weten waar hij op kan rekenen.\n\nEén item staat nu al 9 werkdagen in “testen op de machine”.',
-        ask: 'Wat is het 85e percentiel van deze 20 cycle times, welke SLE spreek je af, en wat doe je met het item van 9 dagen?',
-        reveal: '85% van 20 is 17: het 17e item in de gesorteerde rij is 11 dagen. SLE: “85% van de items is binnen 11 werkdagen klaar.” Het item van 9 dagen nadert die grens; bespreek het vandaag in het teamoverleg: wat houdt het op, kan iemand helpen? Let ook op de staart: 14, 18 en 25 dagen. Kijk wat die items gemeen hadden, bijvoorbeeld wachten op een machine om op te testen. Dat is vaak de echte verbetering.',
-      },
       said: 'Wat je hoort van managers: “Ik betaal die programmeurs niet om stil te zitten. Ik wil ze voor 100% ingepland.”',
       recall: [
         {
-          q: 'In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting). Wat is die factor bij 90% bezetting?',
+          q: 'In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting). Wat is die factor bij 75% bezetting?',
           hint: 'Schrijf de bezetting als decimaal getal en deel die door (1 min dat getal).',
-          number: 9,
+          number: 3,
           tolerance: 0.05,
           unit: '',
-          why: '0,9 / (1 − 0,9) = 0,9 / 0,1 = 9. Bij 80% is het 4, bij 95% al 19.',
+          why: '0,75 / (1 − 0,75) = 0,75 / 0,25 = 3. Bij 50% is het 1.',
         },
         {
           q: 'Wat is een service level expectation?',
@@ -3169,6 +3601,34 @@ export default {
           ],
           answer: 'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
           why: 'Zoals een regelkaart: ingrijpen voordat het te laat is.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke vragen maken je geloofwaardig als je stuurt op flow? Vink alle juiste aan.',
+          options: [
+            'Hoe plannen we iedereen volledig in?',
+            'Wat is onze SLE en hoeveel items staan boven de helft ervan?',
+            'Wie heeft de meeste kaarten afgerond?',
+            'Welke band op het stroomdiagram groeit?',
+          ],
+          answers: [
+            'Wat is onze SLE en hoeveel items staan boven de helft ervan?',
+            'Welke band op het stroomdiagram groeit?',
+          ],
+          why: 'De SLE en de groeiende band sturen op de stroom van werk. Iedereen volledig inplannen en personen vergelijken sturen op bezetting en op mensen, niet op flow.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Zet de stappen om een SLE uit je eigen data te halen in de goede volgorde.',
+          items: [
+            'Meet de cycle times van afgeronde items',
+            'Zoek het 85e percentiel van die tijden',
+            'Spreek de SLE af: 85% klaar binnen die tijd',
+            'Bespreek items die de grens naderen',
+          ],
+          why: 'Je begint bij eigen metingen, leest het percentiel af, formuleert de SLE en stuurt daarna op items die de grens naderen.',
         },
       ],
       situation: {
