@@ -56,7 +56,7 @@ export default {
             'Industry runs on three-phase alternating current: three wires, each with a voltage that swings back and forth 50 times a second (50 Hz), each a third of a cycle behind the other. In Europe that is 400 V between two phases and 230 V between a phase and neutral, the return wire.\n\nThe electrical power of a three-phase load is √3 × voltage × current × power factor (explained next). A motor drawing 30 A at 400 V with a power factor of 0.85 takes about 17.7 kW.',
           ],
           why: [
-            'Three voltages, each a third of a cycle behind the last, together deliver steady power. The √3 comes from the voltage between two phases being √3 times the voltage from a phase to neutral.',
+            'Three voltages, each a third of a cycle behind the last, together deliver steady power. The √3 comes from basing the power on the voltage between two phases, which is √3 times the voltage from a phase to neutral.',
           ],
           simpler: [
             'A rowing boat with several rowers who each pull at a different moment gets a push all the time and rarely stalls. In the same way each phase gives its push to the motor at its own moment, and together they deliver steady power.',
@@ -358,7 +358,7 @@ export default {
           id: 'code',
           title: 'Grid code and capacity',
           teach: [
-            'In the Netherlands the grid code (since 21 February 2026 the Electricity System Code 2026, a translated name, article 2.19) expects a connection to keep its power factor between 0.85 inductive and 1.0, unless the connection agreement says otherwise. Outside that band, grid operators bill the extra reactive energy per kvarh: Stedin’s 2025 tariff sheet, for example, listed €0.017 per kvarh.\n\nCheck your own operator’s sheet. Often the bigger cost is hidden: kVA eats transformer and cable capacity, and in a congested area that headroom is scarce.',
+            'In the Netherlands the grid code (in the Electricity System Code 2026, a translated name, article 2.19) expects a connection to keep its power factor between 0.85 inductive and 1.0, unless the connection agreement says otherwise. Outside that band, grid operators bill the extra reactive energy per kvarh: Stedin’s 2025 tariff sheet, for example, listed €0.017 per kvarh.\n\nCheck your own operator’s sheet. Often the bigger cost is hidden: kVA eats transformer and cable capacity, and in a congested area that headroom is scarce.',
           ],
           why: [
             'The grid delivers kW, and reactive current takes cable capacity and heating room without delivering anything. So the grid operator limits the reactive current a connection draws, and charges for the excess.',
@@ -662,7 +662,7 @@ export default {
             'Only a rotor that moves relative to the field sees a changing field and so gets current. If it turned exactly in step, the torque would vanish; more load needs more current and so more difference.',
           ],
           simpler: [
-            'A water skier hangs on a line behind the boat. The line only pulls if the skier lags a little; if the skier goes exactly as fast, the line hangs slack. If the skier is heavier, they lag further behind and the line pulls harder.',
+            'A paddle in a river is only pushed if the water moves faster than the paddle. If the paddle drifts along at exactly the water’s speed, it feels no push. If it has to drag a heavier load, it lags further behind and the water pushes harder.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -805,7 +805,7 @@ export default {
             'A motor always draws its magnetising current, even when the shaft does almost nothing. So the current falls much less than the load, and says something useful only at high load. Only measured kW gives the real load.',
           ],
           simpler: [
-            'An escalator runs and uses power even when nobody is on it. If you only look at the current, it seems almost as heavily loaded as with a full staircase. Only when you measure the work actually done do you see the load.',
+            'An escalator runs and uses power even when nobody is on it. If you only look at the current, it seems more heavily loaded than it is. Only when you measure the work actually done do you see the load.',
           ],
           ask: ['r4'],
         },
@@ -1028,7 +1028,7 @@ export default {
             'At start the current is a multiple of normal, and the heating of the winding grows with the current squared. A start is therefore a short, heavy blow of heat that the motor must cool off between starts.',
           ],
           simpler: [
-            'A weightlifter who lifts a heavy clean and jerk does it easily. If you keep lifting again and again without rest, that person overheats. Starting is such a lift: heavy and hot, and between starts the motor must cool down.',
+            'A weightlifter who lifts a heavy clean and jerk does it easily. If you keep lifting again and again without rest, the lifter overheats. Starting is such a lift: heavy and hot, and between starts the motor must cool down.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1206,8 +1206,8 @@ export default {
         },
         {
           q: 'A large fan motor with many running hours has burnt out and a rewind costs almost half of a new IE4 motor. What do you weigh according to a good policy?',
-          options: ['The repair price, because it is below the price of a new motor', 'What the energy loss after a rewind costs against a new motor at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
-          answer: 'What the energy loss after a rewind costs against a new motor at so many running hours',
+          options: ['The repair price: it is below the new price, so rewinding wins', 'What the energy loss after a rewind costs at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
+          answer: 'What the energy loss after a rewind costs at so many running hours',
           why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
         },
         {
@@ -1443,10 +1443,10 @@ export default {
             'For a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.\n\nHead is the pressure the pump makes, expressed as metres of liquid. Pumps that must lift liquid or push against a fixed pressure save less; Pumps, flow and heat explains this static head and shows the pump curves.',
           ],
           why: [
-            'The flow follows the speed. The pressure the impeller makes follows the square, because each particle moves faster and also gets pushed harder. Power is flow times pressure, and so ends up as the cube.',
+            'The flow follows the speed. The pressure follows the square, because it comes from the speed of the fluid at the impeller’s edge. Power is flow times pressure, so the cube.',
           ],
           simpler: [
-            'A hand fan on a warm day: wave it slowly and you feel little wind and it takes hardly any effort. Wave it faster and more air comes, and your arm has to work much harder, far more than the difference in speed suggests.',
+            'A handheld fan on a warm day: wave it slowly and you feel little wind and it takes hardly any effort. Wave it faster and more air comes, and your arm has to work much harder, far more than the difference in speed suggests.',
           ],
           ask: ['r0'],
         },
@@ -1478,7 +1478,7 @@ export default {
             'With constant torque the motor must deliver the same force at every speed, so power falls only in proportion to speed. The gain is then a gentler start and a speed that fits the line.',
           ],
           simpler: [
-            'Kneading dough takes the same force per stroke at any pace, so kneading slower saves you little. But you can start gently and match your pace to the baker next to you. That saves jolts and wear, but not energy.',
+            'Kneading dough takes the same force per stroke at any pace, so kneading slower saves you little. But you can start gently and match your pace to the colleague next to you. That saves jolts and wear, but not energy.',
           ],
           ask: ['r4'],
         },
@@ -1580,7 +1580,7 @@ export default {
             'A diode bridge conducts only when the grid voltage exceeds the DC link voltage, so the current comes in short bursts near the peaks. Such a distorted wave consists of sine waves at multiples of 50 Hz: the harmonics.',
           ],
           simpler: [
-            'A cellist who draws a long stroke over the string gets a pure note. Pluck the string in short jerks and you hear higher notes next to the note. In the same way a current in short bursts has higher tones next to the ordinary rhythm: the harmonics.',
+            'A tuning fork gives one pure note. A sharp clap of the hands sounds messy, because many notes are in it at once. In the same way a current in short bursts holds, next to the ordinary rhythm, higher tones: the harmonics.',
           ],
           ask: ['r0'],
         },
@@ -1619,7 +1619,7 @@ export default {
             'Fast switching causes two more problems. With long motor cables the voltage peaks at the motor terminals can almost double, stressing the winding insulation.\n\nAnd bearing currents: currents that find their way to earth through the motor bearings, sparking across the grease film until the races show a washboard pattern called fluting. Fixes: an insulated bearing at the non-drive end, a shaft grounding ring, symmetrical shielded cable and correct earthing, as IEC TS 60034-25 on drive-fed motors describes.',
           ],
           why: [
-            'Over a long cable the fast voltage pulse reflects at the motor terminals, like a wave against a quay wall, so the peak almost doubles. The fast edges also drive a small current through the bearings to earth.',
+            'Cable and motor do not match electrically, so the fast voltage pulse bounces back at the motor and adds up: the peak almost doubles. The steep edges also drive a small current through the bearings.',
           ],
           simpler: [
             'Waves that hit a harbour wall splash higher than on open sea. In the same way the voltage pulse runs over a long cable into the motor terminals, and the peak there becomes higher than at the start of the cable.',
@@ -1779,7 +1779,7 @@ export default {
             'The motor gets torque from current in its windings, and switches in the drive control that current. STO safely blocks their control signals, so no rotating field can arise. The input and the DC link stay live.',
           ],
           simpler: [
-            'If you switch a lamp off at the switch, it gives no light, but the wires in the wall are still live. Whoever replaces the fitting turns the circuit off. STO is that light switch: the motor gets no force, but the drive itself is still live.',
+            'If you switch a lamp off at the switch, it gives no light, but the wires in the wall are still live. Whoever replaces the fitting turns the circuit off. STO is that light switch: the motor gets no force, but the drive itself is still under voltage.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1910,7 +1910,7 @@ export default {
             'A leak lets air escape that is already compressed, and the compressor has to keep topping it up to hold the pressure. With no use it keeps running; the more leaks, the longer it stays loaded.',
           ],
           simpler: [
-            'An air mattress with a leak has to be topped up again and again, and you only notice when nobody is lying on it. To find out whether it leaks, leave it empty and see whether it sags. A weekend test on a compressor works the same way.',
+            'An air mattress with a leak has to be topped up again and again, and you only notice when nobody is lying on it. To find out whether it leaks, leave nobody on it and see whether it sags. A weekend test on a compressor works the same way.',
           ],
           ask: ['r0', 'r2'],
         },
@@ -2404,7 +2404,7 @@ export default {
             'A shut-off valve separates the source and a vent lets the air behind it escape, so no pressure stays in the machine. A sudden supply at restart slams displaced cylinders to their end; building up slowly prevents that.',
           ],
           simpler: [
-            'You let a bouncy castle deflate first, with the blower off and the opening open, and it settles gently. Blow it up again slowly, otherwise it springs up suddenly. The vent valve and the soft-start valve work in the same way.',
+            'You let a bouncy castle deflate first, with the blower off and the opening open, and it settles gently. Blow it up again slowly, otherwise it springs up suddenly. The dump valve and the soft-start valve work in the same way.',
           ],
           ask: ['r5'],
         },
@@ -2415,10 +2415,10 @@ export default {
             'A hose whip is the violent lashing of a pressurised hose that bursts or pulls out of its fitting. Restraints, shields and correct routing guard against it.\n\nHoses age even when they look fine. The German DGUV rule 113-020 advises replacing hydraulic hose assemblies after at most six years of use unless the maker says otherwise. Inspect for chafing, kinks, bulges and leaks at the crimped ends; never feel for leaks by hand.',
           ],
           why: [
-            'The outflowing fluid pushes the hose the other way, as with a fire hose that comes loose. Guards and a good mounting hold it in place. Ageing makes the rubber brittle, even when it looks fine.',
+            'Fluid leaving the hose at high speed pushes it the other way, so a loose end whips around. Guards and a good mounting hold it in place. Ageing makes the rubber brittle, even when it looks fine.',
           ],
           simpler: [
-            'A fire fighter holds a fire hose firmly because the jet pushes back. If that person lets go, the hose whips around. A burst hydraulic hose does the same, which is why it is clamped well and sometimes sits behind a shield.',
+            'A firefighter holds a fire hose firmly because the jet pushes back. If the firefighter lets go, the hose whips around. A burst hydraulic hose does the same, which is why it is clamped well and sometimes sits behind a shield.',
           ],
           ask: ['r2'],
         },

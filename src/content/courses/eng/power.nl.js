@@ -56,7 +56,7 @@ export default {
             'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor (hierna uitgelegd). Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
           ],
           why: [
-            'Drie spanningen die een derde slag achter elkaar aan lopen, leveren samen een gelijkmatig vermogen. De √3 komt doordat de spanning tussen twee fasen √3 keer die van fase naar nul is.',
+            'Drie spanningen die een derde slag achter elkaar aan lopen, leveren samen een gelijkmatig vermogen. De √3 komt doordat je het vermogen op de spanning tussen twee fasen baseert, en die is √3 keer de spanning van fase naar nul.',
           ],
           simpler: [
             'Een roeiboot met meerdere roeiers die elk op een ander moment doorhalen, krijgt steeds een duw en haperen is zeldzaam. Zo geeft elke fase op een eigen moment een duw aan de motor, en samen leveren ze een gelijkmatig vermogen.',
@@ -358,7 +358,7 @@ export default {
           id: 'code',
           title: 'Netcode en capaciteit',
           teach: [
-            'In Nederland verwacht de netcode (sinds 21 februari 2026 de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
+            'In Nederland verwacht de netcode (in de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
           ],
           why: [
             'Het net levert kW, en blindstroom neemt kabelcapaciteit en warmteruimte in zonder iets op te leveren. Daarom stelt de netbeheerder een grens aan de blindstroom die een aansluiting trekt, en rekent hij het meerverbruik af.',
@@ -519,7 +519,7 @@ export default {
             'Het model leert hoe de fabriek zich bij bepaalde productie en weer gedroeg. Wat het voor een latere maand voorspelt, is wat er zonder verandering zou zijn verbruikt; het verschil met de meter is de besparing.',
           ],
           simpler: [
-            'Iemand denkt dat nieuwe hardloopschoenen sneller zijn. Je vergelijkt niet met een tijd van lang geleden, maar met wat diegene bij dit weer en deze wind op de oude schoenen had gelopen. Dat verschil is de winst van de nieuwe schoenen.',
+            'Iemand denkt dat nieuwe hardloopschoenen sneller zijn. Je vergelijkt niet met een tijd van lang geleden, maar met wat de loper bij dit weer en deze wind op de oude schoenen had gelopen. Dat verschil is de winst van de nieuwe schoenen.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -662,7 +662,7 @@ export default {
             'Alleen een rotor die ten opzichte van het veld beweegt, ziet een veranderend veld en krijgt daardoor stroom. Draait hij exact mee, dan valt het koppel weg; meer belasting vraagt meer stroom en dus meer verschil.',
           ],
           simpler: [
-            'Een waterskiër hangt aan een lijn achter de boot. De lijn trekt alleen als de skiër iets achterblijft; rijdt de skiër precies even snel mee, dan hangt de lijn slap. Is de skiër zwaarder, dan blijft die verder achter en trekt de lijn harder.',
+            'Een schoep in een rivier wordt alleen geduwd als het water sneller gaat dan de schoep. Drijft de schoep precies even snel mee, dan voelt hij geen duw. Moet hij een zwaardere last meetrekken, dan blijft hij verder achter en duwt het water harder.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -805,7 +805,7 @@ export default {
             'Een motor trekt altijd zijn magnetiseringsstroom, ook als de as bijna niets doet. Daarom daalt de stroom veel minder dan de belasting, en zegt hij alleen bij hoge belasting iets bruikbaars. Alleen gemeten kW geeft de echte belasting.',
           ],
           simpler: [
-            'Een roltrap draait en gebruikt stroom, ook als er niemand op staat. Kijk je alleen naar de stroom, dan lijkt hij bijna even zwaar belast als met een volle trap. Pas als je meet wat er echt aan werk wordt gedaan, zie je de belasting.',
+            'Een roltrap draait en gebruikt stroom, ook als er niemand op staat. Kijk je alleen naar de stroom, dan lijkt hij zwaarder belast dan hij is. Pas als je meet wat er echt aan werk wordt gedaan, zie je de belasting.',
           ],
           ask: ['r4'],
         },
@@ -1028,7 +1028,7 @@ export default {
             'Bij het starten loopt een veelvoud van de normale stroom, en de opwarming van de wikkeling groeit met de stroom in het kwadraat. Een start is dus een korte, zware hitteklap die de motor tussen twee starts moet wegkoelen.',
           ],
           simpler: [
-            'Een gewichtheffer die een zware stoot tilt, doet dat gemakkelijk. Til je steeds opnieuw achter elkaar, zonder rust, dan raakt diegene oververhit. Starten is zo’n stoot: zwaar en heet, en tussen de starts moet de motor afkoelen.',
+            'Een gewichtheffer die een zware stoot tilt, doet dat gemakkelijk. Til je steeds opnieuw achter elkaar, zonder rust, dan raakt de heffer oververhit. Starten is zo’n stoot: zwaar en heet, en tussen de starts moet de motor afkoelen.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1206,8 +1206,8 @@ export default {
         },
         {
           q: 'Een grote ventilatormotor met veel draaiuren is doorgebrand en herwikkelen kost bijna de helft van een nieuwe IE4-motor. Wat weeg je volgens een goed beleid mee?',
-          options: ['De reparatieprijs, want die ligt onder de prijs van een nieuwe motor', 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
-          answer: 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren',
+          options: ['De reparatieprijs: die ligt onder de nieuwprijs, dus herwikkelen wint', 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
+          answer: 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren',
           why: 'Herwikkelen is alleen goedkoop als de reparatie ruim onder de nieuwprijs blijft én het energieverlies klein is. Bij veel draaiuren verdient de zuinigere motor zichzelf vaak terug.',
         },
         {
@@ -1443,10 +1443,10 @@ export default {
             'Voor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.\n\nOpvoerhoogte (head) is de druk die de pomp maakt, uitgedrukt in meters vloeistof. Pompen die vloeistof moeten optillen of tegen een vaste druk in moeten, besparen minder; Pompen, stroming en warmte legt die statische opvoerhoogte uit en laat de pompkrommen zien.',
           ],
           why: [
-            'Het debiet volgt het toerental. De druk die de waaier maakt volgt het kwadraat, want elk deeltje gaat sneller én krijgt meer kracht mee. Het vermogen is debiet maal druk, en komt zo uit op de derde macht.',
+            'Het debiet volgt het toerental. De druk volgt het kwadraat, want hij komt uit de snelheid van de vloeistof aan de waaierrand. Het vermogen is debiet maal druk, dus de derde macht.',
           ],
           simpler: [
-            'Een waaier op een warme dag: zwaai je langzaam, dan voel je weinig wind en kost het nauwelijks moeite. Zwaai je sneller, dan komt er meer lucht en moet je arm veel harder werken, veel meer dan het verschil in snelheid doet vermoeden.',
+            'Een handwaaier op een warme dag: zwaai je langzaam, dan voel je weinig wind en kost het nauwelijks moeite. Zwaai je sneller, dan komt er meer lucht en moet je arm veel harder werken, veel meer dan het verschil in snelheid doet vermoeden.',
           ],
           ask: ['r0'],
         },
@@ -1478,7 +1478,7 @@ export default {
             'Bij constant koppel moet de motor bij elk toerental dezelfde kracht leveren, dus het vermogen daalt alleen evenredig met het toerental. De winst zit dan in een zachtere start en een snelheid die bij de lijn past.',
           ],
           simpler: [
-            'Deeg kneden kost bij elk tempo evenveel kracht per slag, dus langzamer kneden bespaart je weinig. Maar je kunt rustiger beginnen en je tempo afstemmen op de bakker naast je. Dat scheelt schokken en slijtage, maar geen energie.',
+            'Deeg kneden kost bij elk tempo evenveel kracht per slag, dus langzamer kneden bespaart je weinig. Maar je kunt rustiger beginnen en je tempo afstemmen op de collega naast je. Dat scheelt schokken en slijtage, maar geen energie.',
           ],
           ask: ['r4'],
         },
@@ -1580,7 +1580,7 @@ export default {
             'Een diodebrug geleidt alleen als de netspanning hoger is dan de spanning in de tussenkring, dus de stroom komt in korte stoten bij de toppen. Zo’n vervormde golf bestaat uit sinussen op veelvouden van 50 Hz: de harmonischen.',
           ],
           simpler: [
-            'Een cellist die met een lange streek over de snaar gaat, haalt een zuivere toon. Tokkel je de snaar in korte rukken, dan hoor je naast de toon ook hogere tonen. Zo geeft een stroom in korte stoten naast het gewone ritme ook hogere tonen: de harmonischen.',
+            'Een stemvork geeft één zuivere toon. Een scherpe klap in de handen klinkt rommelig, want er zitten veel tonen tegelijk in. Zo bevat een stroom in korte stoten naast het gewone ritme ook hogere tonen: de harmonischen.',
           ],
           ask: ['r0'],
         },
@@ -1619,7 +1619,7 @@ export default {
             'Snel schakelen geeft nog twee problemen. Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.\n\nEn lagerstromen: stromen die via de motorlagers hun weg naar aarde vinden en over de smeerfilm vonken, tot de loopbanen een wasbordpatroon vertonen, fluting genoemd. Oplossingen: een geïsoleerd lager aan de niet-aandrijfzijde, een asaardingsring, symmetrische afgeschermde kabel en goede aarding, zoals IEC TS 60034-25 over motoren op regelaars beschrijft.',
           ],
           why: [
-            'Over een lange kabel weerkaatst de snelle spanningspuls aan de motorklemmen, zoals een golf tegen een kademuur, waardoor de piek bijna verdubbelt. Door de snelle flanken loopt ook een kleine stroom via de lagers naar aarde.',
+            'Kabel en motor passen elektrisch niet op elkaar, dus de snelle spanningspuls kaatst bij de motor terug en telt op: de piek verdubbelt bijna. De steile flanken jagen ook een kleine stroom door de lagers.',
           ],
           simpler: [
             'Golven die tegen een havenmuur slaan, spatten hoger op dan op open zee. Zo loopt de spanningspuls over een lange kabel tegen de motorklemmen aan, en de piek wordt daar hoger dan aan het begin van de kabel.',
@@ -1779,7 +1779,7 @@ export default {
             'De motor krijgt koppel van stroom in zijn wikkelingen, en schakelaars in de regelaar sturen die stroom. STO blokkeert hun stuursignalen veilig, dus er kan geen draaiveld ontstaan. De ingang en de tussenkring blijven wel onder spanning.',
           ],
           simpler: [
-            'Als je een lamp uitzet met de schakelaar, geeft hij geen licht meer, maar de draden in de muur staan nog onder spanning. Wie de fitting wil vervangen, zet de groep uit. STO is die lichtschakelaar: de motor krijgt geen kracht meer, maar de regelaar staat nog onder stroom.',
+            'Als je een lamp uitzet met de schakelaar, geeft hij geen licht meer, maar de draden in de muur staan nog onder spanning. Wie de fitting wil vervangen, zet de groep uit. STO is die lichtschakelaar: de motor krijgt geen kracht meer, maar de regelaar staat nog onder spanning.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1910,7 +1910,7 @@ export default {
             'Een lek laat lucht ontsnappen die al samengeperst is, en de compressor moet die blijven aanvullen om de druk op peil te houden. Zonder gebruik draait hij dus door; hoe meer lekken, hoe langer hij in last staat.',
           ],
           simpler: [
-            'Een luchtbed met een lek moet je steeds bijblazen, en je merkt het pas als niemand erop ligt. Wil je weten of het lekt, laat het dan leeg liggen en kijk of het zakt. Zo werkt de weekendtest met een compressor.',
+            'Een luchtbed met een lek moet je steeds bijblazen, en je merkt het pas als niemand erop ligt. Wil je weten of het lekt, laat er dan niemand op liggen en kijk of het zakt. Zo werkt de weekendtest met een compressor.',
           ],
           ask: ['r0', 'r2'],
         },
@@ -2404,7 +2404,7 @@ export default {
             'Een afsluitventiel scheidt de bron en een ontluchting laat de lucht erachter weglopen, dus er blijft geen druk in de machine. Een plotselinge toevoer bij herstarten duwt verschoven cilinders in één klap naar hun eindstand; langzaam opbouwen voorkomt dat.',
           ],
           simpler: [
-            'Een springkussen laat je eerst leeglopen met de blazer uit en de opening open, dan zakt het rustig in elkaar. Pomp je het weer vol, doe dat dan langzaam, anders klapt het plotseling omhoog. Zo werkt het ventiel met het softstartventiel.',
+            'Een springkussen laat je eerst leeglopen met de blazer uit en de opening open, dan zakt het rustig in elkaar. Pomp je het weer vol, doe dat dan langzaam, anders klapt het plotseling omhoog. Zo werken het ontluchtingsventiel en het softstartventiel.',
           ],
           ask: ['r5'],
         },
@@ -2415,10 +2415,10 @@ export default {
             'Een rondslaande slang (hose whip) is het heftige zwiepen van een slang onder druk die knapt of uit zijn koppeling schiet. Slangbreukbeveiligingen, afschermingen en een goede routing beschermen ertegen.\n\nSlangen verouderen ook als ze er goed uitzien. De Duitse DGUV-regel 113-020 adviseert hydraulische slangleidingen na hooguit zes jaar gebruik te vervangen, tenzij de fabrikant iets anders zegt. Controleer op schuren, knikken, bulten en lekken bij de geperste uiteinden; voel nooit met je hand naar lekken.',
           ],
           why: [
-            'De uitstromende vloeistof duwt de slang de andere kant op, zoals bij een brandslang die losschiet. Afschermingen en een goede bevestiging houden hem op zijn plek. Veroudering maakt het rubber broos, ook als het er goed uitziet.',
+            'Snel uitstromende vloeistof duwt de slang de andere kant op, dus een los uiteinde zwiept rond. Afschermingen en een goede bevestiging houden hem op zijn plek. Veroudering maakt het rubber broos, ook als het er goed uitziet.',
           ],
           simpler: [
-            'Een brandweerman houdt een brandslang stevig vast omdat de straal terugduwt. Laat diegene los, dan zwiept de slang rond. Een geknapte hydraulische slang doet hetzelfde, daarom zit hij goed vast en soms achter een scherm.',
+            'Een brandweerman houdt een brandslang stevig vast omdat de straal terugduwt. Laat de brandweerman los, dan zwiept de slang rond. Een geknapte hydraulische slang doet hetzelfde, daarom zit hij goed vast en soms achter een scherm.',
           ],
           ask: ['r2'],
         },
