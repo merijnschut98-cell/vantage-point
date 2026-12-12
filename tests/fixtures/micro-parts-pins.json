@@ -3299,6 +3299,115 @@
       "fair",
       "maasveld",
       "cargo"
+    ],
+    "pm.agile.whyagile": [
+      "waterfall",
+      "rounds",
+      "manifesto",
+      "lean",
+      "plan"
+    ],
+    "pm.agile.principles": [
+      "deliver",
+      "pace",
+      "team",
+      "reflect"
+    ],
+    "pm.agile.leanroots": [
+      "roots",
+      "flow",
+      "waste",
+      "kaizen",
+      "variation"
+    ],
+    "pm.agile.fit": [
+      "when",
+      "hybrid",
+      "contract",
+      "theatre",
+      "questions"
+    ],
+    "pm.agile.scrumbasics": [
+      "sprint",
+      "team",
+      "accountabilities",
+      "factory"
+    ],
+    "pm.agile.events": [
+      "timeboxes",
+      "planning",
+      "daily",
+      "review",
+      "retro"
+    ],
+    "pm.agile.artefacts": [
+      "productbacklog",
+      "sprintbacklog",
+      "increment",
+      "cancel",
+      "mistakes"
+    ],
+    "pm.agile.scrumfail": [
+      "changes",
+      "faults",
+      "scrumbut",
+      "scan"
+    ],
+    "pm.agile.stories": [
+      "template",
+      "threecs",
+      "criteria",
+      "epic",
+      "mistakes"
+    ],
+    "pm.agile.refine": [
+      "what",
+      "invest",
+      "splitting",
+      "ready",
+      "mistakes"
+    ],
+    "pm.agile.points": [
+      "relative",
+      "fibonacci",
+      "poker",
+      "velocity",
+      "target"
+    ],
+    "pm.agile.forecast": [
+      "cone",
+      "probability",
+      "montecarlo",
+      "goodhart",
+      "steering"
+    ],
+    "pm.agile.board": [
+      "toyota",
+      "board",
+      "workflow",
+      "blocked",
+      "mistakes"
+    ],
+    "pm.agile.wip": [
+      "limit",
+      "switching",
+      "swarming",
+      "start",
+      "mistakes"
+    ],
+    "pm.agile.flowmetrics": [
+      "measures",
+      "words",
+      "little",
+      "conditions",
+      "mistakes"
+    ],
+    "pm.agile.flowsteer": [
+      "sle",
+      "age",
+      "cfd",
+      "util",
+      "mistakes"
     ]
   }
 }
