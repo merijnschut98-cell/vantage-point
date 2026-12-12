@@ -824,17 +824,77 @@ export default {
           why: 'Een body-in-white (de kale carrosserie voor het lakken) heeft meestal duizenden laspunten, bijna allemaal door robots gezet.',
         },
       ],
-      teach: [
-        'Weerstandspuntlassen verbindt twee of drie overlappende stalen platen op losse punten, als steken. Een lastang, een zware tang aan een robot, knijpt de platen tussen twee koperen elektroden en stuurt er een enorme stroom doorheen: 8 tot 12 kA (8.000 tot 12.000 ampère), gedurende 200 tot 400 milliseconden.\n\nHet metaal biedt weerstand en wordt heet waar de platen elkaar raken, tot er een laslens ontstaat: een lensje gesmolten metaal van zo’n 4 tot 7 mm doorsnede dat stolt tot de las. Geen toevoegmateriaal, geen gas.',
-        'De body-in-white, de kale carrosserie voor het lakken, telt 4.000 tot 5.000 laspunten. Op de vloer zie je vonkenregens en hoor je bij elk punt een scherpe klak; om de paar honderd punten zwaait de tang naar de kappenfrees, een kleine frees die de koperen kappen weer in vorm snijdt.\n\nPuntlassen is snel (minder dan een seconde per punt), goedkoop en vraagt geen geschoolde lasser. Maar het werkt alleen op overlappende plaat, meestal 0,6 tot 3 mm dik, en van buiten zie je niet of een punt goed is.',
-        'Drie hoofdinstellingen: stroom, lastijd en elektrodekracht, hoe hard de tang knijpt: zo’n 2 tot 4 kN (kilonewton; 1 kN is ongeveer het gewicht van 100 kg). Warmte = stroom² × weerstand × tijd, dus de stroom telt in het kwadraat: 10% meer stroom geeft zo’n 21% meer warmte.\n\nTe weinig warmte geeft een kleine lens of geen: een plakpunt dat er goed uitziet maar niets houdt. Te veel geeft uitspatten: vonken van weggeslingerd gesmolten metaal, diepe deuken en een zwakkere verbinding.',
-        'De lensdiameter is de kwaliteitsmaat. Een gangbare vuistregel: de lens moet minstens 4√t zijn, met t de dikte van de dunste plaat in mm. Voor 1 mm plaat is dat 4 mm; voor 2 mm plaat zo’n 5,7 mm. Autobouwers verschillen: sommige eisen 5√t, dus kijk in de specificatie.\n\nDe maat ken je alleen door proefstukken uit elkaar te breken (beitel- of peeltest) of door met ultrageluid te meten. Vraag dus: hoe vaak controleren we de lenzen per robot, en wat gebeurt er als er een te klein is?',
-        'De koperen kappen slijten: ze paddenstoelen uit, worden platter en breder, zodat dezelfde stroom zich over een groter vlak verdeelt. De stroom per mm² kapvlak, de stroomdichtheid, daalt en de lens krimpt.\n\nTwee tegenmaatregelen: een stepper, een besturingsfunctie die de stroom verhoogt naarmate het aantal punten oploopt, en kappenfrezen, waarbij een kleine frees de kappen weer in vorm snijdt. Op verzinkt (met zink tegen roest beschermd) staal vaak zo’n om de 200 punten, omdat zink het koper aantast.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat puntlassen is',
+          teach: [
+            'Weerstandspuntlassen verbindt twee of drie overlappende stalen platen op losse punten, als steken. Een lastang, een zware tang aan een robot, knijpt de platen tussen twee koperen elektroden en stuurt er een enorme stroom doorheen: 8 tot 12 kA (8.000 tot 12.000 ampère), gedurende 200 tot 400 milliseconden.\n\nHet metaal biedt weerstand en wordt heet waar de platen elkaar raken, tot er een laslens ontstaat: een lensje gesmolten metaal van zo’n 4 tot 7 mm doorsnede dat stolt tot de las. Geen toevoegmateriaal, geen gas.',
+            'De body-in-white, de kale carrosserie voor het lakken, telt 4.000 tot 5.000 laspunten. Op de vloer zie je vonkenregens en hoor je bij elk punt een scherpe klak; om de paar honderd punten zwaait de tang naar de kappenfrees, een kleine frees die de koperen kappen weer in vorm snijdt.\n\nPuntlassen is snel (minder dan een seconde per punt), goedkoop en vraagt geen geschoolde lasser. Maar het werkt alleen op overlappende plaat, meestal 0,6 tot 3 mm dik, en van buiten zie je niet of een punt goed is.',
+          ],
+          why: [
+            'Stroom die door overlappende platen loopt, vindt de meeste weerstand waar de platen elkaar raken. Daar wordt het heet en smelt een lensje metaal, terwijl de watergekoelde koperen kappen koel blijven.',
+            'De warmte ontstaat precies op de naad, dus er is geen gas, draad of lasser nodig en een punt is snel klaar. Maar de lens zit tussen de platen, daarom zie je van buiten niet hoe goed hij is.',
+          ],
+          simpler: [
+            'Een stekker met een slecht contact wordt warm op de plek waar de stroom moeite heeft om over te gaan. Bij puntlassen gebeurt dat met opzet: de stroom heeft het zwaarst waar de platen elkaar raken, en daar smelt het metaal.',
+            'Een nietmachine drukt in een oogwenk een nietje door papier: snel, goedkoop en zonder vakman. Maar of het nietje aan de binnenkant goed is omgebogen, zie je niet. Een laspunt is net zo: snel gezet, maar de kwaliteit zit verstopt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'settings',
+          title: 'Stroom, tijd en kracht',
+          teach: [
+            'Drie hoofdinstellingen: stroom, lastijd en elektrodekracht, hoe hard de tang knijpt: zo’n 2 tot 4 kN (kilonewton; 1 kN is ongeveer het gewicht van 100 kg). Warmte = stroom² × weerstand × tijd, dus de stroom telt in het kwadraat: 10% meer stroom geeft zo’n 21% meer warmte.\n\nTe weinig warmte geeft een kleine lens of geen: een plakpunt dat er goed uitziet maar niets houdt. Te veel geeft uitspatten: vonken van weggeslingerd gesmolten metaal, diepe deuken en een zwakkere verbinding.',
+          ],
+          why: [
+            'Warmte groeit met het kwadraat van de stroom, dus een klein beetje meer stroom geeft veel meer warmte. De kracht houdt het gesmolten metaal op zijn plek: te weinig kracht en het spat weg.',
+          ],
+          simpler: [
+            'Een broodrooster wordt veel heter als je de stroom door de gloeidraad wat opvoert. Te koud en het brood blijft wit, te heet en het verbrandt. Bij puntlassen zoek je zo ook het gebied tussen een te kleine lens en een weggespatte lens.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'lens',
+          title: 'De lensdiameter als maat',
+          teach: [
+            'De lensdiameter is de kwaliteitsmaat. Een gangbare vuistregel: de lens moet minstens 4√t zijn, met t de dikte van de dunste plaat in mm. Voor 1 mm plaat is dat 4 mm; voor 2 mm plaat zo’n 5,7 mm. Autobouwers verschillen: sommige eisen 5√t, dus kijk in de specificatie.\n\nDe maat ken je alleen door proefstukken uit elkaar te breken (beitel- of peeltest) of door met ultrageluid te meten. Vraag dus: hoe vaak controleren we de lenzen per robot, en wat gebeurt er als er een te klein is?',
+          ],
+          why: [
+            'De sterkte van een punt hangt af van hoeveel metaal echt is samengesmolten: de lens. Dikkere plaat vraagt een grotere lens, en die maat ken je alleen door een punt open te breken of met geluid te meten.',
+          ],
+          simpler: [
+            'Hoe groter het stuk klittenband dat echt vastzit, hoe moeilijker je het lostrekt. Bij een laspunt telt alleen het stukje dat is samengesmolten, de lens. Een groot uitziend punt met een kleine lens houdt dus weinig.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'caps',
+          title: 'Slijtende kappen en de stepper',
+          teach: [
+            'De koperen kappen slijten: ze paddenstoelen uit, worden platter en breder, zodat dezelfde stroom zich over een groter vlak verdeelt. De stroom per mm² kapvlak, de stroomdichtheid, daalt en de lens krimpt.\n\nTwee tegenmaatregelen: een stepper, een besturingsfunctie die de stroom verhoogt naarmate het aantal punten oploopt, en kappenfrezen, waarbij een kleine frees de kappen weer in vorm snijdt. Op verzinkt (met zink tegen roest beschermd) staal vaak zo’n om de 200 punten, omdat zink het koper aantast.',
+          ],
+          why: [
+            'Elk punt perst de koperen kap wat platter en het zink tast het koper aan. Het kapvlak wordt breder en dezelfde stroom verdeelt zich over meer oppervlak: minder stroom per mm², dus een kleinere lens.',
+          ],
+          simpler: [
+            'Een potlood met een stompe punt trekt een dikke, lichte lijn: dezelfde druk verdeelt zich over meer papier. Een afgesleten kap werkt zo. Dezelfde stroom over een groter vlak geeft minder warmte op elke plek.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mill',
+          title: 'Een kappenfrees die vastloopt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een tang last twee verzinkte platen van 1,2 mm op 9,5 kA, 300 ms en 3 kN, met een kapvlak van Ø6 mm (6 mm doorsnede): een oppervlak van 28,3 mm², dus 9.500 / 28,3 = 336 A per mm².\n\nDe kappenfrees loopt vast en niemand merkt het. Na 500 punten is het kapvlak Ø7,5 mm: 44,2 mm², en de stroomdichtheid zakt naar 215 A per mm², 36% minder.\n\nDe lens krimpt van 5,5 naar zo’n 3,8 mm, onder het minimum van de fabriek: 4√1,2 = 4,4 mm. De dagelijkse beiteltest (de platen uit elkaar wrikken en het punt meten) vangt het, maar twee ploegen aan carrosserieën moeten nagekeken worden.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tang last twee verzinkte platen van 1,2 mm op 9,5 kA, 300 ms en 3 kN, met een kapvlak van Ø6 mm (6 mm doorsnede): een oppervlak van 28,3 mm², dus 9.500 / 28,3 = 336 A per mm².\n\nDe kappenfrees loopt vast en niemand merkt het. Na 500 punten is het kapvlak Ø7,5 mm: 44,2 mm², en de stroomdichtheid zakt naar 215 A per mm², 36% minder.\n\nDe lens krimpt van 5,5 naar zo’n 3,8 mm, onder het minimum van de fabriek: 4√1,2 = 4,4 mm. De dagelijkse beiteltest (de platen uit elkaar wrikken en het punt meten) vangt het, maar twee ploegen aan carrosserieën moeten nagekeken worden.',
-      },
       said: 'Wat engineers zeggen: “Niet zomaar de stroom opdraaien. Check eerst de kappenfrees. Als de kappen uitgepaddenstoeld zijn, breed en plat, krijg je met meer ampère alleen maar spatten en een zwakker punt.”',
       recall: [
         {
@@ -845,23 +905,80 @@ export default {
           why: '√2,25 = 1,5; 4 × 1,5 = 6 mm.',
         },
         {
-          q: 'De lasstroom gaat 10% omhoog; weerstand en lastijd blijven gelijk. Warmte = stroom² × weerstand × tijd. Met ongeveer hoeveel % neemt de warmte toe?',
-          number: 21,
-          tolerance: 1,
-          unit: '%',
-          why: 'Warmte schaalt met de stroom in het kwadraat: 1,1² = 1,21, dus zo’n 21% meer.',
+          q: 'Een puntlasser verhoogt de lasstroom met 10%; weerstand en lastijd blijven gelijk. Wat gebeurt er met de warmte in het punt?',
+          options: [
+            'De warmte neemt met hetzelfde percentage toe',
+            'Sneller dan de stroom: die telt in het kwadraat',
+            'Ze neemt af, want meer stroom koelt het metaal',
+            'Ze blijft gelijk, want de tijd verandert niet',
+          ],
+          answer: 'Sneller dan de stroom: die telt in het kwadraat',
+          why: 'Warmte is stroom in het kwadraat maal weerstand maal tijd. Een kleine stijging van de stroom geeft daardoor een grotere stijging van de warmte.',
         },
         {
           q: 'De elektrodekappen zijn uitgepaddenstoeld (breder en platter geworden). Wat gebeurt er met de laspunten?',
-          options: ['De lenzen worden groter', 'Niets, de stroom is gelijk', 'De stroomdichtheid daalt en de lenzen krimpen', 'De punten worden sterker'],
+          options: [
+            'De lenzen worden groter en sterker',
+            'De stroom blijft gelijk, dus de lens ook',
+            'De stroomdichtheid daalt en de lenzen krimpen',
+            'De stroom per mm² stijgt, dus de lens groeit',
+          ],
           answer: 'De stroomdichtheid daalt en de lenzen krimpen',
           why: 'Dezelfde stroom verdeelt zich over een groter contactvlak, dus minder warmte per mm².',
         },
         {
           q: 'Een robottang spuugt bij elk punt flink vonken van gesmolten metaal. Wat is de waarschijnlijke oorzaak?',
-          options: ['Te weinig stroom', 'Te veel stroom of te weinig elektrodekracht', 'Net gefreesde kappen', 'Te dikke platen'],
-          answer: 'Te veel stroom of te weinig elektrodekracht',
+          options: [
+            'Te weinig stroom door de tang',
+            'Te veel stroom of te weinig kracht',
+            'Net gefreesde kappen die nog nieuw zijn',
+            'Platen die te dik zijn voor de tang',
+          ],
+          answer: 'Te veel stroom of te weinig kracht',
           why: 'Uitspatten gebeurt als het gesmolten metaal oververhit raakt of niet genoeg wordt vastgehouden door de kracht.',
+        },
+        {
+          q: 'Wat is waar over weerstandspuntlassen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Van buiten zie je of een punt goed is',
+            'Het heeft geen toevoegmateriaal en geen gas nodig',
+            'Het werkt op overlappende plaat',
+            'Het vraagt een geschoolde lasser bij de tang',
+            'Een punt kost minder dan een seconde',
+          ],
+          answers: [
+            'Het heeft geen toevoegmateriaal en geen gas nodig',
+            'Het werkt op overlappende plaat',
+            'Een punt kost minder dan een seconde',
+          ],
+          why: 'Puntlassen smelt een lens uit de platen zelf, zonder vulmetaal of gas, op overlappende plaat en in minder dan een seconde. Je ziet van buiten niet of een punt goed is en een robot doet het werk.',
+        },
+        {
+          q: 'Een fabriek wil de dagelijkse beiteltest schrappen omdat alle punten er goed uitzien. Wat is het beste antwoord?',
+          kind: 'best',
+          options: [
+            'Schrappen: de robot last gelijkmatig',
+            'Niet schrappen: ogen zegt niets over de lens',
+            'Vaker frezen in plaats van meten',
+            'De stroom verhogen voor de zekerheid',
+          ],
+          answer: 'Niet schrappen: ogen zegt niets over de lens',
+          close: 'Vaker frezen in plaats van meten',
+          why: 'Het uiterlijk van een punt zegt niets over de lens, want die zit tussen de platen. Alleen testen laten een slijtende kap of vastgelopen frees zien voordat de fout in de auto zit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het doet of betekent.',
+          kind: 'match',
+          pairs: [
+            ['Te weinig warmte', 'Een kleine lens of een plakpunt'],
+            ['Te veel warmte', 'Uitspatten en diepe deuken'],
+            ['Stepper', 'Verhoogt de stroom als de kap slijt'],
+            ['Kappenfrees', 'Snijdt de kap weer in vorm'],
+          ],
+          why: 'Te weinig warmte geeft een kleine lens of plakpunt, te veel geeft uitspatten en deuken. De stepper compenseert slijtage met meer stroom en de frees snijdt de kap weer in vorm.',
         },
       ],
       situation: {
@@ -876,12 +993,30 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit hoe een laspunt ontstaat en waarom kappenfrezen ertoe doet.',
       terms: [
-        { term: 'Laslens', def: 'Het lensje samengesmolten metaal tussen de platen dat het laspunt vormt.' },
-        { term: 'Body-in-white', def: 'De kale, gelaste carrosserie voor het lakken.' },
-        { term: 'Uitspatten', def: 'Gesmolten metaal dat als vonken uit de las spat: te veel warmte of te weinig kracht.' },
-        { term: 'Stroomdichtheid', def: 'Stroom per mm² kapvlak; daalt als de kappen breder slijten.' },
-        { term: 'Kappenfrezen', def: 'De koperen elektrodekappen met een kleine frees weer in vorm snijden, zodat het contactvlak klopt.' },
-        { term: 'Stepper', def: 'Besturingsfunctie die de stroom stap voor stap verhoogt naarmate de kappen slijten.' },
+        {
+          term: 'Laslens',
+          def: 'Het lensje samengesmolten metaal tussen de platen dat het laspunt vormt.',
+        },
+        {
+          term: 'Body-in-white',
+          def: 'De kale, gelaste carrosserie voor het lakken.',
+        },
+        {
+          term: 'Uitspatten',
+          def: 'Gesmolten metaal dat als vonken uit de las spat: te veel warmte of te weinig kracht.',
+        },
+        {
+          term: 'Stroomdichtheid',
+          def: 'Stroom per mm² kapvlak; daalt als de kappen breder slijten.',
+        },
+        {
+          term: 'Kappenfrezen',
+          def: 'De koperen elektrodekappen met een kleine frees weer in vorm snijden, zodat het contactvlak klopt.',
+        },
+        {
+          term: 'Stepper',
+          def: 'Besturingsfunctie die de stroom stap voor stap verhoogt naarmate de kappen slijten.',
+        },
       ],
     },
     {
@@ -898,43 +1033,160 @@ export default {
           why: 'Het oppervlak groeit met de diameter in het kwadraat: (6,5/6)² = 1,17.',
         },
       ],
-      teach: [
-        'Elke tang heeft een puntenteller: de besturing telt de punten sinds het laatste kappenfrezen. Na een vast aantal, op verzinkt staal vaak 100 tot 300, zwaait de robot naar de frees. Die snijdt een dun laagje van de koperen kap, zodat het kapvlak weer de juiste maat heeft, bijvoorbeeld Ø6 mm.\n\nNa een aantal keer frezen is de kap te kort. Dan volgt een kappenwissel: een automatische wisselaar trekt de oude kap eraf en drukt een nieuwe op de schacht, de watergekoelde houder.',
-        'Tussen twee keer frezen groeit het kapvlak weer. De stepper verhoogt dan de stroom, zodat de stroomdichtheid, de stroom per mm² kapvlak, gelijk blijft. De regel: nieuwe stroom = oude stroom × (nieuwe diameter / oude diameter)².\n\nNa het frezen springt de stepper terug naar de basisstroom. Een korte stepper-curve betekent: de frees doet zijn werk. Staat de stepper al op een hoog percentage, dan maskeert hij slijtage die de frees had moeten weghalen.',
-        'De insteller controleert het frezen met een kapafdruk: de tang knijpt op een stukje papier met carbon, en de afdruk laat zien of het kapvlak rond, gecentreerd en op maat is. Nieuwere cellen meten dat met een camera na elke freesbeurt.\n\nEn hij checkt het koelwater: de kappen worden van binnen gekoeld. Valt het debiet weg, dan worden ze heet en zacht en paddenstoelen ze in een paar honderd punten uit. Een dichtgeslibd filter is een bekende oorzaak.',
-        'De uitlijning: de twee kappen moeten recht tegenover elkaar staan. Staan ze scheef of verschoven, dan wordt de laslens ovaal en te klein, en slijten de kappen scheef.\n\nZo werkt een goede insteller: eerst kappen, frees, koelwater, uitlijning en tangkracht checken, met een krachtmeter tussen de kappen. Pas daarna gaat hij aan de stroom zitten. Meer stroom op een slechte kap geeft spatten en deuken, geen betere las.',
+      parts: [
+        {
+          id: 'dress',
+          title: 'Frezen en kappen wisselen',
+          teach: [
+            'Elke tang heeft een puntenteller: de besturing telt de punten sinds het laatste kappenfrezen. Na een vast aantal, op verzinkt staal vaak 100 tot 300, zwaait de robot naar de frees. Die snijdt een dun laagje van de koperen kap, zodat het kapvlak weer de juiste maat heeft, bijvoorbeeld Ø6 mm.\n\nNa een aantal keer frezen is de kap te kort. Dan volgt een kappenwissel: een automatische wisselaar trekt de oude kap eraf en drukt een nieuwe op de schacht, de watergekoelde houder.',
+          ],
+          why: [
+            'Frezen snijdt een dun laagje koper weg en maakt het kapvlak weer rond en op maat. Elke keer wordt de kap korter, dus op een dag is hij op en komt er een nieuwe op de schacht.',
+          ],
+          simpler: [
+            'Een auto gaat na een vast aantal kilometers naar de garage voor een beurt, en soms moet een onderdeel zelf worden vervangen. De tang doet hetzelfde met punten: tellen, frezen en op tijd een nieuwe kap.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'stepper',
+          title: 'De stepper houdt de dichtheid gelijk',
+          teach: [
+            'Tussen twee keer frezen groeit het kapvlak weer. De stepper verhoogt dan de stroom, zodat de stroomdichtheid, de stroom per mm² kapvlak, gelijk blijft. De regel: nieuwe stroom = oude stroom × (nieuwe diameter / oude diameter)².\n\nNa het frezen springt de stepper terug naar de basisstroom. Een korte stepper-curve betekent: de frees doet zijn werk. Staat de stepper al op een hoog percentage, dan maskeert hij slijtage die de frees had moeten weghalen.',
+          ],
+          why: [
+            'Een breder kapvlak verdeelt de stroom over meer oppervlak, en de oppervlakte groeit met het kwadraat van de diameter. Daarom moet de stroom met ongeveer dat kwadraat omhoog om per mm² dezelfde stroom te houden.',
+          ],
+          simpler: [
+            'Een zaklamp met een breder wordende bundel geeft per plekje minder licht. Wil je dezelfde helderheid, dan heb je een sterkere lamp nodig. De stepper geeft de lens zo meer stroom naarmate de kap breder wordt, tot de frees alles weer terugzet.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'check',
+          title: 'Kapafdruk en koelwater',
+          teach: [
+            'De insteller controleert het frezen met een kapafdruk: de tang knijpt op een stukje papier met carbon, en de afdruk laat zien of het kapvlak rond, gecentreerd en op maat is. Nieuwere cellen meten dat met een camera na elke freesbeurt.\n\nEn hij checkt het koelwater: de kappen worden van binnen gekoeld. Valt het debiet weg, dan worden ze heet en zacht en paddenstoelen ze in een paar honderd punten uit. Een dichtgeslibd filter is een bekende oorzaak.',
+          ],
+          why: [
+            'Carbonpapier laat zien hoe het kapvlak echt op de plaat drukt, dus ronde en gecentreerde afdrukken tonen een goede kap. Koper blijft alleen hard zolang het koel is, en zonder koelwater zakt het in.',
+          ],
+          simpler: [
+            'Een stempel met inkt laat op papier zien of hij rond en recht drukt. Zo toont de kapafdruk of het kapvlak rond en in het midden zit. En zonder koelwater worden de kappen heet en zacht, en ze zakken dan snel in.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'align',
+          title: 'Uitlijning en de insteller',
+          teach: [
+            'De uitlijning: de twee kappen moeten recht tegenover elkaar staan. Staan ze scheef of verschoven, dan wordt de laslens ovaal en te klein, en slijten de kappen scheef.\n\nZo werkt een goede insteller: eerst kappen, frees, koelwater, uitlijning en tangkracht checken, met een krachtmeter tussen de kappen. Pas daarna gaat hij aan de stroom zitten. Meer stroom op een slechte kap geeft spatten en deuken, geen betere las.',
+          ],
+          why: [
+            'Staan de kappen scheef, dan drukt de kracht ongelijk en loopt de stroom door een ovaal vlak. De lens wordt ovaal en klein, en meer stroom op een slechte kap geeft alleen spatten.',
+          ],
+          simpler: [
+            'Een schaar met bladen die scheef staan knipt slecht, hoe hard je ook knijpt. Bij een tang is dat hetzelfde: staan de kappen scheef, dan lost meer stroom niets op. Eerst de scheve stand rechtzetten, daarna pas aan de instelling.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'blunt',
+          title: 'Een bot geworden freesbeitel',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een tang last op 9,0 kA met een kapvlak van Ø6,0 mm: π × 3² = 28,3 mm², dus 9.000 / 28,3 = 318 A per mm².\n\nNa 250 punten is het kapvlak Ø6,5 mm: π × 3,25² = 33,2 mm². Om 318 A per mm² te houden is 9,0 × 33,2 / 28,3 = 10,6 kA nodig, 17% meer. De stepper loopt daar in stapjes naartoe en springt na het frezen terug naar 9,0 kA.\n\nMaar de freesbeitel is bot en het kapvlak groeit door naar Ø7,5 mm: 44,2 mm². Dan zou 9,0 × 44,2 / 28,3 = 14,1 kA nodig zijn, 56% meer. Dat haalt geen stepper zonder spatten: de oplossing is een nieuwe freesbeitel.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tang last op 9,0 kA met een kapvlak van Ø6,0 mm: π × 3² = 28,3 mm², dus 9.000 / 28,3 = 318 A per mm².\n\nNa 250 punten is het kapvlak Ø6,5 mm: π × 3,25² = 33,2 mm². Om 318 A per mm² te houden is 9,0 × 33,2 / 28,3 = 10,6 kA nodig, 17% meer. De stepper loopt daar in stapjes naartoe en springt na het frezen terug naar 9,0 kA.\n\nMaar de freesbeitel is bot en het kapvlak groeit door naar Ø7,5 mm: 44,2 mm². Dan zou 9,0 × 44,2 / 28,3 = 14,1 kA nodig zijn, 56% meer. Dat haalt geen stepper zonder spatten: de oplossing is een nieuwe freesbeitel.',
-      },
       said: 'Wat instellers zeggen: “Tang zeven zit alweer op plus vijftien procent op de stepper. Kijk eerst naar de frees: als die beitel bot is, worden die kappen niet bijgesneden.”',
       recall: [
         {
-          q: 'Een tang last op 8,0 kA met een kapvlak van Ø5 mm. Het kapvlak slijt naar Ø6 mm. Welke stroom houdt de stroomdichtheid gelijk, in kA?',
-          number: 11.52,
-          tolerance: 0.1,
-          unit: 'kA',
-          why: '8,0 × (6/5)² = 8,0 × 1,44 = 11,52 kA.',
+          q: 'Een kapvlak wordt breder. Hoe verhoudt de extra stroom die de stepper geeft zich tot de toename van de diameter?',
+          options: [
+            'Gelijk aan de toename van de diameter',
+            'Ongeveer het kwadraat van die toename',
+            'De helft van de toename van de diameter',
+            'Niets: de diameter doet er niet toe',
+          ],
+          answer: 'Ongeveer het kwadraat van die toename',
+          why: 'De stroomdichtheid is stroom gedeeld door kapvlakoppervlak, en dat oppervlak groeit met het kwadraat van de diameter. De stroom moet dus met dat kwadraat mee.',
         },
         {
-          q: 'Een kap kan 20 keer gefreesd worden en wordt elke 200 punten gefreesd. Hoeveel punten last één kap?',
-          number: 4000,
-          tolerance: 1,
-          unit: 'punten',
-          why: '20 × 200 = 4.000 punten per kap.',
+          q: 'Waarom wordt een kap na een aantal freesbeurten gewisseld in plaats van oneindig gefreesd?',
+          options: [
+            'Frezen snijdt koper weg, dus de kap wordt kort',
+            'Een gefreesde kap geleidt de stroom slechter',
+            'De stepper werkt slecht op een gefreesde kap',
+            'Koper wordt harder van frezen en breekt',
+          ],
+          answer: 'Frezen snijdt koper weg, dus de kap wordt kort',
+          why: 'Frezen verwijdert koper. Na genoeg keer is er te weinig kap over om te knijpen en te koelen, dus de wisselaar zet er een nieuwe op.',
         },
         {
           q: 'Het koelwaterdebiet naar een tang halveert door een vuil filter. Wat gebeurt er?',
-          options: ['De kappen worden heet en zacht en paddenstoelen sneller uit', 'De laslenzen worden steeds groter', 'Niets, koper geleidt de warmte toch wel weg', 'Er ontstaan minder spatten'],
-          answer: 'De kappen worden heet en zacht en paddenstoelen sneller uit',
+          options: [
+            'De kappen worden zacht en slijten sneller',
+            'De lenzen van de punten worden groter',
+            'Er gebeurt niets: koper voert de warmte toch af',
+            'Er ontstaan minder spatten',
+          ],
+          answer: 'De kappen worden zacht en slijten sneller',
           why: 'Zonder koeling verliest koper zijn hardheid en vervormt het kapvlak snel.',
         },
         {
           q: 'Wat doet de stepper direct na het kappenfrezen?',
-          options: ['Hij houdt de hoge stroom vast', 'Hij springt terug naar de basisstroom', 'Hij zet de tang uit', 'Hij verdubbelt de tangkracht'],
-          answer: 'Hij springt terug naar de basisstroom',
+          options: [
+            'Hij houdt de hoge stroom vast',
+            'Hij valt terug op de basisstroom',
+            'Hij schakelt de stepper tijdelijk uit',
+            'Hij verhoogt de tangkracht',
+          ],
+          answer: 'Hij valt terug op de basisstroom',
           why: 'Na het frezen heeft het kapvlak weer zijn oorspronkelijke maat, dus de basisstroom geeft weer de juiste stroomdichtheid.',
+        },
+        {
+          q: 'Een tang maakt kleine, ovale lenzen. Wat controleert de insteller voordat hij aan de stroom draait? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De stroom omhoog zetten',
+            'De uitlijning van de kappen',
+            'De vorm van de kappen en de frees',
+            'De puntenteller op nul zetten',
+            'De tangkracht met een krachtmeter',
+          ],
+          answers: [
+            'De uitlijning van de kappen',
+            'De vorm van de kappen en de frees',
+            'De tangkracht met een krachtmeter',
+          ],
+          why: 'Een insteller zoekt eerst de oorzaak in kappen, frees, koelwater, uitlijning en tangkracht. Meer stroom op een slechte kap geeft alleen spatten en deuken.',
+        },
+        {
+          q: 'Een operator zet de stroom hoger omdat de kap door een botte freesbeitel te breed blijft. Waarom werkt dat op den duur niet?',
+          options: [
+            'Een bredere kap geeft een kleinere laslens',
+            'Meer stroom op een slechte kap geeft spatten en deuken',
+            'De stepper laat meer stroom niet toe',
+            'Koper verliest stroom bij hogere stroomsterkte',
+          ],
+          answer: 'Meer stroom op een slechte kap geeft spatten en deuken',
+          why: 'Boven een grens spat het gesmolten metaal weg en laat de kap diepe deuken achter. De echte oplossing is de oorzaak weg te nemen: een scherpe freesbeitel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk verschijnsel aan zijn waarschijnlijke oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Kappen worden snel zacht', 'Het koelwaterdebiet valt weg'],
+            ['Lens is ovaal en klein', 'Kappen staan scheef'],
+            ['Stepper staat op een hoog percentage', 'Frees haalt de slijtage niet weg'],
+            ['Kapafdruk is niet rond', 'Het kapvlak is scheef of ongelijk'],
+          ],
+          why: 'Zonder koelwater worden kappen zacht, scheve kappen geven een ovale lens en een hoge stepper maskeert een frees die niet meer werkt. Een niet-ronde afdruk wijst op een scheef of ongelijk kapvlak.',
         },
       ],
       situation: {
@@ -949,69 +1201,195 @@ export default {
       },
       sayIt: 'Leg een ploegleider in 60 seconden uit waarom je een slijtende kap niet met alleen meer stroom oplost.',
       terms: [
-        { term: 'Puntenteller', def: 'De teller in de lasbesturing die de punten sinds het laatste kappenfrezen telt.' },
-        { term: 'Kappenwissel', def: 'Een versleten kap, na een aantal freesbeurten te kort, vervangen door een nieuwe; vaak automatisch.' },
-        { term: 'Kapafdruk', def: 'Afdruk van het kapvlak op papier met carbon, om te zien of het rond, gecentreerd en op maat is.' },
-        { term: 'Koelwater', def: 'Water dat de kappen van binnen koelt; valt het weg, dan slijten ze snel.' },
-        { term: 'Uitlijning', def: 'Of de twee kappen precies recht tegenover elkaar staan.' },
+        {
+          term: 'Puntenteller',
+          def: 'De teller in de lasbesturing die de punten sinds het laatste kappenfrezen telt.',
+        },
+        {
+          term: 'Kappenwissel',
+          def: 'Een versleten kap, na een aantal freesbeurten te kort, vervangen door een nieuwe; vaak automatisch.',
+        },
+        {
+          term: 'Kapafdruk',
+          def: 'Afdruk van het kapvlak op papier met carbon, om te zien of het rond, gecentreerd en op maat is.',
+        },
+        {
+          term: 'Koelwater',
+          def: 'Water dat de kappen van binnen koelt; valt het weg, dan slijten ze snel.',
+        },
+        {
+          term: 'Uitlijning',
+          def: 'Of de twee kappen precies recht tegenover elkaar staan.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotquality',
       gist: 'Peeltest en ultrasoon controleren de lens; een adaptieve regeling meet elk punt terwijl het gelast wordt, maar vervangt de controle niet.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotquality.button', after: 0, alt: 'De knoop meten in drie stappen: de grootste en de kleinste diameter meten, het gemiddelde nemen en vergelijken met de eis.' },
-        { id: 'eng.joining.spotquality.checks', after: 1, alt: 'Tabel met peeltest en ultrasoon: wat een goed punt laat zien en wat een verdacht punt.' },
-      ],
       title: 'Laspunten controleren: peeltest, ultrasoon en adaptieve regeling',
       pre: [
         {
           q: 'Bij een peeltest scheurt een laspunt dwars door het lasvlak in plaats van een knoopje uit de plaat te trekken. Wat zegt dat?',
-          options: ['Het punt is extra sterk', 'Het punt is verdacht: vaak te klein of te bros', 'De test is fout uitgevoerd', 'Er was te veel stroom'],
+          options: [
+            'Het punt is extra sterk',
+            'Het punt is verdacht: vaak te klein of te bros',
+            'De test is fout uitgevoerd',
+            'Er was te veel stroom',
+          ],
           answer: 'Het punt is verdacht: vaak te klein of te bros',
           why: 'Een goed punt in zacht staal trekt een knoop uit de plaat; een breuk door het lasvlak wijst op een te kleine of te brosse lens.',
         },
       ],
-      teach: [
-        'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Meet de grootste en de kleinste diameter, haaks op elkaar. Neem het gemiddelde en vergelijk dat met de eis.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
-        'Slopen is duur, dus fabrieken meten de meeste punten ultrasoon. Een kleine taster met een waterkussentje staat op het punt. Bij een goede laslens loopt het geluid door beide platen en zie je echo’s op de afstand van het hele pakket. Bij een plakpunt, platen die alleen aan elkaar kleven zonder echte lens, kaatst het geluid terug op het grensvlak, met echo’s op de afstand van de bovenste plaat.\n\nDe operator moet getraind zijn, en zijn metingen worden geregeld vergeleken met gesloopte delen.',
-        'Een adaptieve regeling meet elk punt terwijl het gelast wordt: de dynamische weerstand (hoe de elektrische weerstand verandert als het metaal smelt), uit spanning en stroom, of hoe ver de kappen uit elkaar gaan als de lens uitzet. Wijkt dat af, dan past de besturing stroom of tijd binnen hetzelfde punt aan en logt het resultaat.\n\nDat vervangt de controle niet, maar verandert het plan: minder slopen, en de data laten per tang zien waar het verloopt.',
-        'De proces-engineer beslist over het controleplan. Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen? Hoe vaak meten we per tang? En wat gebeurt er bij een te klein punt: alles sinds de laatste goede meting in quarantaine, vaker meten, de oorzaak zoeken in kappen, kracht of pasvorm (fit-up: hoe goed de platen op elkaar aansluiten).\n\nHoe je bepaalt of een proces stabiel genoeg is om minder te meten, staat in de module Kwaliteit (procesgeschiktheid).',
+      parts: [
+        {
+          id: 'peel',
+          title: 'Peel- en beiteltest',
+          teach: [
+            'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Meet de grootste en de kleinste diameter, haaks op elkaar. Neem het gemiddelde en vergelijk dat met de eis.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
+          ],
+          why: [
+            'Bij een goed punt is de lens sterker dan de plaat eromheen, dus bij het trekken scheurt de plaat en komt er een knoop uit. Scheurt het punt door het lasvlak, dan was de lens te klein of te bros.',
+          ],
+          simpler: [
+            'Plak plakband stevig op papier en trek hem eraf. Zit de plak goed, dan scheurt het papier mee en blijft er een stukje aan de band hangen. Laat de band los zonder papier, dan zat hij niet goed. Zo vertelt de peeltest hoe goed het punt was.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.button',
+              alt: 'De knoop meten in drie stappen: de grootste en de kleinste diameter meten, het gemiddelde nemen en vergelijken met de eis.',
+            },
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ultra',
+          title: 'Ultrasoon meten',
+          teach: [
+            'Slopen is duur, dus fabrieken meten de meeste punten ultrasoon. Een kleine taster met een waterkussentje staat op het punt. Bij een goede laslens loopt het geluid door beide platen en zie je echo’s op de afstand van het hele pakket. Bij een plakpunt, platen die alleen aan elkaar kleven zonder echte lens, kaatst het geluid terug op het grensvlak, met echo’s op de afstand van de bovenste plaat.\n\nDe operator moet getraind zijn, en zijn metingen worden geregeld vergeleken met gesloopte delen.',
+          ],
+          why: [
+            'Geluid gaat door een samengesmolten lens heen en kaatst terug van de onderkant van het pakket. Een plakpunt heeft een grensvlak, daar kaatst het geluid al terug aan de bovenplaat.',
+          ],
+          simpler: [
+            'Een echolood op een boot stuurt geluid naar beneden en meet wanneer de echo terugkomt. Komt hij snel terug, dan is er dichtbij iets hards. Zo laat de echo bij een laspunt zien tot waar het geluid is gekomen: door de lens, of niet.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.checks',
+              alt: 'Tabel met peeltest en ultrasoon: wat een goed punt laat zien en wat een verdacht punt.',
+            },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'adaptive',
+          title: 'Adaptieve regeling',
+          teach: [
+            'Een adaptieve regeling meet elk punt terwijl het gelast wordt: de dynamische weerstand (hoe de elektrische weerstand verandert als het metaal smelt), uit spanning en stroom, of hoe ver de kappen uit elkaar gaan als de lens uitzet. Wijkt dat af, dan past de besturing stroom of tijd binnen hetzelfde punt aan en logt het resultaat.\n\nDat vervangt de controle niet, maar verandert het plan: minder slopen, en de data laten per tang zien waar het verloopt.',
+          ],
+          why: [
+            'Wanneer het metaal smelt, daalt de elektrische weerstand en zetten de platen uit. De besturing leest dat af uit spanning, stroom of kapbeweging en stuurt dan bij binnen hetzelfde punt.',
+          ],
+          simpler: [
+            'Een thermostaat meet tijdens het bakken hoe warm de oven is en stuurt de verwarming bij. Een adaptieve regeling doet dat bij elk punt: hij meet onderweg wat het metaal doet en past de stroom aan, en schrijft op wat er gebeurde.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'plan',
+          title: 'Het controleplan',
+          teach: [
+            'De proces-engineer beslist over het controleplan. Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen? Hoe vaak meten we per tang? En wat gebeurt er bij een te klein punt: alles sinds de laatste goede meting in quarantaine, vaker meten, de oorzaak zoeken in kappen, kracht of pasvorm (fit-up: hoe goed de platen op elkaar aansluiten).\n\nHoe je bepaalt of een proces stabiel genoeg is om minder te meten, staat in de module Kwaliteit (procesgeschiktheid).',
+          ],
+          why: [
+            'Een plan bepaalt waar je met beperkte tijd het meeste risico afdekt. Kritische punten meet je vaker, en bij een afwijking zet je alles sinds de laatste goede meting vast, omdat de fout al in latere delen kan zitten.',
+          ],
+          simpler: [
+            'Een brandinspecteur in een hotel kijkt vaker naar de vluchtwegen dan naar de kamerdeuren, want daar is een fout het gevaarlijkst. Zo kiest ook de proces-engineer welke punten het strengst en het vaakst worden gecontroleerd.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een plaat van 1,5 mm wordt op een plaat van 2,0 mm gelast. De eis is 4√t, met t de dunste plaat: een knoop van minstens 4,9 mm. De ochtendsloop van tang 12 geeft drie punten. Punt 1: knoop van 5,6 en 5,2 mm, gemiddeld 5,4 mm. Punt 2: knoop van 5,1 en 4,5 mm, gemiddeld 4,8 mm. Punt 3 breekt door het lasvlak.',
+            ask: 'Welke punten zijn goed, en wat doe je nu?',
+            reveal: 'Punt 1 is goed. Punt 2 zit net onder 4,9 mm: afkeur. Punt 3 is grensvlakbreuk, afkeur in dit staal. Dus: alle carrosserieën sinds de laatste goede controle van tang 12 in quarantaine en ultrasoon meten. Dan kappen, frees, kracht en uitlijning van tang 12 checken voordat er aan de stroom gedraaid wordt.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een plaat van 1,5 mm wordt op een plaat van 2,0 mm gelast. De eis is 4√t, soms 5√t, met t de dunste plaat: 4 × √1,5 = 4,9 mm.\n\nDe ochtendsloop van tang 12 geeft drie punten: punt 1, knoop van 5,6 en 5,2 mm. Punt 2, knoop van 5,1 en 4,5 mm. Punt 3 breekt door het lasvlak.',
-        ask: 'Welke punten zijn goed, en wat doe je nu?',
-        reveal: 'Punt 1: gemiddeld 5,4 mm, goed. Punt 2: gemiddeld 4,8 mm, net onder 4,9, afkeur. Punt 3: grensvlakbreuk, afkeur in dit staal. Dus: alle carrosserieën sinds de laatste goede controle van tang 12 in quarantaine en ultrasoon meten. Dan kappen, frees, kracht en uitlijning van tang 12 checken voordat er aan de stroom gedraaid wordt.',
-      },
       said: 'Wat engineers zeggen: “Eén knoop onder de 4,9 op tang twaalf en één grensvlakbreuk. Alles sinds de laatste goede meting in quarantaine, en de volgende carrosserie gaat de sloop in.”',
       recall: [
         {
-          q: 'De dunste plaat is 0,8 mm. Wat is de minimale knoopdiameter volgens 4√t, in mm?',
-          number: 3.58,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '√0,8 = 0,894; × 4 = 3,58 mm.',
+          q: 'Een puntgelaste verbinding heeft platen van 0,8 mm en 2,5 mm. Welke plaat bepaalt de minimale knoopdiameter?',
+          options: [
+            'De dikste plaat',
+            'De dunste plaat',
+            'Het gemiddelde van de platen',
+            'De plaat die eerst wordt gelast',
+          ],
+          answer: 'De dunste plaat',
+          why: 'De vuistregel 4√t gebruikt de dunste plaat, want die scheurt als eerste uit. Een lens die te klein is voor de dunste plaat houdt het punt niet bij elkaar.',
         },
         {
-          q: 'Een knoop meet 6,2 mm in de ene richting en 5,4 mm haaks daarop. Wat is de knoopdiameter, in mm?',
-          number: 5.8,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '(6,2 + 5,4) / 2 = 5,8 mm.',
+          q: 'Een knoop is ovaal en meet in de ene richting meer dan in de andere. Hoe bepaal je de knoopdiameter?',
+          options: [
+            'Het gemiddelde van de grootste en de kleinste diameter',
+            'De grootste diameter, dat is de beste meting',
+            'De kleinste diameter, want die houdt het punt vast',
+            'De knoopdiameter gedeeld door de plaatdikte',
+          ],
+          answer: 'Het gemiddelde van de grootste en de kleinste diameter',
+          why: 'Een knoop is zelden perfect rond. Je meet de grootste en de kleinste diameter haaks op elkaar en neemt het gemiddelde om met de eis te vergelijken.',
         },
         {
           q: 'Bij een ultrasone meting zie je alleen echo’s op de afstand van de bovenste plaat. Wat betekent dat?',
-          options: ['Een goede laslens', 'Een plakpunt: het geluid kaatst terug op het grensvlak', 'Te veel stroom', 'Een extra dikke laslens'],
-          answer: 'Een plakpunt: het geluid kaatst terug op het grensvlak',
+          options: [
+            'Een goede, doorgesmolten laslens',
+            'Een plakpunt: het geluid kaatst terug',
+            'Te veel stroom tijdens het lassen',
+            'Een extra dikke laslens',
+          ],
+          answer: 'Een plakpunt: het geluid kaatst terug',
           why: 'Zonder doorgesmolten lens komt het geluid niet in de onderste plaat.',
         },
         {
-          q: 'Wat meet een adaptieve regeling tijdens het puntlassen?',
-          options: ['De weerstand of de beweging van de kappen tijdens het lassen', 'De kleur van het punt', 'De temperatuur in de hal', 'Het aantal carrosserieën per uur'],
-          answer: 'De weerstand of de beweging van de kappen tijdens het lassen',
+          q: 'Een adaptieve regeling stuurt het punt bij terwijl het wordt gelast. Welk signaal gebruikt de regeling daarvoor?',
+          options: [
+            'De weerstand of de kapbeweging',
+            'De kleur van het punt',
+            'De temperatuur in de hal',
+            'Het aantal punten dat de robot per uur last',
+          ],
+          answer: 'De weerstand of de kapbeweging',
           why: 'Die signalen veranderen als de lens groeit, zodat de besturing binnen het punt kan bijsturen.',
+        },
+        {
+          q: 'Wat hoort in een controleplan voor laspunten? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Welke punten kritisch zijn, zoals bij gordels en stoelen',
+            'De kleur van de kappen op de robot',
+            'Hoe vaak per tang wordt gemeten',
+            'Een lagere eis voor het punt als het druk is',
+          ],
+          answers: [
+            'Welke punten kritisch zijn, zoals bij gordels en stoelen',
+            'Hoe vaak per tang wordt gemeten',
+          ],
+          why: 'Een plan bepaalt welke punten kritisch zijn, hoe vaak je per tang meet en wat er bij een te klein punt gebeurt. De eis zelf verlaag je niet vanwege de planning.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke controle aan wat hij laat zien.',
+          kind: 'match',
+          pairs: [
+            ['Peeltest', 'Een goed punt trekt een knoop uit de plaat'],
+            ['Beiteltest', 'Een wig naast het punt, niet-destructief tot een vaste spleet'],
+            ['Ultrasoon', 'Echo’s laten zien of de lens door de platen loopt'],
+            ['Adaptieve regeling', 'Meet elk punt terwijl het wordt gelast'],
+          ],
+          why: 'De peeltest toont de knoop, de beiteltest drijft een wig naast het punt, ultrasoon leest echo’s en de adaptieve regeling meet tijdens het lassen.',
         },
       ],
       situation: {
@@ -1026,68 +1404,192 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsmanager in 60 seconden uit hoe je weet of een laspunt goed is zonder elke auto te slopen.',
       terms: [
-        { term: 'Peeltest', def: 'Twee gelaste stroken of delen uit elkaar trekken en de knoop van elk punt meten.' },
-        { term: 'Beiteltest', def: 'Een wig naast het punt tussen de platen drijven; destructief, of niet-destructief tot een vaste spleet.' },
-        { term: 'Knoop', def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt.' },
-        { term: 'Grensvlakbreuk', def: 'Een punt dat dwars door het lasvlak breekt in plaats van een knoop uit te trekken; verdacht.' },
-        { term: 'Adaptieve regeling', def: 'Lasbesturing die elk punt tijdens het lassen meet en stroom of tijd bijstuurt.' },
+        {
+          term: 'Peeltest',
+          def: 'Twee gelaste stroken of delen uit elkaar trekken en de knoop van elk punt meten.',
+        },
+        {
+          term: 'Beiteltest',
+          def: 'Een wig naast het punt tussen de platen drijven; destructief, of niet-destructief tot een vaste spleet.',
+        },
+        {
+          term: 'Knoop',
+          def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt.',
+        },
+        {
+          term: 'Grensvlakbreuk',
+          def: 'Een punt dat dwars door het lasvlak breekt in plaats van een knoop uit te trekken; verdacht.',
+        },
+        {
+          term: 'Adaptieve regeling',
+          def: 'Lasbesturing die elk punt tijdens het lassen meet en stroom of tijd bijstuurt.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotlobe',
       gist: 'Het lasvenster loopt van de stroom voor de minimale lens tot uitspatten; de breedte is je marge, en verzinkt staal maakt het smaller.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Raster van het lasvenster per stroom, zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.' },
-      ],
       title: 'Het lasvenster en lastige materialen',
       pre: [
         {
           q: 'Waarom vraagt puntlassen van aluminium zoveel meer stroom dan staal?',
-          options: ['Aluminium is dikker', 'Aluminium geleidt stroom en warmte veel beter, dus het wordt minder heet', 'Aluminium smelt hoger dan staal', 'Aluminium is magnetisch'],
+          options: [
+            'Aluminium is dikker',
+            'Aluminium geleidt stroom en warmte veel beter, dus het wordt minder heet',
+            'Aluminium smelt hoger dan staal',
+            'Aluminium is magnetisch',
+          ],
           answer: 'Aluminium geleidt stroom en warmte veel beter, dus het wordt minder heet',
           why: 'Lage weerstand betekent weinig warmte per ampère; je hebt grofweg twee tot drie keer de stroom van staal nodig.',
         },
       ],
-      teach: [
-        'Het lasvenster is een grafiek van stroom tegen lastijd. Aan de onderkant ligt de stroom waarbij de lens net de minimummaat haalt; aan de bovenkant de stroom waarbij uitspatten begint. De breedte in kA is je marge tegen kapslijtage, slechte pasvorm en variatie in coating.\n\nEngineers meten het venster op proefstroken voor elke plaatcombinatie, zoals 1,2 mm op 1,0 mm of drie platen op elkaar, volgens ISO 14327 of AWS D8.9. Een smal venster betekent: weinig ruimte voor fouten.',
-        'Verzinkt staal vraagt meer stroom en vaak langere tijd. Het zink smelt vroeg, verlaagt de weerstand tussen de platen en vreet het koper aan; het venster is smaller dan bij onbekleed staal.\n\nAHSS, geavanceerd hogesterktestaal zoals dual-phase-staal (harde korrels in een zachte basis) en warmgevormd boorstaal, heeft een hogere weerstand en sterkte. Het vraagt meer tangkracht en vaak een meerpulsprogramma: een paar stroompulsen achter elkaar, zoals voorpuls, laspuls en nawarmpuls. Grensvlakbreuk komt hier vaker voor, dus de eisen per klant verschillen.',
-        'Aluminium vraagt grofweg twee tot drie keer de stroom van staal, in een kortere tijd: voor 1,2 mm plaat geeft TWI zo’n 22 tot 28 kA. Het aluminium legeert met het koper, dus de kappen slijten veel sneller dan op staal.\n\nDaarom kiezen veel aluminium carrosseriebouwers voor zelfponsende klinknagels of lijm in plaats van puntlassen. Wie toch aluminium puntlast, heeft zware tangen, vaak schuren of frezen en strakke procescontrole nodig.',
-        'Wat een manager weegt: welke plaatcombinatie heeft het smalste venster, en hoe dicht draaien we tegen de rand? Wat gebeurt er als inkoop een andere staalleverancier of coating kiest: meten we het venster opnieuw? Hebben de tangen genoeg stroom en kracht voor het nieuwe materiaal?\n\nEen nieuw model met meer AHSS of aluminium kan betekenen: nieuwe tangen, nieuwe lasprogramma’s en weken aan proeven. Dat hoort in de investering, niet in de aanloopproblemen.',
+      parts: [
+        {
+          id: 'window',
+          title: 'Het lasvenster',
+          teach: [
+            'Het lasvenster is een grafiek van stroom tegen lastijd. Aan de onderkant ligt de stroom waarbij de lens net de minimummaat haalt; aan de bovenkant de stroom waarbij uitspatten begint. De breedte in kA is je marge tegen kapslijtage, slechte pasvorm en variatie in coating.\n\nEngineers meten het venster op proefstroken voor elke plaatcombinatie, zoals 1,2 mm op 1,0 mm of drie platen op elkaar, volgens ISO 14327 of AWS D8.9. Een smal venster betekent: weinig ruimte voor fouten.',
+          ],
+          why: [
+            'Onder een bepaalde stroom smelt er geen lens van de minimummaat, en boven een andere stroom spat het metaal weg. Het gebied ertussen is het venster, en een breed venster vangt slijtage en variatie op.',
+          ],
+          simpler: [
+            'Onder de douche is de kraan te koud, te heet of precies goed. Staat de kraan in een ruim gebied goed, dan stel je gemakkelijk bij. Is dat gebied smal, dan is een kleine draai al te veel. Een lasvenster is dat gebied voor de stroom.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'coated',
+          title: 'Verzinkt staal en AHSS',
+          teach: [
+            'Verzinkt staal vraagt meer stroom en vaak langere tijd. Het zink smelt vroeg, verlaagt de weerstand tussen de platen en vreet het koper aan; het venster is smaller dan bij onbekleed staal.\n\nAHSS, geavanceerd hogesterktestaal zoals dual-phase-staal (harde korrels in een zachte basis) en warmgevormd boorstaal, heeft een hogere weerstand en sterkte. Het vraagt meer tangkracht en vaak een meerpulsprogramma: een paar stroompulsen achter elkaar, zoals voorpuls, laspuls en nawarmpuls. Grensvlakbreuk komt hier vaker voor, dus de eisen per klant verschillen.',
+          ],
+          why: [
+            'Zink smelt vroeg, verlaagt de weerstand tussen de platen en tast de koperen kappen aan. Er is dus meer stroom nodig en het venster wordt smaller, ook omdat hogesterktestaal zelf meer kracht en pulsen vraagt.',
+          ],
+          simpler: [
+            'Strooizout laat ijs op de weg al bij lagere temperatuur smelten, maar het vreet ook aan je auto. Zo gedraagt zink zich: het smelt vroeg, verandert hoe de stroom door de platen gaat en tast het koper van de kappen aan.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'alu',
+          title: 'Aluminium puntlassen',
+          teach: [
+            'Aluminium vraagt grofweg twee tot drie keer de stroom van staal, in een kortere tijd: voor 1,2 mm plaat geeft TWI zo’n 22 tot 28 kA. Het aluminium legeert met het koper, dus de kappen slijten veel sneller dan op staal.\n\nDaarom kiezen veel aluminium carrosseriebouwers voor zelfponsende klinknagels of lijm in plaats van puntlassen. Wie toch aluminium puntlast, heeft zware tangen, vaak schuren of frezen en strakke procescontrole nodig.',
+          ],
+          why: [
+            'Aluminium geleidt stroom en warmte veel beter dan staal, dus er ontstaat minder warmte per ampère en de warmte verdwijnt snel. Daarom is zeer veel stroom nodig, en het aluminium legeert met het koper van de kappen.',
+          ],
+          simpler: [
+            'Op het fornuis warmt een aluminium pan snel op en geeft de warmte meteen weer door, zodat je een flink vuur nodig hebt om een plek echt heet te krijgen. Zo gaat het met stroom in aluminium: veel stroom nodig voor een lens.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een manager weegt',
+          teach: [
+            'Wat een manager weegt: welke plaatcombinatie heeft het smalste venster, en hoe dicht draaien we tegen de rand? Wat gebeurt er als inkoop een andere staalleverancier of coating kiest: meten we het venster opnieuw? Hebben de tangen genoeg stroom en kracht voor het nieuwe materiaal?\n\nEen nieuw model met meer AHSS of aluminium kan betekenen: nieuwe tangen, nieuwe lasprogramma’s en weken aan proeven. Dat hoort in de investering, niet in de aanloopproblemen.',
+          ],
+          why: [
+            'Elke plaatcombinatie heeft een eigen venster, en een ander materiaal verschuift de grenzen. Wie een staalsoort, coating of model wisselt zonder te meten, kan dus buiten het venster lassen zonder het te weten.',
+          ],
+          simpler: [
+            'Wie een winkel een nieuwe soort vloer geeft, merkt dat de oude schuurmachine niet meer past: andere vloer, ander gereedschap en tijd voor proeven. Een nieuw materiaal in de carrosserie vraagt zo ook nieuwe tangen en lasprogramma’s.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotlobe.zinc',
+              alt: 'Raster van het lasvenster per stroom, zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.',
+            },
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA. Onder het venster is de lens te klein, erboven begint uitspatten.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
+            ask: 'Is het venster met zink breder of smaller dan zonder, en waar zet je de stroom?',
+            reveal: 'Smaller: 1,4 kA breed tegen 2,2 kA zonder zink, dus ruim een derde minder marge. Zet de stroom bijvoorbeeld op 8,7 kA: 0,3 kA onder uitspatten en 1,1 kA boven het minimum. Die 1,1 kA is alle ruimte voor slijtage, dus de frees en de stepper moeten strak staan.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA. Onder het venster is de lens te klein, erboven begint uitspatten.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
-        ask: 'Hoe breed is het venster nu, hoeveel smaller dan zonder zink, en waar zet je de stroom?',
-        reveal: 'Breedte: 9,0 − 7,6 = 1,4 kA, tegen 9,1 − 6,9 = 2,2 kA zonder zink: (2,2 − 1,4) / 2,2 = 36% smaller. Zet de stroom bijvoorbeeld op 8,7 kA: 0,3 kA onder uitspatten en 1,1 kA boven het minimum. Die 1,1 kA is alle ruimte voor slijtage, dus de frees en de stepper moeten strak staan.',
-      },
       said: 'Wat engineers zeggen: “Op de oude coating hadden we twee kA venster, op deze amper anderhalf. Zet je hem op 8,7, dan zit je driehonderd ampère van uitspatten: één slechte pasvorm en hij spuugt.”',
       recall: [
         {
-          q: 'Een venstertest geeft: minimummaat bij 8,2 kA, uitspatten vanaf 9,9 kA. Hoe breed is het lasvenster, in kA?',
-          number: 1.7,
-          tolerance: 0.05,
-          unit: 'kA',
-          why: '9,9 − 8,2 = 1,7 kA.',
+          q: 'Een venstertest geeft een kleine marge tussen de stroom voor de minimummaat en de stroom waarbij het uitspat. Wat zegt dat?',
+          options: [
+            'Het lasvenster is breed en het proces stabiel',
+            'Er is weinig ruimte voor slijtage en variatie',
+            'De platen zijn te dik voor de tang',
+            'De kappen moeten juist breder worden',
+          ],
+          answer: 'Er is weinig ruimte voor slijtage en variatie',
+          why: 'De breedte van het venster is je marge. Een smal venster laat weinig ruimte voor kapslijtage, slechte pasvorm en variatie in de coating voordat de lens te klein wordt of uitspat.',
         },
         {
-          q: 'Met de oude coating was het venster 2,0 kA breed, met de nieuwe 1,5 kA. Hoeveel procent smaller is het venster geworden?',
-          number: 25,
-          tolerance: 1,
-          unit: '%',
-          why: '(2,0 − 1,5) / 2,0 = 0,25, dus 25% smaller.',
+          q: 'Een nieuwe coating maakt het lasvenster smaller. Wat betekent dat voor de productie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Er is minder marge tegen kapslijtage',
+            'Er is meer ruimte om de stroom hoog te zetten',
+            'Er is minder marge tegen slechte pasvorm',
+            'Een kleine afwijking raakt eerder de rand van het venster',
+          ],
+          answers: [
+            'Er is minder marge tegen kapslijtage',
+            'Er is minder marge tegen slechte pasvorm',
+            'Een kleine afwijking raakt eerder de rand van het venster',
+          ],
+          why: 'Een smal venster betekent minder marge tegen kapslijtage, slechte pasvorm en variatie, dus een afwijking raakt sneller de rand. Meer ruimte om de stroom hoog te zetten krijg je er niet van.',
         },
         {
-          q: 'Waarom vraagt verzinkt staal meer stroom dan onbekleed staal?',
-          options: ['Zink is harder dan staal', 'De zinklaag isoleert volledig', 'Het zink smelt vroeg en verlaagt de weerstand tussen de platen', 'Verzinkt staal is altijd dikker'],
-          answer: 'Het zink smelt vroeg en verlaagt de weerstand tussen de platen',
+          q: 'Een lasser moet op verzinkt staal meer stroom zetten dan op onbekleed staal. Waarom is dat nodig?',
+          options: [
+            'Zink is een harder metaal dan het staal',
+            'De zinklaag isoleert de platen van elkaar',
+            'Het zink smelt vroeg en verlaagt de weerstand',
+            'Verzinkt staal is dikker dan onbekleed staal',
+          ],
+          answer: 'Het zink smelt vroeg en verlaagt de weerstand',
           why: 'Minder weerstand op het grensvlak betekent minder warmte per ampère.',
         },
         {
-          q: 'Wat is het grootste praktische probleem bij het puntlassen van aluminium?',
-          options: ['Er is te weinig stroom nodig', 'Zeer hoge stroom en snel slijtende kappen', 'Het smelt pas boven staal', 'Er is geen beschermgas'],
-          answer: 'Zeer hoge stroom en snel slijtende kappen',
+          q: 'Een fabriek overweegt aluminium plaat te puntlassen in plaats van staal. Wat is het grootste praktische probleem?',
+          options: [
+            'Er is te weinig stroom nodig',
+            'Zeer veel stroom en snel slijtende kappen',
+            'Het smelt boven het smeltpunt van staal',
+            'Het lasvenster vraagt een beschermgas',
+          ],
+          answer: 'Zeer veel stroom en snel slijtende kappen',
           why: 'Aluminium vraagt twee tot drie keer de stroom, en het legeert met het koper van de kappen.',
+        },
+        {
+          q: 'Inkoop kiest een andere staalleverancier met een andere coating voor dezelfde plaatcombinatie. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'De stroom laten staan: het is toch dezelfde dikte',
+            'Het lasvenster voor die combinatie opnieuw meten',
+            'De kracht van de tang halveren om te compenseren',
+            'Meteen aluminium voor deze plaat overwegen',
+          ],
+          answer: 'Het lasvenster voor die combinatie opnieuw meten',
+          close: 'De stroom laten staan: het is toch dezelfde dikte',
+          why: 'Een andere coating verschuift de grenzen van het venster. Alleen meten laat zien of de huidige stroom nog binnen het venster ligt, voordat de fout in de productie zit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk materiaal aan wat het met puntlassen doet.',
+          kind: 'match',
+          pairs: [
+            ['Onbekleed staal', 'Het breedste venster van de vier'],
+            ['Verzinkt staal', 'Meer stroom nodig en een smaller venster'],
+            ['AHSS', 'Meer tangkracht en vaak meerdere pulsen'],
+            ['Aluminium', 'Zeer veel stroom en snel slijtende kappen'],
+          ],
+          why: 'Onbekleed staal geeft het breedste venster, verzinkt staal vraagt meer stroom bij een smaller venster en AHSS meer kracht en pulsen. Aluminium vraagt veel stroom en slijt de kappen snel.',
         },
       ],
       situation: {
@@ -1102,10 +1604,22 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom een andere zinklaag op het staal het puntlassen kan raken.',
       terms: [
-        { term: 'Lasvenster', def: 'Het gebied van stroom en lastijd tussen de minimale lensmaat en het begin van uitspatten; de breedte is je marge.' },
-        { term: 'Plaatcombinatie', def: 'De platen die samen gelast worden, met hun dikte, staalsoort en coating; elk heeft een eigen lasvenster.' },
-        { term: 'AHSS', def: 'Geavanceerd hogesterktestaal (advanced high-strength steel), zoals dual-phase en warmgevormd boorstaal.' },
-        { term: 'Meerpulsprogramma', def: 'Een lasprogramma met meerdere stroompulsen achter elkaar, bijvoorbeeld voor AHSS.' },
+        {
+          term: 'Lasvenster',
+          def: 'Het gebied van stroom en lastijd tussen de minimale lensmaat en het begin van uitspatten; de breedte is je marge.',
+        },
+        {
+          term: 'Plaatcombinatie',
+          def: 'De platen die samen gelast worden, met hun dikte, staalsoort en coating; elk heeft een eigen lasvenster.',
+        },
+        {
+          term: 'AHSS',
+          def: 'Geavanceerd hogesterktestaal (advanced high-strength steel), zoals dual-phase en warmgevormd boorstaal.',
+        },
+        {
+          term: 'Meerpulsprogramma',
+          def: 'Een lasprogramma met meerdere stroompulsen achter elkaar, bijvoorbeeld voor AHSS.',
+        },
       ],
     },
     {

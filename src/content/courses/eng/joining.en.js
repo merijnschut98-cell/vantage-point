@@ -814,17 +814,77 @@ export default {
           why: 'A body-in-white (the bare car body before painting) typically has several thousand spot welds, almost all made by robots.',
         },
       ],
-      teach: [
-        'Resistance spot welding joins two or three overlapping steel sheets at single points, like stitches. A weld gun, a heavy pair of tongs on a robot, squeezes the sheets between two copper electrodes and sends a very high current through them: 8 to 12 kA (8,000 to 12,000 amps) for 200 to 400 milliseconds.\n\nThe metal resists the current and heats up where the sheets touch, until a nugget forms: a lens of molten metal, about 4 to 7 mm across, that freezes into the weld. No filler, no gas.',
-        'The body-in-white, the bare car body before painting, holds 4,000 to 5,000 spot welds. On the floor you see showers of sparks and hear a sharp clack at each weld; every few hundred welds the gun swings to the tip dresser, a small cutter that reshapes its copper tips.\n\nSpot welding is fast (under a second per weld), cheap and needs no skilled welder. But it only works on overlapping sheet, typically 0.6 to 3 mm thick, and you cannot see from outside whether a weld is good.',
-        'Three main settings: current, weld time and electrode force, how hard the tongs squeeze: about 2 to 4 kN (kilonewton; 1 kN is roughly the weight of 100 kg). Heat = current² × resistance × time, so current counts squared: 10% more current gives about 21% more heat.\n\nToo little heat gives a small nugget or none: a stick weld that looks fine but holds nothing. Too much gives expulsion: sparks of splashed molten metal, deep dents and a weaker joint.',
-        'Nugget size is the quality measure. A common rule of thumb: the nugget diameter must be at least 4√t, with t the thickness of the thinnest sheet in mm. For 1 mm sheet that is 4 mm; for 2 mm sheet about 5.7 mm. Carmakers differ: some demand 5√t, so check the spec.\n\nYou only know the size by breaking sample parts apart (chisel or peel test) or by measuring with ultrasound. Ask: how often do we check nuggets per robot, and what happens when one is too small?',
-        'The copper tips wear: they mushroom, flattening and growing wider, so the same current spreads over a bigger area. The current per mm² of tip, the current density, drops and the nugget shrinks.\n\nTwo counters: a stepper, a control function that raises the current as the weld count rises, and tip dressing, where a small cutter reshapes the tips. On galvanised (zinc-coated, rust-proofed) steel this is often every 200 welds or so, because zinc eats into the copper.',
+      parts: [
+        {
+          id: 'what',
+          title: 'What spot welding is',
+          teach: [
+            'Resistance spot welding joins two or three overlapping steel sheets at single points, like stitches. A weld gun, a heavy pair of tongs on a robot, squeezes the sheets between two copper electrodes and sends a very high current through them: 8 to 12 kA (8,000 to 12,000 amps) for 200 to 400 milliseconds.\n\nThe metal resists the current and heats up where the sheets touch, until a nugget forms: a lens of molten metal, about 4 to 7 mm across, that freezes into the weld. No filler, no gas.',
+            'The body-in-white, the bare car body before painting, holds 4,000 to 5,000 spot welds. On the floor you see showers of sparks and hear a sharp clack at each weld; every few hundred welds the gun swings to the tip dresser, a small cutter that reshapes its copper tips.\n\nSpot welding is fast (under a second per weld), cheap and needs no skilled welder. But it only works on overlapping sheet, typically 0.6 to 3 mm thick, and you cannot see from outside whether a weld is good.',
+          ],
+          why: [
+            'Current through overlapping sheets meets the most resistance where the sheets touch. There it gets hot and a lens of metal melts, while the water-cooled copper tips stay cool.',
+            'The heat arises right at the seam, so no gas, wire or skilled welder is needed and a spot is done quickly. But the lens sits between the sheets, so from the outside you cannot see how good it is.',
+          ],
+          simpler: [
+            'A plug with a poor contact gets warm at the spot where the current struggles to pass. In spot welding that happens on purpose: the current has the hardest time where the sheets touch, and the metal melts there.',
+            'A stapler drives a staple through paper in an instant: fast, cheap and without a craftsman. But whether the staple is bent over properly on the inside you cannot see. A spot weld is the same: quickly made, but the quality is hidden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'settings',
+          title: 'Current, time and force',
+          teach: [
+            'Three main settings: current, weld time and electrode force, how hard the tongs squeeze: about 2 to 4 kN (kilonewton; 1 kN is roughly the weight of 100 kg). Heat = current² × resistance × time, so current counts squared: 10% more current gives about 21% more heat.\n\nToo little heat gives a small nugget or none: a stick weld that looks fine but holds nothing. Too much gives expulsion: sparks of splashed molten metal, deep dents and a weaker joint.',
+          ],
+          why: [
+            'Heat grows with the square of the current, so a little more current gives much more heat. The force holds the molten metal in place: too little force and it spits out.',
+          ],
+          simpler: [
+            'A toaster gets much hotter when you raise the current through its element a little. Too cold and the bread stays pale, too hot and it burns. In spot welding you likewise look for the range between a lens that is too small and one that spits out.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'lens',
+          title: 'The lens diameter as a measure',
+          teach: [
+            'Nugget size is the quality measure. A common rule of thumb: the nugget diameter must be at least 4√t, with t the thickness of the thinnest sheet in mm. For 1 mm sheet that is 4 mm; for 2 mm sheet about 5.7 mm. Carmakers differ: some demand 5√t, so check the spec.\n\nYou only know the size by breaking sample parts apart (chisel or peel test) or by measuring with ultrasound. Ask: how often do we check nuggets per robot, and what happens when one is too small?',
+          ],
+          why: [
+            'The strength of a spot depends on how much metal has really fused, and that is the lens. Thicker sheet needs a bigger lens, and you only know its size by breaking a spot open or measuring it with sound.',
+          ],
+          simpler: [
+            'The bigger the piece of hook-and-loop tape that really sticks, the harder it is to pull apart. In a spot weld only the part that has fused counts, the lens. A spot that looks big but has a small lens holds little.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'caps',
+          title: 'Wearing tips and the stepper',
+          teach: [
+            'The copper tips wear: they mushroom, flattening and growing wider, so the same current spreads over a bigger area. The current per mm² of tip, the current density, drops and the nugget shrinks.\n\nTwo counters: a stepper, a control function that raises the current as the weld count rises, and tip dressing, where a small cutter reshapes the tips. On galvanised (zinc-coated, rust-proofed) steel this is often every 200 welds or so, because zinc eats into the copper.',
+          ],
+          why: [
+            'Every spot squashes the copper tip a little flatter and the zinc attacks the copper. The tip face gets wider and the same current spreads over more area: less current per mm², so a smaller lens.',
+          ],
+          simpler: [
+            'A pencil with a blunt point draws a thick, pale line: the same pressure spreads over more paper. A worn tip works that way. The same current over a larger face gives less heat at each spot.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mill',
+          title: 'A tip dresser that jams',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A gun welds two galvanised sheets of 1.2 mm at 9.5 kA, 300 ms and 3 kN, with a tip face of Ø6 mm (6 mm across): an area of 28.3 mm², so 9,500 / 28.3 = 336 A per mm².\n\nThe tip dresser jams and nobody notices. After 500 welds the tip face is Ø7.5 mm: 44.2 mm², and the current density drops to 215 A per mm², 36% less.\n\nThe nugget shrinks from 5.5 to about 3.8 mm, below the plant’s minimum of 4√1.2 = 4.4 mm. The daily chisel test (prying the sheets apart and measuring the weld) catches it, but two shifts of car bodies need checking.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A gun welds two galvanised sheets of 1.2 mm at 9.5 kA, 300 ms and 3 kN, with a tip face of Ø6 mm (6 mm across): an area of 28.3 mm², so 9,500 / 28.3 = 336 A per mm².\n\nThe tip dresser jams and nobody notices. After 500 welds the tip face is Ø7.5 mm: 44.2 mm², and the current density drops to 215 A per mm², 36% less.\n\nThe nugget shrinks from 5.5 to about 3.8 mm, below the plant’s minimum of 4√1.2 = 4.4 mm. The daily chisel test (prying the sheets apart and measuring the weld) catches it, but two shifts of car bodies need checking.',
-      },
       said: 'What engineers say: “Don’t just turn up the current. Check the dresser first. If the tips are mushroomed, grown wide and flat, more amps just gives you expulsion: sparks and a weaker weld.”',
       recall: [
         {
@@ -835,23 +895,80 @@ export default {
           why: '√2.25 = 1.5; 4 × 1.5 = 6 mm.',
         },
         {
-          q: 'The weld current is raised by 10%; resistance and weld time stay the same. Heat = current² × resistance × time. By roughly how many % does the heat increase?',
-          number: 21,
-          tolerance: 1,
-          unit: '%',
-          why: 'Heat scales with current squared: 1.1² = 1.21, so about 21% more.',
+          q: 'A spot welder raises the weld current by 10%; resistance and weld time stay the same. What happens to the heat in the spot?',
+          options: [
+            'The heat rises by the same percentage',
+            'Faster than the current: it counts squared',
+            'It falls, because more current cools the metal',
+            'It stays the same, because the time does not change',
+          ],
+          answer: 'Faster than the current: it counts squared',
+          why: 'Heat is current squared times resistance times time. A small rise in current therefore gives a bigger rise in heat.',
         },
         {
           q: 'The electrode tips have mushroomed (grown wider and flatter). What happens to the welds?',
-          options: ['Nuggets get bigger', 'Nothing, the current is the same', 'The current density drops and nuggets shrink', 'The welds get stronger'],
+          options: [
+            'The nuggets get bigger and stronger',
+            'The current stays the same, so does the nugget',
+            'The current density drops and nuggets shrink',
+            'The current per mm² rises, so the nugget grows',
+          ],
           answer: 'The current density drops and nuggets shrink',
           why: 'The same current spreads over a larger contact area, so less heat per mm².',
         },
         {
           q: 'A robot weld gun throws heavy sparks of molten metal on every weld. What is the likely cause?',
-          options: ['Too little current', 'Too much current or too little electrode force', 'Tips that were just dressed', 'Sheets that are too thick'],
-          answer: 'Too much current or too little electrode force',
+          options: [
+            'Too little current through the gun',
+            'Too much current or too little force',
+            'Tips that were just dressed and are still new',
+            'Sheets that are too thick for the gun',
+          ],
+          answer: 'Too much current or too little force',
           why: 'Expulsion happens when the molten metal is overheated or not held in by enough force.',
+        },
+        {
+          q: 'What is true of resistance spot welding? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'From the outside you can see whether a spot is good',
+            'It needs no filler metal and no gas',
+            'It works on overlapping sheet',
+            'It needs a skilled welder at the gun',
+            'A spot takes less than a second',
+          ],
+          answers: [
+            'It needs no filler metal and no gas',
+            'It works on overlapping sheet',
+            'A spot takes less than a second',
+          ],
+          why: 'Spot welding melts a lens from the sheets themselves, without filler or gas, on overlapping sheet and in under a second. You cannot see from outside whether a spot is good, and a robot does the work.',
+        },
+        {
+          q: 'A factory wants to drop the daily chisel test because all spots look fine. What is the best answer?',
+          kind: 'best',
+          options: [
+            'Drop it: the robot welds evenly',
+            'Keep it: looks say nothing about the lens',
+            'Dress the tips more often instead of measuring',
+            'Raise the current to be safe',
+          ],
+          answer: 'Keep it: looks say nothing about the lens',
+          close: 'Dress the tips more often instead of measuring',
+          why: 'The look of a spot says nothing about the lens, which sits between the sheets. Only tests show a wearing tip or a jammed dresser before the fault is in the car.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it does or means.',
+          kind: 'match',
+          pairs: [
+            ['Too little heat', 'A small lens or a stick weld'],
+            ['Too much heat', 'Spatter and deep dents'],
+            ['Stepper', 'Raises the current as the tip wears'],
+            ['Tip dresser', 'Cuts the tip back into shape'],
+          ],
+          why: 'Too little heat gives a small lens or stick weld, too much gives spatter and dents. The stepper compensates wear with more current and the dresser cuts the tip back into shape.',
         },
       ],
       situation: {
@@ -866,12 +983,30 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds how a spot weld is made and why tip dressing matters.',
       terms: [
-        { term: 'Nugget', def: 'The lens of fused metal between the sheets that forms the spot weld.' },
-        { term: 'Body-in-white', def: 'The bare, welded car body before painting.' },
-        { term: 'Expulsion', def: 'Molten metal spraying out of the weld as sparks: too much heat or too little force.' },
-        { term: 'Current density', def: 'Current per mm² of electrode tip; it drops when tips wear wider.' },
-        { term: 'Tip dressing', def: 'Reshaping the copper electrode tips with a small cutter to keep the contact area right.' },
-        { term: 'Stepper', def: 'Control function that raises the current step by step as the tips wear.' },
+        {
+          term: 'Nugget',
+          def: 'The lens of fused metal between the sheets that forms the spot weld.',
+        },
+        {
+          term: 'Body-in-white',
+          def: 'The bare, welded car body before painting.',
+        },
+        {
+          term: 'Expulsion',
+          def: 'Molten metal spraying out of the weld as sparks: too much heat or too little force.',
+        },
+        {
+          term: 'Current density',
+          def: 'Current per mm² of electrode tip; it drops when tips wear wider.',
+        },
+        {
+          term: 'Tip dressing',
+          def: 'Reshaping the copper electrode tips with a small cutter to keep the contact area right.',
+        },
+        {
+          term: 'Stepper',
+          def: 'Control function that raises the current step by step as the tips wear.',
+        },
       ],
     },
     {
@@ -888,43 +1023,160 @@ export default {
           why: 'The area grows with the diameter squared: (6.5/6)² = 1.17.',
         },
       ],
-      teach: [
-        'Every gun has a weld counter: the controller counts the welds since the last tip dressing. After a set number, on galvanised steel often 100 to 300, the robot swings to the dresser. It cuts a thin layer off the copper tip, so the tip face is back to its proper size, for example Ø6 mm.\n\nAfter a number of dressings the tip is too short. Then comes a cap change: an automatic changer pulls the old cap off and presses a new one onto the shank, the water-cooled holder.',
-        'Between dressings the tip face grows again. The stepper then raises the current, so the current density, the current per mm² of tip face, stays the same. The rule: new current = old current × (new diameter / old diameter)².\n\nAfter dressing, the stepper drops back to the base current. A short stepper curve means the dresser is doing its job. If the stepper is already at a high percentage, it is masking wear the dresser should have removed.',
-        'The setter checks the dressing with a tip imprint: the gun squeezes a piece of paper with carbon, and the print shows whether the tip face is round, centred and the right size. Newer cells measure this with a camera after every dressing.\n\nAnd he checks the cooling water: the tips are cooled from inside. If the flow drops, they get hot and soft and mushroom (squash flat) within a few hundred welds. A clogged filter is a well-known cause.',
-        'Alignment: the two tips must face each other squarely. If they are tilted or offset, the nugget becomes oval and too small, and the tips wear unevenly.\n\nThis is how a good setter works: first check tips, dresser, cooling water, alignment and gun force, with a force gauge between the tips. Only then does he touch the current. More current on a bad tip gives spatter and dents, not a better weld.',
+      parts: [
+        {
+          id: 'dress',
+          title: 'Dressing and changing tips',
+          teach: [
+            'Every gun has a weld counter: the controller counts the welds since the last tip dressing. After a set number, on galvanised steel often 100 to 300, the robot swings to the dresser. It cuts a thin layer off the copper tip, so the tip face is back to its proper size, for example Ø6 mm.\n\nAfter a number of dressings the tip is too short. Then comes a cap change: an automatic changer pulls the old cap off and presses a new one onto the shank, the water-cooled holder.',
+          ],
+          why: [
+            'Dressing cuts a thin layer of copper away and makes the tip face round and to size again. Each time the tip gets shorter, so one day it is used up and a new one goes on the shank.',
+          ],
+          simpler: [
+            'A car goes to the garage for a service after a set distance, and sometimes a part itself has to be replaced. The gun does the same with spots: count, dress and fit a new tip in time.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'stepper',
+          title: 'The stepper holds the density steady',
+          teach: [
+            'Between dressings the tip face grows again. The stepper then raises the current, so the current density, the current per mm² of tip face, stays the same. The rule: new current = old current × (new diameter / old diameter)².\n\nAfter dressing, the stepper drops back to the base current. A short stepper curve means the dresser is doing its job. If the stepper is already at a high percentage, it is masking wear the dresser should have removed.',
+          ],
+          why: [
+            'A wider tip face spreads the current over more area, and the area grows with the square of the diameter. So the current has to rise by about that square to keep the same current per mm².',
+          ],
+          simpler: [
+            'A torch whose beam gets wider gives less light per spot. To keep the same brightness you need a stronger bulb. The stepper likewise gives the lens more current as the tip widens, until the dresser resets everything.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'check',
+          title: 'Tip print and cooling water',
+          teach: [
+            'The setter checks the dressing with a tip imprint: the gun squeezes a piece of paper with carbon, and the print shows whether the tip face is round, centred and the right size. Newer cells measure this with a camera after every dressing.\n\nAnd he checks the cooling water: the tips are cooled from inside. If the flow drops, they get hot and soft and mushroom (squash flat) within a few hundred welds. A clogged filter is a well-known cause.',
+          ],
+          why: [
+            'Carbon paper shows how the tip face really presses on the sheet, so round and centred prints show a good tip. Copper only stays hard while it is cool, and without cooling water it collapses.',
+          ],
+          simpler: [
+            'An inked stamp shows on paper whether it presses round and straight. The tip print likewise shows whether the tip face is round and centred. And without cooling water the tips get hot and soft, and they sag quickly.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'align',
+          title: 'Alignment and the setter',
+          teach: [
+            'Alignment: the two tips must face each other squarely. If they are tilted or offset, the nugget becomes oval and too small, and the tips wear unevenly.\n\nThis is how a good setter works: first check tips, dresser, cooling water, alignment and gun force, with a force gauge between the tips. Only then does he touch the current. More current on a bad tip gives spatter and dents, not a better weld.',
+          ],
+          why: [
+            'If the tips are misaligned the force presses unevenly and the current runs through an oval area. The lens gets oval and small, and more current on a bad tip only gives spatter.',
+          ],
+          simpler: [
+            'Scissors with blades that are out of line cut badly however hard you squeeze. With a weld gun it is the same: if the tips are misaligned, more current solves nothing. Straighten the setup first, adjust the settings after.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'blunt',
+          title: 'A dull dresser blade',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A gun welds at 9.0 kA with a tip face of Ø6.0 mm: π × 3² = 28.3 mm², so 9,000 / 28.3 = 318 A per mm².\n\nAfter 250 welds the tip face is Ø6.5 mm: π × 3.25² = 33.2 mm². To hold 318 A per mm² you need 9.0 × 33.2 / 28.3 = 10.6 kA, 17% more. The stepper climbs there in small steps and drops back to 9.0 kA after dressing.\n\nBut the dresser blade is blunt and the tip face keeps growing to Ø7.5 mm: 44.2 mm². That would need 9.0 × 44.2 / 28.3 = 14.1 kA, 56% more. No stepper gets there without spatter: the fix is a new dresser blade.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A gun welds at 9.0 kA with a tip face of Ø6.0 mm: π × 3² = 28.3 mm², so 9,000 / 28.3 = 318 A per mm².\n\nAfter 250 welds the tip face is Ø6.5 mm: π × 3.25² = 33.2 mm². To hold 318 A per mm² you need 9.0 × 33.2 / 28.3 = 10.6 kA, 17% more. The stepper climbs there in small steps and drops back to 9.0 kA after dressing.\n\nBut the dresser blade is blunt and the tip face keeps growing to Ø7.5 mm: 44.2 mm². That would need 9.0 × 44.2 / 28.3 = 14.1 kA, 56% more. No stepper gets there without spatter: the fix is a new dresser blade.',
-      },
       said: 'What setters say: “Gun seven is on plus fifteen percent on the stepper again. Look at the dresser first: if that blade is blunt, those tips aren’t getting trimmed.”',
       recall: [
         {
-          q: 'A gun welds at 8.0 kA with a tip face of Ø5 mm. The tip face wears to Ø6 mm. What current keeps the current density the same, in kA?',
-          number: 11.52,
-          tolerance: 0.1,
-          unit: 'kA',
-          why: '8.0 × (6/5)² = 8.0 × 1.44 = 11.52 kA.',
+          q: 'A tip face gets wider. How does the extra current the stepper gives relate to the rise in diameter?',
+          options: [
+            'Equal to the rise in diameter',
+            'About the square of that rise',
+            'Half the rise in diameter',
+            'Nothing: diameter does not matter',
+          ],
+          answer: 'About the square of that rise',
+          why: 'Current density is current divided by tip face area, and that area grows with the square of the diameter. The current therefore has to follow that square.',
         },
         {
-          q: 'A cap can be dressed 20 times and is dressed every 200 welds. How many welds does one cap make?',
-          number: 4000,
-          tolerance: 1,
-          unit: 'welds',
-          why: '20 × 200 = 4,000 welds per cap.',
+          q: 'Why is a tip replaced after a number of dressings instead of being dressed endlessly?',
+          options: [
+            'Dressing cuts copper away, so the tip gets short',
+            'A dressed tip conducts the current worse',
+            'The stepper works badly on a dressed tip',
+            'Copper gets harder from dressing and breaks',
+          ],
+          answer: 'Dressing cuts copper away, so the tip gets short',
+          why: 'Dressing removes copper. After enough times too little tip is left to squeeze and cool, so the changer fits a new one.',
         },
         {
           q: 'The cooling water flow to a gun halves because of a dirty filter. What happens?',
-          options: ['The tips get hot and soft and mushroom faster', 'The nuggets keep getting bigger', 'Nothing, copper conducts the heat away anyway', 'There is less spatter'],
-          answer: 'The tips get hot and soft and mushroom faster',
+          options: [
+            'The tips go soft and wear faster',
+            'The nuggets of the spots get bigger',
+            'Nothing: copper carries the heat away anyway',
+            'There is less spatter',
+          ],
+          answer: 'The tips go soft and wear faster',
           why: 'Without cooling, copper loses its hardness and the tip face deforms quickly.',
         },
         {
           q: 'What does the stepper do right after tip dressing?',
-          options: ['It keeps the high current', 'It drops back to the base current', 'It switches the gun off', 'It doubles the gun force'],
-          answer: 'It drops back to the base current',
+          options: [
+            'It holds on to the high current',
+            'It falls back to the base current',
+            'It switches the stepper off for a while',
+            'It raises the gun force',
+          ],
+          answer: 'It falls back to the base current',
           why: 'After dressing the tip face is back to its original size, so the base current gives the right current density again.',
+        },
+        {
+          q: 'A gun makes small, oval lenses. What does the setter check before touching the current? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Turning the current up',
+            'The alignment of the tips',
+            'The shape of the tips and the dresser',
+            'Resetting the spot counter to zero',
+            'The gun force with a force meter',
+          ],
+          answers: [
+            'The alignment of the tips',
+            'The shape of the tips and the dresser',
+            'The gun force with a force meter',
+          ],
+          why: 'A setter first looks for the cause in tips, dresser, cooling water, alignment and gun force. More current on a bad tip only gives spatter and dents.',
+        },
+        {
+          q: 'An operator turns the current up because the tip stays too wide due to a dull dresser blade. Why does that not work in the long run?',
+          options: [
+            'A wider tip gives a smaller nugget',
+            'More current on a bad tip gives spatter and dents',
+            'The stepper does not allow more current',
+            'Copper loses current at higher current',
+          ],
+          answer: 'More current on a bad tip gives spatter and dents',
+          why: 'Above a limit the molten metal spits out and the tip leaves deep dents. The real fix is to remove the cause: a sharp dresser blade.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each symptom to its likely cause.',
+          kind: 'match',
+          pairs: [
+            ['Tips go soft quickly', 'The cooling water flow drops'],
+            ['Lens is oval and small', 'Tips are misaligned'],
+            ['Stepper is at a high percentage', 'Dresser does not remove the wear'],
+            ['Tip print is not round', 'The tip face is crooked or uneven'],
+          ],
+          why: 'Without cooling water the tips go soft, crooked tips give an oval lens and a high stepper masks a dresser that no longer works. A print that is not round points to a crooked or uneven tip face.',
         },
       ],
       situation: {
@@ -939,69 +1191,195 @@ export default {
       },
       sayIt: 'Explain to a shift leader in 60 seconds why you cannot fix a wearing tip with more current alone.',
       terms: [
-        { term: 'Weld counter', def: 'The counter in the weld controller that counts the welds since the last tip dressing.' },
-        { term: 'Cap change', def: 'Replacing a worn cap, too short after a number of dressings, with a new one; often automatic.' },
-        { term: 'Tip imprint', def: 'A print of the tip face on paper with carbon, to see if it is round, centred and the right size.' },
-        { term: 'Cooling water', def: 'Water that cools the tips from inside; if it drops, they wear fast.' },
-        { term: 'Alignment', def: 'Whether the two tips face each other exactly.' },
+        {
+          term: 'Weld counter',
+          def: 'The counter in the weld controller that counts the welds since the last tip dressing.',
+        },
+        {
+          term: 'Cap change',
+          def: 'Replacing a worn cap, too short after a number of dressings, with a new one; often automatic.',
+        },
+        {
+          term: 'Tip imprint',
+          def: 'A print of the tip face on paper with carbon, to see if it is round, centred and the right size.',
+        },
+        {
+          term: 'Cooling water',
+          def: 'Water that cools the tips from inside; if it drops, they wear fast.',
+        },
+        {
+          term: 'Alignment',
+          def: 'Whether the two tips face each other exactly.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotquality',
       gist: 'Peel tests and ultrasonic checks verify the nugget; an adaptive control monitors every spot as it is welded, but does not replace inspection.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotquality.button', after: 0, alt: 'Measuring the button in three steps: measure the largest and smallest diameter, average them and compare with the requirement.' },
-        { id: 'eng.joining.spotquality.checks', after: 1, alt: 'Table with the peel test and ultrasonic: what a good weld shows and what a suspect weld shows.' },
-      ],
       title: 'Checking spot welds: peel test, ultrasonic and adaptive control',
       pre: [
         {
           q: 'In a peel test, a spot weld breaks straight through the weld plane instead of pulling a button out of the sheet. What does that tell you?',
-          options: ['The weld is extra strong', 'The weld is suspect: often too small or too brittle', 'The test was done wrong', 'There was too much current'],
+          options: [
+            'The weld is extra strong',
+            'The weld is suspect: often too small or too brittle',
+            'The test was done wrong',
+            'There was too much current',
+          ],
           answer: 'The weld is suspect: often too small or too brittle',
           why: 'A good weld in mild steel pulls a button out of the sheet; a break through the weld plane points to a nugget that is too small or too brittle.',
         },
       ],
-      teach: [
-        'In a peel test you pull two welded strips apart, or tear down a whole part. A good weld pulls a button out of the sheet. Measure the largest and smallest diameter, at right angles. Take the average and compare it with the requirement.\n\nThe chisel test drives a wedge between the sheets next to the weld, until it breaks or only to a set gap, so the part stays usable. If the weld breaks through the weld plane, that is interfacial fracture: in mild steel a reject.',
-        'Tearing down is expensive, so plants check most welds ultrasonically. A small probe with a water cushion sits on the weld. With a good nugget the sound passes through both sheets and you see echoes at the spacing of the whole stack. With a stick weld, sheets stuck together without a real nugget, the sound bounces back at the interface, with echoes at the spacing of the top sheet.\n\nThe operator needs training, and his readings are compared with torn-down parts regularly.',
-        'Adaptive control measures every weld while it is being made: the dynamic resistance (how the electrical resistance changes as the metal melts), from voltage and current, or how far the tips move apart as the nugget expands. If that deviates, the controller adjusts current or time within the same weld and logs the result.\n\nThat does not replace checking, but it changes the plan: fewer teardowns, and the data show per gun where things drift.',
-        'The process engineer decides the control plan. Which welds are critical, for example at seat belts and seats? How often do we check per gun? And what happens with an undersized weld: everything since the last good check goes into quarantine, check more often, look for the cause in tips, force or fit-up (how well the sheets lie against each other).\n\nHow you decide whether a process is stable enough to check less is in the Quality basics module (process capability).',
+      parts: [
+        {
+          id: 'peel',
+          title: 'Peel and chisel test',
+          teach: [
+            'In a peel test you pull two welded strips apart, or tear down a whole part. A good weld pulls a button out of the sheet. Measure the largest and smallest diameter, at right angles. Take the average and compare it with the requirement.\n\nThe chisel test drives a wedge between the sheets next to the weld, until it breaks or only to a set gap, so the part stays usable. If the weld breaks through the weld plane, that is interfacial fracture: in mild steel a reject.',
+          ],
+          why: [
+            'In a good spot the lens is stronger than the sheet around it, so when pulled the sheet tears and a button comes out. If the spot tears through the weld plane, the lens was too small or too brittle.',
+          ],
+          simpler: [
+            'Stick tape firmly on paper and pull it off. If the bond is good, the paper tears and a bit stays on the tape. If the tape comes off clean, it never held properly. The peel test tells you in the same way how good the spot was.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.button',
+              alt: 'Measuring the button in three steps: measure the largest and smallest diameter, average them and compare with the requirement.',
+            },
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ultra',
+          title: 'Ultrasonic testing',
+          teach: [
+            'Tearing down is expensive, so plants check most welds ultrasonically. A small probe with a water cushion sits on the weld. With a good nugget the sound passes through both sheets and you see echoes at the spacing of the whole stack. With a stick weld, sheets stuck together without a real nugget, the sound bounces back at the interface, with echoes at the spacing of the top sheet.\n\nThe operator needs training, and his readings are compared with torn-down parts regularly.',
+          ],
+          why: [
+            'Sound passes through a fused lens and bounces back from the underside of the stack. A stick weld has an interface, so the sound already bounces back at the top sheet.',
+          ],
+          simpler: [
+            'An echo sounder on a boat sends sound downward and measures when the echo returns. If it returns quickly, something solid is close. The echo at a spot weld likewise shows how far the sound got: through the lens, or not.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotquality.checks',
+              alt: 'Table with the peel test and ultrasonic: what a good weld shows and what a suspect weld shows.',
+            },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'adaptive',
+          title: 'Adaptive control',
+          teach: [
+            'Adaptive control measures every weld while it is being made: the dynamic resistance (how the electrical resistance changes as the metal melts), from voltage and current, or how far the tips move apart as the nugget expands. If that deviates, the controller adjusts current or time within the same weld and logs the result.\n\nThat does not replace checking, but it changes the plan: fewer teardowns, and the data show per gun where things drift.',
+          ],
+          why: [
+            'When the metal melts, the electrical resistance falls and the sheets expand. The controller reads that from voltage, current or tip movement and then corrects within the same spot.',
+          ],
+          simpler: [
+            'A thermostat measures how hot the oven is while baking and adjusts the heating. An adaptive control does that at each spot: it measures along the way what the metal does, adjusts the current and records what happened.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'plan',
+          title: 'The inspection plan',
+          teach: [
+            'The process engineer decides the control plan. Which welds are critical, for example at seat belts and seats? How often do we check per gun? And what happens with an undersized weld: everything since the last good check goes into quarantine, check more often, look for the cause in tips, force or fit-up (how well the sheets lie against each other).\n\nHow you decide whether a process is stable enough to check less is in the Quality basics module (process capability).',
+          ],
+          why: [
+            'A plan decides where you cover the most risk with limited time. You measure critical spots more often, and on a deviation you hold everything since the last good measurement, because the fault may already sit in later parts.',
+          ],
+          simpler: [
+            'A fire inspector in a hotel looks more often at the escape routes than at the room doors, because a fault there is the most dangerous. The process engineer likewise decides which spots are checked most strictly and most often.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 1.5 mm sheet is welded to a 2.0 mm sheet. The requirement is 4√t, with t the thinnest sheet: a button of at least 4.9 mm. The morning teardown of gun 12 gives three spots. Spot 1: button of 5.6 and 5.2 mm, average 5.4 mm. Spot 2: button of 5.1 and 4.5 mm, average 4.8 mm. Spot 3 tears through the weld plane.',
+            ask: 'Which spots are good, and what do you do now?',
+            reveal: 'Spot 1 is good. Spot 2 is just under 4.9 mm: reject. Spot 3 is an interface failure, a reject in this steel. So: put every body since the last good check of gun 12 in quarantine and measure it ultrasonically. Then check the tips, dresser, force and alignment of gun 12 before anyone touches the current.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 1.5 mm sheet is welded to a 2.0 mm sheet. The requirement is 4√t, sometimes 5√t, with t the thinnest sheet: 4 × √1.5 = 4.9 mm.\n\nThe morning teardown of gun 12 gives three welds: weld 1, a button of 5.6 and 5.2 mm. Weld 2, a button of 5.1 and 4.5 mm. Weld 3 breaks through the weld plane.',
-        ask: 'Which welds are good, and what do you do now?',
-        reveal: 'Weld 1: average 5.4 mm, good. Weld 2: average 4.8 mm, just under 4.9, reject. Weld 3: interfacial fracture, reject in this steel. So: every body since the last good check of gun 12 goes into quarantine and gets ultrasonic checks. Then check tips, dresser, force and alignment of gun 12 before anyone touches the current.',
-      },
       said: 'What engineers say: “One button under 4.9 on gun twelve and one interfacial. Everything since the last good check into quarantine, and the next body goes to teardown.”',
       recall: [
         {
-          q: 'The thinnest sheet is 0.8 mm. What is the minimum button diameter by 4√t, in mm?',
-          number: 3.58,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '√0.8 = 0.894; × 4 = 3.58 mm.',
+          q: 'A spot-welded joint has sheets of 0.8 mm and 2.5 mm. Which sheet sets the minimum button diameter?',
+          options: [
+            'The thickest sheet',
+            'The thinnest sheet',
+            'The average of the sheets',
+            'The sheet that is welded first',
+          ],
+          answer: 'The thinnest sheet',
+          why: 'The rule of thumb 4√t uses the thinnest sheet, because that one tears out first. A lens too small for the thinnest sheet does not hold the spot together.',
         },
         {
-          q: 'A button measures 6.2 mm one way and 5.4 mm at right angles. What is the button diameter, in mm?',
-          number: 5.8,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '(6.2 + 5.4) / 2 = 5.8 mm.',
+          q: 'A button is oval and measures more in one direction than the other. How do you determine the button diameter?',
+          options: [
+            'The average of the largest and the smallest diameter',
+            'The largest diameter, that is the best measurement',
+            'The smallest diameter, because that holds the spot',
+            'The button diameter divided by the sheet thickness',
+          ],
+          answer: 'The average of the largest and the smallest diameter',
+          why: 'A button is rarely perfectly round. You measure the largest and smallest diameter at right angles and take the average to compare with the requirement.',
         },
         {
           q: 'In an ultrasonic check you only see echoes at the spacing of the top sheet. What does that mean?',
-          options: ['A good nugget', 'A stick weld: the sound bounces back at the interface', 'Too much current', 'An extra thick nugget'],
-          answer: 'A stick weld: the sound bounces back at the interface',
+          options: [
+            'A good, fully fused nugget',
+            'A stick weld: the sound bounces back',
+            'Too much current during welding',
+            'An extra thick nugget',
+          ],
+          answer: 'A stick weld: the sound bounces back',
           why: 'Without a fused nugget the sound does not get into the bottom sheet.',
         },
         {
-          q: 'What does adaptive control measure during spot welding?',
-          options: ['The resistance or the movement of the tips during the weld', 'The colour of the weld', 'The temperature in the hall', 'The number of bodies per hour'],
-          answer: 'The resistance or the movement of the tips during the weld',
+          q: 'An adaptive control corrects a spot while it is being welded. Which signal does the control use for that?',
+          options: [
+            'The resistance or the tip movement',
+            'The colour of the weld',
+            'The temperature in the hall',
+            'The number of spots the robot welds per hour',
+          ],
+          answer: 'The resistance or the tip movement',
           why: 'Those signals change as the nugget grows, so the controller can correct within the weld.',
+        },
+        {
+          q: 'What belongs in an inspection plan for spot welds? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Which spots are critical, such as at belts and seats',
+            'The colour of the tips on the robot',
+            'How often a gun is measured',
+            'A lower requirement for the spot when it is busy',
+          ],
+          answers: [
+            'Which spots are critical, such as at belts and seats',
+            'How often a gun is measured',
+          ],
+          why: 'A plan decides which spots are critical, how often you measure per gun and what happens on a spot that is too small. You do not lower the requirement itself because of the schedule.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each check to what it shows.',
+          kind: 'match',
+          pairs: [
+            ['Peel test', 'A good spot pulls a button out of the sheet'],
+            ['Chisel test', 'A wedge beside the spot, non-destructive up to a set gap'],
+            ['Ultrasonic', 'Echoes show whether the lens runs through the sheets'],
+            ['Adaptive control', 'Measures each spot while it is being welded'],
+          ],
+          why: 'The peel test shows the button, the chisel test drives a wedge beside the spot, ultrasonic reads echoes and the adaptive control measures during welding.',
         },
       ],
       situation: {
@@ -1016,68 +1394,192 @@ export default {
       },
       sayIt: 'Explain to a quality manager in 60 seconds how you know a spot weld is good without tearing down every car.',
       terms: [
-        { term: 'Peel test', def: 'Pulling two welded strips or parts apart and measuring the button of each weld.' },
-        { term: 'Chisel test', def: 'Driving a wedge between the sheets next to the weld; destructive, or non-destructive up to a set gap.' },
-        { term: 'Button', def: 'The round plug of weld metal that a good weld pulls out of the sheet in a peel test.' },
-        { term: 'Interfacial fracture', def: 'A weld that breaks straight through the weld plane instead of pulling out a button; suspect.' },
-        { term: 'Adaptive control', def: 'Weld control that measures every weld while it is made and corrects current or time.' },
+        {
+          term: 'Peel test',
+          def: 'Pulling two welded strips or parts apart and measuring the button of each weld.',
+        },
+        {
+          term: 'Chisel test',
+          def: 'Driving a wedge between the sheets next to the weld; destructive, or non-destructive up to a set gap.',
+        },
+        {
+          term: 'Button',
+          def: 'The round plug of weld metal that a good weld pulls out of the sheet in a peel test.',
+        },
+        {
+          term: 'Interfacial fracture',
+          def: 'A weld that breaks straight through the weld plane instead of pulling out a button; suspect.',
+        },
+        {
+          term: 'Adaptive control',
+          def: 'Weld control that measures every weld while it is made and corrects current or time.',
+        },
       ],
     },
     {
       id: 'eng.joining.spotlobe',
       gist: 'The weld lobe runs from the current for the minimum nugget up to expulsion; its width is your margin, and galvanised steel makes it narrower.',
       figure: 'eng.joining.spot',
-      pictures: [
-        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Grid of the weld lobe by current, without zinc and on galvanised DP600: 6.9 to 9.1 kA against 7.6 to 9.0 kA.' },
-      ],
       title: 'The weld lobe and difficult materials',
       pre: [
         {
           q: 'Why does spot welding aluminium need so much more current than steel?',
-          options: ['Aluminium is thicker', 'Aluminium conducts current and heat much better, so it heats up less', 'Aluminium melts higher than steel', 'Aluminium is magnetic'],
+          options: [
+            'Aluminium is thicker',
+            'Aluminium conducts current and heat much better, so it heats up less',
+            'Aluminium melts higher than steel',
+            'Aluminium is magnetic',
+          ],
           answer: 'Aluminium conducts current and heat much better, so it heats up less',
           why: 'Low resistance means little heat per amp; you need roughly two to three times the current of steel.',
         },
       ],
-      teach: [
-        'The weld lobe is a chart of current against weld time. At the bottom lies the current at which the nugget just reaches minimum size; at the top, the current at which expulsion starts. Its width in kA is your margin against tip wear, poor fit-up and coating variation.\n\nEngineers measure the lobe on test coupons for every stack-up, such as 1.2 mm on 1.0 mm or three sheets together, per ISO 14327 or AWS D8.9. A narrow lobe means little room for error.',
-        'Galvanised steel needs more current and often a longer time. The zinc melts early, lowers the resistance between the sheets and attacks the copper; the lobe is narrower than on uncoated steel.\n\nAHSS, advanced high-strength steel such as dual-phase steel (hard grains in a soft matrix) and press-hardened boron steel, has higher resistance and strength. It needs more gun force and often a multi-pulse schedule: a few current pulses in a row, such as pre-pulse, weld pulse and post-heat. Interfacial fracture is more common here, so customer requirements differ.',
-        'Aluminium needs roughly two to three times the current of steel, in a shorter time: for 1.2 mm sheet TWI gives about 22 to 28 kA. The aluminium alloys with the copper, so the tips wear much faster than on steel.\n\nThat is why many aluminium body makers choose self-piercing rivets or adhesive instead of spot welding. Anyone who does spot weld aluminium needs heavy guns, frequent tip cleaning or dressing, and tight process control.',
-        'What a manager weighs: which stack-up has the narrowest lobe, and how close to the edge are we running? What happens when purchasing picks another steel supplier or coating: do we measure the lobe again? Do the guns have enough current and force for the new material?\n\nA new model with more AHSS or aluminium can mean new guns, new weld schedules and weeks of trials. That belongs in the investment, not in the launch problems.',
+      parts: [
+        {
+          id: 'window',
+          title: 'The weld window',
+          teach: [
+            'The weld lobe is a chart of current against weld time. At the bottom lies the current at which the nugget just reaches minimum size; at the top, the current at which expulsion starts. Its width in kA is your margin against tip wear, poor fit-up and coating variation.\n\nEngineers measure the lobe on test coupons for every stack-up, such as 1.2 mm on 1.0 mm or three sheets together, per ISO 14327 or AWS D8.9. A narrow lobe means little room for error.',
+          ],
+          why: [
+            'Below a certain current no lens of the minimum size melts, and above another current the metal spits out. The range between is the window, and a wide window absorbs wear and variation.',
+          ],
+          simpler: [
+            'In the shower the tap is too cold, too hot or just right. If the tap is fine over a wide range, adjusting is easy. If the range is narrow, a small turn is already too much. A weld window is that range for the current.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'coated',
+          title: 'Galvanised steel and AHSS',
+          teach: [
+            'Galvanised steel needs more current and often a longer time. The zinc melts early, lowers the resistance between the sheets and attacks the copper; the lobe is narrower than on uncoated steel.\n\nAHSS, advanced high-strength steel such as dual-phase steel (hard grains in a soft matrix) and press-hardened boron steel, has higher resistance and strength. It needs more gun force and often a multi-pulse schedule: a few current pulses in a row, such as pre-pulse, weld pulse and post-heat. Interfacial fracture is more common here, so customer requirements differ.',
+          ],
+          why: [
+            'Zinc melts early, lowers the resistance between the sheets and attacks the copper tips. So more current is needed and the window gets narrower, also because high-strength steel itself needs more force and pulses.',
+          ],
+          simpler: [
+            'Road salt melts ice on the road at a lower temperature, but it also eats at your car. Zinc behaves that way: it melts early, changes how the current passes through the sheets and attacks the copper of the tips.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'alu',
+          title: 'Spot welding aluminium',
+          teach: [
+            'Aluminium needs roughly two to three times the current of steel, in a shorter time: for 1.2 mm sheet TWI gives about 22 to 28 kA. The aluminium alloys with the copper, so the tips wear much faster than on steel.\n\nThat is why many aluminium body makers choose self-piercing rivets or adhesive instead of spot welding. Anyone who does spot weld aluminium needs heavy guns, frequent tip cleaning or dressing, and tight process control.',
+          ],
+          why: [
+            'Aluminium conducts current and heat far better than steel, so less heat is produced per ampere and the heat escapes fast. That is why a lot of current is needed, and the aluminium alloys with the copper of the tips.',
+          ],
+          simpler: [
+            'On the hob an aluminium pan heats quickly and passes the heat on again straight away, so you need a strong flame to get one spot really hot. Current in aluminium goes the same way: a lot of current is needed for a lens.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'manager',
+          title: 'What a manager weighs',
+          teach: [
+            'What a manager weighs: which stack-up has the narrowest lobe, and how close to the edge are we running? What happens when purchasing picks another steel supplier or coating: do we measure the lobe again? Do the guns have enough current and force for the new material?\n\nA new model with more AHSS or aluminium can mean new guns, new weld schedules and weeks of trials. That belongs in the investment, not in the launch problems.',
+          ],
+          why: [
+            'Every sheet combination has its own window, and a different material shifts the limits. Anyone who switches a steel, coating or model without measuring can end up welding outside the window without knowing.',
+          ],
+          simpler: [
+            'Anyone who gives a shop a new kind of floor finds that the old sanding machine no longer fits: different floor, different tools and time for trials. A new material in the body likewise needs new guns and weld programs.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.spotlobe.zinc',
+              alt: 'Grid of the weld lobe by current, without zinc and on galvanised DP600: 6.9 to 9.1 kA against 7.6 to 9.0 kA.',
+            },
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A window test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the lens reaches the minimum size at 7.6 kA, spatter starts at 9.0 kA: a weld window of 7.6 to 9.0 kA. The same combination without a zinc layer had a window of 6.9 to 9.1 kA. Below the window the lens is too small, above it spatter starts.\n\nCommon practice: set the current in the upper part of the window, a few hundred amperes below spatter, because tip wear makes the lens smaller over time.',
+            ask: 'Is the window with zinc wider or narrower than without, and where do you set the current?',
+            reveal: 'Narrower: 1.4 kA wide against 2.2 kA without zinc, so over a third less margin. Set the current at, for example, 8.7 kA: 0.3 kA below spatter and 1.1 kA above the minimum. That 1.1 kA is all the room for wear, so the dresser and the stepper must be tight.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A lobe test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the nugget reaches minimum size at 7.6 kA, expulsion starts at 9.0 kA: a weld lobe of 7.6 to 9.0 kA. The same stack-up without zinc had a lobe from 6.9 to 9.1 kA. Below the lobe the nugget is too small, above it expulsion starts.\n\nCommon practice: set the current in the upper part of the lobe, a few hundred amps below expulsion, because tip wear makes the nugget smaller over time.',
-        ask: 'How wide is the lobe now, how much narrower than without zinc, and where do you set the current?',
-        reveal: 'Width: 9.0 − 7.6 = 1.4 kA, against 9.1 − 6.9 = 2.2 kA without zinc: (2.2 − 1.4) / 2.2 = 36% narrower. Set the current at, for example, 8.7 kA: 0.3 kA below expulsion and 1.1 kA above the minimum. That 1.1 kA is all the room there is for wear, so the dresser and the stepper must be tight.',
-      },
       said: 'What engineers say: “On the old coating we had two kA of lobe, on this one barely one and a half. Set it at 8.7 and you’re three hundred amps from expulsion: one bad fit-up and it spits.”',
       recall: [
         {
-          q: 'A lobe test gives: minimum size at 8.2 kA, expulsion from 9.9 kA. How wide is the weld lobe, in kA?',
-          number: 1.7,
-          tolerance: 0.05,
-          unit: 'kA',
-          why: '9.9 − 8.2 = 1.7 kA.',
+          q: 'A window test gives a small margin between the current for the minimum size and the current at which it spits out. What does that say?',
+          options: [
+            'The weld window is wide and the process stable',
+            'There is little room for wear and variation',
+            'The sheets are too thick for the gun',
+            'The tips should actually get wider',
+          ],
+          answer: 'There is little room for wear and variation',
+          why: 'The width of the window is your margin. A narrow window leaves little room for tip wear, poor fit-up and coating variation before the lens gets too small or spits out.',
         },
         {
-          q: 'With the old coating the lobe was 2.0 kA wide, with the new one 1.5 kA. By what percentage has the lobe narrowed?',
-          number: 25,
-          tolerance: 1,
-          unit: '%',
-          why: '(2.0 − 1.5) / 2.0 = 0.25, so 25% narrower.',
+          q: 'A new coating makes the weld window narrower. What does that mean for production? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'There is less margin against tip wear',
+            'There is more room to set the current high',
+            'There is less margin against poor fit-up',
+            'A small deviation reaches the edge of the window sooner',
+          ],
+          answers: [
+            'There is less margin against tip wear',
+            'There is less margin against poor fit-up',
+            'A small deviation reaches the edge of the window sooner',
+          ],
+          why: 'A narrow window means less margin against tip wear, poor fit-up and variation, so a deviation reaches the edge faster. You do not gain room to set the current high.',
         },
         {
-          q: 'Why does galvanised steel need more current than uncoated steel?',
-          options: ['Zinc is harder than steel', 'The zinc layer insulates completely', 'The zinc melts early and lowers the resistance between the sheets', 'Galvanised steel is always thicker'],
-          answer: 'The zinc melts early and lowers the resistance between the sheets',
+          q: 'A welder has to set more current on galvanised steel than on uncoated steel. Why is that needed?',
+          options: [
+            'Zinc is a harder metal than the steel',
+            'The zinc layer insulates the sheets',
+            'The zinc melts early and lowers the resistance',
+            'Galvanised steel is thicker than uncoated',
+          ],
+          answer: 'The zinc melts early and lowers the resistance',
           why: 'Less resistance at the interface means less heat per amp.',
         },
         {
-          q: 'What is the biggest practical problem in spot welding aluminium?',
-          options: ['It needs too little current', 'Very high current and fast-wearing tips', 'It only melts above steel', 'There is no shielding gas'],
+          q: 'A factory considers spot welding aluminium sheet instead of steel. What is the biggest practical problem?',
+          options: [
+            'Too little current is needed',
+            'Very high current and fast-wearing tips',
+            'It melts above the melting point of steel',
+            'The weld window needs a shielding gas',
+          ],
           answer: 'Very high current and fast-wearing tips',
           why: 'Aluminium needs two to three times the current, and it alloys with the copper of the tips.',
+        },
+        {
+          q: 'Purchasing picks another steel supplier with a different coating for the same sheet combination. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Leave the current: it is the same thickness anyway',
+            'Measure the weld window for that combination again',
+            'Halve the gun force to compensate',
+            'Consider aluminium for this sheet right away',
+          ],
+          answer: 'Measure the weld window for that combination again',
+          close: 'Leave the current: it is the same thickness anyway',
+          why: 'A different coating shifts the limits of the window. Only measuring shows whether the current setting is still inside the window, before the fault is in production.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each material to what it does to spot welding.',
+          kind: 'match',
+          pairs: [
+            ['Uncoated steel', 'The widest window of the four'],
+            ['Galvanised steel', 'More current needed and a narrower window'],
+            ['AHSS', 'More gun force and often several pulses'],
+            ['Aluminium', 'Very high current and fast-wearing tips'],
+          ],
+          why: 'Uncoated steel gives the widest window, galvanised steel needs more current with a narrower window and AHSS more force and pulses. Aluminium needs a lot of current and wears the tips fast.',
         },
       ],
       situation: {
@@ -1092,10 +1594,22 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds why a different zinc coating on the steel can affect spot welding.',
       terms: [
-        { term: 'Weld lobe', def: 'The range of current and weld time between minimum nugget size and the start of expulsion; its width is your margin.' },
-        { term: 'Stack-up', def: 'The sheets welded together, with their thickness, steel grade and coating; each has its own weld lobe.' },
-        { term: 'AHSS', def: 'Advanced high-strength steel, such as dual-phase and press-hardened boron steel.' },
-        { term: 'Multi-pulse schedule', def: 'A weld schedule with several current pulses in a row, for example for AHSS.' },
+        {
+          term: 'Weld lobe',
+          def: 'The range of current and weld time between minimum nugget size and the start of expulsion; its width is your margin.',
+        },
+        {
+          term: 'Stack-up',
+          def: 'The sheets welded together, with their thickness, steel grade and coating; each has its own weld lobe.',
+        },
+        {
+          term: 'AHSS',
+          def: 'Advanced high-strength steel, such as dual-phase and press-hardened boron steel.',
+        },
+        {
+          term: 'Multi-pulse schedule',
+          def: 'A weld schedule with several current pulses in a row, for example for AHSS.',
+        },
       ],
     },
     {

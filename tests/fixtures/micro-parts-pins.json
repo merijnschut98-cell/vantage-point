@@ -2078,6 +2078,32 @@
       "stainless",
       "aluminium",
       "beam"
+    ],
+    "eng.joining.spot": [
+      "what",
+      "settings",
+      "lens",
+      "caps",
+      "mill"
+    ],
+    "eng.joining.spotwear": [
+      "dress",
+      "stepper",
+      "check",
+      "align",
+      "blunt"
+    ],
+    "eng.joining.spotquality": [
+      "peel",
+      "ultra",
+      "adaptive",
+      "plan"
+    ],
+    "eng.joining.spotlobe": [
+      "window",
+      "coated",
+      "alu",
+      "manager"
     ]
   }
 }
