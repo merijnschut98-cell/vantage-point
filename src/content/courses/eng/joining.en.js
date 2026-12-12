@@ -1620,48 +1620,183 @@ export default {
       pre: [
         {
           q: 'Which weld defect is the most dangerous because it’s often invisible from the outside?',
-          options: ['Spatter (metal drops stuck next to the weld)', 'Discoloration', 'Undercut (a groove along the weld edge)', 'Lack of fusion (weld not melted into the part)'],
+          options: [
+            'Spatter (metal drops stuck next to the weld)',
+            'Discoloration',
+            'Undercut (a groove along the weld edge)',
+            'Lack of fusion (weld not melted into the part)',
+          ],
           answer: 'Lack of fusion (weld not melted into the part)',
           why: 'The weld can look perfect while inside it never bonded to the base metal.',
         },
       ],
-      teach: [
-        'Porosity: gas bubbles trapped in the weld. Causes: the shielding gas was lost (a draught, low flow, spatter clogging the nozzle), or the metal was dirty, oily or wet, or zinc from a coating boiled off.\n\nPores at the surface you can see as pinholes; pores inside need X-ray or ultrasonic testing (sound pulses that echo off flaws). A few small pores are often allowed; a row of them is not.',
-        'Lack of fusion: the weld metal sits on the part without melting into it, like glue on a greasy surface. Incomplete penetration: the weld did not reach the root, the bottom of the joint. Causes: too little heat, travelling too fast, the wrong torch angle, a badly prepared joint.\n\nThis is the most feared defect: a weld can look perfect outside and hide a flat, crack-like gap inside. Under repeated load it grows into a crack.',
-        'Cracks are never accepted. Hot cracks form as the weld freezes, down the middle of the bead (the line of weld metal). Cold cracks, also called hydrogen cracks, form hours after welding, in the heat-affected zone (the steel beside the weld that got hot) of high-strength steel; moisture brings in the hydrogen.\n\nThe cure: dry filler and preheating, warming the parts to for example 100 °C before welding. For thick welds and stronger steels, standards such as EN 1090 make the final crack check wait, often 16 to 48 hours.',
-        'Distortion: heat expands the metal and cooling shrinks it, so parts bend and angles close up. It is a defect of the part rather than of the weld. Remedies: jigs (holding frames) and clamps, pre-setting the parts at the opposite angle, a balanced welding sequence, and less heat.\n\nSpatter (metal drops stuck beside the weld) and small undercut (a groove melted along the weld edge) are usually cosmetic or minor.',
-        'How big may a defect be? ISO 5817 sets limits in three quality levels: B (strictest, for example cranes and pressure parts), C (normal structural work) and D (light work). The drawing should say which level applies.\n\nEngineers argue about this: asking level B everywhere makes every weld slow and expensive; level D on a crane is dangerous. A good question: which quality level is on the drawing, and who chose it?',
+      parts: [
+        {
+          id: 'pores',
+          title: 'Porosity: gas in the weld',
+          teach: [
+            'Porosity: gas bubbles trapped in the weld. Causes: the shielding gas was lost (a draught, low flow, spatter clogging the nozzle), or the metal was dirty, oily or wet, or zinc from a coating boiled off.\n\nPores at the surface you can see as pinholes; pores inside need X-ray or ultrasonic testing (sound pulses that echo off flaws). A few small pores are often allowed; a row of them is not.',
+          ],
+          why: [
+            'Gas dissolved in the liquid metal cannot escape when it freezes and stays behind as a bubble. If the shielding gas fails or there is moisture, grease or zinc, gas or air gets into the weld pool.',
+          ],
+          simpler: [
+            'In a pancake in the pan, bubbles rise and holes stay behind when the batter sets. The same happens in a weld: gas in the liquid metal can no longer escape as soon as it turns hard, and stays behind as a hole. Grease or moisture on the workpiece adds extra gas.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fusion',
+          title: 'Lack of fusion: not melted together',
+          teach: [
+            'Lack of fusion: the weld metal sits on the part without melting into it, like glue on a greasy surface. Incomplete penetration: the weld did not reach the root, the bottom of the joint. Causes: too little heat, travelling too fast, the wrong torch angle, a badly prepared joint.\n\nThis is the most feared defect: a weld can look perfect outside and hide a flat, crack-like gap inside. Under repeated load it grows into a crack.',
+          ],
+          why: [
+            'If the weld metal does not melt the workpiece, it only lies against it without fusing. Too little heat or too fast welding leaves the workpiece cold, and from the outside the weld still looks full.',
+          ],
+          simpler: [
+            'A sticker on a greasy window looks neat, but it only rests against the glass and comes off at a knock. Lack of fusion is like that: the weld metal lies on the workpiece without being fixed into it. You cannot see it from outside, and under changing load the gap grows into a crack.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cracks',
+          title: 'Cracks: hot and cold',
+          teach: [
+            'Cracks are never accepted. Hot cracks form as the weld freezes, down the middle of the bead (the line of weld metal). Cold cracks, also called hydrogen cracks, form hours after welding, in the heat-affected zone (the steel beside the weld that got hot) of high-strength steel; moisture brings in the hydrogen.\n\nThe cure: dry filler and preheating, warming the parts to for example 100 °C before welding. For thick welds and stronger steels, standards such as EN 1090 make the final crack check wait, often 16 to 48 hours.',
+          ],
+          why: [
+            'Hot cracks form when the last liquid metal in the middle freezes and shrinkage pulls it apart. Cold cracks come from hydrogen out of moisture, which stays trapped in hard steel and makes it crack hours later.',
+          ],
+          simpler: [
+            'Clay drying in the sun shrinks and cracks if the outside dries faster than the inside. A freezing weld contracts in the same way and sometimes tears in the middle. A hydrogen crack is the sneaky variant: it only shows up when the weld has long since cooled.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'distortion',
+          title: 'Distortion from shrinkage',
+          teach: [
+            'Distortion: heat expands the metal and cooling shrinks it, so parts bend and angles close up. It is a defect of the part rather than of the weld. Remedies: jigs (holding frames) and clamps, pre-setting the parts at the opposite angle, a balanced welding sequence, and less heat.\n\nSpatter (metal drops stuck beside the weld) and small undercut (a groove melted along the weld edge) are usually cosmetic or minor.',
+          ],
+          why: [
+            'Heated metal expands and shrinks again on cooling, but the cold metal around it holds the weld back. So the weld pulls the part out of shape, and a clamp or jig holds the part in place.',
+          ],
+          simpler: [
+            'A wooden plank that gets wet on its underside bends because that side swells and the dry side does not. In welding only the weld heats up, then shrinks and pulls the part along. Clamping against the expected bend beforehand helps, like fixing the plank the other way round in advance.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'level',
+          title: 'How big may a defect be?',
+          teach: [
+            'How big may a defect be? ISO 5817 sets limits in three quality levels: B (strictest, for example cranes and pressure parts), C (normal structural work) and D (light work). The drawing should say which level applies.\n\nEngineers argue about this: asking level B everywhere makes every weld slow and expensive; level D on a crane is dangerous. A good question: which quality level is on the drawing, and who chose it?',
+          ],
+          why: [
+            'A stricter quality level allows less flaw, so more inspection, more careful work and more repair are needed. That costs time and money, so the level should match what a failure costs and must be on the drawing.',
+          ],
+          simpler: [
+            'Apples for the fruit bowl must be smooth and without a blemish, while for juice a dented apple will do. So a weld that carries a lot of load gets a strict requirement, and a weld that does little gets a looser one. The strictest requirement everywhere makes everything slow and expensive.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'boom',
+          title: 'A boom with fusion faults',
+          example: {
+            kind: 'worked',
+            text: 'An excavator boom (the long arm): ultrasonic testing finds lack of fusion in 3 of 40 joints, all welded vertically upwards by the second shift.\n\nThe welding procedure says a travel speed of 300 mm per minute; measured is 405 mm per minute, 35% too fast, which drops the arc energy by 26%. The welders also skipped the weave, the side-to-side motion of the torch.\n\nWhy? After a robot breakdown the shift got a tighter target and sped up. Each repair means gouging out the bad weld (cutting it away with an arc and air), rewelding and retesting: about 3.5 hours. The fix is a realistic plan and travel-speed checks, not a talk about craftsmanship.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An excavator boom (the long arm): ultrasonic testing finds lack of fusion in 3 of 40 joints, all welded vertically upwards by the second shift.\n\nThe welding procedure says a travel speed of 300 mm per minute; measured is 405 mm per minute, 35% too fast, which drops the arc energy by 26%. The welders also skipped the weave, the side-to-side motion of the torch.\n\nWhy? After a robot breakdown the shift got a tighter target and sped up. Each repair means gouging out the bad weld (cutting it away with an arc and air), rewelding and retesting: about 3.5 hours. The fix is a realistic plan and travel-speed checks, not a talk about craftsmanship.',
-      },
       said: 'What engineers say: “It looks beautiful from the outside, but the ultrasonic test shows no fusion on the side wall, the sloping edge of the plate: the weld never melted into it. They were running way too fast.”',
       recall: [
         {
-          q: 'The welding procedure specifies a travel speed of 300 mm per minute; the welder runs at 405 mm per minute with the same volts and amps. Arc energy scales with 1 / travel speed. By how many % does the arc energy drop?',
-          number: 26,
-          tolerance: 1,
-          unit: '%',
-          why: '300 / 405 = 0.74, so about 26% less heat per mm.',
+          q: 'A welder welds much faster than the welding procedure says, at the same volts and amps. What is the effect on the heat per mm and on the weld?',
+          options: [
+            'Less heat per mm, so lack of fusion becomes more likely',
+            'More heat per mm, so the weld gets wider and cools more slowly',
+            'The same heat per mm, because volts and amps are equal',
+            'More heat per mm, so pores appear sooner',
+          ],
+          answer: 'Less heat per mm, so lack of fusion becomes more likely',
+          why: 'Per millimetre of weld the arc stays over the workpiece for less time, so less heat goes in. The workpiece then melts too little and the weld metal just rests against it.',
         },
         {
           q: 'What typically causes porosity (gas bubbles) in MAG welding?',
-          options: ['Loss of shielding gas, for example from a draught', 'Too low a travel speed', 'Preheating the steel', 'Using a thicker wire'],
-          answer: 'Loss of shielding gas, for example from a draught',
+          options: [
+            'Shielding gas that blows away, for example in a draught',
+            'A travel speed that is too low at equal current',
+            'Preheating the steel before the welding starts',
+            'Using a thicker wire in the torch',
+          ],
+          answer: 'Shielding gas that blows away, for example in a draught',
           why: 'Air reaching the weld pool leaves gas bubbles in the weld.',
         },
         {
           q: 'A crack appears in the heat-affected zone of a weld in high-strength steel, a day after welding. What is it most likely?',
-          options: ['A hot crack', 'Porosity', 'A hydrogen (cold) crack', 'Distortion'],
-          answer: 'A hydrogen (cold) crack',
+          options: [
+            'A hot crack in the bead',
+            'Porosity in the weld',
+            'A hydrogen crack (cold crack)',
+            'Distortion of the part',
+          ],
+          answer: 'A hydrogen crack (cold crack)',
           why: 'Hydrogen cracks are delayed and form in the heat-affected zone of steels that harden when cooled fast, such as high-strength steel.',
         },
         {
           q: 'Which measure reduces distortion (parts bending from welding heat)?',
-          options: ['Higher current', 'Welding everything from one side first', 'Slower travel speed', 'A balanced welding sequence and pre-setting the parts'],
-          answer: 'A balanced welding sequence and pre-setting the parts',
+          options: [
+            'Raising the current a lot to weld faster',
+            'Welding the seam from one side first',
+            'Welding slower with more heat per mm',
+            'A balanced welding sequence with pre-setting',
+          ],
+          answer: 'A balanced welding sequence with pre-setting',
           why: 'Balancing the heat and pre-setting against the expected shrinkage keeps the part straight.',
+        },
+        {
+          q: 'What holds for the quality level in ISO 5817? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'The welder picks the level while welding',
+            'The level is stated on the drawing or in the specification',
+            'Level D suits a crane because it is cheap',
+            'A crane or pressure part needs a stricter level than light work',
+          ],
+          answers: [
+            'The level is stated on the drawing or in the specification',
+            'A crane or pressure part needs a stricter level than light work',
+          ],
+          why: 'The designer or customer picks the level and records it on the drawing. A crane or pressure part needs level B because a fault there is most dangerous, while light work can use D.',
+        },
+        {
+          q: 'Lack of fusion mostly occurs on the night shift, since a new welding program started running. What is the best first proposal?',
+          kind: 'best',
+          options: [
+            'Send the night shift on a welding course',
+            'Compare the settings of the new program with the WPS',
+            'Lower the quality requirement for those welds',
+            'Add more welders to keep up with the repairs',
+          ],
+          answer: 'Compare the settings of the new program with the WPS',
+          close: 'Send the night shift on a welding course',
+          why: 'The defect follows the shift and the program, so the settings are the suspect. Compare them with the WPS before you look at people or at the requirement.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each weld defect to a typical cause.',
+          kind: 'match',
+          pairs: [
+            ['Porosity', 'Shielding gas blown away or a dirty workpiece'],
+            ['Lack of fusion', 'Too little heat or too fast welding'],
+            ['Hydrogen crack', 'Moisture in hard steel, hours after welding'],
+            ['Distortion', 'Shrinkage as the weld heat cools'],
+          ],
+          why: 'Pores come from lost gas or dirt, lack of fusion from too little heat, hydrogen cracks from moisture in hard steel, and distortion from shrinkage after the weld heat.',
         },
       ],
       situation: {
@@ -1676,12 +1811,30 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds the four main weld defects and which one keeps welding engineers awake.',
       terms: [
-        { term: 'Porosity', def: 'Gas bubbles trapped in the weld.' },
-        { term: 'Lack of fusion', def: 'Weld metal that did not melt into the base metal or the previous layer; can be invisible from outside.' },
-        { term: 'Hydrogen crack', def: 'Delayed crack in the heat-affected zone, caused by hydrogen (from moisture) and stress.' },
-        { term: 'Preheating', def: 'Warming the parts before welding so they cool slower and hydrogen can escape.' },
-        { term: 'Distortion', def: 'Bending or shrinking of the part from welding heat.' },
-        { term: 'ISO 5817', def: 'Standard that sets how big weld defects may be, in quality levels B (strict), C and D.' },
+        {
+          term: 'Porosity',
+          def: 'Gas bubbles trapped in the weld.',
+        },
+        {
+          term: 'Lack of fusion',
+          def: 'Weld metal that did not melt into the base metal or the previous layer; can be invisible from outside.',
+        },
+        {
+          term: 'Hydrogen crack',
+          def: 'Delayed crack in the heat-affected zone, caused by hydrogen (from moisture) and stress.',
+        },
+        {
+          term: 'Preheating',
+          def: 'Warming the parts before welding so they cool slower and hydrogen can escape.',
+        },
+        {
+          term: 'Distortion',
+          def: 'Bending or shrinking of the part from welding heat.',
+        },
+        {
+          term: 'ISO 5817',
+          def: 'Standard that sets how big weld defects may be, in quality levels B (strict), C and D.',
+        },
       ],
     },
     {
@@ -1692,34 +1845,118 @@ export default {
       pre: [
         {
           q: 'What is a WPS (welding procedure specification)?',
-          options: ['A list of the best welders', 'The inspection report of a weld', 'The instruction for how a specific weld must be made: process, settings, position', 'The price list for welding work'],
+          options: [
+            'A list of the best welders',
+            'The inspection report of a weld',
+            'The instruction for how a specific weld must be made: process, settings, position',
+            'The price list for welding work',
+          ],
           answer: 'The instruction for how a specific weld must be made: process, settings, position',
           why: 'A WPS tells the welder exactly how to make that weld.',
         },
       ],
-      teach: [
-        'Visual testing (VT) comes first and is cheapest. The inspector checks weld size, undercut, surface pores, cracks and spatter. On a fillet weld, the triangular weld in the corner between two plates, the size is the throat thickness, the depth from the corner to the weld surface, measured with a weld gauge, a small metal template.\n\nVT only sees the surface. On most structural work every weld gets it.',
-        'Dye penetrant testing (PT): a red liquid is sprayed on and seeps into surface cracks; after wiping, a white powder layer, the developer, draws it out as red lines. Magnetic particle testing (MT) works on magnetic steel: the part is magnetised and fine iron powder gathers at cracks, also just below the surface.\n\nBoth are cheap and quick but only see the surface. Together with VT, UT and RT they are called NDT: non-destructive testing.',
-        'Ultrasonic testing (UT): a probe on the steel sends sound pulses in and listens for echoes from flaws inside, such as lack of fusion. It needs a trained operator who reads the echo screen.\n\nRadiography (RT) takes an X-ray picture through the weld; good for pores, but slow, and the area must be cleared for radiation safety. Ask which method suits the defect you fear: flat flaws show best on UT, round pores on RT.',
-        'Destructive tests break samples. For spot welds, the chisel test and peel test pry the sheets apart; a good weld tears a button, a round plug of weld, out of the sheet, and you measure its diameter.\n\nA cut-and-etch section (sawing through a weld and etching it with acid) shows how deep it melted in. Bend and tensile (pulling) tests are used to approve welding procedures. All on samples: per shift, per robot or per batch.',
-        'A WPQR (welding procedure qualification record) proves a recipe works: a test piece is welded and tested under ISO 15614. The WPS (welding procedure specification) is the recipe derived from it, at the workstation: process, filler, gas, current and voltage ranges, position, preheat.\n\nWelders are qualified separately under ISO 9606, with a certificate per process and position. For most load-bearing steelwork under EN 1090 (the European standard for building steelwork) this is mandatory, along with a welding coordinator: the person who answers for welding quality.',
+      parts: [
+        {
+          id: 'vt',
+          title: 'Look first: visual testing',
+          teach: [
+            'Visual testing (VT) comes first and is cheapest. The inspector checks weld size, undercut, surface pores, cracks and spatter. On a fillet weld, the triangular weld in the corner between two plates, the size is the throat thickness, the depth from the corner to the weld surface, measured with a weld gauge, a small metal template.\n\nVT only sees the surface. On most structural work every weld gets it.',
+          ],
+          why: [
+            'Looking costs almost nothing and finds whatever sits on the surface, such as size, undercut and cracks. The eye cannot see what lies inside, so you always look first and measure further afterwards.',
+          ],
+          simpler: [
+            'A doctor first looks at your throat and feels your neck before a scan is needed. That is quick and cheap and already shows a lot. A weld inspector likewise looks at the outside of the weld first, and only then picks a more expensive method.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'surface',
+          title: 'Penetrant and magnetic: the surface',
+          teach: [
+            'Dye penetrant testing (PT): a red liquid is sprayed on and seeps into surface cracks; after wiping, a white powder layer, the developer, draws it out as red lines. Magnetic particle testing (MT) works on magnetic steel: the part is magnetised and fine iron powder gathers at cracks, also just below the surface.\n\nBoth are cheap and quick but only see the surface. Together with VT, UT and RT they are called NDT: non-destructive testing.',
+          ],
+          why: [
+            'Penetrant creeps into a crack by capillary action and stays there when you wipe the surface. A crack in magnetic steel disturbs the magnetic field, and iron powder clings there.',
+          ],
+          simpler: [
+            'Pour coffee into a cup with a hairline crack and wipe the cup: the brown line stays visible. That is how penetrant works. Sprinkle iron filings above a magnet and they cling where the field is strongest, and at a crack the same happens.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inside',
+          title: 'Ultrasonic and X-ray: the inside',
+          teach: [
+            'Ultrasonic testing (UT): a probe on the steel sends sound pulses in and listens for echoes from flaws inside, such as lack of fusion. It needs a trained operator who reads the echo screen.\n\nRadiography (RT) takes an X-ray picture through the weld; good for pores, but slow, and the area must be cleared for radiation safety. Ask which method suits the defect you fear: flat flaws show best on UT, round pores on RT.',
+          ],
+          why: [
+            'Sound bounces back from an interface, so a flat flaw gives a clear echo. X-rays are weakened less by a hole than by metal, which is why pores show as spots on the image.',
+          ],
+          simpler: [
+            'Tap tiles on a wall with your knuckle and you hear from the hollow sound where a tile has come loose. That is how ultrasonic finds a flat flaw inside. At a dentist’s X-ray everyone leaves the room, and on the picture you see cavities as dark spots.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'destructive',
+          title: 'Destructive testing',
+          teach: [
+            'Destructive tests break samples. For spot welds, the chisel test and peel test pry the sheets apart; a good weld tears a button, a round plug of weld, out of the sheet, and you measure its diameter.\n\nA cut-and-etch section (sawing through a weld and etching it with acid) shows how deep it melted in. Bend and tensile (pulling) tests are used to approve welding procedures. All on samples: per shift, per robot or per batch.',
+          ],
+          why: [
+            'You only see how strong a weld really is when you let it fail. So you break samples from a batch and infer from them how good the rest is. Every tested piece is gone afterwards.',
+          ],
+          simpler: [
+            'A bicycle helmet factory slams a helmet against a wall to see how much impact it takes. That helmet is ruined afterwards, but you do learn whether the rest of the batch is safe. That is how you choose what to sacrifice for the sample.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'qualify',
+          title: 'WPQR and WPS: proof and recipe',
+          teach: [
+            'A WPQR (welding procedure qualification record) proves a recipe works: a test piece is welded and tested under ISO 15614. The WPS (welding procedure specification) is the recipe derived from it, at the workstation: process, filler, gas, current and voltage ranges, position, preheat.\n\nWelders are qualified separately under ISO 9606, with a certificate per process and position. For most load-bearing steelwork under EN 1090 (the European standard for building steelwork) this is mandatory, along with a welding coordinator: the person who answers for welding quality.',
+          ],
+          why: [
+            'A method is first welded and tested on a test piece, and that proof is the WPQR. The recipe with current and voltage ranges follows from it and is the WPS at the workstation.',
+          ],
+          simpler: [
+            'An architect first builds a trial cottage and tests it. The building drawing that goes to the site follows from it. The trial cottage is the WPQR that proves it works, and the building drawing is the WPS the welder works from.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'plant',
+          title: 'A body shop that measures smartly',
+          example: {
+            kind: 'worked',
+            text: 'A body shop with 12 welding robots peel-tests one part per robot per shift: 32 welds, each button measured with a caliper (a sliding measuring tool), minimum 4.4 mm for 1.2 mm sheet. The destroyed parts cost 12 robots × 3 shifts × €140 = €5,040 a day.\n\nSo the plant adds handheld ultrasonic checks: 200 welds per shift without destroying anything, with the results plotted on a control chart per robot (a graph that shows drift over time).\n\nThe peel tests drop to once a day per robot, and are still used to check that the ultrasonic readings match real button sizes.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A body shop with 12 welding robots peel-tests one part per robot per shift: 32 welds, each button measured with a caliper (a sliding measuring tool), minimum 4.4 mm for 1.2 mm sheet. The destroyed parts cost 12 robots × 3 shifts × €140 = €5,040 a day.\n\nSo the plant adds handheld ultrasonic checks: 200 welds per shift without destroying anything, with the results plotted on a control chart per robot (a graph that shows drift over time).\n\nThe peel tests drop to once a day per robot, and are still used to check that the ultrasonic readings match real button sizes.',
-      },
       said: 'What engineers say: “Is there a WPS, the welding recipe, for that joint, and is that welder qualified for vertical-up, welding upwards on an upright joint? Because the auditor will ask both.”',
       recall: [
         {
-          q: 'A plant destroys one part worth €140 per robot per shift for peel testing. It has 12 robots and runs 3 shifts a day. What does that cost per day, in €?',
-          number: 5040,
-          tolerance: 1,
-          unit: '€',
-          why: '12 × 3 × €140 = €5,040, which is why plants add non-destructive checks.',
+          q: 'Why does destructive testing get much more expensive as there are more robots and shifts?',
+          options: [
+            'A peel test needs a more expensive probe than ultrasonic',
+            'Peel tests wear out the tips of the robot faster',
+            'A peel test has to be done by an outside lab',
+            'The tested part is destroyed and can no longer be sold',
+          ],
+          answer: 'The tested part is destroyed and can no longer be sold',
+          why: 'In a peel test the tested part is lost. The more robots and shifts there are, the more parts you sacrifice per day, and those costs add up.',
         },
         {
           q: 'You want to find a fine surface crack in a weld on 304 stainless steel, which is not magnetic. Which method?',
-          options: ['Magnetic particle testing', 'Dye penetrant testing', 'A tensile test', 'Weighing the part'],
+          options: [
+            'Magnetic particle testing',
+            'Dye penetrant testing',
+            'A tensile test',
+            'Weighing the part',
+          ],
           answer: 'Dye penetrant testing',
           why: 'Penetrant shows surface cracks on any non-porous metal; magnetic particle testing needs magnetic steel.',
         },
@@ -1731,9 +1968,56 @@ export default {
         },
         {
           q: 'What is the difference between a WPQR and a WPS?',
-          options: ['They are the same document', 'The WPQR proves the procedure works; the WPS is the instruction for the welder', 'The WPS qualifies the welder; the WPQR is the invoice', 'The WPQR is only needed for robots'],
-          answer: 'The WPQR proves the procedure works; the WPS is the instruction for the welder',
+          options: [
+            'They are the same procedure document in two languages',
+            'The WPQR proves the method; the WPS instructs the welder',
+            'The WPS qualifies the welder; the WPQR is the invoice',
+            'The WPQR is needed for robots, the WPS for people',
+          ],
+          answer: 'The WPQR proves the method; the WPS instructs the welder',
           why: 'The qualification record backs up the specification used on the floor.',
+        },
+        {
+          q: 'What does an inspector check in the visual testing of a weld? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'The porosity deep in the middle of the weld',
+            'The weld size, for example the throat of a fillet weld',
+            'Lack of fusion inside the weld',
+            'Undercut and cracks at the surface',
+            'The stress in the weld after cooling',
+          ],
+          answers: [
+            'The weld size, for example the throat of a fillet weld',
+            'Undercut and cracks at the surface',
+          ],
+          why: 'The eye sees size, undercut, cracks and spatter at the surface. Pores and lack of fusion inside need ultrasonic or X-ray.',
+        },
+        {
+          q: 'A plant wants to see whether the button diameter of a robot is slowly shrinking before a spot is too small. What is the best way?',
+          kind: 'best',
+          options: [
+            'Plot the ultrasonic readings per robot on a control chart',
+            'Have a peel test done as soon as a spot is rejected',
+            'Replace the tips more often without measuring',
+            'Count the number of welded spots per day',
+          ],
+          answer: 'Plot the ultrasonic readings per robot on a control chart',
+          close: 'Have a peel test done as soon as a spot is rejected',
+          why: 'A control chart puts measurements one after another in time, so a slowly falling line stands out before a spot drops below the requirement. A rejected spot comes too late.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each method to what it finds best.',
+          kind: 'match',
+          pairs: [
+            ['Dye penetrant (PT)', 'Surface cracks on any metal'],
+            ['Magnetic particle (MT)', 'Cracks at and just below the surface in magnetic steel'],
+            ['Ultrasonic (UT)', 'Flat flaws inside, such as lack of fusion'],
+            ['Radiography (RT)', 'Round flaws inside, such as pores'],
+          ],
+          why: 'PT finds surface cracks on any metal, MT works on magnetic steel, UT finds flat flaws inside and RT round flaws such as pores.',
         },
       ],
       situation: {
@@ -1748,11 +2032,26 @@ export default {
       },
       sayIt: 'Explain to a project sponsor in 60 seconds what a WPS and a welder qualification are, and why an audit asks for them.',
       terms: [
-        { term: 'NDT', def: 'Non-destructive testing: checking welds without breaking them (VT, PT, MT, UT, RT).' },
-        { term: 'Dye penetrant', def: 'Red liquid and a white developer that reveal fine surface cracks.' },
-        { term: 'Ultrasonic testing', def: 'Sound pulses sent into the steel; echoes reveal flaws inside the weld.' },
-        { term: 'WPS', def: 'Welding procedure specification: the recipe for how a specific weld must be made.' },
-        { term: 'WPQR', def: 'Welding procedure qualification record: the test proof behind a WPS.' },
+        {
+          term: 'NDT',
+          def: 'Non-destructive testing: checking welds without breaking them (VT, PT, MT, UT, RT).',
+        },
+        {
+          term: 'Dye penetrant',
+          def: 'Red liquid and a white developer that reveal fine surface cracks.',
+        },
+        {
+          term: 'Ultrasonic testing',
+          def: 'Sound pulses sent into the steel; echoes reveal flaws inside the weld.',
+        },
+        {
+          term: 'WPS',
+          def: 'Welding procedure specification: the recipe for how a specific weld must be made.',
+        },
+        {
+          term: 'WPQR',
+          def: 'Welding procedure qualification record: the test proof behind a WPS.',
+        },
       ],
     },
     {
@@ -1768,18 +2067,75 @@ export default {
           why: 'EN 1090-2 links EXC1 to level D, EXC2 to C and EXC3 to B, unless the drawing says otherwise.',
         },
       ],
-      teach: [
-        'Who chooses quality level B, C or D from ISO 5817? The designer or the customer, on the drawing. In structural steel the execution class gives a default: EN 1090-2 puts structures in classes from EXC1 (light) to EXC4 (bridges, stadiums), and links EXC1 to D, EXC2 to C and EXC3 to B.\n\nEN 1090-2 also sets how much extra NDT each weld type and class needs, as a percentage of the welds. Those numbers are in the project specification: read them there, not from memory.',
-        'Ultrasonic testing in practice: the operator places an angle probe next to the weld. It sends the sound into the steel at a slant, often at 45, 60 or 70 degrees, so it hits the weld side walls. His screen shows an A-scan: a line with peaks, each peak an echo from a flaw.\n\nHe compares the echo height with a reference from a calibration block and measures the length. UT finds planar flaws, such as lack of fusion and cracks, best, and works well on thick plate.',
-        'Radiography (RT) takes an image through the weld, on film or a digital plate. Good for rounded flaws such as pores and slag, and you get a lasting record. But it misses planar flaws that do not lie along the beam, and the area must be cleared; that is why it is often done at night.\n\nMagnetic particle testing (MT) uses a magnet yoke and iron powder in liquid, on magnetic steel only. It finds cracks at and just below the surface, and is quick on fillet welds.',
-        'Whoever tests must be certified to ISO 9712: level 2 performs and assesses the test, level 3 writes the procedures. A test by someone without a certificate, or too soon after welding, does not count: on high-strength steel there is a hold time against delayed hydrogen cracks.\n\nIf the test rejects a weld, it is repaired and tested again, and the specification says how many extra welds from the same welder or batch you then test.',
+      parts: [
+        {
+          id: 'level',
+          title: 'Who chooses the level',
+          teach: [
+            'Who chooses quality level B, C or D from ISO 5817? The designer or the customer, on the drawing. In structural steel the execution class gives a default: EN 1090-2 puts structures in classes from EXC1 (light) to EXC4 (bridges, stadiums), and links EXC1 to D, EXC2 to C and EXC3 to B.\n\nEN 1090-2 also sets how much extra NDT each weld type and class needs, as a percentage of the welds. Those numbers are in the project specification: read them there, not from memory.',
+          ],
+          why: [
+            'The designer knows what a failure costs, so that person chooses the level and records it. The execution class sets a default in the standard, and the number of extra tests is in the project specification.',
+          ],
+          simpler: [
+            'A sign by a school asks for a lower speed than a sign along the motorway, because an accident there is far worse. In the same way a heavily loaded structure gets a stricter quality level, and you record that in advance on the drawing.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ut',
+          title: 'Ultrasonic with an angle probe',
+          teach: [
+            'Ultrasonic testing in practice: the operator places an angle probe next to the weld. It sends the sound into the steel at a slant, often at 45, 60 or 70 degrees, so it hits the weld side walls. His screen shows an A-scan: a line with peaks, each peak an echo from a flaw.\n\nHe compares the echo height with a reference from a calibration block and measures the length. UT finds planar flaws, such as lack of fusion and cracks, best, and works well on thick plate.',
+          ],
+          why: [
+            'A beam sent in at an angle hits the weld side wall, where lack of fusion lies, and bounces back to the probe. The echo height measures the flaw, calibrated against a block with a known flaw.',
+          ],
+          simpler: [
+            'A billiards player sees from the angle at which the ball bounces back where the cushion is. The angle probe sends sound into the steel at a slant so that it bounces off the weld side wall. From the peak on the screen the operator reads whether there is a flaw.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'rt',
+          title: 'Radiography and magnetic',
+          teach: [
+            'Radiography (RT) takes an image through the weld, on film or a digital plate. Good for rounded flaws such as pores and slag, and you get a lasting record. But it misses planar flaws that do not lie along the beam, and the area must be cleared; that is why it is often done at night.\n\nMagnetic particle testing (MT) uses a magnet yoke and iron powder in liquid, on magnetic steel only. It finds cracks at and just below the surface, and is quick on fillet welds.',
+          ],
+          why: [
+            'An X-ray beam shows a round pore well, but a thin flat crack lying parallel to the beam hardly weakens the radiation. So a second method is needed for flat flaws, and the radiation requires clearing the area.',
+          ],
+          simpler: [
+            'A baggage scanner shows a round object in a suitcase well, but a thin plate lying right along the direction of the beam almost disappears. In the same way radiography misses flat flaws lying in the beam direction, and the area is cleared.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cert',
+          title: 'Qualified testing',
+          teach: [
+            'Whoever tests must be certified to ISO 9712: level 2 performs and assesses the test, level 3 writes the procedures. A test by someone without a certificate, or too soon after welding, does not count: on high-strength steel there is a hold time against delayed hydrogen cracks.\n\nIf the test rejects a weld, it is repaired and tested again, and the specification says how many extra welds from the same welder or batch you then test.',
+          ],
+          why: [
+            'Reading an echo picture is a skill, and a wrong result either lets a bad weld through or rejects a good one. So only a test by a certified operator counts, and with high-strength steel you wait for delayed cracks.',
+          ],
+          simpler: [
+            'A gas pipe may only be signed off by an installer with accreditation and not by a handy neighbour, however good his intentions. In the same way a weld test only counts if the tester is certified and tests at the right moment.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'frame',
+          title: 'A hall frame in EXC2',
+          example: {
+            kind: 'faded',
+            text: 'A hall frame falls in EXC2. There are 160 butt welds loaded in tension. The project specification asks for 10% extra ultrasonic testing on those welds, assessed to level C, by an operator with ISO 9712 level 2, after the hold time.',
+            ask: 'How many welds does the operator test at first, and what happens if two are rejected?',
+            reveal: '10% of 160 = 16 welds. Two rejects: those two are ground out, rewelded and tested again. Then testing extends to more welds by the same welders, as the specification prescribes. And the welding coordinator looks for the cause: which flaw, which position, which welder.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A hall frame falls in EXC2. There are 160 butt welds loaded in tension. The project specification asks for 10% extra ultrasonic testing on those welds, assessed to level C, by an operator with ISO 9712 level 2, after the hold time.',
-        ask: 'How many welds does the operator test at first, and what happens if two are rejected?',
-        reveal: '10% of 160 = 16 welds. Two rejects: those two are ground out, rewelded and tested again. Then testing extends to more welds by the same welders, as the specification prescribes. And the welding coordinator looks for the cause: which flaw, which position, which welder.',
-      },
       said: 'What engineers say: “It’s EXC2, so level C unless the drawing says otherwise. The spec asks ten percent UT on the butt welds in tension; if one fails, we test more of that welder’s work.”',
       recall: [
         {
@@ -1797,15 +2153,66 @@ export default {
         },
         {
           q: 'You are looking for lack of fusion in a 25 mm thick butt weld. Which method fits best?',
-          options: ['Radiography', 'Magnetic particle testing', 'Ultrasonic testing with an angle probe', 'Dye penetrant'],
+          options: [
+            'Radiography with a radiation source',
+            'Magnetic testing with a yoke',
+            'Ultrasonic testing with an angle probe',
+            'Dye penetrant with red liquid',
+          ],
           answer: 'Ultrasonic testing with an angle probe',
           why: 'An angle probe hits the weld side wall, where lack of fusion lies, and UT finds planar flaws in thick plate best.',
         },
         {
           q: 'Who may perform and assess an ultrasonic test for release?',
-          options: ['Any experienced welder', 'An NDT operator certified to ISO 9712 level 2', 'The planner', 'The customer'],
-          answer: 'An NDT operator certified to ISO 9712 level 2',
+          options: [
+            'An experienced welder from the shift',
+            'An NDT operator with ISO 9712 level 2',
+            'The planner who schedules the welds',
+            'The customer who buys the structure',
+          ],
+          answer: 'An NDT operator with ISO 9712 level 2',
           why: 'Level 2 may test and assess; level 3 writes the procedures.',
+        },
+        {
+          q: 'Which statements about radiography (RT) of welds are true? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'It is the best method for flat flaws across the beam',
+            'It gives a lasting record of the weld',
+            'The area has to be cleared because of the radiation',
+            'It does not work on stainless steel because that is not magnetic',
+          ],
+          answers: [
+            'It gives a lasting record of the weld',
+            'The area has to be cleared because of the radiation',
+          ],
+          why: 'RT gives a lasting record and needs a cleared area. It misses flat flaws lying along the beam, and magnetism plays no part in it.',
+        },
+        {
+          q: 'An NDT test of a weld in high-strength steel was done by a colleague without certification, right after welding. What is the best next step?',
+          kind: 'best',
+          options: [
+            'Let the test stand: the colleague is experienced',
+            'Retest by a certified operator after the hold time',
+            'Choose a higher quality level for the weld',
+            'Approve the weld without a new test',
+          ],
+          answer: 'Retest by a certified operator after the hold time',
+          close: 'Let the test stand: the colleague is experienced',
+          why: 'A test without certification or right after welding does not count, because the operator may misread the echo and a hydrogen crack only appears later. A new test after the hold time solves both.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['A peak on the A-scan', 'The echo of a flaw in the steel'],
+            ['A calibration block', 'Reference for the height of the echo'],
+            ['ISO 9712 level 2', 'Performs and assesses the test'],
+            ['ISO 9712 level 3', 'Writes the test procedures'],
+          ],
+          why: 'A peak is the echo of a flaw, the calibration block gives the reference, level 2 tests and assesses and level 3 writes the procedures.',
         },
       ],
       situation: {
@@ -1820,11 +2227,26 @@ export default {
       },
       sayIt: 'Explain to a customer in 60 seconds what quality levels B, C and D mean and why you do not put everything on B.',
       terms: [
-        { term: 'Execution class', def: 'EXC1 to EXC4 under EN 1090-2: how strict the requirements for a steel structure are, from light to bridges.' },
-        { term: 'Angle probe', def: 'Ultrasonic probe that sends the sound into the steel at a slant, so it hits the weld side walls.' },
-        { term: 'A-scan', def: 'The screen of an ultrasonic set: a line with peaks, where a peak is an echo.' },
-        { term: 'Magnetic particle testing', def: 'MT: magnetising the steel and letting iron powder show where cracks sit at or just below the surface.' },
-        { term: 'ISO 9712', def: 'Standard for certifying NDT personnel in levels 1, 2 and 3.' },
+        {
+          term: 'Execution class',
+          def: 'EXC1 to EXC4 under EN 1090-2: how strict the requirements for a steel structure are, from light to bridges.',
+        },
+        {
+          term: 'Angle probe',
+          def: 'Ultrasonic probe that sends the sound into the steel at a slant, so it hits the weld side walls.',
+        },
+        {
+          term: 'A-scan',
+          def: 'The screen of an ultrasonic set: a line with peaks, where a peak is an echo.',
+        },
+        {
+          term: 'Magnetic particle testing',
+          def: 'MT: magnetising the steel and letting iron powder show where cracks sit at or just below the surface.',
+        },
+        {
+          term: 'ISO 9712',
+          def: 'Standard for certifying NDT personnel in levels 1, 2 and 3.',
+        },
       ],
     },
     {
@@ -1835,50 +2257,173 @@ export default {
       pre: [
         {
           q: 'Lack of fusion is spread over all welders, but almost only in vertical-up welds. Where do you look for the cause first?',
-          options: ['At one bad welder', 'In the technique or the WPS settings for that position', 'At the wire supplier', 'In the paint'],
+          options: [
+            'At one bad welder',
+            'In the technique or the WPS settings for that position',
+            'At the wire supplier',
+            'In the paint',
+          ],
           answer: 'In the technique or the WPS settings for that position',
           why: 'When the defect follows the position and not the person, the cause is in how that position is welded.',
         },
       ],
-      teach: [
-        'A manager’s measure is the repair rate: the length of weld repaired divided by the length tested. To act on it, record every defect: the type with a code from ISO 6520-1 (401 is lack of fusion), the welder, the position, the joint, the shift, the WPS and, for robots, the program.\n\nPut that in a Pareto, a bar chart from big to small. How to then find a root cause is in the Engineering problem solving module; here it is about what welding data tell you.',
-        'The pattern points the way. If the defect follows one welder, it is skill or instruction. If it follows a position, such as vertical-up, it is the technique or the WPS. If it follows one robot or one time of day, look at equipment, gas and fixture. If it follows a material batch, the supplier.\n\nThen put the parameter log next to the WPS. A course for everyone, without first looking at the data, rarely fixes anything.',
-        'Residual stress: after welding, stress stays in the part, because the weld shrinks and the cold metal around it holds it back. In restrained welds it reaches around the yield strength, the stress at which steel deforms permanently. If the part is machined later, that stress is released and it distorts.\n\nRemedies: less heat, a balanced welding sequence, intermittent welds where the drawing allows, and stress relieving before machining: heating the whole part slowly in a furnace and cooling it slowly.',
-        'Overwelding, making a weld bigger than the drawing asks, is the silent cost. Weld metal grows with the throat squared: a fillet with throat 5 instead of 4 costs (5/4)² = 1.56, so 56% more wire and time, plus more heat and distortion.\n\nThe questions you ask: what is our repair rate per product, what are the three biggest defects, what does one repair cost including gouging and retesting, and how much do we overweld?',
+      parts: [
+        {
+          id: 'data',
+          title: 'Record every defect',
+          teach: [
+            'A manager’s measure is the repair rate: the length of weld repaired divided by the length tested. To act on it, record every defect: the type with a code from ISO 6520-1 (401 is lack of fusion), the welder, the position, the joint, the shift, the WPS and, for robots, the program.\n\nPut that in a Pareto, a bar chart from big to small. How to then find a root cause is in the Engineering problem solving module; here it is about what welding data tell you.',
+          ],
+          why: [
+            'A percentage alone does not say where it goes wrong. If you record the type, welder, position and shift for every defect, you can sort them and a Pareto shows which cause gives the most repairs.',
+          ],
+          simpler: [
+            'A bicycle mechanic who writes down every flat tyre with the place of the leak sees after a while that most tyres leak at the valve. Without that list he would keep guessing. In the same way you record every weld defect so that the pattern becomes visible.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'pattern',
+          title: 'The pattern points the way',
+          teach: [
+            'The pattern points the way. If the defect follows one welder, it is skill or instruction. If it follows a position, such as vertical-up, it is the technique or the WPS. If it follows one robot or one time of day, look at equipment, gas and fixture. If it follows a material batch, the supplier.\n\nThen put the parameter log next to the WPS. A course for everyone, without first looking at the data, rarely fixes anything.',
+          ],
+          why: [
+            'A defect that moves with one factor points to that factor. If it moves with a welder, it lies with the person; if it moves with a machine, position or batch, it lies in the equipment, technique or material.',
+          ],
+          simpler: [
+            'If parcels get lost with all drivers on the same delivery route, the route is to blame and not the driver. In the same way you look in weld defects for what they have in common: the same welder, the same position, the same robot or the same batch.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'stress',
+          title: 'Residual stress',
+          teach: [
+            'Residual stress: after welding, stress stays in the part, because the weld shrinks and the cold metal around it holds it back. In restrained welds it reaches around the yield strength, the stress at which steel deforms permanently. If the part is machined later, that stress is released and it distorts.\n\nRemedies: less heat, a balanced welding sequence, intermittent welds where the drawing allows, and stress relieving before machining: heating the whole part slowly in a furnace and cooling it slowly.',
+          ],
+          why: [
+            'A weld shrinks, but the cold metal around it holds it back, so stress stays locked in the part. If you later remove material, the balance is lost and the part pulls out of shape.',
+          ],
+          simpler: [
+            'A tent has guy lines pulled tight. You see nothing move while everything is fixed, but if you untie a line the pole pulls crooked. In the same way stress hides in a welded part, and it is released as soon as you mill something out of it.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'overweld',
+          title: 'Overwelding: the silent cost',
+          teach: [
+            'Overwelding, making a weld bigger than the drawing asks, is the silent cost. The weld metal in a fillet weld grows with the throat squared: a slightly bigger throat therefore costs much more wire and time, and gives more heat and distortion. \n\n The questions you ask: what is our repair rate per product, what are the three biggest defects, what does one repair cost including gouging and retesting, and how much do we overweld?',
+          ],
+          why: [
+            'The cross-section of a fillet weld is a triangle, and a triangle with a larger throat grows in two directions. So the weld metal grows faster than the throat itself.',
+          ],
+          simpler: [
+            'A slice of pizza that gets slightly wider and also slightly taller holds much more pizza than you would expect by eye, because width and height grow together. In the same way a fillet weld with a throat a little too big costs far more wire and time than the drawing needed.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'quarter',
+          title: 'A machine builder after a quarter',
+          example: {
+            kind: 'faded',
+            text: 'A machine builder tested 2,400 metres of weld in a quarter. 62 metres were repaired: 41 m lack of fusion, 12 m undercut and 9 m porosity. Of the 41 m of lack of fusion, 33 m is in vertical-up welds, spread over all welders.\n\nOn top of that, the inspector measures fillet welds with a throat larger than the drawing asks for.',
+            ask: 'What is the repair rate, where is the cause, and what does the overwelding mean?',
+            reveal: 'The repair rate is 62 of 2,400 metres: 2.6%. Lack of fusion is 41 of 62 metres, over two thirds of the repairs, and 33 of those 41 metres is vertical-up, spread over all welders: the cause is the technique or the WPS for that position, not one person. Check the travel speed and settings there; a pulsed arc can help. Overwelding: a throat that is a little too big costs far more weld metal, so time and wire can be won there too.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine builder tested 2,400 metres of weld in a quarter. 62 metres were repaired: 41 m lack of fusion, 12 m undercut and 9 m porosity. Of the 41 m of lack of fusion, 33 m is in vertical-up welds, spread over all welders.\n\nOn top of that, the inspector measures fillet welds with throat 5 where the drawing asks for throat 4.',
-        ask: 'What is the repair rate, where is the cause, and what does the overwelding cost?',
-        reveal: 'Repair rate: 62 / 2,400 = 2.6%. Lack of fusion is 41 / 62 = 66% of repairs, and 33 of the 41 m is vertical-up, spread over all welders: the cause is the technique or the WPS for that position, not one person. Check the travel speed and settings there; a pulsed arc can help. Overwelding: (5/4)² = 1.56, 56% more weld metal on those welds.',
-      },
       said: 'What engineers say: “We’re at 2.6% repairs and two-thirds is lack of fusion in vertical-up. It isn’t one welder, it’s all of them: look at the travel speed in that position.”',
       recall: [
         {
-          q: '1,800 metres of weld were tested and 45 metres repaired. What is the repair rate, in %?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '%',
-          why: '45 / 1,800 = 0.025 = 2.5%.',
+          q: 'A department repairs more weld this quarter than last quarter, but also tests much more. Which figure compares fairly?',
+          options: [
+            'The repaired length divided by the tested length',
+            'The total repaired length in metres',
+            'The number of welders who did a repair',
+            'The tested length divided by the number of shifts',
+          ],
+          answer: 'The repaired length divided by the tested length',
+          why: 'A ratio takes into account how much was tested. The total length simply rises if you test more, even when the quality stays the same.',
         },
         {
-          q: 'The drawing asks for a fillet weld with throat 5; the welders make throat 6. How much more weld metal, in percent, does that cost?',
-          number: 44,
-          tolerance: 1,
-          unit: '%',
-          why: 'Weld metal grows with the throat squared: (6/5)² = 1.44, so 44% more.',
+          q: 'A fillet weld is made with a slightly larger throat than the drawing asks for. What happens to the weld metal?',
+          options: [
+            'It grows with the throat, in proportion',
+            'It grows faster than the throat itself',
+            'It stays the same, but the weld time rises',
+            'The weld metal shrinks, because the weld is deeper',
+          ],
+          answer: 'It grows faster than the throat itself',
+          why: 'The cross-section of a fillet weld is a triangle and grows in two directions. A slightly larger throat therefore costs much more weld metal, even if the difference seems small.',
         },
         {
-          q: 'Lack of fusion shows up with all welders, but only in vertical-up welds. What is the likely cause?',
-          options: ['One bad welder', 'Technique or WPS settings for that position', 'A bad batch of wire', 'Too long a hold time before testing'],
-          answer: 'Technique or WPS settings for that position',
-          why: 'The defect follows the position, not the person or the material.',
+          q: 'Porosity occurs on robot 3, on all shifts, and not on the other robots. Where do you look first?',
+          options: [
+            'At the equipment of robot 3: gas, nozzle and fixture',
+            'At the welder who often stands at robot 3',
+            'At the supplier of the steel for the robots',
+            'At the welding procedure that is shared by the robots',
+          ],
+          answer: 'At the equipment of robot 3: gas, nozzle and fixture',
+          why: 'The defect follows one robot and not the shift or the material, so the cause is in that robot. Gas, nozzle and fixture are the first suspects with porosity.',
         },
         {
           q: 'A welded frame distorts after it has been machined. What is the cause, and what helps?',
-          options: ['Residual stress; stress relieving before machining', 'Porosity; rewelding', 'A cold hall; heating the hall', 'Wrong paint; degreasing'],
-          answer: 'Residual stress; stress relieving before machining',
+          options: [
+            'Residual stress; relieving before machining',
+            'Porosity; weld the joint again',
+            'A cold hall; heating the hall',
+            'Wrong paint; degreasing the part',
+          ],
+          answer: 'Residual stress; relieving before machining',
           why: 'Machining removes material and releases the residual stress; relieving it first takes most of it out.',
+        },
+        {
+          q: 'Which details do you record for every weld defect to see patterns? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'The name of the customer on the drawing',
+            'The type of defect, with a code from ISO 6520-1',
+            'The welder and the position of the weld',
+            'The colour of the welder’s helmet',
+            'The shift and the WPS, with robots also the program',
+          ],
+          answers: [
+            'The type of defect, with a code from ISO 6520-1',
+            'The welder and the position of the weld',
+            'The shift and the WPS, with robots also the program',
+          ],
+          why: 'Type of defect, welder, position, shift, WPS and robot program make patterns visible. The customer name and the colour of the wire say nothing about the cause.',
+        },
+        {
+          q: 'The repair rate rises this quarter. What is the best first step?',
+          kind: 'best',
+          options: [
+            'Organise a welding course for the welders',
+            'Put the repairs in a Pareto by defect and pattern',
+            'Lower the quality level of the welds',
+            'Remove the repair rate from the report',
+          ],
+          answer: 'Put the repairs in a Pareto by defect and pattern',
+          close: 'Organise a welding course for the welders',
+          why: 'A Pareto shows which defect and which pattern give the most repairs, so you tackle what pays off most first. A course without that data rarely fixes anything.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each pattern to the direction of the cause.',
+          kind: 'match',
+          pairs: [
+            ['The defect follows one welder', 'Skill or instruction'],
+            ['The defect follows a position', 'The technique or the WPS'],
+            ['The defect follows one robot', 'Equipment, gas or fixture'],
+            ['The defect follows a material batch', 'The supplier'],
+          ],
+          why: 'If the defect follows a welder it is skill; a position points to technique or WPS; a robot to equipment, gas or fixture; a batch to the supplier.',
         },
       ],
       situation: {
@@ -1893,11 +2438,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds how you get from repair data to the real cause of weld defects.',
       terms: [
-        { term: 'Repair rate', def: 'The length of weld repaired divided by the length tested.' },
-        { term: 'ISO 6520-1', def: 'Standard that classifies and numbers weld defects, such as 401 for lack of fusion.' },
-        { term: 'Residual stress', def: 'Stress left in the part after welding, from shrinkage that is held back.' },
-        { term: 'Stress relieving', def: 'Heating the part slowly in a furnace and cooling it slowly to lower residual stress.' },
-        { term: 'Overwelding', def: 'Making a weld bigger than the drawing asks; it costs wire and time and gives more distortion.' },
+        {
+          term: 'Repair rate',
+          def: 'The length of weld repaired divided by the length tested.',
+        },
+        {
+          term: 'ISO 6520-1',
+          def: 'Standard that classifies and numbers weld defects, such as 401 for lack of fusion.',
+        },
+        {
+          term: 'Residual stress',
+          def: 'Stress left in the part after welding, from shrinkage that is held back.',
+        },
+        {
+          term: 'Stress relieving',
+          def: 'Heating the part slowly in a furnace and cooling it slowly to lower residual stress.',
+        },
+        {
+          term: 'Overwelding',
+          def: 'Making a weld bigger than the drawing asks; it costs wire and time and gives more distortion.',
+        },
       ],
     },
     {

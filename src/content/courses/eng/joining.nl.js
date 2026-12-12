@@ -1630,48 +1630,183 @@ export default {
       pre: [
         {
           q: 'Welke lasfout is het gevaarlijkst, omdat je hem vaak van buiten niet ziet?',
-          options: ['Spatten (metaaldruppels naast de las)', 'Verkleuring', 'Randinkarteling (een groefje langs de lasrand)', 'Bindingsfout (las niet in het werkstuk opgesmolten)'],
+          options: [
+            'Spatten (metaaldruppels naast de las)',
+            'Verkleuring',
+            'Randinkarteling (een groefje langs de lasrand)',
+            'Bindingsfout (las niet in het werkstuk opgesmolten)',
+          ],
           answer: 'Bindingsfout (las niet in het werkstuk opgesmolten)',
           why: 'De las kan er perfect uitzien terwijl hij van binnen nooit aan het basismateriaal gehecht is.',
         },
       ],
-      teach: [
-        'Porositeit: gasbelletjes die in de las zijn opgesloten. Oorzaken: het beschermgas viel weg (tocht, te laag debiet, spatten die het gasmondstuk verstoppen), of het metaal was vuil, vettig of nat, of zink van een coating verdampte.\n\nPoriën aan het oppervlak zie je als speldenprikjes; poriën binnenin vragen röntgen- of ultrasoon onderzoek (geluidspulsen die op fouten terugkaatsen). Een paar kleine poriën mag vaak; een hele rij niet.',
-        'Bindingsfout: het lasmetaal ligt op het werkstuk zonder erin op te smelten, als lijm op een vettig vlak. Onvolledige doorlassing: de las kwam niet tot de grondnaad, de onderkant van de naad. Oorzaken: te weinig warmte, te snel lassen, de verkeerde toortshoek, een slecht voorbereide naad.\n\nDit is de meest gevreesde fout: een las kan er van buiten perfect uitzien en binnenin een platte, scheurachtige spleet verbergen. Onder herhaalde belasting groeit die uit tot een scheur.',
-        'Scheuren worden nooit geaccepteerd. Warmscheuren ontstaan tijdens het stollen, midden in de rups (de lijn lasmetaal). Koudscheuren, ook waterstofscheuren genoemd, ontstaan uren na het lassen, in de warmtebeïnvloede zone (het staal naast de las dat heet werd) van hogesterktestaal; vocht brengt de waterstof binnen.\n\nDe remedie: droog toevoegmateriaal en voorwarmen, de delen vooraf opwarmen tot bijvoorbeeld 100 °C. Bij dikke lassen en sterkere staalsoorten laten normen zoals EN 1090 de laatste scheurcontrole wachten, vaak 16 tot 48 uur.',
-        'Vervorming: warmte zet het metaal uit en afkoelen laat het krimpen, dus delen trekken krom en hoeken trekken dicht. Het is meer een fout van het onderdeel dan van de las. Remedies: lasmallen (vasthoudframes) en klemmen, de delen vooraf in de tegengestelde hoek zetten, een uitgebalanceerde lasvolgorde, en minder warmte.\n\nSpatten (metaaldruppels naast de las) en een kleine randinkarteling (een groefje langs de rand van de las) zijn meestal cosmetisch of klein.',
-        'Hoe groot mag een fout zijn? ISO 5817 legt grenzen vast in drie kwaliteitsniveaus: B (het strengst, bijvoorbeeld kranen en drukdelen), C (normaal constructiewerk) en D (licht werk). Op de tekening hoort te staan welk niveau geldt.\n\nDaar wordt over gesteggeld: overal niveau B eisen maakt elke las traag en duur; niveau D op een kraan is gevaarlijk. Een goede vraag: welk kwaliteitsniveau staat op de tekening, en wie heeft dat gekozen?',
+      parts: [
+        {
+          id: 'pores',
+          title: 'Porositeit: gas in de las',
+          teach: [
+            'Porositeit: gasbelletjes die in de las zijn opgesloten. Oorzaken: het beschermgas viel weg (tocht, te laag debiet, spatten die het gasmondstuk verstoppen), of het metaal was vuil, vettig of nat, of zink van een coating verdampte.\n\nPoriën aan het oppervlak zie je als speldenprikjes; poriën binnenin vragen röntgen- of ultrasoon onderzoek (geluidspulsen die op fouten terugkaatsen). Een paar kleine poriën mag vaak; een hele rij niet.',
+          ],
+          why: [
+            'Gas dat in het vloeibare metaal is opgelost, kan niet ontsnappen als het stolt en blijft als bel zitten. Valt het beschermgas weg of is er vocht, vet of zink, dan komt gas of lucht in het smeltbad.',
+          ],
+          simpler: [
+            'Bij een pannenkoek in de pan komen bellen omhoog en blijven er gaatjes achter als het beslag stolt. In een las gebeurt dat ook: gas in het vloeibare metaal kan niet meer ontsnappen zodra het hard wordt, en blijft als gaatje zitten. Vet of vocht op het werkstuk levert extra gas.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fusion',
+          title: 'Bindingsfouten: niet versmolten',
+          teach: [
+            'Bindingsfout: het lasmetaal ligt op het werkstuk zonder erin op te smelten, als lijm op een vettig vlak. Onvolledige doorlassing: de las kwam niet tot de grondnaad, de onderkant van de naad. Oorzaken: te weinig warmte, te snel lassen, de verkeerde toortshoek, een slecht voorbereide naad.\n\nDit is de meest gevreesde fout: een las kan er van buiten perfect uitzien en binnenin een platte, scheurachtige spleet verbergen. Onder herhaalde belasting groeit die uit tot een scheur.',
+          ],
+          why: [
+            'Smelt het lasmetaal het werkstuk niet mee op, dan ligt het er alleen tegenaan zonder te versmelten. Te weinig warmte of te snel lassen laat het werkstuk koud, en van buiten ziet de las er toch vol uit.',
+          ],
+          simpler: [
+            'Een sticker op een vettig raam ziet er netjes uit, maar zit er alleen tegenaan en laat bij een tik los. Een bindingsfout is zo: het lasmetaal ligt op het werkstuk zonder erin vast te zitten. Van buiten zie je het niet, en onder wisselende belasting groeit de spleet uit tot een scheur.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cracks',
+          title: 'Scheuren: warm en koud',
+          teach: [
+            'Scheuren worden nooit geaccepteerd. Warmscheuren ontstaan tijdens het stollen, midden in de rups (de lijn lasmetaal). Koudscheuren, ook waterstofscheuren genoemd, ontstaan uren na het lassen, in de warmtebeïnvloede zone (het staal naast de las dat heet werd) van hogesterktestaal; vocht brengt de waterstof binnen.\n\nDe remedie: droog toevoegmateriaal en voorwarmen, de delen vooraf opwarmen tot bijvoorbeeld 100 °C. Bij dikke lassen en sterkere staalsoorten laten normen zoals EN 1090 de laatste scheurcontrole wachten, vaak 16 tot 48 uur.',
+          ],
+          why: [
+            'Warmscheuren ontstaan als het laatste vloeibare metaal in het midden stolt en krimp het uit elkaar trekt. Koudscheuren komen door waterstof uit vocht, die in hard staal blijft zitten en het uren later laat scheuren.',
+          ],
+          simpler: [
+            'Klei dat in de zon droogt, krimpt en barst als de buitenkant sneller droogt dan de binnenkant. Zo trekt ook een stollende las zich samen en scheurt hij soms in het midden. Een waterstofscheur is de sluipende variant: die komt pas als de las allang is afgekoeld.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'distortion',
+          title: 'Vervorming door krimp',
+          teach: [
+            'Vervorming: warmte zet het metaal uit en afkoelen laat het krimpen, dus delen trekken krom en hoeken trekken dicht. Het is meer een fout van het onderdeel dan van de las. Remedies: lasmallen (vasthoudframes) en klemmen, de delen vooraf in de tegengestelde hoek zetten, een uitgebalanceerde lasvolgorde, en minder warmte.\n\nSpatten (metaaldruppels naast de las) en een kleine randinkarteling (een groefje langs de rand van de las) zijn meestal cosmetisch of klein.',
+          ],
+          why: [
+            'Verwarmd metaal zet uit en krimpt weer bij afkoelen, maar het koude metaal eromheen houdt de las tegen. Zo trekt de las het onderdeel krom, en een klem of lasmal houdt het onderdeel op zijn plek.',
+          ],
+          simpler: [
+            'Een houten plank die aan de onderkant nat wordt, buigt krom omdat die kant uitzet en de droge kant niet. Bij lassen warmt alleen de las op, krimpt daarna af en trekt het onderdeel mee. Vooraf tegen de verwachte buiging in klemmen helpt, zoals je de plank vooraf andersom vastzet.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'level',
+          title: 'Hoe groot mag een fout zijn?',
+          teach: [
+            'Hoe groot mag een fout zijn? ISO 5817 legt grenzen vast in drie kwaliteitsniveaus: B (het strengst, bijvoorbeeld kranen en drukdelen), C (normaal constructiewerk) en D (licht werk). Op de tekening hoort te staan welk niveau geldt.\n\nDaar wordt over gesteggeld: overal niveau B eisen maakt elke las traag en duur; niveau D op een kraan is gevaarlijk. Een goede vraag: welk kwaliteitsniveau staat op de tekening, en wie heeft dat gekozen?',
+          ],
+          why: [
+            'Een strenger kwaliteitsniveau laat minder fout toe, dus er is meer inspectie, nauwkeuriger werk en herstel nodig. Dat kost tijd en geld, dus het niveau hoort bij wat een bezwijken kost en moet op de tekening staan.',
+          ],
+          simpler: [
+            'Appels voor de fruitschaal moeten glad en zonder vlekje zijn, voor sap mag een appel gedeukt zijn. Zo hoort bij een las die veel belast wordt een strenge eis, en bij een las die weinig doet een ruimere. Overal de strengste eis maakt alles traag en duur.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'boom',
+          title: 'Een giek met bindingsfouten',
+          example: {
+            kind: 'worked',
+            text: 'Een graafmachinegiek (de lange arm): ultrasoon onderzoek vindt bindingsfouten in 3 van de 40 lassen, allemaal verticaal opgaand gelast door de tweede ploeg.\n\nDe lasmethode zegt een lassnelheid van 300 mm per minuut; gemeten is 405 mm per minuut, 35% te snel, en dat verlaagt de booglasenergie met 26%. De lassers lieten ook de pendelbeweging weg, het heen-en-weer bewegen van de toorts.\n\nWaarom? Na een robotstoring kreeg de ploeg een strakker doel en ging sneller lassen. Elke reparatie betekent de foute las uitgutsen (wegsnijden met een boog en perslucht), opnieuw lassen en opnieuw onderzoeken: zo’n 3,5 uur. De oplossing is een realistische planning en controle op lassnelheid, geen preek over vakmanschap.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een graafmachinegiek (de lange arm): ultrasoon onderzoek vindt bindingsfouten in 3 van de 40 lassen, allemaal verticaal opgaand gelast door de tweede ploeg.\n\nDe lasmethode zegt een lassnelheid van 300 mm per minuut; gemeten is 405 mm per minuut, 35% te snel, en dat verlaagt de booglasenergie met 26%. De lassers lieten ook de pendelbeweging weg, het heen-en-weer bewegen van de toorts.\n\nWaarom? Na een robotstoring kreeg de ploeg een strakker doel en ging sneller lassen. Elke reparatie betekent de foute las uitgutsen (wegsnijden met een boog en perslucht), opnieuw lassen en opnieuw onderzoeken: zo’n 3,5 uur. De oplossing is een realistische planning en controle op lassnelheid, geen preek over vakmanschap.',
-      },
       said: 'Wat engineers zeggen: “Van buiten ziet hij er prachtig uit, maar het ultrasoon onderzoek laat geen binding op de flank zien, de schuine kant van de plaat: de las is daar nooit in opgesmolten. Ze hebben veel te snel gelast.”',
       recall: [
         {
-          q: 'De lasmethode schrijft een lassnelheid van 300 mm per minuut voor; de lasser last op 405 mm per minuut, met dezelfde volt en ampère. Booglasenergie schaalt met 1 / lassnelheid. Met hoeveel % daalt de booglasenergie?',
-          number: 26,
-          tolerance: 1,
-          unit: '%',
-          why: '300 / 405 = 0,74, dus zo’n 26% minder warmte per mm.',
+          q: 'Een lasser last met dezelfde volt en ampère veel sneller dan de lasmethode voorschrijft. Wat is het gevolg voor de warmte per mm en de las?',
+          options: [
+            'Minder warmte per mm, dus bindingsfouten worden waarschijnlijker',
+            'Meer warmte per mm, dus de las wordt breder en koelt trager',
+            'Dezelfde warmte per mm, want volt en ampère zijn gelijk',
+            'Meer warmte per mm, dus er komen sneller poriën',
+          ],
+          answer: 'Minder warmte per mm, dus bindingsfouten worden waarschijnlijker',
+          why: 'Per millimeter las staat de boog korter boven het werkstuk, dus er komt minder warmte in. Het werkstuk smelt dan te weinig mee en het lasmetaal blijft er alleen tegenaan liggen.',
         },
         {
           q: 'Wat veroorzaakt meestal porositeit (gasbelletjes) bij MAG-lassen?',
-          options: ['Verlies van beschermgas, bijvoorbeeld door tocht', 'Een te lage lassnelheid', 'Het staal voorwarmen', 'Een dikkere draad gebruiken'],
-          answer: 'Verlies van beschermgas, bijvoorbeeld door tocht',
+          options: [
+            'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
+            'Een te lage lassnelheid bij gelijke stroom',
+            'Het staal vooraf voorwarmen voor het lassen',
+            'Een dikkere draad in de toorts gebruiken',
+          ],
+          answer: 'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
           why: 'Lucht die bij het smeltbad komt, laat gasbelletjes in de las achter.',
         },
         {
           q: 'Een dag na het lassen verschijnt een scheur in de warmtebeïnvloede zone van een las in hogesterktestaal. Wat is het waarschijnlijk?',
-          options: ['Een warmscheur', 'Porositeit', 'Een waterstofscheur (koudscheur)', 'Vervorming'],
+          options: [
+            'Een warmscheur in de rups',
+            'Porositeit in de las',
+            'Een waterstofscheur (koudscheur)',
+            'Vervorming van het onderdeel',
+          ],
           answer: 'Een waterstofscheur (koudscheur)',
           why: 'Waterstofscheuren komen vertraagd en ontstaan in de warmtebeïnvloede zone van staalsoorten die hard worden bij snel afkoelen, zoals hogesterktestaal.',
         },
         {
           q: 'Welke maatregel vermindert vervorming (kromtrekken door de laswarmte)?',
-          options: ['Hogere stroom', 'Eerst alles vanaf één kant lassen', 'Langzamer lassen', 'Een uitgebalanceerde lasvolgorde en de delen vooraf zetten'],
-          answer: 'Een uitgebalanceerde lasvolgorde en de delen vooraf zetten',
+          options: [
+            'De stroom flink verhogen om sneller te lassen',
+            'Eerst de naad vanaf één kant lassen',
+            'Langzamer lassen met meer warmte per mm',
+            'Een gebalanceerde lasvolgorde met vooraf zetten',
+          ],
+          answer: 'Een gebalanceerde lasvolgorde met vooraf zetten',
           why: 'De warmte verdelen en vooraf tegen de verwachte krimp in zetten houdt het onderdeel recht.',
+        },
+        {
+          q: 'Wat geldt voor het kwaliteitsniveau uit ISO 5817? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De lasser kiest het niveau terwijl hij last',
+            'Het niveau staat op de tekening of in de specificatie',
+            'Niveau D past bij een kraan omdat het goedkoop is',
+            'Een kraan of drukdeel vraagt een strenger niveau dan licht werk',
+          ],
+          answers: [
+            'Het niveau staat op de tekening of in de specificatie',
+            'Een kraan of drukdeel vraagt een strenger niveau dan licht werk',
+          ],
+          why: 'De ontwerper of klant kiest het niveau en legt het vast op de tekening. Kraan en drukdeel vragen niveau B omdat een fout daar het gevaarlijkst is, licht werk kan met D.',
+        },
+        {
+          q: 'Bindingsfouten komen vooral voor bij de nachtploeg, sinds een nieuw lasprogramma draait. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'De nachtploeg een cursus lassen laten volgen',
+            'De instellingen van het nieuwe programma met de LMB vergelijken',
+            'De kwaliteitseis voor die lassen verlagen',
+            'Meer lassers inzetten om de reparaties bij te benen',
+          ],
+          answer: 'De instellingen van het nieuwe programma met de LMB vergelijken',
+          close: 'De nachtploeg een cursus lassen laten volgen',
+          why: 'De fout volgt de ploeg en het programma, dus de instellingen zijn de verdachte. Vergelijk ze met de LMB voordat je naar mensen of de eis kijkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke lasfout aan een typische oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Porositeit', 'Beschermgas dat wegwaait of een vuil werkstuk'],
+            ['Bindingsfout', 'Te weinig warmte of te snel lassen'],
+            ['Waterstofscheur', 'Vocht in hard staal, uren na het lassen'],
+            ['Vervorming', 'Krimp bij het afkoelen van de laswarmte'],
+          ],
+          why: 'Poriën komen van gasverlies of vuil, bindingsfouten van te weinig warmte, waterstofscheuren van vocht in hard staal en vervorming van krimp na de laswarmte.',
         },
       ],
       situation: {
@@ -1686,12 +1821,30 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden de vier belangrijkste lasfouten uit en van welke een lasingenieur wakker ligt.',
       terms: [
-        { term: 'Porositeit', def: 'Gasbelletjes die in de las zijn opgesloten.' },
-        { term: 'Bindingsfout', def: 'Lasmetaal dat niet is opgesmolten in het basismateriaal of de vorige laag; van buiten vaak onzichtbaar.' },
-        { term: 'Waterstofscheur', def: 'Vertraagde scheur in de warmtebeïnvloede zone, door waterstof (uit vocht) en spanning.' },
-        { term: 'Voorwarmen', def: 'De delen vooraf opwarmen zodat ze langzamer afkoelen en waterstof kan ontsnappen.' },
-        { term: 'Vervorming', def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.' },
-        { term: 'ISO 5817', def: 'Norm die vastlegt hoe groot lasfouten mogen zijn, in kwaliteitsniveaus B (streng), C en D.' },
+        {
+          term: 'Porositeit',
+          def: 'Gasbelletjes die in de las zijn opgesloten.',
+        },
+        {
+          term: 'Bindingsfout',
+          def: 'Lasmetaal dat niet is opgesmolten in het basismateriaal of de vorige laag; van buiten vaak onzichtbaar.',
+        },
+        {
+          term: 'Waterstofscheur',
+          def: 'Vertraagde scheur in de warmtebeïnvloede zone, door waterstof (uit vocht) en spanning.',
+        },
+        {
+          term: 'Voorwarmen',
+          def: 'De delen vooraf opwarmen zodat ze langzamer afkoelen en waterstof kan ontsnappen.',
+        },
+        {
+          term: 'Vervorming',
+          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.',
+        },
+        {
+          term: 'ISO 5817',
+          def: 'Norm die vastlegt hoe groot lasfouten mogen zijn, in kwaliteitsniveaus B (streng), C en D.',
+        },
       ],
     },
     {
@@ -1702,30 +1855,109 @@ export default {
       pre: [
         {
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
-          options: ['Een lijst met de beste lassers', 'Het inspectierapport van een las', 'De instructie voor hoe een bepaalde las gemaakt moet worden: proces, instellingen, positie', 'De prijslijst voor laswerk'],
+          options: [
+            'Een lijst met de beste lassers',
+            'Het inspectierapport van een las',
+            'De instructie voor hoe een bepaalde las gemaakt moet worden: proces, instellingen, positie',
+            'De prijslijst voor laswerk',
+          ],
           answer: 'De instructie voor hoe een bepaalde las gemaakt moet worden: proces, instellingen, positie',
           why: 'Een LMB vertelt de lasser precies hoe hij die las maakt.',
         },
       ],
-      teach: [
-        'Visueel onderzoek (VT) komt eerst en is het goedkoopst. De inspecteur kijkt naar lasmaat, randinkarteling, oppervlakteporiën, scheuren en spatten. Bij een hoeklas, de driehoekige las in de hoek tussen twee platen, is de maat de keeldoorsnede, de diepte van de hoek tot het lasoppervlak, gemeten met een lasmaat: een klein metalen meetmalletje.\n\nVT ziet alleen het oppervlak. Bij de meeste staalconstructies krijgt elke las het.',
-        'Penetrantonderzoek (PT): een rode vloeistof wordt opgespoten en trekt in oppervlaktescheuren; na afvegen haalt een wit poederlaagje, de ontwikkelaar, hem eruit als rode lijntjes. Magnetisch onderzoek (MT) werkt op magnetisch staal: het onderdeel wordt gemagnetiseerd en fijn ijzerpoeder hoopt zich op bij scheuren, ook net onder het oppervlak.\n\nBeide zijn goedkoop en snel, maar zien alleen de buitenkant. Samen met VT, UT en RT heet dit NDO: niet-destructief onderzoek, in het Engels NDT.',
-        'Ultrasoon onderzoek (UT): een meetkop (taster) op het staal stuurt geluidspulsen naar binnen en luistert naar echo’s van fouten binnenin, zoals bindingsfouten. Er is een getrainde operator nodig die het echobeeld kan lezen.\n\nRadiografie (RT) maakt een röntgenfoto door de las heen; goed voor poriën, maar traag, en het gebied moet ontruimd worden vanwege de straling. Vraag welke methode past bij de fout die je vreest: platte fouten zie je het best met UT, ronde poriën met RT.',
-        'Destructieve testen breken proefstukken. Bij puntlassen wrikken de beiteltest en de peeltest de platen uit elkaar; een goed punt scheurt een knoopje, een rond propje las, uit de plaat, en je meet de diameter.\n\nEen macro-ets (een las doorzagen en het zaagvlak met zuur etsen) laat zien hoe diep hij in het materiaal is gesmolten. Buig- en trekproeven gebruik je om lasmethodes goed te keuren. Allemaal op steekproeven: per ploeg, per robot of per partij.',
-        'Een LMK (lasmethodekwalificatie, Engels WPQR) bewijst dat een recept werkt: er wordt een proefstuk gelast en getest volgens ISO 15614. De LMB (lasmethodebeschrijving, Engels WPS) is het recept dat eruit volgt, bij de werkplek: proces, toevoegmateriaal, gas, bereik voor stroom en spanning, positie, voorwarmen.\n\nLassers worden apart gekwalificeerd volgens ISO 9606, met een certificaat per proces en positie. Voor de meeste dragende staalconstructies onder EN 1090 (de Europese norm voor bouwstaal) is dit verplicht, net als een lascoördinator: degene die verantwoordelijk is voor de laskwaliteit.',
+      parts: [
+        {
+          id: 'vt',
+          title: 'Eerst kijken: visueel onderzoek',
+          teach: [
+            'Visueel onderzoek (VT) komt eerst en is het goedkoopst. De inspecteur kijkt naar lasmaat, randinkarteling, oppervlakteporiën, scheuren en spatten. Bij een hoeklas, de driehoekige las in de hoek tussen twee platen, is de maat de keeldoorsnede, de diepte van de hoek tot het lasoppervlak, gemeten met een lasmaat: een klein metalen meetmalletje.\n\nVT ziet alleen het oppervlak. Bij de meeste staalconstructies krijgt elke las het.',
+          ],
+          why: [
+            'Kijken kost bijna niets en vindt al wat aan het oppervlak zit, zoals maat, randinkarteling en scheuren. Wat binnenin ligt, laat het oog niet zien, dus je kijkt altijd eerst en meet daarna verder.',
+          ],
+          simpler: [
+            'Een huisarts kijkt eerst naar je keel en voelt aan je hals voordat er een scan nodig is. Dat is snel en goedkoop en laat al veel zien. Zo kijkt een lasinspecteur eerst naar de buitenkant van de las, en pas daarna kiest hij een duurdere methode.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'surface',
+          title: 'Penetrant en magnetisch: het oppervlak',
+          teach: [
+            'Penetrantonderzoek (PT): een rode vloeistof wordt opgespoten en trekt in oppervlaktescheuren; na afvegen haalt een wit poederlaagje, de ontwikkelaar, hem eruit als rode lijntjes. Magnetisch onderzoek (MT) werkt op magnetisch staal: het onderdeel wordt gemagnetiseerd en fijn ijzerpoeder hoopt zich op bij scheuren, ook net onder het oppervlak.\n\nBeide zijn goedkoop en snel, maar zien alleen de buitenkant. Samen met VT, UT en RT heet dit NDO: niet-destructief onderzoek, in het Engels NDT.',
+          ],
+          why: [
+            'Penetrant kruipt door haarvaten in een scheur en blijft er zitten als je het oppervlak afveegt. Een scheur in magnetisch staal verstoort het magnetische veld, en daar blijft ijzerpoeder hangen.',
+          ],
+          simpler: [
+            'Schenk koffie in een kop met een haarscheurtje en veeg de kop af: het bruine lijntje blijft zichtbaar. Zo werkt penetrant. Strooi je ijzervijlsel boven een magneet, dan blijft het hangen waar het veld het sterkst is, en bij een scheur gebeurt dat ook.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inside',
+          title: 'Ultrasoon en röntgen: binnenin',
+          teach: [
+            'Ultrasoon onderzoek (UT): een meetkop (taster) op het staal stuurt geluidspulsen naar binnen en luistert naar echo’s van fouten binnenin, zoals bindingsfouten. Er is een getrainde operator nodig die het echobeeld kan lezen.\n\nRadiografie (RT) maakt een röntgenfoto door de las heen; goed voor poriën, maar traag, en het gebied moet ontruimd worden vanwege de straling. Vraag welke methode past bij de fout die je vreest: platte fouten zie je het best met UT, ronde poriën met RT.',
+          ],
+          why: [
+            'Geluid kaatst terug van een grensvlak, dus een platte fout geeft een duidelijke echo. Röntgenstraling wordt door een gat minder gedempt dan door metaal, daarom tonen poriën zich als vlekjes op de opname.',
+          ],
+          simpler: [
+            'Tik met je knokkel op een muur met tegels en je hoort aan het holle geluid waar een tegel loslaat. Zo vindt ultrasoon een platte fout binnenin. Bij een röntgenfoto van de tandarts loopt iedereen de kamer uit, en op de foto zie je holtes als donkere plekjes.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'destructive',
+          title: 'Destructief testen',
+          teach: [
+            'Destructieve testen breken proefstukken. Bij puntlassen wrikken de beiteltest en de peeltest de platen uit elkaar; een goed punt scheurt een knoopje, een rond propje las, uit de plaat, en je meet de diameter.\n\nEen macro-ets (een las doorzagen en het zaagvlak met zuur etsen) laat zien hoe diep hij in het materiaal is gesmolten. Buig- en trekproeven gebruik je om lasmethodes goed te keuren. Allemaal op steekproeven: per ploeg, per robot of per partij.',
+          ],
+          why: [
+            'Je ziet pas hoe sterk een las echt is als je hem laat bezwijken. Daarom breek je proefstukken uit een partij en leid je daaruit af hoe goed de rest is. Elk geteste stuk is daarna weg.',
+          ],
+          simpler: [
+            'Een fabriek van fietshelmen laat een helm tegen een muur knallen om te zien hoeveel klap hij aankan. Die helm is daarna kapot, maar je weet wel of de rest van de partij veilig is. Zo kies je wat je opoffert voor de steekproef.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'qualify',
+          title: 'LMK en LMB: bewijs en recept',
+          teach: [
+            'Een LMK (lasmethodekwalificatie, Engels WPQR) bewijst dat een recept werkt: er wordt een proefstuk gelast en getest volgens ISO 15614. De LMB (lasmethodebeschrijving, Engels WPS) is het recept dat eruit volgt, bij de werkplek: proces, toevoegmateriaal, gas, bereik voor stroom en spanning, positie, voorwarmen.\n\nLassers worden apart gekwalificeerd volgens ISO 9606, met een certificaat per proces en positie. Voor de meeste dragende staalconstructies onder EN 1090 (de Europese norm voor bouwstaal) is dit verplicht, net als een lascoördinator: degene die verantwoordelijk is voor de laskwaliteit.',
+          ],
+          why: [
+            'Een lasmethode wordt eerst op een proefstuk gelast en beproefd, en dat bewijs is de LMK. Het recept met de bereiken voor stroom en spanning volgt daaruit en is de LMB bij de werkplek.',
+          ],
+          simpler: [
+            'Een architect bouwt eerst een proefhuisje en toetst het. Daaruit volgt de bouwtekening die naar de bouwplaats gaat. Het proefhuisje is de LMK die bewijst dat het werkt, en de bouwtekening is de LMB waar de lasser mee werkt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'plant',
+          title: 'Een carrosseriebouwer meet slim',
+          example: {
+            kind: 'worked',
+            text: 'Een carrosseriebouw met 12 lasrobots doet per robot per ploeg een peeltest op één onderdeel: 32 punten, elk knoopje gemeten met een schuifmaat (een meetlat met schuivende bek), minimaal 4,4 mm bij 1,2 mm plaat. De vernielde delen kosten 12 robots × 3 ploegen × €140 = €5.040 per dag.\n\nDus de fabriek voegt handmatige ultrasone controles toe: 200 punten per ploeg zonder iets kapot te maken, met de resultaten in een regelkaart per robot (een grafiek die verloop in de tijd laat zien).\n\nDe peeltests gaan terug naar één keer per dag per robot, en worden nog gebruikt om te checken of de ultrasone metingen kloppen met de echte knoopjes.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een carrosseriebouw met 12 lasrobots doet per robot per ploeg een peeltest op één onderdeel: 32 punten, elk knoopje gemeten met een schuifmaat (een meetlat met schuivende bek), minimaal 4,4 mm bij 1,2 mm plaat. De vernielde delen kosten 12 robots × 3 ploegen × €140 = €5.040 per dag.\n\nDus de fabriek voegt handmatige ultrasone controles toe: 200 punten per ploeg zonder iets kapot te maken, met de resultaten in een regelkaart per robot (een grafiek die verloop in de tijd laat zien).\n\nDe peeltests gaan terug naar één keer per dag per robot, en worden nog gebruikt om te checken of de ultrasone metingen kloppen met de echte knoopjes.',
-      },
       said: 'Wat engineers zeggen: “Is er een LMB, het lasrecept, voor die las, en is die lasser gekwalificeerd voor verticaal opgaand, van onder naar boven lassen op een staande naad? Want de auditor vraagt naar allebei.”',
       recall: [
         {
-          q: 'Een fabriek vernielt per robot per ploeg één onderdeel van €140 voor een peeltest. Er zijn 12 robots en 3 ploegen per dag. Wat kost dat per dag, in €?',
-          number: 5040,
-          tolerance: 1,
-          unit: '€',
-          why: '12 × 3 × €140 = €5.040, en daarom voegen fabrieken niet-destructieve controles toe.',
+          q: 'Waarom wordt destructief testen veel duurder naarmate er meer robots en ploegen zijn?',
+          options: [
+            'Een peeltest vraagt een duurdere meetkop dan ultrasoon',
+            'Peeltests maken de kappen van de robot sneller kapot',
+            'Een peeltest moet door een extern lab gedaan worden',
+            'Het geteste onderdeel is vernield en niet meer te verkopen',
+          ],
+          answer: 'Het geteste onderdeel is vernield en niet meer te verkopen',
+          why: 'Bij een peeltest gaat het geteste onderdeel verloren. Hoe meer robots en ploegen, hoe meer onderdelen je per dag opoffert, en die kosten tellen op.',
         },
         {
           q: 'Je wilt een fijne oppervlaktescheur vinden in een las in rvs 304, dat niet magnetisch is. Welke methode?',
@@ -1741,9 +1973,56 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een LMK (WPQR) en een LMB (WPS)?',
-          options: ['Het is hetzelfde document', 'De LMK bewijst dat de methode werkt; de LMB is de instructie voor de lasser', 'De LMB kwalificeert de lasser; de LMK is de factuur', 'De LMK is alleen nodig voor robots'],
-          answer: 'De LMK bewijst dat de methode werkt; de LMB is de instructie voor de lasser',
+          options: [
+            'Het is hetzelfde document in twee talen',
+            'De LMK bewijst de methode, de LMB is de lasinstructie',
+            'De LMB kwalificeert de lasser, de LMK is de factuur',
+            'De LMK is nodig voor robots, de LMB voor mensen',
+          ],
+          answer: 'De LMK bewijst de methode, de LMB is de lasinstructie',
           why: 'De kwalificatie onderbouwt de beschrijving die op de vloer gebruikt wordt.',
+        },
+        {
+          q: 'Wat kijkt een inspecteur na bij visueel onderzoek van een las? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De porositeit diep in het midden van de las',
+            'De lasmaat, bijvoorbeeld de keeldoorsnede van een hoeklas',
+            'Een bindingsfout binnenin de las',
+            'Randinkarteling en scheuren aan het oppervlak',
+            'De spanning in de las na het afkoelen',
+          ],
+          answers: [
+            'De lasmaat, bijvoorbeeld de keeldoorsnede van een hoeklas',
+            'Randinkarteling en scheuren aan het oppervlak',
+          ],
+          why: 'Het oog ziet maat, randinkarteling, scheuren en spatten aan het oppervlak. Poriën en bindingsfouten binnenin vragen ultrasoon of röntgen.',
+        },
+        {
+          q: 'Een fabriek wil zien of de knoopdiameter van een robot langzaam kleiner wordt, voordat een punt te klein is. Wat is de beste manier?',
+          kind: 'best',
+          options: [
+            'De ultrasone metingen per robot in een regelkaart zetten',
+            'Een peeltest laten doen zodra een punt is afgekeurd',
+            'De kappen vaker vervangen zonder te meten',
+            'Het aantal gelaste punten per dag tellen',
+          ],
+          answer: 'De ultrasone metingen per robot in een regelkaart zetten',
+          close: 'Een peeltest laten doen zodra een punt is afgekeurd',
+          why: 'Een regelkaart zet metingen achter elkaar in de tijd, dus een langzaam dalende lijn valt op voordat een punt onder de eis komt. Een afgekeurd punt komt te laat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke methode aan wat hij het best vindt.',
+          kind: 'match',
+          pairs: [
+            ['Penetrant (PT)', 'Scheuren aan het oppervlak op elk metaal'],
+            ['Magnetisch (MT)', 'Scheuren aan en net onder het oppervlak in magnetisch staal'],
+            ['Ultrasoon (UT)', 'Platte fouten binnenin, zoals bindingsfouten'],
+            ['Radiografie (RT)', 'Ronde fouten binnenin, zoals poriën'],
+          ],
+          why: 'PT vindt oppervlaktescheuren op elk metaal, MT werkt op magnetisch staal, UT vindt platte fouten binnenin en RT ronde fouten zoals poriën.',
         },
       ],
       situation: {
@@ -1758,11 +2037,26 @@ export default {
       },
       sayIt: 'Leg een projectsponsor in 60 seconden uit wat een LMB en een lasserskwalificatie zijn, en waarom een audit erom vraagt.',
       terms: [
-        { term: 'NDO', def: 'Niet-destructief onderzoek (Engels NDT): lassen controleren zonder ze kapot te maken (VT, PT, MT, UT, RT).' },
-        { term: 'Penetrantonderzoek', def: 'Rode vloeistof en een witte ontwikkelaar die fijne oppervlaktescheuren zichtbaar maken.' },
-        { term: 'Ultrasoon onderzoek', def: 'Geluidspulsen het staal in sturen; echo’s verraden fouten binnenin de las.' },
-        { term: 'LMB', def: 'Lasmethodebeschrijving (Engels WPS): het recept voor hoe een bepaalde las gemaakt moet worden.' },
-        { term: 'LMK', def: 'Lasmethodekwalificatie (Engels WPQR): het testbewijs achter een LMB.' },
+        {
+          term: 'NDO',
+          def: 'Niet-destructief onderzoek (Engels NDT): lassen controleren zonder ze kapot te maken (VT, PT, MT, UT, RT).',
+        },
+        {
+          term: 'Penetrantonderzoek',
+          def: 'Rode vloeistof en een witte ontwikkelaar die fijne oppervlaktescheuren zichtbaar maken.',
+        },
+        {
+          term: 'Ultrasoon onderzoek',
+          def: 'Geluidspulsen het staal in sturen; echo’s verraden fouten binnenin de las.',
+        },
+        {
+          term: 'LMB',
+          def: 'Lasmethodebeschrijving (Engels WPS): het recept voor hoe een bepaalde las gemaakt moet worden.',
+        },
+        {
+          term: 'LMK',
+          def: 'Lasmethodekwalificatie (Engels WPQR): het testbewijs achter een LMB.',
+        },
       ],
     },
     {
@@ -1778,18 +2072,75 @@ export default {
           why: 'EN 1090-2 koppelt EXC1 aan niveau D, EXC2 aan C en EXC3 aan B, tenzij de tekening iets anders zegt.',
         },
       ],
-      teach: [
-        'Wie kiest het kwaliteitsniveau B, C of D uit ISO 5817? De ontwerper of de klant, op de tekening. In de staalbouw geeft de uitvoeringsklasse een standaard: EN 1090-2 deelt constructies in van EXC1 (licht) tot EXC4 (bruggen, stadions), en koppelt EXC1 aan D, EXC2 aan C en EXC3 aan B.\n\nEN 1090-2 legt ook vast hoeveel extra NDO er per lassoort en per klasse nodig is, als percentage van de lassen. Die getallen staan in de projectspecificatie: lees ze daar, niet uit je hoofd.',
-        'Ultrasoon onderzoek in de praktijk: de operator zet een hoekkop naast de las. Die stuurt het geluid schuin het staal in, vaak onder 45, 60 of 70 graden, zodat het de lasflanken raakt. Op het scherm ziet hij een A-scan: een lijn met pieken, waarbij een piek een echo van een fout is.\n\nHij vergelijkt de hoogte van de echo met een referentie uit een ijkblok en meet de lengte. UT vindt platte fouten, zoals bindingsfouten en scheuren, het best, en werkt goed op dikke plaat.',
-        'Radiografie (RT) maakt een opname door de las heen, op film of een digitale plaat. Goed voor ronde fouten zoals poriën en slakinsluitingen, en je hebt een blijvend bewijs. Maar platte fouten die niet in de straalrichting liggen, mis je, en de ruimte moet ontruimd worden; daarom gebeurt het vaak ’s nachts.\n\nMagnetisch onderzoek (MT) werkt met een magneetjuk en ijzerpoeder in vloeistof, alleen op magnetisch staal. Het vindt scheuren aan en net onder het oppervlak, en is snel op hoeklassen.',
-        'Wie test, moet gekwalificeerd zijn volgens ISO 9712: niveau 2 voert de test uit en beoordeelt hem, niveau 3 schrijft de procedures. Een test door iemand zonder certificaat, of te vroeg na het lassen, telt niet: bij hogesterktestaal geldt een wachttijd tegen vertraagde waterstofscheuren.\n\nKeurt de test een las af, dan wordt die gerepareerd en opnieuw getest, en de specificatie zegt hoeveel extra lassen van dezelfde lasser of partij je dan test.',
+      parts: [
+        {
+          id: 'level',
+          title: 'Wie kiest het niveau',
+          teach: [
+            'Wie kiest het kwaliteitsniveau B, C of D uit ISO 5817? De ontwerper of de klant, op de tekening. In de staalbouw geeft de uitvoeringsklasse een standaard: EN 1090-2 deelt constructies in van EXC1 (licht) tot EXC4 (bruggen, stadions), en koppelt EXC1 aan D, EXC2 aan C en EXC3 aan B.\n\nEN 1090-2 legt ook vast hoeveel extra NDO er per lassoort en per klasse nodig is, als percentage van de lassen. Die getallen staan in de projectspecificatie: lees ze daar, niet uit je hoofd.',
+          ],
+          why: [
+            'De ontwerper weet wat een bezwijken kost, dus die kiest het niveau en legt het vast. De uitvoeringsklasse zet een standaard in de norm, en het aantal extra tests staat in de projectspecificatie.',
+          ],
+          simpler: [
+            'Een bord bij een school vraagt een lagere snelheid dan een bord langs de snelweg, omdat een ongeluk daar veel erger is. Zo hoort bij een zwaar belaste constructie een strenger kwaliteitsniveau, en dat leg je vooraf vast op de tekening.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ut',
+          title: 'Ultrasoon met een hoekkop',
+          teach: [
+            'Ultrasoon onderzoek in de praktijk: de operator zet een hoekkop naast de las. Die stuurt het geluid schuin het staal in, vaak onder 45, 60 of 70 graden, zodat het de lasflanken raakt. Op het scherm ziet hij een A-scan: een lijn met pieken, waarbij een piek een echo van een fout is.\n\nHij vergelijkt de hoogte van de echo met een referentie uit een ijkblok en meet de lengte. UT vindt platte fouten, zoals bindingsfouten en scheuren, het best, en werkt goed op dikke plaat.',
+          ],
+          why: [
+            'Een schuin ingestuurde bundel raakt de lasflank, waar bindingsfouten liggen, en kaatst terug naar de kop. De echohoogte is een maat voor de fout, geijkt op een blok met een bekende fout.',
+          ],
+          simpler: [
+            'Een biljarter ziet aan de hoek waaronder de bal terugkaatst waar de band ligt. De hoekkop stuurt geluid schuin het staal in, zodat het tegen de lasflank kaatst. Aan de piek op het scherm leest de operator af of er een fout zit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'rt',
+          title: 'Radiografie en magnetisch',
+          teach: [
+            'Radiografie (RT) maakt een opname door de las heen, op film of een digitale plaat. Goed voor ronde fouten zoals poriën en slakinsluitingen, en je hebt een blijvend bewijs. Maar platte fouten die niet in de straalrichting liggen, mis je, en de ruimte moet ontruimd worden; daarom gebeurt het vaak ’s nachts.\n\nMagnetisch onderzoek (MT) werkt met een magneetjuk en ijzerpoeder in vloeistof, alleen op magnetisch staal. Het vindt scheuren aan en net onder het oppervlak, en is snel op hoeklassen.',
+          ],
+          why: [
+            'Een röntgenbundel laat een ronde porie goed zien, maar een dunne plat scheurtje dat evenwijdig aan de bundel ligt, dempt de straling nauwelijks. Daarom is een tweede methode nodig voor platte fouten, en de straling vraagt ruimen van het gebied.',
+          ],
+          simpler: [
+            'Een bagagescanner laat een rond voorwerp in een koffer goed zien, maar een dunne plaat die precies in de richting van de straal ligt, valt bijna weg. Zo mist radiografie platte fouten die in de straalrichting liggen, en het gebied wordt ontruimd.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cert',
+          title: 'Gekwalificeerd testen',
+          teach: [
+            'Wie test, moet gekwalificeerd zijn volgens ISO 9712: niveau 2 voert de test uit en beoordeelt hem, niveau 3 schrijft de procedures. Een test door iemand zonder certificaat, of te vroeg na het lassen, telt niet: bij hogesterktestaal geldt een wachttijd tegen vertraagde waterstofscheuren.\n\nKeurt de test een las af, dan wordt die gerepareerd en opnieuw getest, en de specificatie zegt hoeveel extra lassen van dezelfde lasser of partij je dan test.',
+          ],
+          why: [
+            'Een echobeeld lezen is een vak, en een foute uitslag laat een slechte las door of keurt een goede af. Daarom telt alleen een test van een gecertificeerde operator, en wacht je bij hogesterktestaal op vertraagde scheuren.',
+          ],
+          simpler: [
+            'Een gasleiding mag alleen worden afgenomen door een installateur met een erkenning, en niet door een handige buurman, hoe goed zijn bedoelingen ook zijn. Zo telt een las-test alleen als de tester gecertificeerd is en op het juiste moment test.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'frame',
+          title: 'Een hallenframe in EXC2',
+          example: {
+            kind: 'faded',
+            text: 'Een hallenframe valt in EXC2. Er zijn 160 stompe lassen die op trek belast worden. De projectspecificatie vraagt 10% extra ultrasoon onderzoek op die lassen, beoordeeld op niveau C, door een operator met ISO 9712 niveau 2, na de wachttijd.',
+            ask: 'Hoeveel lassen test de operator in eerste instantie, en wat gebeurt er als er twee worden afgekeurd?',
+            reveal: '10% van 160 = 16 lassen. Twee afkeuren: die twee worden uitgeslepen, opnieuw gelast en opnieuw getest. Dan breidt het onderzoek uit naar meer lassen van dezelfde lassers, zoals de specificatie voorschrijft. En de lascoördinator zoekt de oorzaak: welke fout, welke positie, welke lasser.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een hallenframe valt in EXC2. Er zijn 160 stompe lassen die op trek belast worden. De projectspecificatie vraagt 10% extra ultrasoon onderzoek op die lassen, beoordeeld op niveau C, door een operator met ISO 9712 niveau 2, na de wachttijd.',
-        ask: 'Hoeveel lassen test de operator in eerste instantie, en wat gebeurt er als er twee worden afgekeurd?',
-        reveal: '10% van 160 = 16 lassen. Twee afkeuren: die twee worden uitgeslepen, opnieuw gelast en opnieuw getest. Dan breidt het onderzoek uit naar meer lassen van dezelfde lassers, zoals de specificatie voorschrijft. En de lascoördinator zoekt de oorzaak: welke fout, welke positie, welke lasser.',
-      },
       said: 'Wat engineers zeggen: “Het is EXC2, dus niveau C, tenzij de tekening anders zegt. De spec vraagt tien procent UT op de trekbelaste stuiklassen; keurt er één af, dan testen we meer werk van die lasser.”',
       recall: [
         {
@@ -1807,15 +2158,66 @@ export default {
         },
         {
           q: 'Je zoekt bindingsfouten in een stompe las van 25 mm dik. Welke methode past het best?',
-          options: ['Radiografie', 'Magnetisch onderzoek', 'Ultrasoon onderzoek met een hoekkop', 'Penetrantonderzoek'],
+          options: [
+            'Radiografie met een stralingsbron',
+            'Magnetisch onderzoek met een juk',
+            'Ultrasoon onderzoek met een hoekkop',
+            'Penetrantonderzoek met rode vloeistof',
+          ],
           answer: 'Ultrasoon onderzoek met een hoekkop',
           why: 'Een hoekkop raakt de lasflank, waar bindingsfouten liggen, en UT vindt platte fouten in dikke plaat het best.',
         },
         {
           q: 'Wie mag een ultrasone meting uitvoeren en beoordelen voor de vrijgave?',
-          options: ['Elke ervaren lasser', 'Een NDO-operator met ISO 9712 niveau 2', 'De planner', 'De klant'],
+          options: [
+            'Een ervaren lasser uit de ploeg',
+            'Een NDO-operator met ISO 9712 niveau 2',
+            'De planner die de lassen inplant',
+            'De klant die de constructie koopt',
+          ],
           answer: 'Een NDO-operator met ISO 9712 niveau 2',
           why: 'Niveau 2 mag testen en beoordelen; niveau 3 schrijft de procedures.',
+        },
+        {
+          q: 'Welke uitspraken over radiografie (RT) van lassen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het is de beste methode voor platte fouten dwars op de straal',
+            'Het geeft een blijvende opname van de las',
+            'Het gebied moet ontruimd worden vanwege de straling',
+            'Het werkt niet op rvs omdat dat niet magnetisch is',
+          ],
+          answers: [
+            'Het geeft een blijvende opname van de las',
+            'Het gebied moet ontruimd worden vanwege de straling',
+          ],
+          why: 'RT geeft een blijvende opname en vraagt een ontruimd gebied. Het mist platte fouten die langs de straal liggen, en magnetisme speelt er geen rol bij.',
+        },
+        {
+          q: 'Een NDO-test van een las in hogesterktestaal is door een collega zonder certificaat gedaan, vlak na het lassen. Wat is het beste vervolg?',
+          kind: 'best',
+          options: [
+            'De test laten staan: de collega is ervaren',
+            'Opnieuw testen door een gecertificeerde operator',
+            'Een hoger kwaliteitsniveau voor de las kiezen',
+            'De las goedkeuren zonder nieuwe test',
+          ],
+          answer: 'Opnieuw testen door een gecertificeerde operator',
+          close: 'De test laten staan: de collega is ervaren',
+          why: 'Een test zonder certificaat of vlak na het lassen telt niet, want de operator kan het echobeeld verkeerd lezen en een waterstofscheur komt pas later. Een nieuwe test na de wachttijd lost beide op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Een piek op de A-scan', 'De echo van een fout in het staal'],
+            ['Een ijkblok', 'Referentie voor de hoogte van de echo'],
+            ['ISO 9712 niveau 2', 'Voert de test uit en beoordeelt hem'],
+            ['ISO 9712 niveau 3', 'Schrijft de testprocedures'],
+          ],
+          why: 'Een piek is de echo van een fout, het ijkblok geeft de referentie, niveau 2 test en beoordeelt en niveau 3 schrijft de procedures.',
         },
       ],
       situation: {
@@ -1830,11 +2232,26 @@ export default {
       },
       sayIt: 'Leg een klant in 60 seconden uit wat kwaliteitsniveau B, C en D betekenen en waarom je ze niet overal op B zet.',
       terms: [
-        { term: 'Uitvoeringsklasse', def: 'EXC1 tot EXC4 volgens EN 1090-2: hoe streng de eisen aan een staalconstructie zijn, van licht tot bruggen.' },
-        { term: 'Hoekkop', def: 'Ultrasone taster die het geluid schuin het staal in stuurt, zodat het de lasflanken raakt.' },
-        { term: 'A-scan', def: 'Het scherm van een ultrasoon toestel: een lijn met pieken, waarbij een piek een echo is.' },
-        { term: 'Magnetisch onderzoek', def: 'MT: het staal magnetiseren en ijzerpoeder laten zien waar scheuren aan of net onder het oppervlak zitten.' },
-        { term: 'ISO 9712', def: 'Norm voor het certificeren van NDO-personeel in niveaus 1, 2 en 3.' },
+        {
+          term: 'Uitvoeringsklasse',
+          def: 'EXC1 tot EXC4 volgens EN 1090-2: hoe streng de eisen aan een staalconstructie zijn, van licht tot bruggen.',
+        },
+        {
+          term: 'Hoekkop',
+          def: 'Ultrasone taster die het geluid schuin het staal in stuurt, zodat het de lasflanken raakt.',
+        },
+        {
+          term: 'A-scan',
+          def: 'Het scherm van een ultrasoon toestel: een lijn met pieken, waarbij een piek een echo is.',
+        },
+        {
+          term: 'Magnetisch onderzoek',
+          def: 'MT: het staal magnetiseren en ijzerpoeder laten zien waar scheuren aan of net onder het oppervlak zitten.',
+        },
+        {
+          term: 'ISO 9712',
+          def: 'Norm voor het certificeren van NDO-personeel in niveaus 1, 2 en 3.',
+        },
       ],
     },
     {
@@ -1845,50 +2262,173 @@ export default {
       pre: [
         {
           q: 'Bindingsfouten zitten verspreid over alle lassers, maar bijna alleen in verticaal opgaande lassen. Waar zoek je de oorzaak eerst?',
-          options: ['Bij één slechte lasser', 'In de techniek of de LMB-instellingen voor die positie', 'Bij de draadleverancier', 'In de verf'],
+          options: [
+            'Bij één slechte lasser',
+            'In de techniek of de LMB-instellingen voor die positie',
+            'Bij de draadleverancier',
+            'In de verf',
+          ],
           answer: 'In de techniek of de LMB-instellingen voor die positie',
           why: 'Als de fout de positie volgt en niet de persoon, zit de oorzaak in de manier van lassen in die positie.',
         },
       ],
-      teach: [
-        'De maat van een manager is het reparatiepercentage: de lengte gerepareerde las gedeeld door de lengte die getest is. Om er iets aan te doen, leg je elke fout vast: het soort fout met een code uit ISO 6520-1 (401 is bindingsfout), de lasser, de positie, de verbinding, de ploeg, de LMB en bij robots het programma.\n\nZet dat in een pareto, een staafgrafiek van groot naar klein. Hoe je daarna een oorzaak zoekt, staat in de module Technisch probleemoplossen; hier gaat het om wat lasdata je vertellen.',
-        'Het patroon wijst de richting. Volgt de fout één lasser, dan is het vaardigheid of instructie. Volgt hij een positie, zoals verticaal opgaand, dan is het de techniek of de LMB. Volgt hij één robot of één tijdstip, kijk dan naar apparatuur, gas en mal. Volgt hij een materiaalpartij, dan de leverancier.\n\nLeg daarna het parameterlog naast de LMB. Een cursus voor iedereen, zonder eerst naar de data te kijken, lost zelden iets op.',
-        'Restspanning: na het lassen blijft er spanning in het onderdeel, omdat de las krimpt en het koude metaal eromheen hem tegenhoudt. Bij ingeklemde lassen komt die tot rond de vloeigrens, de spanning waarbij staal blijvend vervormt. Wordt het onderdeel later verspaand, dan komt die spanning vrij en trekt het krom.\n\nRemedies: minder warmte, een gebalanceerde lasvolgorde, onderbroken lassen waar de tekening dat toestaat, en vóór het verspanen spanningsarmgloeien: het hele onderdeel in een oven langzaam opwarmen en afkoelen.',
-        'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal groeit met de keel in het kwadraat: een hoeklas met keel 5 in plaats van 4 kost (5/4)² = 1,56, dus 56% meer draad en tijd, en geeft meer warmte en vervorming.\n\nDe vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
+      parts: [
+        {
+          id: 'data',
+          title: 'Elke fout vastleggen',
+          teach: [
+            'De maat van een manager is het reparatiepercentage: de lengte gerepareerde las gedeeld door de lengte die getest is. Om er iets aan te doen, leg je elke fout vast: het soort fout met een code uit ISO 6520-1 (401 is bindingsfout), de lasser, de positie, de verbinding, de ploeg, de LMB en bij robots het programma.\n\nZet dat in een pareto, een staafgrafiek van groot naar klein. Hoe je daarna een oorzaak zoekt, staat in de module Technisch probleemoplossen; hier gaat het om wat lasdata je vertellen.',
+          ],
+          why: [
+            'Alleen een percentage zegt niet waar het misgaat. Leg je bij elke fout het soort, de lasser, de positie en de ploeg vast, dan kun je ze sorteren en zie je in een pareto welke oorzaak de meeste reparaties geeft.',
+          ],
+          simpler: [
+            'Een fietsenmaker die elke lekke band opschrijft met de plek van het lek, ziet na een tijd dat de meeste banden bij het ventiel lekken. Zonder die lijst zou hij blijven gokken. Zo leg je bij lassen elke fout vast, zodat het patroon zichtbaar wordt.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'pattern',
+          title: 'Het patroon wijst de richting',
+          teach: [
+            'Het patroon wijst de richting. Volgt de fout één lasser, dan is het vaardigheid of instructie. Volgt hij een positie, zoals verticaal opgaand, dan is het de techniek of de LMB. Volgt hij één robot of één tijdstip, kijk dan naar apparatuur, gas en mal. Volgt hij een materiaalpartij, dan de leverancier.\n\nLeg daarna het parameterlog naast de LMB. Een cursus voor iedereen, zonder eerst naar de data te kijken, lost zelden iets op.',
+          ],
+          why: [
+            'Een fout die met één factor meegaat, wijst naar die factor. Gaat hij mee met een lasser, dan zit het bij de mens; met een machine, positie of partij, dan in apparatuur, techniek of materiaal.',
+          ],
+          simpler: [
+            'Raken pakketjes bij alle chauffeurs kwijt op dezelfde bezorgroute, dan ligt het aan de route en niet aan de chauffeur. Zo zoek je bij lasfouten naar wat ze gemeen hebben: dezelfde lasser, dezelfde positie, dezelfde robot of dezelfde partij.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'stress',
+          title: 'Restspanning',
+          teach: [
+            'Restspanning: na het lassen blijft er spanning in het onderdeel, omdat de las krimpt en het koude metaal eromheen hem tegenhoudt. Bij ingeklemde lassen komt die tot rond de vloeigrens, de spanning waarbij staal blijvend vervormt. Wordt het onderdeel later verspaand, dan komt die spanning vrij en trekt het krom.\n\nRemedies: minder warmte, een gebalanceerde lasvolgorde, onderbroken lassen waar de tekening dat toestaat, en vóór het verspanen spanningsarmgloeien: het hele onderdeel in een oven langzaam opwarmen en afkoelen.',
+          ],
+          why: [
+            'Een las krimpt, maar het koude metaal eromheen houdt hem tegen, dus er blijft spanning in het onderdeel zitten. Haal je later materiaal weg, dan verdwijnt het evenwicht en trekt het onderdeel krom.',
+          ],
+          simpler: [
+            'Een tent heeft strak gespannen scheerlijnen. Je ziet niets bewegen zolang alles vastzit, maar maak je een lijn los, dan trekt de paal scheef. Zo zit er spanning verstopt in een gelast onderdeel, en die komt vrij zodra je er iets uit freest.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'overweld',
+          title: 'Overlassen: de stille kostenpost',
+          teach: [
+            'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal in een hoeklas groeit met de keel in het kwadraat: een iets grotere keel kost dus veel meer draad en tijd, en geeft meer warmte en vervorming. \n\n De vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
+          ],
+          why: [
+            'Het doorsnedeoppervlak van een hoeklas is een driehoek, en een driehoek met een grotere keel wordt in twee richtingen groter. Daarom groeit het lasmetaal sneller dan de keel zelf.',
+          ],
+          simpler: [
+            'Een pizzapunt die iets breder en ook iets hoger wordt, bevat veel meer pizza dan je op het oog verwacht, omdat breedte en hoogte allebei groeien. Zo kost een hoeklas met een iets te grote keel veel meer draad en tijd dan de tekening nodig had.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'quarter',
+          title: 'Een machinebouwer na een kwartaal',
+          example: {
+            kind: 'faded',
+            text: 'Een machinebouwer heeft in een kwartaal 2.400 meter las getest. Er is 62 meter gerepareerd: 41 m bindingsfout, 12 m randinkarteling en 9 m porositeit. Van de 41 m bindingsfout zit 33 m in verticaal opgaande lassen, verdeeld over alle lassers.\n\nDaarnaast meet de inspecteur hoeklassen met een keel die groter is dan de tekening vraagt.',
+            ask: 'Wat is het reparatiepercentage, waar zit de oorzaak, en wat betekent het overlassen?',
+            reveal: 'Het reparatiepercentage is 62 van 2.400 meter: 2,6%. Bindingsfout is 41 van 62 meter, ruim twee derde van de reparaties, en 33 van die 41 meter zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: een iets te grote keel kost veel meer lasmetaal, dus ook daar valt tijd en draad te winnen.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinebouwer heeft in een kwartaal 2.400 meter las getest. Er is 62 meter gerepareerd: 41 m bindingsfout, 12 m randinkarteling en 9 m porositeit. Van de 41 m bindingsfout zit 33 m in verticaal opgaande lassen, verdeeld over alle lassers.\n\nDaarnaast meet de inspecteur hoeklassen met keel 5 waar de tekening keel 4 vraagt.',
-        ask: 'Wat is het reparatiepercentage, waar zit de oorzaak, en wat kost het overlassen?',
-        reveal: 'Reparatiepercentage: 62 / 2.400 = 2,6%. Bindingsfout is 41 / 62 = 66% van de reparaties, en 33 van de 41 m zit in verticaal opgaand, verspreid over alle lassers: de oorzaak is de techniek of de LMB voor die positie, niet één persoon. Check de lassnelheid en de instellingen daar; een pulsboog kan helpen. Overlassen: (5/4)² = 1,56, 56% meer lasmetaal op die lassen.',
-      },
       said: 'Wat engineers zeggen: “We zitten op 2,6% reparaties en tweederde is bindingsfout in verticaal opgaand. Het is niet één lasser, het zijn ze allemaal: kijk naar de lassnelheid in die positie.”',
       recall: [
         {
-          q: 'Er is 1.800 meter las getest en 45 meter gerepareerd. Wat is het reparatiepercentage, in %?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '%',
-          why: '45 / 1.800 = 0,025 = 2,5%.',
+          q: 'Een afdeling repareert dit kwartaal meer las dan vorig kwartaal, maar test ook veel meer. Welk getal vergelijkt eerlijk?',
+          options: [
+            'De gerepareerde lengte gedeeld door de geteste lengte',
+            'De totale gerepareerde lengte in meters',
+            'Het aantal lassers dat een reparatie deed',
+            'De geteste lengte gedeeld door het aantal ploegen',
+          ],
+          answer: 'De gerepareerde lengte gedeeld door de geteste lengte',
+          why: 'Een verhouding houdt rekening met hoeveel er is getest. Alleen de totale lengte stijgt vanzelf als je meer test, ook als de kwaliteit gelijk blijft.',
         },
         {
-          q: 'De tekening vraagt een hoeklas met keel 5; de lassers maken keel 6. Hoeveel procent meer lasmetaal kost dat?',
-          number: 44,
-          tolerance: 1,
-          unit: '%',
-          why: 'Lasmetaal groeit met de keel in het kwadraat: (6/5)² = 1,44, dus 44% meer.',
+          q: 'Een hoeklas wordt gemaakt met een iets grotere keel dan de tekening vraagt. Wat gebeurt er met het lasmetaal?',
+          options: [
+            'Het groeit mee met de keel, evenredig',
+            'Het groeit sneller dan de keel zelf',
+            'Het blijft gelijk, maar de lastijd stijgt',
+            'Het lasmetaal neemt af, want de las is dieper',
+          ],
+          answer: 'Het groeit sneller dan de keel zelf',
+          why: 'De doorsnede van een hoeklas is een driehoek en groeit in twee richtingen. Een iets grotere keel kost daardoor veel meer lasmetaal, ook al lijkt het verschil klein.',
         },
         {
-          q: 'Bindingsfouten zitten bij alle lassers, maar alleen in verticaal opgaande lassen. Wat is de waarschijnlijke oorzaak?',
-          options: ['Eén slechte lasser', 'Techniek of LMB-instellingen voor die positie', 'Een slechte partij draad', 'Een te lange wachttijd voor de test'],
-          answer: 'Techniek of LMB-instellingen voor die positie',
-          why: 'De fout volgt de positie, niet de persoon of het materiaal.',
+          q: 'Porositeit komt voor bij robot 3, in alle ploegen, en niet bij de andere robots. Waar zoek je eerst?',
+          options: [
+            'Bij de apparatuur van robot 3: gas, gasmondstuk en mal',
+            'Bij de lasser die vaak bij robot 3 staat',
+            'Bij de leverancier van het staal voor de robots',
+            'Bij de lasmethode die voor de robots gelijk is',
+          ],
+          answer: 'Bij de apparatuur van robot 3: gas, gasmondstuk en mal',
+          why: 'De fout volgt één robot en niet de ploeg of het materiaal, dus de oorzaak zit in die robot. Gas, gasmondstuk en mal zijn de eerste verdachten bij porositeit.',
         },
         {
           q: 'Een gelast frame trekt krom nadat het verspaand is. Wat is de oorzaak, en wat helpt?',
-          options: ['Restspanning; spanningsarmgloeien vóór het verspanen', 'Porositeit; opnieuw lassen', 'Een te koude hal; de hal verwarmen', 'Verkeerde verf; ontvetten'],
-          answer: 'Restspanning; spanningsarmgloeien vóór het verspanen',
+          options: [
+            'Restspanning; gloeien vóór het verspanen',
+            'Porositeit; de las opnieuw lassen',
+            'Een koude hal; de hal verwarmen',
+            'Verkeerde verf; het onderdeel ontvetten',
+          ],
+          answer: 'Restspanning; gloeien vóór het verspanen',
           why: 'Verspanen haalt materiaal weg en laat de restspanning vrij; gloeien vooraf haalt het grootste deel eruit.',
+        },
+        {
+          q: 'Wat leg je vast bij elke lasfout om patronen te zien? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De naam van de klant op de tekening',
+            'Het soort fout, met een code uit ISO 6520-1',
+            'De lasser en de positie van de las',
+            'De kleur van de helm van de lasser',
+            'De ploeg en de LMB, bij robots ook het programma',
+          ],
+          answers: [
+            'Het soort fout, met een code uit ISO 6520-1',
+            'De lasser en de positie van de las',
+            'De ploeg en de LMB, bij robots ook het programma',
+          ],
+          why: 'Soort fout, lasser, positie, ploeg, LMB en robotprogramma maken patronen zichtbaar. De klantnaam en de kleur van de draad zeggen niets over de oorzaak.',
+        },
+        {
+          q: 'Het reparatiepercentage stijgt dit kwartaal. Wat is de beste eerste stap?',
+          kind: 'best',
+          options: [
+            'Een lascursus voor de lassers organiseren',
+            'De reparaties in een pareto zetten per fout en patroon',
+            'Het kwaliteitsniveau van de lassen verlagen',
+            'Het reparatiepercentage uit de rapportage halen',
+          ],
+          answer: 'De reparaties in een pareto zetten per fout en patroon',
+          close: 'Een lascursus voor de lassers organiseren',
+          why: 'Een pareto laat zien welke fout en welk patroon de meeste reparaties geven, dus je pakt eerst wat het meeste oplevert. Een cursus zonder die data lost zelden iets op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk patroon aan de richting van de oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['De fout volgt één lasser', 'Vaardigheid of instructie'],
+            ['De fout volgt een positie', 'De techniek of de LMB'],
+            ['De fout volgt één robot', 'Apparatuur, gas of mal'],
+            ['De fout volgt een materiaalpartij', 'De leverancier'],
+          ],
+          why: 'Volgt de fout een lasser, dan is het vaardigheid; een positie wijst naar techniek of LMB; een robot naar apparatuur, gas of mal; een partij naar de leverancier.',
         },
       ],
       situation: {
@@ -1903,11 +2443,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit hoe je van reparatiedata naar de echte oorzaak van lasfouten komt.',
       terms: [
-        { term: 'Reparatiepercentage', def: 'De lengte gerepareerde las gedeeld door de lengte die getest is.' },
-        { term: 'ISO 6520-1', def: 'Norm die lasfouten indeelt en nummert, zoals 401 voor bindingsfout.' },
-        { term: 'Restspanning', def: 'Spanning die na het lassen in het onderdeel achterblijft, door krimp die wordt tegengehouden.' },
-        { term: 'Spanningsarmgloeien', def: 'Het onderdeel in een oven langzaam opwarmen en afkoelen om restspanning te verlagen.' },
-        { term: 'Overlassen', def: 'Een las groter maken dan de tekening vraagt; kost draad, tijd en geeft meer vervorming.' },
+        {
+          term: 'Reparatiepercentage',
+          def: 'De lengte gerepareerde las gedeeld door de lengte die getest is.',
+        },
+        {
+          term: 'ISO 6520-1',
+          def: 'Norm die lasfouten indeelt en nummert, zoals 401 voor bindingsfout.',
+        },
+        {
+          term: 'Restspanning',
+          def: 'Spanning die na het lassen in het onderdeel achterblijft, door krimp die wordt tegengehouden.',
+        },
+        {
+          term: 'Spanningsarmgloeien',
+          def: 'Het onderdeel in een oven langzaam opwarmen en afkoelen om restspanning te verlagen.',
+        },
+        {
+          term: 'Overlassen',
+          def: 'Een las groter maken dan de tekening vraagt; kost draad, tijd en geeft meer vervorming.',
+        },
       ],
     },
     {

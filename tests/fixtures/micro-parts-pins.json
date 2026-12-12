@@ -2104,6 +2104,36 @@
       "coated",
       "alu",
       "manager"
+    ],
+    "eng.joining.defects": [
+      "pores",
+      "fusion",
+      "cracks",
+      "distortion",
+      "level",
+      "boom"
+    ],
+    "eng.joining.inspection": [
+      "vt",
+      "surface",
+      "inside",
+      "destructive",
+      "qualify",
+      "plant"
+    ],
+    "eng.joining.ndt": [
+      "level",
+      "ut",
+      "rt",
+      "cert",
+      "frame"
+    ],
+    "eng.joining.weldrca": [
+      "data",
+      "pattern",
+      "stress",
+      "overweld",
+      "quarter"
     ]
   }
 }
