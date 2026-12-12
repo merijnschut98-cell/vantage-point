@@ -4203,48 +4203,178 @@ export default {
       pre: [
         {
           q: 'Why do many robot welding cells have two stations?',
-          options: ['For two different welding processes', 'So the operator loads one station while the robot welds on the other', 'As a spare if the robot breaks down', 'Because the standard requires it'],
+          options: [
+            'For two different welding processes',
+            'So the operator loads one station while the robot welds on the other',
+            'As a spare if the robot breaks down',
+            'Because the standard requires it',
+          ],
           answer: 'So the operator loads one station while the robot welds on the other',
           why: 'Then loading and welding happen at the same time, and the robot does not wait for the person.',
         },
       ],
-      teach: [
-        'A robot welding cell is a guarded space in which a robot welds. At its heart is a six-axis robot arm with a MAG torch on its wrist. Behind it stand the power source and the wire feeder, which pushes wire from a spool or drum to the torch.\n\nThe robot follows a program: a series of points, with the settings for each weld, such as wire feed speed and travel speed.',
-        'The workpiece sits in a welding fixture: a jig with stops and clamps that holds every part in the right place. The fixture often stands on a positioner: a turning or tilting table that turns the workpiece so the robot can weld flat as much as possible, the easiest and fastest position.\n\nMany cells have two stations, or a turntable with two sides: the operator loads one side while the robot welds on the other.',
-        'Next to the robot is a torch cleaning station: every few parts the robot has the spatter, molten drops that stick, reamed out of the gas nozzle, anti-spatter fluid sprayed on and the wire cut to length. Without it the gas flow gets disturbed and you get porosity: gas bubbles in the weld.\n\nWelding gives off fumes and bright UV light. Fume extraction above the cell or at the torch removes the welding fumes; welding curtains or solid panels keep the light inside.',
-        'Safety: a fence around the cell, doors with a switch that stops the robot, and at the loading station a light curtain: a curtain of invisible light beams. If someone breaks a beam, motion on that side stops.\n\nWhat a consultant measures here: how much of the cycle time is the arc really burning, how long does the operator take to load, and does the robot wait for the person or the person for the robot?',
+      parts: [
+        {
+          id: 'robot',
+          title: 'The robot and its supply',
+          teach: [
+            'A robot welding cell is a guarded space in which a robot welds. At its heart is a six-axis robot arm with a MAG torch on its wrist. Behind it stand the power source and the wire feeder, which pushes wire from a spool or drum to the torch.\n\nThe robot follows a program: a series of points, with the settings for each weld, such as wire feed speed and travel speed.',
+          ],
+          why: [
+            'A robot arm with several joints brings the torch into any position at the seam, while the power source and the wire feeder supply current and wire. The program fixes the settings, so every weld is made the same way.',
+          ],
+          simpler: [
+            'A desk lamp with hinges can point in any direction and stays where you put it. A robot arm does that with a welding torch: the hinges bring the torch into any position at the seam, and the program remembers the spots.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'stations',
+          title: 'The fixture, positioner and two stations',
+          teach: [
+            'The workpiece sits in a welding fixture: a jig with stops and clamps that holds every part in the right place. The fixture often stands on a positioner: a turning or tilting table that turns the workpiece so the robot can weld flat as much as possible, the easiest and fastest position.\n\nMany cells have two stations, or a turntable with two sides: the operator loads one side while the robot welds on the other.',
+          ],
+          why: [
+            'The robot welds on one side, while the operator on the other side swaps the workpiece in the fixture. So loading and welding go on together, and the cycle time is the longer of the two.',
+          ],
+          simpler: [
+            'At the hairdresser the next client already sits waiting while the hairdresser is still cutting the previous one. So no time is lost changing over. A cell with two sides works like that: the robot welds on one side and the operator loads on the other, and the longer of the two sets the pace.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'clean',
+          title: 'Torch cleaning and extraction',
+          teach: [
+            'Next to the robot is a torch cleaning station: every few parts the robot has the spatter, molten drops that stick, reamed out of the gas nozzle, anti-spatter fluid sprayed on and the wire cut to length. Without it the gas flow gets disturbed and you get porosity: gas bubbles in the weld.\n\nWelding gives off fumes and bright UV light. Fume extraction above the cell or at the torch removes the welding fumes; welding curtains or solid panels keep the light inside.',
+          ],
+          why: [
+            'Spatter sticks in the gas nozzle and disturbs the gas flow, and then air reaches the weld pool and pores form. A fixed cleaning station removes it before that happens.',
+          ],
+          simpler: [
+            'A coffee machine clogs if you never descale it, and then the water runs crooked and no good coffee comes out. A gas nozzle gets full of spatter in the same way, and then the gas no longer flows well. A fixed cleaning moment prevents that.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'safety',
+          title: 'Fences and light curtains',
+          teach: [
+            'Safety: a fence around the cell, doors with a switch that stops the robot, and at the loading station a light curtain: a curtain of invisible light beams. If someone breaks a beam, motion on that side stops.\n\nWhat a consultant measures here: how much of the cycle time is the arc really burning, how long does the operator take to load, and does the robot wait for the person or the person for the robot?',
+          ],
+          why: [
+            'A moving robot can seriously hit a person, so a fence and door switches stop the robot as soon as someone wants to enter the cell. At the loading station a light curtain cuts off the movement on that side.',
+          ],
+          simpler: [
+            'A lift door does not close when a leg is in the way, and the lift does not move while the door is open. A welding robot cell stops in the same way as soon as a door opens or a light beam is broken, before anyone can be hit by the robot.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'bed',
+          title: 'Frames for bed bases',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A cell welds frames for bed bases. The robot welds for 6 minutes per frame. The operator needs 4 minutes to take a frame out and load a new one. Turning the table takes 0.3 minutes.\n\nWith one station the robot waits during loading: 6 + 4 = 10 minutes per frame, so 6 frames per hour. With two stations the operator loads while the robot welds: 6 + 0.3 = 6.3 minutes per frame, and 60 / 6.3 = 9.5 frames per hour.\n\nThat is about 59% more output from the same robot. If loading takes longer than welding, the robot waits for the operator and a second station no longer helps.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cell welds frames for bed bases. The robot welds for 6 minutes per frame. The operator needs 4 minutes to take a frame out and load a new one. Turning the table takes 0.3 minutes.\n\nWith one station the robot waits during loading: 6 + 4 = 10 minutes per frame, so 6 frames per hour. With two stations the operator loads while the robot welds: 6 + 0.3 = 6.3 minutes per frame, and 60 / 6.3 = 9.5 frames per hour.\n\nThat is about 59% more output from the same robot. If loading takes longer than welding, the robot waits for the operator and a second station no longer helps.',
-      },
       said: 'What operators say: “I’m done loading before he’s done welding. In those minutes I do the finishing on the last frame.”',
       recall: [
         {
-          q: 'A robot welds for 5 minutes per part, the operator loads in 3 minutes, and the table turns in 0.5 minutes. The cell has two stations. How many minutes is the cycle per part?',
-          number: 5.5,
-          tolerance: 0.05,
-          unit: 'min',
-          why: 'Loading happens during welding, and 3 is less than 5: 5 + 0.5 = 5.5 minutes.',
+          q: 'A cell with two stations welds longer per part than the operator needs to load. What sets the cycle time per part?',
+          options: [
+            'The welding time plus the turning of the table',
+            'The welding time plus the loading time of the operator',
+            'The loading time of the operator itself',
+            'The loading time minus the welding time of the cell',
+          ],
+          answer: 'The welding time plus the turning of the table',
+          why: 'Loading happens during welding, so it costs no extra time as long as it takes less. Only the turning of the table adds to the welding time.',
         },
         {
-          q: 'The same cell with only one station: 5 minutes welding plus 3 minutes loading. How many parts per hour?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'parts/h',
-          why: '5 + 3 = 8 minutes per part; 60 / 8 = 7.5 parts per hour.',
+          q: 'The same cell would have only one station. Why does the output per hour then fall?',
+          options: [
+            'The robot waits while the part is being loaded',
+            'The robot welds slower with a single station',
+            'The operator may not load during welding',
+            'The table can no longer turn with one station',
+          ],
+          answer: 'The robot waits while the part is being loaded',
+          why: 'With one station the robot stands still while the operator loads. The cycle time is then the welding time plus the loading time instead of the longer of the two.',
         },
         {
           q: 'What does a torch cleaning station do?',
-          options: ['Calibrate the robot', 'Ream spatter out of the gas nozzle, spray anti-spatter fluid and cut the wire to length', 'Extract the welding fumes', 'Degrease the workpieces'],
-          answer: 'Ream spatter out of the gas nozzle, spray anti-spatter fluid and cut the wire to length',
+          options: [
+            'Recalibrate the robot after a breakdown',
+            'Clean the gas nozzle and cut the wire to length',
+            'Extract the welding fume above the cell',
+            'Degrease the workpieces before welding',
+          ],
+          answer: 'Clean the gas nozzle and cut the wire to length',
           why: 'A clean nozzle keeps the gas flow right and prevents porosity.',
         },
         {
           q: 'What is a positioner for?',
-          options: ['Turning the workpiece so the robot can weld flat as much as possible', 'Driving the robot to the next cell', 'Holding the wire in the right place', 'Aligning the light curtain'],
-          answer: 'Turning the workpiece so the robot can weld flat as much as possible',
+          options: [
+            'Rotating the workpiece so the robot welds flat',
+            'Moving the robot to the next cell',
+            'Pushing the wire to the torch',
+            'Aligning the light curtain of the loading station',
+          ],
+          answer: 'Rotating the workpiece so the robot welds flat',
           why: 'Flat welding is easiest and fastest; the positioner brings every seam into that position.',
+        },
+        {
+          q: 'Which provisions belong to the safety of a welding robot cell? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'An extra power source next to the robot',
+            'A fence with doors that stop the robot',
+            'A welding curtain without a switch',
+            'A light curtain at the loading station',
+          ],
+          answers: ['A fence with doors that stop the robot', 'A light curtain at the loading station'],
+          why: 'A fence with door switches and a light curtain stop the robot when someone comes near. An extra power source or a curtain without a switch protects nobody from the robot arm.',
+        },
+        {
+          q: 'A cell with two stations gets a part whose loading takes longer than the welding. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Shorten the loading; the operator is the limit',
+            'Add a third station next to the cell',
+            'Raise the travel speed of the robot in the cell',
+            'Run the torch cleaning more often during loading',
+          ],
+          answer: 'Shorten the loading; the operator is the limit',
+          close: 'Add a third station next to the cell',
+          why: 'Now loading sets the pace and the robot waits for the operator. Welding faster or cleaning more often does not change that, and an extra station does not help if loading remains the longest step.',
+        },
+        {
+          q: 'Which part of the cell pushes the wire from the spool to the torch?',
+          options: [
+            'The power source by the robot',
+            'The wire feeder on the robot',
+            'The torch cleaning station',
+            'The positioner under the part',
+          ],
+          answer: 'The wire feeder on the robot',
+          why: 'The wire feeder pulls the wire from the spool or drum and pushes it through the torch. The power source only supplies the current.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part to its task.',
+          kind: 'match',
+          pairs: [
+            ['Wire feeder', 'Pushes the wire to the torch'],
+            ['Positioner', 'Turns the workpiece so the robot welds flat'],
+            ['Torch cleaning station', 'Clears spatter and cuts the wire to length'],
+            ['Light curtain', 'Stops the movement when a beam is broken'],
+          ],
+          why: 'The wire feeder pushes the wire, the positioner turns the workpiece, the cleaning station clears spatter and the light curtain stops the movement.',
         },
       ],
       situation: {
@@ -4259,11 +4389,26 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds what is in a robot welding cell and why two stations often pay off.',
       terms: [
-        { term: 'Welding fixture', def: 'Jig with stops and clamps that holds every part of a welded assembly in the right place.' },
-        { term: 'Positioner', def: 'Turning or tilting table that turns the workpiece so the robot can weld flat as much as possible.' },
-        { term: 'Torch cleaning station', def: 'Station where the robot has the gas nozzle cleaned, anti-spatter sprayed and the wire cut.' },
-        { term: 'Fume extraction', def: 'System that removes welding fumes at the torch or above the cell.' },
-        { term: 'Light curtain', def: 'Curtain of invisible light beams; breaking it stops robot motion on that side.' },
+        {
+          term: 'Welding fixture',
+          def: 'Jig with stops and clamps that holds every part of a welded assembly in the right place.',
+        },
+        {
+          term: 'Positioner',
+          def: 'Turning or tilting table that turns the workpiece so the robot can weld flat as much as possible.',
+        },
+        {
+          term: 'Torch cleaning station',
+          def: 'Station where the robot has the gas nozzle cleaned, anti-spatter sprayed and the wire cut.',
+        },
+        {
+          term: 'Fume extraction',
+          def: 'System that removes welding fumes at the torch or above the cell.',
+        },
+        {
+          term: 'Light curtain',
+          def: 'Curtain of invisible light beams; breaking it stops robot motion on that side.',
+        },
       ],
     },
     {
@@ -4275,48 +4420,167 @@ export default {
       pre: [
         {
           q: 'A robot welds a fillet weld with 1.2 mm wire. Roughly how accurately must the seam be in place?',
-          options: ['To about 5 mm', 'To about ±0.6 mm, half the wire diameter', 'It does not matter, the robot sees it', 'To 0.01 mm'],
+          options: [
+            'To about 5 mm',
+            'To about ±0.6 mm, half the wire diameter',
+            'It does not matter, the robot sees it',
+            'To 0.01 mm',
+          ],
           answer: 'To about ±0.6 mm, half the wire diameter',
           why: 'A rule of thumb from robot welding practice: within about half the wire diameter, or the arc misses the seam. Sensors catch more.',
         },
       ],
-      teach: [
-        'A robot welds blind: it goes to the programmed points. If the seam is off, the arc misses. A rule of thumb: the seam must be within about half the wire diameter, so ±0.6 mm with 1.2 mm wire.\n\nThat is why robot welding revolves around the fixture and accurate parts. The welding fixture has stops that put each part in one place, following the 3-2-1 principle (six support points that fix the part completely), and clamps that hold it there.',
-        'What the fixture misses, the robot catches with sensors. Seam finding: before welding, the live wire touches the workpiece at a few points, and the program shifts to match. Seam tracking during welding: the robot weaves slightly, swinging side to side, and reads from the current whether it is too close to one wall or the other.\n\nBoth cost cycle time on every part. A good fixture and good parts are almost always cheaper.',
-        'Welding distorts: the weld metal shrinks as it cools and pulls the parts with it. Tack welding fixes the parts beforehand with short welds. They hold the gap constant and resist part of the shrinkage.\n\nThe welding sequence is the second lever: weld symmetrically about the centre, from the centre to the free ends, in short lengths. In back-step welding you lay short lengths against the direction of progress. The aim: let the shrinkage forces cancel each other as much as possible.',
-        'Presetting is the third lever: setting the parts at an angle beforehand, so the shrinkage pulls them straight. How much is found with trial pieces; even TWI calls it hard to predict.\n\nHeavy clamping has a price: the workpiece stays straight, but the stress stays in and may later crack or distort during machining. Ask about distortion: what do the measurements of the first parts say, and is the sequence fixed in the robot program and the welding procedure?',
+      parts: [
+        {
+          id: 'tolerance',
+          title: 'The seam in the right place',
+          teach: [
+            'A robot welds blind: it goes to the programmed points. If the seam is off, the arc misses. A rule of thumb: the seam must be within about half the wire diameter, so ±0.6 mm with 1.2 mm wire.\n\nThat is why robot welding revolves around the fixture and accurate parts. The welding fixture has stops that put each part in one place, following the 3-2-1 principle (six support points that fix the part completely), and clamps that hold it there.',
+          ],
+          why: [
+            'The arc is no wider than the wire, so if the seam lies more than half a wire diameter off, it misses. A robot does not correct itself, so the fixture must put the parts in place.',
+          ],
+          simpler: [
+            'Anyone following a line with a marker by feel misses it if the line lies too far from the marker. A robot welds blind in that way: it goes to a fixed point, so the parts must lie exactly in place. A fixture holds each part.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'sensors',
+          title: 'Seam finding costs time',
+          teach: [
+            'What the fixture misses, the robot catches with sensors. Seam finding: before welding, the live wire touches the workpiece at a few points, and the program shifts to match. Seam tracking during welding: the robot weaves slightly, swinging side to side, and reads from the current whether it is too close to one wall or the other.\n\nBoth cost cycle time on every part. A good fixture and good parts are almost always cheaper.',
+          ],
+          why: [
+            'A sensor measures where the seam really lies and corrects the program, but that costs time on every part. A fixture that places the parts well costs money once and no cycle time.',
+          ],
+          simpler: [
+            'A hiker who looks at the map at every junction walks slower than someone who knows the route. Seam finding is that map: the robot checks the seam on every part before welding, which costs time. A good fixture is the known route.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tack',
+          title: 'Tacking and welding sequence',
+          teach: [
+            'Welding distorts: the weld metal shrinks as it cools and pulls the parts with it. Tack welding fixes the parts beforehand with short welds. They hold the gap constant and resist part of the shrinkage.\n\nThe welding sequence is the second lever: weld symmetrically about the centre, from the centre to the free ends, in short lengths. In back-step welding you lay short lengths against the direction of progress. The aim: let the shrinkage forces cancel each other as much as possible.',
+          ],
+          why: [
+            'Weld metal shrinks on cooling and pulls the parts along. Tacking holds the parts in place and even, and a symmetrical sequence makes the shrinkage on both sides work against each other.',
+          ],
+          simpler: [
+            'When you stretch a sheet, you pull at opposite corners at the same time, so that it does not pull crooked. You weld symmetrically about the middle in the same way, and the tack welds hold the corners in place beforehand.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'preset',
+          title: 'Presetting',
+          teach: [
+            'Presetting is the third lever: setting the parts at an angle beforehand, so the shrinkage pulls them straight. How much is found with trial pieces; even TWI calls it hard to predict.\n\nHeavy clamping has a price: the workpiece stays straight, but the stress stays in and may later crack or distort during machining. Ask about distortion: what do the measurements of the first parts say, and is the sequence fixed in the robot program and the welding procedure?',
+          ],
+          why: [
+            'If the shrinkage always pulls the parts the same way, you set them the other way beforehand. After cooling the shrinkage pulls them straight, and you find the right angle with test pieces.',
+          ],
+          simpler: [
+            'Someone who trims a hedge that always grows to the left trims it a little to the right: after the growth it stands straight. Welding works the same way: you set the parts at an angle beforehand and the shrinkage pulls them straight.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'A beam that comes out short',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A 2-metre beam is built from seven pieces, with six butt welds between them. Each weld shrinks across the seam, so along the length of the beam. The first parts out of the fixture are 3 mm short. The process engineer works it out: 3 mm / 6 welds = 0.5 mm shrinkage per weld.\n\nThe fix: adjust the fixture and the saw lengths so the beam is 3 mm longer before welding, and fix the welding sequence, from the centre to the ends, so the shrinkage is the same every time.\n\nAfter the change he measures five beams: all within ±1 mm.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 2-metre beam is built from seven pieces, with six butt welds between them. Each weld shrinks across the seam, so along the length of the beam. The first parts out of the fixture are 3 mm short. The process engineer works it out: 3 mm / 6 welds = 0.5 mm shrinkage per weld.\n\nThe fix: adjust the fixture and the saw lengths so the beam is 3 mm longer before welding, and fix the welding sequence, from the centre to the ends, so the shrinkage is the same every time.\n\nAfter the change he measures five beams: all within ±1 mm.',
-      },
       said: 'What welders say: “Start at one end and weld straight through, and it pulls crooked. Tack first, then from the middle outwards, alternating sides.”',
       recall: [
         {
-          q: 'A beam with four butt welds comes out of the fixture 2 mm short. How much shrinkage is that per weld, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '2 mm / 4 welds = 0.5 mm per weld.',
+          q: 'A robot welds blind. What happens if the seam lies slightly shifted?',
+          options: [
+            'The arc misses, because the robot follows fixed points',
+            'The robot corrects the seam by itself with the wire',
+            'The arc follows the seam because the metal is warm',
+            'The program stops because the current drops',
+          ],
+          answer: 'The arc misses, because the robot follows fixed points',
+          why: 'A robot follows the programmed points and does not see the seam unless there is a sensor. If the seam lies more than half a wire diameter off, the arc misses.',
         },
         {
-          q: 'The wire diameter is 1.0 mm. Rule of thumb: the seam must be within half the wire diameter. What is the allowed deviation, plus or minus, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '1.0 / 2 = 0.5 mm, so ±0.5 mm.',
+          q: 'What do the stops and clamps of a welding fixture do?',
+          options: [
+            'Stops put each part in one place, clamps hold it there',
+            'Stops heat the parts, clamps cool them down',
+            'Stops steer the robot, clamps measure the weld',
+            'Stops hold the wire, clamps the torch',
+          ],
+          answer: 'Stops put each part in one place, clamps hold it there',
+          why: 'Stops put a part in a fixed place according to the 3-2-1 principle, and clamps hold it there during welding.',
         },
         {
           q: 'Why does an engineer prefer a better fixture to seam finding on every part?',
-          options: ['Seam finding does not work on steel', 'Seam finding costs cycle time on every part; a good fixture is a one-off investment', 'A fixture makes the weld stronger', 'Seam finding is banned under EN 1090'],
-          answer: 'Seam finding costs cycle time on every part; a good fixture is a one-off investment',
+          options: [
+            'Seam finding does not work on welded steel plate',
+            'Seam finding costs time per part; a fixture costs once',
+            'A welding fixture makes the weld itself stronger and cleaner',
+            'Seam finding is banned in EN 1090 for robots',
+          ],
+          answer: 'Seam finding costs time per part; a fixture costs once',
           why: 'Every search move costs seconds, again on every part; the fixture is paid for once.',
         },
         {
-          q: 'What is presetting?',
-          options: ['Preheating the weld', 'Setting the parts at an angle beforehand, so the shrinkage pulls them straight', 'Placing a tack weld at the start', 'Programming the robot in advance'],
-          answer: 'Setting the parts at an angle beforehand, so the shrinkage pulls them straight',
+          q: 'When welding a beam, an engineer sets the parts at an angle in advance. What is the purpose of that?',
+          options: [
+            'Heating the weld in advance until it is soft',
+            'The shrinkage then pulls the parts straight',
+            'Placing a tack weld at the start of the seam',
+            'Programming the robot in advance',
+          ],
+          answer: 'The shrinkage then pulls the parts straight',
           why: 'You let the distortion do the work: the shrinkage pulls the part into the desired position.',
+        },
+        {
+          q: 'Which measures reduce distortion when welding a beam? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Welding the welds on one side first',
+            'Tacking the parts beforehand',
+            'Releasing the clamps before welding',
+            'Welding from the middle to the ends',
+          ],
+          answers: ['Tacking the parts beforehand', 'Welding from the middle to the ends'],
+          why: 'Tacking holds the parts in place and welding from the middle to the ends lets the shrinkage cancel out. Welding one side first or loose clamps gives more distortion.',
+        },
+        {
+          q: 'The first beams out of the fixture are always equally short after welding. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Measure the shrinkage and adjust the fixture and saw lengths',
+            'Lower the welding current so the weld shrinks less',
+            'Straighten the beam afterwards with a press',
+            'Add seam finding to the welds',
+          ],
+          answer: 'Measure the shrinkage and adjust the fixture and saw lengths',
+          close: 'Lower the welding current so the weld shrinks less',
+          why: 'A constant deviation is predictable, so you compensate for it in the fixture and the saw lengths. Less current changes the shrinkage little, and straightening afterwards costs time on every part.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each method to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Seam finding', 'Touches the workpiece with the wire beforehand'],
+            ['Seam tracking', 'Corrects during welding via the current'],
+            ['Tacking', 'Fixes the parts beforehand with short welds'],
+            ['Back-step welding', 'Lays short sections against the direction of travel'],
+          ],
+          why: 'Seam finding touches the workpiece before welding, seam tracking corrects during welding, tacking fixes the parts and back-step welding lays short sections against the direction of travel.',
         },
       ],
       situation: {
@@ -4331,16 +4595,30 @@ export default {
       },
       sayIt: 'Explain to a department head in 60 seconds why a welding robot needs a good fixture.',
       terms: [
-        { term: 'Seam finding', def: 'Before welding, the robot touches the workpiece with the wire and shifts the program to match.' },
-        { term: 'Seam tracking', def: 'The robot weaves during welding and corrects on the current, so it stays in the seam.' },
-        { term: 'Tack welding', def: 'Fixing parts beforehand with short welds that hold the gap and resist part of the shrinkage.' },
-        { term: 'Welding sequence', def: 'The fixed order and direction of the welds, chosen so the shrinkage cancels out as much as possible.' },
-        { term: 'Presetting', def: 'Setting parts at an angle beforehand, so the weld shrinkage pulls them straight.' },
+        {
+          term: 'Seam finding',
+          def: 'Before welding, the robot touches the workpiece with the wire and shifts the program to match.',
+        },
+        {
+          term: 'Seam tracking',
+          def: 'The robot weaves during welding and corrects on the current, so it stays in the seam.',
+        },
+        {
+          term: 'Tack welding',
+          def: 'Fixing parts beforehand with short welds that hold the gap and resist part of the shrinkage.',
+        },
+        {
+          term: 'Welding sequence',
+          def: 'The fixed order and direction of the welds, chosen so the shrinkage cancels out as much as possible.',
+        },
+        {
+          term: 'Presetting',
+          def: 'Setting parts at an angle beforehand, so the weld shrinkage pulls them straight.',
+        },
       ],
     },
     {
       id: 'eng.joining.arcon',
-      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Table with the four parts of the cost per metre of weld: labour and machine, wire, gas and power, with what each is built up from.' }],
       gist: 'Duty factor is arc-on time divided by paid time, and labour is almost always the biggest item in the cost per metre of weld.',
       figure: 'eng.joining.cell',
       title: 'Arc-on time and the cost of a metre of weld',
@@ -4352,45 +4630,175 @@ export default {
           why: 'In manual welding the arc often burns only 10 to 30% of the time; the rest is preparing, tacking, grinding, waiting and walking.',
         },
       ],
-      teach: [
-        'Arc-on time is the time the arc is really burning. The rest of the day goes to fetching parts, tacking, grinding, changing wire, waiting for the crane and walking. The operating factor is arc-on time divided by paid time.\n\nIn manual welding it is often 10 to 30%. A robot cell in series reaches much more; suppliers quote up to about 90%. Do not confuse it with the duty cycle of a power source: how many minutes in 10 it may weld at a given current before cooling down.',
-        'The cost per metre of weld has four parts. Labour and machine: arc time per metre divided by the operating factor, times the hourly rate. Wire: weld metal per metre divided by the deposition efficiency, the share of the wire that really ends up in the weld, times the price per kilo. Gas: litres per minute times minutes of arc time. And power, usually the smallest item.\n\nLabour is almost always the biggest item. So a higher operating factor pays more than cheaper wire.',
-        'How do you raise the operating factor? With the same ideas as on a line: parts laid out in a set (kitting), a positioner so the welder does not walk around the workpiece, wire from a drum of hundreds of kilos instead of a 15 kg spool, and tacking in a separate fixture or by a colleague.\n\nAnd keep the weld small. Overwelding, welding bigger than the drawing asks, costs extra time with the square of the throat.',
-        'Measuring has become easy: modern power sources record arc time, current and voltage per weld, and weld data monitoring adds it up per welder, cell or shift. Then you see the operating factor in black and white.\n\nUse that number to improve, not to judge welders: someone grinding and preparing has no arc burning but does necessary work. The right question is: where does the time go that is not arc time?',
+      parts: [
+        {
+          id: 'factor',
+          title: 'The operating factor',
+          teach: [
+            'Arc-on time is the time the arc is really burning. The rest of the day goes to fetching parts, tacking, grinding, changing wire, waiting for the crane and walking. The operating factor is arc-on time divided by paid time.\n\nIn manual welding it is often 10 to 30%. A robot cell in series reaches much more; suppliers quote up to about 90%. Do not confuse it with the duty cycle of a power source: how many minutes in 10 it may weld at a given current before cooling down.',
+          ],
+          why: [
+            'The arc burns for only part of the day, because preparing, grinding and waiting happen without an arc. The operating factor is that part, so a high factor means the paid time is used better.',
+          ],
+          simpler: [
+            'A taxi driver works for a whole shift, but drives with a passenger for only part of that time. The rest goes on waiting and driving around. The operating factor is that part for a welder: how long an arc is really burning.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'The cost per metre of weld',
+          teach: [
+            'The cost per metre of weld has four parts. Labour and machine: arc time per metre divided by the operating factor, times the hourly rate. Wire: weld metal per metre divided by the deposition efficiency, the share of the wire that really ends up in the weld, times the price per kilo. Gas: litres per minute times minutes of arc time. And power, usually the smallest item.\n\nLabour is almost always the biggest item. So a higher operating factor pays more than cheaper wire.',
+          ],
+          why: [
+            'Each item is an amount times a price: time times hourly rate, kilos of wire times price per kilo. An hour of labour and machine costs far more than a kilo of wire, so time per metre weighs most.',
+          ],
+          simpler: [
+            'Baking a cake costs flour and eggs, oven and power, but above all the baker’s hours. In a metre of weld the wire and gas are likewise small, and the time of the welder and the machine weighs the most.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.arcon.costparts',
+              alt: 'Table with the four parts of the cost per metre of weld: labour and machine, wire, gas and power, with what each is built up from.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'raise',
+          title: 'Raising the operating factor',
+          teach: [
+            'How do you raise the operating factor? With the same ideas as on a line: parts laid out in a set (kitting), a positioner so the welder does not walk around the workpiece, wire from a drum of hundreds of kilos instead of a 15 kg spool, and tacking in a separate fixture or by a colleague.\n\nAnd keep the weld small. Overwelding, welding bigger than the drawing asks, costs extra time with the square of the throat.',
+          ],
+          why: [
+            'Every minute not spent on welding pushes the factor down. Preparing, positioning and drums instead of spools remove those minutes, and a smaller weld costs less arc time per metre.',
+          ],
+          simpler: [
+            'A carpenter who lays out his material and tools works faster than if he keeps walking to the van. In welding you likewise remove the time when the arc is not burning, and the share in which it does burn goes up.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'measure',
+          title: 'Measuring to improve',
+          teach: [
+            'Measuring has become easy: modern power sources record arc time, current and voltage per weld, and weld data monitoring adds it up per welder, cell or shift. Then you see the operating factor in black and white.\n\nUse that number to improve, not to judge welders: someone grinding and preparing has no arc burning but does necessary work. The right question is: where does the time go that is not arc time?',
+          ],
+          why: [
+            'A weld data system records arc time, current and voltage per weld, so the operating factor is measurable instead of a guess. The number shows where time is lost, not who works slowly.',
+          ],
+          simpler: [
+            'A step counter shows where your time goes, and you use it to make better use of your time, not to punish someone. You use the operating factor in the same way: to see where the time goes, not to hold welders to account.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hand',
+          title: 'By hand or by robot',
+          example: {
+            kind: 'faded',
+            text: 'An a5 fillet weld needs about 196 grams of weld metal per metre. The arc has to burn for about 2.4 minutes per metre for that, the same by hand and by robot. Manual welding: operating factor of 30% and an hourly rate of €60. Robot cell: 70% and €90 per hour for robot and operator together. Wire costs €2.50 per kilo; the deposition efficiency is 95%.',
+            ask: 'What do labour and wire cost per metre, by hand and by robot?',
+            reveal: 'By hand the labour costs €8.00 per metre, by robot €5.14. Wire costs about €0.52 for both. The robot wins on operating factor, not by welding faster. If it only reaches 40%, it costs €9.00 per metre: more than by hand. Below an operating factor of about 45% the robot is therefore more expensive.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An a5 fillet weld needs about 196 grams of weld metal per metre (see the lesson on welding parameters). At 5 kg per hour deposition, that is 2.4 minutes of arc time per metre; assume the same for hand and robot. Assume also manual welding with an operating factor of 30% and an hourly rate of €60, or a robot cell at 70% and €90 per hour for robot and operator together. Wire costs €2.50 per kilo; deposition efficiency is 95%.',
-        ask: 'What do labour and wire cost per metre, by hand and by robot?',
-        reveal: 'Manual: 2.4 / 0.30 = 8 minutes per metre, × €1 per minute = €8.00. Robot: 2.4 / 0.70 = 3.4 minutes, × €1.50 per minute = €5.14. Wire, the same for both: 0.196 / 0.95 = 0.206 kg × €2.50 = €0.52. The robot wins on operating factor, not by welding faster. If it only reaches 40%, it costs 2.4 / 0.40 × €1.50 = €9.00 per metre: more than by hand. Break-even: 2.4 × €1.50 / €8.00 = 0.45, so below 45% the robot costs more.',
-      },
       said: 'What engineers say: “The robot doesn’t weld faster than Jan, but it isn’t grinding or searching. If it drops below forty-five percent arc-on time, Jan is cheaper.”',
       recall: [
         {
-          q: 'A weld needs 3 minutes of arc time per metre. The operating factor is 25%. How many minutes of paid time does a metre cost?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'min',
-          why: '3 / 0.25 = 12 minutes.',
+          q: 'A weld needs a fixed arc time per metre. What happens to the paid time per metre if the operating factor rises?',
+          options: [
+            'It falls, because you divide by a larger factor',
+            'It rises, because the arc burns longer per hour',
+            'It stays the same, because the arc time is fixed',
+            'It doubles if the factor rises by half',
+          ],
+          answer: 'It falls, because you divide by a larger factor',
+          why: 'Paid time is arc time divided by the operating factor. With the same arc time and a larger factor, less paid time is left per metre.',
         },
         {
-          q: 'A weld needs 300 grams of weld metal per metre. Deposition efficiency is 90% and wire costs €3 per kg. What does the wire cost per metre, in euros?',
-          number: 1,
-          tolerance: 0.02,
-          unit: '€',
-          why: '0.300 / 0.90 = 0.333 kg; × €3 = €1.00.',
+          q: 'The deposition efficiency of a wire falls from ninety to eighty percent. What happens to the wire cost per metre of weld?',
+          options: [
+            'They rise, because more wire is needed',
+            'They fall, because less wire goes into the weld',
+            'They stay the same, because the weld is equally large',
+            'They fall, because the wire gets cheaper',
+          ],
+          answer: 'They rise, because more wire is needed',
+          why: 'The efficiency is the part of the wire that ends up in the weld. If less ends up there, you must buy more wire for the same amount of weld metal.',
         },
         {
           q: 'What is usually the biggest item in the cost per metre of weld?',
-          options: ['Wire', 'Shielding gas', 'Power', 'Labour and machine time'],
-          answer: 'Labour and machine time',
+          options: [
+            'The wire per metre of weld',
+            'The shielding gas per metre',
+            'The power of the power source',
+            'Labour and machine time per metre',
+          ],
+          answer: 'Labour and machine time per metre',
           why: 'Paid time per metre is arc time divided by the operating factor, and it weighs far more than wire or gas.',
         },
         {
           q: 'A power source has a 60% duty cycle at 300 A. What does that mean?',
-          options: ['It may weld at 300 A for six minutes in every ten, then it must cool down', 'The welder reaches 60% arc-on time', 'It delivers 60% of 300 A', 'It switches off after 60 minutes'],
-          answer: 'It may weld at 300 A for six minutes in every ten, then it must cool down',
+          options: [
+            'The welder reaches sixty percent arc-on time',
+            'It may weld at 300 A for six of the ten minutes',
+            'It delivers sixty percent of the 300 A',
+            'It switches off after sixty minutes of welding',
+          ],
+          answer: 'It may weld at 300 A for six of the ten minutes',
           why: 'Duty cycle is a property of the power source over a 10-minute cycle, not a measure of productivity.',
+        },
+        {
+          q: 'What raises the operating factor of a welder? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Using wire from a small spool',
+            'Laying out the parts in a kit',
+            'Making the weld larger than the drawing asks',
+            'Using a positioner to turn the workpiece',
+          ],
+          answers: ['Laying out the parts in a kit', 'Using a positioner to turn the workpiece'],
+          why: 'Kitting and a positioner remove time in which the arc does not burn. A small spool means more wire changes and an oversized weld more time.',
+        },
+        {
+          q: 'Why do you use the operating factor to improve and not to hold welders to account?',
+          options: [
+            'Grinding and preparing is necessary work without a burning arc',
+            'The welder cannot measure the operating factor himself',
+            'A high operating factor means a bad weld',
+            'The number does not change if the welder works faster',
+          ],
+          answer: 'Grinding and preparing is necessary work without a burning arc',
+          why: 'A welder who grinds or prepares does necessary work but lets no arc burn. The good question is where the time goes that is not arc time.',
+        },
+        {
+          q: 'A robot cell reaches only forty percent operating factor. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'First find out where the other time goes',
+            'Make the robot weld faster per part',
+            'Replace the robot with welders by hand',
+            'Lower the hourly rate of the robot cell',
+          ],
+          answer: 'First find out where the other time goes',
+          close: 'Make the robot weld faster per part',
+          why: 'The factor is low because of time without an arc, such as loading, waiting and changing. Welding faster does not change that, so you first find out where that time goes.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its meaning.',
+          kind: 'match',
+          pairs: [
+            ['Operating factor', 'Arc-on time divided by paid time'],
+            ['Duty cycle', 'How long a power source may weld per cycle before it cools down'],
+            ['Deposition efficiency', 'The part of the wire that ends up in the weld'],
+            ['Overwelding', 'Making a weld larger than the drawing asks'],
+          ],
+          why: 'The operating factor is about the paid time, the duty cycle about the power source, the efficiency about the wire and overwelding about a weld that is too large.',
         },
       ],
       situation: {
@@ -4405,16 +4813,30 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why arc-on time says more than travel speed.',
       terms: [
-        { term: 'Arc-on time', def: 'The time the welding arc is really burning.' },
-        { term: 'Operating factor', def: 'Arc-on time divided by paid time; often 10 to 30% in manual welding.' },
-        { term: 'Duty cycle', def: 'How many minutes in 10 a power source may weld at a given current before it must cool down.' },
-        { term: 'Deposition efficiency', def: 'The share of the wire that really ends up in the weld; the rest is spatter and loss.' },
-        { term: 'Weld data monitoring', def: 'System that collects arc time, current and voltage per weld from the power sources and adds them up.' },
+        {
+          term: 'Arc-on time',
+          def: 'The time the welding arc is really burning.',
+        },
+        {
+          term: 'Operating factor',
+          def: 'Arc-on time divided by paid time; often 10 to 30% in manual welding.',
+        },
+        {
+          term: 'Duty cycle',
+          def: 'How many minutes in 10 a power source may weld at a given current before it must cool down.',
+        },
+        {
+          term: 'Deposition efficiency',
+          def: 'The share of the wire that really ends up in the weld; the rest is spatter and loss.',
+        },
+        {
+          term: 'Weld data monitoring',
+          def: 'System that collects arc time, current and voltage per weld from the power sources and adds them up.',
+        },
       ],
     },
     {
       id: 'eng.joining.weldsystem',
-      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Table with the execution class and the part of ISO 3834 that goes with it: EXC1 part 4, EXC2 part 3, EXC3 and EXC4 part 2.' }],
       gist: 'A weld can only partly be checked afterwards, so standards demand a controlled process: a welding coordinator and an ISO 3834 level per execution class.',
       figure: 'eng.joining.cell',
       title: 'Weld quality as a system: ISO 3834, EN 1090 and the IWE',
@@ -4426,44 +4848,178 @@ export default {
           why: 'EXC1 goes with part 4, EXC2 with part 3, EXC3 and EXC4 with part 2.',
         },
       ],
-      teach: [
-        'A weld can only partly be checked afterwards: even NDT does not see everything. That is why the welding standards demand that the whole process is under control. ISO 3834 sets those quality requirements for fusion welding (welding by melting, such as MAG and TIG) in three levels: part 2 comprehensive, part 3 standard, part 4 elementary. Part 5 lists the standards that go with it.\n\nIt covers everything around the weld: contract review, design, personnel, equipment and maintenance, welding procedures, consumable storage, inspection, nonconformities, calibration and traceability.',
-        'In steel construction the level follows the execution class from EN 1090-2, EXC1 to EXC4: how strict the requirements for a structure are. EXC1 asks for ISO 3834 part 4, EXC2 part 3, EXC3 and EXC4 part 2.\n\nEN 1090-1 governs CE marking of load-bearing steel structures. A notified body certifies the fabricator’s factory production control: its own system that makes sure every product meets the specification. No certificate, no CE marking.',
-        'The key person is the welding coordinator, who is responsible for everything to do with welding. ISO 14731 has three levels of knowledge: comprehensive, specific and basic. In practice the diplomas of the IIW (International Institute of Welding) go with them: IWE (International Welding Engineer), IWT (technologist) and IWS (specialist).\n\nEN 1090-2 sets which level is needed per execution class, steel grade and plate thickness: the heavier the class and the thicker or stronger the steel, the higher.',
-        'What a manager weighs: a higher class opens new markets, such as bridges and heavily loaded structures. But it needs a more comprehensive system, a coordinator at a higher level, stricter quality levels and more NDT. That has to be in every quote.\n\nQuestions to ask: which execution class do we work in, who is the welding coordinator and at what level, when was the last audit, and are welder certificates and welding procedures kept up to date?',
+      parts: [
+        {
+          id: 'why',
+          title: 'A controlled process',
+          teach: [
+            'A weld can only partly be checked afterwards: even NDT does not see everything. That is why the welding standards demand that the whole process is under control. ISO 3834 sets those quality requirements for fusion welding (welding by melting, such as MAG and TIG) in three levels: part 2 comprehensive, part 3 standard, part 4 elementary. Part 5 lists the standards that go with it.\n\nIt covers everything around the weld: contract review, design, personnel, equipment and maintenance, welding procedures, consumable storage, inspection, nonconformities, calibration and traceability.',
+          ],
+          why: [
+            'A weld can only be partly checked afterwards, so the quality has to come from the process. The standard therefore describes everything around the weld, from contract and personnel to equipment, welding procedures and traceability.',
+          ],
+          simpler: [
+            'A baker cannot look inside every loaf, so he watches the ingredients, the oven and his hands. A weld can likewise only be partly checked afterwards, which is why standards demand that the whole process around it is well managed.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'classes',
+          title: 'Execution class and ISO 3834',
+          teach: [
+            'In steel construction the level follows the execution class from EN 1090-2, EXC1 to EXC4: how strict the requirements for a structure are. EXC1 asks for ISO 3834 part 4, EXC2 part 3, EXC3 and EXC4 part 2.\n\nEN 1090-1 governs CE marking of load-bearing steel structures. A notified body certifies the fabricator’s factory production control: its own system that makes sure every product meets the specification. No certificate, no CE marking.',
+          ],
+          why: [
+            'A more heavily loaded structure needs stricter control, so a higher execution class links to a more comprehensive part of ISO 3834. The CE marking depends on a certified factory production control system.',
+          ],
+          simpler: [
+            'A swimming diploma gets harder as the water gets deeper, and the deepest pool needs the strictest diploma. A more heavily loaded steel structure likewise needs a higher execution class and a more comprehensive part of the welding standard.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.weldsystem.classes',
+              alt: 'Table with the execution class and the part of ISO 3834 that goes with it: EXC1 part 4, EXC2 part 3, EXC3 and EXC4 part 2.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'coordinator',
+          title: 'The welding coordinator',
+          teach: [
+            'The key person is the welding coordinator, who is responsible for everything to do with welding. ISO 14731 has three levels of knowledge: comprehensive, specific and basic. In practice the diplomas of the IIW (International Institute of Welding) go with them: IWE (International Welding Engineer), IWT (technologist) and IWS (specialist).\n\nEN 1090-2 sets which level is needed per execution class, steel grade and plate thickness: the heavier the class and the thicker or stronger the steel, the higher.',
+          ],
+          why: [
+            'Someone has to oversee welding procedures, certificates, inspection and deviations, otherwise it stays a set of loose rules. The heavier the class and the stronger or thicker the steel, the more knowledge that person needs.',
+          ],
+          simpler: [
+            'A captain is responsible for everything on board, from the cargo to the crew, and does not have to do everything himself. A welding coordinator is likewise responsible for everything to do with welding, at a level that fits the class.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'manager',
+          title: 'What a higher class costs',
+          teach: [
+            'What a manager weighs: a higher class opens new markets, such as bridges and heavily loaded structures. But it needs a more comprehensive system, a coordinator at a higher level, stricter quality levels and more NDT. That has to be in every quote.\n\nQuestions to ask: which execution class do we work in, who is the welding coordinator and at what level, when was the last audit, and are welder certificates and welding procedures kept up to date?',
+          ],
+          why: [
+            'A higher class opens bridges and heavily loaded structures, but each step needs more system, a higher coordinator, stricter levels and more NDT. That costs money and therefore belongs in the quote.',
+          ],
+          simpler: [
+            'A contractor who takes on a bigger job needs more permits and better people and includes that in his quote. A higher execution class likewise costs more system and supervision, and the customer must see that in the price.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'bridge',
+          title: 'A footbridge in EXC3',
+          example: {
+            kind: 'faded',
+            text: 'A steel fabricator with 14 welders works in EXC2, with ISO 3834-3 and a welding coordinator at the specific level. A customer asks for a footbridge in EXC3. Every welder certificate to ISO 9606-1 must be confirmed by the coordinator every 6 months.',
+            ask: 'What changes in the system, and how many confirmations does the coordinator sign per year?',
+            reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus renewing the certificates every two or three years. Put that in the quote for the bridge.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A steel fabricator with 14 welders works in EXC2, with ISO 3834-3 and a welding coordinator at the specific level. A customer asks for a footbridge in EXC3. Every welder certificate to ISO 9606-1 must be confirmed by the coordinator every 6 months.',
-        ask: 'What changes in the system, and how many confirmations does the coordinator sign per year?',
-        reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus renewing the certificates every two or three years. Put that in the quote for the bridge.',
-      },
       said: 'What engineers say: “EXC3 isn’t just a stricter drawing. It’s 3834-2, an IWE behind the scenes and an auditor who goes through all your paperwork.”',
       recall: [
         {
-          q: 'A company has 22 welders. Each certificate must be confirmed every 6 months. How many confirmations is that per year?',
-          number: 44,
-          tolerance: 0.5,
-          unit: 'confirmations',
-          why: '22 × 2 = 44.',
+          q: 'A steel fabricator hires more welders. Why does the work of the welding coordinator grow with it?',
+          options: [
+            'He confirms the welder certificates regularly',
+            'He has to carry out the welds himself',
+            'More welders require a higher execution class',
+            'He has to train the welders in the shift',
+          ],
+          answer: 'He confirms the welder certificates regularly',
+          why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. He does not have to weld or train people himself.',
         },
         {
           q: 'Which part of ISO 3834 goes with EXC3?',
-          options: ['Part 4: elementary', 'Part 3: standard', 'Part 2: comprehensive', 'Part 5: list of standards'],
+          options: [
+            'Part 4: elementary',
+            'Part 3: standard',
+            'Part 2: comprehensive',
+            'Part 5: list of standards',
+          ],
           answer: 'Part 2: comprehensive',
           why: 'EXC3 and EXC4 need the comprehensive quality requirements of part 2.',
         },
         {
           q: 'What is needed for the CE marking of a load-bearing steel structure?',
-          options: ['An IWE diploma for the managing director', 'A certified factory production control to EN 1090-1', 'An X-ray of every weld', 'Just a drawing with an EXC class'],
-          answer: 'A certified factory production control to EN 1090-1',
+          options: [
+            'An IWE diploma for the managing director of the company',
+            'A certified factory production control',
+            'An X-ray of the welds in the work',
+            'A drawing with the EXC class on it',
+          ],
+          answer: 'A certified factory production control',
           why: 'A notified body must certify the factory production control; otherwise no CE marking may be applied.',
         },
         {
           q: 'Why do the welding standards demand a controlled process rather than only a final inspection?',
-          options: ['Because final inspection is forbidden', 'Because NDT cannot find every defect in a weld', 'Because welders want it', 'Because it is cheaper for the customer'],
-          answer: 'Because NDT cannot find every defect in a weld',
+          options: [
+            'Because final inspection is forbidden for welds',
+            'Because NDT does not find all defects in a weld',
+            'Because welders like it themselves',
+            'Because it is cheaper for the customer',
+          ],
+          answer: 'Because NDT does not find all defects in a weld',
           why: 'A weld cannot be fully checked afterwards; the quality has to come from the process.',
+        },
+        {
+          q: 'Which statements about the welding coordinator are true? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'He must be the welder with the neatest work',
+            'He is responsible for everything around welding',
+            'His level is that of a basic welder',
+            'His level depends on class, steel grade and plate thickness',
+          ],
+          answers: [
+            'He is responsible for everything around welding',
+            'His level depends on class, steel grade and plate thickness',
+          ],
+          why: 'The coordinator is responsible for everything to do with welding, and his level follows from class, steel grade and plate thickness. He does not have to be the best welder.',
+        },
+        {
+          q: 'A steel fabricator wants to quote for a stadium in a high execution class. What is the best first proposal?',
+          kind: 'best',
+          options: [
+            'Quote right away and adjust the system later',
+            'First check which class the stadium needs',
+            'Give the managing director an IWE diploma',
+            'Have the welders get a new certificate',
+          ],
+          answer: 'First check which class the stadium needs',
+          close: 'Give the managing director an IWE diploma',
+          why: 'The class decides the part of ISO 3834, the level of the coordinator and the amount of NDT. Only when you know that can you put the costs in the quote.',
+        },
+        {
+          q: 'Why does a higher execution class give more costs in the quote?',
+          options: [
+            'It comes with a more comprehensive system and more NDT',
+            'The steel price rises as soon as the class is higher',
+            'Welders ask more pay for a higher class',
+            'The customer pays for the inspection of the standard himself',
+          ],
+          answer: 'It comes with a more comprehensive system and more NDT',
+          why: 'A higher class needs a more comprehensive part of ISO 3834, a coordinator at a higher level and more NDT. Each costs time and money and therefore belongs in the quote.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each class to the part of ISO 3834.',
+          kind: 'match',
+          pairs: [
+            ['EXC1', 'Part 4: elementary'],
+            ['EXC2', 'Part 3: standard'],
+            ['EXC3', 'Part 2: comprehensive'],
+            ['CE marking', 'A certified factory production control'],
+          ],
+          why: 'EXC1 goes with part 4, EXC2 with part 3 and EXC3 with part 2. CE marking needs a certified factory production control.',
         },
       ],
       situation: {
@@ -4478,11 +5034,26 @@ export default {
       },
       sayIt: 'Explain to a managing director in 60 seconds what ISO 3834 and EN 1090 ask of a welding company.',
       terms: [
-        { term: 'ISO 3834', def: 'Standard for quality requirements in fusion welding, in levels: part 2 comprehensive, part 3 standard, part 4 elementary.' },
-        { term: 'CE marking', def: 'Declaration that a product meets the European requirements; for load-bearing steel via EN 1090-1.' },
-        { term: 'Notified body', def: 'Government-recognised certification body that, among other things, certifies factory production control.' },
-        { term: 'Factory production control', def: 'A manufacturer’s own system that makes sure every product meets the specification; certified for CE marking.' },
-        { term: 'IWE', def: 'International Welding Engineer: IIW diploma at the highest level of welding coordination.' },
+        {
+          term: 'ISO 3834',
+          def: 'Standard for quality requirements in fusion welding, in levels: part 2 comprehensive, part 3 standard, part 4 elementary.',
+        },
+        {
+          term: 'CE marking',
+          def: 'Declaration that a product meets the European requirements; for load-bearing steel via EN 1090-1.',
+        },
+        {
+          term: 'Notified body',
+          def: 'Government-recognised certification body that, among other things, certifies factory production control.',
+        },
+        {
+          term: 'Factory production control',
+          def: 'A manufacturer’s own system that makes sure every product meets the specification; certified for CE marking.',
+        },
+        {
+          term: 'IWE',
+          def: 'International Welding Engineer: IIW diploma at the highest level of welding coordination.',
+        },
       ],
     },
   ],

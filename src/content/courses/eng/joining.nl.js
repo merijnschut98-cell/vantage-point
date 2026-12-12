@@ -4205,48 +4205,178 @@ export default {
       pre: [
         {
           q: 'Waarom hebben veel lasrobotcellen twee stations?',
-          options: ['Voor twee verschillende lasprocessen', 'Zodat de operator het ene station laadt terwijl de robot op het andere last', 'Als reserve als de robot stuk is', 'Omdat de norm dat eist'],
+          options: [
+            'Voor twee verschillende lasprocessen',
+            'Zodat de operator het ene station laadt terwijl de robot op het andere last',
+            'Als reserve als de robot stuk is',
+            'Omdat de norm dat eist',
+          ],
           answer: 'Zodat de operator het ene station laadt terwijl de robot op het andere last',
           why: 'Dan gebeuren laden en lassen tegelijk, en hoeft de robot niet op de mens te wachten.',
         },
       ],
-      teach: [
-        'Een lasrobotcel is een afgeschermde ruimte waarin een robot last. Het hart is een robotarm met zes assen (six-axis robot), met een MAG-toorts op de pols. Erachter staan de stroombron (power source) en het draadaanvoerapparaat (wire feeder), dat de draad van een haspel of vat naar de toorts duwt.\n\nDe robot volgt een programma: een reeks punten, met per las de instellingen, zoals draadsnelheid en lassnelheid.',
-        'Het werkstuk zit in een lasmal: een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt. De mal staat vaak op een positioner: een draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen, de makkelijkste en snelste positie.\n\nVeel cellen hebben twee stations, of een draaitafel met twee kanten: de operator laadt de ene kant terwijl de robot op de andere last.',
-        'Naast de robot staat een toortsreiniging: een station waar de robot om de paar stukken de spatten, vastgekoekte metaaldruppels, uit het gasmondstuk laat ruimen, er anti-spatvloeistof op laat spuiten en de draad op lengte laat knippen. Zonder die reiniging raakt de gasstroom verstoord, en krijg je porositeit: gasbelletjes in de las.\n\nLassen geeft rook en fel uv-licht. Afzuiging boven de cel of aan de toorts haalt de lasrook weg; lasgordijnen of dichte panelen houden het licht binnen.',
-        'Veiligheid: een hek rond de cel, deuren met een schakelaar die de robot stopt, en bij het laadstation een lichtscherm: een gordijn van onzichtbare lichtstralen. Breekt iemand een straal, dan stopt de beweging aan die kant.\n\nWat een consultant hier meet: hoeveel van de cyclustijd brandt de boog echt, hoe lang laadt de operator, en wacht de robot op de mens of de mens op de robot?',
+      parts: [
+        {
+          id: 'robot',
+          title: 'De robot en zijn voeding',
+          teach: [
+            'Een lasrobotcel is een afgeschermde ruimte waarin een robot last. Het hart is een robotarm met zes assen (six-axis robot), met een MAG-toorts op de pols. Erachter staan de stroombron (power source) en het draadaanvoerapparaat (wire feeder), dat de draad van een haspel of vat naar de toorts duwt.\n\nDe robot volgt een programma: een reeks punten, met per las de instellingen, zoals draadsnelheid en lassnelheid.',
+          ],
+          why: [
+            'Een robotarm met meerdere scharnieren brengt de toorts in elke stand bij de naad, terwijl de stroombron en het draadaanvoerapparaat stroom en draad leveren. Het programma legt de instellingen vast, dus elke las wordt hetzelfde gemaakt.',
+          ],
+          simpler: [
+            'Een bureaulamp met scharnieren kan in elke richting wijzen en blijft staan zoals jij hem zet. Een robotarm doet dat met een lastoorts: de scharnieren brengen de toorts in elke stand bij de naad, en het programma onthoudt de plekken.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'stations',
+          title: 'Mal, positioner en stations',
+          teach: [
+            'Het werkstuk zit in een lasmal: een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt. De mal staat vaak op een positioner: een draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen, de makkelijkste en snelste positie.\n\nVeel cellen hebben twee stations, of een draaitafel met twee kanten: de operator laadt de ene kant terwijl de robot op de andere last.',
+          ],
+          why: [
+            'De robot last op de ene kant, terwijl de operator aan de andere kant het werkstuk uitneemt en een nieuw in de mal legt. Zo gaan laden en lassen tegelijk, en de cyclustijd is de langste van de twee.',
+          ],
+          simpler: [
+            'Bij de kapper zit de volgende klant al klaar terwijl de kapper de vorige nog knipt. Zo verlies je geen tijd met wisselen. Een cel met twee kanten werkt zo: de robot last aan de ene kant en de operator laadt aan de andere, en de langste van die twee bepaalt het tempo.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'clean',
+          title: 'Toortsreiniging en afzuiging',
+          teach: [
+            'Naast de robot staat een toortsreiniging: een station waar de robot om de paar stukken de spatten, vastgekoekte metaaldruppels, uit het gasmondstuk laat ruimen, er anti-spatvloeistof op laat spuiten en de draad op lengte laat knippen. Zonder die reiniging raakt de gasstroom verstoord, en krijg je porositeit: gasbelletjes in de las.\n\nLassen geeft rook en fel uv-licht. Afzuiging boven de cel of aan de toorts haalt de lasrook weg; lasgordijnen of dichte panelen houden het licht binnen.',
+          ],
+          why: [
+            'Spatten blijven plakken in het gasmondstuk en verstoren de gasstroom, en dan komt lucht bij het smeltbad en ontstaan poriën. Een vast reinigingsstation haalt ze weg voordat dat gebeurt.',
+          ],
+          simpler: [
+            'Een koffiezetapparaat verstopt als je het nooit ontkalkt, en dan loopt het water scheef en komt er geen goede koffie uit. Zo raakt een gasmondstuk vol spatten, en dan stroomt het gas niet goed meer. Een vast schoonmaakmoment voorkomt dat.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'safety',
+          title: 'Hekken en lichtschermen',
+          teach: [
+            'Veiligheid: een hek rond de cel, deuren met een schakelaar die de robot stopt, en bij het laadstation een lichtscherm: een gordijn van onzichtbare lichtstralen. Breekt iemand een straal, dan stopt de beweging aan die kant.\n\nWat een consultant hier meet: hoeveel van de cyclustijd brandt de boog echt, hoe lang laadt de operator, en wacht de robot op de mens of de mens op de robot?',
+          ],
+          why: [
+            'Een bewegende robot kan een mens ernstig raken, dus een hek en deurschakelaars stoppen de robot zodra iemand de cel in wil. Bij het laadstation breekt een lichtscherm de beweging aan die kant af.',
+          ],
+          simpler: [
+            'Een liftdeur gaat niet dicht als er een been tussen zit, en de lift beweegt niet zolang de deur openstaat. Zo stopt een lasrobotcel zodra een deur opengaat of een lichtstraal wordt doorbroken, voordat iemand de robot kan raken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'bed',
+          title: 'Frames voor bedbodems',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een cel last frames voor bedbodems. De robot last 6 minuten per frame. De operator heeft 4 minuten nodig om een frame uit te nemen en een nieuw in te leggen. Het draaien van de tafel kost 0,3 minuten.\n\nMet één station wacht de robot tijdens het laden: 6 + 4 = 10 minuten per frame, dus 6 frames per uur. Met twee stations laadt de operator terwijl de robot last: 6 + 0,3 = 6,3 minuten per frame, en 60 / 6,3 = 9,5 frames per uur.\n\nDat is zo’n 59% meer output met dezelfde robot. Duurt het laden langer dan het lassen, dan wacht de robot op de operator en helpt een tweede station niet meer.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een cel last frames voor bedbodems. De robot last 6 minuten per frame. De operator heeft 4 minuten nodig om een frame uit te nemen en een nieuw in te leggen. Het draaien van de tafel kost 0,3 minuten.\n\nMet één station wacht de robot tijdens het laden: 6 + 4 = 10 minuten per frame, dus 6 frames per uur. Met twee stations laadt de operator terwijl de robot last: 6 + 0,3 = 6,3 minuten per frame, en 60 / 6,3 = 9,5 frames per uur.\n\nDat is zo’n 59% meer output met dezelfde robot. Duurt het laden langer dan het lassen, dan wacht de robot op de operator en helpt een tweede station niet meer.',
-      },
       said: 'Wat operators zeggen: “Ik ben eerder klaar met laden dan hij met lassen. In die minuten pak ik de nabewerking van het vorige frame.”',
       recall: [
         {
-          q: 'Een robot last 5 minuten per stuk, de operator laadt in 3 minuten, en de tafel draait in 0,5 minuten. De cel heeft twee stations. Hoeveel minuten duurt een cyclus per stuk?',
-          number: 5.5,
-          tolerance: 0.05,
-          unit: 'min',
-          why: 'Laden gebeurt tijdens het lassen, en 3 is minder dan 5: 5 + 0,5 = 5,5 minuten.',
+          q: 'Een cel met twee stations last langer per stuk dan de operator nodig heeft om te laden. Wat bepaalt de cyclustijd per stuk?',
+          options: [
+            'De lastijd plus het draaien van de tafel',
+            'De lastijd plus de laadtijd van de operator',
+            'De laadtijd van de operator zelf',
+            'De laadtijd min de lastijd van de cel',
+          ],
+          answer: 'De lastijd plus het draaien van de tafel',
+          why: 'Laden gebeurt tijdens het lassen, dus het kost geen extra tijd zolang het korter duurt. Alleen het draaien van de tafel komt bij de lastijd.',
         },
         {
-          q: 'Dezelfde cel met maar één station: 5 minuten lassen plus 3 minuten laden. Hoeveel stuks per uur?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'stuks/uur',
-          why: '5 + 3 = 8 minuten per stuk; 60 / 8 = 7,5 stuks per uur.',
+          q: 'Dezelfde cel zou maar een station hebben. Waarom daalt dan de output per uur?',
+          options: [
+            'De robot wacht tijdens het laden van het stuk',
+            'De robot last trager met een enkel station',
+            'De operator mag niet laden tijdens het lassen',
+            'De tafel kan niet meer draaien met een station',
+          ],
+          answer: 'De robot wacht tijdens het laden van het stuk',
+          why: 'Met een station staat de robot stil terwijl de operator laadt. De cyclustijd is dan de lastijd plus de laadtijd in plaats van de langste van de twee.',
         },
         {
           q: 'Wat doet een toortsreiniging?',
-          options: ['De robot kalibreren', 'Spatten uit het gasmondstuk ruimen, anti-spatvloeistof spuiten en de draad op lengte knippen', 'De lasrook afzuigen', 'De werkstukken ontvetten'],
-          answer: 'Spatten uit het gasmondstuk ruimen, anti-spatvloeistof spuiten en de draad op lengte knippen',
+          options: [
+            'De robot opnieuw kalibreren na een storing',
+            'Het mondstuk reinigen en de draad knippen',
+            'De lasrook boven de cel afzuigen',
+            'De werkstukken ontvetten voor het lassen',
+          ],
+          answer: 'Het mondstuk reinigen en de draad knippen',
           why: 'Een schoon mondstuk houdt de gasstroom goed en voorkomt porositeit.',
         },
         {
           q: 'Waarvoor dient een positioner?',
-          options: ['Het werkstuk draaien zodat de robot zoveel mogelijk vlak kan lassen', 'De robot naar de volgende cel rijden', 'De draad op de juiste plek houden', 'Het lichtscherm uitlijnen'],
-          answer: 'Het werkstuk draaien zodat de robot zoveel mogelijk vlak kan lassen',
+          options: [
+            'Het werkstuk draaien, zodat de robot vlak last',
+            'De robot naar de volgende cel verplaatsen',
+            'De draad naar de toorts blijven duwen',
+            'Het lichtscherm van het laadstation uitlijnen',
+          ],
+          answer: 'Het werkstuk draaien, zodat de robot vlak last',
           why: 'Vlak lassen is het makkelijkst en snelst; de positioner brengt elke naad in die stand.',
+        },
+        {
+          q: 'Welke voorzieningen horen bij de veiligheid van een lasrobotcel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een extra stroombron naast de robot',
+            'Een hek met deuren die de robot stoppen',
+            'Een lasgordijn zonder schakelaar',
+            'Een lichtscherm bij het laadstation',
+          ],
+          answers: ['Een hek met deuren die de robot stoppen', 'Een lichtscherm bij het laadstation'],
+          why: 'Een hek met deurschakelaars en een lichtscherm stoppen de robot als iemand erbij komt. Een extra stroombron of een gordijn zonder schakelaar beschermt niemand tegen de robotarm.',
+        },
+        {
+          q: 'Een cel met twee stations krijgt een onderdeel waarvan het laden langer duurt dan het lassen. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'Het laden verkorten, want de operator remt',
+            'Een derde station bijplaatsen bij de cel',
+            'De lassnelheid van de robot in de cel verhogen',
+            'De toortsreiniging vaker laten lopen tijdens het laden',
+          ],
+          answer: 'Het laden verkorten, want de operator remt',
+          close: 'Een derde station bijplaatsen bij de cel',
+          why: 'Nu bepaalt het laden het tempo en wacht de robot op de operator. Sneller lassen of vaker reinigen verandert dat niet, en een extra station helpt niet als het laden de langste stap blijft.',
+        },
+        {
+          q: 'Welk onderdeel van de cel duwt de draad van de haspel naar de toorts?',
+          options: [
+            'De stroombron naast de robot',
+            'Het draadaanvoerapparaat van de robot',
+            'De toortsreiniging naast de robot',
+            'De positioner onder het werkstuk',
+          ],
+          answer: 'Het draadaanvoerapparaat van de robot',
+          why: 'Het draadaanvoerapparaat trekt de draad van de haspel of het vat en duwt hem door de toorts. De stroombron levert alleen de stroom.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Draadaanvoerapparaat', 'Duwt de draad naar de toorts'],
+            ['Positioner', 'Draait het werkstuk zodat de robot vlak last'],
+            ['Toortsreiniging', 'Ruimt spatten en knipt de draad op lengte'],
+            ['Lichtscherm', 'Stopt de beweging als een straal wordt doorbroken'],
+          ],
+          why: 'Het draadaanvoerapparaat duwt de draad, de positioner draait het werkstuk, de toortsreiniging ruimt spatten en het lichtscherm stopt de beweging.',
         },
       ],
       situation: {
@@ -4261,11 +4391,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit wat er in een lasrobotcel staat en waarom twee stations vaak lonen.',
       terms: [
-        { term: 'Lasmal', def: 'Opspanmal met aanslagen en klemmen die alle delen van een laswerkstuk op de juiste plek houdt.' },
-        { term: 'Positioner', def: 'Draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen.' },
-        { term: 'Toortsreiniging', def: 'Station waar de robot het gasmondstuk laat schoonmaken, anti-spat laat spuiten en de draad laat knippen.' },
-        { term: 'Afzuiging', def: 'Systeem dat lasrook bij de toorts of boven de cel weghaalt.' },
-        { term: 'Lichtscherm', def: 'Gordijn van onzichtbare lichtstralen; wie het onderbreekt, stopt de robotbeweging aan die kant.' },
+        {
+          term: 'Lasmal',
+          def: 'Opspanmal met aanslagen en klemmen die alle delen van een laswerkstuk op de juiste plek houdt.',
+        },
+        {
+          term: 'Positioner',
+          def: 'Draai- of kanteltafel die het werkstuk zo draait dat de robot zoveel mogelijk vlak kan lassen.',
+        },
+        {
+          term: 'Toortsreiniging',
+          def: 'Station waar de robot het gasmondstuk laat schoonmaken, anti-spat laat spuiten en de draad laat knippen.',
+        },
+        {
+          term: 'Afzuiging',
+          def: 'Systeem dat lasrook bij de toorts of boven de cel weghaalt.',
+        },
+        {
+          term: 'Lichtscherm',
+          def: 'Gordijn van onzichtbare lichtstralen; wie het onderbreekt, stopt de robotbeweging aan die kant.',
+        },
       ],
     },
     {
@@ -4277,48 +4422,167 @@ export default {
       pre: [
         {
           q: 'Een robot last een hoeklas met draad van 1,2 mm. Hoe nauwkeurig moet de naad ongeveer op zijn plek liggen?',
-          options: ['Op zo’n 5 mm', 'Op zo’n ±0,6 mm, een halve draaddiameter', 'Maakt niet uit, de robot ziet het', 'Op 0,01 mm'],
+          options: [
+            'Op zo’n 5 mm',
+            'Op zo’n ±0,6 mm, een halve draaddiameter',
+            'Maakt niet uit, de robot ziet het',
+            'Op 0,01 mm',
+          ],
           answer: 'Op zo’n ±0,6 mm, een halve draaddiameter',
           why: 'Een vuistregel uit de robotlaspraktijk: binnen ongeveer een halve draaddiameter, anders mist de boog de naad. Sensoren vangen meer af.',
         },
       ],
-      teach: [
-        'Een robot last blind: hij gaat naar de geprogrammeerde punten. Ligt de naad ernaast, dan mist de boog. Een vuistregel: de naad moet binnen zo’n halve draaddiameter liggen, bij draad van 1,2 mm dus ±0,6 mm.\n\nDaarom draait robotlassen om de mal en om maatvaste onderdelen. De lasmal heeft aanslagen die elk deel op één plek leggen, volgens het 3-2-1-principe (zes steunpunten die het deel helemaal vastleggen), en klemmen die het daar houden.',
-        'Wat de mal niet vangt, vangt de robot met sensoren. Naadzoeken: vóór het lassen tikt de draad, onder spanning, het werkstuk op een paar punten aan, en het programma schuift mee. Naadvolgen tijdens het lassen: de robot pendelt een beetje (weaving: heen en weer zwaaien) en leest aan de stroom of hij te dicht bij de ene of de andere wand zit.\n\nBeide kosten cyclustijd op elk stuk. Een goede mal en goede onderdelen zijn bijna altijd goedkoper.',
-        'Lassen vervormt: het lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten zet de delen vooraf vast met korte lasjes. Die houden de spleet gelijk en weerstaan een deel van de krimp.\n\nDe lasvolgorde is de tweede knop: symmetrisch om het midden lassen, van het midden naar de vrije uiteinden, in korte stukken. Bij terugstaplassen (back-step welding) leg je korte stukken tegen de looprichting in. Het doel: de krimpkrachten elkaar zoveel mogelijk laten opheffen.',
-        'Voorzetten is de derde knop: de delen vooraf scheef zetten, zodat de krimp ze recht trekt. Hoeveel, bepaal je met proefstukken; ook TWI noemt het vooraf lastig te voorspellen.\n\nVeel inklemmen heeft een prijs: het werkstuk blijft recht, maar de spanning blijft erin en kan later scheuren of vervormen bij het verspanen. Vraag bij vervorming: wat zegt de meting van de eerste stukken, en is de volgorde vastgelegd in het robotprogramma en de lasmethode?',
+      parts: [
+        {
+          id: 'tolerance',
+          title: 'De naad op de juiste plek',
+          teach: [
+            'Een robot last blind: hij gaat naar de geprogrammeerde punten. Ligt de naad ernaast, dan mist de boog. Een vuistregel: de naad moet binnen zo’n halve draaddiameter liggen, bij draad van 1,2 mm dus ±0,6 mm.\n\nDaarom draait robotlassen om de mal en om maatvaste onderdelen. De lasmal heeft aanslagen die elk deel op één plek leggen, volgens het 3-2-1-principe (zes steunpunten die het deel helemaal vastleggen), en klemmen die het daar houden.',
+          ],
+          why: [
+            'De boog is niet breder dan de draad, dus ligt de naad meer dan een halve draaddiameter ernaast, dan mist hij. Een robot corrigeert niet zelf, dus de mal moet de delen op hun plek leggen.',
+          ],
+          simpler: [
+            'Wie met een stift een lijn volgt op de tast, haalt het niet als de lijn te ver naast de stift ligt. Een robot last zo blind: hij gaat naar een vast punt, dus moeten de onderdelen precies op hun plek liggen. Een mal legt elk deel vast.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'sensors',
+          title: 'Naadzoeken kost tijd',
+          teach: [
+            'Wat de mal niet vangt, vangt de robot met sensoren. Naadzoeken: vóór het lassen tikt de draad, onder spanning, het werkstuk op een paar punten aan, en het programma schuift mee. Naadvolgen tijdens het lassen: de robot pendelt een beetje (weaving: heen en weer zwaaien) en leest aan de stroom of hij te dicht bij de ene of de andere wand zit.\n\nBeide kosten cyclustijd op elk stuk. Een goede mal en goede onderdelen zijn bijna altijd goedkoper.',
+          ],
+          why: [
+            'Een sensor meet waar de naad echt ligt en corrigeert het programma, maar dat kost bij elk stuk tijd. Een mal die de delen goed legt, kost eenmalig geld en geen cyclustijd.',
+          ],
+          simpler: [
+            'Een wandelaar die bij elke kruising de kaart bekijkt, loopt langzamer dan iemand die de route kent. Naadzoeken is die kaart: de robot controleert bij elk stuk eerst de naad, wat tijd kost. Een goede mal is de bekende route.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'tack',
+          title: 'Hechten en lasvolgorde',
+          teach: [
+            'Lassen vervormt: het lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten zet de delen vooraf vast met korte lasjes. Die houden de spleet gelijk en weerstaan een deel van de krimp.\n\nDe lasvolgorde is de tweede knop: symmetrisch om het midden lassen, van het midden naar de vrije uiteinden, in korte stukken. Bij terugstaplassen (back-step welding) leg je korte stukken tegen de looprichting in. Het doel: de krimpkrachten elkaar zoveel mogelijk laten opheffen.',
+          ],
+          why: [
+            'Lasmetaal krimpt bij afkoelen en trekt de delen mee. Hechten houdt de delen vast en gelijk, en een symmetrische volgorde laat de krimp aan beide kanten tegen elkaar werken.',
+          ],
+          simpler: [
+            'Als je een laken opspant, trek je tegelijk aan tegenover elkaar liggende hoeken, zodat het niet scheef trekt. Zo las je symmetrisch om het midden, en de hechtlassen houden de hoeken eerst op hun plek.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'preset',
+          title: 'Voorzetten',
+          teach: [
+            'Voorzetten is de derde knop: de delen vooraf scheef zetten, zodat de krimp ze recht trekt. Hoeveel, bepaal je met proefstukken; ook TWI noemt het vooraf lastig te voorspellen.\n\nVeel inklemmen heeft een prijs: het werkstuk blijft recht, maar de spanning blijft erin en kan later scheuren of vervormen bij het verspanen. Vraag bij vervorming: wat zegt de meting van de eerste stukken, en is de volgorde vastgelegd in het robotprogramma en de lasmethode?',
+          ],
+          why: [
+            'Als de krimp de delen altijd dezelfde kant op trekt, zet je ze vooraf de andere kant op. Na het afkoelen trekt de krimp ze recht, en de juiste hoek vind je met proefstukken.',
+          ],
+          simpler: [
+            'Iemand die een haag knipt die altijd naar links groeit, knipt hem een beetje naar rechts: na de groei staat hij recht. Zo gaat het ook bij lassen: je zet de delen vooraf scheef en de krimp trekt ze recht.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'beam',
+          title: 'Een ligger die te kort uitkomt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een ligger van 2 meter is opgebouwd uit zeven delen, met zes stompe lassen ertussen. Elke las krimpt dwars op de naad, dus in de lengte van de ligger. De eerste stukken uit de mal zijn 3 mm te kort. De procesengineer rekent: 3 mm / 6 lassen = 0,5 mm krimp per las.\n\nDe oplossing: de mal en de zaaglengtes zo aanpassen dat de ligger vóór het lassen 3 mm langer is, en de lasvolgorde vastleggen, van het midden naar de uiteinden, zodat de krimp elke keer gelijk is.\n\nNa de aanpassing meet hij vijf liggers: allemaal binnen ±1 mm.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ligger van 2 meter is opgebouwd uit zeven delen, met zes stompe lassen ertussen. Elke las krimpt dwars op de naad, dus in de lengte van de ligger. De eerste stukken uit de mal zijn 3 mm te kort. De procesengineer rekent: 3 mm / 6 lassen = 0,5 mm krimp per las.\n\nDe oplossing: de mal en de zaaglengtes zo aanpassen dat de ligger vóór het lassen 3 mm langer is, en de lasvolgorde vastleggen, van het midden naar de uiteinden, zodat de krimp elke keer gelijk is.\n\nNa de aanpassing meet hij vijf liggers: allemaal binnen ±1 mm.',
-      },
       said: 'Wat lassers zeggen: “Als je aan één kant begint en doorlast, trekt hij krom. Eerst hechten, dan vanuit het midden naar buiten, om en om.”',
       recall: [
         {
-          q: 'Een ligger met vier stompe lassen komt 2 mm te kort uit de mal. Hoeveel krimp is dat per las, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '2 mm / 4 lassen = 0,5 mm per las.',
+          q: 'Een robot last blind. Wat gebeurt er als de naad iets verschoven ligt?',
+          options: [
+            'De boog mist de naad, want de robot volgt vaste punten',
+            'De robot corrigeert de naad vanzelf met de draad',
+            'De boog volgt de naad omdat het metaal warm is',
+            'Het programma stopt omdat de stroom daalt',
+          ],
+          answer: 'De boog mist de naad, want de robot volgt vaste punten',
+          why: 'Een robot volgt de geprogrammeerde punten en ziet de naad niet, tenzij er een sensor is. Ligt de naad meer dan een halve draaddiameter ernaast, dan mist de boog.',
         },
         {
-          q: 'De draaddiameter is 1,0 mm. Vuistregel: de naad moet binnen een halve draaddiameter liggen. Wat is de toelaatbare afwijking, plus of min, in mm?',
-          number: 0.5,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '1,0 / 2 = 0,5 mm, dus ±0,5 mm.',
+          q: 'Wat doen de aanslagen en klemmen van een lasmal?',
+          options: [
+            'Aanslagen leggen elk deel op een plek, klemmen houden het daar',
+            'Aanslagen verwarmen de delen, klemmen koelen ze af',
+            'Aanslagen sturen de robot, klemmen meten de las',
+            'Aanslagen houden de draad, klemmen de toorts',
+          ],
+          answer: 'Aanslagen leggen elk deel op een plek, klemmen houden het daar',
+          why: 'Aanslagen leggen een deel op een vaste plek volgens het 3-2-1-principe, en klemmen houden het daar tijdens het lassen.',
         },
         {
           q: 'Waarom kiest een engineer liever een betere mal dan naadzoeken op elk stuk?',
-          options: ['Naadzoeken werkt niet op staal', 'Naadzoeken kost op elk stuk cyclustijd; een goede mal is een eenmalige investering', 'Een mal maakt de las sterker', 'Naadzoeken is verboden in EN 1090'],
-          answer: 'Naadzoeken kost op elk stuk cyclustijd; een goede mal is een eenmalige investering',
+          options: [
+            'Naadzoeken werkt niet op gelaste staalplaat',
+            'Naadzoeken kost tijd per stuk; een mal kost eenmalig',
+            'Een lasmal maakt de las zelf sterker en zuiverder',
+            'Naadzoeken is verboden in EN 1090 voor robots',
+          ],
+          answer: 'Naadzoeken kost tijd per stuk; een mal kost eenmalig',
           why: 'Elke zoekbeweging kost seconden, bij elk stuk opnieuw; de mal betaal je één keer.',
         },
         {
-          q: 'Wat is voorzetten?',
-          options: ['De las vooraf verwarmen', 'De delen vooraf scheef zetten, zodat de krimp ze recht trekt', 'Een hechtlas aan het begin zetten', 'De robot vooraf programmeren'],
-          answer: 'De delen vooraf scheef zetten, zodat de krimp ze recht trekt',
+          q: 'Bij het lassen van een ligger zet een engineer de delen vooraf scheef. Wat is het doel daarvan?',
+          options: [
+            'De las vooraf verwarmen tot hij zacht is',
+            'De krimp trekt de delen daarna recht',
+            'Een hechtlas aan het begin van de naad plaatsen',
+            'De robot vooraf laten programmeren',
+          ],
+          answer: 'De krimp trekt de delen daarna recht',
           why: 'Je laat de vervorming het werk doen: de krimp trekt het deel naar de gewenste stand.',
+        },
+        {
+          q: 'Welke maatregelen verkleinen vervorming bij het lassen van een ligger? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Eerst de lassen aan een kant lassen',
+            'De delen vooraf hechten',
+            'De klemmen voor het lassen losmaken',
+            'Van het midden naar de uiteinden lassen',
+          ],
+          answers: ['De delen vooraf hechten', 'Van het midden naar de uiteinden lassen'],
+          why: 'Hechten houdt de delen op hun plek en lassen van het midden naar de uiteinden laat de krimp elkaar opheffen. Eerst een kant lassen of losse klemmen geeft juist meer vervorming.',
+        },
+        {
+          q: 'De eerste liggers uit de mal zijn na het lassen steeds even te kort. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'De krimp meten en de mal en zaaglengtes aanpassen',
+            'De lasstroom verlagen zodat de las minder krimpt',
+            'De ligger achteraf rechtrekken met een pers',
+            'Naadzoeken bij de lassen toevoegen',
+          ],
+          answer: 'De krimp meten en de mal en zaaglengtes aanpassen',
+          close: 'De lasstroom verlagen zodat de las minder krimpt',
+          why: 'Een steeds gelijke afwijking is voorspelbaar, dus je compenseert hem in de mal en de zaaglengtes. Minder stroom verandert de krimp maar weinig, en achteraf richten kost tijd bij elk stuk.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke methode aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Naadzoeken', 'Tikt vooraf met de draad het werkstuk aan'],
+            ['Naadvolgen', 'Stuurt tijdens het lassen bij via de stroom'],
+            ['Hechten', 'Zet de delen vooraf vast met korte lasjes'],
+            ['Terugstaplassen', 'Legt korte stukken tegen de looprichting in'],
+          ],
+          why: 'Naadzoeken tikt het werkstuk aan voor het lassen, naadvolgen stuurt bij tijdens het lassen, hechten zet de delen vast en terugstaplassen legt korte stukken tegen de looprichting in.',
         },
       ],
       situation: {
@@ -4333,16 +4597,30 @@ export default {
       },
       sayIt: 'Leg een afdelingsleider in 60 seconden uit waarom een lasrobot een goede mal nodig heeft.',
       terms: [
-        { term: 'Naadzoeken', def: 'De robot tikt vóór het lassen het werkstuk aan met de draad en schuift het programma mee.' },
-        { term: 'Naadvolgen', def: 'De robot pendelt tijdens het lassen en stuurt bij op de stroom, zodat hij in de naad blijft.' },
-        { term: 'Hechten', def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan.' },
-        { term: 'Lasvolgorde', def: 'De vastgelegde volgorde en richting van de lassen, gekozen zodat de krimp elkaar zoveel mogelijk opheft.' },
-        { term: 'Voorzetten', def: 'Delen vooraf scheef zetten, zodat de laskrimp ze recht trekt.' },
+        {
+          term: 'Naadzoeken',
+          def: 'De robot tikt vóór het lassen het werkstuk aan met de draad en schuift het programma mee.',
+        },
+        {
+          term: 'Naadvolgen',
+          def: 'De robot pendelt tijdens het lassen en stuurt bij op de stroom, zodat hij in de naad blijft.',
+        },
+        {
+          term: 'Hechten',
+          def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan.',
+        },
+        {
+          term: 'Lasvolgorde',
+          def: 'De vastgelegde volgorde en richting van de lassen, gekozen zodat de krimp elkaar zoveel mogelijk opheft.',
+        },
+        {
+          term: 'Voorzetten',
+          def: 'Delen vooraf scheef zetten, zodat de laskrimp ze recht trekt.',
+        },
       ],
     },
     {
       id: 'eng.joining.arcon',
-      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.' }],
       gist: 'De bedrijfsfactor is boogbrandtijd gedeeld door betaalde tijd, en arbeid is bijna altijd de grootste post in de kosten per meter las.',
       figure: 'eng.joining.cell',
       title: 'Boogbrandtijd en de kosten van een meter las',
@@ -4354,45 +4632,178 @@ export default {
           why: 'Bij handlassen brandt de boog vaak maar 10 tot 30% van de tijd; de rest is voorbereiden, hechten, slijpen, wachten en lopen.',
         },
       ],
-      teach: [
-        'De boogbrandtijd is de tijd dat de boog echt brandt. De rest van de dag gaat naar onderdelen pakken, hechten, slijpen, draad wisselen, wachten op de kraan en lopen. De bedrijfsfactor is de boogbrandtijd gedeeld door de betaalde tijd.\n\nBij handlassen ligt die vaak tussen 10 en 30%. Een robotcel in serie haalt veel meer; leveranciers noemen tot zo’n 90%. Verwar het niet met de inschakelduur: hoe lang een stroombron op een bepaalde stroom mag lassen, per 10 minuten, voordat hij moet afkoelen.',
-        'De kosten per meter las bouw je op uit vier delen. Arbeid en machine: boogtijd per meter gedeeld door de bedrijfsfactor, maal het uurtarief. Draad: lasmetaal per meter gedeeld door het neersmeltrendement, het deel van de draad dat echt in de las komt, maal de prijs per kilo. Gas: liters per minuut maal minuten boogtijd. En stroom, meestal de kleinste post.\n\nArbeid is bijna altijd de grootste post. Een hogere bedrijfsfactor levert dus meer op dan goedkopere draad.',
-        'Hoe verhoog je de bedrijfsfactor? Met dezelfde ideeën als in een lijn: onderdelen klaarleggen in een set (kitting), een positioner zodat de lasser niet om het werkstuk heen hoeft, draad uit een vat van honderden kilo’s in plaats van een haspel van 15 kg, en hechten in een aparte mal of door een collega.\n\nEn houd de las klein. Overlassen, groter lassen dan de tekening vraagt, kost extra tijd met het kwadraat van de keel.',
-        'Meten is makkelijk geworden: moderne stroombronnen leggen per las de boogtijd, stroom en spanning vast, en een lasdatasysteem telt dat op per lasser, cel of ploeg. Dan zie je de bedrijfsfactor zwart op wit.\n\nGebruik dat getal om te verbeteren, niet om lassers af te rekenen: wie slijpt en voorbereidt, laat geen boog branden maar doet wel nodig werk. De goede vraag is: waar gaat de tijd heen die geen boogtijd is?',
+      parts: [
+        {
+          id: 'factor',
+          title: 'De bedrijfsfactor',
+          teach: [
+            'De boogbrandtijd is de tijd dat de boog echt brandt. De rest van de dag gaat naar onderdelen pakken, hechten, slijpen, draad wisselen, wachten op de kraan en lopen. De bedrijfsfactor is de boogbrandtijd gedeeld door de betaalde tijd.\n\nBij handlassen ligt die vaak tussen 10 en 30%. Een robotcel in serie haalt veel meer; leveranciers noemen tot zo’n 90%. Verwar het niet met de inschakelduur: hoe lang een stroombron op een bepaalde stroom mag lassen, per 10 minuten, voordat hij moet afkoelen.',
+          ],
+          why: [
+            'De boog brandt maar een deel van de dag, want voorbereiden, slijpen en wachten gebeuren zonder boog. De bedrijfsfactor is dat deel, dus een hoge factor betekent dat de betaalde tijd beter wordt benut.',
+          ],
+          simpler: [
+            'Een taxichauffeur is acht uur aan het werk, maar rijdt maar een deel van die tijd met een klant. De rest gaat op aan wachten en rondrijden. De bedrijfsfactor is dat deel voor een lasser: hoe lang er echt een boog brandt.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'De kosten per meter las',
+          teach: [
+            'De kosten per meter las bouw je op uit vier delen. Arbeid en machine: boogtijd per meter gedeeld door de bedrijfsfactor, maal het uurtarief. Draad: lasmetaal per meter gedeeld door het neersmeltrendement, het deel van de draad dat echt in de las komt, maal de prijs per kilo. Gas: liters per minuut maal minuten boogtijd. En stroom, meestal de kleinste post.\n\nArbeid is bijna altijd de grootste post. Een hogere bedrijfsfactor levert dus meer op dan goedkopere draad.',
+          ],
+          why: [
+            'Elke post is een hoeveelheid maal een prijs: tijd maal uurtarief, kilo’s draad maal kiloprijs. Omdat een uur arbeid en machine veel meer kost dan een kilo draad, weegt de tijd per meter het zwaarst.',
+          ],
+          simpler: [
+            'Een taart bakken kost bloem en eieren, oven en stroom, maar vooral de uren van de bakker. Zo zijn bij een meter las de draad en het gas klein, en weegt de tijd van de lasser en de machine het zwaarst.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.arcon.costparts',
+              alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'raise',
+          title: 'De bedrijfsfactor verhogen',
+          teach: [
+            'Hoe verhoog je de bedrijfsfactor? Met dezelfde ideeën als in een lijn: onderdelen klaarleggen in een set (kitting), een positioner zodat de lasser niet om het werkstuk heen hoeft, draad uit een vat van honderden kilo’s in plaats van een haspel van 15 kg, en hechten in een aparte mal of door een collega.\n\nEn houd de las klein. Overlassen, groter lassen dan de tekening vraagt, kost extra tijd met het kwadraat van de keel.',
+          ],
+          why: [
+            'Elke minuut die niet aan lassen wordt besteed, drukt de factor. Klaarleggen, positioneren en vaten in plaats van haspels halen die minuten weg, en een kleinere las kost minder boogtijd per meter.',
+          ],
+          simpler: [
+            'Een timmerman die zijn materiaal en gereedschap klaarlegt, werkt sneller dan als hij steeds naar de auto loopt. Zo haal je bij lassen de tijd weg waarin de boog niet brandt, en dan stijgt het deel waarin hij wel brandt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten om te verbeteren',
+          teach: [
+            'Meten is makkelijk geworden: moderne stroombronnen leggen per las de boogtijd, stroom en spanning vast, en een lasdatasysteem telt dat op per lasser, cel of ploeg. Dan zie je de bedrijfsfactor zwart op wit.\n\nGebruik dat getal om te verbeteren, niet om lassers af te rekenen: wie slijpt en voorbereidt, laat geen boog branden maar doet wel nodig werk. De goede vraag is: waar gaat de tijd heen die geen boogtijd is?',
+          ],
+          why: [
+            'Een lasdatasysteem registreert boogtijd, stroom en spanning per las, dus de bedrijfsfactor is meetbaar in plaats van een gok. Het getal laat zien waar tijd verloren gaat, niet wie traag werkt.',
+          ],
+          simpler: [
+            'Een stappenteller laat zien waar je tijd heen gaat, en je gebruikt hem om je tijd beter te gebruiken, niet om iemand te straffen. Zo gebruik je het getal van de bedrijfsfactor: om te zien waar de tijd blijft, niet om lassers af te rekenen.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hand',
+          title: 'Hand of robot',
+          example: {
+            kind: 'faded',
+            text: 'Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter. De boog moet daarvoor zo’n 2,4 minuten per meter branden, met de hand en met de robot gelijk. Handlassen: bedrijfsfactor van 30% en een uurtarief van € 60. Robotcel: 70% en € 90 per uur voor robot en operator samen. Draad kost € 2,50 per kilo; het neersmeltrendement is 95%.',
+            ask: 'Wat kosten arbeid en draad per meter, met de hand en met de robot?',
+            reveal: 'Met de hand kost de arbeid € 8,00 per meter, met de robot € 5,14. Draad kost voor beide ongeveer € 0,52. De robot wint door de bedrijfsfactor, niet door sneller te lassen. Haalt hij maar 40%, dan kost hij € 9,00 per meter: duurder dan met de hand. Onder een bedrijfsfactor van zo’n 45% is de robot dus duurder.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een a5-hoeklas vraagt zo’n 196 gram lasmetaal per meter (zie de les over lasparameters). Bij 5 kg per uur neersmelten is dat 2,4 minuten boogtijd per meter; neem aan dat dit voor hand en robot gelijk is. Neem verder aan: handlassen met een bedrijfsfactor van 30% en een uurtarief van € 60, of een robotcel met 70% en € 90 per uur voor robot en operator samen. Draad kost € 2,50 per kilo; het neersmeltrendement is 95%.',
-        ask: 'Wat kosten arbeid en draad per meter, met de hand en met de robot?',
-        reveal: 'Hand: 2,4 / 0,30 = 8 minuten per meter, × € 1 per minuut = € 8,00. Robot: 2,4 / 0,70 = 3,4 minuten, × € 1,50 per minuut = € 5,14. Draad, voor beide gelijk: 0,196 / 0,95 = 0,206 kg × € 2,50 = € 0,52. De robot wint door de bedrijfsfactor, niet door sneller te lassen. Haalt hij maar 40%, dan kost hij 2,4 / 0,40 × € 1,50 = € 9,00 per meter: duurder dan met de hand. Omslagpunt: 2,4 × € 1,50 / € 8,00 = 0,45, dus onder 45% is de robot duurder.',
-      },
       said: 'Wat engineers zeggen: “De robot last niet sneller dan Jan, maar hij staat niet te slijpen of te zoeken. Zakt hij onder de vijfenveertig procent boogtijd, dan is Jan goedkoper.”',
       recall: [
         {
-          q: 'Een las vraagt 3 minuten boogtijd per meter. De bedrijfsfactor is 25%. Hoeveel minuten betaalde tijd kost een meter?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'min',
-          why: '3 / 0,25 = 12 minuten.',
+          q: 'Een las vraagt een vaste boogtijd per meter. Wat gebeurt er met de betaalde tijd per meter als de bedrijfsfactor stijgt?',
+          options: [
+            'Die daalt, want je deelt door een grotere factor',
+            'Die stijgt, want de boog brandt langer per uur',
+            'Die blijft gelijk, want de boogtijd is vast',
+            'Die verdubbelt als de factor met de helft stijgt',
+          ],
+          answer: 'Die daalt, want je deelt door een grotere factor',
+          why: 'Betaalde tijd is boogtijd gedeeld door de bedrijfsfactor. Bij dezelfde boogtijd en een grotere factor blijft er minder betaalde tijd per meter over.',
         },
         {
-          q: 'Een las vraagt 300 gram lasmetaal per meter. Het neersmeltrendement is 90% en draad kost € 3 per kg. Wat kost de draad per meter, in euro?',
-          number: 1,
-          tolerance: 0.02,
-          unit: '€',
-          why: '0,300 / 0,90 = 0,333 kg; × € 3 = € 1,00.',
+          q: 'Het neersmeltrendement van een draad daalt van negentig naar tachtig procent. Wat gebeurt er met de draadkosten per meter las?',
+          options: [
+            'Ze stijgen, want er is meer draad nodig',
+            'Ze dalen, want er komt minder draad in de las',
+            'Ze blijven gelijk, want de las is even groot',
+            'Ze dalen, want de draad wordt goedkoper',
+          ],
+          answer: 'Ze stijgen, want er is meer draad nodig',
+          why: 'Het rendement is het deel van de draad dat in de las komt. Komt er minder in, dan moet je meer draad inkopen voor dezelfde hoeveelheid lasmetaal.',
         },
         {
           q: 'Wat is meestal de grootste post in de kosten per meter las?',
-          options: ['Draad', 'Beschermgas', 'Stroom', 'Arbeid en machinetijd'],
-          answer: 'Arbeid en machinetijd',
+          options: [
+            'De draad per meter las',
+            'Het beschermgas per meter',
+            'De stroom van de stroombron',
+            'Arbeid en machinetijd per meter',
+          ],
+          answer: 'Arbeid en machinetijd per meter',
           why: 'De betaalde tijd per meter is boogtijd gedeeld door de bedrijfsfactor, en die weegt veel zwaarder dan draad of gas.',
         },
         {
           q: 'Een stroombron heeft 60% inschakelduur bij 300 A. Wat betekent dat?',
-          options: ['Hij mag op 300 A zes van elke tien minuten lassen, daarna moet hij afkoelen', 'De lasser haalt 60% boogbrandtijd', 'Hij levert 60% van 300 A', 'Hij gaat na 60 minuten uit'],
-          answer: 'Hij mag op 300 A zes van elke tien minuten lassen, daarna moet hij afkoelen',
+          options: [
+            'De lasser haalt zestig procent boogbrandtijd',
+            'Hij mag op 300 A zes van de tien minuten lassen',
+            'Hij levert zestig procent van de 300 A',
+            'Hij schakelt na zestig minuten lassen uit',
+          ],
+          answer: 'Hij mag op 300 A zes van de tien minuten lassen',
           why: 'Inschakelduur is een eigenschap van de stroombron per cyclus van 10 minuten, geen maat voor de productiviteit.',
+        },
+        {
+          q: 'Wat verhoogt de bedrijfsfactor van een lasser? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Draad uit een kleine haspel gebruiken',
+            'Onderdelen klaarleggen in een set',
+            'De las groter maken dan de tekening vraagt',
+            'Een positioner gebruiken om het werkstuk te draaien',
+          ],
+          answers: [
+            'Onderdelen klaarleggen in een set',
+            'Een positioner gebruiken om het werkstuk te draaien',
+          ],
+          why: 'Klaarleggen en een positioner halen tijd weg waarin de boog niet brandt. Een kleine haspel kost juist meer draadwissels en een te grote las meer tijd.',
+        },
+        {
+          q: 'Waarom gebruik je de bedrijfsfactor om te verbeteren en niet om lassers af te rekenen?',
+          options: [
+            'Slijpen en voorbereiden is nodig werk zonder brandende boog',
+            'De lasser kan de bedrijfsfactor zelf niet meten',
+            'Een hoge bedrijfsfactor betekent een slechte las',
+            'Het getal verandert niet als de lasser sneller werkt',
+          ],
+          answer: 'Slijpen en voorbereiden is nodig werk zonder brandende boog',
+          why: 'Een lasser die slijpt of voorbereidt, doet nodig werk maar laat geen boog branden. De goede vraag is waar de tijd heen gaat die geen boogtijd is.',
+        },
+        {
+          q: 'Een robotcel haalt maar veertig procent bedrijfsfactor. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'Eerst uitzoeken waar de overige tijd heen gaat',
+            'De robot sneller laten lassen per stuk',
+            'De robot door lassers met de hand vervangen',
+            'Het uurtarief van de robotcel verlagen',
+          ],
+          answer: 'Eerst uitzoeken waar de overige tijd heen gaat',
+          close: 'De robot sneller laten lassen per stuk',
+          why: 'De factor is laag door tijd zonder boog, zoals laden, wachten en wisselen. Sneller lassen verandert dat niet, dus eerst zoek je uit waar die tijd heen gaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Bedrijfsfactor', 'Boogbrandtijd gedeeld door betaalde tijd'],
+            ['Inschakelduur', 'Hoe lang een stroombron per cyclus mag lassen voor hij afkoelt'],
+            ['Neersmeltrendement', 'Het deel van de draad dat in de las komt'],
+            ['Overlassen', 'Een las groter maken dan de tekening vraagt'],
+          ],
+          why: 'De bedrijfsfactor gaat over de betaalde tijd, de inschakelduur over de stroombron, het rendement over de draad en overlassen over een te grote las.',
         },
       ],
       situation: {
@@ -4407,16 +4818,30 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom boogbrandtijd meer zegt dan lassnelheid.',
       terms: [
-        { term: 'Boogbrandtijd', def: 'De tijd dat de lasboog echt brandt.' },
-        { term: 'Bedrijfsfactor', def: 'Boogbrandtijd gedeeld door de betaalde tijd; bij handlassen vaak 10 tot 30%.' },
-        { term: 'Inschakelduur', def: 'Hoeveel minuten per 10 een stroombron op een bepaalde stroom mag lassen voordat hij moet afkoelen.' },
-        { term: 'Neersmeltrendement', def: 'Het deel van de draad dat echt in de las komt; de rest is spatten en verlies.' },
-        { term: 'Lasdatasysteem', def: 'Systeem dat per las boogtijd, stroom en spanning uit de stroombronnen verzamelt en optelt.' },
+        {
+          term: 'Boogbrandtijd',
+          def: 'De tijd dat de lasboog echt brandt.',
+        },
+        {
+          term: 'Bedrijfsfactor',
+          def: 'Boogbrandtijd gedeeld door de betaalde tijd; bij handlassen vaak 10 tot 30%.',
+        },
+        {
+          term: 'Inschakelduur',
+          def: 'Hoeveel minuten per 10 een stroombron op een bepaalde stroom mag lassen voordat hij moet afkoelen.',
+        },
+        {
+          term: 'Neersmeltrendement',
+          def: 'Het deel van de draad dat echt in de las komt; de rest is spatten en verlies.',
+        },
+        {
+          term: 'Lasdatasysteem',
+          def: 'Systeem dat per las boogtijd, stroom en spanning uit de stroombronnen verzamelt en optelt.',
+        },
       ],
     },
     {
       id: 'eng.joining.weldsystem',
-      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.' }],
       gist: 'Een las is achteraf maar gedeeltelijk te controleren, dus eisen normen een beheerst proces, met een lascoördinator en een ISO 3834-niveau per uitvoeringsklasse.',
       figure: 'eng.joining.cell',
       title: 'Laskwaliteit als systeem: ISO 3834, EN 1090 en de IWE',
@@ -4428,44 +4853,178 @@ export default {
           why: 'EXC1 hoort bij deel 4, EXC2 bij deel 3, EXC3 en EXC4 bij deel 2.',
         },
       ],
-      teach: [
-        'Een las kun je achteraf maar gedeeltelijk controleren: ook NDO ziet niet alles. Daarom eisen de lasnormen dat het hele proces beheerst is. ISO 3834 beschrijft die kwaliteitseisen voor smeltlassen (lassen door te smelten, zoals MAG en TIG) in drie niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair. Deel 5 noemt de normen die erbij horen.\n\nHet gaat om alles rond de las: contractbeoordeling, ontwerp, personeel, apparatuur en onderhoud, lasmethoden, opslag van toevoegmateriaal, inspectie, afwijkingen, kalibratie en traceerbaarheid.',
-        'In de staalbouw hangt het niveau aan de uitvoeringsklasse uit EN 1090-2, van EXC1 tot EXC4: hoe streng de eisen aan een constructie zijn. EXC1 vraagt ISO 3834 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.\n\nEN 1090-1 regelt de CE-markering van dragende staalconstructies. Een aangewezen instantie certificeert de fabrieksproductiecontrole van de staalbouwer: zijn eigen systeem dat zorgt dat elk product aan de specificatie voldoet. Zonder dat certificaat geen CE-markering.',
-        'De spil is de lascoördinator, de persoon die verantwoordelijk is voor alles wat met lassen te maken heeft. ISO 14731 kent drie niveaus van kennis: uitgebreid, specifiek en basis. In de praktijk horen daar de diploma’s van het IIW (International Institute of Welding) bij: IWE (International Welding Engineer), IWT (technoloog) en IWS (specialist).\n\nEN 1090-2 bepaalt per uitvoeringsklasse, staalsoort en plaatdikte welk niveau nodig is: hoe zwaarder de klasse en hoe dikker of sterker het staal, hoe hoger.',
-        'Wat een manager weegt: een hogere klasse opent nieuwe markten, zoals bruggen en zwaar belaste constructies. Maar ze vraagt een uitgebreider systeem, een coördinator op hoger niveau, strengere kwaliteitsniveaus en meer NDO. Dat moet in elke offerte zitten.\n\nVragen die je stelt: in welke uitvoeringsklasse werken we, wie is de lascoördinator en op welk niveau, wanneer was de laatste audit, en worden lassercertificaten en lasmethoden actueel gehouden?',
+      parts: [
+        {
+          id: 'why',
+          title: 'Een beheerst proces',
+          teach: [
+            'Een las kun je achteraf maar gedeeltelijk controleren: ook NDO ziet niet alles. Daarom eisen de lasnormen dat het hele proces beheerst is. ISO 3834 beschrijft die kwaliteitseisen voor smeltlassen (lassen door te smelten, zoals MAG en TIG) in drie niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair. Deel 5 noemt de normen die erbij horen.\n\nHet gaat om alles rond de las: contractbeoordeling, ontwerp, personeel, apparatuur en onderhoud, lasmethoden, opslag van toevoegmateriaal, inspectie, afwijkingen, kalibratie en traceerbaarheid.',
+          ],
+          why: [
+            'Een las is achteraf maar deels te controleren, dus de kwaliteit moet uit het proces komen. De norm beschrijft daarom alles rond de las, van contract en personeel tot apparatuur, lasmethoden en traceerbaarheid.',
+          ],
+          simpler: [
+            'Een bakker kan niet in elk broodje kijken, dus let hij op de ingrediënten, de oven en zijn handen. Zo kan een las achteraf maar deels worden gecontroleerd, en daarom eisen normen dat het hele proces eromheen goed geregeld is.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'classes',
+          title: 'Uitvoeringsklasse en ISO 3834',
+          teach: [
+            'In de staalbouw hangt het niveau aan de uitvoeringsklasse uit EN 1090-2, van EXC1 tot EXC4: hoe streng de eisen aan een constructie zijn. EXC1 vraagt ISO 3834 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.\n\nEN 1090-1 regelt de CE-markering van dragende staalconstructies. Een aangewezen instantie certificeert de fabrieksproductiecontrole van de staalbouwer: zijn eigen systeem dat zorgt dat elk product aan de specificatie voldoet. Zonder dat certificaat geen CE-markering.',
+          ],
+          why: [
+            'Een zwaarder belaste constructie vraagt strengere beheersing, dus een hogere uitvoeringsklasse koppelt aan een uitgebreider deel van ISO 3834. De CE-markering hangt aan een gecertificeerd systeem van fabrieksproductiecontrole.',
+          ],
+          simpler: [
+            'Een zwemdiploma wordt zwaarder naarmate het water dieper is, en bij het diepste bad is het strengste diploma nodig. Zo vraagt een zwaarder belaste staalconstructie een hogere uitvoeringsklasse en een uitgebreider deel van de lasnorm.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.weldsystem.classes',
+              alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.',
+            },
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'coordinator',
+          title: 'De lascoördinator',
+          teach: [
+            'De spil is de lascoördinator, de persoon die verantwoordelijk is voor alles wat met lassen te maken heeft. ISO 14731 kent drie niveaus van kennis: uitgebreid, specifiek en basis. In de praktijk horen daar de diploma’s van het IIW (International Institute of Welding) bij: IWE (International Welding Engineer), IWT (technoloog) en IWS (specialist).\n\nEN 1090-2 bepaalt per uitvoeringsklasse, staalsoort en plaatdikte welk niveau nodig is: hoe zwaarder de klasse en hoe dikker of sterker het staal, hoe hoger.',
+          ],
+          why: [
+            'Iemand moet de lasmethoden, certificaten, inspectie en afwijkingen overzien, anders blijft het bij losse regels. Hoe zwaarder de klasse en hoe sterker of dikker het staal, hoe meer kennis die persoon nodig heeft.',
+          ],
+          simpler: [
+            'Een kapitein is verantwoordelijk voor alles aan boord, van de lading tot de bemanning, en hij hoeft niet alles zelf te doen. Zo is een lascoördinator verantwoordelijk voor alles wat met lassen te maken heeft, op een niveau dat bij de klasse past.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een hogere klasse kost',
+          teach: [
+            'Wat een manager weegt: een hogere klasse opent nieuwe markten, zoals bruggen en zwaar belaste constructies. Maar ze vraagt een uitgebreider systeem, een coördinator op hoger niveau, strengere kwaliteitsniveaus en meer NDO. Dat moet in elke offerte zitten.\n\nVragen die je stelt: in welke uitvoeringsklasse werken we, wie is de lascoördinator en op welk niveau, wanneer was de laatste audit, en worden lassercertificaten en lasmethoden actueel gehouden?',
+          ],
+          why: [
+            'Een hogere klasse opent bruggen en zwaar belaste constructies, maar elke stap vraagt meer systeem, een hogere coördinator, strengere niveaus en meer NDO. Dat kost geld en hoort daarom in de offerte.',
+          ],
+          simpler: [
+            'Een aannemer die een grotere klus aanneemt, heeft meer vergunningen en betere mensen nodig en rekent dat in zijn offerte. Zo kost een hogere uitvoeringsklasse meer systeem en toezicht, en dat moet de klant in de prijs terugzien.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'bridge',
+          title: 'Een loopbrug in EXC3',
+          example: {
+            kind: 'faded',
+            text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
+            ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
+            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
-        ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
-        reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
-      },
       said: 'Wat engineers zeggen: “EXC3 is niet alleen een strengere tekening. Dat is 3834-2, een IWE achter de schermen en een auditor die je hele administratie doorloopt.”',
       recall: [
         {
-          q: 'Een bedrijf heeft 22 lassers. Elk certificaat moet elke 6 maanden bevestigd worden. Hoeveel bevestigingen zijn dat per jaar?',
-          number: 44,
-          tolerance: 0.5,
-          unit: 'bevestigingen',
-          why: '22 × 2 = 44.',
+          q: 'Een staalbouwer neemt meer lassers aan. Waarom groeit het werk van de lascoördinator mee?',
+          options: [
+            'Hij bevestigt de lassercertificaten regelmatig',
+            'Hij moet de lassen zelf uitvoeren',
+            'Meer lassers vragen een hogere uitvoeringsklasse',
+            'Hij moet de lassers in de ploeg opleiden',
+          ],
+          answer: 'Hij bevestigt de lassercertificaten regelmatig',
+          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Hij hoeft niet zelf te lassen of op te leiden.',
         },
         {
           q: 'Welk deel van ISO 3834 hoort bij EXC3?',
-          options: ['Deel 4: elementair', 'Deel 3: standaard', 'Deel 2: uitgebreid', 'Deel 5: normenlijst'],
+          options: [
+            'Deel 4: elementair',
+            'Deel 3: standaard',
+            'Deel 2: uitgebreid',
+            'Deel 5: normenlijst',
+          ],
           answer: 'Deel 2: uitgebreid',
           why: 'EXC3 en EXC4 vragen de uitgebreide kwaliteitseisen van deel 2.',
         },
         {
           q: 'Wat is nodig voor de CE-markering van een dragende staalconstructie?',
-          options: ['Een IWE-diploma van de directeur', 'Een gecertificeerde fabrieksproductiecontrole volgens EN 1090-1', 'Een röntgenfoto van elke las', 'Alleen een tekening met EXC-klasse'],
-          answer: 'Een gecertificeerde fabrieksproductiecontrole volgens EN 1090-1',
+          options: [
+            'Een IWE-diploma van de directeur van het bedrijf',
+            'Een gecertificeerde fabrieksproductiecontrole',
+            'Een röntgenfoto van de lassen in het werk',
+            'Een tekening met de EXC-klasse erop',
+          ],
+          answer: 'Een gecertificeerde fabrieksproductiecontrole',
           why: 'Een aangewezen instantie moet de fabrieksproductiecontrole certificeren; anders mag er geen CE-markering op.',
         },
         {
           q: 'Waarom eisen de lasnormen een beheerst proces in plaats van alleen een eindcontrole?',
-          options: ['Omdat eindcontrole verboden is', 'Omdat NDO niet alle fouten in een las kan vinden', 'Omdat lassers dat willen', 'Omdat het goedkoper is voor de klant'],
-          answer: 'Omdat NDO niet alle fouten in een las kan vinden',
+          options: [
+            'Omdat eindcontrole verboden is voor lassen',
+            'Omdat NDO niet alle fouten in een las vindt',
+            'Omdat lassers dat zelf graag willen',
+            'Omdat het goedkoper is voor de klant',
+          ],
+          answer: 'Omdat NDO niet alle fouten in een las vindt',
           why: 'Een las is niet volledig achteraf te controleren; de kwaliteit moet uit het proces komen.',
+        },
+        {
+          q: 'Welke uitspraken over de lascoördinator in een staalbouwbedrijf kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij moet de lasser met het mooiste werk zijn',
+            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Zijn niveau is dat van een basislasser',
+            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+          ],
+          answers: [
+            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+          ],
+          why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en zijn niveau volgt uit klasse, staalsoort en plaatdikte. Hij hoeft niet de beste lasser te zijn.',
+        },
+        {
+          q: 'Een staalbouwer wil offreren voor een stadion in een hoge uitvoeringsklasse. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'Meteen offreren en het systeem later aanpassen',
+            'Eerst nagaan welke klasse het stadion vraagt',
+            'Een IWE-diploma aan de directeur geven',
+            'De lassers een nieuw certificaat laten halen',
+          ],
+          answer: 'Eerst nagaan welke klasse het stadion vraagt',
+          close: 'Een IWE-diploma aan de directeur geven',
+          why: 'De klasse bepaalt het deel van ISO 3834, het niveau van de coördinator en de hoeveelheid NDO. Pas als je dat weet, kun je de kosten in de offerte zetten.',
+        },
+        {
+          q: 'Waarom geeft een hogere uitvoeringsklasse meer kosten in de offerte van een staalbouwer?',
+          options: [
+            'Er horen een uitgebreider systeem en meer NDO bij',
+            'De staalprijs stijgt zodra de klasse hoger is',
+            'Lassers vragen meer loon voor een hogere klasse',
+            'De klant betaalt de keuring van de norm zelf',
+          ],
+          answer: 'Er horen een uitgebreider systeem en meer NDO bij',
+          why: 'Een hogere klasse vraagt een uitgebreider deel van ISO 3834, een coördinator op hoger niveau en meer NDO. Elk daarvan kost tijd en geld en hoort dus in de offerte.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke klasse aan het deel van ISO 3834.',
+          kind: 'match',
+          pairs: [
+            ['EXC1', 'Deel 4: elementair'],
+            ['EXC2', 'Deel 3: standaard'],
+            ['EXC3', 'Deel 2: uitgebreid'],
+            ['CE-markering', 'Een gecertificeerde fabrieksproductiecontrole'],
+          ],
+          why: 'EXC1 hoort bij deel 4, EXC2 bij deel 3 en EXC3 bij deel 2. De CE-markering vraagt een gecertificeerde fabrieksproductiecontrole.',
         },
       ],
       situation: {
@@ -4480,11 +5039,26 @@ export default {
       },
       sayIt: 'Leg een directeur in 60 seconden uit wat ISO 3834 en EN 1090 van een lasbedrijf vragen.',
       terms: [
-        { term: 'ISO 3834', def: 'Norm voor kwaliteitseisen bij smeltlassen, in niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair.' },
-        { term: 'CE-markering', def: 'Verklaring dat een product aan de Europese eisen voldoet; voor dragend staal via EN 1090-1.' },
-        { term: 'Aangewezen instantie', def: 'Door de overheid erkende certificerende instelling die onder meer de fabrieksproductiecontrole keurt.' },
-        { term: 'Fabrieksproductiecontrole', def: 'Het eigen systeem van een fabrikant dat zorgt dat elk product aan de specificatie voldoet; gecertificeerd voor CE-markering.' },
-        { term: 'IWE', def: 'International Welding Engineer: IIW-diploma op het hoogste niveau van lascoördinatie.' },
+        {
+          term: 'ISO 3834',
+          def: 'Norm voor kwaliteitseisen bij smeltlassen, in niveaus: deel 2 uitgebreid, deel 3 standaard, deel 4 elementair.',
+        },
+        {
+          term: 'CE-markering',
+          def: 'Verklaring dat een product aan de Europese eisen voldoet; voor dragend staal via EN 1090-1.',
+        },
+        {
+          term: 'Aangewezen instantie',
+          def: 'Door de overheid erkende certificerende instelling die onder meer de fabrieksproductiecontrole keurt.',
+        },
+        {
+          term: 'Fabrieksproductiecontrole',
+          def: 'Het eigen systeem van een fabrikant dat zorgt dat elk product aan de specificatie voldoet; gecertificeerd voor CE-markering.',
+        },
+        {
+          term: 'IWE',
+          def: 'International Welding Engineer: IIW-diploma op het hoogste niveau van lascoördinatie.',
+        },
       ],
     },
   ],

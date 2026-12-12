@@ -2192,6 +2192,34 @@
       "end",
       "cost",
       "floor"
+    ],
+    "eng.joining.weldcell": [
+      "robot",
+      "stations",
+      "clean",
+      "safety",
+      "bed"
+    ],
+    "eng.joining.fixturing": [
+      "tolerance",
+      "sensors",
+      "tack",
+      "preset",
+      "beam"
+    ],
+    "eng.joining.arcon": [
+      "factor",
+      "cost",
+      "raise",
+      "measure",
+      "hand"
+    ],
+    "eng.joining.weldsystem": [
+      "why",
+      "classes",
+      "coordinator",
+      "manager",
+      "bridge"
     ]
   }
 }
