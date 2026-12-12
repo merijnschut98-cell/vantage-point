@@ -1791,7 +1791,7 @@ export default {
           "id": "listen",
           "title": "Active listening, two skills",
           "teach": [
-            "The listening framework behind this is MORE PIES, a checklist for active listening, listening to understand rather than to reply: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence. The list comes from the crisis-negotiation book Order Out of Chaos (Scott Walker, 2023); negotiation trainers sometimes fill the letters a little differently.\n\nTwo letters matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence."
+            "The listening framework behind this is MORE PIES, a checklist for active listening, listening to understand rather than to reply: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence. The list comes from the crisis-negotiation book Order Out of Chaos; negotiation trainers sometimes fill the letters a little differently.\n\nTwo letters matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence."
           ],
           "why": [
             "People who listen in order to reply miss much of what is said, because they are busy preparing their answer. Listening to understand takes skills, and paraphrasing and going deeper are the ones that expose a gap in your understanding."

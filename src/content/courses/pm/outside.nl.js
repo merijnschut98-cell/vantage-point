@@ -1791,7 +1791,7 @@ export default {
           "id": "listen",
           "title": "Actief luisteren, twee vaardigheden",
           "teach": [
-            "Het luisterkader hierachter is MORE PIES, een checklist voor actief luisteren, luisteren om te begrijpen in plaats van om te antwoorden: Mood (sfeer), Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience (ervaring), Silence (stilte). De lijst komt uit het boek Order Out of Chaos over crisisonderhandeling (Scott Walker, 2023); onderhandelingstrainers vullen de letters soms iets anders in.\n\nTwee letters doen hier het meest. Parafraseren: de inhoud in je eigen woorden herhalen om te checken of je het begreep. Inquiry, doorvragen: één laag dieper vragen, tot je bij het gevolg bent."
+            "Het luisterkader hierachter is MORE PIES, een checklist voor actief luisteren, luisteren om te begrijpen in plaats van om te antwoorden: Mood (sfeer), Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience (ervaring), Silence (stilte). De lijst komt uit het boek Order Out of Chaos over crisisonderhandeling; onderhandelingstrainers vullen de letters soms iets anders in.\n\nTwee letters doen hier het meest. Parafraseren: de inhoud in je eigen woorden herhalen om te checken of je het begreep. Inquiry, doorvragen: één laag dieper vragen, tot je bij het gevolg bent."
           ],
           "why": [
             "Wie luistert om te antwoorden mist veel van wat er gezegd wordt, omdat die al bezig is met het eigen antwoord. Luisteren om te begrijpen vraagt specifieke vaardigheden, en parafraseren en doorvragen leggen een gat in je begrip bloot."
