@@ -309,7 +309,7 @@ export default {
             "Insiders merken niet meer op wat ze vanzelfsprekend vinden. Een basisvraag van een nieuweling dwingt tot het hardop zeggen van een reden, en daar komen verborgen aannames en risico’s boven."
           ],
           "simpler": [
-            "Denk aan jouw bezoek aan het oude huis van vrienden. Je vraagt waarom de voordeur zo laag is. Zij gebruiken hem al jaren en vroegen het zich nooit af. Het antwoord, de oude balk erboven, blijkt belangrijk voor de verbouwing."
+            "Denk aan jouw bezoek aan het oude huis van vrienden. Je vraagt waarom de voordeur zo laag is. Zij gebruiken de deur al jaren en vroegen het zich nooit af. Het antwoord, de oude balk erboven, blijkt belangrijk voor de verbouwing."
           ],
           "ask": [
             "r2"
@@ -812,7 +812,7 @@ export default {
             "De risico’s van een leverancier volgen zijn doelen, zoals binnen het eigen budget opleveren. Een register in jouw handen zorgt dat risico’s worden afgewogen tegen de doelen van het project."
           ],
           "simpler": [
-            "Denk aan de dakreparatie door de aannemer die zegt dat de risico’s van hem zijn. Zijn risico is geld verliezen aan de klus, niet jouw natte woonkamer. Daarom houd je je eigen lijst bij van wat er mis kan gaan."
+            "Denk aan de dakreparatie door de aannemer die zegt dat de risico’s bij de aannemer liggen. Diens risico is geld verliezen aan de klus, niet jouw natte woonkamer. Daarom houd je je eigen lijst bij van wat er mis kan gaan."
           ],
           "ask": [
             "r2"
@@ -1020,17 +1020,94 @@ export default {
           "why": "Die brengt de aannames achter de schatting boven, zoals vergunningen, materiaal en ploegen, en daar zit het risico."
         }
       ],
-      "teach": [
-        "Als je de antwoorden niet kunt beoordelen, is de kwaliteit van je vragen je vakkennis. Een vragenset is een korte, vaste lijst vragen die je in een bepaalde fase stelt, welk vak het ook is. Hij werkt voor een database, een kabel of een robot.\n\nVijf gebieden dekken het meeste: scope, aannames, risico’s, schattingen en afhankelijkheden. Stel ze in die volgorde; elk bouwt voort op de vorige.",
-        "Scope: “Wat hebben we precies aan het eind? Wat zit er uitdrukkelijk niet in?” De tweede helft is het belangrijkst: daar zitten de misverstanden.\n\nEen aanname is iets wat je voorlopig als waar behandelt, zonder bewijs. “Wat nemen we aan dat, als het niet klopt, de planning verandert?” Voorbeeld: “We nemen aan dat het netwerk van de fabriek de nieuwe data aankan.” Schrijf aannames op; elke aanname is een risico tot hij gecheckt is.",
-        "Een risico is iets wat kan gebeuren en het doel zou schaden. “Waar maak je je het meest zorgen over? Wat ging er mis bij vergelijkbare klussen?” Vraag elke expert apart; in een groep zet de meest senior stem de toon.\n\nEen schatting is een voorspelling van tijd of kosten, geen belofte. “Hoe zeker ben je, en waar is het op gebaseerd?” Vraag om een bandbreedte (range) in plaats van één getal.",
-        "Een afhankelijkheid is iets wat jouw werk van iemand anders nodig heeft voordat het verder kan. “Wat heb je van anderen nodig, en wanneer?” Voorbeelden: de netbeheerder heeft de belastinggegevens van de fabriek nodig voordat hij de kabel kan dimensioneren; de MES-leverancier heeft een koppeling (interface) van het ERP-team nodig.\n\nDe meeste vertragingen in projecten buiten je vak zijn niet technisch. Het zijn afhankelijkheden waar niemand eigenaar van was.",
-        "Wanneer gebruik je de sets: bij de start, bij elke wijziging en voor elk go/no-go-moment. Stel elke keer dezelfde vragen; experts raken eraan gewend en gaan de antwoorden voorbereiden.\n\nEen klassieke fout is ze één keer stellen, bij de kick-off, en de antwoorden archiveren. Een scherpe vraag om elke planningssessie mee af te sluiten: “Wat hebben we vandaag aangenomen dat niemand gecheckt heeft?”"
+      "parts": [
+        {
+          "id": "areas",
+          "title": "Vijf gebieden met vragen",
+          "teach": [
+            "Als je de antwoorden niet kunt beoordelen, is de kwaliteit van je vragen je vakkennis. Een vragenset is een korte, vaste lijst vragen die je in een bepaalde fase stelt, welk vak het ook is. Hij werkt voor een database, een kabel of een robot.\n\nVijf gebieden dekken het meeste: scope, aannames, risico’s, schattingen en afhankelijkheden. Stel ze in die volgorde; elk bouwt voort op de vorige."
+          ],
+          "why": [
+            "Elk project, wat het ook bouwt, rust op wat erin zit, wat het aanneemt, wat er mis kan gaan, hoe lang het duurt en waarop het wacht. Een vaste lijst vragen werkt dus in elk vak."
+          ],
+          "simpler": [
+            "Denk aan het lijstje dat je meeneemt naar elke huizenbezichtiging: ruimte, prijs, vocht, geluid, wat er naast ligt. Het werkt voor elk huis, ook als je niets van bouwen weet. Het lijstje doet de controle die jouw kennis niet kan."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "Scope en aannames",
+          "teach": [
+            "Scope: “Wat hebben we precies aan het eind? Wat zit er uitdrukkelijk niet in?” De tweede helft is het belangrijkst: daar zitten de misverstanden.\n\nEen aanname is iets wat je voorlopig als waar behandelt, zonder bewijs. “Wat nemen we aan dat, als het niet klopt, de planning verandert?” Voorbeeld: “We nemen aan dat het netwerk van de fabriek de nieuwe data aankan.” Schrijf aannames op; elke aanname is een risico tot hij gecheckt is."
+          ],
+          "why": [
+            "Wat buiten de scope blijft is waar misverstanden groeien, omdat elke kant het gat stilzwijgend met de eigen wens vult. Een niet-gecontroleerde aanname werkt als een verborgen risico: het plan rust erop en niemand heeft gekeken."
+          ],
+          "simpler": [
+            "Denk aan het plan voor de picknick. “We nemen eten mee” verbergt wie de drankjes meeneemt. En “het wordt zonnig” is aanname, zonder dat iemand het weerbericht toetste. De gaten en de ongecontroleerde gokken zijn waar de dag misgaat."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "risk",
+          "title": "Risico’s en schattingen",
+          "teach": [
+            "Een risico is iets wat kan gebeuren en het doel zou schaden. “Waar maak je je het meest zorgen over? Wat ging er mis bij vergelijkbare klussen?” Vraag elke expert apart; in een groep zet de meest senior stem de toon.\n\nEen schatting is een voorspelling van tijd of kosten, geen belofte. “Hoe zeker ben je, en waar is het op gebaseerd?” Vraag om een bandbreedte (range) in plaats van één getal."
+          ],
+          "why": [
+            "Experts in een groep volgen vaak de senior stem, dus risico’s die ertegenin gaan blijven onuitgesproken. Een voorspelling is een gok met een marge, en vragen hoe zeker iemand is en waarop de gok rust, toont die marge."
+          ],
+          "simpler": [
+            "Denk aan het plannen van het feest. Vraag je de gasten samen, dan bepaalt de luidste stem de toon; vraag je ieder apart, dan hoor je dat de tuin geen licht heeft. Vraag bij de kooktijd hoe zeker de kok is en waarop de gok rust."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "depend",
+          "title": "Afhankelijkheden zonder eigenaar",
+          "teach": [
+            "Een afhankelijkheid is iets wat jouw werk van iemand anders nodig heeft voordat het verder kan. “Wat heb je van anderen nodig, en wanneer?” Voorbeelden: de netbeheerder heeft de belastinggegevens van de fabriek nodig voordat hij de kabel kan dimensioneren; de MES-leverancier heeft een koppeling (interface) van het ERP-team nodig.\n\nDe meeste vertragingen in projecten buiten je vak zijn niet technisch. Het zijn afhankelijkheden waar niemand eigenaar van was."
+          ],
+          "why": [
+            "Werk in een team wacht vaak op de uitkomst van een ander team. Niemand aan beide kanten ziet de hele keten, en een wachttijd zonder eigenaar drijft weg tot er vertraging van komt, daarom zijn de meeste vertragingen niet technisch."
+          ],
+          "simpler": [
+            "Denk aan de estafette. De loper kan pas starten als het stokje aankomt. Weet niemand wie het wanneer overgeeft, dan wacht de loper alleen en verliest het team tijd, hoewel iedereen snel liep."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "sets",
+          "title": "Wanneer vragen, en fouten",
+          "teach": [
+            "Wanneer gebruik je de sets: bij de start, bij elke wijziging en voor elk go/no-go-moment. Stel elke keer dezelfde vragen; experts raken eraan gewend en gaan de antwoorden voorbereiden.\n\nEen klassieke fout is ze één keer stellen, bij de kick-off, en de antwoorden archiveren. Een scherpe vraag om elke planningssessie mee af te sluiten: “Wat hebben we vandaag aangenomen dat niemand gecheckt heeft?”"
+          ],
+          "why": [
+            "Plannen veranderen bij elke wijziging en elk go/no-go, dus eerdere antwoorden raken verouderd. Dezelfde vragen herhalen laat experts hun antwoorden voorbereiden, terwijl een kick-offronde alle latere wijzigingen ongecontroleerd laat."
+          ],
+          "simpler": [
+            "Denk aan de tuinier die bodem, licht en water controleert aan het begin van elk seizoen, niet alleen in de lente. Dezelfde controles vangen het probleem als het weer omslaat. Controleren in maart zegt niets over juni."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Kick-off voor een MES bij een maker van metalen onderdelen. Je loopt met de leverancier en de IT-lead de vijf gebieden door.\n\nScope: “Welke lijnen draaien bij livegang op het MES?” “Lijn 1 en 2. Lijn 3 zit er niet in.”\nAanname: “Wat nemen we aan?” “Dat de machinedata binnenkomt via het bestaande netwerk.” Jij schrijft: niet gecheckt.\nRisico: “Wat ging er elders mis?” “De stamgegevens (master data), de basisgegevens over producten en routings (de volgorde van bewerkingen per product), waren vervuild.”\nSchatting: “Data opschonen?” “Vier tot acht weken, afhankelijk van de staat.”\nAfhankelijkheid: “Wat heb je nodig?” “Een ERP-koppeling van de IT van de klant voor 1 maart.”\n\nVijf vragen, drie nieuwe risico’s, elk een eigenaar."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Kick-off voor een MES bij een maker van metalen onderdelen. Je loopt met de leverancier en de IT-lead de vijf gebieden door.\n\nScope: “Welke lijnen draaien bij livegang op het MES?” “Lijn 1 en 2. Lijn 3 zit er niet in.”\nAanname: “Wat nemen we aan?” “Dat de machinedata binnenkomt via het bestaande netwerk.” Jij schrijft: niet gecheckt.\nRisico: “Wat ging er elders mis?” “De stamgegevens (master data), de basisgegevens over producten en routings (de volgorde van bewerkingen per product), waren vervuild.”\nSchatting: “Data opschonen?” “Vier tot acht weken, afhankelijk van de staat.”\nAfhankelijkheid: “Wat heb je nodig?” “Een ERP-koppeling van de IT van de klant voor 1 maart.”\n\nVijf vragen, drie nieuwe risico’s, elk een eigenaar."
-      },
       "said": "Wat je hoort in projecten: “Dat zit niet in de scope.” Fijn om vroeg te horen; vreselijk om bij livegang te horen.",
       "recall": [
         {
@@ -1076,6 +1153,59 @@ export default {
           ],
           "answer": "Afhankelijkheden waar niemand eigenaar van was",
           "why": "Het werk wacht vaak op iets van een andere partij dat niemand najoeg."
+        },
+        {
+          "q": "De robotleverancier kan de cel pas testen nadat de klant een nieuwe stroomkabel heeft gelegd. Onder welk gebied van de vragenset valt dit?",
+          "options": [
+            "Afhankelijkheid: het werk wacht op iets van iemand anders",
+            "Aanname: iets dat voor waar wordt aangenomen zonder bewijs",
+            "Schatting: een voorspelling van tijd of kosten",
+            "Scope: wat er wel en niet in zit"
+          ],
+          "answer": "Afhankelijkheid: het werk wacht op iets van iemand anders",
+          "why": "De test kan pas starten als iemand anders de kabel levert, en dat is precies wat een afhankelijkheid is."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke van deze dingen zijn goede manieren om naar risico’s te vragen? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "De experts apart bevragen",
+            "Vragen wat er misging bij vergelijkbare klussen",
+            "De hele groep vragen en het eerste antwoord nemen",
+            "Vragen “Nog risico’s?” en doorgaan als niemand reageert",
+            "Vragen waar ze zich het meest zorgen over maken"
+          ],
+          "answers": [
+            "De experts apart bevragen",
+            "Vragen wat er misging bij vergelijkbare klussen",
+            "Vragen waar ze zich het meest zorgen over maken"
+          ],
+          "why": "Apart vragen, kijken naar vergelijkbare klussen en vragen waar ze zich zorgen over maken brengt echte risico’s boven. Een groepsantwoord volgt de senior stem, en “Nog risico’s?” nodigt uit tot een snel nee."
+        },
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Aanname",
+              "Iets dat je voorlopig voor waar aanneemt, zonder bewijs"
+            ],
+            [
+              "Risico",
+              "Iets dat kan gebeuren en het doel zou schaden"
+            ],
+            [
+              "Schatting",
+              "Een voorspelling van tijd of kosten, geen belofte"
+            ],
+            [
+              "Afhankelijkheid",
+              "Iets dat jouw werk eerst van een ander nodig heeft"
+            ]
+          ],
+          "why": "Elk begrip is een ander gebied van de vragenset, van wat je aanneemt tot waarop je wacht."
         }
       ],
       "situation": {
@@ -1141,17 +1271,94 @@ export default {
           "why": "Doen alsof de mislukking al gebeurd is, maakt het makkelijker oorzaken te noemen dan “nog risico’s?”, waar je een snel nee op krijgt."
         }
       ],
-      "teach": [
-        "Twee vragen doen meer werk dan alle andere als je de inhoud niet kunt beoordelen: “Waardoor zou dit mislukken?” en “Hoe weet je dat?”\n\nDe eerste vindt risico’s. De tweede toetst de beweringen. Samen laten ze je een plan testen zonder elk detail ervan te snappen.",
-        "Een premortem is een gestructureerde versie van de eerste vraag. Gary Klein beschreef hem in Harvard Business Review (2007): het team stelt zich voor dat het project al mislukt is en iedereen schrijft op waarom, voordat iemand iets zegt.\n\nKlein haalt een onderzoek aan (Mitchell, Russo en Pennington, 1989) waarin mensen die zich voorstelden dat een gebeurtenis al had plaatsgevonden, ongeveer 30% meer redenen ervoor bedachten. Het telde redenen, niet hun kwaliteit, maar meer kandidaten is wat je hier wilt. Eerst schrijven voorkomt dat de senior stem de toon zet.",
-        "Let op een single point of failure: één onderdeel, persoon of leverancier die, als hij uitvalt, alles stillegt. Eén server zonder back-up, één programmeur die de code kent, één kabel die de hele fabriek voedt.\n\nVraag bij elk serieus risico naar de beheersmaatregel (mitigation): wat we nu doen om het minder waarschijnlijk of minder erg te maken, en wie eigenaar is. Een risico zonder beheersmaatregel en eigenaar is alleen een zorg.",
-        "“Hoe weet je dat?” vraagt om bewijs: iets wat jij of een ander kan zien, testen of controleren, geen mening. De ladder loopt van zwak naar sterk: “ik denk het”, “het werkte eerder”, “we hebben het hier getest”, “hier is het testrapport”.\n\nVraag het rustig en over de bewering, niet over de persoon: “Hoe weten we dat het netwerk de data aankan?” in plaats van “Weet je het zeker?”",
-        "De klassieke fout is de vragen stellen en het eerste antwoord accepteren. Het eerste antwoord is meestal het comfortabele; het bruikbare komt na een pauze of een tweede vraag. Dat zijn Silence (stilte) en Inquiry (doorvragen) uit MORE PIES, een luisterchecklist die je later helemaal tegenkomt: zwijg even, en vraag dan één laag dieper: “En als dat gebeurde, wat zouden we het eerst zien?”\n\nEen grove vuistregel die veel projectleiders gebruiken: levert een premortem geen enkel risico op dat je verrast, dan zijn mensen nog niet eerlijk geweest."
+      "parts": [
+        {
+          "id": "two",
+          "title": "Twee vragen die het werk doen",
+          "teach": [
+            "Twee vragen doen meer werk dan alle andere als je de inhoud niet kunt beoordelen: “Waardoor zou dit mislukken?” en “Hoe weet je dat?”\n\nDe eerste vindt risico’s. De tweede toetst de beweringen. Samen laten ze je een plan testen zonder elk detail ervan te snappen."
+          ],
+          "why": [
+            "Zonder de inhoud kun je een plan niet regel voor regel controleren. Deze twee vragen laten de experts de controle doen: de ene laat zwakke plekken benoemen, de andere maakt van een bewering iets dat je kunt zien."
+          ],
+          "simpler": [
+            "Denk aan het kopen van de tweedehands auto zonder verstand van motoren. De motor kun je niet controleren, maar je kunt vragen wat er met deze auto mis kan gaan en hoe de verkoper dat weet. De antwoorden laten zien hoeveel stevig is."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "premortem",
+          "title": "De premortem",
+          "teach": [
+            "Een premortem is een gestructureerde versie van de eerste vraag. Gary Klein beschreef hem in Harvard Business Review (2007): het team stelt zich voor dat het project al mislukt is en iedereen schrijft op waarom, voordat iemand iets zegt.\n\nKlein haalt een onderzoek aan (Mitchell, Russo en Pennington, 1989) waarin mensen die zich voorstelden dat een gebeurtenis al had plaatsgevonden, ongeveer 30% meer redenen ervoor bedachten. Het telde redenen, niet hun kwaliteit, maar meer kandidaten is wat je hier wilt. Eerst schrijven voorkomt dat de senior stem de toon zet."
+          ],
+          "why": [
+            "Je voorstellen dat het mislukken al is gebeurd laat uitleg voelen als het melden van een feit, niet als het toegeven van een risico. Eerst schrijven houdt de senior stem van sturen af, zodat er meer redenen komen."
+          ],
+          "simpler": [
+            "Denk aan het inpakken voor de vakantie. Als je jezelf al op het vliegveld ziet staan zonder paspoort, noem je snel op wat er misging. Vragen “zijn er risico’s?” levert alleen schouderophalen op."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "spof",
+          "title": "Single points of failure",
+          "teach": [
+            "Let op een single point of failure: één onderdeel, persoon of leverancier die, als hij uitvalt, alles stillegt. Eén server zonder back-up, één programmeur die de code kent, één kabel die de hele fabriek voedt.\n\nVraag bij elk serieus risico naar de beheersmaatregel (mitigation): wat we nu doen om het minder waarschijnlijk of minder erg te maken, en wie eigenaar is. Een risico zonder beheersmaatregel en eigenaar is alleen een zorg."
+          ],
+          "why": [
+            "Een systeem is zo sterk als het onderdeel waar alles van afhangt. Heeft een onderdeel, persoon of leverancier geen reserve, dan loopt één uitval door het hele plan, dus vroeg benoemen is goedkoop en laat ontdekken duur."
+          ],
+          "simpler": [
+            "Denk aan het dorp met alleen smalle wegen naar de brug. Overstromen die wegen, dan is het hele dorp afgesneden, hoe sterk de brug ook is. Wie dat vroeg ziet, kan nog andere toegang bouwen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": "“Hoe weet je dat?”",
+          "teach": [
+            "“Hoe weet je dat?” vraagt om bewijs: iets wat jij of een ander kan zien, testen of controleren, geen mening. De ladder loopt van zwak naar sterk: “ik denk het”, “het werkte eerder”, “we hebben het hier getest”, “hier is het testrapport”.\n\nVraag het rustig en over de bewering, niet over de persoon: “Hoe weten we dat het netwerk de data aankan?” in plaats van “Weet je het zeker?”"
+          ],
+          "why": [
+            "Een bewering is evenveel waard als het bewijs erachter. Rustig vragen naar de bewering en niet naar de persoon laat de expert tonen wat die weet, en zwak bewijs wordt zichtbaar zonder dat iemand gezichtsverlies lijdt."
+          ],
+          "simpler": [
+            "Denk aan de visverkoper die zegt dat de vis vers is. Vragen “wanneer kwam de vis binnen?” levert beter antwoord dan “vertrouw me maar”. Vangsttijden op de kist winnen van de bewering. Vragen over de vis, niet over de verkoper, houdt het vriendelijk."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "answer",
+          "title": "Voorbij het eerste antwoord",
+          "teach": [
+            "De klassieke fout is de vragen stellen en het eerste antwoord accepteren. Het eerste antwoord is meestal het comfortabele; het bruikbare komt na een pauze of een tweede vraag. Dat zijn stilte en doorvragen, twee vaardigheden uit luisterchecklists zoals MORE PIES: zwijg even, en vraag dan één laag dieper: “En als dat gebeurde, wat zouden we het eerst zien?”\n\nEen grove vuistregel die veel projectleiders gebruiken: levert een premortem geen enkel risico op dat je verrast, dan zijn mensen nog niet eerlijk geweest."
+          ],
+          "why": [
+            "Het eerste antwoord is het voorbereide en comfortabele. Een pauze en een diepere vraag bereiken wat de spreker echt verwacht, en een premortem zonder verrassingen betekent dat mensen nog terughoudend zijn."
+          ],
+          "simpler": [
+            "Denk aan het vragen aan de vriend die terug is van de reis hoe het ging. “Prima” is het snelle antwoord. Wacht even en vraag waar het lastig werd, en het echte verhaal komt los."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Twee maanden voor een MES-livegang houd je een premortem van 30 minuten met acht mensen.\n\nStap 1: “Het is september. De livegang is mislukt. Schrijf alleen, 5 minuten, op waarom.”\nStap 2: lees ze een voor een voor. Antwoorden zijn onder meer: “De barcodescanners op lijn 2 maakten geen verbinding”, “Operators op de nachtdienst waren niet getraind”, “Alleen Ahmed kent de koppeling”.\nStap 3: groepeer ze en kies de drie ernstigste.\nStap 4: vraag bij elk “Hoe weten we dat het niet gebeurt?” Voor de scanners: “We hebben ze op kantoor getest, niet aan de lijn.” Dat is zwak bewijs.\nStap 5: een beheersmaatregel en eigenaar: volgende week een scannertest op lijn 2, eigenaar de IT-lead.\n\nDe single point of failure, Ahmed, krijgt een tweede persoon die wordt ingewerkt."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Twee maanden voor een MES-livegang houd je een premortem van 30 minuten met acht mensen.\n\nStap 1: “Het is september. De livegang is mislukt. Schrijf alleen, 5 minuten, op waarom.”\nStap 2: lees ze een voor een voor. Antwoorden zijn onder meer: “De barcodescanners op lijn 2 maakten geen verbinding”, “Operators op de nachtdienst waren niet getraind”, “Alleen Ahmed kent de koppeling”.\nStap 3: groepeer ze en kies de drie ernstigste.\nStap 4: vraag bij elk “Hoe weten we dat het niet gebeurt?” Voor de scanners: “We hebben ze op kantoor getest, niet aan de lijn.” Dat is zwak bewijs.\nStap 5: een beheersmaatregel en eigenaar: volgende week een scannertest op lijn 2, eigenaar de IT-lead.\n\nDe single point of failure, Ahmed, krijgt een tweede persoon die wordt ingewerkt."
-      },
       "said": "Wat je hoort in projecten: “Het werkte in de testomgeving.” De volgende vraag: “En hoe weten we dat het aan de lijn werkt?”",
       "recall": [
         {
@@ -1197,6 +1404,59 @@ export default {
           ],
           "answer": "Eén onderdeel, persoon of leverancier waarvan uitval alles stillegt",
           "why": "Eén server, één expert, één kabel: geen back-up betekent dat één storing het geheel stillegt."
+        },
+        {
+          "q": "Waarom schrijft iedereen in een premortem eerst de redenen op voordat iemand iets zegt?",
+          "options": [
+            "Zodat de senior stem de toon niet zet",
+            "Zodat de notulen van de premortem compleet zijn",
+            "Zodat de sponsor de redenen achteraf kan lezen",
+            "Zodat stille mensen het overleg kunnen overslaan"
+          ],
+          "answer": "Zodat de senior stem de toon niet zet",
+          "why": "Eerst schrijven houdt de senior stem van sturen af, zodat er meer en eerlijkere redenen komen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke van deze dingen zijn een single point of failure? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "Eén server zonder back-up",
+            "De koppeling die maar één programmeur begrijpt",
+            "Een kabel met een reserveroute ernaast",
+            "Eén kabel die de hele fabriek voedt",
+            "Een leverancier wiens werk een andere vestiging kan overnemen"
+          ],
+          "answers": [
+            "Eén server zonder back-up",
+            "De koppeling die maar één programmeur begrijpt",
+            "Eén kabel die de hele fabriek voedt"
+          ],
+          "why": "Een single point of failure is één onderdeel, persoon of leverancier waarvan de uitval alles stilzet. Een reserveroute of een andere vestiging neemt dat risico weg."
+        },
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Premortem",
+              "Je voorstellen dat het project mislukt is en opschrijven waarom"
+            ],
+            [
+              "Single point of failure",
+              "Eén onderdeel waarvan de uitval alles stilzet"
+            ],
+            [
+              "Beheersmaatregel",
+              "Wat je nu doet om een risico kleiner of minder erg te maken"
+            ],
+            [
+              "Bewijs",
+              "Iets dat je kunt zien, testen of controleren, geen mening"
+            ]
+          ],
+          "why": "Deze vier begrippen zijn de hulpmiddelen om een plan zonder de inhoud te toetsen: de mislukking voorstellen, de zwakke plek vinden, verkleinen en beweringen controleren."
         }
       ],
       "situation": {
@@ -1237,7 +1497,7 @@ export default {
         },
         {
           "term": "MORE PIES",
-          "def": "Een checklist voor actief luisteren: Mood (sfeer), Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry (doorvragen), Experience (ervaring), Silence (stilte)."
+          "def": "Een geheugensteun voor vaardigheden bij actief luisteren; de versies verschillen en noemen onder meer open vragen, terugspiegelen, parafraseren en bewuste pauzes."
         },
         {
           "term": "Bewijs",
@@ -1262,19 +1522,96 @@ export default {
           "why": "Een bandbreedte laat de onzekerheid zien, en eerdere klussen zijn de beste toets die je hebt zonder de code te kennen."
         }
       ],
-      "teach": [
-        "Je kunt een schatting niet toetsen door het werk te beoordelen, maar wel door te kijken hoe hij gemaakt is. Drie gereedschappen: bandbreedtes, referentieklassen en een tweede schatting.\n\nWaarom je ze nodig hebt: Daniel Kahneman en Amos Tversky (1979) benoemden de planningsdrogreden (planning fallacy), de neiging om te onderschatten hoe lang je eigen taak duurt, zelfs als je weet dat vergelijkbare taken uitliepen. Experts hebben er ook last van.",
-        "Een bandbreedte is een lage en een hoge schatting in plaats van één getal: “tussen 3 en 6 weken”. Hij laat zien hoe onzeker iemand is. Een driepuntsschatting voegt een meest waarschijnlijke waarde toe; een gangbare formule (uit PERT, in 1958 ontwikkeld voor het Polaris-raketprogramma van de Amerikaanse marine) weegt die: (optimistisch + 4 × meest waarschijnlijk + pessimistisch) ÷ 6.\n\nHet is een afspraak, geen wet, maar het trekt de schatting naar de lange staart.",
-        "Een referentieklasse is een groep vergelijkbare eerdere projecten die je als maatstaf gebruikt. Kahneman en Bent Flyvbjerg raden het aan: in plaats van redeneren vanuit het plan vraag je “hoe lang duurden de laatste vijf koppelingen zoals deze?”\n\nFlyvbjerg en Gardner (How Big Things Get Done, 2023) melden uit een database van ongeveer 16.000 projecten, vooral grote, dat maar 8,5% zowel budget als planning haalde, en maar 0,5% ook de beloofde baten opleverde. Zo’n basiscijfer (base rate) wint van een zelfverzekerd plan.",
-        "Een tweede schatting: vraag een andere expert, zonder het eerste getal te laten zien, en vergelijk. Liggen ze dicht bij elkaar, mooi. Liggen ze ver uit elkaar, dan is het verschil het gesprek: “Wat zie jij waardoor het langer duurt?”\n\nLet ook op de taal. “Drie weken als er niks misgaat” is het beste geval, niet de schatting. En een schatting die maandenlang niet verandert, wordt vaak niet bijgewerkt.",
-        "Experts twisten over hoe je schattingen gebruikt. Sommige agile teams vermijden tijdschattingen en voorspellen alleen vanuit hun eigen trackrecord. Anderen willen een vast getal voor het contract. Voor jou is de vraag simpeler: is de schatting een voorspelling met haar onzekerheid, of een hoop?\n\nEen scherpe vraag: “Waardoor zou het twee keer zo lang duren?” Komt het antwoord meteen, zet dat dan in de bandbreedte."
+      "parts": [
+        {
+          "id": "tools",
+          "title": "Toets de totstandkoming, niet het werk",
+          "teach": [
+            "Je kunt een schatting niet toetsen door het werk te beoordelen, maar wel door te kijken hoe hij gemaakt is. Drie gereedschappen: bandbreedtes, referentieklassen en een tweede schatting.\n\nWaarom je ze nodig hebt: Daniel Kahneman en Amos Tversky (1979) benoemden de planningsdrogreden (planning fallacy), de neiging om te onderschatten hoe lang je eigen taak duurt, zelfs als je weet dat vergelijkbare taken uitliepen. Experts hebben er ook last van."
+          ],
+          "why": [
+            "Optimisme over je eigen taak zit ingebouwd: mensen zien het plan goed gaan en vergeten de vertragingen bij vergelijkbare taken. De toets is dus niet of het werk moeilijk is, maar of de schatting twijfel en ervaring toont."
+          ],
+          "simpler": [
+            "Denk aan de vriend die zegt dat de kamer in het weekend geschilderd is. Je kunt schilderwerk niet beoordelen, maar je kunt vragen hoe lang de vorige kamer duurde. Mensen zijn over hun eigen klussen altijd wat hoopvol."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "range",
+          "title": "Bandbreedtes en driepuntsschatting",
+          "teach": [
+            "Een bandbreedte is een lage en een hoge schatting in plaats van één getal: “tussen 3 en 6 weken”. Hij laat zien hoe onzeker iemand is. Een driepuntsschatting voegt een meest waarschijnlijke waarde toe; een gangbare formule (uit PERT, in 1958 ontwikkeld voor het Polaris-raketprogramma van de Amerikaanse marine) weegt die: (optimistisch + 4 × meest waarschijnlijk + pessimistisch) ÷ 6.\n\nHet is een afspraak, geen wet, maar het trekt de schatting naar de lange staart."
+          ],
+          "why": [
+            "Eén getal verbergt hoe onzeker iemand is; een laag en een hoog getal tonen het. De lange vertragingen zijn groter dan de meevallers, dus een gewogen formule trekt de schatting naar de lange staart."
+          ],
+          "simpler": [
+            "Denk aan de forensentrein. De dienstregeling geeft het tijdstip, maar uit ervaring weet je dat het soms veel later wordt. Bandbreedte van vroeg tot laat vertelt de waarheid over de reis, het kale tijdstip verbergt haar."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "reference",
+          "title": "Referentieklassen",
+          "teach": [
+            "Een referentieklasse is een groep vergelijkbare eerdere projecten die je als maatstaf gebruikt. Kahneman en Bent Flyvbjerg raden het aan: in plaats van redeneren vanuit het plan vraag je “hoe lang duurden de laatste vijf koppelingen zoals deze?”\n\nFlyvbjerg en Gardner (How Big Things Get Done, 2023) melden uit een database van ongeveer 16.000 projecten, vooral grote, dat maar 8,5% zowel budget als planning haalde, en maar 0,5% ook de beloofde baten opleverde. Zo’n basiscijfer (base rate) wint van een zelfverzekerd plan."
+          ],
+          "why": [
+            "Kijken hoe vergelijkbare projecten echt afliepen vermijdt het verhaal van dit ene plan, waarin alles beheersbaar lijkt. Eerdere uitkomsten bevatten de vertragingen en verrassingen die het plan weglaat."
+          ],
+          "simpler": [
+            "Denk aan de marathonloper die de eindtijd voorspelt. In plaats van uit het trainingsschema te redeneren, kijkt de loper hoe lang de vorige wedstrijden duurden. Eerdere uitslagen bevatten de kramp en het slechte weer die het schema vergeet."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Een tweede schatting",
+          "teach": [
+            "Een tweede schatting: vraag een andere expert, zonder het eerste getal te laten zien, en vergelijk. Liggen ze dicht bij elkaar, mooi. Liggen ze ver uit elkaar, dan is het verschil het gesprek: “Wat zie jij waardoor het langer duurt?”\n\nLet ook op de taal. “Drie weken als er niks misgaat” is het beste geval, niet de schatting. En een schatting die maandenlang niet verandert, wordt vaak niet bijgewerkt."
+          ],
+          "why": [
+            "Twee onafhankelijke blikken komen uit verschillende ervaring. Als ze overeenkomen, staat de schatting steviger; als ze verschillen, toont het gat een aanname die de ene ziet en de andere niet."
+          ],
+          "simpler": [
+            "Denk aan de berggidsen die elk de looptijd naar de hut noemen zonder de ander te horen. Liggen de antwoorden dicht bij elkaar, plan er dan op. Liggen ze ver uit elkaar, vraag de langzame gids dan wat die ziet: misschien steile stukken of kapotte bruggen."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "forecast",
+          "title": "Voorspelling of hoop?",
+          "teach": [
+            "Experts twisten over hoe je schattingen gebruikt. Sommige agile teams vermijden tijdschattingen en voorspellen alleen vanuit hun eigen trackrecord. Anderen willen een vast getal voor het contract. Voor jou is de vraag simpeler: is de schatting een voorspelling met haar onzekerheid, of een hoop?\n\nEen scherpe vraag: “Waardoor zou het twee keer zo lang duren?” Komt het antwoord meteen, zet dat dan in de bandbreedte."
+          ],
+          "why": [
+            "Een schatting die nooit verandert wordt niet bijgewerkt, en “als er niets misgaat” is het beste geval. Vragen wat de tijd zou verdubbelen haalt verborgen vertragingen boven voordat ze gebeuren."
+          ],
+          "simpler": [
+            "Denk aan het diner dat steeds “bijna klaar” is. De beloofde tijd gaat ervan uit dat niets misgaat. Vraag wat het koken kan rekken, zoals koude ovens, en zet dat in het plan."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "De automatiseringsleverancier schat het PLC-programmeerwerk voor een robotcel. Hun programmeur geeft je drie getallen: optimistisch 6 weken, meest waarschijnlijk 8 weken, pessimistisch 16 weken. Je weet van hun laatste drie cellen dat het programmeren 9, 11 en 10 weken duurde.",
+            "ask": "Wat is de driepuntsschatting, en wat zegt de referentieklasse?",
+            "reveal": "Driepunts: (6 + 4 × 8 + 16) ÷ 6 = 54 ÷ 6 = 9 weken.\n\nDe referentieklasse, 9 tot 11 weken bij hun eigen laatste drie cellen, zegt dat 9 aan de optimistische kant ligt van wat ze echt deden. Plan dus rond 10 tot 11 weken, en vraag: “De laatste drie duurden 9 tot 11. Waardoor gaat deze sneller?” Is er een echte reden, zoals code hergebruiken, prima. Zo niet, zet het langere getal in de planning."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "De automatiseringsleverancier schat het PLC-programmeerwerk voor een robotcel. Hun programmeur geeft je drie getallen: optimistisch 6 weken, meest waarschijnlijk 8 weken, pessimistisch 16 weken. Je weet van hun laatste drie cellen dat het programmeren 9, 11 en 10 weken duurde.",
-        "ask": "Wat is de driepuntsschatting, en wat zegt de referentieklasse?",
-        "reveal": "Driepunts: (6 + 4 × 8 + 16) ÷ 6 = 54 ÷ 6 = 9 weken.\n\nDe referentieklasse, 9 tot 11 weken bij hun eigen laatste drie cellen, zegt dat 9 aan de optimistische kant ligt van wat ze echt deden. Plan dus rond 10 tot 11 weken, en vraag: “De laatste drie duurden 9 tot 11. Waardoor gaat deze sneller?” Is er een echte reden, zoals code hergebruiken, prima. Zo niet, zet het langere getal in de planning."
-      },
       "said": "Wat je hoort in projecten: “Drie weken, als er niks misgaat.” Er gaat altijd iets mis.",
       "recall": [
         {
@@ -1316,6 +1653,58 @@ export default {
           ],
           "answer": "Vragen wat de een ziet dat de ander niet ziet",
           "why": "Het verschil laat andere aannames zien; dat gesprek is meer waard dan elk van beide getallen."
+        },
+        {
+          "q": "Een leverancier zegt dat de koppeling “vier weken kost als er niets misgaat”. Wat doe je?",
+          "options": [
+            "Het als beste geval zien en vragen wat het zou rekken",
+            "Het accepteren, want de leverancier kent het werk",
+            "Het afronden op vijf weken en het daarbij laten",
+            "De leverancier vragen het volgend overleg te herhalen"
+          ],
+          "answer": "Het als beste geval zien en vragen wat het zou rekken",
+          "why": "“Als er niets misgaat” is het beste geval, niet de schatting; vragen wat het zou rekken brengt de waarschijnlijke vertragingen in het plan."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Planningsdrogreden",
+              "Te rooskleurig inschatten hoe lang je eigen taak duurt"
+            ],
+            [
+              "Bandbreedte",
+              "Een lage en een hoge schatting in plaats van één getal"
+            ],
+            [
+              "Referentieklasse",
+              "Een groep vergelijkbare eerdere projecten als maatstaf"
+            ],
+            [
+              "Tweede schatting",
+              "Een apart getal van een andere expert, blind gegeven"
+            ]
+          ],
+          "why": "De vier begrippen zijn de vier hulpmiddelen om een schatting te toetsen zonder het werk te beoordelen."
+        },
+        {
+          "q": "Welke van deze dingen zijn goede tekenen in een schatting? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "De schatting is al maanden niet veranderd",
+            "Hij komt als een laag en een hoog getal",
+            "Hij zegt “drie weken als niets misgaat”",
+            "Hij rust op hoe lang vergelijkbare klussen duurden",
+            "Hij werd gegeven als één rond getal"
+          ],
+          "answers": [
+            "Hij komt als een laag en een hoog getal",
+            "Hij rust op hoe lang vergelijkbare klussen duurden"
+          ],
+          "why": "Een bandbreedte en een basis in vergelijkbare klussen tonen een voorspelling met haar onzekerheid. Een cijfer dat nooit beweegt, een beste geval en één rond getal wijzen op hoop."
         }
       ],
       "situation": {
@@ -1381,31 +1770,108 @@ export default {
           "why": "Parafraseren in gewone woorden checkt of je het begreep, en de vervolgvraag maakt van jargon een gevolg voor het project. (Kortsluitvermogen: hoeveel stroom er bij een kortsluiting gaat lopen; de schakelinstallatie moet die veilig kunnen afschakelen.)"
         }
       ],
-      "teach": [
-        "Jargon is de vaktaal van een vakgebied: woorden die voor insiders precies zijn en voor iedereen anders ondoorzichtig. Op zich is dat geen probleem. Het probleem is als er in die taal besluiten vallen en niemand buiten het vak snapt wat er besloten is.\n\nJouw taak is terugvertalen: van jargon naar doel, kosten, tijd en risico, zodat de sponsor en de mensen op de vloer het kunnen volgen.",
-        "Het luisterkader hierachter is MORE PIES, een checklist voor actief luisteren, luisteren om te begrijpen in plaats van om te antwoorden: Mood (sfeer), Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience (ervaring), Silence (stilte).\n\nTwee letters doen hier het meest. Parafraseren: de inhoud in je eigen woorden herhalen om te checken of je het begreep. Inquiry, doorvragen: één laag dieper vragen, tot je bij het gevolg bent.",
-        "De parafrase: “Dus wat je zegt is…” gevolgd door gewone woorden, en dan een check: “Klopt dat?” Experts verbeteren je meestal, en in die verbetering zit wat je leert.\n\nDan doorvragen, met drie vragen die altijd werken: “Wat betekent dat voor de datum?”, “Wat betekent het voor de kosten?”, “Wat betekent het voor het risico?” Stilte helpt ook: wacht na de parafrase op de verbetering.",
-        "Terugvertellen (teach-back) komt uit de zorg: de arts vraagt de patiënt de instructies in eigen woorden terug te vertellen. Jij kunt het andersom gebruiken: vertel het punt van de expert aan hem terug zoals je het aan de sponsor zou vertellen, en laat hem het verbeteren.\n\nHet resultaat is een zin die je mee kunt nemen naar de stuurgroep zonder iemand verkeerd te citeren.",
-        "Klassieke fouten: zo los vertalen dat de betekenis verandert (“dus eigenlijk is het prima?”), of de expert in jargon direct aan het bestuur laten presenteren. Een andere: doen alsof je het volgt, en dan het jargon onvertaald doorgeven.\n\nEen scherpe zet als een expert aan managers gaat presenteren: vraag hem naar de ene zin die de sponsor moet onthouden, in gewone woorden, en spreek die eerst met hem af."
+      "parts": [
+        {
+          "id": "translate",
+          "title": "Waarom jargon terugvertalen",
+          "teach": [
+            "Jargon is de vaktaal van een vakgebied: woorden die voor insiders precies zijn en voor iedereen anders ondoorzichtig. Op zich is dat geen probleem. Het probleem is als er in die taal besluiten vallen en niemand buiten het vak snapt wat er besloten is.\n\nJouw taak is terugvertalen: van jargon naar doel, kosten, tijd en risico, zodat de sponsor en de mensen op de vloer het kunnen volgen."
+          ],
+          "why": [
+            "Besluiten in vaktaal kunnen alleen insiders controleren. Ze terugvertalen naar doel, kosten, tijd en risico brengt het besluit naar waar de sponsor en de mensen op de vloer het kunnen beoordelen."
+          ],
+          "simpler": [
+            "Denk aan het contract met het kleine lettertype. De jurist leest het vlot, maar jij tekent pas nadat je in gewone woorden hoorde wat je verschuldigd bent en wanneer. Jargon is prima tot besluiten erin verstopt zitten."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "listen",
+          "title": "Actief luisteren, twee vaardigheden",
+          "teach": [
+            "Een geheugensteun hierachter is MORE PIES, een checklist voor actief luisteren: luisteren om te begrijpen in plaats van om te antwoorden. De versies van de lijst verschillen, maar ze noemen vaardigheden als open vragen, terugspiegelen, parafraseren, empathie en bewuste pauzes.\n\nTwee vaardigheden doen hier het meest. Parafraseren: de inhoud in je eigen woorden herhalen om te checken of je het begreep. Inquiry, doorvragen: één laag dieper vragen, tot je bij het gevolg bent."
+          ],
+          "why": [
+            "Wie luistert om te antwoorden mist veel van wat er gezegd wordt, omdat die al bezig is met het eigen antwoord. Luisteren om te begrijpen vraagt specifieke vaardigheden, en parafraseren en doorvragen leggen een gat in je begrip bloot."
+          ],
+          "simpler": [
+            "Denk aan wie tijdens het diner bezig is met de volgende grap terwijl anderen praten. Het verhaal gaat voorbij. Wie luistert om te begrijpen, herhaalt details en vraagt wat er daarna gebeurde."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "paraphrase",
+          "title": "Parafraseren, dan het gevolg",
+          "teach": [
+            "De parafrase: “Dus wat je zegt is…” gevolgd door gewone woorden, en dan een check: “Klopt dat?” Experts verbeteren je meestal, en in die verbetering zit wat je leert.\n\nDan doorvragen, met drie vragen die altijd werken: “Wat betekent dat voor de datum?”, “Wat betekent het voor de kosten?”, “Wat betekent het voor het risico?” Stilte helpt ook: wacht na de parafrase op de verbetering."
+          ],
+          "why": [
+            "Een parafrase maakt je begrip zichtbaar, dus elke fout valt meteen op en de expert corrigeert haar. Vragen naar het gevolg voor datum, kosten en risico verbindt het technische punt met waar het project iets mee kan."
+          ],
+          "simpler": [
+            "Denk aan de passagier bij het veerkantoor die zegt: “Dus de boot naar het eiland vertrekt van de verre kade, klopt dat?” De baliemedewerker verbetert de kade. Dan komt de vraag die telt: haal ik mijn trein nog?"
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "teachback",
+          "title": "Terugvertellen",
+          "teach": [
+            "Terugvertellen (teach-back) komt uit de zorg: de arts vraagt de patiënt de instructies in eigen woorden terug te vertellen. Jij kunt het andersom gebruiken: vertel het punt van de expert aan hem terug zoals je het aan de sponsor zou vertellen, en laat hem het verbeteren.\n\nHet resultaat is een zin die je mee kunt nemen naar de stuurgroep zonder iemand verkeerd te citeren."
+          ],
+          "why": [
+            "Iets terugvertellen is de snelste toets of het begrepen is, want gaten zie je zodra je het in eigen woorden moet zeggen. De expert jouw versie laten herstellen levert een zin op waarmee niemand verkeerd wordt geciteerd."
+          ],
+          "simpler": [
+            "Denk aan de patiënt bij de apotheek die de instructies herhaalt: “Dus de tabletten bij het eten, in de avond.” De apotheker verbetert details. Beiden weten daarna hetzelfde."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Klassieke fouten",
+          "teach": [
+            "Klassieke fouten: zo los vertalen dat de betekenis verandert (“dus eigenlijk is het prima?”), of de expert in jargon direct aan het bestuur laten presenteren. Een andere: doen alsof je het volgt, en dan het jargon onvertaald doorgeven.\n\nEen scherpe zet als een expert aan managers gaat presenteren: vraag hem naar de ene zin die de sponsor moet onthouden, in gewone woorden, en spreek die eerst met hem af."
+          ],
+          "why": [
+            "Te los vertalen verandert de betekenis zonder dat iemand het merkt, en jargon onuitgelegd doorgeven schuift de verwarring omhoog. Samen met de expert vooraf één gewone zin afspreken lost beide op."
+          ],
+          "simpler": [
+            "Denk aan het kinderspel stille post. Elk kind geeft het bericht wat losser door, en het laatste kind hoort iets heel anders. Korte zinnen die vooraf met de spreker zijn afgesproken, overleven de hele rij."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "MES-project, ontwerpoverleg. De integratiespecialist zegt: “De ERP-koppeling is batch, niet real-time, dus we krijgen orderwijzigingen met tot 15 minuten latency, en we kunnen geen idempotentie garanderen bij retries.”\n\nJe parafraseert het eerste deel: “Dus orderwijzigingen van kantoor komen tot 15 minuten te laat op de vloer aan.” Hij knikt.",
+            "ask": "Hoe pak je het tweede deel aan, en wat neem je mee naar de sponsor?",
+            "reveal": "Vraag het eerlijk: “Idempotentie bij retries, wat betekent dat in gewone woorden, en wat is het gevolg?” Antwoord: “Als een bericht twee keer wordt verstuurd, kan een order dubbel verschijnen.”\n\nDoorvragen: “Wat zou dat ons op de vloer kosten, en hoe vaak?” Dan terugvertellen: “Dus ik zou de sponsor zeggen: orders kunnen tot 15 minuten te laat binnenkomen, en als de verbinding hapert kan een order dubbel komen, dus we hebben een check op dubbele orders nodig. Klopt dat?” Hij past één woord aan. Die zin gaat naar de stuurgroep."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "MES-project, ontwerpoverleg. De integratiespecialist zegt: “De ERP-koppeling is batch, niet real-time, dus we krijgen orderwijzigingen met tot 15 minuten latency, en we kunnen geen idempotentie garanderen bij retries.”\n\nJe parafraseert het eerste deel: “Dus orderwijzigingen van kantoor komen tot 15 minuten te laat op de vloer aan.” Hij knikt.",
-        "ask": "Hoe pak je het tweede deel aan, en wat neem je mee naar de sponsor?",
-        "reveal": "Vraag het eerlijk: “Idempotentie bij retries, wat betekent dat in gewone woorden, en wat is het gevolg?” Antwoord: “Als een bericht twee keer wordt verstuurd, kan een order dubbel verschijnen.”\n\nDoorvragen: “Wat zou dat ons op de vloer kosten, en hoe vaak?” Dan terugvertellen: “Dus ik zou de sponsor zeggen: orders kunnen tot 15 minuten te laat binnenkomen, en als de verbinding hapert kan een order dubbel komen, dus we hebben een check op dubbele orders nodig. Klopt dat?” Hij past één woord aan. Die zin gaat naar de stuurgroep."
-      },
       "said": "Wat je hoort in projecten: “Dus wat je zegt is…” De vijf nuttigste woorden die een projectleider heeft.",
       "recall": [
         {
-          "q": "Je wilt in een gesprek met een expert actief luisteren met MORE PIES. Welke lijst hoort bij de letters?",
+          "q": "Je wilt het jargon van een expert omzetten in iets waar je mee kunt handelen. Welk paar luistervaardigheden, uit checklists zoals MORE PIES, doet het meeste werk?",
           "options": [
-            "Mood, Open vragen, Reflecteren, Empathie, Positiviteit, Interesse, Evaluatie, Samenvatten",
-            "Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence",
-            "Motivatie, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Evaluatie, Silence",
-            "Mood, Observeren, Reflecteren, Erkennen, Parafraseren, Interesse, Experience, Samenvatten"
+            "Meeknikken en aan het eind het jargon samenvatten",
+            "Parafraseren en dan één laag dieper vragen",
+            "Zijn laatste woorden herhalen en het met hem eens zijn",
+            "Zijn gevoelens benoemen en een oplossing voor het jargon voorstellen"
           ],
-          "answer": "Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence",
-          "why": "Een checklist voor actief luisteren; parafraseren en doorvragen (Inquiry) doen het meeste vertaalwerk."
+          "answer": "Parafraseren en dan één laag dieper vragen",
+          "why": "Parafraseren checkt of je het begreep, en één laag dieper vragen bereikt het gevolg voor het project."
         },
         {
           "q": "Een expert gebruikt jargon dat je niet volgt. Welke drie vragen maken er een gevolg voor het project van?",
@@ -1439,6 +1905,53 @@ export default {
           ],
           "answer": "Zo los vertalen dat de betekenis verschuift: “dus eigenlijk is het prima?”",
           "why": "Een losse vertaling lokt een beleefd ja uit en het risico verdwijnt."
+        },
+        {
+          "q": "Een expert gaat het bestuur toespreken in zijn eigen jargon. Wat is de beste voorbereiding?",
+          "options": [
+            "Het bestuur vragen vooraf zijn technische rapport te lezen",
+            "Hem vragen een dia met jargonwoorden voor het bestuur toe te voegen",
+            "Met hem de gewone zin afspreken die het bestuur moet onthouden",
+            "Hem laten bepalen hoeveel jargon de presentatie bevat"
+          ],
+          "answer": "Met hem de gewone zin afspreken die het bestuur moet onthouden",
+          "why": "Een zin die het bestuur moet onthouden, in gewone woorden met de expert afgesproken, voorkomt dat het verhaal in jargon verdwijnt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Jargon",
+              "Vaktaal, precies voor insiders en ondoorzichtig voor anderen"
+            ],
+            [
+              "Actief luisteren",
+              "Luisteren om te begrijpen in plaats van om te antwoorden"
+            ],
+            [
+              "Parafraseren",
+              "De inhoud in je eigen woorden herhalen om haar te checken"
+            ],
+            [
+              "Terugvertellen",
+              "Het punt terugvertellen zodat de ander het kan verbeteren"
+            ]
+          ],
+          "why": "Elk van deze is een stap tussen de zin van een specialist en een gewoon gevolg dat je kunt doorgeven."
+        },
+        {
+          "q": "Zet de stappen om het jargon van een expert te vertalen op volgorde.",
+          "kind": "order",
+          "items": [
+            "Parafraseer het punt in gewone woorden",
+            "Check: “Klopt dat?”",
+            "Vraag wat het betekent voor datum, kosten en risico",
+            "Vertel het terug zoals je het aan de sponsor zou vertellen"
+          ],
+          "why": "Je herhaalt en checkt eerst, vraagt dan naar het gevolg en vertelt het resultaat terug zodat de expert het kan verbeteren."
         }
       ],
       "situation": {
@@ -1479,7 +1992,7 @@ export default {
         },
         {
           "term": "Doorvragen",
-          "def": "Eén laag dieper vragen, tot je bij het gevolg bent (de Inquiry uit MORE PIES)."
+          "def": "Eén laag dieper vragen, tot je bij het gevolg bent."
         },
         {
           "term": "Terugvertellen",

@@ -1020,17 +1020,94 @@ export default {
           "why": "It brings out the assumptions behind the estimate, such as permits, materials and crews, which is where the risk sits."
         }
       ],
-      "teach": [
-        "When you can’t judge the answers, the quality of your questions is your expertise. A question set is a short, fixed list of questions you ask at a given phase, whatever the field. It works for a database, a cable or a robot.\n\nFive areas cover most of it: scope, assumptions, risks, estimates and dependencies. Ask them in that order; each builds on the one before.",
-        "Scope: “What exactly will we have at the end? What is explicitly not included?” The second half matters most: misunderstandings live there.\n\nAssumption: something you treat as true for now without proof. “What are we assuming that, if wrong, changes the plan?” Example: “We assume the factory’s network can carry the new data.” Write assumptions down; each one is a risk until it is checked.",
-        "Risk: something that may happen and would hurt the goal. “What worries you most? What has gone wrong on similar jobs?” Ask each expert separately; in a group the most senior voice sets the tone.\n\nEstimate: a forecast of time or cost, not a promise. “How sure are you, and what is it based on?” Ask for a range rather than one number.",
-        "Dependency: something your work needs from someone else before it can go ahead. “What do you need from others, and by when?” Examples: the grid operator needs the factory’s load data before it can size the cable; the MES supplier needs the ERP team to open an interface.\n\nMost delays in projects outside your field are not technical. They are dependencies that nobody owned.",
-        "When to use the sets: at the start, at every change and before each go/no-go moment. Ask the same questions every time; experts get used to them and start preparing the answers.\n\nA typical failure is asking them once, in a kick-off, and filing the answers. A sharp question to end any planning session: “What did we assume today that nobody has checked?”"
+      "parts": [
+        {
+          "id": "areas",
+          "title": "Five areas of questions",
+          "teach": [
+            "When you can’t judge the answers, the quality of your questions is your expertise. A question set is a short, fixed list of questions you ask at a given phase, whatever the field. It works for a database, a cable or a robot.\n\nFive areas cover most of it: scope, assumptions, risks, estimates and dependencies. Ask them in that order; each builds on the one before."
+          ],
+          "why": [
+            "Every project, whatever it builds, stands on what it includes, what it assumes, what can go wrong, how long it takes and what it waits for. A fixed list of questions therefore works in any field."
+          ],
+          "simpler": [
+            "Think of the list you bring to every house viewing: space, price, damp, noise, what is next door. It works for any house, even when you know nothing about building. The list does the checking that your knowledge cannot."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "Scope and assumptions",
+          "teach": [
+            "Scope: “What exactly will we have at the end? What is explicitly not included?” The second half matters most: misunderstandings live there.\n\nAssumption: something you treat as true for now without proof. “What are we assuming that, if wrong, changes the plan?” Example: “We assume the factory’s network can carry the new data.” Write assumptions down; each one is a risk until it is checked."
+          ],
+          "why": [
+            "What is left out of the scope is where misunderstandings grow, because each side silently fills the gap with its own wish. An unchecked assumption works like a hidden risk: the plan stands on it, and nobody has looked."
+          ],
+          "simpler": [
+            "Think of a picnic plan. “We bring food” hides who brings the drinks. And “it will be sunny” is an assumption nobody has checked against the forecast. The gaps and the unchecked guesses are where the day goes wrong."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "risk",
+          "title": "Risks and estimates",
+          "teach": [
+            "Risk: something that may happen and would hurt the goal. “What worries you most? What has gone wrong on similar jobs?” Ask each expert separately; in a group the most senior voice sets the tone.\n\nEstimate: a forecast of time or cost, not a promise. “How sure are you, and what is it based on?” Ask for a range rather than one number."
+          ],
+          "why": [
+            "Experts in a group tend to follow the senior voice, so risks that contradict it stay unsaid. A forecast is a guess with a margin, and asking how sure someone is and what the guess rests on shows that margin."
+          ],
+          "simpler": [
+            "Think of planning a party. Ask the guests together and the loudest voice sets the mood; ask each of them alone and you hear that the garden has no light. For the cooking time, ask how sure the cook is and what the guess rests on."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "depend",
+          "title": "Dependencies nobody owns",
+          "teach": [
+            "Dependency: something your work needs from someone else before it can go ahead. “What do you need from others, and by when?” Examples: the grid operator needs the factory’s load data before it can size the cable; the MES supplier needs the ERP team to open an interface.\n\nMost delays in projects outside your field are not technical. They are dependencies that nobody owned."
+          ],
+          "why": [
+            "Work in one team often waits on the output of another team. Nobody on either side sees the whole chain, and a wait without an owner drifts until it becomes a delay, which is why most delays are not technical."
+          ],
+          "simpler": [
+            "Think of a relay race. The runner cannot start until the baton arrives. If nobody is told who hands it over and when, the runner just waits and the team loses time, although everybody ran fast."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "sets",
+          "title": "When to ask, and failures",
+          "teach": [
+            "When to use the sets: at the start, at every change and before each go/no-go moment. Ask the same questions every time; experts get used to them and start preparing the answers.\n\nA typical failure is asking them once, in a kick-off, and filing the answers. A sharp question to end any planning session: “What did we assume today that nobody has checked?”"
+          ],
+          "why": [
+            "Plans change at every change and go/no-go, so yesterday’s answers go stale. Repeating the same questions makes experts prepare their answers, while a single kick-off round leaves every later change unchecked."
+          ],
+          "simpler": [
+            "Think of a gardener who checks the soil, light and water at the start of every season, not just in spring. The same checks catch the problem when the weather turns. A check done in March says nothing about June."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Kick-off for an MES at a metal parts maker. You walk the five areas with the supplier and the IT lead.\n\nScope: “At go-live, which lines are on the MES?” “Lines 1 and 2. Line 3 isn’t included.”\nAssumption: “What are we assuming?” “That machine data comes in through the existing network.” You write: unchecked.\nRisk: “What has gone wrong elsewhere?” “Master data, the base data on products and routings (the sequence of steps each product goes through), was dirty.”\nEstimate: “Data clean-up?” “Four to eight weeks, depending on the state.”\nDependency: “What do you need?” “An ERP interface from the client’s IT by 1 March.”\n\nFive questions, three new risks, one owner each."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Kick-off for an MES at a metal parts maker. You walk the five areas with the supplier and the IT lead.\n\nScope: “At go-live, which lines are on the MES?” “Lines 1 and 2. Line 3 isn’t included.”\nAssumption: “What are we assuming?” “That machine data comes in through the existing network.” You write: unchecked.\nRisk: “What has gone wrong elsewhere?” “Master data, the base data on products and routings (the sequence of steps each product goes through), was dirty.”\nEstimate: “Data clean-up?” “Four to eight weeks, depending on the state.”\nDependency: “What do you need?” “An ERP interface from the client’s IT by 1 March.”\n\nFive questions, three new risks, one owner each."
-      },
       "said": "What you hear in projects: “That’s not in scope.” Good to hear early; terrible to hear at go-live.",
       "recall": [
         {
@@ -1076,6 +1153,59 @@ export default {
           ],
           "answer": "Dependencies nobody owned",
           "why": "The work often waits on something from another party that nobody was chasing."
+        },
+        {
+          "q": "The robot supplier can only test the cell after the client has laid a new power cable. Which area of the question set does this fall under?",
+          "options": [
+            "Dependency: the work waits on something from someone else",
+            "Assumption: something treated as true without proof",
+            "Estimate: a forecast of time or cost",
+            "Scope: what is and is not included"
+          ],
+          "answer": "Dependency: the work waits on something from someone else",
+          "why": "The test cannot start until someone else delivers the cable, which is exactly what a dependency is."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which of these are good ways to ask about risk? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Ask the experts separately",
+            "Ask what has gone wrong on similar jobs",
+            "Ask the whole group and take the first answer",
+            "Ask “Any risks?” and move on if nobody speaks",
+            "Ask what worries them most"
+          ],
+          "answers": [
+            "Ask the experts separately",
+            "Ask what has gone wrong on similar jobs",
+            "Ask what worries them most"
+          ],
+          "why": "Separate questions, a look at similar jobs and “what worries you” bring out real risks. A group answer follows the senior voice, and “Any risks?” invites a quick no."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Assumption",
+              "Something you treat as true for now, without proof"
+            ],
+            [
+              "Risk",
+              "Something that may happen and would hurt the goal"
+            ],
+            [
+              "Estimate",
+              "A forecast of time or cost, not a promise"
+            ],
+            [
+              "Dependency",
+              "Something your work needs from someone else first"
+            ]
+          ],
+          "why": "Each term is a different area of the question set, from what you assume to what you wait for."
         }
       ],
       "situation": {
@@ -1141,17 +1271,94 @@ export default {
           "why": "Imagining the failure as already happened makes it easier for people to name causes than “any risks?”, which invites a quick no."
         }
       ],
-      "teach": [
-        "Two questions do more work than any others when you can’t judge the content: “What would make this fail?” and “How do you know?”\n\nThe first finds risks. The second checks the claims. Together they let you test a plan without understanding every detail of it.",
-        "A premortem is a structured version of the first question. Gary Klein described it in Harvard Business Review (2007): the team imagines the project has already failed and each person writes down why, before anyone speaks.\n\nKlein cites a study (Mitchell, Russo and Pennington, 1989) in which people who imagined an event had already happened came up with about 30% more reasons for it. It counted reasons, not their quality, but more candidates is what you want here. Writing first stops the senior voice from setting the tone.",
-        "Look out for a single point of failure: one part, person or supplier that, if it fails, stops everything. One server with no backup, one programmer who knows the code, one cable feeding the whole factory.\n\nFor each serious risk, ask for the mitigation: what we do now to make it less likely or less bad, and who owns it. A risk without a mitigation and an owner is just a worry.",
-        "“How do you know?” asks for evidence: something you or someone else can see, test or check, not an opinion. The ladder runs from weak to strong: “I think so”, “it worked before”, “we tested it here”, “here is the test report”.\n\nAsk it calmly and about the claim, not the person: “How do we know the network can carry the data?” rather than “Are you sure?”",
-        "The typical failure is asking the questions and accepting the first answer. The first answer is usually the comfortable one; the useful one comes after a pause or a second question. That is Silence and Inquiry from MORE PIES, a listening checklist you’ll meet in full later: stay quiet, then ask one level deeper: “And if that happened, what would we see first?”\n\nA rough rule many project leaders use: if a premortem produces no risk that surprises you, people haven’t been honest yet."
+      "parts": [
+        {
+          "id": "two",
+          "title": "Two questions that do the work",
+          "teach": [
+            "Two questions do more work than any others when you can’t judge the content: “What would make this fail?” and “How do you know?”\n\nThe first finds risks. The second checks the claims. Together they let you test a plan without understanding every detail of it."
+          ],
+          "why": [
+            "Without the content you cannot check a plan line by line. These two questions make the experts do the checking for you: the first gets the weak spots named, the second turns a claim into something you can see."
+          ],
+          "simpler": [
+            "Think of buying a used car without knowing engines. You cannot check the engine, but you can ask what could go wrong with this car, and how the seller knows. The answers show how much of it is solid."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "premortem",
+          "title": "The premortem",
+          "teach": [
+            "A premortem is a structured version of the first question. Gary Klein described it in Harvard Business Review (2007): the team imagines the project has already failed and each person writes down why, before anyone speaks.\n\nKlein cites a study (Mitchell, Russo and Pennington, 1989) in which people who imagined an event had already happened came up with about 30% more reasons for it. It counted reasons, not their quality, but more candidates is what you want here. Writing first stops the senior voice from setting the tone."
+          ],
+          "why": [
+            "Imagining that the failure has already happened makes explaining it feel like reporting a fact, not admitting a risk. Writing first keeps the senior voice from steering, so more reasons surface."
+          ],
+          "simpler": [
+            "Think of packing for a holiday. If you picture yourself already standing at the airport without your passport, you quickly list what went wrong. Asking “any risks?” just gets a shrug."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "spof",
+          "title": "Single points of failure",
+          "teach": [
+            "Look out for a single point of failure: one part, person or supplier that, if it fails, stops everything. One server with no backup, one programmer who knows the code, one cable feeding the whole factory.\n\nFor each serious risk, ask for the mitigation: what we do now to make it less likely or less bad, and who owns it. A risk without a mitigation and an owner is just a worry."
+          ],
+          "why": [
+            "A system is only as strong as the part everything depends on. When a part, person or supplier has no backup, one failure runs through the whole plan, so naming it early is cheap and finding it late is costly."
+          ],
+          "simpler": [
+            "Think of a village with only a narrow road leading to its bridge. If that road floods, the whole village is cut off, however strong the bridge is. Spotting that road early lets you build another way in."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": "“How do you know?”",
+          "teach": [
+            "“How do you know?” asks for evidence: something you or someone else can see, test or check, not an opinion. The ladder runs from weak to strong: “I think so”, “it worked before”, “we tested it here”, “here is the test report”.\n\nAsk it calmly and about the claim, not the person: “How do we know the network can carry the data?” rather than “Are you sure?”"
+          ],
+          "why": [
+            "A claim is worth the evidence behind it. Asking calmly about the claim and not the person makes the expert show what they know, and weak evidence becomes visible without anyone losing face."
+          ],
+          "simpler": [
+            "Think of a fish seller who says the fish is fresh. Asking “when did it come in?” gets a better answer than “trust me”. A catch time on the box beats the claim. Asking about the fish, not about the seller, keeps things friendly."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "answer",
+          "title": "Beyond the first answer",
+          "teach": [
+            "The typical failure is asking the questions and accepting the first answer. The first answer is usually the comfortable one; the useful one comes after a pause or a second question. That is silence and inquiry, two skills from active-listening checklists such as MORE PIES: stay quiet, then ask one level deeper: “And if that happened, what would we see first?”\n\nA rough rule many project leaders use: if a premortem produces no risk that surprises you, people haven’t been honest yet."
+          ],
+          "why": [
+            "The first answer is the prepared and comfortable one. A pause and a deeper question reach what the speaker actually expects, and a premortem without surprises means people are still holding back."
+          ],
+          "simpler": [
+            "Think of asking a friend back from a trip how it went. “Fine” is the quick answer. Wait a moment and ask where it got hard, and the real story comes out."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Two months before an MES go-live, you run a 30-minute premortem with eight people.\n\nStep 1: “It’s September. The go-live failed. Write down why, alone, for 5 minutes.”\nStep 2: read them out one by one. Answers include: “The barcode scanners on line 2 didn’t connect”, “Operators weren’t trained on night shift”, “Only Ahmed knows the interface”.\nStep 3: group them and pick the three most serious.\nStep 4: for each, ask “How do we know it won’t happen?” For the scanners: “We tested them in the office, not on the line.” That’s weak evidence.\nStep 5: a mitigation and owner: a scanner test on line 2 next week, owner the IT lead.\n\nThe single point of failure, Ahmed, gets a second person trained."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Two months before an MES go-live, you run a 30-minute premortem with eight people.\n\nStep 1: “It’s September. The go-live failed. Write down why, alone, for 5 minutes.”\nStep 2: read them out one by one. Answers include: “The barcode scanners on line 2 didn’t connect”, “Operators weren’t trained on night shift”, “Only Ahmed knows the interface”.\nStep 3: group them and pick the three most serious.\nStep 4: for each, ask “How do we know it won’t happen?” For the scanners: “We tested them in the office, not on the line.” That’s weak evidence.\nStep 5: a mitigation and owner: a scanner test on line 2 next week, owner the IT lead.\n\nThe single point of failure, Ahmed, gets a second person trained."
-      },
       "said": "What you hear in projects: “It worked in the test environment.” The next question: “And how do we know it will work on the line?”",
       "recall": [
         {
@@ -1197,6 +1404,59 @@ export default {
           ],
           "answer": "One part, person or supplier whose failure stops everything",
           "why": "One server, one expert, one cable: no backup means one failure stops the whole."
+        },
+        {
+          "q": "In a premortem, why does everybody write their reasons down before anyone speaks?",
+          "options": [
+            "So the senior voice does not set the tone",
+            "So the minutes of the meeting are complete",
+            "So the sponsor can read them afterwards",
+            "So quiet people can skip the meeting"
+          ],
+          "answer": "So the senior voice does not set the tone",
+          "why": "Writing first keeps the most senior voice from steering the others, so more and more honest reasons come up."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which of these are single points of failure? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "One server with no backup",
+            "The interface that a single programmer understands",
+            "A cable run that has a spare route beside it",
+            "One cable feeding the whole factory",
+            "A supplier whose work another plant can take over"
+          ],
+          "answers": [
+            "One server with no backup",
+            "The interface that a single programmer understands",
+            "One cable feeding the whole factory"
+          ],
+          "why": "A single point of failure is one part, person or supplier whose failure stops everything. A spare route or a second plant takes that risk away."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Premortem",
+              "Imagining the project has failed and writing down why"
+            ],
+            [
+              "Single point of failure",
+              "One part whose failure stops everything"
+            ],
+            [
+              "Mitigation",
+              "What you do now to make a risk less likely or less bad"
+            ],
+            [
+              "Evidence",
+              "Something you can see, test or check, not an opinion"
+            ]
+          ],
+          "why": "These four terms are the tools of testing a plan without the content: imagine the failure, find the weak spot, reduce it and check claims."
         }
       ],
       "situation": {
@@ -1237,7 +1497,7 @@ export default {
         },
         {
           "term": "MORE PIES",
-          "def": "A checklist for active listening: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence."
+          "def": "A mnemonic for active-listening skills; versions differ, and include open questions, reflecting, paraphrasing and effective pauses."
         },
         {
           "term": "Evidence",
@@ -1262,19 +1522,96 @@ export default {
           "why": "A range shows the uncertainty, and past jobs are the best check you have without knowing the code."
         }
       ],
-      "teach": [
-        "You can’t check an estimate by judging the work, but you can check how it was made. Three tools: ranges, reference classes and a second estimate.\n\nThe reason you need them: Daniel Kahneman and Amos Tversky (1979) named the planning fallacy, the tendency to underestimate how long your own task will take, even when you know similar tasks ran late. Experts suffer from it too.",
-        "A range is a low and a high estimate instead of one number: “between 3 and 6 weeks”. It shows how uncertain someone is. A three-point estimate adds a most likely value; a common formula (from PERT, developed for the US Navy’s Polaris missile programme in 1958) weights it: (optimistic + 4 × most likely + pessimistic) ÷ 6.\n\nIt is a convention, not a law, but it pulls the estimate towards the long tail.",
-        "A reference class is a group of similar past projects you use as a yardstick. Kahneman and Bent Flyvbjerg recommend it: instead of reasoning from the plan, ask “how long did the last five interfaces like this take?”\n\nFlyvbjerg and Gardner (How Big Things Get Done, 2023) report from a database of about 16,000 projects, mostly large ones, that only 8.5% hit both budget and schedule, and only 0.5% also delivered the promised benefits. A base rate like that beats a confident plan.",
-        "A second estimate: ask another expert, without showing the first number, and compare. If they’re close, good. If they’re far apart, the gap is the conversation: “What do you see that makes it longer?”\n\nWatch the language too. “Three weeks if nothing goes wrong” is the best case, not the estimate. And an estimate that never changes over months is often not being updated.",
-        "Experts argue about how to use estimates. Some agile teams avoid time estimates and only forecast from their own track record. Others want a firm number for the contract. For you the question is simpler: is the estimate a forecast with its uncertainty, or a hope?\n\nA sharp question: “What would make it take twice as long?” If the answer comes instantly, put that in the range."
+      "parts": [
+        {
+          "id": "tools",
+          "title": "Check the making, not the work",
+          "teach": [
+            "You can’t check an estimate by judging the work, but you can check how it was made. Three tools: ranges, reference classes and a second estimate.\n\nThe reason you need them: Daniel Kahneman and Amos Tversky (1979) named the planning fallacy, the tendency to underestimate how long your own task will take, even when you know similar tasks ran late. Experts suffer from it too."
+          ],
+          "why": [
+            "Optimism about your own task is built in: people picture the plan going well and forget the delays of similar tasks. So the check is not whether the work is hard but whether the estimate shows doubt and experience."
+          ],
+          "simpler": [
+            "Think of a friend who says they can paint the room in a weekend. You cannot judge painting, but you can ask how long the last room took. People are always a bit hopeful about their own jobs."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "range",
+          "title": "Ranges and three-point estimates",
+          "teach": [
+            "A range is a low and a high estimate instead of one number: “between 3 and 6 weeks”. It shows how uncertain someone is. A three-point estimate adds a most likely value; a common formula (from PERT, developed for the US Navy’s Polaris missile programme in 1958) weights it: (optimistic + 4 × most likely + pessimistic) ÷ 6.\n\nIt is a convention, not a law, but it pulls the estimate towards the long tail."
+          ],
+          "why": [
+            "A single number hides how unsure someone is; a low and a high expose it. The long delays are bigger than the lucky gains, so a weighted formula pulls the estimate towards the long tail."
+          ],
+          "simpler": [
+            "Think of a commuter train. The timetable gives a plain time, yet you know from experience that it is sometimes much later. A range from early to late tells the truth about the trip, while the plain timetable time hides it."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "reference",
+          "title": "Reference classes",
+          "teach": [
+            "A reference class is a group of similar past projects you use as a yardstick. Kahneman and Bent Flyvbjerg recommend it: instead of reasoning from the plan, ask “how long did the last five interfaces like this take?”\n\nFlyvbjerg and Gardner (How Big Things Get Done, 2023) report from a database of about 16,000 projects, mostly large ones, that only 8.5% hit both budget and schedule, and only 0.5% also delivered the promised benefits. A base rate like that beats a confident plan."
+          ],
+          "why": [
+            "Looking at how similar projects really ended avoids the story of this particular plan, where everything seems manageable. Past outcomes include the delays and surprises that the plan leaves out."
+          ],
+          "simpler": [
+            "Think of a marathon runner predicting a finish time. Instead of reasoning from the training plan, the runner checks how long the last races took. Past results include the cramp and the bad weather that the plan forgets."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "A second estimate",
+          "teach": [
+            "A second estimate: ask another expert, without showing the first number, and compare. If they’re close, good. If they’re far apart, the gap is the conversation: “What do you see that makes it longer?”\n\nWatch the language too. “Three weeks if nothing goes wrong” is the best case, not the estimate. And an estimate that never changes over months is often not being updated."
+          ],
+          "why": [
+            "Two independent views come from different experience. When they agree, the estimate is sturdier; when they differ, the gap shows an assumption that one of them sees and the other does not."
+          ],
+          "simpler": [
+            "Think of mountain guides who each name the walking time to a hut without hearing the other. If their answers are close, plan on it. If they are far apart, ask the longer guide what they see: maybe a steep stretch or a broken bridge."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "forecast",
+          "title": "Forecast or hope?",
+          "teach": [
+            "Experts argue about how to use estimates. Some agile teams avoid time estimates and only forecast from their own track record. Others want a firm number for the contract. For you the question is simpler: is the estimate a forecast with its uncertainty, or a hope?\n\nA sharp question: “What would make it take twice as long?” If the answer comes instantly, put that in the range."
+          ],
+          "why": [
+            "An estimate that never changes is not being updated, and “if nothing goes wrong” is the best case. Asking what would double the time pulls the hidden delays out before they happen."
+          ],
+          "simpler": [
+            "Think of a dinner that is always “nearly ready”. The promised time assumes nothing goes wrong. Ask what could stretch the cooking, such as a cold oven, and put that in the plan."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The automation supplier estimates the PLC programming for a robot cell. Their programmer gives you three numbers: optimistic 6 weeks, most likely 8 weeks, pessimistic 16 weeks. You know from their last three cells that programming took 9, 11 and 10 weeks.",
+            "ask": "What is the three-point estimate, and what does the reference class tell you?",
+            "reveal": "Three-point: (6 + 4 × 8 + 16) ÷ 6 = 54 ÷ 6 = 9 weeks.\n\nThe reference class, 9 to 11 weeks on their own last three cells, says 9 is at the optimistic end of what they actually did. So plan around 10 to 11 weeks, and ask: “The last three took 9 to 11. What makes this one faster?” If there’s a real reason, such as reusing code, fine. If not, put the longer figure in the plan."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The automation supplier estimates the PLC programming for a robot cell. Their programmer gives you three numbers: optimistic 6 weeks, most likely 8 weeks, pessimistic 16 weeks. You know from their last three cells that programming took 9, 11 and 10 weeks.",
-        "ask": "What is the three-point estimate, and what does the reference class tell you?",
-        "reveal": "Three-point: (6 + 4 × 8 + 16) ÷ 6 = 54 ÷ 6 = 9 weeks.\n\nThe reference class, 9 to 11 weeks on their own last three cells, says 9 is at the optimistic end of what they actually did. So plan around 10 to 11 weeks, and ask: “The last three took 9 to 11. What makes this one faster?” If there’s a real reason, such as reusing code, fine. If not, put the longer figure in the plan."
-      },
       "said": "What you hear in projects: “Three weeks, if nothing goes wrong.” Something always does.",
       "recall": [
         {
@@ -1316,6 +1653,58 @@ export default {
           ],
           "answer": "Ask what each sees that the other doesn’t",
           "why": "The gap shows different assumptions; that conversation is worth more than either number."
+        },
+        {
+          "q": "A supplier says the interface takes “four weeks if nothing goes wrong”. What do you do?",
+          "options": [
+            "Treat it as the best case and ask what would stretch it",
+            "Accept it, since the supplier knows the work",
+            "Round it up to five weeks and leave it at that",
+            "Ask the supplier to repeat it at the next meeting"
+          ],
+          "answer": "Treat it as the best case and ask what would stretch it",
+          "why": "“If nothing goes wrong” is the best case, not the estimate; asking what would stretch it puts the likely delays into the plan."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Planning fallacy",
+              "Judging how long your own task takes too rosily"
+            ],
+            [
+              "Range",
+              "A low and a high estimate instead of one number"
+            ],
+            [
+              "Reference class",
+              "A group of similar past projects used as a yardstick"
+            ],
+            [
+              "Second estimate",
+              "A separate figure from another expert, given blind"
+            ]
+          ],
+          "why": "The four terms are the four tools of checking an estimate without judging the work."
+        },
+        {
+          "q": "Which of these are good signs in an estimate? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "It has not changed in months",
+            "It comes as a low and a high figure",
+            "It says “three weeks if nothing goes wrong”",
+            "It rests on how long similar jobs took",
+            "It was given as a single round number"
+          ],
+          "answers": [
+            "It comes as a low and a high figure",
+            "It rests on how long similar jobs took"
+          ],
+          "why": "A range and a basis in similar jobs show a forecast with its uncertainty. A figure that never moves, a best case and one round number point to hope."
         }
       ],
       "situation": {
@@ -1381,31 +1770,108 @@ export default {
           "why": "Paraphrasing in plain words checks you understood, and the follow-up turns jargon into a project consequence. (Short-circuit level: how much current flows in a fault; the switchgear must be able to switch it off safely.)"
         }
       ],
-      "teach": [
-        "Jargon is the specialist language of a field: words that are precise for insiders and opaque for everyone else. It isn’t a problem in itself. The problem is when decisions get made in it and nobody outside the field understands what was decided.\n\nYour job is to translate back: from jargon into goal, cost, time and risk, so the sponsor and the people on the floor can follow.",
-        "The listening framework behind this is MORE PIES, a checklist for active listening, listening to understand rather than to reply: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence.\n\nTwo letters matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence.",
-        "The paraphrase: “So what you’re saying is…” followed by plain words, then a check: “Have I got that right?” Experts usually correct you, and the correction is where you learn.\n\nThen Inquiry, three questions that always work: “What does that mean for the date?”, “What does it mean for the cost?”, “What does it mean for the risk?” Silence helps too: after the paraphrase, wait for the correction.",
-        "Teach-back comes from health care: the doctor asks the patient to explain the instructions back in their own words. You can use it the other way round: explain the expert’s point back to him as you would to the sponsor, and let him fix it.\n\nThe result is a sentence you can take into the steering meeting without misquoting anyone.",
-        "Typical failures: translating so loosely the meaning changes (“so it’s basically fine?”), or letting the expert present directly to the board in jargon. Another: pretending to follow, then passing on the jargon unexplained.\n\nA sharp move when an expert is about to present to managers: ask him for the one sentence the sponsor must remember, in plain words, and agree it with him first."
+      "parts": [
+        {
+          "id": "translate",
+          "title": "Why translate jargon back",
+          "teach": [
+            "Jargon is the specialist language of a field: words that are precise for insiders and opaque for everyone else. It isn’t a problem in itself. The problem is when decisions get made in it and nobody outside the field understands what was decided.\n\nYour job is to translate back: from jargon into goal, cost, time and risk, so the sponsor and the people on the floor can follow."
+          ],
+          "why": [
+            "Decisions made in a specialist language can only be checked by insiders. Translating them back into goal, cost, time and risk moves the decision to where the sponsor and the people on the floor can judge it."
+          ],
+          "simpler": [
+            "Think of a contract in small print. The lawyer reads it fluently, but you only sign after hearing in plain words what you owe and when. Jargon is fine until a decision hides inside it."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "listen",
+          "title": "Active listening, two skills",
+          "teach": [
+            "A mnemonic behind this is MORE PIES, a checklist for active listening: listening to understand rather than to reply. Versions of the list differ, but they include skills such as open questions, reflecting back, paraphrasing, empathy and effective pauses.\n\nTwo skills matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence."
+          ],
+          "why": [
+            "People who listen in order to reply miss much of what is said, because they are busy preparing their answer. Listening to understand takes skills, and paraphrasing and going deeper are the ones that expose a gap in your understanding."
+          ],
+          "simpler": [
+            "Think of someone at a dinner who is busy preparing the next joke while others talk. They miss the story. A person who listens to understand repeats a detail and asks what happened next."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "paraphrase",
+          "title": "Paraphrase, then the consequence",
+          "teach": [
+            "The paraphrase: “So what you’re saying is…” followed by plain words, then a check: “Have I got that right?” Experts usually correct you, and the correction is where you learn.\n\nThen Inquiry, three questions that always work: “What does that mean for the date?”, “What does it mean for the cost?”, “What does it mean for the risk?” Silence helps too: after the paraphrase, wait for the correction."
+          ],
+          "why": [
+            "A paraphrase makes your understanding visible, so any mistake shows at once and the expert corrects it. Asking for the consequence for date, cost and risk connects the technical point to what the project can act on."
+          ],
+          "simpler": [
+            "Think of a passenger at the ferry office who says: “So the boat to the island leaves from the far quay, right?” The clerk corrects the quay. Then comes the question that matters: will I still catch my train?"
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "teachback",
+          "title": "Teach-back",
+          "teach": [
+            "Teach-back comes from health care: the doctor asks the patient to explain the instructions back in their own words. You can use it the other way round: explain the expert’s point back to him as you would to the sponsor, and let him fix it.\n\nThe result is a sentence you can take into the steering meeting without misquoting anyone."
+          ],
+          "why": [
+            "Explaining something back is the quickest test of whether it was understood, because gaps show when you must put it in your own words. Letting the expert repair your version gives a sentence that nobody will be misquoted by."
+          ],
+          "simpler": [
+            "Think of a patient at a pharmacy who repeats the instructions: “So the tablets go with food, in the evening.” The pharmacist corrects a detail. Both leave knowing the same thing."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Typical failures",
+          "teach": [
+            "Typical failures: translating so loosely the meaning changes (“so it’s basically fine?”), or letting the expert present directly to the board in jargon. Another: pretending to follow, then passing on the jargon unexplained.\n\nA sharp move when an expert is about to present to managers: ask him for the one sentence the sponsor must remember, in plain words, and agree it with him first."
+          ],
+          "why": [
+            "Loose translation changes the meaning without anyone noticing, and jargon passed on unexplained moves the confusion up the line. Agreeing one plain sentence with the expert beforehand fixes both."
+          ],
+          "simpler": [
+            "Think of the children’s game of whispers. Each person passes the message on a little looser, and the last child hears something quite different. A short sentence agreed with the speaker beforehand survives the whole line."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "MES project, design meeting. The integration specialist says: “The ERP interface is batch, not real-time, so we’ll get order changes with up to 15 minutes latency, and we can’t guarantee idempotency on retries.”\n\nYou paraphrase the first part: “So order changes from the office reach the shop floor up to 15 minutes late.” He nods.",
+            "ask": "How do you handle the second part, and what do you take to the sponsor?",
+            "reveal": "Ask honestly: “Idempotency on retries, what does that mean in plain words, and what’s the consequence?” Answer: “If a message is sent twice, an order might appear twice.”\n\nInquiry: “What would that cost us on the floor, and how often?” Then teach-back: “So I’d tell the sponsor: orders can arrive up to 15 minutes late, and if the link hiccups an order can be doubled, so we need a check for doubles. Is that fair?” He adjusts one word. That sentence goes to the steering meeting."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "MES project, design meeting. The integration specialist says: “The ERP interface is batch, not real-time, so we’ll get order changes with up to 15 minutes latency, and we can’t guarantee idempotency on retries.”\n\nYou paraphrase the first part: “So order changes from the office reach the shop floor up to 15 minutes late.” He nods.",
-        "ask": "How do you handle the second part, and what do you take to the sponsor?",
-        "reveal": "Ask honestly: “Idempotency on retries, what does that mean in plain words, and what’s the consequence?” Answer: “If a message is sent twice, an order might appear twice.”\n\nInquiry: “What would that cost us on the floor, and how often?” Then teach-back: “So I’d tell the sponsor: orders can arrive up to 15 minutes late, and if the link hiccups an order can be doubled, so we need a check for doubles. Is that fair?” He adjusts one word. That sentence goes to the steering meeting."
-      },
       "said": "What you hear in projects: “So what you’re saying is…” The most useful five words a project leader has.",
       "recall": [
         {
-          "q": "You want to listen actively in a conversation with an expert, using MORE PIES. Which list sits behind the letters?",
+          "q": "You want to turn an expert’s jargon into something you can act on. Which pair of listening skills, from checklists such as MORE PIES, does most of the work?",
           "options": [
-            "Mood, Open questions, Reflecting, Empathy, Positivity, Interest, Evaluation, Summarising",
-            "Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence",
-            "Motivation, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Evaluation, Silence",
-            "Mood, Observing, Reflecting, Encouraging, Paraphrasing, Interest, Experience, Summarising"
+            "Nodding along and summarising the jargon at the end",
+            "Paraphrasing, then asking one level deeper",
+            "Mirroring his last words and agreeing",
+            "Naming his feelings and proposing a fix for the jargon"
           ],
-          "answer": "Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence",
-          "why": "A checklist for active listening; Paraphrasing and Inquiry do most of the translating work."
+          "answer": "Paraphrasing, then asking one level deeper",
+          "why": "Paraphrasing checks you understood, and asking one level deeper reaches the consequence for the project."
         },
         {
           "q": "An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?",
@@ -1439,6 +1905,53 @@ export default {
           ],
           "answer": "Translating so loosely the meaning shifts: “so it’s basically fine?”",
           "why": "A loose translation invites a polite yes and loses the risk."
+        },
+        {
+          "q": "An expert is about to present to the board in his own jargon. What is the best preparation?",
+          "options": [
+            "Ask the board to read his technical report beforehand",
+            "Ask him to add a slide of jargon terms for the board",
+            "Agree with him the plain sentence the board must remember",
+            "Let him decide how much jargon the talk has"
+          ],
+          "answer": "Agree with him the plain sentence the board must remember",
+          "why": "A sentence the board must remember, agreed in plain words with the expert, keeps the talk from getting lost in jargon."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Jargon",
+              "Specialist language, precise for insiders and opaque for others"
+            ],
+            [
+              "Active listening",
+              "Listening to understand rather than to reply"
+            ],
+            [
+              "Paraphrasing",
+              "Restating the content in your own words to check it"
+            ],
+            [
+              "Teach-back",
+              "Explaining the point back so the other can correct it"
+            ]
+          ],
+          "why": "Each of these is a step between a specialist’s sentence and a plain consequence you can pass on."
+        },
+        {
+          "q": "Put the steps of translating an expert’s jargon in order.",
+          "kind": "order",
+          "items": [
+            "Paraphrase the point in plain words",
+            "Check: “Have I got that right?”",
+            "Ask what it means for date, cost and risk",
+            "Explain it back as you would tell the sponsor"
+          ],
+          "why": "You restate and check first, then ask for the consequence, then explain the result back so the expert can fix it."
         }
       ],
       "situation": {

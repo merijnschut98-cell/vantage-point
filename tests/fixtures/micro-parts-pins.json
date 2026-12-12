@@ -2900,6 +2900,34 @@
       "risks",
       "decisions",
       "tradeoff"
+    ],
+    "pm.outside.phasequestions": [
+      "areas",
+      "scope",
+      "risk",
+      "depend",
+      "sets"
+    ],
+    "pm.outside.fail": [
+      "two",
+      "premortem",
+      "spof",
+      "evidence",
+      "answer"
+    ],
+    "pm.outside.estimates": [
+      "tools",
+      "range",
+      "reference",
+      "second",
+      "forecast"
+    ],
+    "pm.outside.jargon": [
+      "translate",
+      "listen",
+      "paraphrase",
+      "teachback",
+      "failures"
     ]
   }
 }
