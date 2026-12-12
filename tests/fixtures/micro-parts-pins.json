@@ -2456,6 +2456,36 @@
       "monitor",
       "revalid",
       "cap"
+    ],
+    "eng.moulding.tooling": [
+      "cost",
+      "runners",
+      "upkeep",
+      "changeover",
+      "ownership",
+      "smed"
+    ],
+    "eng.moulding.mouldparts": [
+      "halves",
+      "gates",
+      "eject",
+      "undercut",
+      "housing"
+    ],
+    "eng.moulding.mouldcare": [
+      "calendar",
+      "wear",
+      "lastshot",
+      "smed",
+      "caps"
+    ],
+    "eng.moulding.newmould": [
+      "steps",
+      "dfm",
+      "spi",
+      "ppap",
+      "manager",
+      "quotes"
     ]
   }
 }

@@ -2390,11 +2390,10 @@ export default {
       said: 'What engineers say: “Don’t cut steel on this morning’s parts. Condition them, measure them on the fixture, and then we correct once.”',
       recall: [
         {
-          q: 'A part is 150 mm long. Across the flow it shrinks 0.8 %, along the flow 0.4 %. How many mm more does those 150 mm shrink across the flow than along it?',
-          number: 0.6,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '150 × (0.008 − 0.004) = 150 × 0.004 = 0.6 mm.',
+          q: 'A glass-filled part shrinks much more across the flow than along it. Which source of warpage is this?',
+          options: ['The fibre orientation', 'The wall thickness', 'The mould temperature', 'The conditioning'],
+          answer: 'The fibre orientation',
+          why: 'Fibres slow the shrinkage along the flow. Across it the shrinkage is larger, and that difference is the orientation source.',
         },
         {
           q: 'The walls of a moulded box lean inwards at the corners. What is the most likely cause?',
@@ -3332,17 +3331,88 @@ export default {
           why: 'Design, steel, machining, assembly and first trials usually take about three months or more.',
         },
       ],
-      teach: [
-        'A mould is a precision tool of hardened steel with cavities, cooling channels, ejector pins and vents, often weighing hundreds of kilos. A simple mould typically costs from about €20,000; a multi-cavity or large car mould easily €100,000 to €300,000.\n\nLead time is typically 10 to 16 weeks, plus trial runs. T1 is the first trial: the first shots from the new mould. After corrections come T2, T3, until the customer approves the parts.',
-        'The runner is the channel system that carries plastic from the machine’s nozzle, the tip of the barrel, to the cavities. A cold runner sets with the parts and is ejected as waste or regrind.\n\nA hot runner keeps the plastic molten inside the mould, in a heated manifold: a steel block with channels and heaters. No runner waste and often a shorter cycle, but a dearer mould and more to fail: each heater zone, a separately controlled heater, can burn out, and the manifold can leak.',
-        'Moulds need preventive maintenance, planned before they fail, typically every 50,000 to 100,000 shots depending on mould and plastic: cleaning vents, checking ejector pins, descaling cooling channels (removing limescale) and checking the parting line.\n\nThe shot counter, a counter on the mould that adds one per cycle, tells you when. Skipping maintenance shows up later as flash, short shots and longer cycles. Mould life is planned too: a production mould in hardened steel is often built for a million shots or more.',
-        'A mould change typically takes 1 to 2 hours: disconnect water and hot runner, crane the mould out, clamp the new one, heat up, and get the first parts approved.\n\nSMED, single-minute exchange of die (a die is a press tool, here the mould), brings that to 15 to 30 minutes: pre-heat the next mould, use standard clamp plates, so every mould is fixed the same way, and quick couplings for water and power, and do everything possible while the press still runs.',
-        'Usually the customer pays for the mould and owns it; the moulder keeps and maintains it. That causes an argument engineers know well: who pays for a worn parting line or a broken slide, a sliding steel block in the mould? Maintenance, or the customer as owner?\n\nGood shops agree it in the contract and keep a mould logbook: shots, repairs, spare parts. A sharp question: “Where is this mould in its life, and what is the next big repair?”',
+      parts: [
+        {
+          id: 'cost',
+          title: 'What a mould is and costs',
+          teach: [
+            'A mould is a precision tool of hardened steel with cavities, cooling channels, ejector pins and vents, often weighing hundreds of kilos. A simple mould typically costs from about €20,000; a multi-cavity or large car mould easily €100,000 to €300,000.\n\nLead time is typically 10 to 16 weeks, plus trial runs. T1 is the first trial: the first shots from the new mould. After corrections come T2, T3, until the customer approves the parts.',
+          ],
+          why: [
+            'A mould is built from hardened steel with many precise parts. Design, machining and trials are a lot of work, and that explains the price and the lead time.',
+          ],
+          simpler: [
+            'Think of a casting mould for tin soldiers. Every detail sits in the steel, and a photo of the drawing is not enough: making it takes weeks. That is why a mould costs a lot and takes months to deliver.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'runners',
+          title: 'Cold runner or hot runner',
+          teach: [
+            'The runner is the channel system that carries plastic from the machine’s nozzle, the tip of the barrel, to the cavities. A cold runner sets with the parts and is ejected as waste or regrind.\n\nA hot runner keeps the plastic molten inside the mould, in a heated manifold: a steel block with channels and heaters. No runner waste and often a shorter cycle, but a dearer mould and more to fail: each heater zone, a separately controlled heater, can burn out, and the manifold can leak.',
+          ],
+          why: [
+            'In a cold runner the plastic freezes with the part and becomes waste. In a heated manifold the plastic stays liquid, but every heated part can fail.',
+          ],
+          simpler: [
+            'Think of a fondue pan over a small burner. The cheese stays liquid while the pan is warm. A spoon of cheese left outside the pan sets and becomes waste. A hot runner and a cold runner work like this.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'upkeep',
+          title: 'Preventive maintenance by shot counter',
+          teach: [
+            'Moulds need preventive maintenance, planned before they fail, typically every 50,000 to 100,000 shots depending on mould and plastic: cleaning vents, checking ejector pins, descaling cooling channels (removing limescale) and checking the parting line.\n\nThe shot counter, a counter on the mould that adds one per cycle, tells you when. Skipping maintenance shows up later as flash, short shots and longer cycles. Mould life is planned too: a production mould in hardened steel is often built for a million shots or more.',
+          ],
+          why: [
+            'Wear grows with the number of shots, not with time. The shot counter therefore counts exactly what the mould has been through, and with it you plan the service before a fault arises.',
+          ],
+          simpler: [
+            'Think of a water filter that is replaced after a fixed number of litres. You count litres, not days, and you do not wait until the water tastes bad. The shot counter tells when a mould needs service in the same way.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'changeover',
+          title: 'Mould changes and SMED',
+          teach: [
+            'A mould change typically takes 1 to 2 hours: disconnect water and hot runner, crane the mould out, clamp the new one, heat up, and get the first parts approved.\n\nSMED, single-minute exchange of die (a die is a press tool, here the mould), brings that to 15 to 30 minutes: pre-heat the next mould, use standard clamp plates, so every mould is fixed the same way, and quick couplings for water and power, and do everything possible while the press still runs.',
+          ],
+          why: [
+            'During the change the press stands still. Work that can already be done while the press runs takes time out of the stop, so you move as much as possible outside the change.',
+          ],
+          simpler: [
+            'Think of a restaurant that lays the next table while guests are still eating. That way the room does not have to wait. SMED takes work out of the stop by doing it beforehand.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'ownership',
+          title: 'Who owns and maintains the mould',
+          teach: [
+            'Usually the customer pays for the mould and owns it; the moulder keeps and maintains it. That causes an argument engineers know well: who pays for a worn parting line or a broken slide, a sliding steel block in the mould? Maintenance, or the customer as owner?\n\nGood shops agree it in the contract and keep a mould logbook: shots, repairs, spare parts. A sharp question: “Where is this mould in its life, and what is the next big repair?”',
+          ],
+          why: [
+            'Whoever uses a mould loads it; whoever owns it paid for it. Without an agreement it is unclear who pays for a worn part, and that becomes a dispute.',
+          ],
+          simpler: [
+            'Think of a rented drill. Who pays when the bit wears: the renter who uses it, or the owner? That is why you agree it beforehand, as in the contract for a mould.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'smed',
+          title: 'SMED at forty changes a week',
+          example: {
+            kind: 'worked',
+            text: 'A shop does 40 mould changes a week at 90 minutes each: 60 hours of press time. A SMED project brings them to 30 minutes: 40 × 1 hour = 40 hours saved per week. At a machine rate of €60 per hour, what an hour of press time costs including operator, energy and depreciation, that is €2,400 a week, or about €110,000 a year at 46 weeks.\n\nThe investment: quick couplings and clamp plates for €40,000 and a pre-heating station for €15,000. Payback: €55,000 / €2,400 ≈ 23 weeks, about half a year, and smaller batches become possible.',
+          },
+          film: true,
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A shop does 40 mould changes a week at 90 minutes each: 60 hours of press time. A SMED project brings them to 30 minutes: 40 × 1 hour = 40 hours saved per week. At a machine rate of €60 per hour, what an hour of press time costs including operator, energy and depreciation, that is €2,400 a week, or about €110,000 a year at 46 weeks.\n\nThe investment: quick couplings and clamp plates for €40,000 and a pre-heating station for €15,000. Payback: €55,000 / €2,400 ≈ 23 weeks, about half a year, and smaller batches become possible.',
-      },
       said: 'What engineers say: “The mould is at 120,000 shots and hasn’t seen the toolroom. No wonder it’s flashing.”',
       recall: [
         {
@@ -3354,7 +3424,7 @@ export default {
         },
         {
           q: 'What is the main advantage of a hot runner?',
-          options: ['A cheaper mould', 'Fewer heater zones', 'No runner waste and often a shorter cycle', 'No need for cooling channels'],
+          options: ['A cheaper mould than a cold runner', 'Fewer heater zones in the mould', 'No runner waste and often a shorter cycle', 'No cooling channels needed in the mould'],
           answer: 'No runner waste and often a shorter cycle',
           why: 'The plastic in the manifold stays molten, so no runner has to cool or be ejected.',
         },
@@ -3366,9 +3436,40 @@ export default {
         },
         {
           q: 'Which SMED step saves the most heat-up time during a mould change?',
-          options: ['Pre-heating the next mould before the change', 'Running the old mould faster', 'Using a bigger crane', 'Changing moulds only at night'],
+          options: ['Pre-heating the next mould before the change', 'Running the old mould faster in the press', 'Using a bigger crane to lift the mould', 'Changing during the night shift of the plant'],
           answer: 'Pre-heating the next mould before the change',
           why: 'Heating up is moved outside the stop, while the press still runs.',
+        },
+        {
+          q: 'A new mould does not give good parts at the first trial. What normally follows?',
+          options: ['Corrections and a new trial, until the customer approves', 'The mould is rejected and replaced by a new one', 'The press is adjusted until the part is right', 'The mould goes straight into production after the trial'],
+          answer: 'Corrections and a new trial, until the customer approves',
+          why: 'A first trial shows what is still wrong. Corrections and new trials (T2, T3) follow until the parts are good.',
+        },
+        {
+          q: 'The customer owns the mould. What therefore belongs in the contract?',
+          options: ['Who pays for a worn parting line or a broken slide', 'What colour the mould gets from the customer', 'How many cavities the customer’s press has', 'Which operator is allowed to run the mould'],
+          answer: 'Who pays for a worn parting line or a broken slide',
+          why: 'Maintenance and wear cause the most dispute. An agreement beforehand prevents arguments when a part breaks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Cold runner', 'Freezes with the part and leaves the mould as waste'],
+            ['Hot runner', 'Keeps the plastic liquid in a heated block'],
+            ['Shot counter', 'Counts the cycles and sets the maintenance'],
+            ['SMED', 'Moving work out of the stop and outside the change'],
+          ],
+          why: 'Each term belongs to a part of the mould or the maintenance: feed system, counter or changeover.',
+        },
+        {
+          q: 'Put the steps of SMED in order.',
+          kind: 'order',
+          items: ['Film the change and time each step', 'Move internal steps to external', 'Pre-heat the next mould while the press runs', 'Shorten the remaining steps'],
+          why: 'First you measure the change, then you move work outside the stop, and finally you shorten what remains.',
         },
       ],
       situation: {
@@ -3400,47 +3501,130 @@ export default {
       pre: [
         {
           q: 'A part has a clip that points sideways, so it cannot be pulled straight out of the mould. What does the mould need?',
-          options: ['More ejector force', 'A slide that moves sideways before the part is ejected', 'A hot runner', 'A higher mould temperature'],
-          answer: 'A slide that moves sideways before the part is ejected',
+          options: ['More ejector force on the pins', 'A slide that moves sideways', 'A hot runner in the mould', 'A higher mould temperature'],
+          answer: 'A slide that moves sideways',
           why: 'A sideways shape blocks straight release; a slide clears it first.',
         },
       ],
-      teach: [
-        'A mould has two halves. The fixed half sits against the machine’s nozzle and usually forms the visible outside of the part. The moving half opens with the clamp and holds the ejectors.\n\nThe plastic’s path: the sprue, a cone-shaped channel, takes it from the nozzle into the mould; runners spread it over the cavities; the gate, the narrow entry into each cavity, lets it in. The gate is narrow on purpose: it freezes first, which ends holding, and leaves only a small mark.',
-        'Gates come in types. An edge gate sits on the parting line, where the halves meet: simple, but the runner has to be cut off. A tunnel gate is drilled at an angle below the parting line, so the runner shears off by itself when the part is ejected.\n\nCooling channels run through the plates. Where a drill cannot reach, as in a tall core, water is led up and down inside the core. Vents, very shallow slots, let the air out.',
-        'When the mould opens, the part stays on the core of the moving half. An ejector pin, a steel pin that pushes the part off, leaves a small round mark, usually on the inside. Large thin parts are pushed off by a whole plate so they do not deform.\n\nEvery wall that runs in the opening direction needs a draft angle: a slight taper, often about 1° per side, so the part releases without scraping. A textured surface needs more.',
-        'An undercut is any shape that blocks straight release: a side hole, a snap hook, a thread. A slide is a steel block that moves sideways, driven by an angled pin as the mould opens, and clears the undercut before ejection.\n\nSlides make a part possible, but each one adds cost, moving parts that wear and maintenance. Asking “can the designer avoid this undercut?” is often worth thousands.',
+      parts: [
+        {
+          id: 'halves',
+          title: 'Two halves and the plastic’s route',
+          teach: [
+            'A mould has two halves. The fixed half sits against the machine’s nozzle and usually forms the visible outside of the part. The moving half opens with the clamp and holds the ejectors.\n\nThe plastic’s path: the sprue, a cone-shaped channel, takes it from the nozzle into the mould; runners spread it over the cavities; the gate, the narrow entry into each cavity, lets it in. The gate is narrow on purpose: it freezes first, which ends holding, and leaves only a small mark.',
+          ],
+          why: [
+            'The plastic enters the mould through one inlet and is divided over the cavities. The narrow gate freezes first, and that seals off the cavity.',
+          ],
+          simpler: [
+            'Think of a shell. The two halves together form a cavity, and liquid can only get in through a narrow opening. Plastic enters a mould like that: through a narrow inlet that closes first.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'gates',
+          title: 'Gates and cooling',
+          teach: [
+            'Gates come in types. An edge gate sits on the parting line, where the halves meet: simple, but the runner has to be cut off. A tunnel gate is drilled at an angle below the parting line, so the runner shears off by itself when the part is ejected.\n\nCooling channels run through the plates. Where a drill cannot reach, as in a tall core, water is led up and down inside the core. Vents, very shallow slots, let the air out.',
+          ],
+          why: [
+            'A gate below the parting line is sheared off by the ejection movement. A cooling channel has to sit close to the cavity to carry off heat, even where a drill cannot reach.',
+          ],
+          simpler: [
+            'Think of the little hole in a juice carton for the straw. It is narrow and leaves a small mark. A gate leaves a mark in the same way, and it can be placed below the edge.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'eject',
+          title: 'Ejection and draft angle',
+          teach: [
+            'When the mould opens, the part stays on the core of the moving half. An ejector pin, a steel pin that pushes the part off, leaves a small round mark, usually on the inside. Large thin parts are pushed off by a whole plate so they do not deform.\n\nEvery wall that runs in the opening direction needs a draft angle: a slight taper, often about 1° per side, so the part releases without scraping. A textured surface needs more.',
+          ],
+          why: [
+            'The part shrinks onto the core and stays stuck there. A draft angle lets the part release instead of scraping, and pins push it off.',
+          ],
+          simpler: [
+            'Think of a bucket you use for a sandcastle. If the bucket tapers a little, the sand comes out easily. A draft angle lets the part release without scraping in the same way.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'undercut',
+          title: 'Undercuts and slides',
+          teach: [
+            'An undercut is any shape that blocks straight release: a side hole, a snap hook, a thread. A slide is a steel block that moves sideways, driven by an angled pin as the mould opens, and clears the undercut before ejection.\n\nSlides make a part possible, but each one adds cost, moving parts that wear and maintenance. Asking “can the designer avoid this undercut?” is often worth thousands.',
+          ],
+          why: [
+            'A shape that points sideways blocks straight release. A slide moves sideways first and frees the shape, but every slide is extra steel that wears.',
+          ],
+          simpler: [
+            'Think of a bird cage with a side door. You cannot lift the cage straight up without sliding the door open first. A slide is needed in the same way when a part has a side hole.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'housing',
+          title: 'A housing with slides',
+          example: {
+            kind: 'worked',
+            text: 'A two-cavity mould for a housing. Path: nozzle, sprue, a cold runner, then a tunnel gate into each cavity. Each housing has a side clip, so each cavity has a slide.\n\nEach part weighs 18 g and the runner 6 g, so one shot is 2 × 18 + 6 = 42 g. The runner is 6 / 42 = 14 % of all plastic through the press. If the customer allows up to 15 % regrind, ground-up runners and rejects fed back in, it can just go back into the hopper; at a 10 % limit, part of it is waste.\n\nThe toolmaker’s question: could a hot runner, which keeps the plastic molten up to the gate, remove those 6 g per shot?',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A two-cavity mould for a housing. Path: nozzle, sprue, a cold runner, then a tunnel gate into each cavity. Each housing has a side clip, so each cavity has a slide.\n\nEach part weighs 18 g and the runner 6 g, so one shot is 2 × 18 + 6 = 42 g. The runner is 6 / 42 = 14 % of all plastic through the press. If the customer allows up to 15 % regrind, ground-up runners and rejects fed back in, it can just go back into the hopper; at a 10 % limit, part of it is waste.\n\nThe toolmaker’s question: could a hot runner, which keeps the plastic molten up to the gate, remove those 6 g per shot?',
-      },
       said: 'What engineers say: “The slide on cavity two is galling again. It needs a new wear plate before it seizes.” (Galling: steel scuffing and tearing on steel.)',
       recall: [
         {
-          q: 'A four-cavity mould makes parts of 12 g with a cold runner of 8 g. What percentage of each shot is runner?',
-          number: 14.3,
-          tolerance: 0.2,
-          unit: '%',
-          why: 'Shot = 4 × 12 + 8 = 56 g; 8 / 56 = 14.3 %.',
+          q: 'Why is the gate deliberately narrow?',
+          options: ['It freezes first and ends the holding', 'It lets more plastic through the cavity', 'It cools the core of the cavity', 'It makes the mould cheaper to build'],
+          answer: 'It freezes first and ends the holding',
+          why: 'A narrow inlet freezes sooner than the rest of the part. That seals off the cavity and stops the holding pressure.',
         },
         {
           q: 'What is the advantage of a tunnel gate?',
-          options: ['It needs no cooling', 'The runner shears off by itself when the part is ejected', 'It leaves no mark at all', 'It makes the mould cheaper than any other gate'],
-          answer: 'The runner shears off by itself when the part is ejected',
+          options: ['It needs no cooling channels', 'The runner shears off by itself on ejection', 'It leaves no mark on the part', 'It makes the mould cheaper than a hot runner'],
+          answer: 'The runner shears off by itself on ejection',
           why: 'The angled gate below the parting line is cut by the ejection movement, so no trimming is needed.',
         },
         {
           q: 'What is a draft angle for?',
-          options: ['To speed up cooling', 'To let the part release from the mould without scraping', 'To make the part stronger', 'To let air out'],
-          answer: 'To let the part release from the mould without scraping',
+          options: ['To make the part cool down faster', 'To let the part release without scraping', 'To make the part stronger after ejection', 'To let air escape from the cavity'],
+          answer: 'To let the part release without scraping',
           why: 'A slight taper on walls in the opening direction lets the part come free.',
         },
         {
           q: 'Which feature makes a slide necessary?',
-          options: ['A thick wall', 'A long flow path', 'An undercut, such as a side hole or snap hook', 'A large flat surface'],
+          options: ['A thick wall somewhere in the part', 'A long flow path for the plastic', 'An undercut, such as a side hole or snap hook', 'A large flat surface on the part'],
           answer: 'An undercut, such as a side hole or snap hook',
           why: 'An undercut blocks straight release, so a block must move sideways first.',
+        },
+        {
+          q: 'The runner is a large part of the plastic in every shot. What does a hot runner then give?',
+          options: ['Less regrind and less re-melting', 'More regrind in the hopper of the press', 'A faster press with a shorter cycle', 'A smaller slide in the mould'],
+          answer: 'Less regrind and less re-melting',
+          why: 'A hot runner keeps the plastic liquid up to the gate. So no runner freezes that has to be ground and melted again.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part of the mould to its job.',
+          kind: 'match',
+          pairs: [
+            ['Sprue', 'Brings the plastic into the mould'],
+            ['Runners', 'Divide the plastic over the cavities'],
+            ['Gate', 'Narrow inlet that freezes first'],
+            ['Vent', 'Lets the air out of the cavity'],
+          ],
+          why: 'The plastic follows a route from sprue to runners and gate, while the air leaves through the vent.',
+        },
+        {
+          q: 'Which shapes block straight release? Select all that apply.',
+          kind: 'all',
+          options: ['A side hole', 'A snap hook', 'A draft angle', 'A thread', 'A runner'],
+          answers: ['A side hole', 'A snap hook', 'A thread'],
+          why: 'A side hole, a snap hook and a thread stick out sideways from the part, so they need a slide. A draft angle helps instead.',
         },
       ],
       situation: {
@@ -3467,10 +3651,6 @@ export default {
       id: 'eng.moulding.mouldcare',
       gist: 'Turn the shot counter into a maintenance calendar; read the mould log for repeat faults, which may be design problems; shorten changes with SMED.',
       figure: 'eng.moulding.mould',
-      pictures: [
-        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'A table of the two levels of mould maintenance: short checks in the press and full maintenance in the toolroom.' },
-        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'A table of internal setup, only with the press stopped, and external setup, while the previous order runs.' },
-      ],
       title: 'Planning mould maintenance and changes',
       pre: [
         {
@@ -3480,44 +3660,127 @@ export default {
           why: '80,000 / 2,000 = 40 days.',
         },
       ],
-      teach: [
-        'The shot counter says when a mould is due; the process engineer turns that into a calendar. Shots per day follow from running hours and cycle time, and maintenance is planned for when the mould comes off anyway, at the end of an order.\n\nThere are two levels: short checks in the press every shift or day, such as wiping the parting line, cleaning vents and looking for water leaks, and the full preventive maintenance in the toolroom at the shot interval.',
-        'Wear parts are the parts that wear out predictably: ejector pins, slide wear plates, the rubber seals in the cooling circuit, hot-runner heaters and their temperature sensors. Critical ones are kept on stock per mould.\n\nThe mould logbook records every repair, every part replaced and the shot count at that moment. Its value is in the patterns: if the same slide needs work every 30,000 shots, that is a design or material problem, not a maintenance problem.',
-        'When a mould comes off the press, the last parts and the runner go with it to the toolroom: the last-shot sample. The toolmaker inspects them for flash, marks and wear before the next order, so repairs happen on the bench, not on the press during start-up.\n\nBefore storage, the cooling channels are blown dry and the steel is protected against rust.',
-        'Mould changes are shortened with SMED, the method of moving work outside the stop. Internal setup is work that can only happen while the press is stopped, such as unclamping. External setup can be done while the previous order still runs: pre-heating the next mould, laying out hoses, drying the material.\n\nThe engineer films a change, times each step, moves internal to external, then shortens the rest. The measure: last good part to first good part.',
+      parts: [
+        {
+          id: 'calendar',
+          title: 'A calendar from the shot counter',
+          teach: [
+            'The shot counter says when a mould is due; the process engineer turns that into a calendar. Shots per day follow from running hours and cycle time, and maintenance is planned for when the mould comes off anyway, at the end of an order.\n\nThere are two levels: short checks in the press every shift or day, such as wiping the parting line, cleaning vents and looking for water leaks, and the full preventive maintenance in the toolroom at the shot interval.',
+          ],
+          why: [
+            'Maintenance on the press costs downtime. If you plan it when the mould is coming off the press anyway, you add no extra downtime.',
+          ],
+          simpler: [
+            'Think of a razor blade that you replace after a fixed number of shaves. You change it at a quiet moment, not in the middle of the morning rush. Mould maintenance is planned at the end of an order in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.mouldcare.levels', alt: 'A table of the two levels of mould maintenance: short checks in the press and full maintenance in the toolroom.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'wear',
+          title: 'Wear parts and the logbook',
+          teach: [
+            'Wear parts are the parts that wear out predictably: ejector pins, slide wear plates, the rubber seals in the cooling circuit, hot-runner heaters and their temperature sensors. Critical ones are kept on stock per mould.\n\nThe mould logbook records every repair, every part replaced and the shot count at that moment. Its value is in the patterns: if the same slide needs work every 30,000 shots, that is a design or material problem, not a maintenance problem.',
+          ],
+          why: [
+            'Wear parts wear out predictably and often fail at the same spot. A recurring pattern shows that the cause is in the design, and more maintenance does not solve that.',
+          ],
+          simpler: [
+            'Think of shoes whose soles wear through at the same spot every time. That is not about polishing but about the shape of the sole. A recurring repair points to the design in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'lastshot',
+          title: 'Sending the last shot along',
+          teach: [
+            'When a mould comes off the press, the last parts and the runner go with it to the toolroom: the last-shot sample. The toolmaker inspects them for flash, marks and wear before the next order, so repairs happen on the bench, not on the press during start-up.\n\nBefore storage, the cooling channels are blown dry and the steel is protected against rust.',
+          ],
+          why: [
+            'The last parts show what the mould has at the end of the run. So you see wear on the bench, while there is still time to repair.',
+          ],
+          simpler: [
+            'Think of a receipt you keep to see later what went wrong. The evidence is there while you can still look back. The last shot shows wear before the next run in the same way.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'smed',
+          title: 'Internal and external setup',
+          teach: [
+            'Mould changes are shortened with SMED, the method of moving work outside the stop. Internal setup is work that can only happen while the press is stopped, such as unclamping. External setup can be done while the previous order still runs: pre-heating the next mould, laying out hoses, drying the material.\n\nThe engineer films a change, times each step, moves internal to external, then shortens the rest. The measure: last good part to first good part.',
+          ],
+          why: [
+            'Work that does not need the press need not make the press stand still. What can be external, you move to the time that the previous order is still running.',
+          ],
+          simpler: [
+            'Think of a marathon where drinks are set out along the route while the runners are still on their way. So nobody has to wait. External setup works like this while the press still runs.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.mouldcare.setup', alt: 'A table of internal setup, only with the press stopped, and external setup, while the previous order runs.' },
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'caps',
+          title: 'Maintenance of a cap mould',
+          example: {
+            kind: 'faded',
+            text: 'An eight-cavity mould for caps runs a 12 s cycle, 24 hours a day, 5 days a week: 120 hours. Preventive maintenance is due every 100,000 shots and takes the mould out for 8 hours.\n\nShots per week: 120 × 3,600 / 12 = 36,000, so 100,000 / 36,000 = 2.8 weeks between services. With 46 production weeks that is 46 × 36,000 = 1,656,000 shots a year, about 16 to 17 services and roughly 130 hours of press time.',
+            ask: 'What does that say about the press hours, and which approach wins most of it back?',
+            reveal: 'About 130 hours a year is press time that disappears if each service stops the press. Planning them at order changes, or keeping a spare set of wear parts ready, wins most of that back.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An eight-cavity mould for caps runs a 12 s cycle, 24 hours a day, 5 days a week: 120 hours. Preventive maintenance is due every 100,000 shots and takes the mould out for 8 hours.\n\nShots per week: 120 × 3,600 / 12 = 36,000. Assume 46 production weeks a year.',
-        ask: 'How many weeks are there between services, and how many services and press hours does that cost a year?',
-        reveal: '100,000 / 36,000 = 2.8 weeks between services. A year has 46 × 36,000 = 1,656,000 shots, so about 16 to 17 services, roughly 130 hours of press time if each one stops the press. Planning them at order changes, or keeping a spare set of wear parts ready, saves most of that.',
-      },
       said: 'What engineers say: “The last shot’s on the bench: flash on cavity six. It goes in for maintenance before the next order.”',
       recall: [
         {
-          q: 'A mould runs a 20 s cycle for 16 hours a day. Preventive maintenance is due every 50,000 shots. How many days is that?',
-          number: 17.4,
-          tolerance: 0.2,
-          unit: 'days',
-          why: '16 × 3,600 / 20 = 2,880 shots a day; 50,000 / 2,880 = 17.4 days.',
+          q: 'A mould’s shot counter is nearly at the maintenance interval. When do you plan the maintenance?',
+          options: ['At the end of the order, when the mould comes off anyway', 'In the middle of a long run, while the press runs', 'After the next defect of the mould shows up', 'At the next change of operator in the shift'],
+          answer: 'At the end of the order, when the mould comes off anyway',
+          why: 'If you plan the maintenance when the mould is coming off the press anyway, it costs no extra downtime.',
         },
         {
           q: 'The mould logbook shows the same slide repaired every 30,000 shots. What does that suggest?',
-          options: ['Maintenance is done too often', 'A design or material problem with that slide', 'The shot counter is broken', 'The operators are careless'],
+          options: ['Maintenance is done too often', 'A design or material problem with that slide', 'The shot counter is broken', 'The operators are careless with the maintenance'],
           answer: 'A design or material problem with that slide',
           why: 'A repeating repair at a fixed interval points at the design, not at the maintenance.',
         },
         {
-          q: 'Why is a last-shot sample kept with the mould?',
-          options: ['For the customer’s archive', 'So the toolroom can repair problems before the next run', 'To count the shots', 'To check the material colour'],
-          answer: 'So the toolroom can repair problems before the next run',
+          q: 'Why is a sample of the last shot kept together with the mould after an order?',
+          options: ['For the customer’s archive of the order', 'So problems can be fixed before the next run', 'To count the shots for the invoice', 'To check the colour of the material'],
+          answer: 'So problems can be fixed before the next run',
           why: 'The last parts show flash, marks and wear while there is still time to repair on the bench.',
         },
         {
-          q: 'Which of these is external setup?',
-          options: ['Unclamping the old mould', 'Pre-heating the next mould while the previous order still runs', 'Connecting the cooling water to the mounted mould', 'Making the first approved part'],
-          answer: 'Pre-heating the next mould while the previous order still runs',
+          q: 'Which of these tasks, done while the previous order still runs, counts as external setup?',
+          options: ['Unclamping the old mould from the press', 'Pre-heating the next mould while the order runs', 'Connecting the cooling water to the mould in the press', 'Making the first approved part of the run'],
+          answer: 'Pre-heating the next mould while the order runs',
           why: 'External setup is work done while the press is still producing.',
+        },
+        {
+          q: 'The maintenance of a cap mould regularly stops the press. What wins back the most press hours?',
+          options: ['Planning services at order changes', 'Lengthening the interval without measuring', 'Skipping maintenance until there is a fault', 'Building more cavities into the mould'],
+          answer: 'Planning services at order changes',
+          why: 'The downtime is in the service itself. Coinciding with an order change or a ready spare set takes the downtime out of the press time.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a maintenance service in order.',
+          kind: 'order',
+          items: ['Read the shot count from the shot counter', 'Plan the maintenance at the end of an order', 'Take the mould with its last shot to the toolroom', 'Replace wear parts and note them in the logbook'],
+          why: 'First you know when, then you plan, then you check the last shot and finally you repair and record.',
+        },
+        {
+          q: 'Which tasks are external setup, so done while the press is still running? Select all that apply.',
+          kind: 'all',
+          options: ['Pre-heating the next mould', 'Unclamping the old mould', 'Laying out hoses', 'Drying the material', 'Disconnecting the cooling water'],
+          answers: ['Pre-heating the next mould', 'Laying out hoses', 'Drying the material'],
+          why: 'External setup can happen while the press runs: pre-heating, laying out and drying. Unclamping and disconnecting need the press to stand still.',
         },
       ],
       situation: {
@@ -3543,10 +3806,6 @@ export default {
       id: 'eng.moulding.newmould',
       gist: 'A new mould usually takes 10 to 16 weeks to the first trial; costly mistakes arise early, so review the design (DFM) first.',
       figure: 'eng.moulding.mould',
-      pictures: [
-        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'The six steps of a new mould, from design review of the part to release by the customer.' },
-        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'A table of the SPI classes 101 to 105 and the expected life in cycles of each.' },
-      ],
       title: 'A new mould: from design to release',
       pre: [
         {
@@ -3556,45 +3815,157 @@ export default {
           why: 'Class 101 is the highest class, built for a million cycles or more.',
         },
       ],
-      teach: [
-        'A new mould runs through fixed steps: a design review of the part, quotes and mould design, steel ordering and machining, the first trials, corrections, and release by the customer. To the first trial is typically 10 to 16 weeks, plus the correction loops.\n\nThe expensive mistakes are made in the first two weeks: every part change after the steel is cut costs time and money.',
-        'DFM, design for manufacturing, is the review of the part design with the toolmaker and moulder before steel is cut. They check even walls, ribs of about 40 to 60 % of the wall they stand on to avoid sink, enough draft angle so the part releases, undercuts that may not be needed, and a gate position the customer accepts.\n\nA fill simulation, a computer model of the filling, predicts flow, weld line positions, pressure and warpage before the steel exists.',
-        'The SPI class sets the expected mould life, and with it the steel and build quality. Class 101: a million cycles or more, hardened steel throughout. Class 102: up to a million. Class 103: under 500,000. Class 104: under 100,000. Class 105: a prototype mould of about 500 cycles.\n\nA higher class costs more, but a mould that wears out halfway through the product life has to be built twice.',
-        'T0 is the first shot at the toolmaker, to check that the mould works; T1 is the first trial with parts to be measured. In automotive, the release is PPAP, the production part approval process (AIAG, 4th edition): parts and documents from a significant production run, at least 300 consecutive parts unless the customer agrees otherwise, made with production tooling at production rate.\n\nThe default submission level asks for parts plus the full documentation: measurements, material certificates, capability and the control plan.',
-        'A manager weighs price, life, lead time and risk. A cheaper mould from far away may need more correction loops, and repairs are far away too.\n\nCredible questions: which SPI class are we quoting, and does its life cover the product’s volume? Who pays for corrections after T1? Is the PPAP run planned at full rate, with the real operators?',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Fixed steps and expensive mistakes',
+          teach: [
+            'A new mould runs through fixed steps: a design review of the part, quotes and mould design, steel ordering and machining, the first trials, corrections, and release by the customer. To the first trial is typically 10 to 16 weeks, plus the correction loops.\n\nThe expensive mistakes are made in the first two weeks: every part change after the steel is cut costs time and money.',
+          ],
+          why: [
+            'Steel is hard to change back. What changes on paper in the first weeks costs little, but after machining you pay for it in time and steel.',
+          ],
+          simpler: [
+            'Think of building a boat. A mistake in the drawing is cheapest to find on paper. When it is in the wood, you have to start again. A mould goes the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.newmould.steps', alt: 'The six steps of a new mould, from design review of the part to release by the customer.' },
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dfm',
+          title: 'DFM and the fill simulation',
+          teach: [
+            'DFM, design for manufacturing, is the review of the part design with the toolmaker and moulder before steel is cut. They check even walls, ribs of about 40 to 60 % of the wall they stand on to avoid sink, enough draft angle so the part releases, undercuts that may not be needed, and a gate position the customer accepts.\n\nA fill simulation, a computer model of the filling, predicts flow, weld line positions, pressure and warpage before the steel exists.',
+          ],
+          why: [
+            'A design error is easy to see on paper with a toolmaker present. A computer model shows the flow before there is steel.',
+          ],
+          simpler: [
+            'Think of a furniture maker who looks at your design before the wood is sawn. The maker sees where it cannot be made, and says so while it is still on paper. A DFM review works like this.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'spi',
+          title: 'The SPI class',
+          teach: [
+            'The SPI class sets the expected mould life, and with it the steel and build quality. Class 101: a million cycles or more, hardened steel throughout. Class 102: up to a million. Class 103: under 500,000. Class 104: under 100,000. Class 105: a prototype mould of about 500 cycles.\n\nA higher class costs more, but a mould that wears out halfway through the product life has to be built twice.',
+          ],
+          why: [
+            'The class decides the steel and the build quality and with it how many cycles the mould can take. A mould that wears out too early has to be built again.',
+          ],
+          simpler: [
+            'Think of hiking boots and trainers. The boots cost more but last for years. The trainers cost less and have to be replaced sooner. An SPI class goes with a life in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.newmould.spi', alt: 'A table of the SPI classes 101 to 105 and the expected life in cycles of each.' },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'ppap',
+          title: 'T0, T1 and PPAP',
+          teach: [
+            'T0 is the first shot at the toolmaker, to check that the mould works; T1 is the first trial with parts to be measured. In automotive, the release is PPAP, the production part approval process (AIAG, 4th edition): parts and documents from a significant production run, at least 300 consecutive parts unless the customer agrees otherwise, made with production tooling at production rate.\n\nThe default submission level asks for parts plus the full documentation: measurements, material certificates, capability and the control plan.',
+          ],
+          why: [
+            'A run at production rate with production tooling shows what a trial run does not. A series of consecutive parts shows whether the process is stable.',
+          ],
+          simpler: [
+            'Think of a trial dinner for a wedding: the whole menu, at full speed, with the real staff. Only then do you know whether it works. A PPAP run shows whether the process is stable in the same way.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'manager',
+          title: 'What a manager weighs',
+          teach: [
+            'A manager weighs price, life, lead time and risk. A cheaper mould from far away may need more correction loops, and repairs are far away too.\n\nCredible questions: which SPI class are we quoting, and does its life cover the product’s volume? Who pays for corrections after T1? Is the PPAP run planned at full rate, with the real operators?',
+          ],
+          why: [
+            'A low price can hide corrections and travel for repairs. Price, life, lead time and risk together decide what is really cheap.',
+          ],
+          simpler: [
+            'Think of a cheap flight with expensive extras. You weigh price, time and risk together, not just the ticket. A manager looks at a mould like this.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'quotes',
+          title: 'Two quotes for a mould',
+          example: {
+            kind: 'faded',
+            text: 'A customer needs 1.5 million parts over the life of the product, from a two-cavity mould: 750,000 shots. Assume quote A, a class 103 mould, costs €45,000 and lasts under 500,000 cycles, so a second mould is needed: 2 × €45,000 = €90,000, or €90,000 / 1,500,000 = €0.060 per part. Quote B, class 101, costs €75,000 and covers the whole life: €75,000 / 1,500,000 = €0.050 per part.',
+            ask: 'Which quote do you choose, and what else does the other choice avoid?',
+            reveal: 'B: €0.050 against €0.060 per part, so €15,000 less over the life. B also avoids a second T1 and PPAP and the risk of a worn-out mould halfway.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A customer needs 1.5 million parts over the product’s life, from a two-cavity mould: 750,000 shots. Assume quote A, a Class 103 mould, costs €45,000 and lasts under 500,000 cycles, so a second mould is needed: 2 × €45,000 = €90,000, or €90,000 / 1,500,000 = €0.060 per part. Quote B, Class 101, costs €75,000 and covers the whole life.',
-        ask: 'What does quote B cost per part, and what else does B avoid?',
-        reveal: 'B: €75,000 / 1,500,000 = €0.050 per part, €15,000 less over the life. On top, B avoids a second T1 and PPAP and the risk of a worn mould halfway through.',
-      },
       said: 'What engineers say: “Freeze the design after DFM. Every change once the steel is cut costs us a week and a few thousand euros.”',
       recall: [
         {
-          q: 'A mould costs €90,000 and makes 1.2 million parts over its life. What is the mould cost per part, in euros?',
-          number: 0.075,
-          tolerance: 0.001,
-          unit: '€',
-          why: '90,000 / 1,200,000 = €0.075 per part.',
+          q: 'A mould costs an amount and makes a number of parts over its life. How do you work out the mould cost per part?',
+          options: ['Divide the price by the number of parts', 'Multiply the price by the number of parts', 'Divide the price by the cycle time of the press', 'Divide the price by the number of cavities'],
+          answer: 'Divide the price by the number of parts',
+          why: 'The mould is spread over all the parts it makes. More parts means less mould cost per part.',
         },
         {
           q: 'What does a PPAP significant production run require, unless the customer agrees otherwise?',
-          options: ['At least 30 parts from the toolroom', 'At least 300 consecutive parts with production tooling at production rate', 'One perfect part per cavity', 'A full week of production'],
-          answer: 'At least 300 consecutive parts with production tooling at production rate',
+          options: ['At least 30 parts from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
+          answer: 'At least 300 consecutive parts at production rate',
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
         {
-          q: 'What is the aim of a DFM review?',
-          options: ['To choose the press', 'To change the part design so it moulds well, before steel is cut', 'To set the holding pressure', 'To approve the first parts'],
-          answer: 'To change the part design so it moulds well, before steel is cut',
+          q: 'What is the aim of a DFM review with the customer, before any steel is machined?',
+          options: ['Choose the press that suits the part', 'Adjust the design so it moulds well', 'Set the holding pressure for the first trial', 'Approve the first parts for the customer'],
+          answer: 'Adjust the design so it moulds well',
           why: 'Changes are cheap on paper and expensive in steel.',
         },
         {
-          q: 'What does a fill simulation predict?',
-          options: ['The mould price', 'Flow, weld lines, pressure and warpage before the steel exists', 'The PPAP outcome', 'The operator’s cycle time'],
-          answer: 'Flow, weld lines, pressure and warpage before the steel exists',
+          q: 'What does a fill simulation predict about the part and the mould before there is steel?',
+          options: ['The mould price and the lead time', 'Flow, weld lines and warpage in advance', 'The outcome of the PPAP run at the customer', 'The cycle time of the operator at the press'],
+          answer: 'Flow, weld lines and warpage in advance',
           why: 'It models the filling so problems are fixed in the design.',
+        },
+        {
+          q: 'Where are the expensive mistakes with a new mould mostly made?',
+          options: ['In the first weeks, before the steel is machined', 'In the PPAP run at production rate at the customer', 'On the first production day after approval', 'At the maintenance after a year of production'],
+          answer: 'In the first weeks, before the steel is machined',
+          why: 'A change is cheap on paper. After the steel is machined, the same change costs time and money.',
+        },
+        {
+          q: 'A cheaper mould from far away is tempting. Which question should a manager ask?',
+          options: ['Who pays for the corrections after T1?', 'What colour does the mould get?', 'How many operators stand at the press?', 'Which press in the plant is cheapest?'],
+          answer: 'Who pays for the corrections after T1?',
+          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs.',
+        },
+        {
+          q: 'Why does a mould of a lower SPI class still cost more at a large volume?',
+          options: ['The mould has to be rebuilt halfway', 'The steel of the mould costs more per kilo', 'The cycle is shorter than with a high class', 'The press uses more power when moulding'],
+          answer: 'The mould has to be rebuilt halfway',
+          why: 'A lower class lasts fewer cycles. At a large volume it is built twice, and that counts over the life.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a new mould in order.',
+          kind: 'order',
+          items: ['Design review of the part', 'Quotes and mould design', 'Order and machine the steel', 'First trials and corrections', 'Approval by the customer'],
+          why: 'First the design and quotes, then the steel, then the trials and finally the approval.',
+        },
+        {
+          q: 'Match each SPI class to its expected life.',
+          kind: 'match',
+          pairs: [
+            ['Class 101', 'A million cycles or more'],
+            ['Class 103', 'Under 500,000 cycles'],
+            ['Class 104', 'Under 100,000 cycles'],
+            ['Class 105', 'A prototype of about 500 cycles'],
+          ],
+          why: 'A higher class is built for more cycles, with better steel and build quality.',
         },
       ],
       situation: {

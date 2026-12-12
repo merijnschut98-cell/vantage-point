@@ -2390,11 +2390,10 @@ export default {
       said: 'Wat engineers zeggen: “Geen staal wegnemen op de producten van vanochtend. Eerst conditioneren, op de mal meten, en dan corrigeren we één keer.”',
       recall: [
         {
-          q: 'Een product is 150 mm lang. Dwars op de vloeirichting krimpt het 0,8 %, in de vloeirichting 0,4 %. Hoeveel mm krimpen die 150 mm dwars meer dan in de vloeirichting?',
-          number: 0.6,
-          tolerance: 0.02,
-          unit: 'mm',
-          why: '150 × (0,008 − 0,004) = 150 × 0,004 = 0,6 mm.',
+          q: 'Een glasgevuld product krimpt dwars op de vloeirichting veel meer dan in de vloeirichting. Welke bron van kromtrekken is dit?',
+          options: ['De vezeloriëntatie', 'De wanddikte', 'De matrijstemperatuur', 'Het conditioneren'],
+          answer: 'De vezeloriëntatie',
+          why: 'Vezels remmen de krimp in de vloeirichting. Dwars erop is de krimp groter, en dat verschil heet de oriëntatiebron.',
         },
         {
           q: 'De wanden van een gespoten bak hellen in de hoeken naar binnen. Wat is de waarschijnlijkste oorzaak?',
@@ -3332,17 +3331,88 @@ export default {
           why: 'Ontwerp, staal, bewerken, assembleren en de eerste proeven kosten meestal zo’n drie maanden of meer.',
         },
       ],
-      teach: [
-        'Een matrijs is precisiegereedschap van gehard staal, met holtes, koelkanalen, uitwerppennen en ontluchting, en weegt vaak honderden kilo’s. Een eenvoudige matrijs kost meestal vanaf zo’n €20.000; een meervoudige of grote automatrijs al snel €100.000 tot €300.000.\n\nDe levertijd is meestal 10 tot 16 weken, plus proefspuitingen. T1 is de eerste proef: de eerste shots uit de nieuwe matrijs. Na correcties volgen T2, T3, tot de klant de producten vrijgeeft.',
-        'Het aanspuitsysteem is het kanalenstelsel dat de kunststof van de spuitmond, de neus van de cilinder, naar de holtes brengt. Een koudkanaal stolt mee met de producten en wordt uitgeworpen, als afval of maalgoed.\n\nEen heetkanaal houdt de kunststof vloeibaar in de matrijs, in een verwarmd verdeelblok: een stalen blok met kanalen en verwarming. Geen aanspuitafval en vaak een kortere cyclus, maar een duurdere matrijs en meer dat kapot kan: elke verwarmingszone, een apart geregeld verwarmingselement, kan doorbranden, en het blok kan lekken.',
-        'Matrijzen hebben preventief onderhoud nodig, gepland voordat ze stukgaan, meestal elke 50.000 tot 100.000 shots, afhankelijk van matrijs en kunststof: ontluchting schoonmaken, uitwerppennen checken, koelkanalen ontkalken en de deellijn controleren.\n\nDe shotteller, een teller op de matrijs die er bij elke cyclus één bijtelt, vertelt wanneer. Onderhoud overslaan zie je later terug als braam, short shots en langere cycli. Ook de levensduur wordt gepland: een productiematrijs van gehard staal wordt vaak gebouwd voor een miljoen shots of meer.',
-        'Een matrijswissel duurt meestal 1 tot 2 uur: water en heetkanaal loskoppelen, de matrijs eruit takelen, de nieuwe opspannen, opwarmen, en de eerste producten laten goedkeuren.\n\nMet SMED, single-minute exchange of die (omstellen binnen een paar minuten), breng je dat naar 15 tot 30 minuten: de volgende matrijs voorverwarmen, standaard opspanplaten, zodat elke matrijs op dezelfde manier vastgaat, en snelkoppelingen voor water en stroom gebruiken, en alles wat kan al doen terwijl de pers nog draait.',
-        'Meestal betaalt de klant de matrijs en is hij eigenaar; de spuitgieter bewaart en onderhoudt hem. Dat geeft een discussie die engineers goed kennen: wie betaalt een versleten deellijn of een kapotte schuif, een verschuivend stalen blok in de matrijs? Het onderhoud, of de klant als eigenaar?\n\nGoede bedrijven leggen het vast in het contract en houden per matrijs een logboek bij: shots, reparaties, reservedelen. Een scherpe vraag: “Waar staat deze matrijs in zijn levensduur, en wat is de volgende grote reparatie?”',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Wat een matrijs is en kost',
+          teach: [
+            'Een matrijs is precisiegereedschap van gehard staal, met holtes, koelkanalen, uitwerppennen en ontluchting, en weegt vaak honderden kilo’s. Een eenvoudige matrijs kost meestal vanaf zo’n €20.000; een meervoudige of grote automatrijs al snel €100.000 tot €300.000.\n\nDe levertijd is meestal 10 tot 16 weken, plus proefspuitingen. T1 is de eerste proef: de eerste shots uit de nieuwe matrijs. Na correcties volgen T2, T3, tot de klant de producten vrijgeeft.',
+          ],
+          why: [
+            'Een matrijs wordt uit gehard staal gebouwd met veel nauwkeurige onderdelen. Het ontwerp, het bewerken en de proeven zijn veel werk, en dat verklaart de prijs en de levertijd.',
+          ],
+          simpler: [
+            'Denk aan een gietvorm voor tinnen soldaatjes. Elk detail zit in het staal, en een foto van de tekening is niet genoeg: het maken kost weken. Zo komt het dat een matrijs veel kost en pas na maanden klaar is.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'runners',
+          title: 'Koudkanaal of heetkanaal',
+          teach: [
+            'Het aanspuitsysteem is het kanalenstelsel dat de kunststof van de spuitmond, de neus van de cilinder, naar de holtes brengt. Een koudkanaal stolt mee met de producten en wordt uitgeworpen, als afval of maalgoed.\n\nEen heetkanaal houdt de kunststof vloeibaar in de matrijs, in een verwarmd verdeelblok: een stalen blok met kanalen en verwarming. Geen aanspuitafval en vaak een kortere cyclus, maar een duurdere matrijs en meer dat kapot kan: elke verwarmingszone, een apart geregeld verwarmingselement, kan doorbranden, en het blok kan lekken.',
+          ],
+          why: [
+            'In een koudkanaal stolt de kunststof mee met het product en wordt afval. In een verwarmd verdeelblok blijft de kunststof vloeibaar, maar elk verwarmd deel kan stukgaan.',
+          ],
+          simpler: [
+            'Denk aan een fonduepan boven een brandertje. De kaas blijft vloeibaar zolang de pan warm is. Een lepel kaas die buiten de pan blijft liggen, stolt en wordt afval. Zo werken een heetkanaal en een koudkanaal.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'upkeep',
+          title: 'Preventief onderhoud op de shotteller',
+          teach: [
+            'Matrijzen hebben preventief onderhoud nodig, gepland voordat ze stukgaan, meestal elke 50.000 tot 100.000 shots, afhankelijk van matrijs en kunststof: ontluchting schoonmaken, uitwerppennen checken, koelkanalen ontkalken en de deellijn controleren.\n\nDe shotteller, een teller op de matrijs die er bij elke cyclus één bijtelt, vertelt wanneer. Onderhoud overslaan zie je later terug als braam, short shots en langere cycli. Ook de levensduur wordt gepland: een productiematrijs van gehard staal wordt vaak gebouwd voor een miljoen shots of meer.',
+          ],
+          why: [
+            'Slijtage groeit met het aantal shots, niet met de tijd. De shotteller telt dus precies wat de matrijs heeft meegemaakt, en daarmee plan je de beurt voordat een fout ontstaat.',
+          ],
+          simpler: [
+            'Denk aan een waterfilter dat na een vast aantal liters wordt vervangen. Je telt de liters, niet de dagen, en je wacht niet tot het water slecht smaakt. Zo geeft de shotteller aan wanneer een matrijs onderhoud krijgt.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'changeover',
+          title: 'Matrijswissels en SMED',
+          teach: [
+            'Een matrijswissel duurt meestal 1 tot 2 uur: water en heetkanaal loskoppelen, de matrijs eruit takelen, de nieuwe opspannen, opwarmen, en de eerste producten laten goedkeuren.\n\nMet SMED, single-minute exchange of die (omstellen binnen een paar minuten), breng je dat naar 15 tot 30 minuten: de volgende matrijs voorverwarmen, standaard opspanplaten, zodat elke matrijs op dezelfde manier vastgaat, en snelkoppelingen voor water en stroom gebruiken, en alles wat kan al doen terwijl de pers nog draait.',
+          ],
+          why: [
+            'Tijdens de wissel staat de pers stil. Werk dat al kan terwijl de pers draait, haalt tijd uit de stilstand, dus verschuif je zoveel mogelijk naar buiten de wissel.',
+          ],
+          simpler: [
+            'Denk aan een restaurant dat de volgende tafel al dekt terwijl gasten nog eten. Zo hoeft de zaal niet te wachten. Zo haalt SMED werk uit de stilstand door het vooraf te doen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'ownership',
+          title: 'Wie bezit en onderhoudt de matrijs',
+          teach: [
+            'Meestal betaalt de klant de matrijs en is hij eigenaar; de spuitgieter bewaart en onderhoudt hem. Dat geeft een discussie die engineers goed kennen: wie betaalt een versleten deellijn of een kapotte schuif, een verschuivend stalen blok in de matrijs? Het onderhoud, of de klant als eigenaar?\n\nGoede bedrijven leggen het vast in het contract en houden per matrijs een logboek bij: shots, reparaties, reservedelen. Een scherpe vraag: “Waar staat deze matrijs in zijn levensduur, en wat is de volgende grote reparatie?”',
+          ],
+          why: [
+            'Wie een matrijs gebruikt, belast de matrijs; wie de eigenaar is, betaalt de aanschaf. Zonder afspraak is niet duidelijk wie een versleten onderdeel moet betalen, en dat wordt een discussie.',
+          ],
+          simpler: [
+            'Denk aan een gehuurde boormachine. Wie betaalt als de boor slijt: de huurder die ermee boort, of de eigenaar? Daarom leg je dat vooraf vast, zoals bij een matrijs in het contract.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'smed',
+          title: 'SMED bij veertig wissels per week',
+          example: {
+            kind: 'worked',
+            text: 'Een spuitgieterij doet 40 matrijswissels per week van 90 minuten: 60 uur perstijd. Een SMED-project brengt ze naar 30 minuten: 40 × 1 uur = 40 uur per week bespaard. Bij een machinetarief van €60 per uur, wat een uur perstijd kost inclusief operator, energie en afschrijving, is dat €2.400 per week, of zo’n €110.000 per jaar bij 46 weken.\n\nDe investering: snelkoppelingen en opspanplaten voor €40.000 en een voorwarmstation voor €15.000. Terugverdientijd: €55.000 / €2.400 ≈ 23 weken, ongeveer een half jaar, en kleinere series worden mogelijk.',
+          },
+          film: true,
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een spuitgieterij doet 40 matrijswissels per week van 90 minuten: 60 uur perstijd. Een SMED-project brengt ze naar 30 minuten: 40 × 1 uur = 40 uur per week bespaard. Bij een machinetarief van €60 per uur, wat een uur perstijd kost inclusief operator, energie en afschrijving, is dat €2.400 per week, of zo’n €110.000 per jaar bij 46 weken.\n\nDe investering: snelkoppelingen en opspanplaten voor €40.000 en een voorwarmstation voor €15.000. Terugverdientijd: €55.000 / €2.400 ≈ 23 weken, ongeveer een half jaar, en kleinere series worden mogelijk.',
-      },
       said: 'Wat engineers zeggen: “Die matrijs staat op 120.000 shots en is nog niet in de gereedschapmakerij geweest. Geen wonder dat hij braam geeft.”',
       recall: [
         {
@@ -3354,7 +3424,7 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van een heetkanaal?',
-          options: ['Een goedkopere matrijs', 'Minder verwarmingszones', 'Geen aanspuitafval en vaak een kortere cyclus', 'Geen koelkanalen nodig'],
+          options: ['Een goedkopere matrijs dan een koudkanaal', 'Minder verwarmingszones in de matrijs', 'Geen aanspuitafval en vaak een kortere cyclus', 'Geen koelkanalen nodig in de matrijs'],
           answer: 'Geen aanspuitafval en vaak een kortere cyclus',
           why: 'De kunststof in het verdeelblok blijft vloeibaar, dus er hoeft geen aanspuiting af te koelen of uitgeworpen te worden.',
         },
@@ -3366,9 +3436,40 @@ export default {
         },
         {
           q: 'Welke SMED-stap bespaart de meeste opwarmtijd bij een matrijswissel?',
-          options: ['De volgende matrijs voorverwarmen vóór de wissel', 'De oude matrijs sneller laten draaien', 'Een grotere kraan gebruiken', 'Alleen ’s nachts wisselen'],
+          options: ['De volgende matrijs voorverwarmen vóór de wissel', 'De oude matrijs sneller laten draaien in de pers', 'Een grotere kraan gebruiken bij het takelen', 'Wisselen in de nachtdienst van de fabriek'],
           answer: 'De volgende matrijs voorverwarmen vóór de wissel',
           why: 'Het opwarmen gebeurt buiten de stilstand, terwijl de pers nog draait.',
+        },
+        {
+          q: 'Een nieuwe matrijs geeft bij de eerste proef niet goede producten. Wat volgt er normaal?',
+          options: ['Correcties en een nieuwe proef, tot de klant vrijgeeft', 'De matrijs wordt afgekeurd en vervangen door een nieuwe', 'De pers wordt aangepast tot het product goed is', 'De matrijs gaat meteen in productie na de proef'],
+          answer: 'Correcties en een nieuwe proef, tot de klant vrijgeeft',
+          why: 'Een eerste proef laat zien wat er nog niet klopt. Correcties en nieuwe proeven (T2, T3) volgen tot de producten goed zijn.',
+        },
+        {
+          q: 'De klant is eigenaar van de matrijs. Wat hoort daarom in het contract?',
+          options: ['Wie een versleten deellijn of kapotte schuif betaalt', 'Welke kleur de matrijs krijgt van de klant', 'Hoeveel holtes de pers van de klant heeft', 'Welke operator de matrijs mag bedienen'],
+          answer: 'Wie een versleten deellijn of kapotte schuif betaalt',
+          why: 'Onderhoud en slijtage zijn wat er het meest discussie geeft. Een afspraak vooraf voorkomt ruzie als een onderdeel stukgaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Koudkanaal', 'Stolt mee en komt als afval uit de matrijs'],
+            ['Heetkanaal', 'Houdt de kunststof vloeibaar in een verwarmd blok'],
+            ['Shotteller', 'Telt de cycli en bepaalt het onderhoud'],
+            ['SMED', 'Werk van de stilstand naar buiten de wissel halen'],
+          ],
+          why: 'Elk begrip hoort bij een deel van de matrijs of het onderhoud: aanspuitsysteem, teller of wissel.',
+        },
+        {
+          q: 'Zet de stappen van SMED in volgorde.',
+          kind: 'order',
+          items: ['De wissel filmen en elke stap klokken', 'Interne stappen naar extern verschuiven', 'De volgende matrijs voorverwarmen terwijl de pers draait', 'De resterende stappen inkorten'],
+          why: 'Eerst meet je de wissel, dan verschuif je werk naar buiten de stilstand, en tot slot kort je wat overblijft in.',
         },
       ],
       situation: {
@@ -3400,47 +3501,130 @@ export default {
       pre: [
         {
           q: 'Een product heeft een clip die opzij wijst, dus je kunt het niet recht uit de matrijs trekken. Wat heeft de matrijs nodig?',
-          options: ['Meer uitwerpkracht', 'Een schuif die opzij beweegt voordat het product wordt uitgeworpen', 'Een heetkanaal', 'Een hogere matrijstemperatuur'],
-          answer: 'Een schuif die opzij beweegt voordat het product wordt uitgeworpen',
+          options: ['Meer uitwerpkracht op de pennen', 'Een schuif die opzij beweegt', 'Een heetkanaal in de matrijs', 'Een hogere matrijstemperatuur'],
+          answer: 'Een schuif die opzij beweegt',
           why: 'Een vorm die opzij wijst blokkeert het rechte lossen; een schuif maakt hem eerst vrij.',
         },
       ],
-      teach: [
-        'Een matrijs heeft twee helften. De vaste helft zit tegen de spuitmond (nozzle) van de machine en vormt meestal de zichtkant van het product. De bewegende helft gaat open en bevat de uitwerpers.\n\nDe weg van de kunststof: de aanspuitkegel, een kegelvormig kanaal, brengt hem de matrijs in; verdeelkanalen (runners) verdelen hem over de holtes; het aanspuitpunt, de smalle ingang van elke holte, laat hem binnen. Dat is expres smal: het bevriest als eerste, wat de nadruk beëindigt, en laat een klein merkje achter.',
-        'Er zijn een paar soorten aanspuitingen. Een randaanspuiting (edge gate) zit op de deellijn, waar de helften elkaar raken: eenvoudig, maar het aanspuitmateriaal moet eraf geknipt worden. Een tunnelaanspuiting is schuin onder de deellijn geboord, zodat het aanspuitmateriaal bij het uitwerpen vanzelf afschuift.\n\nKoelkanalen lopen door de platen. Waar een boor niet komt, zoals in een hoge kern, wordt water in de kern op en neer geleid. De ontluchting, heel ondiepe sleufjes, laat de lucht eruit.',
-        'Als de matrijs opengaat, blijft het product op de kern van de bewegende helft. Een uitwerppen, een stalen pen die het product eraf duwt, laat een klein rond merkje achter, meestal aan de binnenkant. Grote dunne producten worden door een hele plaat afgeduwd, zodat ze niet vervormen.\n\nElke wand in de openingsrichting heeft een lossingshoek nodig: een kleine helling, vaak zo’n 1° per kant, zodat het product loskomt zonder te schrapen. Een structuuroppervlak (texture) heeft meer nodig.',
-        'Een ondersnijding is elke vorm die het rechte lossen blokkeert: een zijgat, een snaphaak, schroefdraad. Een schuif is een stalen blok dat opzij beweegt, aangedreven door een schuine pen terwijl de matrijs opengaat, en de ondersnijding vrijmaakt voor het uitwerpen.\n\nSchuiven maken een product mogelijk, maar elke schuif kost geld, heeft bewegende delen die slijten, en vraagt onderhoud. De vraag “kan de ontwerper deze ondersnijding vermijden?” is vaak duizenden euro’s waard.',
+      parts: [
+        {
+          id: 'halves',
+          title: 'Twee helften en de kunststofroute',
+          teach: [
+            'Een matrijs heeft twee helften. De vaste helft zit tegen de spuitmond (nozzle) van de machine en vormt meestal de zichtkant van het product. De bewegende helft gaat open en bevat de uitwerpers.\n\nDe weg van de kunststof: de aanspuitkegel, een kegelvormig kanaal, brengt hem de matrijs in; verdeelkanalen (runners) verdelen hem over de holtes; het aanspuitpunt, de smalle ingang van elke holte, laat hem binnen. Dat is expres smal: het bevriest als eerste, wat de nadruk beëindigt, en laat een klein merkje achter.',
+          ],
+          why: [
+            'De kunststof komt in de matrijs door één ingang en wordt over de holtes verdeeld. Het smalle aanspuitpunt bevriest als eerste, en dat sluit de holte af.',
+          ],
+          simpler: [
+            'Denk aan een schelp. De twee helften vormen samen een holte, en vloeistof kan er alleen via een smalle opening in. Zo gaat kunststof een matrijs in: door een smalle ingang die als eerste dichtgaat.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'gates',
+          title: 'Aanspuitingen en koeling',
+          teach: [
+            'Er zijn een paar soorten aanspuitingen. Een randaanspuiting (edge gate) zit op de deellijn, waar de helften elkaar raken: eenvoudig, maar het aanspuitmateriaal moet eraf geknipt worden. Een tunnelaanspuiting is schuin onder de deellijn geboord, zodat het aanspuitmateriaal bij het uitwerpen vanzelf afschuift.\n\nKoelkanalen lopen door de platen. Waar een boor niet komt, zoals in een hoge kern, wordt water in de kern op en neer geleid. De ontluchting, heel ondiepe sleufjes, laat de lucht eruit.',
+          ],
+          why: [
+            'Een aanspuiting onder de deellijn wordt door de beweging van het uitwerpen afgeknipt. Een koelkanaal moet dicht bij de holte zitten om warmte af te voeren, ook waar een boor niet komt.',
+          ],
+          simpler: [
+            'Denk aan het gaatje in een pak sap voor het rietje. Het is smal en laat een klein merkje achter. Zo laat een aanspuitpunt een merkje achter, en kan het onder de rand worden aangebracht.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'eject',
+          title: 'Uitwerpen en lossingshoek',
+          teach: [
+            'Als de matrijs opengaat, blijft het product op de kern van de bewegende helft. Een uitwerppen, een stalen pen die het product eraf duwt, laat een klein rond merkje achter, meestal aan de binnenkant. Grote dunne producten worden door een hele plaat afgeduwd, zodat ze niet vervormen.\n\nElke wand in de openingsrichting heeft een lossingshoek nodig: een kleine helling, vaak zo’n 1° per kant, zodat het product loskomt zonder te schrapen. Een structuuroppervlak (texture) heeft meer nodig.',
+          ],
+          why: [
+            'Het product krimpt op de kern en blijft daar vastzitten. Een lossingshoek laat het product los komen in plaats van schuren, en pennen duwen het eraf.',
+          ],
+          simpler: [
+            'Denk aan een emmer waarmee je een zandkasteel maakt. Loopt de emmer iets taps toe, dan komt het zand er makkelijk uit. Zo laat een lossingshoek het product los komen zonder te schrapen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'undercut',
+          title: 'Ondersnijdingen en schuiven',
+          teach: [
+            'Een ondersnijding is elke vorm die het rechte lossen blokkeert: een zijgat, een snaphaak, schroefdraad. Een schuif is een stalen blok dat opzij beweegt, aangedreven door een schuine pen terwijl de matrijs opengaat, en de ondersnijding vrijmaakt voor het uitwerpen.\n\nSchuiven maken een product mogelijk, maar elke schuif kost geld, heeft bewegende delen die slijten, en vraagt onderhoud. De vraag “kan de ontwerper deze ondersnijding vermijden?” is vaak duizenden euro’s waard.',
+          ],
+          why: [
+            'Een vorm die opzij wijst, blokkeert het rechte lossen. Een schuif beweegt eerst opzij en maakt de vorm vrij, maar elke schuif is extra staal dat slijt.',
+          ],
+          simpler: [
+            'Denk aan een vogelkooi met een zijdeur. Je kunt het hok niet recht omhoog trekken zonder de deur eerst open te schuiven. Zo is een schuif nodig als een product een zijgat heeft.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'housing',
+          title: 'Een behuizing met schuiven',
+          example: {
+            kind: 'worked',
+            text: 'Een 2-voudige matrijs voor een behuizing. De weg: spuitmond, aanspuitkegel, een koudkanaal, dan een tunnelaanspuiting in elke holte. Elke behuizing heeft een clip aan de zijkant, dus elke holte heeft een schuif.\n\nElk product weegt 18 g en het aanspuitmateriaal 6 g, dus één shot is 2 × 18 + 6 = 42 g. Het aanspuitmateriaal is 6 / 42 = 14 % van alle kunststof door de pers. Staat de klant tot 15 % maalgoed toe, vermalen aanspuitingen en afkeur die terug de trechter in gaan, dan kan het er net in; bij een grens van 10 % is een deel afval.\n\nDe vraag van de matrijzenmaker: kan een heetkanaal, dat de kunststof vloeibaar houdt tot het aanspuitpunt, die 6 g per shot weghalen?',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een 2-voudige matrijs voor een behuizing. De weg: spuitmond, aanspuitkegel, een koudkanaal, dan een tunnelaanspuiting in elke holte. Elke behuizing heeft een clip aan de zijkant, dus elke holte heeft een schuif.\n\nElk product weegt 18 g en het aanspuitmateriaal 6 g, dus één shot is 2 × 18 + 6 = 42 g. Het aanspuitmateriaal is 6 / 42 = 14 % van alle kunststof door de pers. Staat de klant tot 15 % maalgoed toe, vermalen aanspuitingen en afkeur die terug de trechter in gaan, dan kan het er net in; bij een grens van 10 % is een deel afval.\n\nDe vraag van de matrijzenmaker: kan een heetkanaal, dat de kunststof vloeibaar houdt tot het aanspuitpunt, die 6 g per shot weghalen?',
-      },
       said: 'Wat engineers zeggen: “De schuif van holte twee vreet weer in. Die moet een nieuwe slijtplaat voordat hij vastloopt.”',
       recall: [
         {
-          q: 'Een 4-voudige matrijs maakt producten van 12 g met een koudkanaal van 8 g. Welk percentage van elk shot is aanspuitmateriaal?',
-          number: 14.3,
-          tolerance: 0.2,
-          unit: '%',
-          why: 'Shot = 4 × 12 + 8 = 56 g; 8 / 56 = 14,3 %.',
+          q: 'Waarom is het aanspuitpunt expres smal?',
+          options: ['Het bevriest als eerste en beëindigt de nadruk', 'Het laat meer kunststof door in de holte', 'Het koelt de kern van de holte', 'Het maakt de matrijs goedkoper in bouw'],
+          answer: 'Het bevriest als eerste en beëindigt de nadruk',
+          why: 'Een smalle ingang bevriest eerder dan de rest van het product. Daarmee sluit hij de holte af en stopt de nadruk.',
         },
         {
           q: 'Wat is het voordeel van een tunnelaanspuiting?',
-          options: ['Er is geen koeling nodig', 'Het aanspuitmateriaal schuift bij het uitwerpen vanzelf af', 'Hij laat helemaal geen merkje achter', 'Hij maakt de matrijs goedkoper dan elke andere aanspuiting'],
+          options: ['Er is geen koeling nodig', 'Het aanspuitmateriaal schuift bij het uitwerpen vanzelf af', 'Het laat helemaal geen merkje achter', 'Het maakt de matrijs goedkoper dan een andere aanspuiting'],
           answer: 'Het aanspuitmateriaal schuift bij het uitwerpen vanzelf af',
           why: 'De schuine aanspuiting onder de deellijn wordt door de uitwerpbeweging afgeknipt, dus nabewerken is niet nodig.',
         },
         {
           q: 'Waar is een lossingshoek voor?',
-          options: ['Om sneller te koelen', 'Om het product zonder schrapen uit de matrijs te laten komen', 'Om het product sterker te maken', 'Om lucht eruit te laten'],
-          answer: 'Om het product zonder schrapen uit de matrijs te laten komen',
+          options: ['Om het product sneller te laten koelen', 'Om het product zonder schrapen los te laten komen', 'Om het product sterker te maken na het uitwerpen', 'Om lucht uit de holte te laten ontsnappen'],
+          answer: 'Om het product zonder schrapen los te laten komen',
           why: 'Een kleine helling op wanden in de openingsrichting laat het product loskomen.',
         },
         {
           q: 'Door welk kenmerk is een schuif nodig?',
-          options: ['Een dikke wand', 'Een lange vloeiweg', 'Een ondersnijding, zoals een zijgat of snaphaak', 'Een groot vlak oppervlak'],
+          options: ['Een dikke wand in het product', 'Een lange vloeiweg van de kunststof', 'Een ondersnijding, zoals een zijgat of snaphaak', 'Een groot vlak oppervlak van het product'],
           answer: 'Een ondersnijding, zoals een zijgat of snaphaak',
           why: 'Een ondersnijding blokkeert het rechte lossen, dus moet er eerst een blok opzij.',
+        },
+        {
+          q: 'Het aanspuitmateriaal is een groot deel van de kunststof in elk shot. Wat levert een heetkanaal dan op?',
+          options: ['Minder maalgoed en minder opnieuw smelten', 'Meer maalgoed in de trechter van de pers', 'Een snellere pers met een kortere cyclus', 'Een kleinere schuif in de matrijs'],
+          answer: 'Minder maalgoed en minder opnieuw smelten',
+          why: 'Een heetkanaal houdt de kunststof vloeibaar tot het aanspuitpunt. Er stolt dus geen aanspuiting die opnieuw gemalen en gesmolten moet worden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk deel van de matrijs aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Aanspuitkegel', 'Brengt de kunststof de matrijs in'],
+            ['Verdeelkanalen', 'Verdelen de kunststof over de holtes'],
+            ['Aanspuitpunt', 'Smalle ingang die als eerste bevriest'],
+            ['Ontluchting', 'Laat de lucht uit de holte'],
+          ],
+          why: 'De kunststof volgt een weg van kegel naar kanalen en punt, terwijl de lucht via de ontluchting vertrekt.',
+        },
+        {
+          q: 'Welke vormen blokkeren het rechte lossen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een zijgat', 'Een snaphaak', 'Een lossingshoek', 'Schroefdraad', 'Een verdeelkanaal'],
+          answers: ['Een zijgat', 'Een snaphaak', 'Schroefdraad'],
+          why: 'Een zijgat, een snaphaak en schroefdraad steken opzij uit het product, dus ze vragen een schuif. Een lossingshoek helpt juist.',
         },
       ],
       situation: {
@@ -3467,10 +3651,6 @@ export default {
       id: 'eng.moulding.mouldcare',
       gist: 'Maak van de shotteller een onderhoudskalender en lees in het matrijslogboek of een terugkerende fout een ontwerpprobleem is; kort wissels in met SMED.',
       figure: 'eng.moulding.mould',
-      pictures: [
-        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'Tabel van de twee niveaus van matrijsonderhoud: korte controles in de pers en volledig onderhoud in de gereedschapmakerij.' },
-        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'Tabel van intern omstellen, alleen bij stilstand van de pers, en extern omstellen, terwijl de vorige order loopt.' },
-      ],
       title: 'Matrijsonderhoud en wissels plannen',
       pre: [
         {
@@ -3480,44 +3660,127 @@ export default {
           why: '80.000 / 2.000 = 40 dagen.',
         },
       ],
-      teach: [
-        'De shotteller zegt wanneer een matrijs aan de beurt is; de procesengineer maakt daar een kalender van. Shots per dag volgen uit draaiuren en cyclustijd, en het onderhoud wordt gepland als de matrijs er toch af gaat, aan het eind van een order.\n\nEr zijn twee niveaus: korte controles in de pers elke dienst of dag, zoals de deellijn afnemen, de ontluchting schoonmaken en op waterlekken letten, en het volledige preventieve onderhoud in de gereedschapmakerij op het shotinterval.',
-        'Slijtdelen zijn de delen die voorspelbaar slijten: uitwerppennen, slijtplaten van schuiven, de rubberen afdichtingen in het koelcircuit, heetkanaalverwarmingen en hun temperatuurvoelers. De kritische liggen per matrijs op voorraad.\n\nHet matrijslogboek legt elke reparatie vast, elk vervangen onderdeel en de shotstand op dat moment. De waarde zit in de patronen: moet dezelfde schuif elke 30.000 shots worden gerepareerd, dan is dat een ontwerp- of materiaalprobleem, geen onderhoudsprobleem.',
-        'Als een matrijs van de pers komt, gaan de laatste producten en het aanspuitmateriaal mee naar de gereedschapmakerij: het laatste shot (last-shot sample). De matrijzenmaker bekijkt ze op braam, merkjes en slijtage vóór de volgende order, zodat reparaties op de werkbank gebeuren en niet op de pers tijdens het opstarten.\n\nVoor opslag worden de koelkanalen drooggeblazen en wordt het staal tegen roest beschermd.',
-        'Matrijswissels worden korter met SMED, de methode om werk buiten de stilstand te halen. Intern omstellen is werk dat alleen kan als de pers stilstaat, zoals de matrijs losnemen. Extern omstellen kan terwijl de vorige order nog loopt: de volgende matrijs voorwarmen, slangen klaarleggen, het materiaal drogen.\n\nDe engineer filmt een wissel, klokt elke stap, verschuift intern naar extern en kort dan de rest in. De maatstaf: van laatste goede product tot eerste goede product.',
+      parts: [
+        {
+          id: 'calendar',
+          title: 'Een kalender van de shotteller',
+          teach: [
+            'De shotteller zegt wanneer een matrijs aan de beurt is; de procesengineer maakt daar een kalender van. Shots per dag volgen uit draaiuren en cyclustijd, en het onderhoud wordt gepland als de matrijs er toch af gaat, aan het eind van een order.\n\nEr zijn twee niveaus: korte controles in de pers elke dienst of dag, zoals de deellijn afnemen, de ontluchting schoonmaken en op waterlekken letten, en het volledige preventieve onderhoud in de gereedschapmakerij op het shotinterval.',
+          ],
+          why: [
+            'Onderhoud op de pers kost stilstand. Plan je het als de matrijs toch van de pers gaat, dan voeg je geen extra stilstand toe.',
+          ],
+          simpler: [
+            'Denk aan een scheermesje dat je na een vast aantal keren scheren vervangt. Je wisselt het op een rustig moment, niet midden in de ochtendspits. Zo plan je matrijsonderhoud aan het eind van een order.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.mouldcare.levels', alt: 'Tabel van de twee niveaus van matrijsonderhoud: korte controles in de pers en volledig onderhoud in de gereedschapmakerij.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'wear',
+          title: 'Slijtdelen en het logboek',
+          teach: [
+            'Slijtdelen zijn de delen die voorspelbaar slijten: uitwerppennen, slijtplaten van schuiven, de rubberen afdichtingen in het koelcircuit, heetkanaalverwarmingen en hun temperatuurvoelers. De kritische liggen per matrijs op voorraad.\n\nHet matrijslogboek legt elke reparatie vast, elk vervangen onderdeel en de shotstand op dat moment. De waarde zit in de patronen: moet dezelfde schuif elke 30.000 shots worden gerepareerd, dan is dat een ontwerp- of materiaalprobleem, geen onderhoudsprobleem.',
+          ],
+          why: [
+            'Slijtdelen verslijten voorspelbaar en vallen vaak op dezelfde plek uit. Een terugkerend patroon laat zien dat de oorzaak in het ontwerp zit, en dat los je niet op met meer onderhoud.',
+          ],
+          simpler: [
+            'Denk aan schoenen waarvan de zolen steeds op dezelfde plek doorslijten. Dan ligt het niet aan poetsen, maar aan de vorm van de zool. Zo wijst een terugkerende reparatie naar het ontwerp.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'lastshot',
+          title: 'Het laatste shot meegeven',
+          teach: [
+            'Als een matrijs van de pers komt, gaan de laatste producten en het aanspuitmateriaal mee naar de gereedschapmakerij: het laatste shot (last-shot sample). De matrijzenmaker bekijkt ze op braam, merkjes en slijtage vóór de volgende order, zodat reparaties op de werkbank gebeuren en niet op de pers tijdens het opstarten.\n\nVoor opslag worden de koelkanalen drooggeblazen en wordt het staal tegen roest beschermd.',
+          ],
+          why: [
+            'De laatste producten laten zien wat de matrijs op het eind van de run heeft. Zo zie je slijtage op de werkbank, terwijl er nog tijd is om te repareren.',
+          ],
+          simpler: [
+            'Denk aan een kassabon die je bewaart om later te zien wat er is misgegaan. Het bewijsstuk is er terwijl je nog kunt terugkijken. Zo laat het laatste shot slijtage zien voor de volgende run.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'smed',
+          title: 'Intern en extern omstellen',
+          teach: [
+            'Matrijswissels worden korter met SMED, de methode om werk buiten de stilstand te halen. Intern omstellen is werk dat alleen kan als de pers stilstaat, zoals de matrijs losnemen. Extern omstellen kan terwijl de vorige order nog loopt: de volgende matrijs voorwarmen, slangen klaarleggen, het materiaal drogen.\n\nDe engineer filmt een wissel, klokt elke stap, verschuift intern naar extern en kort dan de rest in. De maatstaf: van laatste goede product tot eerste goede product.',
+          ],
+          why: [
+            'Werk dat de pers niet nodig heeft, hoeft de pers niet te laten stilstaan. Wat extern kan, schuif je naar de tijd dat de vorige order nog loopt.',
+          ],
+          simpler: [
+            'Denk aan een marathon waar de drinkbussen langs de route worden klaargezet terwijl de lopers nog onderweg zijn. Zo hoeft niemand te wachten. Zo werkt extern omstellen terwijl de pers nog draait.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.mouldcare.setup', alt: 'Tabel van intern omstellen, alleen bij stilstand van de pers, en extern omstellen, terwijl de vorige order loopt.' },
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'caps',
+          title: 'Onderhoud van een doppenmatrijs',
+          example: {
+            kind: 'faded',
+            text: 'Een 8-voudige matrijs voor doppen draait een cyclus van 12 s, 24 uur per dag, 5 dagen per week: 120 uur. Preventief onderhoud is elke 100.000 shots nodig en haalt de matrijs 8 uur uit de pers.\n\nShots per week: 120 × 3.600 / 12 = 36.000, dus 100.000 / 36.000 = 2,8 weken tussen onderhoudsbeurten. Bij 46 productieweken is dat 46 × 36.000 = 1.656.000 shots per jaar, zo’n 16 tot 17 beurten en ruwweg 130 uur perstijd.',
+            ask: 'Wat zegt dat over de persuren, en welke aanpak wint het grootste deel terug?',
+            reveal: 'Zo’n 130 uur per jaar is perstijd die verdwijnt als elke beurt de pers stilzet. Wie ze bij orderwissels plant, of een reserveset slijtdelen klaar heeft liggen, wint het grootste deel daarvan terug.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een 8-voudige matrijs voor doppen draait een cyclus van 12 s, 24 uur per dag, 5 dagen per week: 120 uur. Preventief onderhoud is elke 100.000 shots nodig en haalt de matrijs 8 uur uit de pers.\n\nShots per week: 120 × 3.600 / 12 = 36.000. Neem 46 productieweken per jaar aan.',
-        ask: 'Hoeveel weken zitten er tussen de beurten, en hoeveel beurten en persuren kost dat per jaar?',
-        reveal: '100.000 / 36.000 = 2,8 weken tussen onderhoudsbeurten. Een jaar heeft 46 × 36.000 = 1.656.000 shots, dus zo’n 16 tot 17 beurten, ruwweg 130 uur perstijd als elke beurt de pers stilzet. Wie ze bij orderwissels plant, of een reserveset slijtdelen klaar heeft liggen, wint het grootste deel daarvan terug.',
-      },
       said: 'Wat engineers zeggen: “Het laatste shot ligt op de bank: braam op holte zes. Hij gaat in onderhoud voor de volgende order.”',
       recall: [
         {
-          q: 'Een matrijs draait een cyclus van 20 s, 16 uur per dag. Preventief onderhoud is elke 50.000 shots nodig. Hoeveel dagen is dat?',
-          number: 17.4,
-          tolerance: 0.2,
-          unit: 'dagen',
-          why: '16 × 3.600 / 20 = 2.880 shots per dag; 50.000 / 2.880 = 17,4 dagen.',
+          q: 'De shotteller van een matrijs staat bijna op het onderhoudsinterval. Wanneer plan je het onderhoud?',
+          options: ['Aan het eind van de order, als de matrijs toch eruit gaat', 'Midden in een lange run, terwijl de pers draait', 'Pas na het eerstvolgende defect van de matrijs', 'Bij de volgende wissel van operator in de dienst'],
+          answer: 'Aan het eind van de order, als de matrijs toch eruit gaat',
+          why: 'Plan je het onderhoud als de matrijs toch van de pers gaat, dan kost het geen extra stilstand.',
         },
         {
           q: 'Het matrijslogboek laat zien dat dezelfde schuif elke 30.000 shots gerepareerd wordt. Wat zegt dat?',
-          options: ['Er wordt te vaak onderhoud gedaan', 'Een ontwerp- of materiaalprobleem met die schuif', 'De shotteller is kapot', 'De operators zijn slordig'],
+          options: ['Er wordt te vaak onderhoud gedaan', 'Een ontwerp- of materiaalprobleem met die schuif', 'De shotteller is kapot', 'De operators zijn slordig bij het onderhoud'],
           answer: 'Een ontwerp- of materiaalprobleem met die schuif',
           why: 'Een reparatie die op een vast interval terugkomt, wijst naar het ontwerp, niet naar het onderhoud.',
         },
         {
-          q: 'Waarom gaat het laatste shot mee met de matrijs?',
-          options: ['Voor het archief van de klant', 'Zodat de gereedschapmakerij problemen vóór de volgende run kan repareren', 'Om de shots te tellen', 'Om de kleur van het materiaal te controleren'],
-          answer: 'Zodat de gereedschapmakerij problemen vóór de volgende run kan repareren',
+          q: 'Waarom gaat het laatste shot van een order mee met de matrijs naar de gereedschapmakerij?',
+          options: ['Voor het archief van de klant bij de order', 'Zodat problemen vóór de volgende run te repareren zijn', 'Om de shots te tellen voor de factuur', 'Om de kleur van het materiaal te controleren'],
+          answer: 'Zodat problemen vóór de volgende run te repareren zijn',
           why: 'De laatste producten laten braam, merkjes en slijtage zien terwijl er nog tijd is om op de bank te repareren.',
         },
         {
-          q: 'Welke van deze is extern omstellen?',
-          options: ['De oude matrijs losnemen', 'De volgende matrijs voorwarmen terwijl de vorige order nog loopt', 'Het koelwater aansluiten op de ingebouwde matrijs', 'Het eerste goedgekeurde product maken'],
-          answer: 'De volgende matrijs voorwarmen terwijl de vorige order nog loopt',
+          q: 'Welke van deze taken tijdens het draaien van de vorige order is extern omstellen?',
+          options: ['De oude matrijs losnemen van de pers', 'De volgende matrijs voorwarmen terwijl de order loopt', 'Het koelwater aansluiten op de matrijs in de pers', 'Het eerste goedgekeurde product maken'],
+          answer: 'De volgende matrijs voorwarmen terwijl de order loopt',
           why: 'Extern omstellen is werk dat gebeurt terwijl de pers nog produceert.',
+        },
+        {
+          q: 'Het onderhoud van een doppenmatrijs zet de pers regelmatig stil. Wat wint de meeste persuren terug?',
+          options: ['Beurten bij orderwissels plannen', 'Het interval verlengen zonder te meten', 'Onderhoud overslaan tot er een fout is', 'Meer holtes in de matrijs bouwen'],
+          answer: 'Beurten bij orderwissels plannen',
+          why: 'De stilstand zit in de beurt zelf. Samenvallen met een orderwissel of een klare reserveset haalt de stilstand uit de perstijd.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een onderhoudsbeurt in volgorde.',
+          kind: 'order',
+          items: ['De shotstand uit de shotteller lezen', 'Het onderhoud plannen aan het eind van een order', 'De matrijs met het laatste shot naar de gereedschapmakerij brengen', 'Slijtdelen vervangen en in het logboek noteren'],
+          why: 'Eerst weet je wanneer, dan plan je, dan controleer je het laatste shot en tot slot repareer en noteer je.',
+        },
+        {
+          q: 'Welke taken zijn extern omstellen, dus te doen terwijl de pers nog draait? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De volgende matrijs voorwarmen', 'De oude matrijs losnemen', 'Slangen klaarleggen', 'Het materiaal drogen', 'Het koelwater loskoppelen'],
+          answers: ['De volgende matrijs voorwarmen', 'Slangen klaarleggen', 'Het materiaal drogen'],
+          why: 'Extern omstellen kan terwijl de pers draait: voorwarmen, klaarleggen en drogen. Losnemen en loskoppelen kan alleen bij stilstand.',
         },
       ],
       situation: {
@@ -3543,10 +3806,6 @@ export default {
       id: 'eng.moulding.newmould',
       gist: 'Een nieuwe matrijs duurt tot de eerste proef meestal 10 tot 16 weken; de dure fouten ontstaan vroeg, dus review het ontwerp (DFM) eerst.',
       figure: 'eng.moulding.mould',
-      pictures: [
-        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'De zes stappen van een nieuwe matrijs, van ontwerpreview van het product tot vrijgave door de klant.' },
-        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'Tabel van de SPI-klassen 101 tot 105 en de verwachte levensduur in cycli van elk.' },
-      ],
       title: 'Een nieuwe matrijs: van ontwerp tot vrijgave',
       pre: [
         {
@@ -3556,45 +3815,157 @@ export default {
           why: 'Klasse 101 is de hoogste klasse, gebouwd voor een miljoen cycli of meer.',
         },
       ],
-      teach: [
-        'Een nieuwe matrijs doorloopt vaste stappen: een ontwerpreview van het product, offertes en matrijsontwerp, staal bestellen en bewerken, de eerste proeven, correcties, en vrijgave door de klant. Tot de eerste proef duurt het meestal 10 tot 16 weken, plus de correctierondes.\n\nDe dure fouten worden in de eerste twee weken gemaakt: elke productwijziging nadat het staal bewerkt is, kost tijd en geld.',
-        'DFM, design for manufacturing, is de review van het productontwerp met matrijzenmaker en spuitgieter voordat er staal bewerkt wordt. Ze kijken naar gelijke wanden, ribben van zo’n 40 tot 60 % van de wand waarop ze staan om inzakken te voorkomen, genoeg lossingshoek zodat het product loskomt, ondersnijdingen die misschien niet nodig zijn, en een aanspuitpunt dat de klant accepteert.\n\nEen vulsimulatie, een computermodel van het vullen, voorspelt de stroming, de plek van bindnaden, de druk en het kromtrekken voordat het staal er is.',
-        'De SPI-klasse legt de verwachte levensduur van de matrijs vast, en daarmee het staal en de bouwkwaliteit. Klasse 101: een miljoen cycli of meer, overal gehard staal. Klasse 102: tot een miljoen. Klasse 103: onder de 500.000. Klasse 104: onder de 100.000. Klasse 105: een prototypematrijs van zo’n 500 cycli.\n\nEen hogere klasse kost meer, maar een matrijs die halverwege de productlevensduur versleten is, moet je twee keer bouwen.',
-        'T0 is het eerste shot bij de matrijzenmaker, om te zien of de matrijs werkt; T1 is de eerste proef met producten die gemeten worden. In de auto-industrie is de vrijgave PPAP, het production part approval process (AIAG, 4e editie): producten en documenten uit een representatieve productierun, minstens 300 opeenvolgende producten tenzij de klant anders afspreekt, gemaakt met productiegereedschap op productietempo.\n\nHet standaard indieningsniveau vraagt producten plus de volledige documentatie: maatrapport, materiaalcertificaten, capabiliteit en het control plan.',
-        'Een manager weegt prijs, levensduur, levertijd en risico. Een goedkopere matrijs van ver weg kan meer correctierondes nodig hebben, en reparaties zijn dan ook ver weg.\n\nGeloofwaardige vragen: welke SPI-klasse offreren we, en dekt de levensduur het volume van het product? Wie betaalt de correcties na T1? Is de PPAP-run gepland op vol tempo, met de echte operators?',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Vaste stappen en dure fouten',
+          teach: [
+            'Een nieuwe matrijs doorloopt vaste stappen: een ontwerpreview van het product, offertes en matrijsontwerp, staal bestellen en bewerken, de eerste proeven, correcties, en vrijgave door de klant. Tot de eerste proef duurt het meestal 10 tot 16 weken, plus de correctierondes.\n\nDe dure fouten worden in de eerste twee weken gemaakt: elke productwijziging nadat het staal bewerkt is, kost tijd en geld.',
+          ],
+          why: [
+            'Staal is moeilijk terug te veranderen. Wat in de eerste weken op papier verandert, kost weinig, maar na het bewerken betaal je er tijd en staal voor.',
+          ],
+          simpler: [
+            'Denk aan het bouwen van een boot. Een fout in de tekening ontdek je het goedkoopst op papier. Zit de fout al in het hout, dan moet je opnieuw beginnen. Zo gaat het ook met een matrijs.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.newmould.steps', alt: 'De zes stappen van een nieuwe matrijs, van ontwerpreview van het product tot vrijgave door de klant.' },
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dfm',
+          title: 'DFM en de vulsimulatie',
+          teach: [
+            'DFM, design for manufacturing, is de review van het productontwerp met matrijzenmaker en spuitgieter voordat er staal bewerkt wordt. Ze kijken naar gelijke wanden, ribben van zo’n 40 tot 60 % van de wand waarop ze staan om inzakken te voorkomen, genoeg lossingshoek zodat het product loskomt, ondersnijdingen die misschien niet nodig zijn, en een aanspuitpunt dat de klant accepteert.\n\nEen vulsimulatie, een computermodel van het vullen, voorspelt de stroming, de plek van bindnaden, de druk en het kromtrekken voordat het staal er is.',
+          ],
+          why: [
+            'Een ontwerpfout laat zich op papier gemakkelijk zien met een matrijzenmaker erbij. Een computermodel laat de stroming zien voordat er staal is.',
+          ],
+          simpler: [
+            'Denk aan een meubelmaker die je ontwerp bekijkt voordat het hout wordt gezaagd. De maker ziet waar het niet te maken is, en zegt het nog op papier. Zo werkt een DFM-review.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'spi',
+          title: 'De SPI-klasse',
+          teach: [
+            'De SPI-klasse legt de verwachte levensduur van de matrijs vast, en daarmee het staal en de bouwkwaliteit. Klasse 101: een miljoen cycli of meer, overal gehard staal. Klasse 102: tot een miljoen. Klasse 103: onder de 500.000. Klasse 104: onder de 100.000. Klasse 105: een prototypematrijs van zo’n 500 cycli.\n\nEen hogere klasse kost meer, maar een matrijs die halverwege de productlevensduur versleten is, moet je twee keer bouwen.',
+          ],
+          why: [
+            'De klasse bepaalt het staal en de bouwkwaliteit en daarmee hoeveel cycli de matrijs aankan. Een matrijs die te vroeg versleten is, moet opnieuw worden gebouwd.',
+          ],
+          simpler: [
+            'Denk aan wandelschoenen en gympen. De wandelschoenen zijn duurder, maar gaan jaren mee. De gympen zijn goedkoper en moeten sneller worden vervangen. Zo hoort bij een SPI-klasse een levensduur.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.newmould.spi', alt: 'Tabel van de SPI-klassen 101 tot 105 en de verwachte levensduur in cycli van elk.' },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'ppap',
+          title: 'T0, T1 en PPAP',
+          teach: [
+            'T0 is het eerste shot bij de matrijzenmaker, om te zien of de matrijs werkt; T1 is de eerste proef met producten die gemeten worden. In de auto-industrie is de vrijgave PPAP, het production part approval process (AIAG, 4e editie): producten en documenten uit een representatieve productierun, minstens 300 opeenvolgende producten tenzij de klant anders afspreekt, gemaakt met productiegereedschap op productietempo.\n\nHet standaard indieningsniveau vraagt producten plus de volledige documentatie: maatrapport, materiaalcertificaten, capabiliteit en het control plan.',
+          ],
+          why: [
+            'Een run op productietempo met productiegereedschap laat zien wat een proefrun niet laat zien. Een reeks opeenvolgende producten maakt zichtbaar of het proces stabiel is.',
+          ],
+          simpler: [
+            'Denk aan een proefdiner voor een bruiloft: het hele menu, op volle snelheid, met het echte personeel. Pas dan weet je of het werkt. Zo laat een PPAP-run zien of het proces stabiel is.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een manager weegt',
+          teach: [
+            'Een manager weegt prijs, levensduur, levertijd en risico. Een goedkopere matrijs van ver weg kan meer correctierondes nodig hebben, en reparaties zijn dan ook ver weg.\n\nGeloofwaardige vragen: welke SPI-klasse offreren we, en dekt de levensduur het volume van het product? Wie betaalt de correcties na T1? Is de PPAP-run gepland op vol tempo, met de echte operators?',
+          ],
+          why: [
+            'Een lage prijs kan correcties en reizen voor reparaties verbergen. Prijs, levensduur, levertijd en risico bepalen samen wat echt goedkoop is.',
+          ],
+          simpler: [
+            'Denk aan een goedkope vlucht met dure bijkosten. Je weegt prijs, tijd en risico samen, en niet alleen het ticket. Zo kijkt een manager naar een matrijs.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'quotes',
+          title: 'Twee offertes voor een matrijs',
+          example: {
+            kind: 'faded',
+            text: 'Een klant heeft 1,5 miljoen producten nodig over de levensduur van het product, uit een 2-voudige matrijs: 750.000 shots. Neem aan dat offerte A, een matrijs in klasse 103, € 45.000 kost en onder de 500.000 cycli meegaat, dus er is een tweede matrijs nodig: 2 × € 45.000 = € 90.000, of € 90.000 / 1.500.000 = € 0,060 per product. Offerte B, klasse 101, kost € 75.000 en dekt de hele levensduur: € 75.000 / 1.500.000 = € 0,050 per product.',
+            ask: 'Welke offerte kies je, en wat voorkomt de andere keuze nog meer?',
+            reveal: 'B: € 0,050 tegen € 0,060 per product, dus € 15.000 minder over de levensduur. B voorkomt ook een tweede T1 en PPAP en het risico van een versleten matrijs halverwege.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een klant heeft 1,5 miljoen producten nodig over de levensduur van het product, uit een 2-voudige matrijs: 750.000 shots. Neem aan dat offerte A, een matrijs in klasse 103, € 45.000 kost en onder de 500.000 cycli meegaat, dus er is een tweede matrijs nodig: 2 × € 45.000 = € 90.000, of € 90.000 / 1.500.000 = € 0,060 per product. Offerte B, klasse 101, kost € 75.000 en dekt de hele levensduur.',
-        ask: 'Wat kost offerte B per product, en wat voorkomt B nog meer?',
-        reveal: 'B: € 75.000 / 1.500.000 = € 0,050 per product, € 15.000 minder over de levensduur. Bovendien voorkomt B een tweede T1 en PPAP en het risico van een versleten matrijs halverwege.',
-      },
       said: 'Wat engineers zeggen: “Na de DFM gaat het ontwerp op slot. Elke wijziging als het staal eenmaal bewerkt is, kost ons een week en een paar duizend euro.”',
       recall: [
         {
-          q: 'Een matrijs kost € 90.000 en maakt over zijn levensduur 1,2 miljoen producten. Wat zijn de matrijskosten per product, in euro?',
-          number: 0.075,
-          tolerance: 0.001,
-          unit: '€',
-          why: '90.000 / 1.200.000 = € 0,075 per product.',
+          q: 'Een matrijs kost een bedrag en maakt over zijn levensduur een aantal producten. Hoe reken je de matrijskosten per product?',
+          options: ['De prijs delen door het aantal producten', 'De prijs vermenigvuldigen met het aantal producten', 'De prijs delen door de cyclustijd van de pers', 'De prijs delen door het aantal holtes'],
+          answer: 'De prijs delen door het aantal producten',
+          why: 'De matrijs wordt over alle producten verdeeld die hij maakt. Meer producten betekent minder matrijskosten per stuk.',
         },
         {
           q: 'Wat vraagt een representatieve PPAP-productierun, tenzij de klant anders afspreekt?',
-          options: ['Minstens 30 producten uit de gereedschapmakerij', 'Minstens 300 opeenvolgende producten met productiegereedschap op productietempo', 'Eén perfect product per holte', 'Een volle week productie'],
-          answer: 'Minstens 300 opeenvolgende producten met productiegereedschap op productietempo',
+          options: ['Minstens 30 producten uit de gereedschapmakerij', 'Minstens 300 opeenvolgende producten op productietempo', 'Eén perfect product per holte', 'Een volle week productie'],
+          answer: 'Minstens 300 opeenvolgende producten op productietempo',
           why: 'Het AIAG PPAP-handboek stelt 300 opeenvolgende producten als standaard.',
         },
         {
-          q: 'Wat is het doel van een DFM-review?',
-          options: ['De pers kiezen', 'Het productontwerp aanpassen zodat het goed te spuiten is, voordat er staal bewerkt wordt', 'De nadruk instellen', 'De eerste producten vrijgeven'],
-          answer: 'Het productontwerp aanpassen zodat het goed te spuiten is, voordat er staal bewerkt wordt',
+          q: 'Wat is het doel van een DFM-review met de klant, vóórdat het staal wordt bewerkt?',
+          options: ['De pers kiezen die bij het product past', 'Het ontwerp aanpassen zodat het goed te spuiten is', 'De nadruk instellen voor de eerste proef', 'De eerste producten vrijgeven aan de klant'],
+          answer: 'Het ontwerp aanpassen zodat het goed te spuiten is',
           why: 'Wijzigingen zijn goedkoop op papier en duur in staal.',
         },
         {
-          q: 'Wat voorspelt een vulsimulatie?',
-          options: ['De matrijsprijs', 'Stroming, bindnaden, druk en kromtrekken voordat het staal er is', 'De uitkomst van de PPAP', 'De cyclustijd van de operator'],
-          answer: 'Stroming, bindnaden, druk en kromtrekken voordat het staal er is',
+          q: 'Wat voorspelt een vulsimulatie van het product en de matrijs voordat er staal is?',
+          options: ['De matrijsprijs en de levertijd', 'Stroming, bindnaden en kromtrekken vooraf', 'De uitkomst van de PPAP-run bij de klant', 'De cyclustijd van de operator in de pers'],
+          answer: 'Stroming, bindnaden en kromtrekken vooraf',
           why: 'Ze modelleert het vullen, zodat problemen in het ontwerp worden opgelost.',
+        },
+        {
+          q: 'Waar worden de dure fouten bij een nieuwe matrijs vooral gemaakt?',
+          options: ['In de eerste weken, voordat het staal wordt bewerkt', 'Bij de PPAP-run op productietempo bij de klant', 'Op de eerste productiedag na vrijgave', 'Bij het onderhoud na een jaar productie'],
+          answer: 'In de eerste weken, voordat het staal wordt bewerkt',
+          why: 'Een wijziging is op papier goedkoop. Na het bewerken van het staal kost dezelfde wijziging tijd en geld.',
+        },
+        {
+          q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag hoort een manager te stellen?',
+          options: ['Wie betaalt de correcties na T1?', 'Welke kleur krijgt de matrijs?', 'Hoeveel operators staan er bij de pers?', 'Welke pers van de fabriek is het goedkoopst?'],
+          answer: 'Wie betaalt de correcties na T1?',
+          why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost.',
+        },
+        {
+          q: 'Waarom kost een matrijs van een lagere SPI-klasse bij een groot volume toch meer?',
+          options: ['De matrijs moet halverwege opnieuw gebouwd worden', 'Het staal van de matrijs is per kilo duurder', 'De cyclus is korter dan bij een hoge klasse', 'De pers verbruikt meer stroom bij het spuiten'],
+          answer: 'De matrijs moet halverwege opnieuw gebouwd worden',
+          why: 'Een lagere klasse gaat minder cycli mee. Bij een groot volume wordt hij dus twee keer gebouwd, en dat telt over de levensduur.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een nieuwe matrijs in volgorde.',
+          kind: 'order',
+          items: ['Ontwerpreview van het product', 'Offertes en matrijsontwerp', 'Staal bestellen en bewerken', 'Eerste proeven en correcties', 'Vrijgave door de klant'],
+          why: 'Eerst het ontwerp en de offertes, dan het staal, dan de proeven en tot slot de vrijgave.',
+        },
+        {
+          q: 'Koppel elke SPI-klasse aan de verwachte levensduur.',
+          kind: 'match',
+          pairs: [
+            ['Klasse 101', 'Een miljoen cycli of meer'],
+            ['Klasse 103', 'Onder de 500.000 cycli'],
+            ['Klasse 104', 'Onder de 100.000 cycli'],
+            ['Klasse 105', 'Een prototype van zo’n 500 cycli'],
+          ],
+          why: 'Een hogere klasse is gebouwd voor meer cycli, met beter staal en bouwkwaliteit.',
         },
       ],
       situation: {
