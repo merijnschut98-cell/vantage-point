@@ -74,7 +74,7 @@ export default {
       label: L('Epic (Epic Owner): Connecting in weeks, not months', 'Epic (Epic Owner): Aansluiten in weken, niet in maanden'),
       children: [{
         label: L('Feature (Product Management): Capacity check for an address', 'Feature (Product Management): Capaciteitscheck op adres'),
-        children: [{ label: L('Story (Product Owner): Applicant sees capacity at their address', 'Story (Product Owner): Aanvrager ziet capaciteit bij zijn adres') }],
+        children: [{ label: L('Story (Product Owner): Applicant sees capacity at their address', 'Story (Product Owner): Aanvrager ziet capaciteit bij het eigen adres') }],
       }],
     },
   },

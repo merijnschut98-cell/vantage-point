@@ -954,29 +954,106 @@ export default {
           why: 'A sentence of the form “As … I want … so that …” is a user story: one team finishes it within one iteration. The feature above it is the capacity check for an address, which bundles several stories; an epic in turn bundles several features.',
         },
       ],
-      teach: [
-        'The work comes to the train in steps, from big to small. This is what the ladder looks like at Digitaal Net.\n\nEpic (Epic Owner): Connecting in weeks, not months. An epic is a large initiative, often bigger than one PI.\nFeature (Product Management): Capacity check for an address. A feature is a piece of functionality that a user notices and that can be finished within one PI.\nStory (Product Owner): Applicant sees capacity at their address. A story is small enough for one team in one iteration.',
-        'Each step has an owner. The Epic Owner pulls the large initiative from idea to result. Product Management (Fatima) cuts the epic into features and orders them in the ART Backlog, the ordered list of features for the whole train. A team’s Product Owner (Ahmed) cuts a feature into stories and orders the team backlog.\n\nWho decides on the epics is the portfolio leadership: the people who decide where the money of the portfolio goes. The portfolio is all of Maasveld’s development investments together.',
-        'How the money flows decides how fast an idea starts. With project funding every idea writes its own business case, gets budget in the annual round, a project team is put together and disbanded afterwards.\n\nWith a train the value stream is funded: the series of steps that brings value to a customer, here from application to connection. The train has a fixed budget and fixed teams. The work comes to the train, via the ART Backlog.',
-        'You see the difference in the waiting time. A worked example with made-up months: the idea comes in at month 0. With the train it sits in the ART Backlog and the work starts at the next PI Planning, in month 2. With project funding the annual round comes first, in month 10, and only when the team is put together does the work start, in month 13.\n\nIn Lean terms that time is waiting: nothing is done to the idea, it waits for a decision moment.',
-        'What does this mean for you as a Lean consultant? You look at the value stream from idea to use and look for the waiting time. Often it is not in the teams, but in deciding and funding.\n\nA sharp question to a management: “How long does it take from a good idea to people working on it, and where is that time?” The answer is often in months, and that surprises them too.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.backlog.ladder',
-          after: 0,
-          alt: 'Tree from epic to features to stories at Digitaal Net, with the owner of each step.',
+          id: 'ladder',
+          title: 'The ladder from big to small',
+          teach: [
+            'The work comes to the train in steps, from big to small. This is what the ladder looks like at Digitaal Net.\n\nEpic (Epic Owner): Connecting in weeks, not months. An epic is a large initiative, often bigger than one PI.\nFeature (Product Management): Capacity check for an address. A feature is a piece of functionality that a user notices and that can be finished within one PI.\nStory (Product Owner): Applicant sees capacity at their address. A story is small enough for one team in one iteration.',
+          ],
+          why: [
+            'Work starts as a vague big idea and gets smaller step by step, until a team can make it in one iteration. Each step has an owner, so it is always clear who decides how big the next step is.',
+          ],
+          simpler: [
+            'Think of laying out a garden: the garden is the big job, the border is part of it, and the planting bed is what you finish today. That is how big work becomes small enough to start.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.backlog.ladder',
+              alt: 'Tree from epic to features to stories at Digitaal Net, with the owner of each step.',
+            },
+          ],
+          ask: [
+            'r1',
+          ],
         },
         {
-          id: 'pm.scaled.backlog.routes',
-          after: 3,
-          alt: 'Timeline of two routes from idea to work: with the train after about two months, with a project after thirteen months.',
+          id: 'owners',
+          title: 'Who owns which step',
+          teach: [
+            'Each step has an owner. The Epic Owner pulls the large initiative from idea to result. Product Management (Fatima) cuts the epic into features and orders them in the ART Backlog, the ordered list of features for the whole train. A team’s Product Owner (Ahmed) cuts a feature into stories and orders the team backlog.\n\nWho decides on the epics is the portfolio leadership: the people who decide where the money of the portfolio goes. The portfolio is all of Maasveld’s development investments together.',
+          ],
+          why: [
+            'Each step has an owner with enough overview to cut. Product Management sees the whole train, the Product Owner the team, and so each piece of work fits the level at which it is decided.',
+          ],
+          simpler: [
+            'Think of a library: the board decides which section is added, the section heads which books are added, and the staff at the shelves where the books stand. That way each decision lies with whoever is in charge of it.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'money',
+          title: 'How money sets the start',
+          teach: [
+            'How the money flows decides how fast an idea starts. With project funding every idea writes its own business case, gets budget in the annual round, a project team is put together and disbanded afterwards.\n\nWith a train the value stream is funded: the series of steps that brings value to a customer, here from application to connection. The train has a fixed budget and fixed teams. The work comes to the train, via the ART Backlog.',
+          ],
+          why: [
+            'If each idea first has to get a budget and then a team, the work only starts when both are ready. A fixed budget and fixed teams remove those waiting moments.',
+          ],
+          simpler: [
+            'Think of a taxi company: if you must recruit the driver and buy the car for the trip, you only drive weeks later. The taxi dispatch with fixed cars and drivers sends someone right away.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'wait',
+          title: 'Waiting time made visible',
+          teach: [
+            'You see the difference in the waiting time. A worked example with made-up months: the idea comes in at month 0. With the train it sits in the ART Backlog and the work starts at the next PI Planning, in month 2. With project funding the annual round comes first, in month 10, and only when the team is put together does the work start, in month 13.\n\nIn Lean terms that time is waiting: nothing is done to the idea, it waits for a decision moment.',
+          ],
+          why: [
+            'An idea that waits for an annual round and a new team is worked on by nobody. The waiting time is therefore lost time: the cost of delay keeps running while nothing happens.',
+          ],
+          simpler: [
+            'Think of the postbox where the mail is only collected at the next pickup. Between posting and collecting nothing happens to the letter; it simply waits for the next moment.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Joost wants to cut the epic “Connecting in weeks, not months” into features. He makes three: Capacity check for an address, Follow application status and Link with work management. Each feature fits in one PI.\n\nAhmed cuts the capacity check into stories. Two of them: Applicant sees capacity at their address and Applicant gets a notification on congestion. A story is finished within one iteration.\n\nWaiting time: the idea comes in at month 0. Via the train the work starts at the next PI Planning, in month 2. Via a project that is month 13: 13 − 2 = 11 months less waiting.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.backlog.routes',
+              alt: 'Timeline of two routes from idea to work: with the train after about two months, with a project after thirteen months.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'consultant',
+          title: 'What a consultant looks for',
+          teach: [
+            'What does this mean for you as a Lean consultant? You look at the value stream from idea to use and look for the waiting time. Often it is not in the teams, but in deciding and funding.\n\nA sharp question to a management: “How long does it take from a good idea to people working on it, and where is that time?” The answer is often in months, and that surprises them too.',
+          ],
+          why: [
+            'The waiting time is usually not in the building, but in waiting for decisions and money. Whoever only looks at the teams looks in the wrong place.',
+          ],
+          simpler: [
+            'Think of the waiting room of an emergency department: the treatment itself is short, but the patient waits long at the desk and for the referral. Whoever wants to shorten the time looks at the waiting room.',
+          ],
+          ask: [
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Joost wants to cut the epic “Connecting in weeks, not months” into features. He makes three: Capacity check for an address, Follow application status and Link with work management. Each feature fits in one PI.\n\nAhmed cuts the capacity check into stories. Two of them: Applicant sees capacity at their address and Applicant gets a notification on congestion. A story is finished within one iteration.\n\nWaiting time: the idea comes in at month 0. Via the train the work starts at the next PI Planning, in month 2. Via a project that is month 13: 13 − 2 = 11 months less waiting.',
-      },
       said: 'What you hear from a department head: “I have a good idea, but I can only ask for budget in the autumn. So I just wait.”',
       recall: [
         {
@@ -1013,11 +1090,50 @@ export default {
           why: 'The train has fixed teams and a fixed budget, so waiting for the annual round and for a new team falls away. The choice of which work comes first remains: Product Management orders the ART Backlog.',
         },
         {
-          q: 'An idea comes in at month 0. With project funding the work starts in month 13, via the train in month 2. How many months does that save?',
-          number: 11,
+          q: 'An idea comes in at month 0. With project funding the work starts in month 15, via the train in month 3. How many months does that differ?',
+          number: 12,
           tolerance: 0.5,
           unit: 'months',
-          why: '13 − 2 = 11 months. That time is waiting for the annual round and for a new team, and no work on the idea.',
+          why: '15 − 3 = 12 months. That time is waiting for the annual round and for a new team, and not work on the idea.',
+        },
+        {
+          kind: 'all',
+          q: 'What belongs to project funding, according to the lesson? Select all that apply.',
+          options: [
+            'The work comes to fixed teams via the ART Backlog',
+            'Ideas write their own business cases',
+            'The budget is granted in the annual round',
+            'The train has a fixed budget and fixed teams',
+            'The project team is disbanded afterwards',
+          ],
+          answers: [
+            'Ideas write their own business cases',
+            'The budget is granted in the annual round',
+            'The project team is disbanded afterwards',
+          ],
+          why: 'With a project each idea writes a business case, the budget comes from the annual round and the team is disbanded afterwards. Fixed teams and a fixed budget belong to the train.',
+        },
+        {
+          kind: 'order',
+          q: 'An idea is picked up via project funding. Put the steps in the right order.',
+          items: [
+            'The idea comes in',
+            'The annual round grants budget',
+            'The project team is put together',
+            'The work starts',
+          ],
+          why: 'Only after the annual round is there budget, and only with budget can the team be put together. Then the work starts, and until that moment the idea waits.',
+        },
+        {
+          q: 'A board complains that ideas turn into work slowly. Which question helps you most as a Lean consultant?',
+          options: [
+            'How many teams are there in the organisation, and how big are those teams?',
+            'How many stories fit in an iteration of the team?',
+            'How long does it take from a good idea until people work on it, and where does that time go?',
+            'How many ideas come in per year, and how many of them are carried out?',
+          ],
+          answer: 'How long does it take from a good idea until people work on it, and where does that time go?',
+          why: 'The waiting time from idea to work often sits in deciding and funding, and you do not see that in team size or version number. That question points straight at the waiting.',
         },
       ],
       situation: {
@@ -1087,24 +1203,99 @@ export default {
           why: 'The short one first: it earns after 2 weeks and the long one is only 2 weeks later. The other way round the short one waits 8 weeks: 20,000 euros missed against 80,000. That is the idea of Shortest Job First.',
         },
       ],
-      teach: [
-        'The cost of delay is what it costs to have something later, per week. At Maasveld an applicant calls once extra on average when they cannot see their application status. With 600 applicants a week and about 5 euros per call, every week without “Follow application status” costs 600 × 5 = 3,000 euros.\n\nEven without an exact amount you ask: what does it cost if this comes three months later, and who notices?',
-        'WSJF, Weighted Shortest Job First, sets the cost of delay against the duration of the work: cost of delay divided by size. With equal cost of delay the smallest work goes first. With equal size the work with the highest cost of delay goes first.\n\nThat gives a ranking of the features in the ART Backlog. Product Management uses it to support the order.',
-        'You often do not have an amount per week. SAFe therefore estimates the cost of delay relatively, as the sum of three scores. Value: what it brings a user and the company. Time criticality: does it lose value if you wait, or is there a fixed date? Risk or opportunity: does it remove a risk, or make later work possible?\n\nThe divisor is the size of the work, also as a score.',
-        'The scores come from a series: 1, 2, 3, 5, 8, 13, 20. You score one column at a time, together with Product Management, the Business Owners and the architect, and the smallest item in each column gets a 1. So compare first: which feature is the smallest, which the least critical?\n\nThen you add up and divide. That way nobody has a scale of their own and you only compare with each other.',
-        'Money already spent does not count. At Substation Data 400,000 euros has already been spent on a platform extension. Those are sunk costs: it does not come back, whatever you choose. It must not steer the decision. Only the question of what the work earns per week from now counts.\n\nUse WSJF as a conversation tool, not as an oracle: it puts “what does waiting cost?” on the table.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.wsjf.scores',
-          after: 'example',
-          alt: 'Table with four features, their cost of delay, size and WSJF, ranked from high to low.',
+          id: 'delay',
+          title: 'Cost of delay',
+          teach: [
+            'The cost of delay is what it costs to have something later, per week. At Maasveld an applicant calls once extra on average when the status of the application cannot be seen. With 600 applicants a week and about 5 euros per call, every week without “Follow application status” costs 600 × 5 = 3,000 euros.\n\nEven without an exact amount you ask: what does it cost if this comes three months later, and who notices?',
+          ],
+          why: [
+            'Waiting costs something every week, even if nobody works it out in euros. Seeing it per week makes visible that postponing is not a free choice.',
+          ],
+          simpler: [
+            'Think of the ice cream on the terrace: every minute in the sun some melts away, even if nobody measures it. The longer it stays there, the more is lost.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'rank',
+          title: 'WSJF: cost divided by size',
+          teach: [
+            'WSJF, Weighted Shortest Job First, sets the cost of delay against the duration of the work: cost of delay divided by size. With equal cost of delay the smallest work goes first. With equal size the work with the highest cost of delay goes first.\n\nThat gives a ranking of the features in the ART Backlog. Product Management uses it to support the order.',
+          ],
+          why: [
+            'Small work is done quickly and makes the big work wait only briefly. With equal costs of delay, the total waiting cost stays lowest when the smallest work goes first.',
+          ],
+          simpler: [
+            'Think of the launderette: the small load is clean quickly and can go in right away, so the big load only waits a little longer. That way the dirty washing lies about for the shortest time in total.',
+          ],
+          ask: [
+            'r1',
+            'r0',
+          ],
+        },
+        {
+          id: 'score',
+          title: 'The three scores',
+          teach: [
+            'You often do not have an amount per week. SAFe therefore estimates the cost of delay relatively, as the sum of three scores. Value: what it brings a user and the company. Time criticality: does it lose value if you wait, or is there a fixed date? Risk or opportunity: does it remove a risk, or make later work possible?\n\nThe divisor is the size of the work, also as a score.',
+          ],
+          why: [
+            'Value, time criticality and risk are different reasons why waiting costs money. By adding them up no reason is missing from the sum and none counts twice.',
+          ],
+          simpler: [
+            'Think of the roof repair: the leak itself, the damp damage that grows every week and the risk that the timber starts to rot. Together they make up the bill for postponing.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'scale',
+          title: 'Relative scoring, column by column',
+          teach: [
+            'SAFe often uses a series like 1, 2, 3, 5, 8, 13, 20 for the scores. You score one column at a time, together with Product Management, the Business Owners and the architect, and the smallest item in each column gets a 1. So compare first: which feature is the smallest, which the least critical?\n\nThen you add up and divide. That way nobody has a scale of their own and you only compare with each other.',
+          ],
+          why: [
+            'An estimated score is only useful next to other scores. With the smallest item as the measure and one column at a time, everyone works on the same scale and nobody talks past each other.',
+          ],
+          simpler: [
+            'Think of measuring the hills on a hiking map: you take the lowest hill as the measure and say of the others how much higher they are. That way everybody uses the same measure.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'sunk',
+          title: 'Money spent does not count',
+          teach: [
+            'Money already spent does not count. At Substation Data 400,000 euros has already been spent on a platform extension. Those are sunk costs: it does not come back, whatever you choose. It must not steer the decision. Only the question of what the work earns per week from now counts.\n\nUse WSJF as a conversation tool, not as an oracle: it puts “what does waiting cost?” on the table.',
+          ],
+          why: [
+            'Money already spent does not come back whatever you choose, so it cannot make the difference between two choices. What counts is what the work yields per week from now on.',
+          ],
+          simpler: [
+            'Think of the film you bought tickets for: the tickets are paid, but the film is bad. Staying does not bring the money back. Look at what the rest of the evening can give you.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Joost scores four features, with scores from 1, 2, 3, 5, 8, 13, 20. The cost of delay is value + time criticality + risk or opportunity.\n\nReport for the regulator, mandatory from a fixed date: value 3, time criticality 13, risk or opportunity 5. Cost of delay 21, size 1. WSJF = 21 / 1 = 21.\n\nFollow application status: value 8, time criticality 2, risk or opportunity 1. Cost of delay 11, size 2. WSJF = 11 / 2 = 5.5.\n\nCapacity check for an address: value 13, time criticality 3, risk or opportunity 2. Cost of delay 18, size 8. WSJF = 18 / 8 = 2.3.\n\nSubstation data in the platform: value 1, time criticality 1, risk or opportunity 13. Cost of delay 15, size 13. WSJF = 15 / 13 = 1.2.\n\nOrder: Report for the regulator, Follow application status, Capacity check for an address, Substation data in the platform. The feature with the most value is third, because that one is big.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.wsjf.scores',
+              alt: 'Table with four features, their cost of delay, size and WSJF, ranked from high to low.',
+            },
+          ],
+          ask: [
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Joost scores four features, with scores from 1, 2, 3, 5, 8, 13, 20. The cost of delay is value + time criticality + risk or opportunity.\n\nReport for the regulator, mandatory from a fixed date: value 3, time criticality 13, risk or opportunity 5. Cost of delay 21, size 1. WSJF = 21 / 1 = 21.\n\nFollow application status: value 8, time criticality 2, risk or opportunity 1. Cost of delay 11, size 2. WSJF = 11 / 2 = 5.5.\n\nCapacity check for an address: value 13, time criticality 3, risk or opportunity 2. Cost of delay 18, size 8. WSJF = 18 / 8 = 2.3.\n\nSubstation data in the platform: value 1, time criticality 1, risk or opportunity 13. Cost of delay 15, size 13. WSJF = 15 / 13 = 1.2.\n\nOrder: Report for the regulator, Follow application status, Capacity check for an address, Substation data in the platform. The feature with the most value is third, because it is big.',
-      },
       said: 'What you hear from a Business Owner: “My feature earns the most, so surely it must come first?”',
       recall: [
         {
@@ -1146,6 +1337,33 @@ export default {
           ],
           answer: 'The one with a report that is mandatory in twelve weeks',
           why: 'Time criticality is about waiting: does it lose value or is there a fixed date? Value, size and risk are the other columns of the score.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the cost of delay are correct? Select all that apply.',
+          options: [
+            'It is the amount already spent on the feature',
+            'It is what it costs per week to have something later',
+            'It is the time the team needs to build the feature',
+            'You can estimate it by asking what waiting costs and who notices',
+            'It is the value of the feature divided by its size',
+          ],
+          answers: [
+            'It is what it costs per week to have something later',
+            'You can estimate it by asking what waiting costs and who notices',
+          ],
+          why: 'The cost of delay is what waiting costs per week, and even without an exact amount you estimate it by asking what waiting costs and who notices. Money spent, build time and value divided by size are other things.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of scoring one column relatively in the right order.',
+          items: [
+            'Decide which item in the column is the smallest',
+            'Give that smallest item a 1',
+            'Score the other items in the column against it',
+            'Add up the cost of delay and divide by the size',
+          ],
+          why: 'You need a measure first, the smallest item with a 1. Only then can you score the rest against it, and only when all columns are there do you add up and divide.',
         },
       ],
       situation: {
@@ -1207,40 +1425,115 @@ export default {
           why: 'That is a minimum viable product: the smallest version with which you learn whether the idea holds, before you spend the whole amount.',
         },
       ],
-      teach: [
-        'An epic is a large initiative, bigger than a feature. There are two kinds. A business epic delivers value to the customer directly, such as “Connecting in weeks, not months”. An enabler epic lays the technical base on which later features can land, such as “One data layer for the grid”, the platform for the substation data.\n\nSAFe calls that base the architectural runway. Without that data layer the capacity check keeps guessing.',
-        'Each epic gets a Lean business case: short, often one A4. The problem, the hypothesis, what it costs and how you measure whether it works. A simple form for the hypothesis: “We believe that [this initiative] leads to [this result]. We know it holds when we see [this measurement].”\n\nAt Maasveld: “We believe that an automatic capacity check handles 60% of the applications of small consumers in grid area South without manual check. We know it holds when we see that after three months.”',
-        'The MVP, minimum viable product, is the smallest version with which you test the hypothesis. Here: the capacity check for one grid area, three months. The idea comes from Lean Startup (Eric Ries, 2011).\n\nAfter the MVP the portfolio leadership decides on the number: persevere or pivot, or stop. Persevere: continue, the measurement supports the hypothesis. Pivot: adjust, for example a different approach or a different measure. Or stop. Unlike a classic project, stopping after an honest measurement is no failure, but money not spent further.',
-        'Epics run through a Portfolio Kanban: Funnel (ideas), Reviewing (a first look), Analyzing (investigating and the business case), Ready (approved, waiting for room; formerly Portfolio Backlog), Implementing and Done. Implementing consists of two steps: MVP and Persevere. Reviewing, Analyzing and Ready have a WIP limit, so the portfolio does not analyse more than it can carry out.\n\nAn epic that wants to get past the limit must wait until there is room. That forces choosing. An epic that fails its MVP also goes to Done.',
-        'You also rank epics with WSJF, but watch what the number says. The scores are ranks: whether an 8 is really four times as much as a 2, nobody knows, yet you add them up and divide. A difference of 0.5 between two epics is then no difference.\n\nAlternative: cost of delay in euros per week, divided by the duration. That is how you keep a session meaningful: use the number to open the conversation, not to close it.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.epics.kanban',
-          after: 3,
-          alt: 'Flow of the Portfolio Kanban from Funnel via Reviewing, Analyzing and Ready to Implementing with MVP and Persevere, and Done.',
+          id: 'kinds',
+          title: 'Business and enabler epics',
+          teach: [
+            'An epic is a large initiative, bigger than a feature. There are two kinds. A business epic delivers value to the customer directly, such as “Connecting in weeks, not months”. An enabler epic lays the technical base on which later features can land, such as “One data layer for the grid”, the platform for the substation data.\n\nSAFe calls that base the architectural runway. Without that data layer the capacity check keeps guessing.',
+          ],
+          why: [
+            'What the customer notices can only be built well once the technical base is there. An enabler epic lays that base first, so the business epic can land on it afterwards.',
+          ],
+          simpler: [
+            'Think of building a tram line: the track and the overhead wire must be in place before the tram can carry passengers. Laying the rails gives the passenger nothing yet, but without rails nothing runs.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'case',
+          title: 'Business case and hypothesis',
+          teach: [
+            'Each epic gets a Lean business case: short, often one A4. The problem, the hypothesis, what it costs and how you measure whether it works. A simple form for the hypothesis: “We believe that [this initiative] leads to [this result]. We know it holds when we see [this measurement].”\n\nAt Maasveld: “We believe that an automatic capacity check handles 60% of the applications of small consumers in grid area South without manual check. We know it holds when we see that after three months.”',
+          ],
+          why: [
+            'A short business case forces you to write down the problem, the expectation and the measurement before the money is gone. That way everybody can see afterwards whether the expectation was right.',
+          ],
+          simpler: [
+            'Think of the sketch on the back of the envelope before you build the shed: what goes in it, what does it cost, and how do you notice it works? Short enough to read, concrete enough to test.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'mvp',
+          title: 'MVP and then deciding',
+          teach: [
+            'The MVP, minimum viable product, is the smallest version with which you test the hypothesis. Here: the capacity check for one grid area, three months. The idea comes from Lean Startup (Eric Ries, 2011).\n\nAfter the MVP the portfolio leadership decides on the number: persevere or pivot, or stop. Persevere: continue, the measurement supports the hypothesis. Pivot: adjust, for example a different approach or a different measure. Or stop. Unlike a classic project, stopping after an honest measurement is no failure, but money not spent further.',
+          ],
+          why: [
+            'A small experiment shows faster whether the idea holds than a full build. The figure afterwards is a fact the portfolio leadership can decide on, instead of an opinion.',
+          ],
+          simpler: [
+            'Think of testing the new wetsuit model in the pool before the whole collection is made. If it fits, you go on; if it pinches, you adjust the pattern; and if it does not work, you stop.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'kanban',
+          title: 'The Portfolio Kanban and limits',
+          teach: [
+            'Epics run roughly like this through a Portfolio Kanban: Funnel (ideas), Reviewing (a first look), Analyzing (investigating and the business case), Ready (approved, waiting for room; formerly Portfolio Backlog), Implementing and Done. Implementing consists of two steps: MVP and Persevere. Reviewing, Analyzing and Ready have a WIP limit, so the portfolio does not analyse more than it can carry out.\n\nAn epic that wants to get past the limit must wait until there is room. That forces choosing. An epic that fails the MVP also goes to Done.',
+          ],
+          why: [
+            'Starting more than can be finished makes everything lie around longer. A limit on the number of epics analysed at the same time forces choices and keeps the flow going.',
+          ],
+          simpler: [
+            'Think of the swimming lane: let too many swimmers in at the same time and they collide and nobody gets ahead. A maximum per lane keeps everybody moving.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.epics.kanban',
+              alt: 'Flow of the Portfolio Kanban from Funnel via Reviewing, Analyzing and Ready to Implementing with MVP and Persevere, and Done.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'scores',
+          title: 'What a WSJF figure says',
+          teach: [
+            'You also rank epics with WSJF, but watch what the number says. The scores are ranks: whether an 8 is really four times as much as a 2, nobody knows, yet you add them up and divide. A difference of 0.5 between two epics is then no difference.\n\nAlternative: cost of delay in euros per week, divided by the duration. That is how you keep a session meaningful: use the number to open the conversation, not to close it.',
+          ],
+          why: [
+            'A score from a ranking says what is above and below, not by how much. A small difference can therefore be noise, and euros per week make the choice truly comparable.',
+          ],
+          simpler: [
+            'Think of the final results of a running race: runners in consecutive places can be almost level. The place says nothing about the difference in seconds.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The MVP of the capacity check ran three months in grid area South. The hypothesis was 60% of the applications of small consumers without manual check. Measured: 45%.\n\nThe applications that still had to go to a planner were almost all in areas with grid congestion, where the answer is not “yes” or “no” but “queue”. Wouter, the Epic Owner, asks the portfolio leadership: “Roll out to all areas for 1.2 million, or stop?”',
+            ask: 'What do you advise the portfolio leadership?',
+            reveal: 'Neither roll out nor stop: pivot. 45% against 60% does not support the hypothesis, but the cause is known and small: the check cannot answer the congestion cases. Let the MVP in grid area South run another three months with an answer for the queue, and measure again against the same 60%. That costs a fraction of 1.2 million. If the measurement still falls short, you stop with a clear reason. Roll out only when the number holds.',
+          },
+          ask: [
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The MVP of the capacity check ran three months in grid area South. The hypothesis was 60% of the applications of small consumers without manual check. Measured: 45%.\n\nThe applications that still had to go to a planner were almost all in areas with grid congestion, where the answer is not “yes” or “no” but “queue”. Wouter, the Epic Owner, asks the portfolio leadership: “Roll out to all areas for 1.2 million, or stop?”',
-        ask: 'What do you advise the portfolio leadership?',
-        reveal: 'Neither roll out nor stop: pivot. 45% against 60% does not support the hypothesis, but the cause is known and small: the check cannot answer the congestion cases. Let the MVP in grid area South run another three months with an answer for the queue, and measure again against the same 60%. That costs a fraction of 1.2 million. If the measurement still falls short, you stop with a clear reason. Roll out only when the number holds.',
-      },
       said: 'What you hear in a portfolio meeting: “It is called an epic now, but it is still our old project with a new label.”',
       recall: [
         {
           kind: 'best',
-          q: 'The Epic Owner reports that the MVP reached 45% against 60% in the hypothesis, due to one known cause. What is the best advice to the portfolio leadership?',
+          q: 'The Epic Owner reports that the MVP of the epic “Follow application status” reached 62% against 60% in the hypothesis. What is the best advice to the portfolio leadership?',
           options: [
-            'Stop, because the hypothesis was not met',
-            'Continue rolling out, because 45% is almost enough',
-            'Pivot: fix the cause and measure again against 60%',
-            'Lower the hypothesis to 45%, so the MVP still succeeds',
+            'Run another MVP until the figure is far above the hypothesis',
+            'Stop, because the figure is close to the hypothesis',
+            'Go on (persevere): the measurement supports the hypothesis, so the epic moves on to roll-out',
+            'Raise the hypothesis to 62%, so the MVP succeeds',
           ],
-          answer: 'Pivot: fix the cause and measure again against 60%',
-          close: 'Stop, because the hypothesis was not met',
-          why: 'With a known, small cause adjusting is cheaper than stopping. Stopping would be right if the cause could not be fixed. Lowering the hypothesis afterwards is adjusting the number instead of the work.',
+          answer: 'Go on (persevere): the measurement supports the hypothesis, so the epic moves on to roll-out',
+          close: 'Run another MVP until the figure is far above the hypothesis',
+          why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards steers on the figure instead of on the work.',
         },
         {
           q: 'There are nine epics in Analyzing, while the portfolio can carry out only three a year. Which measure helps best?',
@@ -1269,11 +1562,39 @@ export default {
           options: [
             'Treat it as a tie and work it out in euros per week',
             'Choose X, because a higher score is a higher priority',
-            'Let the Business Owner choose, because it is his epic',
+            'Let the Business Owner choose, because it is the Business Owner’s epic',
             'Fill in the scores again until the difference grows',
           ],
           answer: 'Treat it as a tie and work it out in euros per week',
           why: 'The scores are ranks, not real numbers: 0.5 difference is noise. Cost of delay in euros per week makes the choice really comparable. Letting the Business Owner choose removes the justification the session was meant to give.',
+        },
+        {
+          kind: 'all',
+          q: 'What belongs in the Lean business case of an epic? Select all that apply.',
+          options: [
+            'A detailed design of the epic',
+            'The problem the epic solves',
+            'The names of the team members who will work on the epic',
+            'The hypothesis and how you measure whether it holds',
+            'What the initiative roughly costs',
+          ],
+          answers: [
+            'The problem the epic solves',
+            'The hypothesis and how you measure whether it holds',
+            'What the initiative roughly costs',
+          ],
+          why: 'The business case is short: the problem, the hypothesis with the measurement and what it costs. A detailed design or the names of the team members do not belong in it.',
+        },
+        {
+          kind: 'order',
+          q: 'Put these columns of the Portfolio Kanban in the right order.',
+          items: [
+            'Funnel',
+            'Reviewing',
+            'Analyzing',
+            'Implementing',
+          ],
+          why: 'Ideas come in at the Funnel, get a first look in Reviewing and are worked out in Analyzing. Only after that can the epic be carried out in Implementing.',
         },
       ],
       situation: {
@@ -1339,26 +1660,102 @@ export default {
           why: 'SAFe calls those rules guardrails: they give teams room within limits, without a steering group for every decision.',
         },
       ],
-      teach: [
-        'Lean Portfolio Management (LPM) is the set of agreements with which the top decides where the money goes, how the work is steered and how oversight works, without a project for every idea. SAFe distinguishes strategy and funding, the day-to-day steering of the work, and oversight (governance).\n\nThe money follows the value stream. The operational value stream is how Maasveld delivers to customers, from application to connection. The development value stream is the train that builds the software for it. SAFe funds the latter.',
-        'A Lean budget gives the train a fixed amount per period. Digitaal Net: 68 people, about 110,000 euros per person per year, which is around 7.5 million per year and about 3.7 million per half year. It is adjusted at fixed moments.\n\nWith participatory budgeting stakeholders divide the total over the value streams together: the Business Owners, IT and finance in one conversation, instead of each department lobbying the financial director separately.',
-        'Four guardrails limit the free budget. Investment horizons: spreading the money over work in different phases, from exploring to retiring: new opportunities, emerging services such as the capacity check, the current connection process and old systems. That way not all the money goes to what already exists. Business Owner engagement: Marloes, Kees and Anouk are at PI Planning and the demos every PI.\n\nThe other two follow below.',
-        'Capacity allocation: which part of the capacity goes to which kind of work. At Digitaal Net that is 55% features, 25% enablers and 20% maintenance and faults; its own choice, not a SAFe figure. Adjusted per PI, so the data layer is not snowed under.\n\nThreshold for large initiatives: at Maasveld an epic above 500,000 euros or more than two PIs goes with a Lean business case to the portfolio leadership. Below it the train decides itself. The threshold determines whether the money really lies with the train.',
-        'The controller has questions of their own: which development costs may you capitalise on the balance sheet? For a grid operator with regulated tariffs that plays an extra part; discuss it early with finance. Investments in cables and substations run via asset management and fall outside this budget.\n\nThe trap: keeping the annual project round and giving the epics a new name. Teams notice at once: their PI plan is fixed on a budget that was decided in November.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.budgets.guardrails',
-          after: 3,
-          alt: 'Table with the four guardrails, what each regulates and an example at Digitaal Net.',
+          id: 'lpm',
+          title: 'Money follows the value stream',
+          teach: [
+            'Lean Portfolio Management (LPM) is the set of agreements with which the top decides where the money goes, how the work is steered and how oversight works, without a project for every idea. SAFe distinguishes strategy and funding, the day-to-day steering of the work, and oversight (governance).\n\nThe money follows the value stream. The operational value stream is how Maasveld delivers to customers, from application to connection. The development value stream is the train that builds the software for it. SAFe funds the latter.',
+          ],
+          why: [
+            'Without shared agreements each department decides on money and projects itself. LPM puts strategy, steering and oversight together, so the money follows the value stream instead of the department.',
+          ],
+          simpler: [
+            'Think of a water board: the money follows the river that must be protected, not the department that has an office there. Strategy, maintenance and supervision belong to the same river.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'budget',
+          title: 'The Lean budget itself',
+          teach: [
+            'A Lean budget gives the train a fixed amount per period. Digitaal Net: 68 people, about 110,000 euros per person per year, which is around 7.5 million per year and about 3.7 million per half year. It is adjusted at fixed moments.\n\nWith participatory budgeting stakeholders divide the total over the value streams together: the Business Owners, IT and finance in one conversation, instead of each department lobbying the financial director separately.',
+          ],
+          why: [
+            'A fixed amount per period removes waiting for an annual round, and dividing it together stops departments from each pulling in money for themselves. Adjusting at fixed moments keeps the budget in line with reality.',
+          ],
+          simpler: [
+            'Think of the camp fund of a scout group: the fund holds the agreed amount in advance, the patrols divide it together at the campfire, and after the camp the amount for next year is adjusted.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'rails12',
+          title: 'Horizons and involvement',
+          teach: [
+            'In SAFe, four guardrails limit the free budget. Investment horizons: spreading the money over work in different phases, from exploring to retiring: new opportunities, emerging services such as the capacity check, the current connection process and old systems. That way not all the money goes to what already exists. Business Owner engagement: Marloes, Kees and Anouk are at PI Planning and the demos every PI.\n\nThe other two are the capacity allocation and the threshold for big initiatives.',
+          ],
+          why: [
+            'Without spreading over time the money goes to what earns now, until that is overtaken. Without involved Business Owners nobody knows whether the build still fits what the company wants.',
+          ],
+          simpler: [
+            'Think of the fisher who does not put all the nets in the same spot: some go to the known fishing ground, others to new water, and the shipowner comes regularly to see what it brings.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'rails34',
+          title: 'Capacity and threshold',
+          teach: [
+            'Capacity allocation: which part of the capacity goes to which kind of work. At Digitaal Net that is 55% features, 25% enablers and 20% maintenance and faults; its own choice, not a SAFe figure. Adjusted per PI, so the data layer is not snowed under.\n\nThreshold for large initiatives: at Maasveld an epic above 500,000 euros or more than two PIs goes with a Lean business case to the portfolio leadership. Below it the train decides itself. The threshold determines whether the money really lies with the train.',
+          ],
+          why: [
+            'Without an allocation the visible work pushes out the invisible, and the technical base gets buried. A threshold decides who decides, so the money only really lies with the train when the threshold sits above the ordinary work.',
+          ],
+          simpler: [
+            'Think of a household budget with fixed amounts for groceries, savings and repairs, so a new bicycle does not push out the heating repair. For big purchases the whole family joins in, small purchases just happen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.budgets.guardrails',
+              alt: 'Table with the four guardrails, what each regulates and an example at Digitaal Net.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'controller',
+          title: 'The controller and the trap',
+          teach: [
+            'The controller has questions of their own: which development costs may you capitalise on the balance sheet? For a grid operator with regulated tariffs that plays an extra part; discuss it early with finance. Investments in cables and substations run via asset management and fall outside this budget.\n\nThe trap: keeping the annual project round and giving the epics a new name. Teams notice at once: their PI plan is fixed on a budget that was decided in November.',
+          ],
+          why: [
+            'The project round and the Lean budget differ in when the decision falls. Whoever renames the round to epics leaves the waiting time and the fixed plan intact, and the teams notice because their plan is fixed in November.',
+          ],
+          simpler: [
+            'Think of the shop that hangs a sale sign without lowering the prices: customers see right away that nothing has changed. That is how teams notice that an annual round under a new name is still an annual round.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Ruud Janssen, financial director, gives Digitaal Net a Lean budget of 7.5 million for 2027. He sets as a guardrail: every epic of more than 100,000 euros must go through the October annual round, “to be safe”. Digitaal Net’s epics usually cost between 300,000 and 900,000 euros.\n\nThe capacity is fixed at 90% new features and 10% maintenance.',
+            ask: 'What is wrong with these rules, and what do you propose?',
+            reveal: 'The threshold of 100,000 euros is below almost every epic, so almost everything goes through the annual round: project funding in disguise, with the same waiting time. Propose a threshold around 500,000 euros or more than two PIs, so the train decides ordinary work itself. The capacity allocation leaves no room for enablers, while the data layer is needed: choose a split with real room for enablers, such as the 55% features, 25% enablers and 20% maintenance Maasveld uses, and discuss it each PI. Horizons and the engagement of the Business Owners are still missing.',
+          },
+          ask: [
+            'r0',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Ruud Janssen, financial director, gives Digitaal Net a Lean budget of 7.5 million for 2027. He sets as a guardrail: every epic of more than 100,000 euros must go through the October annual round, “to be safe”. Digitaal Net’s epics usually cost between 300,000 and 900,000 euros.\n\nThe capacity is fixed at 90% new features and 10% maintenance.',
-        ask: 'What is wrong with these rules, and what do you propose?',
-        reveal: 'The threshold of 100,000 euros is below almost every epic, so almost everything goes through the annual round: project funding in disguise, with the same waiting time. Propose a threshold around 500,000 euros or more than two PIs, so the train decides ordinary work itself. The capacity allocation leaves no room for enablers, while the data layer is needed: choose a split with real room for enablers, such as the 55% features, 25% enablers and 20% maintenance Maasveld uses, and discuss it each PI. Horizons and the engagement of the Business Owners are still missing.',
-      },
       said: 'What you hear from a team leader: “We have a Lean budget now, but every new idea still has to go to the same committee as last year.”',
       recall: [
         {
@@ -1375,7 +1772,7 @@ export default {
           why: 'First the question behind the wish: what certainty does the controller miss? The compromise can be good if the threshold is high enough, but it starts with the conversation, not with a rule.',
         },
         {
-          q: 'Ruud sets the threshold for an epic going to the portfolio leadership at 100,000 euros. Digitaal Net’s epics usually cost between 300,000 and 900,000 euros. What is the consequence?',
+          q: 'Ruud sets the threshold for an epic going to the portfolio leadership at 200,000 euros. Digitaal Net’s epics usually cost between 300,000 and 700,000 euros. What is the consequence?',
           options: [
             'The train itself decides on nearly all epics, so the guardrail does nothing',
             'Nearly every epic goes back to the portfolio leadership, as before',
@@ -1406,6 +1803,53 @@ export default {
           ],
           answer: 'More capacity to enablers, agreed with the Business Owners',
           why: 'The problem is the allocation: too little capacity for the technical base. You solve that in the allocation. An extra team costs money and does not solve why the allocation is skewed.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term from Lean Portfolio Management with what it means.',
+          pairs: [
+            [
+              'Operational value stream',
+              'How Maasveld delivers to customers, from application to connection',
+            ],
+            [
+              'Development value stream',
+              'The train that builds the software for it',
+            ],
+            [
+              'Lean Portfolio Management',
+              'Agreements on where the money goes, how the work is steered and how oversight works',
+            ],
+          ],
+          why: 'The operational value stream is how Maasveld delivers, the development value stream is the train that builds the software, and LPM is the whole of agreements on money, steering and oversight.',
+        },
+        {
+          q: 'Three departments submit separate requests for money for the same value stream. Which way of working fits participatory budgeting?',
+          options: [
+            'Finance divides the money and then tells the departments',
+            'The Business Owners, IT and finance divide the total over the value streams together',
+            'The departments lobby the financial director separately for their own part',
+            'The train itself decides how much budget it gets',
+          ],
+          answer: 'The Business Owners, IT and finance divide the total over the value streams together',
+          why: 'In participatory budgeting the stakeholders sit in one conversation and divide the total together. Lobbying separately, finance alone or letting the train choose is the opposite.',
+        },
+        {
+          kind: 'all',
+          q: 'Which of these measures are guardrails of a Lean budget, according to the lesson? Select all that apply.',
+          options: [
+            'An annual project round per idea',
+            'Investment horizons',
+            'An extra steering group per decision',
+            'Capacity allocation',
+            'A threshold for big initiatives',
+          ],
+          answers: [
+            'Investment horizons',
+            'Capacity allocation',
+            'A threshold for big initiatives',
+          ],
+          why: 'The guardrails are investment horizons, capacity allocation, a threshold and involvement of the Business Owners. A project round or extra steering groups bring back the old procedure.',
         },
       ],
       situation: {

@@ -119,7 +119,7 @@ export default {
       source: { lesson: 'pm.scaled.backlog', quote: 'Een story is klein genoeg voor één team in één iteratie.' },
       kind: 'match',
       q: 'Koppel elke stap van de ladder bij Digitaal Net aan wat het is.',
-      pairs: [['Epic', 'Een groot initiatief, vaak groter dan één PI, zoals “Aansluiten in weken, niet in maanden”'], ['Feature', 'Een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn, zoals de Capaciteitscheck op adres'], ['Story', 'Klein genoeg voor één team in één iteratie, zoals “Aanvrager ziet capaciteit bij zijn adres”'], ['ART Backlog', 'De geordende lijst features voor de hele trein']],
+      pairs: [['Epic', 'Een groot initiatief, vaak groter dan één PI, zoals “Aansluiten in weken, niet in maanden”'], ['Feature', 'Een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn, zoals de Capaciteitscheck op adres'], ['Story', 'Klein genoeg voor één team in één iteratie, zoals “Aanvrager ziet capaciteit bij het eigen adres”'], ['ART Backlog', 'De geordende lijst features voor de hele trein']],
       why: 'Een epic is groot en ligt bij de Epic Owner, een feature past in één PI en ligt bij Product Management, een story past in één iteratie en ligt bij de Product Owner. De ART Backlog is de geordende lijst van de features van de trein.',
     },
     {

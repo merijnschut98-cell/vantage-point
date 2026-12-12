@@ -307,7 +307,7 @@ export default {
           id: 'objectives',
           title: 'Objectives en waarde',
           teach: [
-            'Elk team schrijft PI-objectives: korte doelen in zakelijke taal, zoals “aanvrager ziet bij zijn adres of er capaciteit is”. Past het niet in de capaciteit, of hangt een doel af van een ander team, dan wordt het uncommitted: gepland, maar niet beloofd.\n\nDe Business Owners geven elk objective een zakelijke waarde van 1 tot 10. Zo hoort een team direct wat zwaarder weegt. Een objective met waarde 9 gaat voor een met waarde 3 als het krap wordt.',
+            'Elk team schrijft PI-objectives: korte doelen in zakelijke taal, zoals “aanvrager ziet bij het eigen adres of er capaciteit is”. Past het niet in de capaciteit, of hangt een doel af van een ander team, dan wordt het uncommitted: gepland, maar niet beloofd.\n\nDe Business Owners geven elk objective een zakelijke waarde van 1 tot 10. Zo hoort een team direct wat zwaarder weegt. Een objective met waarde 9 gaat voor een met waarde 3 als het krap wordt.',
           ],
           why: [
             'Een belofte die van een ander team afhangt, kan een team niet zelf waarmaken. Daarom wordt zo’n doel uncommitted, en wijst de waarde aan wat bij krapte voorgaat.',
@@ -954,29 +954,106 @@ export default {
           why: 'Een zin in de vorm “Als … wil ik … zodat …” is een user story: één team maakt hem in één iteratie af. De feature erboven is de Capaciteitscheck op adres, die meerdere stories bundelt; een epic bundelt weer meerdere features.',
         },
       ],
-      teach: [
-        'Het werk komt in stappen bij de trein, van groot naar klein. Zo ziet de ladder eruit bij Digitaal Net.\n\nEpic (Epic Owner): Aansluiten in weken, niet in maanden. Een epic is een groot initiatief, vaak groter dan één PI.\nFeature (Product Management): Capaciteitscheck op adres. Een feature is een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn.\nStory (Product Owner): Aanvrager ziet capaciteit bij zijn adres. Een story is klein genoeg voor één team in één iteratie.',
-        'Elke stap heeft een eigenaar. De Epic Owner trekt het grote initiatief van idee tot resultaat. Product Management (Fatima) knipt de epic in features en ordent ze in de ART Backlog, de geordende lijst van features voor de hele trein. De Product Owner van een team (Ahmed) knipt een feature in stories en ordent de teambacklog.\n\nWie over de epics beslist, is de portfolioleiding: de mensen die bepalen waar het geld van het portfolio heen gaat. Het portfolio zijn alle ontwikkelinvesteringen van Maasveld samen.',
-        'Hoe het geld loopt, bepaalt hoe snel een idee begint. Bij projectfinanciering schrijft elk idee een eigen businesscase, krijgt het in de jaarronde budget, wordt er een projectteam samengesteld en wordt dat na afloop weer opgeheven.\n\nBij een trein is de waardestroom gefinancierd: de reeks stappen die waarde bij een klant brengt, hier van aanvraag tot aansluiting. De trein heeft een vast budget en vaste teams. Het werk komt naar de trein, via de ART Backlog.',
-        'Het verschil zie je in de wachttijd. Een rekenvoorbeeld met bedachte maanden: het idee komt binnen in maand 0. Bij de trein staat het in de ART Backlog en begint het werk bij de volgende PI Planning, in maand 2. Bij projectfinanciering volgt eerst de jaarronde in maand 10, en pas als het team is samengesteld begint het werk, in maand 13.\n\nIn Lean-termen is die tijd wachten: er wordt niets aan het idee gedaan, het wacht op een beslismoment.',
-        'Wat betekent dit voor jou als Lean-consultant? Je kijkt naar de waardestroom van idee tot gebruik en zoekt de wachttijd. Vaak zit die niet bij de teams, maar in het beslissen en financieren.\n\nEen scherpe vraag aan een directie: “Hoe lang duurt het van een goed idee tot er mensen aan werken, en waar zit die tijd?” Het antwoord is vaak in maanden, en dat verbaast ze zelf ook.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.backlog.ladder',
-          after: 0,
-          alt: 'Boom van epic naar features naar stories bij Digitaal Net, met de eigenaar van elke stap.',
+          id: 'ladder',
+          title: 'De ladder van groot naar klein',
+          teach: [
+            'Het werk komt in stappen bij de trein, van groot naar klein. Zo ziet de ladder eruit bij Digitaal Net.\n\nEpic (Epic Owner): Aansluiten in weken, niet in maanden. Een epic is een groot initiatief, vaak groter dan één PI.\nFeature (Product Management): Capaciteitscheck op adres. Een feature is een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn.\nStory (Product Owner): Aanvrager ziet capaciteit bij het eigen adres. Een story is klein genoeg voor één team in één iteratie.',
+          ],
+          why: [
+            'Werk begint als een vaag groot idee en wordt stap voor stap kleiner, tot een team het in één iteratie kan maken. Elke stap heeft een eigenaar, zodat steeds duidelijk is wie bepaalt hoe groot de volgende stap wordt.',
+          ],
+          simpler: [
+            'Denk aan het aanleggen van de tuin: de tuin is de grote klus, de border is het deel ervan, en het plantvak is wat je vandaag nog afkrijgt. Zo wordt groot werk klein genoeg om aan te beginnen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.backlog.ladder',
+              alt: 'Boom van epic naar features naar stories bij Digitaal Net, met de eigenaar van elke stap.',
+            },
+          ],
+          ask: [
+            'r1',
+          ],
         },
         {
-          id: 'pm.scaled.backlog.routes',
-          after: 3,
-          alt: 'Tijdlijn van twee wegen van idee naar werk: met de trein na ongeveer twee maanden, met een project na dertien maanden.',
+          id: 'owners',
+          title: 'Wie bezit welke stap',
+          teach: [
+            'Elke stap heeft een eigenaar. De Epic Owner trekt het grote initiatief van idee tot resultaat. Product Management (Fatima) knipt de epic in features en ordent ze in de ART Backlog, de geordende lijst van features voor de hele trein. De Product Owner van een team (Ahmed) knipt een feature in stories en ordent de teambacklog.\n\nWie over de epics beslist, is de portfolioleiding: de mensen die bepalen waar het geld van het portfolio heen gaat. Het portfolio zijn alle ontwikkelinvesteringen van Maasveld samen.',
+          ],
+          why: [
+            'Elke stap heeft een eigenaar met genoeg overzicht om te knippen. Product Management ziet de hele trein, de Product Owner het eigen team, en zo past elk stuk werk bij het niveau waarop erover besloten wordt.',
+          ],
+          simpler: [
+            'Denk aan de bibliotheek: het bestuur beslist welke afdeling er komt, de afdelingshoofden welke boeken erbij komen, en de medewerkers bij de kast waar de boeken staan. Zo ligt elk besluit bij wie erover gaat.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'money',
+          title: 'Hoe geld de start bepaalt',
+          teach: [
+            'Hoe het geld loopt, bepaalt hoe snel een idee begint. Bij projectfinanciering schrijft elk idee een eigen businesscase, krijgt het in de jaarronde budget, wordt er een projectteam samengesteld en wordt dat na afloop weer opgeheven.\n\nBij een trein is de waardestroom gefinancierd: de reeks stappen die waarde bij een klant brengt, hier van aanvraag tot aansluiting. De trein heeft een vast budget en vaste teams. Het werk komt naar de trein, via de ART Backlog.',
+          ],
+          why: [
+            'Als elk idee eerst budget en daarna een team moet krijgen, begint het werk pas als beide klaar zijn. Een vast budget en vaste teams halen die wachtmomenten weg.',
+          ],
+          simpler: [
+            'Denk aan het taxibedrijf: wie voor de rit de chauffeur moet werven en de auto moet kopen, rijdt pas weken later. De taxicentrale met vaste auto’s en chauffeurs stuurt meteen iemand.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'wait',
+          title: 'De wachttijd zichtbaar',
+          teach: [
+            'Het verschil zie je in de wachttijd. Een rekenvoorbeeld met bedachte maanden: het idee komt binnen in maand 0. Bij de trein staat het in de ART Backlog en begint het werk bij de volgende PI Planning, in maand 2. Bij projectfinanciering volgt eerst de jaarronde in maand 10, en pas als het team is samengesteld begint het werk, in maand 13.\n\nIn Lean-termen is die tijd wachten: er wordt niets aan het idee gedaan, het wacht op een beslismoment.',
+          ],
+          why: [
+            'Een idee dat wacht op een jaarronde en een nieuw team, wordt door niemand bewerkt. De wachttijd is dus verloren tijd: de kosten van uitstel lopen door terwijl er niets gebeurt.',
+          ],
+          simpler: [
+            'Denk aan de brievenbus waar de post pas bij de volgende lichting wordt opgehaald. Tussen inwerpen en ophalen gebeurt er niets met de brief; die wacht gewoon op het volgende moment.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Joost wil de epic “Aansluiten in weken, niet in maanden” in features knippen. Hij maakt er drie van: Capaciteitscheck op adres, Aanvraagstatus volgen en Koppeling met werkbeheer. Elke feature past in één PI.\n\nAhmed knipt de Capaciteitscheck in stories. Twee ervan: Aanvrager ziet capaciteit bij het eigen adres en Aanvrager krijgt een melding bij congestie. Een story is klaar binnen één iteratie.\n\nWachttijd: het idee komt binnen in maand 0. Via de trein start het werk bij de volgende PI Planning, in maand 2. Via een project is dat maand 13: 13 − 2 = 11 maanden minder wachten.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.backlog.routes',
+              alt: 'Tijdlijn van twee wegen van idee naar werk: met de trein na ongeveer twee maanden, met een project na dertien maanden.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'consultant',
+          title: 'Wat jij als consultant zoekt',
+          teach: [
+            'Wat betekent dit voor jou als Lean-consultant? Je kijkt naar de waardestroom van idee tot gebruik en zoekt de wachttijd. Vaak zit die niet bij de teams, maar in het beslissen en financieren.\n\nEen scherpe vraag aan een directie: “Hoe lang duurt het van een goed idee tot er mensen aan werken, en waar zit die tijd?” Het antwoord is vaak in maanden, en dat verbaast ze zelf ook.',
+          ],
+          why: [
+            'De wachttijd zit meestal niet in het bouwen, maar in het wachten op besluiten en geld. Wie alleen naar de teams kijkt, zoekt op de verkeerde plek.',
+          ],
+          simpler: [
+            'Denk aan de wachtkamer van de spoedeisende hulp: de behandeling zelf is kort, maar de patiënt wacht lang op de balie en de doorverwijzing. Wie de tijd wil verkorten, kijkt naar de wachtkamer.',
+          ],
+          ask: [
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Joost wil de epic “Aansluiten in weken, niet in maanden” in features knippen. Hij maakt er drie van: Capaciteitscheck op adres, Aanvraagstatus volgen en Koppeling met werkbeheer. Elke feature past in één PI.\n\nAhmed knipt de Capaciteitscheck in stories. Twee ervan: Aanvrager ziet capaciteit bij zijn adres en Aanvrager krijgt een melding bij congestie. Een story is klaar binnen één iteratie.\n\nWachttijd: het idee komt binnen in maand 0. Via de trein start het werk bij de volgende PI Planning, in maand 2. Via een project is dat maand 13: 13 − 2 = 11 maanden minder wachten.',
-      },
       said: 'Wat je hoort van een afdelingshoofd: “Ik heb een goed idee, maar ik kan pas in het najaar budget aanvragen. Dus wacht ik maar.”',
       recall: [
         {
@@ -995,7 +1072,7 @@ export default {
           options: [
             'Aansluiten in weken, niet in maanden',
             'De koppeling met het netmodel testen',
-            'Aanvrager ziet capaciteit bij zijn adres',
+            'Aanvrager ziet capaciteit bij het eigen adres',
             'Capaciteitscheck op adres',
           ],
           answer: 'Capaciteitscheck op adres',
@@ -1013,11 +1090,50 @@ export default {
           why: 'De trein heeft vaste teams en een vast budget, dus het wachten op de jaarronde en op een nieuw team vervalt. De keuze welk werk eerst komt, blijft: Product Management ordent de ART Backlog.',
         },
         {
-          q: 'Een idee komt in maand 0 binnen. Bij projectfinanciering begint het werk in maand 13, via de trein in maand 2. Hoeveel maanden scheelt dat?',
-          number: 11,
+          q: 'Een idee komt in maand 0 binnen. Bij projectfinanciering begint het werk in maand 15, via de trein in maand 3. Hoeveel maanden scheelt dat?',
+          number: 12,
           tolerance: 0.5,
           unit: 'maanden',
-          why: '13 − 2 = 11 maanden. Die tijd is wachten op de jaarronde en op een nieuw team, en geen werk aan het idee.',
+          why: '15 − 3 = 12 maanden. Die tijd is wachten op de jaarronde en op een nieuw team, en geen werk aan het idee.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat hoort volgens de les bij projectfinanciering? Kies alle juiste antwoorden.',
+          options: [
+            'Het werk komt via de ART Backlog naar vaste teams',
+            'Ieder idee schrijft een eigen businesscase',
+            'Het budget wordt in de jaarronde toegekend',
+            'De trein heeft een vast budget en vaste teams',
+            'Het projectteam wordt na afloop opgeheven',
+          ],
+          answers: [
+            'Ieder idee schrijft een eigen businesscase',
+            'Het budget wordt in de jaarronde toegekend',
+            'Het projectteam wordt na afloop opgeheven',
+          ],
+          why: 'Bij een project schrijft elk idee een businesscase, komt het budget uit de jaarronde en wordt het team na afloop opgeheven. Vaste teams en een vast budget horen bij de trein.',
+        },
+        {
+          kind: 'order',
+          q: 'Een idee wordt via projectfinanciering opgepakt. Zet de stappen in de goede volgorde.',
+          items: [
+            'Het idee komt binnen',
+            'De jaarronde kent budget toe',
+            'Het projectteam wordt samengesteld',
+            'Het werk begint',
+          ],
+          why: 'Pas na de jaarronde is er budget, en pas met budget kan het team worden samengesteld. Daarna begint het werk, en tot dat moment wacht het idee.',
+        },
+        {
+          q: 'Een directie klaagt dat ideeën traag tot werk leiden. Welke vraag helpt jou als Lean-consultant het meest?',
+          options: [
+            'Hoeveel teams zijn er in de organisatie, en hoe groot zijn die teams?',
+            'Hoeveel stories passen er in een iteratie van het team?',
+            'Hoe lang duurt het van een goed idee tot er mensen aan werken, en waar zit die tijd?',
+            'Hoeveel ideeën komen er per jaar binnen, en hoeveel daarvan worden uitgevoerd?',
+          ],
+          answer: 'Hoe lang duurt het van een goed idee tot er mensen aan werken, en waar zit die tijd?',
+          why: 'De wachttijd van idee tot werk zit vaak in beslissen en financieren, en dat zie je niet aan teamgrootte of versienummer. Die vraag wijst direct naar het wachten.',
         },
       ],
       situation: {
@@ -1087,24 +1203,99 @@ export default {
           why: 'Eerst de korte: die levert na 2 weken al op en de lange is maar 2 weken later af. Andersom wacht de korte 8 weken: 20.000 euro gemist tegenover 80.000. Dat is het idee van Shortest Job First.',
         },
       ],
-      teach: [
-        'De kosten van uitstel (Cost of Delay) zijn wat het kost om iets later te hebben, per week. Bij Maasveld belt een aanvrager gemiddeld één keer extra als hij zijn aanvraagstatus niet kan zien. Bij 600 aanvragers per week en ongeveer 5 euro per telefoontje kost elke week zonder “Aanvraagstatus volgen” 600 × 5 = 3.000 euro.\n\nOok zonder exact bedrag vraag je: wat kost het als dit drie maanden later komt, en wie merkt dat?',
-        'WSJF, Weighted Shortest Job First, zet de kosten van uitstel af tegen de duur van het werk: kosten van uitstel gedeeld door grootte. Bij gelijke kosten van uitstel gaat het kleinste werk voor. Bij gelijke grootte gaat het werk met de hoogste kosten van uitstel voor.\n\nZo kom je op een rangorde van de features in de ART Backlog. Product Management gebruikt die om de volgorde te onderbouwen.',
-        'Een bedrag per week heb je vaak niet. SAFe schat de kosten van uitstel daarom relatief, als de som van drie scores. Waarde: wat het een gebruiker en het bedrijf oplevert. Tijdkritiek: verliest het waarde als je wacht, of is er een vaste datum? Risico of kans: haalt het een risico weg, of maakt het later werk mogelijk?\n\nDe noemer is de grootte van het werk, ook als score.',
-        'De scores komen uit een reeks: 1, 2, 3, 5, 8, 13, 20. Je scoort één kolom tegelijk, samen met Product Management, de Business Owners en de architect, en het kleinste item in elke kolom krijgt een 1. Vergelijk dus eerst: welke feature is de kleinste, welke het minst kritiek?\n\nDaarna tel je op en deel je. Zo heeft niemand een eigen schaal en vergelijk je alleen met elkaar.',
-        'Uitgegeven geld telt niet mee. Bij Stationsdata is al 400.000 euro uitgegeven aan een platformuitbreiding. Dat zijn verzonken kosten: het komt niet terug, wat je ook kiest. Het mag het besluit niet sturen. Alleen de vraag wat het werk nu per week oplevert, telt.\n\nGebruik WSJF als gespreksmiddel, niet als orakel: het zet “wat kost wachten?” op tafel.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.wsjf.scores',
-          after: 'example',
-          alt: 'Tabel met vier features, hun kosten van uitstel, grootte en WSJF, gerangschikt van hoog naar laag.',
+          id: 'delay',
+          title: 'Kosten van uitstel',
+          teach: [
+            'De kosten van uitstel (Cost of Delay) zijn wat het kost om iets later te hebben, per week. Bij Maasveld belt een aanvrager gemiddeld één keer extra als de status van de aanvraag niet te zien is. Bij 600 aanvragers per week en ongeveer 5 euro per telefoontje kost elke week zonder “Aanvraagstatus volgen” 600 × 5 = 3.000 euro.\n\nOok zonder exact bedrag vraag je: wat kost het als dit drie maanden later komt, en wie merkt dat?',
+          ],
+          why: [
+            'Wachten kost elke week iets, ook als niemand het in euro’s uitrekent. Door het per week te zien, wordt zichtbaar dat uitstel geen gratis keuze is.',
+          ],
+          simpler: [
+            'Denk aan het ijs op het terras: elke minuut in de zon smelt er wat weg, ook als niemand het meet. Hoe langer het blijft staan, hoe meer er verloren gaat.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'rank',
+          title: 'WSJF: kosten gedeeld door grootte',
+          teach: [
+            'WSJF, Weighted Shortest Job First, zet de kosten van uitstel af tegen de duur van het werk: kosten van uitstel gedeeld door grootte. Bij gelijke kosten van uitstel gaat het kleinste werk voor. Bij gelijke grootte gaat het werk met de hoogste kosten van uitstel voor.\n\nZo kom je op een rangorde van de features in de ART Backlog. Product Management gebruikt die om de volgorde te onderbouwen.',
+          ],
+          why: [
+            'Klein werk is snel klaar en laat het grote werk maar kort wachten. Bij gelijke kosten van uitstel blijven de totale wachtkosten daardoor het laagst als het kleinste werk voorgaat.',
+          ],
+          simpler: [
+            'Denk aan de wasserette: de kleine lading is snel schoon en kan meteen worden gedraaid, zodat de grote lading maar kort langer wacht. Zo ligt er in totaal het kortst vuile was.',
+          ],
+          ask: [
+            'r1',
+            'r0',
+          ],
+        },
+        {
+          id: 'score',
+          title: 'De drie scores',
+          teach: [
+            'Een bedrag per week heb je vaak niet. SAFe schat de kosten van uitstel daarom relatief, als de som van drie scores. Waarde: wat het een gebruiker en het bedrijf oplevert. Tijdkritiek: verliest het waarde als je wacht, of is er een vaste datum? Risico of kans: haalt het een risico weg, of maakt het later werk mogelijk?\n\nDe noemer is de grootte van het werk, ook als score.',
+          ],
+          why: [
+            'Waarde, tijdkritiek en risico zijn verschillende redenen waarom wachten geld kost. Door ze op te tellen mist geen reden in de som en telt geen reden dubbel.',
+          ],
+          simpler: [
+            'Denk aan de dakreparatie: het lek zelf, de vochtschade die elke week groeit en het risico dat het hout gaat rotten. Samen vormen ze de rekening van uitstel.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'scale',
+          title: 'Relatief scoren, kolom voor kolom',
+          teach: [
+            'SAFe gebruikt voor de scores vaak een reeks als 1, 2, 3, 5, 8, 13, 20. Je scoort één kolom tegelijk, samen met Product Management, de Business Owners en de architect, en het kleinste item in elke kolom krijgt een 1. Vergelijk dus eerst: welke feature is de kleinste, welke het minst kritiek?\n\nDaarna tel je op en deel je. Zo heeft niemand een eigen schaal en vergelijk je alleen met elkaar.',
+          ],
+          why: [
+            'Een geschatte score is alleen bruikbaar naast andere scores. Met het kleinste item als maat en één kolom tegelijk werkt iedereen op dezelfde schaal en praat niemand langs elkaar heen.',
+          ],
+          simpler: [
+            'Denk aan het meten van de heuvels op de wandelkaart: je neemt de laagste heuvel als maat en zegt van de rest hoeveel hoger ze zijn. Zo gebruikt iedereen dezelfde maat.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'sunk',
+          title: 'Uitgegeven geld telt niet',
+          teach: [
+            'Uitgegeven geld telt niet mee. Bij Stationsdata is al 400.000 euro uitgegeven aan een platformuitbreiding. Dat zijn verzonken kosten: het komt niet terug, wat je ook kiest. Het mag het besluit niet sturen. Alleen de vraag wat het werk nu per week oplevert, telt.\n\nGebruik WSJF als gespreksmiddel, niet als orakel: het zet “wat kost wachten?” op tafel.',
+          ],
+          why: [
+            'Uitgegeven geld komt niet terug, wat je ook kiest, dus het kan het verschil tussen twee keuzes niet maken. Wat telt is wat het werk vanaf nu per week oplevert.',
+          ],
+          simpler: [
+            'Denk aan de film waarvoor je kaartjes kocht: de kaartjes zijn betaald, maar de film is slecht. Blijven zitten maakt het geld niet terug. Kijk wat de rest van de avond je kan opleveren.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Joost scoort vier features, met scores uit 1, 2, 3, 5, 8, 13, 20. De kosten van uitstel zijn waarde + tijdkritiek + risico of kans.\n\nRapportage toezichthouder, verplicht vanaf een vaste datum: waarde 3, tijdkritiek 13, risico of kans 5. Kosten van uitstel 21, grootte 1. WSJF = 21 / 1 = 21.\n\nAanvraagstatus volgen: waarde 8, tijdkritiek 2, risico of kans 1. Kosten van uitstel 11, grootte 2. WSJF = 11 / 2 = 5,5.\n\nCapaciteitscheck op adres: waarde 13, tijdkritiek 3, risico of kans 2. Kosten van uitstel 18, grootte 8. WSJF = 18 / 8 = 2,3.\n\nStationsdata in het platform: waarde 1, tijdkritiek 1, risico of kans 13. Kosten van uitstel 15, grootte 13. WSJF = 15 / 13 = 1,2.\n\nVolgorde: Rapportage toezichthouder, Aanvraagstatus volgen, Capaciteitscheck op adres, Stationsdata in het platform. De feature met de meeste waarde staat derde, omdat die groot is.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.wsjf.scores',
+              alt: 'Tabel met vier features, hun kosten van uitstel, grootte en WSJF, gerangschikt van hoog naar laag.',
+            },
+          ],
+          ask: [
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Joost scoort vier features, met scores uit 1, 2, 3, 5, 8, 13, 20. De kosten van uitstel zijn waarde + tijdkritiek + risico of kans.\n\nRapportage toezichthouder, verplicht vanaf een vaste datum: waarde 3, tijdkritiek 13, risico of kans 5. Kosten van uitstel 21, grootte 1. WSJF = 21 / 1 = 21.\n\nAanvraagstatus volgen: waarde 8, tijdkritiek 2, risico of kans 1. Kosten van uitstel 11, grootte 2. WSJF = 11 / 2 = 5,5.\n\nCapaciteitscheck op adres: waarde 13, tijdkritiek 3, risico of kans 2. Kosten van uitstel 18, grootte 8. WSJF = 18 / 8 = 2,3.\n\nStationsdata in het platform: waarde 1, tijdkritiek 1, risico of kans 13. Kosten van uitstel 15, grootte 13. WSJF = 15 / 13 = 1,2.\n\nVolgorde: Rapportage toezichthouder, Aanvraagstatus volgen, Capaciteitscheck op adres, Stationsdata in het platform. De feature met de meeste waarde staat derde, omdat hij groot is.',
-      },
       said: 'Wat je hoort van een Business Owner: “Mijn feature levert het meeste op, dus die moet toch als eerste?”',
       recall: [
         {
@@ -1146,6 +1337,33 @@ export default {
           ],
           answer: 'Die met een verplichte rapportage over twaalf weken',
           why: 'Tijdkritiek gaat over wachten: verliest het waarde of is er een vaste datum? Waarde, grootte en risico zijn de andere kolommen van de score.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over de kosten van uitstel kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Het is het bedrag dat al aan de feature is uitgegeven',
+            'Het is wat het per week kost om iets later te hebben',
+            'Het is de tijd die het team nodig heeft om de feature te bouwen',
+            'Je kunt het inschatten door te vragen wat wachten kost en wie dat merkt',
+            'Het is de waarde van de feature gedeeld door de grootte',
+          ],
+          answers: [
+            'Het is wat het per week kost om iets later te hebben',
+            'Je kunt het inschatten door te vragen wat wachten kost en wie dat merkt',
+          ],
+          why: 'De kosten van uitstel zijn wat wachten per week kost, en ook zonder exact bedrag schat je ze met de vraag wat wachten kost en wie dat merkt. Uitgegeven geld, bouwtijd en waarde gedeeld door grootte zijn andere dingen.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van het relatief scoren van één kolom in de goede volgorde.',
+          items: [
+            'In de kolom bepalen welk item het kleinst is',
+            'Dat kleinste item een 1 geven',
+            'De andere items in de kolom ertegen scoren',
+            'De kosten van uitstel optellen en delen door de grootte',
+          ],
+          why: 'Je hebt eerst een maat nodig, het kleinste item met een 1. Pas dan kun je de rest ertegen scoren, en pas als alle kolommen er zijn, tel je op en deel je.',
         },
       ],
       situation: {
@@ -1207,40 +1425,115 @@ export default {
           why: 'Dat is een minimum viable product: de kleinste versie waarmee je leert of het idee klopt, voordat je het hele bedrag uitgeeft.',
         },
       ],
-      teach: [
-        'Een epic is een groot initiatief, groter dan een feature. Er zijn twee soorten. Een business epic levert direct waarde aan de klant, zoals “Aansluiten in weken, niet in maanden”. Een enabler epic legt de technische basis waarop latere features kunnen landen, zoals “Eén datalaag voor het net”, het platform voor de stationsdata.\n\nSAFe noemt die basis de architectural runway. Zonder die datalaag blijft de capaciteitscheck gissen.',
-        'Elke epic krijgt een Lean business case: kort, vaak één A4. Het probleem, de hypothese, wat het kost en hoe je meet of het werkt. Een eenvoudige vorm voor de hypothese: “Wij geloven dat [dit initiatief] leidt tot [dit resultaat]. We weten dat het klopt als we [deze meting] zien.”\n\nBij Maasveld: “Wij geloven dat een automatische capaciteitscheck 60% van de aanvragen van kleinverbruikers in netgebied Zuid zonder handmatige controle afhandelt. We weten dat het klopt als we dat na drie maanden zien.”',
-        'Het MVP, minimum viable product, is de kleinste versie waarmee je de hypothese toetst. Hier: de capaciteitscheck voor één netgebied, drie maanden. Het idee komt uit Lean Startup (Eric Ries, 2011).\n\nNa het MVP besluit de portfolioleiding op het getal: persevere of pivot, of stoppen. Persevere: doorgaan, de meting steunt de hypothese. Pivot: bijsturen, bijvoorbeeld een andere aanpak of een ander meetpunt. Of stoppen. Anders dan bij een klassiek project is stoppen na een eerlijke meting geen falen, maar geld dat niet verder wordt uitgegeven.',
-        'Epics lopen door een Portfolio Kanban: Funnel (ideeën), Reviewing (eerste blik), Analyzing (uitzoeken en business case), Ready (goedgekeurd, wacht op ruimte; vroeger Portfolio Backlog), Implementing en Done. Implementing bestaat uit twee stappen: MVP en Persevere. Op Reviewing, Analyzing en Ready staat een WIP-limiet, zodat het portfolio niet meer analyseert dan het kan uitvoeren.\n\nEen epic die langs de limiet wil, moet wachten tot er ruimte komt. Dat dwingt tot kiezen. Een epic die zijn MVP niet doorstaat, gaat ook naar Done.',
-        'Epics rangschik je ook met WSJF, maar let op wat het getal zegt. De scores zijn rangordes: of een 8 echt vier keer zoveel is als een 2, weet niemand, en toch tel je ze op en deel je ze. Een verschil van 0,5 tussen twee epics is dan geen verschil.\n\nAlternatief: kosten van uitstel in euro’s per week, gedeeld door de duur. Zo houd je een sessie zinvol: gebruik het getal om het gesprek te openen, niet om het te sluiten.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.epics.kanban',
-          after: 3,
-          alt: 'Stroom van de Portfolio Kanban van Funnel via Reviewing, Analyzing en Ready naar Implementing met MVP en Persevere, en Done.',
+          id: 'kinds',
+          title: 'Business en enabler epics',
+          teach: [
+            'Een epic is een groot initiatief, groter dan een feature. Er zijn twee soorten. Een business epic levert direct waarde aan de klant, zoals “Aansluiten in weken, niet in maanden”. Een enabler epic legt de technische basis waarop latere features kunnen landen, zoals “Eén datalaag voor het net”, het platform voor de stationsdata.\n\nSAFe noemt die basis de architectural runway. Zonder die datalaag blijft de capaciteitscheck gissen.',
+          ],
+          why: [
+            'Wat de klant merkt, bouw je pas goed als de technische basis ligt. Een enabler epic legt die basis eerst, zodat de business epic er daarna op kan landen.',
+          ],
+          simpler: [
+            'Denk aan het aanleggen van de tramlijn: het spoor en de bovenleiding moeten liggen voordat de tram met reizigers kan rijden. Het leggen van de rails levert de reiziger nog niets, maar zonder rails rijdt niets.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'case',
+          title: 'Business case en hypothese',
+          teach: [
+            'Elke epic krijgt een Lean business case: kort, vaak één A4. Het probleem, de hypothese, wat het kost en hoe je meet of het werkt. Een eenvoudige vorm voor de hypothese: “Wij geloven dat [dit initiatief] leidt tot [dit resultaat]. We weten dat het klopt als we [deze meting] zien.”\n\nBij Maasveld: “Wij geloven dat een automatische capaciteitscheck 60% van de aanvragen van kleinverbruikers in netgebied Zuid zonder handmatige controle afhandelt. We weten dat het klopt als we dat na drie maanden zien.”',
+          ],
+          why: [
+            'Een korte business case dwingt je het probleem, de verwachting en de meting op te schrijven voordat het geld op is. Zo kan achteraf iedereen zien of de verwachting klopte.',
+          ],
+          simpler: [
+            'Denk aan de schets op de achterkant van de envelop voordat je de schuur bouwt: wat zet je erin, wat kost het, en hoe merk je dat het werkt? Kort genoeg om te lezen, concreet genoeg om te toetsen.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'mvp',
+          title: 'MVP en dan beslissen',
+          teach: [
+            'Het MVP, minimum viable product, is de kleinste versie waarmee je de hypothese toetst. Hier: de capaciteitscheck voor één netgebied, drie maanden. Het idee komt uit Lean Startup (Eric Ries, 2011).\n\nNa het MVP besluit de portfolioleiding op het getal: persevere of pivot, of stoppen. Persevere: doorgaan, de meting steunt de hypothese. Pivot: bijsturen, bijvoorbeeld een andere aanpak of een ander meetpunt. Of stoppen. Anders dan bij een klassiek project is stoppen na een eerlijke meting geen falen, maar geld dat niet verder wordt uitgegeven.',
+          ],
+          why: [
+            'Een klein experiment laat sneller zien of het idee klopt dan een volledige bouw. Het getal na afloop is een feit waarmee de portfolioleiding kan beslissen, in plaats van een mening.',
+          ],
+          simpler: [
+            'Denk aan het testen van het nieuwe wetsuit-model in het zwembad voordat de hele collectie wordt gemaakt. Past het, dan ga je door; knelt het, dan pas je het patroon aan; en lukt het niet, dan stop je.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'kanban',
+          title: 'De Portfolio Kanban en limieten',
+          teach: [
+            'Epics lopen ongeveer zo door een Portfolio Kanban: Funnel (ideeën), Reviewing (eerste blik), Analyzing (uitzoeken en business case), Ready (goedgekeurd, wacht op ruimte; vroeger Portfolio Backlog), Implementing en Done. Implementing bestaat uit twee stappen: MVP en Persevere. Op Reviewing, Analyzing en Ready staat een WIP-limiet, zodat het portfolio niet meer analyseert dan het kan uitvoeren.\n\nEen epic die langs de limiet wil, moet wachten tot er ruimte komt. Dat dwingt tot kiezen. Een epic die het MVP niet doorstaat, gaat ook naar Done.',
+          ],
+          why: [
+            'Wie meer begint dan afgemaakt kan worden, laat alles langer liggen. Een limiet op het aantal epics dat tegelijk wordt uitgezocht, dwingt tot kiezen en houdt de doorstroming op gang.',
+          ],
+          simpler: [
+            'Denk aan de zwembadbaan: laat je te veel zwemmers tegelijk toe, dan botsen ze en komt niemand vooruit. Het maximum per baan houdt iedereen in beweging.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.epics.kanban',
+              alt: 'Stroom van de Portfolio Kanban van Funnel via Reviewing, Analyzing en Ready naar Implementing met MVP en Persevere, en Done.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'scores',
+          title: 'Wat een WSJF-getal zegt',
+          teach: [
+            'Epics rangschik je ook met WSJF, maar let op wat het getal zegt. De scores zijn rangordes: of een 8 echt vier keer zoveel is als een 2, weet niemand, en toch tel je ze op en deel je ze. Een verschil van 0,5 tussen twee epics is dan geen verschil.\n\nAlternatief: kosten van uitstel in euro’s per week, gedeeld door de duur. Zo houd je een sessie zinvol: gebruik het getal om het gesprek te openen, niet om het te sluiten.',
+          ],
+          why: [
+            'Een score uit een rangorde zegt wat boven en onder staat, niet hoeveel. Een klein verschil kan dus ruis zijn, en euro’s per week maken de keuze echt vergelijkbaar.',
+          ],
+          simpler: [
+            'Denk aan de einduitslag van de hardloopwedstrijd: de lopers op opeenvolgende plekken kunnen vrijwel gelijk eindigen. De plek vertelt niets over het verschil in seconden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het MVP van de capaciteitscheck draaide drie maanden in netgebied Zuid. De hypothese was 60% van de aanvragen van kleinverbruikers zonder handmatige controle. Gemeten: 45%.\n\nDe aanvragen die nog door een planner moesten, lagen bijna allemaal in gebieden met netcongestie, waar het antwoord geen “ja” of “nee” is maar “wachtrij”. Wouter, de Epic Owner, vraagt de portfolioleiding: “Uitrollen naar alle gebieden voor 1,2 miljoen, of stoppen?”',
+            ask: 'Wat adviseer je de portfolioleiding?',
+            reveal: 'Noch uitrollen noch stoppen: pivot. 45% tegenover 60% steunt de hypothese niet, maar de oorzaak is bekend en klein: de check kan de congestiegevallen niet beantwoorden. Laat het MVP in netgebied Zuid nog drie maanden draaien met een antwoord voor de wachtrij, en meet opnieuw tegen dezelfde 60%. Dat kost een fractie van 1,2 miljoen. Haalt de meting het nog niet, dan stop je met een duidelijke reden. Rol pas uit als het getal klopt.',
+          },
+          ask: [
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het MVP van de capaciteitscheck draaide drie maanden in netgebied Zuid. De hypothese was 60% van de aanvragen van kleinverbruikers zonder handmatige controle. Gemeten: 45%.\n\nDe aanvragen die nog door een planner moesten, lagen bijna allemaal in gebieden met netcongestie, waar het antwoord geen “ja” of “nee” is maar “wachtrij”. Wouter, de Epic Owner, vraagt de portfolioleiding: “Uitrollen naar alle gebieden voor 1,2 miljoen, of stoppen?”',
-        ask: 'Wat adviseer je de portfolioleiding?',
-        reveal: 'Noch uitrollen noch stoppen: pivot. 45% tegenover 60% steunt de hypothese niet, maar de oorzaak is bekend en klein: de check kan de congestiegevallen niet beantwoorden. Laat het MVP in netgebied Zuid nog drie maanden draaien met een antwoord voor de wachtrij, en meet opnieuw tegen dezelfde 60%. Dat kost een fractie van 1,2 miljoen. Haalt de meting het nog niet, dan stop je met een duidelijke reden. Rol pas uit als het getal klopt.',
-      },
       said: 'Wat je hoort in een portfolio-overleg: “Het heet nu een epic, maar het is nog steeds ons oude project met een nieuw label.”',
       recall: [
         {
           kind: 'best',
-          q: 'De Epic Owner meldt dat het MVP 45% haalde tegenover 60% in de hypothese, door één bekende oorzaak. Wat is het beste advies aan de portfolioleiding?',
+          q: 'De Epic Owner meldt dat het MVP van de epic “Aanvraagstatus volgen” 62% haalde tegenover 60% in de hypothese. Wat is het beste advies aan de portfolioleiding?',
           options: [
-            'Stoppen, want de hypothese is niet gehaald',
-            'Doorgaan met uitrollen, want 45% is bijna genoeg',
-            'Bijsturen: de oorzaak oplossen en opnieuw meten tegen 60%',
-            'De hypothese verlagen naar 45%, zodat het MVP alsnog slaagt',
+            'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
+            'Stoppen, want het getal ligt dicht bij de hypothese',
+            'Doorgaan (persevere): de meting steunt de hypothese, dus de epic gaat verder naar uitrol',
+            'De hypothese verhogen naar 62%, zodat het MVP slaagt',
           ],
-          answer: 'Bijsturen: de oorzaak oplossen en opnieuw meten tegen 60%',
-          close: 'Stoppen, want de hypothese is niet gehaald',
-          why: 'Bij een bekende, kleine oorzaak is bijsturen goedkoper dan stoppen. Stoppen zou juist zijn als de oorzaak niet te herstellen was. De hypothese achteraf verlagen is bijsturen van het getal in plaats van het werk.',
+          answer: 'Doorgaan (persevere): de meting steunt de hypothese, dus de epic gaat verder naar uitrol',
+          close: 'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
+          why: 'Het getal haalt de hypothese, dus persevere. Nog een MVP kost tijd zonder dat de beslissing verandert. De hypothese achteraf verhogen is sturen op het getal in plaats van op het werk.',
         },
         {
           q: 'Er staan negen epics in Analyzing, terwijl het portfolio er per jaar maar drie kan uitvoeren. Welke maatregel helpt het best?',
@@ -1269,11 +1562,39 @@ export default {
           options: [
             'Het als gelijkspel zien en in euro’s per week doorrekenen',
             'X kiezen, want een hogere score is een hogere prioriteit',
-            'De Business Owner laten kiezen, want het is zijn epic',
+            'De Business Owner laten kiezen, want het is de epic van de Business Owner',
             'De scores opnieuw invullen tot het verschil groter wordt',
           ],
           answer: 'Het als gelijkspel zien en in euro’s per week doorrekenen',
           why: 'De scores zijn rangordes, geen echte getallen: 0,5 verschil is ruis. Kosten van uitstel in euro’s per week maken de keuze echt vergelijkbaar. De Business Owner laten kiezen haalt de onderbouwing weg die de sessie juist moest geven.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat hoort in de Lean business case van een epic? Kies alle juiste antwoorden.',
+          options: [
+            'Een gedetailleerd ontwerp van de epic',
+            'Het probleem dat de epic oplost',
+            'De namen van de teamleden die aan de epic werken',
+            'De hypothese en hoe je meet of die klopt',
+            'Wat het initiatief ongeveer kost',
+          ],
+          answers: [
+            'Het probleem dat de epic oplost',
+            'De hypothese en hoe je meet of die klopt',
+            'Wat het initiatief ongeveer kost',
+          ],
+          why: 'De business case is kort: het probleem, de hypothese met de meting en wat het kost. Een gedetailleerd ontwerp of de namen van de teamleden horen er niet in.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet deze vakken van de Portfolio Kanban in de goede volgorde.',
+          items: [
+            'Funnel',
+            'Reviewing',
+            'Analyzing',
+            'Implementing',
+          ],
+          why: 'Ideeën komen binnen in de Funnel, krijgen een eerste blik in Reviewing en worden uitgezocht in Analyzing. Pas daarna kan de epic worden uitgevoerd in Implementing.',
         },
       ],
       situation: {
@@ -1339,26 +1660,102 @@ export default {
           why: 'SAFe noemt die spelregels guardrails: ze geven teams ruimte binnen grenzen, zonder voor elk besluit een stuurgroep.',
         },
       ],
-      teach: [
-        'Lean Portfolio Management (LPM) is het geheel van afspraken waarmee de top bepaalt waar het geld heen gaat, hoe het werk wordt bijgestuurd en hoe toezicht werkt, zonder voor elk idee een project. SAFe onderscheidt strategie en financiering, het dagelijks bijsturen van het werk, en toezicht (governance).\n\nHet geld volgt de waardestroom. De operationele waardestroom is hoe Maasveld aan klanten levert, van aanvraag tot aansluiting. De ontwikkelwaardestroom is de trein die daarvoor de software bouwt. SAFe financiert die laatste.',
-        'Een Lean budget geeft de trein een vast bedrag per periode. Digitaal Net: 68 mensen, ongeveer 110.000 euro per persoon per jaar, dat is rond 7,5 miljoen per jaar en ongeveer 3,7 miljoen per halfjaar. Het wordt op vaste momenten bijgesteld.\n\nBij participatory budgeting verdelen belanghebbenden samen het totaal over de waardestromen: de Business Owners, ICT en finance in één gesprek, in plaats van dat elke afdeling apart bij de financieel directeur lobbyt.',
-        'Vier guardrails begrenzen het vrije budget. Investeringshorizons: het geld spreiden over werk in verschillende fasen, van verkennen tot uitfaseren. Nieuwe kansen verkennen, opkomende diensten zoals de capaciteitscheck opbouwen, het huidige aansluitproces benutten en oude systemen afbouwen. Zo gaat niet al het geld naar wat er nu al is. Betrokkenheid Business Owners: Marloes, Kees en Anouk zijn elke PI bij PI Planning en de demo’s.\n\nDe andere twee volgen hieronder.',
-        'Capaciteitsverdeling: welk deel van de capaciteit gaat naar welk soort werk. Bij Digitaal Net is dat 55% features, 25% enablers en 20% onderhoud en storingen; een eigen keuze, geen vast getal uit SAFe. Per PI bijgesteld, zodat het werk aan de datalaag niet ondersneeuwt.\n\nDrempel voor grote initiatieven: bij Maasveld gaat een epic boven 500.000 euro of meer dan twee PI’s met een Lean business case langs de portfolioleiding. Daaronder beslist de trein zelf. De drempel bepaalt of het geld echt bij de trein ligt.',
-        'De controller heeft eigen vragen: welke ontwikkelkosten mag je activeren op de balans? Bij een netbeheerder met gereguleerde tarieven speelt dat extra mee; bespreek het vroeg met finance. Investeringen in kabels en stations lopen via assetmanagement en vallen buiten dit budget.\n\nDe valkuil: de jaarlijkse projectronde houden en de epics een nieuwe naam geven. Teams merken dat meteen: hun PI-plan staat vast op een budget dat al in november is beslist.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.budgets.guardrails',
-          after: 3,
-          alt: 'Tabel met de vier guardrails, wat elk regelt en een voorbeeld bij Digitaal Net.',
+          id: 'lpm',
+          title: 'Geld volgt de waardestroom',
+          teach: [
+            'Lean Portfolio Management (LPM) is het geheel van afspraken waarmee de top bepaalt waar het geld heen gaat, hoe het werk wordt bijgestuurd en hoe toezicht werkt, zonder voor elk idee een project. SAFe onderscheidt strategie en financiering, het dagelijks bijsturen van het werk, en toezicht (governance).\n\nHet geld volgt de waardestroom. De operationele waardestroom is hoe Maasveld aan klanten levert, van aanvraag tot aansluiting. De ontwikkelwaardestroom is de trein die daarvoor de software bouwt. SAFe financiert die laatste.',
+          ],
+          why: [
+            'Zonder gezamenlijke afspraken beslist elke afdeling zelf over geld en projecten. LPM legt strategie, bijsturen en toezicht bij elkaar, zodat het geld de waardestroom volgt in plaats van de afdeling.',
+          ],
+          simpler: [
+            'Denk aan het waterschap: het geld volgt de rivier die beschermd moet worden, niet de afdeling die er het kantoor heeft. Strategie, onderhoud en toezicht horen bij dezelfde rivier.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'budget',
+          title: 'Het Lean budget zelf',
+          teach: [
+            'Een Lean budget geeft de trein een vast bedrag per periode. Digitaal Net: 68 mensen, ongeveer 110.000 euro per persoon per jaar, dat is rond 7,5 miljoen per jaar en ongeveer 3,7 miljoen per halfjaar. Het wordt op vaste momenten bijgesteld.\n\nBij participatory budgeting verdelen belanghebbenden samen het totaal over de waardestromen: de Business Owners, ICT en finance in één gesprek, in plaats van dat elke afdeling apart bij de financieel directeur lobbyt.',
+          ],
+          why: [
+            'Een vast bedrag per periode haalt het wachten op een jaarronde weg, en het samen verdelen voorkomt dat afdelingen elk voor zich geld binnenhalen. Bijstellen op vaste momenten houdt het budget bij de werkelijkheid.',
+          ],
+          simpler: [
+            'Denk aan de kampkas van de scoutinggroep: de kas bevat vooraf het afgesproken bedrag, de patrouilles verdelen het samen aan het kampvuur, en na het kamp wordt het bedrag voor volgend jaar bijgesteld.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'rails12',
+          title: 'Horizons en betrokkenheid',
+          teach: [
+            'In SAFe begrenzen vier guardrails het vrije budget. Investeringshorizons: het geld spreiden over werk in verschillende fasen, van verkennen tot uitfaseren. Nieuwe kansen verkennen, opkomende diensten zoals de capaciteitscheck opbouwen, het huidige aansluitproces benutten en oude systemen afbouwen. Zo gaat niet al het geld naar wat er nu al is. Betrokkenheid Business Owners: Marloes, Kees en Anouk zijn elke PI bij PI Planning en de demo’s.\n\nDe andere twee zijn de capaciteitsverdeling en de drempel voor grote initiatieven.',
+          ],
+          why: [
+            'Zonder spreiding over de tijd gaat het geld naar wat nu verdient, tot dat achterhaald raakt. Zonder betrokken Business Owners weet niemand of de bouw nog aansluit op wat het bedrijf wil.',
+          ],
+          simpler: [
+            'Denk aan de visser die niet alle netten op dezelfde plek uitzet: sommige gaan naar de bekende vangplaats, andere naar nieuw water, en de reder komt regelmatig kijken wat het oplevert.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'rails34',
+          title: 'Capaciteit en drempel',
+          teach: [
+            'Capaciteitsverdeling: welk deel van de capaciteit gaat naar welk soort werk. Bij Digitaal Net is dat 55% features, 25% enablers en 20% onderhoud en storingen; een eigen keuze, geen vast getal uit SAFe. Per PI bijgesteld, zodat het werk aan de datalaag niet ondersneeuwt.\n\nDrempel voor grote initiatieven: bij Maasveld gaat een epic boven 500.000 euro of meer dan twee PI’s met een Lean business case langs de portfolioleiding. Daaronder beslist de trein zelf. De drempel bepaalt of het geld echt bij de trein ligt.',
+          ],
+          why: [
+            'Zonder verdeling verdringt het zichtbare werk het onzichtbare, en raakt de technische basis ondersneeuwd. Een drempel bepaalt wie beslist, dus ligt het geld pas echt bij de trein als de drempel boven het gewone werk ligt.',
+          ],
+          simpler: [
+            'Denk aan de gezinsbegroting met vaste bedragen voor boodschappen, sparen en reparaties, zodat de nieuwe fiets de reparatie van de verwarming niet verdringt. Voor grote aankopen praten alle gezinsleden mee, kleine aankopen gebeuren gewoon.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.budgets.guardrails',
+              alt: 'Tabel met de vier guardrails, wat elk regelt en een voorbeeld bij Digitaal Net.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'controller',
+          title: 'De controller en de valkuil',
+          teach: [
+            'De controller heeft eigen vragen: welke ontwikkelkosten mag je activeren op de balans? Bij een netbeheerder met gereguleerde tarieven speelt dat extra mee; bespreek het vroeg met finance. Investeringen in kabels en stations lopen via assetmanagement en vallen buiten dit budget.\n\nDe valkuil: de jaarlijkse projectronde houden en de epics een nieuwe naam geven. Teams merken dat meteen: hun PI-plan staat vast op een budget dat al in november is beslist.',
+          ],
+          why: [
+            'Projectronde en Lean budget verschillen in wanneer het besluit valt. Wie de ronde herdoopt tot epics, laat de wachttijd en het vaste plan intact, en de teams merken dat omdat hun plan al in november vastligt.',
+          ],
+          simpler: [
+            'Denk aan de winkel die het bord uitverkoop ophangt zonder de prijzen te verlagen: klanten zien meteen dat er niets is veranderd. Zo merken teams dat de jaarronde onder nieuwe naam dezelfde jaarronde blijft.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Ruud Janssen, financieel directeur, geeft Digitaal Net voor 2027 een Lean budget van 7,5 miljoen. Hij stelt als guardrail: elke epic van meer dan 100.000 euro moet langs de jaarronde van oktober, “voor de zekerheid”. De epics van Digitaal Net kosten meestal tussen 300.000 en 900.000 euro.\n\nDe capaciteit is vastgezet op 90% nieuwe features en 10% onderhoud.',
+            ask: 'Wat is er mis met deze spelregels, en wat stel je voor?',
+            reveal: 'De drempel van 100.000 euro ligt onder bijna elke epic, dus bijna alles gaat langs de jaarronde: projectfinanciering in vermomming, met dezelfde wachttijd. Stel een drempel voor rond de 500.000 euro of meer dan twee PI’s, zodat de trein het gewone werk zelf beslist. De capaciteitsverdeling laat geen ruimte voor enablers, terwijl de datalaag nodig is: kies een verdeling met echte ruimte voor enablers, zoals de 55% features, 25% enablers en 20% onderhoud die Maasveld gebruikt, en bespreek die elke PI. Horizons en de betrokkenheid van de Business Owners ontbreken nog.',
+          },
+          ask: [
+            'r0',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Ruud Janssen, financieel directeur, geeft Digitaal Net voor 2027 een Lean budget van 7,5 miljoen. Hij stelt als guardrail: elke epic van meer dan 100.000 euro moet langs de jaarronde van oktober, “voor de zekerheid”. De epics van Digitaal Net kosten meestal tussen 300.000 en 900.000 euro.\n\nDe capaciteit is vastgezet op 90% nieuwe features en 10% onderhoud.',
-        ask: 'Wat is er mis met deze spelregels, en wat stel je voor?',
-        reveal: 'De drempel van 100.000 euro ligt onder bijna elke epic, dus bijna alles gaat langs de jaarronde: projectfinanciering in vermomming, met dezelfde wachttijd. Stel een drempel voor rond de 500.000 euro of meer dan twee PI’s, zodat de trein het gewone werk zelf beslist. De capaciteitsverdeling laat geen ruimte voor enablers, terwijl de datalaag nodig is: kies een verdeling met echte ruimte voor enablers, zoals de 55% features, 25% enablers en 20% onderhoud die Maasveld gebruikt, en bespreek die elke PI. Horizons en de betrokkenheid van de Business Owners ontbreken nog.',
-      },
       said: 'Wat je hoort van een teamleider: “We hebben nu een Lean budget, maar elk nieuw idee moet nog steeds langs dezelfde commissie als vorig jaar.”',
       recall: [
         {
@@ -1375,7 +1772,7 @@ export default {
           why: 'Eerst de vraag achter de wens: wat mist de controller aan zekerheid? Het compromis kan goed zijn als de drempel hoog genoeg ligt, maar het begint bij het gesprek, niet bij een regel.',
         },
         {
-          q: 'Ruud zet de drempel voor een epic langs de portfolioleiding op 100.000 euro. De epics van Digitaal Net kosten meestal tussen 300.000 en 900.000 euro. Wat is het gevolg?',
+          q: 'Ruud zet de drempel voor een epic langs de portfolioleiding op 200.000 euro. De epics van Digitaal Net kosten meestal tussen 300.000 en 700.000 euro. Wat is het gevolg?',
           options: [
             'De trein beslist zelf over bijna alle epics, dus de guardrail doet niets',
             'Bijna elke epic gaat weer langs de portfolioleiding, zoals vroeger',
@@ -1406,6 +1803,53 @@ export default {
           ],
           answer: 'Meer capaciteit naar enablers, besproken met de Business Owners',
           why: 'Het probleem is de verdeling: te weinig capaciteit voor de technische basis. Dat los je in de verdeling op. Een extra team kost geld en lost niet op waarom de verdeling scheef is.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip uit Lean Portfolio Management aan wat het betekent.',
+          pairs: [
+            [
+              'Operationele waardestroom',
+              'Hoe Maasveld aan klanten levert, van aanvraag tot aansluiting',
+            ],
+            [
+              'Ontwikkelwaardestroom',
+              'De trein die daarvoor de software bouwt',
+            ],
+            [
+              'Lean Portfolio Management',
+              'Afspraken over waar het geld heen gaat, hoe het werk wordt bijgestuurd en hoe toezicht werkt',
+            ],
+          ],
+          why: 'De operationele waardestroom is hoe Maasveld levert, de ontwikkelwaardestroom is de trein die de software bouwt, en LPM is het geheel van afspraken over geld, bijsturen en toezicht.',
+        },
+        {
+          q: 'Drie afdelingen dienen aparte verzoeken in voor geld voor dezelfde waardestroom. Welke werkwijze past bij participatory budgeting?',
+          options: [
+            'Finance verdeelt het geld en meldt het daarna aan de afdelingen',
+            'De Business Owners, ICT en finance verdelen samen het totaal over de waardestromen',
+            'De afdelingen lobbyen apart bij de financieel directeur voor het eigen deel',
+            'De trein beslist zelf hoeveel budget die krijgt',
+          ],
+          answer: 'De Business Owners, ICT en finance verdelen samen het totaal over de waardestromen',
+          why: 'Bij participatory budgeting zitten de belanghebbenden in één gesprek en verdelen ze samen het totaal. Apart lobbyen, alleen finance of de trein zelf laten kiezen is het tegenovergestelde.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke van deze maatregelen zijn volgens de les guardrails van een Lean budget? Kies alle juiste antwoorden.',
+          options: [
+            'Een jaarlijkse projectronde per idee',
+            'Investeringshorizons',
+            'Een extra stuurgroep per besluit',
+            'Capaciteitsverdeling',
+            'Een drempel voor grote initiatieven',
+          ],
+          answers: [
+            'Investeringshorizons',
+            'Capaciteitsverdeling',
+            'Een drempel voor grote initiatieven',
+          ],
+          why: 'De guardrails zijn investeringshorizons, capaciteitsverdeling, een drempel en betrokkenheid van de Business Owners. Een projectronde of extra stuurgroepen brengen juist de oude procedure terug.',
         },
       ],
       situation: {
