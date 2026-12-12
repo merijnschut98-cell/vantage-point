@@ -583,3 +583,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review eng.transformers whys and simpler | sonnet | 56 | 20 min | 359k | 5 pictures (duplicates, wrong loudspeaker physics), ~50 keys evened, ~9 repeated questions, distractors, Ecodesign and IEC 60076-7 checked |
 | 2026-12-12 | eng.power whys and simpler texts | sonnet | 57 | 21 min | 347k | 81 whys and simpler texts, 6 repeated questions, compressed-air example fixed (10x), absolute distractors; review started |
 | 2026-12-12 | Review eng.power whys and simpler | sonnet | 33 | 10 min | 225k | reversed slip picture and false harmonics picture replaced, 5 whys, motorpolicy key, Stedin tariff confirmed, unconfirmed start date dropped |
+| 2026-12-12 | eng.fluids whys and simpler texts | sonnet | 49 | 24 min | 116k | 82 whys and simpler texts, 4 pointers, 4 overstated claims, 11 questions; review started |
+| 2026-12-12 | Review eng.fluids whys and simpler | sonnet | ? | ? | ? | reversed steam-trap float picture, 4 weak pictures, 4 whys (throttle physics, cube law), en naturalness, flash 13% checked |
