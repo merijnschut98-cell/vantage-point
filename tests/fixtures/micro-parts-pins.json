@@ -2163,6 +2163,35 @@
       "fatigue",
       "manager",
       "mount"
+    ],
+    "eng.joining.bonding": [
+      "glue",
+      "peel",
+      "rivets",
+      "clinch",
+      "choose",
+      "tray"
+    ],
+    "eng.joining.adhesives": [
+      "prep",
+      "twok",
+      "bead",
+      "test",
+      "door"
+    ],
+    "eng.joining.rivets": [
+      "blind",
+      "section",
+      "curve",
+      "trend",
+      "tailgate"
+    ],
+    "eng.joining.choosejoint": [
+      "multi",
+      "galvanic",
+      "end",
+      "cost",
+      "floor"
     ]
   }
 }

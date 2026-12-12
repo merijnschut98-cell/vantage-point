@@ -3337,22 +3337,98 @@ export default {
       pre: [
         {
           q: 'Waarom kun je aluminium niet zomaar aan staal puntlassen?',
-          options: ['Het is te duur', 'Aluminium geleidt geen stroom', 'Ze vormen brosse verbindingen, en aluminium smelt ver onder staal', 'Het mag wel, maar het is te traag'],
+          options: [
+            'Het is te duur',
+            'Aluminium geleidt geen stroom',
+            'Ze vormen brosse verbindingen, en aluminium smelt ver onder staal',
+            'Het mag wel, maar het is te traag',
+          ],
           answer: 'Ze vormen brosse verbindingen, en aluminium smelt ver onder staal',
           why: 'Aluminium smelt rond 660 °C, staal rond 1.500 °C, en waar ze mengen ontstaan brosse ijzer-aluminiumkristallen.',
         },
       ],
-      teach: [
-        'Constructielijmen zijn dragende lijmen: epoxy’s, polyurethanen en acrylaten, families van kunststoflijm. Ze verbinden verschillende materialen, zoals aluminium aan staal, zonder warmte. Ze dichten ook af tegen water, dempen trillingen en verdelen de belasting over een vlak in plaats van een paar punten, wat helpt tegen vermoeiing: scheuren door belasting die miljoenen keren terugkomt.\n\nZe vragen schone, ontvette oppervlakken en tijd om uit te harden. In de carrosseriebouw hardt epoxy uit in de lakoven op zo’n 180 °C.',
-        'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
-        'Klinknagels. Blindklinknagels (popnagels) zet je vanaf één kant met een handtang. Zelfponsende klinknagels (SPR) worden door de bovenste plaat geperst en spreiden uit in de onderste, zonder voorgeboord gat: een standaardmethode voor aluminium carrosserieën.\n\nMassieve klinknagels zie je nog in de luchtvaart. De kwaliteit controleer je via de kophoogte, de kracht en slag (hoe ver het doorduwde) die het gereedschap vastlegde, en doorgezaagde proefverbindingen.',
-        'Clinchen: een stempel, een harde stalen pen, drukt de platen in een gevormde matrijs (een mal) eronder, tot een knoop die in elkaar haakt, zoals twee papieren bekertjes die je in elkaar drukt. Geen extra onderdeel, geen warmte, geen rook.\n\nGebruikt in ventilatiekanalen, huishoudelijke apparaten en autodeuren. Meestal zwakker dan een laspunt, maar goedkoop, snel en prima met gecoate of gelakte plaat.',
-        'Hoe engineers kiezen. Zelfde materiaal, staal, hoge sterkte, goedkoop: lassen. Gemengde materialen, stijfheid bij een crash, afdichting: lijm plus klinknagels, een hybride verbinding. Moet uit elkaar voor service: bouten.\n\nVragen die je stelt: moet het uit elkaar, welke materialen komen samen, is de belasting afpellen of afschuiving, en hoe controleren we de verbinding in productie?',
+      parts: [
+        {
+          id: 'glue',
+          title: 'Constructielijm verdeelt de last',
+          teach: [
+            'Constructielijmen zijn dragende lijmen: epoxy’s, polyurethanen en acrylaten, families van kunststoflijm. Ze verbinden verschillende materialen, zoals aluminium aan staal, zonder warmte. Ze dichten ook af tegen water, dempen trillingen en verdelen de belasting over een vlak in plaats van een paar punten, wat helpt tegen vermoeiing: scheuren door belasting die miljoenen keren terugkomt.\n\nZe vragen schone, ontvette oppervlakken en tijd om uit te harden. In de carrosseriebouw hardt epoxy uit in de lakoven op zo’n 180 °C.',
+          ],
+          why: [
+            'Een lijm hecht over het hele vlak, dus de kracht verdeelt zich over het oppervlak en niet op losse punten. Daardoor zijn er minder spanningspieken waar een vermoeiingsscheur kan beginnen.',
+          ],
+          simpler: [
+            'Tegels op de vloer liggen met tegellijm over het hele vlak en dragen een zware kast, terwijl ze op losse punten zouden barsten. Een lijmnaad werkt zo: de last wordt over het hele vlak verdeeld, en dat spaart het materiaal bij trillen en slagen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'peel',
+          title: 'Afschuiven is sterk, afpellen zwak',
+          teach: [
+            'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
+          ],
+          why: [
+            'Bij afschuiven werkt het hele lijmvlak tegelijk mee. Bij afpellen komt de hele kracht op een dun lijntje aan de rand, en daar bezwijkt de lijm als eerste.',
+          ],
+          simpler: [
+            'Een pleister schuif je niet van je huid door hem langs de huid te duwen, maar je plukt hem makkelijk los door een hoek op te tillen en terug te trekken. Zo is lijm sterk bij schuiven, waar het hele vlak draagt, en zwak bij afpellen, waar alles op de rand zit.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'rivets',
+          title: 'Klinknagels zonder gat',
+          teach: [
+            'Klinknagels. Blindklinknagels (popnagels) zet je vanaf één kant met een handtang. Zelfponsende klinknagels (SPR) worden door de bovenste plaat geperst en spreiden uit in de onderste, zonder voorgeboord gat: een standaardmethode voor aluminium carrosserieën.\n\nMassieve klinknagels zie je nog in de luchtvaart. De kwaliteit controleer je via de kophoogte, de kracht en slag (hoe ver het doorduwde) die het gereedschap vastlegde, en doorgezaagde proefverbindingen.',
+          ],
+          why: [
+            'Een blindklinknagel spreidt aan de achterkant uit, dus je hoeft maar bij één kant te komen. Een zelfponsende nagel snijdt zelf door de bovenste plaat en haakt in de onderste, zonder boren of warmte.',
+          ],
+          simpler: [
+            'Een splitpen duw je door een gat en dan buig je zijn poten uit elkaar, zodat hij blijft zitten. Een blindklinknagel doet dat aan de achterkant, en een zelfponsende nagel haakt zich zo in de onderste plaat zonder dat er een gat voor nodig is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'clinch',
+          title: 'Clinchen: een knoop in de plaat',
+          teach: [
+            'Clinchen: een stempel, een harde stalen pen, drukt de platen in een gevormde matrijs (een mal) eronder, tot een knoop die in elkaar haakt, zoals twee papieren bekertjes die je in elkaar drukt. Geen extra onderdeel, geen warmte, geen rook.\n\nGebruikt in ventilatiekanalen, huishoudelijke apparaten en autodeuren. Meestal zwakker dan een laspunt, maar goedkoop, snel en prima met gecoate of gelakte plaat.',
+          ],
+          why: [
+            'De stempel perst beide platen in een matrijs, zodat het metaal zijdelings uitvloeit en een knoop vormt die in elkaar haakt. Er is geen extra onderdeel of warmte nodig, dus het is snel en goedkoop.',
+          ],
+          simpler: [
+            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder knoop of nagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'choose',
+          title: 'Hoe engineers kiezen',
+          teach: [
+            'Hoe engineers kiezen. Zelfde materiaal, staal, hoge sterkte, goedkoop: lassen. Gemengde materialen, stijfheid bij een crash, afdichting: lijm plus klinknagels, een hybride verbinding. Moet uit elkaar voor service: bouten.\n\nVragen die je stelt: moet het uit elkaar, welke materialen komen samen, is de belasting afpellen of afschuiving, en hoe controleren we de verbinding in productie?',
+          ],
+          why: [
+            'Elke verbinding lost een ander probleem op: lassen voor sterkte, lijm voor afdichting en gemengde materialen, bouten voor demontage. Je kiest dus naar de eis die het zwaarst weegt, en combineert als er meer tegelijk gelden.',
+          ],
+          simpler: [
+            'Een verhuizer gebruikt tape voor dozen, schroeven voor een kast die weer uit elkaar moet en lijm voor een las die dicht moet blijven. Hij kiest per klus wat het zwaarst weegt, net als een engineer bij een verbinding.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tray',
+          title: 'Een batterijbak voor een bus',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een batterijbak voor een elektrische bestelbus verbindt aluminium profielen (lange, door een matrijs geperste staven) met stalen dwarsliggers (de balken dwars door de bak). Lassen kan niet.\n\nHet ontwerp: 96 zelfponsende klinknagels om de 30 mm, plus een rups (een doorlopende streng) constructie-epoxy van 14 meter. De klinknagels houden de delen vast terwijl de lijm in de oven uithardt en vangen het afpellen aan de uiteinden van de rups op; de lijm draagt de afschuiving en houdt water buiten.\n\nIn productie checkt een camera elke rups op onderbrekingen, legt het klinkgereedschap kracht en slag van elke nagel vast, en wordt per ploeg één bak opengezaagd om kophoogte en lijmdekking te controleren.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een batterijbak voor een elektrische bestelbus verbindt aluminium profielen (lange, door een matrijs geperste staven) met stalen dwarsliggers (de balken dwars door de bak). Lassen kan niet.\n\nHet ontwerp: 96 zelfponsende klinknagels om de 30 mm, plus een rups (een doorlopende streng) constructie-epoxy van 14 meter. De klinknagels houden de delen vast terwijl de lijm in de oven uithardt en vangen het afpellen aan de uiteinden van de rups op; de lijm draagt de afschuiving en houdt water buiten.\n\nIn productie checkt een camera elke rups op onderbrekingen, legt het klinkgereedschap kracht en slag van elke nagel vast, en wordt per ploeg één bak opengezaagd om kophoogte en lijmdekking te controleren.',
-      },
       said: 'Wat engineers zeggen: “Lijm is top op afschuiving, maar deze verbinding pelt open bij een crash, één rand trekt omhoog. Zet een klinknagel aan elk eind van de rups om het pellen te stoppen.”',
       recall: [
         {
@@ -3364,21 +3440,85 @@ export default {
         },
         {
           q: 'Bij welk soort belasting is een lijmverbinding het zwakst?',
-          options: ['Afschuiving (delen schuiven langs elkaar)', 'Druk (op elkaar geduwd)', 'Afpellen (één rand opengetrokken)', 'Gelijkmatige trek over het hele vlak'],
+          options: [
+            'Afschuiving (delen schuiven langs elkaar)',
+            'Druk (op elkaar geduwd)',
+            'Afpellen (één rand opengetrokken)',
+            'Gelijkmatige trek over het hele vlak',
+          ],
           answer: 'Afpellen (één rand opengetrokken)',
           why: 'Bij afpellen komt de hele belasting op een dun lijntje aan de rand van de lijmnaad.',
         },
         {
           q: 'Wat is het grootste voordeel van zelfponsende klinknagels in aluminium carrosserieën?',
-          options: ['Geen voorgeboord gat en geen warmte', 'Ze zijn onzichtbaar', 'Ze zijn makkelijk te verwijderen', 'Er is geen speciaal gereedschap voor nodig'],
+          options: [
+            'Geen voorgeboord gat en geen warmte',
+            'Klinknagels zijn aan de buitenkant onzichtbaar',
+            'Ze zijn makkelijk weer te verwijderen',
+            'Ze zijn te zetten met een gewone handtang',
+          ],
           answer: 'Geen voorgeboord gat en geen warmte',
           why: 'SPR verbindt aluminium en gemengde materialen snel, zonder warmte of boren.',
         },
         {
           q: 'Wanneer kiezen engineers voor bouten in plaats van lassen of lijmen?',
-          options: ['Als de verbinding zo licht mogelijk moet zijn', 'Als de delen van hetzelfde staal zijn', 'Als hij moet afdichten', 'Als de verbinding uit elkaar moet voor service'],
+          options: [
+            'Als de verbinding vooral licht moet zijn',
+            'Als de delen van hetzelfde soort staal zijn',
+            'Als de verbinding ook moet afdichten',
+            'Als de verbinding uit elkaar moet voor service',
+          ],
           answer: 'Als de verbinding uit elkaar moet voor service',
           why: 'Bouten zijn de enige van deze die je kunt losmaken en opnieuw kunt aandraaien.',
+        },
+        {
+          q: 'Een constructielijm verdeelt de belasting over een vlak in plaats van over losse punten. Wat is daarvan het gevolg voor vermoeiing?',
+          options: [
+            'Er zijn minder spanningspieken waar een scheur kan beginnen',
+            'De lijm wordt door de belasting steeds harder en brozer',
+            'De belasting wordt groter omdat het vlak groter is',
+            'Het vlak maakt de lijm gevoeliger voor trilling',
+          ],
+          answer: 'Er zijn minder spanningspieken waar een scheur kan beginnen',
+          why: 'Een scheur begint op een plek met een piek in de spanning. Verdeelt de lijm de kracht over het vlak, dan zijn die pieken kleiner en duurt het veel langer voor er een scheur groeit.',
+        },
+        {
+          q: 'Welke uitspraken over clinchen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het is sterker dan een laspunt',
+            'Er is geen extra onderdeel voor nodig',
+            'Het vraagt een voorgeboord gat',
+            'Het gebeurt zonder warmte',
+          ],
+          answers: ['Er is geen extra onderdeel voor nodig', 'Het gebeurt zonder warmte'],
+          why: 'Clinchen drukt de platen in elkaar, zonder extra onderdeel, gat of warmte. Het is meestal zwakker dan een laspunt, maar goedkoop en snel.',
+        },
+        {
+          q: 'Een fabriek wil aluminium aan staal verbinden, en de verbinding moet water buiten houden en een crash overleven. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'Lijm met klinknagels als hybride verbinding',
+            'Een puntlas als verbinding van aluminium en staal',
+            'Bouten met een lage voorspanning in de verbinding',
+            'Clinchen zonder lijm in de verbinding',
+          ],
+          answer: 'Lijm met klinknagels als hybride verbinding',
+          close: 'Clinchen zonder lijm in de verbinding',
+          why: 'Aluminium en staal laten zich niet lassen. De lijm dicht af en draagt de afschuiving, en de nagels houden de delen vast terwijl de lijm uithardt en vangen het afpellen op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke verbinding aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Constructielijm', 'Draagt afschuiving en dicht af'],
+            ['Zelfponsende klinknagel', 'Haakt in de onderste plaat zonder voorgeboord gat'],
+            ['Clinchen', 'Een knoop die in elkaar haakt, zonder extra onderdeel'],
+            ['Bouten', 'Kunnen voor service weer los'],
+          ],
+          why: 'Lijm draagt afschuiving en dicht af, een zelfponsende nagel haakt zonder gat, clinchen vormt een knoop zonder extra onderdeel en bouten kunnen voor service weer los.',
         },
       ],
       situation: {
@@ -3393,64 +3533,211 @@ export default {
       },
       sayIt: 'Leg een productmanager in 60 seconden uit wanneer engineers kiezen voor lijm, klinknagels of bouten in plaats van lassen.',
       terms: [
-        { term: 'Constructielijm', def: 'Dragende lijm, sterk op afschuiving, zwak op afpellen.' },
-        { term: 'Afschuiving', def: 'Belasting die twee gelijmde delen langs elkaar laat schuiven; het hele lijmvlak draagt mee.' },
-        { term: 'Afpellen', def: 'Belasting die een verbinding vanaf één rand opentrekt, zodat een dun lijntje alles draagt.' },
-        { term: 'Zelfponsende klinknagels', def: 'Klinknagels die door de bovenste plaat geperst worden en in de onderste uitspreiden, zonder gat.' },
-        { term: 'Clinchen', def: 'Platen verbinden door ze in een matrijs te drukken tot een knoop die in elkaar haakt.' },
+        {
+          term: 'Constructielijm',
+          def: 'Dragende lijm, sterk op afschuiving, zwak op afpellen.',
+        },
+        {
+          term: 'Afschuiving',
+          def: 'Belasting die twee gelijmde delen langs elkaar laat schuiven; het hele lijmvlak draagt mee.',
+        },
+        {
+          term: 'Afpellen',
+          def: 'Belasting die een verbinding vanaf één rand opentrekt, zodat een dun lijntje alles draagt.',
+        },
+        {
+          term: 'Zelfponsende klinknagels',
+          def: 'Klinknagels die door de bovenste plaat geperst worden en in de onderste uitspreiden, zonder gat.',
+        },
+        {
+          term: 'Clinchen',
+          def: 'Platen verbinden door ze in een matrijs te drukken tot een knoop die in elkaar haakt.',
+        },
       ],
     },
     {
       id: 'eng.joining.adhesives',
-      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.' }],
       gist: 'Lijm hecht alleen op een schoon oppervlak, en bij een 2K-lijm moeten de delen binnen de open tijd op elkaar.',
       figure: 'eng.joining.rivet',
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
         {
           q: 'Een lijmverbinding breekt in de test. Op het ene deel zit alle lijm, het andere is kaal. Wat zegt dat?',
-          options: ['De lijm was te sterk', 'De hechting faalde: waarschijnlijk vet, vuil of een slechte voorbehandeling', 'De belasting was te laag', 'De lijmlaag was te dik'],
+          options: [
+            'De lijm was te sterk',
+            'De hechting faalde: waarschijnlijk vet, vuil of een slechte voorbehandeling',
+            'De belasting was te laag',
+            'De lijmlaag was te dik',
+          ],
           answer: 'De hechting faalde: waarschijnlijk vet, vuil of een slechte voorbehandeling',
           why: 'Laat de lijm in zijn geheel los van één kant, dan zat het probleem in de hechting aan dat oppervlak, niet in de lijm zelf.',
         },
       ],
-      teach: [
-        'Lijm hecht alleen op een schoon oppervlak. Daarom begint lijmen met voorbehandeling: ontvetten met een reiniger, soms opruwen met schuurvlies of stralen, en bij kunststof of aluminium vaak een primer (een hechtlaag) of een plasmabehandeling.\n\nOlie van het persen of een vingerafdruk kan al genoeg zijn voor een slechte hechting. Vraag dus: wie raakt het lijmvlak aan tussen reinigen en lijmen, en hoe lang mag dat duren?',
-        'Tweecomponentenlijm (2K) bestaat uit hars en harder. Een statische menger, een buisje met schroefvormige elementen op de doseerkop (het mondstuk dat de lijm opbrengt), mengt ze vlak voor het opbrengen. Na het mengen loopt de klok: binnen de open tijd moeten de delen op elkaar, anders is de lijm al te dik om goed te hechten.\n\nStaat de lijn langer stil dan de open tijd, dan hardt de lijm in de menger uit. De doseerkop spuit dan eerst een stuk lijm weg (purge), of de menger gaat eruit.',
-        'Een robot legt de lijm als rups: een doorlopende streng met een vaste diameter. De hoeveelheid volgt uit diameter, lengte en dichtheid. Een camera naast de doseerkop checkt de rups op onderbrekingen en breedte, en per ploeg weegt iemand een proefrups.\n\nConstructieve eencomponentenlijm (1K) hardt meestal uit met warmte, in een oven of de lakoven. 2K-lijm hardt uit op kamertemperatuur, maar trager als het koud is: na een paar uur hanteerbaar, vaak pas na een dag op volle sterkte.',
-        'Controle achteraf: proefstukjes op afschuiving trekken volgens ISO 4587. Twee strips van 25 mm breed met 12,5 mm overlap worden uit elkaar getrokken tot ze breken; breukkracht gedeeld door het lijmvlak geeft de sterkte in MPa.\n\nKijk daarna naar het breukvlak. Cohesieve breuk, lijm op beide delen, betekent dat de lijm zelf brak: de hechting was goed. Adhesieve breuk (adhesive failure), één kale kant, betekent dat de hechting faalde: bijna altijd voorbehandeling of vervuiling.',
+      parts: [
+        {
+          id: 'prep',
+          title: 'Voorbehandelen: eerst schoon',
+          teach: [
+            'Lijm hecht alleen op een schoon oppervlak. Daarom begint lijmen met voorbehandeling: ontvetten met een reiniger, soms opruwen met schuurvlies of stralen, en bij kunststof of aluminium vaak een primer (een hechtlaag) of een plasmabehandeling.\n\nOlie van het persen of een vingerafdruk kan al genoeg zijn voor een slechte hechting. Vraag dus: wie raakt het lijmvlak aan tussen reinigen en lijmen, en hoe lang mag dat duren?',
+          ],
+          why: [
+            'Een lijm hecht aan het oppervlak zelf, en een laagje olie of vuil zit ertussen als een glad papiertje. Daarom ontvet en ruw je op, en geeft een primer of plasma een oppervlak waar de lijm aan kan haken.',
+          ],
+          simpler: [
+            'Behang blijft niet zitten op een vuile, vettige muur: je neemt de muur af voor je plakt en maakt hem soms een beetje ruw. Zo hecht lijm alleen aan een schoon oppervlak, en kan een vingerafdruk of een beetje olie al genoeg zijn om het te laten falen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'twok',
+          title: 'Tweecomponentenlijm en de open tijd',
+          teach: [
+            'Tweecomponentenlijm (2K) bestaat uit hars en harder. Een statische menger, een buisje met schroefvormige elementen op de doseerkop (het mondstuk dat de lijm opbrengt), mengt ze vlak voor het opbrengen. Na het mengen loopt de klok: binnen de open tijd moeten de delen op elkaar, anders is de lijm al te dik om goed te hechten.\n\nStaat de lijn langer stil dan de open tijd, dan hardt de lijm in de menger uit. De doseerkop spuit dan eerst een stuk lijm weg (purge), of de menger gaat eruit.',
+          ],
+          why: [
+            'Hars en harder reageren zodra ze gemengd zijn en de lijm wordt dikker tot hij uithardt. Wacht je langer dan de open tijd, dan hecht hij niet meer aan het tweede deel, en in de menger hardt hij vast.',
+          ],
+          simpler: [
+            'Gips dat je met water hebt aangemaakt, kun je maar even verwerken voordat het hard wordt. Wacht je te lang, dan zit je emmer vol steen. Zo is een menger vol lijm na de open tijd niet meer te gebruiken en moet hij eerst worden doorgespoten of vervangen.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'bead',
+          title: 'De rups doseren en bewaken',
+          teach: [
+            'Een robot legt de lijm als rups: een doorlopende streng met een vaste diameter. De hoeveelheid volgt uit diameter, lengte en dichtheid. Een camera naast de doseerkop checkt de rups op onderbrekingen en breedte, en per ploeg weegt iemand een proefrups.\n\nConstructieve eencomponentenlijm (1K) hardt meestal uit met warmte, in een oven of de lakoven. 2K-lijm hardt uit op kamertemperatuur, maar trager als het koud is: na een paar uur hanteerbaar, vaak pas na een dag op volle sterkte.',
+          ],
+          why: [
+            'De hoeveelheid lijm volgt uit de doorsnede van de rups maal de lengte, en de doorsnede groeit snel met de diameter. Een camera ziet de vorm van de rups, maar niet wat erin zit, dus weeg je er ook een.',
+          ],
+          simpler: [
+            'Een streep tandpasta op een tandenborstel is dikker of dunner, en de hoeveelheid pasta die je gebruikt hangt af van de dikte van de streep en hoe lang hij is. Een camera ziet of de streep doorloopt, maar alleen wegen zegt hoeveel erin zit.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'test',
+          title: 'Controle achteraf en het breukvlak',
+          teach: [
+            'Controle achteraf: proefstukjes op afschuiving trekken volgens ISO 4587. Twee strips van 25 mm breed met 12,5 mm overlap worden uit elkaar getrokken tot ze breken; breukkracht gedeeld door het lijmvlak geeft de sterkte in MPa.\n\nKijk daarna naar het breukvlak. Cohesieve breuk, lijm op beide delen, betekent dat de lijm zelf brak: de hechting was goed. Adhesieve breuk (adhesive failure), één kale kant, betekent dat de hechting faalde: bijna altijd voorbehandeling of vervuiling.',
+          ],
+          why: [
+            'Je trekt een proefstuk kapot en deelt de kracht door het lijmvlak, dus de sterkte is per mm². Daarna laat het breukvlak zien waar het brak: door de lijm zelf, of langs het oppervlak waar de hechting niet goed was.',
+          ],
+          simpler: [
+            'Een koekje met jam breekt in de jam of de jam laat los van het koekje. Breekt hij in de jam, dan hield de jam goed vast aan het koekje. Laat de jam los, dan zat hij niet vast. Zo toont het breukvlak van een lijmnaad of de hechting of de lijm de zwakke plek was.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.adhesives.fracture',
+              alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.',
+            },
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'door',
+          title: 'Een deurrups die te licht is',
+          example: {
+            kind: 'worked',
+            text: 'Een robot legt een rups constructie-epoxy van vier millimeter diameter en 3,2 meter per deur. Dat is zo’n 52 gram lijm per deur.\n\nDe ploegcontrole weegt een proefrups van dezelfde lengte: 44 gram. Dat is ongeveer vijftien procent te weinig. De oorzaak: het vat lijm stond in een koude hal, de lijm was stroperiger, en de pomp doseerde op een vaste druk.\n\nDe oplossing: het vat op temperatuur houden, en doseren op volume in plaats van op druk.',
+          },
+          ask: ['r0', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een robot legt een rups constructie-epoxy van 4 mm diameter, 3,2 meter per deur. Doorsnede: π × 2² = 12,6 mm². Volume: 12,6 × 3.200 mm = 40.200 mm³ = 40,2 cm³. Neem een dichtheid van 1,3 gram per cm³: 52 gram per deur.\n\nDe ploegcontrole weegt een proefrups van dezelfde lengte: 44 gram. Dat is 44 / 52 = 85%, dus 15% te weinig. De oorzaak: het vat lijm stond in een koude hal, de lijm was stroperiger, en de pomp doseerde op een vaste druk.\n\nDe oplossing: het vat op temperatuur houden, en doseren op volume in plaats van op druk.',
-      },
       said: 'Wat engineers zeggen: “Kijk naar het breukvlak. Eén kant kaal? Dan is het de hechting, niet de lijm. Wie heeft dat vlak aangeraakt na het reinigen?”',
       recall: [
         {
-          q: 'Een rups van 5 mm diameter is 2 meter lang. Dichtheid 1,3 g/cm³. Hoeveel gram lijm is dat?',
-          number: 51,
-          tolerance: 1,
-          unit: 'g',
-          why: 'π × 2,5² = 19,6 mm²; × 2.000 mm = 39.270 mm³ = 39,3 cm³; × 1,3 = 51 gram.',
+          q: 'Een robot maakt de lijmrups iets dikker dan voorgeschreven. Wat gebeurt er met de hoeveelheid lijm?',
+          options: [
+            'Die groeit sneller dan de diameter',
+            'Die groeit even snel als de diameter',
+            'Die blijft gelijk, maar de breedte verandert',
+            'Die daalt, want de rups wordt korter',
+          ],
+          answer: 'Die groeit sneller dan de diameter',
+          why: 'De doorsnede van een ronde rups groeit met het kwadraat van de diameter. Een iets dikkere rups bevat daarom veel meer lijm, en een iets dunnere veel minder.',
         },
         {
-          q: 'Een ISO 4587-proefstuk is 25 mm breed met 12,5 mm overlap. Het breekt bij 6,25 kN. Wat is de afschuifsterkte, in MPa?',
-          number: 20,
-          tolerance: 0.3,
-          unit: 'MPa',
-          why: '25 × 12,5 = 312,5 mm²; 6.250 N / 312,5 mm² = 20 MPa.',
+          q: 'Een lijmproefstuk wordt uit elkaar getrokken tot het breekt. Hoe volgt daaruit de afschuifsterkte?',
+          options: [
+            'Breukkracht gedeeld door het lijmvlak',
+            'Breukkracht maal de breedte van het strookje',
+            'Breukkracht gedeeld door de dikte van de lijmlaag',
+            'De lengte van het strookje gedeeld door de kracht',
+          ],
+          answer: 'Breukkracht gedeeld door het lijmvlak',
+          why: 'Sterkte is kracht per oppervlak. Deel je de breukkracht door het lijmvlak, dan krijg je de spanning in MPa waarbij de lijm brak.',
         },
         {
           q: 'De lijn staat 40 minuten stil. De open tijd van de 2K-lijm is 20 minuten. Wat moet er gebeuren voordat je verder gaat?',
-          options: ['Niets, de lijm in het vat is nog goed', 'De robotsnelheid verhogen', 'De menger uitspuiten of vervangen, want de lijm erin is aan het uitharden', 'De delen langer in de oven laten'],
-          answer: 'De menger uitspuiten of vervangen, want de lijm erin is aan het uitharden',
+          options: [
+            'Gewoon doorgaan, want de lijm in het vat is nog goed',
+            'De robotsnelheid verhogen om de tijd in te halen',
+            'De menger uitspuiten of vervangen, want de lijm erin hardt uit',
+            'De delen langer in de oven laten zitten na het lijmen',
+          ],
+          answer: 'De menger uitspuiten of vervangen, want de lijm erin hardt uit',
           why: 'In de menger zit al gemengde lijm; na de open tijd hecht die niet meer goed.',
         },
         {
           q: 'Een breukvlak toont lijm op beide delen. Wat betekent dat?',
-          options: ['Cohesieve breuk: de hechting was goed, de lijm zelf brak', 'Adhesieve breuk: de voorbehandeling faalde', 'De lijm was niet uitgehard', 'Er zat te weinig lijm in'],
-          answer: 'Cohesieve breuk: de hechting was goed, de lijm zelf brak',
+          options: [
+            'Cohesieve breuk: de lijm zelf brak',
+            'Adhesieve breuk: de voorbehandeling faalde',
+            'De lijm was nog niet helemaal uitgehard',
+            'Er zat te weinig lijm in de naad',
+          ],
+          answer: 'Cohesieve breuk: de lijm zelf brak',
           why: 'Lijm op beide kanten betekent dat de breuk door de lijm liep, niet langs een oppervlak.',
+        },
+        {
+          q: 'Wat hoort bij goede voorbehandeling van een lijmvlak? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het lijmvlak met de vingers gladstrijken',
+            'Ontvetten met een reiniger',
+            'De olie van het persen laten zitten',
+            'Een primer of plasma op kunststof of aluminium',
+          ],
+          answers: ['Ontvetten met een reiniger', 'Een primer of plasma op kunststof of aluminium'],
+          why: 'Je ontvet, ruwt eventueel op en gebruikt bij kunststof of aluminium een primer of plasma. Olie en vingerafdrukken zorgen juist voor een slechte hechting.',
+        },
+        {
+          q: 'Waarom hardt lijm in de menger uit als de lijn langer stilstaat dan de open tijd?',
+          options: [
+            'De menger wordt te warm van de pomp',
+            'Hars en harder zijn gemengd en reageren door',
+            'De lijm droogt uit zoals verf in de lucht',
+            'De statische menger remt de reactie niet af',
+          ],
+          answer: 'Hars en harder zijn gemengd en reageren door',
+          why: 'Zodra hars en harder in de menger zijn gemengd, loopt de reactie. Staat de lijn stil, dan gaat die door in de menger totdat de lijm vastzit.',
+        },
+        {
+          q: 'Waarom weeg je naast een camera ook een proefrups per ploeg?',
+          options: [
+            'De camera ziet de vorm, maar niet de hoeveelheid lijm',
+            'De camera kan geen lijm zien omdat die doorzichtig is',
+            'Wegen is goedkoper dan een camera onderhouden',
+            'De norm schrijft een weegschaal naast de camera voor',
+          ],
+          answer: 'De camera ziet de vorm, maar niet de hoeveelheid lijm',
+          why: 'Een camera meet de vorm van de rups aan de buitenkant. Een rups die dunner of luchtiger is dan voorgeschreven kan er normaal uitzien, en alleen het gewicht laat zien hoeveel erin zit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Cohesieve breuk', 'Lijm op beide delen: de hechting was goed'],
+            ['Adhesieve breuk', 'Een kale kant: voorbehandeling of vuil'],
+            ['Open tijd', 'De tijd waarin de delen op elkaar moeten'],
+            ['Purge', 'Eerst een stuk lijm wegspuiten voor het doseren'],
+          ],
+          why: 'Cohesieve breuk betekent goede hechting, adhesieve breuk een slechte voorbehandeling. De open tijd is de tijd om te voegen en purgen spuit eerst gemengde lijm weg.',
         },
       ],
       situation: {
@@ -3465,11 +3752,26 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsmanager in 60 seconden uit wat het breukvlak van een lijmverbinding je vertelt.',
       terms: [
-        { term: 'Voorbehandeling', def: 'Het lijmvlak klaarmaken: ontvetten, opruwen, primer of plasma, zodat de lijm hecht.' },
-        { term: 'Statische menger', def: 'Buisje met schroefvormige elementen dat hars en harder van een 2K-lijm vlak voor het opbrengen mengt.' },
-        { term: 'Open tijd', def: 'De tijd na het mengen of opbrengen waarin de delen nog op elkaar moeten om goed te hechten.' },
-        { term: 'Rups', def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd.' },
-        { term: 'Cohesieve breuk', def: 'Breuk door de lijm zelf, met lijm op beide delen: teken dat de hechting goed was.' },
+        {
+          term: 'Voorbehandeling',
+          def: 'Het lijmvlak klaarmaken: ontvetten, opruwen, primer of plasma, zodat de lijm hecht.',
+        },
+        {
+          term: 'Statische menger',
+          def: 'Buisje met schroefvormige elementen dat hars en harder van een 2K-lijm vlak voor het opbrengen mengt.',
+        },
+        {
+          term: 'Open tijd',
+          def: 'De tijd na het mengen of opbrengen waarin de delen nog op elkaar moeten om goed te hechten.',
+        },
+        {
+          term: 'Rups',
+          def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd.',
+        },
+        {
+          term: 'Cohesieve breuk',
+          def: 'Breuk door de lijm zelf, met lijm op beide delen: teken dat de hechting goed was.',
+        },
       ],
     },
     {
@@ -3481,49 +3783,172 @@ export default {
       pre: [
         {
           q: 'Hoe weet je in productie, zonder door te zagen, of een zelfponsende klinknagel goed zit?',
-          options: ['Aan de kleur van de kop', 'Uit de kracht-wegcurve die het gereedschap bij elke nagel vastlegt', 'Dat kun je niet weten', 'Door er met een tang aan te trekken'],
+          options: [
+            'Aan de kleur van de kop',
+            'Uit de kracht-wegcurve die het gereedschap bij elke nagel vastlegt',
+            'Dat kun je niet weten',
+            'Door er met een tang aan te trekken',
+          ],
           answer: 'Uit de kracht-wegcurve die het gereedschap bij elke nagel vastlegt',
           why: 'Een goede verbinding geeft een vaste curvevorm; de besturing vergelijkt elke curve met een venster.',
         },
       ],
-      teach: [
-        'Een blindklinknagel is een holle nagel met een doorn (mandrel) erin. Je steekt hem door een voorgeboord gat en trekt de doorn terug: de achterkant stuikt op tot een kraag, en bij een vaste kracht breekt de doorn af. Ideaal als je maar bij één kant kunt, zoals bij kokerprofielen.\n\nDe kwaliteit hangt af van het gat, de maat en de braam (de scherpe boorrand), en van de klemdikte, de totale dikte van de platen: die moet binnen het bereik van de nagel vallen, anders zit hij los.',
-        'Een zelfponsende klinknagel snijdt door de bovenste plaat en spreidt uit in de onderste, zonder die te doorboren. In een doorgezaagde en geëtste verbinding, een macroslijp (cross-section), beoordeel je drie maten. De kophoogte: hoe ver de kop boven of onder het plaatoppervlak ligt. De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt. En de restdikte van de onderste plaat onder de nagel.\n\nDe insluiting bepaalt vooral de sterkte; kophoogte en restdikte vooral de corrosie.',
-        'Zagen kan maar een paar keer per ploeg. Daarom legt het gereedschap bij elke nagel de kracht-wegcurve vast: de perskracht tegen de afgelegde weg van de stempel. Een goede verbinding heeft een vaste vorm: snijden, uitspreiden in de matrijs (die), het gevormde aambeeld eronder, en een steile stijging aan het eind.\n\nDe besturing legt elke curve over een venster: een band rond de goede curves uit de validatie. Valt een curve erbuiten, dan stopt de cel of gaat het deel naar een herstelplek.',
-        'Clinchen bewaak je net zo. Daarnaast meet je de bodemdikte: hoe dun de knoop onderin is geperst, de standaardcontrole van een clinchpunt zonder het te breken.\n\nKruipt het gemiddelde langzaam weg, dan is dat meestal slijtage van stempel of matrijs, of een nieuwe partij plaat met een andere dikte of hardheid. Behandel die trend zoals een regelkaart in SPC: grijp in voordat hij de grens raakt, niet erna.',
+      parts: [
+        {
+          id: 'blind',
+          title: 'Blindklinknagels',
+          teach: [
+            'Een blindklinknagel is een holle nagel met een doorn (mandrel) erin. Je steekt hem door een voorgeboord gat en trekt de doorn terug: de achterkant stuikt op tot een kraag, en bij een vaste kracht breekt de doorn af. Ideaal als je maar bij één kant kunt, zoals bij kokerprofielen.\n\nDe kwaliteit hangt af van het gat, de maat en de braam (de scherpe boorrand), en van de klemdikte, de totale dikte van de platen: die moet binnen het bereik van de nagel vallen, anders zit hij los.',
+          ],
+          why: [
+            'De doorn trekt de achterkant van de holle nagel tot een kraag en breekt bij een vaste kracht af. Past de plaatdikte niet in het bereik van de nagel, dan vormt de kraag niet goed en zit hij los.',
+          ],
+          simpler: [
+            'Een paraplu gaat aan de andere kant open als je de stok in hem duwt. Een blindklinknagel zet zijn achterkant open als je de doorn terugtrekt, zodat je alleen aan de voorkant hoeft te komen. Past de nagel niet bij de dikte, dan zit hij los.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'section',
+          title: 'De macroslijp: drie maten',
+          teach: [
+            'Een zelfponsende klinknagel snijdt door de bovenste plaat en spreidt uit in de onderste, zonder die te doorboren. In een doorgezaagde en geëtste verbinding, een macroslijp (cross-section), beoordeel je drie maten. De kophoogte: hoe ver de kop boven of onder het plaatoppervlak ligt. De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt. En de restdikte van de onderste plaat onder de nagel.\n\nDe insluiting bepaalt vooral de sterkte; kophoogte en restdikte vooral de corrosie.',
+          ],
+          why: [
+            'De uitgespreide poot haakt in de onderste plaat en houdt de platen vast, dus de insluiting bepaalt de sterkte. De kophoogte en de restdikte bepalen vooral of er water bij kan, dus de corrosie.',
+          ],
+          simpler: [
+            'Een muurplug spreidt zich uit in het gat in de muur en houdt de schroef vast, dus hoe ver hij uitspreidt bepaalt hoe goed hij vasthoudt. Bij een nagel is dat de insluiting. De hoogte van de kop en de dikte eronder vertellen vooral of er water bij kan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'curve',
+          title: 'De kracht-wegcurve bewaakt elke nagel',
+          teach: [
+            'Zagen kan maar een paar keer per ploeg. Daarom legt het gereedschap bij elke nagel de kracht-wegcurve vast: de perskracht tegen de afgelegde weg van de stempel. Een goede verbinding heeft een vaste vorm: snijden, uitspreiden in de matrijs (die), het gevormde aambeeld eronder, en een steile stijging aan het eind.\n\nDe besturing legt elke curve over een venster: een band rond de goede curves uit de validatie. Valt een curve erbuiten, dan stopt de cel of gaat het deel naar een herstelplek.',
+          ],
+          why: [
+            'Elke fase van het zetten, snijden, uitspreiden en aandrukken, geeft een eigen stuk in de curve. Een fout in de plaat, de matrijs of de dikte vervormt dat stuk, dus een curve buiten het venster wijst op een slechte nagel.',
+          ],
+          simpler: [
+            'Een hartmonitor in het ziekenhuis laat een vast patroon zien als het hart gezond klopt. Wijkt het patroon af, dan grijpt een verpleegkundige in. Zo legt de curve elke nagel over een venster, en gaat het deel naar herstel als de curve eruit valt.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'trend',
+          title: 'Clinchen en de bodemdikte',
+          teach: [
+            'Clinchen bewaak je net zo. Daarnaast meet je de bodemdikte: hoe dun de knoop onderin is geperst, de standaardcontrole van een clinchpunt zonder het te breken.\n\nKruipt het gemiddelde langzaam weg, dan is dat meestal slijtage van stempel of matrijs, of een nieuwe partij plaat met een andere dikte of hardheid. Behandel die trend zoals een regelkaart in SPC: grijp in voordat hij de grens raakt, niet erna.',
+          ],
+          why: [
+            'Stempel en matrijs slijten langzaam, dus de knoop wordt bij elk punt een beetje minder diep geperst. Het gemiddelde van de bodemdikte kruipt dan weg, en dat zie je voordat een punt buiten de grens valt.',
+          ],
+          simpler: [
+            'Een schoenzool slijt langzaam: je merkt het aan de dikte en je vervangt hem voordat er een gat in komt. Zo meet je de bodemdikte van een clinchpunt, en je grijpt in op het langzame wegkruipen voordat de grens wordt geraakt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'tailgate',
+          title: 'Een achterklep met stijgende kracht',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een cel zet zelfponsende klinknagels in een aluminium achterklep. Het venster voor de eindkracht is 36 tot 44 kN, bepaald in de validatie. Sinds de laatste matrijswissel stijgt het gemiddelde met zo’n 0,4 kN per 1.000 nagels; nu staat het op 42,8 kN. De cel zet 3.000 nagels per ploeg.',
+            ask: 'Na hoeveel nagels raakt het gemiddelde de bovengrens, en wat doe je nu al?',
+            reveal: '(44 − 42,8) / 0,4 = 3, dus 3 × 1.000 = 3.000 nagels: binnen één ploeg. De losse curves spreiden rond het gemiddelde, dus de eerste afkeur komt nog eerder. Wat je nu doet: matrijs en stempel inspecteren, de plaatpartij en dikte checken, een macroslijp maken om kophoogte en insluiting te zien, en vastleggen na hoeveel nagels de matrijs gewisseld wordt.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel zet zelfponsende klinknagels in een aluminium achterklep. Het venster voor de eindkracht is 36 tot 44 kN, bepaald in de validatie. Sinds de laatste matrijswissel stijgt het gemiddelde met zo’n 0,4 kN per 1.000 nagels; nu staat het op 42,8 kN. De cel zet 3.000 nagels per ploeg.',
-        ask: 'Na hoeveel nagels raakt het gemiddelde de bovengrens, en wat doe je nu al?',
-        reveal: '(44 − 42,8) / 0,4 = 3, dus 3 × 1.000 = 3.000 nagels: binnen één ploeg. De losse curves spreiden rond het gemiddelde, dus de eerste afkeur komt nog eerder. Wat je nu doet: matrijs en stempel inspecteren, de plaatpartij en dikte checken, een macroslijp maken om kophoogte en insluiting te zien, en vastleggen na hoeveel nagels de matrijs gewisseld wordt.',
-      },
       said: 'Wat engineers zeggen: “De curves kruipen naar de bovenkant van het venster. Voordat de cel gaat stoppen: maak een macroslijp en kijk naar die matrijs.”',
       recall: [
         {
-          q: 'Venster eindkracht 30 tot 38 kN. Het gemiddelde staat op 35,5 kN en stijgt 0,5 kN per 1.000 nagels. Na hoeveel nagels raakt het gemiddelde de bovengrens?',
-          number: 5000,
-          tolerance: 50,
-          unit: 'nagels',
-          why: '(38 − 35,5) / 0,5 = 5; 5 × 1.000 = 5.000 nagels.',
+          q: 'De bodemdikte van clinchpunten kruipt langzaam weg, nog binnen de grens. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Slijtage van stempel of matrijs, of een nieuwe partij plaat',
+            'Een te hoge temperatuur van het clinchgereedschap',
+            'De klemdikte van de blindklinknagels past niet',
+            'Een verkeerde kleur van de coating op de plaat',
+          ],
+          answer: 'Slijtage van stempel of matrijs, of een nieuwe partij plaat',
+          why: 'Een langzame trend wijst op iets dat langzaam verandert: slijtage van stempel of matrijs, of plaat met een andere dikte of hardheid. Een plotselinge sprong wijst eerder op een enkele fout.',
         },
         {
           q: 'Welke maat in de macroslijp van een zelfponsende klinknagel bepaalt vooral de sterkte?',
-          options: ['De kophoogte', 'De kleur van de coating', 'De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt', 'De lengte van de nagel'],
-          answer: 'De insluiting: hoe ver de uitgespreide poot in de onderste plaat haakt',
+          options: [
+            'De kophoogte boven het plaatoppervlak',
+            'De kleur van de coating op de nagelkop',
+            'De insluiting van de uitgespreide poot',
+            'De lengte van de nagel voor het zetten',
+          ],
+          answer: 'De insluiting van de uitgespreide poot',
           why: 'De insluiting is het mechanische haakje dat de platen bij elkaar houdt; kophoogte en restdikte gaan vooral over corrosie.',
         },
         {
           q: 'Een blindklinknagel zit los na het zetten. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['De doorn brak te vroeg door vocht', 'De klemdikte valt buiten het bereik van de nagel, of het gat is te groot', 'De nagel is te sterk', 'Het gereedschap was te koud'],
-          answer: 'De klemdikte valt buiten het bereik van de nagel, of het gat is te groot',
+          options: [
+            'De doorn brak te vroeg door vocht in het gat',
+            'De klemdikte past niet, of het gat is te ruim',
+            'De nagel is te sterk voor de plaatdikte',
+            'Het gereedschap was te koud om te klinken',
+          ],
+          answer: 'De klemdikte past niet, of het gat is te ruim',
           why: 'Elke blindklinknagel heeft een klembereik; daarbuiten vormt de kraag zich niet goed tegen de plaat.',
         },
         {
-          q: 'Wat doet de besturing met een kracht-wegcurve die buiten het venster valt?',
-          options: ['Niets, de curve wordt alleen bewaard', 'Het deel tegenhouden: de cel stopt of stuurt het naar een herstelplek', 'Automatisch de kracht verhogen', 'De volgende nagel overslaan'],
-          answer: 'Het deel tegenhouden: de cel stopt of stuurt het naar een herstelplek',
+          q: 'Een kracht-wegcurve van een nagel valt buiten het venster. Hoe gaat de besturing daarmee om?',
+          options: [
+            'De curve gewoon bewaren en het deel laten doorgaan',
+            'Het deel tegenhouden: stoppen of naar herstel',
+            'Automatisch de perskracht van de cel verhogen',
+            'De volgende nagel in het deel overslaan',
+          ],
+          answer: 'Het deel tegenhouden: stoppen of naar herstel',
           why: 'Een curve buiten het venster wijst op een mogelijk foute verbinding; die mag niet ongezien verder.',
+        },
+        {
+          q: 'Wat hoort bij procesbewaking van zelfponsende klinknagels? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De kophoogte van de nagels met het oog schatten',
+            'De kracht-wegcurve van de nagels vastleggen',
+            'Een nagel per ploeg doorzagen en dan stoppen',
+            'De curves over een venster uit de validatie leggen',
+          ],
+          answers: [
+            'De kracht-wegcurve van de nagels vastleggen',
+            'De curves over een venster uit de validatie leggen',
+          ],
+          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets.',
+        },
+        {
+          q: 'De eindkracht van zelfponsende nagels kruipt dagen achtereen omhoog, nog binnen het venster. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'Matrijs en stempel inspecteren voordat de grens wordt geraakt',
+            'Wachten tot de eerste curve buiten het venster valt',
+            'Het venster verruimen zodat er ruimte is',
+            'De nagels sneller zetten om te compenseren',
+          ],
+          answer: 'Matrijs en stempel inspecteren voordat de grens wordt geraakt',
+          close: 'Wachten tot de eerste curve buiten het venster valt',
+          why: 'Een trend is een waarschuwing, want slijtage gaat door tot de grens is geraakt. Grijp je nu in, dan krijg je geen afkeur, terwijl wachten dat wel oplevert.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maat aan wat hij zegt.',
+          kind: 'match',
+          pairs: [
+            ['Kophoogte', 'Hoe ver de kop boven of onder de plaat ligt'],
+            ['Insluiting', 'Hoe ver de poot in de onderste plaat haakt'],
+            ['Restdikte', 'De dikte van de onderste plaat onder de nagel'],
+            ['Bodemdikte', 'Hoe dun de clinchknoop is geperst'],
+          ],
+          why: 'Kophoogte is de ligging van de kop, insluiting het haken van de poot, restdikte wat er onder de nagel overblijft en bodemdikte hoe dun de clinchknoop is.',
         },
       ],
       situation: {
@@ -3538,16 +3963,30 @@ export default {
       },
       sayIt: 'Leg een productieleider in 60 seconden uit wat een kracht-wegcurve bij klinken laat zien.',
       terms: [
-        { term: 'Blindklinknagel', def: 'Holle nagel met een doorn die je vanaf één kant zet; de doorn breekt af bij een vaste kracht.' },
-        { term: 'Kophoogte', def: 'Hoe ver de kop van een klinknagel boven of onder het plaatoppervlak ligt.' },
-        { term: 'Insluiting', def: 'Hoe ver de uitgespreide poot van een zelfponsende klinknagel in de onderste plaat haakt; bepaalt vooral de sterkte.' },
-        { term: 'Kracht-wegcurve', def: 'Perskracht tegen de weg van de stempel, bij elke nagel of elk clinchpunt vastgelegd en vergeleken met een venster.' },
-        { term: 'Bodemdikte', def: 'De dikte van de clinchknoop onderin; de standaardcontrole van een clinchpunt zonder het te breken.' },
+        {
+          term: 'Blindklinknagel',
+          def: 'Holle nagel met een doorn die je vanaf één kant zet; de doorn breekt af bij een vaste kracht.',
+        },
+        {
+          term: 'Kophoogte',
+          def: 'Hoe ver de kop van een klinknagel boven of onder het plaatoppervlak ligt.',
+        },
+        {
+          term: 'Insluiting',
+          def: 'Hoe ver de uitgespreide poot van een zelfponsende klinknagel in de onderste plaat haakt; bepaalt vooral de sterkte.',
+        },
+        {
+          term: 'Kracht-wegcurve',
+          def: 'Perskracht tegen de weg van de stempel, bij elke nagel of elk clinchpunt vastgelegd en vergeleken met een venster.',
+        },
+        {
+          term: 'Bodemdikte',
+          def: 'De dikte van de clinchknoop onderin; de standaardcontrole van een clinchpunt zonder het te breken.',
+        },
       ],
     },
     {
       id: 'eng.joining.choosejoint',
-      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.' }],
       gist: 'Twee verschillende metalen in een natte omgeving geven galvanische corrosie; kies de verbinding ook op demontage en kosten per jaar.',
       figure: 'eng.joining.rivet',
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
@@ -3559,37 +3998,114 @@ export default {
           why: 'Aluminium is minder edel dan staal; het lost op als anode van de batterij die de twee samen vormen.',
         },
       ],
-      teach: [
-        'Bij een multimateriaalontwerp, staal, aluminium, kunststof en koolstofvezel door elkaar, valt lassen vaak af. Dan blijven lijmen, klinken, clinchen, schroeven en bouten over, of combinaties daarvan.\n\nDe eerste vraag is altijd: welke materialen raken elkaar, en komt er vocht bij? Twee metalen die elkaar raken in een natte omgeving vormen een batterij. Het minst edele metaal, dat het makkelijkst corrodeert, lost op: galvanische corrosie.',
-        'De spanningsreeks rangschikt metalen van onedel naar edel. Aluminium staat onder staal, en staal onder roestvast staal en koolstofvezel. Hoe verder uit elkaar, hoe sterker de aantasting.\n\nOok de oppervlakken tellen: een kleine anode (het metaal dat oplost) tegen een grote kathode (het edelere metaal) is het slechtst. Een stalen nagel in een grote aluminium plaat valt mee; een aluminium nagel in een grote stalen plaat niet. Remedies: een isolerende lijmlaag ertussen, gecoate klinknagels, afdichten, en het ontwerp droog houden.',
-        'Demontage telt steeds zwaarder. De Europese richtlijn voor afgedankte auto’s (2000/53/EG) eist dat 95% van het gewicht hergebruikt of nuttig toegepast wordt, en 85% hergebruikt of gerecycled. Verlijmd aluminium en staal zijn lastig te scheiden en vervuilen elkaars schroot.\n\nEn voor service: wat moet een monteur los kunnen halen? Een vloeiboorschroef, een schroef die vanaf één kant zijn eigen gat en draad vormt, kan eruit. Een lijmnaad niet.',
-        'Kosten: weeg per verbinding de investering, de cyclustijd, de verbruiksdelen en de controle. Een laspunt heeft geen verbruiksdeel; een klinknagel of schroef wel, en bij honderden per product en tienduizenden producten per jaar tikt dat aan.\n\nLijm geeft stijfheid en afdichting, maar vraagt een oven of wachttijd, ruimte en een rupscontrole. Een manager vraagt: welke materialen raken elkaar, wat moet los, wat kost het per jaar, en hoe controleren we het in serie?',
+      parts: [
+        {
+          id: 'multi',
+          title: 'Als lassen afvalt',
+          teach: [
+            'Bij een multimateriaalontwerp, staal, aluminium, kunststof en koolstofvezel door elkaar, valt lassen vaak af. Dan blijven lijmen, klinken, clinchen, schroeven en bouten over, of combinaties daarvan.\n\nDe eerste vraag is altijd: welke materialen raken elkaar, en komt er vocht bij? Twee metalen die elkaar raken in een natte omgeving vormen een batterij. Het minst edele metaal, dat het makkelijkst corrodeert, lost op: galvanische corrosie.',
+          ],
+          why: [
+            'Lassen smelt metaal tegen metaal, en dat lukt alleen bij verwante materialen. Staal, aluminium, kunststof en koolstofvezel smelten bij heel verschillende temperaturen of niet, dus verbind je ze zonder smelten.',
+          ],
+          simpler: [
+            'Een houten klomp en een glazen vaas kun je niet aan elkaar smelten, maar wel lijmen of vastschroeven. Zo gaat het met staal naast koolstofvezel of kunststof: lassen lukt niet, dus kies je lijm, nagels of bouten, of een combinatie.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'galvanic',
+          title: 'Galvanische corrosie',
+          teach: [
+            'De spanningsreeks rangschikt metalen van onedel naar edel. Aluminium staat onder staal, en staal onder roestvast staal en koolstofvezel. Hoe verder uit elkaar, hoe sterker de aantasting.\n\nOok de oppervlakken tellen: een kleine anode (het metaal dat oplost) tegen een grote kathode (het edelere metaal) is het slechtst. Een stalen nagel in een grote aluminium plaat valt mee; een aluminium nagel in een grote stalen plaat niet. Remedies: een isolerende lijmlaag ertussen, gecoate klinknagels, afdichten, en het ontwerp droog houden.',
+          ],
+          why: [
+            'Twee verschillende metalen met vocht ertussen vormen een batterij: het onedelste lost op. Staat dat metaal klein tegen een groot edeler vlak, dan loopt alle stroom over weinig oppervlak en gaat het snel.',
+          ],
+          simpler: [
+            'Een spijker en een koperen munt in een citroen maken samen een kleine batterij, en de spijker lost langzaam op. Zo gedraagt aluminium zich naast staal in een natte omgeving, en het gaat het snelst als het aluminium maar een klein stukje is.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'end',
+          title: 'Demontage en recycling',
+          teach: [
+            'Demontage telt steeds zwaarder. De Europese richtlijn voor afgedankte auto’s (2000/53/EG) eist dat 95% van het gewicht hergebruikt of nuttig toegepast wordt, en 85% hergebruikt of gerecycled. Verlijmd aluminium en staal zijn lastig te scheiden en vervuilen elkaars schroot.\n\nEn voor service: wat moet een monteur los kunnen halen? Een vloeiboorschroef, een schroef die vanaf één kant zijn eigen gat en draad vormt, kan eruit. Een lijmnaad niet.',
+          ],
+          why: [
+            'Verlijmde delen laten niet los, dus bij recycling moeten ze samen in de shredder en vervuilen metalen elkaars schroot. Een schroef die je terugdraait, laat de delen heel en zuiver scheiden.',
+          ],
+          simpler: [
+            'Een kauwgompje onder een tafel laat zich niet meer schoon van het hout halen, terwijl je een gewone schroef met een schroevendraaier weghaalt. Zo moeten verlijmde delen aan het eind van de levensduur samen worden vermalen, en dat vervuilt het schroot.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'Kosten per jaar',
+          teach: [
+            'Kosten: weeg per verbinding de investering, de cyclustijd, de verbruiksdelen en de controle. Een laspunt heeft geen verbruiksdeel; een klinknagel of schroef wel, en bij honderden per product en tienduizenden producten per jaar tikt dat aan.\n\nLijm geeft stijfheid en afdichting, maar vraagt een oven of wachttijd, ruimte en een rupscontrole. Een manager vraagt: welke materialen raken elkaar, wat moet los, wat kost het per jaar, en hoe controleren we het in serie?',
+          ],
+          why: [
+            'Een klein bedrag per stuk wordt een groot bedrag als het in elk product zit en je veel producten per jaar maakt. Verbruiksdelen, cyclustijd en controle tellen dus mee naast de aanschaf.',
+          ],
+          simpler: [
+            'Een muntje per kopje koffie lijkt niets, maar bij een koffieautomaat in een groot kantoor loopt het in een jaar flink op. Zo telt het prijsje van een klinknagel mee, omdat er zoveel van worden gebruikt.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.choosejoint.questions',
+              alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'floor',
+          title: 'Een vloer van aluminium op staal',
+          example: {
+            kind: 'faded',
+            text: 'Een maker van elektrische bestelbussen kiest de verbinding voor een nieuwe vloer van aluminium op staal. Neem aan: 400 verbindingspunten per vloer, 60.000 vloeren per jaar en deze prijzen. Optie A: zelfponsende klinknagels van € 0,06 per stuk. Optie B: vloeiboorschroeven van € 0,15 per stuk, te zetten vanaf één kant en los te halen voor reparatie. Beide met een lijmlaag ertussen tegen corrosie.',
+            ask: 'Wat kosten de verbruiksdelen per jaar bij A en B, en wat weeg je naast dat verschil?',
+            reveal: 'A kost aan verbruiksdelen zo’n € 1,4 miljoen per jaar, B zo’n € 3,6 miljoen: een verschil van ruim € 2 miljoen per jaar. Daartegenover: B kan vanaf één kant, wat de opspanning eenvoudiger kan maken, en een schade is te repareren. Vraag ook naar cyclustijd per punt, investering en controle. Een gangbare keuze: A als basis, B alleen waar toegang of reparatie het echt vraagt.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een maker van elektrische bestelbussen kiest de verbinding voor een nieuwe vloer van aluminium op staal. Neem aan: 400 verbindingspunten per vloer, 60.000 vloeren per jaar en deze prijzen. Optie A: zelfponsende klinknagels van € 0,06 per stuk. Optie B: vloeiboorschroeven van € 0,15 per stuk, te zetten vanaf één kant en los te halen voor reparatie. Beide met een lijmlaag ertussen tegen corrosie.',
-        ask: 'Wat kosten de verbruiksdelen per jaar bij A en B, en wat weeg je naast dat verschil?',
-        reveal: 'A: 400 × € 0,06 × 60.000 = € 1.440.000. B: 400 × € 0,15 × 60.000 = € 3.600.000. Verschil: € 2,16 miljoen per jaar. Daartegenover: B kan vanaf één kant, wat de opspanning eenvoudiger kan maken, en een schade is te repareren. Vraag ook naar cyclustijd per punt, investering en controle. Een gangbare keuze: A als basis, B alleen waar toegang of reparatie het echt vraagt.',
-      },
       said: 'Wat engineers zeggen: “Staal op aluminium zonder lijmlaag ertussen? Dan zit er na een paar winters corrosie in de vloer. En zet schroeven alleen waar je er maar van één kant bij kunt.”',
       recall: [
         {
-          q: 'Een product heeft 250 klinknagels van € 0,08. Er worden 40.000 producten per jaar gemaakt. Wat kosten de nagels per jaar, in euro?',
-          number: 800000,
-          tolerance: 1000,
-          unit: '€',
-          why: '250 × € 0,08 = € 20 per product; × 40.000 = € 800.000.',
+          q: 'Een product heeft honderden klinknagels van enkele cent en er worden tienduizenden per jaar gemaakt. Waarom is dat toch een grote kostenpost?',
+          options: [
+            'Kleine bedragen per stuk tellen op bij zoveel stuks',
+            'Klinknagels worden duurder naarmate je er meer gebruikt',
+            'Klinknagels moeten jaarlijks opnieuw gekeurd worden',
+            'De prijs per nagel stijgt bij hogere productietempo’s',
+          ],
+          answer: 'Kleine bedragen per stuk tellen op bij zoveel stuks',
+          why: 'Het aantal nagels per product maal het aantal producten maakt van een paar cent een groot jaarbedrag. Daarom weeg je de verbruiksdelen per jaar mee in de keuze.',
         },
         {
           q: 'Welke combinatie geeft in een natte omgeving het grootste corrosierisico?',
-          options: ['Een stalen nagel in een grote aluminium plaat', 'Een kleine aluminium nagel in een grote stalen plaat', 'Twee stalen platen met een stalen bout', 'Aluminium op aluminium met lijm'],
+          options: [
+            'Een stalen nagel in een grote aluminium plaat',
+            'Een kleine aluminium nagel in een grote stalen plaat',
+            'Twee stalen platen met een stalen bout',
+            'Aluminium op aluminium met lijm',
+          ],
           answer: 'Een kleine aluminium nagel in een grote stalen plaat',
           why: 'Een kleine anode tegen een grote kathode lost snel op; hier is de aluminium nagel de anode.',
         },
         {
           q: 'Waarom zijn verlijmde verbindingen van aluminium en staal lastig aan het eind van de levensduur?',
-          options: ['Ze zijn te zwaar', 'De metalen zijn moeilijk te scheiden en vervuilen elkaars schroot', 'Lijm is giftig', 'Ze roesten niet'],
-          answer: 'De metalen zijn moeilijk te scheiden en vervuilen elkaars schroot',
+          options: [
+            'De verbindingen zijn te zwaar om te recyclen',
+            'Ze zijn lastig te scheiden en vervuilen het schroot',
+            'De lijm is giftig voor mensen in de fabriek',
+            'De verbindingen roesten niet en blijven te lang goed',
+          ],
+          answer: 'Ze zijn lastig te scheiden en vervuilen het schroot',
           why: 'Recycling vraagt zuivere stromen; vastgelijmde mengsels maken dat lastig.',
         },
         {
@@ -3597,6 +4113,53 @@ export default {
           options: ['Constructielijm', 'Puntlassen', 'Clinchen', 'Vloeiboorschroeven'],
           answer: 'Vloeiboorschroeven',
           why: 'Ze vormen vanaf één kant hun eigen gat en draad, en je kunt ze eruit draaien.',
+        },
+        {
+          q: 'Wat helpt tegen galvanische corrosie tussen aluminium en staal? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De metalen zonder laag direct tegen elkaar drukken',
+            'Een isolerende lijmlaag ertussen leggen',
+            'Een aluminium nagel in een grote stalen plaat gebruiken',
+            'Het ontwerp droog houden en afdichten',
+          ],
+          answers: ['Een isolerende lijmlaag ertussen leggen', 'Het ontwerp droog houden en afdichten'],
+          why: 'Een isolerende laag en een droog, afgedicht ontwerp nemen het vocht of het contact weg. Een kleine aluminium nagel in grote stalen plaat is juist het slechtste geval.',
+        },
+        {
+          q: 'Een ontwerper vergelijkt twee verbindingen op de prijs van het verbruiksdeel. Welke vraag mag niet ontbreken?',
+          options: [
+            'Welke kleur het verbruiksdeel in de doos heeft',
+            'De cyclustijd, investering en controle per punt',
+            'Hoeveel de doos met verbruiksdelen in het magazijn weegt',
+            'Of het verbruiksdeel in de catalogus staat',
+          ],
+          answer: 'De cyclustijd, investering en controle per punt',
+          why: 'De prijs van het verbruiksdeel is maar een deel van de kosten. Cyclustijd, investering en controle per punt kunnen een goedkoper stuk toch duurder maken.',
+        },
+        {
+          q: 'Waarom valt lassen bij een mix van staal, aluminium en kunststof vaak af?',
+          options: [
+            'Het is te duur voor kleine series van een product',
+            'Ze smelten bij te verschillende temperaturen',
+            'Lassers mogen volgens de norm niet met kunststof werken',
+            'Lassen werkt het best op gecoate staalplaat',
+          ],
+          answer: 'Ze smelten bij te verschillende temperaturen',
+          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium of kunststof ontstaan brosse verbindingen of smelt het ene al ver voordat het andere warm wordt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke eis aan een passende methode.',
+          kind: 'match',
+          pairs: [
+            ['Moet uit elkaar voor service', 'Bouten of vloeiboorschroeven'],
+            ['Gemengde materialen met afdichting', 'Lijm plus klinknagels'],
+            ['Zelfde staal, hoge sterkte, goedkoop', 'Lassen'],
+            ['Snel, zonder warmte, op gecoate plaat', 'Clinchen'],
+          ],
+          why: 'Wat uit elkaar moet krijgt bouten of schroeven, gemengde materialen met afdichting lijm plus nagels, hetzelfde staal wordt gelast en gecoate plaat zonder warmte wordt geclincht.',
         },
       ],
       situation: {
@@ -3611,11 +4174,26 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom de goedkoopste verbinding per stuk niet de goedkoopste keuze hoeft te zijn.',
       terms: [
-        { term: 'Multimateriaalontwerp', def: 'Een product waarin verschillende materialen, zoals staal, aluminium en kunststof, met elkaar verbonden worden.' },
-        { term: 'Galvanische corrosie', def: 'Aantasting van het minst edele metaal als twee metalen elkaar raken in een natte omgeving.' },
-        { term: 'Spanningsreeks', def: 'Rangorde van metalen van onedel naar edel; hoe verder uit elkaar, hoe sterker de galvanische corrosie.' },
-        { term: 'Demontage', def: 'Een product uit elkaar halen voor service, reparatie of recycling.' },
-        { term: 'Vloeiboorschroef', def: 'Schroef die vanaf één kant zijn eigen gat en draad vormt; los te draaien voor reparatie.' },
+        {
+          term: 'Multimateriaalontwerp',
+          def: 'Een product waarin verschillende materialen, zoals staal, aluminium en kunststof, met elkaar verbonden worden.',
+        },
+        {
+          term: 'Galvanische corrosie',
+          def: 'Aantasting van het minst edele metaal als twee metalen elkaar raken in een natte omgeving.',
+        },
+        {
+          term: 'Spanningsreeks',
+          def: 'Rangorde van metalen van onedel naar edel; hoe verder uit elkaar, hoe sterker de galvanische corrosie.',
+        },
+        {
+          term: 'Demontage',
+          def: 'Een product uit elkaar halen voor service, reparatie of recycling.',
+        },
+        {
+          term: 'Vloeiboorschroef',
+          def: 'Schroef die vanaf één kant zijn eigen gat en draad vormt; los te draaien voor reparatie.',
+        },
       ],
     },
     {

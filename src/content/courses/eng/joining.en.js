@@ -3332,22 +3332,98 @@ export default {
       pre: [
         {
           q: 'Why can’t you simply spot weld aluminium to steel?',
-          options: ['It’s too expensive', 'Aluminium doesn’t conduct electricity', 'They form brittle compounds, and aluminium melts far below steel', 'It is allowed but too slow'],
+          options: [
+            'It’s too expensive',
+            'Aluminium doesn’t conduct electricity',
+            'They form brittle compounds, and aluminium melts far below steel',
+            'It is allowed but too slow',
+          ],
           answer: 'They form brittle compounds, and aluminium melts far below steel',
           why: 'Aluminium melts around 660 °C, steel around 1,500 °C, and where they mix they form brittle iron-aluminium crystals.',
         },
       ],
-      teach: [
-        'Structural adhesives are load-bearing glues: epoxies, polyurethanes and acrylics, families of plastic-based glue. They join different materials, such as aluminium to steel, without heat. They also seal out water, damp vibration and spread the load over an area instead of a few points, which helps against fatigue: cracking from loads that repeat millions of times.\n\nThey need clean, degreased surfaces and time to cure (harden). In car body shops, epoxy cures in the paint oven at about 180 °C.',
-        'Glue is strong in shear and weak in peel. Shear: the parts slide along each other and the whole bonded area carries the load. Peel: one edge is pulled open, like peeling a sticker, and the load sits on a thin line.\n\nAnd you cannot see inside a bond. That is what engineers argue about: is it there, is it cured, did it stick? A good question: how do we check every bond in production?',
-        'Rivets. Blind rivets (pop rivets) are set from one side with a hand tool. Self-piercing rivets (SPR) are pressed through the top sheet and flare into the bottom one without a pre-drilled hole: a standard method for aluminium car bodies.\n\nSolid rivets are still used in aircraft. Quality is checked through head height, the force and stroke (how far it pushed) that the tool recorded, and sections sawn through sample joints.',
-        'Clinching: a punch, a hard steel pin, presses the sheets into a shaped die (a mould) below them, forming an interlocking button, like two paper cups pressed into each other. No extra part, no heat, no fumes.\n\nUsed in ventilation ducts, household appliances and car doors. Usually weaker than a spot weld, but cheap, fast and fine with coated or painted sheet.',
-        'How engineers choose. Same material, steel, high strength, cheap: weld. Mixed materials, stiffness in a crash, sealing: adhesive plus rivets, a hybrid joint. Must come apart for service: bolts.\n\nQuestions to ask: does it need to come apart, which materials meet, is the load peel or shear, and how do we check the joint in production?',
+      parts: [
+        {
+          id: 'glue',
+          title: 'Structural adhesive spreads the load',
+          teach: [
+            'Structural adhesives are load-bearing glues: epoxies, polyurethanes and acrylics, families of plastic-based glue. They join different materials, such as aluminium to steel, without heat. They also seal out water, damp vibration and spread the load over an area instead of a few points, which helps against fatigue: cracking from loads that repeat millions of times.\n\nThey need clean, degreased surfaces and time to cure (harden). In car body shops, epoxy cures in the paint oven at about 180 °C.',
+          ],
+          why: [
+            'An adhesive bonds over the whole area, so the force spreads over the surface and not over single points. So there are fewer stress peaks where a fatigue crack can start.',
+          ],
+          simpler: [
+            'Tiles on the floor lie in tile adhesive over the whole area and carry a heavy cupboard, while on single points they would crack. An adhesive bond works that way: the load is spread over the whole area, which spares the material under vibration and knocks.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'peel',
+          title: 'Shear is strong, peel is weak',
+          teach: [
+            'Glue is strong in shear and weak in peel. Shear: the parts slide along each other and the whole bonded area carries the load. Peel: one edge is pulled open, like peeling a sticker, and the load sits on a thin line.\n\nAnd you cannot see inside a bond. That is what engineers argue about: is it there, is it cured, did it stick? A good question: how do we check every bond in production?',
+          ],
+          why: [
+            'In shear the whole bond area works at once. In peel the whole force lands on a thin line at the edge, and the adhesive gives way there first.',
+          ],
+          simpler: [
+            'You do not get a plaster off your skin by pushing it along the skin, but you pull it off easily by lifting a corner and pulling back. In the same way adhesive is strong in shear, where the whole area carries, and weak in peel, where everything sits on the edge.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'rivets',
+          title: 'Rivets without a hole',
+          teach: [
+            'Rivets. Blind rivets (pop rivets) are set from one side with a hand tool. Self-piercing rivets (SPR) are pressed through the top sheet and flare into the bottom one without a pre-drilled hole: a standard method for aluminium car bodies.\n\nSolid rivets are still used in aircraft. Quality is checked through head height, the force and stroke (how far it pushed) that the tool recorded, and sections sawn through sample joints.',
+          ],
+          why: [
+            'A blind rivet flares at the back, so you only need access to one side. A self-piercing rivet cuts through the top sheet itself and hooks into the bottom one, without drilling or heat.',
+          ],
+          simpler: [
+            'You push a split pin through a hole and then bend its legs apart so it stays put. A blind rivet does that at the back, and a self-piercing rivet hooks itself into the bottom sheet in this way without needing a hole.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'clinch',
+          title: 'Clinching: a button in the sheet',
+          teach: [
+            'Clinching: a punch, a hard steel pin, presses the sheets into a shaped die (a mould) below them, forming an interlocking button, like two paper cups pressed into each other. No extra part, no heat, no fumes.\n\nUsed in ventilation ducts, household appliances and car doors. Usually weaker than a spot weld, but cheap, fast and fine with coated or painted sheet.',
+          ],
+          why: [
+            'The punch presses both sheets into a die, so the metal flows sideways and forms a button that hooks together. No extra part or heat is needed, so it is fast and cheap.',
+          ],
+          simpler: [
+            'A press stud snaps shut because the stud hooks into the socket. In clinching a punch presses the sheets together so that they hook into each other, without a stud or rivet. You see it from the small round button on the underside.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'choose',
+          title: 'How engineers choose',
+          teach: [
+            'How engineers choose. Same material, steel, high strength, cheap: weld. Mixed materials, stiffness in a crash, sealing: adhesive plus rivets, a hybrid joint. Must come apart for service: bolts.\n\nQuestions to ask: does it need to come apart, which materials meet, is the load peel or shear, and how do we check the joint in production?',
+          ],
+          why: [
+            'Each joint solves a different problem: welding for strength, adhesive for sealing and mixed materials, bolts for disassembly. So you choose by the requirement that weighs most, and combine when several apply together.',
+          ],
+          simpler: [
+            'A removal man uses tape for boxes, screws for a cupboard that must come apart again and glue for a seam that must stay shut. He chooses per job what weighs most, just like an engineer with a joint.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tray',
+          title: 'A battery tray for a van',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A battery tray for an electric van joins aluminium extrusions (long profiles pushed through a die) to steel crossmembers (the beams across the tray). Welding is out.\n\nThe design: 96 self-piercing rivets spaced 30 mm apart, plus a 14-metre bead (a continuous line) of structural epoxy. The rivets hold the parts while the glue cures in the oven and take the peel at the bead ends; the glue carries the shear and seals out water.\n\nIn production a camera checks every bead for gaps, the riveting tool records force and stroke on every rivet, and one tray per shift is sawn open to check head height and glue coverage.',
+          },
+          ask: ['r6', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A battery tray for an electric van joins aluminium extrusions (long profiles pushed through a die) to steel crossmembers (the beams across the tray). Welding is out.\n\nThe design: 96 self-piercing rivets spaced 30 mm apart, plus a 14-metre bead (a continuous line) of structural epoxy. The rivets hold the parts while the glue cures in the oven and take the peel at the bead ends; the glue carries the shear and seals out water.\n\nIn production a camera checks every bead for gaps, the riveting tool records force and stroke on every rivet, and one tray per shift is sawn open to check head height and glue coverage.',
-      },
       said: 'What engineers say: “Glue’s great in shear, but this joint peels open in a crash, one edge pulled up. Put a rivet at each end of the bead to stop the peel.”',
       recall: [
         {
@@ -3359,21 +3435,85 @@ export default {
         },
         {
           q: 'In which type of loading is an adhesive joint weakest?',
-          options: ['Shear (parts sliding along each other)', 'Compression (pushed together)', 'Peel (one edge pulled open)', 'Uniform tension over the whole area'],
+          options: [
+            'Shear (parts sliding along each other)',
+            'Compression (pushed together)',
+            'Peel (one edge pulled open)',
+            'Uniform tension over the whole area',
+          ],
           answer: 'Peel (one edge pulled open)',
           why: 'Peel concentrates the load on a thin line at the edge of the bond.',
         },
         {
           q: 'What is the main advantage of self-piercing rivets in aluminium car bodies?',
-          options: ['No pre-drilled hole and no heat', 'They are invisible', 'They can be removed easily', 'They need no special tools'],
+          options: [
+            'No pre-drilled hole and no heat',
+            'Rivets are invisible from the outside',
+            'They can be removed easily again',
+            'They can be set with an ordinary hand tool',
+          ],
           answer: 'No pre-drilled hole and no heat',
           why: 'SPR joins aluminium and mixed materials quickly, without heat or drilling.',
         },
         {
           q: 'When do engineers choose bolts over welding or bonding?',
-          options: ['When the joint must be as light as possible', 'When the parts are the same steel', 'When it needs to be sealed', 'When the joint must come apart for service'],
+          options: [
+            'When the joint must be mainly light',
+            'When the parts are the same kind of steel',
+            'When the joint must also seal',
+            'When the joint must come apart for service',
+          ],
           answer: 'When the joint must come apart for service',
           why: 'Bolts are the only one of these you can undo and redo.',
+        },
+        {
+          q: 'A structural adhesive spreads the load over an area instead of over single points. What is the effect of that on fatigue?',
+          options: [
+            'There are fewer stress peaks where a crack can start',
+            'The adhesive gets harder and more brittle under the load',
+            'The load gets bigger because the area is bigger',
+            'The area makes the adhesive more sensitive to vibration',
+          ],
+          answer: 'There are fewer stress peaks where a crack can start',
+          why: 'A crack starts where the stress peaks. If the adhesive spreads the force over the area, those peaks are smaller and it takes much longer for a crack to grow.',
+        },
+        {
+          q: 'Which statements about clinching are true? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'It is stronger than a spot weld',
+            'No extra part is needed for it',
+            'It needs a pre-drilled hole',
+            'It is done without heat',
+          ],
+          answers: ['No extra part is needed for it', 'It is done without heat'],
+          why: 'Clinching presses the sheets into each other, without an extra part, hole or heat. It is usually weaker than a spot weld, but cheap and fast.',
+        },
+        {
+          q: 'A plant wants to join aluminium to steel, and the joint must keep water out and survive a crash. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Adhesive with rivets as a hybrid joint',
+            'A spot weld as a joint of aluminium and steel',
+            'Bolts with a low preload in the joint',
+            'Clinching without adhesive in the joint',
+          ],
+          answer: 'Adhesive with rivets as a hybrid joint',
+          close: 'Clinching without adhesive in the joint',
+          why: 'Aluminium and steel cannot be welded. The adhesive seals and carries the shear, and the rivets hold the parts while the adhesive cures and take up the peel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each joint to its characteristic.',
+          kind: 'match',
+          pairs: [
+            ['Structural adhesive', 'Carries shear and seals'],
+            ['Self-piercing rivet', 'Hooks into the bottom sheet without a pre-drilled hole'],
+            ['Clinching', 'A button that hooks together, without an extra part'],
+            ['Bolts', 'Can come apart again for service'],
+          ],
+          why: 'Adhesive carries shear and seals, a self-piercing rivet hooks without a hole, clinching forms a button without an extra part and bolts can come apart again for service.',
         },
       ],
       situation: {
@@ -3388,64 +3528,211 @@ export default {
       },
       sayIt: 'Explain to a product manager in 60 seconds when engineers choose adhesive, rivets or bolts instead of welding.',
       terms: [
-        { term: 'Structural adhesive', def: 'Load-bearing glue, strong in shear, weak in peel.' },
-        { term: 'Shear', def: 'Load that slides two bonded parts along each other; the whole bond area carries it.' },
-        { term: 'Peel', def: 'Load that pulls a joint open from one edge, so a thin line carries it.' },
-        { term: 'Self-piercing rivets', def: 'Rivets pressed through the top sheet that flare into the bottom one, without a hole.' },
-        { term: 'Clinching', def: 'Joining sheets by pressing them into a die until they form an interlocking button.' },
+        {
+          term: 'Structural adhesive',
+          def: 'Load-bearing glue, strong in shear, weak in peel.',
+        },
+        {
+          term: 'Shear',
+          def: 'Load that slides two bonded parts along each other; the whole bond area carries it.',
+        },
+        {
+          term: 'Peel',
+          def: 'Load that pulls a joint open from one edge, so a thin line carries it.',
+        },
+        {
+          term: 'Self-piercing rivets',
+          def: 'Rivets pressed through the top sheet that flare into the bottom one, without a hole.',
+        },
+        {
+          term: 'Clinching',
+          def: 'Joining sheets by pressing them into a die until they form an interlocking button.',
+        },
       ],
     },
     {
       id: 'eng.joining.adhesives',
-      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Table with two fracture types after a pull test: cohesive failure with adhesive on both parts and adhesive failure with one bare side.' }],
       gist: 'Adhesive only bonds on a clean surface, and with a 2K adhesive the parts must be joined within the open time.',
       figure: 'eng.joining.rivet',
       title: 'Bonding in production: preparation, dispensing, curing',
       pre: [
         {
           q: 'A bonded joint breaks in a test. One part has all the adhesive, the other is bare. What does that tell you?',
-          options: ['The adhesive was too strong', 'Adhesion failed: probably grease, dirt or poor surface preparation', 'The load was too low', 'The bond line was too thick'],
+          options: [
+            'The adhesive was too strong',
+            'Adhesion failed: probably grease, dirt or poor surface preparation',
+            'The load was too low',
+            'The bond line was too thick',
+          ],
           answer: 'Adhesion failed: probably grease, dirt or poor surface preparation',
           why: 'If the adhesive lets go of one side completely, the problem was the bond to that surface, not the adhesive itself.',
         },
       ],
-      teach: [
-        'Adhesive only sticks to a clean surface. So bonding starts with surface preparation: degreasing with a cleaner, sometimes roughening with an abrasive pad or blasting, and on plastic or aluminium often a primer (a bonding layer) or a plasma treatment.\n\nOil from the press or a fingerprint can be enough for poor adhesion. So ask: who touches the bond area between cleaning and bonding, and how long may that take?',
-        'Two-component (2K) adhesive consists of resin and hardener. A static mixer, a small tube with spiral elements on the dispensing head (the nozzle unit that lays the adhesive), mixes them just before application. After mixing the clock runs: the parts must be joined within the open time, or the adhesive is already too thick to bond well.\n\nIf the line stops for longer than the open time, the adhesive cures inside the mixer. The dispensing head then purges a length of adhesive first, or the mixer is replaced.',
-        'A robot lays the adhesive as a bead: a continuous line with a fixed diameter. The amount follows from diameter, length and density. A camera next to the dispensing head checks the bead for gaps and width, and each shift someone weighs a test bead.\n\nStructural one-component (1K) adhesive usually cures with heat, in an oven or the paint oven. 2K adhesive cures at room temperature, but slower in the cold: handleable after a few hours, often only at full strength after a day.',
-        'Checking afterwards: test pieces are pulled in shear to ISO 4587. Two strips 25 mm wide with a 12.5 mm overlap are pulled apart until they break; breaking force divided by the bonded area gives the strength in MPa.\n\nThen look at the fracture surface. Cohesive failure, adhesive on both parts, means the adhesive itself broke: adhesion was good. Adhesive failure, one bare side, means adhesion failed: almost always preparation or contamination.',
+      parts: [
+        {
+          id: 'prep',
+          title: 'Preparation: clean first',
+          teach: [
+            'Adhesive only sticks to a clean surface. So bonding starts with surface preparation: degreasing with a cleaner, sometimes roughening with an abrasive pad or blasting, and on plastic or aluminium often a primer (a bonding layer) or a plasma treatment.\n\nOil from the press or a fingerprint can be enough for poor adhesion. So ask: who touches the bond area between cleaning and bonding, and how long may that take?',
+          ],
+          why: [
+            'An adhesive bonds to the surface itself, and a film of oil or dirt sits between like a slippery sheet of paper. So you degrease and roughen, and a primer or plasma gives the adhesive something to grip.',
+          ],
+          simpler: [
+            'Wallpaper does not stay on a dirty, greasy wall: you wipe the wall before pasting and sometimes roughen it a little. In the same way adhesive only bonds to a clean surface, and a fingerprint or a bit of oil can be enough to make it fail.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'twok',
+          title: 'Two-part adhesive and open time',
+          teach: [
+            'Two-component (2K) adhesive consists of resin and hardener. A static mixer, a small tube with spiral elements on the dispensing head (the nozzle unit that lays the adhesive), mixes them just before application. After mixing the clock runs: the parts must be joined within the open time, or the adhesive is already too thick to bond well.\n\nIf the line stops for longer than the open time, the adhesive cures inside the mixer. The dispensing head then purges a length of adhesive first, or the mixer is replaced.',
+          ],
+          why: [
+            'Resin and hardener start reacting once mixed, and the adhesive thickens until it cures. Wait longer than the open time and it no longer wets the second part, and in the mixer it sets solid.',
+          ],
+          simpler: [
+            'Plaster that you have mixed with water can only be worked for a short while before it sets hard. Wait too long and your bucket is full of stone. In the same way a mixer full of adhesive can no longer be used after the open time and must first be purged or replaced.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'bead',
+          title: 'Dosing and monitoring the bead',
+          teach: [
+            'A robot lays the adhesive as a bead: a continuous line with a fixed diameter. The amount follows from diameter, length and density. A camera next to the dispensing head checks the bead for gaps and width, and each shift someone weighs a test bead.\n\nStructural one-component (1K) adhesive usually cures with heat, in an oven or the paint oven. 2K adhesive cures at room temperature, but slower in the cold: handleable after a few hours, often only at full strength after a day.',
+          ],
+          why: [
+            'The amount of adhesive follows from the cross-section of the bead times its length, and the cross-section grows fast with the diameter. A camera sees the shape, not what is in it, so you also weigh one.',
+          ],
+          simpler: [
+            'A line of toothpaste on a toothbrush is thicker or thinner, and the amount of paste you use depends on the thickness of the line and how long it is. A camera sees whether the line is continuous, but only weighing says how much is in it.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'test',
+          title: 'Checking afterwards and the fracture',
+          teach: [
+            'Checking afterwards: test pieces are pulled in shear to ISO 4587. Two strips 25 mm wide with a 12.5 mm overlap are pulled apart until they break; breaking force divided by the bonded area gives the strength in MPa.\n\nThen look at the fracture surface. Cohesive failure, adhesive on both parts, means the adhesive itself broke: adhesion was good. Adhesive failure, one bare side, means adhesion failed: almost always preparation or contamination.',
+          ],
+          why: [
+            'You pull a test piece apart and divide the force by the bond area, so strength is per mm². The fracture surface shows where it broke: through the adhesive itself, or along a surface where bonding was poor.',
+          ],
+          simpler: [
+            'A biscuit with jam breaks in the jam or the jam comes off the biscuit. If it breaks in the jam, the jam held well to the biscuit. If the jam comes off, it was not stuck. In the same way the fracture surface of a bond shows whether the adhesion or the adhesive was the weak spot.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.adhesives.fracture',
+              alt: 'Table with two fracture types after a pull test: cohesive failure with adhesive on both parts and adhesive failure with one bare side.',
+            },
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'door',
+          title: 'A door bead too light',
+          example: {
+            kind: 'worked',
+            text: 'A robot lays a bead of structural epoxy four millimetres in diameter, 3.2 metres per door. That is about 52 grams of adhesive per door.\n\nThe shift check weighs a test bead of the same length: 44 grams. That is about fifteen percent short. The cause: the adhesive drum stood in a cold hall, the adhesive was thicker, and the pump dosed at a fixed pressure.\n\nThe fix: keep the drum at temperature, and dose by volume instead of by pressure.',
+          },
+          ask: ['r0', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A robot lays a bead of structural epoxy 4 mm in diameter, 3.2 metres per door. Cross-section: π × 2² = 12.6 mm². Volume: 12.6 × 3,200 mm = 40,200 mm³ = 40.2 cm³. Take a density of 1.3 grams per cm³: 52 grams per door.\n\nThe shift check weighs a test bead of the same length: 44 grams. That is 44 / 52 = 85%, so 15% short. The cause: the adhesive drum stood in a cold hall, the adhesive was thicker, and the pump dosed at a fixed pressure.\n\nThe fix: keep the drum at temperature, and dose by volume instead of by pressure.',
-      },
       said: 'What engineers say: “Look at the fracture surface. One side bare? Then it’s adhesion, not the glue. Who touched that surface after cleaning?”',
       recall: [
         {
-          q: 'A bead 5 mm in diameter is 2 metres long. Density 1.3 g/cm³. How many grams of adhesive is that?',
-          number: 51,
-          tolerance: 1,
-          unit: 'g',
-          why: 'π × 2.5² = 19.6 mm²; × 2,000 mm = 39,270 mm³ = 39.3 cm³; × 1.3 = 51 grams.',
+          q: 'A robot makes the adhesive bead slightly thicker than specified. What happens to the amount of adhesive?',
+          options: [
+            'It grows faster than the diameter',
+            'It grows as fast as the diameter',
+            'It stays the same, but the width changes',
+            'It falls, because the bead gets shorter',
+          ],
+          answer: 'It grows faster than the diameter',
+          why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
-          q: 'An ISO 4587 test piece is 25 mm wide with a 12.5 mm overlap. It breaks at 6.25 kN. What is the shear strength, in MPa?',
-          number: 20,
-          tolerance: 0.3,
-          unit: 'MPa',
-          why: '25 × 12.5 = 312.5 mm²; 6,250 N / 312.5 mm² = 20 MPa.',
+          q: 'An adhesive test piece is pulled apart until it breaks. How does the shear strength follow from that?',
+          options: [
+            'Breaking force divided by the bond area',
+            'Breaking force times the width of the strip',
+            'Breaking force divided by the thickness of the adhesive layer',
+            'The length of the strip divided by the force',
+          ],
+          answer: 'Breaking force divided by the bond area',
+          why: 'Strength is force per area. If you divide the breaking force by the bond area, you get the stress in MPa at which the adhesive broke.',
         },
         {
           q: 'The line has stopped for 40 minutes. The open time of the 2K adhesive is 20 minutes. What must happen before you restart?',
-          options: ['Nothing, the adhesive in the drum is still fine', 'Raise the robot speed', 'Purge or replace the mixer, because the adhesive in it is curing', 'Leave the parts in the oven longer'],
+          options: [
+            'Carry on, because the adhesive in the drum is still good',
+            'Raise the robot speed to make up the time',
+            'Purge or replace the mixer, because the adhesive in it is curing',
+            'Leave the parts in the oven longer after bonding',
+          ],
           answer: 'Purge or replace the mixer, because the adhesive in it is curing',
           why: 'The mixer holds adhesive that is already mixed; after the open time it no longer bonds well.',
         },
         {
           q: 'A fracture surface shows adhesive on both parts. What does that mean?',
-          options: ['Cohesive failure: adhesion was good, the adhesive itself broke', 'Adhesive failure: the preparation failed', 'The adhesive had not cured', 'There was too little adhesive'],
-          answer: 'Cohesive failure: adhesion was good, the adhesive itself broke',
+          options: [
+            'Cohesive failure: the adhesive itself broke',
+            'Adhesive failure: the preparation failed',
+            'The adhesive had not fully cured yet',
+            'There was too little adhesive in the seam',
+          ],
+          answer: 'Cohesive failure: the adhesive itself broke',
           why: 'Adhesive on both sides means the crack ran through the adhesive, not along a surface.',
+        },
+        {
+          q: 'What belongs to good preparation of a bonding surface? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Smoothing the bonding surface with your fingers',
+            'Degreasing with a cleaner',
+            'Leaving the oil from pressing on the bonding surface',
+            'A primer or plasma on plastic or aluminium',
+          ],
+          answers: ['Degreasing with a cleaner', 'A primer or plasma on plastic or aluminium'],
+          why: 'You degrease, roughen if needed and use a primer or plasma on plastic or aluminium. Oil and fingerprints cause a poor bond.',
+        },
+        {
+          q: 'Why does adhesive cure in the mixer if the line stands still longer than the open time?',
+          options: [
+            'The mixer gets too hot from the pump',
+            'Resin and hardener are mixed and keep reacting',
+            'The adhesive dries out like paint in the air',
+            'The static mixer does not slow the reaction down',
+          ],
+          answer: 'Resin and hardener are mixed and keep reacting',
+          why: 'As soon as resin and hardener are mixed in the mixer, the reaction runs. If the line stands still, it continues in the mixer until the adhesive is solid.',
+        },
+        {
+          q: 'Why do you weigh a test bead per shift in addition to a camera?',
+          options: [
+            'The camera sees the shape, but not the amount of adhesive',
+            'The camera cannot see adhesive because it is transparent',
+            'Weighing is cheaper than maintaining a camera',
+            'The standard prescribes a scale next to the camera',
+          ],
+          answer: 'The camera sees the shape, but not the amount of adhesive',
+          why: 'A camera measures the outside shape of the bead. A bead that is thinner or airier than specified can look normal, and only the weight shows how much is in it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its meaning.',
+          kind: 'match',
+          pairs: [
+            ['Cohesive failure', 'Adhesive on both parts: the bond was good'],
+            ['Adhesive failure', 'A bare side: preparation or dirt'],
+            ['Open time', 'The time within which the parts must be joined'],
+            ['Purge', 'Shooting a piece of adhesive away before dosing'],
+          ],
+          why: 'Cohesive failure means good adhesion, adhesive failure a poor preparation. The open time is the time to join and purging shoots mixed adhesive away first.',
         },
       ],
       situation: {
@@ -3460,11 +3747,26 @@ export default {
       },
       sayIt: 'Explain to a quality manager in 60 seconds what the fracture surface of a bonded joint tells you.',
       terms: [
-        { term: 'Surface preparation', def: 'Getting the bond area ready: degreasing, roughening, primer or plasma, so the adhesive sticks.' },
-        { term: 'Static mixer', def: 'Small tube with spiral elements that mixes resin and hardener of a 2K adhesive just before application.' },
-        { term: 'Open time', def: 'The time after mixing or applying in which the parts must be joined to bond well.' },
-        { term: 'Bead', def: 'Continuous line of adhesive with a fixed diameter, laid by a robot or dispensing head.' },
-        { term: 'Cohesive failure', def: 'Fracture through the adhesive itself, with adhesive on both parts: a sign that adhesion was good.' },
+        {
+          term: 'Surface preparation',
+          def: 'Getting the bond area ready: degreasing, roughening, primer or plasma, so the adhesive sticks.',
+        },
+        {
+          term: 'Static mixer',
+          def: 'Small tube with spiral elements that mixes resin and hardener of a 2K adhesive just before application.',
+        },
+        {
+          term: 'Open time',
+          def: 'The time after mixing or applying in which the parts must be joined to bond well.',
+        },
+        {
+          term: 'Bead',
+          def: 'Continuous line of adhesive with a fixed diameter, laid by a robot or dispensing head.',
+        },
+        {
+          term: 'Cohesive failure',
+          def: 'Fracture through the adhesive itself, with adhesive on both parts: a sign that adhesion was good.',
+        },
       ],
     },
     {
@@ -3476,49 +3778,172 @@ export default {
       pre: [
         {
           q: 'In production, how do you know a self-piercing rivet is right without sawing it open?',
-          options: ['From the colour of the head', 'From the force-displacement curve the tool records for every rivet', 'You cannot know', 'By pulling on it with pliers'],
+          options: [
+            'From the colour of the head',
+            'From the force-displacement curve the tool records for every rivet',
+            'You cannot know',
+            'By pulling on it with pliers',
+          ],
           answer: 'From the force-displacement curve the tool records for every rivet',
           why: 'A good joint gives a fixed curve shape; the controller compares every curve with a window.',
         },
       ],
-      teach: [
-        'A blind rivet is a hollow rivet with a mandrel inside. You push it through a pre-drilled hole and pull the mandrel back: the far end bulges into a collar, and at a set force the mandrel snaps off. Ideal when you can only reach one side, as with box sections.\n\nQuality depends on the hole, its size and burr (the sharp drilling edge), and on the grip thickness, the total thickness of the sheets: it must fall within the rivet’s range, or the rivet sits loose.',
-        'A self-piercing rivet cuts through the top sheet and flares out in the bottom one without piercing it. In a joint sawn through and etched, a cross-section, you judge three dimensions. Head height: how far the head sits above or below the sheet surface. Interlock: how far the flared leg hooks into the bottom sheet. And the remaining thickness of the bottom sheet under the rivet.\n\nInterlock mainly decides strength; head height and remaining thickness mainly decide corrosion.',
-        'You can only saw a few joints per shift. So the tool records the force-displacement curve for every rivet: press force against the travel of the punch. A good joint has a fixed shape: cutting, flaring into the die (the shaped anvil underneath), and a steep rise at the end.\n\nThe controller lays each curve over a window: a band around the good curves from validation. If a curve falls outside, the cell stops or the part goes to a repair station.',
-        'Clinching is monitored the same way. On top of that you measure the bottom thickness: how thin the button is pressed at the bottom, the standard check of a clinch joint without breaking it.\n\nIf the average slowly drifts, it is usually wear of punch or die, or a new batch of sheet with a different thickness or hardness. Treat that trend like a control chart in SPC: act before it reaches the limit, not after.',
+      parts: [
+        {
+          id: 'blind',
+          title: 'Blind rivets',
+          teach: [
+            'A blind rivet is a hollow rivet with a mandrel inside. You push it through a pre-drilled hole and pull the mandrel back: the far end bulges into a collar, and at a set force the mandrel snaps off. Ideal when you can only reach one side, as with box sections.\n\nQuality depends on the hole, its size and burr (the sharp drilling edge), and on the grip thickness, the total thickness of the sheets: it must fall within the rivet’s range, or the rivet sits loose.',
+          ],
+          why: [
+            'The mandrel pulls the back of the hollow rivet into a collar and breaks off at a set force. If the sheet thickness is outside the rivet’s range, the collar does not form well and the rivet sits loose.',
+          ],
+          simpler: [
+            'An umbrella opens on the far side when you push the stick into it. A blind rivet opens its back when you pull the mandrel back, so you only need access to the front. If the rivet does not fit the thickness, it sits loose.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'section',
+          title: 'The cross-section: three measures',
+          teach: [
+            'A self-piercing rivet cuts through the top sheet and flares out in the bottom one without piercing it. In a joint sawn through and etched, a cross-section, you judge three dimensions. Head height: how far the head sits above or below the sheet surface. Interlock: how far the flared leg hooks into the bottom sheet. And the remaining thickness of the bottom sheet under the rivet.\n\nInterlock mainly decides strength; head height and remaining thickness mainly decide corrosion.',
+          ],
+          why: [
+            'The flared leg hooks into the bottom sheet and holds the sheets together, so the interlock decides the strength. The head height and the remaining thickness mainly decide whether water can get in, so the corrosion.',
+          ],
+          simpler: [
+            'A wall plug spreads out in the hole in the wall and holds the screw, so how far it spreads decides how well it holds. In a rivet that is the interlock. The height of the head and the thickness underneath mainly tell whether water can get in.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'curve',
+          title: 'The force curve monitors every rivet',
+          teach: [
+            'You can only saw a few joints per shift. So the tool records the force-displacement curve for every rivet: press force against the travel of the punch. A good joint has a fixed shape: cutting, flaring into the die (the shaped anvil underneath), and a steep rise at the end.\n\nThe controller lays each curve over a window: a band around the good curves from validation. If a curve falls outside, the cell stops or the part goes to a repair station.',
+          ],
+          why: [
+            'Each phase of setting, cutting, flaring and pressing gives its own section in the curve. A fault in the sheet, the die or the thickness distorts that section, so a curve outside the window points to a bad rivet.',
+          ],
+          simpler: [
+            'A heart monitor in the hospital shows a fixed pattern when the heart beats healthily. If the pattern deviates, a nurse steps in. In the same way the curve of each rivet is laid over a window, and the part goes to repair when the curve falls out.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'trend',
+          title: 'Clinching and the bottom thickness',
+          teach: [
+            'Clinching is monitored the same way. On top of that you measure the bottom thickness: how thin the button is pressed at the bottom, the standard check of a clinch joint without breaking it.\n\nIf the average slowly drifts, it is usually wear of punch or die, or a new batch of sheet with a different thickness or hardness. Treat that trend like a control chart in SPC: act before it reaches the limit, not after.',
+          ],
+          why: [
+            'Punch and die wear slowly, so the button is pressed a little less deep with each joint. The average of the bottom thickness then creeps away, and you see that before a joint falls outside the limit.',
+          ],
+          simpler: [
+            'A shoe sole wears slowly: you notice it from the thickness and replace it before a hole appears. You measure the bottom thickness of a clinch joint the same way, and you step in on the slow drift before the limit is reached.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'tailgate',
+          title: 'A tailgate with rising force',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'A cell sets self-piercing rivets in an aluminium tailgate. The window for final force is 36 to 44 kN, set in validation. Since the last die change, the average has been rising by about 0.4 kN per 1,000 rivets; it now stands at 42.8 kN. The cell sets 3,000 rivets per shift.',
+            ask: 'After how many rivets does the average reach the upper limit, and what do you do now?',
+            reveal: '(44 − 42.8) / 0.4 = 3, so 3 × 1,000 = 3,000 rivets: within one shift. Single curves scatter around the average, so the first rejects come even sooner. What you do now: inspect die and punch, check the sheet batch and thickness, make a cross-section to see head height and interlock, and set after how many rivets the die gets changed.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A cell sets self-piercing rivets in an aluminium tailgate. The window for final force is 36 to 44 kN, set in validation. Since the last die change, the average has been rising by about 0.4 kN per 1,000 rivets; it now stands at 42.8 kN. The cell sets 3,000 rivets per shift.',
-        ask: 'After how many rivets does the average reach the upper limit, and what do you do now?',
-        reveal: '(44 − 42.8) / 0.4 = 3, so 3 × 1,000 = 3,000 rivets: within one shift. Single curves scatter around the average, so the first rejects come even sooner. What you do now: inspect die and punch, check the sheet batch and thickness, make a cross-section to see head height and interlock, and set after how many rivets the die gets changed.',
-      },
       said: 'What engineers say: “The curves are creeping to the top of the window. Before the cell starts stopping: cut a cross-section and look at that die.”',
       recall: [
         {
-          q: 'Final force window 30 to 38 kN. The average is at 35.5 kN and rising 0.5 kN per 1,000 rivets. After how many rivets does the average reach the upper limit?',
-          number: 5000,
-          tolerance: 50,
-          unit: 'rivets',
-          why: '(38 − 35.5) / 0.5 = 5; 5 × 1,000 = 5,000 rivets.',
+          q: 'The bottom thickness of clinch joints creeps slowly away, still within the limit. What is the most likely cause?',
+          options: [
+            'Wear of the punch or die, or a new batch of sheet',
+            'Too high a temperature of the clinch tool',
+            'The grip thickness of the blind rivets does not fit',
+            'A wrong colour of the coating on the sheet',
+          ],
+          answer: 'Wear of the punch or die, or a new batch of sheet',
+          why: 'A slow trend points to something that changes slowly: wear of punch or die, or sheet of a different thickness or hardness. A sudden jump points more to a single fault.',
         },
         {
           q: 'Which dimension in the cross-section of a self-piercing rivet mainly decides its strength?',
-          options: ['The head height', 'The colour of the coating', 'The interlock: how far the flared leg hooks into the bottom sheet', 'The length of the rivet'],
-          answer: 'The interlock: how far the flared leg hooks into the bottom sheet',
+          options: [
+            'The head height above the sheet surface',
+            'The colour of the coating on the rivet head',
+            'The interlock of the flared leg',
+            'The length of the rivet before setting',
+          ],
+          answer: 'The interlock of the flared leg',
           why: 'The interlock is the mechanical hook that holds the sheets together; head height and remaining thickness are mainly about corrosion.',
         },
         {
           q: 'A blind rivet is loose after setting. What is the most likely cause?',
-          options: ['The mandrel broke too early from moisture', 'The grip thickness is outside the rivet’s range, or the hole is too big', 'The rivet is too strong', 'The tool was too cold'],
-          answer: 'The grip thickness is outside the rivet’s range, or the hole is too big',
+          options: [
+            'The mandrel broke too early from moisture in the hole',
+            'The grip thickness is off, or the hole is too wide',
+            'The rivet is too strong for the sheet thickness',
+            'The tool was too cold to rivet',
+          ],
+          answer: 'The grip thickness is off, or the hole is too wide',
           why: 'Each blind rivet has a grip range; outside it, the collar does not form properly against the sheet.',
         },
         {
-          q: 'What does the controller do with a force-displacement curve that falls outside the window?',
-          options: ['Nothing, the curve is only stored', 'Stop the part: the cell halts or sends it to a repair station', 'Raise the force automatically', 'Skip the next rivet'],
-          answer: 'Stop the part: the cell halts or sends it to a repair station',
+          q: 'A force-displacement curve of a rivet falls outside the window. How does the controller handle it?',
+          options: [
+            'Just store the curve and let the part go on',
+            'Hold the part: stop or send to repair',
+            'Automatically raise the press force of the cell',
+            'Skip the next rivet in the part',
+          ],
+          answer: 'Hold the part: stop or send to repair',
           why: 'A curve outside the window points to a possibly bad joint; it must not move on unseen.',
+        },
+        {
+          q: 'What belongs to process monitoring of self-piercing rivets? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Estimating the head height of the rivets by eye',
+            'Recording the force-displacement curve of the rivets',
+            'Sawing one rivet per shift and then stopping',
+            'Laying the curves over a window from the validation',
+          ],
+          answers: [
+            'Recording the force-displacement curve of the rivets',
+            'Laying the curves over a window from the validation',
+          ],
+          why: 'The tool records the curve of the rivets and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing.',
+        },
+        {
+          q: 'The final force of self-piercing rivets creeps up for days, still inside the window. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Inspect die and punch before the limit is reached',
+            'Wait until the first curve falls outside the window',
+            'Widen the window so there is room',
+            'Set the rivets faster to compensate',
+          ],
+          answer: 'Inspect die and punch before the limit is reached',
+          close: 'Wait until the first curve falls outside the window',
+          why: 'A trend is a warning, because wear continues until the limit is reached. If you step in now you avoid rejects, while waiting brings them.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each measure to what it says.',
+          kind: 'match',
+          pairs: [
+            ['Head height', 'How far the head lies above or below the sheet'],
+            ['Interlock', 'How far the leg hooks into the bottom sheet'],
+            ['Remaining thickness', 'The thickness of the bottom sheet under the rivet'],
+            ['Bottom thickness', 'How thin the clinch button is pressed'],
+          ],
+          why: 'Head height is the position of the head, interlock the hooking of the leg, remaining thickness what is left under the rivet and bottom thickness how thin the clinch button is.',
         },
       ],
       situation: {
@@ -3533,16 +3958,30 @@ export default {
       },
       sayIt: 'Explain to a production lead in 60 seconds what a force-displacement curve shows in riveting.',
       terms: [
-        { term: 'Blind rivet', def: 'Hollow rivet with a mandrel, set from one side; the mandrel snaps off at a set force.' },
-        { term: 'Head height', def: 'How far the head of a rivet sits above or below the sheet surface.' },
-        { term: 'Interlock', def: 'How far the flared leg of a self-piercing rivet hooks into the bottom sheet; mainly decides strength.' },
-        { term: 'Force-displacement curve', def: 'Press force against punch travel, recorded for every rivet or clinch joint and compared with a window.' },
-        { term: 'Bottom thickness', def: 'The thickness at the bottom of a clinch button; the standard check of a clinch joint without breaking it.' },
+        {
+          term: 'Blind rivet',
+          def: 'Hollow rivet with a mandrel, set from one side; the mandrel snaps off at a set force.',
+        },
+        {
+          term: 'Head height',
+          def: 'How far the head of a rivet sits above or below the sheet surface.',
+        },
+        {
+          term: 'Interlock',
+          def: 'How far the flared leg of a self-piercing rivet hooks into the bottom sheet; mainly decides strength.',
+        },
+        {
+          term: 'Force-displacement curve',
+          def: 'Press force against punch travel, recorded for every rivet or clinch joint and compared with a window.',
+        },
+        {
+          term: 'Bottom thickness',
+          def: 'The thickness at the bottom of a clinch button; the standard check of a clinch joint without breaking it.',
+        },
       ],
     },
     {
       id: 'eng.joining.choosejoint',
-      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'The four questions of a manager in a row: which materials touch, what must come apart, what does it cost per year and how do we check it in series.' }],
       gist: 'Two different metals in a wet environment cause galvanic corrosion; also choose the joint for disassembly and yearly cost.',
       figure: 'eng.joining.rivet',
       title: 'Choosing a joining method: materials, corrosion, disassembly and cost',
@@ -3554,37 +3993,114 @@ export default {
           why: 'Aluminium is less noble than steel; it dissolves as the anode of the battery the two form together.',
         },
       ],
-      teach: [
-        'In a multi-material design, with steel, aluminium, plastic and carbon fibre mixed, welding often drops out. What is left is bonding, riveting, clinching, screws and bolts, or combinations of them.\n\nThe first question is always: which materials touch, and is there moisture? Two metals touching in a wet environment form a battery. The least noble metal, the one that corrodes most easily, dissolves: galvanic corrosion.',
-        'The galvanic series ranks metals from less noble to noble. Aluminium sits below steel, and steel below stainless steel and carbon fibre. The further apart, the stronger the attack.\n\nAreas count too: a small anode (the metal that dissolves) against a large cathode (the nobler metal) is worst. A steel rivet in a large aluminium sheet is tolerable; an aluminium rivet in a large steel sheet is not. Remedies: an insulating adhesive layer between them, coated rivets, sealing, and a design that stays dry.',
-        'Disassembly counts more and more. The EU directive on end-of-life vehicles (2000/53/EC) requires 95% of the weight to be reused or recovered, and 85% reused or recycled. Bonded aluminium and steel are hard to separate and contaminate each other’s scrap.\n\nAnd for service: what must a mechanic be able to take off? A flow drill screw, a screw that forms its own hole and thread from one side, can come out. A bonded seam cannot.',
-        'Cost: weigh, per joint, the investment, the cycle time, the consumables and the inspection. A spot weld has no consumable; a rivet or screw does, and with hundreds per product and tens of thousands of products a year, that adds up.\n\nAdhesive adds stiffness and sealing, but needs an oven or waiting time, space and a bead check. A manager asks: which materials touch, what must come apart, what does it cost per year, and how do we check it in series?',
+      parts: [
+        {
+          id: 'multi',
+          title: 'When welding drops out',
+          teach: [
+            'In a multi-material design, with steel, aluminium, plastic and carbon fibre mixed, welding often drops out. What is left is bonding, riveting, clinching, screws and bolts, or combinations of them.\n\nThe first question is always: which materials touch, and is there moisture? Two metals touching in a wet environment form a battery. The least noble metal, the one that corrodes most easily, dissolves: galvanic corrosion.',
+          ],
+          why: [
+            'Welding melts metal against metal, and that only works with related materials. Steel, aluminium, plastic and carbon fibre melt at very different temperatures or not at all, so you join them without melting.',
+          ],
+          simpler: [
+            'A wooden clog and a glass vase cannot be melted together, but you can glue or screw them. It is the same with steel next to carbon fibre or plastic: welding does not work, so you choose adhesive, rivets or bolts, or a combination.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'galvanic',
+          title: 'Galvanic corrosion',
+          teach: [
+            'The galvanic series ranks metals from less noble to noble. Aluminium sits below steel, and steel below stainless steel and carbon fibre. The further apart, the stronger the attack.\n\nAreas count too: a small anode (the metal that dissolves) against a large cathode (the nobler metal) is worst. A steel rivet in a large aluminium sheet is tolerable; an aluminium rivet in a large steel sheet is not. Remedies: an insulating adhesive layer between them, coated rivets, sealing, and a design that stays dry.',
+          ],
+          why: [
+            'Two different metals with moisture between them form a battery: the less noble one dissolves. If that metal is small against a large nobler surface, all the current runs over little area and it goes fast.',
+          ],
+          simpler: [
+            'A nail and a copper coin in a lemon make a small battery together, and the nail slowly dissolves. Aluminium next to steel in a wet environment behaves like that, and it goes fastest when the aluminium is only a small piece.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'end',
+          title: 'Disassembly and recycling',
+          teach: [
+            'Disassembly counts more and more. The EU directive on end-of-life vehicles (2000/53/EC) requires 95% of the weight to be reused or recovered, and 85% reused or recycled. Bonded aluminium and steel are hard to separate and contaminate each other’s scrap.\n\nAnd for service: what must a mechanic be able to take off? A flow drill screw, a screw that forms its own hole and thread from one side, can come out. A bonded seam cannot.',
+          ],
+          why: [
+            'Bonded parts do not come apart, so in recycling they must go into the shredder together and metals contaminate each other’s scrap. A screw you turn back leaves the parts whole and cleanly separated.',
+          ],
+          simpler: [
+            'Chewing gum under a table can no longer be removed cleanly from the wood, while you take out an ordinary screw with a screwdriver. In the same way bonded parts must be shredded together at end of life, and that contaminates the scrap.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'cost',
+          title: 'Cost per year',
+          teach: [
+            'Cost: weigh, per joint, the investment, the cycle time, the consumables and the inspection. A spot weld has no consumable; a rivet or screw does, and with hundreds per product and tens of thousands of products a year, that adds up.\n\nAdhesive adds stiffness and sealing, but needs an oven or waiting time, space and a bead check. A manager asks: which materials touch, what must come apart, what does it cost per year, and how do we check it in series?',
+          ],
+          why: [
+            'A small amount per piece becomes a large amount if it is in every product and you make many products a year. Consumables, cycle time and inspection therefore count next to the purchase.',
+          ],
+          simpler: [
+            'A small coin per cup of coffee seems nothing, but at a coffee machine in a large office it adds up considerably in a year. The price of a rivet counts in the same way, because so many of them are used.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.choosejoint.questions',
+              alt: 'The four questions of a manager in a row: which materials touch, what must come apart, what does it cost per year and how do we check it in series.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'floor',
+          title: 'A floor of aluminium on steel',
+          example: {
+            kind: 'faded',
+            text: 'A maker of electric vans chooses the joint for a new floor of aluminium on steel. Assume 400 joining points per floor, 60,000 floors per year and these prices. Option A: self-piercing rivets at €0.06 each. Option B: flow drill screws at €0.15 each, set from one side and removable for repair. Both with an adhesive layer between the metals against corrosion.',
+            ask: 'What do the consumables cost per year for A and B, and what do you weigh besides that difference?',
+            reveal: 'A costs about €1.4 million per year in consumables, B about €3.6 million: a difference of well over €2 million per year. Against that: B works from one side, which can simplify the fixturing, and damage can be repaired. Also ask about cycle time per point, investment and inspection. A common choice: A as the base, B only where access or repair really demands it.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A maker of electric vans chooses the joint for a new floor of aluminium on steel. Assume 400 joining points per floor, 60,000 floors per year and these prices. Option A: self-piercing rivets at €0.06 each. Option B: flow drill screws at €0.15 each, set from one side and removable for repair. Both with an adhesive layer between the metals against corrosion.',
-        ask: 'What do the consumables cost per year for A and B, and what do you weigh besides that difference?',
-        reveal: 'A: 400 × €0.06 × 60,000 = €1,440,000. B: 400 × €0.15 × 60,000 = €3,600,000. Difference: €2.16 million per year. Against that: B works from one side, which can simplify the fixturing, and damage can be repaired. Also ask about cycle time per point, investment and inspection. A common choice: A as the base, B only where access or repair really demands it.',
-      },
       said: 'What engineers say: “Steel on aluminium with no adhesive layer between them? Then after a few winters there’s corrosion in the floor. And only use screws where you can reach just one side.”',
       recall: [
         {
-          q: 'A product has 250 rivets at €0.08 each. 40,000 products are made per year. What do the rivets cost per year, in euros?',
-          number: 800000,
-          tolerance: 1000,
-          unit: '€',
-          why: '250 × €0.08 = €20 per product; × 40,000 = €800,000.',
+          q: 'A product has hundreds of rivets of a few cents each and tens of thousands are made per year. Why is that still a large cost item?',
+          options: [
+            'Small amounts per piece add up over many pieces',
+            'Rivets get more expensive the more of them you use',
+            'Rivets have to be inspected again yearly',
+            'The price per rivet rises at higher production rates',
+          ],
+          answer: 'Small amounts per piece add up over many pieces',
+          why: 'The number of rivets per product times the number of products turns a few cents into a large yearly amount. That is why you weigh the consumables per year in the choice.',
         },
         {
           q: 'Which combination gives the highest corrosion risk in a wet environment?',
-          options: ['A steel rivet in a large aluminium sheet', 'A small aluminium rivet in a large steel sheet', 'Two steel sheets with a steel bolt', 'Aluminium on aluminium with adhesive'],
+          options: [
+            'A steel rivet in a large aluminium sheet',
+            'A small aluminium rivet in a large steel sheet',
+            'Two steel sheets with a steel bolt',
+            'Aluminium on aluminium with adhesive',
+          ],
           answer: 'A small aluminium rivet in a large steel sheet',
           why: 'A small anode against a large cathode dissolves fast; here the aluminium rivet is the anode.',
         },
         {
           q: 'Why are bonded aluminium-steel joints a problem at end of life?',
-          options: ['They are too heavy', 'The metals are hard to separate and contaminate each other’s scrap', 'Adhesive is toxic', 'They do not rust'],
-          answer: 'The metals are hard to separate and contaminate each other’s scrap',
+          options: [
+            'The joints are too heavy to recycle',
+            'They are hard to separate and contaminate the scrap',
+            'The adhesive is toxic for people in the plant',
+            'The joints do not rust and last too long',
+          ],
+          answer: 'They are hard to separate and contaminate the scrap',
           why: 'Recycling needs clean streams; mixtures glued together make that hard.',
         },
         {
@@ -3592,6 +4108,56 @@ export default {
           options: ['Structural adhesive', 'Spot welding', 'Clinching', 'Flow drill screws'],
           answer: 'Flow drill screws',
           why: 'They form their own hole and thread from one side, and you can screw them out.',
+        },
+        {
+          q: 'What helps against galvanic corrosion between aluminium and steel? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Pressing the metals against each other without a layer',
+            'Putting an insulating adhesive layer between them',
+            'Using an aluminium rivet in a large steel sheet',
+            'Keeping the design dry and sealed',
+          ],
+          answers: [
+            'Putting an insulating adhesive layer between them',
+            'Keeping the design dry and sealed',
+          ],
+          why: 'An insulating layer and a dry, sealed design remove the moisture or the contact. A small aluminium rivet in a large steel sheet is precisely the worst case.',
+        },
+        {
+          q: 'A designer compares two joints on the price of the consumable. Which question must not be missing?',
+          options: [
+            'What colour the consumable is in the box',
+            'The cycle time, investment and inspection per point',
+            'How much the box of consumables weighs in the stores',
+            'Whether the consumable is in the catalogue',
+          ],
+          answer: 'The cycle time, investment and inspection per point',
+          why: 'The price of the consumable is only a part of the cost. Cycle time, investment and inspection per point can still make a cheaper piece more expensive.',
+        },
+        {
+          q: 'Why does welding often drop out with a mix of steel, aluminium and plastic?',
+          options: [
+            'It is too expensive for small series of a product',
+            'They melt at too different temperatures',
+            'Welders are not allowed by the standard to work with plastic',
+            'Welding works best on coated steel sheet',
+          ],
+          answer: 'They melt at too different temperatures',
+          why: 'Melting only works if the materials resemble each other. With steel next to aluminium or plastic, brittle compounds form or one melts long before the other gets warm.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each requirement to a suitable method.',
+          kind: 'match',
+          pairs: [
+            ['Must come apart for service', 'Bolts or flow drill screws'],
+            ['Mixed materials with sealing', 'Adhesive plus rivets'],
+            ['Same steel, high strength, cheap', 'Welding'],
+            ['Fast, without heat, on coated sheet', 'Clinching'],
+          ],
+          why: 'What must come apart gets bolts or screws, mixed materials with sealing get adhesive plus rivets, the same steel is welded and coated sheet without heat is clinched.',
         },
       ],
       situation: {
@@ -3606,11 +4172,26 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds why the cheapest joint per piece need not be the cheapest choice.',
       terms: [
-        { term: 'Multi-material design', def: 'A product in which different materials, such as steel, aluminium and plastic, are joined together.' },
-        { term: 'Galvanic corrosion', def: 'Attack on the less noble metal when two metals touch in a wet environment.' },
-        { term: 'Galvanic series', def: 'Ranking of metals from less noble to noble; the further apart, the stronger the galvanic corrosion.' },
-        { term: 'Disassembly', def: 'Taking a product apart for service, repair or recycling.' },
-        { term: 'Flow drill screw', def: 'Screw that forms its own hole and thread from one side; can be removed for repair.' },
+        {
+          term: 'Multi-material design',
+          def: 'A product in which different materials, such as steel, aluminium and plastic, are joined together.',
+        },
+        {
+          term: 'Galvanic corrosion',
+          def: 'Attack on the less noble metal when two metals touch in a wet environment.',
+        },
+        {
+          term: 'Galvanic series',
+          def: 'Ranking of metals from less noble to noble; the further apart, the stronger the galvanic corrosion.',
+        },
+        {
+          term: 'Disassembly',
+          def: 'Taking a product apart for service, repair or recycling.',
+        },
+        {
+          term: 'Flow drill screw',
+          def: 'Screw that forms its own hole and thread from one side; can be removed for repair.',
+        },
       ],
     },
     {

@@ -52,11 +52,11 @@
     "echo": 5
   },
   "eng.joining": {
-    "length": 41,
-    "offtopic": 24,
+    "length": 33,
+    "offtopic": 23,
     "absolute": 17,
     "shortstem": 5,
-    "definition": 6
+    "definition": 4
   },
   "eng.moulding": {
     "length": 68,
