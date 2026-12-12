@@ -22,7 +22,7 @@ export default {
             'Liquids flow from high to low pressure. A pump makes the pressure; pipes, bends, valves, filters and heat exchangers (units that pass heat from one liquid to another) use it up through friction.\n\nPump people talk in head: the height in metres to which the pump could lift the liquid. 10 m of water is about 1 bar. A centrifugal pump, one with a spinning wheel inside, gives the same head with any thin liquid; the pressure that head gives scales with density, the mass per m³.',
           ],
           why: [
-            'Liquid seeks lower pressure, so the pump builds pressure at the start and friction takes it away. A column of liquid presses down with its weight, so pressure can also be given as a height in metres.',
+            'Liquid flows toward lower pressure, so the pump builds pressure at the start and friction takes it away. A column of liquid presses down with its weight, so pressure can also be given as a height in metres.',
           ],
           simpler: [
             'Think of a water tower above a village. The higher the water stands, the harder it comes out of the tap. That is why pump people say a pump can lift liquid so many metres, instead of giving so much pressure. On the way through the pipes some of that push is lost.',
@@ -36,7 +36,7 @@ export default {
             'The pressure drop is the pressure lost to friction between two points. In turbulent flow, the swirling flow found in most process pipes, it rises roughly with the velocity squared. Double the flow in the same pipe and the drop roughly quadruples.\n\nThat is why pushing more through an existing line often fails: the pump can’t deliver the extra pressure. One pipe size larger lowers the velocity, and the drop falls sharply.',
           ],
           why: [
-            'In turbulent flow the liquid swirls against the wall and against itself. More speed means more liquid colliding every second, and each collision is also harder, so the friction grows with the square.',
+            'In turbulent flow the liquid swirls against the wall and against itself. More speed means more liquid colliding every second, and each collision is also harder, so friction grows with the square of the speed.',
           ],
           simpler: [
             'Think of a busy corridor after a concert. When everyone walks faster, people bump into each other and the walls more often and harder, and it takes much more effort to get ahead. A wider corridor gives everyone more room, so it is much calmer there.',
@@ -364,7 +364,7 @@ export default {
             'A valve only steers the flow when it carries a good share of the pressure drop; otherwise the rest of the circuit decides. An oversized valve therefore has to be nearly shut and throttles pump pressure away.',
           ],
           simpler: [
-            'Think of an amplifier that is far too powerful for the room. You turn the volume knob only a little and it is already loud, so fine adjustment hardly works. An oversized valve behaves like that: it sits nearly shut, and the pump supplies force that the valve immediately throttles away.',
+            'Think of an amplifier that is far too powerful for the room. You turn the volume knob up only a little and it is already loud, so fine adjustment hardly works. An oversized valve behaves like that: it sits nearly shut, and the pump supplies force that the valve immediately throttles away.',
           ],
           ask: ['r4'],
         },
@@ -573,7 +573,7 @@ export default {
             'In parallel pipes the liquid moves slower, and because friction goes with the speed squared, the pressure drop falls far more than the flow per pipe. An extra pipe acts like a wider one, without tearing out the old.',
           ],
           simpler: [
-            'In a busy supermarket there is a queue at the till. Replacing the till with a faster one shuts the shop down. Opening an extra till next to the existing one splits the waiting people, and the queues at both get much shorter.',
+            'At a busy cinema there is a queue at the ticket desk. Replacing the desk with a faster one stops ticket sales. Opening an extra desk next to the existing one splits the waiting people, and the queues at both get much shorter.',
           ],
           example: {
             kind: 'faded',
@@ -734,7 +734,7 @@ export default {
             'Throttling, closing a valve to cut the flow, moves the duty point by adding friction: it works, but burns energy across the valve. Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.\n\nWhy are so many pumps oversized? Each designer adds a safety margin on flow and head, and the margins stack up. A sharp question: “What are the real flow and head now, compared with the BEP?”',
           ],
           why: [
-            'Throttling changes nothing about what the pump makes: at the same speed it gives the same pressure. The valve destroys the surplus as heat in the liquid. Margins from every designer pile up into a pump that is too big.',
+            'Throttling changes nothing about the pump: at the same speed the pump curve stays the same. The valve destroys the surplus pressure as heat in the liquid. Margins from every designer pile up into a pump that is too big.',
           ],
           simpler: [
             'Think of a room where the heating is on full and you open a window because it gets too warm. It works, it gets cooler, but the heating keeps burning and the heat goes outside. Throttling is that open window.',
@@ -839,7 +839,7 @@ export default {
             'A VFD, variable frequency drive, changes motor speed by changing the frequency of the electricity it feeds the motor: 50 Hz is full speed on a European grid, 40 Hz is 80%.\n\nFor a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.',
           ],
           why: [
-            'A turning impeller gives the liquid a speed proportional to the rotation speed. The pressure comes from that speed squared, and power is pressure times flow. So the rotation speed enters the power to the third power.',
+            'The impeller gives the liquid a speed proportional to the rotation speed. Pressure comes from that speed squared, flow grows with the speed itself, and power is pressure times flow. So power rises with the cube.',
           ],
           simpler: [
             'Think of a wind turbine. If the wind blows a little softer, it yields much less power, because the energy in the wind grows faster than the wind speed itself. A pump works the same way: a small step back in speed gives a much bigger step less in power.',
@@ -856,7 +856,7 @@ export default {
             'Throttling lets the pump run at full pressure and pinches the surplus away, so the power hardly falls. A lower speed makes the pump itself produce less pressure, and the power falls with the cube of the speed.',
           ],
           simpler: [
-            'Think of a drill at full speed where you hold your hand against the chuck to drill more slowly. The motor works hard and gets hot, and the energy is lost. If you control the speed with the trigger, it uses much less.',
+            'Think of a scooter where you give full throttle while the brake is half on to go slower. The motor works hard and the brake gets hot, so the energy is lost. If you ease off the throttle, the scooter uses much less.',
           ],
           ask: ['r4'],
         },
@@ -881,7 +881,7 @@ export default {
             'Other gains: gentle starts, no water hammer (the bang when flow stops suddenly), and control of pressure or flow straight from a sensor instead of a valve.\n\nCosts: the drive itself, about 3% drive losses, harmonics (distortion of the mains voltage that can heat transformers and upset other equipment), and bearing currents: small currents through the motor bearings that pit them. Motors and drives in depth: module Motors, drives and fluid power.',
           ],
           why: [
-            'A drive builds up the speed gradually, so the flow accelerates gently and there is no surge. It makes its voltage with fast-switching semiconductors; that costs some heat, distorts the current and sends switching voltage to the bearings.',
+            'A drive builds up the speed gradually, so the flow accelerates gently and there is no surge. The drive makes its voltage with fast-switching semiconductors; that costs some heat, distorts the current and sends switching voltage to the bearings.',
           ],
           simpler: [
             'Think of a dimmer in the living room. The light comes on gently instead of with a bang, and you set exactly how much you want. But the dimmer itself gets warm and can make a lamp hum or put noise on the power. A pump’s drive is such a dimmer.',
@@ -1061,7 +1061,7 @@ export default {
             'Manufacturers define NPSHr as the point where the head has noticeably dropped, and by then the bubbles are already there. With NPSHa equal to NPSHr they are already knocking pieces out of the impeller, which is why you need margin.',
           ],
           simpler: [
-            'Think of a bridge with a sign that gives the maximum weight. That sign gives the limit at which the bridge already takes damage, not the point where it still stays fully intact. A sensible driver stays well below it, even in heavy rain and with a full load.',
+            'Think of a rope whose maker says it starts to stretch at a certain weight. That figure is where the damage begins, not the safe load. A sensible climber hangs well below it, even on a bad day.',
           ],
           example: {
             kind: 'faded',
@@ -1492,7 +1492,7 @@ export default {
             'A wall lets heat through but no liquid. Many thin plates give much wall and turbulence per volume, but the gaskets hold only low pressure. A tube bundle in a shell is sturdy and can take pressure and dirt.',
           ],
           simpler: [
-            'Think of a booklet. Each page is a wall that heat passes through, and you can easily open it to clean, but it does not hold high pressure. A tube bundle is a sturdy pipe case: less contact per volume, but it can take a lot.',
+            'Think of a booklet. Each page is a wall that heat passes through, and you can easily open it to clean, but it does not hold high pressure. A tube bundle is a sturdy pipe case: less contact per volume, but strong enough for high pressure and dirt.',
           ],
           ask: ['r4'],
         },
@@ -1657,7 +1657,7 @@ export default {
             'The difference between the streams does not change linearly along the exchanger: where it is large it falls quickly, where it is small more slowly. An ordinary average counts the large difference too heavily; the logarithmic mean corrects that.',
           ],
           simpler: [
-            'A hot pan on the counter cools quickly to begin with, and more and more slowly as it gets lukewarm. The average pace of cooling therefore does not lie in the middle between the start and the end. The temperature difference in an exchanger works the same way.',
+            'A hot pan on the counter cools quickly to begin with, and more and more slowly as it gets lukewarm. The temperature therefore does not fall along a straight line, and a plain average of start and end is wrong. The temperature difference in an exchanger falls back in the same way.',
           ],
           ask: ['r0'],
         },
@@ -1982,7 +1982,7 @@ export default {
             'Plants mostly use saturated steam: steam at the boiling point that belongs to its pressure. It carries its heat mainly as latent heat, the heat released when it turns back into water. Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.\n\nThat makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature. Raise the pressure and the temperature rises with it.',
           ],
           why: [
-            'Boiling water takes a lot of energy to pull molecules apart, and it is released again on condensing. At a fixed pressure that happens at a fixed temperature, so the pressure sets the heating temperature.',
+            'Turning water into steam takes a lot of energy to pull the molecules apart, and that energy is released again on condensing. At a fixed pressure that happens at a fixed temperature, so the pressure sets the heating temperature.',
           ],
           simpler: [
             'Think of a whistling kettle. The steam coming out of the spout burns your hand much worse than hot air of the same temperature, because it gives off an enormous amount of heat when it condenses on your skin. That is why steam is such a good heater.',
@@ -1999,7 +1999,7 @@ export default {
             'A steam trap works on the difference between water and steam: a float, bimetal or disc reacts to density or temperature. It lets water through, and the lighter, hotter steam closes it.',
           ],
           simpler: [
-            'Think of the float in a toilet cistern: it rises with the water and shuts off the supply, and sinks when the water is gone. A steam trap works in the same way: it lets water run away and holds steam back.',
+            'Think of the float switch of a cellar pump. When the water rises, the float lifts and the pump starts; when the water is gone, the float sinks and the pump stops. A steam trap works like this: water lifts the float and opens the drain, steam lets the float sink and closes the drain.',
           ],
           ask: ['r1'],
         },
@@ -2010,10 +2010,10 @@ export default {
             'Traps fail quietly. In systems without a test programme, 15 to 30% of the traps can be failed: the US DOE gives that range for systems not maintained for three to five years. Good plants test every trap regularly by listening with an ultrasound tester or measuring the temperature on both sides.\n\nCondensate is hot, clean water: returning it to the boiler saves fuel, water and treatment chemicals. It still holds a good part of the heat the boiler put into the steam.',
           ],
           why: [
-            'A trap that stays open lets steam escape without noise or a visible leak, and a trap that closes only lets the process weaken. Nothing sounds an alarm. Only testing shows which trap is broken.',
+            'A trap that stays open lets steam escape, often without noise or a visible leak, and a trap that closes only lets the process weaken. Nothing sounds an alarm. Only testing shows which trap is broken.',
           ],
           simpler: [
-            'Think of a smoke detector with a flat battery. It does not beep, no light is on, and nobody notices anything until there is a fire. A broken steam trap works like that: quietly defective. Only whoever tests it knows whether it still works.',
+            'Think of a smoke detector with a flat battery. It does not beep, no light is on, and nobody notices anything until there is a fire. A faulty steam trap works like that: quietly broken. Only whoever tests it knows whether it still works.',
           ],
           ask: ['r2'],
         },
@@ -2202,7 +2202,7 @@ export default {
             'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 7 °C used where 28 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
           ],
           why: [
-            'Cold costs energy, and the colder the more. If you use chilled water for something warm water also does, you pay a machine for a temperature nobody needs. Free air can do the same job in winter without a compressor.',
+            'Cold costs energy, and the colder the more. If you use chilled water for something warm water also does, you pay a machine for a temperature nobody needs. Cold outside air can do that job in winter without a compressor.',
           ],
           simpler: [
             'Think of an office where the heating and the air conditioning simply keep running at night, while the building is empty. Nobody wanted it that way; it was set up like that and nobody asked why. Waste of cooling water is often such a habit.',
@@ -2333,10 +2333,10 @@ export default {
             'In distribution: leaks, failed traps, bare pipes and valves that give heat to the hall, and dead legs, unused branches still kept hot. DOE advises testing traps weekly to monthly at high pressure, monthly to quarterly at medium and at least yearly at low pressure.\n\nHot condensate from high pressure can feed a flash vessel: a tank at lower pressure where the flash steam is separated and used, for example for low-pressure heating.',
           ],
           why: [
-            'Steam loses wherever it can: through holes, through the metal into the air, and in branches nobody uses but that fill with steam and condense. A flash vessel lets hot condensate boil at lower pressure and uses that steam.',
+            'Steam gives up heat wherever it can: through holes, through the metal into the air, and in unused branches that fill with steam and condense. A flash vessel lets hot condensate boil at lower pressure and uses that steam.',
           ],
           simpler: [
-            'Think of a long garden hose to the back garden with a few holes and a side branch that goes nowhere but is still full of water. At the end less arrives than went in at the start. In a steam network the holes are leaks and broken traps, and the side branch is a dead leg.',
+            'Think of a long garden hose to the back garden with a few holes. At the end less water arrives than went in at the start, and nobody sees where it goes. In a steam network the holes are leaks and broken traps, and bare pipe gives off heat too.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -2517,7 +2517,7 @@ export default {
             'Large users have far more to gain and more processes in which waste hides, so a general list is not enough for them. A study finds out where their energy really goes, instead of just ticking off standard measures.',
           ],
           simpler: [
-            'Think of a rule for home owners: do the improvements that pay themselves back quickly, such as insulating glass or cavity wall insulation. The owner pays nothing extra, because the saving covers the cost. Only measures that lie far off do not have to be done.',
+            'Think of a rule for home owners: do the improvements that pay themselves back quickly, such as insulating glass or cavity wall insulation. The owner pays nothing extra, because the saving covers the cost. Only measures that pay back only after a long time do not have to be done.',
             'Think of school. For a small subject a short test is enough. For a large subject with a lot of material an extensive exam is needed, because a short test does not show where the gaps are.',
           ],
           ask: ['r2'],

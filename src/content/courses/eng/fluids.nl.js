@@ -78,7 +78,7 @@ export default {
             'In de praktijk geeft elke bocht, afsluiter en filter zijn eigen drukval; engineers tellen elk als een stuk rechte leiding dat evenveel verliest. Een verstopt vuilfilter (strainer), een grof filter dat vuil opvangt, kan een paar keer zoveel druk kosten als een schoon.\n\nExperts discussiëren over leidingmaat: een dikkere leiding kost meer bij aanschaf, een dunnere kost twintig jaar pompenergie. Scherpe vraag als een leiding niet levert: “Wat is nu de druk vóór en na elk filter en elke afsluiter?”',
           ],
           why: [
-            'Waar de stroming van richting verandert of door een vernauwing moet, laat hij los van de wand en wervelt. Dat kost energie net als wrijving. Een dichtgeslibd filter perst alles door een kleiner gat, dus daar groeit het verlies.',
+            'Waar de stroming van richting verandert of door een vernauwing moet, laat de stroming los van de wand en wervelt. Dat kost energie net als wrijving. Een dichtgeslibd filter perst alles door een kleiner gat, dus daar groeit het verlies.',
           ],
           simpler: [
             'Denk aan een snelweg. Op het rechte stuk rijdt iedereen soepel door. Bij een scherpe bocht of waar rijstroken samenkomen remmen auto’s af en trekken weer op, en dat kost tijd en brandstof. Een leiding met bochten en filters verliest druk op dezelfde manier.',
@@ -364,7 +364,7 @@ export default {
             'Een klep stuurt het debiet pas als hij een flink deel van de drukval draagt; anders bepaalt de rest van het circuit. Een te grote klep moet daarom bijna dicht en knijpt pompdruk weg.',
           ],
           simpler: [
-            'Denk aan een versterker die veel te sterk is voor de kamer. Je draait de volumeknop maar een klein stukje open en het is al luid, dus fijn instellen lukt nauwelijks. Een te grote klep gedraagt zich zo: de klep staat bijna dicht, en de pomp levert kracht die de klep meteen weer wegknijpt.',
+            'Denk aan een versterker die veel te sterk is voor de kamer. Je draait de volumeknop maar een klein stukje omhoog en het is al luid, dus fijn instellen lukt nauwelijks. Een te grote klep gedraagt zich zo: de klep staat bijna dicht, en de pomp levert kracht die de klep meteen weer wegknijpt.',
           ],
           ask: ['r4'],
         },
@@ -573,7 +573,7 @@ export default {
             'In leidingen naast elkaar stroomt de vloeistof langzamer, en omdat wrijving met het kwadraat van de snelheid gaat, zakt de drukval veel sterker dan het debiet per leiding. Een extra leiding werkt als een bredere, zonder de oude te slopen.',
           ],
           simpler: [
-            'In een drukke supermarkt staat een rij voor de kassa. De kassa vervangen door een snellere legt de winkel stil. Een extra kassa naast de bestaande openen verdeelt de wachtenden, en de rijen bij beide worden veel korter.',
+            'Bij een drukke bioscoop staat een rij voor de kaartjesbalie. De balie vervangen door een snellere legt de verkoop stil. Een extra balie naast de bestaande openen verdeelt de wachtenden, en de rijen bij beide worden veel korter.',
           ],
           example: {
             kind: 'faded',
@@ -734,7 +734,7 @@ export default {
             'Smoren, een afsluiter dichtknijpen om het debiet te verlagen, verschuift het werkpunt door extra wrijving: het werkt, maar je verstookt energie over de afsluiter. Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.\n\nWaarom zijn zoveel pompen te groot? Elke ontwerper telt een veiligheidsmarge op debiet en opvoerhoogte, en die marges stapelen zich op. Scherpe vraag: “Wat zijn nu het echte debiet en de opvoerhoogte, vergeleken met het BEP?”',
           ],
           why: [
-            'Smoren verandert niets aan wat de pomp maakt: bij gelijk toerental geeft hij dezelfde druk. De klep vernietigt het overschot als warmte in de vloeistof. Marges van elke ontwerper stapelen zich op tot een pomp die te groot is.',
+            'Smoren verandert niets aan de pomp: bij gelijk toerental blijft de pompcurve dezelfde. De klep vernietigt het overschot aan druk als warmte in de vloeistof. Marges van elke ontwerper stapelen zich op tot een pomp die te groot is.',
           ],
           simpler: [
             'Denk aan een kamer waar de verwarming vol aanstaat en je het raam openzet omdat het te warm wordt. Het werkt, het wordt koeler, maar de verwarming blijft stoken en de warmte gaat naar buiten. Smoren is dat open raam.',
@@ -839,7 +839,7 @@ export default {
             'Een frequentieregelaar verandert het toerental van een motor door de frequentie te veranderen van de stroom die hij de motor geeft: 50 Hz is vol toerental op het Europese net, 40 Hz is 80%.\n\nVoor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.',
           ],
           why: [
-            'Een draaiende waaier geeft de vloeistof een snelheid evenredig met het toerental. De druk volgt uit die snelheid in het kwadraat, en vermogen is druk maal debiet. Zo komt het toerental in de derde macht in het vermogen.',
+            'De waaier geeft de vloeistof een snelheid evenredig met het toerental. De druk volgt uit die snelheid in het kwadraat, het debiet groeit met het toerental, en vermogen is druk maal debiet. Zo groeit het vermogen met de derde macht.',
           ],
           simpler: [
             'Denk aan een windmolen. Waait de wind iets zachter, dan haalt de molen veel minder stroom op, want de energie in de wind groeit sneller dan de windsnelheid zelf. Zo gaat het met een pomp: een klein stapje toerental terug geeft een veel groter stapje minder vermogen.',
@@ -856,7 +856,7 @@ export default {
             'Smoren laat de pomp op volle druk draaien en knijpt het overschot weg, dus het vermogen zakt amper. Een lager toerental laat de pomp zelf minder druk maken, en het vermogen daalt met de derde macht van het toerental.',
           ],
           simpler: [
-            'Denk aan een boormachine op vol toeren waarbij je je hand tegen de boorkop houdt om langzamer te boren. De motor werkt hard en wordt heet, en de energie gaat verloren. Regel je het toerental met de trekker, dan verbruikt de machine veel minder.',
+            'Denk aan een scooter waarvan je vol gas geeft terwijl de rem half aanstaat om langzamer te gaan. De motor werkt hard en de rem wordt heet, dus de energie gaat verloren. Neem je gas terug, dan verbruikt de scooter veel minder.',
           ],
           ask: ['r4'],
         },
@@ -881,7 +881,7 @@ export default {
             'Andere voordelen: rustig opstarten, geen waterslag (de klap als de stroming plots stopt), en druk of debiet direct regelen vanaf een sensor in plaats van met een afsluiter.\n\nKosten: de regelaar zelf, zo’n 3% verlies in de regelaar, harmonischen (harmonics: vervorming van de netspanning die transformatoren kan opwarmen en andere apparatuur kan storen), en lagerstromen: kleine stroompjes door de motorlagers die er putjes in branden. Motoren en regelaars uitgebreid: module Motoren, aandrijvingen en perslucht.',
           ],
           why: [
-            'Een regelaar bouwt het toerental geleidelijk op, dus de stroming versnelt zacht en er komt geen stoot. Hij maakt zijn spanning met snel schakelende halfgeleiders; dat kost wat warmte, vervormt de stroom en stuurt schakelspanning naar de lagers.',
+            'Een regelaar bouwt het toerental geleidelijk op, dus de stroming versnelt zacht en er komt geen stoot. De regelaar maakt de spanning met snel schakelende halfgeleiders; dat kost wat warmte, vervormt de stroom en stuurt schakelspanning naar de lagers.',
           ],
           simpler: [
             'Denk aan een dimmer in de woonkamer. Het licht gaat rustig aan in plaats van met een klap, en je regelt precies hoeveel je wilt. Maar de dimmer wordt zelf warm en kan een lamp laten zoemen of storing op de stroom geven. De regelaar van een pomp is zo’n dimmer.',
@@ -1061,7 +1061,7 @@ export default {
             'Fabrikanten noemen NPSHr het punt waar de opvoerhoogte merkbaar is gezakt, en dan zijn de bellen er al. Bij NPSHa gelijk aan NPSHr slaan ze dus al stukjes uit de waaier, daarom heb je marge nodig.',
           ],
           simpler: [
-            'Denk aan een brug met een bord dat het maximumgewicht noemt. Dat bord geeft de grens waarbij de brug al schade oploopt, niet waarbij de brug nog helemaal heel blijft. Een verstandige chauffeur blijft er ruim onder, ook met zware regen en een volle lading.',
+            'Denk aan een touw waarvan de maker zegt dat het bij een bepaald gewicht al begint te rekken. Dat getal is de grens waarbij de schade begint, niet de veilige last. Een verstandige klimmer hangt er ruim onder, ook op een slechte dag.',
           ],
           example: {
             kind: 'faded',
@@ -1492,7 +1492,7 @@ export default {
             'Een wand laat warmte door maar geen vloeistof. Veel dunne platen geven per volume veel wand en turbulentie, maar de pakkingen houden alleen lage druk. Een buizenbundel in een mantel is stevig en kan druk en vuil aan.',
           ],
           simpler: [
-            'Denk aan een boekje. Elke pagina is een wand waar warmte doorheen gaat, en je kunt het makkelijk openslaan om schoon te maken, maar het houdt geen hoge druk tegen. Een buizenbundel is een stevige pijpenkoker: minder contact per volume, maar je kunt er veel mee hebben.',
+            'Denk aan een boekje. Elke pagina is een wand waar warmte doorheen gaat, en je kunt het makkelijk openslaan om schoon te maken, maar het houdt geen hoge druk tegen. Een buizenbundel is een stevige pijpenkoker: minder contact per volume, maar stevig genoeg voor hoge druk en vuil.',
           ],
           ask: ['r4'],
         },
@@ -1657,7 +1657,7 @@ export default {
             'Het verschil tussen de stromen verandert langs de wisselaar niet lineair: waar het groot is, loopt het snel terug, waar het klein is, langzamer. Een gewoon gemiddelde telt het grote verschil te zwaar mee; het logaritmische gemiddelde corrigeert dat.',
           ],
           simpler: [
-            'Een hete pan op het aanrecht koelt in het begin snel af, en naarmate de pan lauwer wordt steeds trager. Het gemiddelde tempo van afkoelen ligt daarom niet in het midden tussen het begin en het eind. Zo werkt het ook met het temperatuurverschil in een wisselaar.',
+            'Een hete pan op het aanrecht koelt in het begin snel af, en naarmate de pan lauwer wordt steeds trager. De temperatuur zakt dus niet in een rechte lijn, en een gewoon gemiddelde tussen begin en eind klopt niet. Zo loopt ook het temperatuurverschil in een wisselaar terug.',
           ],
           ask: ['r0'],
         },
@@ -1999,7 +1999,7 @@ export default {
             'Een condenspot werkt op het verschil tussen water en stoom: een vlotter, bimetaal of schijfje reageert op dichtheid of temperatuur. Water laat hij door en de lichtere, hetere stoom sluit hem af.',
           ],
           simpler: [
-            'Denk aan de vlotter in de stortbak van een toilet: de vlotter stijgt met het water en sluit de toevoer af, en zakt als het water weg is. Een condenspot werkt op dezelfde manier: water laat de pot weglopen, stoom houdt de pot tegen.',
+            'Denk aan de vlotterschakelaar van een kelderpomp. Stijgt het water, dan tilt de vlotter mee en slaat de pomp aan; is het water weg, dan zakt de vlotter en stopt de pomp. Een condenspot werkt zo: water tilt de vlotter en opent de afvoer, stoom laat de vlotter zakken en sluit de afvoer.',
           ],
           ask: ['r1'],
         },
@@ -2010,10 +2010,10 @@ export default {
             'Condenspotten gaan stilletjes stuk. In systemen zonder testprogramma kan 15 tot 30% van de potten defect zijn: het Amerikaanse DOE noemt die marge voor systemen die drie tot vijf jaar niet onderhouden zijn. Goede fabrieken testen elke pot regelmatig door te luisteren met een ultrasoon tester of de temperatuur aan beide kanten te meten.\n\nCondensaat is heet, schoon water: terug naar de ketel scheelt brandstof, water en chemicaliën voor de waterbehandeling. Het bevat nog een groot deel van de warmte die de ketel in de stoom stopte.',
           ],
           why: [
-            'Een pot die openblijft laat stoom ontsnappen zonder lawaai of zichtbaar lek, en een pot die dichtgaat laat alleen het proces verslappen. Niets geeft alarm. Alleen testen laat zien welke pot stuk is.',
+            'Een pot die openblijft laat stoom ontsnappen, vaak zonder lawaai of zichtbaar lek, en een pot die dichtgaat laat alleen het proces verslappen. Niets geeft alarm. Alleen testen laat zien welke pot stuk is.',
           ],
           simpler: [
-            'Denk aan een rookmelder waarvan de batterij leeg is. De melder piept niet, er brandt geen lampje, en niemand merkt iets tot er brand is. Een stuk condenspot werkt zo: stilletjes defect. Alleen wie de pot test, weet of die nog werkt.',
+            'Denk aan een rookmelder waarvan de batterij leeg is. De melder piept niet, er brandt geen lampje, en niemand merkt iets tot er brand is. Een defecte condenspot werkt zo: stilletjes stuk. Alleen wie de pot test, weet of die nog werkt.',
           ],
           ask: ['r2'],
         },
@@ -2333,10 +2333,10 @@ export default {
             'In de distributie: lekken, kapotte condenspotten, kale leidingen en afsluiters die warmte aan de hal afgeven, en dode einden (dead legs), ongebruikte aftakkingen die nog warm gehouden worden. Het DOE adviseert condenspotten wekelijks tot maandelijks te testen bij hoge druk, maandelijks tot per kwartaal bij middeldruk en minstens jaarlijks bij lage druk.\n\nHeet condensaat van hoge druk kan naar een flashvat: een tank op lagere druk waar de flashstoom wordt afgescheiden en gebruikt, bijvoorbeeld voor verwarming op lage druk.',
           ],
           why: [
-            'Stoom verliest overal waar hij kan: door gaten, door het metaal naar de lucht, en in aftakkingen die niemand gebruikt maar die stoom vullen en laten condenseren. Een flashvat laat hete condensaat op lagere druk koken en benut die stoom.',
+            'Stoom verliest overal waar hij kan: door gaten, door het metaal naar de lucht, en in aftakkingen die niemand gebruikt maar die stoom vullen en laten condenseren. Een flashvat laat heet condensaat op lagere druk koken en benut die stoom.',
           ],
           simpler: [
-            'Denk aan een lange tuinslang naar de achtertuin met een paar gaatjes en een zijtak die nergens heen gaat maar toch vol water staat. Aan het eind komt er minder aan dan aan het begin inging. In een stoomnet zijn de gaatjes lekken en kapotte potten, en de zijtak is een dood eind.',
+            'Denk aan een lange tuinslang naar de achtertuin met een paar gaatjes. Aan het eind komt minder water aan dan aan het begin inging, en niemand ziet waar het blijft. In een stoomnet zijn de gaatjes lekken en kapotte potten, en ook kale leiding geeft warmte af.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -2517,7 +2517,7 @@ export default {
             'Grote verbruikers hebben veel meer te winnen en meer processen waarin verspilling zit, dus voor hen is een algemene lijst niet genoeg. Een onderzoek gaat na waar hun energie echt blijft, in plaats van alleen standaardmaatregelen af te vinken.',
           ],
           simpler: [
-            'Denk aan een regel voor huiseigenaren: doe de verbeteringen die zich snel terugbetalen, zoals isolatieglas of spouwmuurisolatie. De eigenaar betaalt niets extra’s, want de besparing dekt de kosten. Alleen maatregelen die ver weg liggen, hoeven niet.',
+            'Denk aan een regel voor huiseigenaren: doe de verbeteringen die zich snel terugbetalen, zoals isolatieglas of spouwmuurisolatie. De eigenaar betaalt niets extra’s, want de besparing dekt de kosten. Alleen maatregelen die zich pas na lange tijd terugbetalen, hoeven niet.',
             'Denk aan school. Voor een klein vak volstaat een korte toets. Voor een groot vak met veel stof is een uitgebreid examen nodig, omdat een korte toets niet laat zien waar de gaten zitten.',
           ],
           ask: ['r2'],
