@@ -3326,6 +3326,34 @@
       "matrix",
       "inflation",
       "legal"
+    ],
+    "pm.itproject.saas": [
+      "ways",
+      "parties",
+      "money",
+      "plant",
+      "who"
+    ],
+    "pm.itproject.selection": [
+      "steps",
+      "matrix",
+      "demo",
+      "reference",
+      "pitfalls"
+    ],
+    "pm.itproject.tco": [
+      "tco",
+      "hours",
+      "curves",
+      "estimates",
+      "experts"
+    ],
+    "pm.itproject.contract": [
+      "types",
+      "milestones",
+      "exit",
+      "gdpr",
+      "watch"
     ]
   }
 }

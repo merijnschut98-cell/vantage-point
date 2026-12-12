@@ -958,17 +958,94 @@ export default {
           why: 'Configureren, data migreren, koppelingen bouwen, testen en trainen kost maanden werk. Die rekening ligt vaak in dezelfde orde als een paar jaar licenties.',
         },
       ],
-      teach: [
-        'Er zijn drie manieren om aan een nieuw systeem te komen. Zelf bouwen: maatwerksoftware die precies past, maar die je voor altijd zelf onderhoudt. Een pakket kopen en op je eigen servers draaien, on-premises. Of huren als SaaS, software as a service: je gebruikt het via de browser en de leverancier regelt alles.\n\nVoor ERP en MES wordt zelf bouwen nog maar zelden gedaan. De keuze gaat meestal tussen kopen en huren.',
-        'Er zijn bijna altijd twee partijen. De softwareleverancier maakt het pakket, zoals SAP, Microsoft of een MES-maker. De implementatiepartner is een apart bedrijf dat het voor jou inricht, je data migreert, de koppelingen bouwt en je mensen traint.\n\nJe tekent vaak met allebei een contract. Gaat er iets mis, dan kan de een naar de ander wijzen. Spreek dus vroeg af wie waarvoor verantwoordelijk is.',
-        'Het geld werkt anders. On-premises koop je een licentie, het recht om de software te gebruiken, met een groot bedrag vooraf en een jaarlijkse onderhoudsvergoeding. Bij SaaS betaal je een abonnement: een vast bedrag per gebruiker per maand, vaak voor drie tot vijf jaar, inclusief hosting en updates.\n\nDaarmee verschuiven de kosten van capex, een investering die je over jaren afschrijft, naar opex, bedrijfskosten in het resultaat van elk jaar. Een financieel directeur kijkt naar dat verschil.',
-        'SaaS heeft eigen aandachtspunten voor een fabriek. Updates komen op het schema van de leverancier, meerdere keren per jaar, en je test ze elke keer. Het systeem hangt af van de internetverbinding, en een lijn kan niet stoppen als die wegvalt; een MES op de vloer houdt daarom vaak een lokaal deel dat doordraait.\n\nEn je data staat bij de leverancier: waar, onder welke regels, en hoe krijg je hem terug?',
-        'Wat vaak misgaat: er wordt gekozen op een demo en de licentieprijs, terwijl inrichten minstens zoveel kost. En niemand heeft opgeschreven wie wat doet, dus de eerste weken gaan op aan “dat valt niet in onze scope”.\n\nEen scherpe vraag aan het begin: “Wie doet wat: de leverancier, de partner en wij?” Zet het antwoord in één tabel die alle drie tekenen.',
+      parts: [
+        {
+          id: 'ways',
+          title: 'Bouwen, kopen of huren',
+          teach: [
+            'Er zijn drie manieren om aan een nieuw systeem te komen. Zelf bouwen: maatwerksoftware die precies past, maar die je voor altijd zelf onderhoudt. Een pakket kopen en op je eigen servers draaien, on-premises. Of huren als SaaS, software as a service: je gebruikt het via de browser en de leverancier regelt alles.\n\nVoor ERP en MES wordt zelf bouwen nog maar zelden gedaan. De keuze gaat meestal tussen kopen en huren.',
+          ],
+          why: [
+            'Wie bouwt, onderhoudt de software voor altijd zelf. Wie koopt, draait het pakket op eigen servers. Wie huurt, laat de leverancier alles regelen.',
+          ],
+          simpler: [
+            'Denk aan wonen. Je laat zelf een huis bouwen, dan klopt alles maar het onderhoud blijft voor altijd van jou. Je koopt een huis en onderhoudt het zelf. Of je huurt: de verhuurder repareert het dak en jij betaalt maandelijks.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'parties',
+          title: 'Leverancier en implementatiepartner',
+          teach: [
+            'Er zijn bijna altijd twee partijen. De softwareleverancier maakt het pakket, zoals SAP, Microsoft of een MES-maker. De implementatiepartner is een apart bedrijf dat het voor jou inricht, je data migreert, de koppelingen bouwt en je mensen traint.\n\nJe tekent vaak met allebei een contract. Gaat er iets mis, dan kan de een naar de ander wijzen. Spreek dus vroeg af wie waarvoor verantwoordelijk is.',
+          ],
+          why: [
+            'Het pakket maken en het inrichten zijn verschillend werk, met andere vaardigheden. Daarom doen vaak twee bedrijven het, en bij een probleem kan het ene naar het andere wijzen.',
+          ],
+          simpler: [
+            'Denk aan zonnepanelen. De fabrikant maakt de panelen, de installateur legt ze op het dak en sluit ze aan. Valt de opbrengst tegen, dan wijst de installateur naar de fabrikant en de fabrikant naar de installateur.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'money',
+          title: 'Licentie of abonnement',
+          teach: [
+            'Het geld werkt anders. On-premises koop je een licentie, het recht om de software te gebruiken, met een groot bedrag vooraf en een jaarlijkse onderhoudsvergoeding. Bij SaaS betaal je een abonnement: een vast bedrag per gebruiker per maand, vaak voor drie tot vijf jaar, inclusief hosting en updates.\n\nDaarmee verschuiven de kosten van capex, een investering die je over jaren afschrijft, naar opex, bedrijfskosten in het resultaat van elk jaar. Een financieel directeur kijkt naar dat verschil.',
+          ],
+          why: [
+            'Een licentie koop je in één keer en schrijf je over jaren af. Een abonnement betaal je elk jaar mee, als kosten in het resultaat. Daarom verschuift het geld van investering naar bedrijfskosten.',
+          ],
+          simpler: [
+            'Denk aan de koffiemachine op kantoor. Koop je de machine, dan betaal je vooraf veel en schrijf je het bedrag over jaren af. Neem je de machine in abonnement, dan betaal je elke maand en regelt de leverancier het onderhoud en het bijvullen.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'plant',
+          title: 'SaaS op de fabrieksvloer',
+          teach: [
+            'SaaS heeft eigen aandachtspunten voor een fabriek. Updates komen op het schema van de leverancier, meerdere keren per jaar, en je test ze elke keer. Het systeem hangt af van de internetverbinding, en een lijn kan niet stoppen als die wegvalt; een MES op de vloer houdt daarom vaak een lokaal deel dat doordraait.\n\nEn je data staat bij de leverancier: waar, onder welke regels, en hoe krijg je hem terug?',
+          ],
+          why: [
+            'Een lijn staat niet stil voor een storing van de internetverbinding. Daarom blijft een deel van het systeem lokaal draaien, en spreek je vooraf af waar de data staat en hoe je die terugkrijgt.',
+          ],
+          simpler: [
+            'Denk aan de pinautomaat in de bedrijfskantine. Valt de internetverbinding weg, dan blijft de automaat betalingen aannemen, bewaart ze en stuurt ze later door. Zo houdt de fabriek een lokaal deel dat doordraait.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'who',
+          title: 'Wie doet wat',
+          teach: [
+            'Wat vaak misgaat: er wordt gekozen op een demo en de licentieprijs, terwijl inrichten minstens zoveel kost. En niemand heeft opgeschreven wie wat doet, dus de eerste weken gaan op aan “dat valt niet in onze scope”.\n\nEen scherpe vraag aan het begin: “Wie doet wat: de leverancier, de partner en wij?” Zet het antwoord in één tabel die alle drie tekenen.',
+          ],
+          why: [
+            'Wie kiest op demo en prijs, ziet de inrichting en de verdeling van taken over het hoofd. Taken die niemand heeft, vallen door de mazen tussen de drie partijen.',
+          ],
+          simpler: [
+            'Denk aan de afwas na het huisfeest. Zonder afspraak denkt ieder dat een ander de glazen wel doet, en de glazen blijven staan. Hangt er een lijstje met namen op de keukendeur, dan staat de taak niet meer open.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een bakkerijgroep met vier bakkerijen kiest een SaaS-ERP voor 120 gebruikers.\n\nHet abonnement: 120 gebruikers × € 95 per gebruiker per maand = € 11.400 per maand, dus € 136.800 per jaar. Het contract loopt 3 jaar: € 410.400.\nDe implementatiepartner offreert € 350.000 voor de inrichting: configuratie, datamigratie, koppelingen met de besturing van de ovens en de etiketprinters, testen en trainen.\n\nDan maakt de projectleider één tabel met drie kolommen, leverancier, partner en bakkerijgroep, en een rij per taak. Drie rijen hebben eerst geen eigenaar: de artikeldata opschonen, de koppeling met het systeem van de transportplanner, en de nachtploeg trainen. Die blijken bij de bakkerijgroep zelf te horen, en krijgen een naam voordat het contract getekend wordt.',
+          },
+          ask: [
+            'r6',
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een bakkerijgroep met vier bakkerijen kiest een SaaS-ERP voor 120 gebruikers.\n\nHet abonnement: 120 gebruikers × € 95 per gebruiker per maand = € 11.400 per maand, dus € 136.800 per jaar. Het contract loopt 3 jaar: € 410.400.\nDe implementatiepartner offreert € 350.000 voor de inrichting: configuratie, datamigratie, koppelingen met de besturing van de ovens en de etiketprinters, testen en trainen.\n\nDan maakt de projectleider één tabel met drie kolommen, leverancier, partner en bakkerijgroep, en een rij per taak. Drie rijen hebben eerst geen eigenaar: de artikeldata opschonen, de koppeling met het systeem van de transportplanner, en de nachtploeg trainen. Die blijken bij de bakkerijgroep zelf te horen, en krijgen een naam voordat het contract getekend wordt.',
-      },
       said: 'Wat je hoort van een IT-manager: “Het is SaaS, dus de leverancier regelt alles. Wij loggen gewoon in.”',
       recall: [
         {
@@ -981,12 +1058,12 @@ export default {
         {
           q: 'Wat doet de implementatiepartner?',
           options: [
-            'Hij ontwikkelt het softwarepakket en brengt de updates ervoor uit',
-            'Hij beheert de servers en het datacenter voor de SaaS-leverancier',
-            'Hij controleert het project onafhankelijk namens de raad van bestuur',
-            'Hij richt het pakket voor jou in: configuratie, data, koppelingen',
+            'Ontwikkelt het softwarepakket en brengt de updates ervoor uit',
+            'Beheert de servers en het datacenter voor de SaaS-leverancier',
+            'Controleert het contract van de leverancier namens het bedrijf',
+            'Richt het pakket voor jou in: configuratie, data, koppelingen',
           ],
-          answer: 'Hij richt het pakket voor jou in: configuratie, data, koppelingen',
+          answer: 'Richt het pakket voor jou in: configuratie, data, koppelingen',
           why: 'De leverancier maakt het pakket; de partner past het aan jouw bedrijf aan. Vaak twee verschillende bedrijven met twee contracten.',
         },
         {
@@ -995,7 +1072,7 @@ export default {
             'Van jaarlijkse bedrijfskosten naar een eenmalige investering vooraf',
             'Er verschuift niets: SaaS is gewoon een andere naam voor een licentie',
             'Van een eenmalige investering naar jaarlijkse bedrijfskosten',
-            'Van het IT-budget naar het budget van de productieafdeling',
+            'Van het budget van de fabriek naar het budget van de leverancier',
           ],
           answer: 'Van een eenmalige investering naar jaarlijkse bedrijfskosten',
           why: 'Een licentie is een groot bedrag vooraf (capex); een abonnement betaal je elk jaar (opex).',
@@ -1010,6 +1087,53 @@ export default {
           ],
           answer: 'Zodat de lijn door kan als de internetverbinding wegvalt',
           why: 'Een lijn kan niet stoppen voor een internetstoring. Het lokale deel werkt door en stuurt de data later door.',
+        },
+        {
+          kind: 'match',
+          q: 'Er zijn drie manieren om aan een nieuw systeem te komen. Koppel elke omschrijving aan de manier.',
+          pairs: [
+            [
+              'Maatwerksoftware die precies past en die je zelf blijft onderhouden',
+              'Zelf bouwen',
+            ],
+            [
+              'Een pakket kopen en op je eigen servers draaien',
+              'On-premises',
+            ],
+            [
+              'Software via de browser gebruiken terwijl de leverancier alles regelt',
+              'Huren als SaaS',
+            ],
+          ],
+          why: 'Zelf bouwen past precies maar kost je blijvend onderhoud. On-premises is een gekocht pakket op je eigen servers. Bij SaaS huur je het pakket en regelt de leverancier de rest.',
+        },
+        {
+          kind: 'all',
+          q: 'Een fabriek kiest een SaaS-MES voor de vloer. Welke aandachtspunten horen bij SaaS voor een fabriek? Kies alle juiste antwoorden.',
+          options: [
+            'Je betaalt vooraf een licentie voor het hele pakket',
+            'Updates komen op het schema van de leverancier, dus je test ze bij iedere update',
+            'Een lijn kan niet stoppen als de internetverbinding wegvalt',
+            'Je beheert zelf de servers waarop het systeem draait',
+            'De data staat bij de leverancier: waar, onder welke regels, en hoe krijg je die terug?',
+          ],
+          answers: [
+            'Updates komen op het schema van de leverancier, dus je test ze bij iedere update',
+            'Een lijn kan niet stoppen als de internetverbinding wegvalt',
+            'De data staat bij de leverancier: waar, onder welke regels, en hoe krijg je die terug?',
+          ],
+          why: 'Bij SaaS volgen de updates het schema van de leverancier, hangt het systeem aan de internetverbinding en staat de data bij de leverancier. Een licentie vooraf en eigen servers horen bij on-premises.',
+        },
+        {
+          q: 'Twee weken na de start zegt de implementatiepartner van een bakkerijgroep: “Dat valt niet in onze scope.” Wat had dat voorkomen?',
+          options: [
+            'Het contract met de partner op nacalculatie zetten in plaats van een vaste prijs',
+            'Kiezen op de beste demo en de laagste prijs van de licentie voor het pakket',
+            'Vooraf in één tabel vastleggen wie wat doet, getekend door alle partijen',
+            'Het abonnement met de leverancier voor een langere looptijd afsluiten, tegen korting',
+          ],
+          answer: 'Vooraf in één tabel vastleggen wie wat doet, getekend door alle partijen',
+          why: 'Taken zonder eigenaar vallen tussen de partijen door. Eén tabel met een rij per taak, getekend door alle drie, laat vooraf zien wie wat doet.',
         },
       ],
       situation: {
@@ -1079,17 +1203,93 @@ export default {
           why: 'Scores van 1 tot 5 zijn oordelen. Een verschil van 0,10 kan omslaan bij een kleine verandering in de gewichten, dus je kijkt waar ze echt verschillen.',
         },
       ],
-      teach: [
-        'Een selectie loopt in stappen. Een longlist van acht tot tien kandidaten uit marktonderzoek. Een RFI, request for information: een korte vragenlijst om te zien wie überhaupt past. Een shortlist van een stuk of drie. Dan een RFP, request for proposal: jouw requirements, scenario’s en contractvoorwaarden, waarop zij reageren met een voorstel en een prijs.\n\nNetbeheerders moeten bij grote opdrachten de aanbestedingsregels volgen: criteria vooraf vastgelegd en bekendgemaakt, en geen informele favorieten.',
-        'Spreek de beoordelingsmatrix af voordat je de voorstellen ziet: de criteria, hun gewichten en wat een 1 en een 5 betekenen. Bijvoorbeeld: functionele fit 35%, totale kosten 25%, sterkte van de partner 20%, techniek en koppelingen 20%.\n\nElke leverancier krijgt per criterium een score van 1 tot 5; vermenigvuldig met het gewicht en tel op. Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
-        'De scripted demo is de kern. Elke leverancier laat jouw scenario’s zien met jouw data, volgens hetzelfde script: “Een batch die kwaliteit blokkeert, een herbewerkingsorder, een terugroepactie bij een klant.” Niet hun eigen gepolijste rondleiding.\n\nKey users scoren live, per scenario. Je ziet snel wie het echt in de standaard heeft en wie slides laat zien of belooft “dat staat op de roadmap”.',
-        'Dan een referentiebezoek: je bezoekt of belt een klant van vergelijkbare omvang en sector, liefst een die met dezelfde partner werkte. Vraag: “Wat zou je anders doen? Hoe gingen de eerste weken na de go-live? Hoeveel wijzigingsverzoeken had je?”\n\nHet team van de partner is net zo belangrijk als de software. Vraag naar de namen van de consultants die het werk echt gaan doen, en spreek ze.',
-        'Wat vaak misgaat: het besluit valt voor het proces, omdat de IT-directeur al een favoriet heeft; of de gewichten worden aangepast als de scores binnen zijn. Allebei maken ze van de matrix een versiering.\n\nLiggen de scores dicht bij elkaar, kies dan niet op de decimalen. Ga terug naar de scenario’s waarin de leveranciers echt verschillen, en naar de referenties. Een scherpe vraag: “Hebben we de gewichten vastgelegd voordat we de voorstellen openden?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Van longlist tot RFP',
+          teach: [
+            'Een selectie loopt in stappen. Een longlist van acht tot tien kandidaten uit marktonderzoek. Een RFI, request for information: een korte vragenlijst om te zien wie überhaupt past. Een shortlist van een stuk of drie. Dan een RFP, request for proposal: jouw requirements, scenario’s en contractvoorwaarden, waarop zij reageren met een voorstel en een prijs.\n\nNetbeheerders moeten bij grote opdrachten de aanbestedingsregels volgen: criteria vooraf vastgelegd en bekendgemaakt, en geen informele favorieten.',
+          ],
+          why: [
+            'Elke stap maakt de groep kleiner en de vergelijking dieper. Goedkope vragen zeven af, en het dure werk van scenario’s en prijzen blijft voor de kandidaten die overblijven.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van de camping voor de zomer. Je zoekt op de kaart naar campings, stuurt een korte vraag of er plaats is en vraagt bij de overgebleven campings naar de prijs en de voorwaarden. Zo word je steeds kritischer zonder alles uit te zoeken.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'matrix',
+          title: 'De beoordelingsmatrix',
+          teach: [
+            'Spreek de beoordelingsmatrix af voordat je de voorstellen ziet: de criteria, hun gewichten en wat een 1 en een 5 betekenen. Bijvoorbeeld: functionele fit 35%, totale kosten 25%, sterkte van de partner 20%, techniek en koppelingen 20%.\n\nElke leverancier krijgt per criterium een score van 1 tot 5; vermenigvuldig met het gewicht en tel op. Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
+          ],
+          why: [
+            'Gewichten die je kiest nadat de scores bekend zijn, nemen onbewust de kant van de favoriet. Vooraf vastleggen maakt de uitkomst eerlijk, ook voor de partij die verliest.',
+          ],
+          simpler: [
+            'Denk aan de jury van de talentenjacht. De punten voor zang, show en originaliteit liggen vooraf vast. Veranderen ze nadat de acts klaar zijn, dan wint wie de jury toevallig mooi vond.',
+          ],
+          ask: [
+            'r2',
+            'r0',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'De scripted demo',
+          teach: [
+            'De scripted demo is de kern. Elke leverancier laat jouw scenario’s zien met jouw data, volgens hetzelfde script: “Een batch die kwaliteit blokkeert, een herbewerkingsorder, een terugroepactie bij een klant.” Niet hun eigen gepolijste rondleiding.\n\nKey users scoren live, per scenario. Je ziet snel wie het echt in de standaard heeft en wie slides laat zien of belooft “dat staat op de roadmap”.',
+          ],
+          why: [
+            'Een eigen rondleiding laat alleen zien wat goed werkt. Met jouw scenario’s en jouw data zie je wat het pakket zelf doet, en kun je de leveranciers naast elkaar leggen.',
+          ],
+          simpler: [
+            'Denk aan de auditie voor het toneelstuk. Alle acteurs spelen dezelfde tekst, zodat de regisseur rechtstreeks vergelijkt. Laat iedere acteur een eigen monoloog kiezen, dan vergelijk je de teksten en niet de acteurs.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'reference',
+          title: 'Referentiebezoek en partnerteam',
+          teach: [
+            'Dan een referentiebezoek: je bezoekt of belt een klant van vergelijkbare omvang en sector, liefst een die met dezelfde partner werkte. Vraag: “Wat zou je anders doen? Hoe gingen de eerste weken na de go-live? Hoeveel wijzigingsverzoeken had je?”\n\nHet team van de partner is net zo belangrijk als de software. Vraag naar de namen van de consultants die het werk echt gaan doen, en spreek ze.',
+          ],
+          why: [
+            'Een klant die het project heeft doorgemaakt, vertelt wat de folder niet zegt. En omdat de consultants van de partner het werk doen, telt hun ervaring net zo zwaar als het pakket.',
+          ],
+          simpler: [
+            'Denk aan het laten verbouwen van de badkamer. De folder van de aannemer is mooi. Een gezin dat vorig jaar verbouwde, vertelt of het werk op tijd klaar was. Je wilt ook weten wie van de ploeg in jouw badkamer komt werken.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Wat vaak misgaat',
+          teach: [
+            'Wat vaak misgaat: het besluit valt voor het proces, omdat de IT-directeur al een favoriet heeft; of de gewichten worden aangepast als de scores binnen zijn. Allebei maken ze van de matrix een versiering.\n\nLiggen de scores dicht bij elkaar, kies dan niet op de decimalen. Ga terug naar de scenario’s waarin de leveranciers echt verschillen, en naar de referenties. Een scherpe vraag: “Hebben we de gewichten vastgelegd voordat we de voorstellen openden?”',
+          ],
+          why: [
+            'Een score met decimalen ziet er exact uit, maar de scores zijn schattingen. Een klein verschil valt binnen de onzekerheid, dus de decimalen beslissen niets.',
+          ],
+          simpler: [
+            'Denk aan de personenweegschaal. Stap je er telkens opnieuw op, dan staan er iets andere cijfers achter de komma. Dat kleine verschil zegt niets over je gewicht. Kijk liever naar wat duidelijk verschilt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een kabelfabrikant vergelijkt twee MES-leveranciers op de shortlist. De gewichten lagen vast voordat de voorstellen binnenkwamen: functionele fit 35%, totale kosten 25%, partner 20%, techniek 20%.\n\nLeverancier A scoort 4, 3, 4, 3. Gewogen: 0,35 × 4 + 0,25 × 3 + 0,20 × 4 + 0,20 × 3 = 1,40 + 0,75 + 0,80 + 0,60 = 3,55.\nLeverancier B scoort 5, 2, 3, 4. Gewogen: 1,75 + 0,50 + 0,60 + 0,80 = 3,65.\n\nB ligt 0,10 voor. Als controle probeert het team andere redelijke gewichten: fit 30% en partner 25%. Dan scoort A 1,20 + 0,75 + 1,00 + 0,60 = 3,55 en B 1,50 + 0,50 + 0,75 + 0,80 = 3,55. Gelijkspel.\n\nDe decimalen beslissen dus niet. Het team gaat terug naar het demoscenario waarin ze het meest verschilden, de terugroepactie, en belt voor elk een tweede referentie.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een kabelfabrikant vergelijkt twee MES-leveranciers op de shortlist. De gewichten lagen vast voordat de voorstellen binnenkwamen: functionele fit 35%, totale kosten 25%, partner 20%, techniek 20%.\n\nLeverancier A scoort 4, 3, 4, 3. Gewogen: 0,35 × 4 + 0,25 × 3 + 0,20 × 4 + 0,20 × 3 = 1,40 + 0,75 + 0,80 + 0,60 = 3,55.\nLeverancier B scoort 5, 2, 3, 4. Gewogen: 1,75 + 0,50 + 0,60 + 0,80 = 3,65.\n\nB ligt 0,10 voor. Als controle probeert het team andere redelijke gewichten: fit 30% en partner 25%. Dan scoort A 1,20 + 0,75 + 1,00 + 0,60 = 3,55 en B 1,50 + 0,50 + 0,75 + 0,80 = 3,55. Gelijkspel.\n\nDe decimalen beslissen dus niet. Het team gaat terug naar het demoscenario waarin ze het meest verschilden, de terugroepactie, en belt voor elk een tweede referentie.',
-      },
       said: 'Wat je hoort na een demo van een leverancier: “Zag je dat dashboard? Dat is precies wat we nodig hebben.”',
       recall: [
         {
@@ -1104,9 +1304,9 @@ export default {
           q: 'Wat maakt een scripted demo anders dan een gewone demo van een leverancier?',
           options: [
             'Elke leverancier toont jouw scenario’s met jouw data, op één script',
-            'Hij is korter dan een normale demo en laat de hoogtepunten zien',
-            'Hij wordt gegeven in de demo-omgeving van de leverancier, met standaard voorbeelddata',
-            'Hij wordt gegeven door de implementatiepartner in plaats van de leverancier',
+            'De demo is korter dan gewoonlijk en laat de hoogtepunten zien',
+            'De demo wordt gegeven in de demo-omgeving van de leverancier, met standaard voorbeelddata',
+            'De demo wordt gegeven door de implementatiepartner in plaats van de leverancier',
           ],
           answer: 'Elke leverancier toont jouw scenario’s met jouw data, op één script',
           why: 'Zo zijn leveranciers vergelijkbaar en zie je wat er echt in de standaard zit, in plaats van een gepolijste rondleiding.',
@@ -1132,6 +1332,33 @@ export default {
           ],
           answer: 'Wat zou je anders doen, en hoe ging de go-live?',
           why: 'Die haalt lessen en problemen boven. “Zijn jullie tevreden?” levert meestal een beleefd ja op.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van een leveranciersselectie in de goede volgorde.',
+          items: [
+            'Een longlist maken uit marktonderzoek',
+            'Een RFI sturen om te zien wie past',
+            'Een shortlist van de kandidaten kiezen',
+            'Een RFP sturen met requirements en scenario’s',
+          ],
+          why: 'Je begint breed met de longlist en zeeft met de korte vragenlijst, de RFI, tot een shortlist. Pas dan vraag je van de overblijvers met de RFP een volledig voorstel en een prijs.',
+        },
+        {
+          kind: 'all',
+          q: 'Een voedingsbedrijf kiest een MES-leverancier. Welke situaties maken van de beoordelingsmatrix een versiering? Kies alle juiste antwoorden.',
+          options: [
+            'De criteria en gewichten staan vast voordat de voorstellen worden geopend',
+            'De IT-directeur heeft al een favoriet voordat de scores binnen zijn',
+            'De leveranciers laten dezelfde scenario’s zien met dezelfde data',
+            'De gewichten worden aangepast nadat de scores bekend zijn',
+            'Key users scoren de scenario’s tijdens de demo',
+          ],
+          answers: [
+            'De IT-directeur heeft al een favoriet voordat de scores binnen zijn',
+            'De gewichten worden aangepast nadat de scores bekend zijn',
+          ],
+          why: 'De matrix is alleen eerlijk als het besluit niet al valt voor het proces en de gewichten na de scores niet meer veranderen. Vaste criteria vooraf, dezelfde scenario’s voor iedere leverancier en scoren tijdens de demo horen bij een goede selectie.',
         },
       ],
       situation: {
@@ -1201,19 +1428,95 @@ export default {
           why: 'Key users steken maanden in ontwerp, testen en training. Moet iemand intussen hun gewone werk doen, dan kost dat echt geld, en dat staat in geen enkele offerte.',
         },
       ],
-      teach: [
-        'TCO, total cost of ownership, zijn alle kosten van een systeem over zijn levensduur, meestal vergeleken over vijf jaar. Niet alleen de licentie of het abonnement.\n\nDe gebruikelijke lijst: licenties of abonnement; de implementatiepartner; je eigen uren; koppelingen met het MES, de weegschalen, de etiketprinters of het financiële systeem; datamigratie; training; hosting en hardware; ondersteuning en onderhoud; upgrades; en aan het eind de kosten van vertrekken.',
-        'Je eigen uren zijn de vaakst vergeten regel. Key users, de ervaren medewerkers die meehelpen met ontwerpen, testen en trainen, steken vaak maandenlang een groot deel van hun week in het project.\n\nMoet iemand anders hun gewone werk doen, dan is dat backfill: een tijdelijke vervanger of overuren, en dat kost geld. Reken het mee. Doe je dat niet, dan haalt het project ongemerkt capaciteit weg bij de productie.',
-        'De kostencurves verschillen. On-premises betekent een groot bedrag vooraf, dan onderhoud, en om de paar jaar nieuwe hardware. SaaS begint lager, maar loopt elk jaar door.\n\nOver vijf jaar liggen de twee vaak dicht bij elkaar; over tien jaar kan het veel schelen. Kijk naar de prijsindexatie in een SaaS-contract: de jaarlijkse prijsverhoging. Zonder plafond tellen een paar procent per jaar flink op.',
-        'Schattingen voor de implementatie groeien meestal. Vraag de partner om een bandbreedte, niet om één getal, en houd een reserve aan. Vraag wat er niet in de offerte zit: reiskosten, licenties voor testomgevingen, de koppelingen met je andere systemen.\n\nEn kijk naar de exitkosten: wat het kost om te vertrekken, zoals je data eruit halen, een migratie naar het volgende systeem, of de rest van een contract afkopen.',
-        'Waar experts verschillen: moet je de uren van je eigen medewerkers wel meetellen, die worden toch al betaald? Eén verdedigbare lijn: tel ze mee als ze vervanging nodig hebben of ander werk verdringen. Voor key users is dat bijna altijd zo.\n\nEen scherpe vraag bij elk voorstel: “Welke kosten zitten in deze offerte, en welke komen bij ons terecht?” Zet allebei in één tabel over vijf jaar.',
+      parts: [
+        {
+          id: 'tco',
+          title: 'Alle kosten over de levensduur',
+          teach: [
+            'TCO, total cost of ownership, zijn alle kosten van een systeem over zijn levensduur, meestal vergeleken over vijf jaar. Niet alleen de licentie of het abonnement.\n\nDe gebruikelijke lijst: licenties of abonnement; de implementatiepartner; je eigen uren; koppelingen met het MES, de weegschalen, de etiketprinters of het financiële systeem; datamigratie; training; hosting en hardware; ondersteuning en onderhoud; upgrades; en aan het eind de kosten van vertrekken.',
+          ],
+          why: [
+            'De prijs in de offerte is maar een deel van wat het systeem kost. Pas als je alle kostenposten over vijf jaar optelt, kun je offertes eerlijk vergelijken.',
+          ],
+          simpler: [
+            'Denk aan de printer die in de winkel weinig kost. Daarna koop je jarenlang inktpatronen en papier, en soms is er een reparatie. Wie alleen naar de prijs op het bord kijkt, kiest de verkeerde printer.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'hours',
+          title: 'Je eigen uren en backfill',
+          teach: [
+            'Je eigen uren zijn de vaakst vergeten regel. Key users, de ervaren medewerkers die meehelpen met ontwerpen, testen en trainen, steken vaak maandenlang een groot deel van hun week in het project.\n\nMoet iemand anders hun gewone werk doen, dan is dat backfill: een tijdelijke vervanger of overuren, en dat kost geld. Reken het mee. Doe je dat niet, dan haalt het project ongemerkt capaciteit weg bij de productie.',
+          ],
+          why: [
+            'Key users doen het projectwerk naast of in plaats van hun gewone werk. Dat werk blijft liggen of moet door een ander worden gedaan, en dat kost echt geld of capaciteit.',
+          ],
+          simpler: [
+            'Denk aan de kassamedewerker die een week vrijkomt om de nieuwe kassa te testen. Wie vult de uren aan de kassa in de tussentijd? Een invalkracht of overwerk kost geld, en die kosten horen bij de nieuwe kassa, ook al staan ze niet op de rekening van de leverancier.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een metaalbewerker vergelijkt de TCO over vijf jaar van een SaaS-ERP. Ga eerst uit van geen prijsverhogingen.\n\nAbonnement: € 120.000 per jaar × 5 = € 600.000.\nImplementatiepartner: € 450.000.\nEigen uren: 6 key users steken 12 maanden lang 40% van hun tijd in het project, dus 6 × 0,4 = 2,4 voltijdjaren. Backfill kost € 70.000 per voltijdjaar: 2,4 × € 70.000 = € 168.000.\nKoppelingen met het MES en de weegschalen: € 80.000.',
+            ask: 'Wat is de TCO over vijf jaar, en wat voegt een prijsindexatie van 4% per jaar vanaf jaar 2 toe?',
+            reveal: 'Zonder indexatie: € 600.000 + € 450.000 + € 168.000 + € 80.000 = € 1.298.000. Met 4% per jaar vanaf jaar 2 wordt het abonnement € 120.000, € 124.800, € 129.800, € 135.000 en € 140.400: zo’n € 650.000, dus ongeveer € 50.000 meer. TCO zo’n € 1.348.000. De licentie is minder dan de helft van het verhaal. Vraag in het contract om een plafond op de indexatie.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'curves',
+          title: 'Kostencurves en prijsindexatie',
+          teach: [
+            'De kostencurves verschillen. On-premises betekent een groot bedrag vooraf, dan onderhoud, en om de paar jaar nieuwe hardware. SaaS begint lager, maar loopt elk jaar door.\n\nOver vijf jaar liggen de twee vaak dicht bij elkaar; over tien jaar kan het veel schelen. Kijk naar de prijsindexatie in een SaaS-contract: de jaarlijkse prijsverhoging. Zonder plafond tellen een paar procent per jaar flink op.',
+          ],
+          why: [
+            'Een abonnement loopt elk jaar door, dus een jaarlijkse verhoging werkt telkens door op het nieuwe bedrag. Zonder plafond stapelt elke stijging zich op de vorige.',
+          ],
+          simpler: [
+            'Denk aan het abonnement van de sportschool. Stijgt de prijs elk jaar met een percentage over de vorige prijs, dan betaal je de volgende keer over een hoger bedrag. Staat er een plafond in de voorwaarden, dan blijft de stijging binnen de perken.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'estimates',
+          title: 'Schattingen en exitkosten',
+          teach: [
+            'Schattingen voor de implementatie groeien meestal. Vraag de partner om een bandbreedte, niet om één getal, en houd een reserve aan. Vraag wat er niet in de offerte zit: reiskosten, licenties voor testomgevingen, de koppelingen met je andere systemen.\n\nEn kijk naar de exitkosten: wat het kost om te vertrekken, zoals je data eruit halen, een migratie naar het volgende systeem, of de rest van een contract afkopen.',
+          ],
+          why: [
+            'Bij een schatting zit het onbekende nog in het werk, en dat blijkt later. Daarom vraag je een bandbreedte en houd je een reserve aan. Ook vertrekken kost geld, want die rekening komt aan het eind.',
+          ],
+          simpler: [
+            'Denk aan het laten schilderen van het huis. De schilder noemt een bedrag, maar de rekening groeit als er houtrot onder de verf zit. Vraag daarom vooraf een marge, en vraag ook wat het kost om de stellingen weer weg te halen.',
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'experts',
+          title: 'Tel je eigen uren mee?',
+          teach: [
+            'Waar experts verschillen: moet je de uren van je eigen medewerkers wel meetellen, die worden toch al betaald? Eén verdedigbare lijn: tel ze mee als ze vervanging nodig hebben of ander werk verdringen. Voor key users is dat bijna altijd zo.\n\nEen scherpe vraag bij elk voorstel: “Welke kosten zitten in deze offerte, en welke komen bij ons terecht?” Zet allebei in één tabel over vijf jaar.',
+          ],
+          why: [
+            'Betaalde uren zijn niet gratis als ze iets anders verdringen. De maat is of het werk blijft liggen of een vervanger kost.',
+          ],
+          simpler: [
+            'Denk aan de vrijwilligers die het dorpsfeest opbouwen. Ze krijgen geen loon, maar als ze op een werkdag meedoen, ligt hun eigen werk stil. Dat kost iets, ook al staat er geen bedrag op een factuur.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een metaalbewerker vergelijkt de TCO over vijf jaar van een SaaS-ERP. Ga eerst uit van geen prijsverhogingen.\n\nAbonnement: € 120.000 per jaar × 5 = € 600.000.\nImplementatiepartner: € 450.000.\nEigen uren: 6 key users steken 12 maanden lang 40% van hun tijd in het project, dus 6 × 0,4 = 2,4 voltijdjaren. Backfill kost € 70.000 per voltijdjaar: 2,4 × € 70.000 = € 168.000.\nKoppelingen met het MES en de weegschalen: € 80.000.',
-        ask: 'Wat is de TCO over vijf jaar, en wat voegt een prijsindexatie van 4% per jaar vanaf jaar 2 toe?',
-        reveal: 'Zonder indexatie: € 600.000 + € 450.000 + € 168.000 + € 80.000 = € 1.298.000. Met 4% per jaar vanaf jaar 2 wordt het abonnement € 120.000, € 124.800, € 129.800, € 135.000 en € 140.400: zo’n € 650.000, dus ongeveer € 50.000 meer. TCO zo’n € 1.348.000. De licentie is minder dan de helft van het verhaal. Vraag in het contract om een plafond op de indexatie.',
-      },
       said: 'Wat je hoort in een directievergadering: “De SaaS-optie is € 120.000 per jaar. Dat is een stuk goedkoper dan wat we nu aan het oude systeem kwijt zijn.”',
       recall: [
         {
@@ -1224,7 +1527,7 @@ export default {
           why: '5 × 0,5 × 12 = 30 voltijdmaanden; × € 6.000 = € 180.000.',
         },
         {
-          q: 'Een directeur vergelijkt twee ERP-offertes en kijkt alleen naar de prijs van de licentie of het abonnement. Welke maat moet hij gebruiken?',
+          q: 'Een directeur vergelijkt twee ERP-offertes en kijkt alleen naar de prijs van de licentie of het abonnement. Welke maat past beter?',
           options: [
             'De licentieprijs per gebruiker per maand, keer het aantal gebruikers',
             'De kosten van de implementatiepartner, inclusief reiskosten',
@@ -1255,6 +1558,46 @@ export default {
           ],
           answer: 'Als ze vervanging nodig hebben of ander werk verdringen',
           why: 'Dan kosten de uren echt geld of echte capaciteit, en dat is voor key users bijna altijd zo.',
+        },
+        {
+          kind: 'all',
+          q: 'De partner offreert de implementatie van een SaaS-ERP voor een metaalbewerker. Welke kosten staan vaak niet in zo’n offerte? Kies alle juiste antwoorden.',
+          options: [
+            'De uren van de partner voor het ontwerp',
+            'Reiskosten van de consultants',
+            'De configuratie die de partner zelf uitvoert',
+            'Licenties voor de testomgevingen',
+            'De koppelingen met je andere systemen',
+          ],
+          answers: [
+            'Reiskosten van de consultants',
+            'Licenties voor de testomgevingen',
+            'De koppelingen met je andere systemen',
+          ],
+          why: 'Vraag altijd wat er niet in de offerte zit. Reiskosten, licenties voor testomgevingen en koppelingen met je andere systemen komen vaak bij je terecht. Het ontwerp en de configuratie staan wel in de offerte.',
+        },
+        {
+          kind: 'match',
+          q: 'Een metaalbewerker rekent de totale kosten van een SaaS-ERP door. Koppel elke kostenpost aan wat hij is.',
+          pairs: [
+            [
+              'Backfill',
+              'Tijdelijke vervanging of overuren voor key users',
+            ],
+            [
+              'Prijsindexatie',
+              'De jaarlijkse prijsverhoging in het contract',
+            ],
+            [
+              'Exitkosten',
+              'Data eruit halen, migreren en het contract afkopen',
+            ],
+            [
+              'Bandbreedte',
+              'Een schatting met minimum en maximum in plaats van één getal',
+            ],
+          ],
+          why: 'Backfill betaalt het gewone werk van key users in het project. Indexatie is de jaarlijkse stijging, exitkosten zijn wat vertrekken kost, en een bandbreedte laat zien hoe onzeker een schatting is.',
         },
       ],
       situation: {
@@ -1316,27 +1659,103 @@ export default {
           why: '80% is betaald voor het testen. Faalt het systeem dan in de test, dan heeft de klant weinig drukmiddel over.',
         },
       ],
-      teach: [
-        'Er zijn meestal twee contracten. Het abonnement bij de softwareleverancier, met de service level agreement over beschikbaarheid en ondersteuning. En het implementatiecontract met de partner.\n\nVoor de implementatie is de grote keuze: vaste prijs of nacalculatie, in IT ook regie genoemd. Een vaste prijs, scope en prijs vooraf afgesproken, legt het risico bij de partner, maar vraagt een vaste scope; elke wijziging wordt een onderhandeling. Bij nacalculatie (time and materials) betaal je per gewerkt uur: flexibel, maar je moet zelf hard sturen.',
-        'Een gangbare middenweg: nacalculatie tot en met het ontwerp, daarna een vaste prijs per fase als de scope helder is.\n\nKoppel betalingen aan bewijs. Een mijlpaalbetaling wordt betaald als een resultaat is geaccepteerd, niet als een datum voorbij is: na goedkeuring van het ontwerp, na de sign-off van de gebruikersacceptatietest, bij de go-live, en een laatste deel na de eerste weken ondersteuning.',
-        'Je data is van jou. Een exitclausule regelt hoe je al je data terugkrijgt als het contract stopt: in welk formaat, binnen hoeveel dagen, tegen welke kosten, en hoe lang de leverancier hem bewaart voordat hij wordt gewist.\n\nZonder die clausule loop je het risico op vendor lock-in: je blijft bij een leverancier niet omdat hij goed is, maar omdat vertrekken te veel kost.',
-        'Verwerkt de leverancier persoonsgegevens voor jou, zoals namen van medewerkers of klanten, dan eist de AVG een verwerkersovereenkomst: een contract over wat de leverancier met die gegevens mag en hoe hij ze beschermt. Vraag ook waar de data staat.\n\nVoor een netbeheerder, onderdeel van de vitale infrastructuur, komen daar beveiligingseisen bij en het recht om die te controleren.',
-        'Kijk ook naar: het plafond op de prijsindexatie; of je het aantal gebruikers kunt verlagen, niet alleen verhogen; en wat erbij inbegrepen is, zoals testomgevingen.\n\nWaar experts verschillen: juristen richten zich op de aansprakelijkheidsgrenzen, terwijl ERP-projecten vooral mislukken op een vage scope en acceptatie. Steek je tijd waar het risico zit. Een scherpe vraag voor je tekent: “Op welke geaccepteerde resultaten betalen we, en hoe gaan we weg?”',
+      parts: [
+        {
+          id: 'types',
+          title: 'Vaste prijs of nacalculatie',
+          teach: [
+            'Er zijn meestal twee contracten. Het abonnement bij de softwareleverancier, met de service level agreement over beschikbaarheid en ondersteuning. En het implementatiecontract met de partner.\n\nVoor de implementatie is de grote keuze: vaste prijs of nacalculatie, in IT ook regie genoemd. Een vaste prijs, scope en prijs vooraf afgesproken, legt het risico bij de partner, maar vraagt een vaste scope; elke wijziging wordt een onderhandeling. Bij nacalculatie (time and materials) betaal je per gewerkt uur: flexibel, maar je moet zelf hard sturen.',
+          ],
+          why: [
+            'Bij een vaste prijs draagt de partner het risico en verdedigt daarom de scope scherp. Bij nacalculatie draagt de klant dat risico en kan het werk meebewegen.',
+          ],
+          simpler: [
+            'Denk aan de taxi naar het vliegveld. Spreek je vooraf een vast bedrag af, dan betaal je dat ook bij een omweg door de file, maar de chauffeur wil geen extra stop. Loopt de meter mee, dan kun je onderweg bijsturen, maar de rit kan duurder uitvallen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'milestones',
+          title: 'Betalen na bewijs',
+          teach: [
+            'Een gangbare middenweg: nacalculatie tot en met het ontwerp, daarna een vaste prijs per fase als de scope helder is.\n\nKoppel betalingen aan bewijs. Een mijlpaalbetaling wordt betaald als een resultaat is geaccepteerd, niet als een datum voorbij is: na goedkeuring van het ontwerp, na de sign-off van de gebruikersacceptatietest, bij de go-live, en een laatste deel na de eerste weken ondersteuning.',
+          ],
+          why: [
+            'Wie betaalt voordat iets bewezen werkt, heeft geen drukmiddel meer. Een betaling na acceptatie houdt de partner aan het resultaat gebonden.',
+          ],
+          simpler: [
+            'Denk aan de bruiloftsfotograaf. Betaal je alles bij het boeken, dan weet je pas bij het album of de foto’s goed zijn. Betaal je een deel na de foto’s en de rest na het album, dan blijft de fotograaf tot het einde betrokken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een voedingsbedrijf staat op het punt een implementatiecontract met een vaste prijs van € 450.000 te tekenen. De partner stelt voor: 40% bij ondertekening, 40% na het ontwerp, 20% bij de go-live.\n\nStap 1: je ziet dat er € 360.000 betaald zou zijn voor één enkele test.\nStap 2: je stelt een nieuw plan voor, elke betaling na een geaccepteerd resultaat: 10% bij ondertekening (€ 45.000), 20% als het ontwerp is goedgekeurd (€ 90.000), 30% na de sign-off van de gebruikersacceptatietest (€ 135.000), 25% bij de go-live (€ 112.500).',
+            ask: 'Wat is het laatste deel, hoeveel is het, en onder welke voorwaarde wordt het betaald?',
+            reveal: 'De laatste 15%, € 67.500, wordt betaald als de hypercare, de extra ondersteuning in de eerste weken na de go-live, is afgesloten op afgesproken criteria: bijvoorbeeld twee weken geen open prioriteit-1-tickets en de eerste maandafsluiting gedaan in het nieuwe systeem. Zo blijven de beste mensen van de partner op de vloer tot het systeem stabiel is. Controle: 10 + 20 + 30 + 25 + 15 = 100%.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Exitclausule en lock-in',
+          teach: [
+            'Je data is van jou. Een exitclausule regelt hoe je al je data terugkrijgt als het contract stopt: in welk formaat, binnen hoeveel dagen, tegen welke kosten, en hoe lang de leverancier hem bewaart voordat hij wordt gewist.\n\nZonder die clausule loop je het risico op vendor lock-in: je blijft bij een leverancier niet omdat hij goed is, maar omdat vertrekken te veel kost.',
+          ],
+          why: [
+            'Wie niet weg kan zonder de data kwijt te raken, moet blijven en elke prijsverhoging slikken. Een exitclausule maakt vertrekken betaalbaar en houdt de leverancier scherp.',
+          ],
+          simpler: [
+            'Denk aan het overstappen van telefoonabonnement. Kun je je nummer en je contacten meenemen, dan stap je zonder gedoe over. Moet je alles opnieuw opbouwen, dan blijf je bij de oude aanbieder, ook al is die duur.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'gdpr',
+          title: 'Persoonsgegevens en veiligheid',
+          teach: [
+            'Verwerkt de leverancier persoonsgegevens voor jou, zoals namen van medewerkers of klanten, dan eist de AVG een verwerkersovereenkomst: een contract over wat de leverancier met die gegevens mag en hoe hij ze beschermt. Vraag ook waar de data staat.\n\nVoor een netbeheerder, onderdeel van de vitale infrastructuur, komen daar beveiligingseisen bij en het recht om die te controleren.',
+          ],
+          why: [
+            'Een leverancier die persoonsgegevens voor jou verwerkt, doet dat onder jouw verantwoordelijkheid. De wet wil daarom op papier weten wat er met die gegevens mag gebeuren.',
+          ],
+          simpler: [
+            'Denk aan de hondenoppas tijdens je vakantie. Je geeft de sleutel en de gegevens van de dierenarts af. Je spreekt vooraf af wat de oppas wel en niet met je huis en je hond mag doen, en hoe de sleutel veilig blijft.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'watch',
+          title: 'Waar je nog op let',
+          teach: [
+            'Kijk ook naar: het plafond op de prijsindexatie; of je het aantal gebruikers kunt verlagen, niet alleen verhogen; en wat erbij inbegrepen is, zoals testomgevingen.\n\nWaar experts verschillen: juristen richten zich op de aansprakelijkheidsgrenzen, terwijl ERP-projecten vooral mislukken op een vage scope en acceptatie. Steek je tijd waar het risico zit. Een scherpe vraag voor je tekent: “Op welke geaccepteerde resultaten betalen we, en hoe gaan we weg?”',
+          ],
+          why: [
+            'Deze punten werken elk jaar door in wat je betaalt, en achteraf onderhandelen is moeilijker dan vooraf afspreken, omdat je dan geen alternatief meer hebt.',
+          ],
+          simpler: [
+            'Denk aan de zorgverzekering. Je wilt weten wat erbij zit, of je later kunt afbouwen en of de premie onbeperkt kan stijgen. Wat je niet vooraf leest, ontdek je pas bij de rekening.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een voedingsbedrijf staat op het punt een implementatiecontract met een vaste prijs van € 450.000 te tekenen. De partner stelt voor: 40% bij ondertekening, 40% na het ontwerp, 20% bij de go-live.\n\nStap 1: je ziet dat er € 360.000 betaald zou zijn voor één enkele test.\nStap 2: je stelt een nieuw plan voor, elke betaling na een geaccepteerd resultaat: 10% bij ondertekening (€ 45.000), 20% als het ontwerp is goedgekeurd (€ 90.000), 30% na de sign-off van de gebruikersacceptatietest (€ 135.000), 25% bij de go-live (€ 112.500).',
-        ask: 'Wat is het laatste deel, hoeveel is het, en onder welke voorwaarde wordt het betaald?',
-        reveal: 'De laatste 15%, € 67.500, wordt betaald als de hypercare, de extra ondersteuning in de eerste weken na de go-live, is afgesloten op afgesproken criteria: bijvoorbeeld twee weken geen open prioriteit-1-tickets en de eerste maandafsluiting gedaan in het nieuwe systeem. Zo blijven de beste mensen van de partner op de vloer tot het systeem stabiel is. Controle: 10 + 20 + 30 + 25 + 15 = 100%.',
-      },
       said: 'Wat je hoort van de accountmanager van een partner: “Dit is ons standaardcontract. Al onze klanten tekenen het zoals het is.”',
       recall: [
         {
-          q: 'Een implementatie kost € 450.000. Na de sign-off van de UAT wordt 30% betaald. Hoeveel is dat, in euro?',
+          q: 'Een implementatie kost € 540.000. Na de sign-off van de UAT wordt 25% betaald. Hoeveel is dat, in euro?',
           number: 135000,
           tolerance: 1,
           unit: '€',
-          why: '0,30 × € 450.000 = € 135.000.',
+          why: '0,25 × € 540.000 = € 135.000.',
         },
         {
           q: 'Wat is het grootste nadeel van een vaste prijs voor een implementatie?',
@@ -1370,6 +1789,46 @@ export default {
           ],
           answer: 'Als de leverancier namens het bedrijf persoonsgegevens verwerkt',
           why: 'Dan is de leverancier verwerker, en de AVG eist een contract over wat hij met de gegevens mag en hoe hij ze beschermt.',
+        },
+        {
+          kind: 'all',
+          q: 'Een voedingsbedrijf onderhandelt over een SaaS-abonnement voor zijn ERP. Welke afspraken wil je vastleggen? Kies alle juiste antwoorden.',
+          options: [
+            'Een plafond op de jaarlijkse prijsverhoging',
+            'Dat het aantal gebruikers na de start niet meer omlaag kan',
+            'Dat je het aantal gebruikers ook kunt verlagen',
+            'Welke testomgevingen bij de prijs inbegrepen zijn',
+            'Dat de leverancier de prijs jaarlijks zonder grens mag verhogen',
+          ],
+          answers: [
+            'Een plafond op de jaarlijkse prijsverhoging',
+            'Dat je het aantal gebruikers ook kunt verlagen',
+            'Welke testomgevingen bij de prijs inbegrepen zijn',
+          ],
+          why: 'Kijk naar het plafond op de prijsindexatie, of je het aantal gebruikers kunt verlagen en niet alleen verhogen, en wat erbij inbegrepen is, zoals testomgevingen. Niet kunnen verlagen en zonder grens verhogen werken tegen jou.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke contractterm aan wat hij regelt.',
+          pairs: [
+            [
+              'Vaste prijs',
+              'Prijs en scope vooraf, het risico ligt bij de partner',
+            ],
+            [
+              'Nacalculatie',
+              'Betalen per gewerkt uur, zelf hard sturen',
+            ],
+            [
+              'Mijlpaalbetaling',
+              'Betalen na een geaccepteerd resultaat',
+            ],
+            [
+              'Exitclausule',
+              'Hoe je de data terugkrijgt als het contract stopt',
+            ],
+          ],
+          why: 'Bij een vaste prijs ligt het risico bij de partner, bij nacalculatie betaal je de gewerkte uren. Een mijlpaalbetaling hangt aan een geaccepteerd resultaat, en een exitclausule regelt het terugkrijgen van de data.',
         },
       ],
       situation: {

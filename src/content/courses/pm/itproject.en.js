@@ -958,17 +958,94 @@ export default {
           why: 'Configuring, migrating data, building interfaces, testing and training take months of work. That bill is often in the same order as several years of licences.',
         },
       ],
-      teach: [
-        'There are three ways to get a new system. Build it yourself, custom software that fits exactly but that you maintain forever. Buy a package and run it on your own servers, on-premises. Or rent it as SaaS, software as a service: you use it through the browser and the vendor runs everything.\n\nFor ERP and MES, building is rare now. The choice is mostly between buying and renting.',
-        'Two parties are almost always involved. The software vendor makes the package, such as SAP, Microsoft or an MES maker. The implementation partner is a separate company that configures it for you, migrates your data, builds the interfaces and trains your people.\n\nYou often sign contracts with both. When something goes wrong, each can point at the other. So agree early who is responsible for what.',
-        'The money works differently. On-premises you buy a licence, the right to use the software, with a large payment up front and a yearly maintenance fee. With SaaS you pay a subscription: a fixed amount per user per month, often for three to five years, including hosting and updates.\n\nThat moves the cost from capex, an investment written off over years, to opex, operating costs in each year’s results. A finance director looks at that difference.',
-        'SaaS has its own points for a factory. Updates come on the vendor’s schedule, several times a year, and you test each one. The system depends on the internet connection, and a line cannot stop when it drops; an MES on the floor therefore often keeps a local part that carries on.\n\nAnd your data sits with the vendor: where, under which rules, and how do you get it back?',
-        'What often goes wrong: the choice is made on a demo and the licence price, while setting it up costs at least as much. And nobody has written down who does what, so the first weeks are spent on “that’s not in our scope”.\n\nA sharp question at the start: “Who does what: the vendor, the partner, and us?” Put the answer in one table that all three sign.',
+      parts: [
+        {
+          id: 'ways',
+          title: 'Build, buy or rent',
+          teach: [
+            'There are three ways to get a new system. Build it yourself, custom software that fits exactly but that you maintain forever. Buy a package and run it on your own servers, on-premises. Or rent it as SaaS, software as a service: you use it through the browser and the vendor runs everything.\n\nFor ERP and MES, building is rare now. The choice is mostly between buying and renting.',
+          ],
+          why: [
+            'Whoever builds maintains the software themselves for good. Whoever buys runs the package on their own servers. Whoever rents lets the vendor take care of everything.',
+          ],
+          simpler: [
+            'Think of housing. You have a house built, and everything fits but the upkeep is yours for good. You buy a house and look after it yourself. Or you rent: the landlord repairs the roof and you pay monthly.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'parties',
+          title: 'Vendor and implementation partner',
+          teach: [
+            'Two parties are almost always involved. The software vendor makes the package, such as SAP, Microsoft or an MES maker. The implementation partner is a separate company that configures it for you, migrates your data, builds the interfaces and trains your people.\n\nYou often sign contracts with both. When something goes wrong, each can point at the other. So agree early who is responsible for what.',
+          ],
+          why: [
+            'Making the package and setting it up are different work, with different skills. So often two companies do it, and when something goes wrong one can point at the other.',
+          ],
+          simpler: [
+            'Think of solar panels. The manufacturer makes the panels, the installer puts them on the roof and connects them. If the yield disappoints, the installer points at the manufacturer and the manufacturer at the installer.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'money',
+          title: 'Licence or subscription',
+          teach: [
+            'The money works differently. On-premises you buy a licence, the right to use the software, with a large payment up front and a yearly maintenance fee. With SaaS you pay a subscription: a fixed amount per user per month, often for three to five years, including hosting and updates.\n\nThat moves the cost from capex, an investment written off over years, to opex, operating costs in each year’s results. A finance director looks at that difference.',
+          ],
+          why: [
+            'You buy a licence in one go and write it off over the years. You pay a subscription every year, as costs in the result. So the money shifts from investment to operating costs.',
+          ],
+          simpler: [
+            'Think of the coffee machine at the office. If you buy the machine, you pay a lot up front and write the amount off over the years. If you take the machine on subscription, you pay every month and the supplier handles the servicing and refilling.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'plant',
+          title: 'SaaS on the factory floor',
+          teach: [
+            'SaaS has its own points for a factory. Updates come on the vendor’s schedule, several times a year, and you test each one. The system depends on the internet connection, and a line cannot stop when it drops; an MES on the floor therefore often keeps a local part that carries on.\n\nAnd your data sits with the vendor: where, under which rules, and how do you get it back?',
+          ],
+          why: [
+            'A line does not stop for an internet outage. So part of the system keeps running locally, and you agree in advance where the data is held and how you get it back.',
+          ],
+          simpler: [
+            'Think of the card terminal in the staff canteen. If the internet connection drops, the terminal keeps accepting payments, stores them and sends them on later. In the same way the factory keeps a local part that carries on.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'who',
+          title: 'Who does what',
+          teach: [
+            'What often goes wrong: the choice is made on a demo and the licence price, while setting it up costs at least as much. And nobody has written down who does what, so the first weeks are spent on “that’s not in our scope”.\n\nA sharp question at the start: “Who does what: the vendor, the partner, and us?” Put the answer in one table that all three sign.',
+          ],
+          why: [
+            'Choosing on demo and price overlooks the setting up and the division of tasks. Tasks that nobody owns fall through the gaps between the three parties.',
+          ],
+          simpler: [
+            'Think of the washing-up after the house party. With no agreement everybody thinks somebody else will do the glasses, and the glasses stay where they are. If a list with names hangs on the kitchen door, the task is no longer open.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A bakery group with four bakeries chooses a SaaS ERP for 120 users.\n\nThe subscription: 120 users × €95 per user per month = €11,400 per month, so €136,800 a year. The contract runs for 3 years: €410,400.\nThe implementation partner quotes €350,000 for set-up: configuration, data migration, interfaces with the ovens’ control system and the label printers, testing and training.\n\nThen the project lead makes one table with three columns, vendor, partner and bakery group, and a row per task. Three rows have no owner at first: cleaning the article data, the interface with the transport planner’s system, and training the night shift. Those turn out to belong to the bakery group itself, and get a name before the contract is signed.',
+          },
+          ask: [
+            'r6',
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A bakery group with four bakeries chooses a SaaS ERP for 120 users.\n\nThe subscription: 120 users × €95 per user per month = €11,400 per month, so €136,800 a year. The contract runs for 3 years: €410,400.\nThe implementation partner quotes €350,000 for set-up: configuration, data migration, interfaces with the ovens’ control system and the label printers, testing and training.\n\nThen the project lead makes one table with three columns, vendor, partner and bakery group, and a row per task. Three rows have no owner at first: cleaning the article data, the interface with the transport planner’s system, and training the night shift. Those turn out to belong to the bakery group itself, and get a name before the contract is signed.',
-      },
       said: 'What you hear from an IT manager: “It’s SaaS, so the vendor handles everything. We just log in.”',
       recall: [
         {
@@ -981,12 +1058,12 @@ export default {
         {
           q: 'What does the implementation partner do?',
           options: [
-            'It develops the software package and releases the updates for it',
-            'It runs the servers and the data centre for the SaaS vendor',
-            'It audits the project independently on behalf of the board of directors',
-            'It fits the package to you: configuration, data, interfaces, training',
+            'Develops the software package and releases the updates for it',
+            'Runs the servers and the data centre for the SaaS vendor',
+            'Checks the vendor’s contract on behalf of the company',
+            'Fits the package to you: configuration, data, interfaces',
           ],
-          answer: 'It fits the package to you: configuration, data, interfaces, training',
+          answer: 'Fits the package to you: configuration, data, interfaces',
           why: 'The vendor makes the package; the partner fits it to your company. Often two different companies with two contracts.',
         },
         {
@@ -995,7 +1072,7 @@ export default {
             'From yearly operating costs to a one-off investment up front',
             'Nothing shifts: SaaS is just another name for a licence',
             'From a one-off investment to yearly operating costs',
-            'From the IT budget to the budget of the production department',
+            'From the budget of the plant to the budget of the vendor',
           ],
           answer: 'From a one-off investment to yearly operating costs',
           why: 'A licence is a large payment up front (capex); a subscription is paid each year (opex).',
@@ -1010,6 +1087,53 @@ export default {
           ],
           answer: 'So the line can carry on when the internet connection drops',
           why: 'A line cannot stop for an internet outage. The local part keeps working and sends the data on later.',
+        },
+        {
+          kind: 'match',
+          q: 'There are three ways to get a new system. Match each description to the way.',
+          pairs: [
+            [
+              'Custom software that fits exactly and that you keep maintaining yourself',
+              'Build it yourself',
+            ],
+            [
+              'Buying a package and running it on your own servers',
+              'On-premises',
+            ],
+            [
+              'Using software through the browser while the vendor arranges everything',
+              'Rent it as SaaS',
+            ],
+          ],
+          why: 'Building fits exactly but costs you lasting maintenance. On-premises is a bought package on your own servers. With SaaS you rent the package and the vendor handles the rest.',
+        },
+        {
+          kind: 'all',
+          q: 'A factory chooses a SaaS MES for the floor. Which points of attention belong to SaaS for a factory? Select all that apply.',
+          options: [
+            'You pay a licence for the whole package up front',
+            'Updates follow the vendor’s schedule, so you test them whenever one arrives',
+            'A line cannot stop when the internet connection drops',
+            'You manage the servers the system runs on yourself',
+            'The data is held by the vendor: where, under what rules, and how do you get it back?',
+          ],
+          answers: [
+            'Updates follow the vendor’s schedule, so you test them whenever one arrives',
+            'A line cannot stop when the internet connection drops',
+            'The data is held by the vendor: where, under what rules, and how do you get it back?',
+          ],
+          why: 'With SaaS the updates follow the vendor’s schedule, the system depends on the internet connection and the data is held by the vendor. A licence up front and your own servers belong to on-premises.',
+        },
+        {
+          q: 'Two weeks after the start, the implementation partner of a bakery group says: “That is not in our scope.” What would have prevented it?',
+          options: [
+            'Putting the contract with the partner on time and materials instead of a fixed price',
+            'Choosing on the best demo and the lowest price of the licence for the package',
+            'Recording in advance, in one table, who does what, signed by all parties',
+            'Taking out the subscription with the vendor for a longer term, at a discount',
+          ],
+          answer: 'Recording in advance, in one table, who does what, signed by all parties',
+          why: 'Tasks without an owner fall between the parties. One table with a row per task, signed by all three, shows in advance who does what.',
         },
       ],
       situation: {
@@ -1079,17 +1203,93 @@ export default {
           why: 'Scores of 1 to 5 are judgements. A difference of 0.10 can flip with a small change in the weights, so you look at where they really differ.',
         },
       ],
-      teach: [
-        'A selection runs in steps. A longlist of eight to ten candidates from market research. An RFI, request for information: a short questionnaire to see who fits at all. A shortlist of about three. Then an RFP, request for proposal: your requirements, scenarios and contract terms, to which they respond with a proposal and a price.\n\nGrid operators must follow procurement rules for large contracts: criteria fixed and published up front, and no informal favourites.',
-        'Agree the scoring matrix before you see the proposals: the criteria, their weights and what a 1 and a 5 mean. For example: functional fit 35%, total cost 25%, strength of the partner 20%, technology and interfaces 20%.\n\nEach vendor gets a score of 1 to 5 per criterion; multiply by the weight and add up. Fixing the weights first keeps people from steering the outcome afterwards.',
-        'The scripted demo is the heart of it. Each vendor demonstrates your scenarios with your data, using the same script: “A batch that quality puts on hold, a rework order, a customer recall.” Not their own polished tour.\n\nKey users score live, per scenario. You soon see who really has it in the standard and who is showing slides or promising “that’s on the roadmap”.',
-        'Then a reference visit: you visit or call a customer of similar size and sector, preferably one that worked with the same partner. Ask: “What would you do differently? How did the first weeks after go-live go? How many change requests did you have?”\n\nThe partner’s team matters as much as the software. Ask for the names of the consultants who will actually do the work, and talk to them.',
-        'What often goes wrong: the decision is made before the process, because the IT director already has a favourite; or the weights are adjusted after the scores are in. Both make the matrix a decoration.\n\nWhen the scores are close, do not choose on the decimals. Go back to the scenarios where the vendors really differ, and to the references. A sharp question: “Did we fix the weights before we opened the proposals?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'From longlist to RFP',
+          teach: [
+            'A selection runs in steps. A longlist of eight to ten candidates from market research. An RFI, request for information: a short questionnaire to see who fits at all. A shortlist of about three. Then an RFP, request for proposal: your requirements, scenarios and contract terms, to which they respond with a proposal and a price.\n\nGrid operators must follow procurement rules for large contracts: criteria fixed and published up front, and no informal favourites.',
+          ],
+          why: [
+            'Each step makes the group smaller and the comparison deeper. Cheap questions weed out, and the expensive work of scenarios and prices is left for the candidates that remain.',
+          ],
+          simpler: [
+            'Think of choosing the campsite for the summer. You search the map for campsites, send a short question whether there is room, and ask the remaining campsites about the price and the conditions. You grow more critical without looking up everything.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'matrix',
+          title: 'The scoring matrix',
+          teach: [
+            'Agree the scoring matrix before you see the proposals: the criteria, their weights and what a 1 and a 5 mean. For example: functional fit 35%, total cost 25%, strength of the partner 20%, technology and interfaces 20%.\n\nEach vendor gets a score of 1 to 5 per criterion; multiply by the weight and add up. Fixing the weights first keeps people from steering the outcome afterwards.',
+          ],
+          why: [
+            'Weights you choose after the scores are known take the side of the favourite without anyone noticing. Fixing them in advance makes the outcome fair, also for the party that loses.',
+          ],
+          simpler: [
+            'Think of the jury of the talent show. The points for singing, show and originality are set in advance. If they change after the acts are done, the winner is whoever the jury happened to like.',
+          ],
+          ask: [
+            'r2',
+            'r0',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'The scripted demo',
+          teach: [
+            'The scripted demo is the heart of it. Each vendor demonstrates your scenarios with your data, using the same script: “A batch that quality puts on hold, a rework order, a customer recall.” Not their own polished tour.\n\nKey users score live, per scenario. You soon see who really has it in the standard and who is showing slides or promising “that’s on the roadmap”.',
+          ],
+          why: [
+            'A vendor’s own tour shows only what works well. With your scenarios and your data you see what the package itself does, and you can put the vendors side by side.',
+          ],
+          simpler: [
+            'Think of the audition for the play. All actors perform the same text, so the director compares directly. If each actor chooses a monologue, you compare the texts and not the actors.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'reference',
+          title: 'Reference visit and partner team',
+          teach: [
+            'Then a reference visit: you visit or call a customer of similar size and sector, preferably one that worked with the same partner. Ask: “What would you do differently? How did the first weeks after go-live go? How many change requests did you have?”\n\nThe partner’s team matters as much as the software. Ask for the names of the consultants who will actually do the work, and talk to them.',
+          ],
+          why: [
+            'A customer who has been through the project tells what the brochure does not. And because the partner’s consultants do the work, their experience counts as much as the package.',
+          ],
+          simpler: [
+            'Think of having the bathroom refitted. The contractor’s brochure is nice. A family that refitted the year before tells you whether the work was done on time. You also want to know who from the crew will work in your bathroom.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: the decision is made before the process, because the IT director already has a favourite; or the weights are adjusted after the scores are in. Both make the matrix a decoration.\n\nWhen the scores are close, do not choose on the decimals. Go back to the scenarios where the vendors really differ, and to the references. A sharp question: “Did we fix the weights before we opened the proposals?”',
+          ],
+          why: [
+            'A score with decimals looks exact, but the scores are estimates. A small difference falls within the uncertainty, so the decimals decide nothing.',
+          ],
+          simpler: [
+            'Think of the bathroom scale. If you step on it again and again, the digits after the decimal point differ slightly each time. That small difference says nothing about your weight. Look instead at what clearly differs.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cable manufacturer compares two MES vendors on its shortlist. The weights were fixed before the proposals came in: functional fit 35%, total cost 25%, partner 20%, technology 20%.\n\nVendor A scores 4, 3, 4, 3. Weighted: 0.35 × 4 + 0.25 × 3 + 0.20 × 4 + 0.20 × 3 = 1.40 + 0.75 + 0.80 + 0.60 = 3.55.\nVendor B scores 5, 2, 3, 4. Weighted: 1.75 + 0.50 + 0.60 + 0.80 = 3.65.\n\nB leads by 0.10. As a check, the team tries other reasonable weights: fit 30% and partner 25%. Then A scores 1.20 + 0.75 + 1.00 + 0.60 = 3.55 and B 1.50 + 0.50 + 0.75 + 0.80 = 3.55. A tie.\n\nSo the decimals do not decide. The team goes back to the demo scenario where they differed most, the recall, and calls a second reference for each.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cable manufacturer compares two MES vendors on its shortlist. The weights were fixed before the proposals came in: functional fit 35%, total cost 25%, partner 20%, technology 20%.\n\nVendor A scores 4, 3, 4, 3. Weighted: 0.35 × 4 + 0.25 × 3 + 0.20 × 4 + 0.20 × 3 = 1.40 + 0.75 + 0.80 + 0.60 = 3.55.\nVendor B scores 5, 2, 3, 4. Weighted: 1.75 + 0.50 + 0.60 + 0.80 = 3.65.\n\nB leads by 0.10. As a check, the team tries other reasonable weights: fit 30% and partner 25%. Then A scores 1.20 + 0.75 + 1.00 + 0.60 = 3.55 and B 1.50 + 0.50 + 0.75 + 0.80 = 3.55. A tie.\n\nSo the decimals do not decide. The team goes back to the demo scenario where they differed most, the recall, and calls a second reference for each.',
-      },
       said: 'What you hear after a vendor demo: “Did you see that dashboard? That’s exactly what we need.”',
       recall: [
         {
@@ -1104,9 +1304,9 @@ export default {
           q: 'What makes a scripted demo different from an ordinary vendor demo?',
           options: [
             'Each vendor shows your scenarios with your data, on one script',
-            'It is shorter than a normal demo and shows the highlights',
-            'It is given in the vendor’s demo environment, with standard sample data',
-            'It is given by the implementation partner instead of the vendor',
+            'The demo is shorter than usual and shows the highlights',
+            'The demo is given in the vendor’s demo environment, with standard sample data',
+            'The demo is given by the implementation partner instead of the vendor',
           ],
           answer: 'Each vendor shows your scenarios with your data, on one script',
           why: 'That makes vendors comparable and shows what is really in the standard, instead of a polished tour.',
@@ -1132,6 +1332,33 @@ export default {
           ],
           answer: 'What would you do differently, and how did go-live go?',
           why: 'It brings out lessons and problems. “Are you satisfied?” usually gets a polite yes.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of a vendor selection in the right order.',
+          items: [
+            'Make a longlist from market research',
+            'Send an RFI to see who fits',
+            'Choose a shortlist of candidates',
+            'Send an RFP with requirements and scenarios',
+          ],
+          why: 'You start wide with the longlist and weed out with the short questionnaire, the RFI, down to a shortlist. Only then do you ask the remaining vendors for a full proposal and a price with the RFP.',
+        },
+        {
+          kind: 'all',
+          q: 'A food company chooses an MES vendor. Which situations turn the scoring matrix into decoration? Select all that apply.',
+          options: [
+            'The criteria and weights are fixed before the proposals are opened',
+            'The IT director already has a favourite before the scores are in',
+            'The vendors show the same scenarios with the same data',
+            'The weights are changed after the scores are known',
+            'Key users score the scenarios during the demo',
+          ],
+          answers: [
+            'The IT director already has a favourite before the scores are in',
+            'The weights are changed after the scores are known',
+          ],
+          why: 'The matrix is only fair if the decision is not already made before the process and the weights do not change after the scores. Fixed criteria in advance, the same scenarios for each vendor and scoring during the demo belong to a good selection.',
         },
       ],
       situation: {
@@ -1201,19 +1428,95 @@ export default {
           why: 'Key users spend months on design, testing and training. If someone has to do their normal job meanwhile, that costs real money, and it is in no vendor’s quote.',
         },
       ],
-      teach: [
-        'TCO, total cost of ownership, is all the costs of a system over its life, usually compared over five years. Not just the licence or subscription.\n\nThe usual list: licences or subscription; the implementation partner; your own hours; interfaces with the MES, the scales, the label printers or the finance system; data migration; training; hosting and hardware; support and maintenance; upgrades; and at the end, the cost of leaving.',
-        'Your own hours are the most forgotten line. Key users, the experienced employees who help design, test and train, often spend a large part of their week on the project for months.\n\nIf their normal work has to be done by someone else, that is backfill: a temporary replacement or overtime, and it costs money. Count it. If you do not, the project silently takes capacity from production.',
-        'The cost curves differ. On-premises means a large amount up front, then maintenance, and every few years new hardware. SaaS starts lower but keeps going every year.\n\nOver five years the two are often close; over ten they can differ a lot. Check the price indexation in a SaaS contract: the yearly price increase. Without a cap, a few percent a year adds up.',
-        'Implementation estimates tend to grow. Ask the partner for a range, not one number, and keep a reserve. Ask what is not in the quote: travel, licences for test environments, the interfaces with your other systems.\n\nAnd look at exit costs: what it costs to leave, such as getting your data out, a migration to the next system, or paying out the rest of a contract.',
-        'Where experts differ: should you count your own employees’ hours at all, since they are paid anyway? One defensible line: count them when they need backfill or push other work aside. That is almost always the case for key users.\n\nA sharp question for every proposal: “Which costs are in this quote, and which land on us?” Put both in one five-year table.',
+      parts: [
+        {
+          id: 'tco',
+          title: 'All costs over the lifetime',
+          teach: [
+            'TCO, total cost of ownership, is all the costs of a system over its life, usually compared over five years. Not just the licence or subscription.\n\nThe usual list: licences or subscription; the implementation partner; your own hours; interfaces with the MES, the scales, the label printers or the finance system; data migration; training; hosting and hardware; support and maintenance; upgrades; and at the end, the cost of leaving.',
+          ],
+          why: [
+            'The price in the quote is only part of what the system costs. Only when you add up all cost items over five years can you compare quotes fairly.',
+          ],
+          simpler: [
+            'Think of the printer that costs little in the shop. After that you buy ink cartridges and paper for years, and sometimes there is a repair. Anyone who looks only at the price on the sign picks the wrong printer.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'hours',
+          title: 'Your own hours and backfill',
+          teach: [
+            'Your own hours are the most forgotten line. Key users, the experienced employees who help design, test and train, often spend a large part of their week on the project for months.\n\nIf their normal work has to be done by someone else, that is backfill: a temporary replacement or overtime, and it costs money. Count it. If you do not, the project silently takes capacity from production.',
+          ],
+          why: [
+            'Key users do the project work next to or instead of their normal work. That work is left undone or has to be done by someone else, and that costs real money or capacity.',
+          ],
+          simpler: [
+            'Think of the cashier who is freed for a week to test the new till. Who fills the hours at the till meanwhile? A stand-in or overtime costs money, and those costs belong to the new till, even though they are not on the supplier’s invoice.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A metalworking company compares the five-year TCO of a SaaS ERP. Assume no price increases first.\n\nSubscription: €120,000 a year × 5 = €600,000.\nImplementation partner: €450,000.\nOwn hours: 6 key users spend 40% of their time on the project for 12 months, so 6 × 0.4 = 2.4 full-time years. Backfill costs €70,000 per full-time year: 2.4 × €70,000 = €168,000.\nInterfaces with the MES and the scales: €80,000.',
+            ask: 'What is the five-year TCO, and what does a price indexation of 4% a year from year 2 add?',
+            reveal: 'Without indexation: €600,000 + €450,000 + €168,000 + €80,000 = €1,298,000. With 4% a year from year 2, the subscription becomes €120,000, €124,800, €129,800, €135,000 and €140,400: about €650,000, so about €50,000 more. TCO about €1,348,000. The licence is less than half the story. Ask for a cap on indexation in the contract.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'curves',
+          title: 'Cost curves and price indexation',
+          teach: [
+            'The cost curves differ. On-premises means a large amount up front, then maintenance, and every few years new hardware. SaaS starts lower but keeps going every year.\n\nOver five years the two are often close; over ten they can differ a lot. Check the price indexation in a SaaS contract: the yearly price increase. Without a cap, a few percent a year adds up.',
+          ],
+          why: [
+            'A subscription runs on every year, so a yearly increase works through on the new amount each time. Without a cap every rise stacks on the previous one.',
+          ],
+          simpler: [
+            'Think of the gym membership. If the price rises every year by a percentage of the previous price, next time you pay on a higher amount. If the terms contain a cap, the rise stays within limits.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'estimates',
+          title: 'Estimates and exit costs',
+          teach: [
+            'Implementation estimates tend to grow. Ask the partner for a range, not one number, and keep a reserve. Ask what is not in the quote: travel, licences for test environments, the interfaces with your other systems.\n\nAnd look at exit costs: what it costs to leave, such as getting your data out, a migration to the next system, or paying out the rest of a contract.',
+          ],
+          why: [
+            'In an estimate the unknown is still in the work, and it shows up later. So you ask for a range and keep a reserve. Leaving also costs money, because that bill comes at the end.',
+          ],
+          simpler: [
+            'Think of having the house painted. The painter names an amount, but the bill grows if there is wood rot under the paint. So ask for a margin in advance, and ask what it costs to take the scaffolding away again.',
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'experts',
+          title: 'Do you count your own hours?',
+          teach: [
+            'Where experts differ: should you count your own employees’ hours at all, since they are paid anyway? One defensible line: count them when they need backfill or push other work aside. That is almost always the case for key users.\n\nA sharp question for every proposal: “Which costs are in this quote, and which land on us?” Put both in one five-year table.',
+          ],
+          why: [
+            'Paid hours are not free if they push something else aside. The measure is whether the work is left undone or costs a replacement.',
+          ],
+          simpler: [
+            'Think of the volunteers who set up the village fair. They get no pay, but if they join on a working day, their own work stands still. That costs something, even though no amount is on an invoice.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A metalworking company compares the five-year TCO of a SaaS ERP. Assume no price increases first.\n\nSubscription: €120,000 a year × 5 = €600,000.\nImplementation partner: €450,000.\nOwn hours: 6 key users spend 40% of their time on the project for 12 months, so 6 × 0.4 = 2.4 full-time years. Backfill costs €70,000 per full-time year: 2.4 × €70,000 = €168,000.\nInterfaces with the MES and the scales: €80,000.',
-        ask: 'What is the five-year TCO, and what does a price indexation of 4% a year from year 2 add?',
-        reveal: 'Without indexation: €600,000 + €450,000 + €168,000 + €80,000 = €1,298,000. With 4% a year from year 2, the subscription becomes €120,000, €124,800, €129,800, €135,000 and €140,400: about €650,000, so about €50,000 more. TCO about €1,348,000. The licence is less than half the story. Ask for a cap on indexation in the contract.',
-      },
       said: 'What you hear in a board meeting: “The SaaS option is €120,000 a year. That’s a lot cheaper than what we spend on the old system.”',
       recall: [
         {
@@ -1224,7 +1527,7 @@ export default {
           why: '5 × 0.5 × 12 = 30 full-time months; × €6,000 = €180,000.',
         },
         {
-          q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure should he use?',
+          q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure fits better?',
           options: [
             'The licence price per user per month, multiplied by the users',
             'The cost of the implementation partner, including travel',
@@ -1255,6 +1558,46 @@ export default {
           ],
           answer: 'When they need backfill or push other work aside',
           why: 'Then the hours cost real money or real capacity, which is almost always so for key users.',
+        },
+        {
+          kind: 'all',
+          q: 'The partner quotes the implementation of a SaaS ERP for a metal fabricator. Which costs are often missing from such a quote? Select all that apply.',
+          options: [
+            'The partner’s hours for the design',
+            'Travel costs of the consultants',
+            'The configuration that the partner carries out itself',
+            'Licences for the test environments',
+            'The interfaces with your other systems',
+          ],
+          answers: [
+            'Travel costs of the consultants',
+            'Licences for the test environments',
+            'The interfaces with your other systems',
+          ],
+          why: 'Always ask what is not in the quote. Travel costs, licences for test environments and interfaces with your other systems often end up with you. The design and the configuration are in the quote.',
+        },
+        {
+          kind: 'match',
+          q: 'A metal fabricator works out the total cost of a SaaS ERP. Match each cost item to what it is.',
+          pairs: [
+            [
+              'Backfill',
+              'Temporary replacement or overtime for key users',
+            ],
+            [
+              'Price indexation',
+              'The yearly price increase in the contract',
+            ],
+            [
+              'Exit costs',
+              'Getting the data out, migrating and buying out the contract',
+            ],
+            [
+              'Range',
+              'An estimate with a minimum and a maximum instead of a single figure',
+            ],
+          ],
+          why: 'Backfill pays for key users’ normal work during the project. Indexation is the yearly rise, exit costs are what leaving costs, and a range shows how uncertain an estimate is.',
         },
       ],
       situation: {
@@ -1316,27 +1659,103 @@ export default {
           why: '80% is paid before testing. If the system then fails in testing, the client has little leverage left.',
         },
       ],
-      teach: [
-        'There are usually two contracts. The subscription with the software vendor, with the service level agreement on availability and support. And the implementation contract with the partner.\n\nFor the implementation, the big choice is fixed price or time and materials. A fixed price, scope and price agreed up front, puts the risk with the partner but needs a fixed scope; every change becomes a negotiation. Time and materials means paying per hour worked: flexible, but you have to steer hard yourself.',
-        'A common middle way: time and materials up to and including the design, then a fixed price per phase once the scope is clear.\n\nLink payments to proof. A milestone payment is paid when a result is accepted, not when a date passes: after the design is approved, after the user acceptance test is signed off, at go-live, and a final part after the first weeks of support.',
-        'Your data is yours. An exit clause says how you get all your data back when the contract ends: in which format, within how many days, at what cost, and how long the vendor keeps it before deleting.\n\nWithout it you risk vendor lock-in: you stay with a vendor not because it is good, but because leaving costs too much.',
-        'If the vendor processes personal data for you, such as names of employees or customers, the GDPR requires a data processing agreement: a contract on what the vendor may do with that data and how it protects it. Also ask where the data is stored.\n\nFor a grid operator, part of critical infrastructure, add security requirements and the right to audit them.',
-        'Also check: the cap on price indexation; whether you can reduce the number of users, not only increase it; and what is included, such as test environments.\n\nWhere experts differ: lawyers focus on liability caps, while ERP projects mostly fail on vague scope and acceptance. Spend your time where the risk is. A sharp question before signing: “On which accepted results do we pay, and how do we leave?”',
+      parts: [
+        {
+          id: 'types',
+          title: 'Fixed price or time and materials',
+          teach: [
+            'There are usually two contracts. The subscription with the software vendor, with the service level agreement on availability and support. And the implementation contract with the partner.\n\nFor the implementation, the big choice is fixed price or time and materials. A fixed price, scope and price agreed up front, puts the risk with the partner but needs a fixed scope; every change becomes a negotiation. Time and materials means paying per hour worked: flexible, but you have to steer hard yourself.',
+          ],
+          why: [
+            'With a fixed price the partner carries the risk and so defends the scope closely. With time and materials the customer carries that risk and the work can flex.',
+          ],
+          simpler: [
+            'Think of the taxi to the airport. If you agree a fixed amount in advance, you pay that even with a detour through traffic, but the driver does not want an extra stop. If the meter runs, you can adjust along the way, but the ride may cost more.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'milestones',
+          title: 'Paying after proof',
+          teach: [
+            'A common middle way: time and materials up to and including the design, then a fixed price per phase once the scope is clear.\n\nLink payments to proof. A milestone payment is paid when a result is accepted, not when a date passes: after the design is approved, after the user acceptance test is signed off, at go-live, and a final part after the first weeks of support.',
+          ],
+          why: [
+            'Whoever pays before something is proven to work has no leverage left. A payment after acceptance keeps the partner tied to the result.',
+          ],
+          simpler: [
+            'Think of the wedding photographer. If you pay everything when booking, you only learn at the album whether the photos are good. If you pay part after the photos and the rest after the album, the photographer stays involved to the end.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A food producer is about to sign a fixed-price implementation contract of €450,000. The partner proposes: 40% at signing, 40% after the design, 20% at go-live.\n\nStep 1: you note that €360,000 would be paid before a single test.\nStep 2: you propose a new plan, each payment after an accepted result: 10% at signing (€45,000), 20% when the design is approved (€90,000), 30% after the user acceptance test is signed off (€135,000), 25% at go-live (€112,500).',
+            ask: 'What is the last part, how much is it, and on what condition is it paid?',
+            reveal: 'The last 15%, €67,500, is paid after hypercare, the extra support in the first weeks after go-live, has ended on agreed criteria: for example no open priority-1 tickets for two weeks and the first month-end close done in the new system. That keeps the partner’s best people on site until the system is stable. Check: 10 + 20 + 30 + 25 + 15 = 100%.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Exit clause and lock-in',
+          teach: [
+            'Your data is yours. An exit clause says how you get all your data back when the contract ends: in which format, within how many days, at what cost, and how long the vendor keeps it before deleting.\n\nWithout it you risk vendor lock-in: you stay with a vendor not because it is good, but because leaving costs too much.',
+          ],
+          why: [
+            'Anyone who cannot leave without losing the data has to stay and swallow every price rise. An exit clause makes leaving affordable and keeps the vendor sharp.',
+          ],
+          simpler: [
+            'Think of switching phone plans. If you can take your number and your contacts along, you switch without fuss. If you have to rebuild everything, you stay with the old provider, even if it is expensive.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'gdpr',
+          title: 'Personal data and security',
+          teach: [
+            'If the vendor processes personal data for you, such as names of employees or customers, the GDPR requires a data processing agreement: a contract on what the vendor may do with that data and how it protects it. Also ask where the data is stored.\n\nFor a grid operator, part of critical infrastructure, add security requirements and the right to audit them.',
+          ],
+          why: [
+            'A vendor that processes personal data for you does so under your responsibility. The law therefore wants it on paper what may happen with that data.',
+          ],
+          simpler: [
+            'Think of the dog sitter during your holiday. You hand over the key and the vet’s details. You agree in advance what the sitter may and may not do with your house and your dog, and how the key stays safe.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'watch',
+          title: 'What else to watch',
+          teach: [
+            'Also check: the cap on price indexation; whether you can reduce the number of users, not only increase it; and what is included, such as test environments.\n\nWhere experts differ: lawyers focus on liability caps, while ERP projects mostly fail on vague scope and acceptance. Spend your time where the risk is. A sharp question before signing: “On which accepted results do we pay, and how do we leave?”',
+          ],
+          why: [
+            'These points feed into what you pay every year, and negotiating afterwards is harder than agreeing in advance, because by then you have no alternative left.',
+          ],
+          simpler: [
+            'Think of health insurance. You want to know what is included, whether you can scale down later and whether the premium can rise without limit. What you do not read in advance, you discover only with the bill.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A food producer is about to sign a fixed-price implementation contract of €450,000. The partner proposes: 40% at signing, 40% after the design, 20% at go-live.\n\nStep 1: you note that €360,000 would be paid before a single test.\nStep 2: you propose a new plan, each payment after an accepted result: 10% at signing (€45,000), 20% when the design is approved (€90,000), 30% after the user acceptance test is signed off (€135,000), 25% at go-live (€112,500).',
-        ask: 'What is the last part, how much is it, and on what condition is it paid?',
-        reveal: 'The last 15%, €67,500, is paid after hypercare, the extra support in the first weeks after go-live, has ended on agreed criteria: for example no open priority-1 tickets for two weeks and the first month-end close done in the new system. That keeps the partner’s best people on site until the system is stable. Check: 10 + 20 + 30 + 25 + 15 = 100%.',
-      },
       said: 'What you hear from a partner’s account manager: “This is our standard contract. All our customers sign it as it is.”',
       recall: [
         {
-          q: 'An implementation costs €450,000. 30% is paid after UAT sign-off. How much is that, in euros?',
+          q: 'An implementation costs €540,000. 25% is paid after UAT sign-off. How much is that, in euros?',
           number: 135000,
           tolerance: 1,
           unit: '€',
-          why: '0.30 × €450,000 = €135,000.',
+          why: '0.25 × €540,000 = €135,000.',
         },
         {
           q: 'What is the main drawback of a fixed price for an implementation?',
@@ -1370,6 +1789,46 @@ export default {
           ],
           answer: 'When the vendor processes personal data on behalf of the company',
           why: 'Then the vendor is a processor, and the GDPR requires a contract on what it may do with the data and how it protects it.',
+        },
+        {
+          kind: 'all',
+          q: 'A food company negotiates a SaaS subscription for its ERP. Which agreements do you want to record? Select all that apply.',
+          options: [
+            'A cap on the yearly price increase',
+            'That the number of users cannot go down after the start',
+            'That you can also reduce the number of users',
+            'Which test environments are included in the price',
+            'That the vendor may raise the price yearly without a limit',
+          ],
+          answers: [
+            'A cap on the yearly price increase',
+            'That you can also reduce the number of users',
+            'Which test environments are included in the price',
+          ],
+          why: 'Look at the cap on price indexation, whether you can reduce the number of users and not only raise it, and what is included, such as test environments. Not being able to reduce and raising without a limit work against you.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each contract term to what it arranges.',
+          pairs: [
+            [
+              'Fixed price',
+              'Price and scope in advance, the risk lies with the partner',
+            ],
+            [
+              'Time and materials',
+              'Paying per hour worked, steering hard yourself',
+            ],
+            [
+              'Milestone payment',
+              'Paying after an accepted result',
+            ],
+            [
+              'Exit clause',
+              'How you get the data back when the contract ends',
+            ],
+          ],
+          why: 'With a fixed price the risk lies with the partner, with time and materials you pay the hours worked. A milestone payment hangs on an accepted result, and an exit clause arranges getting the data back.',
         },
       ],
       situation: {
