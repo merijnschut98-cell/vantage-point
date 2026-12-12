@@ -2022,26 +2022,103 @@ export default {
         {
           q: 'A plant manager snaps: “This project is costing my people hours we don’t have.” What is the strongest first response?',
           options: [
-            'Explain the benefits of the project before he gets more upset',
+            'Explain the benefits of the project before they get more upset',
             'Show that the hours are within the plan',
             '“Hours you don’t have. What’s eating them right now?”',
-            'Say you understand his concern and propose a fix right away',
+            'Say you understand their concern and propose a fix right away',
           ],
           answer: '“Hours you don’t have. What’s eating them right now?”',
           why: 'Reflect, then ask: it lowers the heat and gets you the real problem before you answer.',
         },
       ],
-      teach: [
-        'Active listening, a term from the psychologists Carl Rogers and Richard Farson (1957), means listening to understand, not to reply. MORE PIES comes from crisis negotiation, as taught by Scott Walker, a kidnap negotiator, in Order Out of Chaos (2023). This course uses a version for client conversations.\n\nMood: read the energy in the room before the content. Open questions: what and how, not yes or no, so the other person tells the story. Reflecting: give back the feeling. Empathy: show you get why it matters to them.',
-        'Paraphrasing: restate the content in your own words. Inquiry: dig one level deeper. Experience: share your own only when it helps them. Silence: let it work.\n\nUnder pressure you skip straight to defending or solving. The rule: reflect or paraphrase first, then ask, then answer. Reflecting: “That sounds frustrating.” Paraphrasing: “So the forms took more time than the change saved.” When someone attacks the project, there’s usually a worry underneath: workload, blame, losing control.',
-        'Silence. After a question, wait at least three seconds, as in Intake (The first conversation); under pressure, count to five.\n\nIn classroom research in the 1970s, Mary Budd Rowe found teachers waited about one second for an answer; when they waited three seconds or more, answers got longer and better thought out. Adults in meetings are no different: the real answer often comes after the first one. Being comfortable with silence reads as confidence, which helps when you’re the youngest in the room.',
-        'Questions that open: “What worries you most about this?” “What would have to be true for this to work?” “What have you tried before?” “What am I missing?”\n\nAvoid “why” when emotions run high: it sounds like an accusation. Use “what made you…” instead.\n\nThe typical failure is the fake question: “Don’t you think we should…?” People hear the answer you want, give it to you, and you learn nothing.',
-        'Experience, used well. The trap is “At a previous client we had exactly that…”, which takes the floor away from them.\n\nUse it as a bridge: one sentence, then hand it back. “I’ve seen that go wrong when the people doing the work weren’t asked. Is that what happened here?”\n\nCheck yourself after a tough meeting: what did I learn that I didn’t know before? If nothing, you talked more than you listened.\n\nNegotiators fill in the letters differently, for example M as minimal encouragers and S as summarising.',
+      parts: [
+        {
+          id: 'more',
+          title: 'MORE: the first four letters',
+          teach: [
+            'Active listening, a term from the psychologists Carl Rogers and Richard Farson (1957), means listening to understand, not to reply. MORE PIES comes from crisis negotiation. This course uses a version for client conversations.\n\nMood: read the energy in the room before the content. Open questions: what and how, not yes or no, so the other person tells the story. Reflecting: give back the feeling. Empathy: show you get why it matters to them.',
+          ],
+          why: [
+            'Whoever reads the mood before the content knows how the other means it. An open question lets the other tell the story, while a yes-no question cuts it short. A feeling given back shows it has landed.',
+          ],
+          simpler: [
+            'Think of someone tuning a radio. You find the station, and only then listen to the words. In the same way you read the mood in the room, ask open questions and give the feeling back.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'pies',
+          title: 'PIES: paraphrasing and probing',
+          teach: [
+            'Paraphrasing: restate the content in your own words. Inquiry: dig one level deeper. Experience: share your own only when it helps them. Silence: let it work.\n\nUnder pressure you skip straight to defending or solving. The rule: reflect or paraphrase first, then ask, then answer. Reflecting: “That sounds frustrating.” Paraphrasing: “So the forms took more time than the change saved.” When someone attacks the project, there’s usually a worry underneath: workload, blame, losing control.',
+          ],
+          why: [
+            'Under pressure defending is the reflex, and that shuts the other person out. Giving back what you heard shows that someone is listening. That brings the worry beneath the reproach to the surface.',
+          ],
+          simpler: [
+            'Think of an operator at an emergency call centre. The operator repeats what the caller says, then asks a question and only after that answers. The caller feels heard and says what it is really about.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'silence',
+          title: 'Letting silence work',
+          teach: [
+            'Silence. After a question, wait at least three seconds; under pressure, count to five.\n\nIn classroom research in the 1970s, Mary Budd Rowe found teachers waited about one second for an answer; when they waited three seconds or more, answers got longer and better thought out. Adults in meetings are no different: the real answer often comes after the first one. Being comfortable with silence reads as confidence, which helps when you’re the youngest in the room.',
+          ],
+          why: [
+            'After a question the other person is still looking for words, and whoever fills the gap takes that space away. What comes after the silence is more often the considered answer than the one that came up at the start.',
+          ],
+          simpler: [
+            'Think of an angler who leaves the float in the water. Whoever pulls it out straight away catches nothing. After a question silence works the same way: leave it, and the real answer comes.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'questions',
+          title: 'Questions that open',
+          teach: [
+            'Questions that open: “What worries you most about this?” “What would have to be true for this to work?” “What have you tried before?” “What am I missing?”\n\nAvoid “why” when emotions run high: it sounds like an accusation. Use “what made you…” instead.\n\nThe typical failure is the fake question: “Don’t you think we should…?” People hear the answer you want, give it to you, and you learn nothing.',
+          ],
+          why: [
+            'An open question has no answer meant in advance, so the other person has to search. A why question sounds like a reproach and calls up defence. A fake question steers, so you only hear back what you already thought.',
+          ],
+          simpler: [
+            'Think of a torch in a dark cellar. An open question sweeps the light through the room and shows what you did not know. A fake question shines only where you were already looking, so you see nothing new.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'experience',
+          title: 'Your own experience as a bridge',
+          teach: [
+            'Experience, used well. The trap is “At a previous client we had exactly that…”, which takes the floor away from them.\n\nUse it as a bridge: one sentence, then hand it back. “I’ve seen that go wrong when the people doing the work weren’t asked. Is that what happened here?”\n\nCheck yourself after a tough meeting: what did I learn that I didn’t know before? If nothing, you talked more than you listened.\n\nNegotiators fill in the letters differently, for example M as minimal encouragers and S as summarising.',
+          ],
+          why: [
+            'A story of your own pulls attention to you, and the other stops telling theirs. A short sentence with a question behind it hands the floor back and tests whether it fits here. Checking yourself afterwards keeps you listening.',
+          ],
+          simpler: [
+            'Think of a relay race. You run briefly and hand over the baton. Whoever keeps the baton and runs on lets nobody else run. Use your experience the same way: name it briefly and hand the question back.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nMood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase their answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nMood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase his answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
-      },
       said: 'What you hear in projects: “We’ve tried this before.” And the answer that works: “What happened then?”',
       recall: [
         {
@@ -2088,15 +2165,63 @@ export default {
           answer: 'One sentence, then a question that hands it back',
           why: 'Experience works as a bridge to their story, not as a replacement for it.',
         },
+        {
+          kind: 'match',
+          q: 'Match each letter of MORE to what you do.',
+          pairs: [
+            [
+              'Mood',
+              'Read the energy in the room before the content',
+            ],
+            [
+              'Open questions',
+              'Ask what and how, not yes or no',
+            ],
+            [
+              'Reflecting',
+              'Give the feeling back',
+            ],
+            [
+              'Empathy',
+              'Show you get why it matters',
+            ],
+          ],
+          why: 'Each letter is its own move in the conversation: read the mood, open the story, give the feeling back and show that it matters.',
+        },
+        {
+          kind: 'order',
+          q: 'Put in order what you do when someone attacks you under pressure.',
+          items: [
+            'Reflect or paraphrase what you heard',
+            'Ask an open question',
+            'Only then give your own answer',
+          ],
+          why: 'Defending or fixing shuts the other person out. Giving back, then asking, and only then answering keeps the conversation open.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A project lead says angrily in a meeting: “You are wasting my people with those forms.” What is the best reaction?',
+          options: [
+            '“That sounds frustrating: your people are busy already.”',
+            '“The forms are needed, it says so in the plan.”',
+            '“I understand, but it is about the bigger picture.”',
+            '“What would make it workable for your people?”',
+          ],
+          answer: '“That sounds frustrating: your people are busy already.”',
+          close: '“What would make it workable for your people?”',
+          why: 'Giving the feeling back first lets the anger settle, so a question afterwards is heard. A question without reflection can sound like a retort, and explaining or defending shuts the other person out.',
+        },
       ],
       situation: {
         scene: 'You’re in a steering committee at a manufacturer. The finance director cuts in: “Honestly, I don’t see what we’re getting for this money.” The sponsor looks at you.',
         ask: 'What do you say first?',
-        model: 'I’d not jump into the benefits. First: “You’re not seeing the return yet.” A short pause. Then: “What would you need to see to know it’s worth it?” Then I’d paraphrase his answer and only then link what we have, or say honestly what we don’t have yet and when we will.',
+        model: 'I’d not jump into the benefits. First: “You’re not seeing the return yet.” A short pause. Then: “What would you need to see to know it’s worth it?” Then I’d paraphrase their answer and only then link what we have, or say honestly what we don’t have yet and when we will.',
         rubric: [
           'Reflects or paraphrases before defending',
-          'Asks an open question to find his real criterion',
-          'Answers against his criterion, and is honest about gaps',
+          'Asks an open question to find their real criterion',
+          'Answers against their criterion, and is honest about gaps',
         ],
         pushback: {
           lines: [
@@ -2107,7 +2232,7 @@ export default {
           rubric: [
             'Acknowledges the question as fair',
             'Answers straight and honestly, without overselling',
-            'Proposes a concrete follow-up he can check',
+            'Proposes a concrete follow-up they can check',
           ],
         },
       },
@@ -2145,24 +2270,102 @@ export default {
           options: [
             'The learner, while the coach asks the questions',
             'The coach, who knows the process better than the learner',
-            'The plant manager, because he sets the plant’s goal',
+            'The plant manager, because they set the plant’s goal',
             'The team, by voting on the list of obstacles',
           ],
           answer: 'The learner, while the coach asks the questions',
           why: 'The learner owns the thinking about the process; the coach owns the learner’s progress.',
         },
       ],
-      teach: [
-        'Toyota Kata is a way of making improvement a daily habit, described by Mike Rother in Toyota Kata (2009) from his research into how Toyota managers develop people. A kata is a small routine you practise until it becomes automatic, as in martial arts.\n\nThe improvement kata has four steps: understand the direction or challenge; grasp the current condition; set the next target condition; experiment towards it, step by step. The coaching kata is how a coach teaches someone to do that.',
-        'A target condition describes how the process should work at a date not far off, between one week and three months away; beginners start with a week or two: “Changeover on press 4 in under 30 minutes, every time, by the 20th.” The actual condition is how it works now: measured, not assumed.\n\nAn obstacle is anything that stands between the two. The learner works on one obstacle at a time, with one experiment at a time. Each experiment is a small PDCA cycle: plan, do, check, act.',
-        'The five coaching questions, asked in every coaching cycle, often daily, in about 15 to 20 minutes at the learner’s board:\n\n1. What is the target condition?\n2. What is the actual condition now?\n3. What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?\n4. What is your next step? What do you expect?\n5. When can we go and see what we have learned from taking that step?',
-        'Between questions 2 and 3, the coach has the learner reflect on the last step: what did you plan, what did you expect, what actually happened, what did you learn?\n\nRoles. The learner owns the process and the thinking. The coach owns the learner’s progress, asks, and doesn’t hand out answers. If the learner is stuck, the coach asks a smaller question or suggests going to look. The wording of the questions varies slightly between sources; the structure is the same.',
-        'Why it suits a Lean consultant: when you leave, the habit stays, because the team leader learned to run the experiments, not you. It also suits a junior: you don’t need to know the answer, only to ask well, which is where the MORE PIES listening from the first lesson of this topic helps.\n\nTypical failure: the coach turns question 4 into advice. A sharp question for yourself after each cycle: did the learner say anything I didn’t expect?',
+      parts: [
+        {
+          id: 'shape',
+          title: 'A kata and four steps',
+          teach: [
+            'Toyota Kata is a way of making improvement a daily habit, described by Mike Rother in Toyota Kata (2009) from his research into how Toyota managers develop people. A kata is a small routine you practise until it becomes automatic, as in martial arts.\n\nThe improvement kata has four steps: understand the direction or challenge; grasp the current condition; set the next target condition; experiment towards it, step by step. The coaching kata is how a coach teaches someone to do that.',
+          ],
+          why: [
+            'A routine you practise does not have to be thought up under pressure. The four steps set the order: know where you are heading and where you stand, and only then experiment. Without that order, experimenting becomes guessing.',
+          ],
+          simpler: [
+            'Think of a pianist practising scales. The fingers know the movements, so the mind is free for the music. A kata is an exercise like that for improving: you follow the steps until they come naturally.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'conditions',
+          title: 'Target, current state, obstacle',
+          teach: [
+            'A target condition describes how the process should work at a date not far off, between one week and three months away; beginners start with a week or two: “Changeover on press 4 in under 30 minutes, every time, by the 20th.” The actual condition is how it works now: measured, not assumed.\n\nAn obstacle is anything that stands between the two. The learner works on one obstacle at a time, with one experiment at a time. Each experiment is a small PDCA cycle: plan, do, check, act.',
+          ],
+          why: [
+            'A target on a near date lets the learner see the next stretch. Measured instead of assumed, the current condition tells where things really stand. One obstacle and one experiment at a time show what caused what.',
+          ],
+          simpler: [
+            'Think of a painter who divides a room into sections. The target is the section the painter is working on now, not the whole room. The painter sees what is finished, what is still open and which corner is in the way.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'five',
+          title: 'The five coaching questions',
+          teach: [
+            'The five coaching questions, asked in every coaching cycle, often daily, in about 15 to 20 minutes at the learner’s board:\n\n1. What is the target condition?\n2. What is the actual condition now?\n3. What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?\n4. What is your next step? What do you expect?\n5. When can we go and see what we have learned from taking that step?',
+          ],
+          why: [
+            'Fixed questions in a fixed order make the learner walk through the steps themselves. That way the learner does the thinking and the coach only asks. Question four makes the expectation explicit, and that is something you can learn from.',
+          ],
+          simpler: [
+            'Think of a nurse with a checklist at the handover of a patient. The questions are fixed and in order, so nothing is skipped and nobody has to guess what comes next. The learner works through the list personally.',
+          ],
+          ask: [
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Looking back and roles',
+          teach: [
+            'Between questions 2 and 3, the coach has the learner reflect on the last step: what did you plan, what did you expect, what actually happened, what did you learn?\n\nRoles. The learner owns the process and the thinking. The coach owns the learner’s progress, asks, and doesn’t hand out answers. If the learner is stuck, the coach asks a smaller question or suggests going to look. The wording of the questions varies slightly between sources; the structure is the same.',
+          ],
+          why: [
+            'Whoever expected something beforehand learns from the gap with what happened. The learner stays owner of the thinking, otherwise the coach does the work and the learner learns nothing. A smaller question solves being stuck.',
+          ],
+          simpler: [
+            'Think of a tennis coach at the side of the court who lets the player say what went wrong in the rally. The coach does not point anything out, but asks what the player saw.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fit',
+          title: 'Why this fits',
+          teach: [
+            'Why it suits a Lean consultant: when you leave, the habit stays, because the team leader learned to run the experiments, not you. It also suits a junior: you don’t need to know the answer, only to ask well, which is where good listening helps: reflecting, paraphrasing and probing.\n\nTypical failure: the coach turns question 4 into advice. A sharp question for yourself after each cycle: did the learner say anything I didn’t expect?',
+          ],
+          why: [
+            'Whoever ran the experiments themselves keeps running them after you leave. A junior does not need an answer because the questions do the work. A coach who turns question four into advice takes the thinking back.',
+          ],
+          simpler: [
+            'Think of a bike mechanic teaching a child to fix a puncture. If the mechanic keeps doing it, the child cannot do it later. By asking questions the child learns it and can manage later without the mechanic.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a packaging plant, team leader Fatima is your learner. Challenge: changeover on the folding line under 20 minutes. Target condition for the 15th: under 35 minutes, with the dies ready before the line stops.\n\nTuesday’s cycle, at her board. Target? “Under 35 by the 15th.” Actual? “Yesterday 48, the day before 51.” Reflection: her last step was a trolley for the dies. She expected 10 minutes saved and got 6, because the trolley was still at the other line. Learned: the trolley needs a fixed place.\n\nObstacle now? “The trolley’s place.” Next step? “Mark a spot next to the line; I expect another 4 minutes.” When can we see? “Tomorrow’s 10:00 changeover.” You asked; she decided.',
+          },
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a packaging plant, team leader Fatima is your learner. Challenge: changeover on the folding line under 20 minutes. Target condition for the 15th: under 35 minutes, with the dies ready before the line stops.\n\nTuesday’s cycle, at her board. Target? “Under 35 by the 15th.” Actual? “Yesterday 48, the day before 51.” Reflection: her last step was a trolley for the dies. She expected 10 minutes saved and got 6, because the trolley was still at the other line. Learned: the trolley needs a fixed place.\n\nObstacle now? “The trolley’s place.” Next step? “Mark a spot next to the line; I expect another 4 minutes.” When can we see? “Tomorrow’s 10:00 changeover.” You asked; she decided.',
-      },
       said: 'What you hear in projects: “What did you expect, and what actually happened?”',
       recall: [
         {
@@ -2201,13 +2404,79 @@ export default {
         {
           q: 'What does the coach own in Toyota Kata?',
           options: [
-            'The process and its results, because that is what he is judged on',
+            'The process and its results, because that is what they are judged on',
             'The choice of the next experiment, so no time is wasted',
             'The learner’s progress, through asking rather than telling',
             'The obstacle list and the order in which it is tackled',
           ],
           answer: 'The learner’s progress, through asking rather than telling',
           why: 'The learner owns the process and the thinking; the coach develops the learner.',
+        },
+        {
+          kind: 'all',
+          q: 'What fits a kata? Select all that apply.',
+          options: [
+            'A small routine you practise until it comes naturally',
+            'A project with a start and an end',
+            'A way of making improvement a daily habit',
+            'A report the coach writes',
+          ],
+          answers: [
+            'A small routine you practise until it comes naturally',
+            'A way of making improvement a daily habit',
+          ],
+          why: 'A kata works through repetition: the routine becomes automatic, so improving becomes a habit. A project or report is not something you practise daily.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each concept to an example.',
+          pairs: [
+            [
+              'Current condition',
+              'Changeover took 52 minutes on average yesterday, measured',
+            ],
+            [
+              'Obstacle',
+              'The tools are spread around the hall',
+            ],
+            [
+              'Experiment',
+              'A small plan-do-check-act step with an expectation',
+            ],
+          ],
+          why: 'The current condition is a measurement, an obstacle stands between now and the target, and an experiment is a small step with a prediction.',
+        },
+        {
+          kind: 'all',
+          q: 'Which questions belong to the five coaching questions? Select all that apply.',
+          options: [
+            'Who caused the current breakdown?',
+            'What is the current condition?',
+            'What obstacles do you think are stopping you?',
+            'What would I do as the next step in your place?',
+            'When can we see what we learned from that step?',
+          ],
+          answers: [
+            'What is the current condition?',
+            'What obstacles do you think are stopping you?',
+            'When can we see what we learned from that step?',
+          ],
+          why: 'The questions let the learner describe, choose and learn. A question about blame or advice in question form does not belong.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A team leader says at the board that the last step achieved nothing and asks: “What should I do now?” What is the best reaction from the coach?',
+          options: [
+            'Ask back what the team leader expected, what happened and what it taught',
+            'Suggest a better step, since the team leader is stuck',
+            'Ask which obstacle the team leader is working on now',
+            'Say the experiment failed and have a new plan made',
+          ],
+          answer: 'Ask back what the team leader expected, what happened and what it taught',
+          close: 'Ask which obstacle the team leader is working on now',
+          why: 'The gap between expectation and outcome is the lesson. Picking a new obstacle straight away skips it, and a proposal or verdict from the coach takes the thinking over.',
         },
       ],
       situation: {
@@ -2277,19 +2546,97 @@ export default {
           why: 'An experiment that surprises you teaches more than one that confirms what you already thought.',
         },
       ],
-      teach: [
-        'The tools. A storyboard is one board per learner: the challenge, the target condition, the actual condition, the obstacle parking lot and the experiment record. The obstacle parking lot lists known obstacles; the learner picks one, not necessarily the biggest. The experiment record logs each step: date, what you do, what you expect, what happened, what you learned.\n\nThe coach reads the record before speaking. The column “what you expect” is the heart of it: without a prediction there is nothing to learn from.',
-        'Step size. Rother uses the idea of the threshold of knowledge: the line beyond which you can no longer see what will happen. Experiments go just past it. Big steps (“redesign the cell”) hide what caused what; small steps (“move the trolley, measure five changeovers”) teach fast.\n\nMany practitioners aim for several experiments a week. If a learner has run one experiment in two weeks, the steps are usually too big, not the learner too slow.',
-        'Common coach mistakes. Giving answers disguised as questions: “Have you thought about moving the rack?” Skipping the reflection on the last step. Letting “improve communication” stand as an obstacle; ask “what exactly would we see?” Accepting “I think so” as an actual condition instead of measured data.\n\nAnd coaching from the office. The coach goes to see what the learner saw, at least some of the time.',
-        'The second coach. In Rother’s later Toyota Kata Practice Guide (2017), a second coach watches the coaching cycle and afterwards coaches the coach, briefly and in private: which question did you skip, where did you give an answer? This is how a plant builds coaches, not just learners.\n\nAs a consultant you often start as coach, then become second coach to the team leader’s manager, then step out. That sequence is your exit plan.',
-        'Starter kata are fixed practice routines for beginners, such as a set format for the experiment record or for timing a process. Rother advises following them strictly at first and adapting later, like scales on a piano.\n\nCritics note that kata can turn into ritual: boards filled in, cycles held, nothing learned. Watch the records: are the predictions getting better? The PDCA cycle behind each experiment is covered in the Land module (Keeping the standard alive).',
+      parts: [
+        {
+          id: 'tools',
+          title: 'Storyboard and record',
+          teach: [
+            'The tools. A storyboard is one board per learner: the challenge, the target condition, the actual condition, the obstacle parking lot and the experiment record. The obstacle parking lot lists known obstacles; the learner picks one, not necessarily the biggest. The experiment record logs each step: date, what you do, what you expect, what happened, what you learned.\n\nThe coach reads the record before speaking. The column “what you expect” is the heart of it: without a prediction there is nothing to learn from.',
+          ],
+          why: [
+            'One board with everything on it lets coach and learner see the same state. The record keeps the expectation next to the outcome. Without a prediction there is nothing to compare with, so nothing to learn from.',
+          ],
+          simpler: [
+            'Think of a chess player who replays the game afterwards and notes what was predicted at every move. Whoever predicted nothing cannot see where the estimate went wrong. A note kept in a fixed place shows whether your estimates are improving.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'size',
+          title: 'How big is a step',
+          teach: [
+            'Step size. Rother uses the idea of the threshold of knowledge: the line beyond which you can no longer see what will happen. Experiments go just past it. Big steps (“redesign the cell”) hide what caused what; small steps (“move the trolley, measure five changeovers”) teach fast.\n\nMany practitioners aim for several experiments a week. If a learner has run one experiment in two weeks, the steps are usually too big, not the learner too slow.',
+          ],
+          why: [
+            'In a big step many things change at once, so you do not know what caused the effect. Small steps quickly give an outcome you can attribute. Few experiments usually mean the step was too big.',
+          ],
+          simpler: [
+            'Think of a driver adjusting the steering to stay on course. A small turn shows straight away what it does. If the driver swings the wheel far, nobody knows why the car starts to weave.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Common coaching mistakes',
+          teach: [
+            'Common coach mistakes. Giving answers disguised as questions: “Have you thought about moving the rack?” Skipping the reflection on the last step. Letting “improve communication” stand as an obstacle; ask “what exactly would we see?” Accepting “I think so” as an actual condition instead of measured data.\n\nAnd coaching from the office. The coach goes to see what the learner saw, at least some of the time.',
+          ],
+          why: [
+            'An answer in question form looks open but steers the learner to your idea. A vague obstacle cannot be tested, so you ask what you would see. An assumption as the current condition cannot be compared with a measurement.',
+          ],
+          simpler: [
+            'Think of a photographer who mentors a learner. A question like “Wouldn’t you like to zoom in here?” is an order in disguise. Whoever watches from the corridor does not see what the learner sees through the viewfinder.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'second',
+          title: 'The second coach',
+          teach: [
+            'The second coach. In Rother’s later Toyota Kata Practice Guide (2017), a second coach watches the coaching cycle and afterwards coaches the coach, briefly and in private: which question did you skip, where did you give an answer? This is how a plant builds coaches, not just learners.\n\nAs a consultant you often start as coach, then become second coach to the team leader’s manager, then step out. That sequence is your exit plan.',
+          ],
+          why: [
+            'A coach hardly notices their own habits. A second coach sees which question was skipped or where an answer was given, and says so briefly and in private. That way the organisation’s skill grows.',
+          ],
+          simpler: [
+            'Think of an interpreter in training with an experienced interpreter listening in. The experienced interpreter hears which word came out wrong, says so quietly afterwards and lets the trainee put it right.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'starter',
+          title: 'Starter kata and critique',
+          teach: [
+            'Starter kata are fixed practice routines for beginners, such as a set format for the experiment record or for timing a process. Rother advises following them strictly at first and adapting later, like scales on a piano.\n\nCritics note that kata can turn into ritual: boards filled in, cycles held, nothing learned. Watch the records: are the predictions getting better? The PDCA cycle (plan, do, check, act) behind each experiment is a small round of predicting, doing, measuring and adjusting.',
+          ],
+          why: [
+            'A fixed format takes the choice away from the beginner and lets the core be practised. Whoever adapts later understands why it was that way. Without attention to what is learned, the kata becomes a form to fill in.',
+          ],
+          simpler: [
+            'Think of a choir leader who sings the opening bars and has the choir copy them literally. When the melody has settled, the choir may vary. Whoever only copies without hearing what it brings stays in the same place.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 6 at a food plant. Team leader Rik has a storyboard for cutting start-up scrap. His experiment record: week 4, “new start-up checklist”; week 5, “retrain operators on the checklist”. Expected result, both times: “better”. Obstacle parking lot: “communication”, “motivation”. He has had six coaching cycles with his manager, whom you second-coach.',
+            ask: 'What would you do next?',
+            reveal: 'Three problems: the steps are too big (one a week), there are no predictions (“better” can’t be tested), and the obstacles are vague.\n\nIn your second-coach feedback to the manager, in private: have them ask Rik for a number under “what do you expect”, break the checklist into smaller steps (one item, five start-ups), and ask “what would we see?” to turn “communication” into something observable, such as “the night shift doesn’t know the temperature settings”. Then watch the next cycle for whether the manager asks for the prediction.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 6 at a food plant. Team leader Rik has a storyboard for cutting start-up scrap. His experiment record: week 4, “new start-up checklist”; week 5, “retrain operators on the checklist”. Expected result, both times: “better”. Obstacle parking lot: “communication”, “motivation”. He has had six coaching cycles with his manager, whom you second-coach.',
-        ask: 'What would you do next?',
-        reveal: 'Three problems: the steps are too big (one a week), there are no predictions (“better” can’t be tested), and the obstacles are vague.\n\nIn your second-coach feedback to the manager, in private: have him ask Rik for a number under “what do you expect”, break the checklist into smaller steps (one item, five start-ups), and ask “what would we see?” to turn “communication” into something observable, such as “the night shift doesn’t know the temperature settings”. Then watch the next cycle for whether the manager asks for the prediction.',
-      },
       said: 'What you hear in projects: “What do you expect? Write the number down before you try it.”',
       recall: [
         {
@@ -2334,12 +2681,68 @@ export default {
             'It is an answer disguised as a question',
           ],
           answer: 'It is an answer disguised as a question',
-          why: 'The learner hears the coach’s solution and stops thinking for himself.',
+          why: 'The learner hears the coach’s solution and stops thinking for themselves.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each part of the storyboard to what it holds.',
+          pairs: [
+            [
+              'Storyboard',
+              'One board per learner with challenge, conditions and lists',
+            ],
+            [
+              'Obstacle parking lot',
+              'The known obstacles, from which the learner picks one',
+            ],
+            [
+              'Experiment record',
+              'Date, step, expectation, outcome and what you learned',
+            ],
+          ],
+          why: 'The storyboard keeps everything in one place, the obstacle list offers a choice and the record keeps the prediction next to the outcome.',
+        },
+        {
+          kind: 'order',
+          q: 'Put in order how a consultant steps out gradually.',
+          items: [
+            'Coach the team leader yourself',
+            'Become second coach to the team leader’s manager',
+            'Step out and let the factory run it',
+          ],
+          why: 'You start by teaching the team leader the habit, then you teach the manager to coach. After that the habit stays without you.',
+        },
+        {
+          kind: 'mc',
+          q: 'A beginner is given a starter kata with a fixed format for the experiment record. Why do they follow it strictly at first?',
+          options: [
+            'The core gets practised before anything is adapted',
+            'Following strictly stops the learner from deviating',
+            'The record gets filled in faster that way',
+            'The coach no longer has to ask questions then',
+          ],
+          answer: 'The core gets practised before anything is adapted',
+          why: 'Whoever practises the fixed form first understands what it does. That makes later adapting deliberate.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A storyboard lists “more motivation” as an obstacle. What is the best question from the coach?',
+          options: [
+            '“What would we see if that were better?”',
+            '“Have you considered rewarding the team leaders?”',
+            '“Which obstacle do you think is the biggest?”',
+            '“Leave this one and pick another obstacle.”',
+          ],
+          answer: '“What would we see if that were better?”',
+          close: '“Which obstacle do you think is the biggest?”',
+          why: 'An obstacle has to be something observable to be testable. A proposal is an answer disguised as a question, and picking the biggest need not give the right obstacle.',
         },
       ],
       situation: {
-        scene: 'At a dairy plant, you are second coach to the maintenance manager, who coaches a technician. You notice he skips the reflection questions every time and goes straight to “what’s your next step?”',
-        ask: 'What do you say to him after the cycle?',
+        scene: 'At a dairy plant, you are second coach to the maintenance manager, who coaches a technician. You notice they skip the reflection questions every time and go straight to “what’s your next step?”',
+        ask: 'What do you say to them after the cycle?',
         model: 'In private, short: “Can I give you one observation? You went straight to the next step, three cycles in a row. The reflection, what did you expect and what happened, is where the learning is. Next cycle, try asking just those two and wait. I’ll watch for it.”',
         rubric: [
           'Asks permission and keeps it to one point',
@@ -2349,7 +2752,7 @@ export default {
         pushback: {
           lines: [
             '“We only have fifteen minutes. The reflection takes too long.”',
-            '“He knows what happened. Why make him say it?”',
+            '“They know what happened. Why make them say it?”',
           ],
           model: '“True, time is short, so drop something else: the reflection takes two minutes and saves a wrong next step. Saying it aloud is the point: expected versus actual is the learning. Try it twice and we compare.”',
           rubric: [
@@ -2397,26 +2800,103 @@ export default {
           options: [
             'Yes: asking works better than telling for everyone',
             'Yes, but then with the five coaching questions',
-            'No: let him work it out himself and check afterwards',
-            'No: with no experience yet, he first needs clear instruction',
+            'No: let them work it out themselves and check afterwards',
+            'No: with no experience yet, they first need clear instruction',
           ],
-          answer: 'No: with no experience yet, he first needs clear instruction',
+          answer: 'No: with no experience yet, they first need clear instruction',
           why: 'Questions help people think with what they know. With no experience yet, clear instruction comes first.',
         },
       ],
-      teach: [
-        'Coaching is not always the right style. Situational Leadership, from Paul Hersey and Ken Blanchard (late 1960s), says your style should fit the person’s development level for this task: how competent and how committed they are.\n\nFour styles: directing (clear instructions, close follow-up), coaching (still directing, but explaining and asking), supporting (helping them decide, less direction) and delegating (handing it over). Blanchard’s later version, SLII, uses levels from “enthusiastic beginner” to “self-reliant achiever”.',
-        'The point that holds up: one person needs different styles for different tasks. Your best analyst may need directing on her first board presentation.\n\nThe critique: the model is popular in training, but research support is thin. A test of three versions by Thompson and Vecchio (2009) found little support for its core predictions, apart from some benefit of more structure for newer employees. Use it as a prompt to ask “what does this person need for this task?”, not as a rule.',
-        'GROW, popularised by John Whitmore in Coaching for Performance (1992), is a general coaching conversation: Goal (what do you want?), Reality (what is happening now?), Options (what could you do?), Will or way forward (what will you do, and by when?).\n\nGROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process. Both rest on the same habit: the other person does the thinking.',
-        'Coaching up and sideways. You can coach a senior client with questions, as long as you don’t sound like a teacher: “What would have to be true for the board to say yes?” Ask permission for anything that looks like coaching: “Can I ask a few questions to sharpen it?”\n\nAs team captain you coach peers. You have no authority over them, so it only works if they asked for it or agreed to it. Offer, don’t impose.',
-        'Choosing in the moment. Safety or a customer at risk: direct, now, and coach later. A new task: direct, with the reasons. Skill there but confidence wobbly: support. Both there: delegate, and agree how they will tell you if something goes wrong.\n\nTypical failures: coaching someone who just needs the answer, which feels like a quiz; delegating too early to look modern. A sharp question: what does this person need from me for this task, today?',
+      parts: [
+        {
+          id: 'styles',
+          title: 'Four styles',
+          teach: [
+            'Coaching is not always the right style. Situational Leadership, from Paul Hersey and Ken Blanchard (late 1960s), says your style should fit the person’s development level for this task: how competent and how committed they are.\n\nFour styles: directing (clear instructions, close follow-up), coaching (still directing, but explaining and asking), supporting (helping them decide, less direction) and delegating (handing it over). Blanchard’s later version, SLII, uses levels from “enthusiastic beginner” to “self-reliant achiever”.',
+          ],
+          why: [
+            'Whoever can do little or dares little needs clarity; whoever can do much but doubts needs support. The same style for everyone therefore helps some and hinders others. Skill and motivation change from task to task.',
+          ],
+          simpler: [
+            'Think of a roofer breaking in a new colleague. On the steep roof the roofer stays close and points out every step. On the flat roof the roofer lets go of the work. The style follows the difficulty of the stretch, not the colleague.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'critique',
+          title: 'What holds up, what does not',
+          teach: [
+            'The point that holds up: one person needs different styles for different tasks. Your best analyst may need directing on their first board presentation.\n\nThe critique: the model is popular in training, but research support is thin. A test of three versions by Thompson and Vecchio (2009) found little support for its core predictions, apart from some benefit of more structure for newer employees. Use it as a prompt to ask “what does this person need for this task?”, not as a rule.',
+          ],
+          why: [
+            'That one person needs something different per task is recognisable and useful. The model’s hard predictions were tested and little came out. That is why you use it as a question and not as a rule.',
+          ],
+          simpler: [
+            'Think of an off-the-rack suit hanging at a standard size in the shop. It gives a direction, but does not always fit your shoulders. Whoever takes the suit as law walks around lopsided in it.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'grow',
+          title: 'GROW for loose questions',
+          teach: [
+            'GROW, popularised by John Whitmore in Coaching for Performance (1992), is a general coaching conversation: Goal (what do you want?), Reality (what is happening now?), Options (what could you do?), Will or way forward (what will you do, and by when?).\n\nGROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process. Both rest on the same habit: the other person does the thinking.',
+          ],
+          why: [
+            'Four questions in a fixed order lead the other from wish via current state to choice and plan. The other does the thinking, so the plan is theirs. Options come before the decision, or you choose too early.',
+          ],
+          simpler: [
+            'Think of a satnav. It asks where you want to go, shows where you are now, lays out several routes, and only then do you choose. The route is yours, because you chose it.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'upwards',
+          title: 'Coaching up and sideways',
+          teach: [
+            'Coaching up and sideways. You can coach a senior client with questions, as long as you don’t sound like a teacher: “What would have to be true for the board to say yes?” Ask permission for anything that looks like coaching: “Can I ask a few questions to sharpen it?”\n\nAs team captain you coach peers. You have no authority over them, so it only works if they asked for it or agreed to it. Offer, don’t impose.',
+          ],
+          why: [
+            'A senior or a colleague decides whether to be coached, because you have no authority over them. Asking permission hands that choice back. Offering works, imposing provokes resistance.',
+          ],
+          simpler: [
+            'Think of a neighbour painting a shed. If you ask, “May I think along?”, you get handed a brush. If you take the paint out of their hands, the shed door closes.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'Choosing in the moment',
+          teach: [
+            'Choosing in the moment. Safety or a customer at risk: direct, now, and coach later. A new task: direct, with the reasons. Skill there but confidence wobbly: support. Both there: delegate, and agree how they will tell you if something goes wrong.\n\nTypical failures: coaching someone who just needs the answer, which feels like a quiz; delegating too early to look modern. A sharp question: what does this person need from me for this task, today?',
+          ],
+          why: [
+            'In danger time counts, so stop first and learn later. For a new task the knowledge is missing, so instruct first. Whoever has the skill but doubts needs support, and whoever can and wants to may be delegated to.',
+          ],
+          simpler: [
+            'Think of a firefighter who calls out instructions at a fire and asks only afterwards what everyone saw. On a routine job the firefighter lets the team choose. The situation sets the style.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You captain a team of four junior consultants. This week: Lisa, in her second week, has to prepare her first data request to a client. Tom, experienced, is stuck on a stubborn plant manager. Ayla does strong analyses but freezes when presenting. Joris runs the weekly reports without a single error.',
+            ask: 'What would you do next?',
+            reveal: 'Lisa: direct, with the reasons: a template and a 15-minute check before she sends it. Tom: coach with GROW: his goal for the next meeting, the reality with the plant manager, his options, his next step; no answers from you. Ayla: support: she has the skill, so rehearse with her and ask what would make her feel ready. Joris: delegate, and agree he flags problems by Thursday.\n\nFour people, four styles, in one week.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You captain a team of four junior consultants. This week: Lisa, in her second week, has to prepare her first data request to a client. Tom, experienced, is stuck on a stubborn plant manager. Ayla does strong analyses but freezes when presenting. Joris runs the weekly reports without a single error.',
-        ask: 'What would you do next?',
-        reveal: 'Lisa: direct, with the reasons: a template and a 15-minute check before she sends it. Tom: coach with GROW: his goal for the next meeting, the reality with the plant manager, his options, his next step; no answers from you. Ayla: support: she has the skill, so rehearse with her and ask what would make her feel ready. Joris: delegate, and agree he flags problems by Thursday.\n\nFour people, four styles, in one week.',
-      },
       said: 'What you hear in projects: “Do you want the answer, or shall I ask you a few questions?”',
       recall: [
         {
@@ -2455,13 +2935,66 @@ export default {
         {
           q: 'An operator is about to restart a machine with the guard open. Which style do you use?',
           options: [
-            'Coaching: ask what he thinks could go wrong',
-            'Supporting: help him make the decision',
-            'Delegating: he knows his own machine',
-            'Directing: stop him now, coach later',
+            'Coaching: ask what they think could go wrong',
+            'Supporting: help them make the decision',
+            'Delegating: they know their own machine',
+            'Directing: stop them now, coach later',
           ],
-          answer: 'Directing: stop him now, coach later',
+          answer: 'Directing: stop them now, coach later',
           why: 'When safety is at risk, you direct first; the learning conversation comes afterwards.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each style to what you do.',
+          pairs: [
+            [
+              'Directing',
+              'Give clear orders and follow up closely',
+            ],
+            [
+              'Coaching',
+              'Keep steering, but explain and ask',
+            ],
+            [
+              'Supporting',
+              'Help decide and steer less',
+            ],
+            [
+              'Delegating',
+              'Hand over the task',
+            ],
+          ],
+          why: 'The styles run from much to little steering by you, matching what the person needs for this task.',
+        },
+        {
+          kind: 'all',
+          q: 'What fits coaching a senior client or colleagues? Select all that apply.',
+          options: [
+            'Asking questions as if you were marking a test',
+            'Asking permission before you start with questions',
+            'Assuming colleagues must listen because you are captain',
+            'Offering to coach instead of imposing it',
+          ],
+          answers: [
+            'Asking permission before you start with questions',
+            'Offering to coach instead of imposing it',
+          ],
+          why: 'Without authority coaching only works when the other agrees. A testing tone or assumed authority provokes resistance.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'An experienced planner knows the work well but doubts the approach for a new client. Which style is the best?',
+          options: [
+            'Supporting: think along and leave the decision with the planner',
+            'Coaching: explain why first, then ask questions',
+            'Directing: explain step by step what to do',
+            'Delegating: hand over the approach and hear afterwards how it went',
+          ],
+          answer: 'Supporting: think along and leave the decision with the planner',
+          close: 'Coaching: explain why first, then ask questions',
+          why: 'The skill is there, only the confidence wobbles, so helping to decide fits. Directing tells the planner what they already know, and delegating leaves the doubt without support.',
         },
       ],
       situation: {

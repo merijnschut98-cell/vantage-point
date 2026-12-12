@@ -2031,17 +2031,94 @@ export default {
           why: 'Eerst terugspiegelen, dan vragen: dat haalt de hitte eraf en je hoort het echte probleem voordat je antwoordt.',
         },
       ],
-      teach: [
-        'Actief luisteren, een term van de psychologen Carl Rogers en Richard Farson (1957), betekent luisteren om te begrijpen, niet om te antwoorden. MORE PIES komt uit de crisisonderhandeling (crisis negotiation); ontvoeringsonderhandelaar Scott Walker legt het uit in Order Out of Chaos (2023). Hier een versie voor adviesgesprekken.\n\nMood: lees de sfeer in de kamer vóór de inhoud. Open vragen: wat en hoe, geen ja of nee; met een open vraag vertelt de ander het verhaal. Reflecteren: geef het gevoel terug. Empathie: laat zien dat je snapt waarom het ertoe doet.',
-        'Parafraseren: zeg de inhoud in je eigen woorden. Inquiry: vraag één laag dieper door. Experience: deel je eigen ervaring alleen als het de ander helpt. Silence: laat stilte werken.\n\nOnder druk schiet je meteen in verdedigen of oplossen. De regel: eerst reflecteren of parafraseren, dan vragen, dan pas antwoorden. Reflecteren: “Dat klinkt frustrerend.” Parafraseren: “Dus die formulieren kostten meer tijd dan de verandering opleverde.” Wie het project aanvalt, heeft er meestal een zorg onder: werkdruk, schuld, controle kwijtraken.',
-        'Stilte. Wacht na een vraag minstens drie seconden, zoals in Intake (Het eerste gesprek); tel onder druk tot vijf.\n\nIn klasonderzoek uit de jaren zeventig zag Mary Budd Rowe dat leraren zo’n één seconde op een antwoord wachtten; wachtten ze drie seconden of langer, dan werden de antwoorden langer en doordachter. Volwassenen in een overleg zijn niet anders: het echte antwoord komt vaak na het eerste. Je op je gemak voelen bij stilte komt over als zelfvertrouwen, en dat helpt als je de jongste bent.',
-        'Vragen die openen: “Waar maak je je het meeste zorgen over?” “Wat moet er waar zijn om dit te laten werken?” “Wat hebben jullie eerder geprobeerd?” “Wat mis ik?”\n\nVermijd “waarom” als de emoties hoog zitten: het klinkt als een verwijt. Zeg liever “wat maakte dat je…”.\n\nDe typische valkuil is de nepvraag: “Vind je ook niet dat we…?” Mensen horen welk antwoord je wilt, geven het je, en je leert niks.',
-        'Ervaring, goed gebruikt. De valkuil is “Bij een vorige klant hadden we precies hetzelfde…”, en dan pak je de ander het woord af.\n\nGebruik het als brug: één zin, en geef het terug. “Ik heb dat zien misgaan als de mensen die het werk doen niet werden gevraagd. Is dat hier ook gebeurd?”\n\nCheck jezelf na een lastig overleg: wat heb ik geleerd dat ik nog niet wist? Niks? Dan heb je meer gepraat dan geluisterd.\n\nOnderhandelaars vullen de letters anders in, zoals M minimal encouragers en S summarising.',
+      parts: [
+        {
+          id: 'more',
+          title: 'MORE: de eerste vier letters',
+          teach: [
+            'Actief luisteren, een term van de psychologen Carl Rogers en Richard Farson (1957), betekent luisteren om te begrijpen, niet om te antwoorden. MORE PIES komt uit de crisisonderhandeling (crisis negotiation). Hier een versie voor adviesgesprekken.\n\nMood: lees de sfeer in de kamer vóór de inhoud. Open vragen: wat en hoe, geen ja of nee; met een open vraag vertelt de ander het verhaal. Reflecteren: geef het gevoel terug. Empathie: laat zien dat je snapt waarom het ertoe doet.',
+          ],
+          why: [
+            'Wie de sfeer leest voor de inhoud, weet hoe de ander het bedoelt. Een open vraag laat de ander het verhaal vertellen, terwijl een ja-nee-vraag het afkapt. Teruggegeven gevoel laat merken dat het is aangekomen.',
+          ],
+          simpler: [
+            'Denk aan iemand die een radio afstemt. Eerst zoek je de zender, pas daarna luister je naar de woorden. Zo lees je de sfeer in de kamer, stel je open vragen en geef je het gevoel terug.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'pies',
+          title: 'PIES: parafraseren en doorvragen',
+          teach: [
+            'Parafraseren: zeg de inhoud in je eigen woorden. Inquiry: vraag één laag dieper door. Experience: deel je eigen ervaring alleen als het de ander helpt. Silence: laat stilte werken.\n\nOnder druk schiet je meteen in verdedigen of oplossen. De regel: eerst reflecteren of parafraseren, dan vragen, dan pas antwoorden. Reflecteren: “Dat klinkt frustrerend.” Parafraseren: “Dus die formulieren kostten meer tijd dan de verandering opleverde.” Wie het project aanvalt, heeft er meestal een zorg onder: werkdruk, schuld, controle kwijtraken.',
+          ],
+          why: [
+            'Onder druk is verdedigen de reflex, en dat sluit de ander af. Teruggeven wat je hoorde laat merken dat er geluisterd wordt. Daardoor komt de zorg onder het verwijt boven.',
+          ],
+          simpler: [
+            'Denk aan een telefonist bij de alarmcentrale. De telefonist herhaalt wat de beller zegt, stelt daarna een vraag en geeft pas dan antwoord. De beller voelt zich gehoord en vertelt waar het echt om gaat.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'silence',
+          title: 'Stilte laten werken',
+          teach: [
+            'Stilte. Wacht na een vraag minstens drie seconden; tel onder druk tot vijf.\n\nIn klasonderzoek uit de jaren zeventig zag Mary Budd Rowe dat leraren zo’n één seconde op een antwoord wachtten; wachtten ze drie seconden of langer, dan werden de antwoorden langer en doordachter. Volwassenen in een overleg zijn niet anders: het echte antwoord komt vaak na het eerste. Je op je gemak voelen bij stilte komt over als zelfvertrouwen, en dat helpt als je de jongste bent.',
+          ],
+          why: [
+            'Na een vraag zoekt de ander nog naar woorden, en wie meteen invult, neemt die ruimte af. Wat na de stilte komt, is vaker het doordachte antwoord dan het eerste dat opkwam.',
+          ],
+          simpler: [
+            'Denk aan een visser die de dobber in het water laat liggen. Wie meteen ophaalt, vangt niets. Na een vraag werkt stilte hetzelfde: laat het liggen, dan komt het echte antwoord.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'questions',
+          title: 'Vragen die openen',
+          teach: [
+            'Vragen die openen: “Waar maak je je het meeste zorgen over?” “Wat moet er waar zijn om dit te laten werken?” “Wat hebben jullie eerder geprobeerd?” “Wat mis ik?”\n\nVermijd “waarom” als de emoties hoog zitten: het klinkt als een verwijt. Zeg liever “wat maakte dat je…”.\n\nDe typische valkuil is de nepvraag: “Vind je ook niet dat we…?” Mensen horen welk antwoord je wilt, geven het je, en je leert niks.',
+          ],
+          why: [
+            'Een open vraag heeft geen vooraf bedoeld antwoord, dus de ander moet zelf zoeken. Een waarom-vraag klinkt als een verwijt en roept verdediging op. Een nepvraag stuurt, waardoor je alleen terughoort wat je al dacht.',
+          ],
+          simpler: [
+            'Denk aan een zaklamp in een donkere kelder. Een open vraag laat het licht door de ruimte gaan en toont wat je niet kende. Een nepvraag schijnt alleen op de plek waar je al keek, dus je ziet niets nieuws.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'experience',
+          title: 'Eigen ervaring als brug',
+          teach: [
+            'Ervaring, goed gebruikt. De valkuil is “Bij een vorige klant hadden we precies hetzelfde…”, en dan pak je de ander het woord af.\n\nGebruik het als brug: één zin, en geef het terug. “Ik heb dat zien misgaan als de mensen die het werk doen niet werden gevraagd. Is dat hier ook gebeurd?”\n\nCheck jezelf na een lastig overleg: wat heb ik geleerd dat ik nog niet wist? Niks? Dan heb je meer gepraat dan geluisterd.\n\nOnderhandelaars vullen de letters anders in, zoals M minimal encouragers en S summarising.',
+          ],
+          why: [
+            'Een eigen verhaal haalt de aandacht naar jou, en de ander stopt met vertellen. Een korte zin met een vraag erachter geeft het woord terug en toetst of het hier ook zo is. Jezelf achteraf controleren houdt je bij luisteren.',
+          ],
+          simpler: [
+            'Denk aan een estafette. Je rent kort en geeft het stokje door. Wie het stokje blijft vasthouden en doorrent, laat niemand anders lopen. Zo gebruik je je ervaring: kort noemen en de vraag teruggeven.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Teamoverleg bij een netbeheerder (grid operator). Je hebt net het plan laten zien. Een senior werkvoorbereider (work preparer), die per klus tekeningen, vergunningen en materiaal klaarzet, zegt hardop: “Zo’n project hebben we drie jaar geleden ook gedaan. Er veranderde niks, we kregen alleen meer formulieren.” Het wordt stil en iedereen kijkt naar jou.\n\nMood: gespannen, dus je gaat er niet defensief tegenin. Reflecteren: “Dus je hebt dit eerder meegemaakt, en het leverde je vooral meer werk op.” Stilte: je wacht vijf seconden.\n\nOpen vraag: “Wat gebeurde er toen? Waardoor eindigde het in formulieren?” Parafraseren van zijn antwoord: “Dus het probleem was dat de werkvoorbereiders niet gevraagd werden, en de formulieren kwamen van het hoofdkantoor.”\n\nEmpathie: “Ik snap dat je sceptisch bent.” Dan spreek je iets af: “Ik wil graag dat je me zegt als je ziet dat dit dezelfde kant op gaat. Wil je donderdag samen met mij naar de check kijken?”',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Teamoverleg bij een netbeheerder (grid operator). Je hebt net het plan laten zien. Een senior werkvoorbereider (work preparer), die per klus tekeningen, vergunningen en materiaal klaarzet, zegt hardop: “Zo’n project hebben we drie jaar geleden ook gedaan. Er veranderde niks, we kregen alleen meer formulieren.” Het wordt stil en iedereen kijkt naar jou.\n\nMood: gespannen, dus je gaat er niet defensief tegenin. Reflecteren: “Dus je hebt dit eerder meegemaakt, en het leverde je vooral meer werk op.” Stilte: je wacht vijf seconden.\n\nOpen vraag: “Wat gebeurde er toen? Waardoor eindigde het in formulieren?” Parafraseren van zijn antwoord: “Dus het probleem was dat de werkvoorbereiders niet gevraagd werden, en de formulieren kwamen van het hoofdkantoor.”\n\nEmpathie: “Ik snap dat je sceptisch bent.” Dan spreek je iets af: “Ik wil graag dat je me zegt als je ziet dat dit dezelfde kant op gaat. Wil je donderdag samen met mij naar de check kijken?”',
-      },
       said: 'Wat je hoort in projecten: “Dat hebben we al eens geprobeerd.” En het antwoord dat werkt: “Wat gebeurde er toen?”',
       recall: [
         {
@@ -2087,6 +2164,54 @@ export default {
           ],
           answer: 'Eén zin, en dan een vraag die het teruggeeft',
           why: 'Ervaring werkt als brug naar hun verhaal, niet als vervanging ervan.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke letter van MORE aan wat je doet.',
+          pairs: [
+            [
+              'Mood',
+              'De sfeer in de kamer lezen voor de inhoud',
+            ],
+            [
+              'Open vragen',
+              'Wat en hoe vragen, niet ja of nee',
+            ],
+            [
+              'Reflecteren',
+              'Het gevoel teruggeven',
+            ],
+            [
+              'Empathie',
+              'Laten zien dat je snapt waarom het ertoe doet',
+            ],
+          ],
+          why: 'Elke letter is een eigen zet in het gesprek: sfeer lezen, het verhaal openen, het gevoel teruggeven en laten merken dat het ertoe doet.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet in volgorde wat je doet als iemand je onder druk aanvalt.',
+          items: [
+            'Reflecteer of parafraseer wat je hoorde',
+            'Stel een open vraag',
+            'Geef pas dan je eigen antwoord',
+          ],
+          why: 'Verdedigen of oplossen sluit de ander af. Eerst teruggeven, dan vragen en pas dan antwoorden houdt het gesprek open.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een projectleider zegt boos in een overleg: “Jullie verspillen mijn mensen met die formulieren.” Wat is de beste reactie?',
+          options: [
+            '“Dat klinkt frustrerend: je mensen hebben het al druk.”',
+            '“De formulieren zijn nodig, dat staat in het plan.”',
+            '“Dat begrijp ik, maar het gaat om het grotere belang.”',
+            '“Wat zou het werkbaar maken voor je mensen?”',
+          ],
+          answer: '“Dat klinkt frustrerend: je mensen hebben het al druk.”',
+          close: '“Wat zou het werkbaar maken voor je mensen?”',
+          why: 'Eerst het gevoel teruggeven laat de boosheid zakken, zodat een vraag daarna wordt gehoord. Een vraag zonder reflectie kan als weerwoord klinken, en uitleg of verdediging sluit de ander af.',
         },
       ],
       situation: {
@@ -2152,17 +2277,95 @@ export default {
           why: 'De leerling is eigenaar van het denken over het proces; de coach is eigenaar van de voortgang van de leerling.',
         },
       ],
-      teach: [
-        'Toyota Kata is een manier om verbeteren een dagelijkse gewoonte te maken, beschreven door Mike Rother in Toyota Kata (2009) op basis van zijn onderzoek naar hoe managers bij Toyota mensen ontwikkelen. Een kata is een kleine routine die je oefent tot hij automatisch gaat, zoals in vechtsporten.\n\nDe verbeterkata (improvement kata) heeft vier stappen: begrijp de richting of uitdaging (challenge); breng de huidige toestand in beeld; stel de volgende doeltoestand; experimenteer ernaartoe, stap voor stap. De coachingskata (coaching kata) is hoe een coach iemand dat leert.',
-        'Een doeltoestand (target condition) beschrijft hoe het proces moet werken op een datum die niet ver weg ligt, tussen een week en drie maanden; beginners beginnen met een week of twee: “Omstellen op pers 4 in minder dan 30 minuten, elke keer, op de 20e.” De huidige toestand (actual condition) is hoe het nu werkt: gemeten, niet aangenomen.\n\nEen obstakel is alles wat tussen die twee in staat. De leerling werkt aan één obstakel tegelijk, met één experiment tegelijk. Elk experiment is een kleine PDCA-cyclus: plan, do, check, act.',
-        'De vijf coachingsvragen, in elke coachingscyclus, vaak dagelijks, in zo’n 15 tot 20 minuten bij het bord van de leerling:\n\n1. Wat is de doeltoestand?\n2. Wat is de huidige toestand?\n3. Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken? Aan welke werk je nu?\n4. Wat is je volgende stap? Wat verwacht je?\n5. Wanneer kunnen we gaan kijken wat we van die stap hebben geleerd?',
-        'Tussen vraag 2 en 3 laat de coach de leerling terugkijken op de vorige stap: wat was je plan, wat verwachtte je, wat gebeurde er echt, wat heb je geleerd?\n\nRollen. De leerling is eigenaar van het proces en het denken. De coach is eigenaar van de voortgang van de leerling, vraagt, en deelt geen antwoorden uit. Zit de leerling vast, dan stelt de coach een kleinere vraag of stelt voor te gaan kijken. De formulering van de vragen verschilt per bron een beetje; de opbouw is hetzelfde.',
-        'Waarom dit past bij een Lean-consultant: als jij weggaat, blijft de gewoonte, want de teamleider leerde de experimenten te doen, niet jij. Het past ook bij een junior: je hoeft het antwoord niet te weten, alleen goed te vragen, en daar helpt het MORE PIES-luisteren uit de eerste les van dit onderwerp.\n\nTypische valkuil: de coach maakt van vraag 4 een advies. Een scherpe vraag voor jezelf na elke cyclus: zei de leerling iets wat ik niet verwachtte?',
+      parts: [
+        {
+          id: 'shape',
+          title: 'Een kata en vier stappen',
+          teach: [
+            'Toyota Kata is een manier om verbeteren een dagelijkse gewoonte te maken, beschreven door Mike Rother in Toyota Kata (2009) op basis van zijn onderzoek naar hoe managers bij Toyota mensen ontwikkelen. Een kata is een kleine routine die je oefent tot hij automatisch gaat, zoals in vechtsporten.\n\nDe verbeterkata (improvement kata) heeft vier stappen: begrijp de richting of uitdaging (challenge); breng de huidige toestand in beeld; stel de volgende doeltoestand; experimenteer ernaartoe, stap voor stap. De coachingskata (coaching kata) is hoe een coach iemand dat leert.',
+          ],
+          why: [
+            'Een routine die je oefent, hoef je onder druk niet meer te bedenken. De vier stappen bepalen de volgorde: eerst weten waar je heen wilt en waar je staat, dan pas experimenteren. Zonder die volgorde wordt experimenteren gokken.',
+          ],
+          simpler: [
+            'Denk aan een pianist die toonladders oefent. De vingers kennen de bewegingen, dus het hoofd is vrij voor de muziek. Een kata is zo’n oefening voor verbeteren: je volgt de stappen tot ze vanzelf gaan.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'conditions',
+          title: 'Doel, stand van zaken, obstakel',
+          teach: [
+            'Een doeltoestand (target condition) beschrijft hoe het proces moet werken op een datum die niet ver weg ligt, tussen een week en drie maanden; beginners beginnen met een week of twee: “Omstellen op pers 4 in minder dan 30 minuten, elke keer, op de 20e.” De huidige toestand (actual condition) is hoe het nu werkt: gemeten, niet aangenomen.\n\nEen obstakel is alles wat tussen die twee in staat. De leerling werkt aan één obstakel tegelijk, met één experiment tegelijk. Elk experiment is een kleine PDCA-cyclus: plan, do, check, act.',
+          ],
+          why: [
+            'Een doel op een nabije datum laat de leerling het volgende stuk zien. Gemeten in plaats van aangenomen vertelt de huidige toestand waar het echt staat. Eén obstakel en één experiment tegelijk laten zien wat wat veroorzaakte.',
+          ],
+          simpler: [
+            'Denk aan een schilder die een kamer in vakken verdeelt. Het doel is het vak waar de schilder nu aan werkt, niet de hele kamer. De schilder ziet wat al af is, wat nog open ligt en welke hoek in de weg zit.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'five',
+          title: 'De vijf coachingsvragen',
+          teach: [
+            'De vijf coachingsvragen, in elke coachingscyclus, vaak dagelijks, in zo’n 15 tot 20 minuten bij het bord van de leerling:\n\n1. Wat is de doeltoestand?\n2. Wat is de huidige toestand?\n3. Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken? Aan welke werk je nu?\n4. Wat is je volgende stap? Wat verwacht je?\n5. Wanneer kunnen we gaan kijken wat we van die stap hebben geleerd?',
+          ],
+          why: [
+            'Vaste vragen in vaste volgorde laten de leerling zelf de stappen doorlopen. Zo doet de leerling het denkwerk en de coach alleen het vragen. Vraag vier maakt de verwachting expliciet, en daar valt iets van te leren.',
+          ],
+          simpler: [
+            'Denk aan een verpleegkundige met een controlelijst bij de overdracht van een patiënt. De vragen staan vast en in volgorde, dus er wordt niets overgeslagen en niemand hoeft te raden wat er nu komt. De leerling loopt de lijst zelf door.',
+          ],
+          ask: [
+            'r1',
+            'r6',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Terugblik en rollen',
+          teach: [
+            'Tussen vraag 2 en 3 laat de coach de leerling terugkijken op de vorige stap: wat was je plan, wat verwachtte je, wat gebeurde er echt, wat heb je geleerd?\n\nRollen. De leerling is eigenaar van het proces en het denken. De coach is eigenaar van de voortgang van de leerling, vraagt, en deelt geen antwoorden uit. Zit de leerling vast, dan stelt de coach een kleinere vraag of stelt voor te gaan kijken. De formulering van de vragen verschilt per bron een beetje; de opbouw is hetzelfde.',
+          ],
+          why: [
+            'Wie vooraf iets verwachtte, leert van het verschil met wat er gebeurde. De leerling blijft eigenaar van het denken, anders doet de coach het werk en leert de leerling niets. Vastzitten lost een kleinere vraag op.',
+          ],
+          simpler: [
+            'Denk aan een tenniscoach langs de baan die de speler laat vertellen wat er in de rally misging. De coach wijst niets aan, maar vraagt wat de speler zag.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fit',
+          title: 'Waarom dit past',
+          teach: [
+            'Waarom dit past bij een Lean-consultant: als jij weggaat, blijft de gewoonte, want de teamleider leerde de experimenten te doen, niet jij. Het past ook bij een junior: je hoeft het antwoord niet te weten, alleen goed te vragen, en daar helpt goed luisteren: reflecteren, parafraseren en doorvragen.\n\nTypische valkuil: de coach maakt van vraag 4 een advies. Een scherpe vraag voor jezelf na elke cyclus: zei de leerling iets wat ik niet verwachtte?',
+          ],
+          why: [
+            'Wie het experimenteren zelf deed, blijft het doen als jij weggaat. Een junior hoeft geen antwoord te hebben omdat de vragen het werk doen. Een coach die van vraag vier een advies maakt, neemt het denken terug.',
+          ],
+          simpler: [
+            'Denk aan een fietsenmaker die een kind leert banden plakken. Blijft de maker het zelf doen, dan kan het kind het straks niet. Door vragen te stellen leert het kind het, en kan het straks zonder de maker.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag, bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
+          },
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag, bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
-      },
       said: 'Wat je hoort in projecten: “Wat verwachtte je, en wat gebeurde er echt?”',
       recall: [
         {
@@ -2208,6 +2411,72 @@ export default {
           ],
           answer: 'De voortgang van de leerling, door te vragen in plaats van te vertellen',
           why: 'De leerling is eigenaar van het proces en het denken; de coach ontwikkelt de leerling.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat past bij een kata? Kies alle juiste antwoorden.',
+          options: [
+            'Een kleine routine die je oefent tot ze vanzelf gaat',
+            'Een project met een begin en een eind',
+            'Een manier om verbeteren een dagelijkse gewoonte te maken',
+            'Een rapport dat de coach schrijft',
+          ],
+          answers: [
+            'Een kleine routine die je oefent tot ze vanzelf gaat',
+            'Een manier om verbeteren een dagelijkse gewoonte te maken',
+          ],
+          why: 'Een kata werkt door herhaling: de routine wordt automatisch, zodat verbeteren een gewoonte wordt. Een project of rapport is niet iets wat je dagelijks oefent.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan een voorbeeld.',
+          pairs: [
+            [
+              'Huidige toestand',
+              'Omstellen duurde gisteren gemiddeld 52 minuten, gemeten',
+            ],
+            [
+              'Obstakel',
+              'Het gereedschap ligt verspreid over de hal',
+            ],
+            [
+              'Experiment',
+              'Een kleine plan-do-check-act-stap met een verwachting',
+            ],
+          ],
+          why: 'De huidige toestand is een meting, een obstakel staat tussen nu en het doel, en een experiment is een kleine stap met een voorspelling.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke vragen horen bij de vijf coachingsvragen? Kies alle juiste antwoorden.',
+          options: [
+            'Wie heeft de huidige storing veroorzaakt?',
+            'Wat is de huidige toestand?',
+            'Welke obstakels houden je volgens jou tegen?',
+            'Wat zou ik in jouw plaats als volgende stap doen?',
+            'Wanneer kunnen we kijken wat we van die stap hebben geleerd?',
+          ],
+          answers: [
+            'Wat is de huidige toestand?',
+            'Welke obstakels houden je volgens jou tegen?',
+            'Wanneer kunnen we kijken wat we van die stap hebben geleerd?',
+          ],
+          why: 'De vragen laten de leerling beschrijven, kiezen en leren. Een vraag naar schuld of een advies in vraagvorm hoort er niet bij.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een teamleider zegt bij het bord dat de laatste stap niets opleverde en vraagt: “Wat moet ik nu doen?” Wat is de beste reactie van de coach?',
+          options: [
+            'Terugvragen wat de teamleider verwachtte, wat er gebeurde en wat het leerde',
+            'Een betere stap voorstellen, want de teamleider zit vast',
+            'Vragen welk obstakel de teamleider nu aanpakt',
+            'Zeggen dat het experiment mislukt is en een nieuw plan laten maken',
+          ],
+          answer: 'Terugvragen wat de teamleider verwachtte, wat er gebeurde en wat het leerde',
+          close: 'Vragen welk obstakel de teamleider nu aanpakt',
+          why: 'Het verschil tussen verwachting en uitkomst is de les. Direct een nieuw obstakel kiezen slaat die over, en een voorstel of oordeel van de coach neemt het denken over.',
         },
       ],
       situation: {
@@ -2277,19 +2546,97 @@ export default {
           why: 'Een experiment dat je verrast, leert je meer dan een dat bevestigt wat je al dacht.',
         },
       ],
-      teach: [
-        'De hulpmiddelen. Een storyboard is één bord per leerling: de uitdaging, de doeltoestand, de huidige toestand, de obstakellijst (obstacle parking lot) en het experimentenlogboek (experiment record). De obstakellijst bevat de bekende obstakels; de leerling kiest er één, niet per se de grootste. Het experimentenlogboek legt elke stap vast: datum, wat je doet, wat je verwacht, wat er gebeurde, wat je leerde.\n\nDe coach leest het logboek voordat hij iets zegt. De kolom “wat verwacht je” is de kern: zonder voorspelling valt er niks te leren.',
-        'Stapgrootte. Rother gebruikt het idee van de kennisgrens (threshold of knowledge): de lijn waarachter je niet meer kunt zien wat er gaat gebeuren. Experimenten gaan er net overheen. Grote stappen (“de cel opnieuw ontwerpen”) verbergen wat wat veroorzaakte; kleine stappen (“karretje verplaatsen, vijf omstellingen meten”) leren snel.\n\nVeel mensen uit de praktijk mikken op meerdere experimenten per week. Heeft een leerling in twee weken één experiment gedaan, dan zijn de stappen meestal te groot, niet de leerling te traag.',
-        'Veelgemaakte coachfouten. Antwoorden geven die als vraag vermomd zijn: “Heb je erover nagedacht het rek te verplaatsen?” De terugblik op de vorige stap overslaan. “Communicatie verbeteren” laten staan als obstakel; vraag “wat zouden we dan precies zien?” “Ik denk het wel” accepteren als huidige toestand in plaats van gemeten data.\n\nEn coachen vanachter het bureau. De coach gaat zelf kijken wat de leerling zag, in elk geval een deel van de tijd.',
-        'De tweede coach (second coach). In Rothers latere Toyota Kata Practice Guide (2017) kijkt een tweede coach mee met de coachingscyclus en coacht daarna de coach, kort en onder vier ogen: welke vraag sloeg je over, waar gaf je een antwoord? Zo bouwt een fabriek coaches op, niet alleen leerlingen.\n\nAls consultant begin je vaak als coach, word je daarna tweede coach van de manager van de teamleider, en stap je dan uit. Die volgorde is je exitplan.',
-        'Starterkata (starter kata) zijn vaste oefenroutines voor beginners, zoals een vast format voor het experimentenlogboek of voor het timen van een proces. Rother raadt aan ze eerst strikt te volgen en later aan te passen, zoals toonladders op de piano.\n\nCritici merken op dat kata een ritueel kan worden: borden ingevuld, cycli gehouden, niks geleerd. Kijk naar de logboeken: worden de voorspellingen beter? De PDCA-cyclus achter elk experiment staat in de module Landen (De standaard levend houden).',
+      parts: [
+        {
+          id: 'tools',
+          title: 'Storyboard en logboek',
+          teach: [
+            'De hulpmiddelen. Een storyboard is één bord per leerling: de uitdaging, de doeltoestand, de huidige toestand, de obstakellijst (obstacle parking lot) en het experimentenlogboek (experiment record). De obstakellijst bevat de bekende obstakels; de leerling kiest er één, niet per se de grootste. Het experimentenlogboek legt elke stap vast: datum, wat je doet, wat je verwacht, wat er gebeurde, wat je leerde.\n\nDe coach leest het logboek voordat hij iets zegt. De kolom “wat verwacht je” is de kern: zonder voorspelling valt er niks te leren.',
+          ],
+          why: [
+            'Eén bord met alles erop laat coach en leerling dezelfde stand zien. Het logboek bewaart de verwachting naast de uitkomst. Zonder voorspelling is er niets om mee te vergelijken, dus ook niets om van te leren.',
+          ],
+          simpler: [
+            'Denk aan een schaker die na afloop de partij naspeelt en bij elke zet noteert wat voorspeld was. Wie niets voorspelde, kan niet zien waar de inschatting scheef zat. Een notitie op een vaste plek laat zien of je inschatting beter wordt.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'size',
+          title: 'Hoe groot is een stap',
+          teach: [
+            'Stapgrootte. Rother gebruikt het idee van de kennisgrens (threshold of knowledge): de lijn waarachter je niet meer kunt zien wat er gaat gebeuren. Experimenten gaan er net overheen. Grote stappen (“de cel opnieuw ontwerpen”) verbergen wat wat veroorzaakte; kleine stappen (“karretje verplaatsen, vijf omstellingen meten”) leren snel.\n\nVeel mensen uit de praktijk mikken op meerdere experimenten per week. Heeft een leerling in twee weken één experiment gedaan, dan zijn de stappen meestal te groot, niet de leerling te traag.',
+          ],
+          why: [
+            'Bij een grote stap veranderen veel dingen tegelijk, dus je weet niet wat het effect veroorzaakte. Kleine stappen geven snel een uitkomst die je kunt toeschrijven. Weinig experimenten betekent meestal dat de stap te groot was.',
+          ],
+          simpler: [
+            'Denk aan een bestuurder die bijstuurt om op koers te blijven. Een kleine draai toont meteen wat die doet. Zwaait de bestuurder het stuur ver rond, dan weet niemand waardoor de auto gaat slingeren.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Veelgemaakte coachfouten',
+          teach: [
+            'Veelgemaakte coachfouten. Antwoorden geven die als vraag vermomd zijn: “Heb je erover nagedacht het rek te verplaatsen?” De terugblik op de vorige stap overslaan. “Communicatie verbeteren” laten staan als obstakel; vraag “wat zouden we dan precies zien?” “Ik denk het wel” accepteren als huidige toestand in plaats van gemeten data.\n\nEn coachen vanachter het bureau. De coach gaat zelf kijken wat de leerling zag, in elk geval een deel van de tijd.',
+          ],
+          why: [
+            'Een antwoord in vraagvorm lijkt open, maar stuurt de leerling naar jouw idee. Een vaag obstakel kun je niet testen, dus vraag je wat je dan zou zien. Een aanname als huidige toestand kan niet worden vergeleken met een meting.',
+          ],
+          simpler: [
+            'Denk aan een fotograaf die een leerling begeleidt. Een vraag als “Wil je hier niet inzoomen?” is een opdracht in vermomming. Wie vanuit de gang meekijkt, ziet niet wat de leerling door de zoeker ziet.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'second',
+          title: 'De tweede coach',
+          teach: [
+            'De tweede coach (second coach). In Rothers latere Toyota Kata Practice Guide (2017) kijkt een tweede coach mee met de coachingscyclus en coacht daarna de coach, kort en onder vier ogen: welke vraag sloeg je over, waar gaf je een antwoord? Zo bouwt een fabriek coaches op, niet alleen leerlingen.\n\nAls consultant begin je vaak als coach, word je daarna tweede coach van de manager van de teamleider, en stap je dan uit. Die volgorde is je exitplan.',
+          ],
+          why: [
+            'Een coach merkt eigen gewoontes moeilijk op. Een tweede coach ziet welke vraag werd overgeslagen of waar een antwoord viel, en zegt dat kort en onder vier ogen. Zo groeit de vaardigheid van de organisatie.',
+          ],
+          simpler: [
+            'Denk aan een tolk in opleiding bij een ervaren tolk die meeluistert. De ervaren tolk hoort welk woord scheef kwam, zegt het zacht na afloop en laat de tolk het zelf rechtzetten.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'starter',
+          title: 'Starterkata en kritiek',
+          teach: [
+            'Starterkata (starter kata) zijn vaste oefenroutines voor beginners, zoals een vast format voor het experimentenlogboek of voor het timen van een proces. Rother raadt aan ze eerst strikt te volgen en later aan te passen, zoals toonladders op de piano.\n\nCritici merken op dat kata een ritueel kan worden: borden ingevuld, cycli gehouden, niks geleerd. Kijk naar de logboeken: worden de voorspellingen beter? De PDCA-cyclus (plan, do, check, act) achter elk experiment is een kleine ronde van voorspellen, doen, meten en bijstellen.',
+          ],
+          why: [
+            'Een vast format neemt de beginner de keuze af en laat de kern oefenen. Wie later aanpast, begrijpt waarom het zo was. Zonder aandacht voor wat er geleerd wordt, wordt de kata een invulformulier.',
+          ],
+          simpler: [
+            'Denk aan een koorleider die de openingsmaten voorzingt en het koor letterlijk laat nazingen. Pas als de melodie zit, mag het koor variëren. Wie alleen napraat zonder te horen wat het oplevert, blijft op dezelfde plek.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 6 bij een voedingsmiddelenfabriek. Teamleider Rik heeft een storyboard om opstartafval (start-up scrap) te verminderen. Zijn experimentenlogboek: week 4, “nieuwe opstartchecklist”; week 5, “operators opnieuw trainen op de checklist”. Verwacht resultaat, beide keren: “beter”. Obstakellijst: “communicatie”, “motivatie”. Hij heeft zes coachingscycli gehad met zijn manager, van wie jij tweede coach bent.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Drie problemen: de stappen zijn te groot (één per week), er zijn geen voorspellingen (“beter” is niet te toetsen), en de obstakels zijn vaag.\n\nIn je feedback als tweede coach aan de manager, onder vier ogen: laat hem Rik om een getal vragen bij “wat verwacht je”, de checklist opknippen in kleinere stappen (één punt, vijf opstarts), en vragen “wat zouden we zien?” om “communicatie” om te zetten in iets waarneembaars, zoals “de nachtploeg kent de temperatuurinstellingen niet”. Kijk dan in de volgende cyclus of de manager om de voorspelling vraagt.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 6 bij een voedingsmiddelenfabriek. Teamleider Rik heeft een storyboard om opstartafval (start-up scrap) te verminderen. Zijn experimentenlogboek: week 4, “nieuwe opstartchecklist”; week 5, “operators opnieuw trainen op de checklist”. Verwacht resultaat, beide keren: “beter”. Obstakellijst: “communicatie”, “motivatie”. Hij heeft zes coachingscycli gehad met zijn manager, van wie jij tweede coach bent.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Drie problemen: de stappen zijn te groot (één per week), er zijn geen voorspellingen (“beter” is niet te toetsen), en de obstakels zijn vaag.\n\nIn je feedback als tweede coach aan de manager, onder vier ogen: laat hem Rik om een getal vragen bij “wat verwacht je”, de checklist opknippen in kleinere stappen (één punt, vijf opstarts), en vragen “wat zouden we zien?” om “communicatie” om te zetten in iets waarneembaars, zoals “de nachtploeg kent de temperatuurinstellingen niet”. Kijk dan in de volgende cyclus of de manager om de voorspelling vraagt.',
-      },
       said: 'Wat je hoort in projecten: “Wat verwacht je? Schrijf het getal op voordat je het probeert.”',
       recall: [
         {
@@ -2335,6 +2682,62 @@ export default {
           ],
           answer: 'Het is een antwoord vermomd als vraag',
           why: 'De leerling hoort de oplossing van de coach en stopt met zelf nadenken.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk onderdeel van het storyboard aan wat erin staat.',
+          pairs: [
+            [
+              'Storyboard',
+              'Eén bord per leerling met uitdaging, toestanden en lijsten',
+            ],
+            [
+              'Obstakellijst',
+              'De bekende obstakels, waaruit de leerling er één kiest',
+            ],
+            [
+              'Experimentenlogboek',
+              'Datum, stap, verwachting, uitkomst en wat je leerde',
+            ],
+          ],
+          why: 'Het storyboard houdt alles op één plek, de obstakellijst geeft keuze en het logboek bewaart de voorspelling naast de uitkomst.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet in volgorde hoe je als consultant stapsgewijs uitstapt.',
+          items: [
+            'Coach de teamleider zelf',
+            'Word tweede coach van de manager van de teamleider',
+            'Stap uit en laat de fabriek het zelf doen',
+          ],
+          why: 'Eerst leer je de teamleider de gewoonte, dan leer je de manager coachen. Daarna blijft de gewoonte bestaan zonder jou.',
+        },
+        {
+          kind: 'mc',
+          q: 'Een beginner krijgt een starterkata met een vast format voor het experimentenlogboek. Waarom volgt die het eerst strikt?',
+          options: [
+            'De kern wordt geoefend voordat er wordt aangepast',
+            'Strikt volgen voorkomt dat de leerling afwijkt',
+            'Het logboek wordt dan sneller ingevuld',
+            'De coach hoeft dan geen vragen meer te stellen',
+          ],
+          answer: 'De kern wordt geoefend voordat er wordt aangepast',
+          why: 'Wie de vaste vorm eerst oefent, begrijpt wat het doet. Daardoor kan er later gericht worden aangepast.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Op een storyboard staat als obstakel “meer motivatie”. Wat is de beste vraag van de coach?',
+          options: [
+            '“Wat zouden we zien als dat beter was?”',
+            '“Heb je overwogen de teamleiders te belonen?”',
+            '“Welk obstakel is volgens jou het grootste?”',
+            '“Laat dit staan en kies een ander obstakel.”',
+          ],
+          answer: '“Wat zouden we zien als dat beter was?”',
+          close: '“Welk obstakel is volgens jou het grootste?”',
+          why: 'Een obstakel moet iets waarneembaars zijn om te kunnen testen. Een voorstel is een antwoord vermomd als vraag, en het grootste kiezen hoeft niet het goede obstakel op te leveren.',
         },
       ],
       situation: {
@@ -2404,19 +2807,96 @@ export default {
           why: 'Vragen helpen mensen denken met wat ze al weten. Zonder ervaring komt duidelijke instructie eerst.',
         },
       ],
-      teach: [
-        'Coachen is niet altijd de juiste stijl. Situationeel leiderschap (Situational Leadership), van Paul Hersey en Ken Blanchard (eind jaren zestig), zegt dat je stijl moet passen bij het ontwikkelniveau (development level) van de persoon voor deze taak: hoe bekwaam en hoe gemotiveerd hij is.\n\nVier stijlen: instrueren (directing: duidelijke opdrachten, dicht op de opvolging), coachen (nog steeds sturen, maar uitleggen en vragen), steunen (supporting: helpen besluiten, minder sturing) en delegeren (het overdragen). Blanchards latere versie, SLII, loopt van “enthousiaste beginner” tot “zelfstandige presteerder”.',
-        'Wat overeind blijft: één persoon heeft per taak een andere stijl nodig. Je beste analist heeft misschien instructie nodig bij haar eerste presentatie voor de directie.\n\nDe kritiek: het model is populair in trainingen, maar de onderbouwing is dun. Een toets van drie versies door Thompson en Vecchio (2009) vond weinig steun voor de kernvoorspellingen, behalve enig voordeel van meer structuur voor nieuwe medewerkers. Gebruik het als geheugensteun voor de vraag “wat heeft deze persoon nodig voor deze taak?”, niet als regel.',
-        'GROW, bekend gemaakt door John Whitmore in Coaching for Performance (1992), is een algemeen coachingsgesprek: Goal (wat wil je?), Reality (wat gebeurt er nu?), Options (wat zou je kunnen doen?), Will of way forward (wat ga je doen, en wanneer?).\n\nGROW past bij losse vragen, zoals een collega die vastzit op een klantkwestie; Toyota Kata past bij dagelijks oefenen op één proces. Beide rusten op dezelfde gewoonte: de ander doet het denkwerk.',
-        'Naar boven en opzij coachen. Je kunt een senior klant coachen met vragen, zolang je niet als een leraar klinkt: “Wat moet er waar zijn om de directie ja te laten zeggen?” Vraag toestemming voor alles wat op coachen lijkt: “Mag ik een paar vragen stellen om het scherper te krijgen?”\n\nAls teamcaptain coach je collega’s. Je hebt geen gezag over ze, dus het werkt alleen als zij erom vroegen of ermee instemden. Bied aan, leg niet op.',
-        'Kiezen op het moment zelf. Veiligheid of een klant in gevaar: instrueren, nu, en later coachen. Een nieuwe taak: instrueren, met de redenen erbij. Kunde aanwezig maar het zelfvertrouwen wankelt: steunen. Allebei aanwezig: delegeren, en afspreken hoe hij het je laat weten als er iets misgaat.\n\nTypische valkuilen: iemand coachen die gewoon het antwoord nodig heeft, wat voelt als een quiz; te vroeg delegeren om modern over te komen. Een scherpe vraag: wat heeft deze persoon vandaag van mij nodig voor deze taak?',
+      parts: [
+        {
+          id: 'styles',
+          title: 'Vier stijlen',
+          teach: [
+            'Coachen is niet altijd de juiste stijl. Situationeel leiderschap (Situational Leadership), van Paul Hersey en Ken Blanchard (eind jaren zestig), zegt dat je stijl moet passen bij het ontwikkelniveau (development level) van de persoon voor deze taak: hoe bekwaam en hoe gemotiveerd hij is.\n\nVier stijlen: instrueren (directing: duidelijke opdrachten, dicht op de opvolging), coachen (nog steeds sturen, maar uitleggen en vragen), steunen (supporting: helpen besluiten, minder sturing) en delegeren (het overdragen). Blanchards latere versie, SLII, loopt van “enthousiaste beginner” tot “zelfstandige presteerder”.',
+          ],
+          why: [
+            'Wie weinig kan of durft, heeft duidelijkheid nodig, wie veel kan maar twijfelt, heeft steun nodig. Dezelfde stijl bij iedereen helpt dus sommigen en hindert anderen. Bekwaamheid en motivatie wisselen per taak.',
+          ],
+          simpler: [
+            'Denk aan een dakdekker die een nieuwe collega inwerkt. Op het steile dak blijft de dekker dichtbij en wijst elke stap. Op het platte dak laat de dekker het werk los. De stijl volgt de moeilijkheid van het stuk, niet de collega.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'critique',
+          title: 'Wat overeind blijft, wat niet',
+          teach: [
+            'Wat overeind blijft: één persoon heeft per taak een andere stijl nodig. Je beste analist heeft misschien instructie nodig bij haar eerste presentatie voor de directie.\n\nDe kritiek: het model is populair in trainingen, maar de onderbouwing is dun. Een toets van drie versies door Thompson en Vecchio (2009) vond weinig steun voor de kernvoorspellingen, behalve enig voordeel van meer structuur voor nieuwe medewerkers. Gebruik het als geheugensteun voor de vraag “wat heeft deze persoon nodig voor deze taak?”, niet als regel.',
+          ],
+          why: [
+            'Dat een persoon per taak iets anders nodig heeft, is herkenbaar en bruikbaar. De harde voorspellingen van het model zijn getoetst en kwamen er weinig uit. Daarom gebruik je het als vraag en niet als regel.',
+          ],
+          simpler: [
+            'Denk aan een maatpak dat in de winkel aan een standaardmaat hangt. Het geeft een richting, maar past niet altijd op jouw schouders. Wie het pak als wet neemt, loopt er scheef in rond.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'grow',
+          title: 'GROW voor losse vragen',
+          teach: [
+            'GROW, bekend gemaakt door John Whitmore in Coaching for Performance (1992), is een algemeen coachingsgesprek: Goal (wat wil je?), Reality (wat gebeurt er nu?), Options (wat zou je kunnen doen?), Will of way forward (wat ga je doen, en wanneer?).\n\nGROW past bij losse vragen, zoals een collega die vastzit op een klantkwestie; Toyota Kata past bij dagelijks oefenen op één proces. Beide rusten op dezelfde gewoonte: de ander doet het denkwerk.',
+          ],
+          why: [
+            'Vier vragen in vaste volgorde leiden de ander van wens via stand van zaken naar keuze en plan. De ander doet het denkwerk, dus het plan is van de ander. Opties komen voor het besluit, anders kies je te vroeg.',
+          ],
+          simpler: [
+            'Denk aan een navigatiesysteem. Het vraagt waar je heen wilt, toont waar je nu bent, laat verschillende routes zien en pas dan kies je. De route is van jou, want jij koos die route.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'upwards',
+          title: 'Naar boven en opzij coachen',
+          teach: [
+            'Naar boven en opzij coachen. Je kunt een senior klant coachen met vragen, zolang je niet als een leraar klinkt: “Wat moet er waar zijn om de directie ja te laten zeggen?” Vraag toestemming voor alles wat op coachen lijkt: “Mag ik een paar vragen stellen om het scherper te krijgen?”\n\nAls teamcaptain coach je collega’s. Je hebt geen gezag over ze, dus het werkt alleen als zij erom vroegen of ermee instemden. Bied aan, leg niet op.',
+          ],
+          why: [
+            'Een senior of een collega kiest zelf of er gecoacht wordt, want je hebt er geen gezag over. Toestemming vragen geeft die keuze terug. Aanbieden werkt, opleggen wekt verzet.',
+          ],
+          simpler: [
+            'Denk aan een buurman die een schuur verft. Vraag je: “Mag ik meedenken?”, dan krijg je een kwast aangereikt. Pak je de verf uit de handen van de buurman, dan is de schuurdeur dicht.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'choose',
+          title: 'Kiezen op het moment zelf',
+          teach: [
+            'Kiezen op het moment zelf. Veiligheid of een klant in gevaar: instrueren, nu, en later coachen. Een nieuwe taak: instrueren, met de redenen erbij. Kunde aanwezig maar het zelfvertrouwen wankelt: steunen. Allebei aanwezig: delegeren, en afspreken hoe hij het je laat weten als er iets misgaat.\n\nTypische valkuilen: iemand coachen die gewoon het antwoord nodig heeft, wat voelt als een quiz; te vroeg delegeren om modern over te komen. Een scherpe vraag: wat heeft deze persoon vandaag van mij nodig voor deze taak?',
+          ],
+          why: [
+            'Bij gevaar telt tijd, dus eerst stoppen en later leren. Bij een nieuwe taak ontbreekt de kennis, dus eerst instrueren. Wie de kunde heeft maar twijfelt, heeft steun nodig, en wie alles kan en wil, mag delegeren.',
+          ],
+          simpler: [
+            'Denk aan een brandweerman die bij een brand eerst instructies roept en pas na afloop vraagt wat iedereen zag. Bij een routineklus laat de brandweerman het team zelf kiezen. De situatie bepaalt de stijl.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent captain van een team van vier junior consultants. Deze week: Lisa, in haar tweede week, moet haar eerste dataverzoek aan een klant voorbereiden. Tom, ervaren, loopt vast op een koppige plantmanager. Ayla maakt sterke analyses maar blokkeert bij presenteren. Joris draait de weekrapportages zonder één fout.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Lisa: instrueren, met de redenen erbij: een sjabloon en een check van een kwartier voordat ze het verstuurt. Tom: coachen met GROW: zijn doel voor het volgende gesprek, de realiteit met de plantmanager, zijn opties, zijn volgende stap; geen antwoorden van jou. Ayla: steunen: de kunde heeft ze, dus oefen met haar en vraag wat haar het gevoel geeft dat ze klaar is. Joris: delegeren, en afspreken dat hij problemen uiterlijk donderdag meldt.\n\nVier mensen, vier stijlen, in één week.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je bent captain van een team van vier junior consultants. Deze week: Lisa, in haar tweede week, moet haar eerste dataverzoek aan een klant voorbereiden. Tom, ervaren, loopt vast op een koppige plantmanager. Ayla maakt sterke analyses maar blokkeert bij presenteren. Joris draait de weekrapportages zonder één fout.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Lisa: instrueren, met de redenen erbij: een sjabloon en een check van een kwartier voordat ze het verstuurt. Tom: coachen met GROW: zijn doel voor het volgende gesprek, de realiteit met de plantmanager, zijn opties, zijn volgende stap; geen antwoorden van jou. Ayla: steunen: de kunde heeft ze, dus oefen met haar en vraag wat haar het gevoel geeft dat ze klaar is. Joris: delegeren, en afspreken dat hij problemen uiterlijk donderdag meldt.\n\nVier mensen, vier stijlen, in één week.',
-      },
       said: 'Wat je hoort in projecten: “Wil je het antwoord, of zal ik je een paar vragen stellen?”',
       recall: [
         {
@@ -2462,6 +2942,59 @@ export default {
           ],
           answer: 'Instrueren: hem nu stoppen, later coachen',
           why: 'Als veiligheid op het spel staat, stuur je eerst; het leergesprek komt erna.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke stijl aan wat je dan doet.',
+          pairs: [
+            [
+              'Instrueren',
+              'Duidelijke opdrachten geven en dicht op de opvolging zitten',
+            ],
+            [
+              'Coachen',
+              'Blijven sturen, maar uitleggen en vragen',
+            ],
+            [
+              'Steunen',
+              'Helpen besluiten en minder sturen',
+            ],
+            [
+              'Delegeren',
+              'De taak overdragen',
+            ],
+          ],
+          why: 'De stijlen lopen van veel naar weinig sturing door jou, passend bij wat de persoon voor deze taak nodig heeft.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat past bij coachen van een senior klant of van collega’s? Kies alle juiste antwoorden.',
+          options: [
+            'Vragen stellen alsof je een toets afneemt',
+            'Toestemming vragen voordat je met vragen begint',
+            'Aannemen dat collega’s moeten luisteren omdat je captain bent',
+            'Aanbieden om te coachen in plaats van het op te leggen',
+          ],
+          answers: [
+            'Toestemming vragen voordat je met vragen begint',
+            'Aanbieden om te coachen in plaats van het op te leggen',
+          ],
+          why: 'Zonder gezag werkt coachen alleen als de ander ermee instemt. Een toetsende toon of een aangenomen gezag roept verzet op.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een ervaren planner kent het werk goed, maar twijfelt aan de aanpak voor een nieuwe klant. Welke stijl is de beste?',
+          options: [
+            'Steunen: samen nadenken en het besluit bij de planner laten',
+            'Coachen: eerst uitleggen waarom, dan vragen stellen',
+            'Instrueren: stap voor stap uitleggen wat te doen',
+            'Delegeren: de aanpak overdragen en achteraf horen hoe het ging',
+          ],
+          answer: 'Steunen: samen nadenken en het besluit bij de planner laten',
+          close: 'Coachen: eerst uitleggen waarom, dan vragen stellen',
+          why: 'De kunde is er, alleen het zelfvertrouwen wankelt, dus helpen besluiten past. Instrueren vertelt wat de planner al weet, en delegeren laat de twijfel zonder steun.',
         },
       ],
       situation: {

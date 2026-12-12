@@ -2818,6 +2818,34 @@
       "switch",
       "kinds",
       "decide"
+    ],
+    "pm.lead.listen": [
+      "more",
+      "pies",
+      "silence",
+      "questions",
+      "experience"
+    ],
+    "pm.lead.kata": [
+      "shape",
+      "conditions",
+      "five",
+      "roles",
+      "fit"
+    ],
+    "pm.lead.cycle": [
+      "tools",
+      "size",
+      "mistakes",
+      "second",
+      "starter"
+    ],
+    "pm.lead.situational": [
+      "styles",
+      "critique",
+      "grow",
+      "upwards",
+      "choose"
     ]
   }
 }
