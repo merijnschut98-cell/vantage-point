@@ -96,12 +96,10 @@
     "length": 1
   },
   "eng.gridplanning": {
-    "absolute": 49,
-    "offtopic": 30,
-    "shortstem": 13,
-    "echo": 1,
-    "definition": 5,
-    "length": 1
+    "absolute": 9,
+    "offtopic": 19,
+    "shortstem": 5,
+    "definition": 3
   },
   "pm.stuck": {
     "offtopic": 36
