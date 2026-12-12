@@ -2901,24 +2901,87 @@ export default {
           why: 'The problem is merging, and a small integration team is meant for that, as in Nexus. A whole train is too heavy for three teams, and separate sprint lengths make merging even harder.',
         },
       ],
-      teach: [
-        'Several Scrum teams on one product get stuck on dependencies and on merging their work. There are three well-known answers, and besides them a story that is often mistaken for a fourth. You already know one: SAFe, with the train.\n\nFor each approach you look at what it adds to Scrum and where it fits.',
-        'Nexus is the lightest step from Scrum, from Ken Schwaber and Scrum.org. It is meant for roughly three to nine Scrum teams with one Product Owner and one backlog. New is an integration team, the Nexus Integration Team: the Product Owner, a Scrum Master and a few experienced people. They make sure the teams deliver one working whole every sprint.',
-        'LeSS, Large-Scale Scrum, comes from Craig Larman and Bas Vodde. It goes the other way: not adding, but leaving out. For up to about eight teams there is one Product Owner, one backlog, one sprint for all the teams. It does ask for a shift in the organisation: teams that build a customer wish from start to finish instead of one component.',
-        'SAFe has the most structure: the train and the layers above it, with a fixed rhythm, PI Planning and roles above the teams. The “Spotify model” is not part of this: a description, not a framework. It describes how Spotify worked in 2012, with squads (teams) and tribes (groups of squads). See it as inspiration, not a recipe; later in the module you see why copying is risky.',
-        'Which fits where? For the three teams of the application portal, one product, Nexus or LeSS fit: three teams, one Product Owner, no separate layers. For the whole train of eight teams SAFe fits: many teams, hardware and regulation, with Business Owners and a regulator involved, as Maasveld chose. There is no winner. It depends on the number of teams and on how much organisational change you want.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.options.map',
-          after: 3,
-          alt: 'Table with Nexus, LeSS, SAFe and the Spotify model: what each adds and where it fits.',
+          id: 'problem',
+          title: 'The problem, and Nexus',
+          teach: [
+            'Several Scrum teams on one product get stuck on dependencies and on merging their work. There are three well-known answers, and besides them a story that is often mistaken for a fourth. One of them is SAFe: teams in a train with a fixed rhythm.\n\nFor each approach you look at what it adds to Scrum and where it fits.',
+            'Nexus is the lightest step from Scrum, from Ken Schwaber and Scrum.org. It is meant for roughly three to nine Scrum teams with one Product Owner and one backlog. New is an integration team, the Nexus Integration Team: the Product Owner, a Scrum Master and a few experienced people. They make sure the teams deliver one working whole every sprint.',
+          ],
+          why: [
+            'Teams that build apart only notice when merging that the parts do not fit. The later that shows, the more work has already been built on the wrong part.',
+            'A small team that merges all the parts every sprint shows early where they do not fit. It need not do the work itself, but makes sure a working whole exists.',
+          ],
+          simpler: [
+            'Think of the bicycle shop where several mechanics adjust wheels, brakes and lights. Only when everything is on the bike does it show whether the brake cable still fits. You see that too late.',
+            'Think of the photographer who puts all the classes on the school photo every week. Whoever is missing or does not fit in the row is noticed straight away. That keeps a complete picture, even when each class arranges its own spot.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'less',
+          title: 'LeSS: leaving out',
+          teach: [
+            'LeSS, Large-Scale Scrum, comes from Craig Larman and Bas Vodde. It goes the other way: not adding, but leaving out. For up to about eight teams there is one Product Owner, one backlog, one sprint for all the teams. It does ask for a shift in the organisation: teams that build a customer wish from start to finish instead of one component.',
+          ],
+          why: [
+            'Every extra layer of meetings or roles costs time and makes the whole heavier. LeSS removes them: with a single product and a single backlog there is no need to align separate Product Owners and backlogs.',
+          ],
+          simpler: [
+            'Think of the village fair with a joint schedule for all the clubs, instead of separate schedules that have to be matched to each other. Whoever wants to know something looks in the same folder.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'safe',
+          title: 'SAFe and the Spotify story',
+          teach: [
+            'SAFe has the most structure: the train and the layers above it, with a fixed rhythm, PI Planning and roles above the teams. The “Spotify model” is not part of this: a description, not a framework. It describes how Spotify worked in 2012, with squads (teams) and tribes (groups of squads). See it as inspiration, not a recipe: whoever copies only the names changes nothing.',
+          ],
+          why: [
+            'What a description names is often the result of choices and circumstances of that moment. Whoever only rebuilds the result misses the why, so a description is not a framework with steps.',
+          ],
+          simpler: [
+            'Think of the photo of the sandcastle on the beach. You see what it looks like, but not how wet the sand was or in which order the towers went up. Building it again from the photo rarely gives the same castle.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.options.map',
+              alt: 'Table with Nexus, LeSS, SAFe and the Spotify model: what each adds and where it fits.',
+            },
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'fits',
+          title: 'Which fits where',
+          teach: [
+            'Which fits where? For the three teams of the application portal, one product, Nexus or LeSS fit: three teams, one Product Owner, no separate layers. For the whole train of eight teams SAFe fits: many teams, hardware and regulation, with Business Owners and a regulator involved, as Maasveld chose. There is no winner. It depends on the number of teams and on how much organisational change you want.',
+          ],
+          why: [
+            'Each approach solves a different problem and asks a different price. That is why you choose on the problem and the number of teams, not on the best-known name.',
+          ],
+          simpler: [
+            'Think of choosing a pan: the small pan is enough for the egg, for the pasta party you need the big pot. Which fits depends on who is eating and what is on the menu.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Maasveld’s application portal has 3 teams of 8 people: 3 × 8 = 24 people. That falls within Nexus (3 to 9 teams) and within LeSS (up to about 8 teams).\n\nThe whole train has 8 teams: 8 × 8 + 4 = 68 people. That would still just fit in LeSS, but with four people in a train role, Business Owners and a regulator Maasveld chose SAFe.\n\nA Nexus Integration Team for the portal counts, for example, the Product Owner, a Scrum Master and 2 experienced developers: 4 people, next to the 24 in the teams.',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Maasveld’s application portal has 3 teams of 8 people: 3 × 8 = 24 people. That falls within Nexus (3 to 9 teams) and within LeSS (up to about 8 teams).\n\nThe whole train has 8 teams: 8 × 8 + 4 = 68 people. That would still just fit in LeSS, but with four people in a train role, Business Owners and a regulator Maasveld chose SAFe.\n\nA Nexus Integration Team for the portal counts, for example, the Product Owner, a Scrum Master and 2 experienced developers: 4 people, next to the 24 in the teams.',
-      },
       said: 'What you hear in the coffee corner at Maasveld: “Do we now have to choose yet another method, or is SAFe simply the only one?”',
       recall: [
         {
@@ -2964,6 +3027,45 @@ export default {
           ],
           answer: 'SAFe, with the train and the layers above it',
           why: 'SAFe supplies the train, the roles above the teams and the fixed rhythm with the Business Owners. Nexus fits the number of teams, but adds only an integration team; one Nexus per three teams leaves the dependencies between the groups in place, and the Spotify model is not a framework.',
+        },
+        {
+          kind: 'all',
+          q: 'Which things belong to Nexus? Select all that apply.',
+          options: [
+            'An RTE with Business Owners above the teams',
+            'The Nexus Integration Team',
+            'A train with a fixed rhythm of PI Planning',
+            'One Product Owner and one backlog for the teams',
+            'A portfolio layer above the teams',
+          ],
+          answers: [
+            'The Nexus Integration Team',
+            'One Product Owner and one backlog for the teams',
+          ],
+          why: 'Nexus adds the Nexus Integration Team and keeps one Product Owner and one backlog. The RTE with Business Owners, PI Planning and the portfolio layer belong to SAFe.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each approach with what marks it.',
+          pairs: [
+            [
+              'Nexus',
+              'A team that guards the merging of the work',
+            ],
+            [
+              'LeSS',
+              'Adding nothing but leaving out: one of everything',
+            ],
+            [
+              'SAFe',
+              'A train with roles and layers above the teams',
+            ],
+            [
+              'Spotify model',
+              'A description from 2012, not a framework',
+            ],
+          ],
+          why: 'Nexus adds a team for the merging, LeSS leaves out, SAFe gives the train with layers, and the Spotify model is a description.',
         },
       ],
       situation: {
@@ -3021,24 +3123,99 @@ export default {
           why: 'Three teams in a row give two handovers: from the first to the second and from the second to the third. A team that builds the wish from start to finish has none.',
         },
       ],
-      teach: [
-        'One sprint for three teams works like this in LeSS. First Sprint Planning One: representatives of the three teams choose together with the Product Owner which backlog items each team takes, and look for shared work. Then each team, usually at the same time, holds Sprint Planning Two on how they will do it.\n\nAt the end there is one shared Definition of Done and one working whole.',
-        'New compared with ordinary Scrum is the Overall Retrospective: the improvement session for the whole system. After the team retrospectives the Product Owner, the Scrum Masters, team representatives and any managers meet about the problems between the teams.\n\nAbove eight teams there is LeSS Huge: the product is divided into requirement areas, areas of the customer, each with an Area Product Owner.',
-        'Nexus keeps the teams more separate and adds events. In Cross-Team Refinement the teams refine the work together and look for dependencies before they turn up in the sprint. Nexus Sprint Planning aligns the work. In the Nexus Daily Scrum representatives look at the integrated result.\n\nOne Nexus Sprint Review shows the whole instead of three separate pieces.',
-        'The Nexus Integration Team makes sure every sprint produces one Integrated Increment: the working whole of what all the teams made. It does not necessarily do the integration work itself, but makes sure it happens, with tooling, agreements and coaching.\n\nAt Maasveld it consists of the Product Owner, a Scrum Master and two experienced developers.',
-        'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a shift: specialists spread out and managers lose their role as planner. Nexus asks less of that.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.less.teams',
-          after: 4,
-          alt: 'Grid showing, for each piece of a customer wish, which team builds it with component teams and with a feature team.',
+          id: 'sprint',
+          title: 'One sprint for three teams',
+          teach: [
+            'One sprint for three teams works like this in LeSS. First Sprint Planning One: representatives of the three teams choose together with the Product Owner which backlog items each team takes, and look for shared work. Then each team, usually at the same time, holds Sprint Planning Two on how they will do it.\n\nAt the end there is one shared Definition of Done and one working whole.',
+          ],
+          why: [
+            'Whoever chooses together what each team takes avoids teams picking up the same or conflicting work. How to do it each team then arranges itself, because the team knows most about that.',
+          ],
+          simpler: [
+            'Think of the cleaning day at a sports club: the representatives decide together which group does the changing rooms, the canteen and the pitch. How a group tackles its job is up to the group itself.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'overall',
+          title: 'The Overall Retrospective',
+          teach: [
+            'New compared with ordinary Scrum is the Overall Retrospective: the improvement session for the whole system. After the team retrospectives the Product Owner, the Scrum Masters, team representatives and any managers meet about the problems between the teams.\n\nAbove eight teams there is LeSS Huge: the product is divided into requirement areas, areas of the customer, each with an Area Product Owner.',
+          ],
+          why: [
+            'A problem between teams belongs to nobody alone, so a team retrospective does not solve it. That is why people from all teams and roles who see the whole come together.',
+          ],
+          simpler: [
+            'Think of the shared bike shed of the apartment block. Every resident can tidy their own rack, but the mess at the entrance belongs to nobody. Only the joint residents’ meeting can solve that.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'nexus',
+          title: 'Nexus: events added',
+          teach: [
+            'Nexus keeps the teams more separate and adds events. In Cross-Team Refinement the teams refine the work together and look for dependencies before they turn up in the sprint. Nexus Sprint Planning aligns the work. In the Nexus Daily Scrum representatives look at the integrated result.\n\nOne Nexus Sprint Review shows the whole instead of three separate pieces.',
+          ],
+          why: [
+            'Teams that stay apart discover dependencies late. Extra events let them look ahead together and look at the result together, so a bottleneck does not first appear during the sprint.',
+          ],
+          simpler: [
+            'Think of the cooking club that reads through the menu together before cooking day. Are ingredients missing, or do dishes need the same oven? They notice that beforehand, not only when the pans are on the stove.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'integration',
+          title: 'The integration team',
+          teach: [
+            'The Nexus Integration Team makes sure every sprint produces one Integrated Increment: the working whole of what all the teams made. It does not necessarily do the integration work itself, but makes sure it happens, with tooling, agreements and coaching.\n\nAt Maasveld it consists of the Product Owner, a Scrum Master and two experienced developers.',
+          ],
+          why: [
+            'If each team only finishes its own part, nobody is responsible for the whole. The integration team has that job, even when it does not build everything itself.',
+          ],
+          simpler: [
+            'Think of the final editors of the school newspaper: pupils write their own pages, the editors make sure everything together comes out as a newspaper. If an article does not fit, they sort it out with the writer.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'feature',
+          title: 'Feature teams and handovers',
+          teach: [
+            'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a shift: specialists spread out and managers lose their role as planner. Nexus asks less of that.',
+          ],
+          why: [
+            'Every handover is a wait and a place where information gets lost. A team that builds the wish from start to finish does not need those handovers.',
+          ],
+          simpler: [
+            'Think of the tailor who alters the whole coat personally, instead of sending sleeve, hem and buttons past different hands. Every round of passing on leaves the coat lying idle.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The application portal has 3 teams of 8 people, so 3 × 8 = 24 people: ordinary LeSS, not LeSS Huge.\n\nThe wish “Applicant gets a message about congestion” has three pieces: the link with the grid model, the application flow and the screen. With component teams 3 teams each build a piece, with 2 handovers and 3 backlogs. A feature team does it with one team: the same team builds the link, the application flow and the screen, so 0 handovers.\n\nThe Overall Retrospective is not for all 24 people: the Product Owner, the 3 Scrum Masters and 1 representative per team make 1 + 3 + 3 = 7.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.less.teams',
+              alt: 'Grid showing, for each piece of a customer wish, which team builds it with component teams and with a feature team.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The application portal has 3 teams of 8 people, so 3 × 8 = 24 people: ordinary LeSS, not LeSS Huge.\n\nThe wish “Applicant gets a message about congestion” has three pieces: the link with the grid model, the application flow and the screen. With component teams 3 teams each build a piece, with 2 handovers and 3 backlogs. A feature team does it with one team: the same team builds the link, the application flow and the screen, so 0 handovers.\n\nThe Overall Retrospective is not for all 24 people: the Product Owner, the 3 Scrum Masters and 1 representative per team make 1 + 3 + 3 = 7.',
-      },
       said: 'What you hear from a developer of Interfaces: “I am a specialist in the link with the grid model. Do I now have to build screens too?”',
       recall: [
         {
@@ -3075,7 +3252,7 @@ export default {
           why: 'The Nexus Integration Team is responsible for one working whole per sprint. The Product Owner orders the work but does not guard the integration alone, teams that each finish their own part are the very problem, and an Area Product Owner belongs to LeSS Huge.',
         },
         {
-          q: 'The message about congestion runs past Interfaces, Connection Process and Connection Portal and gets stuck in the handover. What solves that most directly?',
+          q: 'The wish “Applicant sees the build status of the connection” runs past Interfaces, Connection Process and Connection Portal and gets stuck in the handover. What solves that most directly?',
           options: [
             'More consultation between the three teams in a weekly session',
             'A feature team that builds the wish from start to finish',
@@ -3084,6 +3261,42 @@ export default {
           ],
           answer: 'A feature team that builds the wish from start to finish',
           why: 'A feature team removes the handovers instead of managing them better. More consultation and an extra Scrum Master leave the dependency in place.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each Nexus event with what it does.',
+          pairs: [
+            [
+              'Cross-Team Refinement',
+              'The teams refine the work together and look for dependencies',
+            ],
+            [
+              'Nexus Sprint Planning',
+              'The work of the teams is aligned',
+            ],
+            [
+              'Nexus Daily Scrum',
+              'Representatives look at the integrated result',
+            ],
+          ],
+          why: 'Cross-Team Refinement looks for dependencies beforehand, Nexus Sprint Planning aligns the work and in the Nexus Daily Scrum representatives look at the integrated result.',
+        },
+        {
+          kind: 'all',
+          q: 'What changes when you replace component teams with feature teams? Select all that apply.',
+          options: [
+            'An extra layer of managers appears above the teams',
+            'There are fewer handovers between the teams',
+            'Specialists spread out over the teams',
+            'A team builds a customer wish from start to finish',
+            'The teams get their own Product Owners and backlogs',
+          ],
+          answers: [
+            'There are fewer handovers between the teams',
+            'Specialists spread out over the teams',
+            'A team builds a customer wish from start to finish',
+          ],
+          why: 'A feature team builds the wish through all layers, so there are fewer handovers. The price is that specialists spread out. Own Product Owners or a layer of managers are not part of it.',
         },
       ],
       situation: {
@@ -3153,26 +3366,102 @@ export default {
           why: 'Fewer dependencies tackles the cause. Consultation, an RTE and a board make the dependency more visible or manageable, but the waiting stays.',
         },
       ],
-      teach: [
-        'Scaling has two ways to deal with dependencies: coordinate better, with boards, consultation and an RTE as in SAFe, or have fewer of them. The latter is called descaling, the idea behind LeSS. Less to coordinate is better than better coordination.\n\nThe steps: find the dependencies, reduce them, coordinate what is left and adjust. Reducing works with feature teams and a simpler architecture.',
-        'Conway’s law, from Melvin Conway in 1968, says why: organisations design systems that copy the communication structure of the organisation. A system built by three departments gets three seams. So team layout is design too. If you want a system with fewer seams, put the people who deliver something working together in one team.',
-        'At Maasveld Interfaces builds the links with GIS, the grid model and work management for all teams. That is efficient for the specialists but every wish runs past it. Descaling is possible: let every team build its own link, with a small community of specialists that guards the standards. That costs something, because specialism scatters and double work lurks.',
-        'The Spotify story is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds are voluntary communities; someone who works in a squad has a line manager in the chapter, so it is a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
-        'That is also the pitfall of copying: the names change, the deciding does not. A holding company that calls its four IT departments “tribes”, with the same managers and the same way of handing out tasks, has not descaled anything.\n\nWhat stays usable: small teams with a clear mission and communities of knowledge across teams. A sharp question: which problem do you want to solve?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.descale.order',
-          after: 2,
-          alt: 'Flow of four steps: find the dependencies, reduce them, coordinate what is left and adjust.',
+          id: 'less',
+          title: 'Fewer, not better coordinated',
+          teach: [
+            'Scaling has two ways to deal with dependencies: coordinate better, with boards, consultation and an RTE, the coordinator of the SAFe train, or have fewer of them. The latter is called descaling, the idea behind LeSS. Less to coordinate is better than better coordination.\n\nThe steps: find the dependencies, reduce them, coordinate what is left and adjust. Reducing works with feature teams and a simpler architecture.',
+          ],
+          why: [
+            'Every dependency that is gone no longer needs anyone to guard or discuss it. Coordinating makes the waiting easier to manage, but it stays waiting.',
+          ],
+          simpler: [
+            'Think of the queue at the checkout. Adding cashiers and watching the lines more closely helps, but with self-scan tills the queue need not even form.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'conway',
+          title: 'Conway’s law',
+          teach: [
+            'Conway’s law, from Melvin Conway in 1968, says why: organisations design systems that copy the communication structure of the organisation. A system built by three departments gets three seams. So team layout is design too. If you want a system with fewer seams, put the people who deliver something working together in one team.',
+          ],
+          why: [
+            'Who talks to whom decides where parts fit together well. Where teams consult little, a seam appears in the system.',
+          ],
+          simpler: [
+            'Think of the quilt where the members of a sewing club each stitch squares. Where the squares meet you see the seams and the different stitches. The quilt shows how the club works together.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'links',
+          title: 'Building your own links',
+          teach: [
+            'At Maasveld Interfaces builds the links with GIS, the grid model and work management for all teams. That is efficient for the specialists but every wish runs past it. Descaling is possible: let every team build its own link, with a small community of specialists that guards the standards. That costs something, because specialism scatters and double work lurks.',
+          ],
+          why: [
+            'If all teams pass one team, the queue at that team sets the speed. If each team builds its own link, the queue disappears, but specialists get scattered.',
+          ],
+          simpler: [
+            'Think of the car wash where all cars have to pass the same brushes. Put buckets and sponges at the houses and each family washes its own car. A shared card with tips keeps the quality the same.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.descale.order',
+              alt: 'Flow of four steps: find the dependencies, reduce them, coordinate what is left and adjust.',
+            },
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'spotify',
+          title: 'What the Spotify story teaches',
+          teach: [
+            'The Spotify story is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds are voluntary communities; someone who works in a squad has a line manager in the chapter, so it is a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
+          ],
+          why: [
+            'A description of a moment says little about what happened afterwards. A matrix gives people more than one line, and without clear agreements nobody knows who decides on priorities.',
+          ],
+          simpler: [
+            'Think of the footballer who plays for different clubs. If they plan a match on the same Saturday, nobody knows which club gets to decide.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'copy',
+          title: 'Copying names does not help',
+          teach: [
+            'That is also the pitfall of copying: the names change, the deciding does not. A holding company that calls its four IT departments “tribes”, with the same managers and the same way of handing out tasks, has not descaled anything.\n\nWhat stays usable: small teams with a clear mission and communities of knowledge across teams. A sharp question: which problem do you want to solve?',
+          ],
+          why: [
+            'Names change nothing about who decides or who talks to whom. Without that the system does not change, so a new label does not change the contents.',
+          ],
+          simpler: [
+            'Think of the pantry where new labels have been stuck on the jars. The jars still hold the same things. A new label does not change the soup.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The holding company Maasveld belongs to introduces “the Spotify model” for its IT. After half a year you see this.\n\nThe four old departments are now called tribes, with the same managers. Teams are called squads but still get their tasks from the department manager.\n\nChapter leads have been appointed, but nobody knows whether they or the tribe lead decide on priorities. The guilds met twice and then stopped.',
+            ask: 'What went wrong, and what do you tackle first?',
+            reveal: 'Only the names have changed: the same managers and the same way of handing out tasks, so nothing has been descaled. The matrix is unclear, the well-known pitfall of a matrix without clear authority. First: a clear mission per squad and one person who decides on priorities, and record what the chapter lead does and does not do. Then look at which dependencies remain and coordinate them. Guilds are voluntary; that they stopped is not bad as long as there is a place to share craft knowledge.',
+          },
+          ask: [
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The holding company Maasveld belongs to introduces “the Spotify model” for its IT. After half a year you see this.\n\nThe four old departments are now called tribes, with the same managers. Teams are called squads but still get their tasks from the department manager.\n\nChapter leads have been appointed, but nobody knows whether they or the tribe lead decide on priorities. The guilds met twice and then stopped.',
-        ask: 'What went wrong, and what do you tackle first?',
-        reveal: 'Only the names have changed: the same managers and the same way of handing out tasks, so nothing has been descaled. The matrix is unclear, the well-known pitfall of a matrix without clear authority. First: a clear mission per squad and one person who decides on priorities, and record what the chapter lead does and does not do. Then look at which dependencies remain and coordinate them. Guilds are voluntary; that they stopped is not bad as long as there is a place to share craft knowledge.',
-      },
       said: 'What you hear at the coffee machine of the holding company: “I am now in squad Delta of tribe North. But my boss is still Henk.”',
       recall: [
         {
@@ -3189,26 +3478,26 @@ export default {
           why: 'A trial lowers the dependency and shows what the specialism costs. Dissolving at once can work if the proof is already there, but it scatters the specialists before you know whether it works.',
         },
         {
-          q: 'A holding company renames its departments to tribes and its teams to squads, with the same managers and the same division of tasks. What does Conway’s law predict for the systems it builds?',
+          q: 'Three departments of a grid operator each build a part of a system and rarely talk to each other. What does Conway’s law predict for that system?',
           options: [
-            'Fewer seams, because the new names make the teams self-managing',
-            'More seams, because the squads build parts of their own',
-            'The same seams as now, because who talks to whom has stayed the same',
-            'No change to predict, because the law is about code',
+            'A seamless whole, because the departments deliver on the same date',
+            'Fewer seams, because departments with their own work do not block one another',
+            'Seams at the borders between the departments, because there is little consultation there',
+            'Nothing to predict, because the law is about code',
           ],
-          answer: 'The same seams as now, because who talks to whom has stayed the same',
-          why: 'Conway links the system to the communication structure. If only the name changes and who talks to whom and who decides stays the same, the seams stay. The law is about organisations, not only about code.',
+          answer: 'Seams at the borders between the departments, because there is little consultation there',
+          why: 'Conway ties the system to the communication structure: where departments talk little, a seam appears. The law is about organisations, not only about code.',
         },
         {
           q: 'A client wants to introduce squads and chapters and points to the Spotify article. Which lesson from the article and the criticism of Jeremiah Lee (2020) do you take along as an adviser?',
           options: [
             'Squads of eight people are too small to deliver anything',
             'Chapters work better without a line manager and without a chapter lead',
-            'It was a snapshot: first record who decides what',
-            'Guilds must be mandatory and have a fixed agenda to succeed',
+            'It was a snapshot, and at Spotify itself more ideal than daily practice',
+            'Guilds must be compulsory and have a fixed agenda to succeed',
           ],
-          answer: 'It was a snapshot: first record who decides what',
-          why: 'The article called itself a snapshot, and Lee pointed to the danger of a matrix in which it is unclear who decides what. Whoever copies the model records that first. About the size of squads or mandatory guilds neither says anything.',
+          answer: 'It was a snapshot, and at Spotify itself more ideal than daily practice',
+          why: 'The article called itself a snapshot, and according to Lee the model was more ideal than practice at Spotify itself too. They say nothing about the size of squads or compulsory guilds.',
         },
         {
           q: 'A colleague says the train makes every dependency visible and that descaling is therefore superfluous. What is the strongest counter-argument?',
@@ -3220,6 +3509,45 @@ export default {
           ],
           answer: 'Making visible does not remove the waiting, reducing does',
           why: 'Coordinating makes dependencies manageable, but the team still waits. Descaling is not always better: it costs specialism, and SAFe does not rule it out.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of descaling in the right order.',
+          items: [
+            'Find the dependencies',
+            'Reduce them',
+            'Coordinate what remains',
+            'Adjust',
+          ],
+          why: 'You must see what is dependent, then you remove what you can, then you arrange what stays, and finally you adjust.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the Spotify article of 2012 hold up? Select all that apply.',
+          options: [
+            'Squads must consist of eight people',
+            'The 2012 article described a snapshot',
+            'Chapters are craft groups within a tribe',
+            'The line manager of a squad sits outside the chapter',
+            'Guilds are voluntary communities',
+          ],
+          answers: [
+            'The 2012 article described a snapshot',
+            'Chapters are craft groups within a tribe',
+            'Guilds are voluntary communities',
+          ],
+          why: 'The article described the way of working of that moment, with chapters as craft groups and guilds as voluntary communities. A fixed squad size or a line manager outside the chapter is not part of it.',
+        },
+        {
+          q: 'A company wants to take elements from the Spotify model. Which question do you ask first?',
+          options: [
+            'Which names does the model use for the teams?',
+            'Which problem do we want to solve with it?',
+            'How many people worked at Spotify in 2012?',
+            'Which company still applies the model today?',
+          ],
+          answer: 'Which problem do we want to solve with it?',
+          why: 'The question about the problem tests whether an element solves something you have. Names, numbers or who still uses it say nothing about that.',
         },
       ],
       situation: {
@@ -3285,31 +3613,96 @@ export default {
           why: 'The criticism has real points, but whether they apply depends on how SAFe was introduced. Look for the evidence in the organisation itself.',
         },
       ],
-      teach: [
-        'Criticism of SAFe is as old as SAFe. In 2013 Ken Schwaber, co-creator of Scrum, wrote a sharp blog titled “unSAFe at any speed”. In 2018 Martin Fowler, one of the authors of the Agile Manifesto, spoke about the Agile Industrial Complex: an industry that imposes methods on people instead of letting teams choose themselves.',
-        'The most common points: SAFe is big and adds many roles above the teams. It is often introduced from above, which clashes with the agile idea of self-management. PI Planning can become a mini waterfall if the plan for ten weeks is treated as a promise. And a large certification company stands behind it, which critics see as a conflict of interest: whoever sells the framework also judges whether it works.',
-        'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes it easier to introduce than approaches that mostly leave managers out of the picture.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but most sources were experience reports outside science, and part of them came from SAFe parties themselves.',
-        'At Maasveld this comes together. The dependencies are real: eight teams, a supplier, a regulator. That speaks for SAFe. But whoever mostly coordinates without reducing dependencies is building organisation for its own sake. So the question is not SAFe or not, but which part of the framework solves a problem you have, and which part is only form.',
-        'The biggest pitfall is a cargo cult: copying the forms, such as boards, events and titles, without the mechanism behind them. That can happen with any framework.\n\nJudge by what you see. Do teams come to their plan themselves? Is something working integrated and shown every iteration? Does the plan change when something is learned? A sharp question: what did you learn in the last PI that changed the plan?',
+      parts: [
+        {
+          id: 'points',
+          title: 'Criticism and the common points',
+          teach: [
+            'Criticism of SAFe is as old as SAFe. In 2013 Ken Schwaber, co-creator of Scrum, wrote a sharp blog titled “unSAFe at any speed”. In 2018 Martin Fowler, one of the authors of the Agile Manifesto, spoke about the Agile Industrial Complex: an industry that imposes methods on people instead of letting teams choose themselves.',
+            'The most common points: SAFe is big and adds many roles above the teams. It is often introduced from above, which clashes with the agile idea of self-management. PI Planning, the joint planning of the train, can become a mini waterfall if the plan for ten weeks is treated as a promise. And a large certification company stands behind it, which critics see as a conflict of interest: whoever sells the framework also judges whether it works.',
+          ],
+          why: [
+            'Criticism from the people who shaped agile shows where the framework can clash with the agile idea. It points to where to look, not a verdict on every introduction.',
+            'A plan for ten weeks that is treated as a promise leaves no room to adjust. Then the plan decides instead of what the teams learn, and that is a mini waterfall.',
+          ],
+          simpler: [
+            'Think of the weather forecast for the outing: whoever reads the prediction as a promise and adjusts nothing ends up in the rain with the picnic basket.',
+            'Think of the house rules that the landlord hands down to the residents without consultation. There are many, they come from above, and whoever makes them up also judges whether they work.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'fair',
+          title: 'The fair other side',
+          teach: [
+            'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes it easier to introduce than approaches that mostly leave managers out of the picture.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but most sources were experience reports outside science, and part of them came from SAFe parties themselves.',
+          ],
+          why: [
+            'The more teams depend on each other, the more a fixed rhythm and joint planning deliver. The evidence that this works is limited: many sources are experience reports, partly from SAFe parties themselves.',
+          ],
+          simpler: [
+            'Think of the refuse collection: in a big city fixed routes and days help, because many districts depend on the same lorries. In a small village that is far too much paperwork.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'maasveld',
+          title: 'What this means for Maasveld',
+          teach: [
+            'At Maasveld this comes together. The dependencies are real: eight teams, a supplier, a regulator. That speaks for SAFe. But whoever mostly coordinates without reducing dependencies is building organisation for its own sake. So the question is not SAFe or not, but which part of the framework solves a problem you have, and which part is only form.',
+          ],
+          why: [
+            'A framework is a package of parts. One part solves a real dependency, another is only form, so you judge them part by part.',
+          ],
+          simpler: [
+            'Think of packing for the beach: you take the towel and the sunscreen, you leave the ski boots at home. You look at each item to see whether it solves anything.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cargo',
+          title: 'Cargo cult and your own judgement',
+          teach: [
+            'The biggest pitfall is a cargo cult: copying the forms, such as boards, events and titles, without the mechanism behind them. That can happen with any framework.\n\nJudge by what you see. Do teams come to their plan themselves? Is something working integrated and shown every iteration? Does the plan change when something is learned? A sharp question: what did you learn in the last PI that changed the plan?',
+          ],
+          why: [
+            'Boards, events and titles are visible, but do not say whether they work. That is why you look at what changes through what teams learn, because that is the mechanism behind the form.',
+          ],
+          simpler: [
+            'Think of the referee shirt and whistle on someone who does not know the rules. It looks right, but the match still gets out of hand.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'After a year you assess the SAFe introduction at Maasveld. You see three things.\n\nPI Planning is held, but the features and dates are fixed beforehand in an annual plan of the board.\n\nThe confidence vote is always 4 or higher; whoever shows a 2 is spoken to by his manager afterwards.\n\nEvery iteration a working, integrated system is shown in the System Demo, and twice that led to a different order of features.',
+            ask: 'Which points of criticism of SAFe apply here, and what does work?',
+            reveal: 'The board’s annual plan turns PI Planning into a formality: the mini waterfall critics mention. The confidence vote is no real vote any more if a low vote has consequences; the plan is then imposed from above. What does work: showing an integrated system every iteration and adjusting the plan twice on what was learned. Advice: keep that integration and demo, and give the teams real room in the plan, with safety to voice doubt.',
+          },
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'After a year you assess the SAFe introduction at Maasveld. You see three things.\n\nPI Planning is held, but the features and dates are fixed beforehand in an annual plan of the board.\n\nThe confidence vote is always 4 or higher; whoever shows a 2 is spoken to by his manager afterwards.\n\nEvery iteration a working, integrated system is shown in the System Demo, and twice that led to a different order of features.',
-        ask: 'Which points of criticism of SAFe apply here, and what does work?',
-        reveal: 'The board’s annual plan turns PI Planning into a formality: the mini waterfall critics mention. The confidence vote is no real vote any more if a low vote has consequences; the plan is then imposed from above. What does work: showing an integrated system every iteration and adjusting the plan twice on what was learned. Advice: keep that integration and demo, and give the teams real room in the plan, with safety to voice doubt.',
-      },
       said: 'What you hear from a senior developer: “We have SAFe, so we are agile. It says so in the annual report.”',
       recall: [
         {
-          q: 'At Maasveld the teams keep giving a 4 or 5 in the confidence vote, and whoever shows a 2 is spoken to afterwards. Which point of criticism of SAFe fits here best?',
+          q: 'The training firm Maasveld hired also advises on whether SAFe works. Which criticism of SAFe fits best here?',
           options: [
             'It is a heavy framework with many extra roles above the teams',
-            'PI Planning becomes a formality if the plan comes from above',
-            'The certification stops teams from choosing their way of working',
-            'There is too little evidence that it works, so nothing may be done with it',
+            'The seller of the framework is also the judge of its results',
+            'PI Planning becomes a mini waterfall when the plan is treated as a promise',
+            'It is introduced from above, against self-management',
           ],
-          answer: 'PI Planning becomes a formality if the plan comes from above',
-          why: 'A vote without safe low scores shows that the plan comes from above. That is the mini waterfall critics mention; heaviness, certification and evidence say nothing about this.',
+          answer: 'The seller of the framework is also the judge of its results',
+          why: 'Whoever sells the framework and also judges whether it works has a stake: that is the conflict of interest critics name. The other points are about size, planning and introduction from above.',
         },
         {
           q: 'The agile coach says the evidence for SAFe convinces, because most published experiences are positive. What is missing in that argument?',
@@ -3345,6 +3738,54 @@ export default {
           ],
           answer: 'Cargo cult; what in the last PI changed the plan',
           why: 'The forms were copied without the mechanism: a cargo cult. Asking whether the plan changes on what was learned tests the mechanism. The other terms are about gates, dependencies and authority.',
+        },
+        {
+          q: 'When do a fixed rhythm and joint planning help most according to the fair other side?',
+          options: [
+            'With a small team that builds software without suppliers',
+            'With an organisation that wants to keep managers out of the work',
+            'With teams that choose for themselves when to plan together',
+            'With many teams with hardware, regulation and suppliers',
+          ],
+          answer: 'With many teams with hardware, regulation and suppliers',
+          why: 'In large organisations with many dependencies a fixed rhythm with joint planning helps. A small software team does not need that structure, and SAFe keeps managers in the picture.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each source with what it showed.',
+          pairs: [
+            [
+              'Ken Schwaber',
+              'A blog from 2013: “unSAFe at any speed”',
+            ],
+            [
+              'Martin Fowler',
+              'A warning about the Agile Industrial Complex (2018)',
+            ],
+            [
+              'Putta, Paasivaara and Lassenius',
+              'A literature review from 2018 with thin evidence',
+            ],
+          ],
+          why: 'Schwaber wrote the blog “unSAFe at any speed”, Fowler warned in 2018 about the Agile Industrial Complex, and Putta and colleagues found mostly experience reports in 2018, partly from SAFe parties.',
+        },
+        {
+          kind: 'all',
+          q: 'Which questions test whether there is a cargo cult? Select all that apply.',
+          options: [
+            'How many boards hang in the team room?',
+            'Do the teams come to their plan themselves?',
+            'Is something working integrated and shown per iteration?',
+            'How many people hold a certificate?',
+            'Does the plan change when something is learned?',
+            'Which titles are on the business cards?',
+          ],
+          answers: [
+            'Do the teams come to their plan themselves?',
+            'Is something working integrated and shown per iteration?',
+            'Does the plan change when something is learned?',
+          ],
+          why: 'A cargo cult copies the form, so counting boards, certificates or titles tests nothing. The mechanism shows in own plans, integrated work and a plan that changes through what is learned.',
         },
       ],
       situation: {

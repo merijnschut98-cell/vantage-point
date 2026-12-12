@@ -2901,24 +2901,87 @@ export default {
           why: 'Het probleem is samenvoegen, en daar is een klein integratieteam voor, zoals in Nexus. Een hele trein is te zwaar voor drie teams, en eigen sprintlengtes maken samenvoegen nog moeilijker.',
         },
       ],
-      teach: [
-        'Meerdere Scrum-teams op één product lopen vast op afhankelijkheden en op het samenvoegen van hun werk. Er zijn drie bekende antwoorden, en daarnaast een verhaal dat vaak voor een vierde wordt aangezien. Één ken je al: SAFe, met de trein.\n\nPer aanpak kijk je naar wat het toevoegt aan Scrum en waar het bij past.',
-        'Nexus is de lichtste stap vanuit Scrum, van Ken Schwaber en Scrum.org. Het is bedoeld voor ongeveer drie tot negen Scrum-teams met één Product Owner en één backlog. Nieuw is een integratieteam, het Nexus Integration Team: de Product Owner, een Scrum Master en een paar ervaren mensen. Zij zorgen dat de teams elke sprint één werkend geheel opleveren.',
-        'LeSS, Large-Scale Scrum, komt van Craig Larman en Bas Vodde. Het gaat de andere kant op: niets toevoegen, maar weglaten. Voor tot ongeveer acht teams geldt: één Product Owner, één backlog, één sprint voor alle teams. Het vraagt wel een omslag in de organisatie: teams die een klantwens van begin tot eind bouwen in plaats van één onderdeel.',
-        'SAFe heeft de meeste structuur: de trein en de lagen daarboven, met een vast ritme, PI Planning en rollen boven de teams. Het “Spotify-model” hoort er niet bij: een beschrijving, geen raamwerk. Het beschrijft hoe Spotify in 2012 werkte, met squads (teams) en tribes (groepen squads). Zie het als inspiratie, geen recept; later in de module zie je waarom kopiëren riskant is.',
-        'Welke past waar? Voor de drie teams van het aanvraagportaal, één product, passen Nexus of LeSS: drie teams, één Product Owner, geen aparte lagen. Voor de hele trein van acht teams past SAFe: veel teams, hardware en regelgeving, met Business Owners en een toezichthouder erbij, zoals Maasveld koos. Er is geen winnaar. Het hangt af van het aantal teams en van hoeveel verandering van de organisatie je wilt.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.options.map',
-          after: 3,
-          alt: 'Tabel met Nexus, LeSS, SAFe en het Spotify-model: wat elk toevoegt en waar het bij past.',
+          id: 'problem',
+          title: 'Het probleem en Nexus',
+          teach: [
+            'Meerdere Scrum-teams op één product lopen vast op afhankelijkheden en op het samenvoegen van hun werk. Er zijn drie bekende antwoorden, en daarnaast een verhaal dat vaak voor een vierde wordt aangezien. Eén daarvan is SAFe: teams in een trein met een vast ritme.\n\nPer aanpak kijk je naar wat het toevoegt aan Scrum en waar het bij past.',
+            'Nexus is de lichtste stap vanuit Scrum, van Ken Schwaber en Scrum.org. Het is bedoeld voor ongeveer drie tot negen Scrum-teams met één Product Owner en één backlog. Nieuw is een integratieteam, het Nexus Integration Team: de Product Owner, een Scrum Master en een paar ervaren mensen. Zij zorgen dat de teams elke sprint één werkend geheel opleveren.',
+          ],
+          why: [
+            'Teams die los van elkaar bouwen, merken pas bij het samenvoegen dat de delen niet passen. Hoe later dat blijkt, hoe meer werk er al op het verkeerde deel is gebouwd.',
+            'Een klein team dat elke sprint alle delen samenvoegt, laat vroeg zien waar het niet past. Het hoeft het werk niet zelf te doen, maar bewaakt dat er een werkend geheel ligt.',
+          ],
+          simpler: [
+            'Denk aan de fietsenmaker waar verschillende monteurs wielen, remmen en verlichting aanpassen. Pas als alles op de fiets zit, blijkt of de remkabel nog past. Dat zie je dan te laat.',
+            'Denk aan de fotograaf die elke week alle klassen op de schoolfoto zet. Wie ontbreekt of niet past in de rij, valt direct op. Zo blijft het beeld compleet, ook als elke klas zelf het eigen plekje regelt.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'less',
+          title: 'LeSS: weglaten',
+          teach: [
+            'LeSS, Large-Scale Scrum, komt van Craig Larman en Bas Vodde. Het gaat de andere kant op: niets toevoegen, maar weglaten. Voor tot ongeveer acht teams geldt: één Product Owner, één backlog, één sprint voor alle teams. Het vraagt wel een omslag in de organisatie: teams die een klantwens van begin tot eind bouwen in plaats van één onderdeel.',
+          ],
+          why: [
+            'Elke extra laag overleg of rollen kost tijd en maakt het geheel zwaarder. LeSS haalt die weg: bij één product en één backlog hoef je geen aparte Product Owners en backlogs op elkaar af te stemmen.',
+          ],
+          simpler: [
+            'Denk aan het dorpsfeest met het gezamenlijke draaiboek voor alle verenigingen, in plaats van losse draaiboeken die op elkaar afgestemd moeten worden. Wie iets wil weten, kijkt in dezelfde map.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'safe',
+          title: 'SAFe en het Spotify-verhaal',
+          teach: [
+            'SAFe heeft de meeste structuur: de trein en de lagen daarboven, met een vast ritme, PI Planning en rollen boven de teams. Het “Spotify-model” hoort er niet bij: een beschrijving, geen raamwerk. Het beschrijft hoe Spotify in 2012 werkte, met squads (teams) en tribes (groepen squads). Zie het als inspiratie, geen recept: wie alleen de namen kopieert, verandert niets.',
+          ],
+          why: [
+            'Wat een beschrijving noemt, is vaak het resultaat van keuzes en omstandigheden van dat moment. Wie alleen het resultaat nabouwt, mist het waarom, dus een beschrijving is geen raamwerk met stappen.',
+          ],
+          simpler: [
+            'Denk aan de foto van het zandkasteel op het strand. Je ziet hoe het eruitziet, maar niet hoe nat het zand was en in welke volgorde de torens kwamen. Nabouwen op de foto levert zelden hetzelfde kasteel.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.options.map',
+              alt: 'Tabel met Nexus, LeSS, SAFe en het Spotify-model: wat elk toevoegt en waar het bij past.',
+            },
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'fits',
+          title: 'Welke past waar',
+          teach: [
+            'Welke past waar? Voor de drie teams van het aanvraagportaal, één product, passen Nexus of LeSS: drie teams, één Product Owner, geen aparte lagen. Voor de hele trein van acht teams past SAFe: veel teams, hardware en regelgeving, met Business Owners en een toezichthouder erbij, zoals Maasveld koos. Er is geen winnaar. Het hangt af van het aantal teams en van hoeveel verandering van de organisatie je wilt.',
+          ],
+          why: [
+            'Elke aanpak lost een ander probleem op en vraagt een andere prijs. Daarom kies je op het probleem en het aantal teams, niet op de bekendste naam.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van de pan: voor het ei is de kleine pan genoeg, voor het pastafeest heb je de grote pot nodig. Welke past, hangt af van wie er eten en wat er op het menu staat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Het aanvraagportaal van Maasveld heeft 3 teams van 8 mensen: 3 × 8 = 24 mensen. Dat valt binnen Nexus (3 tot 9 teams) en binnen LeSS (tot ongeveer 8 teams).\n\nDe hele trein heeft 8 teams: 8 × 8 + 4 = 68 mensen. Ook dat past nog net in LeSS, maar met vier mensen in een treinrol, Business Owners en een toezichthouder koos Maasveld SAFe.\n\nEen Nexus Integration Team voor het portaal telt bijvoorbeeld de Product Owner, een Scrum Master en 2 ervaren ontwikkelaars: 4 mensen, naast de 24 in de teams.',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Het aanvraagportaal van Maasveld heeft 3 teams van 8 mensen: 3 × 8 = 24 mensen. Dat valt binnen Nexus (3 tot 9 teams) en binnen LeSS (tot ongeveer 8 teams).\n\nDe hele trein heeft 8 teams: 8 × 8 + 4 = 68 mensen. Ook dat past nog net in LeSS, maar met vier mensen in een treinrol, Business Owners en een toezichthouder koos Maasveld SAFe.\n\nEen Nexus Integration Team voor het portaal telt bijvoorbeeld de Product Owner, een Scrum Master en 2 ervaren ontwikkelaars: 4 mensen, naast de 24 in de teams.',
-      },
       said: 'Wat je hoort in de koffiehoek bij Maasveld: “Moeten we nu ook nog een andere methode kiezen, of is dat SAFe gewoon het enige?”',
       recall: [
         {
@@ -2964,6 +3027,45 @@ export default {
           ],
           answer: 'SAFe, met de trein en de lagen erboven',
           why: 'SAFe levert de trein, de rollen boven de teams en het vaste ritme met de Business Owners. Nexus past bij het aantal teams, maar voegt alleen een integratieteam toe; een Nexus per drie teams laat de afhankelijkheden tussen de groepjes liggen, en het Spotify-model is geen raamwerk.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke dingen horen bij Nexus? Kies alle juiste antwoorden.',
+          options: [
+            'Een RTE met Business Owners boven de teams',
+            'Het Nexus Integration Team',
+            'Een trein met een vast ritme van PI Planning',
+            'Eén Product Owner en één backlog voor de teams',
+            'Een portfoliolaag boven de teams',
+          ],
+          answers: [
+            'Het Nexus Integration Team',
+            'Eén Product Owner en één backlog voor de teams',
+          ],
+          why: 'Nexus voegt het Nexus Integration Team toe en houdt één Product Owner en één backlog. De RTE met Business Owners, PI Planning en de portfoliolaag horen bij SAFe.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke aanpak aan wat die kenmerkt.',
+          pairs: [
+            [
+              'Nexus',
+              'Een team dat het samenvoegen van het werk bewaakt',
+            ],
+            [
+              'LeSS',
+              'Niets toevoegen, maar weglaten: één van alles',
+            ],
+            [
+              'SAFe',
+              'Een trein met rollen en lagen boven de teams',
+            ],
+            [
+              'Spotify-model',
+              'Een beschrijving uit 2012, geen raamwerk',
+            ],
+          ],
+          why: 'Nexus voegt een team toe voor het samenvoegen, LeSS laat weg, SAFe geeft de trein met lagen, en het Spotify-model is een beschrijving.',
         },
       ],
       situation: {
@@ -3021,24 +3123,99 @@ export default {
           why: 'Drie teams achter elkaar geven twee overdrachten: van het eerste naar het tweede en van het tweede naar het derde. Een team dat de wens van begin tot eind bouwt, heeft er geen.',
         },
       ],
-      teach: [
-        'Één sprint voor drie teams werkt in LeSS zo. Eerst Sprint Planning One: vertegenwoordigers van de drie teams kiezen samen met de Product Owner welke backlogitems elk team oppakt, en zoeken gedeeld werk. Daarna houdt elk team, meestal tegelijk, Sprint Planning Two over hoe ze het doen.\n\nAan het eind is er één gezamenlijke Definition of Done en één werkend geheel.',
-        'Nieuw ten opzichte van gewone Scrum is de Overall Retrospective: de verbetersessie voor het hele systeem. Na de retrospectives van de teams komen de Product Owner, de Scrum Masters, vertegenwoordigers van de teams en eventuele managers samen voor de problemen tussen de teams.\n\nBoven acht teams is er LeSS Huge: het product wordt opgedeeld in requirement areas, klantgebieden, elk met een Area Product Owner.',
-        'Nexus houdt de teams meer los van elkaar en voegt events toe. In Cross-Team Refinement verfijnen de teams samen het werk en zoeken ze afhankelijkheden vóórdat die in de sprint opduiken. Nexus Sprint Planning stemt het werk af. In de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.\n\nÉén Nexus Sprint Review laat het geheel zien in plaats van drie losse stukken.',
-        'Het Nexus Integration Team zorgt dat elke sprint één Integrated Increment oplevert: het werkende geheel van wat alle teams maakten. Het doet niet per se zelf het integratiewerk, maar zorgt dat het gebeurt, met gereedschap, afspraken en coaching.\n\nBij Maasveld bestaat het uit de Product Owner, een Scrum Master en twee ervaren ontwikkelaars.',
-        'LeSS vraagt feature teams: teams die een klantwens van begin tot eind bouwen, door alle lagen. Het tegendeel is een component team, dat één onderdeel bouwt, zoals alleen de koppelingen. Bij Maasveld is Koppelvlakken zo’n team, en de melding bij congestie loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal.\n\nFeature teams verminderen overdrachten maar vragen een omslag: specialisten verspreiden zich en managers verliezen hun rol als planner. Nexus vraagt dat minder.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.less.teams',
-          after: 4,
-          alt: 'Raster dat per bouwstuk van een klantwens laat zien welk team het bouwt bij componentteams en bij een featureteam.',
+          id: 'sprint',
+          title: 'Eén sprint voor drie teams',
+          teach: [
+            'Één sprint voor drie teams werkt in LeSS zo. Eerst Sprint Planning One: vertegenwoordigers van de drie teams kiezen samen met de Product Owner welke backlogitems elk team oppakt, en zoeken gedeeld werk. Daarna houdt elk team, meestal tegelijk, Sprint Planning Two over hoe ze het doen.\n\nAan het eind is er één gezamenlijke Definition of Done en één werkend geheel.',
+          ],
+          why: [
+            'Wie samen kiest wat elk team pakt, voorkomt dat teams hetzelfde of tegenstrijdig werk oppakken. Het hoe regelt daarna elk team zelf, want daar weet het team het meest van.',
+          ],
+          simpler: [
+            'Denk aan de schoonmaakdag van de sportclub: de vertegenwoordigers verdelen samen welk groepje de kleedkamers, de kantine en het veld doet. Hoe het groepje het aanpakt, bepaalt het groepje zelf.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'overall',
+          title: 'De Overall Retrospective',
+          teach: [
+            'Nieuw ten opzichte van gewone Scrum is de Overall Retrospective: de verbetersessie voor het hele systeem. Na de retrospectives van de teams komen de Product Owner, de Scrum Masters, vertegenwoordigers van de teams en eventuele managers samen voor de problemen tussen de teams.\n\nBoven acht teams is er LeSS Huge: het product wordt opgedeeld in requirement areas, klantgebieden, elk met een Area Product Owner.',
+          ],
+          why: [
+            'Een probleem tussen teams is van niemand alleen, dus een teamretrospective lost het niet op. Daarom komen mensen uit alle teams en rollen samen die het geheel overzien.',
+          ],
+          simpler: [
+            'Denk aan de gedeelde fietsenstalling van het appartementencomplex. Elke bewoner kan het eigen rek op orde brengen, maar de rommel bij de ingang is van niemand. Dat lost alleen de gezamenlijke vergadering op.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'nexus',
+          title: 'Nexus: events erbij',
+          teach: [
+            'Nexus houdt de teams meer los van elkaar en voegt events toe. In Cross-Team Refinement verfijnen de teams samen het werk en zoeken ze afhankelijkheden vóórdat die in de sprint opduiken. Nexus Sprint Planning stemt het werk af. In de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.\n\nÉén Nexus Sprint Review laat het geheel zien in plaats van drie losse stukken.',
+          ],
+          why: [
+            'Teams die los blijven, ontdekken afhankelijkheden pas laat. Extra events laten ze samen vooruitkijken en samen naar het resultaat kijken, zodat een knelpunt niet pas in de sprint opduikt.',
+          ],
+          simpler: [
+            'Denk aan de kookclub die samen het menu doorleest voor de kookdag. Ontbreken er ingrediënten of willen gerechten dezelfde oven? Dan merken ze dat vooraf, niet pas als de pannen op het vuur staan.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'integration',
+          title: 'Het integratieteam',
+          teach: [
+            'Het Nexus Integration Team zorgt dat elke sprint één Integrated Increment oplevert: het werkende geheel van wat alle teams maakten. Het doet niet per se zelf het integratiewerk, maar zorgt dat het gebeurt, met gereedschap, afspraken en coaching.\n\nBij Maasveld bestaat het uit de Product Owner, een Scrum Master en twee ervaren ontwikkelaars.',
+          ],
+          why: [
+            'Als elk team alleen het eigen deel afmaakt, is niemand verantwoordelijk voor het geheel. Het integratieteam heeft die taak, ook als het niet alles zelf bouwt.',
+          ],
+          simpler: [
+            'Denk aan de eindredactie van de schoolkrant: leerlingen schrijven hun eigen pagina’s, de eindredactie zorgt dat alles samen als krant verschijnt. Past het artikel niet, dan regelen ze dat met de schrijver.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'feature',
+          title: 'Feature teams en overdrachten',
+          teach: [
+            'LeSS vraagt feature teams: teams die een klantwens van begin tot eind bouwen, door alle lagen. Het tegendeel is een component team, dat één onderdeel bouwt, zoals alleen de koppelingen. Bij Maasveld is Koppelvlakken zo’n team, en de melding bij congestie loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal.\n\nFeature teams verminderen overdrachten maar vragen een omslag: specialisten verspreiden zich en managers verliezen hun rol als planner. Nexus vraagt dat minder.',
+          ],
+          why: [
+            'Elke overdracht is een wachttijd en een plek waar informatie verloren gaat. Een team dat de wens van begin tot eind bouwt, heeft die overdrachten niet nodig.',
+          ],
+          simpler: [
+            'Denk aan de kleermaker die de hele jas zelf aanpast, in plaats van mouw, zoom en knopen langs verschillende handen te sturen. Elke doorgeefronde laat de jas stilliggen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Het aanvraagportaal telt 3 teams van 8 mensen, dus 3 × 8 = 24 mensen: gewone LeSS, geen LeSS Huge.\n\nDe wens “Aanvrager krijgt een melding bij congestie” heeft drie bouwstukken: de koppeling met het netmodel, de aanvraagflow en het scherm. Met componentteams bouwen er 3 teams elk een stuk, met 2 overdrachten en 3 backlogs. Een feature team doet het met één team: hetzelfde team bouwt de koppeling, de aanvraagflow en het scherm, dus 0 overdrachten.\n\nDe Overall Retrospective is niet voor alle 24 mensen: de Product Owner, de 3 Scrum Masters en 1 vertegenwoordiger per team zijn er samen 1 + 3 + 3 = 7.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.less.teams',
+              alt: 'Raster dat per bouwstuk van een klantwens laat zien welk team het bouwt bij componentteams en bij een featureteam.',
+            },
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Het aanvraagportaal telt 3 teams van 8 mensen, dus 3 × 8 = 24 mensen: gewone LeSS, geen LeSS Huge.\n\nDe wens “Aanvrager krijgt een melding bij congestie” heeft drie bouwstukken: de koppeling met het netmodel, de aanvraagflow en het scherm. Met componentteams bouwen er 3 teams elk een stuk, met 2 overdrachten en 3 backlogs. Een feature team doet het met één team: hetzelfde team bouwt de koppeling, de aanvraagflow en het scherm, dus 0 overdrachten.\n\nDe Overall Retrospective is niet voor alle 24 mensen: de Product Owner, de 3 Scrum Masters en 1 vertegenwoordiger per team zijn er samen 1 + 3 + 3 = 7.',
-      },
       said: 'Wat je hoort van een ontwikkelaar van Koppelvlakken: “Ik ben specialist in de koppeling met het netmodel. Moet ik nu ook schermen gaan bouwen?”',
       recall: [
         {
@@ -3075,7 +3252,7 @@ export default {
           why: 'Het Nexus Integration Team is verantwoordelijk voor één werkend geheel per sprint. De Product Owner ordent het werk maar bewaakt de integratie niet alleen, teams die elk hun eigen deel afmaken zijn juist het probleem, en een Area Product Owner hoort bij LeSS Huge.',
         },
         {
-          q: 'De melding bij congestie loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal en blijft in de overdracht hangen. Wat lost dat het meest rechtstreeks op?',
+          q: 'De wens “Aanvrager ziet de bouwstatus van de aansluiting” loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal en blijft in de overdracht hangen. Wat lost dat het meest rechtstreeks op?',
           options: [
             'Meer overleg tussen de drie teams in een wekelijkse sessie',
             'Een feature team dat de wens van begin tot eind bouwt',
@@ -3084,6 +3261,42 @@ export default {
           ],
           answer: 'Een feature team dat de wens van begin tot eind bouwt',
           why: 'Een feature team haalt de overdrachten weg in plaats van ze beter te beheren. Meer overleg en een extra Scrum Master laten de afhankelijkheid bestaan.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk Nexus-event aan wat het doet.',
+          pairs: [
+            [
+              'Cross-Team Refinement',
+              'De teams verfijnen samen het werk en zoeken afhankelijkheden',
+            ],
+            [
+              'Nexus Sprint Planning',
+              'Het werk van de teams wordt op elkaar afgestemd',
+            ],
+            [
+              'Nexus Daily Scrum',
+              'Vertegenwoordigers kijken naar het geïntegreerde resultaat',
+            ],
+          ],
+          why: 'Cross-Team Refinement zoekt afhankelijkheden vooraf, Nexus Sprint Planning stemt het werk af en in de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat verandert er als je componentteams vervangt door feature teams? Kies alle juiste antwoorden.',
+          options: [
+            'Er komt een extra laag managers boven de teams',
+            'Er zijn minder overdrachten tussen de teams',
+            'Specialisten verspreiden zich over de teams',
+            'Een team bouwt een klantwens van begin tot eind',
+            'De teams krijgen eigen Product Owners en backlogs',
+          ],
+          answers: [
+            'Er zijn minder overdrachten tussen de teams',
+            'Specialisten verspreiden zich over de teams',
+            'Een team bouwt een klantwens van begin tot eind',
+          ],
+          why: 'Een feature team bouwt de wens door alle lagen, dus er zijn minder overdrachten. De prijs is dat specialisten zich verspreiden. Eigen Product Owners of een laag managers horen er niet bij.',
         },
       ],
       situation: {
@@ -3153,26 +3366,102 @@ export default {
           why: 'Minder afhankelijkheden is de oorzaak aanpakken. Overleg, een RTE en een bord maken de afhankelijkheid beter zichtbaar of beheersbaar, maar de wacht blijft.',
         },
       ],
-      teach: [
-        'Opschalen kent twee manieren om afhankelijkheden aan te pakken: beter coördineren, met borden, overleg en een RTE zoals in SAFe, of er minder hebben. Dat laatste heet descaling, het idee achter LeSS. Minder te coördineren is beter dan beter coördineren.\n\nDe stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen. Verminderen gaat met feature teams en een eenvoudiger architectuur.',
-        'De wet van Conway, van Melvin Conway uit 1968, zegt waarom: organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren. Een systeem met drie afdelingen krijgt drie naden. Teamindeling is dus ook ontwerp. Wil je een systeem met minder naden, zet dan de mensen die samen iets werkends opleveren in één team.',
-        'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team zijn eigen koppeling bouwen, met een kleine gemeenschap van specialisten die de standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
-        'Het Spotify-verhaal is vooral een waarschuwing. Het artikel van Henrik Kniberg en Anders Ivarsson (2012) beschreef zelf een momentopname, geen model om te kopiëren. Chapters zijn vakgroepen binnen een tribe, guilds vrijwillige gemeenschappen; wie in een squad werkt, heeft zijn lijnmanager in de chapter, dus een matrixorganisatie. Oud-medewerker Jeremiah Lee betoogde in 2020 dat het model ook bij Spotify zelf meer ideaal dan dagelijkse praktijk was, en dat een matrix snel onduidelijk maakt wie waarover beslist.',
-        'Dat is ook de valkuil van kopiëren: de namen veranderen, het beslissen niet. Een holding die haar vier ICT-afdelingen “tribes” noemt, met dezelfde managers en dezelfde manier van taken uitdelen, heeft niets gedescaled.\n\nBruikbaar blijft: kleine teams met een duidelijke missie en kennisgemeenschappen over teams heen. Een scherpe vraag: welk probleem wil je oplossen?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.descale.order',
-          after: 2,
-          alt: 'Stroom van vier stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen.',
+          id: 'less',
+          title: 'Minder in plaats van beter',
+          teach: [
+            'Opschalen kent twee manieren om afhankelijkheden aan te pakken: beter coördineren, met borden, overleg en een RTE, de coördinator van de SAFe-trein, of er minder hebben. Dat laatste heet descaling, het idee achter LeSS. Minder te coördineren is beter dan beter coördineren.\n\nDe stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen. Verminderen gaat met feature teams en een eenvoudiger architectuur.',
+          ],
+          why: [
+            'Elke afhankelijkheid die weg is, hoeft niemand meer te bewaken of te bespreken. Coördineren maakt het wachten beter beheersbaar, maar het blijft wachten.',
+          ],
+          simpler: [
+            'Denk aan de rij bij de kassa. Meer kassiers zetten en de rijen beter bewaken helpt, maar met zelfscanners hoeft de rij niet eens te ontstaan.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'conway',
+          title: 'De wet van Conway',
+          teach: [
+            'De wet van Conway, van Melvin Conway uit 1968, zegt waarom: organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren. Een systeem met drie afdelingen krijgt drie naden. Teamindeling is dus ook ontwerp. Wil je een systeem met minder naden, zet dan de mensen die samen iets werkends opleveren in één team.',
+          ],
+          why: [
+            'Wie met wie praat, bepaalt waar onderdelen goed op elkaar aansluiten. Waar teams weinig overleggen, ontstaat een naad in het systeem.',
+          ],
+          simpler: [
+            'Denk aan de quilt waar de leden van de naaiclub elk vierkanten naaien. Waar de vierkanten aan elkaar komen, zie je de naden en de verschillende steken. De quilt laat zien hoe de club samenwerkt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'links',
+          title: 'Eigen koppelingen bouwen',
+          teach: [
+            'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team de eigen koppeling bouwen, met een kleine gemeenschap van specialisten die de standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
+          ],
+          why: [
+            'Als alle teams langs één team lopen, bepaalt de rij bij dat team de snelheid. Bouwt elk team de eigen koppeling, dan verdwijnt de rij, maar specialisten raken verspreid.',
+          ],
+          simpler: [
+            'Denk aan de wasstraat waar alle auto’s door dezelfde borstels moeten. Zet je emmers en sponzen bij de huizen, dan wast elk gezin de eigen auto. Het gezamenlijke kaartje met tips houdt de kwaliteit gelijk.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.descale.order',
+              alt: 'Stroom van vier stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen.',
+            },
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'spotify',
+          title: 'Wat het Spotify-verhaal leert',
+          teach: [
+            'Het Spotify-verhaal is vooral een waarschuwing. Het artikel van Henrik Kniberg en Anders Ivarsson (2012) beschreef zelf een momentopname, geen model om te kopiëren. Chapters zijn vakgroepen binnen een tribe, guilds vrijwillige gemeenschappen; wie in een squad werkt, heeft de lijnmanager in de chapter, dus een matrixorganisatie. Oud-medewerker Jeremiah Lee betoogde in 2020 dat het model ook bij Spotify zelf meer ideaal dan dagelijkse praktijk was, en dat een matrix snel onduidelijk maakt wie waarover beslist.',
+          ],
+          why: [
+            'Een beschrijving van een moment zegt weinig over wat er daarna gebeurde. Een matrix geeft mensen meer dan een lijn, en zonder duidelijke afspraken weet niemand wie over prioriteiten beslist.',
+          ],
+          simpler: [
+            'Denk aan de voetballer met speelrechten bij verschillende clubs. Plannen die op dezelfde zaterdag wedstrijden, dan weet niemand welke club mag beslissen.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'copy',
+          title: 'Namen kopiëren helpt niet',
+          teach: [
+            'Dat is ook de valkuil van kopiëren: de namen veranderen, het beslissen niet. Een holding die haar vier ICT-afdelingen “tribes” noemt, met dezelfde managers en dezelfde manier van taken uitdelen, heeft niets gedescaled.\n\nBruikbaar blijft: kleine teams met een duidelijke missie en kennisgemeenschappen over teams heen. Een scherpe vraag: welk probleem wil je oplossen?',
+          ],
+          why: [
+            'Namen veranderen niets aan wie beslist of wie met wie praat. Zonder dat verandert het systeem niet, dus een nieuw etiket verandert de inhoud niet.',
+          ],
+          simpler: [
+            'Denk aan de keukenkast waar nieuwe etiketten op de potten zijn geplakt. In de potten zit nog hetzelfde. Nieuwe etiketten maken de soep niet anders.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De holding waar Maasveld onder valt voert “het Spotify-model” in voor haar ICT. Na een halfjaar zie je dit.\n\nDe vier oude afdelingen heten nu tribes, met dezelfde managers. Teams heten squads maar krijgen hun taken nog steeds van de afdelingsmanager.\n\nChapter leads zijn benoemd, maar niemand weet of zij of de tribe lead beslist over prioriteiten. De guilds kwamen twee keer bij elkaar en zijn daarna gestopt.',
+            ask: 'Wat is er misgegaan, en wat pak je als eerste aan?',
+            reveal: 'Alleen de namen zijn veranderd: dezelfde managers en dezelfde manier van taken uitdelen, dus er is niets gedescaled. De matrix is onduidelijk, de bekende valkuil van een matrix zonder heldere zeggenschap. Eerst: per squad een duidelijke missie en één persoon die over prioriteiten beslist, en vastleggen wat de chapter lead wel en niet doet. Daarna kijken welke afhankelijkheden blijven en die coördineren. Guilds zijn vrijwillig; dat ze stoppen is niet erg zolang er een plek is om vakkennis te delen.',
+          },
+          ask: [
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De holding waar Maasveld onder valt voert “het Spotify-model” in voor haar ICT. Na een halfjaar zie je dit.\n\nDe vier oude afdelingen heten nu tribes, met dezelfde managers. Teams heten squads maar krijgen hun taken nog steeds van de afdelingsmanager.\n\nChapter leads zijn benoemd, maar niemand weet of zij of de tribe lead beslist over prioriteiten. De guilds kwamen twee keer bij elkaar en zijn daarna gestopt.',
-        ask: 'Wat is er misgegaan, en wat pak je als eerste aan?',
-        reveal: 'Alleen de namen zijn veranderd: dezelfde managers en dezelfde manier van taken uitdelen, dus er is niets gedescaled. De matrix is onduidelijk, de bekende valkuil van een matrix zonder heldere zeggenschap. Eerst: per squad een duidelijke missie en één persoon die over prioriteiten beslist, en vastleggen wat de chapter lead wel en niet doet. Daarna kijken welke afhankelijkheden blijven en die coördineren. Guilds zijn vrijwillig; dat ze stoppen is niet erg zolang er een plek is om vakkennis te delen.',
-      },
       said: 'Wat je hoort bij de koffieautomaat van de holding: “Ik zit nu in squad Delta van tribe Noord. Maar mijn baas is nog steeds Henk.”',
       recall: [
         {
@@ -3189,26 +3478,26 @@ export default {
           why: 'Een proef verlaagt de afhankelijkheid en laat zien wat het specialisme kost. Meteen opheffen kan als het bewijs er al ligt, maar het versnippert de specialisten voordat je weet of dat werkt.',
         },
         {
-          q: 'Een holding hernoemt haar afdelingen tot tribes en haar teams tot squads, met dezelfde managers en dezelfde taakverdeling. Wat voorspelt de wet van Conway voor de systemen die ze bouwt?',
+          q: 'Drie afdelingen van een netbeheerder bouwen elk een deel van een systeem en overleggen zelden. Wat voorspelt de wet van Conway voor dat systeem?',
           options: [
-            'Minder naden, want de nieuwe namen maken de teams echt zelfsturend',
-            'Meer naden, want de squads bouwen eigen onderdelen',
-            'Dezelfde naden als nu, want wie met wie praat is gelijk gebleven',
-            'Geen verandering te voorspellen, want de wet gaat over code',
+            'Een naadloos geheel, want de afdelingen leveren op dezelfde datum',
+            'Minder naden, want afdelingen met eigen werk lopen elkaar niet in de weg',
+            'Naden op de grenzen tussen de afdelingen, want daar wordt weinig overlegd',
+            'Niets te voorspellen, want de wet gaat over code',
           ],
-          answer: 'Dezelfde naden als nu, want wie met wie praat is gelijk gebleven',
-          why: 'Conway koppelt het systeem aan de communicatiestructuur. Verandert alleen de naam en blijft wie met wie praat en beslist gelijk, dan blijven de naden. De wet gaat over organisaties, niet alleen over code.',
+          answer: 'Naden op de grenzen tussen de afdelingen, want daar wordt weinig overlegd',
+          why: 'Conway koppelt het systeem aan de communicatiestructuur: waar afdelingen weinig praten, ontstaat een naad. De wet gaat over organisaties, niet alleen over code.',
         },
         {
           q: 'Een klant wil squads en chapters invoeren en wijst op het Spotify-artikel. Welke les uit het Spotify-artikel en de kritiek van Jeremiah Lee (2020) neem je als adviseur mee?',
           options: [
             'Squads van acht mensen zijn te klein om iets op te leveren',
             'Chapters werken beter zonder lijnmanager en zonder chapter lead',
-            'Het was een momentopname: leg eerst vast wie waarover beslist',
+            'Het was een momentopname en bij Spotify zelf meer ideaal dan dagelijkse praktijk',
             'Guilds moeten verplicht zijn en een vaste agenda hebben om te slagen',
           ],
-          answer: 'Het was een momentopname: leg eerst vast wie waarover beslist',
-          why: 'Het artikel noemde zichzelf een momentopname, en Lee wees op het gevaar van een matrix waarin niet duidelijk is wie waarover beslist. Wie het model kopieert, legt dat eerst vast. Over de grootte van squads of verplichte guilds zeggen ze niets.',
+          answer: 'Het was een momentopname en bij Spotify zelf meer ideaal dan dagelijkse praktijk',
+          why: 'Het artikel noemde zichzelf een momentopname, en volgens Lee was het model ook bij Spotify zelf meer ideaal dan praktijk. Over de grootte van squads of verplichte guilds zeggen ze niets.',
         },
         {
           q: 'Een collega zegt dat de trein elke afhankelijkheid zichtbaar maakt en dat descaling dus overbodig is. Wat is het sterkste tegenargument?',
@@ -3220,6 +3509,45 @@ export default {
           ],
           answer: 'Zichtbaar maken haalt de wacht niet weg, verminderen wel',
           why: 'Coördineren maakt afhankelijkheden beheersbaar, maar het team wacht nog steeds. Descaling is niet altijd beter: het kost specialisme, en SAFe sluit het niet uit.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van descaling in de goede volgorde.',
+          items: [
+            'Afhankelijkheden vinden',
+            'Ze verminderen',
+            'Wat overblijft coördineren',
+            'Bijsturen',
+          ],
+          why: 'Je moet eerst zien wat afhankelijk is, dan haal je weg wat kan, daarna regel je wat blijft, en tot slot stuur je bij.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over het Spotify-verhaal uit het artikel van 2012 kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Squads moeten uit acht mensen bestaan',
+            'Het artikel uit 2012 beschreef een momentopname',
+            'Chapters zijn vakgroepen binnen een tribe',
+            'De lijnmanager van een squad zit buiten de chapter',
+            'Guilds zijn vrijwillige gemeenschappen',
+          ],
+          answers: [
+            'Het artikel uit 2012 beschreef een momentopname',
+            'Chapters zijn vakgroepen binnen een tribe',
+            'Guilds zijn vrijwillige gemeenschappen',
+          ],
+          why: 'Het artikel beschreef de werkwijze van dat moment, met chapters als vakgroepen en guilds als vrijwillige gemeenschappen. Een vaste squadgrootte of een lijnmanager buiten de chapter hoort er niet bij.',
+        },
+        {
+          q: 'Een bedrijf wil elementen uit het Spotify-model overnemen. Welke vraag stel je als eerste?',
+          options: [
+            'Welke namen gebruikt het model voor de teams?',
+            'Welk probleem willen wij ermee oplossen?',
+            'Hoeveel mensen werkten er in 2012 bij Spotify?',
+            'Welk bedrijf past het model nu nog toe?',
+          ],
+          answer: 'Welk probleem willen wij ermee oplossen?',
+          why: 'De vraag naar het probleem toetst of een onderdeel iets oplost dat je hebt. Namen, aantallen of wie het nog gebruikt zeggen daar niets over.',
         },
       ],
       situation: {
@@ -3285,31 +3613,96 @@ export default {
           why: 'De kritiek heeft echte punten, maar of ze opgaan hangt af van hoe SAFe is ingevoerd. Zoek het bewijs in de organisatie zelf.',
         },
       ],
-      teach: [
-        'Kritiek op SAFe is zo oud als SAFe. In 2013 schreef Ken Schwaber, mede-bedenker van Scrum, een scherp blog met de titel “unSAFe at any speed”. In 2018 sprak Martin Fowler, een van de opstellers van het Agile Manifesto, over het Agile Industrial Complex: een industrie die methodes aan mensen oplegt in plaats van teams zelf te laten kiezen.',
-        'De meest gehoorde punten: SAFe is groot en voegt veel rollen toe boven de teams. Het wordt vaak van bovenaf ingevoerd, wat botst met het agile idee van zelfsturing. PI Planning kan een mini-waterval worden als het plan voor tien weken als belofte wordt behandeld. En er zit een groot certificeringsbedrijf achter, wat critici een belangenconflict vinden: wie het raamwerk verkoopt, beoordeelt ook of het werkt.',
-        'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar de meeste bronnen waren ervaringsverslagen buiten de wetenschap, en een deel kwam van SAFe-partijen zelf.',
-        'Bij Maasveld komt dat samen. De afhankelijkheden zijn echt: acht teams, een leverancier, een toezichthouder. Dat pleit voor SAFe. Maar wie vooral coördineert zonder afhankelijkheden te verminderen, bouwt aan de organisatie. De vraag is dus niet SAFe of niet, maar welk deel van het raamwerk een probleem oplost dat je hebt, en welk deel alleen vorm is.',
-        'De grootste valkuil is een cargo cult: de vormen kopiëren, zoals borden, events en titels, zonder de werking erachter. Dat kan met elk raamwerk.\n\nOordeel op wat je ziet. Komen teams zelf tot hun plan? Wordt er elke iteratie iets werkends geïntegreerd en getoond? Verandert het plan als er iets geleerd wordt? Een scherpe vraag: wat hebben jullie de laatste PI geleerd dat het plan veranderde?',
+      parts: [
+        {
+          id: 'points',
+          title: 'Kritiek en de meest gehoorde punten',
+          teach: [
+            'Kritiek op SAFe is zo oud als SAFe. In 2013 schreef Ken Schwaber, mede-bedenker van Scrum, een scherp blog met de titel “unSAFe at any speed”. In 2018 sprak Martin Fowler, een van de opstellers van het Agile Manifesto, over het Agile Industrial Complex: een industrie die methodes aan mensen oplegt in plaats van teams zelf te laten kiezen.',
+            'De meest gehoorde punten: SAFe is groot en voegt veel rollen toe boven de teams. Het wordt vaak van bovenaf ingevoerd, wat botst met het agile idee van zelfsturing. PI Planning, de gezamenlijke planning van de trein, kan een mini-waterval worden als het plan voor tien weken als belofte wordt behandeld. En er zit een groot certificeringsbedrijf achter, wat critici een belangenconflict vinden: wie het raamwerk verkoopt, beoordeelt ook of het werkt.',
+          ],
+          why: [
+            'Kritiek van de bedenkers van agile laat zien waar het raamwerk kan schuren met de agile gedachte. Het zijn aanwijzingen waar je moet kijken, geen vonnis over elke invoering.',
+            'Een plan voor tien weken dat als belofte wordt behandeld, laat geen ruimte om bij te sturen. Dan beslist het plan in plaats van wat de teams leren, en dat is een mini-waterval.',
+          ],
+          simpler: [
+            'Denk aan het weerbericht voor het uitje: wie de voorspelling als belofte leest en niets meer bijstelt, staat straks met de picknickmand in de regen.',
+            'Denk aan de huisregels die de verhuurder zonder overleg over de bewoners uitvaardigt. Het zijn er veel, ze komen van boven, en wie ze bedenkt, beoordeelt ook of ze werken.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'fair',
+          title: 'De eerlijke tegenkant',
+          teach: [
+            'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar de meeste bronnen waren ervaringsverslagen buiten de wetenschap, en een deel kwam van SAFe-partijen zelf.',
+          ],
+          why: [
+            'Hoe meer teams van elkaar afhangen, hoe meer een vast ritme en gezamenlijke planning opleveren. Het bewijs dat dit werkt is beperkt: veel bronnen zijn ervaringsverslagen, deels van SAFe-partijen zelf.',
+          ],
+          simpler: [
+            'Denk aan de vuilophaaldienst: in de grote stad helpen vaste routes en dagen, omdat veel wijken van dezelfde wagens afhangen. In het kleine dorp is dat veel te veel regelwerk.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'maasveld',
+          title: 'Wat dit voor Maasveld betekent',
+          teach: [
+            'Bij Maasveld komt dat samen. De afhankelijkheden zijn echt: acht teams, een leverancier, een toezichthouder. Dat pleit voor SAFe. Maar wie vooral coördineert zonder afhankelijkheden te verminderen, bouwt aan de organisatie. De vraag is dus niet SAFe of niet, maar welk deel van het raamwerk een probleem oplost dat je hebt, en welk deel alleen vorm is.',
+          ],
+          why: [
+            'Een raamwerk is een pakket van onderdelen. Het ene onderdeel lost een echte afhankelijkheid op, het andere is alleen vorm, dus je beoordeelt ze per onderdeel.',
+          ],
+          simpler: [
+            'Denk aan het inpakken voor het strand: de handdoek en de zonnebrand neem je mee, de skischoenen laat je thuis. Je kijkt per ding of het iets oplost.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cargo',
+          title: 'Cargo cult en eigen oordeel',
+          teach: [
+            'De grootste valkuil is een cargo cult: de vormen kopiëren, zoals borden, events en titels, zonder de werking erachter. Dat kan met elk raamwerk.\n\nOordeel op wat je ziet. Komen teams zelf tot hun plan? Wordt er elke iteratie iets werkends geïntegreerd en getoond? Verandert het plan als er iets geleerd wordt? Een scherpe vraag: wat hebben jullie de laatste PI geleerd dat het plan veranderde?',
+          ],
+          why: [
+            'Borden, events en titels zijn zichtbaar, maar zeggen niet of ze werken. Daarom kijk je naar wat er verandert door wat teams leren, want dat is de werking achter de vorm.',
+          ],
+          simpler: [
+            'Denk aan het scheidsrechtersshirt met fluitje bij wie de spelregels niet kent. Het ziet er goed uit, maar de wedstrijd loopt toch uit de hand.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je beoordeelt na een jaar de SAFe-invoering bij Maasveld. Je ziet drie dingen.\n\nPI Planning wordt gehouden, maar de features en datums staan vooraf vast in een jaarplan van de directie.\n\nDe confidence vote is altijd 4 of hoger; wie een 2 steekt, wordt na afloop door de eigen manager aangesproken.\n\nElke iteratie wordt wel een werkend, geïntegreerd systeem getoond in de System Demo, en twee keer leidde dat tot een andere volgorde van features.',
+            ask: 'Welke kritiekpunten op SAFe gaan hier op, en wat werkt wel?',
+            reveal: 'Het jaarplan van de directie maakt PI Planning tot een formaliteit: de mini-waterval die critici noemen. De confidence vote is geen echte stemming meer als een lage stem gevolgen heeft; het plan is dan van bovenaf opgelegd. Wat wel werkt: elke iteratie een geïntegreerd systeem tonen en het plan twee keer aanpassen op wat er geleerd werd. Advies: houd die integratie en demo, en geef de teams echte ruimte in het plan, met veiligheid om twijfel te uiten.',
+          },
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Je beoordeelt na een jaar de SAFe-invoering bij Maasveld. Je ziet drie dingen.\n\nPI Planning wordt gehouden, maar de features en datums staan vooraf vast in een jaarplan van de directie.\n\nDe confidence vote is altijd 4 of hoger; wie een 2 steekt, wordt na afloop door zijn manager aangesproken.\n\nElke iteratie wordt wel een werkend, geïntegreerd systeem getoond in de System Demo, en twee keer leidde dat tot een andere volgorde van features.',
-        ask: 'Welke kritiekpunten op SAFe gaan hier op, en wat werkt wel?',
-        reveal: 'Het jaarplan van de directie maakt PI Planning tot een formaliteit: de mini-waterval die critici noemen. De confidence vote is geen echte stemming meer als een lage stem gevolgen heeft; het plan is dan van bovenaf opgelegd. Wat wel werkt: elke iteratie een geïntegreerd systeem tonen en het plan twee keer aanpassen op wat er geleerd werd. Advies: houd die integratie en demo, en geef de teams echte ruimte in het plan, met veiligheid om twijfel te uiten.',
-      },
       said: 'Wat je hoort van een senior ontwikkelaar: “We hebben SAFe, dus we zijn agile. Staat in het jaarverslag.”',
       recall: [
         {
-          q: 'Bij Maasveld geven de teams bij de confidence vote steeds een 4 of 5, en wie een 2 steekt, wordt achteraf aangesproken. Welk kritiekpunt op SAFe klopt hier het meest?',
+          q: 'Het opleidingsbureau dat Maasveld inhuurde, adviseert ook of SAFe werkt. Welk kritiekpunt op SAFe klopt hier het meest?',
           options: [
             'Het is een zwaar raamwerk met veel extra rollen boven de teams',
-            'PI Planning wordt een formaliteit als het plan van boven komt',
-            'De certificering belemmert dat teams hun werkwijze kiezen',
-            'Er is te weinig bewijs dat het werkt, dus er mag niets mee',
+            'Het bedrijf dat het raamwerk verkoopt, beoordeelt ook of het werkt',
+            'PI Planning wordt een mini-waterval als het plan een belofte is',
+            'Het wordt van bovenaf ingevoerd, tegen zelfsturing in',
           ],
-          answer: 'PI Planning wordt een formaliteit als het plan van boven komt',
-          why: 'Een stemming zonder veilige lage cijfers laat zien dat het plan van boven komt. Dat is de mini-waterval die critici noemen; zwaarte, certificering en bewijs zeggen hier niets over.',
+          answer: 'Het bedrijf dat het raamwerk verkoopt, beoordeelt ook of het werkt',
+          why: 'Wie het raamwerk verkoopt en ook beoordeelt of het werkt, heeft een belang: dat is het belangenconflict dat critici noemen. De andere punten gaan over omvang, planning en invoering van bovenaf.',
         },
         {
           q: 'De agile coach zegt dat het bewijs voor SAFe overtuigt, want de meeste gepubliceerde ervaringen zijn positief. Wat mist er in dat argument?',
@@ -3345,6 +3738,54 @@ export default {
           ],
           answer: 'Cargo cult; wat de laatste PI het plan deed veranderen',
           why: 'De vormen zijn gekopieerd zonder de werking: een cargo cult. De vraag of het plan verandert op wat er geleerd is, toetst de werking. De andere begrippen gaan over poorten, afhankelijkheden en gezag.',
+        },
+        {
+          q: 'Wanneer helpen een vast ritme en gezamenlijke planning het meest volgens de eerlijke tegenkant?',
+          options: [
+            'Bij een klein team dat software bouwt zonder leveranciers',
+            'Bij een organisatie die managers buiten het werk wil houden',
+            'Bij teams die zelf kiezen wanneer ze samen plannen',
+            'Bij veel teams met hardware, regelgeving en leveranciers',
+          ],
+          answer: 'Bij veel teams met hardware, regelgeving en leveranciers',
+          why: 'In grote organisaties met veel afhankelijkheden helpt een vast ritme met gezamenlijke planning. Een klein softwareteam heeft die structuur niet nodig, en SAFe houdt managers juist in beeld.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke bron aan wat die liet zien.',
+          pairs: [
+            [
+              'Ken Schwaber',
+              'Een blog uit 2013: “unSAFe at any speed”',
+            ],
+            [
+              'Martin Fowler',
+              'Een waarschuwing voor het Agile Industrial Complex (2018)',
+            ],
+            [
+              'Putta, Paasivaara en Lassenius',
+              'Een literatuuroverzicht uit 2018 met mager bewijs',
+            ],
+          ],
+          why: 'Schwaber schreef het blog “unSAFe at any speed”, Fowler waarschuwde in 2018 voor het Agile Industrial Complex, en Putta en collega’s vonden in 2018 vooral ervaringsverslagen, deels van SAFe-partijen.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke vragen toetsen of er sprake is van een cargo cult? Kies alle juiste antwoorden.',
+          options: [
+            'Hoeveel borden hangen er in de teamruimte?',
+            'Komen de teams zelf tot hun plan?',
+            'Wordt er per iteratie iets werkends geïntegreerd en getoond?',
+            'Hoeveel mensen hebben een certificaat?',
+            'Verandert het plan als er iets geleerd wordt?',
+            'Welke titels staan er op de visitekaartjes?',
+          ],
+          answers: [
+            'Komen de teams zelf tot hun plan?',
+            'Wordt er per iteratie iets werkends geïntegreerd en getoond?',
+            'Verandert het plan als er iets geleerd wordt?',
+          ],
+          why: 'Een cargo cult kopieert de vorm, dus tellen van borden, certificaten of titels toetst niets. De werking blijkt uit eigen plannen, geïntegreerd werk en een plan dat verandert door wat geleerd wordt.',
         },
       ],
       situation: {

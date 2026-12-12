@@ -3066,6 +3066,32 @@
       "wsf",
       "ownership",
       "when"
+    ],
+    "pm.scaled.options": [
+      "problem",
+      "less",
+      "safe",
+      "fits"
+    ],
+    "pm.scaled.less": [
+      "sprint",
+      "overall",
+      "nexus",
+      "integration",
+      "feature"
+    ],
+    "pm.scaled.descale": [
+      "less",
+      "conway",
+      "links",
+      "spotify",
+      "copy"
+    ],
+    "pm.scaled.critique": [
+      "points",
+      "fair",
+      "maasveld",
+      "cargo"
     ]
   }
 }
