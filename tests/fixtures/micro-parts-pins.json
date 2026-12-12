@@ -3191,6 +3191,114 @@
       "model",
       "contribute",
       "failures"
+    ],
+    "pm.scaled.why": [
+      "stuck",
+      "train",
+      "roles",
+      "rhythm"
+    ],
+    "pm.scaled.piplanning": [
+      "room",
+      "days",
+      "capacity",
+      "objectives",
+      "board"
+    ],
+    "pm.scaled.roles": [
+      "decides",
+      "conflict",
+      "obstacles",
+      "demo",
+      "cycle"
+    ],
+    "pm.scaled.configs": [
+      "unit",
+      "layers",
+      "solution",
+      "names"
+    ],
+    "pm.scaled.backlog": [
+      "ladder",
+      "owners",
+      "money",
+      "wait",
+      "consultant"
+    ],
+    "pm.scaled.wsjf": [
+      "delay",
+      "rank",
+      "score",
+      "scale",
+      "sunk"
+    ],
+    "pm.scaled.epics": [
+      "kinds",
+      "case",
+      "mvp",
+      "kanban",
+      "scores"
+    ],
+    "pm.scaled.budgets": [
+      "lpm",
+      "budget",
+      "rails12",
+      "rails34",
+      "controller"
+    ],
+    "pm.scaled.stagegate": [
+      "hardware",
+      "cost",
+      "gates",
+      "train",
+      "done"
+    ],
+    "pm.scaled.longlead": [
+      "leaditem",
+      "backward",
+      "early",
+      "setbased",
+      "purchasing"
+    ],
+    "pm.scaled.integration": [
+      "points",
+      "physical",
+      "virtual",
+      "rhythm",
+      "cost"
+    ],
+    "pm.scaled.hybridgov": [
+      "evidence",
+      "conditional",
+      "wsf",
+      "ownership",
+      "when"
+    ],
+    "pm.scaled.options": [
+      "problem",
+      "less",
+      "safe",
+      "fits"
+    ],
+    "pm.scaled.less": [
+      "sprint",
+      "overall",
+      "nexus",
+      "integration",
+      "feature"
+    ],
+    "pm.scaled.descale": [
+      "less",
+      "conway",
+      "links",
+      "spotify",
+      "copy"
+    ],
+    "pm.scaled.critique": [
+      "points",
+      "fair",
+      "maasveld",
+      "cargo"
     ]
   }
 }
