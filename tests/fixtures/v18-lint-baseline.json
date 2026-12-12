@@ -88,12 +88,12 @@
     "offtopic": 21
   },
   "eng.switchgear": {
-    "absolute": 52,
-    "offtopic": 30,
-    "definition": 15,
+    "absolute": 43,
+    "offtopic": 28,
+    "definition": 16,
     "shortstem": 25,
     "echo": 7,
-    "length": 2
+    "length": 1
   },
   "eng.gridops": {
     "absolute": 0,

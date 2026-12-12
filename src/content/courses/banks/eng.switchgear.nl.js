@@ -52,7 +52,7 @@ export default {
       id: 'b5',
       topic: 'devices',
       level: 2,
-      source: { lesson: 'eng.switchgear.ratings', quote: 'De regel is simpel: elke waarde moet minstens de belasting op die plek zijn.' },
+      source: { lesson: 'eng.switchgear.ratings', quote: 'De regel is simpel: elke waarde moet minstens zo hoog zijn als wat er op die plek kan optreden' },
       q: 'Warmtepompen drijven de belasting op een 10 kV-ringkabel op winteravonden op tot 700 A. Een veld in die ring heeft deze typeplaat: 12 kV, 630 A, 16 kA gedurende 1 s. Wat is het probleem?',
       options: ['De toegekende stroom van 630 A ligt onder de belasting en de plaat geeft geen ruimte erboven voor normaal bedrijf', 'De 16 kA gedurende 1 s begrenst de belastingsstroom, dus 700 A is een probleem zodra er een fout in de ring optreedt', 'De 12 kV wordt overschreden zodra de stroom stijgt, want spanning en stroom van een veld gaan samen omhoog', 'Geen probleem: de waarden op de plaat gaan over een fout, en voor de normale belasting van een veld telt de spanning'],
       answer: 'De toegekende stroom van 630 A ligt onder de belasting en de plaat geeft geen ruimte erboven voor normaal bedrijf',

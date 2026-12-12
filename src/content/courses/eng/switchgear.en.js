@@ -21,6 +21,12 @@ export default {
           teach: [
             'Switchgear is the equipment that switches, protects and isolates parts of the grid. For every device, ask two things: what can it make (switch on), and what can it break (switch off)?\n\nA circuit breaker can switch normal load and also interrupt a short-circuit current; MV breakers are typically rated for 16 to 25 kA. A protection relay watches the current and tells the breaker to open on a fault. Modern MV breakers put out the arc, the spark that bridges the opening contacts, in a vacuum bottle.',
           ],
+          why: [
+            'In a short circuit an enormous current flows, and opening contacts draw an arc. So the breaker has an arc-quenching tube and a powerful drive. The relay is only the brain: it measures and gives the order.',
+          ],
+          simpler: [
+            'Think of a freight train. The driver sees an obstacle and orders the brakes on, but the brakes must be strong enough for such a heavy train. The relay is the driver who watches and decides. The breaker is the brake that does the heavy work.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -30,6 +36,12 @@ export default {
           teach: [
             'The fault level is the short-circuit power or current available at a point in the grid: how hard a fault hits there. In a 10 kV grid near a substation it is typically a few hundred MVA, roughly 15 to 20 kA. Every breaker must be rated above the fault level where it sits.\n\nBreakers sit in substations at the start of every medium-voltage (MV) feeder, an outgoing cable that feeds a ring of stations, and in switching stations and large customer stations.',
           ],
+          why: [
+            'A fault is fed by every source that meets at that point: transformers, generators, motors. The more sources, and the shorter the cable between them, the harder the blow. That is why the fault level differs from place to place.',
+          ],
+          simpler: [
+            'Think of a crowd at an emergency exit. The more people stream towards it from all sides, and the wider the corridors, the harder the pressure at the door. In a fault every source and every short cable pushes in the same way, and the breaker must withstand that.',
+          ],
           ask: ['r0'],
         },
         {
@@ -37,6 +49,12 @@ export default {
           title: 'Load-break switch and fuse',
           teach: [
             'A load-break switch can switch normal load current on and off, and close onto a fault, but it cannot interrupt a short circuit. It is the standard device for the ring cables in secondary substations, the small stations that feed the streets: operators use it to switch sections of the ring in and out.\n\nA fuse interrupts a fault by melting, once; then it must be replaced. The transformer in a secondary substation is often protected by MV fuses combined with a load-break switch.',
+          ],
+          why: [
+            'A load-break switch can quench the arc of a normal current, but a short-circuit arc is far larger. A fuse stops a fault by letting its melting element burn through, and that element is gone afterwards.',
+          ],
+          simpler: [
+            'Think of a shear pin on a ship’s propeller. If the propeller jams, the pin breaks and the engine stays whole, but a new pin must go in afterwards. The fuse is such a pin. The load-break switch is the ordinary switch for daily use, not made for such a blow.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -46,6 +64,12 @@ export default {
           teach: [
             'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that if voltage comes back by mistake, the current flows to earth and not through a person. In modern units these functions are often combined in one switch, with mechanical interlocks that block the wrong sequence, such as earthing a cable that is still live.',
           ],
+          why: [
+            'A disconnector has no arc-quenching system: opening it under current draws an arc that does not go out. So it stays simple and dependable when open. An earthing switch gives stray voltage a safe path to ground.',
+          ],
+          simpler: [
+            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. A lock stops anyone raising the bridge while traffic is still coming.',
+          ],
           ask: ['r1'],
         },
         {
@@ -53,6 +77,12 @@ export default {
           title: 'Knowing what each device can do',
           teach: [
             'Operating a disconnector under load, or closing a switch onto a fault it cannot handle, can cause an arc flash: a blast of heat, light and pressure that can badly burn the operator (more in Safety on the floor and in the substation). Knowing what each device can do is basic safety, not trivia.\n\nExperts argue about interlocks versus training: interlocks stop most errors, but older installations lack some of them. A sharp question: “What can this switch break, and what stops someone using it wrong?”',
+          ],
+          why: [
+            'In an arc flash the electrical energy is released in a fraction of a second as heat, light and a pressure wave. The more current a device cannot handle, the bigger that blast.',
+          ],
+          simpler: [
+            'Think of a crane with a plate showing its maximum load. Hang more on it than the plate says and the cable snaps and the load falls. Switching devices work like that: knowing what a device can handle is safety, not trivia, because a wrong choice ends in a blast.',
           ],
           example: {
             kind: 'worked',
@@ -83,7 +113,7 @@ export default {
         },
         {
           q: 'Which device is typically used for the ring cables in a secondary substation?',
-          options: ['A breaker and relay', 'A load-break switch', 'A fuse', 'A disconnector only'],
+          options: ['A breaker and relay', 'A load-break switch', 'A fuse', 'A plain disconnector'],
           answer: 'A load-break switch',
           why: 'Load-break switches let operators switch ring sections under normal load.',
         },
@@ -146,7 +176,7 @@ export default {
       pre: [
         {
           q: 'A grid operator runs its MV network at 10 kV. Which rated voltage do you usually find on the nameplate of its switchgear?',
-          options: ['10 kV, exactly the network voltage', '6 kV, to leave a safety margin', '50 kV, the highest available', '12 kV, one standard step up'],
+          options: ['10 kV, equal to the network voltage', '6 kV, to leave a safety margin', '50 kV, the highest available', '12 kV, one standard step up'],
           answer: '12 kV, one standard step up',
           why: 'Equipment is rated for the highest voltage the network may reach. For 10 kV networks that is the standard value 12 kV; for 20 kV networks, 24 kV.',
         },
@@ -158,6 +188,12 @@ export default {
           teach: [
             'Every switchgear panel has a nameplate: a metal plate with its ratings, the values the manufacturer guarantees and has proven in tests under the IEC 62271 series of standards.\n\nThe rated voltage is the highest network voltage the equipment is built for. It is a standard step above the nominal network voltage: 12 kV for a 10 kV network, 24 kV for 20 kV. The rated current is the current it can carry continuously without overheating, often 400, 630 or 1,250 A.',
           ],
+          why: [
+            'Current heats the conductors: above a limit the installation gets too hot. Voltage stresses the insulation: above a limit a spark jumps across. Those two limits are the rated values on the plate.',
+          ],
+          simpler: [
+            'Think of a sign in front of a tunnel showing the maximum height and the maximum weight. Whoever ignores the sign gets stuck or damages the tunnel. A nameplate is such a sign: it says how much voltage and current the device can safely handle.',
+          ],
           ask: ['r1'],
         },
         {
@@ -166,21 +202,42 @@ export default {
           teach: [
             'Then the fault values. The short-time withstand current, with its duration, is the fault current the panel can carry while closed without damage: for example 20 kA for 1 s, the standard duration.\n\nThe peak withstand current covers the first peak of a fault, which can be much higher than the steady fault current; the magnetic forces then try to bend busbars and blow contacts open. At 50 Hz the standard sets it at 2.5 times the short-time withstand current: 50 kA for a 20 kA panel.',
           ],
+          why: [
+            'In the first fraction of a fault the current peaks and strong magnetic forces push on rails and contacts. After that a lower fault current keeps heating. The peak value covers the force, the short-time value the heat.',
+          ],
+          whyMore: [
+            'The force between two conductors grows with the square of the current, so a peak of 2.5 times the steady current gives more than six times the force. The heat depends on current and time, which is why the short-time value comes with a duration.',
+          ],
+          simpler: [
+            'Think of a steel beam. A heavy blow can bend it immediately, and a welding torch can then slowly make it too hot. A fault does both: it begins with a sharp peak that pushes, then the current keeps heating. That is why the plate has a value for each.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'making',
           title: 'Making and breaking capacity',
           teach: [
-            'A circuit breaker has two more. Its breaking capacity is the largest short-circuit current it can interrupt, usually equal to the short-time value. Its making capacity is the peak current it can close onto without welding its contacts, again 2.5 times.\n\nA load-break switch has a making capacity, because someone may close it onto a fault, but no breaking capacity for faults. That is the make-and-break question from the first lesson, now in numbers on a plate.',
+            'A circuit breaker has two more. Its breaking capacity is the largest short-circuit current it can interrupt, usually equal to the short-time value. Its making capacity is the peak current it can close onto without welding its contacts, again 2.5 times.\n\nA load-break switch has a making capacity, because someone may close it onto a fault, but no breaking capacity for faults. That is the same question as for every device, what can it close onto and what can it interrupt, now in numbers on a plate.',
+          ],
+          why: [
+            'If you close onto a fault, current already flows before the contacts touch: they meet with a spark and a large peak current. Without enough making capacity the contacts weld together.',
+          ],
+          simpler: [
+            'Think of a garden gate you have to push shut during a hard storm. The wind pushes back, so hinges and latch must withstand that force. A switch closing onto a fault must likewise withstand the enormous force of the current, or it is damaged.',
           ],
           ask: ['r2'],
         },
         {
           id: 'rule',
-          title: 'Every value above the load',
+          title: 'Every value above the duty',
           teach: [
-            'The rule is simple: every rating must be at least the duty at that spot. The grid operator calculates the fault level at each busbar and at each customer connection. Large customers get that value from the operator when they design or extend their own MV installation.\n\nThe plate often also shows the internal arc classification, for example IAC AFL 20 kA 1 s: tested for an arc inside the panel, safe for authorised people at the front and sides.',
+            'The rule is simple: every rating must be at least what can occur at that spot: the rated current above the load, the fault ratings above the fault level. The grid operator calculates the fault level at each busbar and at each customer connection; large customers get that value when they design their own MV installation.\n\nThe plate often also shows the internal arc classification, for example IAC AFL 20 kA 1 s: tested for an arc inside the panel, safe for authorised people at the front and sides.',
+          ],
+          why: [
+            'A value on the plate only protects if the installation never has to endure more than has been proven. So compare each value with what can occur there: current with load, fault ratings with fault level.',
+          ],
+          simpler: [
+            'Think of a tent for a camping trip. It only helps if it is built for the worst storm you can get at that spot, not for mild weather. The rule works the same way: every value on the plate must be at least as high as what can happen there.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -189,6 +246,12 @@ export default {
           title: 'Nameplates in practice',
           teach: [
             'In practice you read nameplates on panel doors, in tender specifications and in the asset register, the database of all equipment. Typical failure: the ratings were checked once, at installation, and the fault level grew afterwards, through a bigger transformer or a new generator nearby.\n\nExperts argue how much margin to buy: a 25 kA panel costs more, but survives decades of growth. A sharp question: “What fault level was this panel chosen for, and what is it today?”',
+          ],
+          why: [
+            'The fault level comes from the sources in the grid, not from the panel. If the grid grows, that level grows with it and the plate stays the same. What fits today may not fit later.',
+          ],
+          simpler: [
+            'Think of a winter coat that fits exactly. Its wearer keeps growing, the coat does not. After a while it is too tight, although nothing about the coat has changed. A panel fits a fault level the same way: the grid grows, the plate stays put.',
           ],
           example: {
             kind: 'worked',
@@ -201,8 +264,8 @@ export default {
       recall: [
         {
           q: 'The nameplate of a panel lists a short-time withstand current of 25 kA at 50 Hz. Roughly how high is the peak withstand current compared with that?',
-          options: ['The same, because the manufacturer gives one current rating', 'About half, because a peak is brief', 'About ten times as high, because the magnetic forces are so large', 'About 2.5 times as high, because the first peak of a fault is higher than the steady current'],
-          answer: 'About 2.5 times as high, because the first peak of a fault is higher than the steady current',
+          options: ['The same, because the manufacturer gives one value for a fault', 'About half, because a peak is brief and carries less energy', 'About ten times as high, because the magnetic forces are so large', 'About 2.5 times as high, because the first peak is higher than the rest'],
+          answer: 'About 2.5 times as high, because the first peak is higher than the rest',
           why: 'The standard sets the peak withstand current at 50 Hz at 2.5 times the short-time value: the first peak of a fault is much higher than the steady fault current, and the magnetic forces are then greatest.',
         },
         {
@@ -213,7 +276,7 @@ export default {
         },
         {
           q: 'Which rating does a load-break switch have that matters when someone closes it onto a fault?',
-          options: ['Making capacity', 'Breaking capacity for short circuits', 'A grading margin in seconds', 'Its rated voltage only'],
+          options: ['Making capacity', 'Breaking capacity for short circuits', 'A grading margin in seconds', 'Its rated voltage'],
           answer: 'Making capacity',
           why: 'A load-break switch may close onto a fault, so it has a making capacity; it cannot break a short circuit.',
         },
@@ -284,6 +347,18 @@ export default {
             'When breaker contacts separate under load, the current keeps flowing through an arc: a channel of hot, conducting gas or metal vapour. The breaker cannot simply cut it.\n\nWhat it uses is the current zero: alternating current passes through zero twice per cycle, 100 times a second at 50 Hz. At that moment the arc briefly has no energy. The breaker’s whole job is to make the gap between the contacts insulate again fast enough, so the arc does not re-ignite after the zero.',
             'Right after the zero, the network pushes a voltage back across the open contacts: the transient recovery voltage. It rises in microseconds. If the gap is not yet strong enough, it breaks down and the arc returns for another half cycle.\n\nA vacuum interrupter wins this race well: the arc burns in metal vapour that condenses within microseconds, and the contacts only need to move about a centimetre. SF6 breakers blow cold gas through the arc instead. At MV, vacuum now dominates.',
           ],
+          why: [
+            'An arc is conducting gas, and heat keeps that gas conducting. But alternating current passes through zero 100 times a second. Then the arc gets no energy any more, and the breaker can let it die out.',
+            'After the zero the grid builds up voltage across the open contacts within microseconds. If the gap is then still full of hot, conducting particles, an arc strikes again. In a vacuum those particles settle at once.',
+          ],
+          whyMore: [
+            null,
+            'In an SF6 breaker cold gas blows the arc out and the gas captures free electrons. In a vacuum there is almost nothing to ionise: the arc consists only of metal vapour from the contacts and dies as soon as that settles.',
+          ],
+          simpler: [
+            'Think of a ball you throw straight up. At the top it stands still for a moment, and that is when it is easy to catch. Alternating current likewise drops to nothing again and again. Then the arc has no drive left and the breaker can stop it.',
+            'Think of a candle you have just blown out. The wick still glows and a puff of wind brings the flame back, unless the wick cools quickly. In a breaker the gap between the contacts must likewise cool fast enough, before the voltage returns and the arc strikes again.',
+          ],
           ask: ['r1', 'r2', 'c0'],
         },
         {
@@ -291,6 +366,12 @@ export default {
           title: 'The DC component',
           teach: [
             'A fault that starts at an unlucky moment has a DC component: the current is shifted to one side and dies away over tens of milliseconds. Its first peak can reach about 2.5 times the steady fault current (as a meter shows it); the exact factor depends on the network, and IEC 62271 fixes 2.5 for 50 Hz: the factor on the nameplate. The breaker must also interrupt such a shifted current.\n\nFast breakers open while the DC component is still large, so breaker type tests include it.',
+          ],
+          why: [
+            'A cable and a transformer resist a sudden jump in current. If a fault starts mid-wave, the current is shifted to one side. Only when resistance has used up that shift does the wave become symmetrical again.',
+          ],
+          simpler: [
+            'Think of a hammock that you suddenly pull to one side. It does not swing neatly around the middle but hangs crooked in the beginning and only straightens after a while. A fault current can likewise start lopsided, with all the current to one side, and only straightens afterwards.',
           ],
           ask: ['r5'],
         },
@@ -300,11 +381,17 @@ export default {
           teach: [
             'Breakers wear. IEC 62271-100 sets endurance classes. Mechanical endurance: class M1 has been tested for 2,000 operations, M2 for 10,000. Electrical endurance: class E2 can do its full set of short-circuit interruptions without maintenance in between; E1 has a basic level.\n\nSwitching capacitors or long cables is special: the voltage across the contacts can restrike, so there are classes C1 and C2 for that duty, C2 with a very low chance of restrikes.',
           ],
+          why: [
+            'Every time contacts interrupt or close a current, they wear from the arc and the movement. So a breaker has a limit on its number of operations, and a separate limit for short circuits, which wear harder.',
+          ],
+          simpler: [
+            'Think of a shoe sole. Every step wears it a little, and a step over sharp gravel wears it much more. A breaker is likewise built to survive a certain number of ordinary operations, while heavy fault interruptions wear it down extra.',
+          ],
           example: {
             kind: 'faded',
             text: 'An industrial customer installs a large battery behind its 10 kV connection, to cut its peaks. The battery’s MV breaker will connect and disconnect it about once a day, every day, for 30 years. The installer offers a standard breaker with mechanical endurance class M1, “the same as the other panels”.',
             ask: 'Is that breaker suitable, and what do you ask?',
-            reveal: 'Daily switching gives about 10,950 operations in 30 years. That is far above the 2,000 of class M1 and even just above the 10,000 of M2. So ask for an M2 breaker and a plan for an overhaul or interrupter replacement during its life, or a device made for frequent switching, such as a vacuum contactor, an electrically operated switch built for frequent switching (see Motors, drives and fluid power), if the fault duty allows it.\n\nAlso ask whether the battery’s inverter or filters put capacitors on the line; then class C2 matters too. The other panels switch a few times a year, so “the same” is not the right test.',
+            reveal: 'Daily switching gives about 10,950 operations in 30 years. That is far above the 2,000 of class M1 and even just above the 10,000 of M2. So ask for an M2 breaker and a plan for an overhaul or interrupter replacement during its life, or a device made for frequent switching, such as a vacuum contactor, an electrically operated switch built for frequent switching, if the fault duty allows it.\n\nAlso ask whether the battery’s inverter or filters put capacitors on the line; then class C2 matters too. The other panels switch a few times a year, so “the same” is not the right test.',
           },
           ask: ['r0', 'r3'],
         },
@@ -313,6 +400,12 @@ export default {
           title: 'Wear and invisible failure',
           teach: [
             'On site you see an operations counter on the breaker and, on older types, a contact wear indicator. A vacuum interrupter can lose its vacuum slowly without any visible sign; then it may not break at all. Specialists check it with a high-voltage test across the open contacts during maintenance.\n\nExperts argue whether counting operations and interrupted fault currents can replace fixed maintenance intervals. A sharp question: “How many operations and fault interruptions has this breaker done, and what is it rated for?”',
+          ],
+          why: [
+            'A vacuum tube is sealed and looks unchanged from the outside, even when air slowly leaks in. Without a vacuum the arc cannot be quenched properly. That is why a high-voltage test measures what you cannot see.',
+          ],
+          simpler: [
+            'Think of a bicycle tyre that slowly loses air. It looks normal from the outside, and you only notice when you ride on it. A vacuum tube can lose its vacuum the same way: you see nothing, until it fails to interrupt the current in a fault.',
           ],
           ask: ['r4'],
         },
@@ -333,7 +426,7 @@ export default {
         },
         {
           q: 'Why does vacuum interrupt MV currents so well?',
-          options: ['Vacuum conducts no current, so no arc can ever form', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much further than in any other breaker'],
+          options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much further than in any other breaker'],
           answer: 'Its metal vapour condenses within microseconds',
           why: 'An arc does form in the metal vapour, but the gap recovers its strength very fast; the contacts only move about a centimetre.',
         },
@@ -356,8 +449,8 @@ export default {
         },
         {
           q: 'A short circuit in a 50 Hz grid starts at an unlucky moment, so the fault current is shifted to one side. What does that DC component mean for the breaker?',
-          options: ['The first peak is higher than the steady fault current, and the breaker must also interrupt such a shifted current', 'The fault current is smaller than normal, because the direct current cancels the alternating current', 'The component dies out after several seconds, so the breaker has to wait that long', 'For the breaker the steady fault current counts; the first peak is outside its job'],
-          answer: 'The first peak is higher than the steady fault current, and the breaker must also interrupt such a shifted current',
+          options: ['The first peak is higher and the breaker must also interrupt such a shifted current', 'The fault current is smaller than normal, because the direct current cancels the alternating current', 'The component dies out after several seconds, so the breaker has to wait that long', 'For the breaker the steady fault current counts; the first peak is outside its job'],
+          answer: 'The first peak is higher and the breaker must also interrupt such a shifted current',
           why: 'A fault that starts at an unlucky moment has a DC component that dies out over tens of milliseconds. The first peak can reach about 2.5 times the steady fault current, and the breaker must also interrupt such a shifted current.',
         },
       ],
@@ -412,6 +505,12 @@ export default {
           teach: [
             'Fault levels rise. A bigger or extra transformer, a closed connection between busbars, a gas engine or a large motor nearby: each adds a source that feeds a fault. Inverters of solar parks and batteries add little, typically 1 to 1.5 times their rated current.\n\nThe switchgear does not change with it. A board chosen 30 years ago for 16 kA may now sit on a 20 kA spot. Nothing happens until the first heavy fault: then a breaker fails to interrupt, or a panel is torn open.',
           ],
+          why: [
+            'Every source connected to the grid pushes along in the fault, and all sources work at the same time. A bigger transformer or a motor nearby therefore adds current, even though nothing changes in the installation itself.',
+          ],
+          simpler: [
+            'Think of people pushing a heavy cart together. Every extra pusher adds force. A fault is pushed along by every source in the same way. The installation is unchanged, but the pushing force grows, and with it the blow the breaker must withstand.',
+          ],
           ask: ['r0'],
         },
         {
@@ -420,6 +519,12 @@ export default {
           teach: [
             'Ratings are proven by a type test: a test in a high-power laboratory, such as KEMA Labs in Arnhem, at full fault current. A panel that is not type tested for a value is simply not proven for it, however solid it looks.\n\nSo a fault level study belongs to every change in the grid near the board: the operator recalculates and compares with every nameplate. Many operators keep a list of boards that are close to their limit.',
           ],
+          why: [
+            'A calculation starts from a model; a test uses the real panel. In the lab a full fault current runs through the panel and it shows whether forces, heat and arc survive. That is the only real proof.',
+          ],
+          simpler: [
+            'Think of a climbing helmet. The maker can calculate on paper that it is strong enough, but only when a heavy weight is dropped on it in a lab do you know for sure that it holds. A type test is that kind of trial, which really proves a panel.',
+          ],
           ask: ['r2'],
         },
         {
@@ -427,6 +532,12 @@ export default {
           title: 'The levers to limit it',
           teach: [
             'The levers, from cheap to expensive. Busbar splitting: open the bus coupler, the breaker that joins two busbar sections, so each half is fed by fewer transformers; the price is less flexibility when a transformer fails. A transformer with a higher impedance, or a reactor, a coil in series that limits current, but costs losses and voltage.\n\nA fault current limiter: a device that cuts the fault current in the first milliseconds, such as a pyrotechnic limiter or a superconducting one.',
+          ],
+          why: [
+            'A fault current is set by the number of sources and the impedance, the resistance to current, between them. The knobs reduce one of those two, or cut the current off before it reaches its peak.',
+          ],
+          simpler: [
+            'Think of a junction full of traffic. You can close roads, so that less traffic arrives, make a road narrower, so that less fits through, or place a traffic light that stops everything. The knobs lower the fault current in the same ways.',
           ],
           example: {
             kind: 'faded',
@@ -442,6 +553,12 @@ export default {
           teach: [
             'At the expensive end: replace the switchgear. Sometimes a retrofit is possible: a new breaker truck, the removable part with the interrupter, in the old housing, if a type test covers that combination.\n\nWho pays is a real question. A new customer whose generator raises the fault level may have to pay the measures; the old customer next door whose own board becomes too light is responsible for their own installation. The grid operator informs; the owner decides.',
           ],
+          why: [
+            'A panel is an assembly of switching tube, rails, enclosure and insulation, and the test applies to that whole combination. If you swap a part, the proof only holds if someone has tested the new combination again.',
+          ],
+          simpler: [
+            'Think of a recipe that was tried out in the kitchen. If you swap an ingredient, you only know whether it still tastes right when someone has tasted it again. A type test likewise applies to the whole combination, not to a single part.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -450,6 +567,12 @@ export default {
           teach: [
             'Experts argue about how far to plan ahead: buying 25 kA everywhere gives decades of margin; buying 16 kA saves money now and risks a costly swap later. They also argue about splitting busbars, which lowers the fault level but takes away the backup when one transformer trips.\n\nA sharp question: “Which boards in this area are within 10% of their rating, and which projects will raise the fault level there?”',
           ],
+          why: [
+            'The fault level grows with every new source, and a panel is only replaced once in decades. A heavier panel now costs more but buys room for that growth; a lighter one saves now and pays later.',
+          ],
+          simpler: [
+            'Think of a suitcase you buy for a trip. A slightly bigger case costs more now, but still fits when you take more later. A tight case saves money now and must be replaced afterwards. With panels that is the trade-off.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -457,8 +580,8 @@ export default {
       recall: [
         {
           q: 'A gas engine and a larger transformer are added near a 10 kV installation. What does that mean for the fault level and for the existing switchgear?',
-          options: ['The fault level rises while the switchgear stays equally heavy, so it can quietly end up below it', 'The fault level stays the same, because the switchgear determines the fault current', 'The fault level drops, because more sources share the load', 'The fault level rises and the switchgear rating grows along with it'],
-          answer: 'The fault level rises while the switchgear stays equally heavy, so it can quietly end up below it',
+          options: ['The fault level rises while the switchgear stays equally heavy', 'The fault level stays the same, because the switchgear determines the fault current', 'The fault level drops, because more sources share the load', 'The fault level rises and the switchgear rating grows along with it'],
+          answer: 'The fault level rises while the switchgear stays equally heavy',
           why: 'Every extra source feeds a fault: the fault level rises, while the switchgear does not grow with it. Nothing happens until the first heavy fault.',
         },
         {
@@ -542,6 +665,12 @@ export default {
           teach: [
             'In a substation, the MV switchgear is a row of steel cabinets. Each cabinet is a panel, one per feeder or transformer, with a circuit breaker, measuring transformers that scale current and voltage down, and a protection relay.\n\nOlder air-insulated switchgear (AIS) is large: air between the live parts insulates them, so they need distance. Gas-insulated switchgear (GIS) puts the live parts in a sealed tank filled with SF6, an insulating gas, which makes it much more compact.',
           ],
+          why: [
+            'Air only holds back voltage over a certain distance; beyond that a spark jumps across. SF6 holds back much more voltage over the same distance. In a closed tank with SF6 the live parts can therefore sit closer together.',
+          ],
+          simpler: [
+            'Think of artworks in a museum. Without protection you have to keep a lot of distance. Behind glass cases everything can stand close together. A gas-insulated installation puts the live parts in such a case, as it were, and is therefore far more compact.',
+          ],
           ask: ['r2'],
         },
         {
@@ -551,13 +680,28 @@ export default {
           teach: [
             'In a secondary substation, the MV part is usually an RMU, a ring main unit: one compact block with two cable panels for the ring and one transformer panel. Many RMUs from recent decades are SF6-insulated.\n\nOlder types are still very common in Dutch stations, such as the Magnefix, which is insulated with solid resin instead of gas. For some older types, operators have extra rules on how and when they may be operated.',
           ],
+          why: [
+            'A secondary substation has little space and nobody working there daily. One closed unit with all the necessary panels is small, standard and quick to install. That is why the RMU became the standard in the ring.',
+          ],
+          simpler: [
+            'Think of a camping kitchen in a camper van. Everything you need is in one compact unit that you slide into place. An RMU is such a unit: the connections for the ring and for the transformer sit together in one cabinet in a small substation.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'sf6',
           title: 'SF6 and the F-gas rule',
           teach: [
-            'SF6 insulates and quenches arcs extremely well, but it is the strongest greenhouse gas in common use: about 23,500 times CO2 per kilogram. Under the EU F-gas Regulation (2024/573), new MV switchgear up to 24 kV may no longer use F-gases such as SF6 from 2026, and up to 52 kV from 2030.\n\nThe alternatives break the arc in a vacuum interrupter, a sealed bottle with a vacuum inside, and insulate with dry air or solid materials.',
+            'SF6 insulates and quenches arcs extremely well, but it is the one of the strongest greenhouse gases in common use: about 23,500 times CO2 per kilogram. Under the EU F-gas Regulation (2024/573), new MV switchgear up to 24 kV may no longer be put into service with F-gases such as SF6 from 2026, and up to 52 kV from 2030.\n\nThe alternatives break the arc in a vacuum interrupter, a sealed bottle with a vacuum inside, and insulate with dry air or solid materials.',
+          ],
+          why: [
+            'SF6 is a very stable gas that hardly breaks down in the air and traps a lot of heat. A kilo that escapes therefore acts as a greenhouse gas for centuries, so a few kilos already weigh heavily.',
+          ],
+          whyMore: [
+            'The same property makes SF6 a good insulating gas: its molecules capture free electrons, so a spark or arc cannot build up and dies quickly. The gas also reacts with almost nothing, so it is gentle on the contacts too.',
+          ],
+          simpler: [
+            'Think of a blanket wrapped around you. The thicker it is, the more heat it keeps in. SF6 is an exceptionally thick blanket for the earth, and what escapes stays there for a very long time. That is why a small amount of this gas weighs heavier than its weight suggests.',
           ],
           example: {
             kind: 'worked',
@@ -571,6 +715,12 @@ export default {
           teach: [
             'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block wrong operations.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
           ],
+          why: [
+            'In a closed cabinet the arc has nowhere to go: the heat pressurises the gas at lightning speed. Without an outlet the cabinet can burst. A tested installation channels that pressure along a known route, away from the operator.',
+          ],
+          simpler: [
+            'Think of a pressure cooker. The steam cannot escape, so the pressure rises. That is why the cooker has a valve that lets the steam out at a safe spot. A tested installation vents the blast of an internal arc in the same way, away from the operator.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -579,20 +729,26 @@ export default {
           teach: [
             'Switchgear choices are long-term: an installation stays 30 to 50 years. That makes it a big topic in standardisation, purchasing and safety. Experts argue whether SF6-free units have proven themselves in the field yet; operators reply that the law leaves little room.\n\nA sharp question when someone says “the installation”: “Which type is it?” The answer tells you how it is operated, maintained and replaced.',
           ],
+          why: [
+            'An installation is expensive to replace and has to last decades. A choice now therefore fixes how it will be operated, maintained and replaced for 30 to 50 years, and that is hard to undo.',
+          ],
+          simpler: [
+            'Think of a tiled floor you have laid. When it is laid it stays there for a very long time, and the tiles and the pattern you choose now decide how you live with it, clean it and repair it later. The type of installation likewise decides how you work with it for years.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “From now on it’s SF6-free for new stations. Same footprint, different operating steps, so we retrain everyone.”',
       recall: [
         {
-          q: 'An RMU holds a few kilos of SF6. Why does that weigh more heavily on the climate than its mass suggests?',
-          options: ['The gas is heavier than air and sinks away in the substation', 'Per kilo the gas warms the climate about 23,500 times as much as CO2', 'The gas is flammable and a spark in the panel can ignite it', 'The gas leaks out partly when the switch operates'],
-          answer: 'Per kilo the gas warms the climate about 23,500 times as much as CO2',
-          why: 'SF6 is the strongest greenhouse gas in common use: about 23,500 times CO2 per kilo. A few kilos in an RMU therefore weigh climate-wise like tens of tonnes of CO2.',
+          q: 'A buyer asks why grid operators bought SF6 installations for years, while the gas is so bad for the climate. What is the answer?',
+          options: ['It is lighter than air and so stays above the contacts', 'It insulates and quenches arcs extremely well, so installations can be compact', 'It breaks down quickly in the air, so the operator saw no climate problem', 'The law prescribed SF6 for years in MV installations'],
+          answer: 'It insulates and quenches arcs extremely well, so installations can be compact',
+          why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
         {
           q: 'What does a typical ring main unit contain?',
-          options: ['One circuit breaker with its own relay for every house on the ring', 'A 150/10 kV transformer with its own busbar', 'Two cable panels for the ring and one transformer panel', 'Only the LV fuses for the outgoing street cables, nothing on MV'],
+          options: ['A row of panels, each with its own circuit breaker and relay, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'Only a transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
         },
@@ -604,7 +760,7 @@ export default {
         },
         {
           q: 'What do SF6-free MV alternatives typically use?',
-          options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Hydrogen gas under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
+          options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Another F-gas with a lower GWP, under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
           answer: 'Vacuum to interrupt the arc and dry air or solid insulation',
           why: 'Vacuum interrupters handle the arc; air or solid materials provide insulation.',
         },
@@ -675,6 +831,12 @@ export default {
           teach: [
             'Without automation, a technician drives from station to station, reads the indicators and switches by hand: one to two hours without power for most customers.\n\nDistribution automation means remote control and monitoring of the MV grid. Some secondary substations get a remote-controlled switch: a motor-driven load-break switch that the control room can open and close over a communication link. The operator sees where the fault is and switches in minutes.',
           ],
+          why: [
+            'A switch with a motor can be operated by a signal, without anyone having to go there. The operator sees through the link where the fault is and sends the order within minutes, while a technician first has to drive.',
+          ],
+          simpler: [
+            'Think of a barrier at a car park. Without remote control someone has to walk over to open it. With a button in the office it opens immediately. It saves time at substations the same way: the operator switches from the control room, without a drive.',
+          ],
           film: true,
           ask: ['r0'],
         },
@@ -684,6 +846,12 @@ export default {
           teach: [
             'A fault indicator lights up or sends a signal when fault current has passed it. Fault current flows from the source to the fault and no further, so the fault lies between the last indicator that saw it and the first that did not.\n\nIndicators that report to the control room save the drive to read them. Even without remote switching, that alone can save many minutes. How the control room handles the whole outage is in Grid operations and assets.',
           ],
+          why: [
+            'Fault current flows from the source to the fault and no further. Every indicator along the ring either saw that current or did not. The line between “seen” and “not seen” therefore points to the location of the fault.',
+          ],
+          simpler: [
+            'Think of wet footprints in a corridor. They lead up to the spot where someone stopped. Follow the trail and you see where it ends. Indicators show in the same way how far the fault current came, and so between which stations the fault sits.',
+          ],
           ask: ['r1'],
         },
         {
@@ -692,6 +860,12 @@ export default {
           teach: [
             'A self-healing ring goes one step further: the system locates the fault, opens the switches around it and closes the open point by itself, often within a minute. It needs reliable communication, accurate network data and well-tested logic, so operators introduce it step by step.\n\nExperts argue about trust: some control rooms want an operator to confirm each step; others let the logic run.',
           ],
+          why: [
+            'The system follows the same steps as an operator, but as fixed rules and without waiting for a person. From the indicators’ reports it knows where the fault is, so it can operate the right switches directly.',
+          ],
+          simpler: [
+            'Think of an autopilot. It notices by itself that something deviates and corrects immediately, without anyone stepping in. A self-healing ring does that in a fault: it finds the fault, switches around it and restores power. That is why you build it up step by step.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -699,6 +873,12 @@ export default {
           title: 'Key stations and the business case',
           teach: [
             'Automating every station is too expensive. Operators choose a few key stations per ring, often two or three, where a remote-controlled switch splits the ring into sections.\n\nThat is a business case: cost per station against fewer customer minutes, the number of customers off times the minutes they are off, and less driving. Dutch customers lose power for around 20 to 25 minutes a year on average through unplanned outages (about 23 in 2025: 23.4, Netbeheer Nederland), and the regulator links part of the operators’ income to quality.',
+          ],
+          why: [
+            'Every extra station divides the ring into smaller pieces, but the gain per station keeps shrinking while the cost stays the same. Most customer minutes are already saved with switches in the right places.',
+          ],
+          simpler: [
+            'Think of a long hiking route with benches. The benches in the right places help most, because without them every stretch is far too long. Every extra bench helps less and costs the same. That is how a grid operator picks key stations in the places where they pay off most.',
           ],
           example: {
             kind: 'worked',
@@ -712,6 +892,12 @@ export default {
           teach: [
             'On site you see a small cabinet in the station with a modem, a battery and the motor drive on the switch.\n\nTypical failures: batteries that are flat when needed, communication that drops during storms, network data that do not match reality. A sharp question: “Which rings cause the most customer minutes, and where would one remote switch help most?”',
           ],
+          why: [
+            'Remote control depends on a chain of parts: communication, power supply and motor. If a single link goes quiet, it does not work, precisely in a storm or fault, when you need it.',
+          ],
+          simpler: [
+            'Think of a smoke detector. It only works if its battery is full, and you only notice it was empty when there is a fire. A remote-controlled station is like that: the battery, the modem and the motor must work at the moment they are needed.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -719,8 +905,8 @@ export default {
       recall: [
         {
           q: 'A cable fault occurs on a ring of a few hundred customers. How does remote operation in key stations change the customer minutes?',
-          options: ['The customer minutes hardly change, because customers are back once the cable is repaired', 'Most customers are back in minutes instead of after one to two hours, so the customer minutes drop sharply', 'There are fewer faults, but the duration of a fault stays the same', 'The gain is for the customer next to the fault; the rest of the ring stays out just as long'],
-          answer: 'Most customers are back in minutes instead of after one to two hours, so the customer minutes drop sharply',
+          options: ['The customer minutes hardly change, because customers are back once the cable is repaired', 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply', 'There are fewer faults, but the duration of a fault stays the same', 'The gain is for the customer next to the fault; the rest of the ring stays out just as long'],
+          answer: 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply',
           why: 'The control room isolates the faulty section remotely, so most customers have power again in minutes instead of after one to two hours: far fewer customer minutes.',
         },
         {
@@ -731,13 +917,13 @@ export default {
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['It is forbidden by the regulator for stations that feed fewer than 500 homes', 'Remote-controlled switches do not work in a ring', 'Automation causes more outages than it prevents', 'The cost is too high; a few key stations per ring give most of the benefit'],
-          answer: 'The cost is too high; a few key stations per ring give most of the benefit',
+          options: ['The cost per station never outweighs the gain, in any station of the ring', 'Remote control only works in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          answer: 'It costs too much; key stations in the right places already give most of the benefit',
           why: 'Two or three switch points split the ring into sections that can be restored separately.',
         },
         {
           q: 'What does a self-healing ring do?',
-          options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the damaged cable section by itself, using a jointing robot', 'Prevents all faults by switching off cables that run too warm', 'Replaces the protection relays in the substation with software'],
+          options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
           answer: 'Locates, isolates and restores automatically, often within a minute',
           why: 'The system runs the switching steps itself instead of an operator.',
         },
@@ -803,6 +989,12 @@ export default {
           teach: [
             'An HV/MV substation steps high voltage, for example 150 kV, down to 10 or 20 kV for the MV feeders. Its heart on the MV side is the busbar: the thick conductor in a station that all incoming and outgoing circuits connect to.\n\nTransformers feed the busbar through their own breakers, the incomers; every feeder leaves through its own panel. A large station has its busbar in sections, so one fault or one job does not take everything out.',
           ],
+          why: [
+            'A busbar is a single electrical point: a fault on it hits everything connected to it. Dividing the busbar into sections keeps a fault or a job limited to one section.',
+          ],
+          simpler: [
+            'Think of a power strip with everything plugged into it. If it fails, everything fails. With separate power strips in different rooms a failure only affects part of the appliances. The sections of a busbar likewise limit the consequences of a fault or of maintenance.',
+          ],
           ask: ['r5'],
         },
         {
@@ -810,6 +1002,12 @@ export default {
           title: 'Bus coupler and switching station',
           teach: [
             'Two sections are joined by a bus coupler: a panel with a breaker that connects or separates them. Open, each section has its own transformer, which keeps the fault level down. Closed, both transformers share the load, and if one trips the other carries on.\n\nSome stations have a double busbar: two parallel busbars, so each feeder can be moved from one to the other, for maintenance without an outage. Between substation and ring, some operators have switching stations: MV-only stations with breakers that split long feeders.',
+          ],
+          why: [
+            'With the coupler open, two sections stand apart, each with its own sources. With it closed they are one electrical whole. That shares load and reserve, but also the fault current.',
+          ],
+          simpler: [
+            'Think of two halls with a sliding wall between them. An open bus coupler is the wall closed: each hall has its own audience and sound. A closed coupler is the wall open: the crowd spreads over both halls, but the noise from one hall is then heard in the other.',
           ],
           ask: ['r1'],
         },
@@ -819,6 +1017,12 @@ export default {
           teach: [
             'Everything that protects runs on DC from the station battery, often 110 V, with a charger on the AC supply. It feeds the relays, the trip coils that open the breakers, and the remote control link. That way the protection still works when a fault has taken the AC away, which is exactly when it is needed.\n\nThe battery is sized for hours of standing load plus the trip pulses at the end.',
           ],
+          why: [
+            'A fault can take away the AC voltage, exactly when the protection must work. A battery supplies DC voltage itself, even when the grid is gone. That is why everything that must switch hangs on it.',
+          ],
+          simpler: [
+            'Think of a torch in the drawer for a power cut. It works precisely when the lights go out, because it has its own battery. The station battery is likewise the protection’s own reserve light: relays and trip coils run on it when the AC voltage disappears.',
+          ],
           ask: ['r0', 'r2'],
         },
         {
@@ -826,6 +1030,12 @@ export default {
           title: 'Trip circuit and the failure chain',
           teach: [
             'A breaker only opens if its trip circuit, the wiring from relay to trip coil, is intact. A loose wire or a burnt coil shows nothing in normal service. Trip circuit supervision sends a small current through it all the time and alarms when it is broken.\n\nThe failure chain is quiet: battery flat or trip circuit broken, feeder fault, breaker does not open. Then the backup protection upstream trips the transformer incomer, and a whole busbar section is out instead of one feeder.',
+          ],
+          why: [
+            'A loose wire or burnt-out coil breaks the chain without anything changing. The supervision therefore keeps sending a small current through it, and an alarm follows as soon as that current stops.',
+          ],
+          simpler: [
+            'Think of a string of fairy lights. A loose piece of wire you only notice when you switch it on. With a small test light that keeps running along you see it immediately. Trip circuit supervision works like that: a small current keeps flowing along and raises an alarm when it stops.',
           ],
           example: {
             kind: 'faded',
@@ -841,14 +1051,20 @@ export default {
           teach: [
             'On site you see a separate battery room or cabinet, a charger with alarm lights, and relays that show “trip circuit healthy”. Many operators test batteries yearly with a load test.\n\nTypical failures: a charger alarm that has been on for weeks, batteries past their life, a trip circuit alarm switched off because it kept flickering. Experts argue about duplicating batteries and trip coils in MV stations; HV stations usually have two. A sharp question: “When was the station battery last load-tested, and who sees its alarms?”',
           ],
+          why: [
+            'An alarm from the battery or the trip circuit says the protection no longer works for certain, even if everything looks normal. Leaving the alarm on leaves you without certainty. That is why it needs an owner and a priority.',
+          ],
+          simpler: [
+            'Think of the story of the boy who kept crying “wolf”. Nobody was alarmed any more when a wolf really came. A charger alarm that stays on for weeks works like that: it seems ordinary by now, while it says the protection can no longer be trusted.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “The feeder breaker never got the trip. The station battery was gone, so the incomer took the whole section out.”',
       recall: [
         {
-          q: 'A storm takes the AC supply away from a substation. What must the station battery be sized for to keep the protection working then?',
-          options: ['The current of the customers on the busbar for the length of the outage', 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end', 'A few seconds, enough to open one breaker', 'Energy to restart the station after the outage'],
+          q: 'A grid operator sizes the station battery of a new substation. What must it be sized for?',
+          options: ['The current of the customers on the busbar for the length of a grid outage', 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end', 'A few seconds, enough to open one breaker as soon as a fault comes', 'Energy to restart the station after a grid outage'],
           answer: 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end',
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
         },
@@ -859,10 +1075,10 @@ export default {
           why: 'Closed, both sections and their transformers work together; the price is a higher fault level.',
         },
         {
-          q: 'Why does protection in a substation run on DC from a battery?',
-          options: ['So it works when a fault takes away the AC supply', 'Because relays measure DC currents more precisely than AC', 'Because breakers can only be opened by direct current', 'To save energy'],
-          answer: 'So it works when a fault takes away the AC supply',
-          why: 'Faults often take the AC supply away; the protection must work exactly then.',
+          q: 'A technician finds out which parts of a substation hang on the station battery. Which are they?',
+          options: ['The relays, the trip coils and the link for remote control', 'The power transformer and its cooling', 'The office computers of the control room', 'The meters with which the operator bills its customers'],
+          answer: 'The relays, the trip coils and the link for remote control',
+          why: 'The battery powers what has to work in a fault: relays, trip coils and remote control. The transformer and office equipment run on the ordinary supply.',
         },
         {
           q: 'What does trip circuit supervision detect?',
@@ -940,6 +1156,12 @@ export default {
           teach: [
             'The F-gas Regulation (EU) 2024/573 sets dates by voltage for putting new switchgear with F-gases into service. MV up to 24 kV: from 1 January 2026. Above 24 up to 52 kV: from 1 January 2030. HV from 52 up to 145 kV: from 2028, and above 145 kV (or above 50 kA) from 2032, for gases with a GWP of 1 or more.\n\nGWP, global warming potential, compares a gas with CO2 over 100 years: CO2 is 1, SF6 about 23,500.',
           ],
+          why: [
+            'The rules follow what is technically possible: good alternatives already exist for lower voltages, but not yet for the highest. That is why the ban date comes later as voltage rises and the device is heavier and harder to replace.',
+          ],
+          simpler: [
+            'Think of the ban on plastic straws. Where a good alternative exists, the ban starts earlier; for heavy uses where no good replacement exists yet, it follows later. The date for SF6 likewise rises with the voltage of the installation.',
+          ],
           ask: ['r1', 'r2', 'c1'],
         },
         {
@@ -947,6 +1169,12 @@ export default {
           title: 'The narrow exceptions',
           teach: [
             'The exceptions are narrow. Switchgear ordered (contract signed) before 11 March 2024 may still be installed, with proof. Extensions that avoid replacing a whole board, and repairs with the same gas and amount, are allowed.\n\nThe tender exemption: if a tender finds no or only one supplier of a suitable F-gas-free design, an F-gas with a GWP below 1,000 is allowed for two years. The operator informs the ILT, the Dutch environment and transport inspectorate, which must also hear of every new F-gas MV unit up to 24 kV.',
+          ],
+          why: [
+            'A ban with no exceptions would halt orders and projects already under way. The exceptions are narrow and require proof: what was already ordered, and what cannot be had anywhere else. That keeps the rule firm but workable.',
+          ],
+          simpler: [
+            'Think of a hand-in deadline for an assignment. Anyone who was already under way before the deadline, or can prove the material could not be had anywhere, gets an extension. Without proof the deadline simply applies. The exceptions to the ban work like that.',
           ],
           example: {
             kind: 'faded',
@@ -962,6 +1190,12 @@ export default {
           teach: [
             'The installed fleet may stay. But from 1 January 2035 servicing must in principle use recycled SF6: gas recovered from old equipment and cleaned, not newly made gas. So every unit taken out must be emptied by certified technicians, and the gas counted.\n\nFor a grid operator this is a decades-long programme: tens of thousands of SF6 units remain in service, while every new station is SF6-free.',
           ],
+          why: [
+            'The gas is sealed inside the installation, so what already stands only pollutes when it leaks. Tearing everything out would cost more than it gains. That is why the law mainly regulates maintenance and recovery: that keeps the gas inside.',
+          ],
+          simpler: [
+            'Think of an old refrigerator with coolant gas in it. As long as it stays sealed, the gas does no harm. Only when it is scrapped must someone remove the gas properly. Old SF6 installations are like that: they may stay, but the gas must stay inside and be returned properly.',
+          ],
           ask: ['r3'],
         },
         {
@@ -970,6 +1204,12 @@ export default {
           teach: [
             'The transition creates a mixed fleet: SF6, vacuum with dry air, solid-insulated, and old Magnefix in one region, often in one ring. Each type has its own operating steps, spare parts and training. More types means more chances of a wrong step.\n\nAlternatives differ too. Vacuum with dry air is larger at higher voltages; gas mixtures with fluoronitriles have a much lower GWP than SF6, but are still F-gases and so out for new MV up to 24 kV.',
           ],
+          why: [
+            'Each type has its own parts, operating sequence and safety rules. Whoever manages several types in one region has to remember and support all that difference. That is where the chance of a wrong action comes from.',
+          ],
+          simpler: [
+            'Think of a bunch of keys that look almost the same. The more different keys, the greater the chance you pick the wrong one. A region with many types of installation is like that: each type has its own steps, and a wrong step lies in wait.',
+          ],
           ask: ['r5'],
         },
         {
@@ -977,6 +1217,12 @@ export default {
           title: 'Order and register',
           teach: [
             'Experts argue about the order of replacement. Some say: only replace SF6 units at end of life, because their leak rate is low. Others say: first the leaking units and types with known issues, because one leak can equal tonnes of CO2.\n\nTypical failure: no reliable register of how much gas is where, so leaks and recovery cannot be checked. A sharp question: “Do we know, per station, how much SF6 is installed and how much we topped up last year?”',
+          ],
+          why: [
+            'You cannot see leaks: the gas is colourless and odourless, and a leak is small. Only a register of what was in and what was topped up shows the difference. Without a register there is nothing to measure against.',
+          ],
+          simpler: [
+            'Think of a society’s cash book. Whoever does not record what goes in and what comes out does not see that money is leaking away. An SF6 leak can only be found if you know per station how much gas should be there and what has been topped up.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1020,8 +1266,8 @@ export default {
         },
         {
           q: 'A region gets SF6 RMUs, vacuum types with dry air and old Magnefix types side by side in one ring. What becomes the biggest operational risk?',
-          options: ['Higher network losses, because each type has its own voltage drop', 'Lower availability of gas, because SF6 becomes scarce', 'A wrong operating step, because each type has its own steps, parts and training', 'A lower fault level on the busbar, because the types differ'],
-          answer: 'A wrong operating step, because each type has its own steps, parts and training',
+          options: ['Higher network losses, because each type has its own voltage drop', 'Lower availability of gas, because SF6 becomes scarce', 'A wrong operating step, because each type has its own steps and training', 'A lower fault level on the busbar, because the types differ'],
+          answer: 'A wrong operating step, because each type has its own steps and training',
           why: 'Each type has its own operating steps, spare parts and training. More types in one ring means more chance of a wrong step.',
         },
       ],
@@ -1085,6 +1331,15 @@ export default {
           teach: [
             'A protection system has three parts. Measuring transformers scale the real values down to safe, standard values: a current transformer (CT) of 400/1 A turns 400 A in the cable into 1 A; a voltage transformer (VT) turns 10 kV into about 100 V.\n\nA protection relay compares these values with its settings. When it decides there is a fault, it sends a trip signal, and the circuit breaker opens.',
           ],
+          why: [
+            'A relay cannot handle hundreds of amperes or tens of thousands of volts, so measuring transformers convert those real values into small, safe signals with a fixed ratio. The relay decides, and the breaker supplies the force.',
+          ],
+          whyMore: [
+            'A current transformer works like a transformer in reverse: the cable is one winding, the relay sits on another with many more turns. That makes the current on the relay side small. It must never be left open, because then the voltage rises dangerously high.',
+          ],
+          simpler: [
+            'Think of a map. A whole city fits on a sheet, because everything is drawn smaller in the same ratio. A measuring transformer does that with current and voltage: the relay sees a small picture of the real value and can safely work with it.',
+          ],
           film: true,
           ask: ['r0', 'c0'],
         },
@@ -1093,6 +1348,12 @@ export default {
           title: 'Overcurrent in two stages',
           teach: [
             'Overcurrent protection trips when the current stays above a set value for a set time. Usually there are two stages: a lower setting with a delay, for overload and distant faults, and a high setting that trips almost instantly for heavy short circuits close by.\n\nThe lower setting must sit above the highest normal load and below the lowest fault current: the current of a fault at the far end of the feeder.',
+          ],
+          why: [
+            'A cable tolerates a lot of current briefly and little current for long, because the heating depends on current and time. That is why a small overcurrent may wait, and a large short circuit must be cleared immediately.',
+          ],
+          simpler: [
+            'Think of your hand above a hot hob. You can bear a little warmth for a long time, but the hotter it gets, the faster you pull away. The stages of the relay do the same: a small overcurrent may go on for a while, a heavy short circuit must go immediately.',
           ],
           example: {
             kind: 'worked',
@@ -1106,6 +1367,15 @@ export default {
           teach: [
             'Earth-fault protection looks at current leaking to earth, measured as the sum of the three phase currents, which is zero when all is well.\n\nHow large that current gets depends on how the network’s star point, the common point of the three windings at the transformer, is earthed. Dutch MV networks differ: some earth it through a resistor, others through a coil, or not at all. With a coil or no earthing the current is small, so relays must be sensitive, often directional: seeing which way it flows.',
           ],
+          why: [
+            'In a healthy network the three phase currents cancel each other: together they are zero. If current leaks to earth, that sum no longer adds up. How large the leak gets depends on how the star point is earthed.',
+          ],
+          whyMore: [
+            'The earth-fault current closes through the star point and through the capacitance of the cables to earth. With a coil those two largely cancel, so little is left; a resistor instead lets a clear current flow.',
+          ],
+          simpler: [
+            'Think of a tour bus. You count everyone getting on, and at arrival the same number must get off. If the count does not match, someone wandered off along the way. Earth-fault protection measures like that: what the three phases send out must come back through those same phases.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1113,6 +1383,12 @@ export default {
           title: 'Settings and inverters',
           teach: [
             'Modern relays are digital: they also record events and fault currents, which helps after a trip. Settings are an engineering product with an owner and a version, like a drawing.\n\nA wrong setting causes either unwanted trips or, worse, no trip at all. When the network changes, the settings must be checked. The inverters of a solar or wind park feed some fault current of their own, which can hide part of a fault from a relay upstream.',
+          ],
+          why: [
+            'A relay does exactly what its setting says. A setting that is too strict trips for no reason, one that is too loose misses a real fault. When the network changes, the old settings no longer fit.',
+          ],
+          simpler: [
+            'Think of a motion sensor at a gate. Set too sensitive, it goes off for a cat; set too insensitive, it misses a real intruder. If the surroundings change, for example through a new hedge, you must set it again. A relay works like that.',
           ],
           ask: ['r3'],
         },
@@ -1122,16 +1398,22 @@ export default {
           teach: [
             'In the substation you see relays with small screens and LEDs in the panel doors, and test sockets where technicians inject current to check a relay. Many operators test relays every few years.\n\nExperts argue about how often digital relays, which check themselves, still need testing. Typical failure: a setting changed on site and never recorded. A sharp question: “Who owns these settings, and when were they last checked against the network?”',
           ],
+          why: [
+            'A relay sits behind a door and does nothing while all is well. Only testing shows whether it works in a fault. So technicians send current into it through test sockets to prove the chain responds.',
+          ],
+          simpler: [
+            'Think of an evacuation drill in an office. Nobody knows whether the alarm and the routes work until you really try, so you practise on purpose, with a fake alarm. A technician tests a relay in the same way: they feed in a fake fault from outside and watch whether everything responds.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “Check the relay settings after that solar park connects. The fault currents on that feeder have changed.”',
       recall: [
         {
-          q: 'Why is there a 400/1 A current transformer between the MV cable and the protection relay of a panel?',
-          options: ['It interrupts the fault when the current goes above 400 A', 'It amplifies the current, so the relay sees small leakage currents', 'It separates the cable from earth, so the relay stays without voltage', 'It scales the cable current down to a safe standard value for the relay'],
-          answer: 'It scales the cable current down to a safe standard value for the relay',
-          why: 'Instrument transformers scale the real values down to safe, standard values: a 400/1 A current transformer turns the cable current into a small current for the relay. The relay decides, the circuit breaker interrupts.',
+          q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
+          options: ['A relay only measures current, so the voltage is protected separately', 'The network voltage is too inaccurate for a relay to measure', 'The standard only allows a relay on direct voltage', 'Relays and the people around them must work with a safe standard value'],
+          answer: 'Relays and the people around them must work with a safe standard value',
+          why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
           q: 'Where must the lower overcurrent setting lie?',
@@ -1217,6 +1499,12 @@ export default {
           teach: [
             'Selectivity means that only the protection closest to the fault trips, so as few customers as possible lose power. Everything upstream, closer to the source, stays on.\n\nA fault in a low-voltage (LV) street cable should blow that cable’s fuse in the secondary substation, not the transformer’s MV fuse, and certainly not the feeder breaker in the substation.',
           ],
+          why: [
+            'A fault current runs through every device between source and fault, so any of them could trip. Only the device right next to the fault keeps the rest of the network on. That device must therefore react.',
+          ],
+          simpler: [
+            'Think of a bush with a diseased branch. You cut away that branch, not the whole bush, so the rest keeps growing. A fault is like that: only the protection closest to the fault may trip, otherwise far too much of the network goes out.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -1226,6 +1514,12 @@ export default {
           teach: [
             'Time grading is the most common method for relays. The relay closest to the fault is set fastest; each relay upstream waits a little longer. In Dutch MV grids, graded relays sit in substations, switching stations and large customer stations; ordinary secondary substations have none.\n\nThe extra delay per step is the grading margin, typically 0.3 to 0.4 s. It covers the breaker’s opening time, the relay’s small run-on after the current stops, and measuring tolerances.',
           ],
+          why: [
+            'Relays above one another cannot confer, but they can wait. The relay close to the fault is the fastest; every relay above waits just long enough to let the one below do its job.',
+          ],
+          simpler: [
+            'Think of a school where every class has its own teacher. A pupil with a problem goes to their own teacher. Only if that teacher is absent do they walk on to the teacher above. Every relay likewise waits just long enough for the relay below to have done its job.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1233,6 +1527,12 @@ export default {
           title: 'Backup and its price',
           teach: [
             'Time grading also gives backup protection: if the nearest breaker fails to open, the next one upstream still clears the fault, just later and with more customers off.\n\nThe price is speed: the relay nearest the source waits longest, while faults there carry the highest current. Experts argue how far to push this; relays that talk to each other over a communication link can trip faster without losing selectivity.',
+          ],
+          why: [
+            'A breaker can fail: a relay, battery or mechanism can let you down. If a second relay higher up waits slightly longer, the fault is cleared anyway. The price is that this relay waits longer.',
+          ],
+          simpler: [
+            'Think of a skydiver with a reserve parachute. If the main canopy does not open, they pull the reserve: the landing is later and riskier, but they still reach the ground safely. Backup protection works like that: the next breaker up still does the job, but later.',
           ],
           ask: ['r0', 'r3'],
         },
@@ -1242,6 +1542,14 @@ export default {
           teach: [
             'Fuses are graded by size and by their time-current curve: a graph of how fast a fuse or relay trips at each current. For general-purpose LV fuses of the same type, a rule of thumb is that the upstream fuse should be at least about 1.6 times the rating of the downstream one.\n\nBetween a station’s MV fuse and its LV fuses, engineers compare the curves to make sure the LV fuse goes first.',
             'Without selectivity, a small fault becomes a big outage: one bad street cable takes out a whole ring of 2,000 customers. Selectivity can also break when the network changes: a new feed point, a cable section moved to another ring, or larger fuses fitted “because they kept blowing”.\n\nA sharp question after a large outage: “Which device should have cleared this fault, and why didn’t it?”',
+          ],
+          why: [
+            'Two fuses in series get the same fault current. The smaller one melts first, but only if the larger one is clearly heavier. If they are too close, their time curves overlap and both melt.',
+            'Every fuse is matched to what its cable can take. A larger one is a fuse that melts later, so the fuse higher up blows first and a larger part of the network goes out.',
+          ],
+          simpler: [
+            'Think of two alarm clocks. If you set them to almost the same time, you do not know which one rings first; you need a clear gap to be sure which goes ahead. Fuses must likewise differ enough, so that the smaller one always blows first.',
+            'Think of a weak link in a chain. It breaks first and so protects the rest. Replace it with a stronger one and the chain breaks somewhere else, where the damage is bigger. It works like that with fuses that are made a size bigger again and again.',
           ],
           example: {
             kind: 'worked',
@@ -1254,7 +1562,7 @@ export default {
       recall: [
         {
           q: 'A relay higher up in the grid, closer to the source, is set slower than the relay below it. What is the price of that?',
-          options: ['Faults close to the source, with the highest fault current, are cleared the slowest', 'The relay at the source trips before the fault is there', 'The backup protection falls away, so a fault is no longer cleared', 'The time step must get smaller the higher the relay sits'],
+          options: ['Faults close to the source, with the highest fault current, are cleared the slowest', 'The relay at the source trips before the fault has arrived there, so too early', 'The backup protection falls away, so a fault in the network is no longer cleared', 'The time step must get smaller the higher up a relay sits'],
           answer: 'Faults close to the source, with the highest fault current, are cleared the slowest',
           why: 'Each step up adds a time step, so the relay nearest the source waits the longest, while faults there have the highest current. That is the price of time grading.',
         },
@@ -1266,13 +1574,13 @@ export default {
         },
         {
           q: 'Why is fitting a larger fuse “because it kept blowing” risky?',
-          options: ['Larger fuses cost more and the budget is tight', 'It can break selectivity so an upstream fuse blows first', 'Larger fuses do not fit in the standard fuse holders in the station', 'A larger fuse lowers the voltage for all the homes on that cable'],
+          options: ['A larger fuse trips faster, so far too much of the network goes out', 'It can break selectivity so an upstream fuse blows first', 'A larger fuse raises the fault level on the feeder, so relays upstream step in', 'A larger fuse makes the voltage drop for the customers on that cable'],
           answer: 'It can break selectivity so an upstream fuse blows first',
           why: 'Then a fault takes out many more customers, and the cause stays hidden.',
         },
         {
           q: 'What is the backup function of time grading?',
-          options: ['It stores energy for restarting the station after an outage', 'It restores the supply automatically within a minute', 'If the nearest device fails, the next one upstream still clears the fault', 'It doubles the fault current, so that all the fuses downstream blow faster'],
+          options: ['It reports the fault to the control room, so that a technician can come', 'It restores the supply automatically within a minute', 'If the nearest device fails, the next one upstream still clears the fault', 'It trips the whole feeder immediately, so that the fault cannot run on'],
           answer: 'If the nearest device fails, the next one upstream still clears the fault',
           why: 'The upstream relay is set slightly slower, so it acts as backup.',
         },
@@ -1341,6 +1649,12 @@ export default {
           teach: [
             'How big is a fault current? The international method is IEC 60909. Its core is Ohm’s law: the initial short-circuit current, the fault current in the first cycles, equals the source voltage divided by everything between the source and the fault.\n\nIn formula: current = c × U / (1.73 × Z), with U the network voltage and Z the short-circuit impedance, the total opposition to current of grid, transformer and cable up to the fault, in ohms.',
           ],
+          why: [
+            'A fault current is a matter of voltage against resistance: the higher the source voltage and the lower the impedance up to the fault, the more current. There is nothing more: every calculation builds on that one law.',
+          ],
+          simpler: [
+            'Think of a sledge on a hill. The steeper the slope, the faster it goes, and the softer the snow, the slower. A fault current is like that: the voltage is the steepness, and everything between source and fault is the soft snow that slows the current.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1348,6 +1662,12 @@ export default {
           title: 'Maximum and minimum fault current',
           teach: [
             'The voltage factor c covers the fact that the voltage before a fault can be higher or lower than nominal. For MV, IEC 60909 uses c = 1.1 for the maximum fault current and c = 1.0 for the minimum.\n\nThe maximum, with all sources on and c = 1.1, sizes switchgear and cables. The minimum fault current, with the weakest source arrangement and the fault at the far end, checks that protection still trips, often for a two-phase fault: about 87% of the three-phase value.',
+          ],
+          why: [
+            'The voltage in a network is never exactly nominal. For the maximum fault current you assume the highest voltage that can occur, for the minimum the lowest. That is why the factor is larger for the maximum.',
+          ],
+          simpler: [
+            'Think of planning a trip. For the quickest arrival you assume an empty road, for the slowest a busy road. You calculate the fault current the same way: for the highest case all sources and the highest voltage, for the lowest the weakest sources and the lowest voltage.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -1357,6 +1677,12 @@ export default {
           teach: [
             'The impedances come from the nameplates. A transformer’s impedance is given as a percentage, uk: the share of its rated voltage needed to drive rated current through a short circuit. A 40 MVA transformer with uk = 12% delivers, behind a strong grid at 10 kV, about 333 MVA, roughly 19.2 kA. A higher uk limits the fault level more, but drops more voltage.',
           ],
+          why: [
+            'A transformer has internal windings that hold back current, and uk measures how much. A higher uk means more opposition, so less fault current. That same opposition also gives more voltage drop under ordinary load.',
+          ],
+          simpler: [
+            'Think of a coffee filter. The denser the paper, the less coffee passes through at a time, even if you pour a lot of water. A transformer with a high uk is such a dense filter: it lets less current through in a fault, but also holds some back in normal use.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1365,6 +1691,12 @@ export default {
           teach: [
             'The HV grid behind the transformer adds a small impedance; cables add impedance per kilometre, so the fault current drops along a feeder. Generators and large motors add fault current; inverters add only a little, typically 1 to 1.5 times their rated current.\n\nA real study adds the impedances as complex numbers in software such as Vision or PowerFactory. Adding the plain values by hand gives a quick estimate, good enough to see whether a question is close.',
           ],
+          why: [
+            'Every kilometre of cable adds opposition, so the fault current gets smaller the further away the fault is. Generators and motors keep spinning for a moment and feed the fault, while inverters cut their own current quickly.',
+          ],
+          simpler: [
+            'Think of the sound of a loudspeaker. The further you stand from it, the softer you hear it; the fault current falls along the feeder in the same way. A spinning generator is an extra loudspeaker joining in, an inverter a small unit that turns itself down.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -1372,6 +1704,12 @@ export default {
           title: 'The fault level for customers',
           teach: [
             'Grid operators give customers the fault level at their connection; customers need it to choose their own switchgear and to set their main protection. The value changes as the grid changes, so a value from ten years ago may be wrong.\n\nExperts argue about which source arrangements to count for the minimum: a rare situation can push the minimum so low that settings become hard. A sharp question: “Is this the maximum or the minimum fault current, and with which sources on?”',
+          ],
+          why: [
+            'The value depends on the network at that moment: which sources are on and which couplers are closed. If the network changes, the value changes, so an old figure is a snapshot of the past.',
+          ],
+          simpler: [
+            'Think of a weather forecast from long ago. It was right then, but anyone using it today dresses for the wrong weather. A fault level from the grid operator works like that: it describes the network at that moment, and the network changes.',
           ],
           example: {
             kind: 'faded',
@@ -1460,10 +1798,10 @@ export default {
       title: 'Protection in a grid full of solar parks',
       pre: [
         {
-          q: 'A fault occurs on feeder A. A solar park on the healthy feeder B, next to it, feeds current into the fault through the substation busbar. What can happen on feeder B?',
-          options: ['Nothing; a healthy feeder never trips', 'The solar park switches feeder A off by itself, at once', 'Its relay sees the park’s current and trips too', 'The fault current on B helps feeder A to clear faster'],
-          answer: 'Its relay sees the park’s current and trips too',
-          why: 'This is sympathetic tripping: a non-directional relay on B sees fault current flowing out of the park and trips a healthy feeder.',
+          q: 'Protection of an MV feeder is built for current flowing from the substation to the customers. What changes when a solar park is connected to that feeder?',
+          options: ['Nothing: the park is just an extra customer and draws current', 'The fault current grows, so relays trip faster', 'Current can also flow the other way, so a relay can misread a fault', 'The feeder gets a higher voltage, so the relays must be recalibrated'],
+          answer: 'Current can also flow the other way, so a relay can misread a fault',
+          why: 'A park feeds current into the network, so the current on the feeder can also flow from the customer towards the substation. Protection that expects one direction can then misread a fault or miss it.',
         },
       ],
       parts: [
@@ -1473,6 +1811,14 @@ export default {
           teach: [
             'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat raises three classic problems: protection blinding, sympathetic tripping and islanding. Each is a reason to redo the protection study when a large generator connects.',
             'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may drop below its setting and not trip, or trip late.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. The usual fix is directional overcurrent protection, which only trips for current flowing out to the fault.',
+          ],
+          why: [
+            'A relay only looks at the current that passes through it. If a source sits halfway along the feeder, part of the fault current bypasses the relay or even flows backwards. That is where the problems come from.',
+            'A relay sees how much current passes, not where it is going, unless it is directional. Current heading for a fault on another feeder then looks like a fault of its own. Direction supplies the difference.',
+          ],
+          simpler: [
+            'Think of a doorman who only counts the people walking in. If people also come in through a side entrance, or walk back out, the count no longer adds up. Protection normally looks at current in the same way, flowing in one direction only.',
+            'Think of a wind gauge that only measures wind force. It says that it is blowing, not from where. With a wind vane added you also know whether the wind comes from the left or the right. A directional relay is such a gauge with a vane: it sees the current and the direction.',
           ],
           example: {
             kind: 'faded',
@@ -1488,6 +1834,12 @@ export default {
           teach: [
             'Islanding: the feeder breaker opens, but the park keeps a piece of grid live on its own. That endangers crews who expect it to be dead and can damage equipment when the breaker closes again out of step.\n\nLoss-of-mains protection detects this from voltage and frequency, or from a signal from the substation, and switches the park off within seconds.',
           ],
+          why: [
+            'A park can keep a piece of network energised by itself, even though the breaker is open. Without the grid to keep in step with, voltage and frequency drift, and that is what the loss-of-mains protection measures.',
+          ],
+          simpler: [
+            'Think of an island cut off at high tide. Its residents may still have light from their own generator, while the rescue crew on the shore thinks everything is dark. A park keeps part of the network energised in the same way while crews think it is dead.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1495,6 +1847,12 @@ export default {
           title: 'Fault ride-through',
           teach: [
             'The opposite demand is fault ride-through: European grid code rules (NC RfG, in the Netherlands through the System Code Electricity) require larger generators to stay connected during a short voltage dip caused by a fault elsewhere, so a single fault does not throw hundreds of megawatts off the grid.\n\nSo the park must stay on for a dip, but go off for a real island. Getting both right is careful setting work.',
+          ],
+          why: [
+            'In a fault elsewhere the voltage dips briefly over a large area. If all generators then trip together, a lot of power vanishes suddenly and the network is thrown off balance. They must sit out the dip.',
+          ],
+          simpler: [
+            'Think of a rowing crew rocked by a brief wave. If they keep rowing, the boat holds its course. If they all stop at the same moment, the boat stalls and may even tip. A brief voltage dip is the same: the generators must keep rowing.',
           ],
           ask: ['r3'],
         },
@@ -1504,6 +1862,12 @@ export default {
           teach: [
             'Inverters typically feed only about 1 to 1.5 times their rated current into a fault, far less than a rotating generator. So fault currents shift only a little, but in ways that matter at the margins.\n\nIn practice a connection request for a park includes a protection study; settings change; relays get replaced by directional ones. Experts argue about adaptive protection that changes settings with the situation. A sharp question: “Was the protection study redone for this park, and who checked the neighbouring feeders?”',
           ],
+          why: [
+            'An inverter supplies little fault current, but its influence lies at the edges: a small difference can make a relay just react or just not. That is why each connection needs a new study rather than a rule of thumb.',
+          ],
+          simpler: [
+            'Think of a balance with a very small weight added. If it is far out of balance, it makes no difference; if it hangs on the edge, it tips because of it. An inverter is like that: small, but for a relay that sits on the edge it does count.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -1511,8 +1875,8 @@ export default {
       recall: [
         {
           q: 'The breaker of an MV feeder opens, but the solar park on it keeps a piece of grid energised. What is the danger, and what prevents it?',
-          options: ['The relay sees too little fault current; directional protection prevents that', 'The park trips itself on a dip; fault ride-through prevents that', 'The feeder stays energised while crews expect it dead; loss-of-mains protection trips the park', 'The park draws too much current from the grid; a larger fuse prevents that'],
-          answer: 'The feeder stays energised while crews expect it dead; loss-of-mains protection trips the park',
+          options: ['The relay sees too little fault current because the park feeds in; directional protection prevents that', 'The park trips itself on a brief dip; fault ride-through prevents that', 'The feeder stays energised while crews think it dead; loss-of-mains protection trips the park', 'The park draws too much current from the grid; a larger fuse in the panel prevents that'],
+          answer: 'The feeder stays energised while crews think it dead; loss-of-mains protection trips the park',
           why: 'Islanding endangers crews who expect it to be dead, and can damage equipment. Loss-of-mains protection recognises the island and trips the park within seconds.',
         },
         {
@@ -1596,6 +1960,12 @@ export default {
           teach: [
             'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a known live source just before use. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
           ],
+          why: [
+            'Each rule closes a different gap: isolating removes the source, locking keeps it away, testing proves it, earthing catches what still gets in and screening covers what is still live.',
+          ],
+          simpler: [
+            'Think of a diver checking their kit before going into the water: air on, hoses tight, regulator tested, spare ready. Each check catches something different that can go wrong, and none replaces another.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -1603,6 +1973,12 @@ export default {
           title: 'What each rule covers',
           teach: [
             'Each rule covers a real failure: switching the wrong panel; someone switching back on; a back-feed, power coming in from the other side, from a generator, solar panels or another ring; induced or leftover voltage; a live part within reach.\n\nEarthing only comes after verifying dead: earthing a part that is still live causes a short circuit and an arc at the worker. Skipping a step because “it’s definitely off” is how serious accidents happen.',
+          ],
+          why: [
+            'Back-feed, induction or trapped charge do not come through the switch you opened. Earthing and short-circuiting give that voltage a path of very low resistance to earth, so it cannot charge the part and the protection trips.',
+          ],
+          simpler: [
+            'A plumber closes the main valve and still opens a pipe to see whether water comes out, because another supply can still fill the line. Only when they have seen that do they start sawing.',
           ],
           ask: ['r3'],
         },
@@ -1612,6 +1988,12 @@ export default {
           teach: [
             'In the Netherlands, NEN 3140 applies these rules to low-voltage installations, up to 1,000 V AC or 1,500 V DC, and NEN 3840 to higher voltages, so MV and HV. Both build on NEN-EN 50110; grid operators add sector rules on top (BEI, for LV and HV).\n\nThe key roles: the IV, the person in control of the installation, who is responsible for its safe operation and gives permission for work on it; and the WV, the person in control of the work, who leads one job on site.',
           ],
+          why: [
+            'The standards split by voltage because the danger and the approach differ: on MV and HV a fault is heavier and the work more complex. Both share the basis of EN 50110, so the five rules are the same everywhere.',
+          ],
+          simpler: [
+            'Think of a swimming pool: there are general rules for all pools and on top of those the house rules of each pool. The standard gives the base, and the network operator adds what fits its own work.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1620,6 +2002,12 @@ export default {
           teach: [
             'A VP, a skilled person, has the training and experience to judge the electrical risks; a VOP, an instructed person, has been taught enough for specific tasks. Everyone else is a layperson.\n\nThe employer gives each person a written appointment for a role, specific work and specific installations, after checking their competence. Skill alone does not let you work as a VP; the written appointment does. As a consultant you are a layperson: you enter only with a qualified person and touch nothing.',
           ],
+          why: [
+            'Skill is a judgement of what someone can do, the appointment records what they may do here. The employer links the two, so nobody works outside what has been assessed.',
+          ],
+          simpler: [
+            'A welder with a good diploma may not yet make every weld on a pressure vessel: the company appoints them for this kind of work, after checking what they can really do. The paper makes the work allowed, not the diploma alone.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1627,6 +2015,12 @@ export default {
           title: 'Safety on site',
           teach: [
             'On site you see warning signs on the station door, padlocks and tags on switches, earthing sets clamped onto the conductors, and crews in arc-rated clothing.\n\nTypical failures: an appointment that expired, a switching step done from memory, a tester not checked. Experts argue how often appointments should be reassessed; many firms do it every few years. A sharp question: “Who is the IV here, and who is the WV for this job?”',
+          ],
+          why: [
+            'An expired appointment or a skipped check works like a missing link: nothing happens until the situation demands it. That is why on site you look for proof, not for assumptions.',
+          ],
+          simpler: [
+            'A roofer on the edge of a roof clips on their harness before walking. A forgotten hook you only notice in the fall. A skipped step works the same: the gap stays invisible until it goes wrong.',
           ],
           example: {
             kind: 'worked',
@@ -1650,14 +2044,14 @@ export default {
           why: 'First isolate, then make sure it stays isolated, then prove it is dead. Only then earth and short-circuit.',
         },
         {
-          q: 'Under NEN 3140, what allows a skilled technician to work on an installation as a VP?',
-          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'Passing the yearly safety quiz with a high enough score', 'A written appointment by the employer for specific work'],
-          answer: 'A written appointment by the employer for specific work',
+          q: 'In the Netherlands, what allows a skilled technician to work on an installation as a VP?',
+          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'The judgement of colleagues that the technician does it well', 'A written appointment by the employer'],
+          answer: 'A written appointment by the employer',
           why: 'Training and experience are needed, but the employer’s written appointment is what makes someone a VP for that work.',
         },
         {
           q: 'Why earth and short-circuit after verifying it is dead?',
-          options: ['It is faster than measuring again before every step', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'It is only required on low-voltage installations, never on MV cables'],
+          options: ['It is faster than measuring again at every step of the work', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'Because the control room can then switch the cable back on automatically'],
           answer: 'To protect against a back-feed or someone switching on by mistake',
           why: 'If voltage returns, the earth carries it away and the protection trips.',
         },
@@ -1726,6 +2120,12 @@ export default {
           teach: [
             'Rule 3, verify dead, looks different on MV than on LV. You cannot hold a small tester against a 10 kV conductor inside a sealed RMU. So most MV switchgear has a voltage detecting system: built-in capacitive sensors per phase with sockets or lamps on the front, standardised in IEC 61243-5.\n\nThe technician first checks the indicator itself, with a test unit or on a panel known to be live, then reads all three phases of the cable to be earthed.',
           ],
+          why: [
+            'A live conductor charges a sensor through a small capacitance, which gives a signal without touching. That only works if the sensor is intact, so you test the indicator beforehand on a known live panel.',
+          ],
+          simpler: [
+            'A sight glass on the side of a tank shows how much is inside, without opening the lid. A voltage detecting system does that for voltage in a closed cabinet. But a broken glass also reads empty, so you check the glass itself.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1733,6 +2133,12 @@ export default {
           title: 'The voltage detector',
           teach: [
             'Where conductors are open, as in older air-insulated panels or at a cable end, the technician uses a voltage detector: a portable tester on an insulating stick, for the right voltage, proven on a live part just before and after use.\n\nOperators’ rules say which indicator counts as proof. A dark lamp alone does not: it can also mean a failed lamp or sensor.',
+          ],
+          why: [
+            'A tester that stays dark can do so because there is no voltage or because it is broken. By testing it just before and after on a known live source, you prove it worked during the measurement.',
+          ],
+          simpler: [
+            'A fever thermometer that shows nothing says little if you do not know whether it works. You hold it in warm water and only then measure. The same goes for a voltage detector: test it on a known source, and only then on the part.',
           ],
           ask: ['r1'],
         },
@@ -1742,6 +2148,12 @@ export default {
           teach: [
             'Then rule 4. In a modern RMU the earthing switch does it: interlocked with the load-break switch, so it can only close when the cable switch is open. Earthing switches with a making capacity (class E1 or E2 in IEC 62271-102) can close onto a live cable a few times; class E0 cannot.\n\nAt the work location itself, such as an opened cable in a trench, the crew adds an earthing set: portable clamps and cables that connect all three phases to each other and to earth, visible on site.',
           ],
+          why: [
+            'The earthing switch shorts the cable to earth, so that voltage which still gets in finds a path of very low resistance. Because of the interlock it can only close when the cable switch is open.',
+          ],
+          simpler: [
+            'A lightning rod gives the discharge a thick, short route to the ground, so it does not search through the roof and walls. Earthing does that for unexpected voltage: the current takes the path of least resistance.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1750,6 +2162,12 @@ export default {
           teach: [
             'An earthing set must be rated for the fault level at that spot, in kA for a stated time: if someone switches on by mistake, it must carry the fault current until the protection trips, without melting. A set rated below the fault level can burn through exactly when it is needed.\n\nLong cables that run parallel to live ones can carry induced voltage, pushed in by the magnetic field of the live cable. That is why both ends are earthed, and earths stay on until everyone is clear.',
           ],
+          why: [
+            'In a fault the full fault current flows through the earthing set until the protection trips. That current heats the cables and pulls the clamps apart with great force; if the set is too light, it melts or breaks.',
+          ],
+          simpler: [
+            'A plank someone has to walk over you choose for the heaviest weight that can come onto it, not for an ordinary situation. A plank that is too weak breaks exactly when someone is standing on it.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -1757,6 +2175,12 @@ export default {
           title: 'Earthing in practice',
           teach: [
             'On site you see technicians plug a tester into the sockets of each phase, earthing sets in labelled bags with their kA rating, and a board in the station listing where earths are applied. Typical failures: an indicator taken as proof without checking it, a set too light for a station near a substation, an earth left on when the cable is switched back in.\n\nA sharp question: “How do you prove this cable is dead here, and is the earthing set rated for the fault level of this station?”',
+          ],
+          why: [
+            'Each question on site checks a link where proof may be missing: does the indicator work, how much current can come here, and is an earth still on. If any of these goes wrong, safety fails invisibly.',
+          ],
+          simpler: [
+            'Before you climb a ladder, you look at the feet, the rungs and whether it is made for your weight. Earthing works the same: you see that the set fits the spot before you trust it.',
           ],
           example: {
             kind: 'worked',
@@ -1787,7 +2211,7 @@ export default {
         },
         {
           q: 'Why are both ends of a dead cable earthed, even when only one end could be switched on?',
-          options: ['It halves the fault current that flows in each earthing set', 'It makes the right cable easier to identify in the trench later', 'Induced voltage from parallel live cables can appear on it', 'NEN 3840 only counts earths fitted in pairs'],
+          options: ['It halves the fault current that flows in each earthing set', 'A single set has too much resistance over a long cable to carry the fault', 'Induced voltage from parallel live cables can appear on it', 'It lets the protection in the substation see and measure the earth'],
           answer: 'Induced voltage from parallel live cables can appear on it',
           why: 'A long dead cable next to live ones can pick up voltage; earths at both ends keep it at earth potential.',
         },
@@ -1803,10 +2227,10 @@ export default {
           why: 'On a closed RMU you use the detecting system, on open conductors the voltage detector, on site the earthing set, and induced voltage is why both ends are earthed.',
         },
         {
-          q: 'The 10 kV parts of a closed RMU sit inside the cabinet. How does a technician prove the cable dead there?',
-          options: ['With a small tester held against the conductor', 'By waiting a minute after isolating and then earthing', 'With the built-in voltage detecting system, checked first, on all three phases', 'By closing the earthing switch: that shows whether there is voltage'],
-          answer: 'With the built-in voltage detecting system, checked first, on all three phases',
-          why: 'You cannot hold a small tester against a 10 kV conductor in a closed RMU. So you use the built-in voltage detecting system, which you check yourself first, and read all three phases.',
+          q: 'Why does MV equipment have a built-in voltage detecting system?',
+          options: ['A tester does not measure accurately enough at 10 kV', 'The system closes the earthing switch itself once the cable is dead', 'The conductors are inside a closed cabinet, so a small tester cannot reach them', 'The interlock only releases when the system indicates voltage'],
+          answer: 'The conductors are inside a closed cabinet, so a small tester cannot reach them',
+          why: 'In a closed cabinet a small tester cannot touch the conductor. That is why fixed capacitive sensors are built in, showing per phase whether there is voltage.',
         },
       ],
       practice: [
@@ -1860,6 +2284,12 @@ export default {
           teach: [
             'Dutch grid operators share their sector rules: BEI-BHS for high voltage, which in practice means MV and up, and BEI-BLS for low voltage. They turn NEN 3840 and NEN 3140 into one way of operating and one appointment policy for the whole sector, so a contractor’s crew works the same way at Liander, Stedin or Enexis.\n\nEach operator adds its own supplements on top. TenneT, for example, adds rules for its offshore platforms.',
           ],
+          why: [
+            'Shared sector rules make working method and appointment the same for all network operators. A contractor then does not have to relearn at each operator what an action means, and errors from confusion decrease.',
+          ],
+          simpler: [
+            'A football league has shared rules of the game for all clubs, with each club having its own house rules. That way a referee can whistle anywhere without having to relearn how the game works.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1868,6 +2298,12 @@ export default {
           teach: [
             'Not every action needs an appointment. Under NEN 3840, an operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Pressing a push button on a remote control desk is not such an action.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
           ],
+          why: [
+            'The appointment follows the danger of the action: whoever racks out a circuit breaker stands close to energy that is released in a fault. A button at a distance has no such exposure.',
+          ],
+          simpler: [
+            'A circular saw you use only after training, while anyone may pick up a screwdriver. The difference lies in what happens when someone makes a mistake, not in how often you use the tool.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1875,6 +2311,12 @@ export default {
           title: 'Handover and handback',
           teach: [
             'The core of safe work is the handover. The IV, or the control room on his behalf, makes the work location safe and hands it to the WV: in writing, naming what is switched off, where the locks and earths are, and where the safe area ends.\n\nAt the end the WV hands back: everyone clear, work earths off, tools out. Only then may the IV switch back on. Two jobs on one section mean two handovers, and switching back waits for both.',
+          ],
+          why: [
+            'A single person responsible at a time prevents two people from thinking the other has it covered. The written handover records what is safe, and the handback proves nobody is left in the area before it is energised again.',
+          ],
+          simpler: [
+            'In a relay the baton passes from hand to hand in a zone: only when the outgoing runner lets go and the new one holds it is the exchange done. The IV hands the work site over in the same way, and back later.',
           ],
           example: {
             kind: 'faded',
@@ -1890,6 +2332,12 @@ export default {
           teach: [
             'Instructions by phone or radio follow a repeat-back: the receiver repeats the instruction word for word, the sender confirms, and only then is it carried out and reported done. It catches the wrong station number or the wrong switch before it is too late.\n\nIn a large organisation the IV role is split: per region, per installation type, per shift. NEN 3840 asks that split only where it is needed, because every boundary between two IVs is a place where something can fall between them.',
           ],
+          why: [
+            'By repeating an order back word for word the receiver shows what they actually heard. The sender hears a garble, such as a wrong station number, immediately and can correct it before anything is switched.',
+          ],
+          simpler: [
+            'A waiter repeats the order at the table, so you hear whether it was written down correctly. A wrong order is caught at the table this way, not only when the plate sits in the kitchen.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1897,6 +2345,12 @@ export default {
           title: 'Handovers in practice',
           teach: [
             'In practice you see handover forms, more and more in an app, earth registers in the station, and control room staff who insist on the exact repeat-back. Typical failures: a verbal handover only, a second crew starting on a handover meant for the first, a section switched back while a work earth was still on.\n\nExperts argue whether digital handovers make work safer or tempt people to click through. A sharp question: “Show me the handover for this job: what does it say is safe, and who handed it back?”',
+          ],
+          why: [
+            'A form is only safe if it matches the situation on site. That is why for every job you ask for the form: what is on it has been made safe, and what is missing has not.',
+          ],
+          simpler: [
+            'Before a trip you go through a packing list: what is on it is in the bag, and what is missing you notice. A handover form works like that: it forces you to name every point before anyone leaves.',
           ],
           ask: ['r4'],
         },
@@ -1916,14 +2370,14 @@ export default {
           why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action.',
         },
         {
-          q: 'What must happen before the IV switches a section back on after work?',
-          options: ['The control room checks the weather', 'Every WV has handed back: crew clear, earths off', 'The planner closes the job in the system', 'The crew phones all the customers on the section'],
-          answer: 'Every WV has handed back: crew clear, earths off',
-          why: 'Only a handback from each WV shows that nobody is still working on the section and the work earths are off.',
+          q: 'What does the written handover from the IV to the WV contain?',
+          options: ['The name of the technician repairing the cable and the planning of the job', 'What is switched off, where the locks and earths are and where the safe area ends', 'The switching plan of the whole network and the result of the last inspection', 'The voltage values the control room measures at that moment'],
+          answer: 'What is switched off, where the locks and earths are and where the safe area ends',
+          why: 'The handover records what has been made safe: what is switched off, where the locks and earths are and where the safe area ends.',
         },
         {
           q: 'Why does NEN 3840 ask to split the IV role only where it is needed?',
-          options: ['Because one IV is cheaper than several IVs', 'Because the law allows only one IV per company or site', 'Because an IV may not work in shifts', 'Because every boundary between IVs is a gap risk'],
+          options: ['Because more IVs cost more consultation, which makes operations dearer', 'Because a split role does not fit the appointment by the employer', 'Because the operator then has to keep track of more appointments', 'Because every boundary between IVs is a gap risk'],
           answer: 'Because every boundary between IVs is a gap risk',
           why: 'Where two people share responsibility for one installation, something can fall between them.',
         },
@@ -1991,6 +2445,12 @@ export default {
           teach: [
             'A large customer, such as a factory, hospital or data centre, often has its own MV installation: a customer station with its own switchgear, transformers and cables behind the grid connection. The ownership boundary, set in the connection agreement, divides it: on one side the grid operator’s equipment, on the other the customer’s.\n\nBehind that boundary the customer is owner and responsible. Under NEN 3840 that means an IV for the installation, often an external IV hired from a service company when the firm has no MV expertise itself.',
           ],
+          why: [
+            'The network operator can only manage what it owns and knows. That is why the connection agreement records where its responsibility ends, and the customer behind it must appoint someone to operate the installation safely.',
+          ],
+          simpler: [
+            'The delivery person stops at the letterbox: what lies inside is yours. The ownership boundary works the same: beyond that line you are the owner and so also the one who must see that it stays safe.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1999,13 +2459,25 @@ export default {
           teach: [
             'The grid operator sets requirements at the boundary. The most important is the main protection: the customer’s incoming breaker with relays that must trip faster than the operator’s feeder breaker, so a fault in the factory does not take the feeder out. That is selectivity across the boundary.\n\nIf the operator’s relay trips at 0.7 s, and the grading margin is 0.3 s, the customer’s main protection must trip within 0.4 s.',
           ],
+          why: [
+            'By setting the customer’s main protection faster than the network operator’s relay, a fault in the factory trips before the feeder reacts. The difference in time is the time step.',
+          ],
+          simpler: [
+            'In a shopping centre a short circuit in a shop trips the circuit of that shop, not the circuit of the whole centre. That way the other shops keep their lights on.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'inspection',
           title: 'Inspection and state of the art',
           teach: [
-            'NEN 3840 asks a periodic inspection: at least once a year a visual check of the switch rooms, and the IV decides whether measurements are needed, such as earth resistance, thermography (heat images) or partial discharge, tiny sparks in insulation (see Maintenance).\n\nThe reference is the state of the art: the installation must meet today’s safety level, not the level of the year it was built. Under NEN 3840 a deviation from it is a defect, and the IV judges its risk, from “switch off now” to “accept”.',
+            'NEN 3840 asks a periodic inspection: at least once a year a visual check of the switch rooms, and the IV decides whether measurements are needed, such as earth resistance, thermography (heat images) or partial discharge, tiny sparks in insulation.\n\nThe reference is the state of the art: the installation must meet today’s safety level, not the level of the year it was built. Under NEN 3840 a deviation from it is a defect, and the IV judges its risk, from “switch off now” to “accept”.',
+          ],
+          why: [
+            'Insulation, contacts and joints age slowly and invisibly until a fault. Looking and measuring periodically finds the ageing before it becomes a failure, and comparing with today’s state of the art shows what no longer suffices.',
+          ],
+          simpler: [
+            'At a playground the keeper looks periodically for rust, loose bolts and worn hinges, even when nobody complains. Many defects you only see by looking for them on purpose.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -2015,6 +2487,12 @@ export default {
           teach: [
             'Many customer installations are old: oil-filled breakers from the 1970s or 1980s, panels without internal arc classification, relays with settings nobody can find. Maintenance is often skipped because the installation “just works” and shutting it down stops production.\n\nWhen the grid changes, the customer may not notice: a higher fault level, new settings at the operator. The operator informs; the customer must act.',
           ],
+          why: [
+            'An installation is built for the fault level of that time. If the grid grows, more current flows in a fault than the switches can handle, even if the customer changed nothing.',
+          ],
+          simpler: [
+            'An old barn was built for what came onto the farmyard then: a small tractor. If a much heavier machine arrives later, the floor may not hold it. The building did not change, the load did.',
+          ],
           ask: ['r5'],
         },
         {
@@ -2022,6 +2500,12 @@ export default {
           title: 'The customer side in practice',
           teach: [
             'In practice you see a locked MV room with the IV’s name on the door, an inspection report with open defects, and an operator’s switching point the factory may not touch. Experts argue about external IVs who visit twice a year: are they really in control?\n\nA sharp question at a factory: “Who is your IV for the MV installation, when was the last inspection, and what is still open from it?”',
+          ],
+          why: [
+            'An external IV only sees what can be seen during a visit. Defects that develop in between, such as a lost setting or a breaker that falls below its rating, go unnoticed until the next fault.',
+          ],
+          simpler: [
+            'A beekeeper looks inside the hives, not only from the outside: the bees can look healthy from outside while a disease sits in the combs. An inspector who drops by now and then therefore mostly sees what is visible.',
           ],
           example: {
             kind: 'faded',
