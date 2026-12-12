@@ -1890,7 +1890,7 @@ export default {
             'Penetrant kruipt door haarvaten in een scheur en blijft er zitten als je het oppervlak afveegt. Een scheur in magnetisch staal verstoort het magnetische veld, en daar blijft ijzerpoeder hangen.',
           ],
           simpler: [
-            'Schenk koffie in een kop met een haarscheurtje en veeg de kop af: het bruine lijntje blijft zichtbaar. Zo werkt penetrant. Strooi je ijzervijlsel boven een magneet, dan blijft het hangen waar het veld het sterkst is, en bij een scheur gebeurt dat ook.',
+            'Schenk gekleurd water in een kop met een haarscheurtje en veeg de kop af: het gekleurde lijntje blijft zichtbaar. Zo werkt penetrant. Strooi je ijzervijlsel boven een magneet, dan blijft het hangen waar het veld het sterkst is, en bij een scheur gebeurt dat ook.',
           ],
           ask: ['r1'],
         },
@@ -1918,7 +1918,7 @@ export default {
             'Je ziet pas hoe sterk een las echt is als je hem laat bezwijken. Daarom breek je proefstukken uit een partij en leid je daaruit af hoe goed de rest is. Elk geteste stuk is daarna weg.',
           ],
           simpler: [
-            'Een fabriek van fietshelmen laat een helm tegen een muur knallen om te zien hoeveel klap hij aankan. Die helm is daarna kapot, maar je weet wel of de rest van de partij veilig is. Zo kies je wat je opoffert voor de steekproef.',
+            'Een glasfabriek laat een fles op de grond vallen om te zien hoeveel klap hij aankan. Die fles is daarna kapot, maar je weet wel of de rest van de partij sterk genoeg is. Zo kies je wat je opoffert voor de steekproef.',
           ],
           ask: ['r0'],
         },
@@ -4051,7 +4051,7 @@ export default {
             'Een klein bedrag per stuk wordt een groot bedrag als het in elk product zit en je veel producten per jaar maakt. Verbruiksdelen, cyclustijd en controle tellen dus mee naast de aanschaf.',
           ],
           simpler: [
-            'Een muntje per kopje koffie lijkt niets, maar bij een koffieautomaat in een groot kantoor loopt het in een jaar flink op. Zo telt het prijsje van een klinknagel mee, omdat er zoveel van worden gebruikt.',
+            'Een euro extra per bioscoopkaartje lijkt niets, maar bij een bioscoop met veel bezoekers loopt het in een jaar flink op. Zo telt het prijsje van een klinknagel mee, omdat er zoveel van worden gebruikt.',
           ],
           pictures: [
             {
@@ -4864,7 +4864,7 @@ export default {
             'Een las is achteraf maar deels te controleren, dus de kwaliteit moet uit het proces komen. De norm beschrijft daarom alles rond de las, van contract en personeel tot apparatuur, lasmethoden en traceerbaarheid.',
           ],
           simpler: [
-            'Een bakker kan niet in elk broodje kijken, dus let hij op de ingrediënten, de oven en zijn handen. Zo kan een las achteraf maar deels worden gecontroleerd, en daarom eisen normen dat het hele proces eromheen goed geregeld is.',
+            'Een bierbrouwer kan niet in elke fles kijken, dus let hij op de gist, de temperatuur en de schone tanks. Zo kan een las achteraf maar deels worden gecontroleerd, en daarom eisen normen dat het hele proces eromheen goed geregeld is.',
           ],
           ask: ['r3'],
         },

@@ -1880,7 +1880,7 @@ export default {
             'Penetrant creeps into a crack by capillary action and stays there when you wipe the surface. A crack in magnetic steel disturbs the magnetic field, and iron powder clings there.',
           ],
           simpler: [
-            'Pour coffee into a cup with a hairline crack and wipe the cup: the brown line stays visible. That is how penetrant works. Sprinkle iron filings above a magnet and they cling where the field is strongest, and at a crack the same happens.',
+            'Pour coloured water into a cup with a hairline crack and wipe the cup: the coloured line stays visible. That is how penetrant works. Sprinkle iron filings above a magnet and they cling where the field is strongest, and at a crack the same happens.',
           ],
           ask: ['r1'],
         },
@@ -1908,7 +1908,7 @@ export default {
             'You only see how strong a weld really is when you let it fail. So you break samples from a batch and infer from them how good the rest is. Every tested piece is gone afterwards.',
           ],
           simpler: [
-            'A bicycle helmet factory slams a helmet against a wall to see how much impact it takes. That helmet is ruined afterwards, but you do learn whether the rest of the batch is safe. That is how you choose what to sacrifice for the sample.',
+            'A glass factory drops a bottle on the floor to see how much impact it takes. That bottle is broken afterwards, but you do learn whether the rest of the batch is strong enough. That is how you choose what to sacrifice for the sample.',
           ],
           ask: ['r0'],
         },
@@ -4046,7 +4046,7 @@ export default {
             'A small amount per piece becomes a large amount if it is in every product and you make many products a year. Consumables, cycle time and inspection therefore count next to the purchase.',
           ],
           simpler: [
-            'A small coin per cup of coffee seems nothing, but at a coffee machine in a large office it adds up considerably in a year. The price of a rivet counts in the same way, because so many of them are used.',
+            'An extra euro per cinema ticket seems nothing, but in a cinema with many visitors it adds up considerably in a year. The price of a rivet counts in the same way, because so many of them are used.',
           ],
           pictures: [
             {
@@ -4859,7 +4859,7 @@ export default {
             'A weld can only be partly checked afterwards, so the quality has to come from the process. The standard therefore describes everything around the weld, from contract and personnel to equipment, welding procedures and traceability.',
           ],
           simpler: [
-            'A baker cannot look inside every loaf, so he watches the ingredients, the oven and his hands. A weld can likewise only be partly checked afterwards, which is why standards demand that the whole process around it is well managed.',
+            'A brewer cannot look inside every bottle, so he watches the yeast, the temperature and the clean tanks. A weld can likewise only be partly checked afterwards, which is why standards demand that the whole process around it is well managed.',
           ],
           ask: ['r3'],
         },
