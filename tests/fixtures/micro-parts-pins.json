@@ -2426,6 +2426,36 @@
       "monitor",
       "business",
       "dome"
+    ],
+    "eng.moulding.setup": [
+      "groups",
+      "temps",
+      "speed",
+      "hold",
+      "faults",
+      "card"
+    ],
+    "eng.moulding.process": [
+      "card",
+      "window",
+      "scientific",
+      "tweak",
+      "cause",
+      "lens"
+    ],
+    "eng.moulding.scientific": [
+      "order",
+      "viscosity",
+      "pressure",
+      "gate",
+      "curve"
+    ],
+    "eng.moulding.validation": [
+      "meaning",
+      "steps",
+      "monitor",
+      "revalid",
+      "cap"
     ]
   }
 }

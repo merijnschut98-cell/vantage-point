@@ -2651,25 +2651,95 @@ export default {
           why: 'At the switchover point the machine stops filling on speed and switches to holding pressure.',
         },
       ],
-      teach: [
-        'The screen of a moulding press shows hundreds of values, but five groups of settings decide the part: the temperatures, the injection speed, the switchover point, the holding pressure and time, and the cooling time. Almost everything else supports these five.\n\nThe setter, the technician who sets up and adjusts the press, enters them from the setting sheet: the approved list of settings for one mould on one press. That sheet is the starting point for every run.',
-        'Two temperatures matter most. The melt temperature is how hot the plastic is when it leaves the barrel, set with heater zones along the barrel; for PP it is around 230 °C. The mould temperature is how warm water keeps the steel, often 20 to 80 °C.\n\nToo cold, and the plastic sets before the cavity is full. Too hot, and the plastic breaks down, flashes more easily and needs longer to cool.',
-        'The injection speed is how fast the screw pushes forward while it fills the mould, set in millimetres per second. Filling a typical part takes about one or two seconds. Fast filling keeps the plastic hot so it flows further; too fast gives burn marks or jetting.\n\nThe switchover point is the screw position where the machine stops filling on speed and switches to pressure. It is set so the part is about 95 to 98 % full at that moment.',
-        'Then holding pressure takes over: the screw keeps pushing to pack more plastic in while the part shrinks. The holding time is how long it pushes, until the gate, the narrow entry into the cavity, has frozen and nothing more gets in.\n\nThe cooling time follows: the closed mould keeps the part until it is stiff enough to eject. It is usually the longest step of the cycle.',
-        'Each setting has typical defects. Switch over too late, and the cavity is overpacked and flashes. Too little holding pressure or time, and thick sections sink. Too short a cooling time, and parts warp.\n\nThat is why the setting sheet is fixed: the settings interact, and a quick change to one shifts the others.',
+      parts: [
+        {
+          id: 'groups',
+          title: 'Five groups of settings',
+          teach: [
+            'The screen of a moulding press shows hundreds of values, but five groups of settings decide the part: the temperatures, the injection speed, the switchover point, the holding pressure and time, and the cooling time. Almost everything else supports these five.\n\nThe setter, the technician who sets up and adjusts the press, enters them from the setting sheet: the approved list of settings for one mould on one press. That sheet is the starting point for every run.',
+          ],
+          why: [
+            'The rest of the screen supports five settings that together decide how the cavity fills, packs and cools. A fixed sheet records those five for one mould on one press.',
+          ],
+          simpler: [
+            'Think of a camera with many little dials. The photo depends mainly on shutter time, aperture and sensitivity, and the other dials support those. Five groups of settings decide the part in the same way.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'temps',
+          title: 'Melt and mould temperature',
+          teach: [
+            'Two temperatures matter most. The melt temperature is how hot the plastic is when it leaves the barrel, set with heater zones along the barrel; for PP it is around 230 °C. The mould temperature is how warm water keeps the steel, often 20 to 80 °C.\n\nToo cold, and the plastic sets before the cavity is full. Too hot, and the plastic breaks down, flashes more easily and needs longer to cool.',
+          ],
+          why: [
+            'Plastic only flows when it is hot enough, and loses strength when it gets too hot. The mould temperature decides how fast the plastic freezes against the steel.',
+          ],
+          simpler: [
+            'Think of caramel in a small pan. If it is too cold, it sets before you finish pouring. If it is too hot, it burns. The setter looks for the temperature where plastic flows well in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'speed',
+          title: 'Speed and switchover point',
+          teach: [
+            'The injection speed is how fast the screw pushes forward while it fills the mould, set in millimetres per second. Filling a typical part takes about one or two seconds. Fast filling keeps the plastic hot so it flows further; too fast gives burn marks or jetting.\n\nThe switchover point is the screw position where the machine stops filling on speed and switches to pressure. It is set so the part is about 95 to 98 % full at that moment.',
+          ],
+          why: [
+            'Filling fast keeps the plastic hot for longer, so it flows further. At the switchover point the cavity is almost full, so holding pressure only has to top up the last bit.',
+          ],
+          simpler: [
+            'Think of filling a bathtub. The harder the tap, the faster the bath is full. When it is nearly full, you turn the tap down and top it up gently. The switchover point works like this.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hold',
+          title: 'Holding pressure and cooling',
+          teach: [
+            'Then holding pressure takes over: the screw keeps pushing to pack more plastic in while the part shrinks. The holding time is how long it pushes, until the gate, the narrow entry into the cavity, has frozen and nothing more gets in.\n\nThe cooling time follows: the closed mould keeps the part until it is stiff enough to eject. It is usually the longest step of the cycle.',
+          ],
+          why: [
+            'The plastic shrinks as it cools. Holding pressure packs in plastic until the gate freezes, and only after that can the part become stiff during the cooling time.',
+          ],
+          simpler: [
+            'Think of a mould that you fill with plaster. While it dries and shrinks, you keep adding a little until the pouring hole is blocked. Only then do you wait for the plaster to stiffen. Holding pressure and cooling work like this.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'faults',
+          title: 'Faults per setting',
+          teach: [
+            'Each setting has typical defects. Switch over too late, and the cavity is overpacked and flashes. Too little holding pressure or time, and thick sections sink. Too short a cooling time, and parts warp.\n\nThat is why the setting sheet is fixed: the settings interact, and a quick change to one shifts the others.',
+          ],
+          why: [
+            'Each setting steers a different part of the process. If one is off, the filling, the pressure or the shrinkage shifts, and that gives its own defect.',
+          ],
+          simpler: [
+            'Think of a shower with a hot and a cold tap. Turn one, and the temperature of the other changes too. Settings affect each other in the same way, which is why the sheet stays fixed.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'card',
+          title: 'The setting sheet of a lid',
+          example: {
+            kind: 'worked',
+            text: 'The setting sheet for a PP lid says: melt temperature 230 °C, mould temperature 40 °C, injection speed 80 mm/s, switchover at 12 mm, holding pressure 400 bar for 4 s, cooling time 10 s.\n\nThe screw starts at its dosing stroke of 60 mm and moves forward. At 12 mm it switches to pressure, so it travels 60 − 12 = 48 mm on speed. At 80 mm/s that takes 48 / 80 = 0.6 s of filling.\n\nAdd 4 s holding, 10 s cooling and about 4 s to open, eject and close, and the cycle is 0.6 + 4 + 10 + 4 = 18.6 s.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The setting sheet for a PP lid says: melt temperature 230 °C, mould temperature 40 °C, injection speed 80 mm/s, switchover at 12 mm, holding pressure 400 bar for 4 s, cooling time 10 s.\n\nThe screw starts at its dosing stroke of 60 mm and moves forward. At 12 mm it switches to pressure, so it travels 60 − 12 = 48 mm on speed. At 80 mm/s that takes 48 / 80 = 0.6 s of filling.\n\nAdd 4 s holding, 10 s cooling and about 4 s to open, eject and close, and the cycle is 0.6 + 4 + 10 + 4 = 18.6 s.',
-      },
       said: 'What engineers say: “Switchover at twelve millimetres, four seconds hold at four hundred bar. Same as the sheet.”',
       recall: [
         {
-          q: 'The dosing stroke is 50 mm, the switchover point is at 10 mm and the injection speed is 40 mm/s. How many seconds does filling take?',
-          number: 1,
-          tolerance: 0.05,
-          unit: 's',
-          why: 'The screw travels 50 − 10 = 40 mm on speed; 40 / 40 = 1.0 s.',
+          q: 'The screw covers the same distance up to the switchover point. What happens to the fill time if you halve the injection speed?',
+          options: ['The fill time becomes twice as long', 'The fill time stays the same', 'The fill time becomes twice as short', 'The fill time depends on the holding pressure'],
+          answer: 'The fill time becomes twice as long',
+          why: 'Time is distance divided by speed. The same distance at half the speed therefore takes double the time.',
         },
         {
           q: 'The parts flash because the machine keeps filling on speed for too long. Which setting is wrong?',
@@ -2685,9 +2755,40 @@ export default {
         },
         {
           q: 'What is a setting sheet?',
-          options: ['The approved list of settings for one mould on one press', 'The machine’s user manual', 'A list of defects', 'The order schedule'],
-          answer: 'The approved list of settings for one mould on one press',
+          options: ['The approved list for one mould and press', 'The user manual of the machine', 'A list of defects of the mould', 'The order schedule of the press'],
+          answer: 'The approved list for one mould and press',
           why: 'It is the agreed starting point for every run of that mould.',
+        },
+        {
+          q: 'What happens to the plastic if the mould is too cold?',
+          options: ['The plastic freezes too soon', 'The plastic degrades in the barrel', 'The part gets more flash', 'The cooling time gets longer'],
+          answer: 'The plastic freezes too soon',
+          why: 'Cold steel takes the heat away fast. The plastic freezes against the wall before the filling reaches the far end.',
+        },
+        {
+          q: 'On the setting sheet of the lid the cooling time is much longer than the fill time. What does that say about the cycle?',
+          options: ['Cooling takes longest', 'Filling decides the cycle', 'Holding pressure decides the cycle', 'Opening decides the cycle'],
+          answer: 'Cooling takes longest',
+          why: 'The heat leaves the part only slowly, so cooling takes longest. That is where most gain lies for anyone shortening the cycle.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each setting to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Melt temperature', 'How hot the plastic leaves the barrel'],
+            ['Mould temperature', 'How warm the steel is kept'],
+            ['Switchover point', 'Where filling on speed turns into holding pressure'],
+            ['Holding time', 'How long the screw pushes until the gate freezes'],
+          ],
+          why: 'Each setting steers its own part of the process: the melt, the steel, the transition or the length of the holding.',
+        },
+        {
+          q: 'Put the steps from filling to ejection in order.',
+          kind: 'order',
+          items: ['Fill on speed', 'Switch over at the switchover point', 'Hold pressure until the gate freezes', 'Cool in the closed mould'],
+          why: 'First you fill on speed, then switch over, holding pressure tops up the shrinkage and then the part has to cool.',
         },
       ],
       situation: {
@@ -2713,56 +2814,159 @@ export default {
       id: 'eng.moulding.process',
       gist: 'The process window is the range where every part is good; set up in its middle and find what has changed before you start tweaking.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.process.window', after: 1, alt: 'A table: a wide process window is robust, a narrow one gives scrap with small variations.' },
-        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Two steps: the cushion jumps around, so the check ring leaks.' },
-      ],
       title: 'The process window',
       pre: [
         {
           q: 'In scientific moulding (setting up a process with measured studies), most of the cavity is filled on injection speed. When does the machine switch to holding pressure?',
-          options: ['At 50% full', 'Only when the part is 100% full', 'At about 95 to 98% full', 'After a fixed 5 seconds'],
+          options: ['At half of the cavity full', 'Only when the part is completely full', 'At about 95 to 98% full', 'After a fixed time in seconds'],
           answer: 'At about 95 to 98% full',
           why: 'Filling on speed to almost full and then packing on pressure makes the process stable from shot to shot.',
         },
       ],
-      teach: [
-        'The setting sheet holds about ten settings. Five decide the part: the temperatures, injection speed, the switchover point (when filling stops and holding starts), holding pressure and time, and cooling time. One more matters for the melt: back pressure, the resistance the screw turns against while dosing, which mixes the melt better.\n\nThis level is about how far each setting may move before parts go bad.',
-        'The process window is the range of settings within which every part is good, for example melt temperature 220 to 250 °C combined with holding time 4 to 7 seconds. A wide window is robust: material batches and hall temperature vary and parts stay good. A narrow window means small variations give scrap.\n\nEngineers argue about where to sit: in the middle of the window, not at the edge where parts were first good.',
-        'Scientific moulding, also called decoupled moulding, splits filling from packing: fill about 95 to 98% of the part on speed, then switch to pressure to pack the last bit.\n\nThe engineer sets these with short studies: a viscosity curve, how thick or runny the melt is at each speed, to choose injection speed; a gate freeze study, weighing parts at growing holding times until the weight stops rising, to set holding time. The result is a setting sheet: the approved list of settings for that mould, backed by data.',
-        '“Just tweak it” is risky. Settings interact: a higher temperature makes the melt runnier, which changes the filling, which changes the pressure.\n\nEvery shift that adjusts a few values pushes the process somewhere new, and nobody knows anymore which setting fixes what. After a month, a mould has three versions of “the right settings”, each defended by its own shift.',
-        'Good shops lock the approved settings, log every change with a reason, and ask “what changed?” before adjusting.\n\nIf operators must tweak to keep parts good, the cause is upstream: wet material, a blocked cooling channel, or a worn check ring, the valve ring on the screw tip that stops melt flowing backwards. A clue is the cushion: the few millimetres of melt left in front of the screw after injection. If the cushion jumps around, the check ring leaks.',
+      parts: [
+        {
+          id: 'card',
+          title: 'Five settings and back pressure',
+          teach: [
+            'The setting sheet holds about ten settings. Five decide the part: the temperatures, injection speed, the switchover point (when filling stops and holding starts), holding pressure and time, and cooling time. One more matters for the melt: back pressure, the resistance the screw turns against while dosing, which mixes the melt better.\n\nThis level is about how far each setting may move before parts go bad.',
+          ],
+          why: [
+            'Besides the five settings that decide the part, back pressure decides how well the melt mixes. A higher back pressure gives more resistance and so more mixing work during dosing.',
+          ],
+          simpler: [
+            'Think of a pilot’s checklist. A few items decide the flight, and the other items support them. Five settings decide the part in the same way, and back pressure adds to that for the melt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'window',
+          title: 'The process window',
+          teach: [
+            'The process window is the range of settings within which every part is good, for example melt temperature 220 to 250 °C combined with holding time 4 to 7 seconds. A wide window is robust: material batches and hall temperature vary and parts stay good. A narrow window means small variations give scrap.\n\nEngineers argue about where to sit: in the middle of the window, not at the edge where parts were first good.',
+          ],
+          why: [
+            'Inside the window the part stays good through fluctuations. At the edge a small change in material or temperature already makes the part bad.',
+          ],
+          simpler: [
+            'Think of driving over a bridge. If you drive in the middle of the lane, a gust of wind does nothing. If you drive along the edge, it does. The window is like that: stay in the middle.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.process.window', alt: 'A table: a wide process window is robust, a narrow one gives scrap with small variations.' },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'scientific',
+          title: 'Scientific moulding: filling and packing apart',
+          teach: [
+            'Scientific moulding, also called decoupled moulding, splits filling from packing: fill about 95 to 98% of the part on speed, then switch to pressure to pack the last bit.\n\nThe engineer sets these with short studies: a viscosity curve, how thick or runny the melt is at each speed, to choose injection speed; a gate freeze study, weighing parts at growing holding times until the weight stops rising, to set holding time. The result is a setting sheet: the approved list of settings for that mould, backed by data.',
+          ],
+          why: [
+            'On speed you fill the cavity almost full, on pressure you top up the shrinkage. So the final weight depends on the pressure and not on small differences in speed or viscosity.',
+          ],
+          simpler: [
+            'Think of pouring a glass of beer. You fill quickly to nearly the brim, then top it up gently until it is exactly full. Scientific moulding fills on speed and lets holding pressure press in the rest.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'tweak',
+          title: 'Why just tweaking is risky',
+          teach: [
+            '“Just tweak it” is risky. Settings interact: a higher temperature makes the melt runnier, which changes the filling, which changes the pressure.\n\nEvery shift that adjusts a few values pushes the process somewhere new, and nobody knows anymore which setting fixes what. After a month, a mould has three versions of “the right settings”, each defended by its own shift.',
+          ],
+          why: [
+            'Each setting affects the others: temperature changes the viscosity, and that changes the filling and the pressure. Anyone who turns one value shifts more than they see.',
+          ],
+          simpler: [
+            'Think of tuning a guitar. Turn one string, and the tension on the others changes too. Settings affect each other in the same way, which is why just tweaking is risky.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'cause',
+          title: 'The cause behind the tweaking',
+          teach: [
+            'Good shops lock the approved settings, log every change with a reason, and ask “what changed?” before adjusting.\n\nIf operators must tweak to keep parts good, the cause is upstream: wet material, a blocked cooling channel, or a worn check ring, the valve ring on the screw tip that stops melt flowing backwards. A clue is the cushion: the few millimetres of melt left in front of the screw after injection. If the cushion jumps around, the check ring leaks.',
+          ],
+          why: [
+            'An operator who has to keep tweaking is compensating for something that changes. So look for the source: wet material, a blocked cooling channel or a leaking check ring.',
+          ],
+          simpler: [
+            'Think of a bucket that keeps overflowing because the drain is blocked. You can keep turning the tap down a little, but the cause is the drain. You look for the source of the tweaking in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.process.cushion', alt: 'Two steps: the cushion jumps around, so the check ring leaks.' },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lens',
+          title: 'A PC lens with 14 changes',
+          example: {
+            kind: 'worked',
+            text: 'A mould for a PC lens makes 3% rejects. The engineer finds 14 changes in the log over 6 weeks, from four people. She resets to the approved setting sheet, runs 30 shots and records each one.\n\nThe switchover position drifts because the check ring on the screw leaks: the cushion varies from 2 to 8 mm. After replacing the check ring, the original settings run at 0.4% rejects. The fix was a €300 part, not the 14 adjustments.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A mould for a PC lens makes 3% rejects. The engineer finds 14 changes in the log over 6 weeks, from four people. She resets to the approved setting sheet, runs 30 shots and records each one.\n\nThe switchover position drifts because the check ring on the screw leaks: the cushion varies from 2 to 8 mm. After replacing the check ring, the original settings run at 0.4% rejects. The fix was a €300 part, not the 14 adjustments.',
-      },
       said: 'What engineers say: “Don’t chase it with settings. If the cushion is jumping around, the check ring is gone.”',
       recall: [
         {
-          q: 'A shot is 100 cm³ of plastic. The engineer switches to holding pressure at 96% full. How many cm³ are filled on speed?',
-          number: 96,
-          tolerance: 0.5,
-          unit: 'cm³',
-          why: '96% of 100 cm³ is 96 cm³; holding pressure packs the last 4 cm³ and makes up for shrinkage.',
+          q: 'In scientific moulding the cavity is nearly filled on speed. What does holding pressure do after that?',
+          options: ['It packs in the last bit', 'It fills most of the cavity', 'It raises the melt temperature', 'It shortens the cooling time'],
+          answer: 'It packs in the last bit',
+          why: 'On speed the cavity is nearly full. Holding pressure presses in the last bit of plastic while the part shrinks.',
         },
         {
           q: 'What does a wide process window mean?',
-          options: ['The machine has a big screen', 'The mould has many cavities', 'Parts are good only at one exact setting', 'Parts stay good despite small variations in settings or material'],
-          answer: 'Parts stay good despite small variations in settings or material',
+          options: ['The machine has a big window on screen', 'The mould has many cavities side by side', 'Parts are good at one fixed setting', 'Parts stay good through small variations'],
+          answer: 'Parts stay good through small variations',
           why: 'A wide window means the process is robust.',
         },
         {
           q: 'Why is “just tweak it” risky?',
-          options: ['Settings interact, and repeated tweaks hide the real cause', 'Operators are not allowed to touch the machine', 'It voids the machine warranty', 'Tweaks are always too small to matter'],
-          answer: 'Settings interact, and repeated tweaks hide the real cause',
+          options: ['Settings interact, and tweaking hides the cause', 'Operators are not allowed to touch the machine', 'Tweaking voids the warranty on the settings', 'Small adjustments make no difference to the part'],
+          answer: 'Settings interact, and tweaking hides the cause',
           why: 'Each change shifts other variables, and the root cause stays in place.',
         },
         {
           q: 'An operator must keep adjusting settings to make good parts. Where does a good engineer look first?',
-          options: ['At the operator’s training', 'At what changed upstream: material, cooling, screw wear', 'At a bigger machine', 'At the drawing tolerance'],
-          answer: 'At what changed upstream: material, cooling, screw wear',
+          options: ['At the training of the operator', 'At what changed earlier in the process', 'At a bigger machine for the part', 'At the tolerance for good parts on the drawing'],
+          answer: 'At what changed earlier in the process',
           why: 'Constant adjustment is a symptom of an unstable input.',
+        },
+        {
+          q: 'Which setting decides how well the melt mixes during dosing?',
+          options: ['The back pressure', 'The switchover point', 'The cooling time', 'The melt temperature setting'],
+          answer: 'The back pressure',
+          why: 'Back pressure is the resistance the screw turns against. More resistance gives more mixing work in the melt.',
+        },
+        {
+          q: 'Why does the engineer first put everything back to the approved setting sheet?',
+          options: ['Then there is a known point to search from', 'Then the mould is good again by itself', 'Then nothing needs to be logged any more', 'Then the operator can keep tweaking'],
+          answer: 'Then there is a known point to search from',
+          why: 'Fourteen changes by four people hide the cause. First go back to a known point, only then look for what differs.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Wide window', 'Parts stay good through fluctuations'],
+            ['Narrow window', 'Small fluctuations already give scrap'],
+            ['Middle of the window', 'A safe spot with room on both edges'],
+            ['Edge of the window', 'Where parts happened to be good first'],
+          ],
+          why: 'A wide window is robust, a narrow one is not, and someone in the middle has margin on both sides.',
+        },
+        {
+          q: 'What can be the cause if operators have to keep tweaking? Select all that apply.',
+          kind: 'all',
+          options: ['A new operator', 'Wet material', 'A blocked cooling channel', 'A worn check ring', 'A new mould colour'],
+          answers: ['Wet material', 'A blocked cooling channel', 'A worn check ring'],
+          why: 'Wet material, a blocked cooling channel and a leaking check ring all change what the melt or the steel does.',
         },
       ],
       situation: {
@@ -2788,58 +2992,146 @@ export default {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding backs settings with studies; the three core ones: viscosity curve for speed, pressure-drop study for pressure reserve, gate-freeze study for hold time.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'A table of the three core studies and what each one sets.' },
-        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'A table of the relative viscosity at 40, 80 and 120 millimetres per second.' },
-      ],
       title: 'Scientific moulding: three studies',
       pre: [
         {
           q: 'In a test, the part weight stops rising once holding time reaches 5 seconds. What does that tell you?',
-          options: ['The mould is too cold', 'The gate has frozen, so more holding time adds nothing', 'The screw is worn', 'The part is too heavy'],
-          answer: 'The gate has frozen, so more holding time adds nothing',
+          options: ['The mould is too cold for the plastic', 'The gate has frozen: more time does not help', 'The screw is worn from the holding', 'The part is too heavy for the cavity'],
+          answer: 'The gate has frozen: more time does not help',
           why: 'Once the gate is solid, no more plastic can enter, so the weight stays the same.',
         },
       ],
-      teach: [
-        'Scientific moulding, setting the process with measured studies instead of trial and error, follows a fixed order when a new mould starts or moves to another press. The three core studies: a viscosity curve for the injection speed, a pressure drop study for the pressure reserve, and a gate freeze study for the holding time.\n\nThe point is not the studies themselves. Each setting on the sheet gets a reason on paper, so another engineer or another press can reproduce it.',
-        'For the viscosity curve, the engineer shoots parts without holding pressure, about 95 % full, at 10 to 12 speeds, noting fill time and peak hydraulic pressure.\n\nRelative viscosity = peak pressure × intensification ratio × fill time. The intensification ratio converts the hydraulic pressure on the screen to plastic pressure at the screw tip; often about 10, or 1 if the screen shows plastic pressure. At low speeds viscosity drops steeply, then the curve flattens. She picks a speed on the flat part, where material changes hardly affect filling.',
-        'The pressure drop study measures how much pressure each section takes: nozzle, runner, gate and part, with short shots that stop at each point. If the pressure needed comes close to the maximum the press can give, the process is pressure-limited: the press cannot hold the set speed, and every change in the material shows up as short shots.\n\nA common rule (Kulkarni): the pressure needed should stay below about 80 % of the pressure available.',
-        'For the gate freeze study, the engineer keeps holding pressure fixed and raises holding time in steps of, say, one second, weighing the parts of each cavity. The weight rises, then stays flat: from that point the gate has frozen.\n\nShe sets the holding time a little beyond it, often half a second to a second. Then a window study around holding pressure and melt temperature, and finally shortening the cooling time until the dimensions start to move.',
+      parts: [
+        {
+          id: 'order',
+          title: 'Studies in a fixed order',
+          teach: [
+            'Scientific moulding, setting the process with measured studies instead of trial and error, follows a fixed order when a new mould starts or moves to another press. The three core studies: a viscosity curve for the injection speed, a pressure drop study for the pressure reserve, and a gate freeze study for the holding time.\n\nThe point is not the studies themselves. Each setting on the sheet gets a reason on paper, so another engineer or another press can reproduce it.',
+          ],
+          why: [
+            'A reason on paper makes a setting repeatable. Another engineer or another press can then run the same study again.',
+          ],
+          simpler: [
+            'Think of a cook’s recipe notebook, with the reason written next to each adjustment. That way someone else can cook the dish again. Every setting on the sheet gets a reason on paper in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.scientific.studies', alt: 'A table of the three core studies and what each one sets.' },
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'viscosity',
+          title: 'The viscosity curve',
+          teach: [
+            'For the viscosity curve, the engineer shoots parts without holding pressure, about 95 % full, at 10 to 12 speeds, noting fill time and peak hydraulic pressure.\n\nRelative viscosity = peak pressure × intensification ratio × fill time. The intensification ratio converts the hydraulic pressure on the screen to plastic pressure at the screw tip; often about 10, or 1 if the screen shows plastic pressure. At low speeds viscosity drops steeply, then the curve flattens. She picks a speed on the flat part, where material changes hardly affect filling.',
+          ],
+          why: [
+            'The melt thins as the speed rises, until the effect flattens out. On the flat part, a small fluctuation in the material hardly changes the filling.',
+          ],
+          simpler: [
+            'Think of ketchup that you tap out of a bottle. It starts slowly, then it suddenly flows, and after that tapping harder changes little. A melt thins with speed in the same way until the curve flattens.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'pressure',
+          title: 'The pressure drop study',
+          teach: [
+            'The pressure drop study measures how much pressure each section takes: nozzle, runner, gate and part, with short shots that stop at each point. If the pressure needed comes close to the maximum the press can give, the process is pressure-limited: the press cannot hold the set speed, and every change in the material shows up as short shots.\n\nA common rule (Kulkarni): the pressure needed should stay below about 80 % of the pressure available.',
+          ],
+          why: [
+            'Each part of the flow path costs pressure, and the press has a maximum. If the process sits near that maximum, it has no reserve for a slightly thicker batch.',
+          ],
+          simpler: [
+            'Think of a fire pump that already runs at its maximum. Add a bend or a kink, and the jet no longer reaches the intended distance. A process without pressure reserve has no slack in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'gate',
+          title: 'The gate freeze study',
+          teach: [
+            'For the gate freeze study, the engineer keeps holding pressure fixed and raises holding time in steps of, say, one second, weighing the parts of each cavity. The weight rises, then stays flat: from that point the gate has frozen.\n\nShe sets the holding time a little beyond it, often half a second to a second. Then a window study around holding pressure and melt temperature, and finally shortening the cooling time until the dimensions start to move.',
+          ],
+          why: [
+            'As long as the gate is open, holding pressure presses in plastic and the weight rises. As soon as it freezes, nothing more goes in and the weight levels off.',
+          ],
+          simpler: [
+            'Think of a bag you fill with sand while its opening slowly grows shut. You weigh the bag again and again. When the weight stops rising, the opening is shut. That is how you find the freeze point.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'curve',
+          title: 'Choosing a speed',
+          example: {
+            kind: 'faded',
+            text: 'Assume a pressure ratio of 10 and a press that can deliver 2,000 bar of plastic pressure. At 40 mm/s the fill time is 1.60 s at a peak of 80 bar hydraulic: relative viscosity 80 × 10 × 1.60 = 1,280 bar·s. At 80 mm/s: 0.80 s at 110 bar, so 880 bar·s. At 120 mm/s: 0.55 s at 150 bar, so 825 bar·s.\n\nFrom 40 to 80 mm/s the viscosity falls 31%, from 80 to 120 mm/s only 6%. At 150 bar hydraulic the plastic sees 150 × 10 = 1,500 bar, which is 75% of the 2,000 bar.',
+            ask: 'Which speed do you choose, and what about the pressure reserve?',
+            reveal: 'Above 80 mm/s the curve is flat, so about 100 mm/s is safely on the flat part. At 120 mm/s, 1,500 / 2,000 = 75% is under the 80% rule, so there is enough pressure reserve.',
+          },
+          pictures: [
+            { id: 'eng.moulding.scientific.viscosity', alt: 'A table of the relative viscosity at 40, 80 and 120 millimetres per second.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Assume an intensification ratio of 10 and a press that can give 2,000 bar of plastic pressure. At 40 mm/s the fill time is 1.60 s at a peak of 80 bar hydraulic: relative viscosity 80 × 10 × 1.60 = 1,280 bar·s. At 80 mm/s: 0.80 s at 110 bar, so 880 bar·s. At 120 mm/s: 0.55 s at 150 bar, so 825 bar·s.',
-        ask: 'How much does viscosity drop from 40 to 80 and from 80 to 120 mm/s, which speed do you choose, and does the pressure at 120 mm/s stay under the 80 % rule?',
-        reveal: 'From 40 to 80 mm/s viscosity drops 400 / 1,280 = 31 %; from 80 to 120 mm/s only 55 / 880 = 6 %. The curve is flat above 80 mm/s, so a speed of about 100 mm/s sits safely on the flat part. At 150 bar hydraulic the plastic sees 150 × 10 = 1,500 bar: 1,500 / 2,000 = 75 %, under the 80 % rule.',
-      },
       said: 'What engineers say: “We’re on the flat of the curve at ninety millimetres a second, and the gate freezes at three seconds, so we hold three and a half.”',
       recall: [
         {
-          q: 'Peak hydraulic pressure 120 bar, intensification ratio 10, fill time 0.9 s. What is the relative viscosity, in bar·s?',
-          number: 1080,
-          tolerance: 5,
-          unit: 'bar·s',
-          why: '120 × 10 × 0.9 = 1,080 bar·s.',
+          q: 'Which two measurements do you need at each speed for the relative viscosity?',
+          options: ['The peak pressure and the fill time', 'The holding time and the cooling time', 'The clamp force and the mould temperature', 'The part weight and the dosing stroke'],
+          answer: 'The peak pressure and the fill time',
+          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. So at each speed you need the pressure and the time.',
         },
         {
-          q: 'A press can give 2,000 bar plastic pressure; the process needs 1,800 bar. What percentage of the available pressure is that?',
-          number: 90,
-          tolerance: 0.5,
-          unit: '%',
-          why: '1,800 / 2,000 = 90 %: above the 80 % rule, so the process is pressure-limited.',
+          q: 'The process needs almost the full pressure capacity of the press. What is the result?',
+          options: ['The process is pressure limited and gives short shots', 'The press can close faster because of the high pressure', 'The part gets less flash because of the lower pressure', 'The viscosity of the melt drops under the high pressure'],
+          answer: 'The process is pressure limited and gives short shots',
+          why: 'Without pressure reserve a slightly thicker batch can no longer be filled completely, so short shots appear.',
         },
         {
           q: 'A gate freeze study gives part weights of 20.10 g at 1 s, 20.35 g at 2 s, 20.48 g at 3 s, 20.49 g at 4 s and 20.49 g at 5 s. Which holding time do you set?',
-          options: ['1 s', '2 s', 'About 3.5 to 4 s', '8 s'],
-          answer: 'About 3.5 to 4 s',
+          options: ['About 1 s: where the weight starts rising', 'About 2 s: the weight is still rising', 'About 3.5 to 4 s: just above the freeze point', 'About 8 s: well above it to be safe'],
+          answer: 'About 3.5 to 4 s: just above the freeze point',
           why: 'The weight is flat from about 3 s; set a little beyond the freeze point.',
         },
         {
           q: 'Why do you pick an injection speed on the flat part of the viscosity curve?',
-          options: ['It is always the fastest speed', 'There, small changes in the material hardly change the filling', 'It saves energy', 'It needs no holding pressure'],
-          answer: 'There, small changes in the material hardly change the filling',
+          options: ['It is the highest speed the press can reach', 'There, small material variations matter little', 'It saves energy in the hydraulics of the press', 'Then no holding pressure is needed for the part'],
+          answer: 'There, small material variations matter little',
           why: 'On the flat part viscosity barely depends on speed, so the process is robust to variation.',
+        },
+        {
+          q: 'Why does each setting on the sheet get a reason on paper?',
+          options: ['Another engineer or press can repeat it', 'The operator no longer needs to know anything', 'It shortens the cooling time', 'The mould gets a new name'],
+          answer: 'Another engineer or press can repeat it',
+          why: 'A justified setting can be repeated. Without a reason nobody knows whether a change belongs to the press or to the material.',
+        },
+        {
+          q: 'How do you recognise on the curve that a speed sits on the flat part?',
+          options: ['The viscosity hardly changes there any more', 'The viscosity rises quickly with the speed', 'The fill time is longest there on the curve', 'The peak pressure is lowest there on the curve'],
+          answer: 'The viscosity hardly changes there any more',
+          why: 'On the flat part a higher speed no longer gives a lower viscosity. A small deviation in speed or material therefore matters little.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the core studies in the order in which they set the settings.',
+          kind: 'order',
+          items: ['Viscosity curve for the injection speed', 'Pressure drop study for the pressure reserve', 'Gate freeze study for the holding time', 'Shorten the cooling time until the dimensions start to shift'],
+          why: 'First the speed, then the pressure reserve, then the holding time and finally the cooling time, because each step builds on the one before.',
+        },
+        {
+          q: 'Match each study to what it measures.',
+          kind: 'match',
+          pairs: [
+            ['Viscosity curve', 'Fill time and peak pressure per speed'],
+            ['Pressure drop study', 'How much pressure each part of the flow path costs'],
+            ['Gate freeze study', 'Part weight at ever longer holding time'],
+            ['80% rule', 'Keep the pressure needed under the pressure available'],
+          ],
+          why: 'Each study gives one answer: the speed, the pressure reserve or the freeze point.',
         },
       ],
       situation: {
@@ -2865,46 +3157,103 @@ export default {
       id: 'eng.moulding.validation',
       gist: 'Validation proves with recorded evidence that a process keeps making good parts: IQ, OQ and PQ first, then monitoring and revalidation after changes.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.validation.steps', after: 1, alt: 'The three validation steps in order: IQ, OQ and PQ.' },
-        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'A table of the control limits and the OQ limits of the part weight of a medical cap.' },
-      ],
       title: 'Validating and monitoring a process',
       pre: [
         {
           q: 'In medical device moulding, what is IQ/OQ/PQ?',
-          options: ['Three inspection levels for incoming material', 'Three steps that prove the equipment is installed right, the process works over its window and stays good in production', 'Three mould classes', 'Three shifts of quality checks'],
-          answer: 'Three steps that prove the equipment is installed right, the process works over its window and stays good in production',
+          options: ['Three inspection levels for incoming material at the press', 'Three steps: installation, process and production proven', 'Three classes of mould for medical devices', 'Three shifts of quality checks in the week'],
+          answer: 'Three steps: installation, process and production proven',
           why: 'Installation, operational and performance qualification build the evidence step by step.',
         },
       ],
-      teach: [
-        'Validation means proving with documented evidence that a process consistently makes good parts, before series production starts. It is required where you cannot fully check the result afterwards, as in medical devices; the standard reference is the GHTF guidance on process validation. Automotive uses its own approval route, PPAP, covered in the Moulds topic.\n\nThe effort is real: weeks of runs, measuring and reports. In return, the process is fixed and every later change is a conscious decision.',
-        'IQ/OQ/PQ are the three steps. IQ, installation qualification: the press, mould, dryer and temperature control units are installed to specification and calibrated.\n\nOQ, operational qualification: the process runs at the edges of its window, for example low and high holding pressure and melt temperature, and the parts are still good there. That sets the limits. PQ, performance qualification: under normal production conditions, often three runs with different material batches and shifts, the process stays good.',
-        'After validation the window is frozen and watched. Part weight is a cheap, strong signal: if filling or packing changes, the weight changes. Weigh a shot every hour and plot it on a control chart (see the quality module) to see drift early. Cpk, the capability index, is how many times three standard deviations fit between the mean and the nearest limit; 1.33 or more is a common target.\n\nA cavity pressure sensor in the mould goes further: it checks every shot of every cavity and diverts bad ones.',
-        'Revalidation is repeating part or all of the validation after a change. Typical triggers: a major mould repair, a move to another press, a new material supplier or a setting outside the validated window.\n\nA manager weighs that cost against flexibility: a validated mould cannot simply move to a free press. Shops that record cavity pressure curves can show the new press matches the old one, which shortens revalidation. Credible questions: which changes trigger revalidation here, and what do you monitor every shot?',
+      parts: [
+        {
+          id: 'meaning',
+          title: 'What validation is',
+          teach: [
+            'Validation means proving with documented evidence that a process consistently makes good parts, before series production starts. It is required where you cannot fully check the result afterwards, as in medical devices; the standard reference is the GHTF guidance on process validation. Automotive uses its own approval route, PPAP, covered in the Moulds topic.\n\nThe effort is real: weeks of runs, measuring and reports. In return, the process is fixed and every later change is a conscious decision.',
+          ],
+          why: [
+            'Where you cannot fully inspect a product afterwards, the process itself has to supply the proof. Recorded proof in advance shows that every part will be good.',
+          ],
+          simpler: [
+            'Think of a swimming certificate. You get it only after proving you can swim, before you may enter deep water. Validation proves in advance in the same way that a process keeps making good parts.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'IQ, OQ and PQ',
+          teach: [
+            'IQ/OQ/PQ are the three steps. IQ, installation qualification: the press, mould, dryer and temperature control units are installed to specification and calibrated.\n\nOQ, operational qualification: the process runs at the edges of its window, for example low and high holding pressure and melt temperature, and the parts are still good there. That sets the limits. PQ, performance qualification: under normal production conditions, often three runs with different material batches and shifts, the process stays good.',
+          ],
+          why: [
+            'Each step proves something different. The installation must be right, the process must cope with the edges of its window and it must stay good in production.',
+          ],
+          simpler: [
+            'Think of a stage play. The set is right, then you rehearse the hardest scenes, and then you perform for an audience. IQ, OQ and PQ follow each other in the same way.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.validation.steps', alt: 'The three validation steps in order: IQ, OQ and PQ.' },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'monitor',
+          title: 'Monitoring after validation',
+          teach: [
+            'After validation the window is frozen and watched. Part weight is a cheap, strong signal: if filling or packing changes, the weight changes. Weigh a shot every hour and plot it on a control chart (see the quality module) to see drift early. Cpk, the capability index, is how many times three standard deviations fit between the mean and the nearest limit; 1.33 or more is a common target.\n\nA cavity pressure sensor in the mould goes further: it checks every shot of every cavity and diverts bad ones.',
+          ],
+          why: [
+            'A weight changes as soon as filling or packing changes. Control limits around the average show drift before the part becomes bad.',
+          ],
+          simpler: [
+            'Think of weighing yourself on a bathroom scale. If you do it regularly, you see drift early and can steer. Weighing parts at regular times shows a process drifting early in the same way.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'revalid',
+          title: 'Revalidation after changes',
+          teach: [
+            'Revalidation is repeating part or all of the validation after a change. Typical triggers: a major mould repair, a move to another press, a new material supplier or a setting outside the validated window.\n\nA manager weighs that cost against flexibility: a validated mould cannot simply move to a free press. Shops that record cavity pressure curves can show the new press matches the old one, which shortens revalidation. Credible questions: which changes trigger revalidation here, and what do you monitor every shot?',
+          ],
+          why: [
+            'A new press, a repair or another supplier changes what the process does. The earlier proof then no longer holds, so it has to be redone.',
+          ],
+          simpler: [
+            'Think of a fire extinguisher that has to be inspected again after a fall. The old approval no longer counts. A process has to prove itself again after a big change in the same way.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'cap',
+          title: 'PQ data of a cap',
+          example: {
+            kind: 'faded',
+            text: 'PQ data of a medical cap: 125 shots weighed, mean part weight 4.820 g, standard deviation 0.006 g, a measure of the spread. In the OQ the parts were still good between 4.780 and 4.860 g.\n\nThe control limits lie at 4.820 ± 3 × 0.006 = 4.820 ± 0.018 g, so 4.802 to 4.838 g, and the Cpk is 0.040 / (3 × 0.006) = 2.2.',
+            ask: 'What does that say about the alarm and the margin to the OQ limits?',
+            reveal: 'The nearest OQ limit is 0.040 g from the mean. The process sounds the alarm long before parts go bad, and with a Cpk of 2.2 there is plenty of margin.',
+          },
+          pictures: [
+            { id: 'eng.moulding.validation.limits', alt: 'A table of the control limits and the OQ limits of the part weight of a medical cap.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'PQ data for a medical cap: 125 shots weighed, mean part weight 4.820 g, standard deviation 0.006 g, a measure of the spread. In the OQ, parts were still good between 4.780 and 4.860 g. Control limits are set at the mean ± 3 standard deviations.',
-        ask: 'What are the control limits, and how much room is there to the OQ limits?',
-        reveal: 'Control limits: 4.820 ± 3 × 0.006 = 4.820 ± 0.018 g, so 4.802 to 4.838 g. The nearest OQ limit is 0.040 g from the mean, so the capability index Cpk = 0.040 / (3 × 0.006) = 2.2. The process alarms long before parts go bad.',
-      },
       said: 'What engineers say: “We validated it on press seven. If it moves, we need at least an OQ on the new press, and the cavity pressure curves have to match.”',
       recall: [
         {
-          q: 'Mean part weight 12.50 g, standard deviation 0.02 g. What is the upper control limit at mean + 3 standard deviations, in g?',
-          number: 12.56,
-          tolerance: 0.005,
-          unit: 'g',
-          why: '12.50 + 3 × 0.02 = 12.56 g.',
+          q: 'Why are control limits at the average plus and minus three standard deviations useful?',
+          options: ['They signal drift early, before parts are bad', 'They decide the clamp force of the press', 'They equal the tolerance limits on the drawing', 'They replace the installation qualification'],
+          answer: 'They signal drift early, before parts are bad',
+          why: 'The weight normally varies inside those limits. If a weight falls outside, something has changed, even if the part is still good.',
         },
         {
-          q: 'Parts are good between 12.40 and 12.60 g. The mean is 12.50 g and the standard deviation 0.02 g. What is the Cpk?',
-          number: 1.67,
-          tolerance: 0.02,
-          unit: '',
-          why: 'Distance to the nearest limit 0.10 g; 0.10 / (3 × 0.02) = 1.67.',
+          q: 'A process has a Cpk of 1.0, while the usual target is 1.33 or more. What does that mean?',
+          options: ['Too little margin: small variations give scrap', 'The process has plenty of margin to the limit', 'The mould is set too cold for the process', 'The weight has not been measured in the PQ'],
+          answer: 'Too little margin: small variations give scrap',
+          why: 'The Cpk measures the distance to the nearest limit in three standard deviations. At 1.0 the limit is at that distance, with no reserve.',
         },
         {
           q: 'Which step runs the process at the edges of its window to show parts are still good there?',
@@ -2913,10 +3262,42 @@ export default {
           why: 'Operational qualification tests the window and sets the limits.',
         },
         {
-          q: 'Which change typically triggers revalidation?',
+          q: 'Which change to the press, the mould or the material typically triggers revalidation of the whole process?',
           options: ['A new operator on the night shift', 'Moving the mould to another press', 'Weighing a shot every hour', 'Cleaning the vents during a shift check'],
           answer: 'Moving the mould to another press',
           why: 'Another press can change what the process does, so the evidence has to be renewed.',
+        },
+        {
+          q: 'For which products is validation of the moulding process required under the standard reference?',
+          options: ['Parts that cannot be inspected afterwards', 'On parts for the hardware store', 'On moulds with many cavities', 'On new operators on the night shift'],
+          answer: 'Parts that cannot be inspected afterwards',
+          why: 'If a part cannot be fully inspected afterwards, the process has to be proven in advance. That is the case with medical devices.',
+        },
+        {
+          q: 'Why are the control limits of the monitoring narrower than the OQ limits?',
+          options: ['The alarm must sound before parts go bad', 'The standard deviation is larger than the OQ allowed', 'The limits were set differently for the press', 'The process has not been validated yet'],
+          answer: 'The alarm must sound before parts go bad',
+          why: 'The OQ limits are the edge where parts are still good. Control limits inside them give a warning before that edge.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each step to what it proves.',
+          kind: 'match',
+          pairs: [
+            ['IQ', 'Press, mould and dryer are installed and calibrated properly'],
+            ['OQ', 'The process stays good at the edges of the window'],
+            ['PQ', 'The process stays good in real production with more batches'],
+            ['Revalidation', 'Proving again after a big change'],
+          ],
+          why: 'Each step builds the proof further, and a big change sets the proof back to the start.',
+        },
+        {
+          q: 'Which changes typically trigger revalidation of a moulding process? Select all that apply.',
+          kind: 'all',
+          options: ['A new operator', 'A major mould repair', 'A new material supplier', 'Weighing a shot every hour'],
+          answers: ['A major mould repair', 'A new material supplier'],
+          why: 'A repair or another supplier changes what the process does. A new operator or the weighing does not.',
         },
       ],
       situation: {

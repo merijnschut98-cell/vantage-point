@@ -2651,25 +2651,95 @@ export default {
           why: 'Op het omschakelpunt stopt de machine met vullen op snelheid en schakelt ze over naar nadruk.',
         },
       ],
-      teach: [
-        'Het scherm van een spuitgietmachine toont honderden waarden, maar vijf groepen instellingen bepalen het product: de temperaturen, de inspuitsnelheid, het omschakelpunt, de nadruk en nadruktijd, en de koeltijd. Bijna al het andere ondersteunt die vijf.\n\nDe insteller (setter), de technicus die de pers opbouwt en bijstelt, voert ze in vanaf de instelkaart: de goedgekeurde lijst instellingen voor één matrijs op één pers. Die kaart is het startpunt van elke run.',
-        'Twee temperaturen tellen het meest. De smelttemperatuur is hoe heet de kunststof de cilinder (barrel) verlaat, ingesteld met verwarmingszones langs de cilinder; voor PP rond 230 °C. De matrijstemperatuur is hoe warm water het staal houdt, vaak 20 tot 80 °C.\n\nTe koud, en de kunststof stolt voordat de holte vol is. Te heet, en de kunststof breekt af, geeft sneller braam en moet langer koelen.',
-        'De inspuitsnelheid is hoe snel de schroef naar voren duwt terwijl hij de matrijs vult, ingesteld in millimeter per seconde. Een gewoon product vullen duurt zo’n één à twee seconden. Snel vullen houdt de kunststof heet, zodat hij verder vloeit; te snel geeft brandplekken of jetting.\n\nHet omschakelpunt is de schroefpositie waarop de machine stopt met vullen op snelheid en overschakelt op druk. Het staat zo dat het product op dat moment zo’n 95 tot 98 % vol is.',
-        'Dan neemt de nadruk het over: de schroef blijft duwen om er kunststof bij te persen terwijl het product krimpt. De nadruktijd is hoe lang hij duwt, tot het aanspuitpunt, de smalle ingang van de holte, bevroren is en er niets meer bij kan.\n\nDaarna komt de koeltijd: de gesloten matrijs houdt het product vast tot het stijf genoeg is om uit te werpen. Dat is meestal de langste stap van de cyclus.',
-        'Elke instelling heeft typische fouten. Te laat omschakelen, en de holte wordt overvol gespoten en geeft braam. Te weinig nadruk of te korte nadruktijd, en dikke delen zakken in. Te korte koeltijd, en producten trekken krom.\n\nDaarom ligt de instelkaart vast: de instellingen beïnvloeden elkaar, en snel aan één ervan draaien verschuift de andere.',
+      parts: [
+        {
+          id: 'groups',
+          title: 'Vijf groepen instellingen',
+          teach: [
+            'Het scherm van een spuitgietmachine toont honderden waarden, maar vijf groepen instellingen bepalen het product: de temperaturen, de inspuitsnelheid, het omschakelpunt, de nadruk en nadruktijd, en de koeltijd. Bijna al het andere ondersteunt die vijf.\n\nDe insteller (setter), de technicus die de pers opbouwt en bijstelt, voert ze in vanaf de instelkaart: de goedgekeurde lijst instellingen voor één matrijs op één pers. Die kaart is het startpunt van elke run.',
+          ],
+          why: [
+            'De rest van het scherm ondersteunt vijf instellingen die samen bepalen hoe de holte vult, nadrukt en afkoelt. Een vaste kaart legt die vijf vast voor één matrijs op één pers.',
+          ],
+          simpler: [
+            'Denk aan een camera met veel knopjes. De foto hangt vooral af van sluitertijd, diafragma en gevoeligheid, en de andere knopjes ondersteunen die. Zo bepalen vijf groepen instellingen het product.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'temps',
+          title: 'Smelt- en matrijstemperatuur',
+          teach: [
+            'Twee temperaturen tellen het meest. De smelttemperatuur is hoe heet de kunststof de cilinder (barrel) verlaat, ingesteld met verwarmingszones langs de cilinder; voor PP rond 230 °C. De matrijstemperatuur is hoe warm water het staal houdt, vaak 20 tot 80 °C.\n\nTe koud, en de kunststof stolt voordat de holte vol is. Te heet, en de kunststof breekt af, geeft sneller braam en moet langer koelen.',
+          ],
+          why: [
+            'Kunststof vloeit alleen als die heet genoeg is, en zakt in sterkte als die te heet wordt. De matrijstemperatuur bepaalt hoe snel de kunststof stolt tegen het staal.',
+          ],
+          simpler: [
+            'Denk aan karamel in een pannetje. Is het te koud, dan stolt het voordat je klaar bent met gieten. Is het te heet, dan brandt het aan. Zo zoekt de insteller de temperatuur waarbij kunststof goed vloeit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'speed',
+          title: 'Snelheid en omschakelpunt',
+          teach: [
+            'De inspuitsnelheid is hoe snel de schroef naar voren duwt terwijl hij de matrijs vult, ingesteld in millimeter per seconde. Een gewoon product vullen duurt zo’n één à twee seconden. Snel vullen houdt de kunststof heet, zodat hij verder vloeit; te snel geeft brandplekken of jetting.\n\nHet omschakelpunt is de schroefpositie waarop de machine stopt met vullen op snelheid en overschakelt op druk. Het staat zo dat het product op dat moment zo’n 95 tot 98 % vol is.',
+          ],
+          why: [
+            'Snel vullen houdt de kunststof langer heet, dus de kunststof vloeit verder. Op het omschakelpunt is de holte bijna vol, zodat de nadruk alleen het laatste stukje hoeft aan te vullen.',
+          ],
+          simpler: [
+            'Denk aan het vullen van een badkuip. Hoe harder de kraan, hoe sneller het bad vol is. Zodra het bijna vol is, draai je de kraan dicht en vul je rustig bij. Zo werkt het omschakelpunt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hold',
+          title: 'Nadruk en koeltijd',
+          teach: [
+            'Dan neemt de nadruk het over: de schroef blijft duwen om er kunststof bij te persen terwijl het product krimpt. De nadruktijd is hoe lang hij duwt, tot het aanspuitpunt, de smalle ingang van de holte, bevroren is en er niets meer bij kan.\n\nDaarna komt de koeltijd: de gesloten matrijs houdt het product vast tot het stijf genoeg is om uit te werpen. Dat is meestal de langste stap van de cyclus.',
+          ],
+          why: [
+            'De kunststof krimpt tijdens het afkoelen. De nadruk perst er kunststof bij tot het aanspuitpunt bevriest, en pas daarna kan het product stijf genoeg worden in de koeltijd.',
+          ],
+          simpler: [
+            'Denk aan een mal die je met gips vult. Terwijl het droogt en krimpt, giet je er steeds wat bij tot de gietopening dichtzit. Pas daarna wacht je tot het gips stijf is. Zo werken nadruk en koeltijd.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'faults',
+          title: 'Fouten per instelling',
+          teach: [
+            'Elke instelling heeft typische fouten. Te laat omschakelen, en de holte wordt overvol gespoten en geeft braam. Te weinig nadruk of te korte nadruktijd, en dikke delen zakken in. Te korte koeltijd, en producten trekken krom.\n\nDaarom ligt de instelkaart vast: de instellingen beïnvloeden elkaar, en snel aan één ervan draaien verschuift de andere.',
+          ],
+          why: [
+            'Elke instelling stuurt een ander deel van het proces. Wijkt er een af, dan verschuift de vulling, de druk of de krimp, en dat geeft een eigen fout.',
+          ],
+          simpler: [
+            'Denk aan een douche met een warme en een koude kraan. Draai je aan de ene, dan verandert ook de temperatuur van de ander. Zo beïnvloeden instellingen elkaar, en daarom blijft de kaart vast.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'card',
+          title: 'De instelkaart van een deksel',
+          example: {
+            kind: 'worked',
+            text: 'De instelkaart voor een PP-deksel zegt: smelttemperatuur 230 °C, matrijstemperatuur 40 °C, inspuitsnelheid 80 mm/s, omschakelen op 12 mm, nadruk 400 bar gedurende 4 s, koeltijd 10 s.\n\nDe schroef begint op zijn doseerslag van 60 mm en beweegt naar voren. Op 12 mm schakelt hij over naar druk, dus hij legt 60 − 12 = 48 mm af op snelheid. Bij 80 mm/s duurt dat 48 / 80 = 0,6 s vullen.\n\nTel 4 s nadruk, 10 s koelen en zo’n 4 s openen, uitwerpen en sluiten erbij, en de cyclus is 0,6 + 4 + 10 + 4 = 18,6 s.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De instelkaart voor een PP-deksel zegt: smelttemperatuur 230 °C, matrijstemperatuur 40 °C, inspuitsnelheid 80 mm/s, omschakelen op 12 mm, nadruk 400 bar gedurende 4 s, koeltijd 10 s.\n\nDe schroef begint op zijn doseerslag van 60 mm en beweegt naar voren. Op 12 mm schakelt hij over naar druk, dus hij legt 60 − 12 = 48 mm af op snelheid. Bij 80 mm/s duurt dat 48 / 80 = 0,6 s vullen.\n\nTel 4 s nadruk, 10 s koelen en zo’n 4 s openen, uitwerpen en sluiten erbij, en de cyclus is 0,6 + 4 + 10 + 4 = 18,6 s.',
-      },
       said: 'Wat engineers zeggen: “Omschakelen op twaalf millimeter, vier seconden nadruk op vierhonderd bar. Precies zoals op de kaart.”',
       recall: [
         {
-          q: 'De doseerslag is 50 mm, het omschakelpunt ligt op 10 mm en de inspuitsnelheid is 40 mm/s. Hoeveel seconden duurt het vullen?',
-          number: 1,
-          tolerance: 0.05,
-          unit: 's',
-          why: 'De schroef legt 50 − 10 = 40 mm af op snelheid; 40 / 40 = 1,0 s.',
+          q: 'De schroef legt tot het omschakelpunt dezelfde afstand af. Wat gebeurt er met de vultijd als je de inspuitsnelheid halveert?',
+          options: ['De vultijd wordt twee keer zo lang', 'De vultijd blijft gelijk', 'De vultijd wordt twee keer zo kort', 'De vultijd hangt van de nadruk af'],
+          answer: 'De vultijd wordt twee keer zo lang',
+          why: 'Tijd is afstand gedeeld door snelheid. Dezelfde afstand op halve snelheid kost dus de dubbele tijd.',
         },
         {
           q: 'De producten geven braam omdat de machine te lang op snelheid blijft vullen. Welke instelling klopt niet?',
@@ -2685,9 +2755,40 @@ export default {
         },
         {
           q: 'Wat is een instelkaart?',
-          options: ['De goedgekeurde lijst instellingen voor één matrijs op één pers', 'De handleiding van de machine', 'Een lijst met fouten', 'De orderplanning'],
-          answer: 'De goedgekeurde lijst instellingen voor één matrijs op één pers',
+          options: ['De goedgekeurde lijst voor één matrijs en pers', 'De handleiding van de spuitgietmachine', 'Een lijst met fouten van de matrijs', 'De orderplanning van de pers'],
+          answer: 'De goedgekeurde lijst voor één matrijs en pers',
           why: 'Het is het afgesproken startpunt voor elke run van die matrijs.',
+        },
+        {
+          q: 'Wat gebeurt er met de kunststof als de matrijs te koud is?',
+          options: ['De kunststof stolt voordat de holte vol is', 'De kunststof breekt af in de cilinder', 'Het product krijgt meer braam', 'De koeltijd wordt langer'],
+          answer: 'De kunststof stolt voordat de holte vol is',
+          why: 'Een koud staal haalt de warmte snel weg. De kunststof stolt tegen de wand voordat de vulling bij het uiteinde is.',
+        },
+        {
+          q: 'Op de instelkaart van het deksel is de koeltijd veel langer dan de vultijd. Wat zegt dat over de cyclus?',
+          options: ['Koelen duurt het langst', 'Het vullen bepaalt de cyclus', 'De nadruk bepaalt de cyclus', 'Het openen bepaalt de cyclus'],
+          answer: 'Koelen duurt het langst',
+          why: 'De warmte verlaat het product maar langzaam, dus koelen duurt het langst. Daar zit dus de meeste winst voor wie de cyclus wil inkorten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke instelling aan wat ze doet.',
+          kind: 'match',
+          pairs: [
+            ['Smelttemperatuur', 'Hoe heet de kunststof de cilinder verlaat'],
+            ['Matrijstemperatuur', 'Hoe warm het staal wordt gehouden'],
+            ['Omschakelpunt', 'Waar vullen op snelheid overgaat in nadruk'],
+            ['Nadruktijd', 'Hoe lang de schroef duwt tot het aanspuitpunt bevriest'],
+          ],
+          why: 'Elke instelling stuurt een eigen deel van het proces: de smelt, het staal, de overgang of de duur van de nadruk.',
+        },
+        {
+          q: 'Zet de stappen van het vullen tot het uitwerpen in volgorde.',
+          kind: 'order',
+          items: ['Vullen op snelheid', 'Omschakelen op het omschakelpunt', 'Nadrukken tot het aanspuitpunt bevriest', 'Koelen in de gesloten matrijs'],
+          why: 'Eerst vul je op snelheid, dan schakel je om, de nadruk vult de krimp aan en daarna moet het product afkoelen.',
         },
       ],
       situation: {
@@ -2713,56 +2814,159 @@ export default {
       id: 'eng.moulding.process',
       gist: 'Het procesvenster is het bereik waarin elk product goed is; stel in het midden in en zoek eerst wat er veranderd is.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.process.window', after: 1, alt: 'Tabel: een breed procesvenster is robuust, een smal venster geeft afkeur bij kleine schommelingen.' },
-        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Twee stappen: het restkussen springt heen en weer, dus de terugslagring lekt.' },
-      ],
       title: 'Het procesvenster',
       pre: [
         {
           q: 'Bij scientific moulding (het proces instellen met gemeten studies) wordt het grootste deel van de holte op inspuitsnelheid gevuld. Wanneer schakelt de machine om naar nadruk?',
-          options: ['Bij 50% vol', 'Pas als het product 100% vol is', 'Bij zo’n 95 tot 98% vol', 'Na vast 5 seconden'],
+          options: ['Bij de helft van de holte vol', 'Pas als het product helemaal vol is', 'Bij zo’n 95 tot 98% vol', 'Na een vaste tijd van seconden'],
           answer: 'Bij zo’n 95 tot 98% vol',
           why: 'Op snelheid bijna vol vullen en dan op druk nadrukken maakt het proces stabiel van shot tot shot.',
         },
       ],
-      teach: [
-        'De instelkaart bevat zo’n tien instellingen. Vijf bepalen het product: de temperaturen, de inspuitsnelheid, het omschakelpunt (wanneer vullen stopt en nadruk begint), nadruk en nadruktijd, en de koeltijd. Eén telt nog mee voor de smelt: stuwdruk, de weerstand waartegen de schroef draait tijdens het doseren, waardoor de smelt beter mengt.\n\nDit niveau gaat over hoe ver elke instelling mag bewegen voordat de producten slecht worden.',
-        'Het procesvenster is het bereik van instellingen waarbinnen elk product goed is, bijvoorbeeld smelttemperatuur 220 tot 250 °C samen met een nadruktijd van 4 tot 7 seconden. Een breed venster is robuust: materiaalpartijen en de temperatuur in de hal schommelen, en de producten blijven goed. Een smal venster betekent dat kleine schommelingen al afkeur geven.\n\nEngineers discussiëren waar je moet zitten: midden in het venster, niet op de rand waar de producten toevallig het eerst goed waren.',
-        'Scientific moulding, ook decoupled moulding, knipt vullen en nadrukken los: vul zo’n 95 tot 98% van het product op snelheid, en schakel dan om naar druk om het laatste stukje na te persen.\n\nDe engineer vindt de instellingen met korte studies: een viscositeitscurve, hoe stroperig de smelt is bij elke snelheid, om de inspuitsnelheid te kiezen; een gate-freeze-studie, producten wegen bij steeds langere nadruktijd tot het gewicht niet meer stijgt, voor de nadruktijd. Het resultaat is een instelkaart: de goedgekeurde lijst instellingen voor die matrijs, elk onderbouwd met data.',
-        '“Even bijdraaien” is riskant. Instellingen beïnvloeden elkaar: een hogere temperatuur maakt de smelt dunner, dat verandert het vullen, dat verandert de druk.\n\nElke dienst die een paar waarden aanpast, duwt het proces ergens anders heen, en niemand weet meer welke instelling wat oplost. Na een maand heeft een matrijs drie versies van “de goede instellingen”, elk verdedigd door een eigen dienst.',
-        'Goede bedrijven zetten de goedgekeurde instellingen vast, loggen elke wijziging met een reden, en vragen eerst “wat is er veranderd?” voordat ze bijstellen.\n\nMoeten operators blijven bijdraaien, dan zit de oorzaak eerder: nat materiaal, een verstopt koelkanaal, of een versleten terugslagring, het ventielringetje op de schroefpunt dat voorkomt dat smelt terugstroomt. Een aanwijzing is het restkussen: de paar millimeter smelt die na het inspuiten vóór de schroef overblijft. Springt het restkussen heen en weer, dan lekt de terugslagring.',
+      parts: [
+        {
+          id: 'card',
+          title: 'Vijf instellingen en de stuwdruk',
+          teach: [
+            'De instelkaart bevat zo’n tien instellingen. Vijf bepalen het product: de temperaturen, de inspuitsnelheid, het omschakelpunt (wanneer vullen stopt en nadruk begint), nadruk en nadruktijd, en de koeltijd. Eén telt nog mee voor de smelt: stuwdruk, de weerstand waartegen de schroef draait tijdens het doseren, waardoor de smelt beter mengt.\n\nDit niveau gaat over hoe ver elke instelling mag bewegen voordat de producten slecht worden.',
+          ],
+          why: [
+            'Naast de vijf instellingen die het product bepalen, bepaalt de stuwdruk hoe goed de smelt mengt. Een hogere stuwdruk geeft meer weerstand en dus meer mengwerk tijdens het doseren.',
+          ],
+          simpler: [
+            'Denk aan een checklist van een piloot. Een paar punten bepalen de vlucht, en de andere punten ondersteunen die. Zo bepalen vijf instellingen het product, en komt de stuwdruk daar nog bij voor de smelt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'window',
+          title: 'Het procesvenster',
+          teach: [
+            'Het procesvenster is het bereik van instellingen waarbinnen elk product goed is, bijvoorbeeld smelttemperatuur 220 tot 250 °C samen met een nadruktijd van 4 tot 7 seconden. Een breed venster is robuust: materiaalpartijen en de temperatuur in de hal schommelen, en de producten blijven goed. Een smal venster betekent dat kleine schommelingen al afkeur geven.\n\nEngineers discussiëren waar je moet zitten: midden in het venster, niet op de rand waar de producten toevallig het eerst goed waren.',
+          ],
+          why: [
+            'Binnen het venster blijft het product goed bij schommelingen. Aan de rand maakt een kleine verandering van materiaal of temperatuur het product al slecht.',
+          ],
+          simpler: [
+            'Denk aan het rijden over een brug. Rij je in het midden van de rijbaan, dan geeft een windvlaag niets. Rij je langs de rand, dan wel. Zo zit het venster: blijf liever in het midden.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.process.window', alt: 'Tabel: een breed procesvenster is robuust, een smal venster geeft afkeur bij kleine schommelingen.' },
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'scientific',
+          title: 'Scientific moulding: vullen en nadrukken los',
+          teach: [
+            'Scientific moulding, ook decoupled moulding, knipt vullen en nadrukken los: vul zo’n 95 tot 98% van het product op snelheid, en schakel dan om naar druk om het laatste stukje na te persen.\n\nDe engineer vindt de instellingen met korte studies: een viscositeitscurve, hoe stroperig de smelt is bij elke snelheid, om de inspuitsnelheid te kiezen; een gate-freeze-studie, producten wegen bij steeds langere nadruktijd tot het gewicht niet meer stijgt, voor de nadruktijd. Het resultaat is een instelkaart: de goedgekeurde lijst instellingen voor die matrijs, elk onderbouwd met data.',
+          ],
+          why: [
+            'Op snelheid vul je de holte bijna vol, op druk vul je de krimp aan. Zo hangt het eindgewicht van de druk af en niet van kleine verschillen in snelheid of viscositeit.',
+          ],
+          simpler: [
+            'Denk aan het tappen van een glas bier. Eerst vul je snel bijna tot de rand, en dan vul je rustig bij tot het precies vol is. Zo vult scientific moulding op snelheid en perst de nadruk de rest erbij.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'tweak',
+          title: 'Waarom even bijdraaien riskant is',
+          teach: [
+            '“Even bijdraaien” is riskant. Instellingen beïnvloeden elkaar: een hogere temperatuur maakt de smelt dunner, dat verandert het vullen, dat verandert de druk.\n\nElke dienst die een paar waarden aanpast, duwt het proces ergens anders heen, en niemand weet meer welke instelling wat oplost. Na een maand heeft een matrijs drie versies van “de goede instellingen”, elk verdedigd door een eigen dienst.',
+          ],
+          why: [
+            'Elke instelling beïnvloedt de andere: temperatuur verandert de viscositeit, en dat verandert het vullen en de druk. Wie één waarde draait, verschuift dus meer dan je ziet.',
+          ],
+          simpler: [
+            'Denk aan het stemmen van een gitaar. Draai je aan één snaar, dan verandert de spanning op de andere ook. Zo beïnvloeden instellingen elkaar, en daarom is even bijdraaien riskant.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'cause',
+          title: 'De oorzaak voor het bijdraaien',
+          teach: [
+            'Goede bedrijven zetten de goedgekeurde instellingen vast, loggen elke wijziging met een reden, en vragen eerst “wat is er veranderd?” voordat ze bijstellen.\n\nMoeten operators blijven bijdraaien, dan zit de oorzaak eerder: nat materiaal, een verstopt koelkanaal, of een versleten terugslagring, het ventielringetje op de schroefpunt dat voorkomt dat smelt terugstroomt. Een aanwijzing is het restkussen: de paar millimeter smelt die na het inspuiten vóór de schroef overblijft. Springt het restkussen heen en weer, dan lekt de terugslagring.',
+          ],
+          why: [
+            'Een operator die steeds moet bijdraaien, compenseert iets wat verandert. Zoek daarom de bron: nat materiaal, een verstopt koelkanaal of een lekkende terugslagring.',
+          ],
+          simpler: [
+            'Denk aan een emmer die blijft overlopen omdat de afvoer verstopt zit. Je kunt de kraan steeds iets dichtdraaien, maar de oorzaak is de afvoer. Zo zoek je de bron van het bijdraaien.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.process.cushion', alt: 'Twee stappen: het restkussen springt heen en weer, dus de terugslagring lekt.' },
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lens',
+          title: 'Een PC-lens met 14 wijzigingen',
+          example: {
+            kind: 'worked',
+            text: 'Een matrijs voor een PC-lens geeft 3% afkeur. De engineer vindt in het log 14 wijzigingen in 6 weken, van vier mensen. Ze zet alles terug naar de goedgekeurde instelkaart, draait 30 shots en legt elk shot vast.\n\nHet omschakelpunt verloopt omdat de terugslagring op de schroef lekt: het restkussen schommelt van 2 tot 8 mm. Na vervanging van de terugslagring draaien de oorspronkelijke instellingen op 0,4% afkeur. De oplossing was een onderdeel van €300, niet die 14 aanpassingen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een matrijs voor een PC-lens geeft 3% afkeur. De engineer vindt in het log 14 wijzigingen in 6 weken, van vier mensen. Ze zet alles terug naar de goedgekeurde instelkaart, draait 30 shots en legt elk shot vast.\n\nHet omschakelpunt verloopt omdat de terugslagring op de schroef lekt: het restkussen schommelt van 2 tot 8 mm. Na vervanging van de terugslagring draaien de oorspronkelijke instellingen op 0,4% afkeur. De oplossing was een onderdeel van €300, niet die 14 aanpassingen.',
-      },
       said: 'Wat engineers zeggen: “Ga het niet met instellingen najagen. Als het kussen zo heen en weer springt, is de terugslagring op.”',
       recall: [
         {
-          q: 'Een shot is 100 cm³ kunststof. De engineer schakelt om naar nadruk bij 96% vol. Hoeveel cm³ wordt er op snelheid gevuld?',
-          number: 96,
-          tolerance: 0.5,
-          unit: 'cm³',
-          why: '96% van 100 cm³ is 96 cm³; de nadruk perst de laatste 4 cm³ na en vangt de krimp op.',
+          q: 'Bij scientific moulding is de holte op snelheid bijna vol gevuld. Wat doet de nadruk daarna?',
+          options: ['Ze perst het laatste stukje na', 'Ze vult het grootste deel van de holte', 'Ze verhoogt de smelttemperatuur', 'Ze verkort de koeltijd'],
+          answer: 'Ze perst het laatste stukje na',
+          why: 'Op snelheid is de holte bijna vol. De nadruk perst er het laatste stukje kunststof bij terwijl het product krimpt.',
         },
         {
           q: 'Wat betekent een breed procesvenster?',
-          options: ['De machine heeft een groot scherm', 'De matrijs heeft veel holtes', 'Producten zijn alleen goed bij één exacte instelling', 'Producten blijven goed ondanks kleine schommelingen in instellingen of materiaal'],
-          answer: 'Producten blijven goed ondanks kleine schommelingen in instellingen of materiaal',
+          options: ['De machine heeft een groot scherm voor het venster', 'De matrijs heeft veel holtes naast elkaar', 'Producten zijn goed bij één vaste instelling', 'Producten blijven goed bij kleine schommelingen'],
+          answer: 'Producten blijven goed bij kleine schommelingen',
           why: 'Een breed venster betekent een robuust proces.',
         },
         {
           q: 'Waarom is “even bijdraaien” riskant?',
-          options: ['Instellingen beïnvloeden elkaar, en steeds bijdraaien verstopt de echte oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt', 'Bijstellingen zijn altijd te klein om uit te maken'],
-          answer: 'Instellingen beïnvloeden elkaar, en steeds bijdraaien verstopt de echte oorzaak',
+          options: ['Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt door bijdraaien', 'Kleine bijstellingen maken niets uit voor het product'],
+          answer: 'Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak',
           why: 'Elke wijziging verschuift andere variabelen, en de oorzaak blijft zitten.',
         },
         {
           q: 'Een operator moet steeds instellingen bijstellen om goede producten te maken. Waar kijkt een goede engineer eerst?',
-          options: ['Naar de opleiding van de operator', 'Naar wat er eerder in het proces veranderd is: materiaal, koeling, slijtage van de schroef', 'Naar een grotere machine', 'Naar de tolerantie op de tekening'],
-          answer: 'Naar wat er eerder in het proces veranderd is: materiaal, koeling, slijtage van de schroef',
+          options: ['Naar de opleiding van de operator zelf', 'Naar wat er eerder is veranderd in het proces', 'Naar een grotere machine voor het product', 'Naar de tolerantie voor goede producten op de tekening'],
+          answer: 'Naar wat er eerder is veranderd in het proces',
           why: 'Constant bijstellen is een symptoom van een instabiele input.',
+        },
+        {
+          q: 'Welke instelling bepaalt hoe goed de smelt mengt tijdens het doseren?',
+          options: ['De stuwdruk', 'Het omschakelpunt', 'De koeltijd', 'De sluitkracht'],
+          answer: 'De stuwdruk',
+          why: 'De stuwdruk is de weerstand waartegen de schroef draait. Meer weerstand geeft meer mengwerk in de smelt.',
+        },
+        {
+          q: 'Waarom zet de engineer eerst alles terug naar de goedgekeurde instelkaart?',
+          options: ['Dan is er een bekend punt om vanuit te zoeken', 'Dan is de matrijs vanzelf weer goed ingesteld', 'Dan hoeft er niets meer gelogd te worden bij de pers', 'Dan kan de operator weer verder bijdraaien'],
+          answer: 'Dan is er een bekend punt om vanuit te zoeken',
+          why: 'Veertien wijzigingen door vier mensen maken de oorzaak onzichtbaar. Eerst terug naar een bekend punt, dan pas zoeken wat afwijkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Breed venster', 'Producten blijven goed bij schommelingen'],
+            ['Smal venster', 'Kleine schommelingen geven al afkeur'],
+            ['Midden van het venster', 'Een veilige plek ten opzichte van beide randen'],
+            ['Rand van het venster', 'Waar producten toevallig het eerst goed waren'],
+          ],
+          why: 'Een breed venster is robuust, een smal venster niet, en wie in het midden zit heeft aan beide kanten marge.',
+        },
+        {
+          q: 'Wat kan de oorzaak zijn als operators moeten blijven bijdraaien? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een nieuwe operator', 'Nat materiaal', 'Een verstopt koelkanaal', 'Een versleten terugslagring', 'Een matrijs met een nieuwe kleur voor de operators'],
+          answers: ['Nat materiaal', 'Een verstopt koelkanaal', 'Een versleten terugslagring'],
+          why: 'Nat materiaal, een verstopt koelkanaal en een lekkende terugslagring veranderen allemaal wat de smelt of het staal doet.',
         },
       ],
       situation: {
@@ -2788,58 +2992,146 @@ export default {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding onderbouwt instellingen met studies; de drie kernstudies zijn een viscositeitscurve voor de snelheid, een drukvalstudie voor de drukreserve, een gate-freeze-studie voor de nadruktijd.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'Tabel van de drie kernstudies en wat elke studie instelt.' },
-        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'Tabel van de relatieve viscositeit bij 40, 80 en 120 millimeter per seconde.' },
-      ],
       title: 'Scientific moulding: drie studies',
       pre: [
         {
           q: 'In een test stijgt het productgewicht niet meer zodra de nadruktijd 5 seconden is. Wat vertelt dat je?',
-          options: ['De matrijs is te koud', 'Het aanspuitpunt is bevroren, dus meer nadruktijd voegt niets toe', 'De schroef is versleten', 'Het product is te zwaar'],
-          answer: 'Het aanspuitpunt is bevroren, dus meer nadruktijd voegt niets toe',
+          options: ['De matrijs is te koud voor de kunststof', 'Het aanspuitpunt is bevroren: meer tijd helpt niet', 'De schroef is versleten door de nadruk', 'Het product is te zwaar voor de holte'],
+          answer: 'Het aanspuitpunt is bevroren: meer tijd helpt niet',
           why: 'Als het aanspuitpunt vast is, kan er geen kunststof meer bij, dus blijft het gewicht gelijk.',
         },
       ],
-      teach: [
-        'Scientific moulding, het proces instellen met gemeten studies in plaats van proberen, volgt een vaste volgorde als een nieuwe matrijs start of naar een andere pers gaat. De drie kernstudies: een viscositeitscurve voor de inspuitsnelheid, een drukvalstudie voor de drukreserve, en een gate-freeze-studie voor de nadruktijd.\n\nHet gaat niet om de studies zelf. Elke instelling op de kaart krijgt een reden op papier, zodat een andere engineer of een andere pers hem kan herhalen.',
-        'Voor de viscositeitscurve spuit de engineer producten zonder nadruk, zo’n 95 % vol, op 10 tot 12 snelheden, en noteert ze vultijd en piek van de hydraulische druk.\n\nRelatieve viscositeit = piekdruk × drukverhouding × vultijd. De drukverhouding rekent de hydraulische druk op het scherm om naar de kunststofdruk aan de schroefpunt; vaak zo’n 10, en 1 als het scherm al de kunststofdruk toont. Bij lage snelheden daalt de viscositeit steil, daarna loopt de curve vlak. Ze kiest een snelheid op het vlakke deel, waar materiaalschommelingen het vullen nauwelijks veranderen.',
-        'De drukvalstudie meet hoeveel druk elk deel kost: spuitmond, verdeelkanaal (runner), aanspuitpunt en product, met short shots die op elk punt stoppen. Komt de benodigde druk dicht bij het maximum van de pers, dan is het proces drukbegrensd: de pers kan de ingestelde snelheid niet halen, en elke verandering in het materiaal geeft short shots.\n\nEen gangbare regel (Kulkarni): de benodigde druk blijft onder zo’n 80 % van de beschikbare druk.',
-        'Voor de gate-freeze-studie houdt de engineer de nadruk vast en verlengt ze de nadruktijd in stappen van bijvoorbeeld één seconde, terwijl ze de producten per holte weegt. Het gewicht stijgt, en loopt dan vlak: vanaf dat punt is het aanspuitpunt bevroren.\n\nZe zet de nadruktijd er iets boven, vaak een halve tot een hele seconde. Dan een vensterstudie rond nadruk en smelttemperatuur, en tot slot de koeltijd inkorten tot de maten gaan verschuiven.',
+      parts: [
+        {
+          id: 'order',
+          title: 'Studies in vaste volgorde',
+          teach: [
+            'Scientific moulding, het proces instellen met gemeten studies in plaats van proberen, volgt een vaste volgorde als een nieuwe matrijs start of naar een andere pers gaat. De drie kernstudies: een viscositeitscurve voor de inspuitsnelheid, een drukvalstudie voor de drukreserve, en een gate-freeze-studie voor de nadruktijd.\n\nHet gaat niet om de studies zelf. Elke instelling op de kaart krijgt een reden op papier, zodat een andere engineer of een andere pers hem kan herhalen.',
+          ],
+          why: [
+            'Een reden op papier maakt een instelling herhaalbaar. Een andere engineer of een andere pers kan dan dezelfde studie opnieuw doen.',
+          ],
+          simpler: [
+            'Denk aan het receptenschrift van een kok, met bij elke aanpassing de reden erbij. Zo kan iemand anders het gerecht na maken. Zo krijgt elke instelling op de kaart ook een reden op papier.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.scientific.studies', alt: 'Tabel van de drie kernstudies en wat elke studie instelt.' },
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'viscosity',
+          title: 'De viscositeitscurve',
+          teach: [
+            'Voor de viscositeitscurve spuit de engineer producten zonder nadruk, zo’n 95 % vol, op 10 tot 12 snelheden, en noteert ze vultijd en piek van de hydraulische druk.\n\nRelatieve viscositeit = piekdruk × drukverhouding × vultijd. De drukverhouding rekent de hydraulische druk op het scherm om naar de kunststofdruk aan de schroefpunt; vaak zo’n 10, en 1 als het scherm al de kunststofdruk toont. Bij lage snelheden daalt de viscositeit steil, daarna loopt de curve vlak. Ze kiest een snelheid op het vlakke deel, waar materiaalschommelingen het vullen nauwelijks veranderen.',
+          ],
+          why: [
+            'De smelt wordt dunner naarmate de snelheid stijgt, tot het effect uitvlakt. Op het vlakke deel verandert een kleine schommeling in het materiaal het vullen nauwelijks.',
+          ],
+          simpler: [
+            'Denk aan ketchup die je uit een fles klopt. Eerst gaat het traag, dan loopt het ineens vlot, daarna maakt harder kloppen weinig uit. Zo wordt een smelt dunner met de snelheid tot de curve vlak wordt.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'pressure',
+          title: 'De drukvalstudie',
+          teach: [
+            'De drukvalstudie meet hoeveel druk elk deel kost: spuitmond, verdeelkanaal (runner), aanspuitpunt en product, met short shots die op elk punt stoppen. Komt de benodigde druk dicht bij het maximum van de pers, dan is het proces drukbegrensd: de pers kan de ingestelde snelheid niet halen, en elke verandering in het materiaal geeft short shots.\n\nEen gangbare regel (Kulkarni): de benodigde druk blijft onder zo’n 80 % van de beschikbare druk.',
+          ],
+          why: [
+            'Elk deel van de vloeiweg kost druk, en de pers heeft een maximum. Zit het proces dichtbij dat maximum, dan heeft het geen reserve voor een iets stroperiger partij.',
+          ],
+          simpler: [
+            'Denk aan een brandweerpomp die al op het maximum draait. Komt er een bocht of een knik bij, dan haalt de straal de bedoelde afstand niet meer. Zo heeft een proces zonder drukreserve geen speling.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'gate',
+          title: 'De gate-freeze-studie',
+          teach: [
+            'Voor de gate-freeze-studie houdt de engineer de nadruk vast en verlengt ze de nadruktijd in stappen van bijvoorbeeld één seconde, terwijl ze de producten per holte weegt. Het gewicht stijgt, en loopt dan vlak: vanaf dat punt is het aanspuitpunt bevroren.\n\nZe zet de nadruktijd er iets boven, vaak een halve tot een hele seconde. Dan een vensterstudie rond nadruk en smelttemperatuur, en tot slot de koeltijd inkorten tot de maten gaan verschuiven.',
+          ],
+          why: [
+            'Zolang het aanspuitpunt open is, perst de nadruk er kunststof bij en stijgt het gewicht. Zodra het bevriest, kan er niets meer bij en loopt het gewicht vlak.',
+          ],
+          simpler: [
+            'Denk aan een zak die je met zand vult terwijl de opening langzaam dichtgroeit. Je weegt de zak steeds opnieuw. Zodra het gewicht niet meer stijgt, is de opening dicht. Zo vind je het bevriespunt.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'curve',
+          title: 'Een snelheid kiezen',
+          example: {
+            kind: 'faded',
+            text: 'Neem een drukverhouding van 10 aan en een pers die 2.000 bar kunststofdruk kan leveren. Bij 40 mm/s is de vultijd 1,60 s bij een piek van 80 bar hydraulisch: relatieve viscositeit 80 × 10 × 1,60 = 1.280 bar·s. Bij 80 mm/s: 0,80 s bij 110 bar, dus 880 bar·s. Bij 120 mm/s: 0,55 s bij 150 bar, dus 825 bar·s.\n\nVan 40 naar 80 mm/s daalt de viscositeit 31 %, van 80 naar 120 mm/s maar 6 %. Bij 150 bar hydraulisch ziet de kunststof 150 × 10 = 1.500 bar, dat is 75 % van de 2.000 bar.',
+            ask: 'Welke snelheid kies je, en hoe zit het met de drukreserve?',
+            reveal: 'Boven 80 mm/s is de curve vlak, dus zo’n 100 mm/s zit veilig op het vlakke deel. Bij 120 mm/s is 1.500 / 2.000 = 75 % onder de 80 %-regel, dus er is genoeg drukreserve.',
+          },
+          pictures: [
+            { id: 'eng.moulding.scientific.viscosity', alt: 'Tabel van de relatieve viscositeit bij 40, 80 en 120 millimeter per seconde.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Neem een drukverhouding van 10 aan en een pers die 2.000 bar kunststofdruk kan leveren. Bij 40 mm/s is de vultijd 1,60 s bij een piek van 80 bar hydraulisch: relatieve viscositeit 80 × 10 × 1,60 = 1.280 bar·s. Bij 80 mm/s: 0,80 s bij 110 bar, dus 880 bar·s. Bij 120 mm/s: 0,55 s bij 150 bar, dus 825 bar·s.',
-        ask: 'Hoeveel daalt de viscositeit van 40 naar 80 en van 80 naar 120 mm/s, welke snelheid kies je, en blijft de druk bij 120 mm/s onder de 80 %-regel?',
-        reveal: 'Van 40 naar 80 mm/s daalt de viscositeit 400 / 1.280 = 31 %; van 80 naar 120 mm/s maar 55 / 880 = 6 %. Boven 80 mm/s is de curve vlak, dus zo’n 100 mm/s zit veilig op het vlakke deel. Bij 150 bar hydraulisch ziet de kunststof 150 × 10 = 1.500 bar: 1.500 / 2.000 = 75 %, onder de 80 %-regel.',
-      },
       said: 'Wat engineers zeggen: “We zitten op het vlakke stuk van de curve op negentig millimeter per seconde, en de gate bevriest op drie seconden, dus we drukken drieënhalf na.”',
       recall: [
         {
-          q: 'Piek hydraulische druk 120 bar, drukverhouding 10, vultijd 0,9 s. Wat is de relatieve viscositeit, in bar·s?',
-          number: 1080,
-          tolerance: 5,
-          unit: 'bar·s',
-          why: '120 × 10 × 0,9 = 1.080 bar·s.',
+          q: 'Welke twee metingen heb je per snelheid nodig voor de relatieve viscositeit?',
+          options: ['De piekdruk en de vultijd', 'De nadruktijd en de koeltijd', 'De sluitkracht en de snelheid van de pers', 'Het productgewicht en de doseerslag'],
+          answer: 'De piekdruk en de vultijd',
+          why: 'Relatieve viscositeit is piekdruk maal drukverhouding maal vultijd. Per snelheid heb je dus de druk en de tijd nodig.',
         },
         {
-          q: 'Een pers kan 2.000 bar kunststofdruk leveren; het proces heeft 1.800 bar nodig. Welk percentage van de beschikbare druk is dat?',
-          number: 90,
-          tolerance: 0.5,
-          unit: '%',
-          why: '1.800 / 2.000 = 90 %: boven de 80 %-regel, dus het proces is drukbegrensd.',
+          q: 'Het proces heeft bijna de volle drukcapaciteit van de pers nodig. Wat is het gevolg?',
+          options: ['Het proces is drukbegrensd en geeft short shots', 'De pers kan juist sneller sluiten door de hoge druk', 'Het product krijgt minder braam door de lagere druk', 'De viscositeit van de smelt daalt door de hoge druk'],
+          answer: 'Het proces is drukbegrensd en geeft short shots',
+          why: 'Zonder drukreserve kan een iets stroperiger partij niet meer volledig worden ingespoten, dus er ontstaan short shots.',
         },
         {
           q: 'Een gate-freeze-studie geeft productgewichten van 20,10 g bij 1 s, 20,35 g bij 2 s, 20,48 g bij 3 s, 20,49 g bij 4 s en 20,49 g bij 5 s. Welke nadruktijd zet je?',
-          options: ['1 s', '2 s', 'Zo’n 3,5 tot 4 s', '8 s'],
-          answer: 'Zo’n 3,5 tot 4 s',
+          options: ['Zo’n 1 s: daar begint het gewicht te stijgen', 'Zo’n 2 s: het gewicht stijgt nog', 'Zo’n 3,5 tot 4 s: net boven het bevriespunt', 'Zo’n 8 s: voor de zekerheid ruim erboven'],
+          answer: 'Zo’n 3,5 tot 4 s: net boven het bevriespunt',
           why: 'Het gewicht loopt vanaf zo’n 3 s vlak; zet de tijd iets boven het bevriespunt.',
         },
         {
           q: 'Waarom kies je een inspuitsnelheid op het vlakke deel van de viscositeitscurve?',
-          options: ['Dat is altijd de hoogste snelheid', 'Daar veranderen kleine materiaalschommelingen het vullen nauwelijks', 'Het bespaart energie', 'Dan is er geen nadruk nodig'],
-          answer: 'Daar veranderen kleine materiaalschommelingen het vullen nauwelijks',
+          options: ['Dat is de hoogste snelheid die de pers aankan', 'Daar maken kleine materiaalschommelingen weinig uit', 'Het bespaart energie in de hydrauliek van de pers', 'Dan is er geen nadruk meer nodig voor het product'],
+          answer: 'Daar maken kleine materiaalschommelingen weinig uit',
           why: 'Op het vlakke deel hangt de viscositeit nauwelijks van de snelheid af, dus het proces is robuust.',
+        },
+        {
+          q: 'Waarom krijgt elke instelling op de kaart een reden op papier?',
+          options: ['Een andere engineer of pers kan hem herhalen', 'De operator hoeft de instelling niet meer te kennen', 'De koeltijd wordt er korter van', 'De matrijs krijgt een nieuwe naam'],
+          answer: 'Een andere engineer of pers kan hem herhalen',
+          why: 'Een onderbouwde instelling is te herhalen. Zonder reden weet niemand of een wijziging bij de pers of bij het materiaal hoort.',
+        },
+        {
+          q: 'Hoe herken je op de curve dat een snelheid op het vlakke deel zit?',
+          options: ['De viscositeit verandert er nauwelijks meer', 'De viscositeit stijgt er snel met de snelheid', 'De vultijd is er het langst op de curve', 'De piekdruk is er het laagst op de curve'],
+          answer: 'De viscositeit verandert er nauwelijks meer',
+          why: 'Op het vlakke deel geeft een hogere snelheid geen lagere viscositeit meer. Daar maakt een kleine afwijking in snelheid of materiaal dus weinig uit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de kernstudies in de volgorde waarin ze de instellingen bepalen.',
+          kind: 'order',
+          items: ['Viscositeitscurve voor de inspuitsnelheid', 'Drukvalstudie voor de drukreserve', 'Gate-freeze-studie voor de nadruktijd', 'Koeltijd inkorten tot de maten gaan verschuiven'],
+          why: 'Eerst de snelheid, dan de drukreserve, dan de nadruktijd en tot slot de koeltijd, omdat elke stap op de vorige bouwt.',
+        },
+        {
+          q: 'Koppel elke studie aan wat ze meet.',
+          kind: 'match',
+          pairs: [
+            ['Viscositeitscurve', 'Vultijd en piekdruk per snelheid'],
+            ['Drukvalstudie', 'Hoeveel druk elk deel van de vloeiweg kost'],
+            ['Gate-freeze-studie', 'Productgewicht bij steeds langere nadruktijd'],
+            ['80 %-regel', 'Benodigde druk onder de beschikbare druk houden'],
+          ],
+          why: 'Elke studie levert één antwoord: de snelheid, de drukreserve of het bevriespunt.',
         },
       ],
       situation: {
@@ -2865,46 +3157,103 @@ export default {
       id: 'eng.moulding.validation',
       gist: 'Validatie bewijst met vastgelegd bewijs dat een proces steeds goede producten maakt: IQ, OQ en PQ vooraf, daarna bewaking en hervalidatie bij wijzigingen.',
       figure: 'eng.moulding.window',
-      pictures: [
-        { id: 'eng.moulding.validation.steps', after: 1, alt: 'De drie validatiestappen op volgorde: IQ, OQ en PQ.' },
-        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'Tabel van de regelgrenzen en de OQ-grenzen van het productgewicht van een medische dop.' },
-      ],
       title: 'Een proces valideren en bewaken',
       pre: [
         {
           q: 'Wat is IQ/OQ/PQ bij het spuitgieten van medische hulpmiddelen?',
-          options: ['Drie keuringsniveaus voor inkomend materiaal', 'Drie stappen die bewijzen dat de installatie klopt, het proces over zijn venster werkt en goed blijft in productie', 'Drie matrijsklassen', 'Drie diensten met kwaliteitscontroles'],
-          answer: 'Drie stappen die bewijzen dat de installatie klopt, het proces over zijn venster werkt en goed blijft in productie',
+          options: ['Drie keuringsniveaus voor inkomend materiaal bij de pers', 'Drie stappen: installatie, proces en productie bewezen', 'Drie klassen matrijzen voor medische hulpmiddelen', 'Drie diensten met kwaliteitscontroles in de week'],
+          answer: 'Drie stappen: installatie, proces en productie bewezen',
           why: 'Installatie-, operationele en prestatiekwalificatie bouwen het bewijs stap voor stap op.',
         },
       ],
-      teach: [
-        'Validatie betekent met vastgelegd bewijs aantonen dat een proces steeds goede producten maakt, voordat de serieproductie begint. Het is verplicht waar je het resultaat achteraf niet volledig kunt controleren, zoals bij medische hulpmiddelen; de standaardreferentie is de GHTF-richtlijn voor procesvalidatie. De auto-industrie heeft een eigen vrijgaveroute, PPAP, die in het onderwerp Matrijzen aan bod komt.\n\nDe inspanning is echt: weken runs, meten en rapporten. In ruil ligt het proces vast en is elke latere wijziging een bewuste keuze.',
-        'IQ/OQ/PQ zijn de drie stappen. IQ, installatiekwalificatie: pers, matrijs, droger en temperatuurregelaars zijn volgens specificatie geïnstalleerd en gekalibreerd.\n\nOQ, operationele kwalificatie: het proces draait op de randen van zijn venster, bijvoorbeeld lage en hoge nadruk en smelttemperatuur, en de producten zijn daar nog goed. Dat legt de grenzen vast. PQ, prestatiekwalificatie: onder normale productieomstandigheden, vaak drie runs met verschillende materiaalpartijen en diensten, blijft het proces goed.',
-        'Na de validatie ligt het venster vast en bewaak je het. Het productgewicht is een goedkoop, sterk signaal: verandert het vullen of nadrukken, dan verandert het gewicht. Weeg elk uur een shot en zet het in een regelkaart (control chart, zie de kwaliteitsmodule): dan zie je verloop vroeg. De Cpk, de procescapabiliteit, is hoe vaak drie standaardafwijkingen passen tussen het gemiddelde en de dichtstbijzijnde grens; 1,33 of meer is een gangbaar doel.\n\nEen holtedruksensor in de matrijs gaat verder: die controleert elk shot van elke holte en sorteert slechte uit.',
-        'Hervalidatie is de validatie geheel of gedeeltelijk herhalen na een wijziging. Typische aanleidingen: een grote matrijsreparatie, een verhuizing naar een andere pers, een nieuwe materiaalleverancier of een instelling buiten het gevalideerde venster.\n\nEen manager weegt die kosten tegen flexibiliteit: een gevalideerde matrijs kan niet zomaar naar een vrije pers. Bedrijven die holtedrukcurves vastleggen, kunnen laten zien dat de nieuwe pers gelijk loopt met de oude, wat hervalidatie korter maakt. Geloofwaardige vragen: welke wijzigingen geven hier hervalidatie, en wat bewaken jullie elk shot?',
+      parts: [
+        {
+          id: 'meaning',
+          title: 'Wat validatie is',
+          teach: [
+            'Validatie betekent met vastgelegd bewijs aantonen dat een proces steeds goede producten maakt, voordat de serieproductie begint. Het is verplicht waar je het resultaat achteraf niet volledig kunt controleren, zoals bij medische hulpmiddelen; de standaardreferentie is de GHTF-richtlijn voor procesvalidatie. De auto-industrie heeft een eigen vrijgaveroute, PPAP, die in het onderwerp Matrijzen aan bod komt.\n\nDe inspanning is echt: weken runs, meten en rapporten. In ruil ligt het proces vast en is elke latere wijziging een bewuste keuze.',
+          ],
+          why: [
+            'Waar je een product achteraf niet volledig kunt keuren, moet het proces zelf het bewijs leveren. Vooraf vastgelegd bewijs laat zien dat elk product goed wordt.',
+          ],
+          simpler: [
+            'Denk aan een zwemdiploma. Je krijgt het pas na bewijs dat je het kunt, voordat je in diep water mag. Zo toont validatie vooraf aan dat een proces steeds goede producten maakt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'IQ, OQ en PQ',
+          teach: [
+            'IQ/OQ/PQ zijn de drie stappen. IQ, installatiekwalificatie: pers, matrijs, droger en temperatuurregelaars zijn volgens specificatie geïnstalleerd en gekalibreerd.\n\nOQ, operationele kwalificatie: het proces draait op de randen van zijn venster, bijvoorbeeld lage en hoge nadruk en smelttemperatuur, en de producten zijn daar nog goed. Dat legt de grenzen vast. PQ, prestatiekwalificatie: onder normale productieomstandigheden, vaak drie runs met verschillende materiaalpartijen en diensten, blijft het proces goed.',
+          ],
+          why: [
+            'Elke stap bewijst iets anders. De installatie moet kloppen, het proces moet de randen van zijn venster aankunnen en het moet in productie goed blijven.',
+          ],
+          simpler: [
+            'Denk aan een toneelstuk. Eerst staat het decor goed, dan oefen je de moeilijkste scènes, en daarna speel je voor publiek. Zo volgen IQ, OQ en PQ op elkaar.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.validation.steps', alt: 'De drie validatiestappen op volgorde: IQ, OQ en PQ.' },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'monitor',
+          title: 'Bewaken na de validatie',
+          teach: [
+            'Na de validatie ligt het venster vast en bewaak je het. Het productgewicht is een goedkoop, sterk signaal: verandert het vullen of nadrukken, dan verandert het gewicht. Weeg elk uur een shot en zet het in een regelkaart (control chart, zie de kwaliteitsmodule): dan zie je verloop vroeg. De Cpk, de procescapabiliteit, is hoe vaak drie standaardafwijkingen passen tussen het gemiddelde en de dichtstbijzijnde grens; 1,33 of meer is een gangbaar doel.\n\nEen holtedruksensor in de matrijs gaat verder: die controleert elk shot van elke holte en sorteert slechte uit.',
+          ],
+          why: [
+            'Een gewicht verandert zodra vullen of nadrukken verandert. Regelgrenzen om het gemiddelde laten verloop zien voordat het product slecht wordt.',
+          ],
+          simpler: [
+            'Denk aan het wegen op de badkamerweegschaal. Doe je het regelmatig, dan zie je verloop vroeg en kun je bijsturen. Zo laat de wekelijkse weging van producten een proces vroeg afwijken.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'revalid',
+          title: 'Hervalidatie bij wijzigingen',
+          teach: [
+            'Hervalidatie is de validatie geheel of gedeeltelijk herhalen na een wijziging. Typische aanleidingen: een grote matrijsreparatie, een verhuizing naar een andere pers, een nieuwe materiaalleverancier of een instelling buiten het gevalideerde venster.\n\nEen manager weegt die kosten tegen flexibiliteit: een gevalideerde matrijs kan niet zomaar naar een vrije pers. Bedrijven die holtedrukcurves vastleggen, kunnen laten zien dat de nieuwe pers gelijk loopt met de oude, wat hervalidatie korter maakt. Geloofwaardige vragen: welke wijzigingen geven hier hervalidatie, en wat bewaken jullie elk shot?',
+          ],
+          why: [
+            'Een nieuwe pers, een reparatie of een andere leverancier verandert wat het proces doet. Het eerdere bewijs geldt dan niet meer, dus moet het opnieuw.',
+          ],
+          simpler: [
+            'Denk aan een brandblusser die na een val opnieuw gekeurd moet worden. Het oude keurmerk geldt niet meer. Zo moet een proces opnieuw bewijzen dat het goed is na een grote wijziging.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'cap',
+          title: 'PQ-data van een dop',
+          example: {
+            kind: 'faded',
+            text: 'PQ-data van een medische dop: 125 shots gewogen, gemiddeld productgewicht 4,820 g, standaardafwijking 0,006 g, een maat voor de spreiding. In de OQ waren de producten nog goed tussen 4,780 en 4,860 g.\n\nDe regelgrenzen liggen op 4,820 ± 3 × 0,006 = 4,820 ± 0,018 g, dus 4,802 tot 4,838 g, en de Cpk is 0,040 / (3 × 0,006) = 2,2.',
+            ask: 'Wat zegt dat over het alarm en de marge tot de OQ-grenzen?',
+            reveal: 'De dichtstbijzijnde OQ-grens ligt 0,040 g van het gemiddelde. Het proces slaat alarm lang voordat producten slecht worden, en met een Cpk van 2,2 is er ruim voldoende marge.',
+          },
+          pictures: [
+            { id: 'eng.moulding.validation.limits', alt: 'Tabel van de regelgrenzen en de OQ-grenzen van het productgewicht van een medische dop.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'PQ-data van een medische dop: 125 shots gewogen, gemiddeld productgewicht 4,820 g, standaardafwijking 0,006 g, een maat voor de spreiding. In de OQ waren de producten nog goed tussen 4,780 en 4,860 g. De regelgrenzen liggen op het gemiddelde ± 3 standaardafwijkingen.',
-        ask: 'Wat zijn de regelgrenzen, en hoeveel ruimte is er tot de OQ-grenzen?',
-        reveal: 'Regelgrenzen: 4,820 ± 3 × 0,006 = 4,820 ± 0,018 g, dus 4,802 tot 4,838 g. De dichtstbijzijnde OQ-grens ligt 0,040 g van het gemiddelde, dus de procescapabiliteit Cpk = 0,040 / (3 × 0,006) = 2,2. Het proces slaat alarm lang voordat producten slecht worden.',
-      },
       said: 'Wat engineers zeggen: “We hebben hem op pers zeven gevalideerd. Als hij verhuist, moet er minstens een OQ op de nieuwe pers, en de holtedrukcurves moeten gelijk zijn.”',
       recall: [
         {
-          q: 'Gemiddeld productgewicht 12,50 g, standaardafwijking 0,02 g. Wat is de bovenste regelgrens op gemiddelde + 3 standaardafwijkingen, in g?',
-          number: 12.56,
-          tolerance: 0.005,
-          unit: 'g',
-          why: '12,50 + 3 × 0,02 = 12,56 g.',
+          q: 'Waarom zijn regelgrenzen op het gemiddelde plus en min drie standaardafwijkingen nuttig?',
+          options: ['Ze geven vroeg een signaal bij verloop', 'Ze bepalen de sluitkracht van de pers', 'Ze zijn gelijk aan de tolerantie', 'Ze vervangen de installatiekwalificatie'],
+          answer: 'Ze geven vroeg een signaal bij verloop',
+          why: 'Het gewicht schommelt normaal binnen die grenzen. Valt een gewicht erbuiten, dan is er iets veranderd, ook al is het product nog goed.',
         },
         {
-          q: 'Producten zijn goed tussen 12,40 en 12,60 g. Het gemiddelde is 12,50 g en de standaardafwijking 0,02 g. Wat is de Cpk?',
-          number: 1.67,
-          tolerance: 0.02,
-          unit: '',
-          why: 'Afstand tot de dichtstbijzijnde grens 0,10 g; 0,10 / (3 × 0,02) = 1,67.',
+          q: 'Een proces heeft een Cpk van 1,0, terwijl het gangbare doel 1,33 of meer is. Wat betekent dat?',
+          options: ['Te weinig marge: kleine schommelingen geven afkeur', 'Het proces heeft ruim voldoende marge tot de grens', 'De matrijs is te koud ingesteld voor het proces', 'Het gewicht is niet gemeten in de PQ'],
+          answer: 'Te weinig marge: kleine schommelingen geven afkeur',
+          why: 'De Cpk meet de afstand tot de dichtstbijzijnde grens in drie standaardafwijkingen. Bij 1,0 ligt de grens op die afstand, zonder reserve.',
         },
         {
           q: 'Welke stap draait het proces op de randen van zijn venster om te laten zien dat de producten daar nog goed zijn?',
@@ -2913,10 +3262,42 @@ export default {
           why: 'De operationele kwalificatie test het venster en legt de grenzen vast.',
         },
         {
-          q: 'Welke wijziging geeft meestal aanleiding tot hervalidatie?',
-          options: ['Een nieuwe operator in de nachtdienst', 'De matrijs naar een andere pers verhuizen', 'Elk uur een shot wegen', 'De ontluchting schoonmaken bij een dienstcontrole'],
+          q: 'Welke wijziging aan de pers, de matrijs of het materiaal geeft meestal aanleiding tot hervalidatie van het proces?',
+          options: ['Een nieuwe operator in de nachtdienst', 'De matrijs naar een andere pers verhuizen', 'Een shot per uur wegen', 'De ontluchting schoonmaken bij een wijziging van dienst'],
           answer: 'De matrijs naar een andere pers verhuizen',
           why: 'Een andere pers kan veranderen wat het proces doet, dus het bewijs moet opnieuw.',
+        },
+        {
+          q: 'Voor welke producten is validatie van het spuitgietproces verplicht volgens de standaardreferentie?',
+          options: ['Producten die achteraf niet te keuren zijn', 'Bij producten voor de bouwmarkt', 'Bij matrijzen met veel holtes', 'Bij nieuwe operators in de nachtdienst'],
+          answer: 'Producten die achteraf niet te keuren zijn',
+          why: 'Kun je een product achteraf niet volledig keuren, dan moet het proces vooraf zijn bewezen. Bij medische hulpmiddelen is dat het geval.',
+        },
+        {
+          q: 'Waarom zijn de regelgrenzen van de bewaking smaller dan de OQ-grenzen?',
+          options: ['Het alarm moet afgaan voordat producten slecht worden', 'De standaardafwijking is groter dan de OQ toestond', 'De sluitkracht is anders ingesteld', 'Het proces is nog niet gevalideerd'],
+          answer: 'Het alarm moet afgaan voordat producten slecht worden',
+          why: 'De OQ-grenzen zijn de rand waar producten nog goed zijn. Regelgrenzen daarbinnen geven een waarschuwing vóór die rand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke stap aan wat ze bewijst.',
+          kind: 'match',
+          pairs: [
+            ['IQ', 'Pers, matrijs en droger zijn goed geïnstalleerd en gekalibreerd'],
+            ['OQ', 'Het proces blijft goed op de randen van het venster'],
+            ['PQ', 'Het proces blijft goed bij echte productie met meer partijen'],
+            ['Hervalidatie', 'Opnieuw bewijzen na een grote wijziging'],
+          ],
+          why: 'Elke stap bouwt het bewijs verder op, en een grote wijziging zet het bewijs terug naar het begin.',
+        },
+        {
+          q: 'Welke wijzigingen geven meestal aanleiding tot hervalidatie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een nieuwe operator', 'Een grote matrijsreparatie', 'Een nieuwe materiaalleverancier', 'Een shot per uur wegen'],
+          answers: ['Een grote matrijsreparatie', 'Een nieuwe materiaalleverancier'],
+          why: 'Een reparatie of een andere leverancier verandert wat het proces doet. Een nieuwe operator of het wegen niet.',
         },
       ],
       situation: {
