@@ -2611,6 +2611,34 @@
       "setup",
       "verdict",
       "pitfalls"
+    ],
+    "pm.stuck.buytime": [
+      "promise",
+      "split",
+      "holding",
+      "pushed",
+      "bluff"
+    ],
+    "pm.stuck.askhelp": [
+      "when",
+      "frame",
+      "person",
+      "client",
+      "loop"
+    ],
+    "pm.stuck.experiment": [
+      "doors",
+      "design",
+      "resist",
+      "speed",
+      "safety"
+    ],
+    "pm.stuck.cynefin": [
+      "intro",
+      "known",
+      "complex",
+      "chaos",
+      "cutup"
     ]
   }
 }

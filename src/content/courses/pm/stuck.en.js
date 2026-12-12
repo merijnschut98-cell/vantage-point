@@ -974,62 +974,194 @@ export default {
           "why": "Being found out costs far more trust than an honest “I’ll check”."
         }
       ],
-      "teach": [
-        "When you don’t know, say so, and say when you will. “Good question. I don’t want to guess. I’ll check with the maintenance engineer and come back to you on Thursday.”\n\nTwo rules: name a specific moment, and keep it. A promised answer on Thursday that arrives on Thursday builds more trust than a quick answer on the spot.",
-        "Separate what you know, what you think, and what you don’t know. “We know cancellations dropped to 9%. We think it’s mainly the material check. We don’t know yet whether it holds in the busy season.”\n\nSay which assumption you lean on: something you treat as true for now without proof. Senior people trust a consultant who makes that split; they distrust one who sounds equally sure about everything.",
-        "A holding statement is for when something goes wrong and you don’t have the full picture yet: what we know, what we’re doing now, when you’ll hear more. “The pilot data from last week is missing. We’re checking with IT whether it’s a report error. You’ll have an update by 14:00.”\n\nIt stops speculation and buys you a few hours. Leave out causes you haven’t confirmed.",
-        "When you’re pushed to decide on the spot: “I want to give you a good answer, not a fast one. Can I come back to you tomorrow at 10?” Almost nobody says no.\n\nDon’t overuse it: if you do know, answer. A provisional view is often fine: “My first view is X; I’ll confirm by Thursday.” Asked for a number you don’t have? Give a range, a low and a high value, with what it depends on.",
-        "Never bluff. Bluffing, presenting a guess as fact, is found out sooner than you think: engineers and controllers test you, and after one made-up number every later number is doubted.\n\nWhat experts argue about: some seniors say clients pay for confidence, not “I’ll check”. The middle is calibrated confidence: say how sure you are. A sharp question for yourself: “What would I need to know to be sure, and who knows it?”"
+      "parts": [
+        {
+          "id": "promise",
+          "title": "Say when you will be back",
+          "teach": [
+            "When you don’t know, say so, and say when you will. “Good question. I don’t want to guess. I’ll check with the maintenance engineer and come back to you on Thursday.”\n\nTwo rules: name a specific moment, and keep it. A promised answer on Thursday that arrives on Thursday builds more trust than a quick answer on the spot."
+          ],
+          "why": [
+            "A promise with a moment turns “I don’t know” into an appointment the other person can check. If the answer comes then, you prove your word counts; nobody can test a vague promise."
+          ],
+          "simpler": [
+            "Think of a delivery driver who promises: “I will be with you tomorrow morning.” If the driver then really comes, you believe the next promise too. If the driver says “I will drop by sometime”, you know nothing and keep waiting."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "split",
+          "title": "Know, think, do not know",
+          "teach": [
+            "Separate what you know, what you think, and what you don’t know. “We know cancellations dropped to 9%. We think it’s mainly the material check. We don’t know yet whether it holds in the busy season.”\n\nSay which assumption you lean on: something you treat as true for now without proof. Senior people trust a consultant who makes that split; they distrust one who sounds equally sure about everything."
+          ],
+          "why": [
+            "Anyone who mixes hard and soft makes the listener work out what is reliable. By naming the difference you show how strong each claim is, so others build their decision on the hard part."
+          ],
+          "simpler": [
+            "Think of an estate agent who says: “The house has a new roof, the area will probably get quieter and I know nothing yet about the foundations.” That way you hear what is fixed, what is an expectation and what is still open."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "holding",
+          "title": "The holding statement",
+          "teach": [
+            "A holding statement is for when something goes wrong and you don’t have the full picture yet: what we know, what we’re doing now, when you’ll hear more. “The pilot data from last week is missing. We’re checking with IT whether it’s a report error. You’ll have an update by 14:00.”\n\nIt stops speculation and buys you a few hours. Leave out causes you haven’t confirmed."
+          ],
+          "why": [
+            "Without a message the surroundings fill the gap with guesses, and those spread faster than facts. A message with what you know, do and will say next gives a fixed point until the full picture is there."
+          ],
+          "simpler": [
+            "Think of a hospital that announces during a breakdown: “The lift has failed, the engineer is on the way and we will let you know when the lift works again.” Nobody has to guess what is going on. The rumours stop."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "pushed",
+          "title": "Giving a number under pressure",
+          "teach": [
+            "When you’re pushed to decide on the spot: “I want to give you a good answer, not a fast one. Can I come back to you tomorrow at 10?” Usually nobody says no.\n\nDon’t overuse it: if you do know, answer. A provisional view is often fine: “My first view is X; I’ll confirm by Thursday.” Asked for a number you don’t have? Give a range, a low and a high value, with what it depends on."
+          ],
+          "why": [
+            "A decision under time pressure often goes wrong because data or dependencies are missing. A range with what drives the difference makes the uncertainty visible and shows what still has to be decided."
+          ],
+          "simpler": [
+            "Think of a tailor who is asked whether the suit will be ready for the wedding. The tailor says: “That depends on the fabric, which arrives on Wednesday. Then I can tell you.” That way the client knows what it depends on and when it becomes clear."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Steering group, the monthly meeting where the sponsor and senior managers decide, at a metal parts manufacturer. The CFO, the finance director, turns to you: “So what’s the saving for next year? I need a number for the budget by Friday.”\n\nIt’s Tuesday. You estimate between 100,000 and 250,000 euro a year. The difference depends on whether line 2 is in scope next year, part of the project, which nobody has decided.\n\nGive the range and what it depends on, and commit to a moment before his deadline. “Between 100 and 250 thousand. The difference is line 2. I’ll check with the production manager tomorrow whether line 2 is in for next year, and send you one number with the assumptions on Thursday, a day before your deadline.”\n\nThen do exactly that. If line 2 is still undecided on Thursday, advise him to budget the conservative 100,000 and show the 150,000 upside separately, with what has to happen for it."
+          },
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "bluff",
+          "title": "Never bluff",
+          "teach": [
+            "Never bluff. Bluffing, presenting a guess as fact, is found out sooner than you think: engineers and controllers test you, and after one made-up number every later number is doubted.\n\nWhat experts argue about: some seniors say clients pay for confidence, not “I’ll check”. The middle is calibrated confidence: say how sure you are. A sharp question for yourself: “What would I need to know to be sure, and who knows it?”"
+          ],
+          "why": [
+            "A made-up figure is a claim that can be checked later. If it proves wrong, the listener knows your figures cannot be trusted and starts checking them all."
+          ],
+          "simpler": [
+            "Think of a travel guide that gives an invented opening time. If a tourist stands in front of a closed door, the tourist no longer believes the next tip either, even when it is right."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Steering group, the monthly meeting where the sponsor and senior managers decide, at a metal parts manufacturer. The CFO, the finance director, turns to you: “So what’s the saving for next year? I need a number for the budget by Friday.”\n\nIt’s Tuesday. You estimate between 100,000 and 250,000 euro a year. The difference depends on whether line 2 is in scope next year, part of the project, which nobody has decided.\n\nGive the range and what it depends on, and commit to a moment before his deadline. “Between 100 and 250 thousand. The difference is line 2. I’ll check with the production manager tomorrow whether line 2 is in for next year, and send you one number with the assumptions on Thursday, a day before your deadline.”\n\nThen do exactly that. If line 2 is still undecided on Thursday, advise him to budget the conservative 100,000 and show the 150,000 upside separately, with what has to happen for it."
-      },
       "said": "What you hear in projects: “I need a number, not a range. Just give me your best guess.”",
       "recall": [
         {
-          "q": "What are the two rules when you promise to come back with an answer?",
+          "q": "You promise a client you will come back with the answer. What makes that promise worth trusting?",
           "options": [
-            "Stay vague about timing, so you keep room to move",
-            "Name a specific moment, and keep it",
-            "Answer within one hour, and copy your manager",
-            "Promise it in writing, and not by phone"
+            "You keep the timing vague, so you keep room to move",
+            "You name a specific moment and keep to it",
+            "You answer within an hour and copy your manager",
+            "You put it in writing and not by phone"
           ],
-          "answer": "Name a specific moment, and keep it",
+          "answer": "You name a specific moment and keep to it",
           "why": "A kept promise builds trust; a vague one sounds like avoidance."
         },
         {
-          "q": "What does a holding statement contain?",
+          "q": "A supplier reports that tomorrow’s delivery will not arrive and you do not yet know why. What do you put in your first message to the client?",
           "options": [
             "A full analysis of the cause, with the evidence",
             "An apology and a promise it won’t happen again",
-            "What we know, what we’re doing, when you’ll hear more",
+            "What you know, what you do now, when you say more",
             "Reassurance that it is under control"
           ],
-          "answer": "What we know, what we’re doing, when you’ll hear more",
+          "answer": "What you know, what you do now, when you say more",
           "why": "It gives facts and a next moment, without guessing at causes."
         },
         {
-          "q": "A client insists on one number now, but you only have a range. What is best?",
+          "q": "A client asks how long a job will take, and you only have an estimate with a low and a high value. What do you say?",
           "options": [
-            "Give the midpoint and act as if it is certain",
-            "Hold back a number until you are sure",
-            "Give the highest number so he stays happy for now",
-            "Give the range, what drives it, when it narrows"
+            "Give the average, as if it were already fixed",
+            "Say nothing, until you are sure what it will be",
+            "Give the highest value, so the client is happy",
+            "The range, with what it depends on and when it narrows"
           ],
-          "answer": "Give the range, what drives it, when it narrows",
-          "why": "Honest about the uncertainty, and still helpful for his decision."
+          "answer": "The range, with what it depends on and when it narrows",
+          "why": "Honest about the uncertainty, and still useful for the client’s decision."
         },
         {
-          "q": "Why do senior people trust a consultant who separates what he knows, thinks and doesn’t know?",
+          "q": "Why do senior people trust a consultant who separates what they know, think and don’t know?",
           "options": [
             "It shows judgement about how solid each claim is",
             "It makes reports longer and more complete",
-            "It lets him cover himself if things turn out differently",
-            "It shows he has plenty of experience with similar projects"
+            "It lets them cover themselves if things turn out differently",
+            "It shows they have plenty of experience with similar projects"
           ],
           "answer": "It shows judgement about how solid each claim is",
           "why": "Sounding equally sure about everything signals you can’t tell the difference."
+        },
+        {
+          "q": "In a meeting a director pushes for a decision now, but you will only have the figures tomorrow. Which response fits best?",
+          "options": [
+            "Promise a good answer and name when you will come back",
+            "Give your best guess, since that beats nothing",
+            "Say that making decisions is not your job",
+            "Push the decision to a later meeting"
+          ],
+          "answer": "Promise a good answer and name when you will come back",
+          "why": "You buy the time to do it well, and the moment turns delay into an agreement. A guess or pushing it on gives no such certainty."
+        },
+        {
+          "q": "In a meeting you state a figure you cannot back up, because you do not want to admit you don’t know. What is the most likely result?",
+          "options": [
+            "Every later figure you give is doubted",
+            "The client appreciates that you radiate certainty",
+            "The figure is only checked at the final report",
+            "Nobody notices, since nobody has the data"
+          ],
+          "answer": "Every later figure you give is doubted",
+          "why": "Controllers and engineers test figures. One made-up figure that is found out makes them check all your other figures."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each statement to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Last week’s measurement shows a drop",
+              "Know"
+            ],
+            [
+              "That is probably due to the new way of working",
+              "Think"
+            ],
+            [
+              "Whether it holds on the night shift has not been measured yet",
+              "Do not know yet"
+            ]
+          ],
+          "why": "A measured fact you know, an explanation without proof is a thought, and what you have not measured you do not know yet."
+        },
+        {
+          "q": "You cannot answer a question. Put the steps of a good response in order.",
+          "kind": "order",
+          "items": [
+            "Say you do not know yet",
+            "Name a specific moment when you will come back",
+            "Find out the answer",
+            "Come back at the agreed moment"
+          ],
+          "why": "First be honest, then make an appointment, then do the work and finally keep the appointment: that last step makes the rest credible."
         }
       ],
       "situation": {
@@ -1095,29 +1227,106 @@ export default {
           "why": "Help in week 2 is cheap; help in week 8 is a rescue."
         }
       ],
-      "teach": [
-        "Juniors wait too long because asking feels like admitting weakness. Seniors see it the other way: the junior who asks well, early, is the one they trust with clients. Rule of thumb: stuck on the same thing for more than a day or two, and tried two approaches? Ask.\n\nAsking for help is not escalation. Escalation means taking a problem to someone with more authority so they decide; asking for help means getting advice and deciding yourself.",
-        "Framing a request means making it easy to help: context in two sentences, what you tried, your specific question, what you need and by when.\n\n“I’m stuck on reconciling the OEE data at the dairy plant. I tried matching on shift and on order number; neither fits. Do you know how MES systems usually calculate this? 15 minutes before Thursday would help.” MES is the shop-floor software that logs stops and output.",
-        "Pick the right person.\n\nA senior colleague: method, experience, and political advice (“how do I handle this director?”). A specialist or engineer: technical facts. The client: how their organisation works. Peers, colleagues at your own level: “has anyone seen this before?”\n\nDifferent questions, different people. If the first person can’t help, ask someone else; don’t stop at one.",
-        "The client as a resource: “You know this organisation much better than I do. Who would you talk to about this?”\n\nClients like being asked for advice, and it builds their ownership. That’s not weakness; it’s how good consultants find the shortcut. One limit: don’t hand them your homework. Ask for directions, not for the analysis.",
-        "Closing the loop: tell the person what you did with their advice and how it went. It costs one message and makes them glad to help next time.\n\nWhat experts argue about: struggling builds skill, but waiting costs the client. A common middle is a time box: try alone for a set time, say half a day, then ask. A sharp question for yourself: “What would I ask if I weren’t worried about looking junior?”"
+      "parts": [
+        {
+          "id": "when",
+          "title": "Ask in time",
+          "teach": [
+            "Juniors wait too long because asking feels like admitting weakness. Seniors often see it the other way: the junior who asks well, early, is the one they trust with clients. Rule of thumb: stuck on the same thing for more than a day or two, and tried two approaches? Ask.\n\nAsking for help is not escalation. Escalation means taking a problem to someone with more authority so they decide; asking for help means getting advice and deciding yourself."
+          ],
+          "why": [
+            "Each day stuck costs project time, while a short question puts someone with an overview quickly on track. Whoever waits until it really goes wrong ends up with a bigger, costlier problem."
+          ],
+          "simpler": [
+            "Think of a hiker who doubts at the crossroads and shows a passer-by the map. That costs almost nothing. If the hiker waits until dark, a search party is needed."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "frame",
+          "title": "Make helping easy",
+          "teach": [
+            "Framing a request means making it easy to help: context in two sentences, what you tried, your specific question, what you need and by when.\n\n“I’m stuck on reconciling the OEE data at the dairy plant. I tried matching on shift and on order number; neither fits. Do you know how MES systems usually calculate this? 15 minutes before Thursday would help.” MES is the shop-floor software that logs stops and output."
+          ],
+          "why": [
+            "A busy senior decides quickly whether there is time to help. A request with context, attempt, question and deadline takes no working out, so it fits into a gap in the diary."
+          ],
+          "simpler": [
+            "Think of someone asking the neighbour to fix a tap: “The tap has leaked since yesterday, I replaced the washer, can you look tonight?” The neighbour knows right away what is going on and what is needed."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 4 at a food plant. Your analysis shows OEE, the share of planned time the lines make good product at full speed, is 71% in the system, but operators’ own stop logs suggest about 60%. You have spent three days trying to reconcile the two.\n\nYour manager is very busy. The steering group is in eight days and was expecting the baseline, the starting measurement.\n\nStop reconciling alone. Send your manager four lines: context, what you tried, the question, a request for 15 minutes this week.\n\nIn parallel, ask the client’s process engineer: “Who knows exactly how the OEE in the system is calculated?” It is probably someone in IT or the MES team, and the answer may be one setting, such as short stops being excluded.\n\nFor the steering group, report it honestly as a finding: “The system shows 71%, the floor logs about 60%. We are checking which definition is right, and that gap is itself important.”"
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "person",
+          "title": "Pick the right person",
+          "teach": [
+            "Pick the right person.\n\nA senior colleague: method, experience, and political advice (“how do I handle this director?”). A specialist or engineer: technical facts. The client: how their organisation works. Peers, colleagues at your own level: “has anyone seen this before?”\n\nDifferent questions, different people. If the first person can’t help, ask someone else; don’t stop at one."
+          ],
+          "why": [
+            "Each kind of knowledge sits with someone else: method with experience, facts with specialists, the organisation with the client. Ask the wrong person and you get a good answer to something else."
+          ],
+          "simpler": [
+            "Think of a garden where the plants are wilting. The garden centre knows what the plant needs, the neighbour knows what the soil is like here and the owner knows where the sun falls. Each answer comes from someone else."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "client",
+          "title": "The client as a source",
+          "teach": [
+            "The client as a resource: “You know this organisation much better than I do. Who would you talk to about this?”\n\nClients like being asked for advice, and it builds their ownership. That’s not weakness; it’s how good consultants find the shortcut. One limit: don’t hand them your homework. Ask for directions, not for the analysis."
+          ],
+          "why": [
+            "The client knows the organisation from the inside and has to change themselves. Asking for directions brings in knowledge and lets the client think along, so the result becomes theirs too."
+          ],
+          "simpler": [
+            "Think of a tourist who asks a local for the way. The local knows the busy streets and the café that is open, which gains more than reading a map for ages. The tourist asks for directions, not a whole travel plan."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loop",
+          "title": "Close the loop",
+          "teach": [
+            "Closing the loop: tell the person what you did with their advice and how it went. It costs one message and makes them glad to help next time.\n\nWhat experts argue about: struggling builds skill, but waiting costs the client. A common middle is a time box: try alone for a set time, say half a day, then ask. A sharp question for yourself: “What would I ask if I weren’t worried about looking junior?”"
+          ],
+          "why": [
+            "Whoever hears what happened with their advice sees that helping was worthwhile. That makes the next question welcome, while silence gives the feeling that the time was lost."
+          ],
+          "simpler": [
+            "Think of a pupil who uses a tip from the teacher and says: “It worked, my grade went up.” The teacher gladly gives another tip next time. If the teacher hears nothing, the tip seems to lead nowhere."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 4 at a food plant. Your analysis shows OEE, the share of planned time the lines make good product at full speed, is 71% in the system, but operators’ own stop logs suggest about 60%. You have spent three days trying to reconcile the two.\n\nYour manager is very busy. The steering group is in eight days and was expecting the baseline, the starting measurement.\n\nStop reconciling alone. Send your manager four lines: context, what you tried, the question, a request for 15 minutes this week.\n\nIn parallel, ask the client’s process engineer: “Who knows exactly how the OEE in the system is calculated?” It is probably someone in IT or the MES team, and the answer may be one setting, such as short stops being excluded.\n\nFor the steering group, report it honestly as a finding: “The system shows 71%, the floor logs about 60%. We are checking which definition is right, and that gap is itself important.”"
-      },
       "said": "What you hear in projects: “Why didn’t you come to me two weeks ago? This was a ten-minute question.”",
       "recall": [
         {
-          "q": "Which is the best way to ask a busy senior for help?",
+          "q": "Which request to a busy senior is easiest to answer?",
           "options": [
-            "“Do you have time to talk sometime this week or next?”",
-            "“Stuck on X; tried A and B; question C. 15 minutes Thursday?”",
-            "A thorough e-mail with the background and history attached",
-            "“Could you take over this part for me for a while?”"
+            "A question whether there is ever time to look together",
+            "Context, what you tried, your question and when you need it",
+            "A long e-mail with the whole history of the project",
+            "A request to take the problem over for a while"
           ],
-          "answer": "“Stuck on X; tried A and B; question C. 15 minutes Thursday?”",
-          "why": "It is short, shows your effort, and makes helping easy."
+          "answer": "Context, what you tried, your question and when you need it",
+          "why": "Then the senior has nothing to work out and can see right away whether a short reply is enough."
         },
         {
           "q": "You need to know how the client’s organisation really decides on budgets. Whom do you ask first?",
@@ -1151,6 +1360,53 @@ export default {
           ],
           "answer": "Tell them what you did and how it went",
           "why": "Closing the loop makes them glad to help next time."
+        },
+        {
+          "q": "You are stuck joining two data files. You have tried two approaches and the day is over. What do you do?",
+          "options": [
+            "Send a short request for help with what you tried",
+            "Keep digging alone for days, so you do not look weak",
+            "Wait for the review day and mention it there",
+            "Quietly leave it and pick up something else"
+          ],
+          "answer": "Send a short request for help with what you tried",
+          "why": "Each day stuck costs project time, while a short question puts someone on the track quickly. Waiting only lets the problem grow."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Whom do you ask what? Match each question to the best person.",
+          "kind": "match",
+          "pairs": [
+            [
+              "How do I handle a sponsor who does not respond?",
+              "Senior colleague"
+            ],
+            [
+              "Why does this reading keep falling outside tolerance?",
+              "Specialist"
+            ],
+            [
+              "Who really signs for an extra expense here?",
+              "Client"
+            ],
+            [
+              "Has anyone used this set-up before for a kick-off?",
+              "Peer at your level"
+            ]
+          ],
+          "why": "Method and politics sit with experience, technical facts with a specialist, the organisation with the client and earlier experiences with peers."
+        },
+        {
+          "q": "Put the steps of asking for help well in order.",
+          "kind": "order",
+          "items": [
+            "Try two approaches yourself",
+            "Pick the right person",
+            "Send a short request for help",
+            "Report back how it went"
+          ],
+          "why": "First your own attempt, so the question is sharp; then the right person, then the request and finally the feedback that keeps the relationship warm."
         }
       ],
       "situation": {
@@ -1220,28 +1476,106 @@ export default {
           "why": "A small test answers the question faster and more convincingly than more debate."
         }
       ],
-      "teach": [
-        "You’ll rarely get certainty. The question is not “are we sure?” but “what’s the cost of being wrong, and can we undo it?”\n\nA reversible decision, like a new meeting format, a planning rule or a board on the wall, can be made fast and tested. An irreversible decision, like buying a machine, changing a shift contract or announcing a reorganisation, deserves slow, careful analysis. Run (Getting decisions made) and Leading projects outside your field (Deciding under uncertainty, and escalating) call them two-way and one-way doors.",
-        "Design a small experiment: a time-boxed test with a measure. Start from a hypothesis, a guess you can prove wrong: “If planners confirm crew and material two days ahead, cancellations drop.”\n\nThe smallest test: two planners, two weeks, about 40 jobs. What you’ll measure, and against what. And, agreed before you start, the stop criterion: what result means continue and what means stop.",
-        "Experiments lower resistance. “We’ll try it for two weeks, then decide together” is much easier to say yes to than “from Monday this is the new way”. But keep the promise: evaluate openly, and actually stop if it doesn’t work.\n\nTypical failures: no comparison group, two changes at once, or a test team that gets so much attention it works there and nowhere else.",
-        "What experts argue about: speed. In his letter to shareholders for 2015, published in April 2016, Jeff Bezos called reversible decisions “two-way doors” that small groups should make fast. Critics note that “small” changes can be hard to undo socially once people are used to them.\n\nSo ask: “What would it cost to go back, in money and in trust?” And when you don’t know what to do, say: “We don’t know yet. Here’s the smallest thing that would tell us.”",
-        "The limit: never experiment with safety. Switching procedures, lockout (locking a machine’s energy off with a personal padlock) and the five safety rules for electrical work (set out in the European standard EN 50110; in the Netherlands, NEN 3140) are not up for a quick test, whatever the pressure.\n\nThose rules: disconnect; secure against reconnection; verify absence of voltage; earth and short-circuit; protect against adjacent live parts."
+      "parts": [
+        {
+          "id": "doors",
+          "title": "Reversible or not",
+          "teach": [
+            "You’ll rarely get certainty. The question is not “are we sure?” but “what’s the cost of being wrong, and can we undo it?”\n\nA reversible decision, like a new meeting format, a planning rule or a board on the wall, can be made fast and tested. An irreversible decision, like buying a machine, changing a shift contract or announcing a reorganisation, deserves slow, careful analysis. These are called two-way doors (you can go back) and one-way doors (you cannot)."
+          ],
+          "why": [
+            "What you can reverse costs little when it goes wrong, so learning by doing is cheap. With something irreversible the error stays, which is why thinking ahead pays off there."
+          ],
+          "simpler": [
+            "Think of a sofa you may try at home and send back, next to a kitchen that has been cut to measure. With the sofa you need not think long, with the kitchen you do."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "design",
+          "title": "Design a small experiment",
+          "teach": [
+            "Design a small experiment: a time-boxed test with a measure. Start from a hypothesis, a guess you can prove wrong: “If planners confirm crew and material two days ahead, cancellations drop.”\n\nThe smallest test: two planners, two weeks, about 40 jobs. What you’ll measure, and against what. And, agreed before you start, the stop criterion: what result means continue and what means stop."
+          ],
+          "why": [
+            "A hypothesis and a measure let the outcome decide whether the idea works. If you agree the stop criterion in advance, nobody can read the figures afterwards so that they confirm their own preference."
+          ],
+          "simpler": [
+            "Think of a baker who tries a new recipe in a small batch of dough before the shop sees it, with it decided beforehand what a successful loaf is. Only when the loaf meets that standard does the recipe go into the shop."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "At a grid operator, the team has argued for three weeks about whether planners should call the contractor, the outside firm whose crews do the work, two days before each job to confirm crew and material. Some say it will eat planner time; others say it will cut cancellations.\n\nThere is no data. Cancellations in the region are 16% of planned jobs.",
+            "ask": "What would you do next?",
+            "reveal": "This is reversible and cheap, so test it instead of debating. Two planners call ahead for two weeks on about 40 jobs; the other planners work as usual. Measure cancellations in both groups and minutes per call.\n\nAgree in advance: if cancellations in the test group drop by at least a third, to about 11% or lower, and calls take under 10 minutes on average, roll it out; otherwise drop it. At 6 minutes a call, 40 jobs cost 4 hours, small next to one cancelled crew day. Tell the team clearly it’s a test, and present the result together."
+          },
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "resist",
+          "title": "Experiments lower resistance",
+          "teach": [
+            "Experiments lower resistance. “We’ll try it for two weeks, then decide together” is much easier to say yes to than “from Monday this is the new way”. But keep the promise: evaluate openly, and actually stop if it doesn’t work.\n\nTypical failures: no comparison group, two changes at once, or a test team that gets so much attention it works there and nowhere else."
+          ],
+          "why": [
+            "A trial with an end date feels like a loan rather than a decision, so there is less to object to. If you keep your promise to stop, people believe the next trial too."
+          ],
+          "simpler": [
+            "Think of a gym that announces a new timetable as a trial period. Members say yes more easily to a trial than to a new fixed timetable. If the gym really stops when it does not work, members believe the next trial again."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "speed",
+          "title": "How fast is fast enough",
+          "teach": [
+            "What experts argue about: speed. In his letter to shareholders for 2015, published in April 2016, Jeff Bezos called reversible decisions “two-way doors” that small groups should make fast. Critics note that “small” changes can be hard to undo socially once people are used to them.\n\nSo ask: “What would it cost to go back, in money and in trust?” And when you don’t know what to do, say: “We don’t know yet. Here’s the smallest thing that would tell us.”"
+          ],
+          "why": [
+            "Deciding fast works for what really can be undone. Because habits and expectations make reversing harder than it looks, you ask what going back costs in money and in trust."
+          ],
+          "simpler": [
+            "Think of a barber who quickly tries a new price for a haircut. Reversing looks easy, but customers have got used to the new price and see the old price as a rise."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Never experiment with safety",
+          "teach": [
+            "The limit: never experiment with safety. Switching procedures, lockout (locking a machine’s energy off with a personal padlock) and the five safety rules for electrical work (set out in the European standard EN 50110; in the Netherlands, NEN 3140) are not up for a quick test, whatever the pressure.\n\nThose rules: disconnect; secure against reconnection; verify absence of voltage; earth and short-circuit; protect against adjacent live parts."
+          ],
+          "why": [
+            "A safety rule exists because an error here can be an accident to a person. A trial that fails must not hurt anyone, so there is no safe way to experiment here."
+          ],
+          "simpler": [
+            "Think of a painter on a ladder. How the paint is applied, the painter may try and adjust. But setting the ladder firmly is not tested by seeing whether it falls over."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "At a grid operator, the team has argued for three weeks about whether planners should call the contractor, the outside firm whose crews do the work, two days before each job to confirm crew and material. Some say it will eat planner time; others say it will cut cancellations.\n\nThere is no data. Cancellations in the region are 16% of planned jobs.",
-        "ask": "What would you do next?",
-        "reveal": "This is reversible and cheap, so test it instead of debating. Two planners call ahead for two weeks on about 40 jobs; the other planners work as usual. Measure cancellations in both groups and minutes per call.\n\nAgree in advance: if cancellations in the test group drop by at least a third, to about 11% or lower, and calls take under 10 minutes on average, roll it out; otherwise drop it. At 6 minutes a call, 40 jobs cost 4 hours, small next to one cancelled crew day. Tell the team clearly it’s a test, and present the result together."
-      },
       "said": "What you hear in projects: “We can’t change anything until we’re sure it works.”",
       "recall": [
         {
-          "q": "A planner makes 40 confirmation calls of 6 minutes each. How many hours is that?",
+          "q": "A planner makes 30 confirmation calls of 8 minutes each. How many hours is that?",
           "number": 4,
           "tolerance": 0.1,
           "unit": "hours",
           "hint": "First work out the total minutes, then convert them to hours.",
-          "why": "40 × 6 = 240 minutes; 240 / 60 = 4 hours."
+          "why": "30 × 8 = 240 minutes; 240 / 60 = 4 hours."
         },
         {
           "q": "You get four change proposals. Which decision deserves the slowest, most careful analysis?",
@@ -1275,6 +1609,56 @@ export default {
           ],
           "answer": "The steps of a switching procedure",
           "why": "Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error."
+        },
+        {
+          "q": "A team tests a new way of working and introduces a second change at the same time. What goes wrong?",
+          "options": [
+            "You cannot tell which of the two caused the result",
+            "The test runs longer than the agreed period",
+            "The people involved get less attention than normal",
+            "The result says nothing about the rest of the organisation"
+          ],
+          "answer": "You cannot tell which of the two caused the result",
+          "why": "When two things change together, you cannot assign the effect to one cause, so you cannot decide which one to keep."
+        },
+        {
+          "q": "A team wants to undo a small change after the trial, but finds it hard. Why is that often so?",
+          "options": [
+            "People get used to it, and going back costs trust",
+            "Small changes are more expensive than large ones",
+            "The sponsor has to approve a change first",
+            "An experiment cannot be stopped once it is running"
+          ],
+          "answer": "People get used to it, and going back costs trust",
+          "why": "A new habit quickly becomes the norm. Reverting then feels like a loss, even if it was officially a trial."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the steps of a small experiment in order.",
+          "kind": "order",
+          "items": [
+            "Formulate a hypothesis",
+            "Agree the measure and stop criterion in advance",
+            "Run the test",
+            "Evaluate the result openly"
+          ],
+          "why": "The hypothesis decides what you measure, the agreement in advance prevents biased reading, and only then do you look at the outcome honestly."
+        },
+        {
+          "q": "A team tests a new planning rule. Which mistakes in the set-up make the result unreliable? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "The test team gets a lot of extra attention",
+            "The stop criterion is agreed in advance",
+            "There is no comparison group",
+            "The result is evaluated openly"
+          ],
+          "answers": [
+            "The test team gets a lot of extra attention",
+            "There is no comparison group"
+          ],
+          "why": "Extra attention can explain the effect, and without a comparison group you do not know what would have happened without the change."
         }
       ],
       "situation": {
@@ -1344,19 +1728,96 @@ export default {
           "why": "When causes react to each other, you find the answer faster by trying than by analysing further."
         }
       ],
-      "teach": [
-        "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder, when you do not know which one you are in.",
-        "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working.\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate, analyse and then act. A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist.",
-        "Complex: you see cause and effect only in hindsight, because people and factors react to each other. Analysis helps little. You run small safe-to-fail probes, safe trials that are allowed to fail, see what they produce and amplify what works. Snowden and Boone call this probe, sense, respond.\n\nHow a new way of working lands in an organisation is almost always complex. That is where the experiment from Acting under uncertainty fits.",
-        "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards.\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer.",
-        "What experts argue about: critics find Cynefin too vague to sort with, and people put the same problem in different domains. So use it as a conversation, not a stamp: “Do we know the answer, can an expert find it, or do we have to try it out?”\n\nA project often sits in several domains at once: the technology is complicated, the adoption complex. Then cut the problem up, as Snowden and Boone advise for disorder."
+      "parts": [
+        {
+          "id": "intro",
+          "title": "Fit the approach",
+          "teach": [
+            "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder, when you do not know which one you are in."
+          ],
+          "why": [
+            "An approach only works if it fits how cause and effect relate. Pick the wrong one and you work hard in a way that does not touch the problem."
+          ],
+          "simpler": [
+            "Think of a carpenter with a toolbox: a hammer suits a nail, but not a screw. Whoever picks the tool without looking at the job damages the wood."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "known",
+          "title": "Simple and complicated",
+          "teach": [
+            "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working.\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate, analyse and then act. A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist."
+          ],
+          "why": [
+            "When the link between cause and effect is fixed, the answer already exists somewhere: in a procedure or with an expert. Looking at that source saves a lot of experimenting."
+          ],
+          "simpler": [
+            "Think of a watch that has stopped. You need not experiment: a watchmaker looks, finds the cause and repairs it. The answer already exists; you only have to fetch an expert for it."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "complex",
+          "title": "Complex: small probes",
+          "teach": [
+            "Complex: you see cause and effect only in hindsight, because people and factors react to each other. Analysis helps little. You run small safe-to-fail probes, safe trials that are allowed to fail, see what they produce and amplify what works. Snowden and Boone call this probe, sense, respond.\n\nHow a new way of working lands in an organisation is almost always complex. That is where a small experiment with a stop criterion agreed in advance fits."
+          ],
+          "why": [
+            "In complex problems factors react to each other, so every intervention changes the picture. Only small, safe probes show what really happens, without a failure costing much."
+          ],
+          "simpler": [
+            "Think of planning a street party. You do not know how the neighbours will react, so you put out a small table and see what happens. What catches on you make bigger; what does not work you remove."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "chaos",
+          "title": "Chaos and the typical mistake",
+          "teach": [
+            "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards.\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer."
+          ],
+          "why": [
+            "When there is no time to understand, damage grows while you analyse; stabilising first gives room to think afterwards. Analysing a complex problem instead keeps your team going in circles."
+          ],
+          "simpler": [
+            "Think of a pan that catches fire. You do not first work out why: you cover the pan and turn off the gas. Only afterwards is there time to look at how it happened."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cutup",
+          "title": "Cut the problem up",
+          "teach": [
+            "What experts argue about: critics find Cynefin too vague to sort with, and people put the same problem in different domains. So use it as a conversation, not a stamp: “Do we know the answer, can an expert find it, or do we have to try it out?”\n\nA project often sits in several domains at once: the technology is complicated, the adoption complex. Then cut the problem up, as Snowden and Boone advise for disorder."
+          ],
+          "why": [
+            "A project consists of parts with a different link between cause and effect. One approach for everything fits only one part, so you split it and choose per part."
+          ],
+          "simpler": [
+            "Think of moving house. Loading furniture follows a fixed set of steps, but how the new neighbours receive you only becomes clear once you live there. Each part calls for its own approach."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 9 at a food plant. Your project should halve film waste on the packing lines. The team has analysed data for two months: waste correlates with the shift, the product, the film supplier, the temperature in the hall and the operator’s experience. Every analysis finds a new correlation. The sponsor asks for “finally the real cause”.\n\nOne thing is clear: line 3 wastes a lot of film when threading a new reel, and the packing machine’s supplier has a set-up procedure for that.",
+            "ask": "What would you do now?",
+            "reveal": "Cut the problem up. Threading the reel on line 3 is complicated: there is an answer and the machine supplier has it. Have that procedure introduced and measure the effect.\n\nThe rest is probably complex: many factors reacting to each other, with no single real cause. Stop analysing there. Choose three small safe-to-fail probes of two weeks with the team, such as a fixed start check per shift, a different product sequence and an experienced operator alongside a new one. Measure waste per probe and continue with what works.\n\nTell the sponsor honestly: “There is probably no single cause. Trying things will get us further, faster, than more analysis.”"
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 9 at a food plant. Your project should halve film waste on the packing lines. The team has analysed data for two months: waste correlates with the shift, the product, the film supplier, the temperature in the hall and the operator’s experience. Every analysis finds a new correlation. The sponsor asks for “finally the real cause”.\n\nOne thing is clear: line 3 wastes a lot of film when threading a new reel, and the packing machine’s supplier has a set-up procedure for that.",
-        "ask": "What would you do now?",
-        "reveal": "Cut the problem up. Threading the reel on line 3 is complicated: there is an answer and the machine supplier has it. Have that procedure introduced and measure the effect.\n\nThe rest is probably complex: many factors reacting to each other, with no single real cause. Stop analysing there. Choose three small safe-to-fail probes of two weeks with the team, such as a fixed start check per shift, a different product sequence and an experienced operator alongside a new one. Measure waste per probe and continue with what works.\n\nTell the sponsor honestly: “There is probably no single cause. Trying things will get us further, faster, than more analysis.”"
-      },
       "said": "What you hear on projects: “We first need to understand exactly how it works, or we’ll do something wrong.”",
       "recall": [
         {
@@ -1402,6 +1863,59 @@ export default {
           ],
           "answer": "Cut it up: analyse the technology, try out the adoption",
           "why": "Each part gets the approach that fits its domain."
+        },
+        {
+          "q": "A manager wants to use the same standard approach for every stuck project. What is wrong with that?",
+          "options": [
+            "Each kind of problem needs a different way of working",
+            "Standard approaches are slower than custom ones",
+            "It leaves the sponsor too little room to decide",
+            "It makes the team depend on a single expert"
+          ],
+          "answer": "Each kind of problem needs a different way of working",
+          "why": "A fixed approach fits only one relation between cause and effect. For the other kinds the work costs a lot and solves little."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to the domain.",
+          "kind": "match",
+          "pairs": [
+            [
+              "A known procedure solves the problem",
+              "Simple"
+            ],
+            [
+              "A calculation only an expert can check",
+              "Complicated"
+            ],
+            [
+              "A new way of working that people react to unpredictably",
+              "Complex"
+            ],
+            [
+              "A fire in the hall where you must act first",
+              "Chaotic"
+            ]
+          ],
+          "why": "The domain follows from how cause and effect relate: known, findable by an expert, visible only afterwards, or no time to understand."
+        },
+        {
+          "q": "Which signs point to a complex problem? Tick all that apply.",
+          "kind": "all",
+          "options": [
+            "An expert can find the answer",
+            "Analysis keeps turning up new links",
+            "The answer is in a handbook",
+            "People react unpredictably to the change",
+            "You see cause and effect in hindsight"
+          ],
+          "answers": [
+            "Analysis keeps turning up new links",
+            "People react unpredictably to the change",
+            "You see cause and effect in hindsight"
+          ],
+          "why": "In complex problems factors react to each other, so analysis keeps finding new links and you see cause and effect only afterwards."
         }
       ],
       "situation": {

@@ -974,51 +974,129 @@ export default {
           "why": "Door de mand vallen kost veel meer vertrouwen dan een eerlijk “ik zoek het uit”."
         }
       ],
-      "teach": [
-        "Weet je het niet, zeg dat dan, en zeg wanneer je het wel weet. “Goede vraag. Ik wil niet gokken. Ik check het bij de onderhoudsengineer en kom er donderdag bij je op terug.”\n\nTwee regels: noem een concreet moment, en houd je eraan. Een beloofd antwoord op donderdag dat op donderdag komt, bouwt meer vertrouwen dan een snel antwoord ter plekke.",
-        "Scheid wat je weet, wat je denkt en wat je niet weet. “We weten dat de afzeggingen naar 9% zijn gedaald. We denken dat het vooral door de materiaalcheck komt. We weten nog niet of het standhoudt in het drukke seizoen.”\n\nZeg op welke aanname je leunt: iets wat je voorlopig als waar behandelt, zonder bewijs. Senior mensen vertrouwen een consultant die dat onderscheid maakt; ze wantrouwen er een die over alles even zeker klinkt.",
-        "Een tussenbericht is voor als er iets misgaat en je nog niet het hele beeld hebt: wat we weten, wat we nu doen, wanneer je meer hoort. “De pilotdata van vorige week ontbreekt. We checken met IT of het een rapportagefout is. Om 14:00 krijg je een update.”\n\nDat stopt het speculeren en koopt je een paar uur. Laat oorzaken weg die je nog niet bevestigd hebt.",
-        "Word je gepusht om ter plekke te beslissen: “Ik wil je een goed antwoord geven, geen snel antwoord. Mag ik er morgen om 10 uur op terugkomen?” Bijna niemand zegt nee.\n\nGebruik het niet te vaak: als je het weet, geef antwoord. Een voorlopig beeld is vaak prima: “Mijn eerste beeld is X; donderdag bevestig ik het.” Vraagt iemand een getal dat je niet hebt? Geef een bandbreedte, een lage en een hoge waarde, met waar het van afhangt.",
-        "Bluf nooit. Bluffen, een gok als feit brengen, valt sneller op dan je denkt: engineers en controllers testen je, en na één verzonnen getal wordt elk volgend getal betwijfeld.\n\nWaar experts over twisten: sommige seniors zeggen dat klanten betalen voor zekerheid, niet voor “ik zoek het uit”. Het midden: zeg erbij hoe zeker je bent (calibrated confidence). Een scherpe vraag aan jezelf: “Wat moet ik weten om het zeker te weten, en wie weet dat?”"
+      "parts": [
+        {
+          "id": "promise",
+          "title": "Zeg wanneer je terugkomt",
+          "teach": [
+            "Weet je het niet, zeg dat dan, en zeg wanneer je het wel weet. “Goede vraag. Ik wil niet gokken. Ik check het bij de onderhoudsengineer en kom er donderdag bij je op terug.”\n\nTwee regels: noem een concreet moment, en houd je eraan. Een beloofd antwoord op donderdag dat op donderdag komt, bouwt meer vertrouwen dan een snel antwoord ter plekke."
+          ],
+          "why": [
+            "Een toezegging met een moment maakt van “ik weet het niet” een afspraak die de ander kan controleren. Komt het antwoord dan, dan bewijs je dat je woord telt; een vage belofte kan niemand toetsen."
+          ],
+          "simpler": [
+            "Denk aan een bezorger die belooft: “Ik ben morgenochtend bij je.” Komt de bezorger dan echt, dan geloof je de volgende belofte ook. Zegt de bezorger “ik kom wel eens langs”, dan weet je niets en blijf je wachten."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "split",
+          "title": "Weten, denken, niet weten",
+          "teach": [
+            "Scheid wat je weet, wat je denkt en wat je niet weet. “We weten dat de afzeggingen naar 9% zijn gedaald. We denken dat het vooral door de materiaalcheck komt. We weten nog niet of het standhoudt in het drukke seizoen.”\n\nZeg op welke aanname je leunt: iets wat je voorlopig als waar behandelt, zonder bewijs. Senior mensen vertrouwen een consultant die dat onderscheid maakt; ze wantrouwen er een die over alles even zeker klinkt."
+          ],
+          "why": [
+            "Wie hard en zacht door elkaar zegt, dwingt de luisteraar zelf te zoeken wat betrouwbaar is. Door het verschil te benoemen laat je zien hoe sterk elke bewering is, zodat anderen hun besluit op het harde deel bouwen."
+          ],
+          "simpler": [
+            "Denk aan een makelaar die zegt: “Het huis heeft een nieuw dak, de buurt wordt waarschijnlijk rustiger en over de fundering weet ik nog niets.” Zo hoor je wat vaststaat, wat een verwachting is en wat nog open ligt."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "holding",
+          "title": "Het tussenbericht",
+          "teach": [
+            "Een tussenbericht is voor als er iets misgaat en je nog niet het hele beeld hebt: wat we weten, wat we nu doen, wanneer je meer hoort. “De pilotdata van vorige week ontbreekt. We checken met IT of het een rapportagefout is. Om 14:00 krijg je een update.”\n\nDat stopt het speculeren en koopt je een paar uur. Laat oorzaken weg die je nog niet bevestigd hebt."
+          ],
+          "why": [
+            "Zonder bericht vult de omgeving de leegte met gissingen, en die verspreiden zich sneller dan feiten. Een bericht met wat je weet, doet en wanneer je meer zegt, geeft de ander een vast punt tot het hele beeld er is."
+          ],
+          "simpler": [
+            "Denk aan een ziekenhuis dat bij een storing meldt: “De lift is uitgevallen, de monteur is onderweg en we laten u weten wanneer de lift weer werkt.” Niemand hoeft te raden wat er aan de hand is. De geruchten houden op."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "pushed",
+          "title": "Onder druk een getal geven",
+          "teach": [
+            "Word je gepusht om ter plekke te beslissen: “Ik wil je een goed antwoord geven, geen snel antwoord. Mag ik er morgen om 10 uur op terugkomen?” Meestal zegt niemand nee.\n\nGebruik het niet te vaak: als je het weet, geef antwoord. Een voorlopig beeld is vaak prima: “Mijn eerste beeld is X; donderdag bevestig ik het.” Vraagt iemand een getal dat je niet hebt? Geef een bandbreedte, een lage en een hoge waarde, met waar het van afhangt."
+          ],
+          "why": [
+            "Een besluit onder tijdsdruk gaat vaak mis omdat gegevens of afhankelijkheden ontbreken. Een bandbreedte met wat het verschil bepaalt, maakt de onzekerheid zichtbaar en laat zien wat er nog beslist moet worden."
+          ],
+          "simpler": [
+            "Denk aan een kleermaker die gevraagd wordt of het pak klaar is voor de bruiloft. De kleermaker zegt: “Dat hangt af van de stof, die komt woensdag binnen. Dan kan ik het zeggen.” Zo weet de klant waarvan het afhangt en wanneer het duidelijk wordt."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Stuurgroep (steering group), het maandelijkse overleg waar de sponsor en senior managers beslissen, bij een maker van metalen onderdelen. De CFO, de financieel directeur, draait zich naar je toe: “Dus wat is de besparing volgend jaar? Ik heb vrijdag een getal nodig voor de begroting.”\n\nHet is dinsdag. Jij schat tussen de 100.000 en 250.000 euro per jaar. Het verschil hangt af van of lijn 2 volgend jaar in scope zit, dus bij het project hoort, en dat heeft niemand besloten.\n\nGeef de bandbreedte en waar die van afhangt, en beloof een moment voor zijn deadline. “Tussen de 100 en 250 duizend. Het verschil is lijn 2. Ik check morgen bij de productiemanager of lijn 2 volgend jaar meedoet, en donderdag stuur ik je één getal met de aannames, een dag voor je deadline.”\n\nDoe dan precies dat. Is lijn 2 donderdag nog niet besloten, adviseer hem dan de voorzichtige 100.000 te begroten en de 150.000 extra apart te laten zien, met wat ervoor moet gebeuren."
+          },
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "bluff",
+          "title": "Nooit bluffen",
+          "teach": [
+            "Bluf nooit. Bluffen, een gok als feit brengen, valt sneller op dan je denkt: engineers en controllers testen je, en na één verzonnen getal wordt elk volgend getal betwijfeld.\n\nWaar experts over twisten: sommige seniors zeggen dat klanten betalen voor zekerheid, niet voor “ik zoek het uit”. Het midden: zeg erbij hoe zeker je bent (calibrated confidence). Een scherpe vraag aan jezelf: “Wat moet ik weten om het zeker te weten, en wie weet dat?”"
+          ],
+          "why": [
+            "Een verzonnen getal is een claim die later kan worden gecontroleerd. Blijkt het fout, dan weet de luisteraar dat jouw getallen niet te vertrouwen zijn en gaat die ze allemaal nalopen."
+          ],
+          "simpler": [
+            "Denk aan een reisgids die een verzonnen openingstijd noemt. Staat een toerist voor een gesloten deur, dan gelooft de toerist de volgende tip ook niet meer, ook al klopt die."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Stuurgroep (steering group), het maandelijkse overleg waar de sponsor en senior managers beslissen, bij een maker van metalen onderdelen. De CFO, de financieel directeur, draait zich naar je toe: “Dus wat is de besparing volgend jaar? Ik heb vrijdag een getal nodig voor de begroting.”\n\nHet is dinsdag. Jij schat tussen de 100.000 en 250.000 euro per jaar. Het verschil hangt af van of lijn 2 volgend jaar in scope zit, dus bij het project hoort, en dat heeft niemand besloten.\n\nGeef de bandbreedte en waar die van afhangt, en beloof een moment voor zijn deadline. “Tussen de 100 en 250 duizend. Het verschil is lijn 2. Ik check morgen bij de productiemanager of lijn 2 volgend jaar meedoet, en donderdag stuur ik je één getal met de aannames, een dag voor je deadline.”\n\nDoe dan precies dat. Is lijn 2 donderdag nog niet besloten, adviseer hem dan de voorzichtige 100.000 te begroten en de 150.000 extra apart te laten zien, met wat ervoor moet gebeuren."
-      },
       "said": "Wat je hoort in projecten: “Ik heb een getal nodig, geen bandbreedte. Geef me gewoon je beste gok.”",
       "recall": [
         {
-          "q": "Wat zijn de twee regels als je belooft terug te komen met een antwoord?",
+          "q": "Je zegt een klant toe dat je met het antwoord terugkomt. Wat maakt die toezegging vertrouwen waard?",
           "options": [
-            "Vaag blijven over de timing, zodat je ruimte houdt",
-            "Een concreet moment noemen, en je eraan houden",
-            "Binnen een uur antwoorden, en je manager in de cc zetten",
-            "Het schriftelijk beloven, en niet telefonisch"
+            "Je laat de timing vaag, zodat je ruimte houdt",
+            "Je noemt een concreet moment en houdt je eraan",
+            "Je antwoordt binnen een uur en zet je manager in de cc",
+            "Je legt het schriftelijk vast en niet telefonisch"
           ],
-          "answer": "Een concreet moment noemen, en je eraan houden",
+          "answer": "Je noemt een concreet moment en houdt je eraan",
           "why": "Een nagekomen belofte bouwt vertrouwen; een vage klinkt als ontwijken."
         },
         {
-          "q": "Wat staat er in een tussenbericht?",
+          "q": "Een leverancier meldt dat de levering van morgen niet komt en je weet nog niet waarom. Wat zet je in je eerste bericht aan de klant?",
           "options": [
             "Een volledige analyse van de oorzaak, met bewijs",
             "Excuses en een belofte dat het niet meer gebeurt",
-            "Wat we weten, wat we nu doen, wanneer je meer hoort",
+            "Wat je weet, wat je nu doet en wanneer je meer hoort",
             "Een geruststelling dat het onder controle is"
           ],
-          "answer": "Wat we weten, wat we nu doen, wanneer je meer hoort",
+          "answer": "Wat je weet, wat je nu doet en wanneer je meer hoort",
           "why": "Het geeft feiten en een volgend moment, zonder te gokken naar oorzaken."
         },
         {
-          "q": "Een klant wil nu één getal, maar jij hebt alleen een bandbreedte. Wat is het beste?",
+          "q": "Een klant vraagt wat de doorlooptijd van een klus wordt, en je hebt alleen een schatting met een lage en een hoge waarde. Wat zeg je?",
           "options": [
-            "Het midden noemen en doen alsof het zeker is",
-            "Een getal pas geven als je het zeker weet",
-            "Het hoogste getal noemen, zodat hij voorlopig tevreden is",
-            "De bandbreedte, waar die van afhangt, en wanneer die kleiner wordt"
+            "Het gemiddelde noemen, alsof het al vaststaat",
+            "Niets zeggen, tot je zeker weet wat het wordt",
+            "De hoogste waarde noemen, zodat de klant tevreden is",
+            "De bandbreedte, met waar die van afhangt en wanneer hij krimpt"
           ],
-          "answer": "De bandbreedte, waar die van afhangt, en wanneer die kleiner wordt",
-          "why": "Eerlijk over de onzekerheid, en toch bruikbaar voor zijn besluit."
+          "answer": "De bandbreedte, met waar die van afhangt en wanneer hij krimpt",
+          "why": "Eerlijk over de onzekerheid, en toch bruikbaar voor het besluit van de klant."
         },
         {
           "q": "Waarom vertrouwen senior mensen een consultant die scheidt wat hij weet, denkt en niet weet?",
@@ -1030,6 +1108,60 @@ export default {
           ],
           "answer": "Het toont oordeel over hoe hard elke bewering is",
           "why": "Over alles even zeker klinken laat zien dat je het verschil niet ziet."
+        },
+        {
+          "q": "Een directeur dringt in een overleg aan op een besluit nu, maar jij hebt de cijfers pas morgen. Welke reactie past het best?",
+          "options": [
+            "Een goed antwoord beloven en het tijdstip noemen",
+            "Je beste gok geven, want dat is beter dan niets",
+            "Zeggen dat besluiten nemen niet jouw taak is",
+            "Het besluit naar een volgend overleg doorschuiven"
+          ],
+          "answer": "Een goed antwoord beloven en het tijdstip noemen",
+          "why": "Je koopt de tijd om het goed te doen, en het tijdstip maakt van uitstel een afspraak. Een gok of doorschuiven geeft die zekerheid niet."
+        },
+        {
+          "q": "Je noemt in een overleg een getal dat je niet kunt onderbouwen, omdat je niet wilt toegeven dat je het niet weet. Wat is het meest waarschijnlijke gevolg?",
+          "options": [
+            "Elk volgend getal dat je noemt wordt betwijfeld",
+            "De klant waardeert dat je zekerheid uitstraalt",
+            "Het getal wordt pas bij de eindrapportage nagelopen",
+            "Niemand merkt het, want niemand heeft de data"
+          ],
+          "answer": "Elk volgend getal dat je noemt wordt betwijfeld",
+          "why": "Controllers en engineers testen getallen. Eén verzonnen getal dat wordt ontdekt, laat ze al je andere getallen nalopen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke uitspraak aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "De meting van vorige week laat een daling zien",
+              "Weten"
+            ],
+            [
+              "Waarschijnlijk komt dat door de nieuwe werkwijze",
+              "Denken"
+            ],
+            [
+              "Of het blijft bij de nachtploeg is nog niet gemeten",
+              "Weten we nog niet"
+            ]
+          ],
+          "why": "Een gemeten feit weet je, een verklaring zonder bewijs is een gedachte, en wat je niet hebt gemeten weet je nog niet."
+        },
+        {
+          "q": "Je kunt een vraag niet beantwoorden. Zet de stappen van een goede reactie in volgorde.",
+          "kind": "order",
+          "items": [
+            "Zeggen dat je het nog niet weet",
+            "Een concreet moment noemen waarop je terugkomt",
+            "Het antwoord uitzoeken",
+            "Terugkomen op het afgesproken moment"
+          ],
+          "why": "Eerst eerlijk zijn, dan een afspraak maken, dan het werk doen en tot slot de afspraak nakomen: dat laatste maakt de rest geloofwaardig."
         }
       ],
       "situation": {
@@ -1095,29 +1227,106 @@ export default {
           "why": "Hulp in week 2 is goedkoop; hulp in week 8 is een reddingsoperatie."
         }
       ],
-      "teach": [
-        "Junioren wachten te lang, omdat vragen voelt als zwakte toegeven. Seniors zien het andersom: een junior die goed en vroeg om hulp vraagt, durven ze juist bij klanten neer te zetten. Vuistregel: zit je langer dan een dag of twee op hetzelfde vast en heb je twee aanpakken geprobeerd, vraag dan.\n\nOm hulp vragen is geen escalatie. Escalatie is een probleem neerleggen bij iemand met meer zeggenschap, zodat die beslist; hulp vragen is advies halen en zelf beslissen.",
-        "Een hulpvraag formuleren is helpen makkelijk maken: context in twee zinnen, wat je geprobeerd hebt, je concrete vraag, wat je nodig hebt en wanneer.\n\n“Ik krijg de OEE-data bij de zuivelfabriek niet kloppend. Ik heb gematcht op ploeg en op ordernummer; geen van beide past. Weet jij hoe MES-systemen dit meestal berekenen? Een kwartier voor donderdag zou helpen.” Het MES is de software op de werkvloer die stops en output vastlegt.",
-        "Kies de juiste persoon.\n\nEen senior collega: methode, ervaring en politiek advies (“hoe pak ik deze directeur aan?”). Een specialist of engineer: technische feiten. De klant: hoe hun organisatie werkt. Collega’s op jouw niveau (peers): “heeft iemand dit eerder gezien?”\n\nAndere vragen, andere mensen. Kan de eerste persoon niet helpen, vraag dan iemand anders; stop niet bij één.",
-        "De klant als bron: “Jij kent deze organisatie veel beter dan ik. Met wie zou jij hierover praten?”\n\nKlanten vinden het prettig om om advies gevraagd te worden, en het bouwt hun eigenaarschap (ownership). Dat is geen zwakte; zo vinden goede consultants de kortste weg. Eén grens: geef ze niet je huiswerk. Vraag de weg, niet de analyse.",
-        "De lus sluiten: vertel wat je met het advies gedaan hebt en hoe het ging. Het kost één bericht en zorgt dat ze je de volgende keer graag weer helpen.\n\nWaar experts over twisten: zelf worstelen bouwt vaardigheid, maar wachten kost de klant geld. Een gangbaar midden is een timebox: probeer het een vaste tijd alleen, zeg een halve dag, en vraag dan. Een scherpe vraag aan jezelf: “Wat zou ik vragen als ik niet bang was junior over te komen?”"
+      "parts": [
+        {
+          "id": "when",
+          "title": "Vraag op tijd",
+          "teach": [
+            "Junioren wachten te lang, omdat vragen voelt als zwakte toegeven. Seniors zien het vaak andersom: een junior die goed en vroeg om hulp vraagt, durven ze juist bij klanten neer te zetten. Vuistregel: zit je langer dan een dag of twee op hetzelfde vast en heb je twee aanpakken geprobeerd, vraag dan.\n\nOm hulp vragen is geen escalatie. Escalatie is een probleem neerleggen bij iemand met meer zeggenschap, zodat die beslist; hulp vragen is advies halen en zelf beslissen."
+          ],
+          "why": [
+            "Elke dag vastzitten kost projecttijd, terwijl een korte vraag iemand met overzicht snel op het spoor zet. Wie wacht tot het echt misgaat, krijgt een groter en duurder probleem."
+          ],
+          "simpler": [
+            "Denk aan een wandelaar die bij het kruispunt twijfelt en een passant de kaart laat zien. Dat kost bijna niets. Wacht de wandelaar tot het donker wordt, dan is een zoekactie nodig."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "frame",
+          "title": "Maak helpen makkelijk",
+          "teach": [
+            "Een hulpvraag formuleren is helpen makkelijk maken: context in twee zinnen, wat je geprobeerd hebt, je concrete vraag, wat je nodig hebt en wanneer.\n\n“Ik krijg de OEE-data bij de zuivelfabriek niet kloppend. Ik heb gematcht op ploeg en op ordernummer; geen van beide past. Weet jij hoe MES-systemen dit meestal berekenen? Een kwartier voor donderdag zou helpen.” Het MES is de software op de werkvloer die stops en output vastlegt."
+          ],
+          "why": [
+            "Een drukke senior beslist snel of er tijd is om te helpen. Een vraag met context, poging, vraag en deadline kost geen uitzoekwerk, dus past die in een gaatje in de agenda."
+          ],
+          "simpler": [
+            "Denk aan iemand die de buurman vraagt een kraan te repareren: “De kraan lekt sinds gisteren, ik heb de ring vervangen, kun je vanavond kijken?” De buurman weet meteen wat er speelt en wat er nodig is."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Week 4 bij een levensmiddelenfabriek. Je analyse laat zien dat de OEE, het deel van de geplande tijd waarin de lijnen goed product maken op volle snelheid, in het systeem 71% is, maar de stoplogs van de operators wijzen op ongeveer 60%. Je bent al drie dagen bezig die twee kloppend te krijgen.\n\nJe manager heeft het erg druk. Over acht dagen is de stuurgroep, die de nulmeting (baseline), de meting van het startpunt, verwacht.\n\nStop met alleen puzzelen. Stuur je manager vier regels: context, wat je geprobeerd hebt, de vraag, en een verzoek om een kwartier deze week.\n\nVraag tegelijk de procesengineer van de klant: “Wie weet precies hoe de OEE in het systeem berekend wordt?” Waarschijnlijk iemand bij IT of het MES-team, en het antwoord is misschien één instelling, zoals korte stops die niet meetellen.\n\nIn de stuurgroep breng je het eerlijk als bevinding: “Het systeem zegt 71%, de vloer registreert ongeveer 60%. We zoeken uit welke definitie klopt, en dat verschil is op zich al belangrijk.”"
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "person",
+          "title": "De juiste persoon kiezen",
+          "teach": [
+            "Kies de juiste persoon.\n\nEen senior collega: methode, ervaring en politiek advies (“hoe pak ik deze directeur aan?”). Een specialist of engineer: technische feiten. De klant: hoe hun organisatie werkt. Collega’s op jouw niveau (peers): “heeft iemand dit eerder gezien?”\n\nAndere vragen, andere mensen. Kan de eerste persoon niet helpen, vraag dan iemand anders; stop niet bij één."
+          ],
+          "why": [
+            "Elk soort kennis zit bij iemand anders: methode bij ervaring, feiten bij specialisten, de organisatie bij de klant. Stel je de vraag aan de verkeerde, dan krijg je een goed antwoord op iets anders."
+          ],
+          "simpler": [
+            "Denk aan een tuin waar de planten kwijnen. Het tuincentrum weet wat de plant nodig heeft, de buurman weet hoe de grond hier is en de eigenaar weet waar de zon staat. Elk antwoord komt van iemand anders."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "client",
+          "title": "De klant als bron",
+          "teach": [
+            "De klant als bron: “Jij kent deze organisatie veel beter dan ik. Met wie zou jij hierover praten?”\n\nKlanten vinden het prettig om om advies gevraagd te worden, en het bouwt hun eigenaarschap (ownership). Dat is geen zwakte; zo vinden goede consultants de kortste weg. Eén grens: geef ze niet je huiswerk. Vraag de weg, niet de analyse."
+          ],
+          "why": [
+            "De klant kent de organisatie van binnenuit en moet zelf veranderen. Wie om de weg vraagt, haalt kennis binnen en laat de klant meedenken, waardoor het resultaat ook van de klant wordt."
+          ],
+          "simpler": [
+            "Denk aan een toerist die de weg vraagt aan een bewoner van de wijk. De bewoner kent de drukke straten en het café dat open is, en dat levert meer op dan lang kaart lezen. De toerist vraagt de weg, niet een hele reisplanning."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "loop",
+          "title": "De lus sluiten",
+          "teach": [
+            "De lus sluiten: vertel wat je met het advies gedaan hebt en hoe het ging. Het kost één bericht en zorgt dat ze je de volgende keer graag weer helpen.\n\nWaar experts over twisten: zelf worstelen bouwt vaardigheid, maar wachten kost de klant geld. Een gangbaar midden is een timebox: probeer het een vaste tijd alleen, zeg een halve dag, en vraag dan. Een scherpe vraag aan jezelf: “Wat zou ik vragen als ik niet bang was junior over te komen?”"
+          ],
+          "why": [
+            "Wie hoort wat er met een advies gebeurde, merkt dat helpen zin had. Dat maakt een volgende vraag welkom, terwijl stilte het gevoel geeft dat de tijd verloren ging."
+          ],
+          "simpler": [
+            "Denk aan een leerling die een tip van de leraar gebruikt en laat weten: “Het werkte, mijn cijfer ging omhoog.” De leraar geeft de volgende keer graag weer een tip. Hoort de leraar niets, dan lijkt de tip nergens toe te leiden."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Week 4 bij een levensmiddelenfabriek. Je analyse laat zien dat de OEE, het deel van de geplande tijd waarin de lijnen goed product maken op volle snelheid, in het systeem 71% is, maar de stoplogs van de operators wijzen op ongeveer 60%. Je bent al drie dagen bezig die twee kloppend te krijgen.\n\nJe manager heeft het erg druk. Over acht dagen is de stuurgroep, die de nulmeting (baseline), de meting van het startpunt, verwacht.\n\nStop met alleen puzzelen. Stuur je manager vier regels: context, wat je geprobeerd hebt, de vraag, en een verzoek om een kwartier deze week.\n\nVraag tegelijk de procesengineer van de klant: “Wie weet precies hoe de OEE in het systeem berekend wordt?” Waarschijnlijk iemand bij IT of het MES-team, en het antwoord is misschien één instelling, zoals korte stops die niet meetellen.\n\nIn de stuurgroep breng je het eerlijk als bevinding: “Het systeem zegt 71%, de vloer registreert ongeveer 60%. We zoeken uit welke definitie klopt, en dat verschil is op zich al belangrijk.”"
-      },
       "said": "Wat je hoort in projecten: “Waarom kwam je niet twee weken geleden bij me? Dit was een vraag van tien minuten.”",
       "recall": [
         {
-          "q": "Wat is de beste manier om een drukke senior om hulp te vragen?",
+          "q": "Welke hulpvraag aan een drukke senior is het makkelijkst te beantwoorden?",
           "options": [
-            "“Heb je deze of volgende week een keer tijd om te praten?”",
-            "“Vast op X; A en B geprobeerd; vraag C. Kwartier voor donderdag?”",
-            "Een uitgebreide mail met de achtergrond en de geschiedenis erbij",
-            "“Kun jij dit stuk voor een tijdje van me overnemen?”"
+            "Een vraag of er ooit tijd is om samen te kijken",
+            "Context, wat je probeerde, je vraag en wanneer je het nodig hebt",
+            "Een lange mail met de hele geschiedenis van het project",
+            "Het verzoek om het probleem een tijdje over te nemen"
           ],
-          "answer": "“Vast op X; A en B geprobeerd; vraag C. Kwartier voor donderdag?”",
-          "why": "Het is kort, laat je eigen inspanning zien, en maakt helpen makkelijk."
+          "answer": "Context, wat je probeerde, je vraag en wanneer je het nodig hebt",
+          "why": "Dan hoeft de senior niets uit te zoeken en kan direct beoordelen of een korte reactie genoeg is."
         },
         {
           "q": "Je wilt weten hoe de organisatie van de klant echt over budgetten beslist. Wie vraag je eerst?",
@@ -1145,12 +1354,59 @@ export default {
           "q": "Een senior gaf je advies dat hielp. Wat doe je daarna?",
           "options": [
             "Vertellen wat je deed en hoe het ging",
-            "Niks, hij heeft het al druk genoeg",
+            "Niets, de senior heeft het al druk genoeg",
             "Meteen om nog meer advies vragen",
             "Het noemen in je volgende jaargesprek"
           ],
           "answer": "Vertellen wat je deed en hoe het ging",
-          "why": "De lus sluiten zorgt dat hij je de volgende keer graag weer helpt."
+          "why": "De lus sluiten laat de senior merken dat het advies zin had, dus helpt die je de volgende keer graag weer."
+        },
+        {
+          "q": "Je zit vast bij het koppelen van twee gegevensbestanden. Je hebt twee aanpakken geprobeerd en de dag is om. Wat doe je?",
+          "options": [
+            "Een korte hulpvraag sturen met wat je probeerde",
+            "Nog dagen zelf doorzoeken, zodat je niet zwak lijkt",
+            "Wachten tot de reviewdag en het daar noemen",
+            "Het stilletjes laten liggen en iets anders oppakken"
+          ],
+          "answer": "Een korte hulpvraag sturen met wat je probeerde",
+          "why": "Elke dag vastzitten kost projecttijd, terwijl een korte vraag iemand snel op het spoor zet. Wachten laat het probleem alleen groeien."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Wie vraag je wat? Koppel elke vraag aan de beste persoon.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Hoe ga ik om met een sponsor die niet reageert?",
+              "Senior collega"
+            ],
+            [
+              "Waarom valt deze meetwaarde steeds buiten tolerantie?",
+              "Specialist"
+            ],
+            [
+              "Wie tekent hier echt voor een extra uitgave?",
+              "Klant"
+            ],
+            [
+              "Heeft iemand deze opzet eerder voor een startbijeenkomst gebruikt?",
+              "Collega op jouw niveau"
+            ]
+          ],
+          "why": "Methode en politiek zitten bij ervaring, technische feiten bij een specialist, de organisatie bij de klant en eerdere ervaringen bij gelijken."
+        },
+        {
+          "q": "Zet de stappen van goed hulp vragen in volgorde.",
+          "kind": "order",
+          "items": [
+            "Twee aanpakken zelf proberen",
+            "De juiste persoon kiezen",
+            "Een korte hulpvraag sturen",
+            "Terugkoppelen hoe het ging"
+          ],
+          "why": "Eerst je eigen poging, zodat de vraag scherp is; dan de goede persoon, dan de vraag en tot slot de terugkoppeling die de relatie warm houdt."
         }
       ],
       "situation": {
@@ -1220,28 +1476,106 @@ export default {
           "why": "Een kleine test beantwoordt de vraag sneller en overtuigender dan nog meer discussie."
         }
       ],
-      "teach": [
-        "Zekerheid krijg je zelden. De vraag is niet “weten we het zeker?” maar “wat kost het als we het mis hebben, en kunnen we het terugdraaien?”\n\nEen omkeerbaar besluit, zoals een nieuw overlegformat, een planningsregel of een bord aan de muur, kun je snel nemen en testen. Een onomkeerbaar besluit, zoals een machine kopen, een ploegencontract wijzigen of een reorganisatie aankondigen, verdient trage, zorgvuldige analyse. Uitvoeren (Besluiten voor elkaar krijgen) en Projecten leiden buiten je vakgebied (Besluiten onder onzekerheid, en escaleren) noemen dat two-way en one-way doors.",
-        "Ontwerp een klein experiment: een test met een vaste duur en een meting. Begin bij een hypothese, een vermoeden dat een test kan weerleggen: “Als planners ploeg en materiaal twee dagen vooraf bevestigen, dalen de afzeggingen.”\n\nDe kleinste test: twee planners, twee weken, ongeveer 40 klussen. Wat je meet, en waartegen. En, afgesproken voor je begint, het stopcriterium: welke uitkomst doorgaan betekent en welke stoppen.",
-        "Experimenten verlagen weerstand. “We proberen het twee weken, dan beslissen we samen” is veel makkelijker om ja tegen te zeggen dan “vanaf maandag is dit de nieuwe manier”. Maar houd je aan de belofte: evalueer open, en stop ook echt als het niet werkt.\n\nTypische fouten: geen vergelijkingsgroep (control group), twee veranderingen tegelijk, of een testteam dat zoveel aandacht krijgt dat het daar werkt en nergens anders.",
-        "Waar experts over twisten: snelheid. Jeff Bezos noemde omkeerbare besluiten in zijn aandeelhoudersbrief over 2015, verschenen in april 2016, “two-way doors”, deuren waar je weer door terug kunt, die kleine groepen snel mogen nemen. Critici merken op dat “kleine” veranderingen sociaal moeilijk terug te draaien zijn als mensen eraan gewend zijn.\n\nVraag dus: “Wat kost teruggaan, in geld en in vertrouwen?” En weet je het niet: “We weten het nog niet. Dit is het kleinste wat het ons kan vertellen.”",
-        "De grens: experimenteer nooit met veiligheid. Schakelprocedures, vergrendeling (lockout: de energie van een machine afsluiten met een persoonlijk hangslot) en de vijf veiligheidsregels voor elektrisch werk (uit de NEN 3140 en de Europese norm EN 50110) gaan niet even op de proef, hoe groot de druk ook is.\n\nDie regels: vrijschakelen; beveiligen tegen herinschakelen; spanningsloosheid vaststellen; aarden en kortsluiten; naastgelegen delen onder spanning afschermen."
+      "parts": [
+        {
+          "id": "doors",
+          "title": "Omkeerbaar of niet",
+          "teach": [
+            "Zekerheid krijg je zelden. De vraag is niet “weten we het zeker?” maar “wat kost het als we het mis hebben, en kunnen we het terugdraaien?”\n\nEen omkeerbaar besluit, zoals een nieuw overlegformat, een planningsregel of een bord aan de muur, kun je snel nemen en testen. Een onomkeerbaar besluit, zoals een machine kopen, een ploegencontract wijzigen of een reorganisatie aankondigen, verdient trage, zorgvuldige analyse. Dat heten two-way doors (je kunt terug) en one-way doors (je kunt niet terug)."
+          ],
+          "why": [
+            "Wat je kunt terugdraaien, kost bij een fout weinig, dus leren door doen is goedkoop. Bij iets onomkeerbaars blijft de fout bestaan, daarom loont vooraf nadenken daar."
+          ],
+          "simpler": [
+            "Denk aan een bank die je thuis mag proberen en kunt terugsturen, naast een keuken die op maat is gezaagd. Bij de bank hoef je niet lang na te denken, bij de keuken wel."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "design",
+          "title": "Een klein experiment ontwerpen",
+          "teach": [
+            "Ontwerp een klein experiment: een test met een vaste duur en een meting. Begin bij een hypothese, een vermoeden dat een test kan weerleggen: “Als planners ploeg en materiaal twee dagen vooraf bevestigen, dalen de afzeggingen.”\n\nDe kleinste test: twee planners, twee weken, ongeveer 40 klussen. Wat je meet, en waartegen. En, afgesproken voor je begint, het stopcriterium: welke uitkomst doorgaan betekent en welke stoppen."
+          ],
+          "why": [
+            "Een hypothese en een meting laten de uitkomst beslissen of het idee werkt. Spreek je het stopcriterium vooraf af, dan kan niemand achteraf de cijfers zo lezen dat ze de eigen voorkeur bevestigen."
+          ],
+          "simpler": [
+            "Denk aan een bakker die een nieuw recept eerst in een klein deeg probeert, met van tevoren bepaald wat een geslaagd brood is. Pas als het brood aan die eis voldoet, gaat het recept de winkel in."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Bij een netbeheerder discussieert het team al drie weken over de vraag of planners de aannemer (contractor), het externe bedrijf waarvan de ploegen het werk doen, twee dagen voor elke klus moeten bellen om ploeg en materiaal te bevestigen. Sommigen zeggen dat het plannerstijd opvreet; anderen dat het de afzeggingen verlaagt.\n\nEr is geen data. De afzeggingen in de regio zijn 16% van de geplande klussen.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Dit is omkeerbaar en goedkoop, dus test het in plaats van erover te discussiëren. Twee planners bellen twee weken lang vooraf bij ongeveer 40 klussen; de andere planners werken zoals altijd. Meet de afzeggingen in beide groepen en de minuten per belletje.\n\nSpreek vooraf af: dalen de afzeggingen in de testgroep met minstens een derde, naar ongeveer 11% of lager, en duurt een belletje gemiddeld minder dan 10 minuten, dan rollen we het uit; anders stoppen we. Bij 6 minuten per belletje kosten 40 klussen 4 uur, weinig naast één afgezegde ploegdag. Zeg het team duidelijk dat het een test is, en presenteer de uitkomst samen."
+          },
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "resist",
+          "title": "Experimenten verlagen weerstand",
+          "teach": [
+            "Experimenten verlagen weerstand. “We proberen het twee weken, dan beslissen we samen” is veel makkelijker om ja tegen te zeggen dan “vanaf maandag is dit de nieuwe manier”. Maar houd je aan de belofte: evalueer open, en stop ook echt als het niet werkt.\n\nTypische fouten: geen vergelijkingsgroep (control group), twee veranderingen tegelijk, of een testteam dat zoveel aandacht krijgt dat het daar werkt en nergens anders."
+          ],
+          "why": [
+            "Een proef met einddatum voelt als een lening in plaats van een besluit, dus er is minder om tegen te zijn. Houd je je belofte om te stoppen, dan geloven mensen de volgende proef ook."
+          ],
+          "simpler": [
+            "Denk aan een sportschool die een nieuw rooster als proefperiode aankondigt. Leden zeggen makkelijker ja tegen een proef dan tegen een nieuw vast rooster. Stopt de sportschool echt als het niet werkt, dan geloven de leden de volgende proef weer."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "speed",
+          "title": "Hoe snel is snel genoeg",
+          "teach": [
+            "Waar experts over twisten: snelheid. Jeff Bezos noemde omkeerbare besluiten in zijn aandeelhoudersbrief over 2015, verschenen in april 2016, “two-way doors”, deuren waar je weer door terug kunt, die kleine groepen snel mogen nemen. Critici merken op dat “kleine” veranderingen sociaal moeilijk terug te draaien zijn als mensen eraan gewend zijn.\n\nVraag dus: “Wat kost teruggaan, in geld en in vertrouwen?” En weet je het niet: “We weten het nog niet. Dit is het kleinste wat het ons kan vertellen.”"
+          ],
+          "why": [
+            "Snel besluiten werkt bij wat echt terug kan. Omdat gewoontes en verwachtingen het terugdraaien lastiger maken dan het lijkt, vraag je wat teruggaan kost in geld én vertrouwen."
+          ],
+          "simpler": [
+            "Denk aan een kapper die snel een nieuwe prijs voor knippen probeert. Terugdraaien lijkt makkelijk, maar klanten zijn aan de nieuwe prijs gewend en zien de oude als een verhoging."
+          ],
+          "ask": [
+            "r5",
+            "c1"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Nooit met veiligheid experimenteren",
+          "teach": [
+            "De grens: experimenteer nooit met veiligheid. Schakelprocedures, vergrendeling (lockout: de energie van een machine afsluiten met een persoonlijk hangslot) en de vijf veiligheidsregels voor elektrisch werk (uit de NEN 3140 en de Europese norm EN 50110) gaan niet even op de proef, hoe groot de druk ook is.\n\nDie regels: vrijschakelen; beveiligen tegen herinschakelen; spanningsloosheid vaststellen; aarden en kortsluiten; naastgelegen delen onder spanning afschermen."
+          ],
+          "why": [
+            "Een veiligheidsregel bestaat omdat een fout hier een ongeval met een persoon kan zijn. Een proef die mislukt mag niemand pijn doen, dus is er geen veilige manier om hier te experimenteren."
+          ],
+          "simpler": [
+            "Denk aan een schilder op een ladder. Hoe de verf wordt aangebracht mag de schilder proberen en aanpassen. Maar de ladder stevig neerzetten test de schilder niet door te kijken of die omvalt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Bij een netbeheerder discussieert het team al drie weken over de vraag of planners de aannemer (contractor), het externe bedrijf waarvan de ploegen het werk doen, twee dagen voor elke klus moeten bellen om ploeg en materiaal te bevestigen. Sommigen zeggen dat het plannerstijd opvreet; anderen dat het de afzeggingen verlaagt.\n\nEr is geen data. De afzeggingen in de regio zijn 16% van de geplande klussen.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Dit is omkeerbaar en goedkoop, dus test het in plaats van erover te discussiëren. Twee planners bellen twee weken lang vooraf bij ongeveer 40 klussen; de andere planners werken zoals altijd. Meet de afzeggingen in beide groepen en de minuten per belletje.\n\nSpreek vooraf af: dalen de afzeggingen in de testgroep met minstens een derde, naar ongeveer 11% of lager, en duurt een belletje gemiddeld minder dan 10 minuten, dan rollen we het uit; anders stoppen we. Bij 6 minuten per belletje kosten 40 klussen 4 uur, weinig naast één afgezegde ploegdag. Zeg het team duidelijk dat het een test is, en presenteer de uitkomst samen."
-      },
       "said": "Wat je hoort in projecten: “We kunnen niks veranderen voordat we zeker weten dat het werkt.”",
       "recall": [
         {
-          "q": "Een planner pleegt 40 bevestigingsbelletjes van elk 6 minuten. Hoeveel uur is dat?",
+          "q": "Een planner pleegt 30 bevestigingsbelletjes van elk 8 minuten. Hoeveel uur is dat?",
           "number": 4,
           "tolerance": 0.1,
           "unit": "uur",
           "hint": "Reken eerst alle minuten uit, en zet die dan om in uren.",
-          "why": "40 × 6 = 240 minuten; 240 / 60 = 4 uur."
+          "why": "30 × 8 = 240 minuten; 240 / 60 = 4 uur."
         },
         {
           "q": "Je krijgt vier voorstellen voor verandering. Welk besluit verdient de traagste, meest zorgvuldige analyse?",
@@ -1275,6 +1609,56 @@ export default {
           ],
           "answer": "De stappen van een schakelprocedure",
           "why": "Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan."
+        },
+        {
+          "q": "Een team test een nieuwe werkwijze en voert tegelijk een tweede wijziging in. Wat gaat er mis?",
+          "options": [
+            "Je weet niet welke van de twee de uitkomst veroorzaakt",
+            "De test duurt langer dan de afgesproken periode",
+            "De betrokkenen krijgen minder aandacht dan normaal",
+            "De uitkomst zegt niets over de rest van de organisatie"
+          ],
+          "answer": "Je weet niet welke van de twee de uitkomst veroorzaakt",
+          "why": "Als twee dingen tegelijk veranderen, kun je het effect niet meer aan één oorzaak toeschrijven, en dus ook niet beslissen welke je houdt."
+        },
+        {
+          "q": "Een team wil een kleine wijziging na de proef terugdraaien, maar dat blijkt lastig. Waarom is dat vaak zo?",
+          "options": [
+            "Mensen raken eraan gewend, en teruggaan kost vertrouwen",
+            "Kleine wijzigingen zijn duurder dan grote",
+            "De sponsor moet een wijziging eerst goedkeuren",
+            "Een experiment kan niet worden stopgezet zodra het loopt"
+          ],
+          "answer": "Mensen raken eraan gewend, en teruggaan kost vertrouwen",
+          "why": "Een nieuwe gewoonte wordt snel de norm. Terugdraaien voelt dan als een verlies, ook al was het officieel een proef."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de stappen van een klein experiment in volgorde.",
+          "kind": "order",
+          "items": [
+            "Een hypothese formuleren",
+            "Meting en stopcriterium vooraf afspreken",
+            "De test uitvoeren",
+            "Het resultaat open evalueren"
+          ],
+          "why": "De hypothese bepaalt wat je meet, de afspraak vooraf voorkomt gekleurd lezen, en pas daarna kijk je eerlijk naar de uitkomst."
+        },
+        {
+          "q": "Een team test een nieuwe planningsregel. Welke fouten in de opzet maken de uitkomst onbetrouwbaar? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Het testteam krijgt veel extra aandacht",
+            "Het stopcriterium wordt vooraf afgesproken",
+            "Er is geen vergelijkingsgroep",
+            "De uitkomst wordt open geëvalueerd"
+          ],
+          "answers": [
+            "Het testteam krijgt veel extra aandacht",
+            "Er is geen vergelijkingsgroep"
+          ],
+          "why": "Extra aandacht kan het effect verklaren, en zonder vergelijkingsgroep weet je niet wat er zonder de verandering was gebeurd."
         }
       ],
       "situation": {
@@ -1344,19 +1728,96 @@ export default {
           "why": "Als oorzaken op elkaar reageren, vind je het antwoord sneller door uit te proberen dan door verder te analyseren."
         }
       ],
-      "teach": [
-        "Projecten lopen vaak vast omdat de aanpak niet past bij het soort probleem. Het Cynefin-raamwerk (spreek uit: kuh-NEV-in, Welsh voor “leefgebied”) van Dave Snowden helpt dat te zien. Het werd bekend door een artikel van Snowden en Mary Boone in Harvard Business Review (2007).\n\nHet onderscheidt vier soorten situaties, plus een vijfde: wanorde (disorder), als je niet weet in welke je zit.",
-        "Eenvoudig (simple, later “obvious” en daarna “clear” genoemd): oorzaak en gevolg zijn voor iedereen duidelijk. Je herkent de situatie, ordent haar en past de bekende werkwijze toe.\n\nGecompliceerd (complicated): er is een antwoord, maar je hebt een expert of een analyse nodig. Je onderzoekt, analyseert en handelt dan. Een trillende pomp of een OEE-berekening die niet klopt, is meestal gecompliceerd: zoek de specialist.",
-        "Complex: oorzaak en gevolg zie je pas achteraf, omdat mensen en factoren op elkaar reageren. Analyse helpt weinig. Je doet kleine proeven: een safe-to-fail-proef is veilig en mag mislukken. Je kijkt wat ze opleveren en versterkt wat werkt. Snowden en Boone noemen dat aftasten, waarnemen, reageren (probe, sense, respond).\n\nHoe een nieuwe werkwijze in een organisatie landt, is bijna altijd complex. Daar past het experiment uit Handelen onder onzekerheid.",
-        "Chaotisch (chaotic): geen tijd om te begrijpen. Eerst handelen om te stabiliseren, zoals bij een grote storing of een veiligheidsincident; daarna pas analyseren.\n\nDe typische fout in een vastgelopen project: een complex probleem behandelen als gecompliceerd. Het team blijft analyseren en wacht op het ene juiste antwoord, terwijl dat er vooraf niet is. Het omgekeerde gebeurt ook: experimenteren waar een expert het antwoord gewoon weet.",
-        "Waar experts over twisten: critici vinden Cynefin te vaag om mee te sorteren, en mensen plaatsen hetzelfde probleem in verschillende domeinen. Gebruik het dus als gesprek, niet als stempel: “Weten we het antwoord, kan een expert het vinden, of moeten we het uitproberen?”\n\nVaak zit een project in meer domeinen tegelijk: de techniek is gecompliceerd, de adoptie complex. Knip het probleem dan op, zoals Snowden en Boone aanraden bij wanorde."
+      "parts": [
+        {
+          "id": "intro",
+          "title": "Aanpak past bij probleem",
+          "teach": [
+            "Projecten lopen vaak vast omdat de aanpak niet past bij het soort probleem. Het Cynefin-raamwerk (spreek uit: kuh-NEV-in, Welsh voor “leefgebied”) van Dave Snowden helpt dat te zien. Het werd bekend door een artikel van Snowden en Mary Boone in Harvard Business Review (2007).\n\nHet onderscheidt vier soorten situaties, plus een vijfde: wanorde (disorder), als je niet weet in welke je zit."
+          ],
+          "why": [
+            "Een aanpak werkt alleen als die past bij hoe oorzaak en gevolg zich verhouden. Kies je de verkeerde, dan werk je hard op een manier die het probleem niet raakt."
+          ],
+          "simpler": [
+            "Denk aan een timmerman met een gereedschapskist: een hamer past bij een spijker, maar niet bij een schroef. Wie het gereedschap kiest zonder naar het werk te kijken, beschadigt het hout."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "known",
+          "title": "Eenvoudig en gecompliceerd",
+          "teach": [
+            "Eenvoudig (simple, later “obvious” en daarna “clear” genoemd): oorzaak en gevolg zijn voor iedereen duidelijk. Je herkent de situatie, ordent haar en past de bekende werkwijze toe.\n\nGecompliceerd (complicated): er is een antwoord, maar je hebt een expert of een analyse nodig. Je onderzoekt, analyseert en handelt dan. Een trillende pomp of een OEE-berekening die niet klopt, is meestal gecompliceerd: zoek de specialist."
+          ],
+          "why": [
+            "Als de relatie tussen oorzaak en gevolg vaststaat, is het antwoord al ergens aanwezig: in een procedure of bij een expert. Zoeken bij die bron bespaart veel experimenteren."
+          ],
+          "simpler": [
+            "Denk aan een horloge dat niet meer loopt. Je hoeft niet te experimenteren: een horlogemaker kijkt, vindt de oorzaak en repareert het. Het antwoord bestaat al; je moet er alleen een expert voor halen."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "complex",
+          "title": "Complex: kleine proeven",
+          "teach": [
+            "Complex: oorzaak en gevolg zie je pas achteraf, omdat mensen en factoren op elkaar reageren. Analyse helpt weinig. Je doet kleine proeven: een safe-to-fail-proef is veilig en mag mislukken. Je kijkt wat ze opleveren en versterkt wat werkt. Snowden en Boone noemen dat aftasten, waarnemen, reageren (probe, sense, respond).\n\nHoe een nieuwe werkwijze in een organisatie landt, is bijna altijd complex. Daar past een klein experiment met een vooraf afgesproken stopcriterium."
+          ],
+          "why": [
+            "Bij complexe problemen reageren factoren op elkaar, dus verandert elke ingreep het beeld. Alleen kleine, veilige proeven laten zien wat er echt gebeurt, zonder dat een mislukking veel kost."
+          ],
+          "simpler": [
+            "Denk aan het plannen van een straatfeest. Je weet niet hoe de buren reageren, dus zet je een klein tafeltje neer en kijkt wat er gebeurt. Wat aanslaat maak je groter; wat niet werkt haal je weg."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "chaos",
+          "title": "Chaos en de typische fout",
+          "teach": [
+            "Chaotisch (chaotic): geen tijd om te begrijpen. Eerst handelen om te stabiliseren, zoals bij een grote storing of een veiligheidsincident; daarna pas analyseren.\n\nDe typische fout in een vastgelopen project: een complex probleem behandelen als gecompliceerd. Het team blijft analyseren en wacht op het ene juiste antwoord, terwijl dat er vooraf niet is. Het omgekeerde gebeurt ook: experimenteren waar een expert het antwoord gewoon weet."
+          ],
+          "why": [
+            "Als er geen tijd is om te begrijpen, groeit de schade terwijl je analyseert; eerst stabiliseren geeft ruimte om daarna na te denken. Analyseren bij een complex probleem houdt je team juist in cirkels."
+          ],
+          "simpler": [
+            "Denk aan een pan die vlam vat. Je zoekt niet eerst uit waarom: je dekt de pan af en zet het gas uit. Pas daarna is er tijd om te kijken hoe het gebeurde."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cutup",
+          "title": "Het probleem opknippen",
+          "teach": [
+            "Waar experts over twisten: critici vinden Cynefin te vaag om mee te sorteren, en mensen plaatsen hetzelfde probleem in verschillende domeinen. Gebruik het dus als gesprek, niet als stempel: “Weten we het antwoord, kan een expert het vinden, of moeten we het uitproberen?”\n\nVaak zit een project in meer domeinen tegelijk: de techniek is gecompliceerd, de adoptie complex. Knip het probleem dan op, zoals Snowden en Boone aanraden bij wanorde."
+          ],
+          "why": [
+            "Een project bestaat uit delen met een verschillende relatie tussen oorzaak en gevolg. Eén aanpak voor alles past maar bij één deel, dus splits je het en kies je per deel."
+          ],
+          "simpler": [
+            "Denk aan een verhuizing. Meubels inladen volgt een vast stappenplan, maar hoe de nieuwe buren je ontvangen weet je pas als je er woont. Voor elk deel past een eigen aanpak."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Week 9 bij een levensmiddelenfabriek. Je project moet de verspilling (waste) van folie op de inpaklijnen halveren. Het team heeft twee maanden data geanalyseerd: de verspilling hangt samen met de ploeg, het product, de folieleverancier, de temperatuur in de hal en de ervaring van de operator. Elke analyse vindt een nieuwe samenhang. De sponsor vraagt om “eindelijk de echte oorzaak”.\n\nEén ding is wel duidelijk: lijn 3 verspilt veel folie bij het inleggen van een nieuwe rol, en de leverancier van de inpakmachine heeft daar een instelprocedure voor.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Knip het probleem op. Het inleggen van de rol op lijn 3 is gecompliceerd: er is een antwoord en de machineleverancier heeft het. Laat die procedure invoeren en meet het effect.\n\nDe rest is waarschijnlijk complex: veel factoren die op elkaar reageren, zonder één echte oorzaak. Stop daar met analyseren. Kies met het team drie kleine safe-to-fail-proeven van twee weken, zoals een vaste startcheck per ploeg, een andere productvolgorde en een ervaren operator naast een nieuwe. Meet de verspilling per proef en ga door met wat werkt.\n\nZeg de sponsor eerlijk: “Er is waarschijnlijk niet één oorzaak. Uitproberen brengt ons sneller verder dan nog meer analyse.”"
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Week 9 bij een levensmiddelenfabriek. Je project moet de verspilling (waste) van folie op de inpaklijnen halveren. Het team heeft twee maanden data geanalyseerd: de verspilling hangt samen met de ploeg, het product, de folieleverancier, de temperatuur in de hal en de ervaring van de operator. Elke analyse vindt een nieuwe samenhang. De sponsor vraagt om “eindelijk de echte oorzaak”.\n\nEén ding is wel duidelijk: lijn 3 verspilt veel folie bij het inleggen van een nieuwe rol, en de leverancier van de inpakmachine heeft daar een instelprocedure voor.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Knip het probleem op. Het inleggen van de rol op lijn 3 is gecompliceerd: er is een antwoord en de machineleverancier heeft het. Laat die procedure invoeren en meet het effect.\n\nDe rest is waarschijnlijk complex: veel factoren die op elkaar reageren, zonder één echte oorzaak. Stop daar met analyseren. Kies met het team drie kleine safe-to-fail-proeven van twee weken, zoals een vaste startcheck per ploeg, een andere productvolgorde en een ervaren operator naast een nieuwe. Meet de verspilling per proef en ga door met wat werkt.\n\nZeg de sponsor eerlijk: “Er is waarschijnlijk niet één oorzaak. Uitproberen brengt ons sneller verder dan nog meer analyse.”"
-      },
       "said": "Wat je hoort in projecten: “We moeten eerst precies begrijpen hoe het zit, anders doen we iets verkeerds.”",
       "recall": [
         {
@@ -1402,6 +1863,59 @@ export default {
           ],
           "answer": "Het opknippen: de techniek analyseren, de adoptie uitproberen",
           "why": "Elk deel krijgt de aanpak die bij zijn domein past."
+        },
+        {
+          "q": "Een manager wil voor elk vastgelopen project dezelfde standaardaanpak gebruiken. Wat is daar mis mee?",
+          "options": [
+            "Elk soort probleem vraagt een andere manier van werken",
+            "Een standaardaanpak is trager dan een aanpak per probleem",
+            "Het laat de sponsor te weinig ruimte om te beslissen",
+            "Het maakt het team afhankelijk van één expert"
+          ],
+          "answer": "Elk soort probleem vraagt een andere manier van werken",
+          "why": "Een vaste aanpak past maar bij één verhouding tussen oorzaak en gevolg. Bij de andere soorten kost het werk veel en lost het weinig op."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan het domein.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Een bekend stappenplan lost het probleem op",
+              "Eenvoudig"
+            ],
+            [
+              "Een berekening die alleen een expert kan nalopen",
+              "Gecompliceerd"
+            ],
+            [
+              "Een nieuwe werkwijze waarop mensen onvoorspelbaar reageren",
+              "Complex"
+            ],
+            [
+              "Een brand in de hal waar je eerst moet ingrijpen",
+              "Chaotisch"
+            ]
+          ],
+          "why": "Het domein volgt uit hoe oorzaak en gevolg zich verhouden: bekend, te vinden door een expert, pas achteraf te zien, of geen tijd om te begrijpen."
+        },
+        {
+          "q": "Welke signalen wijzen op een complex probleem? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een expert kan het antwoord vinden",
+            "Analyses blijven nieuwe samenhang vinden",
+            "Het antwoord staat in een handboek",
+            "Mensen reageren onvoorspelbaar op de verandering",
+            "Oorzaak en gevolg zie je pas achteraf"
+          ],
+          "answers": [
+            "Analyses blijven nieuwe samenhang vinden",
+            "Mensen reageren onvoorspelbaar op de verandering",
+            "Oorzaak en gevolg zie je pas achteraf"
+          ],
+          "why": "Bij complexe problemen reageren factoren op elkaar, waardoor analyse steeds nieuwe verbanden vindt en je oorzaak en gevolg pas achteraf ziet."
         }
       ],
       "situation": {
