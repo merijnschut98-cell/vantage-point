@@ -3408,6 +3408,115 @@
       "cfd",
       "util",
       "mistakes"
+    ],
+    "pm.devops.pipeline": [
+      "wall",
+      "line",
+      "steps",
+      "lean",
+      "demo"
+    ],
+    "pm.devops.tests": [
+      "kinds",
+      "pyramid",
+      "flaky",
+      "debate"
+    ],
+    "pm.devops.trunk": [
+      "branch",
+      "ci",
+      "trunk",
+      "small",
+      "review"
+    ],
+    "pm.devops.cdflow": [
+      "kinds",
+      "window",
+      "valid",
+      "broken",
+      "ot"
+    ],
+    "pm.devops.fourkeys": [
+      "dora",
+      "speed",
+      "stable",
+      "together",
+      "practice"
+    ],
+    "pm.devops.measure": [
+      "sources",
+      "median",
+      "rework",
+      "pitfalls",
+      "fail"
+    ],
+    "pm.devops.benchmark": [
+      "clusters",
+      "elite",
+      "survey",
+      "reliab",
+      "label"
+    ],
+    "pm.devops.metricsuse": [
+      "caps",
+      "gaming",
+      "local",
+      "jcurve",
+      "dash"
+    ],
+    "pm.devops.environments": [
+      "otap",
+      "roles",
+      "config",
+      "machines",
+      "data"
+    ],
+    "pm.devops.flags": [
+      "switch",
+      "half",
+      "kinds",
+      "debt"
+    ],
+    "pm.devops.strategies": [
+      "radius",
+      "bg",
+      "canary",
+      "rolling",
+      "pick"
+    ],
+    "pm.devops.rollback": [
+      "choice",
+      "data",
+      "debt",
+      "plan",
+      "debate"
+    ],
+    "pm.devops.incident": [
+      "itil",
+      "incident",
+      "problem",
+      "change",
+      "lean"
+    ],
+    "pm.devops.sla": [
+      "basics",
+      "priority",
+      "avail",
+      "melon"
+    ],
+    "pm.devops.postmortem": [
+      "pm",
+      "blameless",
+      "timeline",
+      "known",
+      "debate"
+    ],
+    "pm.devops.leanops": [
+      "cab",
+      "enable",
+      "andon",
+      "a3",
+      "debate"
     ]
   }
 }
