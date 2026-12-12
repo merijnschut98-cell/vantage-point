@@ -285,7 +285,7 @@ export default {
       id: 'b27',
       topic: 'politics',
       level: 3,
-      source: { lesson: 'pm.stuck.hidden', quote: 'Soms blokkeert iemand omdat zijn eigen baas er anders over denkt.' },
+      source: { lesson: 'pm.stuck.hidden', quote: 'Soms blokkeert iemand omdat de eigen baas er anders over denkt.' },
       kind: 'best',
       q: 'In de stuurgroep stemde het hoofd productie ermee in twee planners vrij te maken. Drie weken later is er niks gebeurd. Onder vier ogen zegt hij: “Mijn baas, de plantmanager, ziet dit anders.” Wat is de beste volgende stap?',
       options: ['Het niet nagekomen besluit terugbrengen naar de stuurgroep, met het gevolg voor het plan', 'Hem vragen wie hier nog meer achter moet staan, en wat de plantmanager zou moeten zien', 'Zelf naar de plantmanager stappen en hem vragen zijn hoofd productie te overrulen', 'Met het hoofd productie een kleinere afspraak maken en daarna verder gaan'],

@@ -285,7 +285,7 @@ export default {
       id: 'b27',
       topic: 'politics',
       level: 3,
-      source: { lesson: 'pm.stuck.hidden', quote: 'Sometimes someone blocks because his own boss thinks differently.' },
+      source: { lesson: 'pm.stuck.hidden', quote: 'Sometimes someone blocks because their own boss thinks differently.' },
       kind: 'best',
       q: 'In the steering group the head of production agreed to release two schedulers. Three weeks on, nothing has happened. In a one-on-one he says: “My boss, the plant manager, sees this differently.” What is the best next step?',
       options: ['Take the unfulfilled decision back to the steering group, with its consequence for the plan', 'Ask him who else has to be behind this decision, and what the plant manager would need to see', 'Go to the plant manager yourself and ask him to overrule his head of production', 'Agree a smaller commitment with the head of production, and move on from there'],
