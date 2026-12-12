@@ -157,3 +157,15 @@ Why and help, revised after Merijn tested (12 Dec, MC): the why above the text w
 12 Dec, evening: step 3 is done. All six Engineering "Dingen maken" modules (mechanics, machining, process, drawings, joining, moulding) are micro lessons with mechanism whys and simpler texts, each reviewed (live by v669). Step 4: the six other Energie modules were already split into parts and only lacked whys and simpler texts; switchgear, transformers, power and fluids are done and reviewed (v664-v667), gridops and gridplanning are building. Step 5 started with pm.stuck. A 5-hour usage limit stopped three agents at about 17:30 UTC; they were resumed at 20:30.
 
 12 Dec, evening (integrator): step 4 of the rework is done; all six Energie modules are live with whys and simpler texts (gridplanning v673). Follow-up for a later film round: two film-pinned teach sentences in eng.gridplanning can only change with a re-render: flex/contracts still says the CSC "largely replaced" the CBC since May 2026 (the reviewed text elsewhere now says the ACM added the CSC at the end of 2025 and that it widens the CBC), and redundancy/levels still carries the unconfirmed Netcode 10 minute / 100 MW claim; a few pinned sentences there also still point to other lessons. Step 5 continues (pm.stuck live v672; pm.lead in review; pm.negotiate and pm.outside building). pm.perform is held back from the micro rework because Task 15 moves it into the new Performance management subject; the Task 15 research has started (no content before Merijn's decisions).
+
+12 Dec, night (integrator): Task 15 steps research and design are done and parked for Merijn. Research: `docs/superpowers/content/briefs/perf-subject-research.md`; design: `docs/superpowers/specs/2026-12-13-perf-subject-design.md`. Nothing is built until Merijn answers these MC decisions (recommended first):
+1. Subject name: a. Prestatiemanagement, tab "Prestaties" / b. Sturen op prestaties / c. Prestaties sturen en meten.
+2. Modules: a. all eight / b. six / c. four.
+3. First module: a. perf.kpis / b. dashboards / c. variation.
+4. Other modules: a. nothing moves, cross-links only / b. merge the two tier lessons / c. benefits lessons become a ninth module.
+5. The 16 old pm.perform ids: a. lookup table plus normaliser / b. keep pm.perform (needs the same state move) / c. new ids plus migration.
+6. OGSM, OKR, 4DX: a. Basis and Werkkennis with an evidence note / b. a topic each / c. one comparison topic.
+7. When the subject opens: a. at once, unwritten parts marked "komt eraan" / b. only when the first module is complete.
+8. Old pm.perform medals and test scores: a. kept and shown once as "eerdere opzet", not counted for new medals / b. kept in the data only.
+9. Calculations: a. as Engineering (at most 1 per lesson, 2 per bank) / b. as Projects.
+Also for Merijn: the pm.lead reviewer doubts the module's MORE PIES expansion (Mood, Inquiry, Experience) against the negotiator version; check it against the book (already on tomorrow's list).
