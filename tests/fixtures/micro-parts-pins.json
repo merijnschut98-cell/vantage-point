@@ -2762,6 +2762,34 @@
       "ppap",
       "manager",
       "quotes"
+    ],
+    "pm.lead.power": [
+      "sources",
+      "junior",
+      "personal",
+      "commit",
+      "pitfalls"
+    ],
+    "pm.lead.persuade": [
+      "seven",
+      "others",
+      "firm",
+      "honest",
+      "phrases"
+    ],
+    "pm.lead.influence": [
+      "trade",
+      "giving",
+      "credible",
+      "map",
+      "onetoone"
+    ],
+    "pm.lead.coalition": [
+      "network",
+      "rings",
+      "blocker",
+      "politics",
+      "sponsor"
     ]
   }
 }

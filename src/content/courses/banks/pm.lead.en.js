@@ -88,7 +88,7 @@ export default {
       id: 'b9',
       topic: 'influence',
       level: 4,
-      source: { lesson: 'pm.lead.coalition', quote: 'Network moves: find his interest (budget, status, an old conflict), then change the plan so he loses less, make the coalition visible so opposing it costs more, or route around his area for now.' },
+      source: { lesson: 'pm.lead.coalition', quote: 'Network moves: find their interest (budget, status, an old conflict), then change the plan so they lose less, make the coalition visible so opposing it costs more, or route around their area for now.' },
       kind: 'best',
       q: 'The quality manager can stop your pilot and has said no. Over coffee you learn it is not about the pilot: two years ago a consultant from your firm took the credit for his audit method. What is the best move?',
       options: ['Go through the figures with him once more, so that he sees the pilot is sound', 'Ask his boss to overrule the no, so that the pilot can start on schedule anyway', 'Give his team the audit step in the pilot, with their name under the result', 'Make the coalition behind the pilot visible, so that saying no costs him more'],
