@@ -21,6 +21,12 @@ export default {
           teach: [
             'Switchgear is the equipment that switches, protects and isolates parts of the grid. For every device, ask two things: what can it make (switch on), and what can it break (switch off)?\n\nA circuit breaker can switch normal load and also interrupt a short-circuit current; MV breakers are typically rated for 16 to 25 kA. A protection relay watches the current and tells the breaker to open on a fault. Modern MV breakers put out the arc, the spark that bridges the opening contacts, in a vacuum bottle.',
           ],
+          why: [
+            'In a short circuit an enormous current flows, and opening contacts draw an arc. So the breaker has an arc-quenching tube and a powerful drive. The relay is only the brain: it measures and gives the order.',
+          ],
+          simpler: [
+            'Think of a freight train. The driver sees an obstacle and orders the brakes on, but the brakes must be strong enough for such a heavy train. The relay is the driver who watches and decides. The breaker is the brake that does the heavy work.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -30,6 +36,12 @@ export default {
           teach: [
             'The fault level is the short-circuit power or current available at a point in the grid: how hard a fault hits there. In a 10 kV grid near a substation it is typically a few hundred MVA, roughly 15 to 20 kA. Every breaker must be rated above the fault level where it sits.\n\nBreakers sit in substations at the start of every medium-voltage (MV) feeder, an outgoing cable that feeds a ring of stations, and in switching stations and large customer stations.',
           ],
+          why: [
+            'A fault is fed by every source that meets at that point: transformers, generators, motors. The more sources, and the shorter the cable between them, the harder the blow. That is why the fault level differs from place to place.',
+          ],
+          simpler: [
+            'Think of a crowd at an emergency exit. The more people stream towards it from all sides, and the wider the corridors, the harder the pressure at the door. In a fault every source and every short cable pushes in the same way, and the breaker must withstand that.',
+          ],
           ask: ['r0'],
         },
         {
@@ -37,6 +49,12 @@ export default {
           title: 'Load-break switch and fuse',
           teach: [
             'A load-break switch can switch normal load current on and off, and close onto a fault, but it cannot interrupt a short circuit. It is the standard device for the ring cables in secondary substations, the small stations that feed the streets: operators use it to switch sections of the ring in and out.\n\nA fuse interrupts a fault by melting, once; then it must be replaced. The transformer in a secondary substation is often protected by MV fuses combined with a load-break switch.',
+          ],
+          why: [
+            'A load-break switch can quench the arc of a normal current, but a short-circuit arc is far larger. A fuse stops a fault by letting its melting element burn through, and that element is gone afterwards.',
+          ],
+          simpler: [
+            'Think of a shear pin on a ship’s propeller. If the propeller jams, the pin breaks and the engine stays whole, but a new pin must go in afterwards. The fuse is such a pin. The load-break switch is the ordinary switch for daily use, not made for such a blow.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -46,6 +64,12 @@ export default {
           teach: [
             'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that if voltage comes back by mistake, the current flows to earth and not through a person. In modern units these functions are often combined in one switch, with mechanical interlocks that block the wrong sequence, such as earthing a cable that is still live.',
           ],
+          why: [
+            'A disconnector has no arc-quenching system: opening it under current draws an arc that does not go out. So it stays simple and dependable when open. An earthing switch gives stray voltage a safe path to ground.',
+          ],
+          simpler: [
+            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. A lock stops anyone raising the bridge while traffic is still coming.',
+          ],
           ask: ['r1'],
         },
         {
@@ -53,6 +77,12 @@ export default {
           title: 'Knowing what each device can do',
           teach: [
             'Operating a disconnector under load, or closing a switch onto a fault it cannot handle, can cause an arc flash: a blast of heat, light and pressure that can badly burn the operator (more in Safety on the floor and in the substation). Knowing what each device can do is basic safety, not trivia.\n\nExperts argue about interlocks versus training: interlocks stop most errors, but older installations lack some of them. A sharp question: “What can this switch break, and what stops someone using it wrong?”',
+          ],
+          why: [
+            'In an arc flash the electrical energy is released in a fraction of a second as heat, light and a pressure wave. The more current a device cannot handle, the bigger that blast.',
+          ],
+          simpler: [
+            'Think of a crane with a plate showing its maximum load. Hang more on it than the plate says and the cable snaps and the load falls. Switching devices work like that: knowing what a device can handle is safety, not trivia, because a wrong choice ends in a blast.',
           ],
           example: {
             kind: 'worked',
@@ -83,7 +113,7 @@ export default {
         },
         {
           q: 'Which device is typically used for the ring cables in a secondary substation?',
-          options: ['A breaker and relay', 'A load-break switch', 'A fuse', 'A disconnector only'],
+          options: ['A breaker and relay', 'A load-break switch', 'A fuse', 'A plain disconnector'],
           answer: 'A load-break switch',
           why: 'Load-break switches let operators switch ring sections under normal load.',
         },
@@ -146,7 +176,7 @@ export default {
       pre: [
         {
           q: 'A grid operator runs its MV network at 10 kV. Which rated voltage do you usually find on the nameplate of its switchgear?',
-          options: ['10 kV, exactly the network voltage', '6 kV, to leave a safety margin', '50 kV, the highest available', '12 kV, one standard step up'],
+          options: ['10 kV, equal to the network voltage', '6 kV, to leave a safety margin', '50 kV, the highest available', '12 kV, one standard step up'],
           answer: '12 kV, one standard step up',
           why: 'Equipment is rated for the highest voltage the network may reach. For 10 kV networks that is the standard value 12 kV; for 20 kV networks, 24 kV.',
         },
@@ -158,6 +188,12 @@ export default {
           teach: [
             'Every switchgear panel has a nameplate: a metal plate with its ratings, the values the manufacturer guarantees and has proven in tests under the IEC 62271 series of standards.\n\nThe rated voltage is the highest network voltage the equipment is built for. It is a standard step above the nominal network voltage: 12 kV for a 10 kV network, 24 kV for 20 kV. The rated current is the current it can carry continuously without overheating, often 400, 630 or 1,250 A.',
           ],
+          why: [
+            'Current heats the conductors: above a limit the installation gets too hot. Voltage stresses the insulation: above a limit a spark jumps across. Those two limits are the rated values on the plate.',
+          ],
+          simpler: [
+            'Think of a sign in front of a tunnel showing the maximum height and the maximum weight. Whoever ignores the sign gets stuck or damages the tunnel. A nameplate is such a sign: it says how much voltage and current the device can safely handle.',
+          ],
           ask: ['r1'],
         },
         {
@@ -166,21 +202,42 @@ export default {
           teach: [
             'Then the fault values. The short-time withstand current, with its duration, is the fault current the panel can carry while closed without damage: for example 20 kA for 1 s, the standard duration.\n\nThe peak withstand current covers the first peak of a fault, which can be much higher than the steady fault current; the magnetic forces then try to bend busbars and blow contacts open. At 50 Hz the standard sets it at 2.5 times the short-time withstand current: 50 kA for a 20 kA panel.',
           ],
+          why: [
+            'In the first fraction of a fault the current peaks and strong magnetic forces push on rails and contacts. After that a lower fault current keeps heating. The peak value covers the force, the short-time value the heat.',
+          ],
+          whyMore: [
+            'The force between two conductors grows with the square of the current, so a peak of 2.5 times the steady current gives more than six times the force. The heat depends on current and time, which is why the short-time value comes with a duration.',
+          ],
+          simpler: [
+            'Think of a steel beam. A heavy blow can bend it immediately, and a welding torch can then slowly make it too hot. A fault does both: it begins with a sharp peak that pushes, then the current keeps heating. That is why the plate has a value for each.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'making',
           title: 'Making and breaking capacity',
           teach: [
-            'A circuit breaker has two more. Its breaking capacity is the largest short-circuit current it can interrupt, usually equal to the short-time value. Its making capacity is the peak current it can close onto without welding its contacts, again 2.5 times.\n\nA load-break switch has a making capacity, because someone may close it onto a fault, but no breaking capacity for faults. That is the make-and-break question from the first lesson, now in numbers on a plate.',
+            'A circuit breaker has two more. Its breaking capacity is the largest short-circuit current it can interrupt, usually equal to the short-time value. Its making capacity is the peak current it can close onto without welding its contacts, again 2.5 times.\n\nA load-break switch has a making capacity, because someone may close it onto a fault, but no breaking capacity for faults. That is the same question as for every device, what can it close onto and what can it interrupt, now in numbers on a plate.',
+          ],
+          why: [
+            'If you close onto a fault, current already flows before the contacts touch: they meet with a spark and a large peak current. Without enough making capacity the contacts weld together.',
+          ],
+          simpler: [
+            'Think of a garden gate you have to push shut during a hard storm. The wind pushes back, so hinges and latch must withstand that force. A switch closing onto a fault must likewise withstand the enormous force of the current, or it is damaged.',
           ],
           ask: ['r2'],
         },
         {
           id: 'rule',
-          title: 'Every value above the load',
+          title: 'Every value above the duty',
           teach: [
-            'The rule is simple: every rating must be at least the duty at that spot. The grid operator calculates the fault level at each busbar and at each customer connection. Large customers get that value from the operator when they design or extend their own MV installation.\n\nThe plate often also shows the internal arc classification, for example IAC AFL 20 kA 1 s: tested for an arc inside the panel, safe for authorised people at the front and sides.',
+            'The rule is simple: every rating must be at least what can occur at that spot: the rated current above the load, the fault ratings above the fault level. The grid operator calculates the fault level at each busbar and at each customer connection; large customers get that value when they design their own MV installation.\n\nThe plate often also shows the internal arc classification, for example IAC AFL 20 kA 1 s: tested for an arc inside the panel, safe for authorised people at the front and sides.',
+          ],
+          why: [
+            'A value on the plate only protects if the installation never has to endure more than has been proven. So compare each value with what can occur there: current with load, fault ratings with fault level.',
+          ],
+          simpler: [
+            'Think of a tent for a camping trip. It only helps if it is built for the worst storm you can get at that spot, not for mild weather. The rule works the same way: every value on the plate must be at least as high as what can happen there.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -189,6 +246,12 @@ export default {
           title: 'Nameplates in practice',
           teach: [
             'In practice you read nameplates on panel doors, in tender specifications and in the asset register, the database of all equipment. Typical failure: the ratings were checked once, at installation, and the fault level grew afterwards, through a bigger transformer or a new generator nearby.\n\nExperts argue how much margin to buy: a 25 kA panel costs more, but survives decades of growth. A sharp question: “What fault level was this panel chosen for, and what is it today?”',
+          ],
+          why: [
+            'The fault level comes from the sources in the grid, not from the panel. If the grid grows, that level grows with it and the plate stays the same. What fits today may not fit later.',
+          ],
+          simpler: [
+            'Think of a winter coat that fits exactly. Its wearer keeps growing, the coat does not. After a while it is too tight, although nothing about the coat has changed. A panel fits a fault level the same way: the grid grows, the plate stays put.',
           ],
           example: {
             kind: 'worked',
@@ -201,8 +264,8 @@ export default {
       recall: [
         {
           q: 'The nameplate of a panel lists a short-time withstand current of 25 kA at 50 Hz. Roughly how high is the peak withstand current compared with that?',
-          options: ['The same, because the manufacturer gives one current rating', 'About half, because a peak is brief', 'About ten times as high, because the magnetic forces are so large', 'About 2.5 times as high, because the first peak of a fault is higher than the steady current'],
-          answer: 'About 2.5 times as high, because the first peak of a fault is higher than the steady current',
+          options: ['The same, because the manufacturer gives one value for a fault', 'About half, because a peak is brief and carries less energy', 'About ten times as high, because the magnetic forces are so large', 'About 2.5 times as high, because the first peak is higher than the rest'],
+          answer: 'About 2.5 times as high, because the first peak is higher than the rest',
           why: 'The standard sets the peak withstand current at 50 Hz at 2.5 times the short-time value: the first peak of a fault is much higher than the steady fault current, and the magnetic forces are then greatest.',
         },
         {
@@ -213,7 +276,7 @@ export default {
         },
         {
           q: 'Which rating does a load-break switch have that matters when someone closes it onto a fault?',
-          options: ['Making capacity', 'Breaking capacity for short circuits', 'A grading margin in seconds', 'Its rated voltage only'],
+          options: ['Making capacity', 'Breaking capacity for short circuits', 'A grading margin in seconds', 'Its rated voltage'],
           answer: 'Making capacity',
           why: 'A load-break switch may close onto a fault, so it has a making capacity; it cannot break a short circuit.',
         },
@@ -284,6 +347,18 @@ export default {
             'When breaker contacts separate under load, the current keeps flowing through an arc: a channel of hot, conducting gas or metal vapour. The breaker cannot simply cut it.\n\nWhat it uses is the current zero: alternating current passes through zero twice per cycle, 100 times a second at 50 Hz. At that moment the arc briefly has no energy. The breaker’s whole job is to make the gap between the contacts insulate again fast enough, so the arc does not re-ignite after the zero.',
             'Right after the zero, the network pushes a voltage back across the open contacts: the transient recovery voltage. It rises in microseconds. If the gap is not yet strong enough, it breaks down and the arc returns for another half cycle.\n\nA vacuum interrupter wins this race well: the arc burns in metal vapour that condenses within microseconds, and the contacts only need to move about a centimetre. SF6 breakers blow cold gas through the arc instead. At MV, vacuum now dominates.',
           ],
+          why: [
+            'An arc is conducting gas, and heat keeps that gas conducting. But alternating current passes through zero 100 times a second. Then the arc gets no energy any more, and the breaker can let it die out.',
+            'After the zero the grid builds up voltage across the open contacts within microseconds. If the gap is then still full of hot, conducting particles, an arc strikes again. In a vacuum those particles settle at once.',
+          ],
+          whyMore: [
+            null,
+            'In an SF6 breaker cold gas blows the arc out and the gas captures free electrons. In a vacuum there is almost nothing to ionise: the arc consists only of metal vapour from the contacts and dies as soon as that settles.',
+          ],
+          simpler: [
+            'Think of a ball you throw straight up. At the top it stands still for a moment, and that is when it is easy to catch. Alternating current likewise drops to nothing again and again. Then the arc has no drive left and the breaker can stop it.',
+            'Think of a candle you have just blown out. The wick still glows and a puff of wind brings the flame back, unless the wick cools quickly. In a breaker the gap between the contacts must likewise cool fast enough, before the voltage returns and the arc strikes again.',
+          ],
           ask: ['r1', 'r2', 'c0'],
         },
         {
@@ -291,6 +366,12 @@ export default {
           title: 'The DC component',
           teach: [
             'A fault that starts at an unlucky moment has a DC component: the current is shifted to one side and dies away over tens of milliseconds. Its first peak can reach about 2.5 times the steady fault current (as a meter shows it); the exact factor depends on the network, and IEC 62271 fixes 2.5 for 50 Hz: the factor on the nameplate. The breaker must also interrupt such a shifted current.\n\nFast breakers open while the DC component is still large, so breaker type tests include it.',
+          ],
+          why: [
+            'A cable and a transformer resist a sudden jump in current. If a fault starts mid-wave, the current is shifted to one side. Only when resistance has used up that shift does the wave become symmetrical again.',
+          ],
+          simpler: [
+            'Think of a hammock that you suddenly pull to one side. It does not swing neatly around the middle but hangs crooked in the beginning and only straightens after a while. A fault current can likewise start lopsided, with all the current to one side, and only straightens afterwards.',
           ],
           ask: ['r5'],
         },
@@ -300,11 +381,17 @@ export default {
           teach: [
             'Breakers wear. IEC 62271-100 sets endurance classes. Mechanical endurance: class M1 has been tested for 2,000 operations, M2 for 10,000. Electrical endurance: class E2 can do its full set of short-circuit interruptions without maintenance in between; E1 has a basic level.\n\nSwitching capacitors or long cables is special: the voltage across the contacts can restrike, so there are classes C1 and C2 for that duty, C2 with a very low chance of restrikes.',
           ],
+          why: [
+            'Every time contacts interrupt or close a current, they wear from the arc and the movement. So a breaker has a limit on its number of operations, and a separate limit for short circuits, which wear harder.',
+          ],
+          simpler: [
+            'Think of a shoe sole. Every step wears it a little, and a step over sharp gravel wears it much more. A breaker is likewise built to survive a certain number of ordinary operations, while heavy fault interruptions wear it down extra.',
+          ],
           example: {
             kind: 'faded',
             text: 'An industrial customer installs a large battery behind its 10 kV connection, to cut its peaks. The battery’s MV breaker will connect and disconnect it about once a day, every day, for 30 years. The installer offers a standard breaker with mechanical endurance class M1, “the same as the other panels”.',
             ask: 'Is that breaker suitable, and what do you ask?',
-            reveal: 'Daily switching gives about 10,950 operations in 30 years. That is far above the 2,000 of class M1 and even just above the 10,000 of M2. So ask for an M2 breaker and a plan for an overhaul or interrupter replacement during its life, or a device made for frequent switching, such as a vacuum contactor, an electrically operated switch built for frequent switching (see Motors, drives and fluid power), if the fault duty allows it.\n\nAlso ask whether the battery’s inverter or filters put capacitors on the line; then class C2 matters too. The other panels switch a few times a year, so “the same” is not the right test.',
+            reveal: 'Daily switching gives about 10,950 operations in 30 years. That is far above the 2,000 of class M1 and even just above the 10,000 of M2. So ask for an M2 breaker and a plan for an overhaul or interrupter replacement during its life, or a device made for frequent switching, such as a vacuum contactor, an electrically operated switch built for frequent switching, if the fault duty allows it.\n\nAlso ask whether the battery’s inverter or filters put capacitors on the line; then class C2 matters too. The other panels switch a few times a year, so “the same” is not the right test.',
           },
           ask: ['r0', 'r3'],
         },
@@ -313,6 +400,12 @@ export default {
           title: 'Wear and invisible failure',
           teach: [
             'On site you see an operations counter on the breaker and, on older types, a contact wear indicator. A vacuum interrupter can lose its vacuum slowly without any visible sign; then it may not break at all. Specialists check it with a high-voltage test across the open contacts during maintenance.\n\nExperts argue whether counting operations and interrupted fault currents can replace fixed maintenance intervals. A sharp question: “How many operations and fault interruptions has this breaker done, and what is it rated for?”',
+          ],
+          why: [
+            'A vacuum tube is sealed and looks unchanged from the outside, even when air slowly leaks in. Without a vacuum the arc cannot be quenched properly. That is why a high-voltage test measures what you cannot see.',
+          ],
+          simpler: [
+            'Think of a bicycle tyre that slowly loses air. It looks normal from the outside, and you only notice when you ride on it. A vacuum tube can lose its vacuum the same way: you see nothing, until it fails to interrupt the current in a fault.',
           ],
           ask: ['r4'],
         },
@@ -333,7 +426,7 @@ export default {
         },
         {
           q: 'Why does vacuum interrupt MV currents so well?',
-          options: ['Vacuum conducts no current, so no arc can ever form', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much further than in any other breaker'],
+          options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much further than in any other breaker'],
           answer: 'Its metal vapour condenses within microseconds',
           why: 'An arc does form in the metal vapour, but the gap recovers its strength very fast; the contacts only move about a centimetre.',
         },
@@ -356,8 +449,8 @@ export default {
         },
         {
           q: 'A short circuit in a 50 Hz grid starts at an unlucky moment, so the fault current is shifted to one side. What does that DC component mean for the breaker?',
-          options: ['The first peak is higher than the steady fault current, and the breaker must also interrupt such a shifted current', 'The fault current is smaller than normal, because the direct current cancels the alternating current', 'The component dies out after several seconds, so the breaker has to wait that long', 'For the breaker the steady fault current counts; the first peak is outside its job'],
-          answer: 'The first peak is higher than the steady fault current, and the breaker must also interrupt such a shifted current',
+          options: ['The first peak is higher and the breaker must also interrupt such a shifted current', 'The fault current is smaller than normal, because the direct current cancels the alternating current', 'The component dies out after several seconds, so the breaker has to wait that long', 'For the breaker the steady fault current counts; the first peak is outside its job'],
+          answer: 'The first peak is higher and the breaker must also interrupt such a shifted current',
           why: 'A fault that starts at an unlucky moment has a DC component that dies out over tens of milliseconds. The first peak can reach about 2.5 times the steady fault current, and the breaker must also interrupt such a shifted current.',
         },
       ],
@@ -412,6 +505,12 @@ export default {
           teach: [
             'Fault levels rise. A bigger or extra transformer, a closed connection between busbars, a gas engine or a large motor nearby: each adds a source that feeds a fault. Inverters of solar parks and batteries add little, typically 1 to 1.5 times their rated current.\n\nThe switchgear does not change with it. A board chosen 30 years ago for 16 kA may now sit on a 20 kA spot. Nothing happens until the first heavy fault: then a breaker fails to interrupt, or a panel is torn open.',
           ],
+          why: [
+            'Every source connected to the grid pushes along in the fault, and all sources work at the same time. A bigger transformer or a motor nearby therefore adds current, even though nothing changes in the installation itself.',
+          ],
+          simpler: [
+            'Think of people pushing a heavy cart together. Every extra pusher adds force. A fault is pushed along by every source in the same way. The installation is unchanged, but the pushing force grows, and with it the blow the breaker must withstand.',
+          ],
           ask: ['r0'],
         },
         {
@@ -420,6 +519,12 @@ export default {
           teach: [
             'Ratings are proven by a type test: a test in a high-power laboratory, such as KEMA Labs in Arnhem, at full fault current. A panel that is not type tested for a value is simply not proven for it, however solid it looks.\n\nSo a fault level study belongs to every change in the grid near the board: the operator recalculates and compares with every nameplate. Many operators keep a list of boards that are close to their limit.',
           ],
+          why: [
+            'A calculation starts from a model; a test uses the real panel. In the lab a full fault current runs through the panel and it shows whether forces, heat and arc survive. That is the only real proof.',
+          ],
+          simpler: [
+            'Think of a climbing helmet. The maker can calculate on paper that it is strong enough, but only when a heavy weight is dropped on it in a lab do you know for sure that it holds. A type test is that kind of trial, which really proves a panel.',
+          ],
           ask: ['r2'],
         },
         {
@@ -427,6 +532,12 @@ export default {
           title: 'The levers to limit it',
           teach: [
             'The levers, from cheap to expensive. Busbar splitting: open the bus coupler, the breaker that joins two busbar sections, so each half is fed by fewer transformers; the price is less flexibility when a transformer fails. A transformer with a higher impedance, or a reactor, a coil in series that limits current, but costs losses and voltage.\n\nA fault current limiter: a device that cuts the fault current in the first milliseconds, such as a pyrotechnic limiter or a superconducting one.',
+          ],
+          why: [
+            'A fault current is set by the number of sources and the impedance, the resistance to current, between them. The knobs reduce one of those two, or cut the current off before it reaches its peak.',
+          ],
+          simpler: [
+            'Think of a junction full of traffic. You can close roads, so that less traffic arrives, make a road narrower, so that less fits through, or place a traffic light that stops everything. The knobs lower the fault current in the same ways.',
           ],
           example: {
             kind: 'faded',
@@ -442,6 +553,12 @@ export default {
           teach: [
             'At the expensive end: replace the switchgear. Sometimes a retrofit is possible: a new breaker truck, the removable part with the interrupter, in the old housing, if a type test covers that combination.\n\nWho pays is a real question. A new customer whose generator raises the fault level may have to pay the measures; the old customer next door whose own board becomes too light is responsible for their own installation. The grid operator informs; the owner decides.',
           ],
+          why: [
+            'A panel is an assembly of switching tube, rails, enclosure and insulation, and the test applies to that whole combination. If you swap a part, the proof only holds if someone has tested the new combination again.',
+          ],
+          simpler: [
+            'Think of a recipe that was tried out in the kitchen. If you swap an ingredient, you only know whether it still tastes right when someone has tasted it again. A type test likewise applies to the whole combination, not to a single part.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -450,6 +567,12 @@ export default {
           teach: [
             'Experts argue about how far to plan ahead: buying 25 kA everywhere gives decades of margin; buying 16 kA saves money now and risks a costly swap later. They also argue about splitting busbars, which lowers the fault level but takes away the backup when one transformer trips.\n\nA sharp question: “Which boards in this area are within 10% of their rating, and which projects will raise the fault level there?”',
           ],
+          why: [
+            'The fault level grows with every new source, and a panel is only replaced once in decades. A heavier panel now costs more but buys room for that growth; a lighter one saves now and pays later.',
+          ],
+          simpler: [
+            'Think of a suitcase you buy for a trip. A slightly bigger case costs more now, but still fits when you take more later. A tight case saves money now and must be replaced afterwards. With panels that is the trade-off.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -457,8 +580,8 @@ export default {
       recall: [
         {
           q: 'A gas engine and a larger transformer are added near a 10 kV installation. What does that mean for the fault level and for the existing switchgear?',
-          options: ['The fault level rises while the switchgear stays equally heavy, so it can quietly end up below it', 'The fault level stays the same, because the switchgear determines the fault current', 'The fault level drops, because more sources share the load', 'The fault level rises and the switchgear rating grows along with it'],
-          answer: 'The fault level rises while the switchgear stays equally heavy, so it can quietly end up below it',
+          options: ['The fault level rises while the switchgear stays equally heavy', 'The fault level stays the same, because the switchgear determines the fault current', 'The fault level drops, because more sources share the load', 'The fault level rises and the switchgear rating grows along with it'],
+          answer: 'The fault level rises while the switchgear stays equally heavy',
           why: 'Every extra source feeds a fault: the fault level rises, while the switchgear does not grow with it. Nothing happens until the first heavy fault.',
         },
         {

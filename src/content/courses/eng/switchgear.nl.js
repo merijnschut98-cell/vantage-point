@@ -21,6 +21,12 @@ export default {
           teach: [
             'Een schakelinstallatie (switchgear) is de apparatuur die delen van het net schakelt, beveiligt en scheidt. Vraag bij elk apparaat twee dingen: wat kan hij inschakelen, en wat kan hij onderbreken?\n\nEen vermogensschakelaar kan normale belasting schakelen en ook een kortsluitstroom onderbreken; MS-vermogensschakelaars zijn meestal gebouwd voor 16 tot 25 kA. Een beveiligingsrelais bewaakt de stroom en geeft hem de opdracht om te openen als het een fout ziet. Moderne MS-schakelaars doven de boog (arc), de vonk tussen de contacten die uit elkaar gaan, in een vacuümbuis.',
           ],
+          why: [
+            'Bij een kortsluiting loopt er enorm veel stroom, en bij het openen trekken de contacten een boog. Daarom heeft de schakelaar een blusbuis en een krachtige aandrijving. Het relais is alleen het brein: het meet en geeft opdracht.',
+          ],
+          simpler: [
+            'Denk aan een goederentrein. De machinist ziet een obstakel en geeft opdracht te remmen, maar de remmen moeten sterk genoeg zijn voor zo’n zware trein. Het relais is de machinist die kijkt en beslist. De vermogensschakelaar is de rem die het zware werk doet.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -30,6 +36,12 @@ export default {
           teach: [
             'Het kortsluitvermogen (fault level) is het vermogen of de stroom die op een punt in het net beschikbaar is bij een kortsluiting: hoe hard een fout daar aankomt. In een 10 kV-net vlak bij een onderstation is dat meestal een paar honderd MVA, ruwweg 15 tot 20 kA. Elke vermogensschakelaar moet zwaarder zijn dan het kortsluitvermogen op zijn plek.\n\nVermogensschakelaars zitten in onderstations aan het begin van elke uitgaande middenspanningskabel (MS) die een ring van stations voedt, en in schakelstations en grote klantstations.',
           ],
+          why: [
+            'Een fout wordt gevoed door alle bronnen die op dat punt samenkomen: transformatoren, generatoren, motoren. Hoe meer bronnen, en hoe korter de kabel ertussen, hoe harder de klap. Daarom verschilt het kortsluitvermogen per plek.',
+          ],
+          simpler: [
+            'Denk aan een menigte bij een nooduitgang. Hoe meer mensen er van alle kanten naartoe stromen, en hoe breder de gangen zijn, hoe harder de druk bij de deur. Bij een fout duwt elke bron en elke korte kabel zo mee, en de schakelaar moet daar tegen kunnen.',
+          ],
           ask: ['r0'],
         },
         {
@@ -37,6 +49,12 @@ export default {
           title: 'Lastscheider en zekering',
           teach: [
             'Een lastscheider kan normale belastingstroom in- en uitschakelen en inschakelen op een fout, maar kan geen kortsluiting onderbreken. Het is het standaardapparaat voor de ringkabels in netstations (secondary substations), de kleine stations die de straten voeden: daarmee schakelen monteurs delen van de ring in en uit.\n\nEen zekering onderbreekt een fout door door te smelten, één keer; daarna moet hij vervangen worden. De transformator in een netstation wordt vaak beveiligd met MS-zekeringen in combinatie met een lastscheider.',
+          ],
+          why: [
+            'Een lastscheider kan de boog van een normale stroom doven, maar die van een kortsluiting is veel groter. Een zekering stopt een fout door zijn smeltdraad te laten doorbranden, en dat draadje is daarna weg.',
+          ],
+          simpler: [
+            'Denk aan een breekpen op een scheepsschroef. Raakt de schroef vast, dan breekt de pen en blijft de motor heel, maar daarna moet er een nieuwe pen in. De zekering is zo’n pen. De lastscheider is gewoon de schakelaar voor dagelijks gebruik, niet gemaakt voor zo’n klap.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -46,6 +64,12 @@ export default {
           teach: [
             'Een scheider mag alleen stroomloos bediend worden. Zijn taak is een veilige, betrouwbare scheiding maken, zodat er achter gewerkt kan worden.\n\nEen aardingsschakelaar verbindt een spanningsloos deel met aarde, zodat als er per ongeluk weer spanning op komt, de stroom naar aarde gaat en niet door een mens. In moderne installaties zitten die functies vaak in één schakelaar, met mechanische vergrendelingen (interlocks) die de verkeerde volgorde blokkeren, zoals een kabel aarden die nog onder spanning staat.',
           ],
+          why: [
+            'Een scheider heeft geen blussysteem: openen onder stroom trekt een boog die niet dooft. Daarom blijft hij simpel en betrouwbaar in de open stand. Een aardingsschakelaar geeft verdwaalde spanning een veilige weg naar de grond.',
+          ],
+          simpler: [
+            'Denk aan een ophaalbrug. Je zet hem pas open als er geen verkeer meer overheen rijdt, en dan staat hij duidelijk open. Een scheider werkt zo: hij maakt een veilige scheiding als er geen stroom loopt. Een slot voorkomt dat iemand de brug opent terwijl er nog verkeer aankomt.',
+          ],
           ask: ['r1'],
         },
         {
@@ -53,6 +77,12 @@ export default {
           title: 'Weten wat elk apparaat kan',
           teach: [
             'Een scheider onder belasting bedienen, of een schakelaar inschakelen op een fout die hij niet aankan, kan een vlamboog (arc flash) geven: een klap van hitte, licht en druk die de bediener kan verbranden (zie Veilig werken op de vloer en in het station). Weten wat elk apparaat kan is basisveiligheid, geen weetje.\n\nExperts discussiëren over vergrendelingen tegenover training: vergrendelingen houden de meeste fouten tegen, maar oudere installaties missen er een deel van. Een scherpe vraag: “Wat kan deze schakelaar onderbreken, en wat houdt iemand tegen die hem verkeerd gebruikt?”',
+          ],
+          why: [
+            'In een vlamboog komt de elektrische energie in een fractie van een seconde vrij als hitte, licht en een drukgolf. Hoe meer stroom een apparaat niet aankan, hoe groter die klap.',
+          ],
+          simpler: [
+            'Denk aan een hijskraan met een plaatje voor de maximale last. Hang je er meer aan dan het plaatje zegt, dan breekt de kabel en valt de last. Schakelaars werken zo: weten wat een apparaat aankan is veiligheid, geen weetje, want een verkeerde keuze geeft een klap.',
           ],
           example: {
             kind: 'worked',
@@ -83,7 +113,7 @@ export default {
         },
         {
           q: 'Welk apparaat wordt in een netstation meestal voor de ringkabels gebruikt?',
-          options: ['Een schakelaar met relais', 'Een lastscheider', 'Een zekering', 'Alleen een scheider'],
+          options: ['Een schakelaar met relais', 'Een lastscheider', 'Een zekering', 'Een gewone scheider'],
           answer: 'Een lastscheider',
           why: 'Met lastscheiders kunnen monteurs delen van de ring onder normale belasting schakelen.',
         },
@@ -146,7 +176,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder bedrijft zijn MS-net op 10 kV. Welke toegekende spanning staat er meestal op de typeplaat van de schakelinstallatie?',
-          options: ['10 kV, precies de netspanning', '6 kV, om wat veiligheidsmarge te houden', '50 kV, de hoogste die er is', '12 kV, één normstap hoger'],
+          options: ['10 kV, gelijk aan de netspanning', '6 kV, om wat veiligheidsmarge te houden', '50 kV, de hoogste die er is', '12 kV, één normstap hoger'],
           answer: '12 kV, één normstap hoger',
           why: 'Apparatuur krijgt een waarde voor de hoogste spanning die het net kan bereiken. Voor 10 kV-netten is dat de standaardwaarde 12 kV; voor 20 kV-netten 24 kV.',
         },
@@ -158,6 +188,12 @@ export default {
           teach: [
             'Elk veld van een schakelinstallatie heeft een typeplaat (nameplate): een metalen plaatje met de toegekende waarden (ratings), die de fabrikant garandeert en in beproevingen heeft aangetoond volgens de normenreeks IEC 62271.\n\nDe toegekende spanning (rated voltage) is de hoogste netspanning waarvoor de apparatuur gebouwd is. Dat is een standaardstap boven de nominale netspanning: 12 kV voor een 10 kV-net, 24 kV voor 20 kV. De toegekende stroom (rated current) is de stroom die hij continu kan voeren zonder te warm te worden, vaak 400, 630 of 1.250 A.',
           ],
+          why: [
+            'Stroom verwarmt de geleiders: boven een grens wordt de installatie te warm. Spanning belast de isolatie: boven een grens slaat er een vonk over. Die twee grenzen staan als toegekende waarden op de plaat.',
+          ],
+          simpler: [
+            'Denk aan een bord voor een tunnel met de maximale hoogte en het maximale gewicht. Wie zich niet aan het bord houdt, blijft vastzitten of beschadigt de tunnel. Een typeplaat is zo’n bord: hij zegt hoeveel spanning en stroom het apparaat veilig aankan.',
+          ],
           ask: ['r1'],
         },
         {
@@ -166,21 +202,42 @@ export default {
           teach: [
             'Dan de foutwaarden. De kortstondig toelaatbare stroom (short-time withstand current), ofwel kortsluitvastheid, is met zijn duur de foutstroom die het gesloten veld zonder schade kan voeren: bijvoorbeeld 20 kA gedurende 1 s, de standaardduur.\n\nDe toelaatbare piekstroom (peak withstand current) dekt de eerste piek van een fout, die veel hoger kan zijn dan de blijvende foutstroom; de magnetische krachten proberen dan rails te verbuigen en contacten open te drukken. Bij 50 Hz legt de norm hem op 2,5 keer die waarde: 50 kA bij 20 kA.',
           ],
+          why: [
+            'In de eerste fractie van een fout is de stroom het hoogst en duwen sterke magnetische krachten op rails en contacten. Daarna blijft een lagere foutstroom verwarmen. De piekwaarde dekt de kracht, de kortstondige waarde de warmte.',
+          ],
+          whyMore: [
+            'De kracht tussen twee geleiders groeit met het kwadraat van de stroom, dus een piek van 2,5 keer de blijvende stroom geeft ruim zes keer de kracht. De hitte hangt van stroom en tijd af, daarom hoort bij de kortstondige waarde een duur.',
+          ],
+          simpler: [
+            'Denk aan een stalen balk. Een zware klap kan hem meteen verbuigen, en een lasbrander kan hem daarna langzaam te heet maken. Een fout doet allebei: ze begint met een scherpe piek die duwt, daarna blijft de stroom verwarmen. Daarom heeft de plaat een waarde voor allebei.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'making',
           title: 'Inschakel- en uitschakelvermogen',
           teach: [
-            'Een vermogensschakelaar heeft er nog twee. Zijn uitschakelvermogen (breaking capacity) is de grootste kortsluitstroom die hij kan onderbreken, meestal gelijk aan de kortstondige waarde. Zijn inschakelvermogen (making capacity) is de piekstroom waarop hij kan inschakelen zonder dat zijn contacten vastlassen, weer 2,5 keer.\n\nEen lastscheider heeft een inschakelvermogen, omdat iemand hem op een fout kan inschakelen, maar geen uitschakelvermogen voor fouten. Dat is de vraag uit de eerste les, inschakelen en onderbreken, nu in getallen op een plaatje.',
+            'Een vermogensschakelaar heeft er nog twee. Zijn uitschakelvermogen (breaking capacity) is de grootste kortsluitstroom die hij kan onderbreken, meestal gelijk aan de kortstondige waarde. Zijn inschakelvermogen (making capacity) is de piekstroom waarop hij kan inschakelen zonder dat zijn contacten vastlassen, weer 2,5 keer.\n\nEen lastscheider heeft een inschakelvermogen, omdat iemand hem op een fout kan inschakelen, maar geen uitschakelvermogen voor fouten. Dat is dezelfde vraag als bij elk apparaat, wat kan het inschakelen en wat onderbreken, nu in getallen op een plaatje.',
+          ],
+          why: [
+            'Schakel je in op een fout, dan loopt er al stroom voordat de contacten sluiten: ze raken elkaar met een vonk en een grote piekstroom. Zonder voldoende inschakelvermogen lassen de contacten vast.',
+          ],
+          simpler: [
+            'Denk aan een tuinpoort die je tijdens een harde storm moet dichtduwen. De wind duwt terug, dus scharnieren en slot moeten die kracht aankunnen. Een schakelaar die inschakelt op een fout moet ook de enorme kracht van de stroom verdragen, anders raakt hij beschadigd.',
           ],
           ask: ['r2'],
         },
         {
           id: 'rule',
-          title: 'Elke waarde boven de belasting',
+          title: 'Elke waarde boven de eis',
           teach: [
-            'De regel is simpel: elke waarde moet minstens de belasting op die plek zijn. De netbeheerder berekent het kortsluitvermogen op elke rail en bij elke klantaansluiting. Grote klanten krijgen die waarde van de netbeheerder als ze hun eigen MS-installatie ontwerpen of uitbreiden.\n\nOp de plaat staat vaak ook de interne-boogklasse (internal arc classification), bijvoorbeeld IAC AFL 20 kA 1 s: beproefd op een boog binnen in het veld, veilig voor bevoegde mensen aan de voor- en zijkant.',
+            'De regel is simpel: elke waarde moet minstens zo hoog zijn als wat er op die plek kan optreden: de toegekende stroom boven de belasting, de foutwaarden boven het kortsluitvermogen. De netbeheerder berekent het kortsluitvermogen op elke rail en bij elke klantaansluiting; grote klanten krijgen die waarde als ze hun eigen MS-installatie ontwerpen.\n\nOp de plaat staat vaak ook de interne-boogklasse (internal arc classification), bijvoorbeeld IAC AFL 20 kA 1 s: beproefd op een boog binnen in het veld, veilig voor bevoegde mensen aan de voor- en zijkant.',
+          ],
+          why: [
+            'Een waarde op de plaat beschermt alleen als de installatie op die plek nooit meer te verduren krijgt dan bewezen is. Leg daarom elke waarde naast wat daar kan optreden: stroom naast belasting, foutwaarden naast kortsluitvermogen.',
+          ],
+          simpler: [
+            'Denk aan een tent voor een kampeertocht. Hij helpt alleen als hij is gemaakt voor de zwaarste storm die je op die plek kunt krijgen, niet voor mooi weer. Zo werkt de regel: elke waarde op de plaat moet minstens zo hoog zijn als wat daar kan gebeuren.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -189,6 +246,12 @@ export default {
           title: 'Typeplaten in de praktijk',
           teach: [
             'In de praktijk lees je typeplaten op velddeuren, in bestekken voor aanbestedingen en in het assetregister, de database met alle apparatuur. Typische fout: de waarden zijn één keer gecontroleerd, bij de bouw, en daarna groeide het kortsluitvermogen, door een grotere transformator of een nieuwe generator in de buurt.\n\nExperts discussiëren hoeveel marge je koopt: een veld van 25 kA kost meer, maar overleeft decennia groei. Een scherpe vraag: “Voor welk kortsluitvermogen is dit veld gekozen, en wat is het vandaag?”',
+          ],
+          why: [
+            'Het kortsluitvermogen komt van de bronnen in het net, niet van het veld. Groeit het net, dan groeit dat vermogen mee en blijft de plaat gelijk. Wat vandaag past, past later misschien niet meer.',
+          ],
+          simpler: [
+            'Denk aan een winterjas die precies past. Wie hem draagt groeit door, de jas niet. Na een tijd zit hij te krap, terwijl er aan de jas niets is veranderd. Zo past een veld bij een kortsluitvermogen: het net groeit, de plaat blijft staan.',
           ],
           example: {
             kind: 'worked',
@@ -201,8 +264,8 @@ export default {
       recall: [
         {
           q: 'De typeplaat van een veld noemt een kortstondig toelaatbare stroom van 25 kA bij 50 Hz. Hoe hoog is de toelaatbare piekstroom ruwweg ten opzichte daarvan?',
-          options: ['Even hoog, want de fabrikant geeft één foutwaarde op', 'Ongeveer de helft, omdat een piek maar kort duurt', 'Ongeveer tien keer zo hoog, omdat de magnetische krachten zo groot zijn', 'Ongeveer 2,5 keer zo hoog, omdat de eerste piek van een fout hoger is dan de blijvende stroom'],
-          answer: 'Ongeveer 2,5 keer zo hoog, omdat de eerste piek van een fout hoger is dan de blijvende stroom',
+          options: ['Even hoog, want de fabrikant geeft voor een fout één waarde op', 'Ongeveer de helft, omdat een piek maar kort duurt en dus minder energie heeft', 'Ongeveer tien keer zo hoog, omdat de magnetische krachten zo groot zijn', 'Ongeveer 2,5 keer zo hoog, omdat de eerste piek hoger is dan de rest'],
+          answer: 'Ongeveer 2,5 keer zo hoog, omdat de eerste piek hoger is dan de rest',
           why: 'De norm legt de toelaatbare piekstroom bij 50 Hz op 2,5 keer de kortstondige waarde: de eerste piek van een fout is veel hoger dan de blijvende foutstroom, en de magnetische krachten zijn dan het grootst.',
         },
         {
@@ -213,7 +276,7 @@ export default {
         },
         {
           q: 'Welke waarde heeft een lastscheider die ertoe doet als iemand hem op een fout inschakelt?',
-          options: ['Inschakelvermogen', 'Uitschakelvermogen voor kortsluiting', 'Een tijdtrap in seconden', 'Alleen zijn toegekende spanning'],
+          options: ['Inschakelvermogen', 'Uitschakelvermogen voor kortsluiting', 'Een tijdtrap in seconden', 'Zijn toegekende spanning'],
           answer: 'Inschakelvermogen',
           why: 'Een lastscheider mag op een fout inschakelen, dus hij heeft een inschakelvermogen; een kortsluiting onderbreken kan hij niet.',
         },
@@ -284,6 +347,18 @@ export default {
             'Als de contacten van een vermogensschakelaar onder belasting uit elkaar gaan, blijft de stroom lopen door een boog (arc): een kanaal van heet, geleidend gas of metaaldamp. Die knip je niet zomaar door.\n\nWat hij gebruikt is de stroomnuldoorgang (current zero): wisselstroom gaat twee keer per periode door nul, 100 keer per seconde bij 50 Hz. Op dat moment heeft de boog even geen energie. De taak van de schakelaar: de ruimte tussen de contacten snel genoeg weer laten isoleren, zodat de boog na de nul niet opnieuw ontsteekt.',
             'Vlak na de nul duwt het net een spanning terug over de open contacten: de wederkerende spanning (transient recovery voltage, TRV). Die stijgt in microseconden. Is de ruimte nog niet sterk genoeg, dan slaat hij door en komt de boog terug voor nog een halve periode.\n\nEen vacuümschakelbuis wint die race goed: de boog brandt in metaaldamp die binnen microseconden neerslaat, en de contacten hoeven maar zo’n centimeter te bewegen. SF6-schakelaars blazen in plaats daarvan koud gas door de boog. In MS heeft vacuüm het nu overgenomen.',
           ],
+          why: [
+            'Een boog is geleidend gas, en hitte houdt dat gas geleidend. Wisselstroom gaat echter 100 keer per seconde door nul. Dan krijgt de boog geen energie meer, en kan de schakelaar hem laten doven.',
+            'Na de nul bouwt het net binnen microseconden spanning op over de open contacten. Is de ruimte dan nog vol hete, geleidende deeltjes, dan slaat er weer een boog door. In vacuüm slaan die deeltjes meteen neer.',
+          ],
+          whyMore: [
+            null,
+            'In een SF6-schakelaar blaast koud gas de boog weg en vangt het gas vrije elektronen. In vacuüm is er bijna niets om te ioniseren: de boog bestaat alleen uit metaaldamp van de contacten en dooft zodra die neerslaat.',
+          ],
+          simpler: [
+            'Denk aan een bal die je recht omhoog gooit. Op het hoogste punt staat hij even stil, en dat is het moment waarop je hem makkelijk vangt. Wisselstroom wordt zo ook steeds even nul. Dan heeft de boog geen aandrijving meer en kan de schakelaar hem stoppen.',
+            'Denk aan een kaars die je net hebt uitgeblazen. De lont gloeit nog en een zuchtje wind laat de vlam terugkomen, tenzij de lont snel afkoelt. Bij een schakelaar moet de ruimte tussen de contacten ook snel genoeg afkoelen, voordat de spanning terugkomt en de boog weer aanslaat.',
+          ],
           ask: ['r1', 'r2', 'c0'],
         },
         {
@@ -291,6 +366,12 @@ export default {
           title: 'De gelijkstroomcomponent',
           teach: [
             'Een fout die op een ongelukkig moment begint, heeft een gelijkstroomcomponent (DC component): de stroom ligt naar één kant verschoven en dooft uit over tientallen milliseconden. De eerste piek kan zo’n 2,5 keer de blijvende foutstroom halen (zoals een meter hem aanwijst); de precieze factor hangt van het net af, en IEC 62271 legt 2,5 vast voor 50 Hz: de factor op de typeplaat. De schakelaar moet ook zo’n verschoven stroom kunnen onderbreken.\n\nSnelle schakelaars openen terwijl de gelijkstroomcomponent nog groot is, dus de typekeuringen van schakelaars nemen hem mee.',
+          ],
+          why: [
+            'Een kabel en transformator verzetten zich tegen een plotselinge stroomsprong. Begint een fout midden in de golf, dan schuift de stroom daardoor naar één kant. Pas als de weerstand die verschuiving heeft opgebruikt, wordt de golf weer symmetrisch.',
+          ],
+          simpler: [
+            'Denk aan een hangmat die je plotseling naar één kant trekt. Hij zwaait niet netjes om het midden, maar hangt in het begin scheef en komt pas na een tijd weer recht. Een foutstroom kan zo ook scheef beginnen, met alle stroom naar één kant, en trekt pas daarna recht.',
           ],
           ask: ['r5'],
         },
@@ -300,11 +381,17 @@ export default {
           teach: [
             'Vermogensschakelaars slijten. IEC 62271-100 kent levensduurklassen. Mechanische levensduur (mechanical endurance): klasse M1 is beproefd voor 2.000 schakelingen, M2 voor 10.000. Elektrische levensduur (electrical endurance): klasse E2 kan zijn volledige reeks kortsluitonderbrekingen doen zonder onderhoud tussendoor; E1 heeft een basisniveau.\n\nCondensatoren of lange kabels schakelen is apart: de spanning over de contacten kan herontsteken (restrike), dus daarvoor zijn er klassen C1 en C2, C2 met een heel kleine kans op herontsteking.',
           ],
+          why: [
+            'Elke keer dat de contacten een stroom onderbreken of sluiten, slijten ze door de boog en door de beweging. Daarom heeft een schakelaar een grens aan het aantal schakelingen, en een aparte grens voor kortsluitingen, die zwaarder slijten.',
+          ],
+          simpler: [
+            'Denk aan een schoenzool. Elke stap slijt hem een beetje, en een stap over scherp grind slijt hem veel meer. Een schakelaar is er ook op gebouwd om een aantal gewone schakelingen te doorstaan, terwijl zware foutonderbrekingen hem extra laten slijten.',
+          ],
           example: {
             kind: 'faded',
             text: 'Een industriële klant plaatst een grote batterij achter zijn 10 kV-aansluiting, om zijn pieken af te vlakken. De MS-vermogensschakelaar van de batterij gaat hem ongeveer één keer per dag in- en uitschakelen, elke dag, 30 jaar lang. De installateur biedt een standaardschakelaar aan met mechanische levensduurklasse M1, “dezelfde als de andere velden”.',
             ask: 'Is die schakelaar geschikt, en wat vraag je?',
-            reveal: 'Dagelijks schakelen geeft in 30 jaar zo’n 10.950 schakelingen. Dat is ver boven de 2.000 van klasse M1 en zelfs net boven de 10.000 van M2. Vraag dus om een M2-schakelaar en een plan voor revisie of vervanging van de schakelbuis tijdens zijn leven, of om een apparaat dat voor vaak schakelen gemaakt is, zoals een vacuümmagneetschakelaar (vacuum contactor), een elektrisch bediende schakelaar voor veel schakelingen (zie Motoren, aandrijvingen en perslucht), als de foutbelasting dat toelaat.\n\nVraag ook of de omvormer of filters van de batterij condensatoren op de lijn zetten; dan telt klasse C2 ook. De andere velden schakelen een paar keer per jaar, dus “dezelfde” is niet de goede toets.',
+            reveal: 'Dagelijks schakelen geeft in 30 jaar zo’n 10.950 schakelingen. Dat is ver boven de 2.000 van klasse M1 en zelfs net boven de 10.000 van M2. Vraag dus om een M2-schakelaar en een plan voor revisie of vervanging van de schakelbuis tijdens zijn leven, of om een apparaat dat voor vaak schakelen gemaakt is, zoals een vacuümmagneetschakelaar (vacuum contactor), een elektrisch bediende schakelaar voor veel schakelingen, als de foutbelasting dat toelaat.\n\nVraag ook of de omvormer of filters van de batterij condensatoren op de lijn zetten; dan telt klasse C2 ook. De andere velden schakelen een paar keer per jaar, dus “dezelfde” is niet de goede toets.',
           },
           ask: ['r0', 'r3'],
         },
@@ -313,6 +400,12 @@ export default {
           title: 'Slijtage en onzichtbaar falen',
           teach: [
             'Ter plaatse zie je een schakelteller op de schakelaar en, bij oudere types, een aanwijzer voor contactslijtage. Een vacuümschakelbuis kan langzaam zijn vacuüm verliezen zonder dat je iets ziet; dan onderbreekt hij misschien helemaal niet. Specialisten controleren dat bij onderhoud met een hoogspanningstest over de open contacten.\n\nExperts discussiëren of tellen van schakelingen en onderbroken foutstromen vaste onderhoudstermijnen kan vervangen. Een scherpe vraag: “Hoeveel schakelingen en foutonderbrekingen heeft deze schakelaar gedaan, en waarvoor is hij gebouwd?”',
+          ],
+          why: [
+            'Een vacuümbuis is dicht en ziet er van buiten onveranderd uit, ook als er langzaam lucht in komt. Zonder vacuüm kan de boog niet goed doven. Daarom meet een hoogspanningstest wat je niet ziet.',
+          ],
+          simpler: [
+            'Denk aan een fietsband die langzaam lucht verliest. Hij ziet er van buiten normaal uit, en je merkt het pas als je erop rijdt. Zo kan een vacuümbuis zijn vacuüm kwijtraken: je ziet niets, tot hij bij een fout de stroom niet meer onderbreekt.',
           ],
           ask: ['r4'],
         },
@@ -333,7 +426,7 @@ export default {
         },
         {
           q: 'Waarom onderbreekt vacuüm MS-stromen zo goed?',
-          options: ['Vacuüm geleidt geen stroom, dus er kan nooit een boog ontstaan', 'De boog wordt uitgeblazen met een straal perslucht', 'De metaaldamp slaat binnen microseconden neer', 'De contacten gaan veel verder open dan in elke andere schakelaar'],
+          options: ['Vacuüm geleidt geen stroom, dus er ontstaat geen boog', 'De boog wordt uitgeblazen met een straal perslucht', 'De metaaldamp slaat binnen microseconden neer', 'De contacten gaan veel verder open dan in elke andere schakelaar'],
           answer: 'De metaaldamp slaat binnen microseconden neer',
           why: 'Er ontstaat wel een boog in de metaaldamp, maar de ruimte herstelt heel snel; de contacten bewegen maar zo’n centimeter.',
         },
@@ -356,8 +449,8 @@ export default {
         },
         {
           q: 'Een kortsluiting in een 50 Hz-net begint op een ongelukkig moment, zodat de foutstroom naar één kant is verschoven. Wat betekent die gelijkstroomcomponent voor de schakelaar?',
-          options: ['De eerste piek is hoger dan de blijvende foutstroom, en de schakelaar moet ook zo’n verschoven stroom onderbreken', 'De foutstroom is kleiner dan normaal, omdat de gelijkstroom de wisselstroom opheft', 'De component dooft pas na enkele seconden uit, dus de schakelaar moet zo lang wachten', 'Voor de schakelaar telt de blijvende foutstroom; de eerste piek valt buiten zijn taak'],
-          answer: 'De eerste piek is hoger dan de blijvende foutstroom, en de schakelaar moet ook zo’n verschoven stroom onderbreken',
+          options: ['De eerste piek ligt hoger en de schakelaar moet zo’n verschoven stroom ook onderbreken', 'De foutstroom is kleiner dan normaal, omdat de gelijkstroom de wisselstroom opheft', 'De component dooft pas na enkele seconden uit, dus de schakelaar moet zo lang wachten', 'Voor de schakelaar telt de blijvende foutstroom; de eerste piek valt buiten zijn taak'],
+          answer: 'De eerste piek ligt hoger en de schakelaar moet zo’n verschoven stroom ook onderbreken',
           why: 'Een fout die op een ongelukkig moment begint, heeft een gelijkstroomcomponent die over tientallen milliseconden uitdooft. De eerste piek kan zo’n 2,5 keer de blijvende foutstroom halen, en de schakelaar moet ook zo’n verschoven stroom onderbreken.',
         },
       ],
@@ -412,6 +505,12 @@ export default {
           teach: [
             'Kortsluitvermogens stijgen. Een grotere of extra transformator, een gesloten koppeling tussen rails, een gasmotor of een grote motor in de buurt: elk voegt een bron toe die een fout voedt. Omvormers (inverters) van zonneparken en batterijen voegen weinig toe, meestal 1 tot 1,5 keer hun nominale stroom.\n\nDe schakelinstallatie verandert niet mee. Een installatie die 30 jaar geleden voor 16 kA is gekozen, staat nu misschien op een plek van 20 kA. Er gebeurt niets tot de eerste zware fout: dan onderbreekt een schakelaar niet, of scheurt een veld open.',
           ],
+          why: [
+            'Elke bron die op het net is aangesloten duwt mee in de fout, en alle bronnen werken tegelijk. Een grotere transformator of een motor in de buurt voegt dus stroom toe, ook al verandert er niets aan de installatie zelf.',
+          ],
+          simpler: [
+            'Denk aan mensen die samen een zware kar voortduwen. Elke extra duwer voegt kracht toe. Een fout wordt zo door elke bron voortgeduwd. De installatie is ongewijzigd, maar de duwkracht groeit, en daarmee de klap die de schakelaar moet doorstaan.',
+          ],
           ask: ['r0'],
         },
         {
@@ -420,6 +519,12 @@ export default {
           teach: [
             'Waarden worden bewezen met een typekeuring (type test): een beproeving in een hoogvermogenlaboratorium, zoals KEMA Labs in Arnhem, op volle foutstroom. Een veld dat niet typegekeurd is voor een waarde, is daar gewoon niet voor bewezen, hoe stevig het er ook uitziet.\n\nDaarom hoort bij elke verandering in het net vlak bij een installatie een kortsluitberekening: de netbeheerder rekent opnieuw en vergelijkt met elke typeplaat. Veel netbeheerders houden een lijst bij van installaties die dicht bij hun grens zitten.',
           ],
+          why: [
+            'Een berekening gaat uit van een model; een proef gebruikt het echte veld. In het lab loopt een volle foutstroom door het veld en blijkt of krachten, hitte en boog het overleven. Dat is het enige echte bewijs.',
+          ],
+          simpler: [
+            'Denk aan een klimhelm. De fabrikant kan op papier uitrekenen dat hij sterk genoeg is, maar pas als in een lab een zwaar gewicht op de helm valt, weet je zeker dat hij standhoudt. Zo is een typekeuring de proef die een veld echt bewijst.',
+          ],
           ask: ['r2'],
         },
         {
@@ -427,6 +532,12 @@ export default {
           title: 'De knoppen om het te beperken',
           teach: [
             'De knoppen, van goedkoop naar duur. Railsplitsing (busbar splitting), de rail gesplitst bedrijven: de railkoppeling openen, het veld met een schakelaar dat twee railsecties verbindt, zodat elke helft door minder transformatoren gevoed wordt; de prijs is minder flexibiliteit als een transformator uitvalt. Een transformator met een hogere impedantie, of een smoorspoel (reactor), een spoel in serie die de stroom beperkt, maar verliezen en spanningsval kost.\n\nEen kortsluitstroombegrenzer (fault current limiter): een apparaat dat de foutstroom in de eerste milliseconden afkapt, zoals een pyrotechnische of een supergeleidende begrenzer.',
+          ],
+          why: [
+            'Een foutstroom wordt bepaald door het aantal bronnen en de impedantie, de weerstand tegen stroom, ertussen. De knoppen verminderen een van die twee, of kappen de stroom af voordat hij zijn piek haalt.',
+          ],
+          simpler: [
+            'Denk aan een kruispunt vol verkeer. Je kunt wegen dichtzetten, zodat er minder verkeer aankomt, een weg smaller maken, zodat er minder doorheen past, of een verkeerslicht plaatsen dat alles meteen tegenhoudt. Zo verlagen de knoppen de foutstroom.',
           ],
           example: {
             kind: 'faded',
@@ -442,6 +553,12 @@ export default {
           teach: [
             'Aan de dure kant: de installatie vervangen. Soms kan een retrofit: een nieuwe schakelwagen (breaker truck), het uitrijdbare deel met de schakelbuis, in de oude kast, als een typekeuring die combinatie dekt.\n\nWie betaalt is een echte vraag. Een nieuwe klant wiens generator het kortsluitvermogen verhoogt, moet misschien de maatregelen betalen; de oude buurman wiens eigen installatie te licht wordt, is verantwoordelijk voor zijn eigen installatie. De netbeheerder informeert; de eigenaar besluit.',
           ],
+          why: [
+            'Een veld is een samenstel van schakelbuis, rails, kast en isolatie, en de proef geldt voor die hele combinatie. Verwissel je een onderdeel, dan is het bewijs alleen geldig als iemand die nieuwe combinatie opnieuw heeft beproefd.',
+          ],
+          simpler: [
+            'Denk aan een recept dat in de keuken is uitgetest. Wissel je een ingrediënt, dan weet je pas of het nog smaakt als iemand het opnieuw heeft geproefd. Zo geldt de typekeuring voor de hele combinatie, en niet voor een los onderdeel.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -450,6 +567,12 @@ export default {
           teach: [
             'Experts discussiëren hoe ver je vooruit plant: overal 25 kA kopen geeft decennia marge; 16 kA kopen bespaart nu geld en riskeert later een dure vervanging. Ze discussiëren ook over rails splitsen, wat het kortsluitvermogen verlaagt maar de reserve wegneemt als één transformator uitvalt.\n\nEen scherpe vraag: “Welke installaties in dit gebied zitten binnen 10% van hun waarde, en welke projecten gaan daar het kortsluitvermogen verhogen?”',
           ],
+          why: [
+            'Het kortsluitvermogen groeit met elke nieuwe bron, en een veld wordt maar eens in decennia vervangen. Een zwaarder veld nu kost meer, maar koopt ruimte voor die groei; een lichter veld bespaart nu en betaalt later.',
+          ],
+          simpler: [
+            'Denk aan een koffer die je koopt voor een reis. Een iets grotere koffer kost nu meer, maar past ook als je later meer meeneemt. Een krappe koffer bespaart nu geld, en moet daarna vervangen worden. Met velden is dat de afweging.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -457,8 +580,8 @@ export default {
       recall: [
         {
           q: 'In de buurt van een 10 kV-installatie komen een gasmotor en een grotere transformator bij. Wat betekent dat voor het kortsluitvermogen en voor de bestaande installatie?',
-          options: ['Het kortsluitvermogen stijgt terwijl de installatie even zwaar blijft, dus hij kan er stilletjes overheen komen', 'Het kortsluitvermogen blijft gelijk, want de installatie bepaalt de foutstroom', 'Het kortsluitvermogen daalt, omdat meer bronnen de belasting delen', 'Het kortsluitvermogen stijgt en de waarde van de installatie groeit vanzelf mee'],
-          answer: 'Het kortsluitvermogen stijgt terwijl de installatie even zwaar blijft, dus hij kan er stilletjes overheen komen',
+          options: ['Het kortsluitvermogen stijgt, terwijl de installatie even zwaar blijft', 'Het kortsluitvermogen blijft gelijk, want de installatie bepaalt de foutstroom', 'Het kortsluitvermogen daalt, omdat meer bronnen de belasting delen', 'Het kortsluitvermogen stijgt en de waarde van de installatie groeit vanzelf mee'],
+          answer: 'Het kortsluitvermogen stijgt, terwijl de installatie even zwaar blijft',
           why: 'Elke extra bron voedt een fout: het kortsluitvermogen stijgt, terwijl de installatie niet meegroeit. Er gebeurt niets tot de eerste zware fout.',
         },
         {

@@ -52,7 +52,7 @@ export default {
       id: 'b5',
       topic: 'devices',
       level: 2,
-      source: { lesson: 'eng.switchgear.ratings', quote: 'The rule is simple: every rating must be at least the duty at that spot.' },
+      source: { lesson: 'eng.switchgear.ratings', quote: 'The rule is simple: every rating must be at least what can occur at that spot' },
       q: 'Heat pumps push the winter evening load on a 10 kV ring cable up to 700 A. A panel on that ring has this plate: 12 kV, 630 A, 16 kA for 1 s. What is the concern?',
       options: ['The rated current of 630 A is below the load, and the plate gives no allowance above it for normal service', 'The 16 kA for 1 s caps the load current, so a load of 700 A is a problem as soon as a fault occurs on the ring', 'The 12 kV rating is exceeded when the current rises, because voltage and current of a panel move up together', 'No concern: the plate values describe a fault, and for the normal load of a panel the voltage is what matters'],
       answer: 'The rated current of 630 A is below the load, and the plate gives no allowance above it for normal service',
