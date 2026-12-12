@@ -591,3 +591,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review eng.gridops whys and simpler | sonnet | 70 | 13 min | 264k | FIXED: reversed auction picture, 4 duplicate subjects, unsourced CSC/Enexis claims softened, repeated pre replaced; €55 key confirmed |
 | 2026-12-12 | pm.stuck as micro lessons | sonnet | 108 | 43 min | 275k | DONE: 16 lessons split (4-5 parts), 80 whys and simpler per language, pointers glossed, facts hedged |
 | 2026-12-12 | Review pm.stuck micro lessons | sonnet | 50 | 12 min | 294k | FIXED: reversed laundry picture, many repeated subjects, number words, grammar, bank near-copies, key lengths; facts confirmed |
+| 2026-12-12 | eng.gridplanning whys and simpler texts | sonnet | 98 | 44 min | 192k | DONE: 80 whys and simpler per language, dangling pointers removed, ~60 questions rewritten |
+| 2026-12-12 | Review eng.gridplanning whys and simpler | sonnet | 70 | 20 min | 361k | FIXED: 9 pictures, 12 questions (arguably-correct distractors, repeats, a wrong sum), unconfirmed CSC/GTO/2019/2024 claims softened; film-pinned flex CSC sentence and Netcode claim need a re-render |
