@@ -87,7 +87,7 @@ export default {
             'Een vast ritme maakt plannen en leren voorspelbaar. Alle teams weten wanneer de volgende gezamenlijke demo en planning komen, en stemmen hun werk daarop af.',
           ],
           simpler: [
-            'Denk aan de tuinder die per seizoen werkt: de kassen vullen, telkens oogsten, en aan het eind de kas schoonmaken en het volgende seizoen plannen. In die laatste ronde wordt niets nieuws gezaaid; die is er om terug te kijken en vooruit te plannen.',
+            'Denk aan de tuinder die per seizoen werkt: de kassen vullen, telkens oogsten, en aan het eind de kas schoonmaken en het volgende seizoen plannen. In die slotronde wordt niets nieuws gezaaid; die is er om terug te kijken en vooruit te plannen.',
           ],
           example: {
             kind: 'worked',
@@ -409,8 +409,8 @@ export default {
           kind: 'order',
           q: 'Zet de onderdelen van PI Planning in de goede volgorde.',
           items: [
-            'Een Business Owner vertelt wat het net de komende periode nodig heeft',
-            'Product Management presenteert de belangrijkste features',
+            'Marloes legt uit wat het net de komende periode nodig heeft',
+            'Joost en Fatima presenteren de belangrijkste features',
             'De teams maken een eerste plan per iteratie',
             'De managers bekijken de conceptplannen',
             'De teams passen hun plan aan en presenteren het',
@@ -482,7 +482,7 @@ export default {
             'Product Management, zodra het gevolg zichtbaar is',
           ],
           answer: 'Product Management, zodra het gevolg zichtbaar is',
-          why: 'Product Management ordent de features voor de hele trein; de Product Owner ordent de stories van zijn team binnen die features. Met een zichtbare afhankelijkheid kan Product Management een goed besluit nemen.',
+          why: 'Product Management ordent de features voor de hele trein; de Product Owner ordent de stories van het team binnen die features. Met een zichtbare afhankelijkheid kan Product Management een goed besluit nemen.',
         },
       ],
       parts: [
@@ -566,7 +566,7 @@ export default {
             'Elke ronde eindigt met een meting en een workshop, zodat de trein leert van wat er gebeurde. De score deelt behaald door gepland, dus het getal laat zien hoe goed de teams hun beloften inschatten.',
           ],
           simpler: [
-            'Denk aan de bakker die aan het eind van de maand telt hoeveel broden van de bestellingen echt de deur uit gingen, gedeeld door wat beloofd was. Het cijfer vertelt of de beloften reëel waren.',
+            'Denk aan de timmerman die aan het eind van de maand telt hoeveel van de bestelde kasten echt de deur uit gingen, gedeeld door wat beloofd was. Het cijfer vertelt of de beloften reëel waren.',
           ],
           example: {
             kind: 'faded',
@@ -690,7 +690,7 @@ export default {
       terms: [
         {
           term: 'Volgorde van features',
-          def: 'Product Management beslist die voor de hele trein; de Product Owner ordent de stories van zijn team daarbinnen.',
+          def: 'Product Management beslist die voor de hele trein; de Product Owner ordent de stories van het team daarbinnen.',
         },
         {
           term: 'Obstakels wegnemen',
@@ -1133,7 +1133,7 @@ export default {
             'Hoeveel ideeën komen er per jaar binnen, en hoeveel daarvan worden uitgevoerd?',
           ],
           answer: 'Hoe lang duurt het van een goed idee tot er mensen aan werken, en waar zit die tijd?',
-          why: 'De wachttijd van idee tot werk zit vaak in beslissen en financieren, en dat zie je niet aan teamgrootte of versienummer. Die vraag wijst direct naar het wachten.',
+          why: 'De wachttijd van idee tot werk zit vaak in beslissen en financieren, en dat zie je niet aan teamgrootte of het aantal stories. Die vraag wijst direct naar het wachten.',
         },
       ],
       situation: {
@@ -1234,7 +1234,6 @@ export default {
           ],
           ask: [
             'r1',
-            'r0',
           ],
         },
         {
@@ -1251,6 +1250,7 @@ export default {
           ],
           ask: [
             'r3',
+            'r0',
           ],
         },
         {
@@ -1279,7 +1279,7 @@ export default {
             'Uitgegeven geld komt niet terug, wat je ook kiest, dus het kan het verschil tussen twee keuzes niet maken. Wat telt is wat het werk vanaf nu per week oplevert.',
           ],
           simpler: [
-            'Denk aan de film waarvoor je kaartjes kocht: de kaartjes zijn betaald, maar de film is slecht. Blijven zitten maakt het geld niet terug. Kijk wat de rest van de avond je kan opleveren.',
+            'Denk aan het concert waarvoor je kaartjes kocht: de kaartjes zijn betaald, maar de band is slecht. Blijven zitten maakt het geld niet terug. Kijk wat de rest van de avond je kan opleveren.',
           ],
           example: {
             kind: 'worked',
@@ -1478,7 +1478,7 @@ export default {
           id: 'kanban',
           title: 'De Portfolio Kanban en limieten',
           teach: [
-            'Epics lopen ongeveer zo door een Portfolio Kanban: Funnel (ideeën), Reviewing (eerste blik), Analyzing (uitzoeken en business case), Ready (goedgekeurd, wacht op ruimte; vroeger Portfolio Backlog), Implementing en Done. Implementing bestaat uit twee stappen: MVP en Persevere. Op Reviewing, Analyzing en Ready staat een WIP-limiet, zodat het portfolio niet meer analyseert dan het kan uitvoeren.\n\nEen epic die langs de limiet wil, moet wachten tot er ruimte komt. Dat dwingt tot kiezen. Een epic die het MVP niet doorstaat, gaat ook naar Done.',
+            'Epics lopen ongeveer zo door een Portfolio Kanban: Funnel (ideeën), Reviewing (eerste blik), Analyzing (uitzoeken en business case), Ready (goedgekeurd, wacht op ruimte; sommige versies zeggen Portfolio Backlog), Implementing en Done. Implementing bestaat uit twee stappen: MVP en Persevere. Op Reviewing, Analyzing en Ready staat een WIP-limiet, zodat het portfolio niet meer analyseert dan het kan uitvoeren.\n\nEen epic die langs de limiet wil, moet wachten tot er ruimte komt. Dat dwingt tot kiezen. Een epic die het MVP niet doorstaat, gaat ook naar Done.',
           ],
           why: [
             'Wie meer begint dan afgemaakt kan worden, laat alles langer liggen. Een limiet op het aantal epics dat tegelijk wordt uitgezocht, dwingt tot kiezen en houdt de doorstroming op gang.',
@@ -1528,10 +1528,10 @@ export default {
           options: [
             'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
             'Stoppen, want het getal ligt dicht bij de hypothese',
-            'Doorgaan (persevere): de meting steunt de hypothese, dus de epic gaat verder naar uitrol',
+            'Doorgaan (persevere): de meting steunt de hypothese',
             'De hypothese verhogen naar 62%, zodat het MVP slaagt',
           ],
-          answer: 'Doorgaan (persevere): de meting steunt de hypothese, dus de epic gaat verder naar uitrol',
+          answer: 'Doorgaan (persevere): de meting steunt de hypothese',
           close: 'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
           why: 'Het getal haalt de hypothese, dus persevere. Nog een MVP kost tijd zonder dat de beslissing verandert. De hypothese achteraf verhogen is sturen op het getal in plaats van op het werk.',
         },
@@ -1765,9 +1765,9 @@ export default {
             'Een jaarronde voorstellen voor epics boven het miljoen, daaronder vrij',
             'Teruggaan naar de projectronde, want zekerheid vooraf weegt zwaarder',
             'De controller buiten het gesprek houden tot de resultaten er zijn',
-            'Laten zien wat de trein per PI oplevert en vragen wat hij mist',
+            'Laten zien wat de trein per PI oplevert en vragen wat de controller mist',
           ],
-          answer: 'Laten zien wat de trein per PI oplevert en vragen wat hij mist',
+          answer: 'Laten zien wat de trein per PI oplevert en vragen wat de controller mist',
           close: 'Een jaarronde voorstellen voor epics boven het miljoen, daaronder vrij',
           why: 'Eerst de vraag achter de wens: wat mist de controller aan zekerheid? Het compromis kan goed zijn als de drempel hoog genoeg ligt, maar het begint bij het gesprek, niet bij een regel.',
         },
@@ -1859,7 +1859,7 @@ export default {
         rubric: [
           'Verplaatst zijn invloed naar de guardrails',
           'Noemt wat hij elke PI te zien krijgt',
-          'Biedt een moment om te bespreken wat hij mist',
+          'Biedt een moment om te bespreken wat de controller mist',
         ],
         pushback: {
           lines: [
@@ -1979,7 +1979,7 @@ export default {
             'De softwaretrein bouwt wat het station nodig heeft, maar kan het pas echt bewijzen als het station er is. Daarom zijn de typetest, de FAT en de SAT de momenten waarop software en hardware elkaar ontmoeten.',
           ],
           simpler: [
-            'Denk aan de ijsbaan: schaatsers trainen thuis hun techniek, maar of de stijl past bij het echte ijs blijkt pas op de baan bij de wedstrijd.',
+            'Denk aan de ijsbaan: schaatsers oefenen hun techniek op een droge vloer, maar of de stijl past bij het echte ijs blijkt pas op de baan bij de wedstrijd.',
           ],
           pictures: [
             {
@@ -2076,7 +2076,7 @@ export default {
             ],
             [
               'Kosten van verandering',
-              'Ze stijgen bij elke stap die je verder bent',
+              'Het stijgt bij elke stap die je verder bent',
             ],
           ],
           why: 'De typetest bewijst het ontwerp met één exemplaar, een golf is een deel van de uitrol per netgebied, en de kosten van verandering stijgen bij elke stap.',
@@ -2193,7 +2193,7 @@ export default {
             'Een vaste einddatum haal je alleen als elke stap ervoor zijn duur krijgt, van achter naar voren. Het getal dat overblijft is het laatste moment waarop het ontwerp nog mag veranderen.',
           ],
           simpler: [
-            'Denk aan het kerstdiner dat op de afgesproken tijd op tafel moet staan: je rekent terug van het aanschuiven, via het braden, het marineren en het inkopen. Wat overblijft is het laatste moment om te beginnen.',
+            'Denk aan het kerstdiner dat op de afgesproken tijd op tafel moet staan: je rekent terug van het aanschuiven, via het braden, het marineren en het inkopen. Wat overblijft is het uiterste moment om te beginnen.',
           ],
           example: {
             kind: 'worked',
@@ -2253,7 +2253,7 @@ export default {
             'Inkoop kent de levertijden en de leveranciers, en pas als die aan tafel zitten is er tijd om te reageren. Een mijlpaal op het bord laat iedereen zien wanneer er besteld moet zijn.',
           ],
           simpler: [
-            'Denk aan de schoolreis: de bus moet maanden vooraf gereserveerd zijn, en de planning laat de reservering als vast punt zien. Weet de planner pas op het laatste moment van de bus, dan is die allang volgeboekt.',
+            'Denk aan de schoolreis: de bus moet maanden vooraf gereserveerd zijn, en de planning laat de reservering als vast punt zien. Weet de planner pas op het nippertje van de bus, dan is die allang volgeboekt.',
           ],
           ask: [
             'r1',
@@ -2305,12 +2305,12 @@ export default {
         {
           q: 'De leverancier zegt dat de transformator 18 weken levertijd heeft, “maar dat kan nog veranderen”. Wat doe je met die levertijd?',
           options: [
-            'Ze laten bevestigen door de leverancier, want levertijden veranderen met de markt',
+            'Laten bevestigen, want levertijden veranderen met de markt',
             'De levertijd van vorig jaar aanhouden in de planning',
             'De levertijd buiten de planning laten tot het ontwerp klaar is',
             'Het onderdeel zelf laten maken om de levertijd te omzeilen',
           ],
-          answer: 'Ze laten bevestigen door de leverancier, want levertijden veranderen met de markt',
+          answer: 'Laten bevestigen, want levertijden veranderen met de markt',
           why: 'Levertijden veranderen met de markt, dus vraag je het altijd aan de leverancier. Een oud getal of een levertijd buiten de planning laten brengt de uitrolsdatum in gevaar.',
         },
         {
@@ -2461,7 +2461,6 @@ export default {
             'Denk aan de rijsimulator in de rijschool: de leerling oefent daar dagelijks het remmen en sturen. De echte auto op de weg komt maar weinig keren aan bod.',
           ],
           ask: [
-            'r0',
             'r5',
           ],
         },
@@ -2502,6 +2501,7 @@ export default {
           ask: [
             'r1',
             'r6',
+            'r0',
           ],
         },
       ],
@@ -2558,10 +2558,10 @@ export default {
           options: [
             'Software integreer je liever dagelijks, dus het station is overbodig',
             'Een station maakt de software trager in de test',
-            'Elke fysieke ronde kost geld en tijd; integreer zo vaak als economisch zinvol is',
+            'Elke ronde kost geld en tijd; integreer zo vaak als zinvol is',
             'De toezichthouder staat maximaal één proefstation per jaar toe',
           ],
-          answer: 'Elke fysieke ronde kost geld en tijd; integreer zo vaak als economisch zinvol is',
+          answer: 'Elke ronde kost geld en tijd; integreer zo vaak als zinvol is',
           why: 'Vaker integreren vindt fouten eerder, maar elke fysieke ronde kost een station en tijd. Het gaat om de economische afweging, niet om zo vaak mogelijk.',
         },
         {
@@ -2948,7 +2948,7 @@ export default {
             'Wat een beschrijving noemt, is vaak het resultaat van keuzes en omstandigheden van dat moment. Wie alleen het resultaat nabouwt, mist het waarom, dus een beschrijving is geen raamwerk met stappen.',
           ],
           simpler: [
-            'Denk aan de foto van het zandkasteel op het strand. Je ziet hoe het eruitziet, maar niet hoe nat het zand was en in welke volgorde de torens kwamen. Nabouwen op de foto levert zelden hetzelfde kasteel.',
+            'Denk aan het geperste boeket tussen de bladzijden van een boek. Je ziet hoe het er bij het plukken uitzag, maar niet hoe het groeide of wanneer het water kreeg. Opnieuw kweken op het plaatje levert zelden dezelfde plant.',
           ],
           pictures: [
             {
@@ -3449,7 +3449,7 @@ export default {
             'Namen veranderen niets aan wie beslist of wie met wie praat. Zonder dat verandert het systeem niet, dus een nieuw etiket verandert de inhoud niet.',
           ],
           simpler: [
-            'Denk aan de keukenkast waar nieuwe etiketten op de potten zijn geplakt. In de potten zit nog hetzelfde. Nieuwe etiketten maken de soep niet anders.',
+            'Denk aan de keukenkast waar nieuwe etiketten op de potten zijn geplakt. In de potten zit nog hetzelfde. Nieuwe etiketten maken de inhoud niet anders.',
           ],
           example: {
             kind: 'faded',
@@ -3637,7 +3637,7 @@ export default {
           id: 'fair',
           title: 'De eerlijke tegenkant',
           teach: [
-            'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar de meeste bronnen waren ervaringsverslagen buiten de wetenschap, en een deel kwam van SAFe-partijen zelf.',
+            'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar veel bronnen waren ervaringsverslagen buiten de wetenschap, en een deel kwam van SAFe-partijen zelf.',
           ],
           why: [
             'Hoe meer teams van elkaar afhangen, hoe meer een vast ritme en gezamenlijke planning opleveren. Het bewijs dat dit werkt is beperkt: veel bronnen zijn ervaringsverslagen, deels van SAFe-partijen zelf.',

@@ -364,7 +364,7 @@ export default {
       topic: 'alternatives',
       level: 2,
       source: { lesson: 'pm.scaled.less', quote: 'De Overall Retrospective is niet voor alle 24 mensen: de Product Owner, de 3 Scrum Masters en 1 vertegenwoordiger per team zijn er samen 1 + 3 + 3 = 7.' },
-      q: 'Maasveld deelt het portaal op in vier teams en werkt volgens LeSS. De Overall Retrospective bestaat uit de Product Owner, de Scrum Masters en één vertegenwoordiger per team, en deze keer zijn er geen managers bij. Hoeveel mensen zitten erin?',
+      q: 'Maasveld deelt het portaal op in vier teams en werkt volgens LeSS. In LeSS kunnen ook managers aanschuiven bij de Overall Retrospective, maar bij Maasveld zijn er geen: er zitten alleen de Product Owner, de Scrum Masters en één vertegenwoordiger per team. Hoeveel mensen zitten erin?',
       number: 9,
       tolerance: 0.1,
       unit: 'mensen',

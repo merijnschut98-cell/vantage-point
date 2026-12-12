@@ -364,7 +364,7 @@ export default {
       topic: 'alternatives',
       level: 2,
       source: { lesson: 'pm.scaled.less', quote: 'The Overall Retrospective is not for all 24 people: the Product Owner, the 3 Scrum Masters and 1 representative per team make 1 + 3 + 3 = 7.' },
-      q: 'Maasveld splits the portal into four teams and works according to LeSS. The Overall Retrospective consists of the Product Owner, the Scrum Masters and one representative per team, and this time no managers attend. How many people are in it?',
+      q: 'Maasveld splits the portal into four teams and works according to LeSS. In LeSS managers may also join the Overall Retrospective, but Maasveld has none: only the Product Owner, the Scrum Masters and one representative per team sit in it. How many people are in it?',
       number: 9,
       tolerance: 0.1,
       unit: 'people',

@@ -87,7 +87,7 @@ export default {
             'A fixed rhythm makes planning and learning predictable. All teams know when the next shared demo and planning come, and match their work to it.',
           ],
           simpler: [
-            'Think of a market gardener working by season: filling the greenhouses, harvesting again and again, and at the end cleaning the greenhouse and planning the next season. Nothing new is sown in that last stretch; it exists for looking back and planning ahead.',
+            'Think of a market gardener working by season: filling the greenhouses, harvesting again and again, and at the end cleaning the greenhouse and planning the next season. Nothing new is sown in that closing stretch; it exists for looking back and planning ahead.',
           ],
           example: {
             kind: 'worked',
@@ -409,8 +409,8 @@ export default {
           kind: 'order',
           q: 'Put the parts of PI Planning in the right order.',
           items: [
-            'A Business Owner explains what the grid needs in the coming period',
-            'Product Management presents the most important features',
+            'Marloes explains what the grid needs in the coming period',
+            'Joost and Fatima present the most important features',
             'The teams make a first plan per iteration',
             'The managers look at the draft plans',
             'The teams adjust their plan and present it',
@@ -482,7 +482,7 @@ export default {
             'Product Management, once the consequence is visible',
           ],
           answer: 'Product Management, once the consequence is visible',
-          why: 'Product Management orders the features for the whole train; the Product Owner orders his team’s stories within those features. With a visible dependency Product Management can take a good decision.',
+          why: 'Product Management orders the features for the whole train; the Product Owner orders the team’s stories within those features. With a visible dependency Product Management can take a good decision.',
         },
       ],
       parts: [
@@ -566,7 +566,7 @@ export default {
             'Each round ends with a measurement and a workshop, so the train learns from what happened. The score divides achieved by planned, so the number shows how well the teams judge their promises.',
           ],
           simpler: [
-            'Think of the baker who at the end of the month counts how many loaves of the orders really left the door, divided by what was promised. The figure tells whether the promises were realistic.',
+            'Think of the carpenter who at the end of the month counts how many of the ordered cupboards really left the door, divided by what was promised. The figure tells whether the promises were realistic.',
           ],
           example: {
             kind: 'faded',
@@ -690,7 +690,7 @@ export default {
       terms: [
         {
           term: 'Order of features',
-          def: 'Product Management decides it for the whole train; the Product Owner orders his team’s stories within it.',
+          def: 'Product Management decides it for the whole train; the Product Owner orders the team’s stories within it.',
         },
         {
           term: 'Removing obstacles',
@@ -1133,7 +1133,7 @@ export default {
             'How many ideas come in per year, and how many of them are carried out?',
           ],
           answer: 'How long does it take from a good idea until people work on it, and where does that time go?',
-          why: 'The waiting time from idea to work often sits in deciding and funding, and you do not see that in team size or version number. That question points straight at the waiting.',
+          why: 'The waiting time from idea to work often sits in deciding and funding, and you do not see that in team size or the number of stories. That question points straight at the waiting.',
         },
       ],
       situation: {
@@ -1234,7 +1234,6 @@ export default {
           ],
           ask: [
             'r1',
-            'r0',
           ],
         },
         {
@@ -1251,6 +1250,7 @@ export default {
           ],
           ask: [
             'r3',
+            'r0',
           ],
         },
         {
@@ -1279,7 +1279,7 @@ export default {
             'Money already spent does not come back whatever you choose, so it cannot make the difference between two choices. What counts is what the work yields per week from now on.',
           ],
           simpler: [
-            'Think of the film you bought tickets for: the tickets are paid, but the film is bad. Staying does not bring the money back. Look at what the rest of the evening can give you.',
+            'Think of the concert you bought tickets for: the tickets are paid, but the band is bad. Staying does not bring the money back. Look at what the rest of the evening can give you.',
           ],
           example: {
             kind: 'worked',
@@ -1478,7 +1478,7 @@ export default {
           id: 'kanban',
           title: 'The Portfolio Kanban and limits',
           teach: [
-            'Epics run roughly like this through a Portfolio Kanban: Funnel (ideas), Reviewing (a first look), Analyzing (investigating and the business case), Ready (approved, waiting for room; formerly Portfolio Backlog), Implementing and Done. Implementing consists of two steps: MVP and Persevere. Reviewing, Analyzing and Ready have a WIP limit, so the portfolio does not analyse more than it can carry out.\n\nAn epic that wants to get past the limit must wait until there is room. That forces choosing. An epic that fails the MVP also goes to Done.',
+            'Epics run roughly like this through a Portfolio Kanban: Funnel (ideas), Reviewing (a first look), Analyzing (investigating and the business case), Ready (approved, waiting for room; some versions say Portfolio Backlog), Implementing and Done. Implementing consists of two steps: MVP and Persevere. Reviewing, Analyzing and Ready have a WIP limit, so the portfolio does not analyse more than it can carry out.\n\nAn epic that wants to get past the limit must wait until there is room. That forces choosing. An epic that fails the MVP also goes to Done.',
           ],
           why: [
             'Starting more than can be finished makes everything lie around longer. A limit on the number of epics analysed at the same time forces choices and keeps the flow going.',
@@ -1528,10 +1528,10 @@ export default {
           options: [
             'Run another MVP until the figure is far above the hypothesis',
             'Stop, because the figure is close to the hypothesis',
-            'Go on (persevere): the measurement supports the hypothesis, so the epic moves on to roll-out',
+            'Go on (persevere): the measurement supports the hypothesis',
             'Raise the hypothesis to 62%, so the MVP succeeds',
           ],
-          answer: 'Go on (persevere): the measurement supports the hypothesis, so the epic moves on to roll-out',
+          answer: 'Go on (persevere): the measurement supports the hypothesis',
           close: 'Run another MVP until the figure is far above the hypothesis',
           why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards steers on the figure instead of on the work.',
         },
@@ -1765,9 +1765,9 @@ export default {
             'Propose an annual round for epics above a million, free below it',
             'Go back to the project round, because certainty in advance weighs more',
             'Keep the controller out of the conversation until the results are in',
-            'Show what the train delivers per PI and ask what he misses',
+            'Show what the train delivers per PI and ask what the controller misses',
           ],
-          answer: 'Show what the train delivers per PI and ask what he misses',
+          answer: 'Show what the train delivers per PI and ask what the controller misses',
           close: 'Propose an annual round for epics above a million, free below it',
           why: 'First the question behind the wish: what certainty does the controller miss? The compromise can be good if the threshold is high enough, but it starts with the conversation, not with a rule.',
         },
@@ -1859,7 +1859,7 @@ export default {
         rubric: [
           'Moves his influence to the guardrails',
           'Names what he gets to see every PI',
-          'Offers a moment to discuss what he misses',
+          'Offers a moment to discuss what the controller misses',
         ],
         pushback: {
           lines: [
@@ -1979,7 +1979,7 @@ export default {
             'The software train builds what the station needs, but can only really prove it once the station exists. That is why the type test, the FAT and the SAT are the moments where software and hardware meet.',
           ],
           simpler: [
-            'Think of the ice rink: skaters train their technique at home, but whether the style suits the real ice only shows at the rink during the competition.',
+            'Think of the ice rink: skaters practise their technique on a dry floor, but whether the style suits the real ice only shows at the rink during the competition.',
           ],
           pictures: [
             {
@@ -2076,7 +2076,7 @@ export default {
             ],
             [
               'Cost of change',
-              'They rise with every step further along',
+              'It rises with every step further along',
             ],
           ],
           why: 'The type test proves the design with one specimen, a wave is a part of the roll-out per grid area, and the cost of change rises with every step.',
@@ -2193,7 +2193,7 @@ export default {
             'You only meet a fixed end date if each step before it gets its duration, from back to front. The number that remains is the last moment at which the design may still change.',
           ],
           simpler: [
-            'Think of the Christmas dinner that has to be on the table at the agreed time: you count back from sitting down, via the roasting, the marinating and the shopping. What remains is the last moment to begin.',
+            'Think of the Christmas dinner that has to be on the table at the agreed time: you count back from sitting down, via the roasting, the marinating and the shopping. What remains is the latest moment to begin.',
           ],
           example: {
             kind: 'worked',
@@ -2253,7 +2253,7 @@ export default {
             'Purchasing knows the lead times and the suppliers, and only when they are at the table is there time to react. A milestone on the board shows everyone when the order must be placed.',
           ],
           simpler: [
-            'Think of the school trip: the bus must be reserved months in advance, and the planning shows the reservation as a fixed point. If the planner only hears about the bus at the last moment, it is long since fully booked.',
+            'Think of the school trip: the bus must be reserved months in advance, and the planning shows the reservation as a fixed point. If the planner hears about the bus only when it is nearly too late, it is long since fully booked.',
           ],
           ask: [
             'r1',
@@ -2305,12 +2305,12 @@ export default {
         {
           q: 'The supplier says the transformer has a lead time of 18 weeks, “but that may still change”. What do you do with that lead time?',
           options: [
-            'Ask for a confirmation, because delivery dates move with the market',
+            'Ask for a confirmation, as lead times move with the market',
             'Keep last year’s lead time in the plan',
             'Leave the lead time out of the plan until the design is done',
             'Have the part made yourself to avoid the lead time',
           ],
-          answer: 'Ask for a confirmation, because delivery dates move with the market',
+          answer: 'Ask for a confirmation, as lead times move with the market',
           why: 'Lead times change with the market, so you always ask the supplier. An old figure or a lead time left out of the plan puts the roll-out date at risk.',
         },
         {
@@ -2334,7 +2334,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which things do you fix early for the MS room? Select all that apply.',
+          q: 'Which things do you fix early for the MV station? Select all that apply.',
           options: [
             'The dimensions of the cabinet',
             'The software inside the controller',
@@ -2461,7 +2461,6 @@ export default {
             'Think of the driving simulator at the driving school: the learner practises braking and steering there daily. The real car on the road only gets a few turns.',
           ],
           ask: [
-            'r0',
             'r5',
           ],
         },
@@ -2502,6 +2501,7 @@ export default {
           ask: [
             'r1',
             'r6',
+            'r0',
           ],
         },
       ],
@@ -2558,10 +2558,10 @@ export default {
           options: [
             'You prefer to integrate software daily, so the station is superfluous',
             'A station makes the software slower in the test',
-            'Each physical round costs money and time; integrate as often as is economically sensible',
+            'Each round costs money and time; integrate as often as is sensible',
             'The regulator allows at most one pilot station per year',
           ],
-          answer: 'Each physical round costs money and time; integrate as often as is economically sensible',
+          answer: 'Each round costs money and time; integrate as often as is sensible',
           why: 'Integrating more often finds faults sooner, but each physical round costs a station and time. It is about the economic trade-off, not about as often as possible.',
         },
         {
@@ -2948,7 +2948,7 @@ export default {
             'What a description names is often the result of choices and circumstances of that moment. Whoever only rebuilds the result misses the why, so a description is not a framework with steps.',
           ],
           simpler: [
-            'Think of the photo of the sandcastle on the beach. You see what it looks like, but not how wet the sand was or in which order the towers went up. Building it again from the photo rarely gives the same castle.',
+            'Think of the bouquet pressed between the pages of a book. You see how it looked when it was picked, but not how it grew or when it got water. Growing it again from the page rarely gives the same plant.',
           ],
           pictures: [
             {
@@ -3449,7 +3449,7 @@ export default {
             'Names change nothing about who decides or who talks to whom. Without that the system does not change, so a new label does not change the contents.',
           ],
           simpler: [
-            'Think of the pantry where new labels have been stuck on the jars. The jars still hold the same things. A new label does not change the soup.',
+            'Think of the pantry where new labels have been stuck on the jars. The jars still hold the same things. A new label does not change what is inside.',
           ],
           example: {
             kind: 'faded',
@@ -3637,7 +3637,7 @@ export default {
           id: 'fair',
           title: 'The fair other side',
           teach: [
-            'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes it easier to introduce than approaches that mostly leave managers out of the picture.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but most sources were experience reports outside science, and part of them came from SAFe parties themselves.',
+            'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes it easier to introduce than approaches that mostly leave managers out of the picture.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but many sources were experience reports outside science, and part of them came from SAFe parties themselves.',
           ],
           why: [
             'The more teams depend on each other, the more a fixed rhythm and joint planning deliver. The evidence that this works is limited: many sources are experience reports, partly from SAFe parties themselves.',
