@@ -2984,6 +2984,33 @@
       "response",
       "measure",
       "start"
+    ],
+    "pm.agile.whyagile": [
+      "waterfall",
+      "rounds",
+      "manifesto",
+      "lean",
+      "plan"
+    ],
+    "pm.agile.principles": [
+      "deliver",
+      "pace",
+      "team",
+      "reflect"
+    ],
+    "pm.agile.leanroots": [
+      "roots",
+      "flow",
+      "waste",
+      "kaizen",
+      "variation"
+    ],
+    "pm.agile.fit": [
+      "when",
+      "hybrid",
+      "contract",
+      "theatre",
+      "questions"
     ]
   }
 }

@@ -7,36 +7,112 @@ export default {
       title: 'Wat agile is, en waarom het bestaat',
       pre: [
         {
-          q: 'Een fabriek laat een scherm bouwen dat machinestilstand per oorzaak toont. Bij welke aanpak zien de operators het eerst iets werken?',
+          q: 'Een afdeling laat een app bouwen waarmee monteurs storingen doorgeven. Bij welke aanpak merkt de afdeling het eerst als de app niet past bij hun werk?',
           options: [
-            'Acht maanden specificeren en bouwen, en dan alles in één keer opleveren',
+            'Een half jaar specificeren en bouwen, en dan alles in één keer opleveren',
             'Wachten tot IT tijd heeft, en het dan in één lange ruk bouwen',
             'Een standaardpakket kopen en dat ongewijzigd uitrollen',
-            'Elke twee weken een klein werkend stuk, bijgestuurd op hun reacties',
+            'Elke paar weken een klein werkend stuk, bijgestuurd op wat de gebruikers zeggen',
           ],
-          answer: 'Elke twee weken een klein werkend stuk, bijgestuurd op hun reacties',
+          answer: 'Elke paar weken een klein werkend stuk, bijgestuurd op wat de gebruikers zeggen',
           why: 'Dat is het kernidee van agile: kort cyclisch werken, met na elke ronde iets wat gebruikers echt kunnen proberen.',
         },
       ],
-      teach: [
-        'De klassieke manier om software te bouwen heet de watervalaanpak: fases na elkaar, als water dat van trede naar trede valt. Eerst alle eisen op papier, dan ontwerpen, bouwen, testen en opleveren.\n\nDat werkt als je vooraf precies weet wat je wilt. Bij software weet de gebruiker dat vaak pas als hij iets ziet. Dan ontdek je na maanden dat je het verkeerde hebt gebouwd, en is veranderen duur.',
-        'Agile is een verzamelnaam voor werkwijzen die dat anders doen. Je werkt in korte rondes van één tot vier weken, iteraties (iterations). Elke iteratie levert een klein stuk dat echt werkt.\n\nGebruikers proberen het, reageren, en het team past het plan aan. Die cyclus van maken, laten zien en bijsturen heet een feedbacklus. Hoe korter de lus, hoe minder werk je weggooit als je iets verkeerd begreep.',
-        'Het woord komt uit het Agile Manifesto: een korte tekst die zeventien softwareontwikkelaars in februari 2001 schreven, in Snowbird in de Verenigde Staten. Er staan vier waarden in:\n\nmensen en samenwerking boven processen en tools; werkende software boven uitgebreide documentatie; samenwerking met de klant boven contractonderhandelingen; inspelen op verandering boven het volgen van een plan.\n\nDe slotzin wordt vaak vergeten: de dingen rechts hebben ook waarde, maar de dingen links waarderen ze meer.',
-        'Voor jou als Lean-consultant voelt dit bekend. Een iteratie lijkt op de PDCA-cyclus (Plan-Do-Check-Act) van Deming: klein proberen, kijken wat het doet, bijsturen. En werkende software laten zien lijkt op naar de gemba gaan, de plek waar het werk gebeurt, in plaats van over het werk te praten.\n\nEen verschil: in de fabriek maak je duizend keer hetzelfde product. Een softwareteam maakt elke keer iets nieuws. Daarom leunt agile minder op standaardwerk en meer op snel leren.',
-        'Wat je in de praktijk hoort: “We doen agile, dus we hoeven niet te plannen.” Dat staat er niet. Agile teams plannen vaak, alleen in kleine stukken, en ze passen het plan aan als ze iets leren.\n\nEen scherpe vraag in een project: “Wanneer ziet de eerste gebruiker iets werken, en wat doen we met zijn reactie?” Is het antwoord “over zes maanden”, dan werkt het team in de praktijk als een waterval, wat het ook zegt.',
+      parts: [
+        {
+          id: 'waterfall',
+          title: 'Waterval: alles vooraf',
+          teach: [
+            'De klassieke manier om software te bouwen heet de watervalaanpak: fases na elkaar, als water dat van trede naar trede valt. Eerst alle eisen op papier, dan ontwerpen, bouwen, testen en opleveren.\n\nDat werkt als je vooraf precies weet wat je wilt. Bij software weten gebruikers vaak pas wat ze willen als ze iets zien. Dan ontdek je na maanden dat je het verkeerde hebt gebouwd, en is veranderen duur.',
+          ],
+          why: [
+            'Een plan vooraf klopt alleen als de eisen kloppen. Gebruikers weten pas wat ze willen als ze iets zien, dus fouten komen laat boven water. Dan is veranderen duur.',
+          ],
+          simpler: [
+            'Denk aan het breien van een trui naar het patroon, zonder ooit te passen. Pas bij de laatste steek trek je de trui aan en blijken de mouwen veel te lang. Dan moet bijna alles weer uit de draad.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'rounds',
+          title: 'Korte rondes en feedback',
+          teach: [
+            'Agile is een verzamelnaam voor werkwijzen die dat anders doen. Je werkt in korte rondes van één tot vier weken, iteraties (iterations). Elke iteratie levert een klein stuk dat echt werkt.\n\nGebruikers proberen het, reageren, en het team past het plan aan. Die cyclus van maken, laten zien en bijsturen heet een feedbacklus. Hoe korter de lus, hoe minder werk je weggooit als je iets verkeerd begreep.',
+          ],
+          why: [
+            'Elke ronde eindigt met iets wat gebruikers echt kunnen proberen. Daardoor komt een misverstand na weken aan het licht in plaats van na maanden, en gooi je weinig werk weg.',
+          ],
+          simpler: [
+            'Denk aan een kok die de soep proeft terwijl die staat te pruttelen. Te zout? Dan gaat er water bij en kook je door. Proeven na het opdienen betekent dat de hele pan de gootsteen in gaat.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'manifesto',
+          title: 'Het Agile Manifesto',
+          teach: [
+            'Het woord komt uit het Agile Manifesto: een korte tekst die zeventien softwareontwikkelaars in februari 2001 schreven, in Snowbird in de Verenigde Staten. Er staan vier waarden in:\n\nmensen en samenwerking boven processen en tools; werkende software boven uitgebreide documentatie; samenwerking met de klant boven contractonderhandelingen; inspelen op verandering boven het volgen van een plan.\n\nDe slotzin wordt vaak vergeten: de dingen rechts hebben ook waarde, maar de dingen links waarderen ze meer.',
+          ],
+          why: [
+            'Als twee goede dingen botsen, moet het team toch kiezen. Het manifest zegt vooraf waarvoor: voor wat links staat, zonder rechts weg te gooien. Zo hoeft niet elke keuze opnieuw bevochten te worden.',
+          ],
+          simpler: [
+            'Denk aan de huisregel dat samen eten voor tv kijken gaat. De tv is niet verboden. Maar als de avond krap wordt, weet iedereen meteen wat voorgaat en hoeft niemand erover te ruziën.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'De link met Lean',
+          teach: [
+            'Voor jou als Lean-consultant voelt dit bekend. Een iteratie lijkt op de PDCA-cyclus (Plan-Do-Check-Act) van Deming: klein proberen, kijken wat het doet, bijsturen. En werkende software laten zien lijkt op naar de gemba gaan, de plek waar het werk gebeurt, in plaats van over het werk te praten.\n\nEen verschil: in de fabriek maak je duizend keer hetzelfde product. Een softwareteam maakt elke keer iets nieuws. Daarom leunt agile minder op standaardwerk en meer op snel leren.',
+          ],
+          why: [
+            'Een iteratie en de PDCA-cyclus lopen op dezelfde manier: klein proberen, kijken wat het doet, bijsturen. Het verschil zit in het werk. Een fabriek maakt steeds hetzelfde product, een softwareteam elke keer iets nieuws.',
+          ],
+          simpler: [
+            'Denk aan het navigatiesysteem in de auto. Het kijkt steeds waar je rijdt en past de route aan. Een papieren route volg je blind tot het eind. Op onbekende wegen bijsturen is de normale manier van rijden.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'plan',
+          title: 'Agile is niet planloos',
+          teach: [
+            'Wat je in de praktijk hoort: “We doen agile, dus we hoeven niet te plannen.” Dat staat er niet. Agile teams plannen vaak, alleen in kleine stukken, en ze passen het plan aan als ze iets leren.\n\nEen scherpe vraag in een project: “Wanneer ziet de eerste gebruiker iets werken, en wat doen we met de reactie?” Is het antwoord “over zes maanden”, dan werkt het team in de praktijk als een waterval, wat het ook zegt.',
+          ],
+          why: [
+            'Een plan in kleine stukken kijkt steeds mee met wat het team net geleerd heeft. Een groot plan vooraf laat die kennis onbenut, want niemand past het meer aan.',
+          ],
+          simpler: [
+            'Denk aan het weerbericht. Niemand zegt: het weer is onvoorspelbaar, dus we maken geen verwachting. De verwachting wordt telkens bijgewerkt met nieuwe metingen. Zo hoort ook agile plannen te werken.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een metaalbedrijf wil een scherm waarop operators bij elke stilstand van lijn 3 een oorzaak kiezen. Twee manieren.\n\nWaterval: 3 maanden eisen verzamelen, 4 maanden bouwen, 1 maand testen. Na 8 maanden, zo’n 34 weken, zien de operators het voor het eerst. Ze vinden de lijst met 40 oorzaken te lang; aanpassen kost nog 2 maanden.\n\nAgile, met iteraties van 2 weken: na week 2 een simpel scherm met 8 oorzaken op één lijn. Operators zeggen meteen dat ze het met handschoenen aan willen bedienen, dus grotere knoppen in iteratie 2. In 34 weken passen 34 / 2 = 17 iteraties, dus 17 momenten om bij te sturen in plaats van één.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een metaalbedrijf wil een scherm waarop operators bij elke stilstand van lijn 3 een oorzaak kiezen. Twee manieren.\n\nWaterval: 3 maanden eisen verzamelen, 4 maanden bouwen, 1 maand testen. Na 8 maanden, zo’n 34 weken, zien de operators het voor het eerst. Ze vinden de lijst met 40 oorzaken te lang; aanpassen kost nog 2 maanden.\n\nAgile, met iteraties van 2 weken: na week 2 een simpel scherm met 8 oorzaken op één lijn. Operators zeggen meteen dat ze het met handschoenen aan willen bedienen, dus grotere knoppen in iteratie 2. In 34 weken passen 34 / 2 = 17 iteraties, dus 17 momenten om bij te sturen in plaats van één.',
-      },
       said: 'Wat je hoort op de vloer: “IT gaat het agile doen, dus over een jaar is er nog steeds niks af en is het wel steeds anders.”',
       recall: [
         {
-          q: 'Een project duurt 34 weken en werkt in iteraties (korte rondes met elk een werkend stuk) van 2 weken. Hoeveel iteraties zijn dat?',
-          number: 17,
+          q: 'Een project duurt 30 weken en werkt in iteraties (korte rondes met elk een werkend stuk) van 3 weken. Hoeveel iteraties zijn dat?',
+          number: 10,
           tolerance: 0.5,
           unit: 'iteraties',
-          why: '34 weken / 2 weken per iteratie = 17 iteraties, en dus 17 keer een kans om op reacties van gebruikers bij te sturen.',
+          why: '30 weken / 3 weken per iteratie = 10 iteraties, en dus 10 keer een kans om op reacties van gebruikers bij te sturen.',
         },
         {
           q: 'Welke waarde staat in het Agile Manifesto?',
@@ -70,6 +146,37 @@ export default {
           ],
           answer: 'PDCA: klein proberen, kijken, bijsturen',
           why: 'Allebei zijn het korte leerlussen: je test een idee in het echt en past aan op wat je ziet.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over agile en plannen kloppen? Vink alle juiste aan.',
+          options: [
+            'Agile betekent dat een plan niet meer nodig is',
+            'Agile teams plannen vaak, in kleine stukken',
+            'Een team dat gebruikers een half jaar niets laat zien, werkt in de praktijk als een waterval',
+            'Het plan wordt aangepast als het team iets leert',
+            'Een goede vraag is: wanneer ziet de eerste gebruiker iets werken?',
+          ],
+          answers: [
+            'Agile teams plannen vaak, in kleine stukken',
+            'Het plan wordt aangepast als het team iets leert',
+            'Een goede vraag is: wanneer ziet de eerste gebruiker iets werken?',
+          ],
+          why: 'Agile plant wel, maar in kleine stukken die meebewegen met wat het team leert. Een lange tijd zonder iets werkends voor gebruikers is een waterval, hoe het team het ook noemt.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Zet de fases van een watervalproject in de volgorde waarin ze lopen.',
+          items: [
+            'Alle eisen op papier zetten',
+            'Ontwerpen',
+            'Bouwen',
+            'Testen',
+            'Opleveren',
+          ],
+          why: 'Waterval is fases na elkaar: eerst alle eisen, dan ontwerp, bouw, test en oplevering. Gebruikers zien pas aan het eind iets.',
         },
       ],
       situation: {
@@ -135,17 +242,81 @@ export default {
           why: 'Principe 8 vraagt een duurzaam tempo. Wie maandenlang overwerkt, maakt meer fouten en raakt mensen kwijt.',
         },
       ],
-      teach: [
-        'Onder de vier waarden staan twaalf principes. Je hoeft ze niet uit je hoofd te kennen; wel moet je ze herkennen in een project.\n\nDe eerste drie gaan over leveren. De hoogste prioriteit is de klant tevreden maken door vroeg en steeds opnieuw iets waardevols te leveren. Veranderende eisen zijn welkom, ook laat. En lever vaak: elke paar weken tot elke paar maanden, liefst zo kort mogelijk.',
-        'Principe 7: werkende software is de belangrijkste maat voor voortgang. Werkende software betekent: iets wat een gebruiker nu kan gebruiken, niet “de code is af, alleen nog testen”.\n\nVoor jou is dit hetzelfde als in de fabriek: een half product in een rek is geen output. Een statusrapport met “80% klaar” zegt weinig. Vraag liever: “Wat kan de gebruiker vandaag doen wat hij vorige maand niet kon?”',
-        'Principe 8 vraagt een duurzaam tempo: opdrachtgever, ontwikkelaars en gebruikers moeten het werkritme onbeperkt kunnen volhouden. Overwerk om een sprint te redden is een signaal dat er te veel werk is ingepland.\n\nPrincipe 10 gaat over eenvoud: de kunst om zo veel mogelijk werk níet te doen. Een rapport met 40 velden waarvan er 12 gebruikt worden, kost bouwtijd, testtijd en onderhoud. Lean noemt dat overbewerking (over-processing).',
-        'Principe 11 zegt dat de beste ontwerpen ontstaan in een zelforganiserend team: een team dat zelf bepaalt hoe het het werk verdeelt en doet. Principe 6 vindt een gesprek van aangezicht tot aangezicht de beste manier om informatie over te dragen.\n\nPrincipe 9 vraagt blijvende aandacht voor technische kwaliteit. Wie dat overslaat, bouwt technische schuld op: snelle, rommelige oplossingen die later extra werk kosten, zoals rente op een lening.',
-        'Principe 12: het team kijkt op vaste momenten hoe het beter kan werken en past zich daarop aan. Dat is dezelfde gedachte als kaizen, continu verbeteren in kleine stappen.\n\nWaar experts over discussiëren: de principes zijn in 2001 voor software geschreven. Buiten software, bijvoorbeeld in een verbeterproject op de vloer, vertaal je “werkende software” naar “iets wat op de vloer werkt”. Een sterke vraag: “Welk principe slaan wij nu over, en wat kost ons dat?”',
+      parts: [
+        {
+          id: 'deliver',
+          title: 'Leveren en voortgang meten',
+          teach: [
+            'Onder de vier waarden staan twaalf principes. Je hoeft ze niet uit je hoofd te kennen; wel moet je ze herkennen in een project.\n\nDe eerste drie gaan over leveren. De hoogste prioriteit is de klant tevreden maken door vroeg en steeds opnieuw iets waardevols te leveren. Veranderende eisen zijn welkom, ook laat. En lever vaak: elke paar weken tot elke paar maanden, liefst zo kort mogelijk.',
+            'Principe 7: werkende software is de belangrijkste maat voor voortgang. Werkende software betekent: iets wat een gebruiker nu kan gebruiken, niet “de code is af, alleen nog testen”.\n\nVoor jou is dit hetzelfde als in de fabriek: een half product in een rek is geen output. Een statusrapport met “80% klaar” zegt weinig. Vraag liever: “Wat kan de gebruiker vandaag doen wat gebruikers vorige maand niet konden?”',
+          ],
+          why: [
+            'Waarde ontstaat pas als de klant iets kan gebruiken. Vaak leveren geeft dus vroeg feedback, en late wijzigingen toelaten voorkomt dat het team doorbouwt aan iets wat niet meer klopt.',
+            'Een percentage “klaar” meet inspanning, geen resultaat: het kan hoog zijn terwijl niemand iets kan gebruiken. Wat een gebruiker vandaag kan doen is wel te controleren.',
+          ],
+          simpler: [
+            'Denk aan een pizzeria die elke bestelling warm bezorgt zodra die klaar is, niet alles pas aan het eind van de avond. Klanten eten direct en melden dat de kaas ontbreekt. De volgende pizza is dan al beter.',
+            'Denk aan een huis waarvan alle muren staan, maar het dak ontbreekt. Op papier is het bijna klaar, maar bewoners kunnen er niet in. Pas als ze er kunnen wonen, is er echt voortgang.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'pace',
+          title: 'Tempo en eenvoud',
+          teach: [
+            'Principe 8 vraagt een duurzaam tempo: opdrachtgever, ontwikkelaars en gebruikers moeten het werkritme onbeperkt kunnen volhouden. Overwerk om een sprint te redden is een signaal dat er te veel werk is ingepland.\n\nPrincipe 10 gaat over eenvoud: de kunst om zo veel mogelijk werk níet te doen. Een rapport met 40 velden waarvan er 12 gebruikt worden, kost bouwtijd, testtijd en onderhoud. Lean noemt dat overbewerking (over-processing).',
+          ],
+          why: [
+            'Overwerk geeft kort extra tempo en kost daarna fouten en uitval, dus alleen een tempo dat vol te houden is, blijft werken. Werk dat je niet doet hoeft ook niet getest of onderhouden te worden: dat is winst.',
+          ],
+          simpler: [
+            'Denk aan een lange wandeltocht. Wie te hard begint, strompelt halverwege en haalt de top niet. En wie alleen meeneemt wat nodig is, loopt lichter dan wie de hele kast inpakt.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'Team en kwaliteit',
+          teach: [
+            'Principe 11 zegt dat de beste ontwerpen ontstaan in een zelforganiserend team: een team dat zelf bepaalt hoe het het werk verdeelt en doet. Principe 6 vindt een gesprek van aangezicht tot aangezicht de beste manier om informatie over te dragen.\n\nPrincipe 9 vraagt blijvende aandacht voor technische kwaliteit. Wie dat overslaat, bouwt technische schuld op: snelle, rommelige oplossingen die later extra werk kosten, zoals rente op een lening.',
+          ],
+          why: [
+            'Wie het werk zelf doet, kent de details en kan het snelst beslissen hoe het moet. Een snelle rommeloplossing leent tijd van later: elke volgende aanpassing wordt erdoor duurder, zoals rente oploopt.',
+          ],
+          simpler: [
+            'Denk aan het uitstellen van het onderhoud aan je fiets. De ketting droogt uit, de remmen gaan slepen, en later kost de reparatie veel meer dan een beetje olie op tijd.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'reflect',
+          title: 'Terugkijken en toepassen',
+          teach: [
+            'Principe 12: het team kijkt op vaste momenten hoe het beter kan werken en past zich daarop aan. Dat is dezelfde gedachte als kaizen, continu verbeteren in kleine stappen.\n\nWaar experts over discussiëren: de principes zijn in 2001 voor software geschreven. Buiten software, bijvoorbeeld in een verbeterproject op de vloer, vertaal je “werkende software” naar “iets wat op de vloer werkt”. Een sterke vraag: “Welk principe slaan wij nu over, en wat kost ons dat?”',
+          ],
+          why: [
+            'Een team dat op vaste momenten terugkijkt, ziet wat niet werkt voordat het een gewoonte wordt. Buiten software gaat het om hetzelfde: vertaal “werkende software” naar iets wat op de vloer echt werkt.',
+          ],
+          simpler: [
+            'Denk aan de rust bij een voetbalwedstrijd. Het team loopt naar de kleedkamer, bespreekt wat niet lukt en past de opstelling aan voor de rest van de wedstrijd. Zo komt een fout aan het licht terwijl er nog iets aan te doen is.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een IT-team bij een kunststofverwerker bouwt een rapport voor de kwaliteitsafdeling. De eerste wens: 40 velden per partij (batch), alles wat het systeem weet.\n\nPrincipe 10, eenvoud: het team vraagt de kwaliteitsengineers welke velden ze vorige maand echt gebruikten. Dat zijn er 12. Het team bouwt die 12 eerst, in één iteratie van 2 weken in plaats van de geschatte 6 weken voor alle 40.\n\nPrincipe 7, werkende software: na 2 weken gebruiken de engineers het rapport in hun ochtendoverleg. Ze vragen er nog 3 velden bij. De andere 25 vraagt niemand. Resultaat: 15 velden, 3 weken werk, en de rest is werk dat niet gedaan hoefde te worden.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een IT-team bij een kunststofverwerker bouwt een rapport voor de kwaliteitsafdeling. De eerste wens: 40 velden per partij (batch), alles wat het systeem weet.\n\nPrincipe 10, eenvoud: het team vraagt de kwaliteitsengineers welke velden ze vorige maand echt gebruikten. Dat zijn er 12. Het team bouwt die 12 eerst, in één iteratie van 2 weken in plaats van de geschatte 6 weken voor alle 40.\n\nPrincipe 7, werkende software: na 2 weken gebruiken de engineers het rapport in hun ochtendoverleg. Ze vragen er nog 3 velden bij. De andere 25 vraagt niemand. Resultaat: 15 velden, 3 weken werk, en de rest is werk dat niet gedaan hoefde te worden.',
-      },
       said: 'Wat engineers zeggen: “Die velden kunnen we er altijd nog bij bouwen. Laten we eerst kijken wat ze echt gebruiken.”',
       recall: [
         {
@@ -160,7 +331,7 @@ export default {
           why: 'Principe 7. Iets wat gebruikers nu kunnen gebruiken zegt meer dan elk percentage op papier.',
         },
         {
-          q: 'Een rapport heeft 40 velden; gebruikers gebruiken er 12. Welk principe zegt dat je de rest niet moet bouwen?',
+          q: 'Een team wil voor de zekerheid een extra functie bouwen die niemand heeft gevraagd. Welk principe pleit daartegen?',
           options: [
             'Eenvoud: zo veel mogelijk werk níet doen',
             'Duurzaam tempo: geen structureel overwerk',
@@ -168,12 +339,12 @@ export default {
             'Veranderende eisen zijn welkom, ook laat',
           ],
           answer: 'Eenvoud: zo veel mogelijk werk níet doen',
-          why: 'Principe 10. Elk ongebruikt veld kost bouwen, testen en onderhoud: overbewerking in Lean-termen.',
+          why: 'Principe 10. Elke extra functie kost bouwen, testen en onderhoud: overbewerking in Lean-termen.',
         },
         {
           q: 'Wat is technische schuld?',
           options: [
-            'Geld dat IT een leverancier nog schuldig is voor licenties',
+            'Geld dat IT een leverancier nog schuldig is voor software',
             'Overuren die het team nog moet opnemen',
             'Budgetoverschrijding die naar volgend jaar doorschuift',
             'Snelle, rommelige oplossingen die later extra werk kosten',
@@ -182,15 +353,58 @@ export default {
           why: 'Net als rente op een lening: hoe langer je het laat staan, hoe meer elke volgende aanpassing kost.',
         },
         {
-          q: 'Een team werkt al maanden over om sprints te halen. Wat is de meest waarschijnlijke oorzaak?',
+          q: 'Een team haalt zijn sprints alleen met overwerk op vrijdagavond. Wat is de logischste maatregel?',
           options: [
-            'Er wordt structureel te veel werk ingepland',
-            'Het team is niet gemotiveerd genoeg',
-            'De sprints zijn te lang om overzicht te houden',
-            'Er zijn te weinig overleggen om het werk af te stemmen',
+            'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
+            'De overwerkavond vast inroosteren zodat het structureel wordt',
+            'Het team strenger controleren op werkuren',
+            'Een extra overleg plannen om de voortgang te volgen',
           ],
-          answer: 'Er wordt structureel te veel werk ingepland',
+          answer: 'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
           why: 'Duurzaam tempo (principe 8) betekent plannen op wat het team echt kan. Structureel overwerk wijst op te veel werk, niet op te weinig inzet.',
+        },
+        {
+          kind: 'all',
+          q: 'Een IT-team wil de principes toepassen. Welke maatregelen sluiten aan op wat de principes vragen? Vink alle juiste aan.',
+          options: [
+            'Op vrijdagavond overwerken om de planning te halen',
+            'Vaak iets leveren wat gebruikers kunnen gebruiken',
+            'De voortgang melden als percentage “klaar” in het statusrapport',
+            'De voortgang meten aan wat gebruikers nu kunnen doen',
+            'Op vaste momenten terugkijken en de werkwijze aanpassen',
+            'De hele wensenlijst vooraf bouwen voor de zekerheid',
+          ],
+          answers: [
+            'Vaak iets leveren wat gebruikers kunnen gebruiken',
+            'De voortgang meten aan wat gebruikers nu kunnen doen',
+            'Op vaste momenten terugkijken en de werkwijze aanpassen',
+          ],
+          why: 'Vroeg leveren, voortgang meten aan werkende resultaten en regelmatig terugkijken horen bij de principes. Structureel overwerk, percentages en de hele wensenlijst vooraf bouwen horen er niet bij.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'Duurzaam tempo',
+              'Een werkritme dat iedereen onbeperkt kan volhouden',
+            ],
+            [
+              'Eenvoud',
+              'Zo veel mogelijk werk níet doen',
+            ],
+            [
+              'Technische schuld',
+              'Snelle, rommelige oplossingen die later extra werk kosten',
+            ],
+            [
+              'Zelforganiserend team',
+              'Het team bepaalt zelf hoe het werk verdeeld en gedaan wordt',
+            ],
+          ],
+          why: 'Elk principe heeft een eigen kern: tempo dat vol te houden is, werk weglaten, kwaliteit bewaken zodat schuld niet oploopt, en een team dat zelf beslist hoe het werkt.',
         },
       ],
       situation: {
@@ -247,7 +461,7 @@ export default {
         {
           q: 'Scrum, de bekendste agile methode, ontleent zijn naam aan een artikel uit 1986. Waar keken de schrijvers naar?',
           options: [
-            'Amerikaanse softwarebedrijven in Silicon Valley',
+            'Amerikaanse softwarebedrijven, zoals de bedrijven in Silicon Valley',
             'Rugbyteams en hoe ze trainen voor wedstrijden',
             'Commandostructuren in het Amerikaanse leger na de Tweede Wereldoorlog',
             'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox',
@@ -256,19 +470,95 @@ export default {
           why: 'Takeuchi en Nonaka beschreven in Harvard Business Review hoe Japanse fabrikanten nieuwe producten ontwikkelden met kleine teams die samen het hele traject liepen. Rugby was hun beeld daarvoor, niet hun onderwerp.',
         },
       ],
-      teach: [
-        'Agile heeft wortels in de maakindustrie. In 1986 schreven Takeuchi en Nonaka in Harvard Business Review over hoe onder meer Honda, Canon en Fuji-Xerox producten ontwikkelden: niet als een estafette waarin elke afdeling het stokje doorgeeft, maar als een rugbyteam dat samen naar voren beweegt. Jeff Sutherland nam daar begin jaren negentig de naam Scrum van over.\n\nDe Scrum Guide van 2020 zegt het letterlijk: Scrum is gebaseerd op empirisme en Lean-denken. Empirisme betekent beslissen op wat je waarneemt en meet, niet op aannames.',
-        'Lean is het denken achter het Toyota-productiesysteem: waarde zien vanuit de klant en verspilling weghalen. Twee ideeën zijn direct overgenomen.\n\nFlow: werk soepel laten doorstromen, zonder stapels ertussen. En pull: pas nieuw werk beginnen als er ruimte is, in plaats van werk de keten in te duwen. Kanban, het bordsysteem uit topic 4, komt rechtstreeks uit Toyota’s pullsysteem.',
-        'In hun boek uit 2006 vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
-        'Kaizen en de retrospective, de vaste terugblik van een team op zijn werkwijze, lijken op elkaar: allebei kleine, continue verbeteringen door de mensen die het werk doen.\n\nHet verschil is eerlijk om te benoemen. Kaizen in de fabriek leunt op standaardwerk: eerst een vaste beste manier, dan die verbeteren. Een softwareteam doet elke keer ander werk en heeft minder standaard om op te bouwen. De retrospective verbetert daarom vooral samenwerking en afspraken, minder een vaste werkmethode.',
-        'Nog een verschil: Lean in de fabriek wil variatie omlaag, want elk product moet hetzelfde zijn. In productontwikkeling is variatie deels het doel: je zoekt iets nieuws. Te veel standaardiseren doodt daar de ontdekking.\n\nWaar experts over discussiëren: sommigen noemen agile “Lean voor IT”, anderen zeggen dat dat het leerdeel tekortdoet. Een eerlijke zin voor een Lean-manager: “Flow, pull en continu verbeteren nemen we mee; standaardwerk en variatie omlaag werken hier anders.”',
+      parts: [
+        {
+          id: 'roots',
+          title: 'Wortels in de fabriek',
+          teach: [
+            'Agile heeft wortels in de maakindustrie. In 1986 schreven Takeuchi en Nonaka in Harvard Business Review over hoe onder meer Honda, Canon en Fuji-Xerox producten ontwikkelden: niet als een estafette waarin elke afdeling het stokje doorgeeft, maar als een rugbyteam dat samen naar voren beweegt. Jeff Sutherland nam daar begin jaren negentig de naam Scrum van over.\n\nDe Scrum Guide van 2020 zegt het letterlijk: Scrum is gebaseerd op empirisme en Lean-denken. Empirisme betekent beslissen op wat je waarneemt en meet, niet op aannames.',
+          ],
+          why: [
+            'Een estafette geeft het stokje door, maar niemand voelt zich eigenaar van het hele resultaat. Een team dat samen loopt, stemt voortdurend af en leert van wat het ziet. Dat is het idee onder Scrum.',
+          ],
+          simpler: [
+            'Denk aan een roeiploeg in een boot. Iedereen trekt tegelijk en past zich aan op de slag van de rest. Als iemand uit de maat roeit, voelt de hele boot dat meteen en stuurt bij.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'flow',
+          title: 'Flow en pull',
+          teach: [
+            'Lean is het denken achter het Toyota-productiesysteem: waarde zien vanuit de klant en verspilling weghalen. Twee ideeën zijn direct overgenomen.\n\nFlow: werk soepel laten doorstromen, zonder stapels ertussen. En pull: pas nieuw werk beginnen als er ruimte is, in plaats van werk de keten in te duwen. Kanban, een bordsysteem dat werk zichtbaar maakt en laat doorstromen, komt rechtstreeks uit Toyota’s pullsysteem.',
+          ],
+          why: [
+            'Stapels werk achter een trage stap maken alles wat erin ligt oud en onzichtbaar. Pas starten als er ruimte is, houdt de stroom kort en zichtbaar, en laat problemen bij de bron zien.',
+          ],
+          simpler: [
+            'Denk aan een roltrap bij een station. Mensen stappen pas op als er plek is en worden gelijkmatig naar boven gebracht. Duw je iedereen tegelijk naar voren, dan ontstaat bovenaan een prop en komt niemand vooruit.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'waste',
+          title: 'Verspilling in software',
+          teach: [
+            'In hun boek uit 2006 vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
+          ],
+          why: [
+            'Wat is gemaakt maar nog niet gebruikt, levert niets op en veroudert. Dat geldt voor onderdelen in een magazijn en net zo voor code die op testen wacht, terwijl de eisen veranderen.',
+          ],
+          simpler: [
+            'Denk aan een koelkast vol boodschappen die je te vroeg hebt gekocht. De groenten liggen te verleppen voordat je ze kookt. Het geld is uitgegeven, maar de maaltijd is er nog niet.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'kaizen',
+          title: 'Kaizen en retrospective',
+          teach: [
+            'Kaizen en de retrospective, de vaste terugblik van een team op zijn werkwijze, lijken op elkaar: allebei kleine, continue verbeteringen door de mensen die het werk doen.\n\nHet verschil is eerlijk om te benoemen. Kaizen in de fabriek leunt op standaardwerk: eerst een vaste beste manier, dan die verbeteren. Een softwareteam doet elke keer ander werk en heeft minder standaard om op te bouwen. De retrospective verbetert daarom vooral samenwerking en afspraken, minder een vaste werkmethode.',
+          ],
+          why: [
+            'Verbeteren werkt het best als de mensen die het werk doen zelf aan de knoppen draaien. In de fabriek is er een vaste werkwijze om te verbeteren, in software verandert het werk telkens, dus gaat het meer over samenwerking.',
+          ],
+          simpler: [
+            'Denk aan een koor dat na elke repetitie bespreekt wat beter kan. Een koor met vaste partituur verbetert vooral de uitvoering. Een koor dat elke week nieuwe liedjes zingt, verbetert vooral hoe het samen begint en afspreekt.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'variation',
+          title: 'Variatie: waar Lean verschilt',
+          teach: [
+            'Nog een verschil: Lean in de fabriek wil variatie omlaag, want elk product moet hetzelfde zijn. In productontwikkeling is variatie deels het doel: je zoekt iets nieuws. Te veel standaardiseren doodt daar de ontdekking.\n\nWaar experts over discussiëren: sommigen noemen agile “Lean voor IT”, anderen zeggen dat dat het leerdeel tekortdoet. Een eerlijke zin voor een Lean-manager: “Flow, pull en continu verbeteren nemen we mee; standaardwerk en variatie omlaag werken hier anders.”',
+          ],
+          why: [
+            'Een fabriek levert alleen goede producten als elk exemplaar gelijk is, dus variatie is daar de vijand. Wie iets nieuws ontwikkelt, zoekt juist verschil en leert van wat afwijkt. Te veel standaard dooft dat.',
+          ],
+          simpler: [
+            'Denk aan een bakkerij die talloze identieke broden bakt: elk afwijkend brood is een fout. Een kok die een nieuw gerecht bedenkt, proeft juist verschillende varianten en leert van wat anders uitpakt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een IT-team bij een verpakkingsfabrikant heeft 14 functies “bijna klaar”: geschreven, maar niet getest of in gebruik. Je loopt met de teamleider een waardestroom door (value stream: alle stappen van wens tot gebruik).\n\nStap 1, voorraad: die 14 functies zijn half werk. Ze leveren niets op en verouderen, want de eisen veranderen terwijl ze wachten.\n\nStap 2, wachten: elke functie staat gemiddeld 3 weken in de rij voor de enige tester. Dat is wachten, en de tester is de bottleneck: de stap die het tempo van de hele keten bepaalt.',
+            ask: 'Welke Lean-maatregel stel je als eerste voor, en hoe zou je die hier vertalen?',
+            reveal: 'Pull en een limiet op onderhanden werk: geen nieuwe functies beginnen zolang er te veel op de tester wachten. Ontwikkelaars helpen in de tussentijd met testen, of automatiseren tests, zodat de bottleneck ontlast wordt. Dat is hetzelfde als in de fabriek: niet meer voorraad maken voor een machine die het niet bijhoudt, maar de bottleneck helpen. Een gangbare kreet in Kanban-kringen vat het samen: “stop met beginnen, begin met afmaken”.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een IT-team bij een verpakkingsfabrikant heeft 14 functies “bijna klaar”: geschreven, maar niet getest of in gebruik. Je loopt met de teamleider een waardestroom door (value stream: alle stappen van wens tot gebruik).\n\nStap 1, voorraad: die 14 functies zijn half werk. Ze leveren niets op en verouderen, want de eisen veranderen terwijl ze wachten.\n\nStap 2, wachten: elke functie staat gemiddeld 3 weken in de rij voor de enige tester. Dat is wachten, en de tester is de bottleneck: de stap die het tempo van de hele keten bepaalt.',
-        ask: 'Welke Lean-maatregel stel je als eerste voor, en hoe zou je die hier vertalen?',
-        reveal: 'Pull en een limiet op onderhanden werk: geen nieuwe functies beginnen zolang er te veel op de tester wachten. Ontwikkelaars helpen in de tussentijd met testen, of automatiseren tests, zodat de bottleneck ontlast wordt. Dat is hetzelfde als in de fabriek: niet meer voorraad maken voor een machine die het niet bijhoudt, maar de bottleneck helpen. Een gangbare kreet in Kanban-kringen vat het samen: “stop met beginnen, begin met afmaken”.',
-      },
       said: 'Wat je hoort van een Lean-manager: “Agile is toch gewoon Lean met andere woorden? Waarom moeten we nieuwe termen leren?”',
       recall: [
         {
@@ -294,26 +584,67 @@ export default {
           why: 'Net als voorraad levert het niets op en veroudert het, terwijl het wel geld en aandacht vasthoudt.',
         },
         {
-          q: 'Wat is een eerlijk verschil tussen kaizen in de fabriek en een retrospective in een softwareteam?',
+          q: 'Een Lean-manager vraagt of een retrospective gewoon kaizen met een andere naam is. Wat is het eerlijke antwoord?',
           options: [
             'Kaizen is voor managers; de retrospective voor het team',
-            'Er is geen echt verschil, alleen de naam',
+            'Ja, het is dezelfde methode onder een andere naam',
             'Kaizen bouwt op standaardwerk; software heeft minder vaste standaard',
-            'Een retrospective gaat alleen over techniek',
+            'Een retrospective gaat vooral over techniek, kaizen over mensen',
           ],
           answer: 'Kaizen bouwt op standaardwerk; software heeft minder vaste standaard',
           why: 'Daarom gaat een retrospective vaker over samenwerking en afspraken dan over een vaste werkmethode.',
         },
         {
-          q: 'Wat betekent pull?',
+          q: 'Een softwareteam begint pas aan nieuw werk als er ruimte vrij is. Welk Lean-idee is dat?',
           options: [
-            'Pas nieuw werk beginnen als er ruimte is',
-            'Werk zo snel mogelijk de keten in duwen',
-            'De klant betaalt vooraf',
-            'Elke week een nieuwe planning maken',
+            'Pull: de volgende stap trekt werk aan als er ruimte is',
+            'Push: werk de keten in duwen zodra het binnenkomt',
+            'Kaizen: voortdurend kleine verbeteringen',
+            'Voorraad: een buffer aan half werk aanhouden',
           ],
-          answer: 'Pas nieuw werk beginnen als er ruimte is',
-          why: 'De volgende stap trekt werk aan als hij capaciteit heeft. Dat voorkomt stapels half werk.',
+          answer: 'Pull: de volgende stap trekt werk aan als er ruimte is',
+          why: 'De volgende stap trekt werk aan als die capaciteit heeft. Dat voorkomt stapels half werk.',
+        },
+        {
+          kind: 'all',
+          q: 'Een Lean-manager vergelijkt de fabriek met een softwareteam. Welke uitspraken kloppen? Vink alle juiste aan.',
+          options: [
+            'In productontwikkeling is variatie deels het doel',
+            'Een softwareteam moet de variatie omlaag brengen, want de producten moeten gelijk zijn',
+            'Flow en pull komen in beide terug',
+            'Kaizen en een retrospective werken op dezelfde vaste standaard',
+            'Standaardwerk bepaalt in software net zoveel als in de fabriek',
+          ],
+          answers: [
+            'In productontwikkeling is variatie deels het doel',
+            'Flow en pull komen in beide terug',
+          ],
+          why: 'Lean en agile delen flow en pull. Het verschil: in productontwikkeling zoek je iets nieuws, dus variatie is deels het doel en is er minder standaardwerk.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elke Lean-verspilling aan de vorm in software.',
+          pairs: [
+            [
+              'Voorraad',
+              'Half werk: geschreven maar nog niet in gebruik',
+            ],
+            [
+              'Overproductie',
+              'Extra functies die niemand vraagt',
+            ],
+            [
+              'Transport',
+              'Overdrachten tussen mensen, waarbij kennis weglekt',
+            ],
+            [
+              'Wachten',
+              'Werk dat in de rij staat voor de volgende stap',
+            ],
+          ],
+          why: 'De Poppendiecks vertalen de verspillingen van de fabriek naar software: voorraad wordt half werk, overproductie extra functies, transport overdrachten en wachten blijft wachten.',
         },
       ],
       situation: {
@@ -379,28 +710,104 @@ export default {
           why: 'Wat er moet gebeuren en hoe is bekend en herhaalt zich 20 keer. Daar voegen korte leerrondes weinig toe.',
         },
       ],
-      teach: [
-        'Agile helpt het meest als er veel onzeker is: over wát je moet maken, omdat gebruikers het pas weten als ze iets zien, of over hóe, omdat de techniek nieuw is. Dan betalen korte feedbacklussen zich terug.\n\nIs beide bekend, zoals 20 keer dezelfde printer vervangen, dan is een plan op volgorde sneller en duidelijker. Agile is dan vooral extra overleg.',
-        'In de maakindustrie zit software vaak vast aan hardware: een machine, een lijn, een gebouw. Hardware kun je niet elke twee weken opnieuw maken; staal bestel je met maanden levertijd.\n\nDaarom werken veel fabrikanten hybride: een hybride aanpak combineert een plan met vaste mijlpalen voor het fysieke deel met korte iteraties voor de software. Vaak hangt dat aan een stage-gate-proces, waarin het project fases doorloopt met bij elke poort (gate) een go/no-go-besluit.',
-        'Een tweede grens is het contract. Bij een vaste prijs spreek je vooraf een vaste scope en een vaste prijs af. Dat botst met het idee dat de scope meebeweegt.\n\nGangbare oplossingen: vaste prijs per iteratie, of een vast budget en een vaste datum met een beweeglijke scope, met afgesproken wat er minimaal in moet. Vraag bij elke leverancier die agile zegt: “Wat staat er in het contract als de scope verandert?”',
-        'De bekendste valkuil is agile theater: de vorm zonder de inhoud. Er zijn sprints, borden en dagelijkse stand-ups, maar gebruikers zien pas na een jaar iets, en het plan verandert nooit door wat het team leert.\n\nSignalen: de review is een presentatie met slides in plaats van werkende software; de “product owner” heeft geen mandaat; retrospectives leveren elke keer dezelfde punten op. Dan heb je de kosten van agile zonder de opbrengst.',
-        'Waar experts over discussiëren: agile-aanhangers zeggen dat bijna elk kenniswerk baat heeft bij korte lussen; critici wijzen erop dat agile in grote organisaties vaak bureaucratie wordt.\n\nVragen die je geloofwaardig maken: “Wat weten we nog niet, het wat of het hoe?” “Welk deel van dit project kan echt in kleine stukken opgeleverd worden?” “Wanneer veranderde ons plan voor het laatst door iets wat een gebruiker zei?”',
+      parts: [
+        {
+          id: 'when',
+          title: 'Wanneer agile loont',
+          teach: [
+            'Agile helpt het meest als er veel onzeker is: over wát je moet maken, omdat gebruikers het pas weten als ze iets zien, of over hóe, omdat de techniek nieuw is. Dan betalen korte feedbacklussen zich terug.\n\nIs beide bekend, zoals 20 keer dezelfde printer vervangen, dan is een plan op volgorde sneller en duidelijker. Agile is dan vooral extra overleg.',
+          ],
+          why: [
+            'Korte feedbacklussen kosten overleg. Dat loont alleen als er iets te leren valt. Is zowel het wat als het hoe bekend, dan voegt elke extra ronde alleen vertraging toe.',
+          ],
+          simpler: [
+            'Denk aan het koken van een nieuw recept: je proeft onderweg en past aan. Bij een gerecht dat je al ontelbare keren gemaakt hebt, haal je alleen de pan van het vuur als de tijd om is.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hardware, hybride en stage-gate',
+          teach: [
+            'In de maakindustrie zit software vaak vast aan hardware: een machine, een lijn, een gebouw. Hardware kun je niet elke twee weken opnieuw maken; staal bestel je met maanden levertijd.\n\nDaarom werken veel fabrikanten hybride: een hybride aanpak combineert een plan met vaste mijlpalen voor het fysieke deel met korte iteraties voor de software. Vaak hangt dat aan een stage-gate-proces, waarin het project fases doorloopt met bij elke poort (gate) een go/no-go-besluit.',
+          ],
+          why: [
+            'Staal met maanden levertijd bestel je niet elke ronde opnieuw, dus het fysieke deel heeft een vast plan. Software kan wel snel veranderen. Een hybride aanpak geeft elk deel het ritme dat bij het materiaal past.',
+          ],
+          simpler: [
+            'Denk aan het bouwen van een huis met een slimme thermostaat. De fundering en de muren worden vooraf getekend, want beton laat zich niet verplaatsen. De instellingen van de thermostaat pas je gedurende de bewoning telkens aan.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'contract',
+          title: 'Het contract',
+          teach: [
+            'Een tweede grens is het contract. Bij een vaste prijs spreek je vooraf een vaste scope en een vaste prijs af. Dat botst met het idee dat de scope meebeweegt.\n\nGangbare oplossingen: vaste prijs per iteratie, of een vast budget en een vaste datum met een beweeglijke scope, met afgesproken wat er minimaal in moet. Vraag bij elke leverancier die agile zegt: “Wat staat er in het contract als de scope verandert?”',
+          ],
+          why: [
+            'Een vaste prijs voor een vaste scope belooft zekerheid vooraf. Agile werkt omdat de scope meebeweegt met wat het team leert. Beide samen botsen, dus het contract moet zeggen wat er gebeurt als de scope verandert.',
+          ],
+          simpler: [
+            'Denk aan een taxirit met een vaste prijs naar een adres dat onderweg verandert. De chauffeur wil vooraf een prijs, de passagier ontdekt halverwege een nieuw adres. Zonder afspraak over wat er dan gebeurt, ontstaat ruzie.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'theatre',
+          title: 'Agile theater',
+          teach: [
+            'De bekendste valkuil is agile theater: de vorm zonder de inhoud. Er zijn sprints, borden en dagelijkse stand-ups, maar gebruikers zien pas na een jaar iets, en het plan verandert nooit door wat het team leert.\n\nSignalen: de review is een presentatie met slides in plaats van werkende software; de “product owner” heeft geen mandaat; retrospectives leveren elke keer dezelfde punten op. Dan heb je de kosten van agile zonder de opbrengst.',
+          ],
+          why: [
+            'De rituelen van agile bestaan om te leren van gebruikers. Als gebruikers niets zien en het plan nooit verandert, leveren de rituelen niets op en kosten ze alleen tijd.',
+          ],
+          simpler: [
+            'Denk aan een toneelstuk met een prachtig decor en kostuums, maar zonder publiek in de zaal. Het ziet er van buiten uit als een voorstelling, maar niemand reageert, dus er valt niets van te leren.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'questions',
+          title: 'Vragen en toepassen',
+          teach: [
+            'Waar experts over discussiëren: agile-aanhangers zeggen dat bijna elk kenniswerk baat heeft bij korte lussen; critici wijzen erop dat agile in grote organisaties vaak bureaucratie wordt.\n\nVragen die je geloofwaardig maken: “Wat weten we nog niet, het wat of het hoe?” “Welk deel van dit project kan echt in kleine stukken opgeleverd worden?” “Wanneer veranderde ons plan voor het laatst door iets wat een gebruiker zei?”',
+          ],
+          why: [
+            'Goede vragen leggen bloot waar de onzekerheid zit: in het wat, in het hoe, of nergens. Daarmee kies je per deel van een project de aanpak, in plaats van alles over één kam te scheren.',
+          ],
+          simpler: [
+            'Denk aan een gereedschapskist met een hamer en een schroevendraaier. Wie alleen de hamer pakt, slaat ook de schroeven erin. Kijken welk probleem je hebt, bepaalt welk gereedschap past.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een producent van verpakkingsmachines heeft drie projecten en de directeur wil “alles agile”.\n\nProject A: de ERP-koppeling (ERP: het bedrijfssysteem voor orders, inkoop en financiën) naar een nieuwe versie overzetten, met een vaste leverancier en vaste koppelingen. Wat en hoe zijn bekend: een plan op volgorde, met een duidelijke overstapdatum.\n\nProject B: een app voor monteurs bij klanten, die nog niemand heeft gezien. Het wat is onzeker: agile, met iteraties van twee weken en echte monteurs in elke review.',
+            ask: 'Project C is een nieuwe machine voor een klant: frame en mechaniek met 16 weken levertijd, plus nieuwe besturingssoftware. Welke aanpak stel je voor, en waarom?',
+            reveal: 'Hybride. Het fysieke deel volgt een stage-gate-plan: ontwerp bevroren voor de bestelling, gates bij ontwerp, montage en FAT (Factory Acceptance Test: de klant keurt de machine in jouw fabriek). De software werkt in iteraties en test zo vroeg mogelijk op een simulatie van de machine, en daarna op het echte frame. De gates geven de klant zekerheid; de iteraties vangen de onzekerheid in de software op.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een producent van verpakkingsmachines heeft drie projecten en de directeur wil “alles agile”.\n\nProject A: de ERP-koppeling (ERP: het bedrijfssysteem voor orders, inkoop en financiën) naar een nieuwe versie overzetten, met een vaste leverancier en vaste koppelingen. Wat en hoe zijn bekend: een plan op volgorde, met een duidelijke overstapdatum.\n\nProject B: een app voor monteurs bij klanten, die nog niemand heeft gezien. Het wat is onzeker: agile, met iteraties van twee weken en echte monteurs in elke review.',
-        ask: 'Project C is een nieuwe machine voor een klant: frame en mechaniek met 16 weken levertijd, plus nieuwe besturingssoftware. Welke aanpak stel je voor, en waarom?',
-        reveal: 'Hybride. Het fysieke deel volgt een stage-gate-plan: ontwerp bevroren voor de bestelling, gates bij ontwerp, montage en FAT (Factory Acceptance Test: de klant keurt de machine in jouw fabriek). De software werkt in iteraties en test zo vroeg mogelijk op een simulatie van de machine, en daarna op het echte frame. De gates geven de klant zekerheid; de iteraties vangen de onzekerheid in de software op.',
-      },
       said: 'Wat je hoort van directeuren: “Vanaf nu doen we alles agile, ook de nieuwe hal.”',
       recall: [
         {
           q: 'Wanneer levert agile het meest op?',
           options: [
-            'Als alles vooraf bekend is',
+            'Als alles vooraf bekend is en niets verandert',
             'Als er veel onzeker is over wat je maakt of hoe',
             'Als het contract prijs en scope vastlegt',
-            'Als het team groot is',
+            'Als het team groot is en veel afspraken heeft',
           ],
           answer: 'Als er veel onzeker is over wat je maakt of hoe',
           why: 'Korte feedbacklussen betalen zich terug als je moet leren. Bij bekend werk zijn ze vooral extra overleg.',
@@ -430,13 +837,41 @@ export default {
         {
           q: 'Een leverancier wil agile werken tegen een vaste prijs voor een vaste scope. Wat is de beste vraag?',
           options: [
-            '“Kan het goedkoper als we de documentatie laten vallen?”',
-            '“Hoeveel ontwikkelaars zetten jullie in, en hoe ervaren?”',
+            '“Kan het goedkoper als we de documentatie bij de scope laten vallen?”',
+            '“Hoeveel ontwikkelaars zetten jullie in voor deze scope, en hoe ervaren?”',
             '“Gebruiken jullie Scrum of Kanban, en welke tool?”',
             '“Wat staat er in het contract als de scope verandert?”',
           ],
           answer: '“Wat staat er in het contract als de scope verandert?”',
           why: 'Vaste scope en beweeglijke scope botsen. Het contract bepaalt wie dan betaalt en beslist.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet in volgorde hoe je kiest tussen een vast plan en agile voor een deel van een project.',
+          items: [
+            'Vraag wat je nog niet weet: het wat of het hoe',
+            'Kijk of dat deel in kleine stukken opgeleverd kan worden',
+            'Kies dan een plan op volgorde, een hybride aanpak of agile',
+          ],
+          why: 'Eerst bepaal je wat onzeker is, dan of het in kleine stukken kan, en pas daarna kies je de aanpak per deel.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'Een directeur wil “alles agile”. Welke situaties wijzen op agile theater? Vink alle juiste aan.',
+          options: [
+            'De sprints duren twee weken',
+            'De review is een slidepresentatie in plaats van werkende software',
+            'Gebruikers krijgen om de paar weken iets om te proberen',
+            'Retrospectives leveren telkens dezelfde punten op zonder verandering',
+            'De product owner beslist over de volgorde van het werk',
+          ],
+          answers: [
+            'De review is een slidepresentatie in plaats van werkende software',
+            'Retrospectives leveren telkens dezelfde punten op zonder verandering',
+          ],
+          why: 'Theater is de vorm zonder inhoud: een review zonder werkende software en retrospectives zonder gevolgen. Korte sprints, vroeg iets laten proberen en een product owner die beslist zijn juist echte agile.',
         },
       ],
       situation: {

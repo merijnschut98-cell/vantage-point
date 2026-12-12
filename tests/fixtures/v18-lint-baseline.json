@@ -120,10 +120,10 @@
   },
   "pm.agile": {
     "offtopic": 44,
-    "absolute": 25,
-    "definition": 17,
-    "shortstem": 32,
-    "echo": 7,
+    "absolute": 22,
+    "definition": 13,
+    "shortstem": 30,
+    "echo": 6,
     "length": 1
   },
   "pm.devops": {

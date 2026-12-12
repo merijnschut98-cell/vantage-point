@@ -7,36 +7,112 @@ export default {
       title: 'What agile is, and why it exists',
       pre: [
         {
-          q: 'A factory has a screen built that shows machine downtime by cause. With which approach do the operators first see something working?',
+          q: 'A department has an app built that lets technicians report breakdowns. With which approach does the department first find out whether the app fits their work?',
           options: [
-            'Eight months of specifying and building, then delivering everything in one go',
+            'Six months of specifying and building, then delivering everything in one go',
             'Waiting until IT has time, then building it in one long push',
             'Buying a standard package and rolling it out unchanged',
-            'A small working piece every two weeks, adjusted to their reactions',
+            'A small working piece every few weeks, adjusted to what the users say',
           ],
-          answer: 'A small working piece every two weeks, adjusted to their reactions',
+          answer: 'A small working piece every few weeks, adjusted to what the users say',
           why: 'That is the core idea of agile: short cycles, each ending with something users can actually try.',
         },
       ],
-      teach: [
-        'The classic way to build software is called the waterfall approach: phases one after another, like water falling from step to step. First all the requirements on paper, then design, build, test and deliver.\n\nThat works when you know exactly what you want up front. With software, users often only know when they see something. Then you find out after months that you built the wrong thing, and changing it is expensive.',
-        'Agile is an umbrella term for ways of working that do this differently. You work in short rounds of one to four weeks, called iterations. Each iteration delivers a small piece that really works.\n\nUsers try it, react, and the team adjusts the plan. That cycle of making, showing and adjusting is a feedback loop. The shorter the loop, the less work you throw away when you misunderstood something.',
-        'The word comes from the Agile Manifesto: a short text that seventeen software developers wrote in February 2001 at Snowbird, Utah. It holds four values:\n\nindividuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.\n\nThe closing line is often forgotten: there is value in the items on the right, but they value the items on the left more.',
-        'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile leans less on standard work and more on learning fast.',
-        'What you hear in practice: “We do agile, so we don’t need to plan.” That is not what it says. Agile teams plan often, just in small pieces, and they change the plan when they learn something.\n\nA sharp question in a project: “When does the first user see something working, and what do we do with their reaction?” If the answer is “in six months”, the team is in practice working as a waterfall, whatever it says.',
+      parts: [
+        {
+          id: 'waterfall',
+          title: 'Waterfall: everything up front',
+          teach: [
+            'The classic way to build software is called the waterfall approach: phases one after another, like water falling from step to step. First all the requirements on paper, then design, build, test and deliver.\n\nThat works when you know exactly what you want up front. With software, users often only know when they see something. Then you find out after months that you built the wrong thing, and changing it is expensive.',
+          ],
+          why: [
+            'A plan made up front is only right if the requirements are right. Users only know what they want when they see something, so mistakes surface late. Then changing is expensive.',
+          ],
+          simpler: [
+            'Think of knitting a sweater from the pattern without ever trying it on. Only at the last stitch do you put it on and find the sleeves far too long. Now almost everything has to be unravelled.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'rounds',
+          title: 'Short rounds and feedback',
+          teach: [
+            'Agile is an umbrella term for ways of working that do this differently. You work in short rounds of one to four weeks, called iterations. Each iteration delivers a small piece that really works.\n\nUsers try it, react, and the team adjusts the plan. That cycle of making, showing and adjusting is a feedback loop. The shorter the loop, the less work you throw away when you misunderstood something.',
+          ],
+          why: [
+            'Each round ends with something users can really try. So a misunderstanding shows up after weeks instead of months, and you throw away little work.',
+          ],
+          simpler: [
+            'Think of a cook tasting the soup while it simmers. Too salty? Add water and carry on. Tasting only after serving means the whole pot goes down the sink.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'manifesto',
+          title: 'The Agile Manifesto',
+          teach: [
+            'The word comes from the Agile Manifesto: a short text that seventeen software developers wrote in February 2001 at Snowbird, Utah. It holds four values:\n\nindividuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.\n\nThe closing line is often forgotten: there is value in the items on the right, but they value the items on the left more.',
+          ],
+          why: [
+            'When two good things collide, the team still has to choose. The manifesto says in advance what to pick: what stands on the left, without throwing away the right. So not every choice has to be fought over again.',
+          ],
+          simpler: [
+            'Think of a house rule that eating together comes before watching television. Television is not banned. But when the evening gets tight, everyone knows at once what takes priority and nobody has to argue.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'The link with Lean',
+          teach: [
+            'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile leans less on standard work and more on learning fast.',
+          ],
+          why: [
+            'An iteration and the PDCA cycle run the same way: try small, see what it does, adjust. The difference is in the work. A factory keeps making the same product, a software team makes something new each time.',
+          ],
+          simpler: [
+            'Think of the navigation system in a car. It keeps checking where you are driving and adjusts the route. A paper route you follow blindly to the end. On unfamiliar roads, adjusting along the way is the normal way to drive.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'plan',
+          title: 'Agile is not planless',
+          teach: [
+            'What you hear in practice: “We do agile, so we don’t need to plan.” That is not what it says. Agile teams plan often, just in small pieces, and they change the plan when they learn something.\n\nA sharp question in a project: “When does the first user see something working, and what do we do with their reaction?” If the answer is “in six months”, the team is in practice working as a waterfall, whatever it says.',
+          ],
+          why: [
+            'A plan in small pieces keeps looking at what the team has just learned. A big plan made up front leaves that knowledge unused, because nobody adjusts it any more.',
+          ],
+          simpler: [
+            'Think of the weather forecast. Nobody says: the weather is unpredictable, so we make no forecast. The forecast is updated again and again with new measurements. That is how agile planning should work too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A metalworking company wants a screen where operators pick a cause for every stop on line 3. Two ways.\n\nWaterfall: 3 months gathering requirements, 4 months building, 1 month testing. After 8 months, about 34 weeks, the operators see it for the first time. They find the list of 40 causes too long; changing it takes another 2 months.\n\nAgile, with 2-week iterations: after week 2 a simple screen with 8 causes on one line. Operators immediately say they want to use it with gloves on, so bigger buttons in iteration 2. In 34 weeks there are 34 / 2 = 17 iterations, so 17 chances to adjust instead of one.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A metalworking company wants a screen where operators pick a cause for every stop on line 3. Two ways.\n\nWaterfall: 3 months gathering requirements, 4 months building, 1 month testing. After 8 months, about 34 weeks, the operators see it for the first time. They find the list of 40 causes too long; changing it takes another 2 months.\n\nAgile, with 2-week iterations: after week 2 a simple screen with 8 causes on one line. Operators immediately say they want to use it with gloves on, so bigger buttons in iteration 2. In 34 weeks there are 34 / 2 = 17 iterations, so 17 chances to adjust instead of one.',
-      },
       said: 'What you hear on the floor: “IT is doing it agile, so in a year nothing will be finished, but it will keep changing.”',
       recall: [
         {
-          q: 'A project lasts 34 weeks and works in iterations (short rounds, each with a working piece) of 2 weeks. How many iterations is that?',
-          number: 17,
+          q: 'A project lasts 30 weeks and works in iterations (short rounds, each with a working piece) of 3 weeks. How many iterations is that?',
+          number: 10,
           tolerance: 0.5,
           unit: 'iterations',
-          why: '34 weeks / 2 weeks per iteration = 17 iterations, so 17 chances to adjust to user reactions.',
+          why: '30 weeks / 3 weeks per iteration = 10 iterations, so 10 chances to adjust to user reactions.',
         },
         {
           q: 'Which value is in the Agile Manifesto?',
@@ -70,6 +146,37 @@ export default {
           ],
           answer: 'The PDCA cycle: try small, check, adjust',
           why: 'Both are short learning loops: you test an idea for real and adjust to what you see.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about agile and planning are true? Select all that apply.',
+          options: [
+            'Agile means a plan is no longer needed',
+            'Agile teams plan often, in small pieces',
+            'A team that lets users see nothing for six months works as a waterfall in practice',
+            'The plan is adjusted when the team learns something',
+            'A good question is: when does the first user see something working?',
+          ],
+          answers: [
+            'Agile teams plan often, in small pieces',
+            'The plan is adjusted when the team learns something',
+            'A good question is: when does the first user see something working?',
+          ],
+          why: 'Agile does plan, but in small pieces that move with what the team learns. A long time with nothing working for users is a waterfall, whatever the team calls it.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the phases of a waterfall project in the order they run.',
+          items: [
+            'Put all the requirements on paper',
+            'Design',
+            'Build',
+            'Test',
+            'Deliver',
+          ],
+          why: 'Waterfall is phases one after another: all requirements first, then design, build, test and delivery. Users only see something at the end.',
         },
       ],
       situation: {
@@ -135,17 +242,81 @@ export default {
           why: 'Principle 8 asks for a sustainable pace. Months of overtime cause more mistakes and cost you people.',
         },
       ],
-      teach: [
-        'Under the four values sit twelve principles. You don’t need to know them by heart; you do need to recognise them in a project.\n\nThe first three are about delivery. The highest priority is to satisfy the customer through early and continuous delivery of something valuable. Changing requirements are welcome, even late. And deliver often: every couple of weeks to every couple of months, preferably as short as possible.',
-        'Principle 7: working software is the primary measure of progress. Working software means something a user can use now, not “the code is done, just testing left”.\n\nFor you this is the same as in the factory: a half-made product on a rack is not output. A status report saying “80% done” says little. Ask instead: “What can the user do today that they couldn’t do last month?”',
-        'Principle 8 asks for a sustainable pace: sponsors, developers and users should be able to keep the working rhythm up indefinitely. Overtime to rescue a sprint is a sign that too much work was planned.\n\nPrinciple 10 is about simplicity: the art of maximising the amount of work not done. A report with 40 fields of which 12 are used costs build time, test time and maintenance. Lean calls that over-processing.',
-        'Principle 11 says the best designs emerge from a self-organising team: a team that decides for itself how to split and do the work. Principle 6 sees face-to-face conversation as the best way to convey information.\n\nPrinciple 9 asks for continuous attention to technical quality. Skip it and you build up technical debt: quick, messy solutions that cost extra work later, like interest on a loan.',
-        'Principle 12: at regular intervals the team reflects on how to work better and adjusts. That is the same thought as kaizen, continuous improvement in small steps.\n\nWhat experts argue about: the principles were written for software in 2001. Outside software, for example in an improvement project on the floor, you translate “working software” into “something that works on the floor”. A strong question: “Which principle are we skipping now, and what does it cost us?”',
+      parts: [
+        {
+          id: 'deliver',
+          title: 'Delivering and measuring progress',
+          teach: [
+            'Under the four values sit twelve principles. You don’t need to know them by heart; you do need to recognise them in a project.\n\nThe first three are about delivery. The highest priority is to satisfy the customer through early and continuous delivery of something valuable. Changing requirements are welcome, even late. And deliver often: every couple of weeks to every couple of months, preferably as short as possible.',
+            'Principle 7: working software is the primary measure of progress. Working software means something a user can use now, not “the code is done, just testing left”.\n\nFor you this is the same as in the factory: a half-made product on a rack is not output. A status report saying “80% done” says little. Ask instead: “What can the user do today that they couldn’t do last month?”',
+          ],
+          why: [
+            'Value only appears when the customer can use something. Delivering often therefore brings early feedback, and welcoming late changes stops the team building on something that no longer fits.',
+            'A percentage “done” measures effort, not result: it can be high while nobody can use anything. What a user can do today can be checked.',
+          ],
+          simpler: [
+            'Think of a pizzeria that delivers each order hot as soon as it is ready, not everything at the end of the evening. Customers eat straight away and say the cheese is missing. The next pizza is already better.',
+            'Think of a house where all the walls stand but the roof is missing. On paper it is almost finished, but nobody can live in it. Only when people can move in is there real progress.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'pace',
+          title: 'Pace and simplicity',
+          teach: [
+            'Principle 8 asks for a sustainable pace: sponsors, developers and users should be able to keep the working rhythm up indefinitely. Overtime to rescue a sprint is a sign that too much work was planned.\n\nPrinciple 10 is about simplicity: the art of maximising the amount of work not done. A report with 40 fields of which 12 are used costs build time, test time and maintenance. Lean calls that over-processing.',
+          ],
+          why: [
+            'Overtime gives extra speed for a short time and then costs mistakes and absence, so only a pace you can keep up keeps working. Work you do not do never has to be tested or maintained: that is a gain.',
+          ],
+          simpler: [
+            'Think of a long hike. Whoever starts too fast stumbles halfway and never reaches the top. And whoever carries only what is needed walks lighter than whoever packs the whole wardrobe.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'Team and quality',
+          teach: [
+            'Principle 11 says the best designs emerge from a self-organising team: a team that decides for itself how to split and do the work. Principle 6 sees face-to-face conversation as the best way to convey information.\n\nPrinciple 9 asks for continuous attention to technical quality. Skip it and you build up technical debt: quick, messy solutions that cost extra work later, like interest on a loan.',
+          ],
+          why: [
+            'The people who do the work know the details and can decide fastest how it should be done. A quick messy fix borrows time from later: every next change becomes more expensive because of it, the way interest builds up.',
+          ],
+          simpler: [
+            'Think of putting off the maintenance of your bike. The chain dries out, the brakes start to drag, and later the repair costs far more than a bit of oil in time.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'reflect',
+          title: 'Looking back and applying',
+          teach: [
+            'Principle 12: at regular intervals the team reflects on how to work better and adjusts. That is the same thought as kaizen, continuous improvement in small steps.\n\nWhat experts argue about: the principles were written for software in 2001. Outside software, for example in an improvement project on the floor, you translate “working software” into “something that works on the floor”. A strong question: “Which principle are we skipping now, and what does it cost us?”',
+          ],
+          why: [
+            'A team that looks back at fixed moments sees what does not work before it becomes a habit. Outside software it is the same idea: translate “working software” into something that really works on the floor.',
+          ],
+          simpler: [
+            'Think of the break in a football match. The team walks to the dressing room, talks about what is not working and changes the line-up for the rest of the match. That way a problem comes to light while there is still something to do about it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An IT team at a plastics processor is building a report for the quality department. The first request: 40 fields per batch, everything the system knows.\n\nPrinciple 10, simplicity: the team asks the quality engineers which fields they actually used last month. That is 12. The team builds those 12 first, in one 2-week iteration instead of the estimated 6 weeks for all 40.\n\nPrinciple 7, working software: after 2 weeks the engineers use the report in their morning meeting. They ask for 3 more fields. Nobody asks for the other 25. Result: 15 fields, 3 weeks of work, and the rest is work that never needed doing.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An IT team at a plastics processor is building a report for the quality department. The first request: 40 fields per batch, everything the system knows.\n\nPrinciple 10, simplicity: the team asks the quality engineers which fields they actually used last month. That is 12. The team builds those 12 first, in one 2-week iteration instead of the estimated 6 weeks for all 40.\n\nPrinciple 7, working software: after 2 weeks the engineers use the report in their morning meeting. They ask for 3 more fields. Nobody asks for the other 25. Result: 15 fields, 3 weeks of work, and the rest is work that never needed doing.',
-      },
       said: 'What engineers say: “We can always add those fields later. Let’s first see what they actually use.”',
       recall: [
         {
@@ -160,7 +331,7 @@ export default {
           why: 'Principle 7. Something users can use now says more than any percentage on paper.',
         },
         {
-          q: 'A report has 40 fields; users use 12. Which principle says you should not build the rest?',
+          q: 'A team wants to build an extra feature just to be safe, though nobody asked for it. Which principle argues against that?',
           options: [
             'Simplicity: maximising the work not done',
             'Sustainable pace: no structural overtime',
@@ -168,12 +339,12 @@ export default {
             'Welcome changing requirements, even late',
           ],
           answer: 'Simplicity: maximising the work not done',
-          why: 'Principle 10. Every unused field costs building, testing and maintenance: over-processing in Lean terms.',
+          why: 'Principle 10. Every extra feature costs building, testing and maintenance: over-processing in Lean terms.',
         },
         {
           q: 'What is technical debt?',
           options: [
-            'Money IT still owes a supplier for licences',
+            'Money IT still owes a supplier for software',
             'Hours of overtime the team still has to take off',
             'Budget overrun carried over to the next year',
             'Quick, messy fixes that cost extra work later',
@@ -182,15 +353,58 @@ export default {
           why: 'Like interest on a loan: the longer you leave it, the more every next change costs.',
         },
         {
-          q: 'A team has worked overtime for months to finish sprints. What is the most likely cause?',
+          q: 'A team only meets its sprints by working overtime on Friday evenings. What is the most sensible measure?',
           options: [
-            'Too much work is planned, structurally',
-            'The team is not motivated enough',
-            'The sprints are too long to keep an overview',
-            'There are too few meetings to align the work',
+            'Plan less work per sprint, so the pace can be kept up',
+            'Put the overtime evening in the roster so it becomes structural',
+            'Check the team more strictly on working hours',
+            'Add an extra meeting to follow the progress',
           ],
-          answer: 'Too much work is planned, structurally',
+          answer: 'Plan less work per sprint, so the pace can be kept up',
           why: 'Sustainable pace (principle 8) means planning on what the team can really do. Structural overtime points to too much work, not too little effort.',
+        },
+        {
+          kind: 'all',
+          q: 'An IT team wants to apply the principles. Which measures match what the principles ask? Select all that apply.',
+          options: [
+            'Work overtime on Friday evenings to meet the plan',
+            'Deliver something users can use frequently',
+            'Report progress as a percentage “done” in the status report',
+            'Measure progress by what users can do now',
+            'Look back at fixed moments and adjust the way of working',
+            'Build the full wish list up front to be safe',
+          ],
+          answers: [
+            'Deliver something users can use frequently',
+            'Measure progress by what users can do now',
+            'Look back at fixed moments and adjust the way of working',
+          ],
+          why: 'Delivering early, measuring progress by working results and looking back regularly belong to the principles. Structural overtime, percentages and building the full wish list up front do not.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'Sustainable pace',
+              'A working rhythm everyone can keep up indefinitely',
+            ],
+            [
+              'Simplicity',
+              'Maximising the work not done',
+            ],
+            [
+              'Technical debt',
+              'Quick, messy fixes that cost extra work later',
+            ],
+            [
+              'Self-organising team',
+              'The team decides for itself how the work is split and done',
+            ],
+          ],
+          why: 'Each principle has its own core: a pace that can be kept up, leaving work out, guarding quality so debt does not build up, and a team that decides itself how it works.',
         },
       ],
       situation: {
@@ -247,7 +461,7 @@ export default {
         {
           q: 'Scrum, the best-known agile method, takes its name from a 1986 article. What did the authors study?',
           options: [
-            'American software companies in Silicon Valley',
+            'American software companies, such as the ones in Silicon Valley',
             'Rugby teams and how they train for matches',
             'Command structures in the American army after the Second World War',
             'Product development at Honda, Canon, Fuji-Xerox and others',
@@ -256,19 +470,95 @@ export default {
           why: 'Takeuchi and Nonaka described in Harvard Business Review how Japanese manufacturers developed new products with small teams that ran the whole course together. Rugby was their image for it, not their subject.',
         },
       ],
-      teach: [
-        'Agile has roots in manufacturing. In 1986 Takeuchi and Nonaka wrote in Harvard Business Review about how companies including Honda, Canon and Fuji-Xerox developed products: not as a relay race in which each department passes the baton, but as a rugby team moving forward together. Jeff Sutherland took the name Scrum from it in the early nineties.\n\nThe 2020 Scrum Guide says it literally: Scrum is founded on empiricism and lean thinking. Empiricism means deciding on what you observe and measure, not on assumptions.',
-        'Lean is the thinking behind the Toyota Production System: seeing value from the customer’s side and removing waste. Two ideas were taken over directly.\n\nFlow: letting work move smoothly, without piles in between. And pull: only starting new work when there is room, instead of pushing work into the chain. Kanban, the board system in topic 4, comes straight from Toyota’s pull system.',
-        'In their 2006 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
-        'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory leans on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
-        'Another difference: Lean in the factory wants less variation, because every product must be the same. In product development variation is partly the point: you are looking for something new. Standardising too much kills the discovery.\n\nWhat experts argue about: some call agile “Lean for IT”, others say that undersells the learning part. An honest line for a Lean manager: “Flow, pull and continuous improvement we take along; standard work and reducing variation work differently here.”',
+      parts: [
+        {
+          id: 'roots',
+          title: 'Roots in the factory',
+          teach: [
+            'Agile has roots in manufacturing. In 1986 Takeuchi and Nonaka wrote in Harvard Business Review about how companies including Honda, Canon and Fuji-Xerox developed products: not as a relay race in which each department passes the baton, but as a rugby team moving forward together. Jeff Sutherland took the name Scrum from it in the early nineties.\n\nThe 2020 Scrum Guide says it literally: Scrum is founded on empiricism and lean thinking. Empiricism means deciding on what you observe and measure, not on assumptions.',
+          ],
+          why: [
+            'A relay passes on the baton, but nobody feels they own the whole result. A team that moves together keeps aligning and learns from what it sees. That is the idea under Scrum.',
+          ],
+          simpler: [
+            'Think of a rowing crew in a boat. Everyone pulls at the same time and adapts to the stroke of the others. If someone rows out of rhythm, the whole boat feels it at once and corrects.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'flow',
+          title: 'Flow and pull',
+          teach: [
+            'Lean is the thinking behind the Toyota Production System: seeing value from the customer’s side and removing waste. Two ideas were taken over directly.\n\nFlow: letting work move smoothly, without piles in between. And pull: only starting new work when there is room, instead of pushing work into the chain. Kanban, a board system that makes work visible and keeps it flowing, comes straight from Toyota’s pull system.',
+          ],
+          why: [
+            'Piles of work behind a slow step make everything in them old and invisible. Starting only when there is room keeps the stream short and visible, and shows problems at the source.',
+          ],
+          simpler: [
+            'Think of an escalator at a station. People step on only when there is space and are carried up evenly. If everyone is pushed forward at once, a jam forms at the top and nobody gets ahead.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'waste',
+          title: 'Waste in software',
+          teach: [
+            'In their 2006 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
+          ],
+          why: [
+            'What has been made but not yet used earns nothing and ages. That holds for parts in a warehouse and just as much for code waiting to be tested while the requirements change.',
+          ],
+          simpler: [
+            'Think of a fridge full of groceries bought too early. The vegetables wilt before you cook them. The money is spent, but the meal is not there yet.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'kaizen',
+          title: 'Kaizen and the retrospective',
+          teach: [
+            'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory leans on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
+          ],
+          why: [
+            'Improving works best when the people doing the work turn the dials themselves. A factory has a fixed way of working to improve; in software the work changes each time, so it is more about collaboration.',
+          ],
+          simpler: [
+            'Think of a choir that discusses after each rehearsal what could be better. A choir with a fixed score mostly improves the performance. A choir that sings new songs every week mostly improves how it starts together and agrees.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'variation',
+          title: 'Variation: where Lean differs',
+          teach: [
+            'Another difference: Lean in the factory wants less variation, because every product must be the same. In product development variation is partly the point: you are looking for something new. Standardising too much kills the discovery.\n\nWhat experts argue about: some call agile “Lean for IT”, others say that undersells the learning part. An honest line for a Lean manager: “Flow, pull and continuous improvement we take along; standard work and reducing variation work differently here.”',
+          ],
+          why: [
+            'A factory only delivers good products if every item is the same, so variation is the enemy there. Whoever develops something new looks for difference and learns from what deviates. Too much standard kills that.',
+          ],
+          simpler: [
+            'Think of a bakery that bakes countless identical loaves: every deviating loaf is a mistake. A cook who invents a new dish deliberately tastes different versions and learns from what turns out different.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An IT team at a packaging manufacturer has 14 features “almost done”: written, but not tested or in use. You walk through a value stream with the team lead (all the steps from request to use).\n\nStep 1, inventory: those 14 features are partially done work. They deliver nothing and age, because requirements change while they wait.\n\nStep 2, waiting: each feature sits on average 3 weeks in the queue for the only tester. That is waiting, and the tester is the bottleneck: the step that sets the pace of the whole chain.',
+            ask: 'Which Lean measure do you propose first, and how would you translate it here?',
+            reveal: 'Pull and a limit on work in progress: no new features started while too many wait for the tester. Meanwhile developers help with testing, or automate tests, so the bottleneck is relieved. That is the same as in the factory: don’t build more stock for a machine that can’t keep up, help the bottleneck instead. A common slogan in Kanban circles sums it up: “stop starting, start finishing”.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An IT team at a packaging manufacturer has 14 features “almost done”: written, but not tested or in use. You walk through a value stream with the team lead (all the steps from request to use).\n\nStep 1, inventory: those 14 features are partially done work. They deliver nothing and age, because requirements change while they wait.\n\nStep 2, waiting: each feature sits on average 3 weeks in the queue for the only tester. That is waiting, and the tester is the bottleneck: the step that sets the pace of the whole chain.',
-        ask: 'Which Lean measure do you propose first, and how would you translate it here?',
-        reveal: 'Pull and a limit on work in progress: no new features started while too many wait for the tester. Meanwhile developers help with testing, or automate tests, so the bottleneck is relieved. That is the same as in the factory: don’t build more stock for a machine that can’t keep up, help the bottleneck instead. A common slogan in Kanban circles sums it up: “stop starting, start finishing”.',
-      },
       said: 'What you hear from a Lean manager: “Agile is just Lean in other words, isn’t it? Why do we need to learn new terms?”',
       recall: [
         {
@@ -294,26 +584,67 @@ export default {
           why: 'Like inventory it delivers nothing and ages, while it ties up money and attention.',
         },
         {
-          q: 'What is an honest difference between kaizen in the factory and a retrospective in a software team?',
+          q: 'A Lean manager asks whether a retrospective is just kaizen under another name. What is the honest answer?',
           options: [
             'Kaizen is for managers; the retrospective is for the team',
-            'There is no real difference, only the name',
+            'Yes, it is the same method under another name',
             'Kaizen builds on standard work; software has less fixed standard',
-            'A retrospective is only about technology',
+            'A retrospective is mostly about technology, kaizen about people',
           ],
           answer: 'Kaizen builds on standard work; software has less fixed standard',
           why: 'That is why a retrospective is more often about collaboration and agreements than about a fixed work method.',
         },
         {
-          q: 'What does pull mean?',
+          q: 'A software team only starts new work when there is room. Which Lean idea is that?',
           options: [
-            'Only starting new work when there is room',
-            'Pushing work into the chain as fast as possible',
-            'The customer pays up front',
-            'Making a new plan every week',
+            'Pull: the next step pulls work when there is room',
+            'Push: pushing work into the chain as soon as it arrives',
+            'Kaizen: continuous small improvements',
+            'Inventory: keeping a buffer of partially done work',
           ],
-          answer: 'Only starting new work when there is room',
+          answer: 'Pull: the next step pulls work when there is room',
           why: 'The next step pulls work when it has capacity. That prevents piles of half-done work.',
+        },
+        {
+          kind: 'all',
+          q: 'A Lean manager compares the factory with a software team. Which statements are true? Select all that apply.',
+          options: [
+            'In product development variation is partly the aim',
+            'A software team must reduce variation, because the products must be the same',
+            'Flow and pull appear in both',
+            'Kaizen and a retrospective work on the same fixed standard',
+            'Standard work decides as much in software as in the factory',
+          ],
+          answers: [
+            'In product development variation is partly the aim',
+            'Flow and pull appear in both',
+          ],
+          why: 'Lean and agile share flow and pull. The difference: in product development you look for something new, so variation is partly the aim and there is less standard work.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each Lean waste to its form in software.',
+          pairs: [
+            [
+              'Inventory',
+              'Partially done work: written but not yet in use',
+            ],
+            [
+              'Overproduction',
+              'Extra features nobody asked for',
+            ],
+            [
+              'Transport',
+              'Handoffs between people, where knowledge leaks away',
+            ],
+            [
+              'Waiting',
+              'Work standing in the queue for the next step',
+            ],
+          ],
+          why: 'The Poppendiecks translate the wastes of the factory to software: inventory becomes partially done work, overproduction extra features, transport handoffs, and waiting stays waiting.',
         },
       ],
       situation: {
@@ -379,28 +710,104 @@ export default {
           why: 'What has to happen and how is known and repeats 20 times. Short learning rounds add little there.',
         },
       ],
-      teach: [
-        'Agile helps most when a lot is uncertain: about what to make, because users only know when they see something, or about how, because the technology is new. Then short feedback loops pay for themselves.\n\nIf both are known, like replacing the same printer 20 times, a sequential plan is faster and clearer. Agile is then mostly extra meetings.',
-        'In manufacturing, software is often tied to hardware: a machine, a line, a building. You can’t remake hardware every two weeks; you order steel with months of lead time.\n\nSo many manufacturers work hybrid: a hybrid approach combines a plan with fixed milestones for the physical part with short iterations for the software. Often it hangs on a stage-gate process, in which the project goes through phases with a go/no-go decision at each gate.',
-        'A second limit is the contract. With a fixed price you agree a fixed scope and a fixed price up front. That clashes with the idea that scope moves.\n\nCommon solutions: a fixed price per iteration, or a fixed budget and fixed date with a flexible scope, with an agreed minimum that must be in. Ask every supplier who says agile: “What does the contract say when the scope changes?”',
-        'The best-known trap is agile theatre: the form without the substance. There are sprints, boards and daily stand-ups, but users see something only after a year, and the plan never changes because of what the team learns.\n\nSigns: the review is a slide presentation instead of working software; the “product owner” has no mandate; retrospectives produce the same points every time. Then you pay the cost of agile without the return.',
-        'What experts argue about: agile advocates say almost all knowledge work benefits from short loops; critics point out that in large organisations agile often turns into bureaucracy.\n\nQuestions that make you credible: “What don’t we know yet, the what or the how?” “Which part of this project can really be delivered in small pieces?” “When did our plan last change because of something a user said?”',
+      parts: [
+        {
+          id: 'when',
+          title: 'When agile pays off',
+          teach: [
+            'Agile helps most when a lot is uncertain: about what to make, because users only know when they see something, or about how, because the technology is new. Then short feedback loops pay for themselves.\n\nIf both are known, like replacing the same printer 20 times, a sequential plan is faster and clearer. Agile is then mostly extra meetings.',
+          ],
+          why: [
+            'Short feedback loops cost meetings. That only pays off when there is something to learn. If both the what and the how are known, every extra round only adds delay.',
+          ],
+          simpler: [
+            'Think of cooking a new recipe: you taste along the way and adjust. With a dish you have made countless times, you only take the pan off the heat when the time is up.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hardware, hybrid and stage-gate',
+          teach: [
+            'In manufacturing, software is often tied to hardware: a machine, a line, a building. You can’t remake hardware every two weeks; you order steel with months of lead time.\n\nSo many manufacturers work hybrid: a hybrid approach combines a plan with fixed milestones for the physical part with short iterations for the software. Often it hangs on a stage-gate process, in which the project goes through phases with a go/no-go decision at each gate.',
+          ],
+          why: [
+            'Steel with months of lead time cannot be reordered each round, so the physical part has a fixed plan. Software can change quickly. A hybrid approach gives each part the rhythm that fits its material.',
+          ],
+          simpler: [
+            'Think of building a house with a smart thermostat. The foundation and walls are drawn up in advance, because concrete cannot be moved. The settings of the thermostat you adjust again and again while living there.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'contract',
+          title: 'The contract',
+          teach: [
+            'A second limit is the contract. With a fixed price you agree a fixed scope and a fixed price up front. That clashes with the idea that scope moves.\n\nCommon solutions: a fixed price per iteration, or a fixed budget and fixed date with a flexible scope, with an agreed minimum that must be in. Ask every supplier who says agile: “What does the contract say when the scope changes?”',
+          ],
+          why: [
+            'A fixed price for a fixed scope promises certainty up front. Agile works because the scope moves with what the team learns. The two clash, so the contract must say what happens when the scope changes.',
+          ],
+          simpler: [
+            'Think of a taxi ride at a fixed price to an address that changes along the way. The driver wants a price up front, the passenger discovers a new address halfway. Without an agreement on what happens then, an argument follows.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'theatre',
+          title: 'Agile theatre',
+          teach: [
+            'The best-known trap is agile theatre: the form without the substance. There are sprints, boards and daily stand-ups, but users see something only after a year, and the plan never changes because of what the team learns.\n\nSigns: the review is a slide presentation instead of working software; the “product owner” has no mandate; retrospectives produce the same points every time. Then you pay the cost of agile without the return.',
+          ],
+          why: [
+            'The rituals of agile exist to learn from users. If users see nothing and the plan never changes, the rituals earn nothing and only cost time.',
+          ],
+          simpler: [
+            'Think of a stage play with beautiful scenery and costumes, but no audience in the hall. From the outside it looks like a performance, but nobody reacts, so there is nothing to learn from it.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'questions',
+          title: 'Questions and applying',
+          teach: [
+            'What experts argue about: agile advocates say almost all knowledge work benefits from short loops; critics point out that in large organisations agile often turns into bureaucracy.\n\nQuestions that make you credible: “What don’t we know yet, the what or the how?” “Which part of this project can really be delivered in small pieces?” “When did our plan last change because of something a user said?”',
+          ],
+          why: [
+            'Good questions expose where the uncertainty sits: in the what, in the how, or nowhere. With them you choose the approach per part of a project, instead of treating everything the same.',
+          ],
+          simpler: [
+            'Think of a toolbox with a hammer and a screwdriver. Whoever grabs only the hammer hammers in the screws too. Looking at the problem you have decides which tool fits.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A maker of packaging machines has three projects and the managing director wants “everything agile”.\n\nProject A: moving the ERP interface (ERP: the business system for orders, purchasing and finance) to a new version, with a fixed supplier and fixed interfaces. What and how are known: a sequential plan, with a clear cut-over date.\n\nProject B: an app for service engineers at customer sites that nobody has seen yet. The what is uncertain: agile, with two-week iterations and real service engineers in every review.',
+            ask: 'Project C is a new machine for a customer: frame and mechanics with a 16-week lead time, plus new control software. Which approach do you propose, and why?',
+            reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before ordering, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A maker of packaging machines has three projects and the managing director wants “everything agile”.\n\nProject A: moving the ERP interface (ERP: the business system for orders, purchasing and finance) to a new version, with a fixed supplier and fixed interfaces. What and how are known: a sequential plan, with a clear cut-over date.\n\nProject B: an app for service engineers at customer sites that nobody has seen yet. The what is uncertain: agile, with two-week iterations and real service engineers in every review.',
-        ask: 'Project C is a new machine for a customer: frame and mechanics with a 16-week lead time, plus new control software. Which approach do you propose, and why?',
-        reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before ordering, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
-      },
       said: 'What you hear from directors: “From now on we do everything agile, the new hall included.”',
       recall: [
         {
           q: 'When does agile deliver the most?',
           options: [
-            'When everything is known up front',
+            'When everything is known up front and nothing changes',
             'When a lot is uncertain about what you make or how',
             'When the contract fixes price and scope',
-            'When the team is large',
+            'When the team is large and has many agreements',
           ],
           answer: 'When a lot is uncertain about what you make or how',
           why: 'Short feedback loops pay off when you have to learn. With known work they are mostly extra meetings.',
@@ -430,13 +837,41 @@ export default {
         {
           q: 'A supplier wants to work agile for a fixed price and a fixed scope. What is the best question?',
           options: [
-            '“Can you do it cheaper if we drop the documentation?”',
-            '“How many developers will you put on it, and how senior?”',
+            '“Can you do it cheaper if we drop the documentation from the scope?”',
+            '“How many developers will you put on this scope, and how senior?”',
             '“Do you use Scrum or Kanban, and which tool?”',
             '“What does the contract say when the scope changes?”',
           ],
           answer: '“What does the contract say when the scope changes?”',
           why: 'Fixed scope and moving scope clash. The contract decides who then pays and decides.',
+        },
+        {
+          kind: 'order',
+          q: 'Put in order how you choose between a fixed plan and agile for a part of a project.',
+          items: [
+            'Ask what you do not know yet: the what or the how',
+            'See whether that part can be delivered in small pieces',
+            'Then choose a sequential plan, a hybrid approach or agile',
+          ],
+          why: 'First you decide what is uncertain, then whether it can be delivered in small pieces, and only then you choose the approach per part.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'A managing director wants “everything agile”. Which situations point to agile theatre? Select all that apply.',
+          options: [
+            'The sprints last two weeks',
+            'The review is a slide presentation instead of working software',
+            'Users get something to try after a few weeks',
+            'Retrospectives produce the same points again and again without change',
+            'The product owner decides the order of the work',
+          ],
+          answers: [
+            'The review is a slide presentation instead of working software',
+            'Retrospectives produce the same points again and again without change',
+          ],
+          why: 'Theatre is the form without the substance: a review without working software and retrospectives without consequences. Short sprints, letting users try early and a product owner who decides are real agile.',
         },
       ],
       situation: {
