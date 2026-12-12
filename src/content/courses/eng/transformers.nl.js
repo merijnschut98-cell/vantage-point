@@ -148,8 +148,8 @@ export default {
         {
           q: 'Klanten aan het eind van een lange LS-kabel melden op winteravonden een te lage spanning. De aftakschakelaar van het station staat in de middenstand. Wat is de beste eerste stap?',
           kind: 'best',
-          options: ['De winterspanning aan het verre eind meten en daarna één stap hoger plannen, met bericht aan de klanten van het station', 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet', 'De transformator vervangen door de volgende maat groter, zodat de spanning stijgt', 'De klanten vragen op winteravonden minder stroom te gebruiken'],
-          answer: 'De winterspanning aan het verre eind meten en daarna één stap hoger plannen, met bericht aan de klanten van het station',
+          options: ['De winterspanning aan het verre eind meten en dan één stap hoger plannen, met bericht aan de klanten', 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet', 'De transformator vervangen door de volgende maat groter, zodat de spanning stijgt', 'De klanten vragen op winteravonden minder stroom te gebruiken'],
+          answer: 'De winterspanning aan het verre eind meten en dan één stap hoger plannen, met bericht aan de klanten',
           close: 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet',
           why: 'Een aftakking zonder belasting (off-load) kan alleen verzet worden als de transformator uit staat, dus elke klant van het station krijgt een korte geplande onderbreking. Meet eerst, zodat de stap omhoog geen zomerprobleem veroorzaakt, en plan het werk met bericht vooraf.',
         },
@@ -272,8 +272,8 @@ export default {
       recall: [
         {
           q: 'Een station krijgt een transformator van 1.000 kVA in plaats van 400 kVA, allebei op 400 V. Wat verandert er voor het LS-rek?',
-          options: ['De nominale LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen', 'Niets, want het rek wordt gekozen aan de MS-kant', 'De LS-spanning is tweeënhalf keer zo hoog', 'Het rek voert minder stroom, omdat het vermogen over meer straatkabels wordt verdeeld'],
-          answer: 'De nominale LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen',
+          options: ['De LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen', 'Niets, want het rek wordt gekozen aan de MS-kant van het station', 'De LS-spanning is tweeënhalf keer zo hoog, want het vermogen is groter', 'Het rek voert minder stroom, omdat het vermogen over meer straatkabels wordt verdeeld'],
+          answer: 'De LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen',
           hint: 'Zelfde spanning, meer vermogen: de stroom stijgt evenredig met het vermogen.',
           why: 'Bij dezelfde spanning volgt de stroom het vermogen: 1.000 kVA geeft zo’n 1.440 A aan de LS-kant, ruim twee keer zoveel als een transformator van 400 kVA (zo’n 577 A).',
         },
@@ -658,8 +658,8 @@ export default {
         {
           q: 'Een collega stelt voor om op een lange LS-kabel vol zonnepanelen alle omvormers op Q(U)-regeling te zetten in plaats van de kabel te verzwaren. Wat is de beste reactie?',
           kind: 'best',
-          options: ['Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken het na voor je de verzwaring schrapt', 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef', 'Niet doen: omvormers mogen op laagspanning geen blindvermogen opnemen', 'Zet liever de aftakschakelaar van het station twee stappen lager'],
-          answer: 'Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken het na voor je de verzwaring schrapt',
+          options: ['Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na', 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef', 'Niet doen: omvormers mogen op laagspanning geen blindvermogen opnemen', 'Zet liever de aftakschakelaar van het station twee stappen lager'],
+          answer: 'Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken eerst na',
           close: 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef',
           why: 'Q(U) helpt wat, maar LS-kabels zijn vooral weerstand, dus blindvermogen verlaagt de spanning daar maar beperkt en geeft extra stroom en verliezen. Een zomer afwachten kan, maar zonder berekening weet je niet of het genoeg is. Twee aftakstappen lager brengt de winteravond onder de band.',
         },
@@ -826,8 +826,8 @@ export default {
         {
           q: 'Een netbeheerder wil 30.000 gesloten netstationtransformatoren op vervanging rangschikken. Olie bemonsteren is niet praktisch. Wat is de beste basis voor de ranglijst?',
           kind: 'best',
-          options: ['Leeftijd, de uren boven het vermogen uit gemeten belasting en storingsdata van hetzelfde type', 'De leeftijd van de transformator, want de oudste faalt het eerst', 'De kleur van de olie in het kijkglas', 'Het jaar waarin het station voor het laatst geverfd is'],
-          answer: 'Leeftijd, de uren boven het vermogen uit gemeten belasting en storingsdata van hetzelfde type',
+          options: ['Leeftijd, uren boven het vermogen uit gemeten belasting en storingsdata van het type', 'De leeftijd van de transformator, want de oudste faalt het eerst', 'De kleur van de olie in het kijkglas van de transformator', 'Het jaar waarin het station voor het laatst geverfd is'],
+          answer: 'Leeftijd, uren boven het vermogen uit gemeten belasting en storingsdata van het type',
           close: 'De leeftijd van de transformator, want de oudste faalt het eerst',
           why: 'Gesloten units worden zelden bemonsterd, dus netbeheerders beslissen op leeftijd, gemeten belasting en storingsdata. Leeftijd alleen is de typische fout: ze negeert hoe heet de transformator echt gedraaid heeft.',
         },
@@ -986,8 +986,8 @@ export default {
         },
         {
           q: 'Welke data heb je nodig om een belastingprofiel om te rekenen naar hotspot en veroudering?',
-          options: ['De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolietemperatuur', 'De aanschafprijs en het bouwjaar van de transformator', 'Het aantal klanten op het station en hun hoofdzekeringen', 'De schakelgroep en de kortsluitspanning op het typeplaatje'],
-          answer: 'De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolietemperatuur',
+          options: ['De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolie', 'De aanschafprijs en het bouwjaar van de transformator', 'Het aantal klanten op het station en hun hoofdzekeringen', 'De schakelgroep en de kortsluitspanning op het typeplaatje'],
+          answer: 'De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolie',
           why: 'Een thermisch model heeft de belasting per kwartier, de omgevingstemperatuur en liefst de topolietemperatuur nodig. Netstationmonitoring en slimme meters leveren dat nu voor veel stations.',
         },
       ],
@@ -1120,8 +1120,8 @@ export default {
         },
         {
           q: 'Acetyleen in de olie van een transformator stijgt in twee maanden van 2 naar 8 ppm. Hoe beoordeel je dat?',
-          options: ['Als een snelle stijging voor acetyleen, reden om in actie te komen ook al is het niveau nog laag', 'Als normaal, want 8 ppm ligt onder het alarmniveau', 'Als een bemonsteringsfout, want niveaus kunnen niet zo snel stijgen', 'Als verouderend papier, want acetyleen komt van cellulose'],
-          answer: 'Als een snelle stijging voor acetyleen, reden om in actie te komen ook al is het niveau nog laag',
+          options: ['Als een snelle stijging voor acetyleen, dus actie ook al is het niveau laag', 'Als normaal, want 8 ppm ligt onder het alarmniveau', 'Als een bemonsteringsfout, want niveaus kunnen niet zo snel stijgen', 'Als verouderend papier, want acetyleen komt van cellulose'],
+          answer: 'Als een snelle stijging voor acetyleen, dus actie ook al is het niveau laag',
           hint: 'Denk aan hoe snel het stijgt, niet alleen hoe hoog het is.',
           why: 'De toenamesnelheid telt net zo zwaar als het niveau: een verviervoudiging in twee maanden laat een actieve fout zien, en acetyleen wijst op vlambogen.',
         },
@@ -1164,8 +1164,8 @@ export default {
         {
           q: 'Een transformator van 40 jaar heeft schone gaswaarden, maar de furaananalyse wijst op een DP van zo’n 250. Wat is de beste conclusie voor de beheerder?',
           kind: 'best',
-          options: ['Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand', 'Het papier is bijna op: plan vervanging en beperk zware belasting, want een kortsluiting kan het brosse papier laten scheuren', 'Droog de olie, dan herstelt het papier zich vanzelf', 'Vertrouw op de Duvaldriehoek, want furanen zeggen weinig over de restlevensduur'],
-          answer: 'Het papier is bijna op: plan vervanging en beperk zware belasting, want een kortsluiting kan het brosse papier laten scheuren',
+          options: ['Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand', 'Het papier is bijna op: plan vervanging en beperk zware belasting, want brosse papier scheurt bij kortsluiting', 'Droog de olie, dan herstelt het papier zich vanzelf', 'Vertrouw op de Duvaldriehoek, want furanen zeggen weinig over de restlevensduur'],
+          answer: 'Het papier is bijna op: plan vervanging en beperk zware belasting, want brosse papier scheurt bij kortsluiting',
           close: 'Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand',
           why: 'Een DP rond 250 ligt dicht bij het einde, rond 200, waar papier bros wordt. Gassen zeggen iets over actieve fouten, niet over hoe ver het papier is afgebroken. Olie drogen remt de veroudering, maar maakt de ketens in het papier niet weer lang.',
         },
@@ -1679,8 +1679,8 @@ export default {
         {
           q: 'Een MS-ring draait na een storing al drie dagen zonder reserve, omdat de reparatie wacht op een vergunning. Wat is de beste stap voor de bedrijfsvoering?',
           kind: 'best',
-          options: ['Wachten: de klanten hebben weer stroom, dus er is geen haast', 'De ring weer sluiten via het beschadigde stuk, zodat er weer reserve is', 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan klaar voor een tweede storing', 'De klanten op die ring een brief sturen over mogelijke onderbrekingen'],
-          answer: 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan klaar voor een tweede storing',
+          options: ['Wachten: de klanten hebben weer stroom, dus er is geen haast', 'De ring weer sluiten via het beschadigde stuk, zodat er weer reserve is', 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan voor een tweede storing', 'De klanten op die ring een brief sturen over mogelijke onderbrekingen'],
+          answer: 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan voor een tweede storing',
           close: 'Wachten: de klanten hebben weer stroom, dus er is geen haast',
           why: 'Zonder reserve geeft een tweede storing een lange onderbreking, dus de reparatie verdient voorrang en extra schakelwerk op die ring kan beter wachten. Klanten hebben weer stroom, maar het risico is hoger dan normaal. Een beschadigd stuk inschakelen kan meteen een nieuwe kortsluiting geven.',
         },
@@ -2138,12 +2138,12 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er twee dagen. Het gaat om de achttien weken eromheen.”',
       recall: [
         {
-          q: 'Aanvraag 2 weken, ontwerp 3 weken, werkvoorbereiding 8 weken, wachten op een ploeg 4 weken, na elkaar. Wat is de totale doorlooptijd, in weken?',
+          q: 'Een school vraagt een aansluiting aan: behandeling 1 week, ontwerp 4 weken, vergunning 9 weken, uitvoering 3 weken, na elkaar. Wat is de totale doorlooptijd, in weken?',
           number: 17,
           tolerance: 0.5,
           unit: 'weken',
           hint: 'De stappen lopen na elkaar, dus tel hun weken op.',
-          why: '2 + 3 + 8 + 4 = 17 weken.',
+          why: '1 + 4 + 9 + 3 = 17 weken.',
         },
         {
           q: 'Hoe wordt een kleine aansluiting tot 3 × 80 A meestal aangesloten?',
@@ -2191,8 +2191,8 @@ export default {
         {
           q: 'Een klant met een kleine zakelijke aansluiting zegt dat de netbeheerder wettelijk binnen 18 weken moet leveren. Wat is het beste antwoord?',
           kind: 'best',
-          options: ['Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen', 'Die vaste termijn is in 2025 geschrapt; de wet vraagt nu een redelijke termijn, en bij congestie mag het langer duren', 'Dat klopt: 18 weken geldt voor kleine en grote aansluitingen', 'Er geldt helemaal geen termijn meer voor de netbeheerder'],
-          answer: 'Die vaste termijn is in 2025 geschrapt; de wet vraagt nu een redelijke termijn, en bij congestie mag het langer duren',
+          options: ['Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen', 'De vaste termijn is in 2025 geschrapt; nu geldt een redelijke termijn, bij congestie ook langer', 'Dat klopt: 18 weken geldt voor kleine en grote aansluitingen', 'Er geldt helemaal geen termijn meer voor de netbeheerder'],
+          answer: 'De vaste termijn is in 2025 geschrapt; nu geldt een redelijke termijn, bij congestie ook langer',
           close: 'Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen',
           why: 'De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt. Voor kleine aansluitingen vraagt de wet nu een redelijke termijn; grote aansluitingen hebben de ACM-termijnen van 26 en 52 weken. Een termijn is er dus nog wel, alleen geen vaste.',
         },
@@ -2362,8 +2362,8 @@ export default {
         {
           q: 'Een projectleider vraagt voor een krappe binnenstadslocatie een kleiner station dan de standaard. Wat is de beste reactie?',
           kind: 'best',
-          options: ['Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet', 'Weigeren: een standaard staat geen afwijkingen toe', 'De afwijking laten aanvragen via het uitzonderingsproces, met de reden, zodat ze wordt goedgekeurd en vastgelegd', 'De monteurs ter plaatse een passende oplossing laten bedenken'],
-          answer: 'De afwijking laten aanvragen via het uitzonderingsproces, met de reden, zodat ze wordt goedgekeurd en vastgelegd',
+          options: ['Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet', 'Weigeren: een standaard staat geen afwijkingen toe', 'De afwijking laten aanvragen via het uitzonderingsproces, met reden, en vastleggen', 'De monteurs ter plaatse een passende oplossing laten bedenken'],
+          answer: 'De afwijking laten aanvragen via het uitzonderingsproces, met reden, en vastleggen',
           close: 'Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet',
           why: 'Een krappe locatie kan een echte uitzondering zijn, maar die loopt via het proces: aanvragen, goedkeuren en vastleggen met de reden. Zo blijft zichtbaar hoe vaak de standaard niet past. Zonder proces wordt elke binnenstad een ontwerp op maat.',
         },
@@ -2651,8 +2651,8 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder heeft duizenden netstations uit de jaren zestig en zeventig. Waarom is elk jaar het aantal stations gedeeld door de gemiddelde levensduur vervangen niet genoeg?',
-          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Nieuwe stations gaan korter mee, dus de gemiddelde levensduur daalt'],
-          answer: 'De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt',
+          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde jaren aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Nieuwe stations gaan korter mee, dus de gemiddelde levensduur daalt'],
+          answer: 'De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde jaren aan de beurt',
           hint: 'Kijk naar hoeveel assets er per jaar geplaatst zijn.',
           why: 'In een evenwichtssituatie vervang je per jaar het aantal stations gedeeld door de gemiddelde levensduur, maar de leeftijdsopbouw heeft een grote bult uit de jaren zestig en zeventig, dus in sommige jaren komen veel meer stations aan de beurt dan het gemiddelde.',
         },

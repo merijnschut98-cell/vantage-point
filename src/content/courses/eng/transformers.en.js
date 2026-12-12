@@ -148,8 +148,8 @@ export default {
         {
           q: 'Customers at the end of a long LV cable report low voltage on winter evenings. The station’s off-load tap is in the middle position. What is the best first step?',
           kind: 'best',
-          options: ['Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station', 'Move the tap one step now: it is a two-minute job and customers will not notice', 'Replace the transformer by the next larger size, so the voltage rises', 'Ask the customers to use less power on winter evenings'],
-          answer: 'Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station',
+          options: ['Measure the winter voltage at the far end, then plan one tap step up with notice to customers', 'Move the tap one step now: it is a two-minute job and customers will not notice', 'Replace the transformer by the next larger size, so the voltage rises', 'Ask the customers to use less power on winter evenings'],
+          answer: 'Measure the winter voltage at the far end, then plan one tap step up with notice to customers',
           close: 'Move the tap one step now: it is a two-minute job and customers will not notice',
           why: 'An off-load tap can only be moved with the transformer switched off, so every customer on the station gets a short planned outage. Measure first, so the step up does not cause a summer problem, and plan the work with notice.',
         },
@@ -272,8 +272,8 @@ export default {
       recall: [
         {
           q: 'A station gets a 1,000 kVA transformer instead of a 400 kVA one, both at 400 V. What changes for the LV rack?',
-          options: ['Its rated LV current is about two and a half times higher, so cables and fuses must carry more', 'Nothing, because the rack is chosen on the MV side', 'The LV voltage is two and a half times higher', 'The rack carries less current, since the power is shared by more street cables'],
-          answer: 'Its rated LV current is about two and a half times higher, so cables and fuses must carry more',
+          options: ['Its LV current is about two and a half times higher, so cables and fuses must carry more', 'Nothing, because the rack is chosen on the MV side of the station', 'The LV voltage is two and a half times higher, as the power is larger', 'The rack carries less current, since the power is shared by more street cables'],
+          answer: 'Its LV current is about two and a half times higher, so cables and fuses must carry more',
           hint: 'Same voltage, more power: the current rises in step with the power.',
           why: 'At the same voltage the current follows the power: 1,000 kVA gives about 1,440 A on the LV side, more than twice that of a 400 kVA unit (about 577 A).',
         },
@@ -658,8 +658,8 @@ export default {
         {
           q: 'A colleague proposes putting all inverters on a long LV cable full of solar panels on Q(U) control instead of reinforcing the cable. What is the best reply?',
           kind: 'best',
-          options: ['It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
-          answer: 'It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement',
+          options: ['It damps part of the rise, but on LV cables reactive power helps little; check first', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
+          answer: 'It damps part of the rise, but on LV cables reactive power helps little; check first',
           close: 'Do it now and see after one summer whether the voltage stayed in the band',
           why: 'Q(U) helps a little, but LV cables are mostly resistance, so reactive power lowers the voltage there only a little and adds current and losses. Waiting a summer is possible, but without the numbers you do not know whether it is enough. Two tap steps lower pushes the winter evening below the band.',
         },
@@ -826,8 +826,8 @@ export default {
         {
           q: 'A grid operator wants to rank 30,000 sealed secondary substation transformers for replacement. Taking oil samples is not practical. What is the best basis for the ranking?',
           kind: 'best',
-          options: ['Age, the hours above rating from measured load, and failure data of the same type', 'The age of the unit, since the oldest units fail first', 'The oil colour in the sight glass of the transformer', 'The year the substation was last painted'],
-          answer: 'Age, the hours above rating from measured load, and failure data of the same type',
+          options: ['Age, hours above rating from measured load, and failure data of the type', 'The age of the unit, since the oldest units fail first', 'The oil colour in the sight glass of the transformer', 'The year the substation was last painted and cleaned'],
+          answer: 'Age, hours above rating from measured load, and failure data of the type',
           close: 'The age of the unit, since the oldest units fail first',
           why: 'Sealed units are rarely sampled, so operators decide from age, measured load and failure data. Age alone is the typical failure: it ignores how hot the unit has actually run.',
         },
@@ -986,8 +986,8 @@ export default {
         },
         {
           q: 'Which data do you need to turn a load profile into hot spot and ageing?',
-          options: ['The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature', 'The purchase price and the year of manufacture of the transformer', 'The number of customers on the station and their main fuses', 'The vector group and the short-circuit impedance on the nameplate'],
-          answer: 'The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature',
+          options: ['The load per quarter hour and the ambient temperature, ideally also the top oil', 'The purchase price and the year of manufacture of the transformer', 'The number of customers on the station and their main fuses', 'The vector group and the short-circuit impedance on the nameplate'],
+          answer: 'The load per quarter hour and the ambient temperature, ideally also the top oil',
           why: 'A thermal model needs the load per quarter of an hour, the ambient temperature and ideally the top-oil temperature. Station monitoring and smart meters now give this for many stations.',
         },
       ],
@@ -1120,8 +1120,8 @@ export default {
         },
         {
           q: 'Acetylene in a transformer’s oil rises from 2 to 8 ppm over two months. How do you judge that?',
-          options: ['As a fast rise for acetylene, which calls for action even though the level is still low', 'As normal, because 8 ppm is under the alarm level', 'As a sampling error, because levels cannot rise that fast', 'As ageing paper, because acetylene comes from cellulose'],
-          answer: 'As a fast rise for acetylene, which calls for action even though the level is still low',
+          options: ['As a fast rise for acetylene, so act even though the level is still low', 'As normal, because 8 ppm is under the alarm level', 'As a sampling error, because levels cannot rise that fast', 'As ageing paper, because acetylene comes from cellulose'],
+          answer: 'As a fast rise for acetylene, so act even though the level is still low',
           hint: 'Think about how fast it rises, not only how high it is.',
           why: 'The rate of change matters as much as the level: a fourfold rise in two months shows an active fault, and acetylene points to arcing.',
         },
@@ -1164,8 +1164,8 @@ export default {
         {
           q: 'A 40-year-old transformer has clean gas values, but the furan analysis points to a DP of about 250. What is the best conclusion for the asset manager?',
           kind: 'best',
-          options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper', 'Dry the oil, and the paper will recover by itself', 'Rely on the Duval triangle, because furans say little about remaining life'],
-          answer: 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper',
+          options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading, as brittle paper tears in a fault', 'Dry the oil, and the paper will recover by itself', 'Rely on the Duval triangle, because furans say little about remaining life'],
+          answer: 'The paper is nearly worn out: plan replacement and limit heavy loading, as brittle paper tears in a fault',
           close: 'Keep sampling once a year: without rising gases nothing is wrong yet',
           why: 'A DP around 250 is close to the end, around 200, where paper turns brittle. Gases speak about active faults, not about how far the paper has broken down. Drying the oil slows ageing, but does not make the chains in the paper long again.',
         },
@@ -1679,8 +1679,8 @@ export default {
         {
           q: 'After a fault, an MV ring has run without a backup for three days because the repair is waiting for a permit. What is the best step for operations?',
           kind: 'best',
-          options: ['Wait: the customers have power again, so there is no hurry', 'Close the ring again through the damaged section, so there is a backup again', 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault', 'Send the customers on that ring a letter about possible outages'],
-          answer: 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault',
+          options: ['Wait: the customers have power again, so there is no hurry', 'Close the ring again through the damaged section, so there is a backup again', 'Give the repair priority and postpone planned work on that ring, with a plan for a second fault', 'Send the customers on that ring a letter about possible outages'],
+          answer: 'Give the repair priority and postpone planned work on that ring, with a plan for a second fault',
           close: 'Wait: the customers have power again, so there is no hurry',
           why: 'Without a backup a second fault means a long outage, so the repair deserves priority and extra switching on that ring is better postponed. Customers have power again, but the risk is higher than normal. Switching in a damaged section can cause a new short circuit at once.',
         },
@@ -1855,8 +1855,8 @@ export default {
         {
           q: 'The failure figures show that one joint type from 2005 to 2009 fails three times as often as the rest. What is the best approach?',
           kind: 'best',
-          options: ['Replace joints of that type whenever one fails', 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give', 'Replace the cables from those years, starting with the oldest', 'Wait until the failure rate of the whole network rises'],
-          answer: 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give',
+          options: ['Replace joints of that type whenever one fails', 'Find where that joint type lies and tackle it as a campaign, in PD-measurement order', 'Replace the cables from those years, starting with the oldest', 'Wait until the failure rate of the whole network rises'],
+          answer: 'Find where that joint type lies and tackle it as a campaign, in PD-measurement order',
           close: 'Replace joints of that type whenever one fails',
           why: 'A joint type that keeps coming back is a type problem, so you find every one and tackle them in one campaign, in order of risk. Waiting for one to fail costs an outage and an emergency job each time. Replacing whole cables is costly when the joint is the problem.',
         },
@@ -2138,12 +2138,12 @@ export default {
       said: 'What engineers say: “The crew is there two days. It’s the eighteen weeks around it we need to talk about.”',
       recall: [
         {
-          q: 'Request 2 weeks, design 3 weeks, work preparation 8 weeks, waiting for a crew 4 weeks, one after the other. What is the total lead time, in weeks?',
+          q: 'A school applies for a connection: handling 1 week, design 4 weeks, permit 9 weeks, construction 3 weeks, one after the other. What is the total lead time, in weeks?',
           number: 17,
           tolerance: 0.5,
           unit: 'weeks',
           hint: 'The steps run one after the other, so add up their weeks.',
-          why: '2 + 3 + 8 + 4 = 17 weeks.',
+          why: '1 + 4 + 9 + 3 = 17 weeks.',
         },
         {
           q: 'How does a small connection up to 3 × 80 A usually connect?',
@@ -2191,8 +2191,8 @@ export default {
         {
           q: 'A customer with a small business connection says the grid operator must legally deliver within 18 weeks. What is the best answer?',
           kind: 'best',
-          options: ['That still holds for small connections; large connections now have ACM terms', 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer', 'That is right: 18 weeks applies to small and large connections', 'The grid operator no longer has any term to meet'],
-          answer: 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer',
+          options: ['That still holds for small connections; large connections now have ACM terms', 'That fixed term was dropped in 2025; a reasonable term applies now, longer with congestion', 'That is right: 18 weeks applies to small and large connections', 'The grid operator no longer has any term to meet'],
+          answer: 'That fixed term was dropped in 2025; a reasonable term applies now, longer with congestion',
           close: 'That still holds for small connections; large connections now have ACM terms',
           why: 'The fixed legal term of 18 weeks was dropped in February 2025. For small connections the law now asks for a reasonable term; large connections have the ACM terms of 26 and 52 weeks. So there is still a term, just not a fixed one.',
         },
@@ -2362,8 +2362,8 @@ export default {
         {
           q: 'A project lead asks for a smaller station than the standard for a cramped city-centre site. What is the best response?',
           kind: 'best',
-          options: ['Approve it: city centres are special, so the standard does not apply there', 'Refuse: a standard allows no deviations', 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded', 'Let the fitters work out a fitting solution on site'],
-          answer: 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded',
+          options: ['Approve it: city centres are special, so the standard does not apply there', 'Refuse: a standard allows no deviations', 'Have the deviation requested through the exception process, with the reason, and recorded', 'Let the fitters work out a fitting solution on site'],
+          answer: 'Have the deviation requested through the exception process, with the reason, and recorded',
           close: 'Approve it: city centres are special, so the standard does not apply there',
           why: 'A cramped site can be a real exception, but it goes through the process: request, approve and record it with the reason. That keeps visible how often the standard does not fit. Without a process every city centre becomes a custom design.',
         },
@@ -2651,8 +2651,8 @@ export default {
       recall: [
         {
           q: 'An operator has thousands of secondary substations built in the 1960s and 1970s. Why is replacing the fleet size divided by the average life each year not enough?',
-          options: ['The age profile has a hump, so many units come due in the same few years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'New stations wear out sooner, so the average lifetime is falling'],
-          answer: 'The age profile has a hump, so many units come due in the same few years',
+          options: ['The age profile has a hump, so many units come due in the same years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'New stations wear out sooner, so the average lifetime is falling'],
+          answer: 'The age profile has a hump, so many units come due in the same years',
           hint: 'Look at how many assets were installed in each year.',
           why: 'In a steady state you replace the fleet size divided by the average life each year, but the age profile has a big hump from the 1960s and 1970s, so far more units come due in some years than the average.',
         },
