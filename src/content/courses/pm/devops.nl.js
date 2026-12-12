@@ -916,18 +916,6 @@ export default {
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA meet vier sleutels: deployfrequentie en doorlooptijd voor snelheid, faalpercentage en hersteltijd voor stabiliteit, en bij de beste teams gaan ze samen.',
-      pictures: [
-        {
-          id: 'pm.devops.fourkeys.keys',
-          after: 3,
-          alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.',
-        },
-        {
-          id: 'pm.devops.fourkeys.plant',
-          after: 'example',
-          alt: 'Vier cijfers van een snoepfabriek: 2 deploys per week, 6 werkdagen doorlooptijd, 25% faalpercentage en herstel na 1 en 3 uur.',
-        },
-      ],
       title: 'DORA: de vier sleutelmetingen',
       pre: [
         {
@@ -936,31 +924,119 @@ export default {
             'Snelheid gaat meestal ten koste van stabiliteit',
             'Stabiliteit komt pas als een team eerst een tijd langzamer gaat',
             'De beste teams zijn snel én stabiel, die gaan vaak samen',
-            'Er is geen verband: elk team kiest zijn eigen balans',
+            'Er is geen verband: teams kiezen hun eigen balans',
           ],
           answer: 'De beste teams zijn snel én stabiel, die gaan vaak samen',
           why: 'Een van de bekendste uitkomsten van DORA: teams die vaak en in kleine stappen opleveren, hebben ook minder en kortere storingen.',
         },
       ],
-      teach: [
-        'DORA staat voor DevOps Research and Assessment: een onderzoeksprogramma dat sinds 2014 jaarlijks duizenden IT-professionals ondervraagt. Nicole Forsgren, Jez Humble en Gene Kim vatten de eerste jaren samen in het boek Accelerate (2018). Sinds eind 2018 hoort DORA bij Google Cloud.\n\nDe jaarlijkse uitkomst heet het State of DevOps-rapport. De bekendste bijdrage zijn een paar metingen die laten zien hoe goed een team software levert.',
-        'Twee metingen gaan over snelheid. Deployfrequentie (deployment frequency): hoe vaak een team een nieuwe versie in productie zet, de echte systemen die gebruikers gebruiken. Bijvoorbeeld drie keer per dag, of één keer per maand.\n\nDoorlooptijd van een wijziging (change lead time): hoe lang het duurt van een commit, een opgeslagen wijziging in versiebeheer, tot die wijziging in productie draait. Dat is het deel van de keten dat het team zelf in de hand heeft.',
-        'Twee metingen gaan over stabiliteit. Faalpercentage van wijzigingen (change fail rate): het aandeel van de deploys dat direct ingrijpen nodig heeft, bijvoorbeeld terugdraaien of een spoedreparatie.\n\nHersteltijd na een mislukte deploy (failed deployment recovery time): hoe lang het duurt om te herstellen als een deploy misgaat. Tot 2023 heette die meting MTTR (mean time to restore); DORA beperkte hem toen tot storingen door een eigen wijziging, niet door bijvoorbeeld een stroomstoring in het datacenter.',
-        'Samen heten ze vaak de vier sleutels (four keys). De kern van DORA: de beste teams scoren op alle vier goed. Snelheid en stabiliteit zijn geen ruil, maar gaan samen, omdat kleine wijzigingen makkelijker te testen en te herstellen zijn.\n\nVoor jou als Lean-consultant: de doorlooptijd lijkt op doorlooptijd in een waardestroom, en het faalpercentage op first pass yield, het deel dat in één keer goed is, maar dan omgekeerd.',
-        'Wat je in de praktijk hoort: “Wij deployen maar één keer per kwartaal, want dan gaat er minder mis.” DORA laat zien dat het vaak andersom is: zeldzame, grote deploys gaan vaker mis en herstellen duurt langer.\n\nEen scherpe vraag aan een IT-team: “Hoe vaak zetten jullie iets in productie, en hoe vaak moet je daarna direct ingrijpen?” Weet niemand het antwoord, dan wordt er nog niet gemeten.',
+      parts: [
+        {
+          id: 'dora',
+          title: 'Wat DORA is',
+          teach: [
+            'DORA staat voor DevOps Research and Assessment: een onderzoeksprogramma dat sinds 2014 jaarlijks duizenden IT-professionals ondervraagt. Nicole Forsgren, Jez Humble en Gene Kim vatten de eerste jaren samen in het boek Accelerate (2018). Sinds eind 2018 hoort DORA bij Google Cloud.\n\nDe jaarlijkse uitkomst heet het State of DevOps-rapport. De bekendste bijdrage zijn een paar metingen die laten zien hoe goed een team software levert.',
+          ],
+          why: [
+            'Zonder onderzoek weet je niet welke werkwijzen echt bij goede resultaten horen. DORA vraagt elk jaar veel teams hoe ze werken en wat ze opleveren, en zoekt wat daar samenhangt.',
+          ],
+          simpler: [
+            'Denk aan een tuinvereniging die elk jaar alle leden vraagt hoe ze hun tomaten verzorgen en hoeveel ze oogsten. Na jaren zie je welke gewoonten bij een goede oogst horen. Het jaaroverzicht is het rapport.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'speed',
+          title: 'Twee sleutels voor snelheid',
+          teach: [
+            'Twee metingen gaan over snelheid. Deployfrequentie (deployment frequency): hoe vaak een team een nieuwe versie in productie zet, de echte systemen die gebruikers gebruiken. Bijvoorbeeld drie keer per dag, of één keer per maand.\n\nDoorlooptijd van een wijziging (change lead time): hoe lang het duurt van een commit, een opgeslagen wijziging in versiebeheer, tot die wijziging in productie draait. Dat is het deel van de keten dat het team zelf in de hand heeft.',
+          ],
+          why: [
+            'Snelheid laat zien hoe vaak en hoe snel waarde bij gebruikers komt. De doorlooptijd begint bij de commit, omdat het team dat deel van de keten zelf in de hand heeft.',
+          ],
+          simpler: [
+            'Denk aan een bezorgdienst: hoe vaak per dag vertrekt er een bus, en hoeveel tijd zit er tussen inladen en afleveren? Het eerste is de frequentie, het tweede de doorlooptijd.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'stable',
+          title: 'Twee sleutels voor stabiliteit',
+          teach: [
+            'Twee metingen gaan over stabiliteit. Faalpercentage van wijzigingen (change fail rate): het aandeel van de deploys dat direct ingrijpen nodig heeft, bijvoorbeeld terugdraaien of een spoedreparatie.\n\nHersteltijd na een mislukte deploy (failed deployment recovery time): hoe lang het duurt om te herstellen als een deploy misgaat. Tot 2023 heette die meting MTTR (mean time to restore); DORA beperkte hem toen tot storingen door een eigen wijziging, niet door bijvoorbeeld een stroomstoring in het datacenter. Nieuwere rapporten rekenen hersteltijd bij de doorvoer.',
+          ],
+          why: [
+            'Een snelle levering is weinig waard als hij vaak kapotgaat of lang kapot blijft. Het faalpercentage telt hoe vaak het misgaat, de hersteltijd hoe lang het duurt voor het weer werkt.',
+          ],
+          simpler: [
+            'Denk aan een lift in een flat: hoe vaak staat hij stil, en hoe lang duurt het voor de monteur hem weer aan de praat heeft? Het eerste zegt hoe vaak, het tweede hoe lang.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'together',
+          title: 'De vier sleutels samen',
+          teach: [
+            'Samen heten ze vaak de vier sleutels (four keys). De kern van DORA: de beste teams scoren op alle vier goed. Snelheid en stabiliteit zijn geen ruil, maar gaan samen, omdat kleine wijzigingen makkelijker te testen en te herstellen zijn.\n\nVoor jou als Lean-consultant: de doorlooptijd lijkt op doorlooptijd in een waardestroom, en het faalpercentage op first pass yield, het deel dat in één keer goed is, maar dan omgekeerd.',
+          ],
+          why: [
+            'Een kleine wijziging is makkelijk te testen en terug te draaien, dus er gaat weinig mis en het herstel is snel. Daarom versterken snelheid en stabiliteit elkaar.',
+          ],
+          simpler: [
+            'Denk aan een vrachtschip dat met kleine ladingen vaak vaart: elke lading is snel gecontroleerd en bij schade is er weinig kwijt. Een enorme lading die zelden vaart is traag, en bij schade is veel weg.',
+          ],
+          pictures: [
+            {
+              id: 'pm.devops.fourkeys.keys',
+              alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.',
+            },
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'practice',
+          title: 'Cijfers van een snoepfabriek',
+          teach: [
+            'Wat je in de praktijk hoort: “Wij deployen maar één keer per kwartaal, want dan gaat er minder mis.” DORA laat zien dat het vaak andersom is: zeldzame, grote deploys gaan vaker mis en herstellen duurt langer.\n\nEen scherpe vraag aan een IT-team: “Hoe vaak zetten jullie iets in productie, en hoe vaak moet je daarna direct ingrijpen?” Weet niemand het antwoord, dan wordt er nog niet gemeten.',
+          ],
+          why: [
+            'Een zeldzame, grote deploy bevat veel wijzigingen tegelijk. Dat maakt een fout moeilijk te vinden en herstel langzaam. Wie niets telt, ziet dat niet.',
+          ],
+          simpler: [
+            'Denk aan een tuinman die de heg maar eens per jaar knipt: dat is een ingrijpende klus en een verkeerde snee valt pas op als alles is weggeknipt. Vaak bijknippen houdt elke snee klein.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Het IT-team van een snoepfabriek bouwt koppelingen tussen ERP en MES. Jij verzamelt de cijfers over de afgelopen 4 weken.\n\nDeployfrequentie: 8 deploys in 4 weken, dus 8 / 4 = 2 per week.\nDoorlooptijd van een wijziging: een typische wijziging staat 6 werkdagen na de commit in productie, vooral omdat hij wacht op een wekelijks testmoment.\nFaalpercentage van wijzigingen: 2 van de 8 deploys moesten direct worden teruggedraaid. 2 / 8 = 25%.\nHersteltijd: de twee mislukte deploys waren na 1 uur en na 3 uur hersteld.\n\nConclusie: het team levert redelijk vaak, maar één op de vier deploys gaat mis. Daar ligt de eerste verbetering.',
+          },
+          pictures: [
+            {
+              id: 'pm.devops.fourkeys.plant',
+              alt: 'Vier cijfers van een snoepfabriek: 2 deploys per week, 6 werkdagen doorlooptijd, 25% faalpercentage en herstel na 1 en 3 uur.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Het IT-team van een snoepfabriek bouwt koppelingen tussen ERP en MES. Jij verzamelt de cijfers over de afgelopen 4 weken.\n\nDeployfrequentie: 8 deploys in 4 weken, dus 8 / 4 = 2 per week.\nDoorlooptijd van een wijziging: een typische wijziging staat 6 werkdagen na de commit in productie, vooral omdat hij wacht op een wekelijks testmoment.\nFaalpercentage van wijzigingen: 2 van de 8 deploys moesten direct worden teruggedraaid. 2 / 8 = 25%.\nHersteltijd: de twee mislukte deploys waren na 1 uur en na 3 uur hersteld.\n\nConclusie: het team levert redelijk vaak, maar één op de vier deploys gaat mis. Daar ligt de eerste verbetering.',
-      },
       said: 'Wat een IT-manager zegt: “We halen alle deadlines, dus waarom zou ik DORA-cijfers bijhouden?”',
       recall: [
         {
-          q: 'Een team deed 8 deploys in productie; 2 daarvan moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen (change fail rate)?',
+          q: 'Een team deed 12 deploys in productie; 3 daarvan moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen (change fail rate)?',
           number: 25,
           tolerance: 0.5,
           unit: '%',
-          why: '2 / 8 = 0,25, dus 25% van de deploys had direct ingrijpen nodig.',
+          why: '3 / 12 = 0,25, dus 25% van de deploys had direct ingrijpen nodig.',
         },
         {
           q: 'Wat meet de doorlooptijd van een wijziging (change lead time) volgens DORA?',
@@ -989,11 +1065,47 @@ export default {
           options: [
             'Je moet kiezen: wie sneller gaat, levert minder stabiel',
             'Eerst stabiliteit opbouwen, pas daarna kan snelheid',
-            'Snelheid helpt alleen bij kleine teams, niet bij grote',
+            'Snelheid helpt bij kleine teams, niet bij grote',
             'Ze gaan bij de beste teams samen',
           ],
           answer: 'Ze gaan bij de beste teams samen',
           why: 'Kleine, frequente wijzigingen zijn makkelijker te testen en terug te draaien, dus snel en stabiel versterken elkaar.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'DORA',
+              'Het onderzoeksprogramma dat jaarlijks IT-professionals ondervraagt',
+            ],
+            [
+              'Accelerate',
+              'Het boek uit 2018 van Forsgren, Humble en Kim',
+            ],
+            [
+              'State of DevOps',
+              'Het jaarlijkse rapport met de uitkomsten',
+            ],
+          ],
+          why: 'DORA is het onderzoek, het State of DevOps-rapport is de jaarlijkse uitkomst, en Accelerate is het boek dat de eerste jaren samenvatte.',
+        },
+        {
+          kind: 'all',
+          q: 'Een IT-manager twijfelt of snel opleveren veilig is. Wat is waar volgens DORA? Kies alle juiste antwoorden.',
+          options: [
+            'Een team dat een keer per kwartaal deployt, loopt daardoor minder risico',
+            'Bij de beste teams gaan snelheid en stabiliteit samen',
+            'Zeldzame, grote deploys gaan vaker mis en herstellen duurt langer',
+            'Wie sneller levert, moet daarvoor stabiliteit opgeven',
+            'Kleine wijzigingen zijn makkelijker te testen en terug te draaien',
+          ],
+          answers: [
+            'Bij de beste teams gaan snelheid en stabiliteit samen',
+            'Zeldzame, grote deploys gaan vaker mis en herstellen duurt langer',
+            'Kleine wijzigingen zijn makkelijker te testen en terug te draaien',
+          ],
+          why: 'Kleine, vaak geleverde wijzigingen zijn makkelijk te testen en terug te draaien, dus snel en stabiel gaan samen. Zeldzame grote deploys gaan juist vaker mis.',
         },
       ],
       situation: {
@@ -1063,30 +1175,106 @@ export default {
           why: 'Eén uitschieter van 12 dagen trekt het gemiddelde omhoog. De mediaan, het middelste getal, laat zien wat typisch is.',
         },
       ],
-      teach: [
-        'De cijfers komen uit systemen die het team al heeft. De commit-tijd staat in versiebeheer. Het moment van live gaan staat in de pipeline. Mislukte deploys en herstel staan in het incidentsysteem, waar storingen worden gemeld.\n\nDe eerste vraag is dus niet “welke tool kopen we?”, maar “wat noemen we een deploy, en wat noemen we mislukt?”. Schrijf die definities op voordat je gaat tellen.',
-        'Voor tijden gebruik je liever de mediaan (median) dan het gemiddelde. De mediaan is het middelste getal als je alle waarden op volgorde zet. Eén wijziging die drie weken bleef hangen, trekt het gemiddelde ver omhoog, maar de mediaan nauwelijks.\n\nKijk daarnaast naar de spreiding: hoe ver liggen de tijden uit elkaar? Een team met een mediaan van 1 dag, maar regelmatig 20 dagen, is minder voorspelbaar dan het lijkt.',
-        'In 2024 voegde DORA een vijfde meting toe: het herwerkpercentage (deployment rework rate). Dat is het aandeel deploys dat niet gepland was, maar nodig was om een storing in productie op te lossen.\n\nDORA deelt de metingen sinds 2024 in twee groepen. Doorvoer (throughput): deployfrequentie, doorlooptijd en hersteltijd, hoeveel wijzigingen er door het systeem gaan. Instabiliteit (instability): faalpercentage en herwerkpercentage, hoe goed de deploys gaan.',
-        'Een veelgemaakte fout: alleen het makkelijke cijfer meten. Deployfrequentie is simpel te tellen, dus komt die op het dashboard, en de rest niet. Dan ziet niemand dat er vaker wordt gedeployd terwijl er ook meer misgaat.\n\nEen tweede fout: tellen per persoon. DORA meet teams en hun systeem van werken. Wie ontwikkelaars gaat vergelijken op aantal deploys, krijgt kleine nep-deploys.',
-        'Waar teams over discussiëren: wat telt als “mislukt”? Een deploy die een kleine fout geeft die pas na een week wordt opgelost, is die mislukt? DORA bedoelt: direct ingrijpen nodig. Spreek met het team af waar de grens ligt.\n\nEen scherpe vraag: “Waar komen deze cijfers vandaan, en meten we ze elke maand op dezelfde manier?” Zonder vaste definitie meet je vooral verandering in de manier van tellen.',
+      parts: [
+        {
+          id: 'sources',
+          title: 'Waar de cijfers vandaan komen',
+          teach: [
+            'De cijfers komen uit systemen die het team al heeft. De commit-tijd staat in versiebeheer. Het moment van live gaan staat in de pipeline. Mislukte deploys en herstel staan in het incidentsysteem, waar storingen worden gemeld.\n\nDe eerste vraag is dus niet “welke tool kopen we?”, maar “wat noemen we een deploy, en wat noemen we mislukt?”. Schrijf die definities op voordat je gaat tellen.',
+          ],
+          why: [
+            'Een getal is alleen bruikbaar als iedereen hetzelfde telt. Daarom komen de cijfers uit systemen die al bijhouden wat er gebeurt, en leg je vooraf vast wat een deploy en een mislukking is.',
+          ],
+          simpler: [
+            'Denk aan een stappenteller: die telt elke dag hetzelfde en je hoeft niets bij te houden. Je moet wel vooraf afspreken of een wandelingetje naar de brievenbus meetelt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'median',
+          title: 'Mediaan in plaats van gemiddelde',
+          teach: [
+            'Voor tijden gebruik je liever de mediaan (median) dan het gemiddelde. De mediaan is het middelste getal als je alle waarden op volgorde zet. Eén wijziging die drie weken bleef hangen, trekt het gemiddelde ver omhoog, maar de mediaan nauwelijks.\n\nKijk daarnaast naar de spreiding: hoe ver liggen de tijden uit elkaar? Een team met een mediaan van 1 dag, maar regelmatig 20 dagen, is minder voorspelbaar dan het lijkt.',
+          ],
+          why: [
+            'Een gemiddelde telt elke waarde even zwaar mee, dus een uitschieter sleept het mee. De middelste waarde laat zien wat gebruikelijk is, en de spreiding laat zien hoe voorspelbaar het is.',
+          ],
+          simpler: [
+            'Denk aan een straat met gewone woningen en op de hoek een kasteel. De gemiddelde waarde lijkt hoog door het kasteel. Het middelste huis in de rij laat zien wat een gewoon huis kost.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je helpt de IT-afdeling van een meubelfabriek met hun eerste DORA-meting, over 4 weken.\n\nStap 1, definities: een deploy is elke nieuwe versie in productie; mislukt is terugdraaien of een spoedreparatie binnen 24 uur.\nStap 2, tellen: 20 deploys, dus 20 / 4 = 5 per week. 3 deploys mislukt: 3 / 20 = 15%.\nStap 3, doorlooptijd van vijf voorbeeldwijzigingen: 2 uur, 5 uur, 24 uur, 72 uur en 288 uur. Gemiddelde: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = ongeveer 78 uur, ruim 3 dagen. Mediaan: de middelste, 24 uur.\nStap 4, de wijziging van 288 uur (12 dagen) wachtte op goedkeuring. Dat is de vraag voor het volgende overleg.',
+          },
+          ask: [
+            'r1',
+            'r0',
+          ],
+        },
+        {
+          id: 'rework',
+          title: 'Het herwerkpercentage',
+          teach: [
+            'In 2024 voegde DORA een vijfde meting toe: het herwerkpercentage (deployment rework rate). Dat is het aandeel deploys dat niet gepland was, maar nodig was om een storing in productie op te lossen.\n\nDORA deelt de metingen sinds 2024 in twee groepen. Doorvoer (throughput): deployfrequentie, doorlooptijd en hersteltijd, hoeveel wijzigingen er door het systeem gaan. Instabiliteit (instability): faalpercentage en herwerkpercentage, hoe goed de deploys gaan.',
+          ],
+          why: [
+            'Werk dat alleen bestaat om een storing te herstellen, brengt geen nieuwe waarde. Met een extra cijfer voor ongeplande deploys zie je hoeveel van het werk daaraan opgaat.',
+          ],
+          simpler: [
+            'Denk aan een kapper die elke dag klanten knipt, maar ook klanten ziet terugkomen omdat het knipsel niet goed was. Het aantal klanten zegt niets over de terugkomers. Die tel je apart.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Twee veelgemaakte fouten',
+          teach: [
+            'Een veelgemaakte fout: alleen het makkelijke cijfer meten. Deployfrequentie is simpel te tellen, dus komt die op het dashboard, en de rest niet. Dan ziet niemand dat er vaker wordt gedeployd terwijl er ook meer misgaat.\n\nEen tweede fout: tellen per persoon. DORA meet teams en hun systeem van werken. Wie ontwikkelaars gaat vergelijken op aantal deploys, krijgt kleine nep-deploys.',
+          ],
+          why: [
+            'Wat je niet meet, zie je niet verslechteren. Meet je mensen in plaats van het systeem, dan optimaliseren mensen het cijfer in plaats van het werk.',
+          ],
+          simpler: [
+            'Denk aan een schaatsclub die alleen telt hoe vaak iemand traint. Dan gaan schaatsers korte rondjes rijden om het getal te halen, terwijl niemand sneller wordt.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fail',
+          title: 'Wat telt als mislukt?',
+          teach: [
+            'Waar teams over discussiëren: wat telt als “mislukt”? Een deploy die een kleine fout geeft die pas na een week wordt opgelost, is die mislukt? DORA bedoelt: direct ingrijpen nodig. Spreek met het team af waar de grens ligt.\n\nEen scherpe vraag: “Waar komen deze cijfers vandaan, en meten we ze elke maand op dezelfde manier?” Zonder vaste definitie meet je vooral verandering in de manier van tellen.',
+          ],
+          why: [
+            'Zonder vaste grens verschilt het per maand wat telt als mislukt. Dan verandert het cijfer door een andere manier van tellen, en niet door beter werk.',
+          ],
+          simpler: [
+            'Denk aan een zwembad dat telt hoeveel bezoekers een pleister nodig hebben. Telt een schaafwondje mee, of alleen een echte snee? Verandert die regel halverwege het jaar, dan lijkt het beter of slechter terwijl er niets veranderde.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je helpt de IT-afdeling van een meubelfabriek met hun eerste DORA-meting, over 4 weken.\n\nStap 1, definities: een deploy is elke nieuwe versie in productie; mislukt is terugdraaien of een spoedreparatie binnen 24 uur.\nStap 2, tellen: 20 deploys, dus 20 / 4 = 5 per week. 3 deploys mislukt: 3 / 20 = 15%.\nStap 3, doorlooptijd van vijf voorbeeldwijzigingen: 2 uur, 5 uur, 24 uur, 72 uur en 288 uur. Gemiddelde: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = ongeveer 78 uur, ruim 3 dagen. Mediaan: de middelste, 24 uur.\nStap 4, de wijziging van 288 uur (12 dagen) wachtte op goedkeuring. Dat is de vraag voor het volgende overleg.',
-      },
       said: 'Wat je hoort in een overleg: “Onze gemiddelde doorlooptijd is ruim drie dagen, dus we zijn traag.” En dan blijkt het om één wijziging te gaan die twee weken op een handtekening wachtte.',
       recall: [
         {
-          q: 'Een team deed in 4 weken 20 deploys; 3 moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen?',
+          q: 'Een team deed in 4 weken 40 deploys; 6 moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen?',
           number: 15,
           tolerance: 0.5,
           unit: '%',
-          why: '3 / 20 = 0,15, dus 15%.',
+          why: '6 / 40 = 0,15, dus 15%.',
         },
         {
           q: 'Waarom gebruik je voor doorlooptijden liever de mediaan dan het gemiddelde?',
           options: [
-            'De mediaan valt altijd lager uit, dat oogt beter',
+            'De mediaan valt lager uit, dat oogt beter',
             'Het gemiddelde vraagt meer rekenwerk in de meeste tools en dashboards',
             'Een uitschieter trekt het gemiddelde omhoog, de mediaan nauwelijks',
             'DORA schrijft de mediaan voor in zijn definities',
@@ -1115,6 +1303,41 @@ export default {
           ],
           answer: 'Ze gaan kleine nep-deploys doen om het cijfer op te krikken',
           why: 'DORA meet teams en hun manier van werken. Op persoon meten nodigt uit tot spel met de cijfers.',
+        },
+        {
+          kind: 'match',
+          q: 'Uit welk systeem haal je welk gegeven? Koppel ze.',
+          pairs: [
+            [
+              'Het moment van de commit',
+              'Versiebeheer',
+            ],
+            [
+              'Het moment van live gaan',
+              'De pipeline',
+            ],
+            [
+              'Mislukte deploys en herstel',
+              'Het incidentsysteem',
+            ],
+          ],
+          why: 'De commit-tijd staat in versiebeheer, het live-moment in de pipeline, en storingen en herstel in het incidentsysteem.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team bespreekt wat het een mislukte deploy noemt. Wat klopt? Kies alle juiste antwoorden.',
+          options: [
+            'Een deploy telt als mislukt zodra een kleine fout na een week wordt opgelost',
+            'DORA bedoelt met mislukt dat er direct ingrijpen nodig was',
+            'De leverancier van de meettool bepaalt wat mislukt is',
+            'Het team spreekt vooraf af waar de grens ligt',
+            'Een vaste definitie is niet nodig als je maar lang genoeg meet',
+          ],
+          answers: [
+            'DORA bedoelt met mislukt dat er direct ingrijpen nodig was',
+            'Het team spreekt vooraf af waar de grens ligt',
+          ],
+          why: 'Mislukt betekent bij DORA dat er direct ingrijpen nodig was, en het team legt de grens zelf vast. Zonder vaste definitie meet je vooral veranderingen in de manier van tellen.',
         },
       ],
       situation: {
@@ -1172,72 +1395,188 @@ export default {
           q: 'Hoe verzamelt DORA de cijfers voor de State of DevOps-rapporten vooral?',
           options: [
             'Door de pipelines van bedrijven direct uit te lezen',
-            'Met audits ter plaatse bij een steekproef van bedrijven',
-            'Uit jaarverslagen en openbare gegevens van grote technologiebedrijven',
+            'Met controles van de cijfers bij een steekproef van bedrijven',
+            'Uit jaarverslagen en openbare cijfers van grote technologiebedrijven',
             'Met een enquête onder duizenden IT-professionals',
           ],
           answer: 'Met een enquête onder duizenden IT-professionals',
           why: 'Mensen schatten hun eigen cijfers in. Dat maakt de rapporten breed, maar de getallen zijn schattingen, geen metingen.',
         },
       ],
-      teach: [
-        'DORA deelde de deelnemers jarenlang in groepen in: prestatieclusters (performance clusters) met de namen laag, gemiddeld, hoog en elite. Die groepen komen uit een statistische analyse van de antwoorden, niet uit vaste grenzen. Daardoor verschuiven de grenzen per jaar.\n\nIn 2022 vond DORA zelfs geen elitegroep; in 2023 kwam die terug. Een benchmark noem je dus altijd met het jaartal erbij.',
-        'Het rapport van 2023 gaf voor de elitegroep, ongeveer 18% van de deelnemers: deployen wanneer nodig (on demand), vaak meerdere keren per dag; doorlooptijd van een wijziging korter dan een dag; faalpercentage rond 5%; herstel binnen een uur.\n\nDe laagste groep, ongeveer 17%: deployen tussen eens per week en eens per maand, herstel in één tot zes maanden, en een faalpercentage dat in dat jaar op 64% uitkwam.',
-        'De cijfers in elk State of DevOps-rapport komen uit een enquête: mensen schatten in welke categorie hun team valt. Het zijn geen gemeten cijfers uit pipelines. En de deelnemers zijn vooral softwareteams, veel uit techbedrijven. Een team dat PLC-code voor een fabriek maakt, zit in een andere wereld.\n\nIn 2025 liet DORA de vier groepen los. Het rapport, nu over AI-ondersteund softwareontwikkelen, beschrijft zeven teamprofielen met namen, gebaseerd op prestaties, stabiliteit en welzijn.',
-        'Naast de leveringsmetingen kijkt DORA naar betrouwbaarheid (reliability): of een dienst doet wat gebruikers verwachten, qua beschikbaarheid, snelheid en schaal. In 2018 heette dat beschikbaarheid; in 2021 werd het betrouwbaarheid en noemde het rapport het een vijfde meting.\n\nDORA schrijft nu zelf dat het eerder een operationele meting is dan een leveringsmeting. Een team kan snel leveren en toch een dienst hebben die steeds hapert.',
-        'Waar experts over discussiëren: maak je teams gek met “elite”? Het label nodigt uit tot vergelijken met Google, terwijl de context totaal anders is. DORA zelf raadt aan om vooral naar je eigen trend te kijken.\n\nEen scherpe vraag als iemand zegt “wij zijn elite”: “Volgens welk jaar, en gemeten of geschat?”',
+      parts: [
+        {
+          id: 'clusters',
+          title: 'Groepen die elk jaar verschuiven',
+          teach: [
+            'DORA deelde de deelnemers jarenlang in groepen in: prestatieclusters (performance clusters) met de namen laag, gemiddeld, hoog en elite. Die groepen komen uit een statistische analyse van de antwoorden, niet uit vaste grenzen. Daardoor verschuiven de grenzen per jaar.\n\nIn 2022 vond DORA zelfs geen elitegroep; in 2023 kwam die terug. Een benchmark noem je dus altijd met het jaartal erbij.',
+          ],
+          why: [
+            'De groepen komen uit de antwoorden zelf: de analyse zoekt welke teams op elkaar lijken. Als de antwoorden per jaar anders zijn, liggen ook de grenzen anders.',
+          ],
+          simpler: [
+            'Denk aan een wandeltocht: de voorste groep bestaat uit wie die dag vooraan loopt. Een andere dag, ander weer, andere voorste groep. Daarom zeg je erbij van welke wandeling je het hebt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'elite',
+          title: 'Elite en laag in 2023',
+          teach: [
+            'Het rapport van 2023 gaf voor de elitegroep, ongeveer 18% van de deelnemers: deployen wanneer nodig (on demand), vaak meerdere keren per dag; doorlooptijd van een wijziging korter dan een dag; faalpercentage rond 5%; herstel binnen een uur.\n\nDe laagste groep, ongeveer 17%: deployen tussen eens per week en eens per maand, herstel in één tot zes maanden, en een faalpercentage dat in dat jaar op 64% uitkwam.',
+          ],
+          why: [
+            'De groepen zijn gevormd door teams met vergelijkbare scores bij elkaar te zetten. Daarom hoort bij elke groep een patroon van vier cijfers dat samenhangt.',
+          ],
+          simpler: [
+            'Denk aan hardloopgroepen, ingedeeld op tijden. De snelste groep haalt op elke afstand een korte tijd, de langzaamste groep op elke afstand een lange. De cijfers van een groep horen bij elkaar.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'survey',
+          title: 'Een enquête, geen meting',
+          teach: [
+            'De cijfers in elk State of DevOps-rapport komen uit een enquête: mensen schatten in welke categorie hun team valt. Het zijn geen gemeten cijfers uit pipelines. En de deelnemers zijn vooral softwareteams, veel uit techbedrijven. Een team dat PLC-code voor een fabriek maakt, zit in een andere wereld.\n\nIn 2025 liet DORA de vier groepen los. Het rapport, nu over AI-ondersteund softwareontwikkelen, beschrijft zeven teamprofielen met namen, gebaseerd op prestaties, stabiliteit en welzijn.',
+          ],
+          why: [
+            'Een enquête vraagt mensen te schatten, en mensen schatten niet allemaal hetzelfde. Daarom zijn de cijfers een richting. Wie de eigen systemen uitleest, krijgt echte metingen.',
+          ],
+          simpler: [
+            'Denk aan een gezondheidsonderzoek waarin mensen zelf opgeven hoeveel water ze drinken. Het geeft een beeld, maar geen meting: de een rondt af, de ander vergeet iets. Een slimme fles die elke slok telt, zou het weten.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'reliab',
+          title: 'Betrouwbaarheid is iets anders',
+          teach: [
+            'Naast de leveringsmetingen kijkt DORA naar betrouwbaarheid (reliability): of een dienst doet wat gebruikers verwachten, qua beschikbaarheid, snelheid en schaal. In 2018 heette dat beschikbaarheid; in 2021 werd het betrouwbaarheid en noemde het rapport het een vijfde meting.\n\nDORA schrijft nu zelf dat het eerder een operationele meting is dan een leveringsmeting. Een team kan snel leveren en toch een dienst hebben die steeds hapert.',
+          ],
+          why: [
+            'Snel leveren zegt iets over het werk van het team, betrouwbaarheid iets over wat gebruikers van de dienst merken. Het eerste kan hoog zijn terwijl het tweede tegenvalt.',
+          ],
+          simpler: [
+            'Denk aan een lijnbus die elke ochtend op tijd uit de remise vertrekt, maar onderweg steeds pech heeft. Het vertrek zegt hoe goed de dienst start, niet hoe de reizigers aankomen.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'label',
+          title: 'Het label elite',
+          teach: [
+            'Waar experts over discussiëren: maak je teams gek met “elite”? Het label nodigt uit tot vergelijken met Google, terwijl de context totaal anders is. DORA zelf raadt aan om vooral naar je eigen trend te kijken.\n\nEen scherpe vraag als iemand zegt “wij zijn elite”: “Volgens welk jaar, en gemeten of geschat?”',
+          ],
+          why: [
+            'Een label als elite nodigt uit tot vergelijken met bedrijven in een heel andere context. Je eigen trend laat zien of jouw team beter wordt, met jouw systemen.',
+          ],
+          simpler: [
+            'Denk aan een schaker die zich meet aan een grootmeester. Dat zegt weinig over de eigen vooruitgang. Wie de eigen partijen van de afgelopen maanden naast elkaar legt, ziet of het spel beter wordt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een leverancier van MES-software (MES: het systeem dat orders en productie op de vloer bijhoudt) zegt in een offerte: “Wij zijn een DORA-elite-team.” Jij checkt het in drie stappen.\n\nStap 1, het jaar: de leverancier verwijst naar de grenzen uit 2023. Het rapport van 2024 had alweer nieuwe grenzen, en in 2025 stapte DORA over op teamprofielen.\n\nStap 2, de bron: je vraagt om hun eigen cijfers. Ze sturen een export uit hun pipeline: 40 deploys per maand, mediane doorlooptijd 2 dagen, faalpercentage 4%, herstel mediaan 45 minuten.',
+            ask: 'Klopt de claim met de grenzen uit 2023, en wat vraag je nog?',
+            reveal: 'Bijna, maar niet helemaal. Deployfrequentie (ongeveer 2 per werkdag), faalpercentage (4%, rond 5%) en herstel (45 minuten, binnen een uur) passen bij de elitegroep van 2023, maar de doorlooptijd van 2 dagen niet; die grens lag op minder dan een dag. Vraag ook: geldt dit voor het product dat wij kopen, of voor hun hele bedrijf? En hoe definiëren ze een mislukte deploy? “Bijna elite, met een duidelijk verbeterpunt” is een eerlijker samenvatting.',
+          },
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een leverancier van MES-software (MES: het systeem dat orders en productie op de vloer bijhoudt) zegt in een offerte: “Wij zijn een DORA-elite-team.” Jij checkt het in drie stappen.\n\nStap 1, het jaar: de leverancier verwijst naar de grenzen uit 2023. Het rapport van 2024 had alweer nieuwe grenzen, en in 2025 stapte DORA over op teamprofielen.\n\nStap 2, de bron: je vraagt om hun eigen cijfers. Ze sturen een export uit hun pipeline: 40 deploys per maand, mediane doorlooptijd 2 dagen, faalpercentage 4%, herstel mediaan 45 minuten.',
-        ask: 'Klopt de claim met de grenzen uit 2023, en wat vraag je nog?',
-        reveal: 'Bijna, maar niet helemaal. Deployfrequentie (ongeveer 2 per werkdag), faalpercentage (4%, rond 5%) en herstel (45 minuten, binnen een uur) passen bij de elitegroep van 2023, maar de doorlooptijd van 2 dagen niet; die grens lag op minder dan een dag. Vraag ook: geldt dit voor het product dat wij kopen, of voor hun hele bedrijf? En hoe definiëren ze een mislukte deploy? “Bijna elite, met een duidelijk verbeterpunt” is een eerlijker samenvatting.',
-      },
       said: 'Wat je leest in een offerte: “Wij behoren tot de top 18% elite-performers volgens DORA.”',
       recall: [
         {
-          q: 'Volgens het DORA-rapport van 2023: welk faalpercentage van wijzigingen hoorde ongeveer bij de elitegroep?',
+          q: 'Volgens het DORA-rapport van 2023: welk faalpercentage van wijzigingen hoorde ongeveer bij de laagste groep?',
           options: [
-            'Rond 15%',
-            'Rond 5%',
             'Rond 25%',
-            'Precies 0%',
+            'Rond 64%',
+            'Rond 5%',
+            'Rond 90%',
           ],
-          answer: 'Rond 5%',
-          why: 'In 2023: elite rond 5%, de laagste groep op 64%. De grenzen verschuiven per jaar, dus noem altijd het jaartal.',
+          answer: 'Rond 64%',
+          why: 'In 2023 lag het bij de laagste groep rond 64% en bij de elitegroep rond 5%. De grenzen verschuiven per jaar, dus noem altijd het jaartal.',
         },
         {
-          q: 'Waarom noem je bij een DORA-benchmark altijd het jaar?',
+          q: 'Een leverancier noemt een DORA-benchmark zonder jaartal. Waarom vraag je bij zo’n benchmark altijd naar het jaar?',
           options: [
             'Omdat de groepen uit dat jaar komen en de grenzen verschuiven',
-            'Omdat DORA elk jaar nieuwe metingen bedenkt en de oude schrapt',
-            'Omdat oudere cijfers altijd strenger waren',
+            'Omdat DORA jaarlijks nieuwe metingen bedenkt en de oude schrapt',
+            'Omdat oudere cijfers strenger waren',
             'Omdat de rapporten anders niet geciteerd mogen worden',
           ],
           answer: 'Omdat de groepen uit dat jaar komen en de grenzen verschuiven',
           why: 'In 2022 was er zelfs geen elitegroep. In 2025 werkte DORA met zeven teamprofielen in plaats van vier groepen.',
         },
         {
-          q: 'Wat is de belangrijkste beperking van de DORA-benchmarkcijfers?',
+          q: 'Een manager citeert DORA-benchmarkcijfers als harde meetwaarden. Wat is de belangrijkste beperking van die cijfers?',
           options: [
-            'Ze gaan alleen over grote bedrijven in de Verenigde Staten en Azië',
+            'Ze gaan over teams in de Verenigde Staten en Azië',
             'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
             'Ze zijn gebaseerd op minder dan honderd teams',
-            'Ze meten alleen snelheid en niets over stabiliteit',
+            'Ze meten snelheid en zeggen niets over stabiliteit',
           ],
           answer: 'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
           why: 'Daarom zijn ze een richting, geen meetlat. Een OT-team in een fabriek zit in een andere context.',
         },
         {
-          q: 'Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
+          q: 'Een team rekent betrouwbaarheid mee als leveringsmeting. Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
           options: [
             'Dat het de belangrijkste van de leveringsmetingen is',
-            'Dat het precies hetzelfde meet als de hersteltijd na een mislukte deploy',
+            'Dat het hetzelfde meet als de hersteltijd na een mislukte deploy',
             'Dat het eerder een operationele meting is dan een leveringsmeting',
             'Dat het sinds 2021 niet meer wordt gemeten',
           ],
           answer: 'Dat het eerder een operationele meting is dan een leveringsmeting',
           why: 'Het rapport van 2021 noemde het een vijfde meting; DORA corrigeerde dat later. Een team kan snel leveren met een haperende dienst.',
+        },
+        {
+          kind: 'all',
+          q: 'Een leverancier zegt: “Wij zijn een DORA-elite-team.” Welke vragen zijn terecht? Kies alle juiste antwoorden.',
+          options: [
+            'Volgens de grenzen van welk jaar?',
+            'Hoeveel teams werken er bij jullie aan dit product?',
+            'Zijn deze cijfers gemeten of geschat?',
+            'Hoe groot is jullie IT-budget voor dit team?',
+            'Hoe verhoudt dit zich tot jullie eigen trend?',
+          ],
+          answers: [
+            'Volgens de grenzen van welk jaar?',
+            'Zijn deze cijfers gemeten of geschat?',
+            'Hoe verhoudt dit zich tot jullie eigen trend?',
+          ],
+          why: 'De grenzen verschuiven per jaar, een enquête is geen meting, en de eigen trend zegt het meest. Teamgrootte en budget zeggen niets over de claim.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk jaar aan wat er in de DORA-rapporten gebeurde.',
+          pairs: [
+            [
+              '2021',
+              'Betrouwbaarheid wordt als vijfde meting genoemd',
+            ],
+            [
+              '2022',
+              'Er is geen elitegroep',
+            ],
+            [
+              '2023',
+              'De elitegroep is terug',
+            ],
+            [
+              '2025',
+              'Zeven teamprofielen in plaats van vier groepen',
+            ],
+          ],
+          why: 'In 2021 kwam betrouwbaarheid erbij, in 2022 ontbrak de elitegroep, in 2023 kwam die terug en in 2025 liet DORA de groepen los voor teamprofielen.',
         },
       ],
       situation: {
@@ -1296,59 +1635,135 @@ export default {
           options: [
             'Het team knipt werk in betekenisloze stukjes om het te halen',
             'Het team gaat vanzelf beter werken door de prikkel',
-            'Het faalpercentage daalt, omdat elk stuk kleiner is',
+            'Het faalpercentage daalt, omdat de stukken kleiner zijn',
             'Er verandert weinig, want het team deployt nu al bijna zo vaak',
           ],
           answer: 'Het team knipt werk in betekenisloze stukjes om het te halen',
           why: 'Zodra een meting een doel met een beloning wordt, gaan mensen het getal halen in plaats van het doel erachter.',
         },
       ],
-      teach: [
-        'DORA-metingen zijn uitkomsten. Ze worden beter door de manier van werken, niet door ernaar te staren. DORA noemt die manieren van werken capabilities: vaardigheden en praktijken zoals trunk-based development, testautomatisering, een losgekoppelde architectuur en een cultuur waarin fouten bespreekbaar zijn.\n\nDe vraag na een meting is dus niet “hoe krijgen we dit getal omhoog?” maar “welke capability houdt ons tegen?”.',
-        'Het gamen van een meting (gaming): het getal halen zonder dat er echt iets verbetert. Voorbeelden: elke tekstwijziging apart deployen om de frequentie op te krikken, of een mislukte deploy “geplande wijziging” noemen om het faalpercentage te drukken.\n\nDaarom kijk je altijd naar alle metingen samen. Gaat de frequentie omhoog en het faalpercentage ook, dan is er niets gewonnen.',
-        'Een tweede valkuil is lokale optimalisatie (local optimisation): één stap sneller maken terwijl de hele keten niet sneller wordt. Een team dat in een uur kan deployen, maar daarna twee weken wacht op een goedkeuring van de afdeling security, heeft een doorlooptijd van twee weken.\n\nVoor Lean-mensen is dit vertrouwd: de doorlooptijd van de keten bepaalt het resultaat, niet de snelste machine. Een waardestroomanalyse van de route van commit tot productie laat zien waar het wacht.',
-        'Verwacht geen rechte lijn omhoog. DORA beschreef de J-curve in zijn rapport van 2018: bij een verandering, zoals tests automatiseren, worden de cijfers eerst slechter, omdat het team leert en oud werk opruimt. Pas daarna stijgen ze.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal.',
-        'Waar experts over discussiëren: horen DORA-cijfers op een directiedashboard? Voor: het maakt IT-prestaties zichtbaar. Tegen: zodra teams worden vergeleken of afgerekend, verliezen de cijfers hun waarde. Veel adviseurs raden aan om de cijfers eerst van het team zelf te laten zijn, als leermiddel.\n\nEen scherpe vraag: “Welke beslissing gaan we nemen op basis van dit cijfer?” Is het antwoord “niemand weet het”, dan is het decoratie.',
+      parts: [
+        {
+          id: 'caps',
+          title: 'Metingen en capabilities',
+          teach: [
+            'DORA-metingen zijn uitkomsten. Ze worden beter door de manier van werken, niet door ernaar te staren. DORA noemt die manieren van werken capabilities: vaardigheden en praktijken zoals trunk-based development, testautomatisering, een losgekoppelde architectuur en een cultuur waarin fouten bespreekbaar zijn.\n\nDe vraag na een meting is dus niet “hoe krijgen we dit getal omhoog?” maar “welke capability houdt ons tegen?”.',
+          ],
+          why: [
+            'Een uitkomst volgt uit de manier van werken. Staar je op het getal, dan verandert er niets; verander je de praktijk, dan beweegt het getal vanzelf mee.',
+          ],
+          simpler: [
+            'Denk aan de weegschaal in de badkamer: het getal verandert niet doordat je er boos naar kijkt. Het verandert door wat je eet en hoe je beweegt. Het getal is de uitkomst, de gewoonten zijn waar je aan werkt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gaming',
+          title: 'Een meting die een doel wordt',
+          teach: [
+            'Het gamen van een meting (gaming): het getal halen zonder dat er echt iets verbetert. Voorbeelden: elke tekstwijziging apart deployen om de frequentie op te krikken, of een mislukte deploy “geplande wijziging” noemen om het faalpercentage te drukken.\n\nDaarom kijk je altijd naar alle metingen samen. Gaat de frequentie omhoog en het faalpercentage ook, dan is er niets gewonnen.',
+          ],
+          why: [
+            'Zodra een getal een doel met een beloning wordt, loont het om het te halen op de goedkoopste manier. Dat is vaak niet de manier die het echte doel dient.',
+          ],
+          simpler: [
+            'Denk aan een bibliotheek die medewerkers beloont voor het aantal uitgeleende boeken. Al snel krijgt elk kind een stapel dunne stripboekjes mee. Het aantal klopt, maar niemand leest meer.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'local',
+          title: 'Lokaal sneller, ketting niet',
+          teach: [
+            'Een tweede valkuil is lokale optimalisatie (local optimisation): één stap sneller maken terwijl de hele keten niet sneller wordt. Een team dat in een uur kan deployen, maar daarna twee weken wacht op een goedkeuring van de afdeling security, heeft een doorlooptijd van twee weken.\n\nVoor Lean-mensen is dit vertrouwd: de doorlooptijd van de keten bepaalt het resultaat, niet de snelste machine. Een waardestroomanalyse van de route van commit tot productie laat zien waar het wacht.',
+          ],
+          why: [
+            'Een keten gaat zo snel als de traagste schakel. Een stap die sneller wordt terwijl een andere blijft wachten, verandert de totale tijd niet.',
+          ],
+          simpler: [
+            'Denk aan een trechter: je kunt de bovenkant ruimer maken, maar er loopt niet meer water door dan de smalle hals toelaat. De smalste plek bepaalt de stroom.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een producent van medische hulpmiddelen meet DORA voor zijn MES-team. Na zes maanden is het beeld: deployfrequentie van 2 naar 12 per maand, mediane doorlooptijd van een wijziging nog steeds 18 werkdagen, faalpercentage van 10% naar 8%.\n\nJe tekent de waardestroom van commit tot productie, met de mediane tijd per stap. Build en tests: 1 uur. Wachten op de testomgeving: 3 dagen. Handmatige validatiecontrole door kwaliteit: 2 dagen werk, maar 14 dagen in de wachtrij. Deploy: 1 uur.',
+            ask: 'Waar zit de grootste winst, en welke capability stel je voor?',
+            reveal: 'In de wachtrij voor de validatiecontrole: 14 van de 18 dagen. Het team zelf is al snel. Voorstel: de controle deels automatiseren met tests die het bewijs vastleggen dat kwaliteit wil zien, en kleine wijzigingen een lichtere route geven dan grote. Niet het team harder laten werken, maar de wachtrij buiten het team aanpakken. Let op de J-curve: de eerste maanden kost het opzetten tijd.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'jcurve',
+          title: 'De J-curve',
+          teach: [
+            'Verwacht geen rechte lijn omhoog. DORA beschreef de J-curve in zijn rapport van 2018: bij een verandering, zoals tests automatiseren, worden de cijfers eerst slechter, omdat het team leert en oud werk opruimt. Pas daarna stijgen ze.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal.',
+          ],
+          why: [
+            'Een nieuwe werkwijze kost eerst tijd en aandacht, terwijl het oude werk doorgaat. Daardoor zakt de prestatie voordat ze stijgt. Stop je in het dal, dan heb je de kosten gehad zonder de winst.',
+          ],
+          simpler: [
+            'Denk aan een orkest dat een nieuw stuk instudeert: in het begin klinkt het slechter dan het vertrouwde stuk, omdat iedereen nog zoekt. Pas na genoeg repeteren klinkt het mooier dan ooit.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'dash',
+          title: 'Cijfers op het directiedashboard?',
+          teach: [
+            'Waar experts over discussiëren: horen DORA-cijfers op een directiedashboard? Voor: het maakt IT-prestaties zichtbaar. Tegen: zodra teams worden vergeleken of afgerekend, verliezen de cijfers hun waarde. Veel adviseurs raden aan om de cijfers eerst van het team zelf te laten zijn, als leermiddel.\n\nEen scherpe vraag: “Welke beslissing gaan we nemen op basis van dit cijfer?” Is het antwoord “niemand weet het”, dan is het decoratie.',
+          ],
+          why: [
+            'Een cijfer om van te leren verandert zodra het een rapportcijfer wordt: dan gaan mensen het beschermen. Daarom werkt het beter als het team de cijfers zelf beheert.',
+          ],
+          simpler: [
+            'Denk aan een thermometer in de eigen woonkamer: je kijkt erop om bij te sturen. Hang je hem op in een wedstrijd waarbij de laagste temperatuur wint, dan zet iemand het raam open.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een producent van medische hulpmiddelen meet DORA voor zijn MES-team. Na zes maanden is het beeld: deployfrequentie van 2 naar 12 per maand, mediane doorlooptijd van een wijziging nog steeds 18 werkdagen, faalpercentage van 10% naar 8%.\n\nJe tekent de waardestroom van commit tot productie, met de mediane tijd per stap. Build en tests: 1 uur. Wachten op de testomgeving: 3 dagen. Handmatige validatiecontrole door kwaliteit: 2 dagen werk, maar 14 dagen in de wachtrij. Deploy: 1 uur.',
-        ask: 'Waar zit de grootste winst, en welke capability stel je voor?',
-        reveal: 'In de wachtrij voor de validatiecontrole: 14 van de 18 dagen. Het team zelf is al snel. Voorstel: de controle deels automatiseren met tests die het bewijs vastleggen dat kwaliteit wil zien, en kleine wijzigingen een lichtere route geven dan grote. Niet het team harder laten werken, maar de wachtrij buiten het team aanpakken. Let op de J-curve: de eerste maanden kost het opzetten tijd.',
-      },
       said: 'Wat een directeur zegt: “Prima, die DORA-cijfers. Dan zet ik per team een doel en wie het haalt, krijgt een bonus.”',
       recall: [
         {
-          q: 'Een wijziging staat 18 werkdagen van commit tot productie, waarvan 14 dagen in een wachtrij voor een controle. Welk percentage van de doorlooptijd is wachten op die controle, afgerond op hele procenten?',
+          q: 'Een wijziging staat 27 werkdagen van commit tot productie, waarvan 21 dagen in een wachtrij voor een controle. Welk percentage van de doorlooptijd is wachten op die controle, afgerond op hele procenten?',
           number: 78,
           tolerance: 1,
           unit: '%',
-          why: '14 / 18 = 0,78, dus ongeveer 78% van de doorlooptijd zit in die ene wachtrij.',
+          why: '21 / 27 = 0,78, dus ongeveer 78% van de doorlooptijd zit in die ene wachtrij.',
         },
         {
-          q: 'Wat noemt DORA capabilities?',
+          q: 'Een team praat over de capabilities van DORA. Wat bedoelt DORA daarmee?',
           options: [
-            'De vier of vijf metingen die DORA elk jaar rapporteert',
+            'De vier of vijf metingen die DORA jaarlijks rapporteert',
             'Praktijken zoals testautomatisering die de metingen verbeteren',
-            'De groepen laag, gemiddeld, hoog en elite',
+            'De doelen die per team in een bonus worden vastgelegd',
             'De vaardigheden die een ontwikkelaar moet hebben voor een baan',
           ],
           answer: 'Praktijken zoals testautomatisering die de metingen verbeteren',
           why: 'De metingen zijn de uitkomst; de capabilities zijn waar je aan werkt.',
         },
         {
-          q: 'Wat is de J-curve bij een verbetering?',
+          q: 'Een team automatiseert zijn tests en schrikt van de cijfers na drie maanden. Wat zegt de J-curve over wat je dan kunt verwachten?',
           options: [
             'De cijfers verbeteren direct en vlakken daarna af',
             'De cijfers dalen blijvend als je te veel tegelijk wilt',
             'De cijfers worden eerst slechter, daarna beter',
-            'De kosten stijgen eerst en dalen nooit meer',
+            'De kosten stijgen eerst en dalen daarna niet meer',
           ],
           answer: 'De cijfers worden eerst slechter, daarna beter',
           why: 'Wie in het dal stopt, mist de verbetering. Dat is belangrijk voor de verwachtingen van een directie.',
         },
         {
-          q: 'De deployfrequentie stijgt van 2 naar 12 per maand, en het faalpercentage stijgt van 5% naar 20%. Wat is je conclusie?',
+          q: 'De deployfrequentie stijgt van 3 naar 15 per maand, en het faalpercentage stijgt van 5% naar 20%. Wat is je conclusie?',
           options: [
             'Sterke verbetering, want vaker deployen is het doel',
             'Prima, een hoger faalpercentage hoort bij vaker deployen',
@@ -1357,6 +1772,46 @@ export default {
           ],
           answer: 'Niets gewonnen: vaker deployen, maar veel meer gaat mis',
           why: 'Daarom bekijk je alle metingen samen. Eén getal dat verbetert terwijl een ander verslechtert, is geen vooruitgang.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Capability',
+              'Een werkwijze zoals testautomatisering die de metingen verbetert',
+            ],
+            [
+              'Gamen van een meting',
+              'Het getal halen zonder dat er echt iets verbetert',
+            ],
+            [
+              'Lokale optimalisatie',
+              'Eén stap sneller maken terwijl de keten niet sneller wordt',
+            ],
+            [
+              'J-curve',
+              'De cijfers worden eerst slechter en daarna beter',
+            ],
+          ],
+          why: 'Een capability is de werkwijze, gamen is het getal halen zonder winst, lokale optimalisatie versnelt een schakel en niet de keten, en de J-curve is het dal voor de stijging.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team wil zijn DORA-cijfers opkrikken. Welke aanpakken zijn gamen? Kies alle juiste antwoorden.',
+          options: [
+            'Meer tests schrijven om het faalpercentage echt te verlagen',
+            'Tekstwijzigingen los deployen om de frequentie op te krikken',
+            'Een mislukte deploy een geplande wijziging noemen',
+            'Een goedkeuringsstap automatiseren om de doorlooptijd te verkorten',
+            'Ontwikkelaars vergelijken op aantal deploys',
+          ],
+          answers: [
+            'Tekstwijzigingen los deployen om de frequentie op te krikken',
+            'Een mislukte deploy een geplande wijziging noemen',
+            'Ontwikkelaars vergelijken op aantal deploys',
+          ],
+          why: 'Gamen is het getal halen zonder dat er iets verbetert, zoals nep-deploys of een andere naam voor een mislukking. Meer tests en een snellere goedkeuring verbeteren het echte werk.',
         },
       ],
       situation: {

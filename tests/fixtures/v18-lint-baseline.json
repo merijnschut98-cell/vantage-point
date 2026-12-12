@@ -127,11 +127,10 @@
     "length": 1
   },
   "pm.devops": {
-    "absolute": 55,
-    "offtopic": 20,
-    "definition": 20,
-    "shortstem": 31,
-    "echo": 1
+    "absolute": 34,
+    "offtopic": 16,
+    "definition": 16,
+    "shortstem": 22
   },
   "pm.itproject": {
     "absolute": 0,

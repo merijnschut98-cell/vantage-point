@@ -3106,6 +3106,34 @@
       "valid",
       "broken",
       "ot"
+    ],
+    "pm.devops.fourkeys": [
+      "dora",
+      "speed",
+      "stable",
+      "together",
+      "practice"
+    ],
+    "pm.devops.measure": [
+      "sources",
+      "median",
+      "rework",
+      "pitfalls",
+      "fail"
+    ],
+    "pm.devops.benchmark": [
+      "clusters",
+      "elite",
+      "survey",
+      "reliab",
+      "label"
+    ],
+    "pm.devops.metricsuse": [
+      "caps",
+      "gaming",
+      "local",
+      "jcurve",
+      "dash"
     ]
   }
 }

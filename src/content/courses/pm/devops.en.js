@@ -916,51 +916,127 @@ export default {
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA measures four keys: deployment frequency and lead time for speed, change fail rate and recovery time for stability, and the best teams have both.',
-      pictures: [
-        {
-          id: 'pm.devops.fourkeys.keys',
-          after: 3,
-          alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.',
-        },
-        {
-          id: 'pm.devops.fourkeys.plant',
-          after: 'example',
-          alt: 'The four numbers of a confectionery plant: 2 deployments a week, 6 working days lead time, 25% fail rate and recovery after 1 and 3 hours.',
-        },
-      ],
       title: 'DORA: the four key metrics',
       pre: [
         {
           q: 'An IT manager says: “If we deliver faster, more will go wrong.” What did the DORA research find about speed and stability?',
           options: [
             'Speed usually comes at the cost of stability',
-            'Stability only comes when a team first slows down for a while',
+            'Stability comes when a team first slows down for a while',
             'The best teams are fast and stable, the two often go together',
-            'There is no link: each team picks its own balance',
+            'There is no link: teams pick their own balance',
           ],
           answer: 'The best teams are fast and stable, the two often go together',
           why: 'One of DORA’s best-known findings: teams that deliver often and in small steps also have fewer and shorter outages.',
         },
       ],
-      teach: [
-        'DORA stands for DevOps Research and Assessment: a research programme that since 2014 has surveyed thousands of IT professionals every year. Nicole Forsgren, Jez Humble and Gene Kim summed up the first years in the book Accelerate (2018). Since late 2018 DORA has been part of Google Cloud.\n\nThe yearly result is called the State of DevOps report. Its best-known contribution is a handful of metrics that show how well a team delivers software.',
-        'Two metrics are about speed. Deployment frequency: how often a team puts a new version into production, the real systems that users use. For example three times a day, or once a month.\n\nChange lead time: how long it takes from a commit, a saved change in version control, until that change runs in production. That is the part of the chain the team controls itself.',
-        'Two metrics are about stability. Change fail rate: the share of deployments that need immediate intervention, for example rolling back or an urgent fix.\n\nFailed deployment recovery time: how long it takes to recover when a deployment goes wrong. Until 2023 this metric was called MTTR (mean time to restore); DORA then narrowed it to failures caused by the team’s own change, not by, say, a power cut in the data centre.',
-        'Together they are often called the four keys. The core of DORA: the best teams score well on all four. Speed and stability are not a trade-off but go together, because small changes are easier to test and to recover.\n\nFor you as a Lean consultant: lead time resembles lead time in a value stream, and change fail rate resembles first pass yield, the share that is right first time, but reversed.',
-        'What you hear in practice: “We only deploy once a quarter, because then less goes wrong.” DORA shows it is often the other way round: rare, big deployments fail more often and take longer to recover.\n\nA sharp question for an IT team: “How often do you put something into production, and how often do you have to step in straight afterwards?” If nobody knows, nothing is being measured yet.',
+      parts: [
+        {
+          id: 'dora',
+          title: 'What DORA is',
+          teach: [
+            'DORA stands for DevOps Research and Assessment: a research programme that since 2014 has surveyed thousands of IT professionals every year. Nicole Forsgren, Jez Humble and Gene Kim summed up the first years in the book Accelerate (2018). Since late 2018 DORA has been part of Google Cloud.\n\nThe yearly result is called the State of DevOps report. Its best-known contribution is a handful of metrics that show how well a team delivers software.',
+          ],
+          why: [
+            'Without research you do not know which ways of working really go with good results. Every year DORA asks many teams how they work and what they deliver, and looks for what goes together.',
+          ],
+          simpler: [
+            'Think of an allotment society that asks all its members every year how they look after their tomatoes and how much they harvest. After some years you see which habits go with a good harvest. The yearly overview is the report.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'speed',
+          title: 'Two keys for speed',
+          teach: [
+            'Two metrics are about speed. Deployment frequency: how often a team puts a new version into production, the real systems that users use. For example three times a day, or once a month.\n\nChange lead time: how long it takes from a commit, a saved change in version control, until that change runs in production. That is the part of the chain the team controls itself.',
+          ],
+          why: [
+            'Speed shows how often and how quickly value reaches users. Lead time starts at the commit, because the team controls that part of the chain itself.',
+          ],
+          simpler: [
+            'Think of a delivery service: how often does a van leave each day, and how much time passes between loading and handing over? The first is the frequency, the second the lead time.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'stable',
+          title: 'Two keys for stability',
+          teach: [
+            'Two metrics are about stability. Change fail rate: the share of deployments that need immediate intervention, for example rolling back or an urgent fix.\n\nFailed deployment recovery time: how long it takes to recover when a deployment goes wrong. Until 2023 this metric was called MTTR (mean time to restore); DORA then narrowed it to failures caused by the team’s own change, not by, say, a power cut in the data centre. Newer reports count recovery time under throughput.',
+          ],
+          why: [
+            'A fast delivery is worth little if it often breaks or stays broken long. The fail rate counts how often it goes wrong, the recovery time how long it takes before it works again.',
+          ],
+          simpler: [
+            'Think of a lift in a block of flats: how often does it stop, and how long does the engineer need to get it going again? The first says how often, the second how long.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'together',
+          title: 'The four keys together',
+          teach: [
+            'Together they are often called the four keys. The core of DORA: the best teams score well on all four. Speed and stability are not a trade-off but go together, because small changes are easier to test and to recover.\n\nFor you as a Lean consultant: lead time resembles lead time in a value stream, and change fail rate resembles first pass yield, the share that is right first time, but reversed.',
+          ],
+          why: [
+            'A small change is easy to test and to roll back, so little goes wrong and recovery is fast. That is why speed and stability reinforce each other.',
+          ],
+          simpler: [
+            'Think of a cargo ship that sails often with small loads: each load is checked quickly and little is lost if something is damaged. A huge load that rarely sails is slow, and much is gone if it is damaged.',
+          ],
+          pictures: [
+            {
+              id: 'pm.devops.fourkeys.keys',
+              alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.',
+            },
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'practice',
+          title: 'Numbers of a sweet factory',
+          teach: [
+            'What you hear in practice: “We only deploy once a quarter, because then less goes wrong.” DORA shows it is often the other way round: rare, big deployments fail more often and take longer to recover.\n\nA sharp question for an IT team: “How often do you put something into production, and how often do you have to step in straight afterwards?” If nobody knows, nothing is being measured yet.',
+          ],
+          why: [
+            'A rare, big deployment contains many changes at once. That makes a fault hard to find and recovery slow. Whoever counts nothing does not see this.',
+          ],
+          simpler: [
+            'Think of a gardener who trims the hedge only once a year: that is a drastic job and a wrong cut only shows once everything is trimmed. Trimming often keeps every cut small.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The IT team of a confectionery plant builds links between ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
+          },
+          pictures: [
+            {
+              id: 'pm.devops.fourkeys.plant',
+              alt: 'The four numbers of a confectionery plant: 2 deployments a week, 6 working days lead time, 25% fail rate and recovery after 1 and 3 hours.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The IT team of a confectionery plant builds links between ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
-      },
       said: 'What an IT manager says: “We hit every deadline, so why would I track DORA numbers?”',
       recall: [
         {
-          q: 'A team did 8 deployments to production; 2 of them had to be rolled back at once. What is the change fail rate?',
+          q: 'A team did 12 deployments to production; 3 of them had to be rolled back at once. What is the change fail rate?',
           number: 25,
           tolerance: 0.5,
           unit: '%',
-          why: '2 / 8 = 0.25, so 25% of deployments needed immediate intervention.',
+          why: '3 / 12 = 0.25, so 25% of the deployments needed immediate intervention.',
         },
         {
           q: 'What does change lead time measure according to DORA?',
@@ -988,12 +1064,48 @@ export default {
           q: 'What is, according to DORA, the relationship between speed and stability?',
           options: [
             'You have to choose: whoever goes faster delivers less stably',
-            'Build stability first, speed can only come after',
-            'Speed only helps small teams, not large ones',
+            'Build stability first, speed can come after',
+            'Speed helps small teams, not large ones',
             'In the best teams they go together',
           ],
           answer: 'In the best teams they go together',
           why: 'Small, frequent changes are easier to test and roll back, so fast and stable reinforce each other.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'DORA',
+              'The research programme that surveys IT professionals every year',
+            ],
+            [
+              'Accelerate',
+              'The 2018 book by Forsgren, Humble and Kim',
+            ],
+            [
+              'State of DevOps',
+              'The yearly report with the findings',
+            ],
+          ],
+          why: 'DORA is the research, the State of DevOps report is its yearly outcome, and Accelerate is the book that summarised the first years.',
+        },
+        {
+          kind: 'all',
+          q: 'An IT manager doubts whether delivering fast is safe. What is true according to DORA? Pick all the right answers.',
+          options: [
+            'A team that deploys once a quarter takes less risk because of it',
+            'In the best teams speed and stability go together',
+            'Rare, big deployments fail more often and take longer to recover',
+            'Whoever delivers faster must give up stability for it',
+            'Small changes are easier to test and to roll back',
+          ],
+          answers: [
+            'In the best teams speed and stability go together',
+            'Rare, big deployments fail more often and take longer to recover',
+            'Small changes are easier to test and to roll back',
+          ],
+          why: 'Small, frequent changes are easy to test and roll back, so fast and stable go together. Rare big deployments fail more often.',
         },
       ],
       situation: {
@@ -1063,30 +1175,106 @@ export default {
           why: 'One outlier of 12 days pulls the average up. The median, the middle number, shows what is typical.',
         },
       ],
-      teach: [
-        'The numbers come from systems the team already has. The commit time is in version control. The moment of going live is in the pipeline. Failed deployments and recovery are in the incident system, where outages are reported.\n\nSo the first question is not “which tool do we buy?” but “what do we call a deployment, and what do we call failed?”. Write those definitions down before you start counting.',
-        'For times, prefer the median to the average. The median is the middle number when you put all values in order. One change that hung for three weeks pulls the average far up, but the median hardly moves.\n\nAlso look at the spread: how far apart are the times? A team with a median of 1 day, but regularly 20 days, is less predictable than it looks.',
-        'In 2024 DORA added a fifth metric: deployment rework rate. That is the share of deployments that were not planned but were needed to fix an incident in production.\n\nSince 2024 DORA splits the metrics into two groups. Throughput: deployment frequency, lead time and recovery time, how many changes move through the system. Instability: change fail rate and rework rate, how well the deployments go.',
-        'A common mistake: measuring only the easy number. Deployment frequency is simple to count, so it goes on the dashboard, and the rest doesn’t. Then nobody sees that deployments are more frequent while more is also going wrong.\n\nA second mistake: counting per person. DORA measures teams and their system of work. Whoever starts comparing developers on number of deployments gets small fake deployments.',
-        'What teams argue about: what counts as “failed”? A deployment that causes a small fault that is only fixed after a week, did it fail? DORA means: needed immediate intervention. Agree with the team where the line is.\n\nA sharp question: “Where do these numbers come from, and do we measure them the same way every month?” Without a fixed definition you mainly measure changes in the way of counting.',
+      parts: [
+        {
+          id: 'sources',
+          title: 'Where the numbers come from',
+          teach: [
+            'The numbers come from systems the team already has. The commit time is in version control. The moment of going live is in the pipeline. Failed deployments and recovery are in the incident system, where outages are reported.\n\nSo the first question is not “which tool do we buy?” but “what do we call a deployment, and what do we call failed?”. Write those definitions down before you start counting.',
+          ],
+          why: [
+            'A number is only useful if everybody counts the same way. That is why the numbers come from systems that already record what happens, and you fix up front what a deployment and a failure are.',
+          ],
+          simpler: [
+            'Think of a step counter: it counts the same way every day and you need not write anything down. You do have to agree beforehand whether a stroll to the letterbox counts.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'median',
+          title: 'Median instead of average',
+          teach: [
+            'For times, prefer the median to the average. The median is the middle number when you put all values in order. One change that hung for three weeks pulls the average far up, but the median hardly moves.\n\nAlso look at the spread: how far apart are the times? A team with a median of 1 day, but regularly 20 days, is less predictable than it looks.',
+          ],
+          why: [
+            'An average weighs every value equally, so an outlier drags it along. The middle value shows what is usual, and the spread shows how predictable it is.',
+          ],
+          simpler: [
+            'Think of a street of ordinary homes with a castle on the corner. The average value looks high because of the castle. The middle house in the row shows what an ordinary house costs.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You help the IT department of a furniture factory with their first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2 hours, 5 hours, 24 hours, 72 hours and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4, the change of 288 hours (12 days) waited for approval. That is the question for the next meeting.',
+          },
+          ask: [
+            'r1',
+            'r0',
+          ],
+        },
+        {
+          id: 'rework',
+          title: 'The rework rate',
+          teach: [
+            'In 2024 DORA added a fifth metric: deployment rework rate. That is the share of deployments that were not planned but were needed to fix an incident in production.\n\nSince 2024 DORA splits the metrics into two groups. Throughput: deployment frequency, lead time and recovery time, how many changes move through the system. Instability: change fail rate and rework rate, how well the deployments go.',
+          ],
+          why: [
+            'Work that exists only to repair an incident brings no new value. With an extra figure for unplanned deployments you see how much of the work goes into that.',
+          ],
+          simpler: [
+            'Think of a hairdresser who cuts hair all day, but also sees customers come back because the cut was not right. The number of customers says nothing about the returners. You count those separately.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Two common mistakes',
+          teach: [
+            'A common mistake: measuring only the easy number. Deployment frequency is simple to count, so it goes on the dashboard, and the rest doesn’t. Then nobody sees that deployments are more frequent while more is also going wrong.\n\nA second mistake: counting per person. DORA measures teams and their system of work. Whoever starts comparing developers on number of deployments gets small fake deployments.',
+          ],
+          why: [
+            'What you do not measure, you do not see getting worse. If you measure people instead of the system, people optimise the number instead of the work.',
+          ],
+          simpler: [
+            'Think of a skating club that only counts how often somebody trains. Skaters then ride short laps to reach the number, while nobody gets faster.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fail',
+          title: 'What counts as failed?',
+          teach: [
+            'What teams argue about: what counts as “failed”? A deployment that causes a small fault that is only fixed after a week, did it fail? DORA means: needed immediate intervention. Agree with the team where the line is.\n\nA sharp question: “Where do these numbers come from, and do we measure them the same way every month?” Without a fixed definition you mainly measure changes in the way of counting.',
+          ],
+          why: [
+            'Without a fixed line, what counts as failed differs from month to month. Then the number changes because of a different way of counting, not because of better work.',
+          ],
+          simpler: [
+            'Think of a swimming pool that counts how many visitors need a plaster. Does a graze count, or only a real cut? If that rule changes halfway through the year, things look better or worse although nothing changed.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You help the IT department of a furniture factory with their first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2 hours, 5 hours, 24 hours, 72 hours and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4, the change of 288 hours (12 days) waited for approval. That is the question for the next meeting.',
-      },
       said: 'What you hear in a meeting: “Our average lead time is over three days, so we’re slow.” And then it turns out to be one change that waited two weeks for a signature.',
       recall: [
         {
-          q: 'A team did 20 deployments in 4 weeks; 3 had to be rolled back at once. What is the change fail rate?',
+          q: 'A team did 40 deployments in 4 weeks; 6 had to be rolled back at once. What is the change fail rate?',
           number: 15,
           tolerance: 0.5,
           unit: '%',
-          why: '3 / 20 = 0.15, so 15%.',
+          why: '6 / 40 = 0.15, so 15%.',
         },
         {
           q: 'Why do you prefer the median to the average for lead times?',
           options: [
-            'The median always comes out lower, which looks better',
+            'The median comes out lower, which looks better',
             'The average needs more calculation in most tools and dashboards',
             'An outlier pulls the average up, the median hardly moves',
             'DORA prescribes the median in its definitions',
@@ -1095,7 +1283,7 @@ export default {
           why: 'Lead times often have a few extreme values. The median shows what is typical.',
         },
         {
-          q: 'What does deployment rework rate, the metric DORA added in 2024, measure?',
+          q: 'What does the rework rate, the metric DORA added in 2024, measure?',
           options: [
             'The share of code rewritten within a month',
             'The share of unplanned deployments to fix an incident',
@@ -1115,6 +1303,41 @@ export default {
           ],
           answer: 'They start doing small fake deployments to push the number up',
           why: 'DORA measures teams and their way of working. Measuring per person invites games with the numbers.',
+        },
+        {
+          kind: 'match',
+          q: 'Which system gives you which data? Match them.',
+          pairs: [
+            [
+              'The moment of the commit',
+              'Version control',
+            ],
+            [
+              'The moment of going live',
+              'The pipeline',
+            ],
+            [
+              'Failed deployments and recovery',
+              'The incident system',
+            ],
+          ],
+          why: 'The commit time sits in version control, the going-live moment in the pipeline, and outages and recovery in the incident system.',
+        },
+        {
+          kind: 'all',
+          q: 'A team discusses what it calls a failed deployment. What is right? Pick all the right answers.',
+          options: [
+            'A deployment counts as failed once a small fault is fixed a week later',
+            'By failed, DORA means that immediate intervention was needed',
+            'The vendor of the measuring tool decides what failed is',
+            'The team agrees beforehand where the line lies',
+            'A fixed definition is not needed if you just measure long enough',
+          ],
+          answers: [
+            'By failed, DORA means that immediate intervention was needed',
+            'The team agrees beforehand where the line lies',
+          ],
+          why: 'At DORA, failed means that immediate intervention was needed, and the team fixes the line itself. Without a fixed definition you mostly measure changes in the way of counting.',
         },
       ],
       situation: {
@@ -1180,64 +1403,180 @@ export default {
           why: 'People estimate their own numbers. That makes the reports broad, but the figures are estimates, not measurements.',
         },
       ],
-      teach: [
-        'For years DORA divided participants into groups: performance clusters named low, medium, high and elite. Those groups come from a statistical analysis of the answers, not from fixed thresholds. So the thresholds shift from year to year.\n\nIn 2022 DORA did not even find an elite group; in 2023 it came back. So you always quote a benchmark with the year.',
-        'The 2023 report gave for the elite group, about 18% of participants: deploying on demand, often several times a day; change lead time under a day; change fail rate around 5%; recovery within an hour.\n\nThe lowest group, about 17%: deploying between once a week and once a month, recovery in one to six months, and a change fail rate that came out at 64% that year.',
-        'The numbers in every State of DevOps report come from a survey: people estimate which category their team falls into. They are not measured figures from pipelines. And the participants are mostly software teams, many from tech companies. A team writing PLC code for a factory lives in a different world.\n\nIn 2025 DORA let go of the four groups. The report, now about AI-assisted software development, describes seven named team profiles, based on performance, stability and well-being.',
-        'Besides the delivery metrics DORA looks at reliability: whether a service does what users expect, in availability, speed and scale. In 2018 this was called availability; in 2021 it became reliability and the report called it a fifth metric.\n\nDORA now writes itself that it is more an operational measure than a delivery measure. A team can deliver fast and still have a service that keeps stalling.',
-        'What experts argue about: does “elite” drive teams crazy? The label invites comparison with Google, while the context is completely different. DORA itself advises looking mainly at your own trend.\n\nA sharp question when someone says “we are elite”: “According to which year, and measured or estimated?”',
+      parts: [
+        {
+          id: 'clusters',
+          title: 'Groups that shift every year',
+          teach: [
+            'For years DORA divided participants into groups: performance clusters named low, medium, high and elite. Those groups come from a statistical analysis of the answers, not from fixed thresholds. So the thresholds shift from year to year.\n\nIn 2022 DORA did not even find an elite group; in 2023 it came back. So you always quote a benchmark with the year.',
+          ],
+          why: [
+            'The groups come from the answers themselves: the analysis looks for which teams resemble each other. If the answers differ per year, the boundaries differ too.',
+          ],
+          simpler: [
+            'Think of a hike: the front group is whoever walks at the front that day. Another day, other weather, another front group. So you say which hike you mean.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'elite',
+          title: 'Elite and low in 2023',
+          teach: [
+            'The 2023 report gave for the elite group, about 18% of participants: deploying on demand, often several times a day; change lead time under a day; change fail rate around 5%; recovery within an hour.\n\nThe lowest group, about 17%: deploying between once a week and once a month, recovery in one to six months, and a change fail rate that came out at 64% that year.',
+          ],
+          why: [
+            'The groups were formed by putting teams with similar scores together. That is why each group has a pattern of four figures that belong together.',
+          ],
+          simpler: [
+            'Think of running groups sorted by times. The fastest group posts a short time over any distance, the slowest group a long one. The figures of a group belong together.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'survey',
+          title: 'A survey, not a measurement',
+          teach: [
+            'The numbers in every State of DevOps report come from a survey: people estimate which category their team falls into. They are not measured figures from pipelines. And the participants are mostly software teams, many from tech companies. A team writing PLC code for a factory lives in a different world.\n\nIn 2025 DORA let go of the four groups. The report, now about AI-assisted software development, describes seven named team profiles, based on performance, stability and well-being.',
+          ],
+          why: [
+            'A survey asks people to estimate, and people do not all estimate the same way. That is why the figures are a direction. Reading your own systems gives real measurements.',
+          ],
+          simpler: [
+            'Think of a health survey where people report how much water they drink. It gives a picture, but not a measurement: one person rounds off, another forgets a glass. A smart bottle that counts every sip would know.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'reliab',
+          title: 'Reliability is something else',
+          teach: [
+            'Besides the delivery metrics DORA looks at reliability: whether a service does what users expect, in availability, speed and scale. In 2018 this was called availability; in 2021 it became reliability and the report called it a fifth metric.\n\nDORA now writes itself that it is more an operational measure than a delivery measure. A team can deliver fast and still have a service that keeps stalling.',
+          ],
+          why: [
+            'Delivering fast says something about the team’s work, reliability something about what users of the service notice. The first can be high while the second disappoints.',
+          ],
+          simpler: [
+            'Think of a city bus that leaves the depot on time every morning but breaks down on the way. The departure says how well the service starts, not how the passengers arrive.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'label',
+          title: 'The label elite',
+          teach: [
+            'What experts argue about: does “elite” drive teams crazy? The label invites comparison with Google, while the context is completely different. DORA itself advises looking mainly at your own trend.\n\nA sharp question when someone says “we are elite”: “According to which year, and measured or estimated?”',
+          ],
+          why: [
+            'A label like elite invites comparison with companies in a very different context. Your own trend shows whether your team is improving, with your systems.',
+          ],
+          simpler: [
+            'Think of a chess player who measures themselves against a grandmaster. That says little about their own progress. Putting their own games of recent months side by side shows whether their play improves.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A supplier of MES software (MES: the system that tracks orders and production on the floor) says in a proposal: “We are a DORA elite team.” You check it in three steps.\n\nStep 1, the year: the supplier refers to the 2023 thresholds. The 2024 report set new thresholds again, and in 2025 DORA switched to team profiles.\n\nStep 2, the source: you ask for their own numbers. They send an export from their pipeline: 40 deployments a month, median lead time 2 days, change fail rate 4%, median recovery 45 minutes.',
+            ask: 'Does the claim match the 2023 thresholds, and what else do you ask?',
+            reveal: 'Nearly, but not quite. Deployment frequency (about 2 per working day), fail rate (4%, around 5%) and recovery (45 minutes, within an hour) fit the 2023 elite group, but the lead time of 2 days does not; that threshold was under a day. Also ask: does this apply to the product we buy, or to their whole company? And how do they define a failed deployment? “Nearly elite, with a clear point to improve” is a fairer summary.',
+          },
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A supplier of MES software (MES: the system that tracks orders and production on the floor) says in a proposal: “We are a DORA elite team.” You check it in three steps.\n\nStep 1, the year: the supplier refers to the 2023 thresholds. The 2024 report set new thresholds again, and in 2025 DORA switched to team profiles.\n\nStep 2, the source: you ask for their own numbers. They send an export from their pipeline: 40 deployments a month, median lead time 2 days, change fail rate 4%, median recovery 45 minutes.',
-        ask: 'Does the claim match the 2023 thresholds, and what else do you ask?',
-        reveal: 'Nearly, but not quite. Deployment frequency (about 2 per working day), fail rate (4%, around 5%) and recovery (45 minutes, within an hour) fit the 2023 elite group, but the lead time of 2 days does not; that threshold was under a day. Also ask: does this apply to the product we buy, or to their whole company? And how do they define a failed deployment? “Nearly elite, with a clear point to improve” is a fairer summary.',
-      },
       said: 'What you read in a proposal: “We belong to the top 18% elite performers according to DORA.”',
       recall: [
         {
-          q: 'According to the 2023 DORA report: roughly which change fail rate belonged to the elite group?',
+          q: 'According to the 2023 DORA report: roughly which change fail rate belonged to the lowest group?',
           options: [
-            'Around 15%',
-            'Around 5%',
             'Around 25%',
-            'Exactly 0%',
+            'Around 64%',
+            'Around 5%',
+            'Around 90%',
           ],
-          answer: 'Around 5%',
-          why: 'In 2023: elite around 5%, the lowest group at 64%. The thresholds shift per year, so always name the year.',
+          answer: 'Around 64%',
+          why: 'In 2023 it was around 64% for the lowest group and around 5% for the elite group. The thresholds shift per year, so always name the year.',
         },
         {
-          q: 'Why do you always name the year with a DORA benchmark?',
+          q: 'A supplier quotes a DORA benchmark without a year. Why do you ask for the year with such a benchmark?',
           options: [
             'Because the groups come from that year and the thresholds shift',
-            'Because DORA invents new metrics every year and drops the old ones',
-            'Because older figures were always stricter',
+            'Because DORA invents new metrics yearly and drops the old ones',
+            'Because older figures were stricter',
             'Because otherwise the reports may not be quoted',
           ],
           answer: 'Because the groups come from that year and the thresholds shift',
           why: 'In 2022 there was not even an elite group. In 2025 DORA worked with seven team profiles instead of four groups.',
         },
         {
-          q: 'What is the main limitation of the DORA benchmark figures?',
+          q: 'A manager quotes DORA benchmark figures as hard measurements. What is the main limitation of those figures?',
           options: [
-            'They only cover large companies in the United States and Asia',
+            'They cover large companies in the United States and Asia',
             'They come from a survey: mostly software teams estimate themselves',
             'They are based on fewer than a hundred teams',
-            'They only measure speed and nothing about stability',
+            'They measure speed and say nothing about stability',
           ],
           answer: 'They come from a survey: mostly software teams estimate themselves',
           why: 'That makes them a direction, not a yardstick. An OT team in a factory is in a different context.',
         },
         {
-          q: 'What does DORA itself now say about reliability?',
+          q: 'A team counts reliability as a delivery metric. What does DORA itself now say about reliability?',
           options: [
             'That it is the most important of the delivery metrics',
-            'That it measures exactly the same as the failed deployment recovery time',
+            'That it measures the same as the failed deployment recovery time',
             'That it is more an operational measure than a delivery measure',
             'That it has not been measured since 2021',
           ],
           answer: 'That it is more an operational measure than a delivery measure',
           why: 'The 2021 report called it a fifth metric; DORA corrected that later. A team can deliver fast with a stalling service.',
+        },
+        {
+          kind: 'all',
+          q: 'A supplier says: “We are a DORA elite team.” Which questions are fair? Pick all the right answers.',
+          options: [
+            'By the thresholds of which year?',
+            'How many teams work on this product at your company?',
+            'Are these figures measured or estimated?',
+            'How big is your IT budget for this team?',
+            'How does this compare with your own trend?',
+          ],
+          answers: [
+            'By the thresholds of which year?',
+            'Are these figures measured or estimated?',
+            'How does this compare with your own trend?',
+          ],
+          why: 'The thresholds shift per year, a survey is not a measurement, and your own trend says the most. Team size and budget say nothing about the claim.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each year to what happened in the DORA reports.',
+          pairs: [
+            [
+              '2021',
+              'Reliability is named as a fifth metric',
+            ],
+            [
+              '2022',
+              'There is no elite group',
+            ],
+            [
+              '2023',
+              'The elite group is back',
+            ],
+            [
+              '2025',
+              'Seven team profiles instead of four groups',
+            ],
+          ],
+          why: 'In 2021 reliability was added, in 2022 the elite group was missing, in 2023 it came back, and in 2025 DORA dropped the groups for team profiles.',
         },
       ],
       situation: {
@@ -1296,67 +1635,183 @@ export default {
           options: [
             'The team cuts work into meaningless pieces to hit it',
             'The team will work better by itself thanks to the incentive',
-            'The fail rate drops, because each piece is smaller',
+            'The fail rate drops, because the pieces are smaller',
             'Little changes, because the team already deploys nearly that often',
           ],
           answer: 'The team cuts work into meaningless pieces to hit it',
           why: 'Once a measure becomes a target with a reward, people hit the number instead of the goal behind it.',
         },
       ],
-      teach: [
-        'DORA metrics are outcomes. They improve through the way of working, not by staring at them. DORA calls those ways of working capabilities: skills and practices such as trunk-based development, test automation, a loosely coupled architecture and a culture in which mistakes can be discussed.\n\nSo the question after a measurement is not “how do we push this number up?” but “which capability is holding us back?”.',
-        'Gaming a metric means hitting the number without anything really improving. Examples: deploying every text change separately to push the frequency up, or calling a failed deployment a “planned change” to push the fail rate down.\n\nThat is why you always look at all the metrics together. If frequency goes up and the fail rate goes up too, nothing has been gained.',
-        'A second trap is local optimisation: making one step faster while the whole chain doesn’t get faster. A team that can deploy in an hour, but then waits two weeks for approval from the security department, has a lead time of two weeks.\n\nFor Lean people this is familiar: the lead time of the chain determines the result, not the fastest machine. A value stream map of the route from commit to production shows where it waits.',
-        'Don’t expect a straight line up. DORA described the J-curve in its 2018 report: with a change, such as automating tests, the numbers first get worse, because the team is learning and clearing old work. Only after that do they rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip.',
-        'What experts argue about: do DORA numbers belong on a board dashboard? For: it makes IT performance visible. Against: as soon as teams are compared or judged on them, the numbers lose their value. Many advisers recommend letting the numbers first belong to the team itself, as a learning tool.\n\nA sharp question: “Which decision will we take based on this number?” If the answer is “nobody knows”, it is decoration.',
+      parts: [
+        {
+          id: 'caps',
+          title: 'Metrics and capabilities',
+          teach: [
+            'DORA metrics are outcomes. They improve through the way of working, not by staring at them. DORA calls those ways of working capabilities: skills and practices such as trunk-based development, test automation, a loosely coupled architecture and a culture in which mistakes can be discussed.\n\nSo the question after a measurement is not “how do we push this number up?” but “which capability is holding us back?”.',
+          ],
+          why: [
+            'An outcome follows from the way of working. Stare at the number and nothing changes; change the practice and the number moves along by itself.',
+          ],
+          simpler: [
+            'Think of the bathroom scale: the number does not change because you glare at it. It changes through what you eat and how you move. The number is the outcome, the habits are what you work on.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gaming',
+          title: 'A measure that becomes a target',
+          teach: [
+            'Gaming a metric means hitting the number without anything really improving. Examples: deploying every text change separately to push the frequency up, or calling a failed deployment a “planned change” to push the fail rate down.\n\nThat is why you always look at all the metrics together. If frequency goes up and the fail rate goes up too, nothing has been gained.',
+          ],
+          why: [
+            'As soon as a number becomes a target with a reward, it pays to hit it the cheapest way. That is often not the way that serves the real goal.',
+          ],
+          simpler: [
+            'Think of a library that rewards staff for the number of books lent out. Soon every child leaves with a pile of thin comic books. The count is right, but nobody reads any more.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
+        {
+          id: 'local',
+          title: 'Faster locally, not the chain',
+          teach: [
+            'A second trap is local optimisation: making one step faster while the whole chain doesn’t get faster. A team that can deploy in an hour, but then waits two weeks for approval from the security department, has a lead time of two weeks.\n\nFor Lean people this is familiar: the lead time of the chain determines the result, not the fastest machine. A value stream map of the route from commit to production shows where it waits.',
+          ],
+          why: [
+            'A chain is as fast as its slowest link. A step that gets faster while another keeps waiting does not change the total time.',
+          ],
+          simpler: [
+            'Think of a funnel: you can make the top wider, but no more water runs through than the narrow neck lets pass. The narrowest spot sets the flow.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A maker of medical devices measures DORA for its MES team. After six months the picture is: deployment frequency from 2 to 12 a month, median change lead time still 18 working days, change fail rate from 10% to 8%.\n\nYou draw the value stream from commit to production, with the median time per step. Build and tests: 1 hour. Waiting for the test environment: 3 days. Manual validation check by quality: 2 days of work, but 14 days in the queue. Deployment: 1 hour.',
+            ask: 'Where is the biggest gain, and which capability do you propose?',
+            reveal: 'In the queue for the validation check: 14 of the 18 days. The team itself is already fast. Proposal: partly automate the check with tests that record the evidence quality wants to see, and give small changes a lighter route than big ones. Not making the team work harder, but tackling the queue outside the team. Mind the J-curve: setting it up costs time in the first months.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'jcurve',
+          title: 'The J-curve',
+          teach: [
+            'Don’t expect a straight line up. DORA described the J-curve in its 2018 report: with a change, such as automating tests, the numbers first get worse, because the team is learning and clearing old work. Only after that do they rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip.',
+          ],
+          why: [
+            'A new way of working first costs time and attention while the old work carries on. That is why performance dips before it rises. Stop in the dip and you have paid the cost without the gain.',
+          ],
+          simpler: [
+            'Think of an orchestra rehearsing a new piece: at first it sounds worse than the familiar piece, because everybody is still searching. Only after enough rehearsal does it sound better than ever.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'dash',
+          title: 'Numbers on the board dashboard?',
+          teach: [
+            'What experts argue about: do DORA numbers belong on a board dashboard? For: it makes IT performance visible. Against: as soon as teams are compared or judged on them, the numbers lose their value. Many advisers recommend letting the numbers first belong to the team itself, as a learning tool.\n\nA sharp question: “Which decision will we take based on this number?” If the answer is “nobody knows”, it is decoration.',
+          ],
+          why: [
+            'A figure meant for learning changes as soon as it becomes a report card: people start protecting it. That is why it works better when the team manages its own figures.',
+          ],
+          simpler: [
+            'Think of a thermometer in your own living room: you look at it to adjust. Hang it up in a contest where the lowest temperature wins, and somebody opens the window.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A maker of medical devices measures DORA for its MES team. After six months the picture is: deployment frequency from 2 to 12 a month, median change lead time still 18 working days, change fail rate from 10% to 8%.\n\nYou draw the value stream from commit to production, with the median time per step. Build and tests: 1 hour. Waiting for the test environment: 3 days. Manual validation check by quality: 2 days of work, but 14 days in the queue. Deployment: 1 hour.',
-        ask: 'Where is the biggest gain, and which capability do you propose?',
-        reveal: 'In the queue for the validation check: 14 of the 18 days. The team itself is already fast. Proposal: partly automate the check with tests that record the evidence quality wants to see, and give small changes a lighter route than big ones. Not making the team work harder, but tackling the queue outside the team. Mind the J-curve: setting it up costs time in the first months.',
-      },
       said: 'What a director says: “Fine, those DORA numbers. Then I’ll set a target per team and whoever hits it gets a bonus.”',
       recall: [
         {
-          q: 'A change takes 18 working days from commit to production, of which 14 days in a queue for a check. What percentage of the lead time is waiting for that check, rounded to whole percent?',
+          q: 'A change takes 27 working days from commit to production, of which 21 days in a queue for a check. What percentage of the lead time is waiting for that check, rounded to whole percent?',
           number: 78,
           tolerance: 1,
           unit: '%',
-          why: '14 / 18 = 0.78, so about 78% of the lead time sits in that one queue.',
+          why: '21 / 27 = 0.78, so about 78% of the lead time sits in that one queue.',
         },
         {
-          q: 'What does DORA call capabilities?',
+          q: 'A team talks about the capabilities of DORA. What does DORA mean by that?',
           options: [
-            'The four or five metrics DORA reports every year',
+            'The four or five metrics DORA reports yearly',
             'Practices such as test automation that improve the metrics',
-            'The groups low, medium, high and elite',
+            'The targets that are set per team in a bonus',
             'The skills a developer needs to get a job',
           ],
           answer: 'Practices such as test automation that improve the metrics',
           why: 'The metrics are the outcome; the capabilities are what you work on.',
         },
         {
-          q: 'What is the J-curve in an improvement?',
+          q: 'A team automates its tests and is shocked by the numbers after three months. What does the J-curve say about what to expect?',
           options: [
             'The numbers improve at once and then level off',
             'The numbers drop for good if you want too much at once',
             'The numbers first get worse, then better',
-            'The costs rise first and never fall again',
+            'The costs rise first and then no longer fall',
           ],
           answer: 'The numbers first get worse, then better',
           why: 'Whoever stops in the dip misses the improvement. That matters for a board’s expectations.',
         },
         {
-          q: 'Deployment frequency rises from 2 to 12 a month, and the change fail rate rises from 5% to 20%. What is your conclusion?',
+          q: 'Deployment frequency rises from 3 to 15 a month, and the change fail rate rises from 5% to 20%. What is your conclusion?',
           options: [
             'Strong improvement, because deploying more often is the goal',
             'Fine, a higher fail rate comes with deploying more often',
-            'Not enough yet, frequency must first go up further',
+            'Not enough yet, frequency must go up more first',
             'Nothing gained: more deployments, but much more goes wrong',
           ],
           answer: 'Nothing gained: more deployments, but much more goes wrong',
           why: 'That is why you look at all metrics together. One number improving while another worsens is no progress.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Capability',
+              'A way of working such as test automation that improves the metrics',
+            ],
+            [
+              'Gaming a metric',
+              'Hitting the number without anything really improving',
+            ],
+            [
+              'Local optimisation',
+              'Making a step faster while the chain does not get faster',
+            ],
+            [
+              'J-curve',
+              'The numbers first get worse and then better',
+            ],
+          ],
+          why: 'A capability is the way of working, gaming is hitting the number without gain, local optimisation speeds up a link and not the chain, and the J-curve is the dip before the rise.',
+        },
+        {
+          kind: 'all',
+          q: 'A team wants to push up its DORA numbers. Which approaches are gaming? Pick all the right answers.',
+          options: [
+            'Write more tests to really lower the fail rate',
+            'Deploy text changes separately to push up the frequency',
+            'Call a failed deployment a planned change',
+            'Automate an approval step to shorten the lead time',
+            'Compare developers on their number of deployments',
+          ],
+          answers: [
+            'Deploy text changes separately to push up the frequency',
+            'Call a failed deployment a planned change',
+            'Compare developers on their number of deployments',
+          ],
+          why: 'Gaming is hitting the number without anything improving, such as fake deployments or a new name for a failure. More tests and a faster approval improve the real work.',
         },
       ],
       situation: {
