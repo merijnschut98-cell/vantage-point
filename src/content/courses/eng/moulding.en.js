@@ -1967,43 +1967,144 @@ export default {
           why: 'A thick section keeps shrinking after the surface has set, and pulls the surface inwards.',
         },
       ],
-      teach: [
-        'Short shot: the part is not completely filled, usually at the end of the flow path, the spot furthest from the gate. Causes: too little plastic dosed, injection pressure or speed too low, plastic or mould too cold, or trapped air.\n\nAir escapes through vents: slots at the parting line, typically 0.01 to 0.05 mm deep depending on the plastic, too thin for plastic but open for air. Vents clog with residue, so a mould that filled last month can short-shot today.',
-        'Flash is the opposite: plastic gets where it should not, as a thin fin at the parting line or around ejector pins. Causes: too much pressure, too little clamp force, plastic too hot and runny, or a worn mould whose halves no longer seal.\n\nFlash starts in gaps not much wider than a vent. That is the balance a toolmaker, the specialist who builds and repairs moulds, keeps: vents open enough for air, tight enough for plastic.',
-        'A sink mark is a dent above a thick section. The skin sets first; the hot core keeps shrinking and pulls the skin inwards. Causes: too little holding pressure or time, a gate that freezes too early so no more plastic gets in, or a design with thick ribs (stiffening walls) and bosses.\n\nVoids are the same problem inside the part: empty bubbles where the core shrank away from the skin. You cannot see them; an X-ray or a sawn part shows them.',
-        'Warpage: the part bends after ejection because it shrinks unevenly. Causes: uneven wall thickness, one mould half hotter than the other, glass fibres lined up in one direction, or ejecting too hot.\n\nWarpage often shows up hours later, as the part cools to room temperature. So it can pass inspection at the machine and fail at the customer. Good shops measure warp-sensitive parts after a fixed waiting time, for example 24 hours.',
-        'Burn marks: black or brown spots at the end of the flow path. Trapped air is compressed so fast that it heats up and scorches the plastic. A weld line is a thin line where two flow fronts, the leading edges of the flowing plastic, meet, for example behind a hole: a weak and sometimes visible spot.\n\nEach defect points at a few causes. Before touching settings, good engineers ask: which cavity, where on the part, and since when?',
+      parts: [
+        {
+          id: 'short',
+          title: 'Short shot: not full',
+          teach: [
+            'Short shot: the part is not completely filled, usually at the end of the flow path, the spot furthest from the gate. Causes: too little plastic dosed, injection pressure or speed too low, plastic or mould too cold, or trapped air.\n\nAir escapes through vents: slots at the parting line, typically 0.01 to 0.05 mm deep depending on the plastic, too thin for plastic but open for air. Vents clog with residue, so a mould that filled last month can short-shot today.',
+          ],
+          why: [
+            'If the plastic freezes too early or the air cannot leave, filling stops before the end of the cavity. That is the point furthest from the gate.',
+          ],
+          simpler: [
+            'Think of filling a mould with pudding. If air is trapped or the pudding thickens too early, the far end stays empty. A short shot stops where the flow path runs furthest.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'flash',
+          title: 'Flash: plastic in the wrong place',
+          teach: [
+            'Flash is the opposite: plastic gets where it should not, as a thin fin at the parting line or around ejector pins. Causes: too much pressure, too little clamp force, plastic too hot and runny, or a worn mould whose halves no longer seal.\n\nFlash starts in gaps not much wider than a vent. That is the balance a toolmaker, the specialist who builds and repairs moulds, keeps: vents open enough for air, tight enough for plastic.',
+          ],
+          why: [
+            'The pressure of the melt pushes the mould halves slightly apart. Thin, hot plastic fits through any gap, so flash appears where the halves close worst.',
+          ],
+          simpler: [
+            'Think of a tube of toothpaste that you squeeze too hard. Where the cap does not seal well, paste comes out along the edge. Flash appears where the mould halves do not seal well in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sink',
+          title: 'Sink marks and voids',
+          teach: [
+            'A sink mark is a dent above a thick section. The skin sets first; the hot core keeps shrinking and pulls the skin inwards. Causes: too little holding pressure or time, a gate that freezes too early so no more plastic gets in, or a design with thick ribs (stiffening walls) and bosses.\n\nVoids are the same problem inside the part: empty bubbles where the core shrank away from the skin. You cannot see them; an X-ray or a sawn part shows them.',
+          ],
+          why: [
+            'The outside freezes first and the hot core shrinks further afterwards. That core pulls the skin inwards, mostly above a thick section, unless holding pressure still packs in plastic.',
+          ],
+          simpler: [
+            'Think of an apple that dries out. The inside shrinks and pulls the skin inwards, so wrinkles and dents appear. A part sinks above a thick section where the core is still shrinking.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'warp',
+          title: 'Warpage shows up later',
+          teach: [
+            'Warpage: the part bends after ejection because it shrinks unevenly. Causes: uneven wall thickness, one mould half hotter than the other, glass fibres lined up in one direction, or ejecting too hot.\n\nWarpage often shows up hours later, as the part cools to room temperature. So it can pass inspection at the machine and fail at the customer. Good shops measure warp-sensitive parts after a fixed waiting time, for example 24 hours.',
+          ],
+          why: [
+            'If one part shrinks more than another, the part bends to take up the difference. The shrinking goes on after ejection, so you often see it only later.',
+          ],
+          simpler: [
+            'Think of a piece of cardboard that you wet on one side. That side changes more than the other, and the cardboard bends to take up the difference. A part bends with uneven shrinkage in the same way.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'burn',
+          title: 'Burn marks and weld lines',
+          teach: [
+            'Burn marks: black or brown spots at the end of the flow path. Trapped air is compressed so fast that it heats up and scorches the plastic. A weld line is a thin line where two flow fronts, the leading edges of the flowing plastic, meet, for example behind a hole: a weak and sometimes visible spot.\n\nEach defect points at a few causes. Before touching settings, good engineers ask: which cavity, where on the part, and since when?',
+          ],
+          why: [
+            'Air that has nowhere to go is compressed quickly by the incoming plastic. Compressed air gets hot and scorches the plastic. A weld line is weak because the fronts cool on the way.',
+          ],
+          simpler: [
+            'Think of a fire piston: a small tube in which you compress air quickly. The air gets so hot that a bit of tinder catches fire. Trapped air scorches the plastic at the end of the flow path in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'crate',
+          title: 'Flash on a crate corner',
+          example: {
+            kind: 'worked',
+            text: 'A PP crate starts flashing at one corner after 80,000 shots. The setter, the technician who sets up and adjusts the press, raises clamp force from 180 to 220 tonnes and the flash stops. Two weeks later it is back, worse.\n\nThe real cause: the parting line at that corner is worn, so the halves no longer seal there. More clamp force only hid the problem and adds wear. The fix: take the mould out, repair the parting line in the toolroom, the in-house mould repair shop, and run it again at 180 tonnes.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A PP crate starts flashing at one corner after 80,000 shots. The setter, the technician who sets up and adjusts the press, raises clamp force from 180 to 220 tonnes and the flash stops. Two weeks later it is back, worse.\n\nThe real cause: the parting line at that corner is worn, so the halves no longer seal there. More clamp force only hid the problem and adds wear. The fix: take the mould out, repair the parting line in the toolroom, the in-house mould repair shop, and run it again at 180 tonnes.',
-      },
       said: 'What engineers say: “It’s short-shotting at the end of fill. Before you crank up pressure, check the vents.” (Short-shotting: making short shots; end of fill: the last spot the plastic reaches.)',
       recall: [
         {
-          q: 'A part with a projected area of 400 cm² needs 0.5 tonne of clamp force per cm². It runs on a 160-tonne press. How many tonnes of clamp force is it short?',
-          number: 40,
-          tolerance: 1,
-          unit: 't',
-          why: '400 × 0.5 = 200 tonnes needed; 200 − 160 = 40 tonnes short, so expect flash.',
+          q: 'A part with a large area runs on a press with too little clamp force. What is the result?',
+          options: ['Flash, because the melt pushes the halves apart', 'Short shots, because the melt cools too much on the way', 'Burn marks, because too much air is trapped in the melt', 'Sink marks, because the holding time lasts too long'],
+          answer: 'Flash, because the melt pushes the halves apart',
+          why: 'The melt pressure times the area pushes the halves apart. If the clamp force is lower, plastic is pressed into the gap.',
         },
         {
           q: 'There are burn marks at the end of the flow path. What is the most likely cause?',
-          options: ['Wet material', 'Too much holding time', 'Too high clamp force', 'Air that cannot escape through the vents'],
-          answer: 'Air that cannot escape through the vents',
+          options: ['Wet plastic with water in it', 'A holding time that is set too long', 'A clamp force that is set too high', 'Air that cannot leave through the vents'],
+          answer: 'Air that cannot leave through the vents',
           why: 'Trapped air is compressed and heats up enough to scorch the plastic.',
         },
         {
           q: 'Why can warpage pass inspection at the machine and still fail at the customer?',
-          options: ['Inspectors are not trained', 'Parts keep shrinking and bending for hours after moulding', 'The customer uses a different gauge', 'Warpage only appears in cold weather'],
+          options: ['Inspectors are not trained well enough', 'Parts keep shrinking and bending for hours after moulding', 'The customer uses a different gauge than the factory', 'Warpage is more common in cold weather'],
           answer: 'Parts keep shrinking and bending for hours after moulding',
           why: 'Shrinkage continues after ejection, so a warm part can still move.',
         },
         {
           q: 'Which change is most likely to reduce sink marks?',
-          options: ['Lower clamp force', 'Faster mould opening', 'More holding pressure or holding time', 'More regrind'],
-          answer: 'More holding pressure or holding time',
+          options: ['Less clamp force on the mould', 'Opening the mould faster after cooling', 'A longer or higher holding pressure', 'More regrind in the material'],
+          answer: 'A longer or higher holding pressure',
           why: 'Holding pressure packs in plastic to make up for shrinkage in thick areas.',
+        },
+        {
+          q: 'A mould that filled last month now gives short shots. What is a likely cause?',
+          options: ['The vents have clogged up', 'The clamp force is set too high', 'The plastic is too hot', 'The holding time is too long'],
+          answer: 'The vents have clogged up',
+          why: 'Air escapes through slits on the parting line. If they clog, the air stays in the cavity and filling stops earlier.',
+        },
+        {
+          q: 'A crate shows flash on one corner. Where do you look for the cause first?',
+          options: ['At the parting line on that corner', 'At the dryer for the plastic', 'At the colour in the plastic', 'At the cooling time of the mould'],
+          answer: 'At the parting line on that corner',
+          why: 'Flash in one place points to a spot where the halves close badly, such as a worn parting line.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each defect to a typical cause.',
+          kind: 'match',
+          pairs: [
+            ['Short shot', 'Trapped air or plastic that is too cold'],
+            ['Flash', 'Too little clamp force or a worn mould'],
+            ['Sink mark', 'Too little holding pressure above a thick part'],
+            ['Burn mark', 'Air that has nowhere to go'],
+          ],
+          why: 'Each defect has its own cause: filling that stops, halves that stand open, a core that keeps shrinking or air that gets hot.',
+        },
+        {
+          q: 'Put in order what happens with a sink mark.',
+          kind: 'order',
+          items: ['The skin freezes against the mould', 'The hot core shrinks further', 'The core pulls the skin inwards', 'A dent stays above the thick part'],
+          why: 'First the skin freezes, then the core shrinks, it pulls the skin along and the dent stays visible.',
         },
       ],
       situation: {
@@ -2030,56 +2131,158 @@ export default {
       id: 'eng.moulding.diagnose',
       gist: 'Find the cause with four questions: which cavity, where on the part, every shot or occasionally, since when; then change one thing at a time.',
       figure: 'eng.moulding.part',
-      pictures: [
-        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'A table: one cavity points at the mould, all cavities at the process or the material, now and then at something unstable.' },
-        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'A table of three defects that show their cause in their shape: jetting, sink and burn marks.' },
-      ],
       title: 'Finding the cause of a defect',
       pre: [
         {
           q: 'A four-cavity mould makes short shots, but only in cavity 3. Where do you look first?',
-          options: ['At the dryer', 'At something that only cavity 3 has: its gate, vents or cooling', 'At the screw and check ring', 'At the melt temperature'],
-          answer: 'At something that only cavity 3 has: its gate, vents or cooling',
+          options: ['At the dryer of the material', 'At what only cavity 3 has', 'At the screw and check ring', 'At the melt temperature setting'],
+          answer: 'At what only cavity 3 has',
           why: 'The material, the screw and the melt temperature are the same for all four cavities. A defect in one cavity points at that cavity.',
         },
       ],
-      teach: [
-        'Look before you touch. Four questions narrow it down: which cavity, where on the part, every shot or now and then, and since when?\n\nOne cavity only points at the mould: that cavity’s gate, vent or cooling channel. All cavities point at the process or the material. Now and then points at something unstable: wet material, a swinging temperature, a leaking check ring. “Since when” you match with the log: a new batch, a mould change, maintenance.',
-        'A short shot tells you most when you make it on purpose. In a fill study, the setter doses less and adds plastic in steps, for example to 50, 70, 90 and 95 % full, keeping one part per step.\n\nIn a row, the parts show how the flow front, the leading edge of the plastic, travels through the cavity: where it hesitates, where two flows meet in a weld line, and where air gets trapped.',
-        'Some defects show their cause in their shape. Jetting is a snake-like line near the gate: plastic squirts from a small gate into open space and folds over itself. The fix is a slower start of injection or a gate that points at a wall.\n\nSink that is worst far from the gate means holding pressure does not reach that far. Burn marks at the very end of fill mean the air there has nowhere to go.',
-        'Then change one thing at a time, and wait until the process is stable again. After a change in speed or pressure that takes about ten shots. After a temperature change it takes much longer, often 20 to 30 minutes, because the steel heats slowly.\n\nLabel the parts of each step, write the change in the log, and put it back if it did not help. Three changes at once may fix the part, but nobody learns what the cause was.',
-        'Defects also cause arguments about what is still acceptable. A boundary sample settles that: a part on the limit, for example a weld line just visible at arm’s length, signed by quality and kept at the machine.\n\nOperators compare against the boundary sample instead of judging each part on their own, and the same part gets the same verdict on every shift.',
+      parts: [
+        {
+          id: 'questions',
+          title: 'Four questions first',
+          teach: [
+            'Look before you touch. Four questions narrow it down: which cavity, where on the part, every shot or now and then, and since when?\n\nOne cavity only points at the mould: that cavity’s gate, vent or cooling channel. All cavities point at the process or the material. Now and then points at something unstable: wet material, a swinging temperature, a leaking check ring. “Since when” you match with the log: a new batch, a mould change, maintenance.',
+          ],
+          why: [
+            'Each question rules out part of the process. What differs in one cavity cannot lie in something that all cavities share.',
+          ],
+          simpler: [
+            'Think of lamps in a corridor. If one lamp goes out, the fault is in that lamp. If all the lamps flicker, the fault is in the power. A defect in one cavity points to the mould, and in all cavities to the process.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.diagnose.pattern', alt: 'A table: one cavity points at the mould, all cavities at the process or the material, now and then at something unstable.' },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'fillstudy',
+          title: 'Making a fill study',
+          teach: [
+            'A short shot tells you most when you make it on purpose. In a fill study, the setter doses less and adds plastic in steps, for example to 50, 70, 90 and 95 % full, keeping one part per step.\n\nIn a row, the parts show how the flow front, the leading edge of the plastic, travels through the cavity: where it hesitates, where two flows meet in a weld line, and where air gets trapped.',
+          ],
+          why: [
+            'By dosing less, the filling stops earlier. One part per step shows how the plastic fills the cavity.',
+          ],
+          simpler: [
+            'Think of water running into a sandbox. With a photo after every moment you see which side it reaches soonest and where it hangs back. A fill study shows how the plastic fills the cavity.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'shapes',
+          title: 'Defects that show their cause',
+          teach: [
+            'Some defects show their cause in their shape. Jetting is a snake-like line near the gate: plastic squirts from a small gate into open space and folds over itself. The fix is a slower start of injection or a gate that points at a wall.\n\nSink that is worst far from the gate means holding pressure does not reach that far. Burn marks at the very end of fill mean the air there has nowhere to go.',
+          ],
+          why: [
+            'The shape of a defect tells how the plastic flowed. A little snake shows the plastic spurted loose into the cavity, and a sink mark far away shows the holding pressure does not reach that far.',
+          ],
+          simpler: [
+            'Think of mayonnaise from a squeeze bottle with a small hole. It comes out as a little snake that folds over itself. Jetting shows that plastic sprays out of a small gate into empty space.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.diagnose.shape', alt: 'A table of three defects that show their cause in their shape: jetting, sink and burn marks.' },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'onechange',
+          title: 'Change one thing at a time',
+          teach: [
+            'Then change one thing at a time, and wait until the process is stable again. After a change in speed or pressure that takes about ten shots. After a temperature change it takes much longer, often 20 to 30 minutes, because the steel heats slowly.\n\nLabel the parts of each step, write the change in the log, and put it back if it did not help. Three changes at once may fix the part, but nobody learns what the cause was.',
+          ],
+          why: [
+            'A change only works once the whole system has taken it over. Steel warms slowly, so a temperature change needs much more time than a pressure change.',
+          ],
+          simpler: [
+            'Think of tuning a radio. If you turn all the knobs at once, you do not know which one did it right. One knob at a time, waiting until the sound settles, shows what works.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'limit',
+          title: 'A boundary sample',
+          teach: [
+            'Defects also cause arguments about what is still acceptable. A boundary sample settles that: a part on the limit, for example a weld line just visible at arm’s length, signed by quality and kept at the machine.\n\nOperators compare against the boundary sample instead of judging each part on their own, and the same part gets the same verdict on every shift.',
+          ],
+          why: [
+            'Without a shared limit everyone judges by their own eye. A kept sample on the limit makes the judgement the same for every shift.',
+          ],
+          simpler: [
+            'Think of a photo on a menu of how a dish should look. Every cook then makes it the same way. A boundary sample gives every shift the same measure of good and bad.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lid',
+          title: 'A lid with short shots',
+          example: {
+            kind: 'worked',
+            text: 'A PP lid runs in a four-cavity mould. About one shot in 20 has a short shot, always in cavity 2. So 1 in 20 shots is 5 % of shots, and with one bad part in four per shot that is 5 % / 4 = 1.25 % of all parts.\n\nOne cavity and now and then: the cause is in the mould and unstable. The hot-runner nozzle of cavity 2 reads between 225 and 245 °C while it is set to 240 °C: its temperature sensor is loose. The night shift had raised injection pressure by 10 %, which now flashes cavity 1. Fix the sensor, undo the pressure change.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A PP lid runs in a four-cavity mould. About one shot in 20 has a short shot, always in cavity 2. So 1 in 20 shots is 5 % of shots, and with one bad part in four per shot that is 5 % / 4 = 1.25 % of all parts.\n\nOne cavity and now and then: the cause is in the mould and unstable. The hot-runner nozzle of cavity 2 reads between 225 and 245 °C while it is set to 240 °C: its temperature sensor is loose. The night shift had raised injection pressure by 10 %, which now flashes cavity 1. Fix the sensor, undo the pressure change.',
-      },
       said: 'What engineers say: “Which cavity, and since when? Nobody touches the settings until we know.”',
       recall: [
         {
-          q: 'An eight-cavity mould gives a short shot in one cavity, about once every 10 shots. What percentage of all parts is scrap?',
-          number: 1.25,
-          tolerance: 0.05,
-          unit: '%',
-          why: '1 in 10 shots is 10 % of shots; one bad part out of 8 per such shot: 10 % / 8 = 1.25 % of all parts.',
+          q: 'An eight-cavity mould gives a short shot in one cavity about once in every 10 shots. How does the scrap percentage of all parts compare with the 10% of shots?',
+          options: ['Much lower: only one of the eight parts per shot is bad', 'As high as the percentage of shots, since shots count', 'Higher, because the cavities affect each other directly', 'Not to be found without knowing which shot'],
+          answer: 'Much lower: only one of the eight parts per shot is bad',
+          why: 'A bad shot contains only one bad part. The share of all parts is therefore a fraction of the share of shots.',
         },
         {
           q: 'All cavities have short shots since a new material batch went into the dryer this morning. Where do you look first?',
-          options: ['At one cavity’s vents', 'At the material: its moisture and the batch', 'At the clamp force', 'At the ejector pins'],
-          answer: 'At the material: its moisture and the batch',
+          options: ['At the vents of one cavity', 'At the material, its moisture and batch', 'At the clamp force across all cavities', 'At the ejector pins of the mould'],
+          answer: 'At the material, its moisture and batch',
           why: 'All cavities and a clear “since when” point at what changed for all of them: the material.',
         },
         {
           q: 'The setter raises the mould temperature by 10 °C. When can he judge the effect?',
-          options: ['After the next shot', 'After about three shots', 'When the steel has reached its new temperature, often 20 to 30 minutes later', 'Only the next day'],
-          answer: 'When the steel has reached its new temperature, often 20 to 30 minutes later',
+          options: ['After the next shot, since the mould temperature shows at once', 'After about three shots, as with a pressure change', 'When the steel is at temperature, after 20 to 30 minutes', 'The next day, after a night of settling'],
+          answer: 'When the steel is at temperature, after 20 to 30 minutes',
           why: 'Steel heats slowly; parts made before the mould is stable say nothing about the new setting.',
         },
         {
           q: 'What is a boundary sample?',
-          options: ['The first part of a new order', 'A part on the limit of acceptable, signed by quality and kept at the machine', 'A part from the last shot before maintenance', 'A part from a fill study'],
-          answer: 'A part on the limit of acceptable, signed by quality and kept at the machine',
+          options: ['The first part of a new order', 'A part on the limit of good, kept at the machine', 'A part from the last shot before maintenance', 'A part from a fill study of the mould'],
+          answer: 'A part on the limit of good, kept at the machine',
           why: 'It makes the limit visible, so every shift judges parts the same way.',
+        },
+        {
+          q: 'What do the kept parts of a fill study show in a row?',
+          options: ['How the flow front moves through the cavity', 'How much the plastic costs per part', 'How fast the cooling works', 'How moist the material was'],
+          answer: 'How the flow front moves through the cavity',
+          why: 'Each part stops at a different moment of filling. Together they show where the plastic hesitates and where air stays trapped.',
+        },
+        {
+          q: 'A sink mark is worst far from the gate. What does that say?',
+          options: ['The holding pressure no longer reaches there', 'The clamp force is too low near the gate', 'The material is wet from the dryer', 'The cooling time is too long overall'],
+          answer: 'The holding pressure no longer reaches there',
+          why: 'The gate freezes or the path is too long, so the far end gets no more plastic when the core shrinks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each question to what it points to.',
+          kind: 'match',
+          pairs: [
+            ['One cavity', 'The mould: gate, vent or cooling'],
+            ['All cavities', 'The process or the material'],
+            ['Now and then', 'Something unstable, such as moisture or a leaking ring'],
+            ['Since when', 'The logbook: batch, changeover or maintenance'],
+          ],
+          why: 'Each question rules out a part: what differs per cavity, what holds for all, what varies and what changed.',
+        },
+        {
+          q: 'Put the steps of a single change in order.',
+          kind: 'order',
+          items: ['Change one setting', 'Wait until the process is stable', 'Label and log the parts of the step', 'Reverse the change if it did not help'],
+          why: 'First a single change, then waiting, then recording, and only then deciding whether to reverse it.',
         },
       ],
       situation: {
@@ -2109,23 +2312,81 @@ export default {
       pre: [
         {
           q: 'A flat lid comes out bowed. The fixed mould half runs at 60 °C, the moving half at 40 °C. Which way does the lid tend to bend?',
-          options: ['Towards the colder half', 'Towards the hotter half, because that side shrinks more', 'It stays flat; mould temperature does not matter', 'It twists around its long axis'],
-          answer: 'Towards the hotter half, because that side shrinks more',
+          options: ['Towards the colder half of the mould', 'Towards the hotter half, since it shrinks more', 'The lid stays flat whatever the difference', 'It twists around its long axis in the mould'],
+          answer: 'Towards the hotter half, since it shrinks more',
           why: 'The hotter side cools more slowly and shrinks more, so it pulls the lid towards itself.',
         },
       ],
-      teach: [
-        'Warpage is always differential shrinkage: one region of the part shrinks more than another, and the part bends to take up the difference. Three sources cause it.\n\nThickness: thick sections stay hot longer and shrink more. Temperature: the side that cools more slowly shrinks more, so the part bows towards the hotter mould half; about 10 °C between the halves can be enough. Orientation: glass fibres hold back shrinkage along the flow, so the part shrinks two to three times more across it.',
-        'Boxes show the corner effect. The inside corner of the steel core is hard to cool, so heat builds up there. The inside of the corner shrinks more and pulls the walls inwards: a box designed at 90° comes out with walls leaning in.\n\nThe fixes are in the steel: more cooling in the core, for example water led up and down inside it, or the toolmaker opening the angle a little so the part shrinks to 90°.',
-        'Mould shrinkage is the difference between the cavity and the part, measured once the part has cooled, typically after 24 hours. Post-shrinkage, the slow shrinking that continues for days or weeks, comes on top, most in semi-crystalline plastics moulded in a cold mould.\n\nPolyamide also takes up water from the air and swells. So parts are measured after conditioning: storing them for a set time in a set climate, for example 23 °C and 50 % humidity, so every measurement starts from the same state.',
-        'The process engineer decides what to fix in the process and what in steel. Process levers, such as equal mould temperatures or more holding pressure, cost cycle time and only go so far. Steel changes, such as better cooling or another gate position, are permanent but cost money and a week.\n\nCommon practice: stabilise the process, measure conditioned parts on a fixture, then correct the steel once. New cavities are built steel-safe: off in the direction where correcting means removing steel.',
+      parts: [
+        {
+          id: 'sources',
+          title: 'Three sources of uneven shrinkage',
+          teach: [
+            'Warpage is always differential shrinkage: one region of the part shrinks more than another, and the part bends to take up the difference. Three sources cause it.\n\nThickness: thick sections stay hot longer and shrink more. Temperature: the side that cools more slowly shrinks more, so the part bows towards the hotter mould half; about 10 °C between the halves can be enough. Orientation: glass fibres hold back shrinkage along the flow, so the part shrinks two to three times more across it.',
+          ],
+          why: [
+            'A part that shrinks more pulls the product towards itself. Thickness, temperature and fibres each create a different part that shrinks more.',
+          ],
+          simpler: [
+            'Think of a piece of cardboard that you wet on one side. That side expands and the cardboard bends. A part bends where one section shrinks more than another, through thickness, temperature or fibres.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'corner',
+          title: 'The corner effect in boxes',
+          teach: [
+            'Boxes show the corner effect. The inside corner of the steel core is hard to cool, so heat builds up there. The inside of the corner shrinks more and pulls the walls inwards: a box designed at 90° comes out with walls leaning in.\n\nThe fixes are in the steel: more cooling in the core, for example water led up and down inside it, or the toolmaker opening the angle a little so the part shrinks to 90°.',
+          ],
+          why: [
+            'The core sticks into the inside corner of the box and loses heat badly there. The hottest part shrinks most and pulls the walls towards itself.',
+          ],
+          simpler: [
+            'Think of a tent whose cloth is pulled tight at a corner. The walls pull inwards. The shrinkage at the hottest inside corner pulls the walls of a box inwards in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'shrink',
+          title: 'Process shrinkage and conditioning',
+          teach: [
+            'Mould shrinkage is the difference between the cavity and the part, measured once the part has cooled, typically after 24 hours. Post-shrinkage, the slow shrinking that continues for days or weeks, comes on top, most in semi-crystalline plastics moulded in a cold mould.\n\nPolyamide also takes up water from the air and swells. So parts are measured after conditioning: storing them for a set time in a set climate, for example 23 °C and 50 % humidity, so every measurement starts from the same state.',
+          ],
+          why: [
+            'A part that is still warm or still absorbing water is not on size. Only with a fixed time and a fixed climate does every measurement start the same.',
+          ],
+          simpler: [
+            'Think of a terry towel. Dry it is stiff, wet it swells. To compare its size you measure it in the same state each time. You measure polyamide only after conditioning in the same way.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'choice',
+          title: 'Adjust the process or the steel',
+          teach: [
+            'The process engineer decides what to fix in the process and what in steel. Process levers, such as equal mould temperatures or more holding pressure, cost cycle time and only go so far. Steel changes, such as better cooling or another gate position, are permanent but cost money and a week.\n\nCommon practice: stabilise the process, measure conditioned parts on a fixture, then correct the steel once. New cavities are built steel-safe: off in the direction where correcting means removing steel.',
+          ],
+          why: [
+            'A process change works against the shrinkage and costs cycle time. A steel change alters the cause itself, but takes money and time.',
+          ],
+          simpler: [
+            'Think of a dress that does not fit. You can let out the seams, which is quick but limited, or cut a new pattern, which is lasting but costs more. You choose between the process and the steel in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'cover',
+          title: 'A glass-filled cover',
+          example: {
+            kind: 'faded',
+            text: 'A cover of PA6 with 30 % glass fibre measures 200 × 100 mm, gated at one short end, so the fibres lie along the 200 mm. Assume shrinkage of about 0.3 % along the flow and 0.7 % across it, typical datasheet values for such a grade.\n\nThe mould maker used one average factor, 0.5 %, for both: steel 200 × 1.005 = 201.0 mm and 100 × 1.005 = 100.5 mm. Along the flow the part becomes 201.0 × (1 − 0.003) = 200.4 mm: 0.4 mm too long.',
+            ask: 'How wide does the part become, and which steel sizes would have hit 200 × 100 mm?',
+            reveal: 'Across the flow: 100.5 × (1 − 0.007) = 99.8 mm, 0.2 mm too narrow. Steel sized per direction would have been 200 × 1.003 = 200.6 mm and 100 × 1.007 = 100.7 mm. That is why mould makers ask for shrinkage per direction.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A cover of PA6 with 30 % glass fibre measures 200 × 100 mm, gated at one short end, so the fibres lie along the 200 mm. Assume shrinkage of about 0.3 % along the flow and 0.7 % across it, typical datasheet values for such a grade.\n\nThe mould maker used one average factor, 0.5 %, for both: steel 200 × 1.005 = 201.0 mm and 100 × 1.005 = 100.5 mm. Along the flow the part becomes 201.0 × (1 − 0.003) = 200.4 mm: 0.4 mm too long.',
-        ask: 'How wide does the part become, and which steel sizes would have hit 200 × 100 mm?',
-        reveal: 'Across the flow: 100.5 × (1 − 0.007) = 99.8 mm, 0.2 mm too narrow. Steel sized per direction would have been 200 × 1.003 = 200.6 mm and 100 × 1.007 = 100.7 mm. That is why mould makers ask for shrinkage per direction.',
-      },
       said: 'What engineers say: “Don’t cut steel on this morning’s parts. Condition them, measure them on the fixture, and then we correct once.”',
       recall: [
         {
@@ -2137,21 +2398,46 @@ export default {
         },
         {
           q: 'The walls of a moulded box lean inwards at the corners. What is the most likely cause?',
-          options: ['Too much clamp force', 'Heat building up in the inside corner of the core', 'Wet material', 'Too short a dosing stroke'],
-          answer: 'Heat building up in the inside corner of the core',
+          options: ['Too much clamp force on the mould', 'Heat building up in the inside corner', 'Wet material that brings water into the melt', 'A dosing stroke that is too short'],
+          answer: 'Heat building up in the inside corner',
           why: 'The hot inside corner shrinks more and pulls the walls in: the corner effect.',
         },
         {
-          q: 'Why are polyamide parts conditioned before they are measured?',
-          options: ['To clean them', 'They take up water and swell, so they must start from the same state', 'To make them harder', 'Conditioning removes post-shrinkage'],
-          answer: 'They take up water and swell, so they must start from the same state',
+          q: 'Why are polyamide parts conditioned before they are measured on a fixture?',
+          options: ['To clean the parts before they are measured', 'They absorb water and swell, so you measure in one state', 'To make the parts harder before measuring them', 'Conditioning removes the post-shrinkage completely'],
+          answer: 'They absorb water and swell, so you measure in one state',
           why: 'Without a set climate and time, the same part measures differently on different days.',
         },
         {
-          q: 'A new part warps. What is the common first step?',
-          options: ['Correct the steel at once', 'Stabilise the process and measure conditioned parts on a fixture', 'Raise the clamp force', 'Switch to another material'],
-          answer: 'Stabilise the process and measure conditioned parts on a fixture',
+          q: 'A new part warps. What is the common first step before steel is touched?',
+          options: ['Correct the steel at once after one trial', 'Stabilise the process and measure on a fixture', 'Raise the clamp force until the part is flat', 'Switch to another material for the part'],
+          answer: 'Stabilise the process and measure on a fixture',
           why: 'Steel is corrected once, on reliable measurements, not on warm parts from an unstable process.',
+        },
+        {
+          q: 'A glass-filled cover comes out too long along the flow and too narrow across it. Which question to the toolmaker solves that?',
+          options: ['Was the shrinkage per direction used?', 'Was the plastic dried properly?', 'Is the cooling time long enough?', 'Is the clamp force high enough?'],
+          answer: 'Was the shrinkage per direction used?',
+          why: 'The fibres give a different shrinkage per direction. With one average factor neither dimension comes out right.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each source to what happens.',
+          kind: 'match',
+          pairs: [
+            ['Thickness', 'Thick parts shrink more'],
+            ['Temperature', 'The slower cooling side shrinks more'],
+            ['Orientation', 'Fibres slow the shrinkage along the flow'],
+            ['Corner effect', 'Heat builds up in the inside corner of the core'],
+          ],
+          why: 'Each source creates a different part that shrinks more than the rest, and that bends the product.',
+        },
+        {
+          q: 'Put the usual approach to a warping part in order.',
+          kind: 'order',
+          items: ['Make the process stable', 'Condition the parts', 'Measure on a fixture', 'Correct the steel once'],
+          why: 'First a stable process and reliable measurements, and only then a lasting steel change.',
         },
       ],
       situation: {
@@ -2176,10 +2462,6 @@ export default {
       id: 'eng.moulding.defectdata',
       gist: 'Solving a defect for good needs a root cause proven by data, a known process window and monitoring; a DOE and cavity pressure sensor help.',
       figure: 'eng.moulding.part',
-      pictures: [
-        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Three steps of a defect solved for good: proven root cause, known process window, monitoring.' },
-        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'A grid of the sink depth in micrometres for low and high pressure against short and long time.' },
-      ],
       title: 'Solving defects for good',
       pre: [
         {
@@ -2189,46 +2471,151 @@ export default {
           why: 'Two values for each of three settings: 2 × 2 × 2 = 8 combinations.',
         },
       ],
-      teach: [
-        'Some defects come back every few months, and each time someone “solves” them with a setting. A defect solved for good has three parts: the root cause proven with data, the process window around it known, and monitoring that catches the defect before the customer does.\n\nThe problem-solving steps themselves, from containment to root cause, are taught in the quality module. This lesson is about the moulding tools that feed them.',
-        'A DOE, design of experiments, changes several settings at once in a planned pattern. Three settings at two values: 2 × 2 × 2 = 8 runs.\n\nThe main effect of a setting is the average result at its high value minus the average at its low value. An interaction means the effect of one setting depends on another: more holding pressure may cut sink a lot at a low melt temperature and hardly at a high one. One setting at a time misses that.',
-        'A cavity pressure sensor sits in the mould and measures the plastic pressure inside the cavity, shot after shot. Its curve shows filling, packing and cooling as the part experiences them.\n\nThe machine’s own signals, hydraulic pressure and screw position, are one step removed: a leaking check ring or a cold nozzle can change what reaches the cavity while those signals barely move. A sensor near the end of fill sees a short shot directly, before anyone looks at the part.',
-        'Process monitoring compares values from every shot, such as cushion, fill time, peak pressure and cavity pressure, against limits. A shot outside the limits is diverted automatically, for example by a flap under the mould.\n\nThe limits decide whether it works. Too tight, and false alarms make operators switch it off. Too wide, and bad parts get through. Common practice: set the limits from the data of a run known to be good, and review them after the first weeks.',
-        'For a manager this is an investment: sensors in every critical mould, a monitoring system and someone who reads the data. It pays where a bad part is expensive, in medical or safety parts, or with a customer who charges for every complaint.\n\nCredible questions: which signal tells you a part is bad before it leaves the press? What did the DOE show as the biggest factor? How many shots did monitoring divert last month, and were they really bad?',
+      parts: [
+        {
+          id: 'lasting',
+          title: 'A lasting fix',
+          teach: [
+            'Some defects come back every few months, and each time someone “solves” them with a setting. A defect solved for good has three parts: the root cause proven with data, the process window around it known, and monitoring that catches the defect before the customer does.\n\nThe problem-solving steps themselves, from containment to root cause, are taught in the quality module. This lesson is about the moulding tools that feed them.',
+          ],
+          why: [
+            'A setting that works by chance hides the cause. Only when the cause is proven with data can you be sure the defect will not return.',
+          ],
+          simpler: [
+            'Think of a leaking tap that you repair again and again with a new washer. The leak returns while you do not know the real cause. A defect returns in the same way if only a setting was changed.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.defectdata.solved', alt: 'Three steps of a defect solved for good: proven root cause, known process window, monitoring.' },
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'doe',
+          title: 'A DOE: more at once',
+          teach: [
+            'A DOE, design of experiments, changes several settings at once in a planned pattern. Three settings at two values: 2 × 2 × 2 = 8 runs.\n\nThe main effect of a setting is the average result at its high value minus the average at its low value. An interaction means the effect of one setting depends on another: more holding pressure may cut sink a lot at a low melt temperature and hardly at a high one. One setting at a time misses that.',
+          ],
+          why: [
+            'If you change everything to a plan, you compare each combination with the rest. That also shows whether the effect of one setting depends on another.',
+          ],
+          simpler: [
+            'Think of making coffee with short or long brewing and coarse or fine ground beans. If you try all combinations, you also see whether fine only helps with long brewing. A DOE shows how settings affect each other.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'sensor',
+          title: 'Measuring pressure in the cavity',
+          teach: [
+            'A cavity pressure sensor sits in the mould and measures the plastic pressure inside the cavity, shot after shot. Its curve shows filling, packing and cooling as the part experiences them.\n\nThe machine’s own signals, hydraulic pressure and screw position, are one step removed: a leaking check ring or a cold nozzle can change what reaches the cavity while those signals barely move. A sensor near the end of fill sees a short shot directly, before anyone looks at the part.',
+          ],
+          why: [
+            'The sensor sits where the part is formed. Machine signals are a step further away and miss what changes in between.',
+          ],
+          simpler: [
+            'Think of a core thermometer in a roast. It measures what happens inside, while the knob on the stove does not show that. A cavity pressure sensor measures what the part really feels.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'monitor',
+          title: 'Limits for process monitoring',
+          teach: [
+            'Process monitoring compares values from every shot, such as cushion, fill time, peak pressure and cavity pressure, against limits. A shot outside the limits is diverted automatically, for example by a flap under the mould.\n\nThe limits decide whether it works. Too tight, and false alarms make operators switch it off. Too wide, and bad parts get through. Common practice: set the limits from the data of a run known to be good, and review them after the first weeks.',
+          ],
+          why: [
+            'A limit decides what is seen as bad. A limit from the data of a good run keeps real defects in and stray fluctuations out.',
+          ],
+          simpler: [
+            'Think of a smoke alarm set too sensitive. It goes off at every pan, and then you take out the battery. Set too loose, it does not sound at a real fire. So a good limit matters.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'business',
+          title: 'What it gives a manager',
+          teach: [
+            'For a manager this is an investment: sensors in every critical mould, a monitoring system and someone who reads the data. It pays where a bad part is expensive, in medical or safety parts, or with a customer who charges for every complaint.\n\nCredible questions: which signal tells you a part is bad before it leaves the press? What did the DOE show as the biggest factor? How many shots did monitoring divert last month, and were they really bad?',
+          ],
+          why: [
+            'Sensors, monitoring and someone to read the data cost money. That only pays off where a bad part costs more than that.',
+          ],
+          simpler: [
+            'Think of a jeweller who buys an alarm. For expensive jewellery it pays off, for an empty drawer it does not. An expensive monitoring system likewise pays off only when a bad part costs a lot.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'dome',
+          title: 'Sink marks on a cover',
+          example: {
+            kind: 'faded',
+            text: 'Sink marks on a cover. A DOE with two settings at two values, 4 runs, with the depth of the sink mark in micrometres (µm, a thousandth of a millimetre). Low pressure, short time: 40 µm. High pressure, short time: 30 µm. Low pressure, long time: 24 µm. High pressure, long time: 10 µm.\n\nThe main effect of the pressure is −12 µm: average at high (30 + 10) / 2 = 20 µm, minus average at low (40 + 24) / 2 = 32 µm.',
+            ask: 'What is the main effect of the holding time, and which setting is the biggest lever?',
+            reveal: 'Long time: (24 + 10) / 2 = 17 µm; short time: (40 + 30) / 2 = 35 µm; main effect −18 µm. The holding time is the bigger lever, so the gate had not frozen yet. Pressure helps slightly more at the long time (−14 against −10 µm): a small interaction.',
+          },
+          pictures: [
+            { id: 'eng.moulding.defectdata.doe', alt: 'A grid of the sink depth in micrometres for low and high pressure against short and long time.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Sink marks on a cover. A DOE with two settings at two values each, 4 runs, measuring sink depth in micrometres (µm, a thousandth of a millimetre). Low pressure, short time: 40 µm. High pressure, short time: 30 µm. Low pressure, long time: 24 µm. High pressure, long time: 10 µm.\n\nMain effect of holding pressure: average at high (30 + 10) / 2 = 20 µm, minus average at low (40 + 24) / 2 = 32 µm: −12 µm.',
-        ask: 'What is the main effect of holding time, and which setting is the bigger lever?',
-        reveal: 'High time: (24 + 10) / 2 = 17 µm; short time: (40 + 30) / 2 = 35 µm; main effect −18 µm. Holding time is the bigger lever, so the gate had not frozen yet. Pressure helps a bit more at the long time (−14 against −10 µm): a small interaction.',
-      },
       said: 'What engineers say: “The DOE says it’s hold time, not pressure. And the sensor at end of fill will tell us before the customer does.”',
       recall: [
         {
-          q: 'A full DOE tests four settings, each at two values, in every combination. How many runs is that?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'runs',
-          why: '2 × 2 × 2 × 2 = 16.',
+          q: 'Why does a DOE give more insight than changing one setting at a time?',
+          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You can leave out the mould temperature'],
+          answer: 'You see whether settings change each other’s effect',
+          why: 'Changing to a plan compares all combinations. You only see an interaction if you change settings together.',
         },
         {
-          q: 'Assume a cavity pressure monitoring system for one mould costs €12,000 and prevents complaints that now cost €3,000 a month in sorting and claims. How many months is the payback?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'months',
-          why: '12,000 / 3,000 = 4 months.',
+          q: 'Where does an expensive monitoring system for a mould pay off first?',
+          options: ['On medical or safety parts', 'On cheap parts without a monitoring system', 'On parts that nobody measures', 'On moulds that rarely run'],
+          answer: 'On medical or safety parts',
+          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring costs more than the scrap.',
         },
         {
           q: 'Why does a cavity pressure sensor catch problems that machine signals miss?',
-          options: ['It is more expensive', 'It measures the pressure inside the cavity, where the part is formed', 'It measures the clamp force', 'It replaces the check ring'],
-          answer: 'It measures the pressure inside the cavity, where the part is formed',
+          options: ['It is more expensive than the machine signals', 'It measures the pressure in the cavity itself', 'It measures the clamp force of the press', 'It replaces the check ring of the screw'],
+          answer: 'It measures the pressure in the cavity itself',
           why: 'A leak or a cold nozzle changes what reaches the cavity without changing the machine’s own signals.',
         },
         {
           q: 'Operators switched off process monitoring because of false alarms. What is the better fix?',
-          options: ['Leave it switched off', 'Set the limits from a run known to be good, and review them', 'Widen the limits until there are no alarms', 'Check every part by hand'],
-          answer: 'Set the limits from a run known to be good, and review them',
+          options: ['Leave the monitoring switched off', 'Set the limits from a good run and review them', 'Widen the limits until there are no alarms', 'Check the parts by hand'],
+          answer: 'Set the limits from a good run and review them',
           why: 'Limits based on real good-run data catch bad shots without crying wolf.',
+        },
+        {
+          q: 'Which part belongs to a defect that is solved in a lasting way?',
+          options: ['A root cause proven with data', 'A setting that happened to work', 'An extra check by the operator', 'A bigger press'],
+          answer: 'A root cause proven with data',
+          why: 'A root cause with data shows why the defect arose. Only then do you know what to monitor and what you need not change.',
+        },
+        {
+          q: 'In a DOE the sink mark falls most through holding time. Which setting do you adjust first?',
+          options: ['The holding time', 'The holding pressure', 'The cooling time after holding', 'The screw speed'],
+          answer: 'The holding time',
+          why: 'The biggest lever gives the most improvement per adjustment. Here it fits a gate that froze too early.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['DOE', 'Changing several settings at once to a pattern'],
+            ['Main effect', 'Average result at high minus average result at low'],
+            ['Interaction', 'The effect of one setting depends on another'],
+            ['Run', 'One combination of settings that you run'],
+          ],
+          why: 'A DOE runs runs, the main effect counts the difference between high and low and an interaction shows how settings affect each other.',
+        },
+        {
+          q: 'Put the steps for setting monitoring limits in order.',
+          kind: 'order',
+          items: ['Pick a run you know was good', 'Set the limits from the data of that run', 'Run with monitoring for the first weeks', 'Review the limits again'],
+          why: 'First pick a good run, then set the limits, then gain experience and only then adjust.',
         },
       ],
       situation: {

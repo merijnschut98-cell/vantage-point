@@ -2395,6 +2395,37 @@
       "recyclate",
       "choice",
       "bracket"
+    ],
+    "eng.moulding.defects": [
+      "short",
+      "flash",
+      "sink",
+      "warp",
+      "burn",
+      "crate"
+    ],
+    "eng.moulding.diagnose": [
+      "questions",
+      "fillstudy",
+      "shapes",
+      "onechange",
+      "limit",
+      "lid"
+    ],
+    "eng.moulding.warpage": [
+      "sources",
+      "corner",
+      "shrink",
+      "choice",
+      "cover"
+    ],
+    "eng.moulding.defectdata": [
+      "lasting",
+      "doe",
+      "sensor",
+      "monitor",
+      "business",
+      "dome"
     ]
   }
 }

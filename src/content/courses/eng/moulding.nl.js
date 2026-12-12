@@ -1967,43 +1967,144 @@ export default {
           why: 'Een dik deel blijft krimpen nadat de buitenkant al vast is, en trekt het oppervlak naar binnen.',
         },
       ],
-      teach: [
-        'Short shot, onvolledige vulling: het product is niet helemaal vol, meestal aan het eind van de vloeiweg, het punt het verst van het aanspuitpunt. Oorzaken: te weinig gedoseerd, te lage inspuitdruk of -snelheid, kunststof of matrijs te koud, of opgesloten lucht.\n\nLucht ontsnapt via de ontluchting: sleufjes op de deellijn, meestal 0,01 tot 0,05 mm diep, afhankelijk van de kunststof, te dun voor kunststof maar open voor lucht. Die slibben dicht, dus een matrijs die vorige maand vol liep, kan vandaag short shots geven.',
-        'Braam is het omgekeerde: kunststof komt waar hij niet hoort, als een dun vliesje op de deellijn of rond uitwerppennen. Oorzaken: te hoge druk, te weinig sluitkracht, te hete en dus te dunne kunststof, of een versleten matrijs waarvan de helften niet meer goed afsluiten.\n\nBraam begint in spleetjes die nauwelijks breder zijn dan de ontluchting. Dat is de balans van de matrijzenmaker, de vakman die matrijzen bouwt en repareert: open genoeg voor lucht, dicht genoeg voor kunststof.',
-        'Een inzakplek, ook wel invalplek, is een deukje boven een dik deel. De huid stolt eerst; de hete kern blijft krimpen en trekt de huid naar binnen. Oorzaken: te weinig nadruk of te korte nadruktijd, een aanspuitpunt dat te vroeg bevriest zodat er niets meer bij kan, of een ontwerp met dikke ribben (verstevigingswandjes) en bussen.\n\nVacuümbellen (voids) zijn hetzelfde probleem binnenin: lege bellen waar de kern van de huid is weggekrompen. Die zie je niet; een röntgenfoto of een doorgezaagd product laat ze zien.',
-        'Kromtrekken: het product buigt na het uitwerpen omdat het ongelijk krimpt. Oorzaken: ongelijke wanddikte, één matrijshelft warmer dan de andere, glasvezels die allemaal één kant op liggen, of te warm uitwerpen.\n\nKromtrekken komt vaak pas uren later, als het product afkoelt tot kamertemperatuur. Het kan dus bij de machine door de controle komen en bij de klant afgekeurd worden. Goede bedrijven meten gevoelige producten na een vaste wachttijd, bijvoorbeeld 24 uur.',
-        'Brandplekken: zwarte of bruine plekjes aan het eind van de vloeiweg. Opgesloten lucht wordt zo snel samengeperst dat hij heet wordt en de kunststof verschroeit. Een bindnaad is een dun lijntje waar twee vloeifronten, de voorkanten van de stromende kunststof, samenkomen, bijvoorbeeld achter een gat: een zwakke en soms zichtbare plek.\n\nElke fout wijst naar een paar oorzaken. Voordat ze aan de instellingen zitten, vragen goede engineers: welke holte, waar op het product, en sinds wanneer?',
+      parts: [
+        {
+          id: 'short',
+          title: 'Short shot: niet vol',
+          teach: [
+            'Short shot, onvolledige vulling: het product is niet helemaal vol, meestal aan het eind van de vloeiweg, het punt het verst van het aanspuitpunt. Oorzaken: te weinig gedoseerd, te lage inspuitdruk of -snelheid, kunststof of matrijs te koud, of opgesloten lucht.\n\nLucht ontsnapt via de ontluchting: sleufjes op de deellijn, meestal 0,01 tot 0,05 mm diep, afhankelijk van de kunststof, te dun voor kunststof maar open voor lucht. Die slibben dicht, dus een matrijs die vorige maand vol liep, kan vandaag short shots geven.',
+          ],
+          why: [
+            'Stolt de kunststof te vroeg of kan de lucht niet weg, dan stopt de vulling voor het eind van de holte. Dat is het punt het verst van het aanspuitpunt.',
+          ],
+          simpler: [
+            'Denk aan het vullen van een vorm met pudding. Zit er lucht gevangen of wordt de pudding te vroeg dik, dan blijft het uiteinde leeg. Zo stopt een short shot waar de vloeiweg het verst loopt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'flash',
+          title: 'Braam: kunststof op de verkeerde plek',
+          teach: [
+            'Braam is het omgekeerde: kunststof komt waar hij niet hoort, als een dun vliesje op de deellijn of rond uitwerppennen. Oorzaken: te hoge druk, te weinig sluitkracht, te hete en dus te dunne kunststof, of een versleten matrijs waarvan de helften niet meer goed afsluiten.\n\nBraam begint in spleetjes die nauwelijks breder zijn dan de ontluchting. Dat is de balans van de matrijzenmaker, de vakman die matrijzen bouwt en repareert: open genoeg voor lucht, dicht genoeg voor kunststof.',
+          ],
+          why: [
+            'De druk van de smelt duwt de matrijshelften een beetje open. Dunne, hete kunststof past door elke spleet, dus braam ontstaat waar de helften het slechtst sluiten.',
+          ],
+          simpler: [
+            'Denk aan een tube tandpasta die je te hard knijpt. Waar de dop niet goed sluit, komt de pasta langs de rand naar buiten. Zo komt braam waar de helften van de matrijs niet goed afsluiten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sink',
+          title: 'Inzakplekken en vacuümbellen',
+          teach: [
+            'Een inzakplek, ook wel invalplek, is een deukje boven een dik deel. De huid stolt eerst; de hete kern blijft krimpen en trekt de huid naar binnen. Oorzaken: te weinig nadruk of te korte nadruktijd, een aanspuitpunt dat te vroeg bevriest zodat er niets meer bij kan, of een ontwerp met dikke ribben (verstevigingswandjes) en bussen.\n\nVacuümbellen (voids) zijn hetzelfde probleem binnenin: lege bellen waar de kern van de huid is weggekrompen. Die zie je niet; een röntgenfoto of een doorgezaagd product laat ze zien.',
+          ],
+          why: [
+            'De buitenkant stolt eerst en de hete kern krimpt daarna verder. Die kern trekt de huid naar binnen, vooral boven een dik deel, tenzij nadruk nog kunststof bijperst.',
+          ],
+          simpler: [
+            'Denk aan een appel die opdroogt. De binnenkant krimpt en trekt de schil naar binnen, zodat er rimpels en deuken ontstaan. Zo zakt een product in boven een dik deel waar de kern nog krimpt.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'warp',
+          title: 'Kromtrekken komt later',
+          teach: [
+            'Kromtrekken: het product buigt na het uitwerpen omdat het ongelijk krimpt. Oorzaken: ongelijke wanddikte, één matrijshelft warmer dan de andere, glasvezels die allemaal één kant op liggen, of te warm uitwerpen.\n\nKromtrekken komt vaak pas uren later, als het product afkoelt tot kamertemperatuur. Het kan dus bij de machine door de controle komen en bij de klant afgekeurd worden. Goede bedrijven meten gevoelige producten na een vaste wachttijd, bijvoorbeeld 24 uur.',
+          ],
+          why: [
+            'Krimpt een deel meer dan een ander, dan buigt het product om dat verschil op te vangen. Het krimpen gaat na het uitwerpen door, dus je ziet het vaak pas later.',
+          ],
+          simpler: [
+            'Denk aan een stuk karton dat je aan één kant nat maakt. Die kant verandert meer dan de andere, en het karton buigt om het verschil op te vangen. Zo buigt een product bij ongelijke krimp.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'burn',
+          title: 'Brandplekken en bindnaden',
+          teach: [
+            'Brandplekken: zwarte of bruine plekjes aan het eind van de vloeiweg. Opgesloten lucht wordt zo snel samengeperst dat hij heet wordt en de kunststof verschroeit. Een bindnaad is een dun lijntje waar twee vloeifronten, de voorkanten van de stromende kunststof, samenkomen, bijvoorbeeld achter een gat: een zwakke en soms zichtbare plek.\n\nElke fout wijst naar een paar oorzaken. Voordat ze aan de instellingen zitten, vragen goede engineers: welke holte, waar op het product, en sinds wanneer?',
+          ],
+          why: [
+            'Lucht die nergens heen kan, wordt snel samengeperst door de aanstromende kunststof. Samengeperste lucht wordt heet en verschroeit de kunststof. Een bindnaad is zwak doordat de fronten onderweg afkoelen.',
+          ],
+          simpler: [
+            'Denk aan een vuurpomp: een buisje waarin je lucht snel samenperst. De lucht wordt zo heet dat een stukje tondel vlam vat. Zo verschroeit opgesloten lucht de kunststof aan het eind van de vloeiweg.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'crate',
+          title: 'Braam op een krathoek',
+          example: {
+            kind: 'worked',
+            text: 'Een PP-krat begint na 80.000 shots op één hoek braam te geven. De insteller, de technicus die de pers instelt en bijstelt, zet de sluitkracht van 180 naar 220 ton en de braam is weg. Twee weken later is hij terug, erger.\n\nDe echte oorzaak: de deellijn op die hoek is versleten, dus de helften sluiten daar niet meer af. Meer sluitkracht verstopte het probleem alleen en geeft extra slijtage. De oplossing: matrijs eruit, deellijn repareren in de gereedschapmakerij, de eigen matrijzenwerkplaats, en weer draaien op 180 ton.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een PP-krat begint na 80.000 shots op één hoek braam te geven. De insteller, de technicus die de pers instelt en bijstelt, zet de sluitkracht van 180 naar 220 ton en de braam is weg. Twee weken later is hij terug, erger.\n\nDe echte oorzaak: de deellijn op die hoek is versleten, dus de helften sluiten daar niet meer af. Meer sluitkracht verstopte het probleem alleen en geeft extra slijtage. De oplossing: matrijs eruit, deellijn repareren in de gereedschapmakerij, de eigen matrijzenwerkplaats, en weer draaien op 180 ton.',
-      },
       said: 'Wat engineers zeggen: “Hij loopt niet vol aan het eind van de vloeiweg. Voordat je de druk opschroeft: check de ontluchting.”',
       recall: [
         {
-          q: 'Een product met een geprojecteerd oppervlak van 400 cm² vraagt 0,5 ton sluitkracht per cm². Het draait op een pers van 160 ton. Hoeveel ton sluitkracht komt het tekort?',
-          number: 40,
-          tolerance: 1,
-          unit: 't',
-          why: '400 × 0,5 = 200 ton nodig; 200 − 160 = 40 ton tekort, dus reken op braam.',
+          q: 'Een product met een groot oppervlak draait op een pers met te weinig sluitkracht. Wat is het gevolg?',
+          options: ['Braam op de deellijn, doordat de smelt de helften openduwt', 'Short shots, doordat de smelt te koud wordt', 'Brandplekken, doordat er te veel lucht in zit', 'Inzakplekken, doordat de nadruk te lang duurt'],
+          answer: 'Braam op de deellijn, doordat de smelt de helften openduwt',
+          why: 'De druk van de smelt maal het oppervlak duwt de helften open. Is de sluitkracht lager, dan perst kunststof in de spleet.',
         },
         {
           q: 'Er zitten brandplekken aan het eind van de vloeiweg. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Nat materiaal', 'Te lange nadruktijd', 'Te hoge sluitkracht', 'Lucht die niet weg kan via de ontluchting'],
-          answer: 'Lucht die niet weg kan via de ontluchting',
+          options: ['Nat materiaal in de kunststof', 'Een nadruktijd die te lang is ingesteld', 'Een sluitkracht die te hoog is ingesteld', 'Lucht die niet via de ontluchting weg kan'],
+          answer: 'Lucht die niet via de ontluchting weg kan',
           why: 'Opgesloten lucht wordt samengeperst en zo heet dat de kunststof verschroeit.',
         },
         {
           q: 'Waarom kan kromtrekken bij de machine door de controle komen en toch bij de klant fout zijn?',
-          options: ['Controleurs zijn niet getraind', 'Producten blijven uren na het spuitgieten krimpen en buigen', 'De klant gebruikt een andere meetmal', 'Kromtrekken komt alleen bij koud weer'],
+          options: ['Controleurs zijn niet goed genoeg getraind', 'Producten blijven uren na het spuitgieten krimpen en buigen', 'De klant gebruikt een andere meetmal dan de fabriek', 'Kromtrekken komt bij koud weer meer voor'],
           answer: 'Producten blijven uren na het spuitgieten krimpen en buigen',
           why: 'Krimp gaat door na het uitwerpen, dus een warm product kan nog bewegen.',
         },
         {
           q: 'Welke aanpassing vermindert inzakplekken het meest waarschijnlijk?',
-          options: ['Minder sluitkracht', 'De matrijs sneller openen', 'Meer nadruk of een langere nadruktijd', 'Meer maalgoed'],
-          answer: 'Meer nadruk of een langere nadruktijd',
+          options: ['Minder sluitkracht op de matrijs', 'De matrijs sneller openen na koelen', 'Een langere of hogere nadruk', 'Meer maalgoed in de kunststof'],
+          answer: 'Een langere of hogere nadruk',
           why: 'Nadruk perst kunststof na om de krimp in dikke delen op te vangen.',
+        },
+        {
+          q: 'Een matrijs die vorige maand vol liep, geeft nu short shots. Wat is een waarschijnlijke oorzaak?',
+          options: ['De ontluchting is dichtgeslibd', 'De sluitkracht staat te hoog', 'De kunststof is te heet', 'De nadruk duurt te lang'],
+          answer: 'De ontluchting is dichtgeslibd',
+          why: 'Lucht ontsnapt via sleufjes op de deellijn. Slibben die dicht, dan blijft de lucht in de holte en stopt de vulling eerder.',
+        },
+        {
+          q: 'Een krat geeft op één hoek braam. Waar zoek je de oorzaak eerst?',
+          options: ['Bij de deellijn op die hoek', 'Bij de droger van de kunststof', 'Bij de kleurstof in de kunststof', 'Bij de koeltijd van de matrijs'],
+          answer: 'Bij de deellijn op die hoek',
+          why: 'Braam op één plek wijst naar een plek waar de helften slecht sluiten, zoals een versleten deellijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke fout aan een typische oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['Short shot', 'Opgesloten lucht of kunststof die te koud is'],
+            ['Braam', 'Te weinig sluitkracht of een versleten matrijs'],
+            ['Inzakplek', 'Te weinig nadruk boven een dik deel'],
+            ['Brandplek', 'Lucht die nergens heen kan'],
+          ],
+          why: 'Elke fout hoort bij een eigen oorzaak: vulling die stopt, helften die openstaan, een kern die nakrimpt of lucht die heet wordt.',
+        },
+        {
+          q: 'Zet in volgorde wat er gebeurt bij een inzakplek.',
+          kind: 'order',
+          items: ['De huid stolt tegen de matrijs', 'De hete kern krimpt verder', 'De kern trekt de huid naar binnen', 'Er blijft een deukje boven het dikke deel'],
+          why: 'Eerst stolt de huid, dan krimpt de kern, die trekt de huid mee en het deukje blijft zichtbaar.',
         },
       ],
       situation: {
@@ -2030,56 +2131,158 @@ export default {
       id: 'eng.moulding.diagnose',
       gist: 'Zoek de oorzaak met vier vragen: welke holte, waar op het product, elk shot of af en toe, sinds wanneer; verander dan één ding tegelijk.',
       figure: 'eng.moulding.part',
-      pictures: [
-        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'Tabel: één holte wijst naar de matrijs, alle holtes naar het proces of het materiaal, af en toe naar iets instabiels.' },
-        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'Tabel van drie fouten die hun oorzaak in hun vorm laten zien: jetting, inzakplek en brandplekken.' },
-      ],
       title: 'De oorzaak van een fout vinden',
       pre: [
         {
           q: 'Een 4-voudige matrijs geeft short shots, maar alleen in holte 3. Waar kijk je eerst?',
-          options: ['Naar de droger', 'Naar iets wat alleen holte 3 heeft: het aanspuitpunt, de ontluchting of de koeling', 'Naar de schroef en de terugslagring', 'Naar de smelttemperatuur'],
-          answer: 'Naar iets wat alleen holte 3 heeft: het aanspuitpunt, de ontluchting of de koeling',
+          options: ['Naar de droger van het materiaal', 'Naar wat alleen holte 3 heeft', 'Naar de schroef en de terugslagring', 'Naar de smelttemperatuur van de holte'],
+          answer: 'Naar wat alleen holte 3 heeft',
           why: 'Het materiaal, de schroef en de smelttemperatuur zijn voor alle vier de holtes gelijk. Een fout in één holte wijst naar die holte.',
         },
       ],
-      teach: [
-        'Eerst kijken, dan pas draaien. Vier vragen maken de zoektocht snel kleiner: welke holte, waar op het product, elk shot of af en toe, en sinds wanneer?\n\nEén holte wijst naar de matrijs: het aanspuitpunt, de ontluchting of het koelkanaal van die holte. Alle holtes wijzen naar het proces of het materiaal. Af en toe wijst naar iets instabiels: nat materiaal, een schommelende temperatuur, een lekkende terugslagring. “Sinds wanneer” leg je naast het logboek: een nieuwe partij, een matrijswissel, onderhoud.',
-        'Een short shot vertelt het meest als je hem expres maakt. Bij een vulstudie doseert de insteller minder en voegt hij in stappen kunststof toe, bijvoorbeeld tot 50, 70, 90 en 95 % vol, en bewaart hij van elke stap één product.\n\nOp een rij laten de producten zien hoe het vloeifront, de voorkant van de stromende kunststof, door de holte loopt: waar het aarzelt, waar twee stromen samenkomen in een bindnaad, en waar lucht opgesloten raakt.',
-        'Sommige fouten laten hun oorzaak zien in hun vorm. Jetting is een slangetje bij het aanspuitpunt: de kunststof spuit uit een klein aanspuitpunt de lege ruimte in en vouwt over zichzelf. De oplossing: langzamer beginnen met inspuiten, of een aanspuitpunt dat op een wand gericht is.\n\nEen inzakplek die het ergst is ver van het aanspuitpunt, betekent dat de nadruk daar niet meer komt. Brandplekken helemaal aan het eind van de vulling: de lucht kan daar nergens heen.',
-        'Verander dan één ding tegelijk, en wacht tot het proces weer stabiel is. Na een wijziging in snelheid of druk is dat zo’n tien shots. Na een temperatuurwijziging duurt het veel langer, vaak 20 tot 30 minuten, want staal warmt langzaam op.\n\nLabel de producten van elke stap, zet de wijziging in het logboek, en draai hem terug als hij niet hielp. Drie wijzigingen tegelijk kunnen het product redden, maar niemand leert wat de oorzaak was.',
-        'Fouten geven ook discussie over wat nog goed is. Een grensmonster lost dat op: een product precies op de grens, bijvoorbeeld een bindnaad die op armlengte net zichtbaar is, getekend door kwaliteit en bewaard bij de machine.\n\nOperators vergelijken met het grensmonster in plaats van elk product zelf te beoordelen, en hetzelfde product krijgt in elke dienst hetzelfde oordeel.',
+      parts: [
+        {
+          id: 'questions',
+          title: 'Vier vragen vooraf',
+          teach: [
+            'Eerst kijken, dan pas draaien. Vier vragen maken de zoektocht snel kleiner: welke holte, waar op het product, elk shot of af en toe, en sinds wanneer?\n\nEén holte wijst naar de matrijs: het aanspuitpunt, de ontluchting of het koelkanaal van die holte. Alle holtes wijzen naar het proces of het materiaal. Af en toe wijst naar iets instabiels: nat materiaal, een schommelende temperatuur, een lekkende terugslagring. “Sinds wanneer” leg je naast het logboek: een nieuwe partij, een matrijswissel, onderhoud.',
+          ],
+          why: [
+            'Elke vraag sluit een deel van het proces uit. Wat in één holte verschilt, kan niet aan iets liggen wat alle holtes delen.',
+          ],
+          simpler: [
+            'Denk aan lampen in een gang. Valt één lamp uit, dan ligt het aan die lamp. Flikkeren alle lampen, dan ligt het aan de stroom. Zo wijst een fout in één holte naar de matrijs, en in alle holtes naar het proces.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.diagnose.pattern', alt: 'Tabel: één holte wijst naar de matrijs, alle holtes naar het proces of het materiaal, af en toe naar iets instabiels.' },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'fillstudy',
+          title: 'Een vulstudie maken',
+          teach: [
+            'Een short shot vertelt het meest als je hem expres maakt. Bij een vulstudie doseert de insteller minder en voegt hij in stappen kunststof toe, bijvoorbeeld tot 50, 70, 90 en 95 % vol, en bewaart hij van elke stap één product.\n\nOp een rij laten de producten zien hoe het vloeifront, de voorkant van de stromende kunststof, door de holte loopt: waar het aarzelt, waar twee stromen samenkomen in een bindnaad, en waar lucht opgesloten raakt.',
+          ],
+          why: [
+            'Door minder te doseren stopt de vulling eerder. Een product per stap laat zien hoe de kunststof de holte opvult.',
+          ],
+          simpler: [
+            'Denk aan water dat een zandbak instroomt. Met een foto na elke seconde zie je welke kant het eerst bereikt en waar het blijft hangen. Zo laat een vulstudie zien hoe de kunststof de holte vult.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'shapes',
+          title: 'Fouten die hun oorzaak tonen',
+          teach: [
+            'Sommige fouten laten hun oorzaak zien in hun vorm. Jetting is een slangetje bij het aanspuitpunt: de kunststof spuit uit een klein aanspuitpunt de lege ruimte in en vouwt over zichzelf. De oplossing: langzamer beginnen met inspuiten, of een aanspuitpunt dat op een wand gericht is.\n\nEen inzakplek die het ergst is ver van het aanspuitpunt, betekent dat de nadruk daar niet meer komt. Brandplekken helemaal aan het eind van de vulling: de lucht kan daar nergens heen.',
+          ],
+          why: [
+            'De vorm van een fout vertelt hoe de kunststof stroomde. Een slangetje laat zien dat de kunststof los de holte in spoot, en een inzakplek ver weg dat de nadruk niet tot daar komt.',
+          ],
+          simpler: [
+            'Denk aan mayonaise uit een knijpfles met een klein gaatje. Het komt eruit als een slangetje dat over zichzelf vouwt. Zo laat jetting zien dat de kunststof uit een klein aanspuitpunt de lege ruimte in spuit.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.diagnose.shape', alt: 'Tabel van drie fouten die hun oorzaak in hun vorm laten zien: jetting, inzakplek en brandplekken.' },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'onechange',
+          title: 'Eén ding tegelijk veranderen',
+          teach: [
+            'Verander dan één ding tegelijk, en wacht tot het proces weer stabiel is. Na een wijziging in snelheid of druk is dat zo’n tien shots. Na een temperatuurwijziging duurt het veel langer, vaak 20 tot 30 minuten, want staal warmt langzaam op.\n\nLabel de producten van elke stap, zet de wijziging in het logboek, en draai hem terug als hij niet hielp. Drie wijzigingen tegelijk kunnen het product redden, maar niemand leert wat de oorzaak was.',
+          ],
+          why: [
+            'Een wijziging werkt pas als het hele systeem het heeft overgenomen. Staal warmt langzaam op, dus een temperatuurwijziging heeft veel meer tijd nodig dan een drukwijziging.',
+          ],
+          simpler: [
+            'Denk aan het afstellen van een radio. Draai je alle knoppen tegelijk, dan weet je niet welke het goed deed. Eén knop tegelijk en wachten tot het geluid is gestabiliseerd, laat zien wat werkt.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'limit',
+          title: 'Een grensmonster',
+          teach: [
+            'Fouten geven ook discussie over wat nog goed is. Een grensmonster lost dat op: een product precies op de grens, bijvoorbeeld een bindnaad die op armlengte net zichtbaar is, getekend door kwaliteit en bewaard bij de machine.\n\nOperators vergelijken met het grensmonster in plaats van elk product zelf te beoordelen, en hetzelfde product krijgt in elke dienst hetzelfde oordeel.',
+          ],
+          why: [
+            'Zonder een gedeelde grens beoordeelt ieder zijn eigen oog. Een bewaard voorbeeld op de grens maakt het oordeel voor alle diensten gelijk.',
+          ],
+          simpler: [
+            'Denk aan een foto op een menukaart van hoe een gerecht eruit moet zien. Elke kok maakt het dan op dezelfde manier. Zo geeft een grensmonster elke dienst dezelfde maat voor goed en fout.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lid',
+          title: 'Een deksel met short shots',
+          example: {
+            kind: 'worked',
+            text: 'Een PP-deksel draait in een 4-voudige matrijs. Ongeveer één op de 20 shots heeft een short shot, steeds in holte 2. Eén op 20 shots is 5 % van de shots, en met één slecht product op de vier per shot is dat 5 % / 4 = 1,25 % van alle producten.\n\nEén holte en af en toe: de oorzaak zit in de matrijs en is instabiel. De heetkanaal-spuitmond van holte 2 schommelt tussen 225 en 245 °C, terwijl hij op 240 °C staat: de temperatuurvoeler (thermocouple) zit los. De nachtdienst had de inspuitdruk 10 % opgeschroefd, en nu geeft holte 1 braam. Voeler vastzetten, drukwijziging terugdraaien.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een PP-deksel draait in een 4-voudige matrijs. Ongeveer één op de 20 shots heeft een short shot, steeds in holte 2. Eén op 20 shots is 5 % van de shots, en met één slecht product op de vier per shot is dat 5 % / 4 = 1,25 % van alle producten.\n\nEén holte en af en toe: de oorzaak zit in de matrijs en is instabiel. De heetkanaal-spuitmond van holte 2 schommelt tussen 225 en 245 °C, terwijl hij op 240 °C staat: de temperatuurvoeler (thermocouple) zit los. De nachtdienst had de inspuitdruk 10 % opgeschroefd, en nu geeft holte 1 braam. Voeler vastzetten, drukwijziging terugdraaien.',
-      },
       said: 'Wat engineers zeggen: “Welke holte, en sinds wanneer? Niemand komt aan de instellingen tot we dat weten.”',
       recall: [
         {
-          q: 'Een 8-voudige matrijs geeft in één holte een short shot, ongeveer eens per 10 shots. Welk percentage van alle producten is afkeur?',
-          number: 1.25,
-          tolerance: 0.05,
-          unit: '%',
-          why: 'Eén op 10 shots is 10 % van de shots; één slecht product op de 8 per zo’n shot: 10 % / 8 = 1,25 % van alle producten.',
+          q: 'Een 8-voudige matrijs geeft in één holte ongeveer eens per 10 shots een short shot. Hoe verhoudt het afkeurpercentage van alle producten zich tot de 10% van de shots?',
+          options: ['Veel lager: per shot is maar één van de acht producten slecht', 'Even hoog als het percentage shots, want shots tellen', 'Hoger, omdat de holtes elkaar onderling beïnvloeden', 'Niet te bepalen zonder te weten welke holte'],
+          answer: 'Veel lager: per shot is maar één van de acht producten slecht',
+          why: 'Een slecht shot bevat maar één slecht product. Het deel van alle producten is dus een fractie van het deel van de shots.',
         },
         {
           q: 'Alle holtes geven short shots sinds vanochtend een nieuwe materiaalpartij in de droger ging. Waar kijk je eerst?',
-          options: ['Naar de ontluchting van één holte', 'Naar het materiaal: het vocht en de partij', 'Naar de sluitkracht', 'Naar de uitwerppennen'],
+          options: ['Naar de ontluchting van een holte', 'Naar het materiaal: het vocht en de partij', 'Naar de sluitkracht bij alle holtes', 'Naar de uitwerppennen van de matrijs'],
           answer: 'Naar het materiaal: het vocht en de partij',
           why: 'Alle holtes en een duidelijk “sinds wanneer” wijzen naar wat voor allemaal veranderde: het materiaal.',
         },
         {
           q: 'De insteller zet de matrijstemperatuur 10 °C hoger. Wanneer kan hij het effect beoordelen?',
-          options: ['Na het volgende shot', 'Na zo’n drie shots', 'Als het staal op zijn nieuwe temperatuur is, vaak 20 tot 30 minuten later', 'Pas de volgende dag'],
-          answer: 'Als het staal op zijn nieuwe temperatuur is, vaak 20 tot 30 minuten later',
+          options: ['Na het volgende shot, want de pers meet direct', 'Na ongeveer drie shots, zoals bij een drukwijziging', 'Als het staal op temperatuur is, na 20 tot 30 minuten', 'Pas de volgende dag, bij het beoordelen van het effect'],
+          answer: 'Als het staal op temperatuur is, na 20 tot 30 minuten',
           why: 'Staal warmt langzaam op; producten van voor die tijd zeggen niets over de nieuwe instelling.',
         },
         {
           q: 'Wat is een grensmonster?',
-          options: ['Het eerste product van een nieuwe order', 'Een product op de grens van goed, getekend door kwaliteit en bewaard bij de machine', 'Een product van het laatste shot voor onderhoud', 'Een product uit een vulstudie'],
-          answer: 'Een product op de grens van goed, getekend door kwaliteit en bewaard bij de machine',
+          options: ['Het eerste product van een nieuwe order', 'Een product op de grens van goed, bewaard bij de machine', 'Een product van het laatste shot voor onderhoud', 'Een product uit een vulstudie van de matrijs'],
+          answer: 'Een product op de grens van goed, bewaard bij de machine',
           why: 'Het maakt de grens zichtbaar, zodat elke dienst producten op dezelfde manier beoordeelt.',
+        },
+        {
+          q: 'Wat laten de bewaarde producten van een vulstudie op een rij zien?',
+          options: ['Hoe het vloeifront door de holte loopt', 'Hoeveel de kunststof kost per stuk', 'Hoe snel de koeling werkt', 'Hoe vochtig het materiaal was'],
+          answer: 'Hoe het vloeifront door de holte loopt',
+          why: 'Elk product stopt op een ander moment van de vulling. Samen laten ze zien waar de kunststof aarzelt en waar lucht blijft zitten.',
+        },
+        {
+          q: 'Een inzakplek is het ergst ver van het aanspuitpunt. Wat zegt dat?',
+          options: ['De nadruk komt daar niet meer aan', 'De sluitkracht is te laag bij het aanspuitpunt', 'Het materiaal is nat', 'De koeltijd is te lang'],
+          answer: 'De nadruk komt daar niet meer aan',
+          why: 'Het aanspuitpunt bevriest of de weg is te lang, dus het uiteinde krijgt geen kunststof meer bij als de kern krimpt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke vraag aan waar die naar wijst.',
+          kind: 'match',
+          pairs: [
+            ['Eén holte', 'De matrijs: aanspuitpunt, ontluchting of koeling'],
+            ['Alle holtes', 'Het proces of het materiaal'],
+            ['Af en toe', 'Iets instabiels, zoals vocht of een lekkende ring'],
+            ['Sinds wanneer', 'Het logboek: partij, wissel of onderhoud'],
+          ],
+          why: 'Elke vraag sluit een deel uit: wat verschilt per holte, wat voor alle holtes, wat wisselt en wat veranderde.',
+        },
+        {
+          q: 'Zet de stappen van één wijziging in volgorde.',
+          kind: 'order',
+          items: ['Eén instelling veranderen', 'Wachten tot het proces stabiel is', 'Producten van de stap labelen en loggen', 'De wijziging terugdraaien als die niet hielp'],
+          why: 'Eerst een enkele wijziging, dan wachten, dan vastleggen en pas daarna beslissen of je terugdraait.',
         },
       ],
       situation: {
@@ -2109,23 +2312,81 @@ export default {
       pre: [
         {
           q: 'Een vlak deksel komt krom uit de matrijs. De vaste matrijshelft draait op 60 °C, de bewegende op 40 °C. Welke kant buigt het deksel op?',
-          options: ['Naar de koudere helft', 'Naar de warmere helft, omdat die kant meer krimpt', 'Het blijft vlak; matrijstemperatuur maakt niet uit', 'Het tordeert om zijn lange as'],
-          answer: 'Naar de warmere helft, omdat die kant meer krimpt',
+          options: ['Naar de koudere matrijshelft toe', 'Naar de warmere helft, want die krimpt meer', 'Het deksel blijft vlak bij een verschil', 'Het draait om zijn lange as heen'],
+          answer: 'Naar de warmere helft, want die krimpt meer',
           why: 'De warmere kant koelt langzamer af en krimpt meer, dus trekt hij het deksel naar zich toe.',
         },
       ],
-      teach: [
-        'Kromtrekken is altijd ongelijke krimp: het ene deel van het product krimpt meer dan het andere, en het product buigt om dat verschil op te vangen. Er zijn drie bronnen.\n\nDikte: dikke delen blijven langer heet en krimpen meer. Temperatuur: de kant die langzamer afkoelt krimpt meer, dus buigt het product naar de warmere matrijshelft; zo’n 10 °C verschil tussen de helften kan al genoeg zijn. Oriëntatie: glasvezels remmen de krimp in de vloeirichting, dus krimpt het product dwars daarop twee tot drie keer zoveel.',
-        'Bakken laten het hoekeffect zien. De binnenhoek van de stalen kern (core) is moeilijk te koelen, dus hoopt de warmte zich daar op. De binnenkant van de hoek krimpt meer en trekt de wanden naar binnen: een bak die op 90° is ontworpen, komt eruit met wanden die naar binnen hellen.\n\nDe oplossingen zitten in het staal: meer koeling in de kern, bijvoorbeeld water dat erin op en neer wordt geleid, of de matrijzenmaker zet de hoek iets open zodat het product naar 90° krimpt.',
-        'Verwerkingskrimp is het verschil tussen de holte en het product, gemeten als het product is afgekoeld, meestal na 24 uur. Nakrimp, het langzame krimpen dat nog dagen of weken doorgaat, komt daarbovenop, het meest bij semi-kristallijne kunststoffen in een koude matrijs.\n\nPolyamide neemt bovendien water op uit de lucht en zwelt. Daarom meet je producten na conditioneren: ze een vaste tijd in een vast klimaat bewaren, bijvoorbeeld 23 °C en 50 % luchtvochtigheid, zodat elke meting vanuit dezelfde toestand begint.',
-        'De procesengineer beslist wat hij in het proces oplost en wat in het staal. Proceshefbomen, zoals gelijke matrijstemperaturen of meer nadruk, kosten cyclustijd en gaan maar tot een grens. Staalwijzigingen, zoals betere koeling of een ander aanspuitpunt, zijn blijvend, maar kosten geld en een week.\n\nGangbaar: eerst het proces stabiel, dan geconditioneerde producten op een meetmal (fixture) meten, en dan één keer het staal corrigeren. Nieuwe holtes worden staalveilig (steel-safe) gebouwd: afwijkend naar de kant waar corrigeren staal wegnemen betekent.',
+      parts: [
+        {
+          id: 'sources',
+          title: 'Drie bronnen van ongelijke krimp',
+          teach: [
+            'Kromtrekken is altijd ongelijke krimp: het ene deel van het product krimpt meer dan het andere, en het product buigt om dat verschil op te vangen. Er zijn drie bronnen.\n\nDikte: dikke delen blijven langer heet en krimpen meer. Temperatuur: de kant die langzamer afkoelt krimpt meer, dus buigt het product naar de warmere matrijshelft; zo’n 10 °C verschil tussen de helften kan al genoeg zijn. Oriëntatie: glasvezels remmen de krimp in de vloeirichting, dus krimpt het product dwars daarop twee tot drie keer zoveel.',
+          ],
+          why: [
+            'Een deel dat meer krimpt trekt het product naar zich toe. Dikte, temperatuur en vezels zorgen elk voor een ander deel dat meer krimpt.',
+          ],
+          simpler: [
+            'Denk aan een stuk karton dat je aan één kant nat maakt. Die kant zet uit en het karton buigt. Zo buigt een product waar het ene deel meer krimpt dan het andere, door dikte, temperatuur of vezels.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'corner',
+          title: 'Het hoekeffect bij bakken',
+          teach: [
+            'Bakken laten het hoekeffect zien. De binnenhoek van de stalen kern (core) is moeilijk te koelen, dus hoopt de warmte zich daar op. De binnenkant van de hoek krimpt meer en trekt de wanden naar binnen: een bak die op 90° is ontworpen, komt eruit met wanden die naar binnen hellen.\n\nDe oplossingen zitten in het staal: meer koeling in de kern, bijvoorbeeld water dat erin op en neer wordt geleid, of de matrijzenmaker zet de hoek iets open zodat het product naar 90° krimpt.',
+          ],
+          why: [
+            'De kern steekt in de binnenhoek van de bak en kan daar de warmte slecht kwijt. Het heetste deel krimpt het meest en trekt de wanden naar zich toe.',
+          ],
+          simpler: [
+            'Denk aan een tent waarvan het doek aan een hoek strak wordt getrokken. De wanden trekken naar binnen. Zo trekt de krimp bij de heetste binnenhoek de wanden van een bak naar binnen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'shrink',
+          title: 'Verwerkingskrimp en conditioneren',
+          teach: [
+            'Verwerkingskrimp is het verschil tussen de holte en het product, gemeten als het product is afgekoeld, meestal na 24 uur. Nakrimp, het langzame krimpen dat nog dagen of weken doorgaat, komt daarbovenop, het meest bij semi-kristallijne kunststoffen in een koude matrijs.\n\nPolyamide neemt bovendien water op uit de lucht en zwelt. Daarom meet je producten na conditioneren: ze een vaste tijd in een vast klimaat bewaren, bijvoorbeeld 23 °C en 50 % luchtvochtigheid, zodat elke meting vanuit dezelfde toestand begint.',
+          ],
+          why: [
+            'Een product dat nog warm is of nog water opneemt, is niet op maat. Alleen met een vaste tijd en een vast klimaat meet elke meting hetzelfde.',
+          ],
+          simpler: [
+            'Denk aan een badstof handdoek. Droog is de stof stijf, nat zwelt ze op. Wil je de maat vergelijken, dan meet je de handdoek steeds in dezelfde toestand. Zo meet je polyamide pas na conditioneren.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'choice',
+          title: 'Proces of staal aanpassen',
+          teach: [
+            'De procesengineer beslist wat hij in het proces oplost en wat in het staal. Proceshefbomen, zoals gelijke matrijstemperaturen of meer nadruk, kosten cyclustijd en gaan maar tot een grens. Staalwijzigingen, zoals betere koeling of een ander aanspuitpunt, zijn blijvend, maar kosten geld en een week.\n\nGangbaar: eerst het proces stabiel, dan geconditioneerde producten op een meetmal (fixture) meten, en dan één keer het staal corrigeren. Nieuwe holtes worden staalveilig (steel-safe) gebouwd: afwijkend naar de kant waar corrigeren staal wegnemen betekent.',
+          ],
+          why: [
+            'Een proceswijziging werkt tegen de krimp in en kost cyclustijd. Een staalwijziging verandert de oorzaak zelf, maar vraagt geld en tijd.',
+          ],
+          simpler: [
+            'Denk aan een jurk die niet past. Je kunt de naden uitleggen, wat snel gaat maar beperkt is, of een nieuw patroon knippen, wat blijvend is maar duurder. Zo kies je tussen het proces en het staal.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'cover',
+          title: 'Een glasgevulde kap',
+          example: {
+            kind: 'faded',
+            text: 'Een kap van PA6 met 30 % glasvezel meet 200 × 100 mm, aangespoten aan één korte kant, dus de vezels liggen langs de 200 mm. Neem een krimp aan van zo’n 0,3 % in de vloeirichting en 0,7 % dwars erop, gangbare datasheetwaarden voor zo’n type.\n\nDe matrijzenmaker nam één gemiddelde factor, 0,5 %, voor beide: staal 200 × 1,005 = 201,0 mm en 100 × 1,005 = 100,5 mm. In de vloeirichting wordt het product 201,0 × (1 − 0,003) = 200,4 mm: 0,4 mm te lang.',
+            ask: 'Hoe breed wordt het product, en welke staalmaten hadden 200 × 100 mm opgeleverd?',
+            reveal: 'Dwars op de vloeirichting: 100,5 × (1 − 0,007) = 99,8 mm, 0,2 mm te smal. Staal per richting had 200 × 1,003 = 200,6 mm en 100 × 1,007 = 100,7 mm moeten zijn. Daarom vragen matrijzenmakers de krimp per richting.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kap van PA6 met 30 % glasvezel meet 200 × 100 mm, aangespoten aan één korte kant, dus de vezels liggen langs de 200 mm. Neem een krimp aan van zo’n 0,3 % in de vloeirichting en 0,7 % dwars erop, gangbare datasheetwaarden voor zo’n type.\n\nDe matrijzenmaker nam één gemiddelde factor, 0,5 %, voor beide: staal 200 × 1,005 = 201,0 mm en 100 × 1,005 = 100,5 mm. In de vloeirichting wordt het product 201,0 × (1 − 0,003) = 200,4 mm: 0,4 mm te lang.',
-        ask: 'Hoe breed wordt het product, en welke staalmaten hadden 200 × 100 mm opgeleverd?',
-        reveal: 'Dwars op de vloeirichting: 100,5 × (1 − 0,007) = 99,8 mm, 0,2 mm te smal. Staal per richting had 200 × 1,003 = 200,6 mm en 100 × 1,007 = 100,7 mm moeten zijn. Daarom vragen matrijzenmakers de krimp per richting.',
-      },
       said: 'Wat engineers zeggen: “Geen staal wegnemen op de producten van vanochtend. Eerst conditioneren, op de mal meten, en dan corrigeren we één keer.”',
       recall: [
         {
@@ -2137,21 +2398,46 @@ export default {
         },
         {
           q: 'De wanden van een gespoten bak hellen in de hoeken naar binnen. Wat is de waarschijnlijkste oorzaak?',
-          options: ['Te veel sluitkracht', 'Warmte die zich ophoopt in de binnenhoek van de kern', 'Nat materiaal', 'Een te korte doseerslag'],
-          answer: 'Warmte die zich ophoopt in de binnenhoek van de kern',
+          options: ['Te veel sluitkracht op de matrijs', 'Warmte die zich ophoopt in de binnenhoek', 'Nat materiaal in de wanden van de bak', 'Een te korte doseerslag van de schroef'],
+          answer: 'Warmte die zich ophoopt in de binnenhoek',
           why: 'De hete binnenhoek krimpt meer en trekt de wanden naar binnen: het hoekeffect.',
         },
         {
-          q: 'Waarom worden polyamide producten geconditioneerd voordat ze gemeten worden?',
-          options: ['Om ze schoon te maken', 'Ze nemen water op en zwellen, dus ze moeten vanuit dezelfde toestand beginnen', 'Om ze harder te maken', 'Conditioneren haalt de nakrimp weg'],
-          answer: 'Ze nemen water op en zwellen, dus ze moeten vanuit dezelfde toestand beginnen',
+          q: 'Waarom worden polyamide producten geconditioneerd voordat ze op de meetmal gemeten worden?',
+          options: ['Om de producten schoon te maken voor het meten', 'Ze nemen water op en zwellen, dus meet je in één toestand', 'Om de producten harder te maken voor het meten', 'Conditioneren haalt de nakrimp helemaal weg'],
+          answer: 'Ze nemen water op en zwellen, dus meet je in één toestand',
           why: 'Zonder vast klimaat en vaste tijd meet hetzelfde product op verschillende dagen anders.',
         },
         {
           q: 'Een nieuw product trekt krom. Wat is de gangbare eerste stap?',
-          options: ['Meteen het staal corrigeren', 'Het proces stabiliseren en geconditioneerde producten op een mal meten', 'De sluitkracht verhogen', 'Een ander materiaal nemen'],
-          answer: 'Het proces stabiliseren en geconditioneerde producten op een mal meten',
+          options: ['Meteen het staal corrigeren na één proef', 'Het proces stabiliseren en op een mal meten', 'De sluitkracht verhogen tot het product vlak is', 'Een ander materiaal kiezen voor het product'],
+          answer: 'Het proces stabiliseren en op een mal meten',
           why: 'Staal corrigeer je één keer, op betrouwbare metingen, niet op warme producten uit een instabiel proces.',
+        },
+        {
+          q: 'Een glasgevulde kap wordt in de vloeirichting te lang en dwars te smal. Welke vraag aan de matrijzenmaker lost dat op?',
+          options: ['Is de krimp per richting gebruikt?', 'Is de kunststof in de vloeirichting goed gedroogd?', 'Staat de koeltijd lang genoeg?', 'Is de sluitkracht hoog genoeg?'],
+          answer: 'Is de krimp per richting gebruikt?',
+          why: 'De vezels geven per richting een andere krimp. Met één gemiddelde factor klopt geen van beide maten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke bron aan wat er gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Dikte', 'Dikke delen krimpen meer'],
+            ['Temperatuur', 'De langzamer afkoelende kant krimpt meer'],
+            ['Oriëntatie', 'Vezels remmen de krimp in de vloeirichting'],
+            ['Hoekeffect', 'Warmte hoopt zich op in de binnenhoek van de kern'],
+          ],
+          why: 'Elke bron maakt een ander deel dat meer krimpt dan de rest, en dat buigt het product.',
+        },
+        {
+          q: 'Zet de gangbare aanpak bij een kromtrekkend product in volgorde.',
+          kind: 'order',
+          items: ['Het proces stabiel maken', 'De producten conditioneren', 'Op een meetmal meten', 'Het staal één keer corrigeren'],
+          why: 'Eerst een stabiel proces en betrouwbare metingen, en pas daarna een blijvende staalwijziging.',
         },
       ],
       situation: {
@@ -2176,10 +2462,6 @@ export default {
       id: 'eng.moulding.defectdata',
       gist: 'Een fout blijvend oplossen vraagt een grondoorzaak die met data is bewezen, een bekend procesvenster en bewaking; een DOE en holtedruksensor helpen daarbij.',
       figure: 'eng.moulding.part',
-      pictures: [
-        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Drie stappen van een blijvend opgeloste fout: bewezen grondoorzaak, bekend procesvenster, bewaking.' },
-        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'Raster van de diepte van de inzakplek in micrometer voor lage en hoge druk tegen korte en lange tijd.' },
-      ],
       title: 'Fouten blijvend oplossen',
       pre: [
         {
@@ -2189,46 +2471,151 @@ export default {
           why: 'Twee waarden voor elk van drie instellingen: 2 × 2 × 2 = 8 combinaties.',
         },
       ],
-      teach: [
-        'Sommige fouten komen om de paar maanden terug, en elke keer “lost” iemand ze op met een instelling. Een fout die blijvend is opgelost, heeft drie delen: de grondoorzaak bewezen met data, het procesvenster eromheen bekend, en bewaking die de fout vangt voordat de klant dat doet.\n\nDe probleemoplosstappen zelf, van indammen tot grondoorzaak, leert de kwaliteitsmodule. Deze les gaat over de spuitgietgereedschappen die daar input voor leveren.',
-        'Een DOE, design of experiments (proefopzet), verandert meerdere instellingen tegelijk volgens een vast patroon. Drie instellingen op twee waarden: 2 × 2 × 2 = 8 runs.\n\nHet hoofdeffect van een instelling is het gemiddelde resultaat op de hoge waarde min het gemiddelde op de lage. Een interactie betekent dat het effect van de ene instelling afhangt van de andere: meer nadruk kan inzakken flink verminderen bij een lage smelttemperatuur en nauwelijks bij een hoge. Eén instelling tegelijk mist dat.',
-        'Een holtedruksensor zit in de matrijs en meet de druk van de kunststof in de holte, shot na shot. Zijn curve laat vullen, nadrukken en koelen zien zoals het product ze ervaart.\n\nDe eigen signalen van de machine, hydraulische druk en schroefpositie, staan een stap verder weg: een lekkende terugslagring of een koude spuitmond kan veranderen wat de holte bereikt, terwijl die signalen nauwelijks bewegen. Een sensor aan het eind van de vulling ziet een short shot direct, voordat iemand naar het product kijkt.',
-        'Procesbewaking vergelijkt waarden van elk shot, zoals restkussen, vultijd, piekdruk en holtedruk, met grenzen. Een shot buiten de grenzen wordt automatisch uitgesorteerd, bijvoorbeeld met een klep onder de matrijs.\n\nDe grenzen bepalen of het werkt. Te krap, en valse alarmen maken dat operators het uitzetten. Te ruim, en slechte producten glippen erdoor. Gangbaar: zet de grenzen op de data van een run waarvan je weet dat die goed was, en kijk ze na de eerste weken opnieuw na.',
-        'Voor een manager is dit een investering: sensoren in elke kritische matrijs, een bewakingssysteem en iemand die de data leest. Het loont waar een slecht product duur is, bij medische of veiligheidsdelen, of bij een klant die elke klacht doorbelast.\n\nGeloofwaardige vragen: welk signaal vertelt je dat een product slecht is voordat het de pers verlaat? Wat liet de DOE zien als grootste factor? Hoeveel shots heeft de bewaking vorige maand uitgesorteerd, en waren die echt slecht?',
+      parts: [
+        {
+          id: 'lasting',
+          title: 'Een blijvende oplossing',
+          teach: [
+            'Sommige fouten komen om de paar maanden terug, en elke keer “lost” iemand ze op met een instelling. Een fout die blijvend is opgelost, heeft drie delen: de grondoorzaak bewezen met data, het procesvenster eromheen bekend, en bewaking die de fout vangt voordat de klant dat doet.\n\nDe probleemoplosstappen zelf, van indammen tot grondoorzaak, leert de kwaliteitsmodule. Deze les gaat over de spuitgietgereedschappen die daar input voor leveren.',
+          ],
+          why: [
+            'Een instelling die toevallig werkt, verbergt de oorzaak. Pas als de oorzaak met data is bewezen, kun je zeker zijn dat de fout niet terugkomt.',
+          ],
+          simpler: [
+            'Denk aan een lekkende kraan die je telkens met een nieuw ringetje repareert. De lekkage komt terug zolang je de echte oorzaak niet kent. Zo komt een fout terug als alleen een instelling is gewijzigd.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.defectdata.solved', alt: 'Drie stappen van een blijvend opgeloste fout: bewezen grondoorzaak, bekend procesvenster, bewaking.' },
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'doe',
+          title: 'Een DOE: meer tegelijk',
+          teach: [
+            'Een DOE, design of experiments (proefopzet), verandert meerdere instellingen tegelijk volgens een vast patroon. Drie instellingen op twee waarden: 2 × 2 × 2 = 8 runs.\n\nHet hoofdeffect van een instelling is het gemiddelde resultaat op de hoge waarde min het gemiddelde op de lage. Een interactie betekent dat het effect van de ene instelling afhangt van de andere: meer nadruk kan inzakken flink verminderen bij een lage smelttemperatuur en nauwelijks bij een hoge. Eén instelling tegelijk mist dat.',
+          ],
+          why: [
+            'Verander je alles volgens een plan, dan vergelijk je elke combinatie met de rest. Zo zie je ook of het effect van de ene instelling van een andere afhangt.',
+          ],
+          simpler: [
+            'Denk aan koffiezetten met kort of lang trekken en grof of fijn gemalen bonen. Probeer je alle combinaties, dan zie je ook of fijn alleen helpt bij lang trekken. Zo laat een DOE zien hoe instellingen elkaar beïnvloeden.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'sensor',
+          title: 'Druk in de holte meten',
+          teach: [
+            'Een holtedruksensor zit in de matrijs en meet de druk van de kunststof in de holte, shot na shot. Zijn curve laat vullen, nadrukken en koelen zien zoals het product ze ervaart.\n\nDe eigen signalen van de machine, hydraulische druk en schroefpositie, staan een stap verder weg: een lekkende terugslagring of een koude spuitmond kan veranderen wat de holte bereikt, terwijl die signalen nauwelijks bewegen. Een sensor aan het eind van de vulling ziet een short shot direct, voordat iemand naar het product kijkt.',
+          ],
+          why: [
+            'De sensor zit op de plek waar het product ontstaat. Signalen van de machine staan een stap verder weg en missen wat daar tussen verandert.',
+          ],
+          simpler: [
+            'Denk aan een kernthermometer in een rollade. De thermometer meet wat er binnenin gebeurt, terwijl de knop van het fornuis dat niet laat zien. Zo meet een holtedruksensor wat het product echt voelt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'monitor',
+          title: 'Grenzen voor procesbewaking',
+          teach: [
+            'Procesbewaking vergelijkt waarden van elk shot, zoals restkussen, vultijd, piekdruk en holtedruk, met grenzen. Een shot buiten de grenzen wordt automatisch uitgesorteerd, bijvoorbeeld met een klep onder de matrijs.\n\nDe grenzen bepalen of het werkt. Te krap, en valse alarmen maken dat operators het uitzetten. Te ruim, en slechte producten glippen erdoor. Gangbaar: zet de grenzen op de data van een run waarvan je weet dat die goed was, en kijk ze na de eerste weken opnieuw na.',
+          ],
+          why: [
+            'Een grens beslist wat er als slecht wordt gezien. Een grens op echte data van een goede run houdt echte fouten wel en losse schommelingen buiten.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die te gevoelig staat. Bij elke pan gaat de melder af, en dan haal je de batterij eruit. Staat de melder te ruim, dan gaat die niet af bij echt vuur. Zo is een goede grens van belang.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'business',
+          title: 'Wat het een manager oplevert',
+          teach: [
+            'Voor een manager is dit een investering: sensoren in elke kritische matrijs, een bewakingssysteem en iemand die de data leest. Het loont waar een slecht product duur is, bij medische of veiligheidsdelen, of bij een klant die elke klacht doorbelast.\n\nGeloofwaardige vragen: welk signaal vertelt je dat een product slecht is voordat het de pers verlaat? Wat liet de DOE zien als grootste factor? Hoeveel shots heeft de bewaking vorige maand uitgesorteerd, en waren die echt slecht?',
+          ],
+          why: [
+            'Sensoren, bewaking en iemand die de data leest kosten geld. Dat loont pas waar een slecht product duurder is dan die kosten.',
+          ],
+          simpler: [
+            'Denk aan een juwelier die een alarm neemt. Bij dure sieraden loont dat, bij een lege la niet. Zo loopt een duur bewakingssysteem alleen voordelig als een slecht product veel kost.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'dome',
+          title: 'Inzakplekken op een kap',
+          example: {
+            kind: 'faded',
+            text: 'Inzakplekken op een kap. Een DOE met twee instellingen op twee waarden, 4 runs, met de diepte van de inzakplek in micrometer (µm, een duizendste millimeter). Lage druk, korte tijd: 40 µm. Hoge druk, korte tijd: 30 µm. Lage druk, lange tijd: 24 µm. Hoge druk, lange tijd: 10 µm.\n\nHet hoofdeffect van de nadruk is −12 µm: gemiddelde op hoog (30 + 10) / 2 = 20 µm, min gemiddelde op laag (40 + 24) / 2 = 32 µm.',
+            ask: 'Wat is het hoofdeffect van de nadruktijd, en welke instelling is de grootste hefboom?',
+            reveal: 'Lange tijd: (24 + 10) / 2 = 17 µm; korte tijd: (40 + 30) / 2 = 35 µm; hoofdeffect −18 µm. De nadruktijd is de grotere hefboom, dus het aanspuitpunt was nog niet bevroren. Druk helpt iets meer bij de lange tijd (−14 tegen −10 µm): een kleine interactie.',
+          },
+          pictures: [
+            { id: 'eng.moulding.defectdata.doe', alt: 'Raster van de diepte van de inzakplek in micrometer voor lage en hoge druk tegen korte en lange tijd.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Inzakplekken op een kap. Een DOE met twee instellingen op twee waarden, 4 runs, met de diepte van de inzakplek in micrometer (µm, een duizendste millimeter). Lage druk, korte tijd: 40 µm. Hoge druk, korte tijd: 30 µm. Lage druk, lange tijd: 24 µm. Hoge druk, lange tijd: 10 µm.\n\nHoofdeffect van de nadruk: gemiddelde op hoog (30 + 10) / 2 = 20 µm, min gemiddelde op laag (40 + 24) / 2 = 32 µm: −12 µm.',
-        ask: 'Wat is het hoofdeffect van de nadruktijd, en welke instelling is de grootste hefboom?',
-        reveal: 'Lange tijd: (24 + 10) / 2 = 17 µm; korte tijd: (40 + 30) / 2 = 35 µm; hoofdeffect −18 µm. De nadruktijd is de grotere hefboom, dus het aanspuitpunt was nog niet bevroren. Druk helpt iets meer bij de lange tijd (−14 tegen −10 µm): een kleine interactie.',
-      },
       said: 'Wat engineers zeggen: “Volgens de DOE is het de nadruktijd, niet de druk. En de sensor aan het eind van de vulling ziet het eerder dan de klant.”',
       recall: [
         {
-          q: 'Een volledige DOE test vier instellingen, elk op twee waarden, in alle combinaties. Hoeveel runs zijn dat?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'runs',
-          why: '2 × 2 × 2 × 2 = 16.',
+          q: 'Waarom geeft een DOE meer inzicht dan één instelling tegelijk veranderen?',
+          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de instelling niet apart te veranderen', 'Je kunt de matrijstemperatuur weglaten'],
+          answer: 'Je ziet of instellingen elkaars effect veranderen',
+          why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
         },
         {
-          q: 'Neem aan dat een holtedruk-bewakingssysteem voor één matrijs € 12.000 kost en klachten voorkomt die nu € 3.000 per maand kosten aan sorteren en claims. Wat is de terugverdientijd in maanden?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'maanden',
-          why: '12.000 / 3.000 = 4 maanden.',
+          q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
+          options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten, ook zonder bewakingssysteem', 'Bij producten die niemand meet', 'Bij matrijzen die zelden draaien'],
+          answer: 'Bij medische of veiligheidsdelen',
+          why: 'Waar een slecht product duur is, verdient het systeem zich snel terug. Bij goedkope producten kost de bewaking meer dan de afkeur.',
         },
         {
-          q: 'Waarom vangt een holtedruksensor problemen die de machinesignalen missen?',
-          options: ['Hij is duurder', 'Hij meet de druk in de holte, waar het product ontstaat', 'Hij meet de sluitkracht', 'Hij vervangt de terugslagring'],
-          answer: 'Hij meet de druk in de holte, waar het product ontstaat',
+          q: 'Waarom vangt een holtedruksensor problemen op die de eigen machinesignalen van de pers missen?',
+          options: ['Het is duurder dan de machinesignalen', 'Het meet de druk in de holte zelf', 'Het meet de sluitkracht van de pers', 'Het vervangt de terugslagring van de schroef'],
+          answer: 'Het meet de druk in de holte zelf',
           why: 'Een lek of een koude spuitmond verandert wat de holte bereikt, zonder dat de eigen signalen van de machine veranderen.',
         },
         {
           q: 'Operators hebben de procesbewaking uitgezet vanwege valse alarmen. Wat is de betere oplossing?',
-          options: ['Uit laten', 'De grenzen zetten op een run waarvan je weet dat die goed was, en ze nakijken', 'De grenzen verruimen tot er geen alarmen meer zijn', 'Elk product met de hand controleren'],
-          answer: 'De grenzen zetten op een run waarvan je weet dat die goed was, en ze nakijken',
+          options: ['De bewaking uit laten staan', 'De grenzen op een goede run zetten en ze nakijken', 'De grenzen verruimen tot er geen alarm meer is', 'Het product met de hand controleren'],
+          answer: 'De grenzen op een goede run zetten en ze nakijken',
           why: 'Grenzen op echte data van een goede run vangen slechte shots zonder loos alarm.',
+        },
+        {
+          q: 'Welk deel hoort bij een fout die blijvend is opgelost met de juiste aanpak?',
+          options: ['Een grondoorzaak die met data is bewezen', 'Een instelling die toevallig werkte', 'Een extra controle door de operator', 'Een grotere pers'],
+          answer: 'Een grondoorzaak die met data is bewezen',
+          why: 'Een grondoorzaak met data laat zien waarom de fout ontstond. Alleen dan weet je wat je moet bewaken en wat je niet hoeft aan te passen.',
+        },
+        {
+          q: 'In een DOE zakt de inzakplek het meest door de nadruktijd. Welke instelling pas je dan eerst aan?',
+          options: ['De nadruktijd', 'De nadrukdruk', 'De koeltijd na de nadruk', 'De schroefsnelheid'],
+          answer: 'De nadruktijd',
+          why: 'De grootste hefboom geeft de meeste verbetering per aanpassing. Hier past dat bij een aanspuitpunt dat te vroeg bevroor.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['DOE', 'Meerdere instellingen tegelijk veranderen volgens een patroon'],
+            ['Hoofdeffect', 'Gemiddeld resultaat hoog min gemiddeld resultaat laag'],
+            ['Interactie', 'Het effect van de ene instelling hangt van een andere af'],
+            ['Run', 'Eén combinatie van instellingen die je draait'],
+          ],
+          why: 'Een DOE draait runs, het hoofdeffect telt het verschil tussen hoog en laag en een interactie laat zien hoe instellingen elkaar beïnvloeden.',
+        },
+        {
+          q: 'Zet de stappen voor het bepalen van bewakingsgrenzen in volgorde.',
+          kind: 'order',
+          items: ['Een run kiezen waarvan je weet dat die goed was', 'De grenzen op de data van die run zetten', 'De eerste weken met bewaking draaien', 'De grenzen opnieuw nakijken'],
+          why: 'Eerst een goede run kiezen, dan de grenzen zetten, dan ervaring opdoen en pas daarna bijstellen.',
         },
       ],
       situation: {
