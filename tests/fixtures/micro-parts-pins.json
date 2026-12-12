@@ -2872,6 +2872,34 @@
       "rhythm",
       "protect",
       "mistakes"
+    ],
+    "pm.outside.director": [
+      "shift",
+      "owner",
+      "answers",
+      "checks",
+      "debate"
+    ],
+    "pm.outside.humility": [
+      "curious",
+      "trap",
+      "beginner",
+      "ask",
+      "rule"
+    ],
+    "pm.outside.credibility": [
+      "trust",
+      "reliable",
+      "self",
+      "followup",
+      "bluff"
+    ],
+    "pm.outside.keep": [
+      "three",
+      "accountable",
+      "risks",
+      "decisions",
+      "tradeoff"
     ]
   }
 }
