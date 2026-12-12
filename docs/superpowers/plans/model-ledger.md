@@ -593,3 +593,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review pm.stuck micro lessons | sonnet | 50 | 12 min | 294k | FIXED: reversed laundry picture, many repeated subjects, number words, grammar, bank near-copies, key lengths; facts confirmed |
 | 2026-12-12 | eng.gridplanning whys and simpler texts | sonnet | 98 | 44 min | 192k | DONE: 80 whys and simpler per language, dangling pointers removed, ~60 questions rewritten |
 | 2026-12-12 | Review eng.gridplanning whys and simpler | sonnet | 70 | 20 min | 361k | FIXED: 9 pictures, 12 questions (arguably-correct distractors, repeats, a wrong sum), unconfirmed CSC/GTO/2019/2024 claims softened; film-pinned flex CSC sentence and Netcode claim need a re-render |
+| 2026-12-12 | Task 15 step 1: performance management subject research | sonnet | 29 | 5 min | 157k | DONE: 3 fields, 8 modules, 27 topics, 38 sources; 6 MC decisions for Merijn |
