@@ -24,6 +24,12 @@ export default {
           teach: [
             'Een transformator zet de ene wisselspanning om in een andere. Hij heeft twee spoelen van draad, de wikkelingen (windings), van koper of aluminium, om een ijzeren kern. Wisselstroom in de eerste wikkeling maakt een wisselend magnetisch veld in de kern, dat een spanning opwekt in de tweede wikkeling.\n\nDe wikkelverhouding, het aantal windingen van de ene wikkeling gedeeld door dat van de andere, bepaalt de spanningsverhouding. Het vermogen blijft bijna gelijk, dus bij een 10 kV/400 V-transformator gaat de spanning 25 keer omlaag en de stroom 25 keer omhoog.',
           ],
+          why: [
+            'Een wisselend magnetisch veld wekt in elke winding evenveel spanning op. Meer windingen geven dus meer spanning. Er komt geen extra energie bij, dus wat je aan spanning wint, verlies je aan stroom.',
+          ],
+          simpler: [
+            'Denk aan de versnellingen van een fiets. Trap je op een groot voorwiel en loopt de ketting naar een klein achterwiel, dan draait dat achterwiel snel maar heb je weinig kracht over. Andersom heb je veel kracht en draait het langzaam. Een transformator ruilt zo spanning tegen stroom.',
+          ],
           ask: ['r1'],
         },
         {
@@ -32,13 +38,25 @@ export default {
           teach: [
             'Het vermogen van een transformator staat in kVA, kilovoltampère: spanning maal stroom. Een netstation (secondary substation), het kleine station dat het middenspanningsnet (MS, 10 kV) omzet naar 400 V laagspanning (LS) voor een paar straten, heeft meestal 250, 400 of 630 kVA. Een transformator van 150 kV naar 10 of 20 kV is tientallen MVA.\n\nHet vermogen blijft gelijk, dus lage spanning betekent grote stroom: 400 kVA is zo’n 577 A op 400 V maar 23 A op 10 kV. Daarom dikke LS-kabels.',
           ],
+          why: [
+            'De spanning verwarmt de kern en de stroom de wikkelingen. Daarom geeft de fabrikant spanning maal stroom op, in kVA, en niet in kW. Voor hetzelfde vermogen hoort bij lage spanning meer stroom, dus dikker koper.',
+          ],
+          simpler: [
+            'Zie een waterleiding. Dezelfde hoeveelheid kracht kan met hoge druk door een dun buisje, of met lage druk door een dikke pijp. Het netstation zet de druk omlaag voor de woonstraat. Daarom moeten de buizen daar, de laagspanningskabels, veel dikker zijn.',
+          ],
           ask: ['r0', 'r5'],
         },
         {
           id: 'losses',
           title: 'Verliezen die nooit stoppen',
           teach: [
-            'De verliezen zijn klein, maar stoppen nooit. Nullastverliezen gaan verloren in de ijzeren kern zodra de transformator onder spanning staat, dag en nacht, ook als niemand stroom gebruikt. Belastingverliezen gaan verloren in de wikkelingen en groeien met het kwadraat van de belasting: bij halve last een kwart.\n\nEen nieuwe 630 kVA-transformator mag hoogstens 0,54 kW verliezen bij nullast en 4,6 kW bij vollast: een rendement (efficiency) van zo’n 99%. Over duizenden stations telt dat op, dus Europese ecodesign-regels begrenzen die verliezen (zie de les over verliezen).',
+            'De verliezen zijn klein, maar stoppen nooit. Nullastverliezen gaan verloren in de ijzeren kern zodra de transformator onder spanning staat, dag en nacht, ook als niemand stroom gebruikt. Belastingverliezen gaan verloren in de wikkelingen en groeien met het kwadraat van de belasting: bij halve last een kwart.\n\nEen nieuwe 630 kVA-transformator mag hoogstens 0,54 kW verliezen bij nullast en 4,6 kW bij vollast: een rendement (efficiency) van zo’n 99%. Over duizenden stations telt dat op, dus Europese ecodesign-regels begrenzen die verliezen.',
+          ],
+          why: [
+            'In de kern keert het magnetische veld steeds om, en elke omkering kost wat energie. In het koper warmt de stroom de wikkelingen op, met het kwadraat van de stroom: dubbele stroom geeft viermaal zoveel warmte.',
+          ],
+          simpler: [
+            'Zie een auto die bij het stoplicht stationair draait: de motor gebruikt brandstof terwijl je niet rijdt. Dat is het nullastverlies van de kern. Ga je rijden, dan komt er extra verbruik bij, en dat stijgt steeds sneller naarmate je harder rijdt, zoals de belastingverliezen.',
           ],
           ask: ['r3'],
         },
@@ -48,6 +66,15 @@ export default {
           teach: [
             'De meeste distributietransformatoren bevatten minerale olie, die isoleert en warmte afvoert. Koelklasse ONAN betekent oil natural, air natural: warme olie stijgt op, koelt af in de koelribben (fins) en zakt weer, zonder pompen of ventilatoren.\n\nTer plaatse hoor je een brom van 100 Hz, twee keer de netfrequentie. Code Dyn5 op het typeplaatje betekent: 10 kV-spoelen in driehoek (elk tussen twee fasen), 400 V-spoelen in ster (elk van een fase naar een gezamenlijke nul, dus 230 V). Zo is de wikkelverhouding per spoel 10.000 / 230 ≈ 43, niet 25.',
           ],
+          why: [
+            'Olie isoleert beter dan lucht en voert warmte af: warme olie is lichter, stijgt op, koelt af in de ribben en zakt weer. De brom ontstaat doordat het ijzer van de kern met het wisselende veld meetrilt.',
+          ],
+          whyMore: [
+            'In een ster staat elke spoel over de spanning tussen fase en nul, 230 V. In een driehoek staat elke spoel over de spanning tussen twee fasen, 10 kV. Daarom wijkt de verhouding per spoel af van de verhouding tussen de lijnspanningen.',
+          ],
+          simpler: [
+            'Zie een pan soep op een laag pitje: de warme soep stijgt in het midden, koelt aan de rand af en zakt weer, zonder dat je roert. De olie in een transformator doet dat zelf, en de ribben geven de warmte aan de lucht af. De brom is het ijzer dat meetrilt.',
+          ],
           ask: ['r2'],
         },
         {
@@ -55,6 +82,12 @@ export default {
           title: 'De aftakschakelaar',
           teach: [
             'Een aftakschakelaar (tap changer) schakelt tussen aftakkingen, extra aansluitpunten op de wikkeling, om de verhouding te veranderen in stappen van meestal 2,5%, vaak over vijf standen. Bij een netstationtransformator mag dat alleen spanningsloos. Transformatoren in onderstations hebben een regelschakelaar die de MS-spanning automatisch regelt, onder belasting.\n\nTypische fouten: een aftakking die jaren verkeerd staat, oververhitting door overbelasting, vocht in de olie. Een scherpe vraag: “Op welke stand staat hij, en wanneer is dat voor het laatst gecontroleerd?”',
+          ],
+          why: [
+            'Een extra aftakking verandert hoeveel windingen meedoen, dus de verhouding en de spanning. Tijdens het omschakelen mag de stroom niet stoppen of kortsluiten. Een kleine transformator schakelt daarom spanningsloos om, een grote gebruikt een dure schakelaar voor onder belasting.',
+          ],
+          simpler: [
+            'Zie een riem met gaatjes: je kiest een ander gaatje en de maat verandert een klein stukje. Zo kiest de aftakschakelaar een ander punt op de wikkeling, en de spanning verandert een stapje. Bij een gewoon netstation moet daarvoor de stroom uit, bij een groot station gaat het terwijl alles doorloopt.',
           ],
           example: {
             kind: 'worked',
@@ -158,8 +191,16 @@ export default {
           id: 'kiosk',
           title: 'Wat er in de kiosk zit',
           teach: [
-            'Een netstation is het kleine gebouwtje of de kiosk waar de 10 kV-MS-ring wordt omgezet naar 400 V voor een paar straten. Erin zitten drie delen: de MS-installatie, meestal een RMU (ring main unit) met twee ringvelden en een transformatorveld (zie Schakelinstallaties en beveiliging); de transformator; en het LS-rek, het frame met een zekering voor elke uitgaande straatkabel.\n\nNederlandse netbeheerders hebben er tienduizenden, meestal van 400 of 630 kVA, en steeds vaker 1.000 kVA.',
+            'Een netstation is het kleine gebouwtje of de kiosk waar de 10 kV-MS-ring wordt omgezet naar 400 V voor een paar straten. Erin zitten drie delen: de MS-installatie, meestal een RMU (ring main unit) met twee ringvelden en een transformatorveld; de transformator; en het LS-rek, het frame met een zekering voor elke uitgaande straatkabel.\n\nNederlandse netbeheerders hebben er tienduizenden, meestal van 400 of 630 kVA, en steeds vaker 1.000 kVA.',
             'Ter plaatse zie je een grijze kiosk met ventilatieroosters (louvres), die lucht doorlaten om de kiosk te koelen, en vaak een kastje dat de belasting meet: netstationmonitoring.',
+          ],
+          why: [
+            'De RMU schakelt de MS-ring door en koppelt de transformator aan. Die zet de spanning om, en het LS-rek splitst de stroom in straatkabels met elk een eigen zekering, zodat een fout in één straat de andere niet raakt.',
+            'Een transformator wordt warm en moet die warmte kwijt. Lucht die door de roosters stroomt, neemt haar mee naar buiten. Zijn de roosters dicht, dan blijft de warmte hangen en wordt het station steeds heter.',
+          ],
+          simpler: [
+            'Zie een groepenkast in huis, maar dan voor een hele wijk. Aan de ene kant komt de stroom binnen via een hoofdschakelaar, in het midden staat de transformator die de spanning verlaagt, en aan de andere kant gaat de stroom via aparte zekeringen naar elke straat.',
+            'Zie een kamer met een kachel: zet je ramen en deuren dicht, dan wordt het binnen steeds warmer, zet je een raam open, dan trekt de warme lucht weg. De roosters zijn de ramen van de kiosk. Het meetkastje laat zien hoe hard het station werkt.',
           ],
           ask: ['r4'],
         },
@@ -167,7 +208,16 @@ export default {
           id: 'sizing',
           title: 'Dimensioneren op de avondpiek',
           teach: [
-            'Dimensioneren begint bij de avondpiek, niet bij de som van alle hoofdzekeringen: woningen pieken niet tegelijk (gelijktijdigheid, zie Het elektriciteitsnet). Planners rekenen met een piek per woning na die correctie, zeg 1,5 tot 2 kVA voor een woning met cv-ketel, meer met een warmtepomp of elektrische auto.\n\n150 woningen van 2 kVA vragen 300 kVA: 400 kVA past. Met warmtepompen vraagt dezelfde straat bij 3,5 kVA al 525 kVA. Daarom krijgen standaardstations 630 kVA waar 400 zou volstaan.',
+            'Dimensioneren begint bij de avondpiek, niet bij de som van alle hoofdzekeringen: woningen pieken niet tegelijk (gelijktijdigheid). Planners rekenen met een piek per woning na die correctie, zeg 1,5 tot 2 kVA voor een woning met cv-ketel, meer met een warmtepomp of elektrische auto.\n\n150 woningen van 2 kVA vragen 300 kVA: 400 kVA past. Met warmtepompen vraagt dezelfde straat bij 3,5 kVA al 525 kVA. Daarom krijgen standaardstations 630 kVA waar 400 zou volstaan.',
+          ],
+          why: [
+            'Niet alle woningen pieken op hetzelfde moment: de een kookt, de ander is nog onderweg. Het station voelt alleen wat er op dat moment samen loopt, en dat ligt ver onder de som van alle hoofdzekeringen.',
+          ],
+          whyMore: [
+            'Warmtepompen draaien bij kou in dezelfde straat tegelijk, en auto’s laden op dezelfde avonduren. Daardoor lopen de pieken meer gelijk op en wordt de piek per woning hoger.',
+          ],
+          simpler: [
+            'Een kantine heeft stoelen voor een deel van het personeel, want niet iedereen zit op hetzelfde moment aan tafel. Je bouwt haar voor het drukste moment, niet voor alle medewerkers samen. Zo rekent een planner ook een wijk door: de avondpiek telt, niet alle hoofdzekeringen bij elkaar.',
           ],
           example: {
             kind: 'worked',
@@ -181,13 +231,25 @@ export default {
           teach: [
             'Op het typeplaatje staat de kortsluitspanning, uk (short-circuit impedance): de spanning, als deel van de nominale spanning, die vollaststroom door de transformator drijft als de LS-kant kortgesloten is. Gangbaar is 4% tot 630 kVA en 6% daarboven. Ze begrenst de kortsluitstroom aan de LS-kant op ruwweg de nominale stroom gedeeld door uk, dus bij 4% zo’n 25 keer de nominale stroom.\n\nEen 630 kVA-transformator met 4% geeft zo’n 23 kA op zijn klemmen, nog zonder kabelweerstand. Het LS-rek en de zekeringen moeten dat kunnen afschakelen.',
           ],
+          why: [
+            'De wikkelingen hebben zelf een impedantie, en bij een kortsluiting aan de LS-kant remt alleen die de stroom. Is 4% van de spanning genoeg voor de nominale stroom, dan geeft de volle spanning zo’n 25 keer die stroom.',
+          ],
+          simpler: [
+            'Zie een trechter met een smalle hals: hoe snel je ook giet, er loopt maar zoveel doorheen als de hals toelaat. In een transformator is de eigen impedantie die hals. Is die ruim, dan loopt er bij een kortsluiting veel stroom, is die nauw, dan blijft het beperkt.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'vector',
           title: 'Schakelgroep en parallel draaien',
           teach: [
-            'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn.',
+            'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn. Ook de kortsluitspanning moet dicht bij elkaar liggen, anders delen ze de last scheef.',
+          ],
+          why: [
+            'Hoe de wikkelingen geschakeld zijn, bepaalt hoeveel de fase tussen MS en LS draait. Twee transformatoren op dezelfde rail met een andere draaiing of verhouding hebben een spanningsverschil, dus er loopt stroom tussen hen, ook zonder belasting.',
+          ],
+          simpler: [
+            'Zie roeiers die samen een boot voortbewegen. Roeien ze in de maat en even krachtig, dan werken ze samen. Loopt de een achter of is de ander veel sterker, dan werkt de een tegen de ander. Transformatoren die parallel draaien moeten dus in de maat lopen en passende kracht hebben.',
           ],
           ask: ['r2'],
         },
@@ -196,6 +258,12 @@ export default {
           title: 'Typische fouten en scherpe vragen',
           teach: [
             'Typische fouten: een kiosk die ’s zomers te heet wordt omdat de roosters dichtzitten, een LS-zekering die op een koude avond doorslaat omdat het station te klein is, water in de kabelkelder. Experts zijn het oneens of je overal naar grotere transformatoren gaat, of naar meer, kleinere stations dicht bij de woningen: kortere LS-kabels geven minder spanningsval.\n\nEen scherpe vraag: “Wat was de piek van dit station afgelopen winter, als deel van zijn vermogen?”',
+          ],
+          why: [
+            'Dichte roosters houden de warmte vast. Een zekering smelt door bij meer stroom dan waarvoor die is gemaakt, en die piek komt op koude avonden. Een lange LS-kabel verliest meer spanning, dus kleinere stations dichterbij helpen.',
+          ],
+          simpler: [
+            'Zie een stekkerdoos waar te veel op zit aangesloten: de zekering slaat door als het te veel wordt. Een station is zo’n stekkerdoos voor een hele wijk, en op een koude avond hangt iedereen tegelijk aan. Zitten de roosters dicht, dan blijft ook de warmte hangen.',
           ],
           ask: ['r5'],
         },
@@ -294,7 +362,13 @@ export default {
           id: 'balance',
           title: 'Nullast tegen belastingverlies',
           teach: [
-            'Hoe een transformator werkt liet twee soorten verlies zien. Nullastverliezen lopen 8.760 uur per jaar, wat de belasting ook is. Belastingverliezen groeien met het kwadraat van de belasting. Veel netstationtransformatoren draaien gemiddeld maar op 20 tot 35% van hun vermogen, dus over een jaar zijn de nullastverliezen vaak even groot als de belastingverliezen, of groter.\n\nHet rendement is maximaal waar beide gelijk zijn. Voor een Tier 2-transformator van 630 kVA is dat bij ruwweg een derde van zijn vermogen.',
+            'Een transformator heeft twee soorten verlies. Nullastverliezen lopen 8.760 uur per jaar, wat de belasting ook is. Belastingverliezen groeien met het kwadraat van de belasting. Veel netstationtransformatoren draaien gemiddeld maar op 20 tot 35% van hun vermogen, dus over een jaar zijn de nullastverliezen vaak even groot als de belastingverliezen, of groter.\n\nHet rendement is maximaal waar beide gelijk zijn. Voor een Tier 2-transformator van 630 kVA is dat bij ruwweg een derde van zijn vermogen.',
+          ],
+          why: [
+            'Het nullastverlies is vast en loopt het hele jaar, het belastingverlies groeit met het kwadraat van de last. Bij lage belasting is dat kwadraat klein, dus dan telt de kern zwaarder. Het rendement is het hoogst waar beide gelijk zijn.',
+          ],
+          simpler: [
+            'Zie een sportschool met een vast abonnement dat je altijd betaalt, ook als je niet komt. Daarbovenop betaal je bij elk bezoek bij, en dat stijgt steeds sneller als je vaker gaat. Wie zelden komt, betaalt vooral het abonnement. Zo is het ook met de kern.',
           ],
           ask: ['r1'],
         },
@@ -304,13 +378,25 @@ export default {
           teach: [
             'Omdat Europa miljoenen van deze transformatoren heeft, begrenst de EU hun verliezen. De Ecodesignverordening voor transformatoren, (EU) 548/2014, gewijzigd door 2019/1783, legde grenzen vast in twee stappen: Tier 1 vanaf juli 2015 en Tier 2 vanaf juli 2021.\n\nVoor een distributietransformator van 630 kVA tot 24 kV staat Tier 2 hoogstens 540 W nullast- en 4.600 W belastingverlies toe; Tier 1 stond 600 W en 6.500 W toe. De wijziging gaf uitzonderingen, bijvoorbeeld als een Tier 2-transformator niet redelijk in een bestaand station past.',
           ],
+          why: [
+            'Verlies loopt dag en nacht door, en bij miljoenen transformatoren wordt een klein verschil per stuk veel energie. Een wettelijke grens dwingt alle fabrikanten naar een betere kern en meer koper.',
+          ],
+          simpler: [
+            'Zie het verbod op gloeilampen. Een enkele lamp verbruikt weinig meer, maar alle huizen samen veel. Daarom mocht er alleen nog verkocht worden wat zuiniger is. Zo werkt de EU ook bij transformatoren: een nieuwe mag niet meer verliezen dan de grens, en die grens werd later strenger.',
+          ],
           ask: ['r3'],
         },
         {
           id: 'capital',
           title: 'Een prijs op verliezen zetten',
           teach: [
-            'Inkopers gaan verder dan de wettelijke grens door elke kilowatt verlies een prijs te geven: verlieskapitalisatie (loss capitalisation). Aanbiedingen worden vergeleken op totale kosten = prijs + A × P0 + B × Pk, met A en B in euro per kW. A is de waarde vandaag van een kilowatt die het hele jaar, de hele levensduur verloren gaat. B is kleiner, omdat belastingverliezen alleen bij vollast volledig optreden: ruwweg A maal de gemiddelde belasting in het kwadraat.\n\nContante waarde en discontovoet staan in Kostprijs en investeringen.',
+            'Inkopers gaan verder dan de wettelijke grens door elke kilowatt verlies een prijs te geven: verlieskapitalisatie (loss capitalisation). Aanbiedingen worden vergeleken op totale kosten = prijs + A × P0 + B × Pk, met A en B in euro per kW. A is de waarde vandaag van een kilowatt die het hele jaar, de hele levensduur verloren gaat. B is kleiner, omdat belastingverliezen alleen bij vollast volledig optreden: ruwweg A maal de gemiddelde belasting in het kwadraat.\n\nContante waarde is wat een bedrag in de toekomst vandaag waard is.',
+          ],
+          why: [
+            'Een kilowatt verlies kost elk uur energie, tientallen jaren lang. Reken je dat nu om in een bedrag, A voor nullast en B voor belasting, dan vergelijk je een duurdere zuinige transformator eerlijk met een goedkope die later meer kost.',
+          ],
+          simpler: [
+            'Zie het kopen van een cv-ketel: de goedkoopste kan elke winter meer gas gebruiken. Een slimme koper telt het gasverbruik van alle jaren mee en vergelijkt dan wat het totaal kost. A en B zijn de prijs die je op dat verlies zet.',
           ],
           ask: ['r2', 'r4'],
         },
@@ -319,6 +405,15 @@ export default {
           title: 'Wat een bespaarde kilowatt waard is',
           teach: [
             'Met A rond €10.000 tot €14.000 per kW (energie van €0,06 tot €0,08 per kWh over 40 jaar tegen 4%) is 300 W minder nullastverlies €3.000 tot €4.000 waard: vaak meer dan de meerprijs van een betere kern.\n\nEen amorfe kern (amorphous core), van een dun glasachtig metaallint in plaats van korrelgeoriënteerd staal (grain-oriented steel), kan het nullastverlies meer dan halveren. Hij is duurder, zwaarder en iets luidruchtiger. Experts zijn het oneens over hoe ver onder Tier 2 het loont.',
+          ],
+          why: [
+            'Korrelgeoriënteerd staal bestaat uit kristalkorrels, en het veld verliest energie bij het omkeren in elke korrel. Amorf metaal heeft geen korrels en is een dun lint, dus er gaat minder energie verloren bij elke omkering.',
+          ],
+          whyMore: [
+            'Het lint is zo dun en bros dat het lastig te snijden en te stapelen is. Daarom is de kern groter, zwaarder en iets luidruchtiger.',
+          ],
+          simpler: [
+            'Zie een verhuisdoos die je over een ruwe vloer schuift, tegenover een gladde vloer: op de ruwe vloer kost elke stap meer kracht. Een amorfe kern is de gladde vloer voor het magnetische veld, dus er gaat minder energie verloren. Het materiaal is wel brozer en duurder.',
           ],
           example: {
             kind: 'faded',
@@ -333,6 +428,12 @@ export default {
           title: 'Waar aanbestedingen misgaan',
           teach: [
             'Typische fouten: gunnen op aanschafprijs alleen, een A-waarde die niemand heeft bijgewerkt sinds energie goedkoop was, of B even hoog als A, waardoor belastingverliezen te zwaar tellen. De netbeheerder koopt de energie voor zijn eigen netverliezen in, en die kosten komen in de gereguleerde tarieven terecht.\n\nEen scherpe vraag: “Welke A en B gebruiken we, op welke energieprijs en gemiddelde belasting zijn ze gebaseerd, en wanneer hebben we ze voor het laatst gecontroleerd?”',
+          ],
+          why: [
+            'De aanschafprijs ziet een koper meteen, de verliezen komen pas jaren later op de rekening. Tellen ze niet mee, dan wint de goedkoopste. Een verouderde A telt ze te licht, een B gelijk aan A te zwaar.',
+          ],
+          simpler: [
+            'Zie een koelkast uit de uitverkoop: laag in prijs, maar wie de stroomrekening van de jaren erna vergeet, betaalt uiteindelijk meer. Zo gaat een aanbesteding ook mis als de verliezen niet meetellen, of als de prijs die je erop zet te oud is.',
           ],
           ask: ['r5', 'c0'],
         },
@@ -428,7 +529,13 @@ export default {
           id: 'band',
           title: 'De band en de spanningsstijging',
           teach: [
-            'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160; de basis staat in Het elektriciteitsnet). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
+            'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
+          ],
+          why: [
+            'Een kabel heeft weerstand, dus stroom erdoor laat spanning wegvallen: loopt de stroom naar de woningen, dan zakt de spanning naar het eind. Duwen omvormers stroom terug, dan stijgt die juist. Het station begint daarom wat hoger.',
+          ],
+          simpler: [
+            'Zie een lange verlengsnoer met een föhn aan het eind: de föhn blaast zwakker omdat het snoer onderweg spanning opeet. Zo zakt de spanning in een lange straat op een winteravond. Op een zonnige middag is het omgekeerd: de panelen duwen stroom terug en de spanning aan het eind stijgt.',
           ],
           ask: ['r0', 'r5'],
         },
@@ -438,6 +545,12 @@ export default {
           teach: [
             'Een aftakschakelaar verschuift die instelling in stappen van 2,5%, zo’n 6 V. Als de daling in de winter en de stijging in de zomer allebei groot zijn, past één vaste stand soms niet meer: zet je hem lager voor de zomer, dan zakt de winteravond onder 207 V.\n\nEen regelbare distributietransformator (regulated distribution transformer) heeft een eigen regelschakelaar, vaak met elektronische of vacuümschakeling, en past de LS-spanning automatisch aan, meerdere keren per dag. Hij is duurder en heeft meer onderdelen die stuk kunnen. Nederlandse netbeheerders draaiden pilots en eerste series.',
           ],
+          why: [
+            'Een aftakking verschuift het niveau van het hele station. Winterdaling en zomerstijging liggen aan weerszijden van de band, dus een vaste stand schuift het ene probleem naar het andere. Een regelbare transformator past zich aan.',
+          ],
+          simpler: [
+            'Zie de volumeknop van een radio in een keuken die de ene dag stil en de andere dag luidruchtig is. Een vaste stand is nooit goed: stel je de knop in voor de rustige dag, dan is het te zacht op de drukke dag. Een regelbare transformator draait zelf aan de knop.',
+          ],
           ask: ['r1'],
         },
         {
@@ -445,6 +558,12 @@ export default {
           title: 'Wat omvormers kunnen doen',
           teach: [
             'Omvormers kunnen helpen. Met Q(U)-regeling neemt een omvormer blindvermogen op, het deel van de wisselstroom dat heen en weer pendelt zonder energie te leveren, als de spanning hoog wordt. Dat verlaagt de spanning via de reactantie (reactance) van het net.\n\nHet addertje: LS-kabels zijn vooral weerstand, dus blindvermogen helpt daar veel minder dan op MS-lijnen, en het geeft extra stroom en verliezen. Veel omvormers schakelen gewoon af als de spanning boven 253 V blijft, en de klant ziet dat als gemiste opbrengst.',
+          ],
+          why: [
+            'Blindvermogen verschuift de spanning via de reactantie van de lijn, niet via de weerstand. Een LS-kabel is vooral weerstand, dus je heeft veel blindstroom nodig voor weinig effect, en die stroom veroorzaakt zelf extra verlies.',
+          ],
+          simpler: [
+            'Zie een deur: duw je vlak bij het scharnier, dan beweegt de deur nauwelijks, duw je aan de rand, dan zwaait ze makkelijk open. Op middenspanningslijnen zit blindvermogen aan de rand van de deur. Op LS-kabels zit het bij het scharnier: het kost veel inspanning en doet weinig.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -454,6 +573,12 @@ export default {
           teach: [
             'De oplossingen concurreren: een zwaardere of extra LS-kabel, een nieuw station dichter bij de woningen (kortere kabels), een regelbare transformator, omvormerinstellingen of batterijen. Elk lost een ander deel op. Kabelwerk verlaagt de weerstand; een nieuw station halveert de afstand; een regelbare transformator verschuift het hele niveau, maar lost geen groot verschil op tussen twee kabels op hetzelfde station.\n\nExperts zijn het oneens of regelbare transformatoren een goedkope brug zijn of een dure omweg vóór kabelwerk dat toch komt.',
           ],
+          why: [
+            'Elke oplossing grijpt op een ander punt in: de weerstand van de kabel, de afstand, het niveau van het station of de terugleverpiek. Een transformator schuift alles tegelijk, dus een kabel die zelf te hoog zit, blijft een kabelprobleem.',
+          ],
+          simpler: [
+            'Zie een file in de stad. Een bredere weg is een zwaardere kabel, een nieuwe afrit bij de wijk is een nieuw station, en een verkeersregelaar die de hele stad tegelijk regelt is de regelbare transformator. Die helpt niet als maar een straat vol zit.',
+          ],
           ask: ['r3', 'r4'],
         },
         {
@@ -461,6 +586,12 @@ export default {
           title: 'Meet voordat je een aftakking verzet',
           teach: [
             'Typische fouten: een klacht over uitvallende omvormers beantwoord met een aftakwissel die in de winter te lage spanning geeft; alleen meten in het station, niet aan het verre eind; één fase vol panelen terwijl de andere leeg zijn.\n\nEen scherpe vraag: “Wat zijn de hoogste en laagste spanning aan het verre eind, gemeten over een heel jaar, en op welke fase?”',
+          ],
+          why: [
+            'Aan het verre eind van de kabel zijn daling en stijging het grootst, en elke fase heeft een eigen belasting. Alleen een heel jaar meten per fase laat zien of een stand het probleem oplost of alleen verplaatst.',
+          ],
+          simpler: [
+            'Zie een thermostaat in de woonkamer: die zegt niets over de koude slaapkamer achterin. Pas je de stand alleen aan op wat de woonkamer zegt, dan blijft de slaapkamer koud, of wordt een andere kamer te heet. Meet daarom aan het verre eind van de kabel, in alle seizoenen en per fase.',
           ],
           example: {
             kind: 'faded',
@@ -570,7 +701,13 @@ export default {
           id: 'paper',
           title: 'Papier, warmte en de hotspot',
           teach: [
-            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid (zoals in Betrouwbaarheid en assetstrategie).',
+            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid.',
+          ],
+          why: [
+            'Warmte breekt de lange celluloseketens in het papier stukje bij beetje af, en gebroken ketens maken het papier bros. Chemische reacties lopen sneller als het heter is, daarom stijgt het tempo steeds scherper met de temperatuur.',
+          ],
+          simpler: [
+            'Zie een stuk fruit dat in de zon ligt: hoe warmer de plek, hoe sneller het bruin en zacht wordt, en terugdraaien kan niet. Het papier rond de koperwikkelingen werkt zo: hoe heter het heetste punt, hoe sneller het afbreekt, en nieuw papier erin leggen kan niet zonder de wikkelingen te herbouwen.',
           ],
           ask: ['r0'],
         },
@@ -580,6 +717,12 @@ export default {
           teach: [
             'Daarom kan een koel draaiende transformator 40 tot 60 jaar meegaan, terwijl een die jarenlang te warm draait tientallen jaren kan verliezen.\n\nThermische traagheid helpt: olie en staal warmen langzaam op, met een tijdconstante van zo’n drie uur. Een avondpiek van een uur op 120% doet dus weinig kwaad, weken op 120% heel veel. Engineers kijken daarom naar het belastingprofiel, de belasting uur voor uur over een dag en een jaar, niet alleen naar de piek.',
           ],
+          why: [
+            'Olie en staal hebben veel massa en nemen warmte langzaam op, dus de temperatuur volgt de belasting met uren vertraging. Een korte piek is voorbij voor het papier echt heet is, een lange piek niet.',
+          ],
+          simpler: [
+            'Zie een zwembad in de zomer: een warme middag verandert de watertemperatuur nauwelijks, pas weken warm weer doen dat wel. Zo is het ook met een transformator: korte pieken warmen olie en staal niet op, lange pieken wel. Daarom kijkt een engineer naar het verloop over de tijd.',
+          ],
           ask: ['r2'],
         },
         {
@@ -588,6 +731,15 @@ export default {
           teach: [
             'Warmtepompen, elektrische auto’s en zonnepanelen veranderen dat profiel. Veel netstations draaien nu warmer en langer dan waar ze voor ontworpen zijn: op winteravonden en op zonnige zomermiddagen.\n\nExperts zijn het oneens over hoe ver je ze kunt belasten. Sommige netbeheerders accepteren regelmatige overbelasting om tijd te kopen tot het net verzwaard is; anderen waarschuwen dat dit de restlevensduur van duizenden transformatoren tegelijk opeet, zodat de storingen later in een golf komen.',
           ],
+          why: [
+            'Een warmtepomp draait bij kou in alle huizen tegelijk, en zonnepanelen leveren tegelijk terug. Daardoor stapelen de pieken zich op hetzelfde moment en blijft de transformator langer en vaker heet.',
+          ],
+          whyMore: [
+            'Veel netstations zijn in dezelfde jaren gebouwd en verouderen dus in hetzelfde tempo. Draaien ze nu allemaal warmer, dan komen ze ook in dezelfde jaren aan hun einde: de golf aan storingen waarvoor sommigen waarschuwen.',
+          ],
+          simpler: [
+            'Zie een brug die is gebouwd voor gewoon verkeer, terwijl er nu steeds zwaardere vrachtwagens overheen rijden. De brug houdt het nog, maar de slijtage gaat sneller. Zo werken nieuwe warmtepompen, laadpalen en zonnepanelen op een transformator in een netstation.',
+          ],
           ask: ['r4'],
         },
         {
@@ -595,6 +747,12 @@ export default {
           title: 'De olie als gezondheidscheck',
           teach: [
             'Bij grote transformatoren in onderstations is de olie een gezondheidscheck. Gas-in-olie-analyse, DGA (dissolved gas analysis), meet de gassen die in een oliemonster zijn opgelost.\n\nWaterstof wijst op partiële ontlading: kleine vonkjes in de isolatie die er nog niet doorheen slaan. Acetyleen wijst op vlambogen (arcing), etheen op oververhitting, en koolmonoxide op papier dat afbreekt. De trend in de tijd zegt meer dan één waarde. Grote transformatoren hebben vaak een online DGA-monitor die om de paar uur meet.',
+          ],
+          why: [
+            'Fouten in een transformator verhitten of ontladen de olie en het papier, en dat breekt ze af tot gassen die in de olie oplossen. Elk soort fout geeft een eigen mengsel. De trend laat zien of het erger wordt.',
+          ],
+          simpler: [
+            'Zie een keuken waar iets aanbrandt: aan de geur herken je of het toast, vet of een pan is, nog voor er vlammen zijn. Zo ruikt een engineer aan de olie: elk gas is de geur van een ander soort fout, en een geur die sterker wordt is een slecht teken.',
           ],
           example: {
             kind: 'worked',
@@ -607,6 +765,12 @@ export default {
           title: 'Gesloten units en wat je vraagt',
           teach: [
             'Netstationtransformatoren zijn anders: er zijn er tienduizenden, meestal hermetisch gesloten (luchtdicht dicht, zonder makkelijke plek om olie af te tappen), dus ze worden zelden bemonsterd. Netbeheerders bepalen wat vervangen moet worden aan de hand van leeftijd, gemeten belasting en storingsdata. Slimme meters en netstationmonitoring geven nu veel betere belastingdata dan een paar jaar geleden.\n\nTypische fout: een vervangingslijst alleen op leeftijd. Een scherpe vraag: “Hoeveel uur per jaar draaide deze transformator boven zijn vermogen?”',
+          ],
+          why: [
+            'Een gesloten tank heeft geen kraan voor een oliemonster, en bij tienduizenden stations is bemonsteren te duur. Dus schat de netbeheerder de conditie uit wat al bekend is: leeftijd, gemeten belasting en eerdere storingen.',
+          ],
+          simpler: [
+            'Een huisarts met een heel dorp als patiënten kan niet bij iedereen bloed prikken. Dus kijkt de arts naar leeftijd, levensstijl en vorige ziekten om te beslissen wie eerst gecontroleerd wordt. Zo bepaalt een netbeheerder ook welke gesloten transformator eerst vervangen wordt.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -706,6 +870,12 @@ export default {
           teach: [
             'Het vermogen op het typeplaatje is een continue belasting bij een referentietemperatuur van de omgeving, voor IEC-transformatoren gemiddeld 20 °C, waarbij de hotspot 98 °C haalt. Echte belasting is nooit continu: ze volgt het belastingprofiel, en de lucht is vaak kouder.\n\nDe belastingsgids (loading guide), IEC 60076-7, laat je boven het vermogen gaan zolang je temperatuur en veroudering bijhoudt. Een koude winteravond is het makkelijke geval: koude lucht koelt goed, precies als de warmtepomppiek komt.',
           ],
+          why: [
+            'Het typeplaatvermogen is de stroom waarbij de wikkeling bij een standaard omgevingstemperatuur precies de ontwerptemperatuur haalt. Koudere lucht voert meer warmte af, dus er is ruimte om meer te belasten. Echte belasting is ook zelden de hele dag continu.',
+          ],
+          simpler: [
+            'Het typeplaatje is als het tempo waarop een hardloper de hele dag kan blijven lopen bij een standaard temperatuur. Is het koud, dan kan het tempo een tijd hoger, want het lichaam raakt de warmte makkelijker kwijt. Een transformator draait bovendien zelden de hele dag op volle kracht.',
+          ],
           ask: ['r5'],
         },
         {
@@ -714,9 +884,15 @@ export default {
           teach: [
             'De gids werkt met de relatieve verouderingssnelheid (relative ageing rate): 1 bij een hotspot van 98 °C, verdubbeld per 6 °C warmer en gehalveerd per 6 °C kouder. Tel snelheid × uren op over een dag en je krijgt het levensduurverbruik (loss of life) in “normale uren”.\n\nEen dag met een hete avond en een lange koele nacht kan minder dan 24 normale uren verbruiken: de hete avond wordt betaald door de koele nacht. Een dag die lang heet blijft, verbruikt meer dan 24.',
           ],
+          why: [
+            'Papier verslijt sneller naarmate het heter is: elke 6 °C erbij verdubbelt het tempo, elke 6 °C eronder halveert het. Daarom tel je tempo maal tijd per periode op, zodat een koele nacht een hete avond kan goedmaken.',
+          ],
+          simpler: [
+            'Zie het dagbudget van een huishouden: een dure avond is te betalen als de rest van de dag zuinig is. Zo telt de netbeheerder de veroudering over alle uren bij elkaar op. De hete avond kost veel, de koele nacht bijna niets, en het totaal bepaalt of de dag te zwaar was.',
+          ],
           example: {
             kind: 'worked',
-            text: 'Een station van 400 kVA voedt een straat waar warmtepompen zijn gekomen. De monitoring laat op koude avonden 4 uur per dag een hotspot van 110 °C zien en 20 uur rond 80 °C.\n\nBij 110 °C veroudert de transformator ongeveer vier keer zo snel als bij 98 °C; bij 80 °C ongeveer een achtste. Samen is dat zo’n 18 normale uren levensduur voor die dag, onder de 24. De hotspot blijft onder 120 °C, dus de planner laat de transformator staan en zet het station op de lijst voor een transformator van 630 kVA over twee jaar.',
+            text: 'Een station van 400 kVA voedt een straat waar warmtepompen zijn gekomen. De monitoring laat op koude avonden 4 uur per dag een hotspot van 110 °C zien en 20 uur rond 80 °C.\n\nBij 110 °C veroudert de transformator ongeveer vier keer zo snel als bij 98 °C; bij 80 °C ongeveer een achtste. Samen is dat ruim 18 normale uren levensduur voor die dag, onder de 24. De hotspot blijft onder 120 °C, dus de planner laat de transformator staan en zet het station op de lijst voor een transformator van 630 kVA over twee jaar.',
           },
           ask: ['r0'],
         },
@@ -726,13 +902,25 @@ export default {
           teach: [
             'Er zijn grenzen naast veroudering. Voor distributietransformatoren geeft de gids bij normale cyclische belasting (normal cyclic loading) hoogstens 1,5 keer de nominale stroom, een hotspot van 120 °C en een topolietemperatuur (top-oil temperature), de temperatuur van de olie bovenin de tank, van 105 °C. Bij noodbelasting (emergency loading), na een storing elders, mag het tijdelijk tot 1,8 keer de nominale stroom en een hotspot van 140 °C.\n\nBoven zo’n 140 °C kunnen er gasbellen ontstaan in papier en olie, die meteen een doorslag kunnen geven.',
           ],
+          why: [
+            'Bij hoge temperatuur gebeurt meer dan langzaam verouderen. Vanaf ongeveer 140 °C komt vocht in het papier vrij als gasbellen, die de isolatie meteen kunnen laten doorslaan. Daarom ligt er een grens op hotspot, topolie en stroom.',
+          ],
+          simpler: [
+            'Zie een snelkookpan: langzaam stoven kan lang, maar boven een bepaalde temperatuur kan de stoom plotseling de pan laten ontsnappen. Daarom zit er een grens aan de temperatuur, ook als het eten er nog niet onder lijdt. Zo ook boven een bepaalde hotspot: er ontstaan bellen die direct schade doen.',
+          ],
           ask: ['r1', 'r3', 'r4'],
         },
         {
           id: 'data',
           title: 'De data die je nodig hebt',
           teach: [
-            'Daarvoor heb je data nodig: de belasting per kwartier, de omgevingstemperatuur, liefst de topolietemperatuur. Netstationmonitoring en slimme meters leveren dat nu voor veel netstations. Een thermisch model, zoals in de figuur bij Hoe een transformator werkt, rekent belasting om naar hotspot en veroudering.\n\nExperts zijn het oneens over marges: hoe zeker zijn we van de gemeten belasting, van de koeling van een kiosk in een hete zomer, van de echte staat van 40 jaar oud papier?',
+            'Daarvoor heb je data nodig: de belasting per kwartier, de omgevingstemperatuur, liefst de topolietemperatuur. Netstationmonitoring en slimme meters leveren dat nu voor veel netstations. Een thermisch model rekent belasting om naar hotspot en veroudering.\n\nExperts zijn het oneens over marges: hoe zeker zijn we van de gemeten belasting, van de koeling van een kiosk in een hete zomer, van de echte staat van 40 jaar oud papier?',
+          ],
+          why: [
+            'Een thermisch model rekent uit hoe warm olie en wikkeling worden: de belasting stopt er warmte in, de omgeving voert die af. Zonder belasting per kwartier en buitentemperatuur valt er niets uit te rekenen, en de topolie controleert het model.',
+          ],
+          simpler: [
+            'Zie een weerbericht: zonder temperatuur, wind en luchtdruk kan niemand voorspellen wat het weer wordt. Zo heeft een model voor de temperatuur van een transformator de belasting en de buitentemperatuur nodig, plus een meting van de olie om te controleren of het model klopt.',
           ],
           ask: ['r6'],
         },
@@ -741,6 +929,12 @@ export default {
           title: 'Typische fouten',
           teach: [
             'Typische fouten: een station alleen op zijn piek beoordelen; het vermogen bij 20 °C gebruiken op een zomerdag van 32 °C in een kiosk in de zon; vergeten dat een lange zonnepiek in warme lucht zwaarder is dan een korte winterpiek.\n\nEen scherpe vraag: “Hoeveel uur zat de hotspot vorig jaar boven 98 °C, en hoeveel levensduur kostte dat?”',
+          ],
+          why: [
+            'Een piek zegt niet hoe lang het heet bleef. Warme buitenlucht en een kiosk in de zon voeren minder warmte af dan de omgeving van het typeplaatje. Daarom telt de combinatie van hoogte, duur en luchttemperatuur.',
+          ],
+          simpler: [
+            'Zie een caravan op een zonnige camping: binnen wordt het veel heter dan op een koele avond, ook als je niets doet. Dezelfde piek is dus niet altijd even zwaar: het hangt af van de lucht eromheen en van hoe lang het duurt.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -843,7 +1037,13 @@ export default {
           id: 'gases',
           title: 'Sleutelgassen en drie controles',
           teach: [
-            'De verouderingsles noemde de gassen al. Een sleutelgas (key gas) is het gas dat op één soort fout wijst: waterstof op partiële ontlading, methaan en ethaan op oververhitting bij lage temperatuur, etheen op hetere oververhitting, acetyleen op vlambogen, koolmonoxide en kooldioxide op verhit papier.\n\nEén waarde zegt weinig. IEC 60599 en IEEE C57.104 kijken naar drie dingen: niveaus tegenover typische waarden voor dat type transformator, verhoudingen tussen gassen, en de toenamesnelheid (rate of change), hoe snel een gas groeit tussen monsters.',
+            'Een sleutelgas (key gas) is het gas dat op één soort fout wijst: waterstof op partiële ontlading, methaan en ethaan op oververhitting bij lage temperatuur, etheen op hetere oververhitting, acetyleen op vlambogen, koolmonoxide en kooldioxide op verhit papier.\n\nEén waarde zegt weinig. IEC 60599 en IEEE C57.104 kijken naar drie dingen: niveaus tegenover typische waarden voor dat type transformator, verhoudingen tussen gassen, en de toenamesnelheid (rate of change), hoe snel een gas groeit tussen monsters.',
+          ],
+          why: [
+            'Elke fout verhit of ontlaadt de olie bij een andere temperatuur, en elke temperatuur breekt de oliemoleculen tot andere gassen af: ontlading geeft vooral waterstof, hitte etheen, een vlamboog acetyleen. Het gasmengsel is zo een vingerafdruk van de fout.',
+          ],
+          simpler: [
+            'Zie een spoorzoeker in het bos: elk dier laat een ander spoor achter, en een enkele voetafdruk zegt weinig. Het gaat om de reeks sporen en hoe vers ze zijn: dat vertelt welk dier er loopt en of het dichterbij komt. Zo lees je ook de gassen in de olie.',
           ],
           ask: ['r4'],
         },
@@ -853,6 +1053,12 @@ export default {
           teach: [
             'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 300, 190 en 10 ppm geven 60%, 38% en 2%: weinig acetyleen, een middelgroot aandeel etheen: zone T2, oververhitting van 300 tot 700 °C.',
           ],
+          why: [
+            'De verhouding tussen methaan, etheen en acetyleen verandert met de temperatuur van de fout: bij lage hitte komt vooral methaan vrij, bij hogere meer etheen, bij een vlamboog acetyleen. Het punt landt zo in de passende zone.',
+          ],
+          simpler: [
+            'Zie het mengen van verf uit verschillende potjes: aan de kleur zie je hoeveel van elk erin zit, ongeacht hoeveel verf er is. De driehoek doet hetzelfde met de gassen. Niet de hoeveelheid maar het aandeel bepaalt het punt, en dus de zone van de fout.',
+          ],
           ask: ['r0'],
         },
         {
@@ -861,13 +1067,25 @@ export default {
           teach: [
             'Over het papier vertelt de olie minder, en papier kun je niet bemonsteren zonder de transformator te openen. Furaananalyse (furan analysis) meet furanen, stoffen die alleen ontstaan als papier afbreekt. Ze hangen samen met de polymerisatiegraad (degree of polymerisation, DP), de lengte van de cellulose­ketens: zo’n 1.000 tot 1.200 voor nieuw papier, rond 200 tegen het einde, als het papier bros wordt en kan scheuren onder de krachten van een kortsluiting.\n\nVocht in het papier versnelt de veroudering een paar keer en verlaagt de doorslagsterkte.',
           ],
+          why: [
+            'Als de celluloseketens in het papier breken, komen furanen vrij in de olie. Hoe meer furanen, hoe korter de ketens, en korte ketens zijn zwak. Zo is de olie een venster op het papier, dat zelf niet te bemonsteren is.',
+          ],
+          simpler: [
+            'Zie een touw dat gedraaid is van lange vezels: hoe meer vezels breken, hoe zwakker het wordt, en de kleine stukjes blijven in de omgeving achter. Furanen zijn die stukjes in de olie: ze laten zien hoe kort de vezels van het papier geworden zijn.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
           id: 'practice',
           title: 'Bemonsteren in de praktijk',
           teach: [
-            'In de praktijk worden grote transformatoren een of twee keer per jaar bemonsterd, met online monitors op kritieke exemplaren. Het labrapport geeft niveaus; de assetengineer leest trends samen met de historie, de belasting en recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar.\n\nEen bekende valkuil: een regelschakelaar waarvan de eigen olie naar de hoofdtank lekt, zodat normale schakelgassen op een interne vlamboog lijken. Olieanalyse voor tandwielkasten en hydrauliek staat in Onderhoud.',
+            'In de praktijk worden grote transformatoren een of twee keer per jaar bemonsterd, met online monitors op kritieke exemplaren. Het labrapport geeft niveaus; de assetengineer leest trends samen met de historie, de belasting en recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar.\n\nEen bekende valkuil: een regelschakelaar waarvan de eigen olie naar de hoofdtank lekt, zodat normale schakelgassen op een interne vlamboog lijken.',
+          ],
+          why: [
+            'Een gasniveau is de optelsom van wat er al was. Wat nu gebeurt zie je aan de verandering tussen monsters. Een lekkende regelschakelaar of een kortsluiting vlakbij geeft gassen die op een fout lijken, zonder dat papier of wikkeling stukgaat.',
+          ],
+          simpler: [
+            'Zie de weegschaal in de badkamer: een getal zegt niet of je aankomt, pas het verloop in de tijd zegt dat. Zo zegt een gasniveau weinig, en de verandering tussen monsters veel. Kijk ook wat er vlak ervoor is gebeurd, want dat kan het getal verklaren.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -876,6 +1094,12 @@ export default {
           title: 'Grenswaarden en scherpe vragen',
           teach: [
             'Experts zijn het oneens over grenswaarden: de IEEE- en IEC-waarden zijn algemeen, en netbeheerders met grote bestanden zetten hun eigen grenzen uit statistiek. Een ander debat: wanneer rechtvaardigt een stijgend gas het uit bedrijf nemen van een 150/10 kV-transformator, met al het schakelwerk en risico dat dat meebrengt?\n\nEen scherpe vraag: “Is dit een hoog niveau of een snelle stijging? Wat veranderde er tussen de laatste twee monsters?”',
+          ],
+          why: [
+            'Een grenswaarde is een gemiddelde over veel transformatoren, maar elk exemplaar heeft een eigen normaal niveau. Een hoog niveau kan stabiel zijn, een laag niveau dat snel stijgt kan een actieve fout zijn. Uitschakelen kost schakelwerk en risico.',
+          ],
+          simpler: [
+            'Zie een waakhond: een hond die bij elk geluid blaft is niet meer te horen, maar een hond die nooit blaft is nutteloos. Vraag je dus af: blaft die al lang zo vaak, of pas sinds vandaag? Pas daarna besluit je of een grote transformator uit bedrijf moet.',
           ],
           example: {
             kind: 'faded',
@@ -982,7 +1206,13 @@ export default {
           id: 'index',
           title: 'Wat een health index doet',
           teach: [
-            'Bij een bestand van duizenden netstationtransformatoren kan niemand elke transformator testen. Een health index, de score uit Betrouwbaarheid en assetstrategie, combineert wat je wel weet: leeftijd, gemeten belasting en levensduurverbruik, type en fabrikant, inspectiebevindingen zoals lekkage en roest, en de storingshistorie van hetzelfde type.\n\nHij beantwoordt één vraag: welke transformatoren falen waarschijnlijk het eerst? Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze het risico (zie risico in euro’s in die module).',
+            'Bij een bestand van duizenden netstationtransformatoren kan niemand elke transformator testen. Een health index, een score voor de conditie, combineert wat je wel weet: leeftijd, gemeten belasting en levensduurverbruik, type en fabrikant, inspectiebevindingen zoals lekkage en roest, en de storingshistorie van hetzelfde type.\n\nHij beantwoordt één vraag: welke transformatoren falen waarschijnlijk het eerst? Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze het risico.',
+          ],
+          why: [
+            'Je kunt niet elke transformator testen, maar leeftijd, belasting, type en inspecties zijn van allemaal bekend, en elk zegt iets over hoe snel een zwak punt groeit. Samen gewogen geven ze een rangorde van wie waarschijnlijk het eerst faalt.',
+          ],
+          simpler: [
+            'Zie een verzekeraar die niet elke klant kan onderzoeken en daarom naar leeftijd, woonplaats en schadehistorie kijkt om het risico te schatten. Een health index doet dat voor transformatoren: die weegt wat je weet tot een rangorde van wie waarschijnlijk het eerst problemen krijgt.',
           ],
           ask: ['r0'],
         },
@@ -992,6 +1222,12 @@ export default {
           teach: [
             'Een eenvoudige index geeft elke invoer een score en een gewicht. Leeftijd 8 van 10, belasting 6 en conditie 3, gewogen met 40%, 30% en 30%, geven een score van zo’n 6.\n\nDat getal betekent niets tot je het kalibreert: kijk aan de hand van echte storingen of transformatoren met een hoge score echt vaker faalden. Kalibratie maakt van een score een faalkans per jaar. Zonder kalibratie is een index een mening met decimalen.',
           ],
+          why: [
+            'Een score met gewichten is een afspraak over hoe zwaar elke invoer telt, geen meting. Pas als je ziet hoe vaak transformatoren met een hoge score echt uitvielen, weet je of de gewichten kloppen.',
+          ],
+          simpler: [
+            'Zie het eindcijfer op school: toetsen tellen zwaarder dan huiswerk, volgens afgesproken gewichten. Dat cijfer zegt pas iets als blijkt dat leerlingen met een hoog cijfer later ook echt slagen. Zo moet je de index toetsen aan echte storingen.',
+          ],
           ask: ['r2', 'r1'],
         },
         {
@@ -999,6 +1235,12 @@ export default {
           title: 'CNAIM, NTA 8120 en Nestor',
           teach: [
             'In Groot-Brittannië gebruiken alle distributienetbeheerders CNAIM, een gezamenlijke methode die de toezichthouder Ofgem vaststelt, om per asset gezondheid, faalkans en risico in geld te berekenen. Nederlandse netbeheerders hebben elk hun eigen methoden binnen hun assetmanagementsysteem onder NTA 8120, de Nederlandse norm voor assetmanagement van netbeheerders.\n\nDe Nederlandse storingsregistratie Nestor, die de netbeheerders samen bijhouden, geeft storingscijfers over het hele bestand om tegen te kalibreren.',
+          ],
+          why: [
+            'Een methode legt vast hoe je conditie, faalkans en gevolg tot risico vertaalt, zodat iedereen dezelfde taal spreekt. Zonder gezamenlijke storingsdata kan niemand zijn scores toetsen, dus een landelijke registratie levert het bewijs.',
+          ],
+          simpler: [
+            'Zie een maatsysteem: als iedereen in hetzelfde stelsel meet, kun je resultaten vergelijken. Een gezamenlijke methode doet dat voor de gezondheid van assets, en een gedeelde storingsregistratie is de meetlat waartegen je je scores houdt.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -1008,6 +1250,12 @@ export default {
           teach: [
             'De index stuurt keuzes die verder gaan dan vervangen of laten staan. Omwisselen (swap): een zwaar en een licht belaste transformator tussen twee stations verwisselen, zodat de oude een rustig leven krijgt. Opwaarderen bij verzwaring: waar een straat toch capaciteit nodig heeft, eerst de oudste vervangen. Reviseren (refurbishment), dus opknappen: olie drogen of regenereren, pakkingen (gaskets) vervangen.\n\nBij hermetische distributietransformatoren is reviseren zeldzaam; bij grote onderstationtransformatoren kan het jaren toevoegen.',
           ],
+          why: [
+            'De index laat zien welke transformator hard werkt en welke rustig, dus je kunt belasting verschuiven: een oude in een rustig station verslijt langzamer. Waar toch capaciteit nodig is, lost vervangen beide op.',
+          ],
+          simpler: [
+            'Zie schoenen: wie steeds dezelfde draagt, slijt ze snel, wie ze afwisselt laat de oudste minder lopen. Zo kun je een oude transformator naar een rustig station verplaatsen. En waar toch al iets gebouwd moet worden, vervang je de oudste meteen.',
+          ],
           ask: ['r3', 'r5'],
         },
         {
@@ -1015,6 +1263,12 @@ export default {
           title: 'Discussies over data en fouten',
           teach: [
             'Experts zijn het oneens over data: veel transformatoren hebben geen belastingdata van vóór de slimme meter, inspecties staan in vrije tekst, en storingsoorzaken worden wisselend gecodeerd. Een gedetailleerde index op slechte data geeft schijnprecisie.\n\nTypische fout: een mooi dashboard dat op leeftijd rangschikt, met extra stappen. Een scherpe vraag: “Als we leeftijd uit de index halen, voorspelt de rangorde dan nog de storingen van vorig jaar?”',
+          ],
+          why: [
+            'Een index rekent met wat in het dossier staat. Zijn de gegevens geschat, vrije tekst of verschillend gecodeerd, dan dragen de decimalen geen informatie. Een gedetailleerde score op slechte data ziet er nauwkeurig uit zonder het te zijn.',
+          ],
+          simpler: [
+            'Zie een foto die je digitaal sterk vergroot: er verschijnen meer pixels, maar er komt geen detail bij. Een index met veel decimalen op slechte data doet net zo: het ziet er scherp uit zonder dat het meer weet.',
           ],
           example: {
             kind: 'faded',
@@ -1125,6 +1379,12 @@ export default {
           teach: [
             'In Nederland loopt bijna alle MS- en LS-stroom door ondergrondse kabels. Twee families MS-kabels domineren. De oudere is GPLK: gepantserde papier-loodkabel, met in olie gedrenkt papier rond de geleiders, een loodmantel tegen vocht en een stalen pantser tegen beschadiging. Veel daarvan ligt al 40 tot 60 jaar in de grond en werkt nog prima.\n\nSinds de jaren tachtig en negentig zijn nieuwe kabels meestal XLPE, in het Nederlands ook VPE: vernet polyetheen, een taaie kunststof isolatie die lichter en droog is en makkelijker te verwerken.',
           ],
+          why: [
+            'Papier in olie isoleert goed, maar alleen zolang het droog en afgesloten blijft, dus heeft het een loodmantel en stalen pantser nodig. Kunststof neemt geen vocht op, daarom kan die kabel lichter en makkelijker.',
+          ],
+          simpler: [
+            'Zie een houten en een plastic emmer: hout moet je goed afdichten, anders trekt het water erin, plastic heeft dat niet nodig en is lichter. De oude kabel is de houten emmer, met een loodmantel als afdichting. De nieuwe kabel is de plastic emmer.',
+          ],
           ask: ['r4', 'r1'],
         },
         {
@@ -1132,6 +1392,12 @@ export default {
           title: 'Haspels, moffen en eindsluitingen',
           teach: [
             'LS-kabels gingen dezelfde kant op: oude netten hebben papiergeïsoleerde kabels, nieuwere kunststof isolatie met aluminium geleiders.\n\nKabel komt op haspels (drums) van een paar honderd meter tot zo’n kilometer, dus een langer tracé (route) heeft moffen nodig. Een mof is een met de hand gemaakte verbinding tussen twee kabellengtes. Aan elk eind verbindt een eindsluiting de kabel met de schakelinstallatie (switchgear), de schakelaars in het station, of de transformator, en beheerst die het elektrische veld waar de kabelisolatie ophoudt.',
+          ],
+          why: [
+            'Een haspel kan maar een beperkte lengte kabel dragen, dus een lang tracé bestaat uit stukken die in de sleuf aan elkaar komen. Waar de isolatie ophoudt, bundelt het elektrische veld zich, en een mof of eindsluiting spreidt dat weer.',
+          ],
+          simpler: [
+            'Zie een lange treinrail die uit stukken bestaat: bij elke las is de zorg het grootst, want daar kan een knik of spleet de trein laten schokken. Zo is een mof de las in een kabel: handwerk op de plek zelf. Aan de uiteinden maakt een eindsluiting de overgang naar het station.',
           ],
           example: {
             kind: 'worked',
@@ -1145,6 +1411,12 @@ export default {
           teach: [
             'Moffen zijn het zwakke punt. Ze worden met de hand gemaakt, in een sleuf, vaak in de regen. Slordig werk, vocht en verzakking van de grond die aan de kabel trekt geven allemaal storingen, soms jaren later.\n\nEen overgangsmof, tussen oude papierkabel en nieuwe XLPE, is extra gevoelig, omdat in olie gedrenkt papier en droge kunststof andere materialen vragen. Een goede MS-mof is uren werk voor een opgeleide monteur.',
           ],
+          why: [
+            'Een kabel komt uit de fabriek, onder gecontroleerde omstandigheden. Een mof wordt met de hand gemaakt in een sleuf, waar vocht, vuil en haast meespelen. Een vochtige plek of scherpe rand wordt een zwak punt dat jaren later doorslaat.',
+          ],
+          simpler: [
+            'Zie brood: de bakker maakt in de fabriek steeds dezelfde broden onder dezelfde omstandigheden, maar thuis gaat het bakken met de hand en hangt het af van weer en haast. Een kabel komt uit de fabriek, de mof wordt thuis gebakken.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -1153,13 +1425,25 @@ export default {
           teach: [
             'Andere oorzaken: graafschade is de meest voorkomende externe oorzaak. Overbelasting maakt een kabel warm en versnelt de veroudering. Vroege XLPE-kabels kunnen last hebben van water treeing: piepkleine boomvormige kanaaltjes die in de isolatie groeien waar vocht binnenkomt, tot die doorslaat.\n\nTer plaatse zie je een tentje boven de sleuf, een monteur die krimpkousen, kunststof hulzen die strak om de mof krimpen, verwarmt met een brander, en vaak een meetwagen die de kabel test voordat hij weer in bedrijf gaat.',
           ],
+          why: [
+            'Een kabel wordt warm van de stroom, en warmte laat isolatie sneller verouderen. Waar vocht in kunststof komt, groeien onder het elektrische veld fijne kanaaltjes die uiteindelijk doorslaan. Graven raakt de kabel van buitenaf.',
+          ],
+          simpler: [
+            'Zie een trui die te heet is gewassen en daarna in de regen heeft gehangen: de wol slijt en krijgt gaten. Zo verslijt een kabel van warmte en vocht. Een graafmachine is als een schaar die er plotseling doorheen knipt.',
+          ],
           ask: ['r5', 'r2'],
         },
         {
           id: 'debate',
           title: 'Eerder vervangen of laten liggen',
           teach: [
-            'Experts zijn het oneens over vervangen: oude GPLK-tracés vervangen voordat ze falen, of laten liggen tot de storingsdata iets anders zeggen? Sommige netbeheerders meten partiële ontlading, kleine vonkjes in de isolatie, op kabels om te beslissen (meer in Kabels testen voordat ze falen).\n\nTypische fout: een mof gemaakt in een natte sleuf onder tijdsdruk. Een scherpe vraag: “Wie heeft de moffen gemaakt die faalden, onder welke omstandigheden, en leggen we dat vast?”',
+            'Experts zijn het oneens over vervangen: oude GPLK-tracés vervangen voordat ze falen, of laten liggen tot de storingsdata iets anders zeggen? Sommige netbeheerders meten partiële ontlading, kleine vonkjes in de isolatie, op kabels om te beslissen.\n\nTypische fout: een mof gemaakt in een natte sleuf onder tijdsdruk. Een scherpe vraag: “Wie heeft de moffen gemaakt die faalden, onder welke omstandigheden, en leggen we dat vast?”',
+          ],
+          why: [
+            'Een oude kabel die jaren zonder storing ligt, heeft isolatie die nog goed genoeg is, maar kan toch een zwakke mof hebben. Vervangen kost graafwerk en onderbreking, laten liggen kost kans op storing. Metingen helpen kiezen.',
+          ],
+          simpler: [
+            'Zie het dak van een oud huis: je kunt het vervangen voor het lekt, wat veel geld kost terwijl het misschien nog lang meegaat, of wachten tot het lekt en schade krijgen. Een meting is als op zolder kijken waar het vochtig wordt.',
           ],
           ask: ['r6'],
         },
@@ -1265,6 +1549,12 @@ export default {
           teach: [
             'Het MS-net is in ringen aangelegd. Elke streng, een uitgaande MS-kabel vanuit het onderstation, loopt langs een rij netstations, vaak 10 tot 20, en weer terug. Ergens in de ring zit een normaal openpunt: een schakelaar die open blijft staan, zodat elke helft van één kant gevoed wordt.\n\nAls een kabel uitvalt, schakelt de vermogensschakelaar (circuit breaker) in het onderstation, de schakelaar die een kortsluiting kan onderbreken, de streng af, en iedereen op die helft zit zonder stroom. Het bedrijfsvoeringscentrum (control room) ziet het meteen.',
           ],
+          why: [
+            'Een ring geeft elk station een omweg. Met een openpunt komt de stroom steeds van één kant, zodat een fout makkelijk te vinden is. Valt een kabel uit, dan schakelt de schakelaar de streng af, tot het openpunt dicht gaat.',
+          ],
+          simpler: [
+            'Zie een ringweg om een stad met een slagboom die op een punt dicht is. Elk deel is vanaf zijn eigen kant bereikbaar. Gaat er een stuk dicht door een ongeluk, dan gaat de slagboom open en komt iedereen vanaf de andere kant de stad in.',
+          ],
           ask: ['r6'],
         },
         {
@@ -1272,6 +1562,12 @@ export default {
           title: 'Het stuk vinden, de levering herstellen',
           teach: [
             'Monteurs rijden naar de stations en lezen kortsluitverklikkers af, kastjes die laten zien of er foutstroom langs is gekomen. De fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nZe openen de schakelaars aan beide kanten van dat stuk en sluiten het normaal openpunt, zodat het gezonde deel van de andere kant gevoed wordt. De meeste klanten hebben binnen één à twee uur weer stroom, sneller waar op afstand geschakeld kan worden.',
+          ],
+          why: [
+            'Een kortsluitverklikker springt om bij foutstroom. De fout zit tussen de laatste die sprong en de volgende die niet sprong. Schakel je dat stuk vrij en sluit je het openpunt, dan voedt de andere kant de rest.',
+          ],
+          simpler: [
+            'Zie een rij dominostenen die omvalt tot waar iets de rij stopt. De laatste steen die omviel en de steen daarna die bleef staan wijzen het stuk aan waar het misging. Haal je dat stuk weg en sluit je de rij van de andere kant aan, dan is de rest vrij.',
           ],
           example: {
             kind: 'worked',
@@ -1285,6 +1581,12 @@ export default {
           teach: [
             'Dan de precieze plek. Eerst de voorlokalisatie: een reflectiemeter, ook echometer genoemd, stuurt een puls de kabel in en meet hoe lang de echo van de fout erover doet. In een gewone MS-kabel gaat de puls zo’n 160 m per microseconde; de echotijd is heen en terug, dus die deel je door twee.\n\nDan het nalokaliseren (pinpointing): een stootgenerator stuurt hoogspanningspulsen die de fout met een klap laten doorslaan: er springt een vonk over. Een monteur loopt het tracé af met een bodemmicrofoon om hem te vinden.',
           ],
+          why: [
+            'Een puls die een fout raakt, kaatst terug als een echo. De afstand volgt uit echotijd en snelheid, gedeeld door twee omdat de puls heen en terug gaat. Een klap laat de fout doorslaan, zodat je die hoort.',
+          ],
+          simpler: [
+            'Roep in een tunnel en let op hoe lang het duurt voor je de echo hoort: hoe langer, hoe verder de muur. De reflectiemeter doet dat met een puls in de kabel. De stootgenerator laat de fout daarna met een klap doorslaan, zodat je ter plekke hoort waar het is.',
+          ],
           ask: ['r0', 'r1', 'r5'],
         },
         {
@@ -1293,6 +1595,12 @@ export default {
           teach: [
             'Herstel: een gat graven, het beschadigde stuk eruit, een nieuw stuk kabel met twee moffen erin, testen en terugschakelen. Dat is vaak een volle werkdag of meer, afhankelijk van de plek, vergunningen en diepte.\n\nIn de tussentijd draait de ring zonder reserve, dus een tweede storing geeft een langere onderbreking. LS-storingen zijn anders: vaak slaat een zekering (fuse) in het station door, een smeltveiligheid die bij te veel stroom doorbrandt, of brandt een LS-kabel door.',
           ],
+          why: [
+            'Het kapotte stuk moet eruit, en een nieuw stuk past er alleen met moffen aan beide uiteinden. Dat is graafwerk, dus het duurt een dag of meer. Zolang het duurt, ontbreekt de reserve die het openpunt gaf.',
+          ],
+          simpler: [
+            'Zie een gebarsten tegel in een lange tegelvloer: je breekt de tegel eruit en legt er een nieuwe in, met aandacht voor de randen. Zolang het werk duurt, loopt iedereen om het gat heen. Valt er in die tijd nog een tegel weg, dan is er geen omweg meer.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1300,6 +1608,12 @@ export default {
           title: 'Graafschade en KLIC',
           teach: [
             'Graafschade is een groot deel van alle storingen. Vóór mechanisch graven verplicht de wet een KLIC-melding: de grondroerder (excavator) vraagt bij het Kadaster de kaarten op van alle kabels en leidingen in het gebied. Toch worden er dagelijks kabels geraakt, omdat kaarten niet kloppen of niemand eerst met de hand een proefsleuf graaft.\n\nEen scherpe vraag na een storing: “Hoeveel van die minuten gingen naar zoeken, en hoeveel naar rijden?”',
+          ],
+          why: [
+            'Graafmachines raken kabels omdat ze niet zien wat onder de grond ligt: ze hebben alleen de kaart, en die kan fout zijn. Een proefsleuf met de hand laat de kabel zien voordat de bak ernaast komt.',
+          ],
+          simpler: [
+            'Zie iemand die een spijker in de muur wil slaan zonder te weten waar de leidingen lopen. Een kaartje of detector helpt, maar pas als je voorzichtig begint te boren, weet je het zeker. Zo werkt ook de kaart voor graafmachines: handig, maar niet altijd juist.',
           ],
           ask: ['r3'],
         },
@@ -1408,7 +1722,13 @@ export default {
           id: 'pd',
           title: 'Partiële ontlading en offline tests',
           teach: [
-            'Kabelstoringen zijn duur: uren onderbreking, een gat, twee moffen. Daarom zoeken netbeheerders de zwakke plekken liever vooraf. Het belangrijkste signaal is partiële ontlading (PD), de kleine vonkjes in de isolatie uit de verouderingsles: ze verraden holtes, vocht of een slecht gemaakte mof, vaak maanden tot jaren vóór een doorslag.\n\nOffline tests koppelen de kabel los en zetten er spanning op vanuit een meetwagen. Een VLF-test gebruikt een zeer lage frequentie, 0,1 Hz, zodat een kleine testset een lange kabel aankan; gedempte wisselspanning (damped AC) is een alternatief.',
+            'Kabelstoringen zijn duur: uren onderbreking, een gat, twee moffen. Daarom zoeken netbeheerders de zwakke plekken liever vooraf. Het belangrijkste signaal is partiële ontlading (PD), de kleine vonkjes in de isolatie: ze verraden holtes, vocht of een slecht gemaakte mof, vaak maanden tot jaren vóór een doorslag.\n\nOffline tests koppelen de kabel los en zetten er spanning op vanuit een meetwagen. Een VLF-test gebruikt een zeer lage frequentie, 0,1 Hz, zodat een kleine testset een lange kabel aankan; gedempte wisselspanning (damped AC) is een alternatief.',
+          ],
+          why: [
+            'In een holte of vochtige plek in de isolatie springen bij spanning kleine vonkjes over, zonder door te slaan. Elke vonk slijt de omgeving een beetje, dus het groeit tot een doorslag. Je kunt ze meten voordat het zover is.',
+          ],
+          simpler: [
+            'Zie ijs op een sloot dat kraakt voordat het breekt. Partiële ontlading is dat kraken van de isolatie: het zegt dat er ergens een zwak plekje is, lang voor het stuk gaat. Je hoeft de kabel niet op te graven om het te horen, je moet er alleen naar luisteren.',
           ],
           ask: ['r4'],
         },
@@ -1418,6 +1738,12 @@ export default {
           teach: [
             'Tan delta, gemeten tijdens zo’n test, laat de diëlektrische verliezen van de hele isolatie zien: een hoge of stijgende waarde wijst op vocht of water treeing verspreid over de kabel, niet op één slechte plek. PD-metingen vinden en lokaliseren losse zwakke plekken; tan delta beoordeelt de kabel als geheel.\n\nOffline tests vragen een onderbreking en een ploeg, en een test op verhoogde spanning kan een zwakke mof over de rand duwen. Experts zijn het oneens over hoe hard je oude GPLK moet testen.',
           ],
+          why: [
+            'Goede isolatie geleidt bijna geen stroom en wordt nauwelijks warm. Is ze nat of aangetast, dan lekt er stroom en gaat energie verloren als warmte. Tan delta meet dat verlies over de hele lengte.',
+          ],
+          simpler: [
+            'Zie een regenjas: een nieuwe houdt het water tegen, een versleten jas laat overal een beetje water door. Tan delta meet dat lekken van de hele jas, niet van een enkel gaatje. Een enkel gaatje vind je met een andere meting.',
+          ],
           ask: ['r2', 'r3'],
         },
         {
@@ -1425,6 +1751,12 @@ export default {
           title: 'Online PD-monitoring',
           teach: [
             'Online PD-monitoring luistert terwijl de kabel in bedrijf is. Smart Cable Guard, ontwikkeld door KEMA (nu DNV) en gebruikt door Nederlandse netbeheerders, zet een sensor aan elk eind van een kabelverbinding. Een ontlading stuurt een puls beide kanten op; uit het verschil in aankomsttijd berekent het systeem waar hij begon.\n\nKomt de puls eerst aan bij eind A, met een tijdsverschil Δt, dan ligt de bron op (L − v × Δt) / 2 van eind A; L is de kabellengte, v zo’n 160 m per microseconde.',
+          ],
+          why: [
+            'Een ontlading stuurt een puls beide kanten op, met een vaste snelheid. Komt de puls bij het ene eind eerder aan dan bij het andere, dan zit de bron dichter bij dat eind, en het tijdverschil zegt hoeveel dichter.',
+          ],
+          simpler: [
+            'Zie een lange gang met een luisteraar aan elk eind. Valt er ergens een bord op de grond, dan hoort de luisteraar die er het dichtst bij staat de klap eerder. Uit het tijdverschil reken je uit waar het bord viel. Zo vindt de monitor de bron.',
           ],
           example: {
             kind: 'faded',
@@ -1440,6 +1772,12 @@ export default {
           teach: [
             'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nTer plaatse zie je een meetwagen bij het station, kabels losgekoppeld van de RMU, en een telefoontje naar het bedrijfsvoeringscentrum voordat de testspanning erop gaat.',
           ],
+          why: [
+            'Tellen per 100 km per jaar maakt kabeltypes en netten van verschillende lengte vergelijkbaar. Uitsplitsen naar moftype toont welk type steeds faalt. Een terugkerend moftype wijst op een ontwerp- of montagefout, en die pak je bij alle stuks tegelijk aan.',
+          ],
+          simpler: [
+            'Zie de terugroepactie van een speelgoedfabrikant: als hetzelfde onderdeel uit een bepaald jaar steeds kapotgaat, roept de fabrikant al het speelgoed met dat onderdeel terug, in plaats van elk exemplaar apart te repareren. Zo pak je een moftype met een fout aan als campagne.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -1447,6 +1785,12 @@ export default {
           title: 'Typische fouten',
           teach: [
             'Typische fouten: één keer PD meten en het archiveren, zonder trend; een waarschuwingsplek die niemand opgraaft om te controleren; hele tracés vervangen terwijl één moftype het probleem is.\n\nEen scherpe vraag: “Van de PD-waarschuwingen die we vorig jaar opvolgden, hoeveel lieten echte schade zien toen we groeven?”',
+          ],
+          why: [
+            'Een enkele PD-meting zegt niet of het groeit. Pas de trend laat zien hoe snel het zwakke punt erger wordt. Een waarschuwing die niemand opgraaft, laat nooit zien of de meting klopte, dus je leert niet welke waarschuwingen echt zijn.',
+          ],
+          simpler: [
+            'Zie een rookmelder die piept. Haal je de batterij eruit zonder te kijken, dan leer je nooit of er echt brand was. Zo blijft een PD-waarschuwing die niemand opgraaft een gok: je weet niet of het alarm klopte.',
           ],
           ask: ['r6'],
         },
@@ -1554,6 +1898,12 @@ export default {
           teach: [
             'De stroombelastbaarheid (current rating) van een kabel is de stroom die hij continu kan voeren zonder dat de geleider te heet wordt: 90 °C voor XLPE, lager voor GPLK, ruwweg 65 °C afhankelijk van de uitvoering. De warmte uit de geleider, I²R, moet via de isolatie en de grond naar het oppervlak.\n\nDe belastbaarheid is dus geen eigenschap van de kabel alleen. Ze hangt af van diepte, grond, naburige kabels en het belastingpatroon. IEC 60287 geeft de berekening; netbeheerders gebruiken tabellen die daarop gebaseerd zijn.',
           ],
+          why: [
+            'De warmte ontstaat in de geleider en moet door isolatie en grond naar het oppervlak. De stroom waarbij de geleider net 90 °C haalt, hangt dus af van hoe goed die weg warmte afvoert, en dat verschilt per plek.',
+          ],
+          simpler: [
+            'Zie een slaapzak: hoe warm je het krijgt hangt niet alleen van je lichaam af, maar ook van de slaapzak en de ondergrond, een matje of koude grond. Zo hangt de stroom die een kabel aankan af van wat er om de kabel heen zit.',
+          ],
           ask: ['r0', 'c0'],
         },
         {
@@ -1562,6 +1912,12 @@ export default {
           teach: [
             'De temperatuurstijging groeit met het kwadraat van de stroom. Haalt een kabel 90 °C bij zijn belastbaarheid met de grond op 15 °C, dan is de stijging 75 K; bij 80% van de stroom is de stijging nog maar 64% daarvan, zo’n 48 K.\n\nDe grond is meestal de grootste thermische weerstand. De thermische bodemweerstand (soil thermal resistivity), hoe slecht de grond warmte geleidt, wordt vaak op zo’n 1 K·m/W gezet voor vochtige grond; droog zand kan 2,5 of meer halen.',
           ],
+          why: [
+            'De warmte in de geleider is stroom in het kwadraat maal weerstand. Dubbele stroom geeft viermaal zoveel warmte, en dus ook viermaal zoveel temperatuurstijging boven de grond. Een iets lagere stroom geeft al flink minder temperatuur.',
+          ],
+          simpler: [
+            'Zie een luidspreker: wie het volume maar iets lager zet, haalt al veel vermogen weg, want het vermogen groeit met het kwadraat van het volume. Zo geldt het ook voor de stroom: iets minder stroom geeft veel minder warmte in de kabel, en dus een veel lagere temperatuur.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1569,6 +1925,12 @@ export default {
           title: 'Uitdroging en reductiefactoren',
           teach: [
             'Hete kabels duwen vocht van zich af: uitdroging (drying out). De grond rond de kabel wordt droger, geleidt warmte slechter, en de kabel wordt nog heter. Daarom rekenen ontwerpen met een slechtere bodemwaarde vlak bij de kabel.\n\nAls de grond overheerst, schaalt de belastbaarheid ruwweg met de wortel uit 1 / bodemweerstand: van 1,0 naar 1,5 K·m/W kost zo’n 18%. Elke kruising met een andere kabel of een warmteleiding, of een stuk dat dieper ligt, krijgt een reductiefactor (derating factor).',
+          ],
+          why: [
+            'Warmte duwt het vocht uit de grond bij de kabel weg, en droge grond geleidt slechter. De kabel wordt heter bij dezelfde stroom, en dat droogt de grond verder uit. Daarom rekent een ontwerp met een slechtere waarde.',
+          ],
+          simpler: [
+            'Zie een warme kruik in een natte handdoek: het vocht voert de warmte weg. Droogt de handdoek op, dan blijft de warmte in de kruik zitten. Zo droogt de grond rond een hete kabel uit, en wordt het alleen maar heter.',
           ],
           example: {
             kind: 'faded',
@@ -1584,6 +1946,12 @@ export default {
           teach: [
             'Een kabel warmt ook langzaam op en koelt langzaam af, net als een transformator, dus korte pieken kunnen. Dynamische belastbaarheid (dynamic rating) gebruikt echte belasting en temperatuur om meestal meer toe te staan dan de vaste tabelwaarde. DTS, distributed temperature sensing, stuurt laserlicht door een glasvezel die met de kabel meeloopt en meet de temperatuur elke meter.\n\nExperts zijn het oneens: dynamische belastbaarheid koopt goedkoop capaciteit waar congestie knelt, maar vraagt monitoring, vertrouwen in modellen en een bedrijfsvoering die ingrijpt als grenzen naderen.',
           ],
+          why: [
+            'De tabelwaarde gaat uit van een slechte maar vaste situatie. Een kabel warmt langzaam op, dus een korte piek of een koele dag laat ruimte over. Met temperatuurmetingen langs de kabel zie je hoeveel ruimte dat is.',
+          ],
+          simpler: [
+            'Zie een jas met een label dat een vaste koudegrens noemt. Kijk je naar het echte weer, dan loop je in zachte lucht gerust door en blijf je in strenge kou binnen. Dynamische belastbaarheid kijkt naar het echte weer van de kabel.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1591,6 +1959,12 @@ export default {
           title: 'De zwakste meter',
           teach: [
             'Typische fouten: een kabel die 30 jaar goed ging, faalt nadat er een stadsverwarmingsleiding naast is gelegd; een kruising die niemand heeft doorgerekend; een tracé onder nieuw asfalt waar de grond uitdroogt. De zwakste meter bepaalt de belastbaarheid van het hele tracé.\n\nEen scherpe vraag: “Waar op dit tracé zit het hete punt, en is dat gemeten of aangenomen?”',
+          ],
+          why: [
+            'Elke meter van het tracé voert dezelfde stroom, maar niet elke meter voert de warmte even goed af. De plek met de slechtste afvoer wordt het eerst te heet, en die plek bepaalt de grens voor het hele tracé.',
+          ],
+          simpler: [
+            'Zie een wandelgroep die samen blijft: het tempo wordt bepaald door de langzaamste, ook als de rest veel sneller kan. Zo bepaalt het slechtst gekoelde stuk van een kabeltracé hoeveel stroom het hele tracé aankan.',
           ],
           ask: ['r5'],
         },
@@ -1692,6 +2066,12 @@ export default {
           teach: [
             'Een nieuwe aansluiting gaat door vijf stappen. Aanvraag: de klant vraagt aan, voor kleine aansluitingen meestal online. Capaciteitscheck: de netbeheerder kijkt of er ruimte is in het net; in congestiegebieden, waar het net vol zit, kan de aanvraag in een wachtrij komen.\n\nOntwerp: het tracé, de kabel, en of er een nieuw netstation of een MS-aansluiting nodig is. Werkvoorbereiding: vergunningen, KLIC, materiaal, ploegplanning. Uitvoering: graven, kabel leggen, moffen, aansluiten, meter, en in bedrijf nemen.',
           ],
+          why: [
+            'Elke stap beantwoordt een vraag die de volgende nodig heeft: kan het net het aan, hoe leg je de kabel, mag je graven, is er materiaal. Een stap overslaan geeft fouten die later in het werk duur zijn.',
+          ],
+          simpler: [
+            'Zie een verbouwing: je vraagt het aan, dan check je of het mag, dan tekent een architect, dan regel je vergunning en materiaal, en pas daarna komt de aannemer. Elke stap geeft de volgende iets wat die nodig heeft.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1700,13 +2080,25 @@ export default {
           teach: [
             'De grootte bepaalt de route. Kleinverbruik, aansluitingen tot 3 × 80 A (drie fasen van 80 A, zo’n 55 kVA), komt op de LS-kabel in de straat. Grotere aansluitingen krijgen een zware LS-kabel rechtstreeks uit het netstation.\n\nBoven ruwweg een paar honderd kVA krijgt de klant meestal een MS-aansluiting met een MS-ruimte: een ruimte in of naast het gebouw van de klant met de MS-installatie (switchgear) van de netbeheerder. Dat vraagt veel meer ontwerp en afstemming.',
           ],
+          why: [
+            'Hoe meer stroom een klant vraagt, hoe dikker de kabel moet zijn, en een LS-kabel in de straat deelt zijn capaciteit met alle buren. Grote klanten krijgen daarom een eigen zware kabel, de grootste een MS-aansluiting met een eigen ruimte.',
+          ],
+          simpler: [
+            'Zie een parkeerterrein: een gewone auto rijdt via de straat naar de poort, maar een grote bus heeft een eigen brede toegangsweg nodig, en een vrachtwagenbedrijf een eigen oprit met een loods. Zo past de aansluiting bij de grootte van de klant.',
+          ],
           ask: ['r1', 'r2'],
         },
         {
           id: 'wait',
           title: 'Waar de doorlooptijd blijft',
           teach: [
-            'Het werk zelf is kort, vaak één of twee dagen op locatie. De doorlooptijd, de kalendertijd van aanvraag tot werkende aansluiting, is vooral wachten: op de capaciteitscheck, een graafvergunning van de gemeente, materiaal of een vrije ploeg. Herstelwerk, als het ontwerp niet klopt met de straat, kost weken extra.\n\nIn de werkvoorbereiding zit vaak een groot deel van die doorlooptijd. Eén ontbrekende vergunning of een transformator die niet op voorraad is, en het werk ligt stil (zie Transformatoren inkopen voor levertijden).',
+            'Het werk zelf is kort, vaak één of twee dagen op locatie. De doorlooptijd, de kalendertijd van aanvraag tot werkende aansluiting, is vooral wachten: op de capaciteitscheck, een graafvergunning van de gemeente, materiaal of een vrije ploeg. Herstelwerk, als het ontwerp niet klopt met de straat, kost weken extra.\n\nIn de werkvoorbereiding zit vaak een groot deel van die doorlooptijd. Eén ontbrekende vergunning of een transformator die niet op voorraad is, en het werk ligt stil.',
+          ],
+          why: [
+            'Het werk in de straat is kort, maar eromheen hangt alles af van anderen: de gemeente beslist over de vergunning, de leverancier over het materiaal, de planner over de ploeg. Elke afhankelijkheid is een plek waar de aanvraag stilligt.',
+          ],
+          simpler: [
+            'Zie een pakket dat je bestelt: het inpakken en bezorgen kost weinig tijd, maar het pakket wacht vooral op het magazijn, de bezorger en een vrije plek in de route. Zo is het ook met een aansluiting: de ploeg doet het werk snel, het wachten zit eromheen.',
           ],
           example: {
             kind: 'worked',
@@ -1720,6 +2112,12 @@ export default {
           teach: [
             'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt; ook de Energiewet, die op 1 januari 2026 de Elektriciteitswet 1998 verving, vraagt alleen een “redelijke termijn”, en bij congestie mag het langer duren.\n\nVoor grote aansluitingen gelden sinds 1 januari 2025 termijnen van de ACM, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode): 26 weken voor eenvoudige klussen, 52 voor middelzware, plus een begrensde regionale wachttijd; complexe krijgen maatwerk.',
           ],
+          why: [
+            'Een termijn is een afspraak over wanneer de netbeheerder klaar moet zijn. Is het net vol, dan is een vaste termijn niet te halen, dus vraagt de wet een redelijke termijn. Grote aansluitingen krijgen termijnen die bij hun zwaarte passen.',
+          ],
+          simpler: [
+            'Zie een druk restaurant: de eigenaar kan niet beloven dat elke tafel op een vast moment vrij is. Een gezin met een kind krijgt snel een tafel, een groot gezelschap een lange reservering. Zo past de termijn bij de grootte van de aansluiting en de drukte.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -1727,6 +2125,12 @@ export default {
           title: 'Wat je eerst verbetert',
           teach: [
             'Daarom is de werkvoorbereiding een logisch verbeterdoel: standaardpakketten, vergunningen aanvragen tijdens het ontwerp, en de locatie checken voordat de ploeg komt.\n\nTypische fouten: een ontwerp op oude kaarten, een vergunning die pas wordt aangevraagd als al het andere klaar is, een ploeg die het tracé geblokkeerd vindt. Een scherpe vraag: “Van alle weken die deze aansluiting duurde, in hoeveel werkte er echt iemand aan?”',
+          ],
+          why: [
+            'De werkvoorbereiding neemt een groot deel van de wachttijd in, dus daar levert verbeteren het meeste op. Standaardpakketten schrappen ontwerpwerk, een vergunning parallel aan het ontwerp laat de wachttijd meelopen, en een controle op locatie voorkomt een tocht voor niets.',
+          ],
+          simpler: [
+            'Zie het plannen van een reis: vraag je het visum en de vlucht tegelijk aan, dan loopt het wachten naast elkaar, in plaats van na elkaar. En stuur je niemand weg zonder te checken of de weg open is, dan voorkom je een reis voor niets.',
           ],
           ask: ['r3'],
         },
@@ -1832,6 +2236,12 @@ export default {
           teach: [
             'Met meer werk dan mensen gaan netbeheerders als Enexis, Liander en Stedin standaardiseren. Een standaard netstation is een prefab kiosk, een kleine behuizing van beton of staal, met een vaste MS-installatie, een transformator van 400 of 630 kVA en een standaard LS-rek, het frame met de zekeringen voor de straatkabels.\n\nIn plaats van elk station te ontwerpen kiest de ontwerper een type uit een catalogus.',
           ],
+          why: [
+            'Een ontwerp op maat vraagt elke keer uren tekenen en rekenen, ook als het resultaat bijna hetzelfde is. Een catalogus laat dat werk eenmalig doen en daarna kiezen, dus ontwerpuren, afstemming en fouten per station vallen weg.',
+          ],
+          simpler: [
+            'Zie confectiekleding tegenover een pak op maat: de maat laten maken kost uren per stuk, een maat uit het rek past de meesten goed en is direct klaar. Een standaardstation is zo’n maat uit het rek.',
+          ],
           ask: ['r6'],
         },
         {
@@ -1839,6 +2249,12 @@ export default {
           title: 'Standaardaansluitingen',
           teach: [
             'Ook aansluitingen zijn gestandaardiseerd: een vaste set groottes voor kleine aansluitingen (3 × 25 A, 3 × 35 A, tot 3 × 80 A) en standaardontwerpen voor MS-klantaansluitingen.\n\nHoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken, en reservedelen passen overal.',
+          ],
+          why: [
+            'Komen alle aansluitingen uit dezelfde set groottes, dan hoeft de monteur niet bij elke klus uit te zoeken wat er ligt, en past hetzelfde materiaal overal. Dat scheelt verrassingen en soorten onderdelen in het magazijn.',
+          ],
+          simpler: [
+            'Zie een bouwpakket van een meubelwinkel: telkens dezelfde schroeven en dezelfde handleiding, dus wie het al gebouwd heeft, bouwt het volgende sneller, en er gaat minder snel iets mis. Zo werken standaardaansluitingen voor monteurs.',
           ],
           ask: ['r5'],
         },
@@ -1848,6 +2264,12 @@ export default {
           teach: [
             'De inkoop verandert mee. Netbeheerders sluiten een raamovereenkomst: een contract voor meerdere jaren met vaste specificaties en prijzen, waaronder ze volumes afroepen als dat nodig is.\n\nNetbeheerders stemmen ook onderling specificaties af, zodat leveranciers kunnen overstappen op serieproductie: hetzelfde product in grote series maken. Dat verkort de levertijd (delivery time) en scheelt fouten. Sinds zo’n 2021 lopen levertijden van transformatoren vaak op tot een jaar of meer, dus voorspelbare volumes tellen.',
           ],
+          why: [
+            'Een leverancier investeert pas in een productielijn als het volume zeker is. Een raamovereenkomst geeft die zekerheid over jaren, en gelijke specificaties maken serieproductie mogelijk, wat de levertijd verkort.',
+          ],
+          simpler: [
+            'Zie een kweker die weet dat een supermarkt het hele seizoen zijn aardbeien afneemt: die durft extra grond te huren en meer te telen. Zo geeft een raamovereenkomst een fabriek de zekerheid om in serie te maken.',
+          ],
           ask: ['r2', 'r4'],
         },
         {
@@ -1855,6 +2277,12 @@ export default {
           title: 'De prijs van een standaard',
           teach: [
             'De prijs is overdimensionering: een standaard is op een bepaalde plek soms groter of duurder dan een ontwerp op maat, bijvoorbeeld 630 kVA waar vandaag 400 genoeg is. Over honderden klussen is dat meestal de moeite waard, en de extra ruimte wordt vaak gebruikt zodra warmtepompen en auto’s komen.\n\nExperts zijn het oneens over hoe weinig types genoeg is: te weinig en je overdimensioneert overal, te veel en de standaard is geen standaard meer.',
+          ],
+          why: [
+            'Een standaard is gemaakt voor de meeste gevallen, dus in sommige gevallen is de maat te groot. Dat vermogen ligt dan ongebruikt, maar bij honderden klussen kost het minder dan maatwerk, en warmtepompen vullen de ruimte later.',
+          ],
+          simpler: [
+            'Zie een woning uit een vaste bouwserie: voor het ene gezin is de keuken wat groot, maar de bouwer kan alle huizen goedkoop en snel neerzetten, en een gezin dat groeit is blij met de ruimte.',
           ],
           example: {
             kind: 'worked',
@@ -1867,6 +2295,12 @@ export default {
           title: 'Discipline en uitzonderingen',
           teach: [
             'Het lastige is discipline. Elke uitzondering (“dit geval is bijzonder”) brengt ontwerpuren en voorraadproblemen terug. Een goede standaard heeft een uitzonderingsproces: een vaste manier om een afwijking aan te vragen, goed te keuren en vast te leggen, met de reden erbij.\n\nEen scherpe vraag: “Welk deel van de klussen van vorig jaar volgde de standaard zonder aanpassingen?”',
+          ],
+          why: [
+            'Elke uitzondering brengt maatwerk terug: nieuwe tekeningen, een ander onderdeel in het magazijn, een monteur die iets nieuws moet leren. Met veel uitzonderingen is de standaard geen standaard meer. Een proces dat ze registreert houdt ze schaars.',
+          ],
+          simpler: [
+            'Zie een schoolregel die voor iedereen geldt: mag iedereen met een reden een uitzondering maken, dan geldt de regel al snel voor niemand meer. Zo houdt een uitzonderingsproces de standaard overeind: je vraagt aan met een reden en het wordt vastgelegd.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1972,13 +2406,25 @@ export default {
           teach: [
             'Netbeheerders kopen distributietransformatoren per duizend in; Enexis alleen verwacht er zo’n 2.700 per jaar bij te plaatsen. Het begint met een technische specificatie: vermogens, spanningen, verliezen, geluid, tank, olie, tests en documenten, vaak afgestemd tussen Nederlandse netbeheerders zodat leveranciers in serie kunnen bouwen.\n\nNetbeheerders vallen onder de speciale sectoren, dus inkoop boven de Europese drempel gaat via een Europese aanbesteding (tender) onder de Speciale-sectorenrichtlijn (Utilities Directive, 2014/25/EU), in Nederland uitgewerkt in de Aanbestedingswet 2012.',
           ],
+          why: [
+            'Een gezamenlijke specificatie maakt transformatoren van verschillende netbeheerders gelijk, dus een fabriek kan er duizenden van hetzelfde type bouwen. Een Europese aanbesteding houdt de keuze eerlijk: elke leverancier krijgt dezelfde kans.',
+          ],
+          simpler: [
+            'Zie buren die samen bestellen bij een groothandel: wie dezelfde artikelen kiest, krijgt een betere prijs en de leverancier hoeft geen verschillende soorten in te slaan. De regels van een openbare inkoop zorgen dat alle groothandels dezelfde kans krijgen.',
+          ],
           ask: ['r2'],
         },
         {
           id: 'criteria',
           title: 'Gunningscriteria en multi-sourcing',
           teach: [
-            'De gunningscriteria gaan verder dan prijs. In zijn aanbesteding van 2026 woog Enexis energieverliezen, duurzaamheid en materiaalgebruik, de leveringsketen (supply chain), beheersing en traceerbaarheid, en total cost of ownership. Van 17 partijen die zich meldden, koos het vijf leveranciers in verschillende landen: multi-sourcing, om het risico van late of mislukte leveringen te spreiden.\n\nDe verliezen worden geprijsd met A- en B-waarden zoals in de les over verliezen; materialen en recyclebaarheid zijn een nieuwer criterium.',
+            'De gunningscriteria gaan verder dan prijs. In zijn aanbesteding van 2026 woog Enexis energieverliezen, duurzaamheid en materiaalgebruik, de leveringsketen (supply chain), beheersing en traceerbaarheid, en total cost of ownership. Van 17 partijen die zich meldden, koos het vijf leveranciers in verschillende landen: multi-sourcing, om het risico van late of mislukte leveringen te spreiden.\n\nDe verliezen worden geprijsd met A- en B-waarden, de prijs per kW verlies; materialen en recyclebaarheid zijn een nieuwer criterium.',
+          ],
+          why: [
+            'Een transformator staat tientallen jaren in het net, dus verliezen en storingen zitten niet in de prijs, en de levertijd bepaalt of een project doorgaat. Daarom weegt een koper meer dan prijs en spreidt het leverrisico over meer fabrieken.',
+          ],
+          simpler: [
+            'Zie het organiseren van een groot feest met eten: bestel je alles bij de goedkoopste cateraar en die valt uit, dan zit je zonder eten. Bestel je bij meerdere cateraars, dan kost het wat meer, maar een uitvaller laat het feest niet instorten.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -1988,13 +2434,25 @@ export default {
           teach: [
             'Vóór levering doorloopt elke transformator in de fabriek de routinetests van IEC 60076-1: wikkelweerstand, verhouding en schakelgroep, kortsluitspanning en belastingverliezen, nullastverliezen en -stroom, en diëlektrische tests. Bij een fabrieksacceptatietest (factory acceptance test, FAT) is de koper bij zulke tests, voor een eerste exemplaar of een steekproef. Typetests, zoals de opwarmproef, gebeuren één keer per ontwerp.\n\nGemeten verliezen boven de gegarandeerde waarden kunnen een boete opleveren, of afkeur als de Ecodesigngrenzen niet gehaald worden.',
           ],
+          why: [
+            'Een fout in een transformator is na levering duur om te vinden en te herstellen. Bij een test in de fabriek zie je zelf dat de gemeten verliezen, verhouding en schakelgroep kloppen, voordat de transformator vertrekt.',
+          ],
+          simpler: [
+            'Zie het laten maken van een bank op maat: je gaat naar het atelier om op de bank te zitten voordat die wordt bezorgd, want na levering is een fout moeilijk te herstellen. Een FAT is dat bezoek aan de fabriek.',
+          ],
           ask: ['r1', 'r5'],
         },
         {
           id: 'delivery',
           title: 'Levertijden',
           teach: [
-            'De levertijd, van bestelling tot transformator op locatie, liep na 2021 hard op: op het hoogtepunt in 2023–2024 vaak een jaar of meer voor distributietransformatoren, en twee tot vier jaar voor grote vermogenstransformatoren. Elektrisch staal, koper en testcapaciteit waren de knelpunten. De cijfers verschuiven elk jaar, dus vraag het leveranciers, niet oude rapporten.\n\nHet werkt als de levertijd van een reservedeel in Betrouwbaarheid en assetstrategie: hoe langer hij is, hoe meer transformatoren er in de pijplijn zitten en hoe eerder je moet bestellen.',
+            'De levertijd, van bestelling tot transformator op locatie, liep na 2021 hard op: op het hoogtepunt in 2023–2024 vaak een jaar of meer voor distributietransformatoren, en twee tot vier jaar voor grote vermogenstransformatoren. Elektrisch staal, koper en testcapaciteit waren de knelpunten. De cijfers verschuiven elk jaar, dus vraag het leveranciers, niet oude rapporten.\n\nHet werkt als de levertijd van een reservedeel: hoe langer die is, hoe meer transformatoren er in de pijplijn zitten en hoe eerder je moet bestellen.',
+          ],
+          why: [
+            'Een fabriek bouwt in een vast tempo en heeft een volle orderportefeuille, dus een nieuwe bestelling schuift achter de rest. Stijgt de vraag of zijn grondstoffen schaars, dan wordt de rij langer.',
+          ],
+          simpler: [
+            'Zie een wachtrij bij een attractie in een pretpark: de attractie draait steeds even snel, dus hoe meer mensen er al staan, hoe langer jij wacht. Een fabriek werkt zo ook: een lange rij bestellingen betekent een lange levertijd, en wie later bestelt, staat achteraan.',
           ],
           example: {
             kind: 'faded',
@@ -2008,7 +2466,13 @@ export default {
           id: 'prices',
           title: 'Prijsclausules en fouten',
           teach: [
-            'Ook prijsclausules tellen: koper- en staalprijzen bewegen, dus contracten indexeren ze vaak (zie materiaalindexclausules in Kostprijs en investeringen). Experts zijn het oneens: één groot contract voor een lage prijs, of meerdere kleinere voor weerbaarheid.\n\nTypische fouten: een specificatie die per regio net anders is, wat serieproductie doodt; geen capaciteit gereserveerd bij de leverancier; een FAT overgeslagen onder tijdsdruk. Een scherpe vraag: “Hoeveel transformatoren staan er nu in bestelling, en wat zijn hun bevestigde leverdata?”',
+            'Ook prijsclausules tellen: koper- en staalprijzen bewegen, dus contracten indexeren ze vaak. Experts zijn het oneens: één groot contract voor een lage prijs, of meerdere kleinere voor weerbaarheid.\n\nTypische fouten: een specificatie die per regio net anders is, wat serieproductie doodt; geen capaciteit gereserveerd bij de leverancier; een FAT overgeslagen onder tijdsdruk. Een scherpe vraag: “Hoeveel transformatoren staan er nu in bestelling, en wat zijn hun bevestigde leverdata?”',
+          ],
+          why: [
+            'Een contract van jaren loopt langer dan koper- en staalprijzen stabiel blijven. Een indexclausule laat de prijs meebewegen, zodat de leverancier geen grote marge rekent. Een specificatie die per regio verschilt, haalt het voordeel van series weg.',
+          ],
+          simpler: [
+            'Zie een energiecontract: een vast tarief voor jaren betekent dat de leverancier een veiligheidsmarge rekent voor prijsstijgingen. Een tarief dat met de marktprijs meebeweegt is eerlijker voor koper en leverancier. Zo werkt een indexclausule voor koper en staal.',
           ],
           ask: ['r3'],
         },
@@ -2112,13 +2576,25 @@ export default {
           teach: [
             'Nederlandse netbeheerders hebben twee golven tegelijk. De vervangingsgolf (replacement wave): veel van het net is in de jaren zestig en zeventig gebouwd, dus de leeftijdsopbouw (age profile), hoeveel assets er per jaar geplaatst zijn, heeft een grote bult die nu 50 tot 60 jaar oud is. En de uitbreiding: de gezamenlijke Integrale Infrastructuurverkenning van de netbeheerders uit 2023 (II3050) schatte dat er tot 2050 zo’n 50.000 nieuwe transformatorstations en 100.000 km kabel nodig zijn, afhankelijk van het scenario.\n\nBeide trekken aan dezelfde mensen, transformatoren en ruimte in de straat.',
           ],
+          why: [
+            'Wat in dezelfde jaren is gebouwd, veroudert in dezelfde jaren, dus de leeftijdsopbouw heeft een bult en veel stations komen tegelijk aan hun einde. Daarbovenop komt de uitbreiding, en beide vragen dezelfde ploegen en transformatoren.',
+          ],
+          simpler: [
+            'Zie een stad waar alle straatlantaarns in dezelfde jaren zijn geplaatst: ze gaan ook in dezelfde jaren stuk. Dan is er plotseling veel werk voor de monteurs, terwijl er ook nieuwe wijken met lantaarns bijkomen. Netbeheerders krijgen die golven tegelijk.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'bundling',
           title: 'Bundelen en hergebruik',
           teach: [
-            'Alleen op leeftijd vervangen zou duizenden stations in dezelfde paar jaar betekenen. Health index en belastingdata (zie het onderwerp conditie) spreiden het werk op risico. De grootste hefboom is bundelen: waar een straat toch verzwaard moet worden, vervang je het oudste station door een groter standaardstation, zodat één klus beide oplost.\n\nHet werkt ook andersom: een transformator die bij opwaarderen weggaat en nog gezond is, kan elders opnieuw dienen, en dat kan tot een jaar levertijd schelen.',
+            'Alleen op leeftijd vervangen zou duizenden stations in dezelfde paar jaar betekenen. Health index en belastingdata spreiden het werk op risico. De grootste hefboom is bundelen: waar een straat toch verzwaard moet worden, vervang je het oudste station door een groter standaardstation, zodat één klus beide oplost.\n\nHet werkt ook andersom: een transformator die bij opwaarderen weggaat en nog gezond is, kan elders opnieuw dienen, en dat kan tot een jaar levertijd schelen.',
+          ],
+          why: [
+            'Eenmaal graven en de stroom eenmaal uitschakelen is goedkoper dan tweemaal. Waar een straat toch verzwaard moet worden, kost een groter station in plaats van het oude weinig extra, en het oude station hoeft niet los vervangen.',
+          ],
+          simpler: [
+            'Zie een straat die toch al open moet voor nieuwe riolering: dan leg je meteen ook nieuwe kabels, in plaats van de straat later nog eens open te breken. Zo benut bundelen werk dat toch al gebeurt.',
           ],
           example: {
             kind: 'faded',
@@ -2132,7 +2608,13 @@ export default {
           id: 'capacity',
           title: 'Capaciteit is de echte grens',
           teach: [
-            'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. De toezichthouder ACM heeft gewaarschuwd dat netbeheerders niet alle geplande investeringen op tijd zullen uitvoeren.\n\nNetbeheerders antwoorden met standaardstations en -aansluitingen, raamovereenkomsten, prefab en modulaire bouw, eigen monteurs opleiden, en digitaal plannen. Maatschappelijk prioriteren, de regels over welke aansluitaanvragen voorgaan, staat in Netbedrijf en assetmanagement.',
+            'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. De toezichthouder ACM heeft gewaarschuwd dat netbeheerders niet alle geplande investeringen op tijd zullen uitvoeren.\n\nNetbeheerders antwoorden met standaardstations en -aansluitingen, raamovereenkomsten, prefab en modulaire bouw, eigen monteurs opleiden, en digitaal plannen. Maatschappelijk prioriteren zijn aparte regels over welke aansluitaanvragen voorgaan.',
+          ],
+          why: [
+            'Geld koopt geen monteurs, engineers of vergunningen. Die komen uit een beperkte groep mensen en uit procedures die tijd kosten, dus het tempo ligt vast door wat die groep kan. Standaard, prefab en opleiden vergroten die capaciteit.',
+          ],
+          simpler: [
+            'Zie een veerboot: hoeveel passagiers er kunnen oversteken, hangt af van het aantal schepen en de kade, niet van hoeveel geld je hebt. Meer geld helpt pas als er ook meer schepen en kades komen.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -2142,6 +2624,12 @@ export default {
           teach: [
             'Ook materiaalkeuzes veranderen. Natuurlijke ester, een transformatorvloeistof van plantaardige olie, is biologisch afbreekbaar en heeft een brandpunt (fire point) boven 300 °C, dus veiliger bij gebouwen, en papier in ester veroudert langzamer. Het is duurder en gedraagt zich anders in de kou.\n\nReviseren van een grote onderstationtransformator, drogen, nieuwe pakkingen en oliebehandeling, kan tien jaar of meer toevoegen als het papier nog goed is (check de DP); bij hermetische distributietransformatoren loont het zelden.',
           ],
+          why: [
+            'Natuurlijke ester neemt vocht uit het papier op zonder zijn isolerend vermogen te verliezen, dus het papier veroudert langzamer. Het brandpunt ligt hoog, dus de olie vat niet snel vlam, en plantaardige olie breekt in de bodem af.',
+          ],
+          simpler: [
+            'Zie het verschil tussen bakolie die al bij lage temperatuur gaat roken en bakolie die veel heter kan worden zonder te branden. Natuurlijke ester lijkt op de olie die heter kan worden: veiliger naast een gebouw en milder voor de bodem als er iets lekt. Het is wel duurder en stroperiger in de kou.',
+          ],
           ask: ['r3'],
         },
         {
@@ -2149,6 +2637,12 @@ export default {
           title: 'Snelheid tegen kwaliteit',
           teach: [
             'Experts zijn het oneens over snelheid tegenover kwaliteit: snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren. Een ander debat: bouwen vóór de vraag uit, of wachten op vaste aanvragen en nieuwe congestie riskeren.\n\nEen scherpe vraag: “Welk deel van de vervangingen van volgend jaar is gebundeld met verzwaring, en wat zegt dat getal over onze planning?”',
+          ],
+          why: [
+            'Snel bouwen vraagt meer ploegen en dus minder ervaren mensen, en fouten in een mof of station verschijnen pas jaren later. Wie wacht op vaste aanvragen, bouwt te laat. Elke keuze ruilt het ene risico voor het andere.',
+          ],
+          simpler: [
+            'Zie een heg die je haastig knipt: het gaat snel, maar de scheve stukken zie je pas als de heg gegroeid is. Wacht je met knippen tot er klachten zijn, dan ben je te laat. Zo moet je afwegen tussen haast en zorgvuldigheid.',
           ],
           ask: ['r5'],
         },
