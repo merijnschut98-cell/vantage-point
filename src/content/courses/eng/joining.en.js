@@ -2314,7 +2314,7 @@ export default {
           id: 'overweld',
           title: 'Overwelding: the silent cost',
           teach: [
-            'Overwelding, making a weld bigger than the drawing asks, is the silent cost. The weld metal in a fillet weld grows with the throat squared: a slightly bigger throat therefore costs much more wire and time, and gives more heat and distortion. \n\n The questions you ask: what is our repair rate per product, what are the three biggest defects, what does one repair cost including gouging and retesting, and how much do we overweld?',
+            'Overwelding, making a weld bigger than the drawing asks, is the silent cost. The weld metal in a fillet weld grows with the throat squared: a slightly bigger throat therefore costs much more wire and time, and gives more heat and distortion.\n\nThe questions you ask: what is our repair rate per product, what are the three biggest defects, what does one repair cost including gouging and retesting, and how much do we overweld?',
           ],
           why: [
             'The cross-section of a fillet weld is a triangle, and a triangle with a larger throat grows in two directions. So the weld metal grows faster than the throat itself.',
@@ -2462,53 +2462,175 @@ export default {
     },
     {
       id: 'eng.joining.bolts',
-      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Table of property classes 8.8 and 10.9 with their tensile strength and yield strength in MPa.' }],
       gist: 'The strength class gives tensile strength (first number times 100) and yield strength; a bolt fails in the thread, so you use the stress area.',
       title: 'Bolts and nuts: what you see and what the numbers mean',
       pre: [
         {
           q: 'A bolt head is stamped 10.9. What does that tell you?',
-          options: ['The length in mm', 'The strength: tensile strength and yield strength', 'The tightening torque in Nm', 'The year it was made'],
+          options: [
+            'The length in mm',
+            'The strength: tensile strength and yield strength',
+            'The tightening torque in Nm',
+            'The year it was made',
+          ],
           answer: 'The strength: tensile strength and yield strength',
           why: '10 × 100 = 1,000 MPa tensile strength; 0.9 of that, 900 MPa, is the yield strength.',
         },
       ],
-      teach: [
-        'A bolted joint has three parts: the bolt with its head and thread, the nut, and usually a washer under the nut. If the bolt goes into a threaded hole in the part itself, it is called a screw.\n\nThe size is in the name. M10 × 1.5 × 40 is a metric thread 10 mm across, with a pitch of 1.5 mm, and 40 mm long. The pitch is the distance between two thread crests: how far the nut moves along per turn.',
-        'The head shows the property class, such as 8.8 or 10.9 (ISO 898-1). The first number times 100 is the tensile strength: the stress at which the bolt breaks, in MPa (newtons per mm²). The second is the ratio of yield strength to tensile strength; yield strength is where the bolt starts to stretch for good.\n\nSo 8.8: 800 MPa and 0.8 × 800 = 640 MPa. And 10.9: 1,000 MPa and 900 MPa. The nut has its own class, 8 or 10, which must match the bolt.',
-        'A bolt does not fail across its full diameter but in the thread, where there is less material. That is why engineers use the stress area: the cross-section the thread actually carries, taken from a table. For M10 it is 58 mm², for M12 84.3 mm².\n\nForce = stress × area. An M10 in class 8.8 yields at 640 × 58 = 37,100 N, about 37 kN: the weight of almost four tonnes.',
-        'How do you stop a nut working loose? The best answer is enough preload: the clamping force of the stretched bolt. On top of that there is thread locking, an adhesive that cures in the thread, and lock nuts with a plastic ring that resists turning. Split spring washers do not help in vibration tests.\n\nWatch the material and finish too: zinc-plated, black or stainless (A2-70, where 70 stands for 700 MPa) each need their own tightening torque.',
+      parts: [
+        {
+          id: 'names',
+          title: 'What a bolt’s name says',
+          teach: [
+            'A bolted joint has three parts: the bolt with its head and thread, the nut, and usually a washer under the nut. If the bolt goes into a threaded hole in the part itself, it is called a screw.\n\nThe size is in the name. M10 × 1.5 × 40 is a metric thread 10 mm across, with a pitch of 1.5 mm, and 40 mm long. The pitch is the distance between two thread crests: how far the nut moves along per turn.',
+          ],
+          why: [
+            'A metric thread has a fixed distance between the thread crests, the pitch. Turn the nut one revolution and it moves exactly that far, so the name fixes diameter, pitch and length.',
+          ],
+          simpler: [
+            'On a spiral staircase you climb a fixed height with every turn, however you walk. A thread works the same way: with every revolution the nut moves a fixed distance, the pitch. So the name of the bolt only needs to give the size and that distance.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'class',
+          title: 'The strength class on the head',
+          teach: [
+            'The head shows the property class, such as 8.8 or 10.9 (ISO 898-1). The first number times 100 is the tensile strength: the stress at which the bolt breaks, in MPa (newtons per mm²). The second is the ratio of yield strength to tensile strength; yield strength is where the bolt starts to stretch for good.\n\nSo 8.8: 800 MPa and 0.8 × 800 = 640 MPa. And 10.9: 1,000 MPa and 900 MPa. The nut has its own class, 8 or 10, which must match the bolt.',
+          ],
+          why: [
+            'The material and its heat treatment set two values: the tensile strength and the yield strength. The class puts those in two numbers on the head, so you do not have to measure.',
+          ],
+          simpler: [
+            'A paperclip that you bend a little springs back. Bend it further and it stays crooked: that is the yield strength. Bend it further still and it breaks: that is the tensile strength. The class on the head of a bolt gives those two limits.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.bolts.classes',
+              alt: 'Table of property classes 8.8 and 10.9 with their tensile strength and yield strength in MPa.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stress',
+          title: 'The stress area',
+          teach: [
+            'A bolt does not break across its full cross-section but in the thread, where there is less material. So engineers use the stress area: the cross-section the thread really carries, from a table.\n\nForce is stress times area. An M10 in class 8.8 starts to yield at about 37 kN: the weight of almost four tonnes.',
+          ],
+          why: [
+            'The thread has grooves, so there is less material there than in the smooth shank. A bolt fails at its weakest spot, so you use the cross-section of the thread and not that of the shank.',
+          ],
+          simpler: [
+            'A chocolate bar breaks along the grooves, where it is thinnest, and not in the thick piece beside it. A bolt likewise breaks in the thread, because there are grooves in the metal there. That is why you use the cross-section of the thread for the force.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'loose',
+          title: 'A nut that stays tight',
+          teach: [
+            'How do you stop a nut working loose? The best answer is enough preload: the clamping force of the stretched bolt. On top of that there is thread locking, an adhesive that cures in the thread, and lock nuts with a plastic ring that resists turning. Split spring washers do not help in vibration tests.\n\nWatch the material and finish too: zinc-plated, black or stainless (A2-70, where 70 stands for 700 MPa) each need their own tightening torque.',
+          ],
+          why: [
+            'Preload presses the parts together so hard that they cannot slip, and then the nut does not turn back. A spring washer does not supply that force, so it does not help; thread locker brakes the thread further.',
+          ],
+          simpler: [
+            'A clothes peg that clamps hard on your flannel does not slide off, even when the line shakes. A nut stays put in the same way when the bolt clamps the parts together hard enough. A layer of glue in the thread brakes the turning further.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bin',
+          title: 'Bolts of the wrong class',
+          example: {
+            kind: 'worked',
+            text: 'A fitter finds M12 bolts stamped 8.8 in the bin, but the drawing asks for 10.9. How much does that matter? The 8.8 starts to yield at about 54 kN, the 10.9 only at about 76 kN.\n\nSo the 8.8 yields at well over two thirds of what the designer counted on. Tightened to the torque for 10.9, it may stretch for good. Conclusion: keep bolts separate by class in the stores, and check the class on the head at first-off inspection, the check on the first part of a run.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A fitter finds M12 bolts stamped 8.8 in the bin, but the drawing asks for 10.9. How much does that matter? The stress area of M12 is 84.3 mm².\n\n8.8: yield strength 640 MPa, so 640 × 84.3 = 53,950 N, about 54 kN. 10.9: yield strength 900 MPa, so 900 × 84.3 = 75,870 N, about 76 kN.\n\nSo the 8.8 yields at 54 / 76 = 71% of what the designer counted on. Tightened to the torque for 10.9, it may stretch for good. Conclusion: keep bolts separate by class in the stores, and check the class on the head at first-off inspection, the check on the first part of a run.',
-      },
       said: 'What fitters say: “Check the head: does it say 8.8 or 10.9? They look exactly alike, but the 10.9 can go a lot tighter.”',
       recall: [
         {
-          q: 'An M10 bolt has property class 10.9 and a stress area of 58 mm². At what force does it yield, in kN?',
-          number: 52.2,
-          tolerance: 0.5,
-          unit: 'kN',
-          why: 'Yield strength 0.9 × 1,000 = 900 MPa; 900 × 58 = 52,200 N = 52.2 kN.',
+          q: 'A drawing specifies bolts of strength class 12.9. Which tensile strength in MPa goes with that class?',
+          options: ['1,200 MPa', '129 MPa', '1,080 MPa', '120 MPa'],
+          answer: '1,200 MPa',
+          why: 'The first number times one hundred is the tensile strength, so twelve times one hundred is 1,200 MPa. The second number is about the yield strength.',
         },
         {
           q: 'What does M8 × 1.25 mean on a drawing?',
-          options: ['Property class 8, length 1.25 cm', '8 mm long, 1.25 mm thick', 'Metric thread 8 mm across with a pitch of 1.25 mm', 'Nut class 8, torque 1.25 Nm'],
-          answer: 'Metric thread 8 mm across with a pitch of 1.25 mm',
+          options: [
+            'Property class 8 and a length of 1.25 cm',
+            'A bolt 8 mm long and 1.25 mm thick',
+            'Metric thread of 8 mm with a pitch of 1.25 mm',
+            'Nut class 8 with a tightening torque of 1.25 Nm',
+          ],
+          answer: 'Metric thread of 8 mm with a pitch of 1.25 mm',
           why: 'M stands for metric, the number after it for the diameter, and after the times sign comes the pitch.',
         },
         {
           q: 'Why does an engineer use the stress area rather than the full cross-section of the bolt?',
-          options: ['Because the bolt fails in the thread, where there is less material', 'Because the head is weaker than the thread', 'Because the standard wants a safety factor', 'Because the nut carries the force'],
-          answer: 'Because the bolt fails in the thread, where there is less material',
+          options: [
+            'Because the bolt breaks in the thread, where there is less steel',
+            'Because the head of the bolt is weaker than the thread',
+            'Because the standard demands a safety factor on the bolt',
+            'Because the nut carries the force of the bolt',
+          ],
+          answer: 'Because the bolt breaks in the thread, where there is less steel',
           why: 'The thread has less cross-section than the shank; that is the weakest point.',
         },
         {
           q: 'What best keeps a nut in place under vibration?',
-          options: ['A split spring washer', 'Enough preload, possibly with thread locking', 'Tightening until the bolt yields', 'A second washer'],
-          answer: 'Enough preload, possibly with thread locking',
+          options: [
+            'A split spring washer under the nut',
+            'Enough preload, possibly with thread locker',
+            'Tightening until the bolt starts to yield',
+            'Adding a second washer under the nut',
+          ],
+          answer: 'Enough preload, possibly with thread locker',
           why: 'Preload stops the parts slipping; thread-locking adhesive adds to it. Spring washers do nothing in vibration tests.',
+        },
+        {
+          q: 'Which statements about the stress area of a bolt are true? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'It is larger than the cross-section of the smooth shank',
+            'It is listed in a table per thread size',
+            'It applies to the head of the bolt',
+            'It is the cross-section the thread really carries',
+          ],
+          answers: [
+            'It is listed in a table per thread size',
+            'It is the cross-section the thread really carries',
+          ],
+          why: 'The stress area is smaller than that of the shank and applies to the thread, where the bolt breaks. You look it up in a table per size.',
+        },
+        {
+          q: 'A drawing asks for class 10.9, but the stores only have bolts of class 8.8 of the same size. What is the best proposal?',
+          kind: 'best',
+          options: [
+            'Use the 8.8 at the torque for the 10.9',
+            'Do not use the 8.8 and order the right class',
+            'Use the 8.8 but tighten it to a lower torque',
+            'Put an extra washer under the 8.8',
+          ],
+          answer: 'Do not use the 8.8 and order the right class',
+          close: 'Use the 8.8 but tighten it to a lower torque',
+          why: 'The designer counted on the stronger bolt. An 8.8 can stretch for good at the torque for 10.9, and at a lower torque you do not reach the calculated clamp force, so you order the right class.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Pitch', 'The distance between two thread crests'],
+            ['Tensile strength', 'The stress at which the bolt breaks'],
+            ['Yield strength', 'The stress at which the bolt stretches for good'],
+            ['Stress area', 'The cross-section the thread really carries'],
+          ],
+          why: 'The pitch is the distance between thread crests, the tensile strength is where the bolt breaks and the yield strength where it stretches for good. The stress area is what the thread really carries.',
         },
       ],
       situation: {
@@ -2523,11 +2645,26 @@ export default {
       },
       sayIt: 'Explain to a new fitter in 60 seconds what M10 × 1.5 and 8.8 on a bolt mean.',
       terms: [
-        { term: 'Property class', def: 'Code on the head, such as 8.8 or 10.9: first number × 100 is the tensile strength in MPa, the second the yield-to-tensile ratio.' },
-        { term: 'Pitch', def: 'Distance between two thread crests; how far the nut moves per turn.' },
-        { term: 'Yield strength', def: 'The stress at which a bolt starts to stretch for good; 640 MPa for 8.8.' },
-        { term: 'Stress area', def: 'The cross-section the thread actually carries, from a table; 58 mm² for M10.' },
-        { term: 'Thread locking', def: 'Adhesive that cures in the thread and stops the nut working loose.' },
+        {
+          term: 'Property class',
+          def: 'Code on the head, such as 8.8 or 10.9: first number × 100 is the tensile strength in MPa, the second the yield-to-tensile ratio.',
+        },
+        {
+          term: 'Pitch',
+          def: 'Distance between two thread crests; how far the nut moves per turn.',
+        },
+        {
+          term: 'Yield strength',
+          def: 'The stress at which a bolt starts to stretch for good; 640 MPa for 8.8.',
+        },
+        {
+          term: 'Stress area',
+          def: 'The cross-section the thread actually carries, from a table; 58 mm² for M10.',
+        },
+        {
+          term: 'Thread locking',
+          def: 'Adhesive that cures in the thread and stops the nut working loose.',
+        },
       ],
     },
     {
@@ -2544,17 +2681,88 @@ export default {
           why: 'Roughly half is lost to friction under the head and about 40% to friction in the thread.',
         },
       ],
-      teach: [
-        'A bolt works like a stiff spring: tightening the nut stretches the bolt a fraction of a millimetre, and that tension, the preload, clamps the parts together. Preload, also called clamp load, is what holds the joint, not torque.\n\nTorque is the turning force on the wrench, in Nm (newton-metres): 50 Nm is a push of 200 N, about 20 kg, on a wrench 25 cm long.',
-        'An M10 bolt has a metric thread 10 mm across. Grade 8.8, stamped on the head, means a tensile strength, the stress at which it breaks, of 800 MPa (newtons per mm²) and a yield point, where it starts to stretch for good, at 80% of that: 640 MPa.\n\nWith normal friction, about 49 Nm of torque gives an M10 8.8 bolt about 25 kN of preload: roughly the weight of 2.5 tonnes. It yields at about 37 kN.',
-        'Torque is only an indirect measure. Roughly 50% goes into friction under the head, 40% into friction in the thread, and only 10% into stretching the bolt.\n\nChange the friction with oil, a different coating, dirt or rust, and the same torque gives 25 to 30% more or less preload. An oiled bolt tightened to a dry torque can be stretched past its yield point. Even in good conditions, torque control typically scatters preload by about ±25%.',
-        'Tools: click wrenches for hand work, pulse tools (air tools that tighten in short bursts) and nutrunners: electric spindles that control and record torque and angle. In car assembly, results for safety joints like wheels and brakes are stored per car.\n\nTorque-angle tightening, a low torque that pulls the parts together and then a fixed extra angle, is more accurate. Audits check breakaway torque, the torque at which a tightened bolt starts to turn further, with a calibrated (regularly checked) wrench, or use paint marks across bolt and part.',
-        'Why bolts loosen: vibration that lets the joint slip sideways, which turns the nut back; settling, where rough surfaces or paint under the head flatten and preload is lost; and too little preload to begin with.\n\nRemedies: the right preload, longer bolts (they stretch more, so settling costs less), heads with a wide flange, no paint in the joint. Split spring washers do not help in vibration tests; thread-locking adhesive does. A good question: what preload do we need, and how do we know we get it?',
+      parts: [
+        {
+          id: 'preload',
+          title: 'Preload holds the parts',
+          teach: [
+            'A bolt works like a stiff spring: tightening the nut stretches the bolt a fraction of a millimetre, and that tension, the preload, clamps the parts together. Preload, also called clamp load, is what holds the joint, not torque.\n\nTorque is the turning force on the wrench, in Nm (newton-metres): 50 Nm is a push of 200 N, about 20 kg, on a wrench 25 cm long.',
+          ],
+          why: [
+            'Tightening stretches the bolt a fraction, and that stretched bolt pulls the parts together like a spring. That clamp force holds the joint together, the torque is only the turning force on the wrench.',
+          ],
+          simpler: [
+            'A rubber band around a bundle of pens stretches a little and so holds the bundle together. A bolt works that way: tightening stretches it and that pulls the parts together. The stretch counts, not how hard you pulled on the wrench.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'class',
+          title: 'An M10 and its limits',
+          teach: [
+            'An M10 bolt has a metric thread 10 mm across. Grade 8.8, stamped on the head, means a tensile strength, the stress at which it breaks, of 800 MPa (newtons per mm²) and a yield point, where it starts to stretch for good, at 80% of that: 640 MPa.\n\nWith normal friction, about 49 Nm of torque gives an M10 8.8 bolt about 25 kN of preload: roughly the weight of 2.5 tonnes. It yields at about 37 kN.',
+          ],
+          why: [
+            'The strength class says how much stress the bolt can take, and that fixes how much preload is safe. You stay well below the yield point, otherwise the bolt stretches for good and loses clamp force.',
+          ],
+          simpler: [
+            'On a lifting sling the maximum load you may lift is printed, and you stay well below it. On the head of a bolt the class is printed in the same way, saying how much stress it can take, and you keep the preload well below that.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'friction',
+          title: 'Friction eats the torque',
+          teach: [
+            'Torque is only an indirect measure. Roughly 50% goes into friction under the head, 40% into friction in the thread, and only 10% into stretching the bolt.\n\nChange the friction with oil, a different coating, dirt or rust, and the same torque gives 25 to 30% more or less preload. An oiled bolt tightened to a dry torque can be stretched past its yield point. Even in good conditions, torque control typically scatters preload by about ±25%.',
+          ],
+          why: [
+            'Thread and head face slide along each other, and that friction eats most of the torque. If the friction changes through oil, coating or rust, more or less is left for the preload.',
+          ],
+          simpler: [
+            'You push hard on a door with rusty hinges, but it hardly moves: nearly all the force goes into friction. A bolt works that way: most of the torque disappears in friction, and what is left makes the preload.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'tools',
+          title: 'Tools and checks',
+          teach: [
+            'Tools: click wrenches for hand work, pulse tools (air tools that tighten in short bursts) and nutrunners: electric spindles that control and record torque and angle. In car assembly, results for safety joints like wheels and brakes are stored per car.\n\nTorque-angle tightening, a low torque that pulls the parts together and then a fixed extra angle, is more accurate. Audits check breakaway torque, the torque at which a tightened bolt starts to turn further, with a calibrated (regularly checked) wrench, or use paint marks across bolt and part.',
+          ],
+          why: [
+            'A nutrunner measures torque and angle and records them, so you can see afterwards whether a joint was tightened well. The breakaway torque shows what clamp force is really there.',
+          ],
+          simpler: [
+            'A kitchen scale shows how much flour you really weighed, instead of scooping by eye. A calibrated wrench or nutrunner shows in the same way how well a bolt was tightened, and it keeps the result.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'loosen',
+          title: 'Why bolts come loose',
+          teach: [
+            'Why bolts loosen: vibration that lets the joint slip sideways, which turns the nut back; settling, where rough surfaces or paint under the head flatten and preload is lost; and too little preload to begin with.\n\nRemedies: the right preload, longer bolts (they stretch more, so settling costs less), heads with a wide flange, no paint in the joint. Split spring washers do not help in vibration tests; thread-locking adhesive does. A good question: what preload do we need, and how do we know we get it?',
+          ],
+          why: [
+            'Vibration makes the parts slip sideways, and with too little preload the nut then turns back. Settlement slackens the bolt as rough surfaces or paint are pressed flat, and a longer bolt stretches more, so it loses less.',
+          ],
+          simpler: [
+            'A cushion in a sofa sinks in after much use and the sofa then feels looser. A bolted joint loses preload in the same way when rough surfaces or paint under the head are pressed flat. You notice it least when the bolt is long and gives a lot.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'audit',
+          title: 'A loose seat frame',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A car seat frame is fixed with four M10 bolts; the torque set on the nutrunner is 50 Nm ±10%. The shift audit measures breakaway torque on five cars: 53, 52, 31, 54 and 52 Nm. Breakaway normally reads close to the tightening torque, often a little above, so 31 is a problem.\n\nThe nutrunner log shows four OK results for that car, but two of them on the same bolt: the operator hit an already tightened bolt again, which reads OK instantly, and the fourth bolt was only tightened by feel with an ordinary hand wrench.\n\nThe fix: position control on the tool, so it counts each bolt location only once.',
+          },
+          ask: ['r7', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A car seat frame is fixed with four M10 bolts; the torque set on the nutrunner is 50 Nm ±10%. The shift audit measures breakaway torque on five cars: 53, 52, 31, 54 and 52 Nm. Breakaway normally reads close to the tightening torque, often a little above, so 31 is a problem.\n\nThe nutrunner log shows four OK results for that car, but two of them on the same bolt: the operator hit an already tightened bolt again, which reads OK instantly, and the fourth bolt was only tightened by feel with an ordinary hand wrench.\n\nThe fix: position control on the tool, so it counts each bolt location only once.',
-      },
       said: 'What engineers say: “The tool says fifty newton-metre, fine, but what’s the clamp load, the actual preload? Somebody oiled those bolts, so we’re way over.”',
       recall: [
         {
@@ -2566,21 +2774,96 @@ export default {
         },
         {
           q: 'Where does most of the tightening torque go?',
-          options: ['Into friction under the head and in the thread', 'Into stretching the bolt', 'Into heating the tool', 'Into bending the part'],
-          answer: 'Into friction under the head and in the thread',
+          options: [
+            'Into friction under the head and thread',
+            'Into stretching the bolt and the parts',
+            'Into heating up the tool and the bolt',
+            'Into bending the clamped part itself',
+          ],
+          answer: 'Into friction under the head and thread',
           why: 'Around 90% is friction; only about 10% creates preload.',
         },
         {
           q: 'Why do bolted joints loosen under vibration?',
-          options: ['The bolt metal gets tired', 'Sideways slip in the joint turns the nut back', 'Lock washers wear out', 'Torque wrenches lose calibration'],
-          answer: 'Sideways slip in the joint turns the nut back',
+          options: [
+            'The metal of the bolt gets tired',
+            'Sideways slip turns the nut back',
+            'The lock washers under the nut wear out',
+            'Torque wrenches lose calibration',
+          ],
+          answer: 'Sideways slip turns the nut back',
           why: 'Sideways slip lets the thread rotate loose when the preload is too low to stop it.',
         },
         {
           q: 'Technicians oil bolts that should be tightened dry, and tighten them to the dry torque. What happens?',
-          options: ['Preload drops', 'Preload rises, possibly overloading the bolt', 'Nothing changes', 'The bolts will loosen sooner'],
-          answer: 'Preload rises, possibly overloading the bolt',
+          options: [
+            'Preload drops, because the oil slips away',
+            'Preload rises, sometimes above the yield point',
+            'Nothing changes, because the torque is equal',
+            'The bolts come loose sooner because of the oil',
+          ],
+          answer: 'Preload rises, sometimes above the yield point',
           why: 'Less friction means more of the torque turns into stretch.',
+        },
+        {
+          q: 'Which quantity actually clamps the parts of a bolted joint together?',
+          options: [
+            'The tightening torque on the wrench',
+            'The strength class on the head of the bolt',
+            'The preload of the stretched bolt',
+            'The friction under the head of the bolt',
+          ],
+          answer: 'The preload of the stretched bolt',
+          why: 'The stretched bolt acts as a spring and pulls the parts together: that is the preload. The torque is only an indirect measure of it.',
+        },
+        {
+          q: 'Why is an M10 bolt of class 8.8 preloaded to well below its yield point?',
+          options: [
+            'Otherwise the nut no longer fits on the thread',
+            'Otherwise it stretches for good and loses clamp force',
+            'Otherwise the wrench gets too heavy to handle',
+            'Otherwise the class on the head can no longer be read',
+          ],
+          answer: 'Otherwise it stretches for good and loses clamp force',
+          why: 'Past the yield point the bolt stays longer, so it no longer pulls the parts together as hard. You stay well below it to also absorb the scatter of tightening.',
+        },
+        {
+          q: 'What belongs to a good assurance of tightening quality? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Putting a spring washer under the nut',
+            'Using a calibrated wrench',
+            'Measuring the breakaway torque at an audit',
+            'Tightening an oiled bolt to the dry torque',
+          ],
+          answers: ['Using a calibrated wrench', 'Measuring the breakaway torque at an audit'],
+          why: 'A calibrated wrench and an audit of the breakaway torque show what clamp force is there. A spring washer does not help in vibration, and an oiled bolt at the dry torque gets too tight.',
+        },
+        {
+          q: 'After a change on the line the nutrunner reports OK everywhere, but wheel bolts sometimes turn loose. What is the best first proposal?',
+          kind: 'best',
+          options: [
+            'Introduce position control and a breakaway audit',
+            'Tighten the wheel bolts to a higher torque',
+            'Replace the nutrunners with ordinary hand wrenches',
+            'Glue the bolts in with thread locker',
+          ],
+          answer: 'Introduce position control and a breakaway audit',
+          close: 'Tighten the wheel bolts to a higher torque',
+          why: 'An OK from the nutrunner says nothing if a position is counted twice or not at all. The audit measures the clamp force that is really there, and position control counts each bolt exactly once.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each cause to the effect.',
+          kind: 'match',
+          pairs: [
+            ['Oil on the thread', 'More preload at the same torque'],
+            ['Rust on the thread', 'Less preload at the same torque'],
+            ['Settlement', 'Preload that slowly sinks away'],
+            ['Sideways slip', 'The nut turns back'],
+          ],
+          why: 'Oil lowers the friction and gives more preload, rust raises the friction and gives less. Settlement lets preload sink away and sideways slip turns the nut back.',
         },
       ],
       situation: {
@@ -2595,66 +2878,205 @@ export default {
       },
       sayIt: 'Explain to an assembly team leader in 60 seconds why torque is not the same as clamping force.',
       terms: [
-        { term: 'Preload', def: 'The tension in a tightened bolt that clamps the joint; also called clamp load.' },
-        { term: 'Torque', def: 'Turning force on the wrench, force × lever arm, in Nm.' },
-        { term: 'Nutrunner', def: 'Electric tightening spindle that controls and records torque and angle per bolt.' },
-        { term: 'Torque-angle', def: 'Tightening to a low torque that just pulls the parts together, then turning a fixed extra angle.' },
-        { term: 'Breakaway torque', def: 'Torque needed to start turning an already tightened bolt; used in audits.' },
-        { term: 'Settling', def: 'Loss of preload as rough surfaces or paint under the head flatten.' },
+        {
+          term: 'Preload',
+          def: 'The tension in a tightened bolt that clamps the joint; also called clamp load.',
+        },
+        {
+          term: 'Torque',
+          def: 'Turning force on the wrench, force × lever arm, in Nm.',
+        },
+        {
+          term: 'Nutrunner',
+          def: 'Electric tightening spindle that controls and records torque and angle per bolt.',
+        },
+        {
+          term: 'Torque-angle',
+          def: 'Tightening to a low torque that just pulls the parts together, then turning a fixed extra angle.',
+        },
+        {
+          term: 'Breakaway torque',
+          def: 'Torque needed to start turning an already tightened bolt; used in audits.',
+        },
+        {
+          term: 'Settling',
+          def: 'Loss of preload as rough surfaces or paint under the head flatten.',
+        },
       ],
     },
     {
       id: 'eng.joining.tightening',
-      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Table of the tightening factor per method: torque with estimated friction, torque with measured friction and torque-angle.' }],
       gist: 'The more indirect the tightening method, the larger the spread in preload; the tightening factor is the highest preload divided by the lowest.',
       title: 'Tightening methods and preload scatter',
       pre: [
         {
           q: 'Which tightening method gives the smallest scatter in preload?',
-          options: ['Torque with a click wrench', 'An impact wrench', 'By feel', 'Angle-controlled or yield-controlled'],
+          options: [
+            'Torque with a click wrench',
+            'An impact wrench',
+            'By feel',
+            'Angle-controlled or yield-controlled',
+          ],
           answer: 'Angle-controlled or yield-controlled',
           why: 'VDI 2230 gives a tightening factor of 1.4 to 1.6 for torque control and 1.2 to 1.4 for angle and yield control. Lower means less scatter.',
         },
       ],
-      teach: [
-        'Preload, the clamping force in the bolt, is almost never measured directly. You control something else: torque, angle, the yield point or the stretch of the bolt. The more indirect the measure, the bigger the scatter.\n\nVDI 2230, the German guideline for bolt calculations, captures that scatter in one number: the tightening factor αA, the highest divided by the lowest preload a method can give. Torque control with measured friction: 1.4 to 1.6, about ±17 to ±23%. With estimated friction: 1.6 to 2.0.',
-        'Torque-angle, first a low torque and then a fixed extra angle, reaches a tightening factor of 1.2 to 1.4. The angle is a measure of stretch: with a 1.5 mm pitch, a quarter turn moves the nut 0.375 mm. That is shared between stretching the bolt and compressing the parts; friction only counts for part of it.\n\nOften the bolt is turned past its yield point this way. That gives a flat, predictable preload, but such a bolt usually may not be reused. Think of cylinder head bolts.',
-        'In yield-controlled tightening the nutrunner measures torque and angle together and stops as soon as the curve bends over: the sign that the bolt starts to yield. Also a tightening factor of 1.2 to 1.4.\n\nThe most accurate method measures bolt elongation itself: an ultrasonic gauge sends sound through the bolt and measures how much longer it gets. It is expensive and slow, so it is used for critical joints and to validate a torque specification.',
-        'Why this matters: the designer needs the lowest preload to keep the joint closed, while the bolt must survive the highest. The highest is the tightening factor times the lowest. A crude method therefore forces a thicker or stronger bolt.\n\nWith torque control, the coefficient of friction µ matters most: how easily thread and head slide. Ask which µ the specification assumes, and whether the bolt coating really gives that value.',
+      parts: [
+        {
+          id: 'spread',
+          title: 'The more indirect, the more scatter',
+          teach: [
+            'Preload, the clamping force in the bolt, is almost never measured directly. You control something else: torque, angle, the yield point or the stretch of the bolt. The more indirect the measure, the bigger the scatter.\n\nVDI 2230, the German guideline for bolt calculations, captures that scatter in one number: the tightening factor αA, the highest divided by the lowest preload a method can give. Torque control with measured friction: 1.4 to 1.6, about ±17 to ±23%. With estimated friction: 1.6 to 2.0.',
+          ],
+          why: [
+            'Torque, angle and stretch are derived from the clamp force, and friction and size differ per bolt. The more indirect the measure, the more those differences count, and that is shown in one number: the tightening factor.',
+          ],
+          simpler: [
+            'How much water you pour into a pan by eye differs each time. With a measuring jug it differs much less. In the same way an indirect measure of preload gives a lot of scatter and a direct one little.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.tightening.factors',
+              alt: 'Table of the tightening factor per method: torque with estimated friction, torque with measured friction and torque-angle.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'angle',
+          title: 'Torque-angle and reuse',
+          teach: [
+            'Torque-angle, first a low torque and then a fixed extra angle, reaches a tightening factor of 1.2 to 1.4. The angle is a measure of stretch: with a 1.5 mm pitch, a quarter turn moves the nut 0.375 mm. That is shared between stretching the bolt and compressing the parts; friction only counts for part of it.\n\nOften the bolt is turned past its yield point this way. That gives a flat, predictable preload, but such a bolt usually may not be reused. Think of cylinder head bolts.',
+          ],
+          why: [
+            'A quarter turn moves the nut a fixed distance, and that distance stretches the bolt and compresses the parts. The angle therefore gives the stretch, and friction only counts in part.',
+          ],
+          simpler: [
+            'With a corkscrew you turn a set number of turns and know how deep it sits, whatever the cork does. In the same way a fixed angle gives the nut a fixed movement, so a fixed stretch of the bolt, largely regardless of the friction.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'yield',
+          title: 'Yield control and measuring stretch',
+          teach: [
+            'In yield-controlled tightening the nutrunner measures torque and angle together and stops as soon as the curve bends over: the sign that the bolt starts to yield. Also a tightening factor of 1.2 to 1.4.\n\nThe most accurate method measures bolt elongation itself: an ultrasonic gauge sends sound through the bolt and measures how much longer it gets. It is expensive and slow, so it is used for critical joints and to validate a torque specification.',
+          ],
+          why: [
+            'As long as steel is elastic, the torque rises in proportion to the angle. When the bolt starts to yield, that line bends over, and that is a fixed point in the stretch that does not depend on friction.',
+          ],
+          simpler: [
+            'A guitar string that you tune gets tighter and tighter. If you feel it suddenly go slack, it is going too far. A nutrunner stops at that moment, because the curve of torque and angle bends over. Expensive but accurate is measuring the stretch itself, with sound through the bolt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'why',
+          title: 'Why scatter costs a thicker bolt',
+          teach: [
+            'Why this matters: the designer needs the lowest preload to keep the joint closed, while the bolt must survive the highest. The highest is the tightening factor times the lowest. A crude method therefore forces a thicker or stronger bolt.\n\nWith torque control, the coefficient of friction µ matters most: how easily thread and head slide. Ask which µ the specification assumes, and whether the bolt coating really gives that value.',
+          ],
+          why: [
+            'The designer needs the lowest preload to keep the joint closed, while the bolt has to survive the highest. The larger the scatter, the further apart those two are and the stronger the bolt must be.',
+          ],
+          simpler: [
+            'A ladder has to carry the heaviest handyman, not an average person. If you do not know the handymen’s weights precisely, you buy a sturdier ladder. A coarse tightening method likewise forces a stronger bolt, because the highest preload can lie far above the lowest.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flange',
+          title: 'A flange with estimated friction',
+          example: {
+            kind: 'faded',
+            text: 'A flange with M12 bolts in 10.9 needs at least 30 kN of preload per bolt to stay sealed, according to the calculation. Assume the bolt may take at most 50 kN during tightening, a value from the same calculation.\n\nToday the line tightens on torque with friction taken from a table: tightening factor 1.8. The proposal is to measure the friction on the real bolts and flanges: tightening factor 1.4.',
+            ask: 'What is the highest preload in each case, and does it stay under 50 kN?',
+            reveal: 'Estimated: 1.8 × 30 = 54 kN, above 50 kN. The bolt may be overloaded, or the designer must go to a bigger bolt. Measured: 1.4 × 30 = 42 kN, well below. A friction test costs a few days of testing, and here it saves a bolt size.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A flange with M12 bolts in 10.9 needs at least 30 kN of preload per bolt to stay sealed, according to the calculation. Assume the bolt may take at most 50 kN during tightening, a value from the same calculation.\n\nToday the line tightens on torque with friction taken from a table: tightening factor 1.8. The proposal is to measure the friction on the real bolts and flanges: tightening factor 1.4.',
-        ask: 'What is the highest preload in each case, and does it stay under 50 kN?',
-        reveal: 'Estimated: 1.8 × 30 = 54 kN, above 50 kN. The bolt may be overloaded, or the designer must go to a bigger bolt. Measured: 1.4 × 30 = 42 kN, well below. The scatter is then ±(1.4 − 1) / (1.4 + 1) = ±17%. A friction test costs a few days of testing, and here it saves a bolt size.',
-      },
       said: 'What engineers say: “As long as we tighten on torque with an estimated mu, there’s a factor 1.8 between low and high. Measure the friction on the real bolts and we can keep the M12.”',
       recall: [
         {
-          q: 'A joint needs at least 20 kN of preload. The tightening method has a tightening factor of 1.6. What highest preload must the bolt be able to take, in kN?',
-          number: 32,
-          tolerance: 0.3,
-          unit: 'kN',
-          why: '1.6 × 20 = 32 kN.',
+          q: 'A tightening method has a tightening factor of 1.6. How does the highest preload relate to the lowest preload the method can give?',
+          options: [
+            'The highest is sixty percent higher than the lowest',
+            'The highest is sixteen percent higher than the lowest',
+            'The lowest is sixty percent higher than the highest',
+            'The highest lies sixty percent below the lowest',
+          ],
+          answer: 'The highest is sixty percent higher than the lowest',
+          why: 'The tightening factor is the highest preload divided by the lowest. A factor of 1.6 therefore means that the highest lies sixty percent above the lowest.',
         },
         {
-          q: 'The pitch is 1.25 mm. How far does the nut move with an extra angle of 180 degrees, in mm?',
-          number: 0.625,
-          tolerance: 0.01,
-          unit: 'mm',
-          why: '180 degrees is half a turn: 0.5 × 1.25 = 0.625 mm.',
+          q: 'Why is the angle a measure of the stretch of the bolt in torque-angle tightening?',
+          options: [
+            'The angle measures how warm the thread gets from friction',
+            'The nut moves a fixed distance per degree, and that stretches the bolt',
+            'The angle is a direct signal of the friction in the thread',
+            'The pitch changes as the angle gets larger',
+          ],
+          answer: 'The nut moves a fixed distance per degree, and that stretches the bolt',
+          why: 'The pitch fixes how far the nut moves per revolution. That distance is shared between stretching the bolt and compressing the parts, so the angle gives the stretch.',
         },
         {
           q: 'Why may a bolt that was tightened past its yield point usually not be reused?',
-          options: ['It is permanently stretched; yielding again makes it longer and weaker', 'The coating has worn off', 'The head is deformed', 'The standard forbids reusing any bolt'],
-          answer: 'It is permanently stretched; yielding again makes it longer and weaker',
+          options: [
+            'The thread of the nut is damaged by the tightening',
+            'The head of the bolt is pressed in too far',
+            'The coating of the bolt has worn off',
+            'It is permanently stretched, so weaker if it yields again',
+          ],
+          answer: 'It is permanently stretched, so weaker if it yields again',
           why: 'Each time it yields it uses up stretch reserve; after a few times it breaks.',
         },
         {
-          q: 'A client wants less scatter in preload without new tools. What is the first step?',
-          options: ['Raise the torque by 20%', 'Measure and record the friction on the real bolts and parts', 'Add spring washers', 'Use an impact wrench'],
-          answer: 'Measure and record the friction on the real bolts and parts',
-          why: 'With measured instead of estimated friction, the tightening factor for torque control drops from 1.6–2.0 to 1.4–1.6.',
+          q: 'In torque tightening the preload differs from bolt to bolt. Which quantity determines that difference most?',
+          options: [
+            'The length of the wrench you turn with',
+            'The friction coefficient of thread and head',
+            'The colour of the coating on the bolt',
+            'The ambient temperature around the bolt',
+          ],
+          answer: 'The friction coefficient of thread and head',
+          why: 'Most of the torque goes into friction, so a difference in friction gives the largest difference in preload. That is why you ask which friction coefficient the specification assumes.',
+        },
+        {
+          q: 'Which tightening methods give less scatter than torque with estimated friction? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'Tightening with an impact wrench',
+            'Torque-angle tightening',
+            'Tightening by feel',
+            'Yield-controlled tightening',
+          ],
+          answers: ['Torque-angle tightening', 'Yield-controlled tightening'],
+          why: 'Torque-angle and yield-controlled tightening steer on stretch and depend less on friction. An impact wrench and feel are coarser than torque with estimated friction.',
+        },
+        {
+          q: 'A designer wants to make the same joint with a smaller bolt. What must the tightening method do for that?',
+          options: [
+            'Reduce the scatter, closer to the lowest preload',
+            'Raise the torque, so the lowest preload rises',
+            'Tighten the bolt with a heavier wrench',
+            'Increase the friction with an extra layer of rust',
+          ],
+          answer: 'Reduce the scatter, closer to the lowest preload',
+          why: 'A smaller bolt can take a lower highest preload. Only if the highest lies close to the lowest does the lowest stay high enough to keep the joint closed.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each tightening method to its characteristic.',
+          kind: 'match',
+          pairs: [
+            ['Torque with estimated friction', 'The largest scatter of the four'],
+            ['Torque-angle', 'Smaller scatter, often past the yield point'],
+            ['Yield-controlled', 'Stops as soon as the curve bends over'],
+            ['Measuring stretch with ultrasonic', 'Most accurate, but expensive and slow'],
+          ],
+          why: 'Torque with estimated friction is the coarsest, torque-angle is more accurate and often goes past the yield point. Yield-controlled stops at the bend and ultrasonic is the most accurate but expensive.',
         },
       ],
       situation: {
@@ -2669,11 +3091,26 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why the tightening method decides how big the bolts must be.',
       terms: [
-        { term: 'VDI 2230', def: 'German guideline for calculating bolted joints, step by step from clamp load to fatigue.' },
-        { term: 'Tightening factor', def: 'αA: highest divided by lowest preload a tightening method gives; 1.4 to 1.6 for torque control.' },
-        { term: 'Yield-controlled tightening', def: 'The nutrunner measures torque and angle and stops as soon as the bolt starts to yield.' },
-        { term: 'Bolt elongation', def: 'How much longer the bolt gets when tightened; measurable by ultrasound, the most direct measure of preload.' },
-        { term: 'Coefficient of friction', def: 'µ: how easily thread and head slide; with torque control it decides how much preload you get.' },
+        {
+          term: 'VDI 2230',
+          def: 'German guideline for calculating bolted joints, step by step from clamp load to fatigue.',
+        },
+        {
+          term: 'Tightening factor',
+          def: 'αA: highest divided by lowest preload a tightening method gives; 1.4 to 1.6 for torque control.',
+        },
+        {
+          term: 'Yield-controlled tightening',
+          def: 'The nutrunner measures torque and angle and stops as soon as the bolt starts to yield.',
+        },
+        {
+          term: 'Bolt elongation',
+          def: 'How much longer the bolt gets when tightened; measurable by ultrasound, the most direct measure of preload.',
+        },
+        {
+          term: 'Coefficient of friction',
+          def: 'µ: how easily thread and head slide; with torque control it decides how much preload you get.',
+        },
       ],
     },
     {
@@ -2684,50 +3121,172 @@ export default {
       pre: [
         {
           q: 'A preloaded bolted joint gets an external pulling force of 10 kN. How much of it ends up as extra load in the bolt?',
-          options: ['All 10 kN', 'None', 'A small part; the rest reduces the clamping force between the parts', 'Double, 20 kN'],
+          options: [
+            'All 10 kN',
+            'None',
+            'A small part; the rest reduces the clamping force between the parts',
+            'Double, 20 kN',
+          ],
           answer: 'A small part; the rest reduces the clamping force between the parts',
           why: 'Bolt and clamped parts act as two springs. The stiff parts take most of it by pressing on each other less.',
         },
       ],
-      teach: [
-        'A preloaded joint is a system of two springs: the bolt is stretched, the clamped parts are compressed. The joint diagram draws this: force against deformation, with a steep line for the stiff parts and a flatter line for the slimmer bolt.\n\nWhen an external pulling force is added, the bolt stretches a little further and the parts relax a little. How much each one takes depends on their stiffness.',
-        'The load factor Φ is the share of the external force that goes into the bolt as extra load: the stiffness of the bolt divided by the sum of both stiffnesses. The share (1 − Φ) reduces the clamping force.\n\nWith Φ = 0.2 and a 10 kN pull, the bolt gets 2 kN extra and the clamping force drops by 8 kN. What is left is the residual clamp load. It must stay above zero: if the parts open, the bolt sees the full alternating force.',
-        'Bolts nearly always break by fatigue: an alternating load grows a small crack in the first loaded thread under the nut. The thread can only take a small stress amplitude, half the swing between highest and lowest stress: a few tens of MPa, and it hardly rises with the property class.\n\nThat is why a low Φ is gold. A long, slim bolt with a large clamp length, the thickness it clamps together, stretches easily: it takes less of the alternating force and loses less preload through settling.',
-        'VDI 2230, the German calculation guideline, works this out step by step: required clamp load, settling, tightening factor, load factor, permissible preload and the fatigue check.\n\nWhat a manager weighs: a better tightening method costs tools and validation, a bigger bolt costs weight and space, and a stronger class does not help against fatigue. Class 12.9 can turn brittle from hydrogen after electroplating. Ask: what residual clamp load do we need, and what is the amplitude in the bolt?',
+      parts: [
+        {
+          id: 'springs',
+          title: 'Two springs in one joint',
+          teach: [
+            'A preloaded joint is a system of two springs: the bolt is stretched, the clamped parts are compressed. The joint diagram draws this: force against deformation, with a steep line for the stiff parts and a flatter line for the slimmer bolt.\n\nWhen an external pulling force is added, the bolt stretches a little further and the parts relax a little. How much each one takes depends on their stiffness.',
+          ],
+          why: [
+            'The bolt stretches and the parts are compressed: both are springs, but the parts are much stiffer. An external force is shared between those springs according to their stiffness.',
+          ],
+          simpler: [
+            'A clamp presses pieces of wood together: the bar of the clamp stretches a little, the wood is compressed. The bar and the wood both behave like a spring, and whatever comes on top is shared between them.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'phi',
+          title: 'The load factor Φ',
+          teach: [
+            'The load factor Φ is the share of the external force that goes into the bolt as extra load: the stiffness of the bolt divided by the sum of both stiffnesses. The share (1 − Φ) reduces the clamping force.\n\nWith Φ = 0.2 and a 10 kN pull, the bolt gets 2 kN extra and the clamping force drops by 8 kN. What is left is the residual clamp load. It must stay above zero: if the parts open, the bolt sees the full alternating force.',
+          ],
+          why: [
+            'Φ is the bolt stiffness divided by the total stiffness, so a slim bolt in stiff parts gets only a small part of the external force. The rest relieves the parts and lowers the clamp force.',
+          ],
+          simpler: [
+            'Under a heavy chest a stiff and a soft spring stand side by side: the stiff spring carries most. In the same way the bolt carries a small part of an extra force if it is softer than the parts, and the rest takes pressure off the parts.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Fatigue in the first thread',
+          teach: [
+            'Bolts nearly always break by fatigue: an alternating load grows a small crack in the first loaded thread under the nut. The thread can only take a small stress amplitude, half the swing between highest and lowest stress: a few tens of MPa, and it hardly rises with the property class.\n\nThat is why a low Φ is gold. A long, slim bolt with a large clamp length, the thickness it clamps together, stretches easily: it takes less of the alternating force and loses less preload through settling.',
+          ],
+          why: [
+            'With every change of force a small crack in the notch of the first loaded thread grows a little further. A lower amplitude makes the crack grow much slower, and a stronger class hardly changes that.',
+          ],
+          simpler: [
+            'If you fold a piece of cardboard back and forth along the same line again and again, it tears along the fold after a while, even though the cardboard is sturdy. A bolt breaks like that under alternating force, and a smaller swing lets it live much longer.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'manager',
+          title: 'What a manager weighs',
+          teach: [
+            'VDI 2230, the German calculation guideline, works this out step by step: required clamp load, settling, tightening factor, load factor, permissible preload and the fatigue check.\n\nWhat a manager weighs: a better tightening method costs tools and validation, a bigger bolt costs weight and space, and a stronger class does not help against fatigue. Class 12.9 can turn brittle from hydrogen after electroplating. Ask: what residual clamp load do we need, and what is the amplitude in the bolt?',
+          ],
+          why: [
+            'Each measure shifts something different: a better method costs tools, a bigger bolt costs weight and space. A stronger class raises the static strength, but the fatigue limit of the thread stays almost the same.',
+          ],
+          simpler: [
+            'Anyone who buys a heavier sleeping bag for a long trek carries more weight in the backpack. Every improvement to a bolt likewise costs something: tools, weight or space. A stronger class does not help against fatigue and can even turn brittle after galvanising.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mount',
+          title: 'An engine mount that stays closed',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'An engine mount hangs on four M10 bolts in 8.8. Per bolt: minimum preload 18.75 kN (25 kN minus 25% scatter), a pulling force that keeps alternating between 0 and 10 kN, and a load factor Φ = 0.2. The stress area is 58 mm². Assume the thread can take a stress amplitude of about 50 MPa.',
+            ask: 'Does the joint stay closed, and how big is the stress amplitude in the bolt?',
+            reveal: 'Loss of clamping force at 10 kN: (1 − 0.2) × 10 = 8 kN. Residual clamp load: 18.75 − 8 = 10.75 kN, so the joint stays closed. The extra bolt force alternates between 0 and 0.2 × 10 = 2 kN: an amplitude of 1 kN, and 1,000 / 58 = 17 MPa. Well below 50 MPa. If the joint opened up, the bolt would see the whole alternating force and the amplitude would be far larger.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An engine mount hangs on four M10 bolts in 8.8. Per bolt: minimum preload 18.75 kN (25 kN minus 25% scatter), a pulling force that keeps alternating between 0 and 10 kN, and a load factor Φ = 0.2. The stress area is 58 mm². Assume the thread can take a stress amplitude of about 50 MPa.',
-        ask: 'Does the joint stay closed, and how big is the stress amplitude in the bolt?',
-        reveal: 'Loss of clamping force at 10 kN: (1 − 0.2) × 10 = 8 kN. Residual clamp load: 18.75 − 8 = 10.75 kN, so the joint stays closed. The extra bolt force alternates between 0 and 0.2 × 10 = 2 kN: an amplitude of 1 kN, and 1,000 / 58 = 17 MPa. Well below 50 MPa. If the joint opened up, the bolt would see the whole alternating force and the amplitude would be far larger.',
-      },
       said: 'What engineers say: “As long as the joint stays closed, the bolt only sees a fifth of the alternating load. Once it opens up, it breaks in the first thread.”',
       recall: [
         {
-          q: 'A joint has Φ = 0.25 and gets an external pulling force of 12 kN. How many kN go into the bolt as extra load?',
-          number: 3,
-          tolerance: 0.05,
-          unit: 'kN',
-          why: '0.25 × 12 = 3 kN.',
+          q: 'In the joint diagram the line of the clamped parts is steeper than that of the bolt. What does that say about stiffness?',
+          options: [
+            'The bolt is stiffer than the parts',
+            'The bolt gets more preload than the parts',
+            'The parts are stiffer than the bolt',
+            'The parts are softer than the bolt',
+          ],
+          answer: 'The parts are stiffer than the bolt',
+          why: 'A steep line means much force for little deformation, so a stiff spring. The parts are stiff and the bolt stretches more easily.',
         },
         {
-          q: 'Minimum preload 20 kN, Φ = 0.25, external pulling force 12 kN. What is the residual clamp load, in kN?',
-          number: 11,
-          tolerance: 0.1,
-          unit: 'kN',
-          why: 'Loss of clamping force (1 − 0.25) × 12 = 9 kN; 20 − 9 = 11 kN.',
+          q: 'An external pulling force takes clamp force away between the parts. What must happen to the residual clamp force to limit fatigue?',
+          options: [
+            'Stay above zero, otherwise the parts open up',
+            'Become equal to the external pulling force',
+            'Become zero, so the bolt can stretch freely',
+            'Be as small as possible to spare the bolt',
+          ],
+          answer: 'Stay above zero, otherwise the parts open up',
+          why: 'As soon as the parts open, the bolt gets the whole alternating force instead of a small share. The amplitude jumps up and the fatigue crack grows fast.',
         },
         {
-          q: 'Why does a longer, slimmer bolt help against fatigue?',
-          options: ['It is stronger', 'It is less stiff, so it takes a smaller share of the alternating force', 'It has more threads', 'It is cheaper to replace'],
-          answer: 'It is less stiff, so it takes a smaller share of the alternating force',
+          q: 'Why does a longer and slimmer bolt help against fatigue of the joint?',
+          options: [
+            'It is stronger than a short, thick bolt of the same class',
+            'It is less stiff and takes a smaller share of the force',
+            'It has more threads under the nut than a short bolt',
+            'It is cheaper to replace after a failure in the thread',
+          ],
+          answer: 'It is less stiff and takes a smaller share of the force',
           why: 'Lower bolt stiffness gives a lower load factor Φ and so a smaller amplitude.',
         },
         {
-          q: 'Where does a fatigued bolt usually break?',
-          options: ['In the middle of the plain shank', 'In the nut itself', 'At the end beyond the nut', 'In the first loaded thread under the nut'],
+          q: 'At which place in the bolt does a fatigued bolt usually break under alternating load?',
+          options: [
+            'In the middle of the plain shank of the bolt',
+            'In the thread of the nut itself',
+            'At the end of the bolt beyond the nut',
+            'In the first loaded thread under the nut',
+          ],
           answer: 'In the first loaded thread under the nut',
           why: 'That is where the notch of the thread and the highest force come together.',
+        },
+        {
+          q: 'Which trade-offs belong to the design of a bolted joint? Pick all correct answers.',
+          kind: 'all',
+          options: [
+            'A stronger class helps against fatigue',
+            'A better tightening method costs tools and validation',
+            'A bigger bolt costs weight and space',
+            'Galvanising makes a bolt of class 12.9 stronger',
+          ],
+          answers: [
+            'A better tightening method costs tools and validation',
+            'A bigger bolt costs weight and space',
+          ],
+          why: 'A better method costs tools and validation, a bigger bolt weight and space. A stronger class does not help against fatigue and 12.9 can turn brittle after galvanising because of hydrogen.',
+        },
+        {
+          q: 'On a vibrating engine mount bolts break in the first thread after some time. What is the best first proposal?',
+          kind: 'best',
+          options: [
+            'Lower the load factor with a longer, slimmer bolt',
+            'Choose a bolt of a stronger class',
+            'Tighten the bolts extra hard until they yield',
+            'Put spring washers under the nuts',
+          ],
+          answer: 'Lower the load factor with a longer, slimmer bolt',
+          close: 'Choose a bolt of a stronger class',
+          why: 'Fatigue depends on the amplitude and not on the strength. A longer, slimmer bolt takes a smaller share of the alternating force, so the crack grows much slower.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its meaning.',
+          kind: 'match',
+          pairs: [
+            ['Load factor Φ', 'The part of the external force that goes extra into the bolt'],
+            ['Residual clamp load', 'What is left of the clamp force after the external force'],
+            ['Clamp length', 'The thickness the bolt clamps together'],
+            ['Stress amplitude', 'Half the swing between highest and lowest stress'],
+          ],
+          why: 'Φ is the part of the external force that goes into the bolt, the residual clamp load what is left, the clamp length what the bolt clamps together and the amplitude half the swing.',
         },
       ],
       situation: {
@@ -2742,11 +3301,26 @@ export default {
       },
       sayIt: 'Explain to a maintenance manager in 60 seconds why a stronger bolt does not always cure a fatigue failure.',
       terms: [
-        { term: 'Joint diagram', def: 'Force-deformation diagram for bolt and clamped parts; shows how an external force is shared.' },
-        { term: 'Load factor', def: 'Φ: share of an external force that goes into the bolt as extra load; bolt stiffness divided by the sum of both stiffnesses.' },
-        { term: 'Residual clamp load', def: 'The clamping force left between the parts under the external load; must stay above zero.' },
-        { term: 'Stress amplitude', def: 'Half the difference between highest and lowest stress under an alternating load; it drives fatigue.' },
-        { term: 'Clamp length', def: 'The total thickness a bolt clamps together; the larger it is, the slimmer and more flexible the bolt.' },
+        {
+          term: 'Joint diagram',
+          def: 'Force-deformation diagram for bolt and clamped parts; shows how an external force is shared.',
+        },
+        {
+          term: 'Load factor',
+          def: 'Φ: share of an external force that goes into the bolt as extra load; bolt stiffness divided by the sum of both stiffnesses.',
+        },
+        {
+          term: 'Residual clamp load',
+          def: 'The clamping force left between the parts under the external load; must stay above zero.',
+        },
+        {
+          term: 'Stress amplitude',
+          def: 'Half the difference between highest and lowest stress under an alternating load; it drives fatigue.',
+        },
+        {
+          term: 'Clamp length',
+          def: 'The total thickness a bolt clamps together; the larger it is, the slimmer and more flexible the bolt.',
+        },
       ],
     },
     {

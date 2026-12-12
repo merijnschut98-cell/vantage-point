@@ -52,10 +52,10 @@
     "echo": 5
   },
   "eng.joining": {
-    "length": 49,
-    "offtopic": 35,
-    "absolute": 18,
-    "shortstem": 9,
+    "length": 41,
+    "offtopic": 24,
+    "absolute": 17,
+    "shortstem": 5,
     "definition": 6
   },
   "eng.moulding": {

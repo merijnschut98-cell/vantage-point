@@ -2319,7 +2319,7 @@ export default {
           id: 'overweld',
           title: 'Overlassen: de stille kostenpost',
           teach: [
-            'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal in een hoeklas groeit met de keel in het kwadraat: een iets grotere keel kost dus veel meer draad en tijd, en geeft meer warmte en vervorming. \n\n De vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
+            'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal in een hoeklas groeit met de keel in het kwadraat: een iets grotere keel kost dus veel meer draad en tijd, en geeft meer warmte en vervorming.\n\nDe vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
           ],
           why: [
             'Het doorsnedeoppervlak van een hoeklas is een driehoek, en een driehoek met een grotere keel wordt in twee richtingen groter. Daarom groeit het lasmetaal sneller dan de keel zelf.',
@@ -2467,53 +2467,175 @@ export default {
     },
     {
       id: 'eng.joining.bolts',
-      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.' }],
       gist: 'De sterkteklasse geeft de treksterkte (eerste getal maal 100) en de vloeigrens; een bout bezwijkt in de draad, dus reken je met de spanningsdoorsnede.',
       title: 'Bouten en moeren: wat je ziet en wat de cijfers betekenen',
       pre: [
         {
           q: 'Op de kop van een bout staat 10.9. Wat zegt dat?',
-          options: ['De lengte in mm', 'De sterkte: treksterkte en vloeigrens', 'Het aanhaalmoment in Nm', 'Het productiejaar'],
+          options: [
+            'De lengte in mm',
+            'De sterkte: treksterkte en vloeigrens',
+            'Het aanhaalmoment in Nm',
+            'Het productiejaar',
+          ],
           answer: 'De sterkte: treksterkte en vloeigrens',
           why: '10 × 100 = 1.000 MPa treksterkte; 0,9 daarvan, 900 MPa, is de vloeigrens.',
         },
       ],
-      teach: [
-        'Een boutverbinding heeft drie delen: de bout met kop en schroefdraad, de moer, en meestal een sluitring (washer) onder de moer. Draai je de bout in een gat met schroefdraad in het onderdeel zelf, dan heet hij een tapbout (screw).\n\nDe maat staat in de naam. M10 × 1,5 × 40 is een metrische draad van 10 mm doorsnede, met een spoed van 1,5 mm, en 40 mm lang. De spoed is de afstand tussen twee draadtoppen: zoveel schuift de moer op per omwenteling.',
-        'Op de kop staat de sterkteklasse, bijvoorbeeld 8.8 of 10.9, volgens ISO 898-1. Het eerste getal maal 100 is de treksterkte: de spanning waarbij de bout breekt, in MPa (newton per mm²). Het tweede getal is de verhouding tussen vloeigrens en treksterkte. De vloeigrens is de spanning waarbij de bout blijvend gaat rekken.\n\nDus 8.8: 800 MPa en 0,8 × 800 = 640 MPa. En 10.9: 1.000 MPa en 900 MPa. De moer heeft een eigen klasse, 8 of 10, die bij de bout moet passen.',
-        'Een bout breekt niet over zijn volle doorsnede, maar in de schroefdraad, waar minder materiaal zit. Daarom rekenen engineers met de spanningsdoorsnede: de doorsnede die de draad werkelijk draagt, uit een tabel. Voor M10 is dat 58 mm², voor M12 84,3 mm².\n\nKracht = spanning × doorsnede. Een M10 in klasse 8.8 gaat vloeien bij 640 × 58 = 37.100 N, zo’n 37 kN: het gewicht van bijna vier ton.',
-        'Hoe voorkom je dat een moer losloopt? Het beste middel is genoeg voorspanning (preload): de klemkracht van de uitgerekte bout. Daarnaast is er schroefdraadborging, een lijm die in de draad uithardt, en zijn er borgmoeren (lock nuts) met een kunststof ring die tegen draaien remt. Veerringen helpen in trillingsproeven niet.\n\nLet ook op het materiaal en de afwerking: verzinkt, zwart of roestvast (A2-70, waarbij 70 voor 700 MPa staat) vragen elk een eigen aanhaalmoment.',
+      parts: [
+        {
+          id: 'names',
+          title: 'Wat de boutnaam zegt',
+          teach: [
+            'Een boutverbinding heeft drie delen: de bout met kop en schroefdraad, de moer, en meestal een sluitring (washer) onder de moer. Draai je de bout in een gat met schroefdraad in het onderdeel zelf, dan heet hij een tapbout (screw).\n\nDe maat staat in de naam. M10 × 1,5 × 40 is een metrische draad van 10 mm doorsnede, met een spoed van 1,5 mm, en 40 mm lang. De spoed is de afstand tussen twee draadtoppen: zoveel schuift de moer op per omwenteling.',
+          ],
+          why: [
+            'Een metrische draad heeft een vaste afstand tussen de draadtoppen, de spoed. Draai je de moer een omwenteling, dan schuift hij precies zo ver op, dus de naam legt doorsnede, spoed en lengte vast.',
+          ],
+          simpler: [
+            'Op een wenteltrap loop je bij elke ronde een vast stuk omhoog, hoe je ook loopt. Een schroefdraad werkt zo: bij elke omwenteling schuift de moer een vaste afstand op, de spoed. Daarom hoeft de naam van de bout alleen de maat en die afstand te noemen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'class',
+          title: 'De sterkteklasse op de kop',
+          teach: [
+            'Op de kop staat de sterkteklasse, bijvoorbeeld 8.8 of 10.9, volgens ISO 898-1. Het eerste getal maal 100 is de treksterkte: de spanning waarbij de bout breekt, in MPa (newton per mm²). Het tweede getal is de verhouding tussen vloeigrens en treksterkte. De vloeigrens is de spanning waarbij de bout blijvend gaat rekken.\n\nDus 8.8: 800 MPa en 0,8 × 800 = 640 MPa. En 10.9: 1.000 MPa en 900 MPa. De moer heeft een eigen klasse, 8 of 10, die bij de bout moet passen.',
+          ],
+          why: [
+            'Het materiaal en de warmtebehandeling bepalen twee waarden: de treksterkte en de vloeigrens. De klasse zet die in twee getallen op de kop, zodat je niet hoeft te meten.',
+          ],
+          simpler: [
+            'Een paperclip die je een klein beetje buigt, veert terug. Buig je verder, dan blijft hij krom: dat is de vloeigrens. Buig je nog verder, dan breekt hij: dat is de treksterkte. De klasse op de kop van een bout geeft die twee grenzen aan.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.bolts.classes',
+              alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stress',
+          title: 'De spanningsdoorsnede',
+          teach: [
+            'Een bout breekt niet over zijn volle doorsnede, maar in de schroefdraad, waar minder materiaal zit. Daarom rekenen engineers met de spanningsdoorsnede: de doorsnede die de draad werkelijk draagt, uit een tabel.\n\nKracht is spanning maal doorsnede. Een M10 in klasse 8.8 gaat vloeien bij zo’n 37 kN: het gewicht van bijna vier ton.',
+          ],
+          why: [
+            'In de schroefdraad zitten groeven, dus daar is minder materiaal dan in de gladde schacht. Een bout bezwijkt op de zwakste plek, dus je rekent met de doorsnede van de draad en niet met die van de schacht.',
+          ],
+          simpler: [
+            'Een reep chocola breekt langs de groeven, waar hij het dunst is, en niet in het dikke stuk ernaast. Een bout breekt zo ook in de draad, omdat daar groeven in het metaal zitten. Daarom gebruik je voor de kracht de doorsnede van de draad.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'loose',
+          title: 'Een moer die vast blijft zitten',
+          teach: [
+            'Hoe voorkom je dat een moer losloopt? Het beste middel is genoeg voorspanning (preload): de klemkracht van de uitgerekte bout. Daarnaast is er schroefdraadborging, een lijm die in de draad uithardt, en zijn er borgmoeren (lock nuts) met een kunststof ring die tegen draaien remt. Veerringen helpen in trillingsproeven niet.\n\nLet ook op het materiaal en de afwerking: verzinkt, zwart of roestvast (A2-70, waarbij 70 voor 700 MPa staat) vragen elk een eigen aanhaalmoment.',
+          ],
+          why: [
+            'Voorspanning drukt de delen met zoveel kracht op elkaar dat ze niet kunnen schuiven, en dan draait de moer niet terug. Een veerring levert die kracht niet, dus hij helpt niet; borglijm remt de draad extra.',
+          ],
+          simpler: [
+            'Een wasknijper die hard in je washand klemt, glijdt er niet vanaf, ook niet als de lijn trilt. Zo blijft een moer zitten als de bout de delen hard genoeg op elkaar klemt. Een laagje lijm in de draad remt het draaien nog extra.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bin',
+          title: 'Bouten van de verkeerde klasse',
+          example: {
+            kind: 'worked',
+            text: 'Een monteur vindt in de bak bouten M12 met 8.8 op de kop, maar de tekening vraagt 10.9. Hoeveel scheelt dat? De 8.8 gaat vloeien bij zo’n 54 kN, de 10.9 pas bij zo’n 76 kN.\n\nDe 8.8 vloeit dus al bij ruim zeventig procent van wat de ontwerper rekende. Aangedraaid op het moment voor 10.9 kan hij blijvend uitrekken. Conclusie: bouten per klasse scheiden in het magazijn, en de klasse op de kop controleren bij de eerste-stukcontrole.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een monteur vindt in de bak bouten M12 met 8.8 op de kop, maar de tekening vraagt 10.9. Hoeveel scheelt dat? De spanningsdoorsnede van M12 is 84,3 mm².\n\n8.8: vloeigrens 640 MPa, dus 640 × 84,3 = 53.950 N, zo’n 54 kN. 10.9: vloeigrens 900 MPa, dus 900 × 84,3 = 75.870 N, zo’n 76 kN.\n\nDe 8.8 vloeit dus al bij 54 / 76 = 71% van wat de ontwerper rekende. Aangedraaid op het moment voor 10.9 kan hij blijvend uitrekken. Conclusie: bouten per klasse scheiden in het magazijn, en de klasse op de kop controleren bij de eerste-stukcontrole.',
-      },
       said: 'Wat monteurs zeggen: “Kijk even op de kop: staat er 8.8 of 10.9? Ze lijken precies op elkaar, maar de 10.9 mag veel strakker.”',
       recall: [
         {
-          q: 'Een bout M10 heeft sterkteklasse 10.9 en een spanningsdoorsnede van 58 mm². Bij welke kracht gaat hij vloeien, in kN?',
-          number: 52.2,
-          tolerance: 0.5,
-          unit: 'kN',
-          why: 'Vloeigrens 0,9 × 1.000 = 900 MPa; 900 × 58 = 52.200 N = 52,2 kN.',
+          q: 'Een tekening schrijft bouten van sterkteklasse 12.9 voor. Welke treksterkte in MPa hoort bij die klasse?',
+          options: ['1.200 MPa', '129 MPa', '1.080 MPa', '120 MPa'],
+          answer: '1.200 MPa',
+          why: 'Het eerste getal maal honderd is de treksterkte, dus twaalf maal honderd is 1.200 MPa. Het tweede getal gaat over de vloeigrens.',
         },
         {
           q: 'Wat betekent M8 × 1,25 op een tekening?',
-          options: ['Sterkteklasse 8, lengte 1,25 cm', '8 mm lang, 1,25 mm dik', 'Metrische draad van 8 mm doorsnede met een spoed van 1,25 mm', 'Moerklasse 8, aanhaalmoment 1,25 Nm'],
-          answer: 'Metrische draad van 8 mm doorsnede met een spoed van 1,25 mm',
+          options: [
+            'Sterkteklasse 8 en een lengte van 1,25 cm',
+            'Een bout van 8 mm lang en 1,25 mm dik',
+            'Metrische draad van 8 mm met een spoed van 1,25 mm',
+            'Moerklasse 8 met een aanhaalmoment van 1,25 Nm',
+          ],
+          answer: 'Metrische draad van 8 mm met een spoed van 1,25 mm',
           why: 'M staat voor metrisch, het getal erachter voor de doorsnede, en na het maalteken komt de spoed.',
         },
         {
           q: 'Waarom rekent een engineer met de spanningsdoorsnede en niet met de volle doorsnede van de bout?',
-          options: ['Omdat de bout in de schroefdraad bezwijkt, waar minder materiaal zit', 'Omdat de kop zwakker is dan de draad', 'Omdat de norm een veiligheidsfactor wil', 'Omdat de moer de kracht draagt'],
-          answer: 'Omdat de bout in de schroefdraad bezwijkt, waar minder materiaal zit',
+          options: [
+            'Omdat de bout in de draad breekt, waar minder staal zit',
+            'Omdat de kop van de bout zwakker is dan de draad',
+            'Omdat de norm een veiligheidsfactor eist van de bout',
+            'Omdat de moer de kracht van de bout draagt',
+          ],
+          answer: 'Omdat de bout in de draad breekt, waar minder staal zit',
           why: 'De draad heeft minder doorsnede dan de schacht; daar zit de zwakste plek.',
         },
         {
           q: 'Wat houdt een moer het best vast onder trillingen?',
-          options: ['Een veerring', 'Genoeg voorspanning, eventueel met schroefdraadborging', 'Aandraaien tot de bout vloeit', 'Een tweede sluitring'],
-          answer: 'Genoeg voorspanning, eventueel met schroefdraadborging',
+          options: [
+            'Een veerring onder de moer van de bout',
+            'Voldoende voorspanning, eventueel met borglijm',
+            'Aandraaien tot de bout aan het vloeien is',
+            'Een tweede sluitring onder de moer leggen',
+          ],
+          answer: 'Voldoende voorspanning, eventueel met borglijm',
           why: 'Voorspanning houdt de delen tegen schuiven; borglijm helpt extra. Veerringen doen in trillingsproeven niets.',
+        },
+        {
+          q: 'Welke uitspraken over de spanningsdoorsnede van een bout kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Hij is groter dan de doorsnede van de gladde schacht',
+            'Hij staat in een tabel per draadmaat',
+            'Hij geldt voor de kop van de bout',
+            'Hij is de doorsnede die de draad werkelijk draagt',
+          ],
+          answers: [
+            'Hij staat in een tabel per draadmaat',
+            'Hij is de doorsnede die de draad werkelijk draagt',
+          ],
+          why: 'De spanningsdoorsnede is kleiner dan die van de schacht en geldt voor de draad, waar de bout breekt. Je zoekt hem op in een tabel per maat.',
+        },
+        {
+          q: 'Een tekening vraagt klasse 10.9, maar het magazijn heeft alleen bouten van klasse 8.8 met dezelfde maat. Wat is het beste voorstel?',
+          kind: 'best',
+          options: [
+            'De 8.8 gebruiken op het moment voor de 10.9',
+            'De 8.8 niet gebruiken en de juiste klasse bestellen',
+            'De 8.8 gebruiken, maar op een lager moment aandraaien',
+            'Een extra sluitring onder de 8.8 leggen',
+          ],
+          answer: 'De 8.8 niet gebruiken en de juiste klasse bestellen',
+          close: 'De 8.8 gebruiken, maar op een lager moment aandraaien',
+          why: 'De ontwerper rekende op de sterkere bout. Een 8.8 kan op het moment voor 10.9 blijvend uitrekken, en op een lager moment haal je de berekende klemkracht niet, dus bestel je de juiste klasse.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Spoed', 'De afstand tussen twee draadtoppen'],
+            ['Treksterkte', 'De spanning waarbij de bout breekt'],
+            ['Vloeigrens', 'De spanning waarbij de bout blijvend rekt'],
+            ['Spanningsdoorsnede', 'De doorsnede die de draad werkelijk draagt'],
+          ],
+          why: 'De spoed is de afstand tussen draadtoppen, de treksterkte is waar de bout breekt en de vloeigrens waar hij blijvend rekt. De spanningsdoorsnede is wat de draad werkelijk draagt.',
         },
       ],
       situation: {
@@ -2528,11 +2650,26 @@ export default {
       },
       sayIt: 'Leg een nieuwe monteur in 60 seconden uit wat M10 × 1,5 en 8.8 op een bout betekenen.',
       terms: [
-        { term: 'Sterkteklasse', def: 'Code op de kop, zoals 8.8 of 10.9: eerste getal × 100 is de treksterkte in MPa, het tweede de verhouding vloeigrens/treksterkte.' },
-        { term: 'Spoed', def: 'Afstand tussen twee draadtoppen; zoveel schuift de moer op per omwenteling.' },
-        { term: 'Vloeigrens', def: 'De spanning waarbij een bout blijvend gaat rekken; bij 8.8 is dat 640 MPa.' },
-        { term: 'Spanningsdoorsnede', def: 'De doorsnede die de schroefdraad werkelijk draagt, uit een tabel; M10 heeft 58 mm².' },
-        { term: 'Schroefdraadborging', def: 'Lijm die in de draad uithardt en de moer tegen losdraaien borgt.' },
+        {
+          term: 'Sterkteklasse',
+          def: 'Code op de kop, zoals 8.8 of 10.9: eerste getal × 100 is de treksterkte in MPa, het tweede de verhouding vloeigrens/treksterkte.',
+        },
+        {
+          term: 'Spoed',
+          def: 'Afstand tussen twee draadtoppen; zoveel schuift de moer op per omwenteling.',
+        },
+        {
+          term: 'Vloeigrens',
+          def: 'De spanning waarbij een bout blijvend gaat rekken; bij 8.8 is dat 640 MPa.',
+        },
+        {
+          term: 'Spanningsdoorsnede',
+          def: 'De doorsnede die de schroefdraad werkelijk draagt, uit een tabel; M10 heeft 58 mm².',
+        },
+        {
+          term: 'Schroefdraadborging',
+          def: 'Lijm die in de draad uithardt en de moer tegen losdraaien borgt.',
+        },
       ],
     },
     {
@@ -2549,17 +2686,88 @@ export default {
           why: 'Grofweg de helft gaat verloren aan wrijving onder de kop en zo’n 40% aan wrijving in de schroefdraad.',
         },
       ],
-      teach: [
-        'Een bout werkt als een stijve veer: de moer aandraaien rekt de bout een fractie van een millimeter uit, en die spanning, de voorspanning, klemt de delen op elkaar. Voorspanning, ook klemkracht genoemd, houdt de verbinding bij elkaar, niet het moment.\n\nHet aanhaalmoment is de draaikracht op de sleutel, in Nm (newtonmeter): 50 Nm is een duw van 200 N, zo’n 20 kg, op een sleutel van 25 cm.',
-        'Een M10-bout heeft een metrische schroefdraad van 10 mm doorsnede. Sterkteklasse 8.8, ingeslagen op de kop, betekent een treksterkte, de spanning waarbij hij breekt, van 800 MPa (newton per mm²) en een vloeigrens, waar hij blijvend gaat rekken, op 80% daarvan: 640 MPa.\n\nBij normale wrijving geeft een aanhaalmoment van ongeveer 49 Nm een M10-bout 8.8 zo’n 25 kN voorspanning: ruwweg het gewicht van 2,5 ton. Bij zo’n 37 kN gaat hij vloeien.',
-        'Het aanhaalmoment is maar een indirecte maat. Grofweg 50% gaat op aan wrijving onder de kop, 40% aan wrijving in de schroefdraad, en maar 10% aan het uitrekken van de bout.\n\nVerander de wrijving met olie, een andere coating, vuil of roest, en hetzelfde moment geeft 25 tot 30% meer of minder voorspanning. Een geoliede bout die op een droog moment wordt aangedraaid, kan voorbij zijn vloeigrens worden gerekt. Zelfs onder goede omstandigheden spreidt de voorspanning bij aandraaien op moment meestal zo’n ±25%.',
-        'Gereedschap: klikmomentsleutels voor handwerk, pulsgereedschap (luchtgereedschap dat in korte stoten aandraait) en schroefspindels (nutrunners): elektrische spindels die moment en hoek regelen en vastleggen. In de autoassemblage worden resultaten van veiligheidsverbindingen zoals wielen en remmen per auto opgeslagen.\n\nAandraaien op moment-hoek, eerst een laag moment dat de delen tegen elkaar trekt en dan een vaste hoek verder, is nauwkeuriger. Audits meten het losbreekmoment, het moment waarbij een vastgedraaide bout verder gaat draaien, met een gekalibreerde (regelmatig gecontroleerde) sleutel, of gebruiken verfstrepen over bout en onderdeel.',
-        'Waarom bouten losraken: trillingen die de verbinding zijdelings laten schuiven, waardoor de moer terugdraait; zetting, waarbij ruwe vlakken of verf onder de kop platgedrukt worden en voorspanning verdwijnt; en te weinig voorspanning vanaf het begin.\n\nRemedies: de juiste voorspanning, langere bouten (die rekken meer, dus zetting kost minder), flenskoppen (koppen met een brede kraag), geen verf in de verbinding. Veerringen helpen niet in trillingsproeven; schroefdraadborgmiddel wel. Een goede vraag: welke voorspanning hebben we nodig, en hoe weten we dat we die halen?',
+      parts: [
+        {
+          id: 'preload',
+          title: 'Voorspanning houdt de delen vast',
+          teach: [
+            'Een bout werkt als een stijve veer: de moer aandraaien rekt de bout een fractie van een millimeter uit, en die spanning, de voorspanning, klemt de delen op elkaar. Voorspanning, ook klemkracht genoemd, houdt de verbinding bij elkaar, niet het moment.\n\nHet aanhaalmoment is de draaikracht op de sleutel, in Nm (newtonmeter): 50 Nm is een duw van 200 N, zo’n 20 kg, op een sleutel van 25 cm.',
+          ],
+          why: [
+            'Aandraaien rekt de bout een fractie uit, en die uitgerekte bout trekt als een veer de delen tegen elkaar. Die klemkracht houdt de verbinding bij elkaar, het moment is alleen de draaikracht op de sleutel.',
+          ],
+          simpler: [
+            'Een elastiekje om een bundel pennen rekt iets uit en houdt de bundel daardoor bij elkaar. De bout werkt zo: aandraaien rekt hem uit en dat trekt de delen tegen elkaar. Het rekken telt, niet hoe hard je aan de sleutel trok.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'class',
+          title: 'Een M10 en zijn grenzen',
+          teach: [
+            'Een M10-bout heeft een metrische schroefdraad van 10 mm doorsnede. Sterkteklasse 8.8, ingeslagen op de kop, betekent een treksterkte, de spanning waarbij hij breekt, van 800 MPa (newton per mm²) en een vloeigrens, waar hij blijvend gaat rekken, op 80% daarvan: 640 MPa.\n\nBij normale wrijving geeft een aanhaalmoment van ongeveer 49 Nm een M10-bout 8.8 zo’n 25 kN voorspanning: ruwweg het gewicht van 2,5 ton. Bij zo’n 37 kN gaat hij vloeien.',
+          ],
+          why: [
+            'De sterkteklasse zegt hoeveel spanning de bout aankan, en dat legt vast hoeveel voorspanning er veilig in kan. Je blijft ruim onder de vloeigrens, anders rekt de bout blijvend en verliest hij klemkracht.',
+          ],
+          simpler: [
+            'Op een hijsband staat de maximale last die je mag hijsen, en daar blijf je ruim onder. Op de kop van een bout staat zo de klasse, die zegt hoeveel spanning hij aankan, en de voorspanning houd je daar ruim onder.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'friction',
+          title: 'Wrijving eet het moment op',
+          teach: [
+            'Het aanhaalmoment is maar een indirecte maat. Grofweg 50% gaat op aan wrijving onder de kop, 40% aan wrijving in de schroefdraad, en maar 10% aan het uitrekken van de bout.\n\nVerander de wrijving met olie, een andere coating, vuil of roest, en hetzelfde moment geeft 25 tot 30% meer of minder voorspanning. Een geoliede bout die op een droog moment wordt aangedraaid, kan voorbij zijn vloeigrens worden gerekt. Zelfs onder goede omstandigheden spreidt de voorspanning bij aandraaien op moment meestal zo’n ±25%.',
+          ],
+          why: [
+            'Draad en kopvlak glijden langs elkaar, en die wrijving eet het grootste deel van het moment op. Verandert de wrijving door olie, coating of roest, dan blijft er voor de voorspanning meer of minder over.',
+          ],
+          simpler: [
+            'Een deur met roestige scharnieren duw je hard open, maar hij komt nauwelijks mee: bijna alle kracht gaat in wrijving zitten. Bij een bout gaat het zo: het grootste deel van het moment verdwijnt in wrijving, en wat overblijft maakt de voorspanning.',
+          ],
+          ask: ['r0', 'r1', 'r3'],
+        },
+        {
+          id: 'tools',
+          title: 'Gereedschap en controle',
+          teach: [
+            'Gereedschap: klikmomentsleutels voor handwerk, pulsgereedschap (luchtgereedschap dat in korte stoten aandraait) en schroefspindels (nutrunners): elektrische spindels die moment en hoek regelen en vastleggen. In de autoassemblage worden resultaten van veiligheidsverbindingen zoals wielen en remmen per auto opgeslagen.\n\nAandraaien op moment-hoek, eerst een laag moment dat de delen tegen elkaar trekt en dan een vaste hoek verder, is nauwkeuriger. Audits meten het losbreekmoment, het moment waarbij een vastgedraaide bout verder gaat draaien, met een gekalibreerde (regelmatig gecontroleerde) sleutel, of gebruiken verfstrepen over bout en onderdeel.',
+          ],
+          why: [
+            'Een schroefspindel meet moment en hoek en legt ze vast, dus je kunt achteraf zien of een verbinding goed is aangedraaid. Het losbreekmoment laat zien welke klemkracht er werkelijk zit.',
+          ],
+          simpler: [
+            'Een keukenweegschaal laat zien hoeveel bloem je echt hebt afgewogen, in plaats van dat je op het oog schept. Zo laat een gekalibreerde sleutel of schroefspindel zien hoe goed een bout is aangedraaid, en bewaart hij de uitslag.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'loosen',
+          title: 'Waarom bouten losraken',
+          teach: [
+            'Waarom bouten losraken: trillingen die de verbinding zijdelings laten schuiven, waardoor de moer terugdraait; zetting, waarbij ruwe vlakken of verf onder de kop platgedrukt worden en voorspanning verdwijnt; en te weinig voorspanning vanaf het begin.\n\nRemedies: de juiste voorspanning, langere bouten (die rekken meer, dus zetting kost minder), flenskoppen (koppen met een brede kraag), geen verf in de verbinding. Veerringen helpen niet in trillingsproeven; schroefdraadborgmiddel wel. Een goede vraag: welke voorspanning hebben we nodig, en hoe weten we dat we die halen?',
+          ],
+          why: [
+            'Trillingen laten de delen zijdelings schuiven, en bij te lage voorspanning draait de moer dan terug. Zetting maakt de bout slap doordat ruwe vlakken of verf platgedrukt worden, en een langere bout rekt meer, dus verliest hij minder.',
+          ],
+          simpler: [
+            'Een kussen in een bankstel zakt in na veel gebruik en de bank zit dan losser. Zo verliest een boutverbinding voorspanning als ruwe vlakken of verf onder de kop platgedrukt worden. Dat merk je het minst als de bout lang is en veel meegeeft.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'audit',
+          title: 'Een stoelframe met een los punt',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een autostoelframe zit vast met vier M10-bouten; het ingestelde moment op de schroefspindel is 50 Nm ±10%. De ploegaudit meet het losbreekmoment op vijf auto’s: 53, 52, 31, 54 en 52 Nm. Het losbreekmoment ligt normaal dicht bij het aandraaimoment, vaak iets erboven, dus 31 is een probleem.\n\nHet log van de spindel toont vier keer OK voor die auto, maar twee daarvan op dezelfde bout: de operator draaide een al vastzittende bout nog eens aan, wat direct OK geeft, en de vierde bout was alleen op gevoel aangedraaid met een gewone steeksleutel.\n\nDe oplossing: positiebewaking op het gereedschap, zodat elke boutpositie maar één keer telt.',
+          },
+          ask: ['r7', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een autostoelframe zit vast met vier M10-bouten; het ingestelde moment op de schroefspindel is 50 Nm ±10%. De ploegaudit meet het losbreekmoment op vijf auto’s: 53, 52, 31, 54 en 52 Nm. Het losbreekmoment ligt normaal dicht bij het aandraaimoment, vaak iets erboven, dus 31 is een probleem.\n\nHet log van de spindel toont vier keer OK voor die auto, maar twee daarvan op dezelfde bout: de operator draaide een al vastzittende bout nog eens aan, wat direct OK geeft, en de vierde bout was alleen op gevoel aangedraaid met een gewone steeksleutel.\n\nDe oplossing: positiebewaking op het gereedschap, zodat elke boutpositie maar één keer telt.',
-      },
       said: 'Wat engineers zeggen: “Het gereedschap zegt vijftig newtonmeter, prima, maar wat is de klemkracht, de echte voorspanning? Iemand heeft die bouten geolied, dus we zitten er ver boven.”',
       recall: [
         {
@@ -2571,21 +2779,96 @@ export default {
         },
         {
           q: 'Waar gaat het grootste deel van het aanhaalmoment naartoe?',
-          options: ['Naar wrijving onder de kop en in de schroefdraad', 'Naar het uitrekken van de bout', 'Naar het opwarmen van het gereedschap', 'Naar het buigen van het onderdeel'],
-          answer: 'Naar wrijving onder de kop en in de schroefdraad',
+          options: [
+            'Naar wrijving onder de kop en in de draad',
+            'Naar het uitrekken van de bout zelf',
+            'Naar het opwarmen van het gereedschap',
+            'Naar het buigen van het onderdeel zelf',
+          ],
+          answer: 'Naar wrijving onder de kop en in de draad',
           why: 'Zo’n 90% is wrijving; maar zo’n 10% wordt voorspanning.',
         },
         {
           q: 'Waarom raken boutverbindingen los door trillingen?',
-          options: ['Het boutmateriaal raakt vermoeid', 'Zijdelings schuiven in de verbinding draait de moer terug', 'Veerringen slijten', 'Momentsleutels raken uit kalibratie'],
-          answer: 'Zijdelings schuiven in de verbinding draait de moer terug',
+          options: [
+            'Het materiaal van de bout raakt vermoeid',
+            'Zijdelings schuiven draait de moer terug',
+            'De veerringen onder de moer slijten',
+            'Momentsleutels raken uit kalibratie',
+          ],
+          answer: 'Zijdelings schuiven draait de moer terug',
           why: 'Zijdelings schuiven laat de schroefdraad losdraaien als de voorspanning te laag is om dat tegen te houden.',
         },
         {
           q: 'Monteurs oliën bouten die droog aangedraaid moeten worden, en draaien ze aan op het droge moment. Wat gebeurt er?',
-          options: ['De voorspanning daalt', 'De voorspanning stijgt, mogelijk tot overbelasting van de bout', 'Er verandert niets', 'De bouten raken eerder los'],
-          answer: 'De voorspanning stijgt, mogelijk tot overbelasting van de bout',
+          options: [
+            'De voorspanning daalt, want olie glijdt weg',
+            'De voorspanning stijgt, soms boven de vloeigrens',
+            'Er verandert niets, want het moment is gelijk',
+            'De bouten raken eerder los door de olie',
+          ],
+          answer: 'De voorspanning stijgt, soms boven de vloeigrens',
           why: 'Minder wrijving betekent dat meer van het moment omgezet wordt in rek.',
+        },
+        {
+          q: 'Welke grootheid klemt de delen van een boutverbinding feitelijk op elkaar?',
+          options: [
+            'Het aanhaalmoment op de sleutel',
+            'De sterkteklasse op de kop van de bout',
+            'De voorspanning van de uitgerekte bout',
+            'De wrijving onder de kop van de bout',
+          ],
+          answer: 'De voorspanning van de uitgerekte bout',
+          why: 'De uitgerekte bout werkt als een veer en trekt de delen tegen elkaar: dat is de voorspanning. Het moment is alleen een indirecte maat daarvoor.',
+        },
+        {
+          q: 'Waarom wordt een M10-bout van klasse 8.8 voorgespannen tot ruim onder zijn vloeigrens?',
+          options: [
+            'Anders past de moer niet meer op de draad',
+            'Anders rekt hij blijvend en verliest hij klemkracht',
+            'Anders wordt de sleutel te zwaar om te bedienen',
+            'Anders is de klasse op de kop niet meer te lezen',
+          ],
+          answer: 'Anders rekt hij blijvend en verliest hij klemkracht',
+          why: 'Voorbij de vloeigrens blijft de bout langer, dus hij trekt de delen niet meer even hard samen. Je blijft er ruim onder om ook de spreiding van het aandraaien op te vangen.',
+        },
+        {
+          q: 'Wat hoort bij een goede borging van de aandraaikwaliteit? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een veerring onder de moer leggen',
+            'Een gekalibreerde sleutel gebruiken',
+            'Het losbreekmoment bij een audit meten',
+            'Een geoliede bout op het droge moment aandraaien',
+          ],
+          answers: ['Een gekalibreerde sleutel gebruiken', 'Het losbreekmoment bij een audit meten'],
+          why: 'Een gekalibreerde sleutel en een audit op het losbreekmoment laten zien welke klemkracht er zit. Een veerring helpt niet in trilling, en een geoliede bout op het droge moment wordt te strak.',
+        },
+        {
+          q: 'Na een wijziging van de lijn meldt de spindel overal OK, maar wielbouten draaien soms los. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'Positiebewaking plus een losbreekaudit invoeren',
+            'De wielbouten op een hoger moment aandraaien',
+            'De spindels vervangen door gewone steeksleutels',
+            'De bouten met schroefdraadborging inlijmen',
+          ],
+          answer: 'Positiebewaking plus een losbreekaudit invoeren',
+          close: 'De wielbouten op een hoger moment aandraaien',
+          why: 'Een OK van de spindel zegt niets als een positie dubbel of niet geteld wordt. De audit meet de klemkracht die er echt zit, en positiebewaking telt elke bout precies een keer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke oorzaak aan het gevolg.',
+          kind: 'match',
+          pairs: [
+            ['Olie op de draad', 'Meer voorspanning bij hetzelfde moment'],
+            ['Roest op de draad', 'Minder voorspanning bij hetzelfde moment'],
+            ['Zetting', 'Voorspanning die langzaam wegzakt'],
+            ['Zijdelings schuiven', 'De moer draait terug'],
+          ],
+          why: 'Olie verlaagt de wrijving en geeft meer voorspanning, roest verhoogt de wrijving en geeft minder. Zetting laat voorspanning wegzakken en zijdelings schuiven draait de moer terug.',
         },
       ],
       situation: {
@@ -2600,66 +2883,205 @@ export default {
       },
       sayIt: 'Leg een teamleider assemblage in 60 seconden uit waarom aanhaalmoment niet hetzelfde is als klemkracht.',
       terms: [
-        { term: 'Voorspanning', def: 'De spanning in een aangedraaide bout die de verbinding klemt; ook klemkracht genoemd.' },
-        { term: 'Aanhaalmoment', def: 'Draaikracht op de sleutel, kracht × armlengte, in Nm.' },
-        { term: 'Schroefspindel', def: 'Elektrisch aandraaigereedschap (nutrunner) dat moment en hoek per bout regelt en vastlegt.' },
-        { term: 'Moment-hoek', def: 'Aandraaien tot een laag moment dat de delen net tegen elkaar trekt, daarna een vaste hoek verder draaien.' },
-        { term: 'Losbreekmoment', def: 'Moment dat nodig is om een al aangedraaide bout te laten draaien; gebruikt bij audits.' },
-        { term: 'Zetting', def: 'Verlies van voorspanning doordat ruwe vlakken of verf onder de kop platgedrukt worden.' },
+        {
+          term: 'Voorspanning',
+          def: 'De spanning in een aangedraaide bout die de verbinding klemt; ook klemkracht genoemd.',
+        },
+        {
+          term: 'Aanhaalmoment',
+          def: 'Draaikracht op de sleutel, kracht × armlengte, in Nm.',
+        },
+        {
+          term: 'Schroefspindel',
+          def: 'Elektrisch aandraaigereedschap (nutrunner) dat moment en hoek per bout regelt en vastlegt.',
+        },
+        {
+          term: 'Moment-hoek',
+          def: 'Aandraaien tot een laag moment dat de delen net tegen elkaar trekt, daarna een vaste hoek verder draaien.',
+        },
+        {
+          term: 'Losbreekmoment',
+          def: 'Moment dat nodig is om een al aangedraaide bout te laten draaien; gebruikt bij audits.',
+        },
+        {
+          term: 'Zetting',
+          def: 'Verlies van voorspanning doordat ruwe vlakken of verf onder de kop platgedrukt worden.',
+        },
       ],
     },
     {
       id: 'eng.joining.tightening',
-      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.' }],
       gist: 'Hoe indirecter de aandraaimethode, hoe groter de spreiding in voorspanning; de aanhaalfactor is de hoogste gedeeld door de laagste voorspanning.',
       title: 'Aandraaimethoden en de spreiding in voorspanning',
       pre: [
         {
           q: 'Welke aandraaimethode geeft de kleinste spreiding in voorspanning?',
-          options: ['Op moment met een klikmomentsleutel', 'Met een slagmoersleutel', 'Op gevoel', 'Op hoek of vloeigrensgestuurd'],
+          options: [
+            'Op moment met een klikmomentsleutel',
+            'Met een slagmoersleutel',
+            'Op gevoel',
+            'Op hoek of vloeigrensgestuurd',
+          ],
           answer: 'Op hoek of vloeigrensgestuurd',
           why: 'VDI 2230 geeft voor aandraaien op moment een aanhaalfactor van 1,4 tot 1,6, voor hoek en vloeigrens 1,2 tot 1,4. Lager is minder spreiding.',
         },
       ],
-      teach: [
-        'Voorspanning, de klemkracht in de bout, meet je bijna nooit direct. Je stuurt op iets anders: het moment, de hoek, het vloeipunt of de rek van de bout. Hoe indirecter de maat, hoe groter de spreiding.\n\nVDI 2230, de Duitse richtlijn voor boutberekeningen, vangt die spreiding in één getal: de aanhaalfactor αA, de hoogste gedeeld door de laagste voorspanning die een methode kan geven. Aandraaien op moment, met gemeten wrijving: 1,4 tot 1,6, zo’n ±17 tot ±23%. Met geschatte wrijving: 1,6 tot 2,0.',
-        'Moment-hoek, eerst een laag moment en dan een vaste hoek verder, haalt een aanhaalfactor van 1,2 tot 1,4. De hoek is een maat voor rek: bij een spoed van 1,5 mm schuift de moer bij een kwartslag 0,375 mm op. Die verdeelt zich over het rekken van de bout en het indrukken van de delen; wrijving telt nog maar voor een deel mee.\n\nVaak draait men zo tot voorbij de vloeigrens. Dat geeft een vlakke, voorspelbare voorspanning, maar zo’n bout mag je meestal niet hergebruiken. Denk aan cilinderkopbouten.',
-        'Bij vloeigrensgestuurd aandraaien meet de schroefspindel moment en hoek tegelijk en stopt zodra de curve afbuigt: het teken dat de bout begint te vloeien. Ook een aanhaalfactor van 1,2 tot 1,4.\n\nHet nauwkeurigst is de boutrek zelf meten: een ultrasone meter stuurt geluid door de bout en meet hoeveel langer hij wordt. Dat is duur en traag, dus voor kritische verbindingen, en om een momentspecificatie te valideren.',
-        'Waarom dit telt: de ontwerper heeft de laagste voorspanning nodig om de verbinding dicht te houden, terwijl de bout de hoogste moet overleven. De hoogste is de aanhaalfactor maal de laagste. Een grove methode dwingt dus een dikkere of sterkere bout af.\n\nBij aandraaien op moment bepaalt de wrijvingscoëfficiënt µ het meest: hoe stroef draad en kop lopen. Vraag welke µ in de specificatie zit, en of de coating van de bouten die waarde echt geeft.',
+      parts: [
+        {
+          id: 'spread',
+          title: 'Hoe indirecter, hoe meer spreiding',
+          teach: [
+            'Voorspanning, de klemkracht in de bout, meet je bijna nooit direct. Je stuurt op iets anders: het moment, de hoek, het vloeipunt of de rek van de bout. Hoe indirecter de maat, hoe groter de spreiding.\n\nVDI 2230, de Duitse richtlijn voor boutberekeningen, vangt die spreiding in één getal: de aanhaalfactor αA, de hoogste gedeeld door de laagste voorspanning die een methode kan geven. Aandraaien op moment, met gemeten wrijving: 1,4 tot 1,6, zo’n ±17 tot ±23%. Met geschatte wrijving: 1,6 tot 2,0.',
+          ],
+          why: [
+            'Moment, hoek en rek zijn een afgeleide van de klemkracht, en wrijving en maat verschillen per bout. Hoe indirecter de maat, hoe meer die verschillen meetellen, en dat staat in één getal: de aanhaalfactor.',
+          ],
+          simpler: [
+            'Hoeveel water je op het oog in een pan giet, verschilt steeds. Met een maatbeker verschilt het veel minder. Zo geeft een indirecte maat voor de voorspanning veel spreiding en een directe maat weinig.',
+          ],
+          pictures: [
+            {
+              id: 'eng.joining.tightening.factors',
+              alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'angle',
+          title: 'Moment-hoek en hergebruik',
+          teach: [
+            'Moment-hoek, eerst een laag moment en dan een vaste hoek verder, haalt een aanhaalfactor van 1,2 tot 1,4. De hoek is een maat voor rek: bij een spoed van 1,5 mm schuift de moer bij een kwartslag 0,375 mm op. Die verdeelt zich over het rekken van de bout en het indrukken van de delen; wrijving telt nog maar voor een deel mee.\n\nVaak draait men zo tot voorbij de vloeigrens. Dat geeft een vlakke, voorspelbare voorspanning, maar zo’n bout mag je meestal niet hergebruiken. Denk aan cilinderkopbouten.',
+          ],
+          why: [
+            'Een kwartslag schuift de moer een vast stuk op, en dat stuk rekt de bout en drukt de delen in. De hoek geeft dus de rek, en wrijving telt nog maar voor een deel mee.',
+          ],
+          simpler: [
+            'Met een kurkentrekker draai je een vast aantal slagen en weet je hoe diep hij zit, wat de kurk ook doet. Zo geeft een vaste hoek de moer een vaste verplaatsing, dus een vaste rek van de bout, grotendeels ongeacht de wrijving.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'yield',
+          title: 'Vloeigrens en rek meten',
+          teach: [
+            'Bij vloeigrensgestuurd aandraaien meet de schroefspindel moment en hoek tegelijk en stopt zodra de curve afbuigt: het teken dat de bout begint te vloeien. Ook een aanhaalfactor van 1,2 tot 1,4.\n\nHet nauwkeurigst is de boutrek zelf meten: een ultrasone meter stuurt geluid door de bout en meet hoeveel langer hij wordt. Dat is duur en traag, dus voor kritische verbindingen, en om een momentspecificatie te valideren.',
+          ],
+          why: [
+            'Zolang staal veert, stijgt het moment evenredig met de hoek. Begint de bout te vloeien, dan buigt die lijn af, en dat is een vast punt in de rek dat niet van de wrijving afhangt.',
+          ],
+          simpler: [
+            'Een gitaarsnaar die je stemt, wordt strakker en strakker. Voel je hem ineens slap worden, dan gaat hij te ver. Een schroefspindel stopt op dat moment, want de curve van moment en hoek buigt af. Duur maar nauwkeurig is de rek zelf meten, met geluid door de bout.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'why',
+          title: 'Waarom spreiding een dikkere bout kost',
+          teach: [
+            'Waarom dit telt: de ontwerper heeft de laagste voorspanning nodig om de verbinding dicht te houden, terwijl de bout de hoogste moet overleven. De hoogste is de aanhaalfactor maal de laagste. Een grove methode dwingt dus een dikkere of sterkere bout af.\n\nBij aandraaien op moment bepaalt de wrijvingscoëfficiënt µ het meest: hoe stroef draad en kop lopen. Vraag welke µ in de specificatie zit, en of de coating van de bouten die waarde echt geeft.',
+          ],
+          why: [
+            'De ontwerper heeft de laagste voorspanning nodig voor de dichtheid, terwijl de bout de hoogste moet overleven. Hoe groter de spreiding, hoe verder die twee uit elkaar liggen en hoe sterker de bout moet zijn.',
+          ],
+          simpler: [
+            'Een ladder moet de zwaarste klusser dragen, niet de gemiddelde. Weet je het gewicht van de klussers niet precies, dan koop je een stevigere ladder. Zo dwingt een grove aandraaimethode een sterkere bout af, omdat de hoogste voorspanning ver boven de laagste kan liggen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flange',
+          title: 'Flens met geschatte wrijving',
+          example: {
+            kind: 'faded',
+            text: 'Een flens met bouten M12 in 10.9 heeft volgens de berekening minimaal 30 kN voorspanning per bout nodig om dicht te blijven. Neem aan dat de bout bij het aandraaien hoogstens 50 kN mag krijgen, een waarde uit dezelfde berekening.\n\nNu draait de lijn op moment met een wrijving uit een tabel: aanhaalfactor 1,8. Het voorstel is de wrijving op de echte bouten en flenzen te meten: aanhaalfactor 1,4.',
+            ask: 'Wat is in beide gevallen de hoogste voorspanning, en past die onder de 50 kN?',
+            reveal: 'Geschat: 1,8 × 30 = 54 kN, boven de 50 kN. De bout kan overbelast raken, of de ontwerper moet naar een grotere bout. Gemeten: 1,4 × 30 = 42 kN, ruim eronder. Een wrijvingsmeting kost een paar dagen testen, en bespaart hier een boutmaat.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een flens met bouten M12 in 10.9 heeft volgens de berekening minimaal 30 kN voorspanning per bout nodig om dicht te blijven. Neem aan dat de bout bij het aandraaien hoogstens 50 kN mag krijgen, een waarde uit dezelfde berekening.\n\nNu draait de lijn op moment met een wrijving uit een tabel: aanhaalfactor 1,8. Het voorstel is de wrijving op de echte bouten en flenzen te meten: aanhaalfactor 1,4.',
-        ask: 'Wat is in beide gevallen de hoogste voorspanning, en past die onder de 50 kN?',
-        reveal: 'Geschat: 1,8 × 30 = 54 kN, boven de 50 kN. De bout kan overbelast raken, of de ontwerper moet naar een grotere bout. Gemeten: 1,4 × 30 = 42 kN, ruim eronder. De spreiding is dan ±(1,4 − 1) / (1,4 + 1) = ±17%. Een wrijvingsmeting kost een paar dagen testen, en bespaart hier een boutmaat.',
-      },
       said: 'Wat engineers zeggen: “Zolang we op moment draaien met een geschatte mu, zit er een factor 1,8 tussen laag en hoog. Meet de wrijving op de echte bouten, dan kunnen we de M12 houden.”',
       recall: [
         {
-          q: 'Een verbinding heeft minimaal 20 kN voorspanning nodig. De aandraaimethode heeft een aanhaalfactor van 1,6. Welke hoogste voorspanning moet de bout kunnen hebben, in kN?',
-          number: 32,
-          tolerance: 0.3,
-          unit: 'kN',
-          why: '1,6 × 20 = 32 kN.',
+          q: 'Een aandraaimethode heeft een aanhaalfactor van 1,6. Hoe verhoudt zich de hoogste voorspanning tot de laagste die de methode kan geven?',
+          options: [
+            'De hoogste is zestig procent hoger dan de laagste',
+            'De hoogste is zestien procent hoger dan de laagste',
+            'De laagste is zestig procent hoger dan de hoogste',
+            'De hoogste ligt zestig procent onder de laagste',
+          ],
+          answer: 'De hoogste is zestig procent hoger dan de laagste',
+          why: 'De aanhaalfactor is de hoogste gedeeld door de laagste voorspanning. Een factor 1,6 betekent dus dat de hoogste zestig procent boven de laagste ligt.',
         },
         {
-          q: 'De spoed is 1,25 mm. Hoeveel schuift de moer op bij een extra hoek van 180 graden, in mm?',
-          number: 0.625,
-          tolerance: 0.01,
-          unit: 'mm',
-          why: '180 graden is een halve omwenteling: 0,5 × 1,25 = 0,625 mm.',
+          q: 'Waarom is de hoek een maat voor de rek van de bout bij moment-hoek aandraaien?',
+          options: [
+            'De hoek meet hoe warm de draad door de wrijving wordt',
+            'De moer schuift per graad een vast stuk op, en dat rekt de bout',
+            'De hoek is een direct signaal van de wrijving in de draad',
+            'De spoed verandert als de hoek groter wordt',
+          ],
+          answer: 'De moer schuift per graad een vast stuk op, en dat rekt de bout',
+          why: 'De spoed legt vast hoeveel de moer per omwenteling opschuift. Dat stuk verdeelt zich over het rekken van de bout en het indrukken van de delen, dus de hoek geeft de rek.',
         },
         {
           q: 'Waarom mag een bout die tot voorbij de vloeigrens is aangedraaid meestal niet opnieuw gebruikt worden?',
-          options: ['Hij is blijvend uitgerekt; nog eens vloeien maakt hem langer en zwakker', 'De coating is eraf', 'De kop is vervormd', 'De norm verbiedt het hergebruik van alle bouten'],
-          answer: 'Hij is blijvend uitgerekt; nog eens vloeien maakt hem langer en zwakker',
+          options: [
+            'De draad van de moer is beschadigd door het aandraaien',
+            'De kop van de bout is te ver ingedrukt',
+            'De coating van de bout is eraf gesleten',
+            'Hij is blijvend uitgerekt, dus zwakker bij nog eens vloeien',
+          ],
+          answer: 'Hij is blijvend uitgerekt, dus zwakker bij nog eens vloeien',
           why: 'Elke keer vloeien kost rekreserve; na een paar keer breekt hij.',
         },
         {
-          q: 'Een klant wil minder spreiding in voorspanning, zonder nieuw gereedschap. Wat is de eerste stap?',
-          options: ['Het moment met 20% verhogen', 'De wrijving op de echte bouten en onderdelen meten en vastleggen', 'Veerringen toevoegen', 'Een slagmoersleutel gebruiken'],
-          answer: 'De wrijving op de echte bouten en onderdelen meten en vastleggen',
-          why: 'Met gemeten in plaats van geschatte wrijving zakt de aanhaalfactor bij aandraaien op moment van 1,6–2,0 naar 1,4–1,6.',
+          q: 'Bij aandraaien op moment verschilt de voorspanning van bout tot bout. Welke grootheid bepaalt dat verschil het meest?',
+          options: [
+            'De lengte van de sleutel waarmee je draait',
+            'De wrijvingscoëfficiënt van draad en kop',
+            'De kleur van de coating op de bout',
+            'De omgevingstemperatuur rond de bout',
+          ],
+          answer: 'De wrijvingscoëfficiënt van draad en kop',
+          why: 'Het grootste deel van het moment gaat in wrijving op, dus een verschil in wrijving geeft het grootste verschil in voorspanning. Daarom vraag je welke wrijvingscoëfficiënt de specificatie aanneemt.',
+        },
+        {
+          q: 'Welke aandraaimethoden geven een kleinere spreiding dan moment met geschatte wrijving? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aandraaien met een slagmoersleutel',
+            'Moment-hoek aandraaien',
+            'Aandraaien op gevoel',
+            'Vloeigrensgestuurd aandraaien',
+          ],
+          answers: ['Moment-hoek aandraaien', 'Vloeigrensgestuurd aandraaien'],
+          why: 'Moment-hoek en vloeigrensgestuurd sturen op rek en hangen minder van de wrijving af. Een slagmoersleutel en gevoel zijn grover dan moment met geschatte wrijving.',
+        },
+        {
+          q: 'Een ontwerper wil dezelfde verbinding met een kleinere bout maken. Wat moet de aandraaimethode daarvoor doen?',
+          options: [
+            'De spreiding verkleinen, dichter bij de laagste voorspanning',
+            'Het moment verhogen, zodat de laagste voorspanning stijgt',
+            'De bout met een zwaardere sleutel aandraaien',
+            'De wrijving verhogen met een extra laag roest',
+          ],
+          answer: 'De spreiding verkleinen, dichter bij de laagste voorspanning',
+          why: 'Een kleinere bout kan een lagere hoogste voorspanning aan. Alleen als de hoogste dicht bij de laagste ligt, blijft de laagste hoog genoeg om de verbinding dicht te houden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke aandraaimethode aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Moment met geschatte wrijving', 'De grootste spreiding van de vier'],
+            ['Moment-hoek', 'Kleinere spreiding, vaak voorbij de vloeigrens'],
+            ['Vloeigrensgestuurd', 'Stopt zodra de curve afbuigt'],
+            ['Rek meten met ultrasoon', 'Nauwkeurigst, maar duur en traag'],
+          ],
+          why: 'Moment met geschatte wrijving is het grofst, moment-hoek is nauwkeuriger en gaat vaak voorbij de vloeigrens. Vloeigrensgestuurd stopt bij het afbuigen en ultrasoon is het nauwkeurigst maar duur.',
         },
       ],
       situation: {
@@ -2674,11 +3096,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom de aandraaimethode bepaalt hoe groot de bouten moeten zijn.',
       terms: [
-        { term: 'VDI 2230', def: 'Duitse richtlijn voor het berekenen van boutverbindingen, stap voor stap van klemkracht tot vermoeiing.' },
-        { term: 'Aanhaalfactor', def: 'αA: hoogste gedeeld door laagste voorspanning die een aandraaimethode geeft; 1,4 tot 1,6 op moment.' },
-        { term: 'Vloeigrensgestuurd aandraaien', def: 'De spindel meet moment en hoek en stopt zodra de bout begint te vloeien.' },
-        { term: 'Boutrek', def: 'Hoeveel langer de bout wordt bij het aandraaien; ultrasoon te meten, de directste maat voor voorspanning.' },
-        { term: 'Wrijvingscoëfficiënt', def: 'µ: hoe stroef draad en kop lopen; bepaalt bij aandraaien op moment hoeveel voorspanning je krijgt.' },
+        {
+          term: 'VDI 2230',
+          def: 'Duitse richtlijn voor het berekenen van boutverbindingen, stap voor stap van klemkracht tot vermoeiing.',
+        },
+        {
+          term: 'Aanhaalfactor',
+          def: 'αA: hoogste gedeeld door laagste voorspanning die een aandraaimethode geeft; 1,4 tot 1,6 op moment.',
+        },
+        {
+          term: 'Vloeigrensgestuurd aandraaien',
+          def: 'De spindel meet moment en hoek en stopt zodra de bout begint te vloeien.',
+        },
+        {
+          term: 'Boutrek',
+          def: 'Hoeveel langer de bout wordt bij het aandraaien; ultrasoon te meten, de directste maat voor voorspanning.',
+        },
+        {
+          term: 'Wrijvingscoëfficiënt',
+          def: 'µ: hoe stroef draad en kop lopen; bepaalt bij aandraaien op moment hoeveel voorspanning je krijgt.',
+        },
       ],
     },
     {
@@ -2689,50 +3126,172 @@ export default {
       pre: [
         {
           q: 'Een voorgespannen boutverbinding krijgt van buiten een trekkracht van 10 kN. Hoeveel daarvan komt er extra in de bout?',
-          options: ['Alle 10 kN', 'Niets', 'Een klein deel; de rest haalt klemkracht weg tussen de delen', 'Het dubbele, 20 kN'],
+          options: [
+            'Alle 10 kN',
+            'Niets',
+            'Een klein deel; de rest haalt klemkracht weg tussen de delen',
+            'Het dubbele, 20 kN',
+          ],
           answer: 'Een klein deel; de rest haalt klemkracht weg tussen de delen',
           why: 'Bout en geklemde delen werken als twee veren. De stijve delen nemen het grootste deel op door minder op elkaar te drukken.',
         },
       ],
-      teach: [
-        'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vervorming, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
-        'De krachtfactor Φ is het deel van de externe kracht dat extra in de bout komt: de stijfheid van de bout gedeeld door de som van beide stijfheden. Het deel (1 − Φ) haalt klemkracht weg tussen de delen.\n\nBij Φ = 0,2 en 10 kN trekkracht krijgt de bout er 2 kN bij, en daalt de klemkracht met 8 kN. Wat overblijft is de restklemkracht. Die moet boven nul blijven: gaan de delen open, dan ziet de bout de volle wisselende kracht.',
-        'Bouten breken bijna altijd door vermoeiing: een wisselende belasting laat een scheurtje groeien in de eerste gedragen draadgang onder de moer. De draad verdraagt maar een kleine spanningsamplitude, de helft van de slag tussen hoogste en laagste spanning: een paar tientallen MPa, en die stijgt nauwelijks met de sterkteklasse.\n\nDaarom is een lage Φ goud waard. Een lange, slanke bout met een grote klemlengte, de dikte die hij samenklemt, rekt makkelijk mee: hij krijgt minder van de wisselende kracht en verliest minder voorspanning door zetting.',
-        'VDI 2230, de Duitse rekenrichtlijn, werkt dit stap voor stap uit: benodigde klemkracht, zetting, aanhaalfactor, krachtfactor, toelaatbare voorspanning en de vermoeiingscheck.\n\nWat een manager weegt: een betere aandraaimethode kost gereedschap en validatie, een grotere bout kost gewicht en ruimte, en een sterkere klasse helpt niet tegen vermoeiing. 12.9 kan na galvanisch verzinken bros worden door waterstof (hydrogen embrittlement). Vraag: welke restklemkracht hebben we nodig, en wat is de amplitude in de bout?',
+      parts: [
+        {
+          id: 'springs',
+          title: 'Twee veren in een verbinding',
+          teach: [
+            'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vervorming, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
+          ],
+          why: [
+            'De bout rekt uit en de delen worden ingedrukt: allebei veren, maar de delen zijn veel stijver. Een externe kracht verdeelt zich over die veren naar hun stijfheid.',
+          ],
+          simpler: [
+            'Een lijmtang drukt stukken hout op elkaar: de beugel van de tang rekt een beetje uit, het hout wordt ingedrukt. Zowel de beugel als het hout gedraagt zich als een veer, en wat er extra bij komt, verdeelt zich daarover.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'phi',
+          title: 'De krachtfactor Φ',
+          teach: [
+            'De krachtfactor Φ is het deel van de externe kracht dat extra in de bout komt: de stijfheid van de bout gedeeld door de som van beide stijfheden. Het deel (1 − Φ) haalt klemkracht weg tussen de delen.\n\nBij Φ = 0,2 en 10 kN trekkracht krijgt de bout er 2 kN bij, en daalt de klemkracht met 8 kN. Wat overblijft is de restklemkracht. Die moet boven nul blijven: gaan de delen open, dan ziet de bout de volle wisselende kracht.',
+          ],
+          why: [
+            'Φ is de boutstijfheid gedeeld door de totale stijfheid, dus een slanke bout in stijve delen krijgt maar een klein deel van de externe kracht. De rest ontlast de delen en verlaagt de klemkracht.',
+          ],
+          simpler: [
+            'Onder een zware kist staan een stugge en een zachte veer naast elkaar: de stugge draagt het meeste. Zo draagt de bout een klein deel van een extra kracht als hij zachter is dan de delen, en de rest haalt druk van de delen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Vermoeiing in de eerste draadgang',
+          teach: [
+            'Bouten breken bijna altijd door vermoeiing: een wisselende belasting laat een scheurtje groeien in de eerste gedragen draadgang onder de moer. De draad verdraagt maar een kleine spanningsamplitude, de helft van de slag tussen hoogste en laagste spanning: een paar tientallen MPa, en die stijgt nauwelijks met de sterkteklasse.\n\nDaarom is een lage Φ goud waard. Een lange, slanke bout met een grote klemlengte, de dikte die hij samenklemt, rekt makkelijk mee: hij krijgt minder van de wisselende kracht en verliest minder voorspanning door zetting.',
+          ],
+          why: [
+            'Bij elke wisseling van kracht groeit een scheurtje in de kerf van de eerste gedragen draadgang een stukje door. Een lagere amplitude laat de scheur veel langzamer groeien, en een stevigere klasse verandert dat bijna niet.',
+          ],
+          simpler: [
+            'Vouw je een stuk karton steeds opnieuw heen en weer op dezelfde plek, dan scheurt het na een tijd in de vouw, ook al is het karton stevig. Een bout breekt zo bij wisselende kracht, en een kleinere uitslag laat hem veel langer leven.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'manager',
+          title: 'Wat een manager weegt',
+          teach: [
+            'VDI 2230, de Duitse rekenrichtlijn, werkt dit stap voor stap uit: benodigde klemkracht, zetting, aanhaalfactor, krachtfactor, toelaatbare voorspanning en de vermoeiingscheck.\n\nWat een manager weegt: een betere aandraaimethode kost gereedschap en validatie, een grotere bout kost gewicht en ruimte, en een sterkere klasse helpt niet tegen vermoeiing. 12.9 kan na galvanisch verzinken bros worden door waterstof (hydrogen embrittlement). Vraag: welke restklemkracht hebben we nodig, en wat is de amplitude in de bout?',
+          ],
+          why: [
+            'Elke maatregel verschuift iets anders: een betere methode kost gereedschap, een grotere bout gewicht en ruimte. Een sterkere klasse verhoogt de statische sterkte, maar de vermoeiingsgrens van de draad blijft vrijwel gelijk.',
+          ],
+          simpler: [
+            'Wie voor een lange tocht een zwaardere slaapzak koopt, draagt meer gewicht in de rugzak. Zo kost elke verbetering van een bout iets: gereedschap, gewicht of ruimte. Een sterkere klasse helpt niet tegen vermoeiing en kan na verzinken zelfs bros worden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mount',
+          title: 'Een motorsteun die dicht blijft',
+          film: true,
+          example: {
+            kind: 'faded',
+            text: 'Een motorsteun hangt aan vier bouten M10 in 8.8. Per bout: minimale voorspanning 18,75 kN (25 kN min 25% spreiding), een trekkracht die steeds wisselt tussen 0 en 10 kN, en een krachtfactor Φ = 0,2. De spanningsdoorsnede is 58 mm². Neem aan dat de draad een spanningsamplitude van zo’n 50 MPa verdraagt.',
+            ask: 'Blijft de verbinding dicht, en hoe groot is de spanningsamplitude in de bout?',
+            reveal: 'Klemkrachtverlies bij 10 kN: (1 − 0,2) × 10 = 8 kN. Restklemkracht: 18,75 − 8 = 10,75 kN, dus de verbinding blijft dicht. De extra boutkracht wisselt tussen 0 en 0,2 × 10 = 2 kN: een amplitude van 1 kN, en 1.000 / 58 = 17 MPa. Ruim onder de 50 MPa. Zou de verbinding opengaan, dan ziet de bout de hele wisselende kracht en wordt de amplitude veel groter.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een motorsteun hangt aan vier bouten M10 in 8.8. Per bout: minimale voorspanning 18,75 kN (25 kN min 25% spreiding), een trekkracht die steeds wisselt tussen 0 en 10 kN, en een krachtfactor Φ = 0,2. De spanningsdoorsnede is 58 mm². Neem aan dat de draad een spanningsamplitude van zo’n 50 MPa verdraagt.',
-        ask: 'Blijft de verbinding dicht, en hoe groot is de spanningsamplitude in de bout?',
-        reveal: 'Klemkrachtverlies bij 10 kN: (1 − 0,2) × 10 = 8 kN. Restklemkracht: 18,75 − 8 = 10,75 kN, dus de verbinding blijft dicht. De extra boutkracht wisselt tussen 0 en 0,2 × 10 = 2 kN: een amplitude van 1 kN, en 1.000 / 58 = 17 MPa. Ruim onder de 50 MPa. Zou de verbinding opengaan, dan ziet de bout de hele wisselende kracht en wordt de amplitude veel groter.',
-      },
       said: 'Wat engineers zeggen: “Zolang de verbinding dicht blijft, ziet de bout maar een vijfde van de wisselende last. Gaat hij open, dan breekt hij in de eerste draadgang.”',
       recall: [
         {
-          q: 'Een verbinding heeft Φ = 0,25 en krijgt een externe trekkracht van 12 kN. Hoeveel kN komt er extra in de bout?',
-          number: 3,
-          tolerance: 0.05,
-          unit: 'kN',
-          why: '0,25 × 12 = 3 kN.',
+          q: 'In de verspanningsdriehoek loopt de lijn van de geklemde delen steiler dan die van de bout. Wat zegt dat over de stijfheid?',
+          options: [
+            'De bout is stijver dan de delen',
+            'De bout krijgt meer voorspanning dan de delen',
+            'De delen zijn stijver dan de bout',
+            'De delen zijn zachter dan de bout',
+          ],
+          answer: 'De delen zijn stijver dan de bout',
+          why: 'Een steile lijn betekent veel kracht voor weinig vervorming, dus een stijve veer. De delen zijn stijf en de bout rekt makkelijker mee.',
         },
         {
-          q: 'Minimale voorspanning 20 kN, Φ = 0,25, externe trekkracht 12 kN. Wat is de restklemkracht, in kN?',
-          number: 11,
-          tolerance: 0.1,
-          unit: 'kN',
-          why: 'Klemkrachtverlies (1 − 0,25) × 12 = 9 kN; 20 − 9 = 11 kN.',
+          q: 'Een externe trekkracht haalt klemkracht weg tussen de delen. Wat moet er met de restklemkracht gebeuren om vermoeiing te beperken?',
+          options: [
+            'Boven nul blijven, anders gaan de delen open',
+            'Gelijk worden aan de externe trekkracht',
+            'Nul worden, zodat de bout vrij kan rekken',
+            'Zo klein mogelijk zijn om de bout te sparen',
+          ],
+          answer: 'Boven nul blijven, anders gaan de delen open',
+          why: 'Zodra de delen openen, krijgt de bout de hele wisselende kracht in plaats van een klein deel. De amplitude springt omhoog en de vermoeiingsscheur groeit snel.',
         },
         {
-          q: 'Waarom helpt een langere, slankere bout tegen vermoeiing?',
-          options: ['Hij is sterker', 'Hij is minder stijf, dus krijgt hij een kleiner deel van de wisselende kracht', 'Hij heeft meer draadgangen', 'Hij is goedkoper te vervangen'],
-          answer: 'Hij is minder stijf, dus krijgt hij een kleiner deel van de wisselende kracht',
+          q: 'Waarom helpt een langere en slankere bout tegen vermoeiing van de verbinding?',
+          options: [
+            'Hij is sterker dan een korte, dikke bout van gelijke klasse',
+            'Hij is minder stijf en krijgt een kleiner deel van de kracht',
+            'Hij heeft meer draadgangen onder de moer dan een korte bout',
+            'Hij is goedkoper te vervangen na een breuk in de draad',
+          ],
+          answer: 'Hij is minder stijf en krijgt een kleiner deel van de kracht',
           why: 'Een lagere boutstijfheid geeft een lagere krachtfactor Φ en dus een kleinere amplitude.',
         },
         {
-          q: 'Waar breekt een vermoeide bout meestal?',
-          options: ['Midden in de gladde schacht', 'In de moer zelf', 'Aan het uiteinde voorbij de moer', 'In de eerste gedragen draadgang onder de moer'],
+          q: 'Op welke plek in de bout breekt een vermoeide bout meestal onder wisselende belasting?',
+          options: [
+            'Midden in de gladde schacht van de bout',
+            'In het lichaam van de moer zelf',
+            'Aan het uiteinde van de bout voorbij de moer',
+            'In de eerste gedragen draadgang onder de moer',
+          ],
           answer: 'In de eerste gedragen draadgang onder de moer',
           why: 'Daar komen de kerf van de draad en de grootste kracht samen.',
+        },
+        {
+          q: 'Welke afwegingen horen bij het ontwerp van een boutverbinding? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een sterkere klasse helpt tegen vermoeiing',
+            'Een betere aandraaimethode kost gereedschap en validatie',
+            'Een grotere bout kost gewicht en ruimte',
+            'Verzinken maakt een bout van klasse 12.9 sterker',
+          ],
+          answers: [
+            'Een betere aandraaimethode kost gereedschap en validatie',
+            'Een grotere bout kost gewicht en ruimte',
+          ],
+          why: 'Een betere methode kost gereedschap en validatie, een grotere bout gewicht en ruimte. Een sterkere klasse helpt niet tegen vermoeiing en 12.9 kan na verzinken bros worden door waterstof.',
+        },
+        {
+          q: 'Aan een trillende motorsteun breken bouten na verloop van tijd in de eerste draadgang. Wat is het beste eerste voorstel?',
+          kind: 'best',
+          options: [
+            'De krachtfactor verlagen met een langere, slankere bout',
+            'Een bout van een sterkere klasse kiezen',
+            'De bouten extra vast aandraaien tot ze vloeien',
+            'Veerringen onder de moeren leggen',
+          ],
+          answer: 'De krachtfactor verlagen met een langere, slankere bout',
+          close: 'Een bout van een sterkere klasse kiezen',
+          why: 'Vermoeiing hangt van de amplitude af en niet van de sterkte. Een langere, slankere bout krijgt een kleiner deel van de wisselende kracht, dus de scheur groeit veel langzamer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan zijn betekenis.',
+          kind: 'match',
+          pairs: [
+            ['Krachtfactor Φ', 'Het deel van de externe kracht dat extra in de bout komt'],
+            ['Restklemkracht', 'Wat aan klemkracht overblijft na de externe kracht'],
+            ['Klemlengte', 'De dikte die de bout samenklemt'],
+            ['Spanningsamplitude', 'De helft van de slag tussen hoogste en laagste spanning'],
+          ],
+          why: 'Φ is het deel van de externe kracht dat in de bout komt, de restklemkracht wat overblijft, de klemlengte wat de bout samenklemt en de amplitude de helft van de slag.',
         },
       ],
       situation: {
@@ -2747,11 +3306,26 @@ export default {
       },
       sayIt: 'Leg een onderhoudsmanager in 60 seconden uit waarom een sterkere bout een vermoeiingsbreuk niet altijd oplost.',
       terms: [
-        { term: 'Verspanningsdriehoek', def: 'Diagram van kracht tegen vervorming voor bout en geklemde delen; laat zien hoe een externe kracht zich verdeelt.' },
-        { term: 'Krachtfactor', def: 'Φ: het deel van een externe kracht dat extra in de bout komt; boutstijfheid gedeeld door de som van beide stijfheden.' },
-        { term: 'Restklemkracht', def: 'De klemkracht die tussen de delen overblijft onder de externe belasting; moet boven nul blijven.' },
-        { term: 'Spanningsamplitude', def: 'De helft van het verschil tussen hoogste en laagste spanning bij een wisselende belasting; bepaalt de vermoeiing.' },
-        { term: 'Klemlengte', def: 'De totale dikte die een bout samenklemt; hoe groter, hoe slanker en soepeler de bout.' },
+        {
+          term: 'Verspanningsdriehoek',
+          def: 'Diagram van kracht tegen vervorming voor bout en geklemde delen; laat zien hoe een externe kracht zich verdeelt.',
+        },
+        {
+          term: 'Krachtfactor',
+          def: 'Φ: het deel van een externe kracht dat extra in de bout komt; boutstijfheid gedeeld door de som van beide stijfheden.',
+        },
+        {
+          term: 'Restklemkracht',
+          def: 'De klemkracht die tussen de delen overblijft onder de externe belasting; moet boven nul blijven.',
+        },
+        {
+          term: 'Spanningsamplitude',
+          def: 'De helft van het verschil tussen hoogste en laagste spanning bij een wisselende belasting; bepaalt de vermoeiing.',
+        },
+        {
+          term: 'Klemlengte',
+          def: 'De totale dikte die een bout samenklemt; hoe groter, hoe slanker en soepeler de bout.',
+        },
       ],
     },
     {

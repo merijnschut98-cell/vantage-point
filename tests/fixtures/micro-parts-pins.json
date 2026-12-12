@@ -2134,6 +2134,35 @@
       "stress",
       "overweld",
       "quarter"
+    ],
+    "eng.joining.bolts": [
+      "names",
+      "class",
+      "stress",
+      "loose",
+      "bin"
+    ],
+    "eng.joining.bolting": [
+      "preload",
+      "class",
+      "friction",
+      "tools",
+      "loosen",
+      "audit"
+    ],
+    "eng.joining.tightening": [
+      "spread",
+      "angle",
+      "yield",
+      "why",
+      "flange"
+    ],
+    "eng.joining.jointdesign": [
+      "springs",
+      "phi",
+      "fatigue",
+      "manager",
+      "mount"
     ]
   }
 }
