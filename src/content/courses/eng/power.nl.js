@@ -8,10 +8,10 @@ export default {
       title: 'Vermogen, energie en draaistroom',
       pre: [
         {
-          q: 'Een motor trekt 8 uur lang constant 15 kW elektrisch vermogen. Hoeveel energie heeft hij verbruikt?',
-          options: ['15 kWh', '1,9 kWh', '120 kW', '120 kWh'],
-          answer: '120 kWh',
-          why: 'Energie = vermogen × tijd = 15 kW × 8 uur = 120 kWh.',
+          q: 'Een pomp trekt 6 uur lang constant 25 kW elektrisch vermogen. Hoeveel energie heeft hij verbruikt?',
+          options: ['25 kWh', '4,2 kWh', '150 kW', '150 kWh'],
+          answer: '150 kWh',
+          why: 'Energie = vermogen × tijd = 25 kW × 6 uur = 150 kWh.',
         },
       ],
       parts: [
@@ -116,7 +116,7 @@ export default {
         },
         {
           q: 'Op het typeplaatje van een motor staat 30 kW. Wat betekent dat getal?',
-          options: ['Het elektrisch vermogen dat hij altijd opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
+          options: ['Het elektrisch vermogen dat hij opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen van de motor bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
           answer: 'Het nominale mechanische vermogen aan de as',
           why: 'Motoren worden opgegeven in asvermogen; het opgenomen elektrisch vermogen is hoger door de verliezen.',
         },
@@ -168,7 +168,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek meet 900 kW tijdens productie en 350 kW op een zondag zonder enige productie. Wat laat die 350 kW vooral zien?',
-          options: ['Een fout in de hoofdmeter voor elektriciteit', 'Alleen het vermogen van de kantoorverlichting', 'Verliezen in de kabels van de netbeheerder', 'Basislast: deels nodig, deels verspilling'],
+          options: ['Een fout in de hoofdmeter voor elektriciteit', 'Het vermogen van de kantoorverlichting', 'Verliezen in de kabels van de netbeheerder', 'Basislast: deels nodig, deels verspilling'],
           answer: 'Basislast: deels nodig, deels verspilling',
           why: 'Een deel van de basislast is nodig (koeling, IT, veiligheid); de rest zijn vaak compressoren, ventilatoren en machines die aan blijven staan.',
         },
@@ -272,10 +272,10 @@ export default {
           why: 'Bij congestie is de grens het vermogen in kW op de aansluiting, niet de energieprijs; past het niet, vraag dan of hij kan draaien als het net ruimte heeft.',
         },
         {
-          q: 'Wat is de gebruikelijke volgorde om energie in een fabriek aan te pakken?',
-          options: ['Allereerst nieuwe, zuinige installaties kopen', 'Uitzetten, verliezen oplossen, dan investeren', 'Beginnen met zonnepanelen op het dak', 'Eén keer per jaar meten en jaren vergelijken'],
-          answer: 'Uitzetten, verliezen oplossen, dan investeren',
-          why: 'Eerst uitzetten, verliezen oplossen, terugschroeven en warmte terugwinnen: de goedkope maatregelen verkleinen de vraag, zodat een latere investering kleiner kan.',
+          q: 'Een fabriek vraagt een offerte voor een grotere, zuinige compressor. Wat wil je eerst weten?',
+          options: ['Of de nieuwe compressor in de ruimte past', 'Wat er uit kan of lekt, voor je de maat kiest', 'Welke leverancier de beste servicecontracten biedt', 'Hoe lang de garantie op de nieuwe machine loopt'],
+          answer: 'Wat er uit kan of lekt, voor je de maat kiest',
+          why: 'Wat je uitzet of dichtstopt, hoeft niet gekocht te worden: eerst de vraag verkleinen maakt de nieuwe installatie kleiner.',
         },
         {
           q: 'Welke uitspraken over piekvermogen en kWh kloppen? Kies alle juiste antwoorden.',
@@ -413,14 +413,14 @@ export default {
         },
         {
           q: 'Een fabriek betaalt maar weinig voor blindverbruik. Waarom kan haar lage arbeidsfactor in een congestiegebied toch tellen?',
-          options: ['Hij vreet kVA-capaciteit in transformator en kabels', 'Hij verhoogt de prijs per kWh bij de energieleverancier', 'Hij laat elke asynchrone motor langzamer draaien', 'Hij voorkomt dat de meter de maandpiek registreert'],
+          options: ['Hij vreet kVA-capaciteit in transformator en kabels', 'Hij verhoogt de prijs per kWh bij de energieleverancier', 'Hij laat asynchrone motoren langzamer draaien', 'Hij voorkomt dat de meter de maandpiek registreert'],
           answer: 'Hij vreet kVA-capaciteit in transformator en kabels',
           why: 'Kabels en transformatoren dragen kVA, geen kW; blindstroom neemt ruimte in die het net misschien niet kan uitbreiden.',
         },
         {
           q: 'Een fabriek wil haar arbeidsfactor verbeteren van 0,75 naar 0,95. Waar hangt het benodigde condensatorvermogen vooral van af?',
-          options: ['Van het toerental van de motoren en hun aantal polen', 'Van het aantal motoren en de leeftijd van de transformator', 'Van de netspanning en de lengte van de kabels', 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel'],
-          answer: 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel',
+          options: ['Van het toerental van de motoren en hun aantal polen', 'Van het aantal motoren en de leeftijd van de transformator', 'Van de netspanning en de lengte van de kabels', 'Van de kW en het verschil in tan φ tussen nu en het doel'],
+          answer: 'Van de kW en het verschil in tan φ tussen nu en het doel',
           why: 'De benodigde kvar = kW × (tan φ nu − tan φ doel): het werkelijk vermogen en het gevraagde verschil in hoek bepalen de bank.',
         },
         {
@@ -547,7 +547,7 @@ export default {
             'Een besparing telt maar één keer en alleen als ze op een meter te zien is. Een folder meet in een lab, een tweede project kan dezelfde kWh claimen, en lager verbruik kan verdwijnen als er later meer gaat draaien.',
           ],
           simpler: [
-            'Een reclame voor een wasmiddel belooft schonere was. Of dat klopt, zie je pas als je zelf een trommel met het nieuwe en een met het oude middel vergelijkt, terwijl er verder niets verandert. Vraag bij elke besparing dus hoe en waartegen ze is gemeten.',
+            'Een reclame voor gazonvoeding belooft groener gras. Of dat klopt, zie je pas als je een stuk gazon met en een stuk zonder vergelijkt, terwijl weer en water gelijk blijven. Vraag bij elke besparing dus hoe en waartegen ze is gemeten.',
           ],
           example: {
             kind: 'faded',
@@ -708,7 +708,7 @@ export default {
             'Isolatie is een kunststoflaag die bij hogere temperatuur sneller chemisch afbreekt, en elke stap omhoog versnelt dat. Lagers slijten doordat de smeerfilm verdwijnt of vervuilt, en dat geeft eerst geluid en trilling en daarna warmte.',
           ],
           simpler: [
-            'Fruit bederft sneller in een warme keuken dan in de koelkast: warmte versnelt het afbreken. Zo veroudert de isolatie in een motor. Een lager is als een scharnier zonder olie: eerst piept het, en daarna wordt het warm.',
+            'Fruit bederft sneller in een warme keuken dan in een koele kelder: warmte versnelt het afbreken. Zo veroudert de isolatie in een motor. Een lager is als een scharnier zonder olie: eerst piept het, en daarna wordt het warm.',
           ],
           ask: ['r3'],
         },
@@ -819,7 +819,7 @@ export default {
             'Elke betrokkene rondt naar boven af voor de zekerheid, en die marges stapelen zich op. Een motor is het zuinigst bij hoge belasting; bij lage belasting blijven de vaste verliezen even groot, dus rendement en arbeidsfactor zakken.',
           ],
           simpler: [
-            'Wie schoenen een maat te groot koopt voor de zekerheid, kan er nog wel op lopen, maar het gaat niet lekker. Zo draait een te grote motor: hij doet zijn werk, maar in een stand waar hij niet op zijn best is.',
+            'Wie een jas een maat te groot koopt voor de zekerheid, kan hem nog wel dragen, maar hij zit niet lekker. Zo draait een te grote motor: hij doet zijn werk, maar in een stand waar hij niet op zijn best is.',
           ],
           ask: ['r0'],
         },
@@ -950,7 +950,7 @@ export default {
       pre: [
         {
           q: 'Het thermisch relais van een motor staat op 30 A, maar de nominale stroom op het typeplaatje is 22 A. Wat is het risico?',
-          options: ['De motor valt bij elke start meteen uit', 'De contacten van het relais branden snel op', 'Oververhitting zonder dat het relais afschakelt', 'De motor draait duidelijk langzamer dan nominaal'],
+          options: ['De motor valt bij het starten meteen uit', 'De contacten van het relais branden snel op', 'Oververhitting zonder dat het relais afschakelt', 'De motor draait duidelijk langzamer dan nominaal'],
           answer: 'Oververhitting zonder dat het relais afschakelt',
           why: 'Het relais hoort op de stroom van het typeplaatje te staan; 36% hoger laat het een schadelijke overbelasting doordraaien.',
         },
@@ -1037,8 +1037,8 @@ export default {
       recall: [
         {
           q: 'Een motor trekt in de drie fasen duidelijk verschillende stromen, terwijl het relais op de stroom van het typeplaatje staat. Wat is de eerste stap?',
-          options: ['De motor een maat zwaarder kiezen zodat hij minder warm wordt', 'Het thermisch relais een uitschakelklasse hoger instellen', 'De lagers smeren en de motor daarna opnieuw starten', 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans'],
-          answer: 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans',
+          options: ['De motor een maat zwaarder kiezen zodat hij minder warm wordt', 'Het thermisch relais een uitschakelklasse hoger zetten, zodat het later afschakelt', 'De lagers smeren en de motor daarna opnieuw starten onder last', 'De fasespanningen meten: een kleine onbalans daar geeft veel stroomonbalans'],
+          answer: 'De fasespanningen meten: een kleine onbalans daar geeft veel stroomonbalans',
           why: 'Een kleine spanningsonbalans geeft een veel grotere stroomonbalans en extra opwarming. Zoek eerst of de onbalans in de voeding zit voordat je aan het relais komt.',
         },
         {
@@ -1194,8 +1194,8 @@ export default {
         },
         {
           q: 'Een fabriek beslist elke motorstoring pas op het moment van de storing. Waarom is een motorenbestand met een beleid vooraf beter?',
-          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt'],
-          answer: 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt',
+          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat een storing anders in haast wordt beslist en wat op de plank ligt wint'],
+          answer: 'Omdat een storing anders in haast wordt beslist en wat op de plank ligt wint',
           why: 'Zonder bestand en beleid wordt elke storing in haast beslist: het antwoord is wat op de plank ligt of het snelst te repareren is, niet wat over de levensduur het goedkoopst is.',
         },
         {
@@ -1415,10 +1415,10 @@ export default {
       title: 'Frequentieregelaars en energie: waar ze besparen',
       pre: [
         {
-          q: 'Een frequentieregelaar brengt een ventilator van vol toerental naar 80% toerental. Welk deel van zijn vermogen op vol toerental heeft hij volgens de affiniteitswetten nu ruwweg nodig?',
-          options: ['80%', '64%', '40%', '51%'],
-          answer: '51%',
-          why: 'Het vermogen schaalt met de derde macht van het toerental: 0,8 × 0,8 × 0,8 = 0,51.',
+          q: 'Een pomp draait op de helft van zijn toerental, geregeld met een frequentieregelaar. Wat gebeurt er ongeveer met het debiet?',
+          options: ['Het blijft gelijk', 'Het daalt tot ongeveer de helft', 'Het daalt tot ongeveer een kwart', 'Het daalt tot ongeveer een achtste'],
+          answer: 'Het daalt tot ongeveer de helft',
+          why: 'Het debiet volgt het toerental: de helft van het toerental geeft de helft van het debiet. De druk daalt met het kwadraat en het vermogen met de derde macht.',
         },
       ],
       parts: [
@@ -1564,7 +1564,7 @@ export default {
       pre: [
         {
           q: 'Wat zijn harmonischen op een net van 50 Hz?',
-          options: ['Korte spanningsdips als grote motoren starten', 'Stromen op hele veelvouden van 50 Hz', 'Een langzaam verloop van de netfrequentie', 'Energie die een regelaar terugstuurt naar het net'],
+          options: ['Korte spanningsdips als grote motoren starten', 'Stromen op hele veelvouden van 50 Hz', 'Een langzaam verloop van de frequentie op het net', 'Energie die een regelaar terugstuurt naar het net'],
           answer: 'Stromen op hele veelvouden van 50 Hz',
           why: 'Harmonischen zijn componenten op 2, 3, 5, 7 … keer de grondfrequentie; samen vervormen ze de zuivere golf.',
         },
@@ -1580,7 +1580,7 @@ export default {
             'Een diodebrug geleidt alleen als de netspanning hoger is dan de spanning in de tussenkring, dus de stroom komt in korte stoten bij de toppen. Zo’n vervormde golf bestaat uit sinussen op veelvouden van 50 Hz: de harmonischen.',
           ],
           simpler: [
-            'Een strijkstok haalt een zuivere toon uit een snaar. Tokkel je de snaar in korte rukken, dan hoor je naast de toon ook hogere tonen. Zo geeft een stroom in korte stoten naast het gewone ritme ook hogere tonen: de harmonischen.',
+            'Een cellist die met een lange streek over de snaar gaat, haalt een zuivere toon. Tokkel je de snaar in korte rukken, dan hoor je naast de toon ook hogere tonen. Zo geeft een stroom in korte stoten naast het gewone ritme ook hogere tonen: de harmonischen.',
           ],
           ask: ['r0'],
         },
@@ -1814,8 +1814,8 @@ export default {
         },
         {
           q: 'Een takelmotor van 22 kW levert vaak en veel vermogen terug tijdens het zakken. Wat is de logische keuze voor die energie?',
-          options: ['Een remweerstand die er warmte van maakt', 'Een terugleverende regelaar die de energie naar het fabrieksnet voert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt'],
-          answer: 'Een terugleverende regelaar die de energie naar het fabrieksnet voert',
+          options: ['Een remweerstand die de energie in warmte omzet', 'Een terugleverende regelaar die de energie terugvoert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt tijdens het zakken'],
+          answer: 'Een terugleverende regelaar die de energie terugvoert',
           why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
         },
         {
@@ -1844,11 +1844,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Een machinebouwer gebruikt STO in een veiligheidsfunctie. Welke uitspraken over STO kloppen? Kies alle juiste antwoorden.',
+          q: 'Een monteur moet na een STO-stop aan de motor werken. Welke stappen horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['STO schakelt het vermogen af dat koppel maakt', 'STO is een scheiding: de regelaar is daarna spanningsloos', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Na STO hoef je niet meer te vergrendelen en spanningsloosheid vast te stellen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
-          answers: ['STO schakelt het vermogen af dat koppel maakt', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
-          why: 'STO neemt het koppel weg maar scheidt niets: de regelaar blijft aangesloten en de tussenkring blijft geladen. Voor werk aan motor of regelaar blijft vergrendelen nodig.',
+          options: ['De regelaar vergrendelen en spanningsloosheid vaststellen', 'De STO-stop als scheiding beschouwen', 'Wachten tot de tussenkring is ontladen, volgens het label', 'Beginnen zodra de motor stilstaat', 'Onthouden dat de regelaar zelf onder spanning blijft'],
+          answers: ['De regelaar vergrendelen en spanningsloosheid vaststellen', 'Wachten tot de tussenkring is ontladen, volgens het label', 'Onthouden dat de regelaar zelf onder spanning blijft'],
+          why: 'STO neemt het koppel weg maar scheidt niets: de regelaar blijft aangesloten en de tussenkring blijft geladen. Daarom blijft vergrendelen, ontladen en vaststellen nodig.',
         },
       ],
       situation: {
@@ -1879,7 +1879,7 @@ export default {
       pre: [
         {
           q: 'Welk deel van de elektrische energie die een compressor opneemt, komt ruwweg als nuttig werk terecht bij het persluchtgereedschap en de cilinders?',
-          options: ['Zo’n 10%', 'Zo’n 50%', 'Zo’n 90%', 'Bijna alles'],
+          options: ['Zo’n 10%', 'Zo’n 50%', 'Zo’n 90%', 'Het grootste deel'],
           answer: 'Zo’n 10%',
           why: 'Het meeste wordt warmte in de compressor; lekken en drukverliezen nemen nog meer weg.',
         },
@@ -1976,10 +1976,10 @@ export default {
           why: 'Elke bar kost ruwweg 7% compressorenergie; twee bar lager is dus zo’n 14% minder, en bij lagere druk lekt er ook minder weg.',
         },
         {
-          q: 'Wat is het duidelijkste teken van een groot lekprobleem?',
-          options: ['De compressoren maken veel lawaai in de hal', 'Compressoren draaien door bij stilstand', 'Er zit water in de lucht bij de machines', 'De druk is op maandagochtend hoog'],
-          answer: 'Compressoren draaien door bij stilstand',
-          why: 'Zonder vraag gaat alle lucht die de compressoren nog leveren via lekken naar buiten.',
+          q: 'Een fabriek wil de lekken in een hal opsporen. Welk hulpmiddel past het best?',
+          options: ['Een stroomtang om de kabel van de compressor', 'Een ultrasone detector die het sissen hoort', 'Een dauwpuntmeter in de persluchtleiding', 'Een trillingsmeter op de lagers van de compressor'],
+          answer: 'Een ultrasone detector die het sissen hoort',
+          why: 'Een ultrasone detector hoort het sissen van lucht die uit een lek ontsnapt, ook in een lawaaiige hal. Daarna label je elk lek en repareer je het.',
         },
         {
           q: 'Eén machine heeft 7,5 bar nodig; al het andere werkt op 6 bar. Het net draait op 8 bar. Wat is de beste aanpak?',
@@ -2045,10 +2045,10 @@ export default {
       title: 'Hydrauliek',
       pre: [
         {
-          q: 'Een hydraulische cilinder heeft een zuigeroppervlak van 7.854 mm² (boring 100 mm) en werkt op 200 bar. 1 bar = 0,1 N/mm². Met welke kracht duwt hij ongeveer?',
-          options: ['1,6 kN', '15,7 kN', '157 kN', '1.570 kN'],
-          answer: '157 kN',
-          why: '200 bar = 20 N/mm²; 20 × 7.854 = 157.080 N, ongeveer 157 kN.',
+          q: 'Een hydraulische cilinder heeft een zuigeroppervlak van 5.027 mm² (boring 80 mm) en werkt op 150 bar. 1 bar = 0,1 N/mm². Met welke kracht duwt hij ongeveer?',
+          options: ['0,75 kN', '7,5 kN', '75 kN', '750 kN'],
+          answer: '75 kN',
+          why: '150 bar = 15 N/mm²; 15 × 5.027 = 75.405 N, ongeveer 75 kN.',
         },
       ],
       parts: [
@@ -2062,7 +2062,7 @@ export default {
             'De olie is nauwelijks samendrukbaar en drukt in alle richtingen even hard tegen elk oppervlak. Een groter zuigeroppervlak krijgt dus dezelfde druk op meer oppervlak, en de totale kracht is druk maal oppervlak.',
           ],
           simpler: [
-            'Verbind een kleine en een grote spuit met elkaar en duw op de kleine: de grote duwt veel harder terug, omdat dezelfde druk op een groter oppervlak werkt. Zo maakt hydrauliek met weinig druk een grote kracht, als het oppervlak groot is.',
+            'Verbind een kleine en een grote spuit met elkaar en duw op de kleine: de grote duwt met veel meer kracht, omdat dezelfde druk op een groter oppervlak werkt. Zo maakt een cilinder met een groot zuigeroppervlak een grote kracht.',
           ],
           film: true,
           ask: ['r0'],
@@ -2091,7 +2091,7 @@ export default {
             'Gas laat zich samendrukken en olie niet. Pompt de pomp olie in het vat, dan wordt het gas samengeperst als een veer, en blijft de druk staan. Zo houdt het vat energie vast, ook als de pomp stilstaat.',
           ],
           simpler: [
-            'Een opgespannen boog houdt zijn energie vast tot je loslaat. Een accumulator houdt zijn energie in samengedrukt gas. Ook als iedereen weg is, staat de boog nog gespannen, dus je blijft van de pees tot hij leeg is.',
+            'Een opwindbaar speelgoedaapje houdt zijn energie vast in de veer tot je loslaat. Een accumulator houdt zijn energie in samengedrukt gas. Ook als de kamer leeg is, staat de veer nog gespannen, dus je blijft van het mechaniek tot het is uitgelopen.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -2144,13 +2144,13 @@ export default {
         },
         {
           q: 'Wat bepaalt in een hydraulisch systeem de druk?',
-          options: ['Alleen de grootte en het toerental van de pomp', 'De belasting, tot de drukbegrenzing', 'Het volume van de olie in de tank', 'De viscositeitsklasse van de gebruikte olie'],
+          options: ['De grootte en het toerental van de pomp', 'De belasting, tot de drukbegrenzing', 'Het volume van de olie in de tank', 'De viscositeitsklasse van de gebruikte olie'],
           answer: 'De belasting, tot de drukbegrenzing',
           why: 'De pomp maakt debiet; de druk loopt maar zo ver op als de belasting tegenhoudt, begrensd door het drukbegrenzingsventiel.',
         },
         {
           q: 'Een hydraulische machine heeft een accumulator. Voor onderhoud is de pomp uitgezet en vergrendeld. Wat moet er nog meer gebeuren?',
-          options: ['Niks meer, het systeem is nu veilig', 'De accumulator drukloos maken', 'Eerst alle olie uit de tank aftappen', 'Eerst de retourfilters vervangen'],
+          options: ['Dit is voldoende: het systeem is nu veilig', 'De accumulator drukloos maken', 'Eerst de olie uit de tank aftappen', 'Eerst de filters van de hydraulische pomp vervangen'],
           answer: 'De accumulator drukloos maken',
           why: 'Een accumulator houdt olie onder druk als de pomp stilstaat en kan delen laten bewegen of olie laten spuiten. Opgeheven lasten moet je ook ondersteunen of laten zakken.',
         },
@@ -2296,7 +2296,7 @@ export default {
         },
         {
           q: 'Wat trekt een vasttoerige compressor terwijl hij in nullast draait?',
-          options: ['Niets, want hij draait alleen maar rond', 'Ongeveer zijn volle vollastvermogen', 'Zo’n kwart tot een derde van vollast', 'Maar zo’n 5% van zijn vollastvermogen'],
+          options: ['Vrijwel niets, want de lucht wordt niet samengeperst', 'Ongeveer zijn volle vollastvermogen', 'Zo’n kwart tot een derde van vollast', 'Zo’n 5% van zijn vollastvermogen'],
           answer: 'Zo’n kwart tot een derde van vollast',
           why: 'In nullast drijft hij nog steeds motor en compressorelement aan: ruwweg 25 tot 35% van het vollastvermogen.',
         },
@@ -2436,7 +2436,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
+            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 2 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
             ask: 'Wat betekent dit voor een lijn met 40 van zulke cilinders?',
             reveal: 'Dat is zo’n €17.000 per jaar aan lucht, nog zonder lekken.\n\nEen elektrische actuator voor de drukste cilinders is het bekijken waard.',
           },
@@ -2459,14 +2459,14 @@ export default {
         },
         {
           q: 'Welk onderdeel voorkomt bij een cilinder die een last omhoog houdt, dat de last valt als een slang knapt?',
-          options: ['Een smoorventiel', 'Een groter oliefilter', 'Een manometer', 'Een lasthoudventiel'],
+          options: ['Een smoorventiel', 'Een oliefilter op de cilinder', 'Een manometer', 'Een lasthoudventiel'],
           answer: 'Een lasthoudventiel',
           why: 'Een lasthoudventiel zit op de cilinder en opent alleen op een stuursignaal, dus een geknapte slang kan hem niet leeg laten lopen.',
         },
         {
           q: 'Waarom kost een pneumatische cilinder meer energie dan zijn eigen volume doet vermoeden?',
-          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt altijd meer dan een hydraulische cilinder', 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht', 'De lucht moet eerst worden gedroogd bij elke slag'],
-          answer: 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht',
+          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume', 'De lucht moet bij elke slag eerst opnieuw worden gedroogd'],
+          answer: 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume',
           why: 'Een vulling op 6 bar overdruk is zo’n 7 keer het cilindervolume aan vrije lucht, en die lucht moet de compressor eerst maken.',
         },
         {

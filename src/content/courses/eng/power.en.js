@@ -8,10 +8,10 @@ export default {
       title: 'Power, energy and three-phase',
       pre: [
         {
-          q: 'A motor draws 15 kW of electrical power, steadily, for 8 hours. How much energy has it used?',
-          options: ['15 kWh', '1.9 kWh', '120 kW', '120 kWh'],
-          answer: '120 kWh',
-          why: 'Energy = power × time = 15 kW × 8 h = 120 kWh.',
+          q: 'A pump draws 25 kW of electrical power, steadily, for 6 hours. How much energy has it used?',
+          options: ['25 kWh', '4.2 kWh', '150 kW', '150 kWh'],
+          answer: '150 kWh',
+          why: 'Energy = power × time = 25 kW × 6 h = 150 kWh.',
         },
       ],
       parts: [
@@ -116,7 +116,7 @@ export default {
         },
         {
           q: 'A motor nameplate says 30 kW. What does that number mean?',
-          options: ['The electrical input it draws at all times', 'The rated mechanical output at the shaft', 'The peak power at start-up', 'Its yearly energy use in kWh'],
+          options: ['The electrical input it draws', 'The rated mechanical output at the shaft', 'The peak power at start-up', 'Its yearly energy use in kWh'],
           answer: 'The rated mechanical output at the shaft',
           why: 'Motor ratings are shaft output; the electrical input is higher by the losses.',
         },
@@ -168,7 +168,7 @@ export default {
       pre: [
         {
           q: 'A plant measures 900 kW during production and 350 kW on a Sunday with no production at all. What does the 350 kW mainly show?',
-          options: ['A fault in the main electricity meter', 'The power of the office lighting alone', 'Losses in the grid operator’s cables', 'Base load: partly needed, partly waste'],
+          options: ['A fault in the main electricity meter', 'The power of the office lighting', 'Losses in the grid operator’s cables', 'Base load: partly needed, partly waste'],
           answer: 'Base load: partly needed, partly waste',
           why: 'Some base load is needed (cooling, IT, safety); the rest is often compressors, fans and machines left on.',
         },
@@ -272,10 +272,10 @@ export default {
           why: 'With congestion, the limit is kW capacity on the connection, not the energy price; if it doesn’t fit, ask whether it can run when the grid has room.',
         },
         {
-          q: 'What is the usual order of attack on plant energy?',
-          options: ['Buy new, efficient equipment first of all', 'Switch off and fix losses, then invest', 'Start with solar panels on the roof', 'Measure once a year and compare years'],
-          answer: 'Switch off and fix losses, then invest',
-          why: 'Switch off, fix losses, turn down and recover heat first: the cheap measures shrink the load, so any later investment can be smaller.',
+          q: 'A plant asks for a quote on a bigger, efficient compressor. What do you want to know first?',
+          options: ['Whether the new compressor fits in the room', 'What can be switched off or leaks, before you pick the size', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
+          answer: 'What can be switched off or leaks, before you pick the size',
+          why: 'What you switch off or seal does not have to be bought: shrinking the demand first makes the new installation smaller.',
         },
         {
           q: 'Which statements about peak power and kWh are right? Choose all that apply.',
@@ -413,14 +413,14 @@ export default {
         },
         {
           q: 'A plant pays only a small reactive energy charge. Why can its low power factor still matter in a congested grid area?',
-          options: ['It uses up kVA capacity in transformer and cables', 'It raises the energy supplier’s price for each kWh', 'It makes every induction motor turn more slowly', 'It stops the meter from recording the monthly peak'],
+          options: ['It uses up kVA capacity in transformer and cables', 'It raises the price per kWh at the energy supplier', 'It makes induction motors turn more slowly', 'It stops the meter from recording the monthly peak'],
           answer: 'It uses up kVA capacity in transformer and cables',
           why: 'Cables and transformers carry kVA, not kW; reactive current takes headroom the grid may not be able to add.',
         },
         {
           q: 'A plant wants to improve its power factor from 0.75 to 0.95. What does the required capacitor power mainly depend on?',
-          options: ['On the speed of the motors and their number of poles', 'On the number of motors and the age of the transformer', 'On the grid voltage and the length of the cables', 'On the active power in kW and the difference between tan φ now and at the target'],
-          answer: 'On the active power in kW and the difference between tan φ now and at the target',
+          options: ['On the speed of the motors and their number of poles', 'On the number of motors and the age of the transformer', 'On the grid voltage and the length of the cables', 'On the kW and the difference in tan φ between now and the target'],
+          answer: 'On the kW and the difference in tan φ between now and the target',
           why: 'The kvar needed = kW × (tan φ now − tan φ target): the active power and the required change in angle size the bank.',
         },
         {
@@ -547,7 +547,7 @@ export default {
             'A saving counts only once and only if a meter can show it. A brochure measures in a lab, a second project can claim the same kWh, and lower use can vanish when more starts running later.',
           ],
           simpler: [
-            'An advert for a detergent promises cleaner washing. Whether that is true, you only see by comparing a load with the new product against a load with the old one while nothing else changes. So ask of every saving how and against what it was measured.',
+            'An advert for lawn feed promises greener grass. Whether that is true, you only see by comparing a patch of lawn with it and a patch without, while weather and watering stay the same. So ask of every saving how and against what it was measured.',
           ],
           example: {
             kind: 'faded',
@@ -708,7 +708,7 @@ export default {
             'Insulation is a plastic layer that breaks down chemically faster at higher temperature, and every step up speeds that up. Bearings wear because the lubricating film disappears or gets dirty, which gives noise and vibration first and heat later.',
           ],
           simpler: [
-            'Fruit goes off faster in a warm kitchen than in the fridge: heat speeds up the breakdown. The insulation in a motor ages like that. A bearing is like a hinge without oil: first it squeaks, and then it gets warm.',
+            'Fruit goes off faster in a warm kitchen than in a cool cellar: heat speeds up the breakdown. The insulation in a motor ages like that. A bearing is like a hinge without oil: first it squeaks, and then it gets warm.',
           ],
           ask: ['r3'],
         },
@@ -819,7 +819,7 @@ export default {
             'Everyone involved rounds up to be safe, and those margins pile up. A motor is most efficient at high load; at low load the fixed losses stay the same, so efficiency and power factor drop.',
           ],
           simpler: [
-            'Whoever buys shoes a size too big to be safe can still walk in them, but it does not feel right. An oversized motor runs the same way: it does its job, but in a state where it is not at its best.',
+            'Whoever buys a coat a size too big to be safe can still wear it, but it does not fit well. An oversized motor runs the same way: it does its job, but in a state where it is not at its best.',
           ],
           ask: ['r0'],
         },
@@ -950,7 +950,7 @@ export default {
       pre: [
         {
           q: 'The overload relay of a motor is set to 30 A, but its nameplate rated current is 22 A. What is the risk?',
-          options: ['The motor will trip on every start', 'The relay contacts will burn out soon', 'It can overheat, and the relay won’t trip', 'The motor will run more slowly than rated'],
+          options: ['The motor will trip as soon as it starts', 'The relay contacts will burn out soon', 'It can overheat, and the relay won’t trip', 'The motor will run more slowly than rated'],
           answer: 'It can overheat, and the relay won’t trip',
           why: 'The relay is set to the nameplate current; set 36% higher, it lets a damaging overload run on.',
         },
@@ -1037,8 +1037,8 @@ export default {
       recall: [
         {
           q: 'A motor draws clearly different currents in its three phases, while the relay is set to the nameplate current. What is the first step?',
-          options: ['Choose a motor one frame size larger so it runs cooler', 'Set the overload relay one trip class higher', 'Grease the bearings and then restart the motor', 'Measure the three phase voltages: a small unbalance there gives much more current unbalance'],
-          answer: 'Measure the three phase voltages: a small unbalance there gives much more current unbalance',
+          options: ['Choose a motor one frame size larger so it runs cooler', 'Set the overload relay one trip class higher so it trips later', 'Grease the bearings and then restart the motor under load', 'Measure the phase voltages: a small unbalance gives a big current unbalance'],
+          answer: 'Measure the phase voltages: a small unbalance gives a big current unbalance',
           why: 'A small voltage unbalance gives a much larger current unbalance and extra heating. First check whether the unbalance is in the supply before touching the relay.',
         },
         {
@@ -1194,8 +1194,8 @@ export default {
         },
         {
           q: 'A plant decides every motor failure only at the moment it happens. Why is an inventory with a policy in advance better?',
-          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because a failure on a Friday night is otherwise decided in a hurry, and then what is on the shelf wins'],
-          answer: 'Because a failure on a Friday night is otherwise decided in a hurry, and then what is on the shelf wins',
+          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because a failure is otherwise decided in a hurry and what is on the shelf wins'],
+          answer: 'Because a failure is otherwise decided in a hurry and what is on the shelf wins',
           why: 'Without an inventory and policy every failure is decided in a hurry: the answer is what is on the shelf or quickest to repair, not what is cheapest over the life.',
         },
         {
@@ -1415,10 +1415,10 @@ export default {
       title: 'VFDs and energy: where they save',
       pre: [
         {
-          q: 'A fan is slowed by a VFD from full speed to 80% speed. Using the affinity laws, roughly what share of its full-speed power does it now need?',
-          options: ['80%', '64%', '40%', '51%'],
-          answer: '51%',
-          why: 'Power scales with speed cubed: 0.8 × 0.8 × 0.8 = 0.51.',
+          q: 'A pump runs at half its speed, set by a variable frequency drive. Roughly what happens to its flow?',
+          options: ['It stays the same', 'It drops to about half', 'It drops to about a quarter', 'It drops to about an eighth'],
+          answer: 'It drops to about half',
+          why: 'Flow follows speed: half the speed gives half the flow. Pressure falls with the square and power with the cube.',
         },
       ],
       parts: [
@@ -1580,7 +1580,7 @@ export default {
             'A diode bridge conducts only when the grid voltage exceeds the DC link voltage, so the current comes in short bursts near the peaks. Such a distorted wave consists of sine waves at multiples of 50 Hz: the harmonics.',
           ],
           simpler: [
-            'A bow draws a pure note from a string. Pluck the string in short jerks and you hear higher notes next to the note. In the same way a current in short bursts has higher tones next to the ordinary rhythm: the harmonics.',
+            'A cellist who draws a long stroke over the string gets a pure note. Pluck the string in short jerks and you hear higher notes next to the note. In the same way a current in short bursts has higher tones next to the ordinary rhythm: the harmonics.',
           ],
           ask: ['r0'],
         },
@@ -1814,8 +1814,8 @@ export default {
         },
         {
           q: 'A hoist motor of 22 kW often feeds back a lot of power while lowering. What is the logical choice for that energy?',
-          options: ['A braking resistor that turns it into heat', 'A regenerative drive that feeds the energy back to the plant network', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load'],
-          answer: 'A regenerative drive that feeds the energy back to the plant network',
+          options: ['A braking resistor that turns the energy into heat', 'A regenerative drive that returns the energy', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load while lowering'],
+          answer: 'A regenerative drive that returns the energy',
           why: 'Where braking is frequent and large, as with hoists and cranes, regeneration pays. A resistor is fine for a fan that coasts down once a day.',
         },
         {
@@ -1844,11 +1844,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A machine builder uses STO in a safety function. Which statements about STO are right? Choose all that apply.',
+          q: 'A fitter has to work on the motor after an STO stop. Which steps belong to that? Choose all that apply.',
           kind: 'all',
-          options: ['STO switches off the power that makes torque', 'STO is isolation: the drive is dead afterwards', 'The capacitors in the DC link stay charged for minutes after switching off', 'After STO you no longer have to lock out and verify the absence of voltage', 'Machine builders use it in safety functions under ISO 13849 or IEC 62061'],
-          answers: ['STO switches off the power that makes torque', 'The capacitors in the DC link stay charged for minutes after switching off', 'Machine builders use it in safety functions under ISO 13849 or IEC 62061'],
-          why: 'STO removes the torque but isolates nothing: the drive stays connected and the DC link stays charged. For work on the motor or drive, lock-out is still needed.',
+          options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the DC link has discharged, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
+          answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the DC link has discharged, as the label says', 'Remember that the drive itself stays live'],
+          why: 'STO removes the torque but isolates nothing: the drive stays connected and the DC link stays charged. So lock-out, discharge and verification are still needed.',
         },
       ],
       situation: {
@@ -1879,7 +1879,7 @@ export default {
       pre: [
         {
           q: 'Of the electrical energy a compressor takes in, roughly how much ends up as useful work at the air tools and cylinders?',
-          options: ['About 10%', 'About 50%', 'About 90%', 'Almost all of it'],
+          options: ['About 10%', 'About 50%', 'About 90%', 'The larger part of it'],
           answer: 'About 10%',
           why: 'Most of the input becomes heat in the compressor; leaks and pressure drops take more.',
         },
@@ -1976,10 +1976,10 @@ export default {
           why: 'Each bar costs roughly 7% compressor energy; two bar lower is therefore about 14% less, and at lower pressure less leaks away.',
         },
         {
-          q: 'What is the clearest sign of a large leak problem?',
-          options: ['The compressors are very loud in the hall', 'Compressors run on when production stops', 'There is water in the air at the machines', 'The pressure is high on Monday mornings'],
-          answer: 'Compressors run on when production stops',
-          why: 'With no demand, any air the compressors still deliver is going out through leaks.',
+          q: 'A plant wants to locate leaks in a hall. Which tool fits best?',
+          options: ['A clamp meter around the compressor cable', 'An ultrasonic detector that hears the hissing', 'A dew point meter in the main pipe', 'A vibration meter on the compressor bearings'],
+          answer: 'An ultrasonic detector that hears the hissing',
+          why: 'An ultrasonic detector hears the hiss of air escaping from a leak, even in a noisy hall. Then you tag each leak and repair it.',
         },
         {
           q: 'One machine needs 7.5 bar; everything else works at 6 bar. The network runs at 8 bar. What is the best approach?',
@@ -2045,10 +2045,10 @@ export default {
       title: 'Hydraulics',
       pre: [
         {
-          q: 'A hydraulic cylinder has a piston area of 7,854 mm² (100 mm bore) and works at 200 bar. 1 bar = 0.1 N/mm². Roughly what force does it push with?',
-          options: ['1.6 kN', '15.7 kN', '157 kN', '1,570 kN'],
-          answer: '157 kN',
-          why: '200 bar = 20 N/mm²; 20 × 7,854 = 157,080 N, about 157 kN.',
+          q: 'A hydraulic cylinder has a piston area of 5,027 mm² (80 mm bore) and works at 150 bar. 1 bar = 0.1 N/mm². Roughly what force does it push with?',
+          options: ['0.75 kN', '7.5 kN', '75 kN', '750 kN'],
+          answer: '75 kN',
+          why: '150 bar = 15 N/mm²; 15 × 5,027 = 75,405 N, about 75 kN.',
         },
       ],
       parts: [
@@ -2062,7 +2062,7 @@ export default {
             'Oil can hardly be compressed and pushes equally hard in all directions on every surface. A larger piston area therefore gets the same pressure on more area, and the total force is pressure times area.',
           ],
           simpler: [
-            'Connect a small and a large syringe and push on the small one: the large one pushes back much harder, because the same pressure acts on a larger area. That is how hydraulics makes a large force with little pressure, if the area is large.',
+            'Connect a small and a large syringe and push on the small one: the large one pushes with much more force, because the same pressure acts on a larger area. That is how a cylinder with a large piston area makes a large force.',
           ],
           film: true,
           ask: ['r0'],
@@ -2091,7 +2091,7 @@ export default {
             'Gas can be compressed and oil cannot. When the pump pushes oil into the vessel, the gas is squeezed like a spring, and the pressure stays. That is how the vessel keeps energy, even when the pump is at rest.',
           ],
           simpler: [
-            'A drawn bow keeps its energy until you let go. An accumulator keeps its energy in compressed gas. Even when everyone has left, the bow is still drawn, so you keep away from the string until it is empty.',
+            'A wind-up toy monkey keeps its energy in the spring until you let go. An accumulator keeps its energy in compressed gas. Even when the room is empty the spring is still wound, so you keep your hands off the mechanism until it has run down.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -2144,13 +2144,13 @@ export default {
         },
         {
           q: 'In a hydraulic system, what sets the pressure?',
-          options: ['The size and speed of the pump on their own', 'The load, up to the relief valve setting', 'The volume of oil in the tank', 'The viscosity grade of the oil used'],
+          options: ['The size and speed of the pump', 'The load, up to the relief valve setting', 'The volume of oil in the tank', 'The viscosity grade of the oil used'],
           answer: 'The load, up to the relief valve setting',
           why: 'The pump makes flow; pressure builds only as far as the load resists, capped by the relief valve.',
         },
         {
           q: 'A hydraulic machine has an accumulator. Before maintenance, the pump is switched off and locked out. What else must be done?',
-          options: ['Nothing more, the system is now safe', 'Bleed off the accumulator pressure', 'Drain all the oil from the tank first', 'Replace the return-line filters first'],
+          options: ['That is enough: the system is now safe', 'Bleed off the accumulator pressure', 'Drain the oil from the tank first', 'Replace the return-line filters first'],
           answer: 'Bleed off the accumulator pressure',
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
@@ -2296,7 +2296,7 @@ export default {
         },
         {
           q: 'What does a fixed-speed compressor draw while it runs unloaded?',
-          options: ['Nothing, since it only turns without load', 'About its full-load power, all the time', 'About a quarter to a third of full load', 'Only about 5% of its full-load power'],
+          options: ['Almost nothing, since it compresses no air', 'About its full-load power', 'About a quarter to a third of full load', 'About 5% of its full-load power'],
           answer: 'About a quarter to a third of full load',
           why: 'Unloaded, it still drives the motor and the air end: roughly 25 to 35% of full-load power.',
         },
@@ -2436,7 +2436,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 20 cycles a minute, 4,000 hours a year. It uses about 26,000 m³ of free air a year. At 0.11 kWh per m³ and €0.15 per kWh that is about 2,900 kWh, roughly €430 a year, not counting leaks.',
+            text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 2 cycles a minute, 4,000 hours a year. It uses about 26,000 m³ of free air a year. At 0.11 kWh per m³ and €0.15 per kWh that is about 2,900 kWh, roughly €430 a year, not counting leaks.',
             ask: 'What does this mean for a line with 40 of these cylinders?',
             reveal: 'That is about €17,000 a year in air, not counting leaks.\n\nAn electric actuator for the busiest cylinders is worth a look.',
           },
@@ -2465,8 +2465,8 @@ export default {
         },
         {
           q: 'Why does a pneumatic cylinder use more energy than its own volume suggests?',
-          options: ['The piston has to move the rod itself on each stroke too', 'The cylinder always leaks more than a hydraulic cylinder', 'Each filling holds air at several bar, a multiple of the volume in free air', 'The air has to be dried first on every stroke'],
-          answer: 'Each filling holds air at several bar, a multiple of the volume in free air',
+          options: ['The piston has to move the rod itself on each stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'Each filling is air at several bar, so a multiple of the volume', 'The air has to be dried again on every stroke'],
+          answer: 'Each filling is air at several bar, so a multiple of the volume',
           why: 'A filling at 6 bar gauge is about 7 times the cylinder volume in free air, and the compressor has to make that air first.',
         },
         {
