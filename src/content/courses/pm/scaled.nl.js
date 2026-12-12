@@ -1915,32 +1915,108 @@ export default {
           why: 'Een tekening aanpassen kost een paar uur; een ontwerp dat al getest of geplaatst is aanpassen kost veel meer. Daarom beslist hardware bij vaste momenten. De toezichthouder speelt mee bij normen, maar is niet de reden dat wijzigen duurder wordt.',
         },
       ],
-      teach: [
-        'Maasveld Netbeheer laat een leverancier een nieuw type slimme middenspanningsruimte bouwen, kortweg MS-ruimte: een station met schakelinstallatie, transformator en een regelaar die meetwaarden doorgeeft aan het platform van Digitaal Net. Dat is hardware. De leverancier maakt het, en daarna komt het in tientallen wijken te staan.\n\nEen fout in software herstel je in de volgende iteratie. Een fout in zo’n station wordt duurder naarmate je verder bent.',
-        'Dat heet de kosten van verandering: ze stijgen bij elke stap. Een tekening aanpassen kost een paar uur. Is het ontwerp al getest, dan moet een deel van de test opnieuw. Staan er stations in de wijk, dan moet een monteur naar elke locatie.\n\nDaarom beslist hardware bij vaste momenten, en wordt er meer vooraf gepland dan je bij software gewend bent.',
-        'Dat patroon heet stage-gate, uit de agile-module bekend en uitgewerkt door Robert Cooper: fases, met tussen twee fases een poort (gate). Daar kiest het management uit vier besluiten: doorgaan, stoppen, aanhouden of de fase overdoen. Maasveld kent vier fases: ontwerp, typetest, pilot en uitrol in golven, een golf per netgebied.\n\nDe poorten heten ontwerp akkoord, typetest geslaagd en pilot akkoord. Per golf volgt een besluit: golf vrijgegeven. Bij de typetest bewijst de leverancier met één exemplaar van het ontwerp dat het aan de norm voldoet.',
-        'De softwaretrein loopt binnen die fases. Digitaal Net bouwt de koppeling met het platform, de software voor de typetest en de software op het pilotstation, en levert daarna nieuwe versies per PI.\n\nDe leverancier test de regelaar met die software in de fabriek voordat een station vertrekt: de FAT, factory acceptance test. Na plaatsing test Maasveld op locatie nog eens: de SAT, site acceptance test. Trein en poorten raken elkaar dus bij de typetest, de FAT en de SAT.',
-        'Wat is “af” na een iteratie in een hardwarefase? Meestal geen product, maar iets om te testen of te laten zien: een tekening die je met de controlekamer doorloopt, software op een proefopstelling, een resultaat van de typetest. De vraag blijft: wat hebben we deze twee weken geleerd?\n\nValkuil: een poort die een papierencontrole wordt. Vraag bij de poort: wat is er bewezen, en welke iteratie leverde dat bewijs?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.stagegate.tracks',
-          after: 3,
-          alt: 'Tabel met vier fases van het station en per fase de poort van de hardware en het werk van de softwaretrein.',
+          id: 'hardware',
+          title: 'Waarom hardware anders is',
+          teach: [
+            'Maasveld Netbeheer laat een leverancier een nieuw type slimme middenspanningsruimte bouwen, kortweg MS-ruimte: een station met schakelinstallatie, transformator en een regelaar die meetwaarden doorgeeft aan het platform van Digitaal Net. Dat is hardware. De leverancier maakt het, en daarna komt het in tientallen wijken te staan.\n\nEen fout in software herstel je in de volgende iteratie. Een fout in zo’n station wordt duurder naarmate je verder bent.',
+          ],
+          why: [
+            'Hardware is fysiek en wordt in serie gemaakt en geplaatst. Een fout die pas na plaatsing opduikt, moet op elke plek worden hersteld, terwijl software met een nieuwe versie klaar is.',
+          ],
+          simpler: [
+            'Denk aan het drukken van de boekoplage: de tikfout in het manuscript herstel je met de toets, maar staat de fout in de gedrukte oplage, dan moet de hele oplage opnieuw. Zo verschilt software van het station.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'cost',
+          title: 'Kosten van verandering stijgen',
+          teach: [
+            'Dat heet de kosten van verandering: ze stijgen bij elke stap. Een tekening aanpassen kost een paar uur. Is het ontwerp al getest, dan moet een deel van de test opnieuw. Staan er stations in de wijk, dan moet een monteur naar elke locatie.\n\nDaarom beslist hardware bij vaste momenten, en wordt er meer vooraf gepland dan je bij software gewend bent.',
+          ],
+          why: [
+            'Elke stap bouwt voort op de vorige: tests, tekeningen en plaatsing. Wijzig je later, dan moet alles wat erop voortbouwde ook opnieuw, en dat werk komt erbovenop.',
+          ],
+          simpler: [
+            'Denk aan het schilderen van de kamer: de verkeerde kleur op de verfkaart kost niets, op de muur kost het verf en uren, en na het inrichten ook nog het schuiven van de meubels. Elke stap erbij maakt het duurder.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Dezelfde wijziging, een andere plek voor een aansluitklem van de regelaar, op drie momenten. De bedragen zijn verzonnen, ter illustratie.\n\nIn het ontwerp: 8 uur engineering à 100 euro = 800 euro.\nNa de typetest: tekeningen en een deel van de test opnieuw, zo’n 40.000 euro.\nNa de uitrol in 50 stations: een monteur op elke locatie, 50 × 2.400 euro = 120.000 euro.\n\nDat is 120.000 / 800 = 150 keer zo duur. De ontwerpfase duurt 12 weken: 12 / 2 = 6 iteraties, zes kansen om zo’n fout te vinden terwijl het nog 800 euro kost.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'gates',
+          title: 'Fases en poorten',
+          teach: [
+            'Dat patroon heet stage-gate, uitgewerkt door Robert Cooper: fases, met tussen twee fases een poort (gate). Daar kiest het management uit vier besluiten: doorgaan, stoppen, aanhouden of de fase overdoen. Maasveld kent vier fases: ontwerp, typetest, pilot en uitrol in golven, een golf per netgebied.\n\nDe poorten heten ontwerp akkoord, typetest geslaagd en pilot akkoord. Per golf volgt een besluit: golf vrijgegeven. Bij de typetest bewijst de leverancier met één exemplaar van het ontwerp dat het aan de norm voldoet.',
+          ],
+          why: [
+            'Een poort legt het besluit op een vast moment, op grond van wat er ligt. Zo wordt dure hardware pas besteld of uitgerold als het bewijs er is, niet op hoop.',
+          ],
+          simpler: [
+            'Denk aan de keuring van de caravan voor de vakantie: voordat het gezin de berg op rijdt, beslist de keurmeester of de caravan mee mag, nog bijgesteld moet worden of thuisblijft.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'train',
+          title: 'Waar trein en poorten raken',
+          teach: [
+            'De softwaretrein loopt binnen die fases. Digitaal Net bouwt de koppeling met het platform, de software voor de typetest en de software op het pilotstation, en levert daarna nieuwe versies per PI.\n\nDe leverancier test de regelaar met die software in de fabriek voordat een station vertrekt: de FAT, factory acceptance test. Na plaatsing test Maasveld op locatie nog eens: de SAT, site acceptance test. Trein en poorten raken elkaar dus bij de typetest, de FAT en de SAT.',
+          ],
+          why: [
+            'De softwaretrein bouwt wat het station nodig heeft, maar kan het pas echt bewijzen als het station er is. Daarom zijn de typetest, de FAT en de SAT de momenten waarop software en hardware elkaar ontmoeten.',
+          ],
+          simpler: [
+            'Denk aan de ijsbaan: schaatsers trainen thuis hun techniek, maar of de stijl past bij het echte ijs blijkt pas op de baan bij de wedstrijd.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.stagegate.tracks',
+              alt: 'Tabel met vier fases van het station en per fase de poort van de hardware en het werk van de softwaretrein.',
+            },
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'done',
+          title: 'Wat is af in een hardwarefase',
+          teach: [
+            'Wat is “af” na een iteratie in een hardwarefase? Meestal geen product, maar iets om te testen of te laten zien: een tekening die je met de controlekamer doorloopt, software op een proefopstelling, een resultaat van de typetest. De vraag blijft: wat hebben we deze twee weken geleerd?\n\nValkuil: een poort die een papierencontrole wordt. Vraag bij de poort: wat is er bewezen, en welke iteratie leverde dat bewijs?',
+          ],
+          why: [
+            'In een hardwarefase is het product nog niet af, dus het team toont wat het geleerd heeft. Een resultaat om te testen of te bespreken laat zien of de richting klopt voordat er geld in zit.',
+          ],
+          simpler: [
+            'Denk aan het kartonnen model van de nieuwe stoel: voordat het frame wordt gelast, laat de maker het model aan de klant zien. Is nog niets af, dan is er toch iets om te beoordelen.',
+          ],
+          ask: [
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Dezelfde wijziging, een andere plek voor een aansluitklem van de regelaar, op drie momenten. De bedragen zijn verzonnen, ter illustratie.\n\nIn het ontwerp: 8 uur engineering à 100 euro = 800 euro.\nNa de typetest: tekeningen en een deel van de test opnieuw, zo’n 40.000 euro.\nNa de uitrol in 50 stations: een monteur op elke locatie, 50 × 2.400 euro = 120.000 euro.\n\nDat is 120.000 / 800 = 150 keer zo duur. De ontwerpfase duurt 12 weken: 12 / 2 = 6 iteraties, zes kansen om zo’n fout te vinden terwijl het nog 800 euro kost.',
-      },
       said: 'Wat je hoort van Leon Bakker, projectleider bij asset management: “Agile is leuk voor software. Ik kan een typetest niet elke twee weken overdoen.”',
       recall: [
         {
-          q: 'Dezelfde wijziging kost in het ontwerp 800 euro en na de uitrol in 50 stations 120.000 euro. Hoeveel keer zo duur is dat?',
-          number: 150,
+          q: 'Dezelfde wijziging kost in het ontwerp 500 euro en na de uitrol in 30 stations 90.000 euro. Hoeveel keer zo duur is dat?',
+          number: 180,
           tolerance: 0.5,
           unit: 'keer',
-          why: '120.000 / 800 = 150. Zo stijgen de kosten van verandering: elke stap verder maakt een wijziging duurder.',
+          why: '90.000 / 500 = 180. Zo stijgen de kosten van verandering: elke stap verder maakt een wijziging duurder.',
         },
         {
           q: 'De typetest van het nieuwe station is geslaagd. Wat gebeurt er bij de poort die daarop volgt?',
@@ -1974,6 +2050,53 @@ export default {
           ],
           answer: 'Software op een proefopstelling die de regelaar nabootst',
           why: 'In een hardwarefase is “af” iets om te testen of te laten zien. Een leverbaar station of een typetest komt later, en een dossier laat niet zien wat het team leerde.',
+        },
+        {
+          q: 'Na de uitrol blijkt een fout in de software van het portaal en een fout in het ontwerp van de stations. Welke is duurder om te herstellen, en waarom?',
+          options: [
+            'De softwarefout, want software is complexer dan hardware',
+            'De stationsfout, want er moet een monteur naar de locaties',
+            'Ze kosten even veel, want de fout was dezelfde',
+            'De softwarefout, want iteraties kosten geld',
+          ],
+          answer: 'De stationsfout, want er moet een monteur naar de locaties',
+          why: 'Software herstel je met een nieuwe versie in de volgende iteratie. Een fout in een station dat al in de wijk staat, vraagt een monteur op de locaties.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'Typetest',
+              'De leverancier bewijst met één exemplaar dat het ontwerp aan de norm voldoet',
+            ],
+            [
+              'Golf',
+              'Een deel van de uitrol, per netgebied',
+            ],
+            [
+              'Kosten van verandering',
+              'Ze stijgen bij elke stap die je verder bent',
+            ],
+          ],
+          why: 'De typetest bewijst het ontwerp met één exemplaar, een golf is een deel van de uitrol per netgebied, en de kosten van verandering stijgen bij elke stap.',
+        },
+        {
+          kind: 'all',
+          q: 'Waar raken de softwaretrein en de poorten van het station elkaar? Kies alle juiste antwoorden.',
+          options: [
+            'De typetest',
+            'Het ontwerpdossier voor de volgende poort',
+            'De FAT in de fabriek',
+            'De poort golf vrijgegeven',
+            'De SAT op locatie',
+          ],
+          answers: [
+            'De typetest',
+            'De FAT in de fabriek',
+            'De SAT op locatie',
+          ],
+          why: 'De trein en de poorten raken elkaar bij de typetest, de FAT en de SAT. Een dossier voor de poort of het besluit golf vrijgegeven is hardwarebesluitvorming zonder softwaretest.',
         },
       ],
       situation: {
@@ -2043,24 +2166,100 @@ export default {
           why: 'Bij een lange levertijd reken je terug vanaf de vaste datum. Dan weet je hoeveel ruimte er nog is om te leren, voordat het ontwerp vast moet.',
         },
       ],
-      teach: [
-        'Een long-lead item is een onderdeel met zo’n lange levertijd dat het de planning bepaalt. Bij de MS-ruimte zijn dat de schakelinstallatie en de transformator. In de netwereld kunnen levertijden maanden duren, soms langer dan een jaar; vraag het altijd aan de leverancier, want ze veranderen met de markt.\n\nMaasveld wil de eerste golf in week 40 starten, een datum die aan de gemeenten in netgebied Zuid is toegezegd.',
-        'Terugplannen werkt vanaf die vaste datum achteruit: week 40 min plaatsing, min de FAT, min de bouw van de serie, min de levertijd, min bestellen. Wat overblijft is het laatste moment om het ontwerp van dat onderdeel vast te leggen: de design freeze. Daarna loopt elke wijziging via een formele wijzigingsprocedure (engineering change).',
-        'Hier botst agile met hardware. De trein wil leren en bijsturen, het onderdeel met lange levertijd vraagt een vroege keuze. Maak onderscheid. Beslis vroeg over wat lang duurt en over de koppelvlakken: afmetingen, aansluitpunten, het berichtformaat van de regelaar.\n\nDe binnenkant, zoals de software van de regelaar, kan blijven veranderen zolang de koppelvlakken kloppen: die werk je per PI bij.',
-        'Een tweede hulpmiddel is set-based design, bekend uit onderzoek naar Toyota in de jaren negentig en ook genoemd in SAFe. Je houdt een paar opties tegelijk open en laat er pas een afvallen als je genoeg weet.\n\nMaasveld houdt twee soorten communicatiemodule open tot de typetest uitwijst welke de beste verbinding geeft. Dat kost wat extra, maar je kiest op bewijs in plaats van op een gok.',
-        'Inkoop hoort bij de planning. Zet long-lead items als vaste mijlpalen op de ART Planning Board, naast de afhankelijkheden, en nodig inkoop uit bij PI Planning. Anders hoort inkoop pas van een bestelling als het ontwerp “bijna klaar” is, en dan is de levertijd al te lang.\n\nEen scherpe vraag in elk hardwareproject: welk onderdeel heeft de langste levertijd, en in welke week moet het ontwerp daarvan uiterlijk vast?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.longlead.backward',
-          after: 1,
-          alt: 'Tijdlijn van week 6 tot week 40: design freeze, bestelling, levering, klaar, FAT en start van de uitrol.',
+          id: 'leaditem',
+          title: 'Het item met lange levertijd',
+          teach: [
+            'Een long-lead item is een onderdeel met zo’n lange levertijd dat het de planning bepaalt. Bij de MS-ruimte zijn dat de schakelinstallatie en de transformator. In de netwereld kunnen levertijden maanden duren, soms langer dan een jaar; vraag het altijd aan de leverancier, want ze veranderen met de markt.\n\nMaasveld wil de eerste golf in week 40 starten, een datum die aan de gemeenten in netgebied Zuid is toegezegd.',
+          ],
+          why: [
+            'Een onderdeel met lange levertijd bepaalt hoe laat het geheel kan starten, ook als al het andere klaar is. Levertijden verschuiven met de markt, dus een oud getal kan de planning laten breken.',
+          ],
+          simpler: [
+            'Denk aan het huren van de feesttent voor de bruiloft: de verhuurder is maanden vooruit volgeboekt, ook al kun je de rest nog laat regelen. De tent bepaalt dan wanneer je moet beslissen.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'backward',
+          title: 'Terugrekenen vanaf de uitrol',
+          teach: [
+            'Terugplannen werkt vanaf die vaste datum achteruit: week 40 min plaatsing, min de FAT, min de bouw van de serie, min de levertijd, min bestellen. Wat overblijft is het laatste moment om het ontwerp van dat onderdeel vast te leggen: de design freeze. Daarna loopt elke wijziging via een formele wijzigingsprocedure (engineering change).',
+          ],
+          why: [
+            'Een vaste einddatum haal je alleen als elke stap ervoor zijn duur krijgt, van achter naar voren. Het getal dat overblijft is het laatste moment waarop het ontwerp nog mag veranderen.',
+          ],
+          simpler: [
+            'Denk aan het kerstdiner dat op de afgesproken tijd op tafel moet staan: je rekent terug van het aanschuiven, via het braden, het marineren en het inkopen. Wat overblijft is het laatste moment om te beginnen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Maasveld start golf 1 in week 40. Terugrekenen, met aangenomen duren:\n\nStart uitrol golf 1: week 40.\nTransport en plaatsing: 3 weken, dus FAT geslaagd in week 37.\nFAT van de eerste serie: 2 weken, dus serie klaar in week 35.\nBouw van de serie door de leverancier: 12 weken, dus schakelinstallatie geleverd in week 23.\nLevertijd van de schakelinstallatie: 16 weken, dus bestelling schakelinstallatie in week 7.\nBestellen en goedkeuren: 1 week, dus design freeze in week 6.\n\nControle: 40 − 3 − 2 − 12 − 16 − 1 = 6. Tot week 6 kan het ontwerp van de schakelinstallatie nog veranderen. De software van de regelaar blijft langer flexibel.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.longlead.backward',
+              alt: 'Tijdlijn van week 6 tot week 40: design freeze, bestelling, levering, klaar, FAT en start van de uitrol.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'early',
+          title: 'Wat vroeg vast, wat open',
+          teach: [
+            'Hier botst agile met hardware. De trein wil leren en bijsturen, het onderdeel met lange levertijd vraagt een vroege keuze. Maak onderscheid. Beslis vroeg over wat lang duurt en over de koppelvlakken: afmetingen, aansluitpunten, het berichtformaat van de regelaar.\n\nDe binnenkant, zoals de software van de regelaar, kan blijven veranderen zolang de koppelvlakken kloppen: die werk je per PI bij.',
+          ],
+          why: [
+            'Wat lang duurt en wat onderdelen aan elkaar vastmaakt, wijzig je later niet goedkoop. De binnenkant kan blijven veranderen zolang de aansluitpunten kloppen.',
+          ],
+          simpler: [
+            'Denk aan het stopcontact en de stekker: de vorm en de pootjes liggen vast, zodat ieder apparaat past. Wat er binnen in het apparaat zit mag blijven veranderen zolang de stekker past.',
+          ],
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
+        {
+          id: 'setbased',
+          title: 'Set-based design',
+          teach: [
+            'Een tweede hulpmiddel is set-based design, bekend uit onderzoek naar Toyota in de jaren negentig en ook genoemd in SAFe. Je houdt een paar opties tegelijk open en laat er pas een afvallen als je genoeg weet.\n\nMaasveld houdt twee soorten communicatiemodule open tot de typetest uitwijst welke de beste verbinding geeft. Dat kost wat extra, maar je kiest op bewijs in plaats van op een gok.',
+          ],
+          why: [
+            'Wie te vroeg kiest, bouwt op een gok en moet bij een misser alles herstellen. Opties open houden kost iets extra, maar je kiest later op bewijs.',
+          ],
+          simpler: [
+            'Denk aan de bergwandelaar die verschillende schoenen laat passen en ze op de oefenroute test. Pas als blijkt welke goed zitten, valt de rest af.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'purchasing',
+          title: 'Inkoop aan tafel',
+          teach: [
+            'Inkoop hoort bij de planning. Zet long-lead items als vaste mijlpalen op de ART Planning Board, naast de afhankelijkheden, en nodig inkoop uit bij PI Planning. Anders hoort inkoop pas van een bestelling als het ontwerp “bijna klaar” is, en dan is de levertijd al te lang.\n\nEen scherpe vraag in elk hardwareproject: welk onderdeel heeft de langste levertijd, en in welke week moet het ontwerp daarvan uiterlijk vast?',
+          ],
+          why: [
+            'Inkoop kent de levertijden en de leveranciers, en pas als die aan tafel zitten is er tijd om te reageren. Een mijlpaal op het bord laat iedereen zien wanneer er besteld moet zijn.',
+          ],
+          simpler: [
+            'Denk aan de schoolreis: de bus moet maanden vooraf gereserveerd zijn, en de planning laat de reservering als vast punt zien. Weet de planner pas op het laatste moment van de bus, dan is die allang volgeboekt.',
+          ],
+          ask: [
+            'r1',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Maasveld start golf 1 in week 40. Terugrekenen, met aangenomen duren:\n\nStart uitrol golf 1: week 40.\nTransport en plaatsing: 3 weken, dus FAT geslaagd in week 37.\nFAT van de eerste serie: 2 weken, dus serie klaar in week 35.\nBouw van de serie door de leverancier: 12 weken, dus schakelinstallatie geleverd in week 23.\nLevertijd van de schakelinstallatie: 16 weken, dus bestelling schakelinstallatie in week 7.\nBestellen en goedkeuren: 1 week, dus design freeze in week 6.\n\nControle: 40 − 3 − 2 − 12 − 16 − 1 = 6. Tot week 6 kan het ontwerp van de schakelinstallatie nog veranderen. De software van de regelaar blijft langer flexibel.',
-      },
       said: 'Wat je hoort van een inkoper: “Ze willen de schakelinstallatie volgende maand bestellen. Maar de leverancier heeft een vaste plek in zijn planning pas ver na de zomer.”',
       recall: [
         {
@@ -2102,6 +2301,53 @@ export default {
           ],
           answer: 'Die blijft veranderen, zolang de koppelvlakken kloppen',
           why: 'Alleen wat lang duurt en de koppelvlakken liggen vroeg vast. De binnenkant van de software kan per PI veranderen zolang de koppelvlakken kloppen.',
+        },
+        {
+          q: 'De leverancier zegt dat de transformator 18 weken levertijd heeft, “maar dat kan nog veranderen”. Wat doe je met die levertijd?',
+          options: [
+            'Ze laten bevestigen door de leverancier, want levertijden veranderen met de markt',
+            'De levertijd van vorig jaar aanhouden in de planning',
+            'De levertijd buiten de planning laten tot het ontwerp klaar is',
+            'Het onderdeel zelf laten maken om de levertijd te omzeilen',
+          ],
+          answer: 'Ze laten bevestigen door de leverancier, want levertijden veranderen met de markt',
+          why: 'Levertijden veranderen met de markt, dus vraag je het altijd aan de leverancier. Een oud getal of een levertijd buiten de planning laten brengt de uitrolsdatum in gevaar.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip uit het terugplannen aan wat het betekent.',
+          pairs: [
+            [
+              'Long-lead item',
+              'Een onderdeel met zo’n lange levertijd dat het de planning bepaalt',
+            ],
+            [
+              'Design freeze',
+              'Het laatste moment om het ontwerp van dat onderdeel vast te leggen',
+            ],
+            [
+              'Engineering change',
+              'De formele wijzigingsprocedure na de design freeze',
+            ],
+          ],
+          why: 'Een long-lead item bepaalt de planning, de design freeze is het laatste moment om het ontwerp vast te leggen, en daarna loopt elke wijziging via een formele engineering change.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke dingen leg je bij de MS-ruimte vroeg vast? Kies alle juiste antwoorden.',
+          options: [
+            'De afmetingen van de kast',
+            'De software binnen in de regelaar',
+            'De aansluitpunten',
+            'Het berichtformaat van de regelaar',
+            'De software van de schermen in de controlekamer',
+          ],
+          answers: [
+            'De afmetingen van de kast',
+            'De aansluitpunten',
+            'Het berichtformaat van de regelaar',
+          ],
+          why: 'Afmetingen, aansluitpunten en het berichtformaat zijn koppelvlakken en liggen vroeg vast. De software binnen in de regelaar en de schermindeling kunnen per PI blijven veranderen.',
         },
       ],
       situation: {
@@ -2163,26 +2409,102 @@ export default {
           why: 'Met een simulator, zoals hardware-in-the-loop, kun je elke iteratie als systeem testen, ook als er nog geen station staat.',
         },
       ],
-      teach: [
-        'Een integratiepunt is een moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest. Software integreer je liefst dagelijks. Een fysiek station is duur en komt maar een paar keer beschikbaar, dus die momenten plan je bewust.\n\nSAFe zegt ongeveer: integreer zo vaak als economisch zinvol is. Vaker betekent eerder ontdekken dat iets niet past, maar elke fysieke ronde kost geld en tijd.',
-        'Maasveld heeft, in bedachte weken, drie fysieke rondes voor de start van golf 1 in week 40: de typetest in week 14, het pilotstation in week 22 en de FAT van de eerste serie, geslaagd in week 37. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
-        'Tussen de rondes ga je virtueel integreren: testen met modellen in plaats van echte onderdelen, zoals een simulatie of een digitale tweeling, een model dat zich gedraagt als het echte station. Bij hardware-in-the-loop draait de echte regelaar tegen een gesimuleerd station op een computer.\n\nHet Systeemteam van Digitaal Net heeft al een testomgeving met een simulator van de controlekamer. Voeg een stationssimulator toe, en de regelaar kan elke iteratie integreren zonder dat er een station staat.',
-        'Het geheel zie je in de System Demo van elke iteratie, bekend van de les over de rollen: in hardware deels gesimuleerd, op vaste momenten fysiek. Je kunt ook het PI-ritme op de rondes afstemmen. PI’s duren 8 tot 12 weken, dus je kunt er een paar weken bij of af doen. Laat een PI eindigen vlak na het pilotstation: dan ziet Inspect and Adapt het echte station, en plant de trein de volgende PI met wat de pilot leerde.',
-        'Dit kost iets: een stationssimulator vraagt weken werk van het Systeemteam, en een extra fysieke ronde kost een extra station. Weeg dat tegen wat een late fout kost.\n\nDe grootste valkuil is integratie aan het eind: elk team bouwt apart en alles komt pas in de laatste maanden samen. Hoe groter de batch, hoe later je fouten ziet. Vraag: wanneer draaide de regelaar voor het laatst met het platform samen, en wat leerde je daarvan?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.integration.points',
-          after: 1,
-          alt: 'Tijdlijn tot de start van golf 1: de simulator vanaf week 4, typetest in week 14, pilotstation in week 22 en FAT van de eerste serie in week 37.',
+          id: 'points',
+          title: 'Het integratiepunt',
+          teach: [
+            'Een integratiepunt is een moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest. Software integreer je liefst dagelijks. Een fysiek station is duur en komt maar een paar keer beschikbaar, dus die momenten plan je bewust.\n\nSAFe zegt ongeveer: integreer zo vaak als economisch zinvol is. Vaker betekent eerder ontdekken dat iets niet past, maar elke fysieke ronde kost geld en tijd.',
+          ],
+          why: [
+            'Een fysiek station is duur en komt zelden beschikbaar, dus elke fysieke ronde moet gepland worden. Software integreer je liever vaak, omdat elke integratie een fout vroeg kan vinden.',
+          ],
+          simpler: [
+            'Denk aan de orgelbouwer: pijpen en klavier test je los in de werkplaats, maar het hele orgel in de kerk is duur te verplaatsen en klinkt maar weinig keren in de echte ruimte. Dus plan je die momenten bewust.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'physical',
+          title: 'Wat alleen fysiek zichtbaar is',
+          teach: [
+            'Maasveld heeft, in bedachte weken, drie fysieke rondes voor de start van golf 1 in week 40: de typetest in week 14, het pilotstation in week 22 en de FAT van de eerste serie, geslaagd in week 37. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
+          ],
+          why: [
+            'Een simulatie bevat alleen wat je erin hebt gestopt. Warmte in de kast, vocht en gedrag aan het echte net zitten er niet in, en komen dus alleen bij een echt station aan het licht.',
+          ],
+          simpler: [
+            'Denk aan de brandweer die in de oefenhal met kunstrook traint. Het lijkt echt, maar hoe heet het echt wordt en hoe de wind de vlammen drijft, merken ze pas bij de oefenbrand buiten.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.integration.points',
+              alt: 'Tijdlijn tot de start van golf 1: de simulator vanaf week 4, typetest in week 14, pilotstation in week 22 en FAT van de eerste serie in week 37.',
+            },
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'virtual',
+          title: 'Virtueel integreren',
+          teach: [
+            'Tussen de rondes ga je virtueel integreren: testen met modellen in plaats van echte onderdelen, zoals een simulatie of een digitale tweeling, een model dat zich gedraagt als het echte station. Bij hardware-in-the-loop draait de echte regelaar tegen een gesimuleerd station op een computer.\n\nHet Systeemteam van Digitaal Net heeft al een testomgeving met een simulator van de controlekamer. Voeg een stationssimulator toe, en de regelaar kan elke iteratie integreren zonder dat er een station staat.',
+          ],
+          why: [
+            'Een model draait op een computer en kost weinig, dus je kunt het vaak herhalen. Zo vind je fouten tussen de dure fysieke rondes door, in dezelfde iteratie waarin ze ontstaan.',
+          ],
+          simpler: [
+            'Denk aan de rijsimulator in de rijschool: de leerling oefent daar dagelijks het remmen en sturen. De echte auto op de weg komt maar weinig keren aan bod.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'PI-ritme op de rondes',
+          teach: [
+            'Het geheel zie je in de System Demo van elke iteratie, waarin alle teams samen één werkend geheel laten zien: in hardware deels gesimuleerd, op vaste momenten fysiek. Je kunt ook het PI-ritme op de rondes afstemmen. PI’s duren 8 tot 12 weken, dus je kunt er een paar weken bij of af doen. Laat een PI eindigen vlak na het pilotstation: dan ziet Inspect and Adapt het echte station, en plant de trein de volgende PI met wat de pilot leerde.',
+          ],
+          why: [
+            'Een PI is rekbaar van acht tot twaalf weken, dus de PI kan eindigen als er iets nieuws te zien is. Dan leert Inspect and Adapt van het echte station en plant de trein verder met die kennis.',
+          ],
+          simpler: [
+            'Denk aan het wijnjaar: de wijnmaker legt de proefavond vlak na de oogst, zodat de proevers de echte druiven kunnen beoordelen en het plan voor volgend jaar erop kan inspelen.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cost',
+          title: 'Wat integreren kost',
+          teach: [
+            'Dit kost iets: een stationssimulator vraagt weken werk van het Systeemteam, en een extra fysieke ronde kost een extra station. Weeg dat tegen wat een late fout kost.\n\nDe grootste valkuil is integratie aan het eind: elk team bouwt apart en alles komt pas in de laatste maanden samen. Hoe groter de batch, hoe later je fouten ziet. Vraag: wanneer draaide de regelaar voor het laatst met het platform samen, en wat leerde je daarvan?',
+          ],
+          why: [
+            'Elke extra integratie kost iets, maar uitstel maakt de batch groter en de fout later zichtbaar. Dus weeg je de prijs van de simulator tegen de prijs van een late fout.',
+          ],
+          simpler: [
+            'Denk aan het proeven van de soep tijdens het koken: elke lepel kost wat soep, maar wie pas bij het opdienen proeft, moet de hele pan weggooien.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Maasveld test de software van de regelaar tot nu toe alleen op de drie fysieke rondes: typetest, pilotstation en eerste serie. Dat zijn 3 integratiepunten in 40 weken, ruwweg één per drie maanden.\n\nBij de typetest in week 14 blijkt dat de regelaar de meldingen van de beveiliging in een andere volgorde doorgeeft dan het platform verwacht. De schermen van de controlekamer tonen daardoor een verkeerd alarm. Herstel kost 5 weken en de poort schuift op.',
+            ask: 'Hoe vergroot je het aantal integratiepunten zonder extra stations, en wat blijft alleen fysiek te zien?',
+            reveal: 'Met virtuele integratie tussen de rondes. Een stationssimulator laat de echte regelaar elke iteratie tegen een gesimuleerd station draaien. Is hij klaar in week 4, dan geeft dat tot week 40 nog 18 iteraties, dus 18 integratiepunten naast de 3 fysieke rondes. Een volgordefout als deze komt dan in week 6 of 8 boven, niet in week 14. De fysieke rondes blijven nodig voor wat een simulatie niet laat zien, zoals warmte, vocht en het echte net. De simulator kost wat werk van het Systeemteam; dat weeg je tegen vijf weken herstel plus een verschoven poort.',
+          },
+          ask: [
+            'r1',
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Maasveld test de software van de regelaar tot nu toe alleen op de drie fysieke rondes: typetest, pilotstation en eerste serie. Dat zijn 3 integratiepunten in 40 weken, ruwweg één per drie maanden.\n\nBij de typetest in week 14 blijkt dat de regelaar de meldingen van de beveiliging in een andere volgorde doorgeeft dan het platform verwacht. De schermen van de controlekamer tonen daardoor een verkeerd alarm. Herstel kost 5 weken en de poort schuift op.',
-        ask: 'Hoe vergroot je het aantal integratiepunten zonder extra stations, en wat blijft alleen fysiek te zien?',
-        reveal: 'Met virtuele integratie tussen de rondes. Een stationssimulator laat de echte regelaar elke iteratie tegen een gesimuleerd station draaien. Is hij klaar in week 4, dan geeft dat tot week 40 nog 18 iteraties, dus 18 integratiepunten naast de 3 fysieke rondes. Een volgordefout als deze komt dan in week 6 of 8 boven, niet in week 14. De fysieke rondes blijven nodig voor wat een simulatie niet laat zien, zoals warmte, vocht en het echte net. De simulator kost wat werk van het Systeemteam; dat weeg je tegen vijf weken herstel plus een verschoven poort.',
-      },
       said: 'Wat je hoort van een besturingstechnicus: “Op mijn laptop werkt alles. Maar het echte station zie ik pas in week 22.”',
       recall: [
         {
@@ -2190,7 +2512,7 @@ export default {
           options: [
             'Elke iteratie samenvoegen op de simulator, met de System Demo',
             'In iteratie 4 samenvoegen, dan test je het geheel maar één keer',
-            'Elk team toont zijn eigen deel; samenvoegen volgt bij de pilot',
+            'Elk team toont het eigen deel; samenvoegen volgt bij de pilot',
             'Een extra fysieke ronde in iteratie 4, zodat het echt getest is',
           ],
           answer: 'Elke iteratie samenvoegen op de simulator, met de System Demo',
@@ -2198,26 +2520,26 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Maasveld kan één extra proefstation laten bouwen of een stationssimulator voor het Systeemteam. De grootste zorg is een verkeerde volgorde van meldingen aan het platform. Wat is de beste keuze?',
+          q: 'Maasveld kan één extra proefstation laten bouwen of een stationssimulator voor het Systeemteam. De grootste zorg is dat de koppeling tussen regelaar en platform pas bij de typetest wordt beproefd. Wat is de beste keuze?',
           options: [
             'Het proefstation, omdat het de echte warmte en het echte net toont',
-            'De simulator, omdat die elke iteratie fouten in meldingen vindt',
+            'De simulator, omdat die elke iteratie fouten in de koppeling vindt',
             'Allebei laten wachten tot de typetest meer duidelijkheid geeft',
             'Het proefstation, omdat een simulator toch niets bewijst',
           ],
-          answer: 'De simulator, omdat die elke iteratie fouten in meldingen vindt',
+          answer: 'De simulator, omdat die elke iteratie fouten in de koppeling vindt',
           close: 'Het proefstation, omdat het de echte warmte en het echte net toont',
-          why: 'Een volgorde van meldingen is software tegen software: de simulator vindt dat elke iteratie. Was de grootste zorg warmte of het gedrag aan het net, dan won het proefstation, want dat laat alleen een fysiek station zien.',
+          why: 'De koppeling is software tegen software: de simulator vindt fouten daarin elke iteratie. Was de grootste zorg warmte of het gedrag aan het net, dan won het proefstation, want dat laat alleen een fysiek station zien.',
         },
         {
           q: 'Je bent RTE. Het pilotstation staat in week 22, twee weken na het einde van PI 2 in week 20. Zo plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
           options: [
             'De pilot naar voren schuiven, ook al is het station dan niet klaar',
             'Inspect and Adapt van PI 2 overslaan tot de pilot er is',
-            'PI 2 twee weken verlengen, zodat hij eindigt met het pilotstation',
+            'PI 2 twee weken verlengen, zodat die eindigt met het pilotstation',
             'Een extra PI van twee weken tussenvoegen voor de pilot',
           ],
-          answer: 'PI 2 twee weken verlengen, zodat hij eindigt met het pilotstation',
+          answer: 'PI 2 twee weken verlengen, zodat die eindigt met het pilotstation',
           why: 'Een PI duurt 8 tot 12 weken, dus PI 2 van 10 naar 12 weken verlengen kan: dan ziet Inspect and Adapt het echte station en plant de trein PI 3 met wat de pilot leerde. Een PI van twee weken past niet in dat bereik, en Inspect and Adapt overslaan haalt juist het leren weg.',
         },
         {
@@ -2230,6 +2552,53 @@ export default {
           ],
           answer: 'Te veel warmte in de kast bij volle belasting',
           why: 'Warmte, vocht en het gedrag aan het echte net vragen een fysiek station. Berichtformaten, volgorde van meldingen en schermen zijn software tegen software, en die vindt een simulator elke iteratie.',
+        },
+        {
+          q: 'Een projectleider wil elke week een fysiek station laten bouwen om zo vaak mogelijk te integreren. Wat is het bezwaar?',
+          options: [
+            'Software integreer je liever dagelijks, dus het station is overbodig',
+            'Een station maakt de software trager in de test',
+            'Elke fysieke ronde kost geld en tijd; integreer zo vaak als economisch zinvol is',
+            'De toezichthouder staat maximaal één proefstation per jaar toe',
+          ],
+          answer: 'Elke fysieke ronde kost geld en tijd; integreer zo vaak als economisch zinvol is',
+          why: 'Vaker integreren vindt fouten eerder, maar elke fysieke ronde kost een station en tijd. Het gaat om de economische afweging, niet om zo vaak mogelijk.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip uit het virtueel integreren aan wat het betekent.',
+          pairs: [
+            [
+              'Virtueel integreren',
+              'Testen met modellen in plaats van echte onderdelen',
+            ],
+            [
+              'Digitale tweeling',
+              'Een model dat zich gedraagt als het echte station',
+            ],
+            [
+              'Hardware-in-the-loop',
+              'De echte regelaar draait tegen een gesimuleerd station',
+            ],
+          ],
+          why: 'Virtueel integreren is testen met modellen, een digitale tweeling is zo’n model van het station, en bij hardware-in-the-loop draait de echte regelaar tegen dat model.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over het integreren van hardware en software kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Een stationssimulator vraagt weken werk van het Systeemteam',
+            'Een simulator maakt de fysieke rondes overbodig',
+            'Hoe groter de batch, hoe later je fouten ziet',
+            'Een extra fysieke ronde kost een extra station',
+            'Integreren aan het eind van het traject is het goedkoopst',
+          ],
+          answers: [
+            'Een stationssimulator vraagt weken werk van het Systeemteam',
+            'Hoe groter de batch, hoe later je fouten ziet',
+            'Een extra fysieke ronde kost een extra station',
+          ],
+          why: 'Een simulator kost werk, een extra ronde kost een station en een grotere batch toont fouten later. Een simulator vervangt de fysieke rondes niet, en integratie aan het eind is juist de grote valkuil.',
         },
       ],
       situation: {
@@ -2291,26 +2660,101 @@ export default {
           why: 'Een poort moet laten zien wat er bewezen is. Documenten tonen vooral dat er gewerkt is aan een dossier, en een tweede poort of een handtekening verandert dat niet.',
         },
       ],
-      teach: [
-        'In een goede hybride blijven poorten voor grote, onomkeerbare beslissingen, zoals de bestelling van 200 stations. Binnen de fases werkt de trein in PI’s. Wat verandert, zijn de poortcriteria: niet de poort op documenten, maar de poort op bewijs.\n\nWat ligt er? Bij documenten 36 documenten, met als maat het percentage documenten klaar. Bij bewijs de resultaten van de typetest en de SAT, met als maat de weggenomen risico’s. De bron is dan niet een dossier voor de poort, maar de demo’s van de iteraties.',
-        'Naast doorgaan, stoppen, aanhouden en overdoen beschrijft Cooper voor snelle processen ook een voorwaardelijke go: doorgaan, op voorwaarde dat iets vóór een afgesproken moment alsnog is aangetoond. Maasveld kan golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo.',
-        'De grootste valkuil heet Water-Scrum-Fall, een term van Dave West (Forrester, 2011): agile in het midden, maar eisen en budget vooraf vast en een lange test- en opleverfase erna. De teams voelen zich agile, maar wat ze leren heeft geen invloed op de beslissingen.\n\nRolling wave planning helpt: dichtbij in detail, verder weg grof. PI Planning plant tien weken in detail; golf 3 staat als mijlpaal met criteria op het bord.',
-        'Maak de zeggenschap helder. De Product Owners en Product Management bepalen de volgorde van het werk in de trein. De poort is van de Business Owners en asset management samen. Meet wat telt: weggenomen risico’s, geslaagde tests, reacties van de controlekamer, niet het percentage afgeronde documenten. Vraag bij elke poort: welke risico’s staan nog open, en welke iteratie pakt ze aan?',
-        'Niet elk werk heeft een hybride nodig. Het Aansluitportaal is pure software zonder onomkeerbare beslissingen: dat past in de trein zonder poorten. Een bekend station in een nieuwe maat past in een gewoon plan. Een hybride past waar onzekerheid én dure onomkeerbare beslissingen samenkomen.\n\nPas als meerdere treinen en leveranciers één systeem op één datum moeten opleveren, zoals bij het netbesturingssysteem, komt de Solution Train erbij, de laag boven meerdere treinen uit de les over de configuraties.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.hybridgov.evidence',
-          after: 3,
-          alt: 'Tabel die een poort op documenten naast een poort op bewijs zet: wat ligt er, wat telt en waar komt het vandaan.',
+          id: 'evidence',
+          title: 'Poort op bewijs',
+          teach: [
+            'In een goede hybride blijven poorten voor grote, onomkeerbare beslissingen, zoals de bestelling van 200 stations. Binnen de fases werkt de trein in PI’s. Wat verandert, zijn de poortcriteria: niet de poort op documenten, maar de poort op bewijs.\n\nWat ligt er? Bij documenten 36 documenten, met als maat het percentage documenten klaar. Bij bewijs de resultaten van de typetest en de SAT, met als maat de weggenomen risico’s. De bron is dan niet een dossier voor de poort, maar de demo’s van de iteraties.',
+          ],
+          why: [
+            'Documenten laten zien dat er aan een dossier is gewerkt, niet of het ontwerp werkt. Resultaten van tests en demo’s zijn het bewijs waarmee een groot, onomkeerbaar besluit echt gedragen wordt.',
+          ],
+          simpler: [
+            'Denk aan het kopen van de oude boerderij: het stapeltje papieren zegt dat er onderhoud is gepleegd, maar de bouwkundige die het dak echt bekijkt laat zien hoe het eraan toe is. Voor het grote besluit wil je de inspectie.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'conditional',
+          title: 'De voorwaardelijke go',
+          teach: [
+            'Naast doorgaan, stoppen, aanhouden en overdoen beschrijft Cooper voor snelle processen ook een voorwaardelijke go: doorgaan, op voorwaarde dat iets vóór een afgesproken moment alsnog is aangetoond. Maasveld kan golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo.',
+          ],
+          why: [
+            'Een ja of nee dwingt je het risico helemaal te nemen of helemaal te laten. Een voorwaardelijke go houdt het tempo en bindt het besluit aan bewijs dat vóór een vast moment moet komen.',
+          ],
+          simpler: [
+            'Denk aan de leerling die naar het volgende leerjaar mag op voorwaarde dat het ontbrekende vak voor de zomer is gehaald. Zo gaat het tempo door en blijft de eis staan.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'wsf',
+          title: 'Water-Scrum-Fall en rollend plannen',
+          teach: [
+            'De grootste valkuil heet Water-Scrum-Fall, een term van Dave West (Forrester, 2011): agile in het midden, maar eisen en budget vooraf vast en een lange test- en opleverfase erna. De teams voelen zich agile, maar wat ze leren heeft geen invloed op de beslissingen.\n\nRolling wave planning helpt: dichtbij in detail, verder weg grof. PI Planning plant tien weken in detail; golf 3 staat als mijlpaal met criteria op het bord.',
+          ],
+          why: [
+            'Als wat de teams leren geen invloed heeft op eisen en budget, is alleen het midden agile. De beslissingen aan het begin en het eind blijven dan op een plan van vóór het leren.',
+          ],
+          simpler: [
+            'Denk aan het broodje met sla in het midden: de sla is vers, maar het brood eromheen is van vorige week. Wie het eet, proeft vooral het oude brood.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'ownership',
+          title: 'Zeggenschap en wat je meet',
+          teach: [
+            'Maak de zeggenschap helder. De Product Owners en Product Management bepalen de volgorde van het werk in de trein. De poort is van de Business Owners en asset management samen. Meet wat telt: weggenomen risico’s, geslaagde tests, reacties van de controlekamer, niet het percentage afgeronde documenten. Vraag bij elke poort: welke risico’s staan nog open, en welke iteratie pakt ze aan?',
+          ],
+          why: [
+            'Wie beslist en wat je meet, bepalen waar teams naartoe werken. Meet je het percentage documenten, dan streven ze naar documenten; meet je weggenomen risico’s, dan werken ze aan risico’s.',
+          ],
+          simpler: [
+            'Denk aan het fitnessabonnement waarbij je wordt beloond voor het aantal keer inchecken: mensen checken in en lopen weer weg zonder te sporten. Je krijgt wat je meet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Poort 3 van Maasveld, pilot akkoord, heeft een checklist van 36 documenten, 3 weken werk om ze rond te krijgen. De demo’s van de iteraties worden bij de poort niet gebruikt.\n\nTijdens de SAT bleek dat de regelaar bij lage temperatuur opnieuw opstart. Een monteur had dat in de demo van iteratie 3 al gemeld, maar het stond nergens in de poortdocumenten.',
+            ask: 'Wat verander je aan poort 3 en aan de koppeling tussen demo’s en poort, en wat laat je staan?',
+            reveal: 'De poort meet compleetheid van documenten in plaats van bewijs. Voorstel: criteria op resultaten van de typetest en de SAT, weggenomen risico’s en reacties van de controlekamer, en de documenten beperken tot wat de wet of de beslissing nodig heeft. De demo’s worden de bron van bewijs: een melding zoals die van de monteur komt op een risicolijst die bij de poort verplicht besproken wordt. De beslissing blijft bij de Business Owners en asset management. Zo wordt Water-Scrum-Fall een echte hybride.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.hybridgov.evidence',
+              alt: 'Tabel die een poort op documenten naast een poort op bewijs zet: wat ligt er, wat telt en waar komt het vandaan.',
+            },
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'Wanneer geen hybride',
+          teach: [
+            'Niet elk werk heeft een hybride nodig. Het Aansluitportaal is pure software zonder onomkeerbare beslissingen: dat past in de trein zonder poorten. Een bekend station in een nieuwe maat past in een gewoon plan. Een hybride past waar onzekerheid én dure onomkeerbare beslissingen samenkomen.\n\nPas als meerdere treinen en leveranciers één systeem op één datum moeten opleveren, zoals bij het netbesturingssysteem, komt de Solution Train erbij, de laag boven meerdere treinen.',
+          ],
+          why: [
+            'Poorten kosten tijd en wachtmomenten, en dat is alleen goed te maken als er een duur, onomkeerbaar besluit tegenover staat. Bij werk dat elke iteratie te herstellen is, levert een poort alleen vertraging.',
+          ],
+          simpler: [
+            'Denk aan het slot op de kluis in de bank: zinvol voor de waardevolle spullen. Zet je hetzelfde slot op de kapstok, dan kost het alleen moeite. De poort hoort bij dure besluiten, niet bij alles.',
+          ],
+          ask: [
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Poort 3 van Maasveld, pilot akkoord, heeft een checklist van 36 documenten, 3 weken werk om ze rond te krijgen. De demo’s van de iteraties worden bij de poort niet gebruikt.\n\nTijdens de SAT bleek dat de regelaar bij lage temperatuur opnieuw opstart. Een monteur had dat in de demo van iteratie 3 al gemeld, maar het stond nergens in de poortdocumenten.',
-        ask: 'Wat verander je aan poort 3 en aan de koppeling tussen demo’s en poort, en wat laat je staan?',
-        reveal: 'De poort meet compleetheid van documenten in plaats van bewijs. Voorstel: criteria op resultaten van de typetest en de SAT, weggenomen risico’s en reacties van de controlekamer, en de documenten beperken tot wat de wet of de beslissing nodig heeft. De demo’s worden de bron van bewijs: een melding zoals die van de monteur komt op een risicolijst die bij de poort verplicht besproken wordt. De beslissing blijft bij de Business Owners en asset management. Zo wordt Water-Scrum-Fall een echte hybride.',
-      },
       said: 'Wat je hoort van een projectleider: “We doen iteraties, en na elke iteratie vul ik het poortdossier verder in. Niemand leest de demo’s.”',
       recall: [
         {
@@ -2346,7 +2790,7 @@ export default {
             'Een poort per PI invoeren, zodat ze samenvallen met het ritme',
           ],
           answer: 'Vragen welke onomkeerbare beslissing een poort daar zou nemen',
-          why: 'Een poort is voor dure, onomkeerbare beslissingen. Neemt hij die niet, dan is hij overbodig en kost hij tijd. Minder documenten of een poort per PI laat dat probleem bestaan.',
+          why: 'Een poort is voor dure, onomkeerbare beslissingen. Neemt de poort die niet, dan is die overbodig en kost die tijd. Minder documenten of een poort per PI laat dat probleem bestaan.',
         },
         {
           kind: 'best',
@@ -2360,6 +2804,42 @@ export default {
           answer: 'Golf 3 als mijlpaal met criteria vastleggen, detail volgt per PI',
           close: 'Golf 3 nu al tot op de dag in detail plannen en per PI bijwerken',
           why: 'Rolling wave planning geeft zekerheid over wat vast staat, de mijlpaal en de criteria, en laat het detail volgen. Nu al in detail plannen kan als de uitrol voorspelbaar is, maar dertig weken vooruit blijft dat een schijnzekerheid.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk soort poort aan hoe die werkt.',
+          pairs: [
+            [
+              'Poort op documenten',
+              'De maat is het percentage documenten dat klaar is',
+            ],
+            [
+              'Poort op bewijs',
+              'De maat is het aantal weggenomen risico’s',
+            ],
+            [
+              'Bron van het bewijs',
+              'De demo’s van de iteraties',
+            ],
+          ],
+          why: 'Een poort op documenten meet hoeveel er klaar is, een poort op bewijs meet de weggenomen risico’s, en dat bewijs komt uit de demo’s van de iteraties.',
+        },
+        {
+          kind: 'all',
+          q: 'Bij de poort van een goede hybride meet je bewijs. Welke maten horen daarbij? Kies alle juiste antwoorden.',
+          options: [
+            'Het percentage afgeronde documenten',
+            'Weggenomen risico’s',
+            'Het aantal uren besteed aan het dossier',
+            'Geslaagde tests',
+            'Reacties van de controlekamer',
+          ],
+          answers: [
+            'Weggenomen risico’s',
+            'Geslaagde tests',
+            'Reacties van de controlekamer',
+          ],
+          why: 'Een goede poort meet bewijs: weggenomen risico’s, geslaagde tests en reacties van de controlekamer. Het percentage documenten of de uren aan het dossier zeggen niets over het ontwerp.',
         },
       ],
       situation: {

@@ -3038,6 +3038,34 @@
       "rails12",
       "rails34",
       "controller"
+    ],
+    "pm.scaled.stagegate": [
+      "hardware",
+      "cost",
+      "gates",
+      "train",
+      "done"
+    ],
+    "pm.scaled.longlead": [
+      "leaditem",
+      "backward",
+      "early",
+      "setbased",
+      "purchasing"
+    ],
+    "pm.scaled.integration": [
+      "points",
+      "physical",
+      "virtual",
+      "rhythm",
+      "cost"
+    ],
+    "pm.scaled.hybridgov": [
+      "evidence",
+      "conditional",
+      "wsf",
+      "ownership",
+      "when"
     ]
   }
 }

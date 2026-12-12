@@ -1915,32 +1915,108 @@ export default {
           why: 'Changing a drawing costs a few hours; changing a design that has been tested or installed costs much more. That is why hardware decides at fixed moments. The regulator plays a part in standards, but is not the reason changing gets more expensive.',
         },
       ],
-      teach: [
-        'Maasveld Netbeheer has a supplier build a new type of smart medium-voltage substation, MV station for short: a station with switchgear, a transformer and a controller that passes measurements to the Digitaal Net platform. That is hardware. The supplier makes it, and afterwards it stands in dozens of neighbourhoods.\n\nA mistake in software is fixed in the next iteration. A mistake in such a station costs more the further the work has got.',
-        'This is called the cost of change: it rises with every step. Changing a drawing costs a few hours. If the design has been tested, part of the test has to be done again. If stations are already standing in the neighbourhood, a fitter has to visit every location.\n\nThat is why hardware decides at fixed moments, and more is planned up front than you are used to with software.',
-        'That pattern is called stage-gate, known from the agile module and worked out by Robert Cooper: stages, with a gate between two stages. There management chooses from four decisions: go on, stop, hold or redo the stage. Maasveld has four stages: design, type test, pilot and roll-out in waves, one wave per grid area.\n\nThe gates are called design approved, type test passed and pilot approved. Each wave gets a decision: wave released. In the type test one specimen of the design has to prove it meets the standard.',
-        'The software train runs inside those stages. Digitaal Net builds the link with the platform, the software for the type test and the software on the pilot station, and then delivers new versions per PI.\n\nThe supplier tests the controller with that software in the factory before a station leaves: the FAT, factory acceptance test. After installation Maasveld tests again on site: the SAT, site acceptance test. So train and gates meet at the type test, the FAT and the SAT.',
-        'What is “done” after an iteration in a hardware stage? Usually not a product, but something to test or show: a drawing you walk through with the control-room operator, software on a test rig, a result of the type test. The question stays: what did we learn these two weeks?\n\nPitfall: a gate that turns into a paper check. At the gate ask: what has been proven, and which iteration delivered that proof?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.stagegate.tracks',
-          after: 3,
-          alt: 'Table with the four stages of the station and, for each stage, the gate of the hardware and the work of the software train.',
+          id: 'hardware',
+          title: 'Why hardware is different',
+          teach: [
+            'Maasveld Netbeheer has a supplier build a new type of smart medium-voltage substation, MV station for short: a station with switchgear, a transformer and a controller that passes measurements to the Digitaal Net platform. That is hardware. The supplier makes it, and afterwards it stands in dozens of neighbourhoods.\n\nA mistake in software is fixed in the next iteration. A mistake in such a station costs more the further the work has got.',
+          ],
+          why: [
+            'Hardware is physical and is made and placed in series. A fault that only shows up after placing has to be repaired at every site, while software is done with a new version.',
+          ],
+          simpler: [
+            'Think of printing a book run: a typo in the manuscript is fixed with a key, but if the error is in the printed run, the whole run must be redone. That is how software differs from the substation.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'cost',
+          title: 'The cost of change rises',
+          teach: [
+            'This is called the cost of change: it rises with every step. Changing a drawing costs a few hours. If the design has been tested, part of the test has to be done again. If stations are already standing in the neighbourhood, a fitter has to visit every location.\n\nThat is why hardware decides at fixed moments, and more is planned up front than you are used to with software.',
+          ],
+          why: [
+            'Each step builds on the previous one: tests, drawings and placing. If you change something later, everything that built on it must be redone too, and that work comes on top.',
+          ],
+          simpler: [
+            'Think of painting a room: the wrong colour on the colour card costs nothing, on the wall it costs paint and hours, and after furnishing also the moving of the furniture. Each extra step makes it more expensive.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The same change, a different place for a terminal of the controller, at three moments. The amounts are invented, for illustration.\n\nIn the design: 8 hours of engineering at 100 euros = 800 euros.\nAfter the type test: drawings and part of the test again, about 40,000 euros.\nAfter roll-out to 50 stations: a fitter at every location, 50 × 2,400 euros = 120,000 euros.\n\nThat is 120,000 / 800 = 150 times as expensive. The design stage takes 12 weeks: 12 / 2 = 6 iterations, six chances to find such a mistake while it still costs 800 euros.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'gates',
+          title: 'Phases and gates',
+          teach: [
+            'That pattern is called stage-gate, worked out by Robert Cooper: stages, with a gate between two stages. There management chooses from four decisions: go on, stop, hold or redo the stage. Maasveld has four stages: design, type test, pilot and roll-out in waves, one wave per grid area.\n\nThe gates are called design approved, type test passed and pilot approved. Each wave gets a decision: wave released. In the type test one specimen of the design has to prove it meets the standard.',
+          ],
+          why: [
+            'A gate puts the decision at a fixed moment, based on what is there. That way expensive hardware is only ordered or rolled out when the proof is there, not on hope.',
+          ],
+          simpler: [
+            'Think of the inspection of the caravan before the holiday: before the family drives up the mountain, the inspector decides whether the caravan may come along, still needs adjusting or stays at home.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'train',
+          title: 'Where the train meets the gates',
+          teach: [
+            'The software train runs inside those stages. Digitaal Net builds the link with the platform, the software for the type test and the software on the pilot station, and then delivers new versions per PI.\n\nThe supplier tests the controller with that software in the factory before a station leaves: the FAT, factory acceptance test. After installation Maasveld tests again on site: the SAT, site acceptance test. So train and gates meet at the type test, the FAT and the SAT.',
+          ],
+          why: [
+            'The software train builds what the station needs, but can only really prove it once the station exists. That is why the type test, the FAT and the SAT are the moments where software and hardware meet.',
+          ],
+          simpler: [
+            'Think of the ice rink: skaters train their technique at home, but whether the style suits the real ice only shows at the rink during the competition.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.stagegate.tracks',
+              alt: 'Table with the four stages of the station and, for each stage, the gate of the hardware and the work of the software train.',
+            },
+          ],
+          ask: [
+            'r2',
+            'r6',
+          ],
+        },
+        {
+          id: 'done',
+          title: 'What counts as done',
+          teach: [
+            'What is “done” after an iteration in a hardware stage? Usually not a product, but something to test or show: a drawing you walk through with the control-room operator, software on a test rig, a result of the type test. The question stays: what did we learn these two weeks?\n\nPitfall: a gate that turns into a paper check. At the gate ask: what has been proven, and which iteration delivered that proof?',
+          ],
+          why: [
+            'In a hardware phase the product is not finished yet, so the team shows what it has learned. A result to test or discuss shows whether the direction is right before money is sunk into it.',
+          ],
+          simpler: [
+            'Think of the cardboard model of the new chair: before the frame is welded, the maker shows the model to the customer. If nothing is finished yet, there is still something to judge.',
+          ],
+          ask: [
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The same change, a different place for a terminal of the controller, at three moments. The amounts are invented, for illustration.\n\nIn the design: 8 hours of engineering at 100 euros = 800 euros.\nAfter the type test: drawings and part of the test again, about 40,000 euros.\nAfter roll-out to 50 stations: a fitter at every location, 50 × 2,400 euros = 120,000 euros.\n\nThat is 120,000 / 800 = 150 times as expensive. The design stage takes 12 weeks: 12 / 2 = 6 iterations, six chances to find such a mistake while it still costs 800 euros.',
-      },
       said: 'What you hear from Leon Bakker, project manager at asset management: “Agile is nice for software. I cannot redo a type test every two weeks.”',
       recall: [
         {
-          q: 'The same change costs 800 euros in the design and 120,000 euros after roll-out to 50 stations. How many times as expensive is that?',
-          number: 150,
+          q: 'The same change costs 500 euros in the design and, after roll-out in 30 stations, 90,000 euros. How many times as expensive is that?',
+          number: 180,
           tolerance: 0.5,
           unit: 'times',
-          why: '120,000 / 800 = 150. This is how the cost of change rises: every step further makes a change more expensive.',
+          why: '90,000 / 500 = 180. That is how the cost of change rises: every step further makes a change more expensive.',
         },
         {
           q: 'The type test of the new station has passed. What happens at the gate that follows?',
@@ -1974,6 +2050,53 @@ export default {
           ],
           answer: 'Software on a test rig that imitates the controller',
           why: 'In a hardware stage “done” is something to test or show. A deliverable station or a type test comes later, and a file does not show what the team learned.',
+        },
+        {
+          q: 'After roll-out a fault turns up in the portal software and a fault in the design of the stations. Which is more expensive to repair, and why?',
+          options: [
+            'The software fault, because software is more complex than hardware',
+            'The station fault, because a fitter has to go to the sites',
+            'They cost the same, because the fault was the same',
+            'The software fault, because iterations cost money',
+          ],
+          answer: 'The station fault, because a fitter has to go to the sites',
+          why: 'Software is repaired with a new version in the next iteration. A fault in a station that already stands in the district needs a fitter at the sites.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term with what it means.',
+          pairs: [
+            [
+              'Type test',
+              'The supplier proves with one specimen that the design meets the standard',
+            ],
+            [
+              'Wave',
+              'A part of the roll-out, per grid area',
+            ],
+            [
+              'Cost of change',
+              'They rise with every step further along',
+            ],
+          ],
+          why: 'The type test proves the design with one specimen, a wave is a part of the roll-out per grid area, and the cost of change rises with every step.',
+        },
+        {
+          kind: 'all',
+          q: 'Where do the software train and the gates of the station meet? Select all that apply.',
+          options: [
+            'The type test',
+            'The design file for the next gate',
+            'The FAT in the factory',
+            'The wave released gate',
+            'The SAT on site',
+          ],
+          answers: [
+            'The type test',
+            'The FAT in the factory',
+            'The SAT on site',
+          ],
+          why: 'The train and the gates meet at the type test, the FAT and the SAT. A file for the gate or the wave-released decision is hardware decision-making without a software test.',
         },
       ],
       situation: {
@@ -2043,24 +2166,100 @@ export default {
           why: 'With a long lead time you plan backwards from the fixed date. Then you know how much room is left to learn before the design has to be fixed.',
         },
       ],
-      teach: [
-        'A long-lead item is a part with such a long lead time that it determines the planning. In the MV station these are the switchgear and the transformer. In the grid world lead times can run to months, sometimes more than a year; always ask the supplier, because they change with the market.\n\nMaasveld wants to start the first wave in week 40, a date promised to the municipalities in grid area South.',
-        'Backward planning works from that fixed date backwards: week 40 minus installation, minus the FAT, minus building the series, minus the lead time, minus ordering. What is left is the last moment to fix the design of that part: the design freeze. After that every change goes through a formal change procedure (engineering change).',
-        'Here agile collides with hardware. The train wants to learn and adjust, the part with the long lead time asks for an early choice. Make a distinction. Decide early about what takes long and about the interfaces: dimensions, connection points, the message format of the controller.\n\nThe inside, such as the controller’s software, can keep changing as long as the interfaces hold: you update it per PI.',
-        'A second tool is set-based design, known from research into Toyota in the nineties and also mentioned in SAFe. You keep a few options open at the same time and let one drop out only when you know enough.\n\nMaasveld keeps two kinds of communication module open until the type test shows which gives the best connection. That costs a little extra, but you choose on evidence instead of on a guess.',
-        'Purchasing is part of the planning. Put long-lead items on the ART Planning Board as fixed milestones, next to the dependencies, and invite purchasing to PI Planning. Otherwise purchasing hears about an order only when the design is “nearly done”, and by then the lead time is already too long.\n\nA sharp question in every hardware project: which part has the longest lead time, and in which week at the latest must its design be fixed?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.longlead.backward',
-          after: 1,
-          alt: 'Timeline from week 6 to week 40: design freeze, order, delivery, ready, FAT and start of the roll-out.',
+          id: 'leaditem',
+          title: 'The long-lead item',
+          teach: [
+            'A long-lead item is a part with such a long lead time that it determines the planning. In the MV station these are the switchgear and the transformer. In the grid world lead times can run to months, sometimes more than a year; always ask the supplier, because they change with the market.\n\nMaasveld wants to start the first wave in week 40, a date promised to the municipalities in grid area South.',
+          ],
+          why: [
+            'A part with a long lead time decides how late the whole can start, even when everything else is ready. Lead times move with the market, so an old figure can make the plan break.',
+          ],
+          simpler: [
+            'Think of renting the party tent for the wedding: the hire company is booked up months ahead, even though you can arrange the rest late. The tent then decides when you must choose.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'backward',
+          title: 'Counting back from the roll-out',
+          teach: [
+            'Backward planning works from that fixed date backwards: week 40 minus installation, minus the FAT, minus building the series, minus the lead time, minus ordering. What is left is the last moment to fix the design of that part: the design freeze. After that every change goes through a formal change procedure (engineering change).',
+          ],
+          why: [
+            'You only meet a fixed end date if each step before it gets its duration, from back to front. The number that remains is the last moment at which the design may still change.',
+          ],
+          simpler: [
+            'Think of the Christmas dinner that has to be on the table at the agreed time: you count back from sitting down, via the roasting, the marinating and the shopping. What remains is the last moment to begin.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Maasveld starts wave 1 in week 40. Counting back, with assumed durations:\n\nStart of wave 1 of the roll-out: week 40.\nTransport and installation: 3 weeks, so FAT passed in week 37.\nFAT of the first series: 2 weeks, so series ready in week 35.\nBuilding the series by the supplier: 12 weeks, so switchgear delivered in week 23.\nLead time of the switchgear: 16 weeks, so switchgear ordered in week 7.\nOrdering and approving: 1 week, so design freeze in week 6.\n\nCheck: 40 − 3 − 2 − 12 − 16 − 1 = 6. Until week 6 the design of the switchgear can still change. The controller’s software stays flexible longer.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.longlead.backward',
+              alt: 'Timeline from week 6 to week 40: design freeze, order, delivery, ready, FAT and start of the roll-out.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'early',
+          title: 'Fixed early, kept open',
+          teach: [
+            'Here agile collides with hardware. The train wants to learn and adjust, the part with the long lead time asks for an early choice. Make a distinction. Decide early about what takes long and about the interfaces: dimensions, connection points, the message format of the controller.\n\nThe inside, such as the controller’s software, can keep changing as long as the interfaces hold: you update it per PI.',
+          ],
+          why: [
+            'What takes long and what ties parts together cannot be changed cheaply later. The inside can keep changing as long as the connection points are right.',
+          ],
+          simpler: [
+            'Think of the socket and the plug: the shape and the pins are fixed, so every appliance fits. What is inside the appliance may keep changing as long as the plug fits.',
+          ],
+          ask: [
+            'r3',
+            'r6',
+          ],
+        },
+        {
+          id: 'setbased',
+          title: 'Set-based design',
+          teach: [
+            'A second tool is set-based design, known from research into Toyota in the nineties and also mentioned in SAFe. You keep a few options open at the same time and let one drop out only when you know enough.\n\nMaasveld keeps two kinds of communication module open until the type test shows which gives the best connection. That costs a little extra, but you choose on evidence instead of on a guess.',
+          ],
+          why: [
+            'Whoever chooses too early builds on a guess and must repair everything after a miss. Keeping options open costs something extra, but you choose later on proof.',
+          ],
+          simpler: [
+            'Think of the mountain walker who tries on several pairs of shoes and tests them on the practice route. Only when it shows which ones fit well do the others drop out.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'purchasing',
+          title: 'Purchasing at the table',
+          teach: [
+            'Purchasing is part of the planning. Put long-lead items on the ART Planning Board as fixed milestones, next to the dependencies, and invite purchasing to PI Planning. Otherwise purchasing hears about an order only when the design is “nearly done”, and by then the lead time is already too long.\n\nA sharp question in every hardware project: which part has the longest lead time, and in which week at the latest must its design be fixed?',
+          ],
+          why: [
+            'Purchasing knows the lead times and the suppliers, and only when they are at the table is there time to react. A milestone on the board shows everyone when the order must be placed.',
+          ],
+          simpler: [
+            'Think of the school trip: the bus must be reserved months in advance, and the planning shows the reservation as a fixed point. If the planner only hears about the bus at the last moment, it is long since fully booked.',
+          ],
+          ask: [
+            'r1',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Maasveld starts wave 1 in week 40. Counting back, with assumed durations:\n\nStart of wave 1 of the roll-out: week 40.\nTransport and installation: 3 weeks, so FAT passed in week 37.\nFAT of the first series: 2 weeks, so series ready in week 35.\nBuilding the series by the supplier: 12 weeks, so switchgear delivered in week 23.\nLead time of the switchgear: 16 weeks, so switchgear ordered in week 7.\nOrdering and approving: 1 week, so design freeze in week 6.\n\nCheck: 40 − 3 − 2 − 12 − 16 − 1 = 6. Until week 6 the design of the switchgear can still change. The controller’s software stays flexible longer.',
-      },
       said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has no free slot in his schedule until well after the summer.”',
       recall: [
         {
@@ -2102,6 +2301,53 @@ export default {
           ],
           answer: 'It keeps changing, as long as the interfaces hold',
           why: 'Only what takes long and the interfaces are fixed early. The inside of the software can change per PI as long as the interfaces hold.',
+        },
+        {
+          q: 'The supplier says the transformer has a lead time of 18 weeks, “but that may still change”. What do you do with that lead time?',
+          options: [
+            'Ask for a confirmation, because delivery dates move with the market',
+            'Keep last year’s lead time in the plan',
+            'Leave the lead time out of the plan until the design is done',
+            'Have the part made yourself to avoid the lead time',
+          ],
+          answer: 'Ask for a confirmation, because delivery dates move with the market',
+          why: 'Lead times change with the market, so you always ask the supplier. An old figure or a lead time left out of the plan puts the roll-out date at risk.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term from backward planning with what it means.',
+          pairs: [
+            [
+              'Long-lead item',
+              'A part with such a long lead time that it decides the plan',
+            ],
+            [
+              'Design freeze',
+              'The last moment to fix the design of that part',
+            ],
+            [
+              'Engineering change',
+              'The formal change procedure after the design freeze',
+            ],
+          ],
+          why: 'A long-lead item decides the plan, the design freeze is the last moment to fix the design, and after that every change goes through a formal engineering change.',
+        },
+        {
+          kind: 'all',
+          q: 'Which things do you fix early for the MS room? Select all that apply.',
+          options: [
+            'The dimensions of the cabinet',
+            'The software inside the controller',
+            'The connection points',
+            'The message format of the controller',
+            'The software of the screens in the control room',
+          ],
+          answers: [
+            'The dimensions of the cabinet',
+            'The connection points',
+            'The message format of the controller',
+          ],
+          why: 'Dimensions, connection points and the message format are interfaces and are fixed early. The software inside the controller and the screen layout can keep changing per PI.',
         },
       ],
       situation: {
@@ -2163,26 +2409,102 @@ export default {
           why: 'With a simulator, such as hardware-in-the-loop, you can test every iteration as a system, even when there is no station yet.',
         },
       ],
-      teach: [
-        'An integration point is a moment when hardware, electronics and software come together and are tested as one system. Software is best integrated daily. A physical station is expensive and is available only a few times, so you plan those moments deliberately.\n\nSAFe says roughly: integrate as often as is economically sensible. More often means finding out sooner that something does not fit, but every physical round costs money and time.',
-        'In invented weeks, Maasveld has three physical rounds before wave 1 starts in week 40: the type test in week 14, the pilot station in week 22 and the FAT of the first series, passed in week 37. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
-        'Between the rounds you use virtual integration: testing with models instead of real parts, such as a simulation or a digital twin, a model that behaves like the real station. With hardware-in-the-loop the real controller runs against a simulated station on a computer.\n\nThe System Team of Digitaal Net already has a test environment with a control-room simulator. Add a station simulator, and the controller can integrate every iteration before any station is in place.',
-        'You see the whole in the System Demo of every iteration, known from the lesson on the roles: in hardware partly simulated, physical at fixed moments. You can also tune the PI rhythm to the rounds. PIs last 8 to 12 weeks, so you can add or remove a few weeks. Let a PI end just after the pilot station: then Inspect and Adapt sees the real station, and the train plans the next PI with what the pilot taught.',
-        'This costs something: a station simulator takes weeks of work from the System Team, and an extra physical round costs an extra station. Weigh that against what a late mistake costs.\n\nThe biggest pitfall is integration at the end: every team builds separately and everything comes together only in the last months. The bigger the batch, the later you see mistakes. Ask: when did the controller last run together with the platform, and what did you learn from it?',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.integration.points',
-          after: 1,
-          alt: 'Timeline up to wave 1: simulator from week 4, type test in week 14, pilot station in week 22, FAT of the first series in week 37.',
+          id: 'points',
+          title: 'The integration point',
+          teach: [
+            'An integration point is a moment when hardware, electronics and software come together and are tested as one system. Software is best integrated daily. A physical station is expensive and is available only a few times, so you plan those moments deliberately.\n\nSAFe says roughly: integrate as often as is economically sensible. More often means finding out sooner that something does not fit, but every physical round costs money and time.',
+          ],
+          why: [
+            'A physical station is expensive and rarely available, so each physical round has to be planned. Software you prefer to integrate often, because each integration can find a fault early.',
+          ],
+          simpler: [
+            'Think of the organ builder: pipes and keyboard are tested separately in the workshop, but the whole organ in the church is costly to move and sounds only a few times in the real space. So you plan those moments deliberately.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'physical',
+          title: 'What only shows physically',
+          teach: [
+            'In invented weeks, Maasveld has three physical rounds before wave 1 starts in week 40: the type test in week 14, the pilot station in week 22 and the FAT of the first series, passed in week 37. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
+          ],
+          why: [
+            'A simulation contains only what you have put into it. Heat in the cabinet, damp and behaviour on the real grid are not in it, and so only show up at a real station.',
+          ],
+          simpler: [
+            'Think of the fire brigade training in the practice hall with artificial smoke. It looks real, but how hot it really gets and how the wind drives the flames they only find out at the outdoor practice fire.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.integration.points',
+              alt: 'Timeline up to wave 1: simulator from week 4, type test in week 14, pilot station in week 22, FAT of the first series in week 37.',
+            },
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'virtual',
+          title: 'Integrating virtually',
+          teach: [
+            'Between the rounds you use virtual integration: testing with models instead of real parts, such as a simulation or a digital twin, a model that behaves like the real station. With hardware-in-the-loop the real controller runs against a simulated station on a computer.\n\nThe System Team of Digitaal Net already has a test environment with a control-room simulator. Add a station simulator, and the controller can integrate every iteration before any station is in place.',
+          ],
+          why: [
+            'A model runs on a computer and costs little, so you can repeat it often. That way you find faults between the expensive physical rounds, in the same iteration in which they arise.',
+          ],
+          simpler: [
+            'Think of the driving simulator at the driving school: the learner practises braking and steering there daily. The real car on the road only gets a few turns.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'PI rhythm on the rounds',
+          teach: [
+            'You see the whole in the System Demo of every iteration, in which all teams show one working whole together: in hardware partly simulated, physical at fixed moments. You can also tune the PI rhythm to the rounds. PIs last 8 to 12 weeks, so you can add or remove a few weeks. Let a PI end just after the pilot station: then Inspect and Adapt sees the real station, and the train plans the next PI with what the pilot taught.',
+          ],
+          why: [
+            'A PI can stretch from eight to twelve weeks, so it can end when something new can be seen. Then Inspect and Adapt learns from the real station and the train plans on with that knowledge.',
+          ],
+          simpler: [
+            'Think of the wine year: the winemaker puts the tasting evening just after the harvest, so the tasters can judge the real grapes and the plan for next year can respond to it.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cost',
+          title: 'What integrating costs',
+          teach: [
+            'This costs something: a station simulator takes weeks of work from the System Team, and an extra physical round costs an extra station. Weigh that against what a late mistake costs.\n\nThe biggest pitfall is integration at the end: every team builds separately and everything comes together only in the last months. The bigger the batch, the later you see mistakes. Ask: when did the controller last run together with the platform, and what did you learn from it?',
+          ],
+          why: [
+            'Each extra integration costs something, but postponing makes the batch bigger and the fault visible later. So you weigh the price of the simulator against the price of a late fault.',
+          ],
+          simpler: [
+            'Think of tasting the soup while cooking: each spoonful costs a little soup, but whoever only tastes when serving must throw away the whole pan.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'So far Maasveld tests the controller’s software only in the three physical rounds: type test, pilot station and first series. That is 3 integration points in 40 weeks, roughly one every three months.\n\nAt the type test in week 14 it turns out that the controller passes on the protection messages in a different order than the platform expects. The control-room screens therefore show a wrong alarm. Repair costs 5 weeks and the gate moves.',
+            ask: 'How do you increase the number of integration points without extra stations, and what can only be seen physically?',
+            reveal: 'With virtual integration between the rounds. A station simulator lets the real controller run against a simulated station every iteration. If it is ready in week 4, that leaves 18 iterations until week 40, so 18 integration points next to the 3 physical rounds. An order mistake like this then shows up in week 6 or 8, not in week 14. The physical rounds stay necessary for what a simulation does not show, such as heat, moisture and the real grid. The simulator costs the System Team some work; you weigh that against five weeks of repair plus a moved gate.',
+          },
+          ask: [
+            'r1',
+            'r6',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'So far Maasveld tests the controller’s software only in the three physical rounds: type test, pilot station and first series. That is 3 integration points in 40 weeks, roughly one every three months.\n\nAt the type test in week 14 it turns out that the controller passes on the protection messages in a different order than the platform expects. The control-room screens therefore show a wrong alarm. Repair costs 5 weeks and the gate moves.',
-        ask: 'How do you increase the number of integration points without extra stations, and what can only be seen physically?',
-        reveal: 'With virtual integration between the rounds. A station simulator lets the real controller run against a simulated station every iteration. If it is ready in week 4, that leaves 18 iterations until week 40, so 18 integration points next to the 3 physical rounds. An order mistake like this then shows up in week 6 or 8, not in week 14. The physical rounds stay necessary for what a simulation does not show, such as heat, moisture and the real grid. The simulator costs the System Team some work; you weigh that against five weeks of repair plus a moved gate.',
-      },
       said: 'What you hear from a control engineer: “Everything works on my laptop. But I will see the real station only in week 22.”',
       recall: [
         {
@@ -2198,16 +2520,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Maasveld can have one extra test station built or a station simulator for the System Team. The biggest worry is a wrong order of messages to the platform. What is the best choice?',
+          q: 'Maasveld can have one extra pilot station built or a station simulator for the System Team. The biggest worry is that the link between controller and platform is only tried at the type test. What is the best choice?',
           options: [
-            'The test station, because it shows the real heat and the real grid',
-            'The simulator, because it finds message mistakes every iteration',
+            'The pilot station, because it shows the real heat and the real grid',
+            'The simulator, because it finds faults in the link every iteration',
             'Let both wait until the type test gives more clarity',
-            'The test station, because a simulator proves nothing anyway',
+            'The pilot station, because a simulator proves nothing anyway',
           ],
-          answer: 'The simulator, because it finds message mistakes every iteration',
-          close: 'The test station, because it shows the real heat and the real grid',
-          why: 'An order of messages is software against software: the simulator finds that every iteration. If the biggest worry were heat or behaviour on the grid, the test station would win, because only a physical station shows that.',
+          answer: 'The simulator, because it finds faults in the link every iteration',
+          close: 'The pilot station, because it shows the real heat and the real grid',
+          why: 'The link is software against software: the simulator finds faults in it every iteration. If the biggest worry were heat or behaviour on the grid, the pilot station would win, because only a physical station shows that.',
         },
         {
           q: 'You are the RTE. The pilot station is planned for week 22, two weeks after PI 2 ends in week 20. So the train plans PI 3 without the outcome of the pilot. What is a sensible adjustment?',
@@ -2230,6 +2552,53 @@ export default {
           ],
           answer: 'Too much heat in the cabinet at full load',
           why: 'Heat, moisture and behaviour on the real grid need a physical station. Message formats, order of messages and screens are software against software, and a simulator finds those every iteration.',
+        },
+        {
+          q: 'A project manager wants to have a physical station built every week to integrate as often as possible. What is the objection?',
+          options: [
+            'You prefer to integrate software daily, so the station is superfluous',
+            'A station makes the software slower in the test',
+            'Each physical round costs money and time; integrate as often as is economically sensible',
+            'The regulator allows at most one pilot station per year',
+          ],
+          answer: 'Each physical round costs money and time; integrate as often as is economically sensible',
+          why: 'Integrating more often finds faults sooner, but each physical round costs a station and time. It is about the economic trade-off, not about as often as possible.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term from virtual integration with what it means.',
+          pairs: [
+            [
+              'Virtual integration',
+              'Testing with models instead of real parts',
+            ],
+            [
+              'Digital twin',
+              'A model that behaves like the real station',
+            ],
+            [
+              'Hardware-in-the-loop',
+              'The real controller runs against a simulated station',
+            ],
+          ],
+          why: 'Virtual integration is testing with models, a digital twin is such a model of the station, and with hardware-in-the-loop the real controller runs against that model.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about integrating hardware and software are correct? Select all that apply.',
+          options: [
+            'A station simulator takes weeks of work from the System Team',
+            'A simulator makes the physical rounds superfluous',
+            'The bigger the batch, the later you see faults',
+            'An extra physical round costs an extra station',
+            'Integrating at the end of the project is cheapest',
+          ],
+          answers: [
+            'A station simulator takes weeks of work from the System Team',
+            'The bigger the batch, the later you see faults',
+            'An extra physical round costs an extra station',
+          ],
+          why: 'A simulator costs work, an extra round costs a station and a bigger batch shows faults later. A simulator does not replace the physical rounds, and integration at the end is exactly the big pitfall.',
         },
       ],
       situation: {
@@ -2291,26 +2660,101 @@ export default {
           why: 'A gate has to show what has been proven. Documents mainly show that work was done on a file, and a second gate or a signature does not change that.',
         },
       ],
-      teach: [
-        'In a good hybrid the gates stay for big, irreversible decisions, such as the order for 200 stations. Inside the stages the train works in PIs. What changes are the gate criteria: a gate on evidence instead of a gate on documents.\n\nWhat is on the table? With documents, 36 documents, measured by the share of documents finished. With evidence, the results of the type test and the SAT, measured by the risks that are gone. The source is not a file made for the gate, but the demos.',
-        'Besides go on, stop, hold and redo, Cooper describes for fast processes a conditional go: go on, on condition that something is still shown before an agreed moment. Maasveld can release wave 1 on condition that the new firmware passes the SAT before wave 2. That limits the risk and keeps the pace.',
-        'The biggest pitfall is called Water-Scrum-Fall, a term from Dave West (Forrester, 2011): agile in the middle, but requirements and budget fixed up front and a long test and hand-over stage afterwards. The teams feel agile, but what they learn has no influence on the decisions.\n\nRolling wave planning helps: close by in detail, further away coarsely. PI Planning plans ten weeks in detail; wave 3 stands as a milestone with criteria on the board.',
-        'Make the authority clear. The Product Owners and Product Management decide the order of the work in the train. The gate belongs to the Business Owners and asset management together. Measure what counts: risks that are gone, tests passed, reactions of the control room, not the percentage of documents finished. At every gate ask: which risks are still open, and which iteration tackles them?',
-        'Not every piece of work needs a hybrid. The Connection Portal is pure software without decisions that cannot be undone: that fits in the train without gates. A known station in a new size fits in an ordinary plan. A hybrid fits where uncertainty and expensive irreversible decisions come together.\n\nOnly when several trains and suppliers have to deliver one system on one date, as with the grid control system, does the Solution Train come in, the layer above several trains from the lesson on the configurations.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.hybridgov.evidence',
-          after: 3,
-          alt: 'Table that sets a gate on documents next to a gate on evidence: what is on the table, what counts and where it comes from.',
+          id: 'evidence',
+          title: 'A gate on evidence',
+          teach: [
+            'In a good hybrid the gates stay for big, irreversible decisions, such as the order for 200 stations. Inside the stages the train works in PIs. What changes are the gate criteria: a gate on evidence instead of a gate on documents.\n\nWhat is on the table? With documents, 36 documents, measured by the share of documents finished. With evidence, the results of the type test and the SAT, measured by the risks that are gone. The source is not a file made for the gate, but the demos.',
+          ],
+          why: [
+            'Documents show that work was done on a file, not whether the design works. Results of tests and demos are the proof that really supports a big, irreversible decision.',
+          ],
+          simpler: [
+            'Think of buying the old farmhouse: the pile of papers says maintenance was done, but the surveyor who really looks at the roof shows what state it is in. For the big decision you want the inspection.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'conditional',
+          title: 'The conditional go',
+          teach: [
+            'Besides go on, stop, hold and redo, Cooper describes for fast processes a conditional go: go on, on condition that something is still shown before an agreed moment. Maasveld can release wave 1 on condition that the new firmware passes the SAT before wave 2. That limits the risk and keeps the pace.',
+          ],
+          why: [
+            'A yes or no forces you to take the risk fully or leave it fully. A conditional go keeps the pace and ties the decision to proof that has to arrive before a fixed moment.',
+          ],
+          simpler: [
+            'Think of the pupil who may move up on condition that the missing subject is passed before summer. That way the pace goes on and the requirement stays.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'wsf',
+          title: 'Water-Scrum-Fall and rolling planning',
+          teach: [
+            'The biggest pitfall is called Water-Scrum-Fall, a term from Dave West (Forrester, 2011): agile in the middle, but requirements and budget fixed up front and a long test and hand-over stage afterwards. The teams feel agile, but what they learn has no influence on the decisions.\n\nRolling wave planning helps: close by in detail, further away coarsely. PI Planning plans ten weeks in detail; wave 3 stands as a milestone with criteria on the board.',
+          ],
+          why: [
+            'If what the teams learn has no influence on requirements and budget, only the middle is agile. The decisions at the start and the end then stay on a plan from before the learning.',
+          ],
+          simpler: [
+            'Think of the sandwich with lettuce in the middle: the lettuce is fresh, but the bread around it is from last week. Whoever eats it mostly tastes the old bread.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'ownership',
+          title: 'Say and what you measure',
+          teach: [
+            'Make the authority clear. The Product Owners and Product Management decide the order of the work in the train. The gate belongs to the Business Owners and asset management together. Measure what counts: risks that are gone, tests passed, reactions of the control room, not the percentage of documents finished. At every gate ask: which risks are still open, and which iteration tackles them?',
+          ],
+          why: [
+            'Who decides and what you measure determine what teams work towards. Measure the percentage of documents and they strive for documents; measure removed risks and they work on risks.',
+          ],
+          simpler: [
+            'Think of the gym membership that rewards you for the number of check-ins: people check in and walk out again without exercising. You get what you measure.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Gate 3 of Maasveld, pilot approved, has a checklist of 36 documents, 3 weeks of work to complete them. The demos of the iterations are not used at the gate.\n\nDuring the SAT it turned out that the controller restarts at low temperature. A fitter had already reported that in the demo of iteration 3, but it was nowhere in the gate documents.',
+            ask: 'What do you change about gate 3 and about the link between demos and gate, and what do you leave?',
+            reveal: 'The gate measures completeness of documents instead of evidence. Proposal: criteria on results of the type test and the SAT, risks that are gone and reactions of the control room, and limit the documents to what the law or the decision needs. The demos become the source of evidence: a report like the fitter’s goes on a risk list that has to be discussed at the gate. The decision stays with the Business Owners and asset management. That way Water-Scrum-Fall becomes a real hybrid.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.hybridgov.evidence',
+              alt: 'Table that sets a gate on documents next to a gate on evidence: what is on the table, what counts and where it comes from.',
+            },
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'when',
+          title: 'When not to use a hybrid',
+          teach: [
+            'Not every piece of work needs a hybrid. The Connection Portal is pure software without decisions that cannot be undone: that fits in the train without gates. A known station in a new size fits in an ordinary plan. A hybrid fits where uncertainty and expensive irreversible decisions come together.\n\nOnly when several trains and suppliers have to deliver one system on one date, as with the grid control system, does the Solution Train come in, the layer above several trains.',
+          ],
+          why: [
+            'Gates cost time and waiting moments, and that is only worth it when an expensive, irreversible decision stands against it. For work that can be repaired every iteration, a gate only delivers delay.',
+          ],
+          simpler: [
+            'Think of the lock on the vault in the bank: sensible for the valuables. Put the same lock on the coat rack and it only costs effort. A gate belongs to expensive decisions, not to everything.',
+          ],
+          ask: [
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Gate 3 of Maasveld, pilot approved, has a checklist of 36 documents, 3 weeks of work to complete them. The demos of the iterations are not used at the gate.\n\nDuring the SAT it turned out that the controller restarts at low temperature. A fitter had already reported that in the demo of iteration 3, but it was nowhere in the gate documents.',
-        ask: 'What do you change about gate 3 and about the link between demos and gate, and what do you leave?',
-        reveal: 'The gate measures completeness of documents instead of evidence. Proposal: criteria on results of the type test and the SAT, risks that are gone and reactions of the control room, and limit the documents to what the law or the decision needs. The demos become the source of evidence: a report like the fitter’s goes on a risk list that has to be discussed at the gate. The decision stays with the Business Owners and asset management. That way Water-Scrum-Fall becomes a real hybrid.',
-      },
       said: 'What you hear from a project manager: “We do iterations, and after every iteration I fill in the gate file a bit more. Nobody reads the demos.”',
       recall: [
         {
@@ -2360,6 +2804,42 @@ export default {
           answer: 'Fix wave 3 as a milestone with criteria, detail follows per PI',
           close: 'Plan wave 3 in detail to the day now and update per PI',
           why: 'Rolling wave planning gives certainty about what is fixed, the milestone and the criteria, and lets the detail follow. Planning in detail now can work if the roll-out is predictable, but thirty weeks ahead it stays false certainty.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each kind of gate with how it works.',
+          pairs: [
+            [
+              'Gate on documents',
+              'The measure is the percentage of documents that is ready',
+            ],
+            [
+              'Gate on evidence',
+              'The measure is the number of removed risks',
+            ],
+            [
+              'Source of the evidence',
+              'The demos of the iterations',
+            ],
+          ],
+          why: 'A gate on documents measures how much is ready, a gate on evidence measures the removed risks, and that evidence comes from the demos of the iterations.',
+        },
+        {
+          kind: 'all',
+          q: 'At the gate of a good hybrid you measure evidence. Which measures belong there? Select all that apply.',
+          options: [
+            'The percentage of completed documents',
+            'Removed risks',
+            'The number of hours spent on the file',
+            'Passed tests',
+            'Reactions of the control room',
+          ],
+          answers: [
+            'Removed risks',
+            'Passed tests',
+            'Reactions of the control room',
+          ],
+          why: 'A good gate measures evidence: removed risks, passed tests and reactions of the control room. The percentage of documents or the hours spent on the file say nothing about the design.',
         },
       ],
       situation: {
