@@ -577,3 +577,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review eng.drawings micro lessons | sonnet | 60 | 17 min | 353k | 16 long keys, 11 simpler texts (8 duplicates, reversed cistern and Fahrenheit pictures), 6 repeated questions, MOC defined, facts checked |
 | 2026-12-12 | eng.joining as micro lessons | sonnet | 102 | 59 min | 91k* | 24 lessons, 121 parts, whys and simpler texts, 4 pinned slots retyped, 4 calc items, lint down; review started |
 | 2026-12-12 | Review eng.joining micro lessons | sonnet | 65 | 24 min | 129k | radiography flaw-orientation physics fixed, ~60 questions reworked (~25 repeats), ~35 simpler and whys, 4 sums to judgements, lint length 22 to 0 |
+| 2026-12-12 | eng.switchgear whys and simpler texts | sonnet | 94 | 32 min | 131k | 80 whys and simpler texts, ~14 repeated questions, ~20 distractors, F-gas wording; review started |
+| 2026-12-12 | Review eng.switchgear whys and simpler | sonnet | 8 after resume | 4 min after resume | 215k | 8 edits: generic hij, reversible coupler picture, NEN 3840 stem, arguably-true SF6 distractor; F-gas putting-into-operation wording confirmed |
