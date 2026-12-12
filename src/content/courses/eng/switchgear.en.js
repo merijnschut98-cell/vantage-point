@@ -1331,6 +1331,15 @@ export default {
           teach: [
             'A protection system has three parts. Measuring transformers scale the real values down to safe, standard values: a current transformer (CT) of 400/1 A turns 400 A in the cable into 1 A; a voltage transformer (VT) turns 10 kV into about 100 V.\n\nA protection relay compares these values with its settings. When it decides there is a fault, it sends a trip signal, and the circuit breaker opens.',
           ],
+          why: [
+            'A relay cannot handle hundreds of amperes or tens of thousands of volts, so measuring transformers convert those real values into small, safe signals with a fixed ratio. The relay decides, and the breaker supplies the force.',
+          ],
+          whyMore: [
+            'A current transformer works like a transformer in reverse: the cable is one winding, the relay sits on another with many more turns. That makes the current on the relay side small. It must never be left open, because then the voltage rises dangerously high.',
+          ],
+          simpler: [
+            'Think of a map. A whole city fits on a sheet, because everything is drawn smaller in the same ratio. A measuring transformer does that with current and voltage: the relay sees a small picture of the real value and can safely work with it.',
+          ],
           film: true,
           ask: ['r0', 'c0'],
         },
@@ -1339,6 +1348,12 @@ export default {
           title: 'Overcurrent in two stages',
           teach: [
             'Overcurrent protection trips when the current stays above a set value for a set time. Usually there are two stages: a lower setting with a delay, for overload and distant faults, and a high setting that trips almost instantly for heavy short circuits close by.\n\nThe lower setting must sit above the highest normal load and below the lowest fault current: the current of a fault at the far end of the feeder.',
+          ],
+          why: [
+            'A cable tolerates a lot of current briefly and little current for long, because the heating depends on current and time. That is why a small overcurrent may wait, and a large short circuit must be cleared immediately.',
+          ],
+          simpler: [
+            'Think of your hand above a hot hob. You can bear a little warmth for a long time, but the hotter it gets, the faster you pull away. The stages of the relay do the same: a small overcurrent may go on for a while, a heavy short circuit must go immediately.',
           ],
           example: {
             kind: 'worked',
@@ -1352,6 +1367,15 @@ export default {
           teach: [
             'Earth-fault protection looks at current leaking to earth, measured as the sum of the three phase currents, which is zero when all is well.\n\nHow large that current gets depends on how the network’s star point, the common point of the three windings at the transformer, is earthed. Dutch MV networks differ: some earth it through a resistor, others through a coil, or not at all. With a coil or no earthing the current is small, so relays must be sensitive, often directional: seeing which way it flows.',
           ],
+          why: [
+            'In a healthy network the three phase currents cancel each other: together they are zero. If current leaks to earth, that sum no longer adds up. How large the leak gets depends on how the star point is earthed.',
+          ],
+          whyMore: [
+            'The earth-fault current closes through the star point and through the capacitance of the cables to earth. With a coil those two largely cancel, so little is left; a resistor instead lets a clear current flow.',
+          ],
+          simpler: [
+            'Think of a tour bus. You count everyone getting on, and at arrival the same number must get off. If the count does not match, someone wandered off along the way. Earth-fault protection measures like that: what the three phases send out must come back through those same phases.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1359,6 +1383,12 @@ export default {
           title: 'Settings and inverters',
           teach: [
             'Modern relays are digital: they also record events and fault currents, which helps after a trip. Settings are an engineering product with an owner and a version, like a drawing.\n\nA wrong setting causes either unwanted trips or, worse, no trip at all. When the network changes, the settings must be checked. The inverters of a solar or wind park feed some fault current of their own, which can hide part of a fault from a relay upstream.',
+          ],
+          why: [
+            'A relay does exactly what its setting says. A setting that is too strict trips for no reason, one that is too loose misses a real fault. When the network changes, the old settings no longer fit.',
+          ],
+          simpler: [
+            'Think of a motion sensor at a gate. Set too sensitive, it goes off for a cat; set too insensitive, it misses a real intruder. If the surroundings change, for example through a new hedge, you must set it again. A relay works like that.',
           ],
           ask: ['r3'],
         },
@@ -1368,16 +1398,22 @@ export default {
           teach: [
             'In the substation you see relays with small screens and LEDs in the panel doors, and test sockets where technicians inject current to check a relay. Many operators test relays every few years.\n\nExperts argue about how often digital relays, which check themselves, still need testing. Typical failure: a setting changed on site and never recorded. A sharp question: “Who owns these settings, and when were they last checked against the network?”',
           ],
+          why: [
+            'A relay sits behind a door and does nothing while all is well. Only testing shows whether it works in a fault. So technicians send current into it through test sockets to prove the chain responds.',
+          ],
+          simpler: [
+            'Think of an evacuation drill in an office. Nobody knows whether the alarm and the routes work until you really try, so you practise on purpose, with a fake alarm. A technician tests a relay in the same way: they feed in a fake fault from outside and watch whether everything responds.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “Check the relay settings after that solar park connects. The fault currents on that feeder have changed.”',
       recall: [
         {
-          q: 'Why is there a 400/1 A current transformer between the MV cable and the protection relay of a panel?',
-          options: ['It interrupts the fault when the current goes above 400 A', 'It amplifies the current, so the relay sees small leakage currents', 'It separates the cable from earth, so the relay stays without voltage', 'It scales the cable current down to a safe standard value for the relay'],
-          answer: 'It scales the cable current down to a safe standard value for the relay',
-          why: 'Instrument transformers scale the real values down to safe, standard values: a 400/1 A current transformer turns the cable current into a small current for the relay. The relay decides, the circuit breaker interrupts.',
+          q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
+          options: ['A relay only measures current, so the voltage is protected separately', 'The network voltage is too inaccurate for a relay to measure', 'The standard only allows a relay on direct voltage', 'Relays and the people around them must work with a safe standard value'],
+          answer: 'Relays and the people around them must work with a safe standard value',
+          why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
           q: 'Where must the lower overcurrent setting lie?',
@@ -1463,6 +1499,12 @@ export default {
           teach: [
             'Selectivity means that only the protection closest to the fault trips, so as few customers as possible lose power. Everything upstream, closer to the source, stays on.\n\nA fault in a low-voltage (LV) street cable should blow that cable’s fuse in the secondary substation, not the transformer’s MV fuse, and certainly not the feeder breaker in the substation.',
           ],
+          why: [
+            'A fault current runs through every device between source and fault, so any of them could trip. Only the device right next to the fault keeps the rest of the network on. That device must therefore react.',
+          ],
+          simpler: [
+            'Think of a bush with a diseased branch. You cut away that branch, not the whole bush, so the rest keeps growing. A fault is like that: only the protection closest to the fault may trip, otherwise far too much of the network goes out.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -1472,6 +1514,12 @@ export default {
           teach: [
             'Time grading is the most common method for relays. The relay closest to the fault is set fastest; each relay upstream waits a little longer. In Dutch MV grids, graded relays sit in substations, switching stations and large customer stations; ordinary secondary substations have none.\n\nThe extra delay per step is the grading margin, typically 0.3 to 0.4 s. It covers the breaker’s opening time, the relay’s small run-on after the current stops, and measuring tolerances.',
           ],
+          why: [
+            'Relays above one another cannot confer, but they can wait. The relay close to the fault is the fastest; every relay above waits just long enough to let the one below do its job.',
+          ],
+          simpler: [
+            'Think of a school where every class has its own teacher. A pupil with a problem goes to their own teacher. Only if that teacher is absent do they walk on to the teacher above. Every relay likewise waits just long enough for the relay below to have done its job.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1479,6 +1527,12 @@ export default {
           title: 'Backup and its price',
           teach: [
             'Time grading also gives backup protection: if the nearest breaker fails to open, the next one upstream still clears the fault, just later and with more customers off.\n\nThe price is speed: the relay nearest the source waits longest, while faults there carry the highest current. Experts argue how far to push this; relays that talk to each other over a communication link can trip faster without losing selectivity.',
+          ],
+          why: [
+            'A breaker can fail: a relay, battery or mechanism can let you down. If a second relay higher up waits slightly longer, the fault is cleared anyway. The price is that this relay waits longer.',
+          ],
+          simpler: [
+            'Think of a skydiver with a reserve parachute. If the main canopy does not open, they pull the reserve: the landing is later and riskier, but they still reach the ground safely. Backup protection works like that: the next breaker up still does the job, but later.',
           ],
           ask: ['r0', 'r3'],
         },
@@ -1488,6 +1542,14 @@ export default {
           teach: [
             'Fuses are graded by size and by their time-current curve: a graph of how fast a fuse or relay trips at each current. For general-purpose LV fuses of the same type, a rule of thumb is that the upstream fuse should be at least about 1.6 times the rating of the downstream one.\n\nBetween a station’s MV fuse and its LV fuses, engineers compare the curves to make sure the LV fuse goes first.',
             'Without selectivity, a small fault becomes a big outage: one bad street cable takes out a whole ring of 2,000 customers. Selectivity can also break when the network changes: a new feed point, a cable section moved to another ring, or larger fuses fitted “because they kept blowing”.\n\nA sharp question after a large outage: “Which device should have cleared this fault, and why didn’t it?”',
+          ],
+          why: [
+            'Two fuses in series get the same fault current. The smaller one melts first, but only if the larger one is clearly heavier. If they are too close, their time curves overlap and both melt.',
+            'Every fuse is matched to what its cable can take. A larger one is a fuse that melts later, so the fuse higher up blows first and a larger part of the network goes out.',
+          ],
+          simpler: [
+            'Think of two alarm clocks. If you set them to almost the same time, you do not know which one rings first; you need a clear gap to be sure which goes ahead. Fuses must likewise differ enough, so that the smaller one always blows first.',
+            'Think of a weak link in a chain. It breaks first and so protects the rest. Replace it with a stronger one and the chain breaks somewhere else, where the damage is bigger. It works like that with fuses that are made a size bigger again and again.',
           ],
           example: {
             kind: 'worked',
@@ -1500,7 +1562,7 @@ export default {
       recall: [
         {
           q: 'A relay higher up in the grid, closer to the source, is set slower than the relay below it. What is the price of that?',
-          options: ['Faults close to the source, with the highest fault current, are cleared the slowest', 'The relay at the source trips before the fault is there', 'The backup protection falls away, so a fault is no longer cleared', 'The time step must get smaller the higher the relay sits'],
+          options: ['Faults close to the source, with the highest fault current, are cleared the slowest', 'The relay at the source trips before the fault has arrived there, so too early', 'The backup protection falls away, so a fault in the network is no longer cleared', 'The time step must get smaller the higher up a relay sits'],
           answer: 'Faults close to the source, with the highest fault current, are cleared the slowest',
           why: 'Each step up adds a time step, so the relay nearest the source waits the longest, while faults there have the highest current. That is the price of time grading.',
         },
@@ -1512,13 +1574,13 @@ export default {
         },
         {
           q: 'Why is fitting a larger fuse “because it kept blowing” risky?',
-          options: ['Larger fuses cost more and the budget is tight', 'It can break selectivity so an upstream fuse blows first', 'Larger fuses do not fit in the standard fuse holders in the station', 'A larger fuse lowers the voltage for all the homes on that cable'],
+          options: ['A larger fuse trips faster, so far too much of the network goes out', 'It can break selectivity so an upstream fuse blows first', 'A larger fuse raises the fault level on the feeder, so relays upstream step in', 'A larger fuse makes the voltage drop for the customers on that cable'],
           answer: 'It can break selectivity so an upstream fuse blows first',
           why: 'Then a fault takes out many more customers, and the cause stays hidden.',
         },
         {
           q: 'What is the backup function of time grading?',
-          options: ['It stores energy for restarting the station after an outage', 'It restores the supply automatically within a minute', 'If the nearest device fails, the next one upstream still clears the fault', 'It doubles the fault current, so that all the fuses downstream blow faster'],
+          options: ['It reports the fault to the control room, so that a technician can come', 'It restores the supply automatically within a minute', 'If the nearest device fails, the next one upstream still clears the fault', 'It trips the whole feeder immediately, so that the fault cannot run on'],
           answer: 'If the nearest device fails, the next one upstream still clears the fault',
           why: 'The upstream relay is set slightly slower, so it acts as backup.',
         },
@@ -1587,6 +1649,12 @@ export default {
           teach: [
             'How big is a fault current? The international method is IEC 60909. Its core is Ohm’s law: the initial short-circuit current, the fault current in the first cycles, equals the source voltage divided by everything between the source and the fault.\n\nIn formula: current = c × U / (1.73 × Z), with U the network voltage and Z the short-circuit impedance, the total opposition to current of grid, transformer and cable up to the fault, in ohms.',
           ],
+          why: [
+            'A fault current is a matter of voltage against resistance: the higher the source voltage and the lower the impedance up to the fault, the more current. There is nothing more: every calculation builds on that one law.',
+          ],
+          simpler: [
+            'Think of a sledge on a hill. The steeper the slope, the faster it goes, and the softer the snow, the slower. A fault current is like that: the voltage is the steepness, and everything between source and fault is the soft snow that slows the current.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1594,6 +1662,12 @@ export default {
           title: 'Maximum and minimum fault current',
           teach: [
             'The voltage factor c covers the fact that the voltage before a fault can be higher or lower than nominal. For MV, IEC 60909 uses c = 1.1 for the maximum fault current and c = 1.0 for the minimum.\n\nThe maximum, with all sources on and c = 1.1, sizes switchgear and cables. The minimum fault current, with the weakest source arrangement and the fault at the far end, checks that protection still trips, often for a two-phase fault: about 87% of the three-phase value.',
+          ],
+          why: [
+            'The voltage in a network is never exactly nominal. For the maximum fault current you assume the highest voltage that can occur, for the minimum the lowest. That is why the factor is larger for the maximum.',
+          ],
+          simpler: [
+            'Think of planning a trip. For the quickest arrival you assume an empty road, for the slowest a busy road. You calculate the fault current the same way: for the highest case all sources and the highest voltage, for the lowest the weakest sources and the lowest voltage.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -1603,6 +1677,12 @@ export default {
           teach: [
             'The impedances come from the nameplates. A transformer’s impedance is given as a percentage, uk: the share of its rated voltage needed to drive rated current through a short circuit. A 40 MVA transformer with uk = 12% delivers, behind a strong grid at 10 kV, about 333 MVA, roughly 19.2 kA. A higher uk limits the fault level more, but drops more voltage.',
           ],
+          why: [
+            'A transformer has internal windings that hold back current, and uk measures how much. A higher uk means more opposition, so less fault current. That same opposition also gives more voltage drop under ordinary load.',
+          ],
+          simpler: [
+            'Think of a coffee filter. The denser the paper, the less coffee passes through at a time, even if you pour a lot of water. A transformer with a high uk is such a dense filter: it lets less current through in a fault, but also holds some back in normal use.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1611,6 +1691,12 @@ export default {
           teach: [
             'The HV grid behind the transformer adds a small impedance; cables add impedance per kilometre, so the fault current drops along a feeder. Generators and large motors add fault current; inverters add only a little, typically 1 to 1.5 times their rated current.\n\nA real study adds the impedances as complex numbers in software such as Vision or PowerFactory. Adding the plain values by hand gives a quick estimate, good enough to see whether a question is close.',
           ],
+          why: [
+            'Every kilometre of cable adds opposition, so the fault current gets smaller the further away the fault is. Generators and motors keep spinning for a moment and feed the fault, while inverters cut their own current quickly.',
+          ],
+          simpler: [
+            'Think of the sound of a loudspeaker. The further you stand from it, the softer you hear it; the fault current falls along the feeder in the same way. A spinning generator is an extra loudspeaker joining in, an inverter a small unit that turns itself down.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -1618,6 +1704,12 @@ export default {
           title: 'The fault level for customers',
           teach: [
             'Grid operators give customers the fault level at their connection; customers need it to choose their own switchgear and to set their main protection. The value changes as the grid changes, so a value from ten years ago may be wrong.\n\nExperts argue about which source arrangements to count for the minimum: a rare situation can push the minimum so low that settings become hard. A sharp question: “Is this the maximum or the minimum fault current, and with which sources on?”',
+          ],
+          why: [
+            'The value depends on the network at that moment: which sources are on and which couplers are closed. If the network changes, the value changes, so an old figure is a snapshot of the past.',
+          ],
+          simpler: [
+            'Think of a weather forecast from long ago. It was right then, but anyone using it today dresses for the wrong weather. A fault level from the grid operator works like that: it describes the network at that moment, and the network changes.',
           ],
           example: {
             kind: 'faded',
@@ -1706,10 +1798,10 @@ export default {
       title: 'Protection in a grid full of solar parks',
       pre: [
         {
-          q: 'A fault occurs on feeder A. A solar park on the healthy feeder B, next to it, feeds current into the fault through the substation busbar. What can happen on feeder B?',
-          options: ['Nothing; a healthy feeder never trips', 'The solar park switches feeder A off by itself, at once', 'Its relay sees the park’s current and trips too', 'The fault current on B helps feeder A to clear faster'],
-          answer: 'Its relay sees the park’s current and trips too',
-          why: 'This is sympathetic tripping: a non-directional relay on B sees fault current flowing out of the park and trips a healthy feeder.',
+          q: 'Protection of an MV feeder is built for current flowing from the substation to the customers. What changes when a solar park is connected to that feeder?',
+          options: ['Nothing: the park is just an extra customer and draws current', 'The fault current grows, so relays trip faster', 'Current can also flow the other way, so a relay can misread a fault', 'The feeder gets a higher voltage, so the relays must be recalibrated'],
+          answer: 'Current can also flow the other way, so a relay can misread a fault',
+          why: 'A park feeds current into the network, so the current on the feeder can also flow from the customer towards the substation. Protection that expects one direction can then misread a fault or miss it.',
         },
       ],
       parts: [
@@ -1719,6 +1811,14 @@ export default {
           teach: [
             'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat raises three classic problems: protection blinding, sympathetic tripping and islanding. Each is a reason to redo the protection study when a large generator connects.',
             'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may drop below its setting and not trip, or trip late.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. The usual fix is directional overcurrent protection, which only trips for current flowing out to the fault.',
+          ],
+          why: [
+            'A relay only looks at the current that passes through it. If a source sits halfway along the feeder, part of the fault current bypasses the relay or even flows backwards. That is where the problems come from.',
+            'A relay sees how much current passes, not where it is going, unless it is directional. Current heading for a fault on another feeder then looks like a fault of its own. Direction supplies the difference.',
+          ],
+          simpler: [
+            'Think of a doorman who only counts the people walking in. If people also come in through a side entrance, or walk back out, the count no longer adds up. Protection normally looks at current in the same way, flowing in one direction only.',
+            'Think of a wind gauge that only measures wind force. It says that it is blowing, not from where. With a wind vane added you also know whether the wind comes from the left or the right. A directional relay is such a gauge with a vane: it sees the current and the direction.',
           ],
           example: {
             kind: 'faded',
@@ -1734,6 +1834,12 @@ export default {
           teach: [
             'Islanding: the feeder breaker opens, but the park keeps a piece of grid live on its own. That endangers crews who expect it to be dead and can damage equipment when the breaker closes again out of step.\n\nLoss-of-mains protection detects this from voltage and frequency, or from a signal from the substation, and switches the park off within seconds.',
           ],
+          why: [
+            'A park can keep a piece of network energised by itself, even though the breaker is open. Without the grid to keep in step with, voltage and frequency drift, and that is what the loss-of-mains protection measures.',
+          ],
+          simpler: [
+            'Think of an island cut off at high tide. Its residents may still have light from their own generator, while the rescue crew on the shore thinks everything is dark. A park keeps part of the network energised in the same way while crews think it is dead.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1741,6 +1847,12 @@ export default {
           title: 'Fault ride-through',
           teach: [
             'The opposite demand is fault ride-through: European grid code rules (NC RfG, in the Netherlands through the System Code Electricity) require larger generators to stay connected during a short voltage dip caused by a fault elsewhere, so a single fault does not throw hundreds of megawatts off the grid.\n\nSo the park must stay on for a dip, but go off for a real island. Getting both right is careful setting work.',
+          ],
+          why: [
+            'In a fault elsewhere the voltage dips briefly over a large area. If all generators then trip together, a lot of power vanishes suddenly and the network is thrown off balance. They must sit out the dip.',
+          ],
+          simpler: [
+            'Think of a rowing crew rocked by a brief wave. If they keep rowing, the boat holds its course. If they all stop at the same moment, the boat stalls and may even tip. A brief voltage dip is the same: the generators must keep rowing.',
           ],
           ask: ['r3'],
         },
@@ -1750,6 +1862,12 @@ export default {
           teach: [
             'Inverters typically feed only about 1 to 1.5 times their rated current into a fault, far less than a rotating generator. So fault currents shift only a little, but in ways that matter at the margins.\n\nIn practice a connection request for a park includes a protection study; settings change; relays get replaced by directional ones. Experts argue about adaptive protection that changes settings with the situation. A sharp question: “Was the protection study redone for this park, and who checked the neighbouring feeders?”',
           ],
+          why: [
+            'An inverter supplies little fault current, but its influence lies at the edges: a small difference can make a relay just react or just not. That is why each connection needs a new study rather than a rule of thumb.',
+          ],
+          simpler: [
+            'Think of a balance with a very small weight added. If it is far out of balance, it makes no difference; if it hangs on the edge, it tips because of it. An inverter is like that: small, but for a relay that sits on the edge it does count.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -1757,8 +1875,8 @@ export default {
       recall: [
         {
           q: 'The breaker of an MV feeder opens, but the solar park on it keeps a piece of grid energised. What is the danger, and what prevents it?',
-          options: ['The relay sees too little fault current; directional protection prevents that', 'The park trips itself on a dip; fault ride-through prevents that', 'The feeder stays energised while crews expect it dead; loss-of-mains protection trips the park', 'The park draws too much current from the grid; a larger fuse prevents that'],
-          answer: 'The feeder stays energised while crews expect it dead; loss-of-mains protection trips the park',
+          options: ['The relay sees too little fault current because the park feeds in; directional protection prevents that', 'The park trips itself on a brief dip; fault ride-through prevents that', 'The feeder stays energised while crews think it dead; loss-of-mains protection trips the park', 'The park draws too much current from the grid; a larger fuse in the panel prevents that'],
+          answer: 'The feeder stays energised while crews think it dead; loss-of-mains protection trips the park',
           why: 'Islanding endangers crews who expect it to be dead, and can damage equipment. Loss-of-mains protection recognises the island and trips the park within seconds.',
         },
         {
@@ -1897,13 +2015,13 @@ export default {
         },
         {
           q: 'Under NEN 3140, what allows a skilled technician to work on an installation as a VP?',
-          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'Passing the yearly safety quiz with a high enough score', 'A written appointment by the employer for specific work'],
+          options: ['A technical diploma at the right level', 'Five years of experience on this type of installation', 'The judgement of colleagues that the technician does it well', 'A written appointment by the employer for specific work'],
           answer: 'A written appointment by the employer for specific work',
           why: 'Training and experience are needed, but the employer’s written appointment is what makes someone a VP for that work.',
         },
         {
           q: 'Why earth and short-circuit after verifying it is dead?',
-          options: ['It is faster than measuring again before every step', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'It is only required on low-voltage installations, never on MV cables'],
+          options: ['It is faster than measuring again at every step of the work', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'Because the control room can then switch the cable back on automatically'],
           answer: 'To protect against a back-feed or someone switching on by mistake',
           why: 'If voltage returns, the earth carries it away and the protection trips.',
         },
@@ -2033,7 +2151,7 @@ export default {
         },
         {
           q: 'Why are both ends of a dead cable earthed, even when only one end could be switched on?',
-          options: ['It halves the fault current that flows in each earthing set', 'It makes the right cable easier to identify in the trench later', 'Induced voltage from parallel live cables can appear on it', 'NEN 3840 only counts earths fitted in pairs'],
+          options: ['It halves the fault current that flows in each earthing set', 'A single set has too much resistance over a long cable to carry the fault', 'Induced voltage from parallel live cables can appear on it', 'It lets the protection in the substation see and measure the earth'],
           answer: 'Induced voltage from parallel live cables can appear on it',
           why: 'A long dead cable next to live ones can pick up voltage; earths at both ends keep it at earth potential.',
         },
@@ -2049,10 +2167,10 @@ export default {
           why: 'On a closed RMU you use the detecting system, on open conductors the voltage detector, on site the earthing set, and induced voltage is why both ends are earthed.',
         },
         {
-          q: 'The 10 kV parts of a closed RMU sit inside the cabinet. How does a technician prove the cable dead there?',
-          options: ['With a small tester held against the conductor', 'By waiting a minute after isolating and then earthing', 'With the built-in voltage detecting system, checked first, on all three phases', 'By closing the earthing switch: that shows whether there is voltage'],
-          answer: 'With the built-in voltage detecting system, checked first, on all three phases',
-          why: 'You cannot hold a small tester against a 10 kV conductor in a closed RMU. So you use the built-in voltage detecting system, which you check yourself first, and read all three phases.',
+          q: 'Why does MV equipment have a built-in voltage detecting system?',
+          options: ['A tester does not measure accurately enough at 10 kV', 'The system closes the earthing switch itself once the cable is dead', 'The conductors are inside a closed cabinet, so a small tester cannot reach them', 'The interlock only releases when the system indicates voltage'],
+          answer: 'The conductors are inside a closed cabinet, so a small tester cannot reach them',
+          why: 'In a closed cabinet a small tester cannot touch the conductor. That is why fixed capacitive sensors are built in, showing per phase whether there is voltage.',
         },
       ],
       practice: [
@@ -2162,14 +2280,14 @@ export default {
           why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action.',
         },
         {
-          q: 'What must happen before the IV switches a section back on after work?',
-          options: ['The control room checks the weather', 'Every WV has handed back: crew clear, earths off', 'The planner closes the job in the system', 'The crew phones all the customers on the section'],
-          answer: 'Every WV has handed back: crew clear, earths off',
-          why: 'Only a handback from each WV shows that nobody is still working on the section and the work earths are off.',
+          q: 'What does the written handover from the IV to the WV contain?',
+          options: ['The name of the technician repairing the cable and the planning of the job', 'What is switched off, where the locks and earths are and where the safe area ends', 'The switching plan of the whole network and the result of the last inspection', 'The voltage values the control room measures at that moment'],
+          answer: 'What is switched off, where the locks and earths are and where the safe area ends',
+          why: 'The handover records what has been made safe: what is switched off, where the locks and earths are and where the safe area ends.',
         },
         {
           q: 'Why does NEN 3840 ask to split the IV role only where it is needed?',
-          options: ['Because one IV is cheaper than several IVs', 'Because the law allows only one IV per company or site', 'Because an IV may not work in shifts', 'Because every boundary between IVs is a gap risk'],
+          options: ['Because more IVs cost more consultation, which makes operations dearer', 'Because a split role does not fit the appointment by the employer', 'Because the operator then has to keep track of more appointments', 'Because every boundary between IVs is a gap risk'],
           answer: 'Because every boundary between IVs is a gap risk',
           why: 'Where two people share responsibility for one installation, something can fall between them.',
         },

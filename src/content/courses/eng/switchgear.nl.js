@@ -1331,6 +1331,15 @@ export default {
           teach: [
             'Een beveiliging heeft drie delen. Meettransformatoren schalen de echte waarden terug naar veilige, standaard waarden: een stroomtransformator van 400/1 A maakt van 400 A in de kabel 1 A; een spanningstransformator maakt van 10 kV zo’n 100 V.\n\nEen beveiligingsrelais vergelijkt die waarden met zijn instellingen (settings). Als het besluit dat er een fout is, geeft het een uitschakelsignaal (trip), en de vermogensschakelaar gaat open.',
           ],
+          why: [
+            'Een relais kan geen honderden ampères of tienduizenden volt aan, dus meettransformatoren zetten die echte waarden om in kleine, veilige signalen met een vaste verhouding. Het relais beslist, en de schakelaar levert de kracht.',
+          ],
+          whyMore: [
+            'Een stroomtransformator werkt als een omgekeerde transformator: de kabel is de ene wikkeling, het relais zit op een andere met veel meer windingen. Daardoor is de stroom aan de relaiskant klein. Hij mag nooit open blijven staan, want dan loopt de spanning gevaarlijk hoog op.',
+          ],
+          simpler: [
+            'Denk aan een landkaart. Een hele stad past op een blad, omdat alles in dezelfde verhouding kleiner is getekend. Een meettransformator doet dat met stroom en spanning: het relais ziet een klein beeld van de echte waarde en kan er veilig mee rekenen.',
+          ],
           film: true,
           ask: ['r0', 'c0'],
         },
@@ -1339,6 +1348,12 @@ export default {
           title: 'Overstroom in twee trappen',
           teach: [
             'Overstroombeveiliging schakelt af als de stroom een ingestelde tijd boven een ingestelde waarde blijft. Meestal zijn er twee trappen: een lagere instelling met vertraging, voor overbelasting en fouten ver weg, en een hoge instelling die vrijwel direct afschakelt bij zware kortsluiting dichtbij.\n\nDe lagere instelling moet boven de hoogste normale belasting liggen en onder de laagste foutstroom: de stroom bij een fout helemaal aan het eind van de streng, de uitgaande MS-kabel.',
+          ],
+          why: [
+            'Een kabel verdraagt veel stroom kort en weinig stroom lang, want de opwarming hangt af van stroom en tijd. Daarom mag een kleine overstroom wachten, en moet een grote kortsluiting direct worden afgeschakeld.',
+          ],
+          simpler: [
+            'Denk aan je hand boven een hete kookplaat. Een beetje warmte kun je lang verdragen, maar hoe heter het wordt, hoe sneller je hem wegtrekt. De trappen van het relais doen hetzelfde: een kleine overstroom mag even duren, een zware kortsluiting moet meteen weg.',
           ],
           example: {
             kind: 'worked',
@@ -1352,6 +1367,15 @@ export default {
           teach: [
             'Aardfoutbeveiliging kijkt naar stroom die naar aarde weglekt, gemeten als de som van de drie fasestromen, die nul is als alles goed is.\n\nHoe groot die stroom wordt, hangt af van hoe het sterpunt van het net geaard is: het gemeenschappelijke punt van de drie wikkelingen in de transformator. Nederlandse MS-netten verschillen: sommige aarden het via een weerstand, andere via een spoel, of helemaal niet. Met een spoel of zonder aarding is de stroom klein, dus moeten relais gevoelig zijn, vaak ook richtingsgevoelig (ze zien welke kant hij op gaat).',
           ],
+          why: [
+            'Bij een gezond net heffen de drie fasestromen elkaar op: samen zijn ze nul. Lekt er stroom naar aarde, dan klopt die som niet meer. Hoe groot die lek wordt, bepaalt hoe het sterpunt geaard is.',
+          ],
+          whyMore: [
+            'De aardfoutstroom sluit zich via het sterpunt en via de capaciteit van de kabels tegen aarde. Met een spoel heffen die twee elkaar grotendeels op, dus blijft er weinig over; een weerstand laat juist een duidelijke stroom lopen.',
+          ],
+          simpler: [
+            'Denk aan een tourbus. Bij het instappen tel je iedereen, en bij aankomst moeten er evenveel uitstappen. Klopt de som niet, dan is er onderweg iemand weggelopen. Zo meet aardfoutbeveiliging: wat de drie fasen heen sturen, moet via diezelfde fasen terugkomen.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1359,6 +1383,12 @@ export default {
           title: 'Instellingen en omvormers',
           teach: [
             'Moderne relais zijn digitaal: ze registreren ook gebeurtenissen en foutstromen, wat helpt na een uitschakeling. Instellingen zijn een engineeringproduct met een eigenaar en een versie, net als een tekening.\n\nEen verkeerde instelling geeft ongewenste uitschakelingen of, erger, helemaal geen uitschakeling. Als het net verandert, moeten de instellingen gecontroleerd worden. De omvormers (inverters) van een zon- of windpark leveren zelf wat foutstroom, en dat kan een deel van een fout verbergen voor een relais verderop richting onderstation.',
+          ],
+          why: [
+            'Een relais doet precies wat zijn instelling zegt. Een te strenge instelling schakelt zonder reden af, een te losse mist een echte fout. Verandert het net, dan kloppen de oude instellingen niet meer.',
+          ],
+          simpler: [
+            'Denk aan een bewegingssensor bij een poort. Staat hij te gevoelig, dan gaat hij af voor een kat; staat hij te ongevoelig, dan mist hij een echte indringer. Verandert de omgeving, bijvoorbeeld door een nieuwe haag, dan moet je hem opnieuw instellen. Een relais werkt zo.',
           ],
           ask: ['r3'],
         },
@@ -1368,16 +1398,22 @@ export default {
           teach: [
             'In het onderstation zie je relais met kleine schermpjes en lampjes in de deuren van de velden, en testaansluitingen waar monteurs stroom injecteren om een relais te testen. Veel netbeheerders testen relais om de paar jaar.\n\nExperts zijn het oneens over hoe vaak digitale relais, die zichzelf controleren, nog getest moeten worden. Typische fout: een instelling die ter plaatse is aangepast en nooit vastgelegd. Een scherpe vraag: “Wie is eigenaar van deze instellingen, en wanneer zijn ze voor het laatst tegen het net gecontroleerd?”',
           ],
+          why: [
+            'Een relais zit achter een deur en doet niets zolang het goed gaat. Alleen testen laat zien of het bij een fout werkt. Daarom sturen monteurs via testaansluitingen stroom in het relais om de keten te bewijzen.',
+          ],
+          simpler: [
+            'Denk aan een ontruimingsoefening in een kantoor. Niemand weet of het alarm en de routes werken tot je het echt probeert, dus je oefent met opzet, met een nepalarm. Zo test een monteur een relais: de monteur stuurt van buitenaf een neppe fout in en kijkt of alles reageert.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'Wat engineers zeggen: “Check de relaisinstellingen als dat zonnepark erop zit. De foutstromen op die streng zijn veranderd.”',
       recall: [
         {
-          q: 'Waarom zit er tussen de MS-kabel en het beveiligingsrelais van een veld een stroomtransformator van 400/1 A?',
-          options: ['Hij onderbreekt de fout als de stroom boven 400 A komt', 'Hij versterkt de stroom, zodat het relais kleine lekstromen ziet', 'Hij scheidt de kabel van aarde, zodat het relais spanningsloos blijft', 'Hij schaalt de stroom in de kabel terug naar een veilige standaardwaarde voor het relais'],
-          answer: 'Hij schaalt de stroom in de kabel terug naar een veilige standaardwaarde voor het relais',
-          why: 'Meettransformatoren schalen de echte waarden terug naar veilige, standaard waarden: een stroomtransformator van 400/1 A maakt van de stroom in de kabel een kleine stroom voor het relais. Het relais besluit, de vermogensschakelaar onderbreekt.',
+          q: 'Een spanningstransformator maakt van 10 kV zo’n 100 V. Waarom sluit je het relais niet gewoon direct op de 10 kV aan?',
+          options: ['Een relais meet alleen stroom, dus de spanning wordt apart beveiligd', 'De netspanning is voor een relais te onnauwkeurig om te meten', 'De norm staat een relais alleen op gelijkspanning toe', 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken'],
+          answer: 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken',
+          why: 'Een spanningstransformator schaalt de netspanning terug naar een veilige standaardwaarde, zodat relais en mensen eromheen niet met 10 kV in aanraking komen.',
         },
         {
           q: 'Waar moet de lagere overstroominstelling liggen?',
@@ -1463,6 +1499,12 @@ export default {
           teach: [
             'Selectiviteit betekent dat alleen de beveiliging die het dichtst bij de fout zit afschakelt, zodat zo min mogelijk klanten zonder stroom komen. Alles daarboven, dichter bij de bron, blijft aan.\n\nEen fout in een straatkabel op laagspanning (LS) moet de zekering van die kabel in het netstation laten doorslaan, niet de MS-zekering van de transformator, en zeker niet de vermogensschakelaar van het veld in het onderstation.',
           ],
+          why: [
+            'Een foutstroom loopt door elk apparaat tussen bron en fout, dus elk van hen zou kunnen afschakelen. Alleen het apparaat vlak voor de fout laat de rest van het net aan. Daarom moet juist dat apparaat reageren.',
+          ],
+          simpler: [
+            'Denk aan een struik met een zieke tak. Je knipt die tak weg, niet de hele struik, zodat de rest blijft groeien. Zo is het met een fout: alleen de beveiliging het dichtst bij de fout mag afschakelen, anders valt er onnodig veel van het net uit.',
+          ],
           film: true,
           ask: ['r5'],
         },
@@ -1472,6 +1514,12 @@ export default {
           teach: [
             'Tijdselectiviteit (time grading) is de meest gebruikte methode voor relais. Het relais het dichtst bij de fout staat het snelst ingesteld; elk relais erboven wacht net wat langer. In Nederlandse MS-netten zitten zulke relais in onderstations, schakelstations en grote klantstations; gewone netstations hebben er geen.\n\nDe extra vertraging per stap is de tijdtrap, meestal 0,3 tot 0,4 s. Die dekt de openingstijd van de vermogensschakelaar, het kleine naijlen van het relais nadat de stroom weg is, en meetonnauwkeurigheden.',
           ],
+          why: [
+            'Relais boven elkaar kunnen niet overleggen, maar ze kunnen wel wachten. Het relais dicht bij de fout is het snelst; elk relais erboven wacht net lang genoeg om het onderliggende relais zijn werk te laten doen.',
+          ],
+          simpler: [
+            'Denk aan een school waar elke klas een eigen leraar heeft. Een leerling met een probleem gaat naar de eigen leraar. Pas als die er niet is, loopt de leerling door naar de leraar erboven. Zo wacht elk relais net lang genoeg tot het relais eronder zijn werk heeft gedaan.',
+          ],
           ask: ['r1'],
         },
         {
@@ -1479,6 +1527,12 @@ export default {
           title: 'Reservebeveiliging en de prijs',
           teach: [
             'Tijdselectiviteit geeft ook reservebeveiliging: als de dichtstbijzijnde vermogensschakelaar niet opent, schakelt de volgende erboven de fout alsnog af, alleen later en met meer klanten zonder stroom.\n\nDe prijs is snelheid: het relais het dichtst bij de bron wacht het langst, terwijl fouten daar de hoogste stroom hebben. Experts discussiëren hoe ver je dat oprekt; relais die via een verbinding met elkaar praten kunnen sneller afschakelen zonder de selectiviteit te verliezen.',
+          ],
+          why: [
+            'Een schakelaar kan haperen: een relais, batterij of mechaniek kan falen. Staat er hogerop een tweede relais met een iets langere wachttijd, dan komt de fout alsnog weg. De prijs is dat dat relais langer wacht.',
+          ],
+          simpler: [
+            'Denk aan een parachutist met een reserveschermer. Opent de hoofdschermer niet, dan trekt de parachutist aan de reserve: de landing komt later en riskanter, maar de grond wordt toch veilig bereikt. Zo werkt reservebeveiliging: de volgende schakelaar erboven doet het werk alsnog, maar later.',
           ],
           ask: ['r0', 'r3'],
         },
@@ -1488,6 +1542,14 @@ export default {
           teach: [
             'Zekeringen stem je af op grootte en op hun tijd-stroomkarakteristiek: een grafiek van hoe snel een zekering of relais afschakelt bij elke stroom. Voor gewone LS-zekeringen van hetzelfde type is de vuistregel dat de zekering erboven minstens zo’n 1,6 keer de waarde van die eronder heeft.\n\nTussen de MS-zekering van een netstation en de LS-zekeringen leggen engineers de karakteristieken naast elkaar, zodat de LS-zekering het eerst gaat.',
             'Zonder selectiviteit wordt een kleine fout een grote storing: één kapotte straatkabel legt een hele ring met 2.000 klanten plat. Selectiviteit kan ook kapotgaan als het net verandert: een nieuw voedingspunt, een kabelstuk dat naar een andere ring gaat, of grotere zekeringen die erin gezet zijn “omdat ze steeds doorsloegen”.\n\nEen scherpe vraag na een grote storing: “Welk apparaat had deze fout moeten afschakelen, en waarom deed het dat niet?”',
+          ],
+          why: [
+            'Twee zekeringen in serie krijgen dezelfde foutstroom. De kleinste smelt eerder, maar alleen als de grotere duidelijk zwaarder is. Zijn ze te dicht bij elkaar, dan overlappen hun tijdcurven en smelten ze allebei.',
+            'Elke zekering is afgestemd op wat zijn kabel verdraagt. Een grotere erin is een zekering die later smelt, zodat de zekering hogerop eerder doorslaat en een groter deel van het net uitvalt.',
+          ],
+          simpler: [
+            'Denk aan twee wekkers. Zet je ze op bijna dezelfde tijd, dan weet je niet welke het eerst gaat; je hebt een duidelijk verschil nodig om zeker te zijn wie voorgaat. Zo moeten ook zekeringen genoeg van elkaar verschillen, zodat altijd de kleinste het eerst doorslaat.',
+            'Denk aan een zwakke schakel in een ketting. Die breekt eerst en beschermt daarmee de rest. Vervang je hem door een sterkere, dan breekt de ketting ergens anders, waar de schade groter is. Zo werkt het met zekeringen die steeds een maatje groter worden gemaakt.',
           ],
           example: {
             kind: 'worked',
@@ -1500,7 +1562,7 @@ export default {
       recall: [
         {
           q: 'Een relais hoger in het net, dichter bij de bron, is trager ingesteld dan het relais eronder. Wat is de prijs daarvan?',
-          options: ['Fouten dicht bij de bron, met de hoogste foutstroom, worden het langzaamst afgeschakeld', 'Het relais bij de bron schakelt af voordat de fout daar is', 'De reservebeveiliging valt weg, zodat een fout niet meer wordt afgeschakeld', 'De tijdtrap moet kleiner worden naarmate het relais hoger staat'],
+          options: ['Fouten dicht bij de bron, met de hoogste foutstroom, worden het langzaamst afgeschakeld', 'Het relais bij de bron schakelt af voordat de fout daar is aangekomen, dus te vroeg', 'De reservebeveiliging valt weg, zodat een fout in het net niet meer wordt afgeschakeld', 'De tijdtrap moet kleiner worden naarmate een relais hoger in het net staat'],
           answer: 'Fouten dicht bij de bron, met de hoogste foutstroom, worden het langzaamst afgeschakeld',
           why: 'Elke stap omhoog voegt een tijdtrap toe, dus het relais het dichtst bij de bron wacht het langst, terwijl fouten daar de hoogste stroom hebben. Dat is de prijs van tijdselectiviteit.',
         },
@@ -1512,13 +1574,13 @@ export default {
         },
         {
           q: 'Waarom is een grotere zekering erin zetten “omdat hij steeds doorsloeg” riskant?',
-          options: ['Grotere zekeringen kosten meer en het budget is krap', 'De selectiviteit kan verdwijnen, zodat een zekering erboven eerst doorslaat', 'Grotere zekeringen passen niet in de standaard zekeringhouders in het netstation', 'Een grotere zekering verlaagt de spanning voor alle woningen aan die kabel, zeker in de avond'],
+          options: ['Een grotere zekering schakelt sneller af, dus er valt onnodig veel van het net uit', 'De selectiviteit kan verdwijnen, zodat een zekering erboven eerst doorslaat', 'Een grotere zekering verhoogt het kortsluitvermogen op de streng, waardoor relais erboven ingrijpen', 'Een grotere zekering laat de spanning voor de klanten aan die kabel zakken'],
           answer: 'De selectiviteit kan verdwijnen, zodat een zekering erboven eerst doorslaat',
           why: 'Dan legt een fout veel meer klanten plat, en blijft de oorzaak verborgen.',
         },
         {
           q: 'Wat is de reservefunctie van tijdselectiviteit?',
-          options: ['Het slaat energie op om het station na een storing weer op te starten', 'Het herstelt de voeding automatisch binnen een minuut', 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af', 'Het verdubbelt de foutstroom, zodat alle zekeringen verderop sneller doorslaan dan normaal'],
+          options: ['Het meldt de fout aan het bedrijfsvoeringscentrum, zodat een monteur kan komen', 'Het herstelt de voeding automatisch binnen een minuut', 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af', 'Het schakelt de hele streng meteen af, zodat de fout niet kan doorlopen'],
           answer: 'Als het dichtstbijzijnde apparaat faalt, schakelt de volgende erboven de fout alsnog af',
           why: 'Het relais erboven staat net wat trager ingesteld en werkt dus als reserve.',
         },
@@ -1587,6 +1649,12 @@ export default {
           teach: [
             'Hoe groot is een foutstroom? De internationale methode is IEC 60909. De kern is de wet van Ohm: de begin-kortsluitstroom (initial short-circuit current), de foutstroom in de eerste perioden, is de bronspanning gedeeld door alles tussen de bron en de fout.\n\nAls formule: stroom = c × U / (1,73 × Z), met U de netspanning en Z de kortsluitimpedantie (short-circuit impedance), de totale weerstand tegen stroom van net, transformator en kabel tot aan de fout, in ohm.',
           ],
+          why: [
+            'Een foutstroom is een kwestie van spanning tegen weerstand: hoe hoger de bronspanning en hoe lager de impedantie tot de fout, hoe meer stroom. Meer is er niet: elke berekening bouwt op die ene wet.',
+          ],
+          simpler: [
+            'Denk aan een slee op een heuvel. Hoe steiler de helling, hoe harder hij gaat, en hoe zachter de sneeuw, hoe trager. Een foutstroom is zo: de spanning is de steilte, en alles tussen bron en fout is de zachte sneeuw die de stroom afremt.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1594,6 +1662,12 @@ export default {
           title: 'Maximale en minimale foutstroom',
           teach: [
             'De spanningsfactor (voltage factor) c dekt dat de spanning vóór een fout hoger of lager kan zijn dan nominaal. Voor MS gebruikt IEC 60909 c = 1,1 voor de maximale foutstroom en c = 1,0 voor de minimale.\n\nDe maximale, met alle bronnen aan en c = 1,1, bepaalt de waarden van installaties en kabels. De minimale kortsluitstroom (minimum fault current), met de zwakste bronnen en de fout helemaal aan het eind, controleert dat de beveiliging nog afschakelt, vaak voor een tweefasige fout: zo’n 87% van de driefasige waarde.',
+          ],
+          why: [
+            'De spanning in een net is nooit precies nominaal. Voor de maximale foutstroom ga je uit van de hoogste spanning die kan voorkomen, voor de minimale van de laagste. Daarom is de factor voor het maximum groter.',
+          ],
+          simpler: [
+            'Denk aan een planning voor een reis. Voor de snelste aankomst reken je met een lege weg, voor de traagste met drukte. Zo reken je ook met de foutstroom: voor het hoogste geval alle bronnen en de hoogste spanning, voor het laagste de zwakste bronnen en de laagste spanning.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -1603,6 +1677,12 @@ export default {
           teach: [
             'De impedanties komen van de typeplaten. De impedantie van een transformator staat er als percentage, uk: het deel van zijn nominale spanning dat nodig is om nominale stroom door een kortsluiting te drijven. Een transformator van 40 MVA met uk = 12% levert op 10 kV achter een sterk net zo’n 333 MVA, ruwweg 19,2 kA. Een hogere uk beperkt het kortsluitvermogen meer, maar geeft meer spanningsval.',
           ],
+          why: [
+            'Een transformator heeft interne wikkelingen die stroom tegenhouden, en uk is een maat voor hoeveel. Een hogere uk betekent meer tegenstand, dus minder foutstroom. Dezelfde tegenstand geeft ook meer spanningsval bij gewone belasting.',
+          ],
+          simpler: [
+            'Denk aan een koffiefilter. Hoe dichter het papier, hoe minder koffie er per moment doorheen komt, ook als je veel water giet. Een transformator met een hoge uk is zo’n dicht filter: hij laat bij een fout minder stroom door, maar houdt ook bij gewoon gebruik wat tegen.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1611,6 +1691,12 @@ export default {
           teach: [
             'Het HS-net achter de transformator voegt een kleine impedantie toe; kabels voegen impedantie per kilometer toe, dus de foutstroom daalt langs een streng. Generatoren en grote motoren voegen foutstroom toe; omvormers maar weinig, meestal 1 tot 1,5 keer hun nominale stroom.\n\nEen echte studie telt de impedanties op als complexe getallen in software zoals Vision of PowerFactory. De gewone waarden met de hand optellen geeft een snelle schatting, goed genoeg om te zien of een vraag krap is.',
           ],
+          why: [
+            'Elke kilometer kabel voegt tegenstand toe, dus de foutstroom wordt kleiner naarmate de fout verder weg zit. Generatoren en motoren draaien nog even door en voeden de fout, omvormers kappen hun stroom snel zelf af.',
+          ],
+          simpler: [
+            'Denk aan het geluid van een luidspreker. Hoe verder je ervandaan staat, hoe zachter je hem hoort; zo daalt de foutstroom langs de streng. Een draaiende generator is een extra luidspreker die meezingt, een omvormer een kleintje dat zichzelf zachter zet.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -1618,6 +1704,12 @@ export default {
           title: 'Het kortsluitvermogen voor klanten',
           teach: [
             'Netbeheerders geven klanten het kortsluitvermogen bij hun aansluiting; klanten hebben het nodig om hun eigen installatie te kiezen en hun hoofdbeveiliging in te stellen. De waarde verandert als het net verandert, dus een waarde van tien jaar geleden kan fout zijn.\n\nExperts discussiëren welke bronsituaties je meetelt voor de minimale: een zeldzame situatie kan de minimale zo laag maken dat instellen lastig wordt. Een scherpe vraag: “Is dit de maximale of de minimale foutstroom, en met welke bronnen aan?”',
+          ],
+          why: [
+            'De waarde hangt af van het net op dat moment: welke bronnen aan staan en welke koppelingen gesloten zijn. Verandert het net, dan verandert de waarde, dus een oude opgave is een opname van vroeger.',
+          ],
+          simpler: [
+            'Denk aan een weerbericht van lang geleden. Het klopte toen, maar wie het vandaag gebruikt, kleedt zich voor het verkeerde weer. Een kortsluitvermogen van de netbeheerder werkt zo: het beschrijft het net op dat moment, en het net verandert.',
           ],
           example: {
             kind: 'faded',
@@ -1706,10 +1798,10 @@ export default {
       title: 'Beveiliging in een net vol zonneparken',
       pre: [
         {
-          q: 'Er ontstaat een fout op streng A. Een zonnepark op de gezonde streng B ernaast voedt via de rail van het onderstation stroom in de fout. Wat kan er op streng B gebeuren?',
-          options: ['Niets; een gezonde streng schakelt nooit af', 'Het zonnepark schakelt streng A zelf meteen af', 'Zijn relais ziet de parkstroom en schakelt ook af', 'De foutstroom op B helpt streng A om sneller af te schakelen'],
-          answer: 'Zijn relais ziet de parkstroom en schakelt ook af',
-          why: 'Dat is onterecht afschakelen: een niet-richtingsgevoelig relais op B ziet foutstroom uit het park wegstromen en schakelt een gezonde streng af.',
+          q: 'Beveiliging van een MS-streng is gebouwd voor stroom die van het onderstation naar de klanten loopt. Wat verandert er als een zonnepark op die streng wordt aangesloten?',
+          options: ['Niets: het park is alleen een extra klant en trekt stroom', 'De foutstroom wordt groter, dus relais schakelen sneller af', 'Stroom kan ook de andere kant op lopen, dus een relais kan een fout verkeerd zien', 'De streng krijgt een hogere spanning, dus de relais moeten opnieuw geijkt worden'],
+          answer: 'Stroom kan ook de andere kant op lopen, dus een relais kan een fout verkeerd zien',
+          why: 'Een park voedt stroom in het net, dus de stroom op de streng kan ook van de klant naar het onderstation lopen. Beveiliging die één richting verwacht, kan een fout dan verkeerd zien of missen.',
         },
       ],
       parts: [
@@ -1719,6 +1811,14 @@ export default {
           teach: [
             'Beveiliging is ontworpen voor stroom die één kant op loopt: van het onderstation naar de klanten. Zonneparken, windturbines en batterijen op MS-strengen veranderen dat. Stroom kan nu terug lopen, en een deel van een foutstroom komt uit het midden van de streng.\n\nDat geeft drie klassieke problemen: verblinding (protection blinding), onterecht afschakelen (sympathetic tripping) en eilandbedrijf (islanding). Elk is een reden om de beveiligingsstudie opnieuw te doen als een grote opwekker aansluit.',
             'Verblinding: een park tussen het onderstation en een fout levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder. Een fout helemaal aan het eind kan onder zijn instelling zakken en niet of te laat afschakelen.\n\nOnterecht afschakelen: een fout op een streng ernaast trekt stroom uit het park, achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais daar schakelt een gezonde streng af. De gebruikelijke oplossing is richtingsgevoelige overstroombeveiliging (directional overcurrent protection), die alleen afschakelt bij stroom die naar de fout wegloopt.',
+          ],
+          why: [
+            'Een relais kijkt alleen naar de stroom die er zelf doorheen loopt. Staat er een bron halverwege de streng, dan loopt een deel van de foutstroom langs het relais of juist achteruit. Daar komen de problemen vandaan.',
+            'Een relais ziet hoeveel stroom er langskomt, niet waar die heen gaat, tenzij het richtinggevoelig is. Stroom naar een fout op een andere streng ziet het dan als een eigen fout. Richting geeft dat verschil.',
+          ],
+          simpler: [
+            'Denk aan een portier die alleen de mensen telt die naar binnen lopen. Komen er ook mensen via een zijingang, of lopen er mensen terug naar buiten, dan klopt de telling niet meer. Zo kijkt beveiliging gewoonlijk naar stroom die maar één kant op loopt.',
+            'Denk aan een windmeter die alleen de windkracht meet. Hij zegt dat het waait, niet vanwaar. Met een windwijzer erbij weet je ook of de wind van links of van rechts komt. Een richtingsgevoelig relais is zo’n meter met wijzer: het ziet de stroom én de kant.',
           ],
           example: {
             kind: 'faded',
@@ -1734,6 +1834,12 @@ export default {
           teach: [
             'Eilandbedrijf: de schakelaar van de streng gaat open, maar het park houdt in zijn eentje een stuk net onder spanning. Dat brengt ploegen in gevaar die verwachten dat het spanningsloos is, en kan apparatuur beschadigen als de schakelaar niet synchroon weer inschakelt.\n\nNetontkoppelbeveiliging (loss-of-mains protection) herkent dat aan spanning en frequentie, of aan een signaal uit het onderstation, en schakelt het park binnen seconden af.',
           ],
+          why: [
+            'Een park kan een stuk net zelf onder spanning houden, ook al is de schakelaar open. Zonder het net om mee gelijk te lopen wijken spanning en frequentie af, en dat meet de ontkoppelbeveiliging.',
+          ],
+          simpler: [
+            'Denk aan een eiland dat bij vloed is afgesneden. Wie er woont, heeft misschien nog licht van een eigen generator, terwijl de reddingsploeg aan de wal denkt dat alles donker is. Zo houdt een park een deel van het net onder spanning terwijl ploegen denken dat het dood is.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1741,6 +1847,12 @@ export default {
           title: 'Fault ride-through',
           teach: [
             'De tegenovergestelde eis is fault ride-through: Europese regels voor aansluiting (NC RfG, in Nederland via de Systeemcode elektriciteit) eisen dat grotere opwekkers aangesloten blijven bij een korte spanningsdip door een fout elders, zodat één fout niet honderden megawatts van het net gooit.\n\nHet park moet dus aanblijven bij een dip, maar afgaan bij een echt eiland. Allebei goed krijgen is zorgvuldig instelwerk.',
+          ],
+          why: [
+            'Bij een fout elders zakt de spanning kort over een groot gebied. Schakelen alle opwekkers dan tegelijk af, dan valt er ineens veel vermogen weg en gaat het net van slag. Ze moeten de dip dus uitzitten.',
+          ],
+          simpler: [
+            'Denk aan een roeiploeg die door een korte golf schommelt. Blijven ze doorroeien, dan houdt de boot koers. Haken ze allemaal tegelijk af, dan valt de boot stil en kan hij zelfs kantelen. Zo is een korte spanningsdip ook: de opwekkers moeten doorroeien.',
           ],
           ask: ['r3'],
         },
@@ -1750,6 +1862,12 @@ export default {
           teach: [
             'Omvormers leveren meestal maar zo’n 1 tot 1,5 keer hun nominale stroom in een fout, veel minder dan een draaiende generator. De foutstromen verschuiven dus maar een beetje, maar op manieren die aan de randen ertoe doen.\n\nIn de praktijk hoort bij een aansluitaanvraag voor een park een beveiligingsstudie; instellingen veranderen; relais worden vervangen door richtingsgevoelige. Experts discussiëren over adaptieve beveiliging die instellingen aanpast aan de situatie. Een scherpe vraag: “Is de beveiligingsstudie voor dit park opnieuw gedaan, en wie heeft de strengen ernaast bekeken?”',
           ],
+          why: [
+            'Een omvormer levert weinig foutstroom, maar zijn invloed zit in de randen: een klein verschil kan een relais net wel of net niet laten reageren. Daarom is per aansluiting een nieuwe studie nodig en geen vuistregel.',
+          ],
+          simpler: [
+            'Denk aan een balans met een heel klein gewicht erbij. Staat hij ver uit evenwicht, dan maakt het niets uit; hangt hij op het randje, dan kantelt hij ervan. Zo is een omvormer: klein, maar bij een relais dat op het randje staat telt het wel.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -1757,8 +1875,8 @@ export default {
       recall: [
         {
           q: 'De schakelaar van een MS-streng gaat open, maar het zonnepark erop houdt een stuk net onder spanning. Wat is daarvan het gevaar, en wat voorkomt het?',
-          options: ['Het relais ziet te weinig foutstroom; richtingsgevoelige beveiliging voorkomt dat', 'Het park schakelt zichzelf bij een dip uit; fault ride-through voorkomt dat', 'De streng blijft onder spanning terwijl ploegen spanningsloos verwachten; netontkoppelbeveiliging schakelt het park af', 'Het park trekt te veel stroom uit het net; een grotere zekering voorkomt dat'],
-          answer: 'De streng blijft onder spanning terwijl ploegen spanningsloos verwachten; netontkoppelbeveiliging schakelt het park af',
+          options: ['Het relais ziet te weinig foutstroom doordat het park meevoedt; richtingsgevoelige beveiliging voorkomt dat', 'Het park schakelt zichzelf uit bij een korte spanningsdip; fault ride-through voorkomt dat', 'De streng blijft onder spanning terwijl ploegen die dood denken; netontkoppelbeveiliging schakelt het park af', 'Het park trekt te veel stroom uit het net; een grotere zekering in het veld voorkomt dat'],
+          answer: 'De streng blijft onder spanning terwijl ploegen die dood denken; netontkoppelbeveiliging schakelt het park af',
           why: 'Eilandbedrijf brengt ploegen in gevaar die verwachten dat het spanningsloos is, en kan apparatuur beschadigen. Netontkoppelbeveiliging herkent het eiland en schakelt het park binnen seconden af.',
         },
         {
@@ -1897,13 +2015,13 @@ export default {
         },
         {
           q: 'Wat maakt dat een vakkundige monteur volgens NEN 3140 als VP aan een installatie mag werken?',
-          options: ['Een technisch diploma op het juiste niveau', 'Vijf jaar ervaring met dit type installatie', 'De jaarlijkse veiligheidsquiz halen met een hoge score aan het eind van de cursus', 'Een schriftelijke aanwijzing van de werkgever voor bepaalde werkzaamheden'],
+          options: ['Een technisch diploma op het juiste niveau', 'Vijf jaar ervaring met dit type installatie', 'Het oordeel van collega’s dat de monteur het goed kan', 'Een schriftelijke aanwijzing van de werkgever voor bepaalde werkzaamheden'],
           answer: 'Een schriftelijke aanwijzing van de werkgever voor bepaalde werkzaamheden',
           why: 'Opleiding en ervaring zijn nodig, maar pas de schriftelijke aanwijzing van de werkgever maakt iemand VP voor dat werk.',
         },
         {
           q: 'Waarom aarden en kortsluiten nadat je spanningsloos hebt gemeten?',
-          options: ['Dat is sneller dan voor elke stap opnieuw meten', 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt', 'Om de stroom te meten die nog in de kabel loopt', 'Het is alleen verplicht op laagspanningsinstallaties, nooit op MS-kabels'],
+          options: ['Dat is sneller dan bij elke stap van het werk opnieuw meten', 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt', 'Om de stroom te meten die nog in de kabel loopt', 'Omdat het bedrijfsvoeringscentrum de kabel dan weer automatisch kan inschakelen'],
           answer: 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt',
           why: 'Komt er toch spanning op, dan voert de aarding die af en schakelt de beveiliging af.',
         },
@@ -2033,7 +2151,7 @@ export default {
         },
         {
           q: 'Waarom worden beide einden van een spanningsloze kabel geaard, ook als maar één einde ingeschakeld kan worden?',
-          options: ['Het halveert de foutstroom die door elke afzonderlijke aardgarnituur loopt', 'Dan is de juiste kabel straks in de sleuf makkelijker te herkennen', 'Parallelle kabels onder spanning kunnen er spanning op induceren', 'NEN 3840 telt alleen aardingen die in paren zijn geplaatst'],
+          options: ['Het halveert de foutstroom die door elke afzonderlijke aardgarnituur loopt', 'Een enkel garnituur heeft bij een lange kabel te veel weerstand om de fout af te voeren', 'Parallelle kabels onder spanning kunnen er spanning op induceren', 'Zo kan de beveiliging in het onderstation de aarding zien en meten'],
           answer: 'Parallelle kabels onder spanning kunnen er spanning op induceren',
           why: 'Een lange spanningsloze kabel naast kabels onder spanning kan spanning oppikken; aardingen aan beide einden houden hem op aardpotentiaal.',
         },
@@ -2049,10 +2167,10 @@ export default {
           why: 'Op een gesloten RMU gebruik je het aanwijssysteem, bij open geleiders de spanningzoeker, ter plaatse het aardgarnituur, en geïnduceerde spanning is de reden dat beide einden worden geaard.',
         },
         {
-          q: 'In een gesloten RMU zitten de 10 kV-delen binnen de kast. Hoe toont een monteur daar aan dat de kabel spanningsloos is?',
-          options: ['Met een kleine tester die hij tegen de geleider houdt', 'Door na het vrijschakelen een minuut te wachten en dan te aarden', 'Met het ingebouwde spanningsaanwijssysteem, eerst gecontroleerd, op alle drie de fasen', 'Door de aardingsschakelaar te sluiten: dat laat zien of er spanning op staat'],
-          answer: 'Met het ingebouwde spanningsaanwijssysteem, eerst gecontroleerd, op alle drie de fasen',
-          why: 'Je kunt geen kleine tester tegen een 10 kV-geleider houden in een gesloten RMU. Daarom gebruik je het ingebouwde spanningsaanwijssysteem, dat je eerst zelf controleert, en lees je alle drie de fasen af.',
+          q: 'Waarom heeft MS-apparatuur een ingebouwd spanningsaanwijssysteem?',
+          options: ['Een tester meet bij 10 kV niet nauwkeurig genoeg', 'Het systeem sluit de aardingsschakelaar zelf zodra de kabel dood is', 'De geleiders zitten in een gesloten kast, dus een kleine tester kan er niet bij', 'De vergrendeling gaat alleen open als het systeem spanning aanwijst'],
+          answer: 'De geleiders zitten in een gesloten kast, dus een kleine tester kan er niet bij',
+          why: 'In een gesloten kast kan een kleine tester de geleider niet raken. Daarom zitten er vaste capacitieve sensoren in, die per fase aanwijzen of er spanning is.',
         },
       ],
       practice: [
@@ -2162,14 +2280,14 @@ export default {
           why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling.',
         },
         {
-          q: 'Wat moet er gebeuren voordat de IV een sectie na werk weer inschakelt?',
-          options: ['Het bedrijfsvoeringscentrum checkt het weer', 'Elke WV heeft teruggemeld: ploeg weg, aardingen eraf', 'De planner sluit de klus af in het systeem', 'De ploeg belt eerst alle klanten op deze kabelsectie'],
-          answer: 'Elke WV heeft teruggemeld: ploeg weg, aardingen eraf',
-          why: 'Alleen een terugmelding van elke WV laat zien dat niemand meer aan de sectie werkt en dat de werkaardingen eraf zijn.',
+          q: 'Wat staat er in de schriftelijke overdracht van de IV aan de WV?',
+          options: ['De naam van de monteur die de kabel repareert en de planning van de klus', 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt', 'Het schakelprogramma van het hele net en de uitslag van de laatste inspectie', 'De spanningswaarden die het bedrijfsvoeringscentrum op dat moment meet'],
+          answer: 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt',
+          why: 'De overdracht legt vast wat veilig is gemaakt: wat is uitgeschakeld, waar de sloten en aardingen zitten en waar het veilige gebied ophoudt.',
         },
         {
           q: 'Waarom vraagt NEN 3840 de rol van IV alleen op te knippen waar het nodig is?',
-          options: ['Omdat één IV goedkoper is dan meerdere', 'Omdat de wet maar één IV per bedrijf toestaat', 'Omdat een IV niet in diensten mag werken', 'Omdat elke grens tussen IV’s een gat kan zijn'],
+          options: ['Omdat meer IV’s meer overleg kosten, wat de bedrijfsvoering duurder maakt', 'Omdat een opgeknipte rol niet past bij de aanwijzing door de werkgever', 'Omdat de netbeheerder dan meer aanwijzingen moet bijhouden', 'Omdat elke grens tussen IV’s een gat kan zijn'],
           answer: 'Omdat elke grens tussen IV’s een gat kan zijn',
           why: 'Waar twee mensen de verantwoordelijkheid voor één installatie delen, kan iets tussen wal en schip vallen.',
         },
