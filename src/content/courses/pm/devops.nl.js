@@ -30,7 +30,7 @@ export default {
             'Wie bouwt, wil veranderen; wie beheert, wil rust. Zolang dat aparte teams zijn, schuift het ene team het risico door naar het andere. Eén team dat bouwt én draait, voelt zelf wat zijn keuzes kosten.',
           ],
           simpler: [
-            'Denk aan een fietsenwinkel waar de ene medewerker fietsen ontwerpt en de ander alle klachten over lekke banden afhandelt. De ontwerper hoort nooit dat de band te dun is. Doet dezelfde persoon het ontwerpen en het repareren, dan verandert het ontwerp snel.',
+            'Denk aan een fietsenwinkel waar de ene medewerker fietsen ontwerpt en de ander alle klachten over kapotte kettingen afhandelt. De ontwerper hoort nooit dat de ketting te zwak is. Doet dezelfde persoon het ontwerpen en het repareren, dan verandert het ontwerp snel.',
           ],
           ask: [
             'r3',
@@ -65,7 +65,7 @@ export default {
             'Denk aan de bagageband op een luchthaven: de koffer wordt gewogen, gescand en pas daarna op het vliegtuig geladen. Valt er een stap uit, dan stopt de band en gaat de koffer niet door.',
           ],
           ask: [
-            'r2',
+            'r0',
             'r5',
           ],
         },
@@ -97,7 +97,7 @@ export default {
             text: 'Een zuivelfabriek laat de leverancier een kleine wijziging maken in de etiketsoftware: de houdbaarheidsdatum moet in een groter lettertype. Zo loopt die wijziging door de pipeline.\n\n09:00 De ontwikkelaar doet een commit met de uitleg “datum op etiket groter”. 09:01 De pipeline start: de build duurt 3 minuten. 09:04 De automatische tests draaien 8 minuten en controleren onder andere dat de datum nog in het juiste formaat staat. 09:12 Het artefact, versie 4.7.1, wordt bewaard. 09:15 Het staat op de testomgeving; de kwaliteitsafdeling print een proefetiket.\n\nTotaal: 15 minuten van commit tot testomgeving, zonder één handmatige stap.',
           },
           ask: [
-            'r0',
+            'r2',
           ],
         },
       ],
@@ -255,10 +255,11 @@ export default {
           ],
           simpler: [
             'Denk aan de proefknop op een rookmelder: je drukt erop en een vast geluid laat horen dat hij nog werkt. Een automatische test is zo’n knop voor software, maar dan drukt de pipeline er zelf op bij elke wijziging.',
-            'Denk aan een kinderwagen die je controleert voor je hem uitleent. De rem testen kost een seconde. Of rem en wiel samen goed werken, kost wat meer tijd, want je moet de wagen een stukje laten rollen.',
+            'Denk aan een kinderwagen die je controleert voor je hem uitleent. De rem testen gaat vlug. Of rem en wiel samen goed werken, kost wat meer tijd, want je moet de wagen een stukje laten rollen.',
           ],
           ask: [
             'r1',
+            'r0',
           ],
         },
         {
@@ -279,7 +280,6 @@ export default {
           },
           ask: [
             'r2',
-            'r0',
             'r4',
           ],
         },
@@ -360,7 +360,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de testsoorten van snelst naar traagst.',
+          q: 'Zet de testsoorten in volgorde van klein naar groot: wat ze tegelijk controleren.',
           items: [
             'Unittest',
             'Integratietest',
@@ -468,6 +468,7 @@ export default {
           ],
           ask: [
             'r4',
+            'r0',
           ],
         },
         {
@@ -522,7 +523,6 @@ export default {
           },
           ask: [
             'r3',
-            'r0',
           ],
         },
         {
@@ -719,7 +719,7 @@ export default {
             'Een machine die draait, maakt product. Verandert de besturing midden in een run, dan kan kwaliteit of veiligheid in gevaar komen. Een venster legt de update op een moment dat er niets te verpesten valt.',
           ],
           simpler: [
-            'Denk aan een snelweg die wordt opgeknapt: dat gebeurt ’s nachts of in het weekend, als er weinig verkeer is. De nieuwe laag ligt al klaar, maar wordt pas gelegd als de weg is afgesloten.',
+            'Denk aan een spoorbaan die wordt vernieuwd: dat gebeurt ’s nachts of in het weekend, als er geen treinen rijden. De nieuwe rails liggen al klaar, maar worden pas gelegd als het spoor is afgesloten.',
           ],
           ask: [
             'r1',
@@ -784,15 +784,15 @@ export default {
       said: 'Wat je hoort van een OT-engineer: “Bij ons gaat een PLC-update met een laptop naar de machine, en de laatste versie staat op de USB-stick van Henk.”',
       recall: [
         {
-          q: 'Een collega zegt dat jullie continuous deployment doen. Wat gebeurt er dan met een versie die alle tests haalt?',
+          q: 'Een team laat elke versie die alle tests haalt zonder knop of beslissing live gaan. Hoe heet die werkwijze?',
           options: [
-            'Elke versie kan live, maar een mens kiest het moment',
-            'Elke versie die alle tests haalt, gaat vanzelf live',
-            'Elke versie gaat live in een vast maandelijks venster',
-            'Elke versie wordt automatisch gebouwd, live gaan is handwerk',
+            'Continuous delivery',
+            'Continuous deployment',
+            'Continuous integration',
+            'Handmatig live gaan in een vast venster',
           ],
-          answer: 'Elke versie die alle tests haalt, gaat vanzelf live',
-          why: 'Bij continuous delivery staat de versie klaar en kiest een mens het moment; bij continuous deployment is er geen knop meer.',
+          answer: 'Continuous deployment',
+          why: 'Bij continuous deployment is er geen knop meer; bij continuous delivery staat de versie klaar en kiest een mens het moment.',
         },
         {
           q: 'Een fabriek zet kantoorsoftware automatisch live, maar PLC-code van een machine niet. Waarom past continuous deployment zelden bij die PLC-code?',
@@ -919,15 +919,15 @@ export default {
       title: 'DORA: de vier sleutelmetingen',
       pre: [
         {
-          q: 'Een IT-manager zegt: “Als we sneller gaan opleveren, gaat er meer mis.” Wat vond het DORA-onderzoek over snelheid en stabiliteit?',
+          q: 'Een IT-team meet alleen hoe vaak het deployt en vindt zichzelf daarom een topteam. Wat ontbreekt er in dat beeld?',
           options: [
-            'Snelheid gaat meestal ten koste van stabiliteit',
-            'Stabiliteit komt pas als een team eerst een tijd langzamer gaat',
-            'De beste teams zijn snel én stabiel, die gaan vaak samen',
-            'Er is geen verband: teams kiezen hun eigen balans',
+            'Hoeveel ontwikkelaars er in het team werken',
+            'Hoeveel regels code het team per dag schrijft',
+            'Hoe vaak het misgaat en hoe snel het herstelt',
+            'Hoe tevreden het team is over zijn werk',
           ],
-          answer: 'De beste teams zijn snel én stabiel, die gaan vaak samen',
-          why: 'Een van de bekendste uitkomsten van DORA: teams die vaak en in kleine stappen opleveren, hebben ook minder en kortere storingen.',
+          answer: 'Hoe vaak het misgaat en hoe snel het herstelt',
+          why: 'Vaak opleveren zegt niets over de kwaliteit ervan. DORA zet daarom naast snelheid ook meetpunten voor stabiliteit: hoe vaak het misgaat en hoe snel het herstel is.',
         },
       ],
       parts: [
@@ -941,7 +941,7 @@ export default {
             'Zonder onderzoek weet je niet welke werkwijzen echt bij goede resultaten horen. DORA vraagt elk jaar veel teams hoe ze werken en wat ze opleveren, en zoekt wat daar samenhangt.',
           ],
           simpler: [
-            'Denk aan een tuinvereniging die elk jaar alle leden vraagt hoe ze hun tomaten verzorgen en hoeveel ze oogsten. Na jaren zie je welke gewoonten bij een goede oogst horen. Het jaaroverzicht is het rapport.',
+            'Denk aan een bijenhoudersvereniging die elk jaar alle leden vraagt hoe ze hun bijenvolken verzorgen en hoeveel honing ze oogsten. Na jaren zie je welke gewoonten bij een goede oogst horen. Het jaaroverzicht is het rapport.',
           ],
           ask: [
             'r4',
@@ -957,7 +957,7 @@ export default {
             'Snelheid laat zien hoe vaak en hoe snel waarde bij gebruikers komt. De doorlooptijd begint bij de commit, omdat het team dat deel van de keten zelf in de hand heeft.',
           ],
           simpler: [
-            'Denk aan een bezorgdienst: hoe vaak per dag vertrekt er een bus, en hoeveel tijd zit er tussen inladen en afleveren? Het eerste is de frequentie, het tweede de doorlooptijd.',
+            'Denk aan een bezorgdienst: hoe vaak per dag vertrekt er een bus, en hoeveel tijd zit er tussen inladen en afleveren? Het ene is de frequentie, het andere de doorlooptijd.',
           ],
           ask: [
             'r1',
@@ -973,10 +973,11 @@ export default {
             'Een snelle levering is weinig waard als hij vaak kapotgaat of lang kapot blijft. Het faalpercentage telt hoe vaak het misgaat, de hersteltijd hoe lang het duurt voor het weer werkt.',
           ],
           simpler: [
-            'Denk aan een lift in een flat: hoe vaak staat hij stil, en hoe lang duurt het voor de monteur hem weer aan de praat heeft? Het eerste zegt hoe vaak, het tweede hoe lang.',
+            'Denk aan een lift in een flat: hoe vaak staat hij stil, en hoe lang duurt het voor de monteur hem weer aan de praat heeft? Het ene zegt hoe vaak, het andere hoe lang.',
           ],
           ask: [
             'r2',
+            'r0',
           ],
         },
         {
@@ -1011,7 +1012,7 @@ export default {
             'Een zeldzame, grote deploy bevat veel wijzigingen tegelijk. Dat maakt een fout moeilijk te vinden en herstel langzaam. Wie niets telt, ziet dat niet.',
           ],
           simpler: [
-            'Denk aan een tuinman die de heg maar eens per jaar knipt: dat is een ingrijpende klus en een verkeerde snee valt pas op als alles is weggeknipt. Vaak bijknippen houdt elke snee klein.',
+            'Denk aan een tuinman die de heg maar zelden knipt: dat is een ingrijpende klus en een verkeerde snee valt pas op als alles is weggeknipt. Vaak bijknippen houdt elke snee klein.',
           ],
           example: {
             kind: 'worked',
@@ -1024,7 +1025,6 @@ export default {
             },
           ],
           ask: [
-            'r0',
             'r5',
           ],
         },
@@ -1190,6 +1190,7 @@ export default {
           ],
           ask: [
             'r4',
+            'r0',
           ],
         },
         {
@@ -1210,7 +1211,6 @@ export default {
           },
           ask: [
             'r1',
-            'r0',
           ],
         },
         {
@@ -1424,7 +1424,7 @@ export default {
           id: 'elite',
           title: 'Elite en laag in 2023',
           teach: [
-            'Het rapport van 2023 gaf voor de elitegroep, ongeveer 18% van de deelnemers: deployen wanneer nodig (on demand), vaak meerdere keren per dag; doorlooptijd van een wijziging korter dan een dag; faalpercentage rond 5%; herstel binnen een uur.\n\nDe laagste groep, ongeveer 17%: deployen tussen eens per week en eens per maand, herstel in één tot zes maanden, en een faalpercentage dat in dat jaar op 64% uitkwam.',
+            'Het rapport van 2023 gaf voor de elitegroep, ongeveer 18% van de deelnemers: deployen wanneer nodig (on demand), vaak meerdere keren per dag; doorlooptijd van een wijziging korter dan een dag; faalpercentage rond 5%; herstel binnen een uur.\n\nDe laagste groep, ongeveer 18%: deployen tussen eens per week en eens per maand, herstel in één tot zes maanden, en een faalpercentage dat in dat jaar op 64% uitkwam.',
           ],
           why: [
             'De groepen zijn gevormd door teams met vergelijkbare scores bij elkaar te zetten. Daarom hoort bij elke groep een patroon van vier cijfers dat samenhangt.',
@@ -1462,7 +1462,7 @@ export default {
             'Snel leveren zegt iets over het werk van het team, betrouwbaarheid iets over wat gebruikers van de dienst merken. Het eerste kan hoog zijn terwijl het tweede tegenvalt.',
           ],
           simpler: [
-            'Denk aan een lijnbus die elke ochtend op tijd uit de remise vertrekt, maar onderweg steeds pech heeft. Het vertrek zegt hoe goed de dienst start, niet hoe de reizigers aankomen.',
+            'Denk aan een taxi die elke ochtend op tijd bij de standplaats wegrijdt, maar onderweg steeds pech heeft. Het vertrek zegt hoe goed de dienst start, niet hoe de reizigers aankomen.',
           ],
           ask: [
             'r3',
@@ -1519,9 +1519,9 @@ export default {
         {
           q: 'Een manager citeert DORA-benchmarkcijfers als harde meetwaarden. Wat is de belangrijkste beperking van die cijfers?',
           options: [
-            'Ze gaan over teams in de Verenigde Staten en Azië',
+            'Ze gaan vooral over teams in de Verenigde Staten en Azië',
             'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
-            'Ze zijn gebaseerd op minder dan honderd teams',
+            'Ze zijn gebaseerd op minder dan honderd teams in totaal',
             'Ze meten snelheid en zeggen niets over stabiliteit',
           ],
           answer: 'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
@@ -1702,7 +1702,7 @@ export default {
           id: 'jcurve',
           title: 'De J-curve',
           teach: [
-            'Verwacht geen rechte lijn omhoog. DORA beschreef de J-curve in zijn rapport van 2018: bij een verandering, zoals tests automatiseren, worden de cijfers eerst slechter, omdat het team leert en oud werk opruimt. Pas daarna stijgen ze.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal.',
+            'Verwacht geen rechte lijn omhoog. DORA beschrijft de J-curve: bij een verandering, zoals tests automatiseren, worden de cijfers eerst slechter, omdat het team leert en oud werk opruimt. Pas daarna stijgen ze.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal.',
           ],
           why: [
             'Een nieuwe werkwijze kost eerst tijd en aandacht, terwijl het oude werk doorgaat. Daardoor zakt de prestatie voordat ze stijgt. Stop je in het dal, dan heb je de kosten gehad zonder de winst.',
@@ -1917,7 +1917,7 @@ export default {
             'Dezelfde code gedraagt zich anders met andere instellingen, zoals een ander databaseadres of een andere printer. Groeien omgevingen uit elkaar, dan test je op acceptatie iets anders dan wat in productie draait.',
           ],
           simpler: [
-            'Denk aan dezelfde radio in twee huizen: in het ene huis werkt hij perfect, in het andere kraakt hij, omdat het stopcontact en de antenne anders zijn. De radio is niet veranderd, de omgeving wel.',
+            'Denk aan dezelfde radio in verschillende huizen: in het ene huis werkt hij perfect, in het andere kraakt hij, omdat het stopcontact en de antenne anders zijn. De radio is niet veranderd, de omgeving wel.',
           ],
           ask: [
             'r2',
@@ -2176,7 +2176,7 @@ export default {
             'Elke flag verdubbelt het aantal paden dat in theorie kan voorkomen. Daardoor groeit het aantal combinaties sneller dan iemand kan testen, en blijven oude flags voor verrassingen zorgen.',
           ],
           simpler: [
-            'Denk aan een schuur vol stekkerdozen met elk een eigen schakelaar. Met een paar houd je overzicht, maar bij tientallen weet niemand meer welke schakelaar welk apparaat bedient, en een vergeten schakelaar geeft verrassingen.',
+            'Denk aan een schuur vol stekkerdozen met elk een eigen schakelaar. Met weinig houd je overzicht, maar bij veel weet niemand meer welke schakelaar welk apparaat bedient, en een vergeten schakelaar geeft verrassingen.',
           ],
           ask: [
             'r0',
@@ -2257,13 +2257,13 @@ export default {
             'Een flag is een extra pad in de code dat getest moet worden',
             'Met een flag hoef je de nieuwe code niet te testen',
             'Tijdelijke flags horen een einddatum te krijgen',
-            'Zelf een flagsysteem bouwen is bij tientallen flags beter dan een tool kopen',
+            'Bij tientallen flags hoef je niet bij te houden wie welke flag omzette',
           ],
           answers: [
             'Een flag is een extra pad in de code dat getest moet worden',
             'Tijdelijke flags horen een einddatum te krijgen',
           ],
-          why: 'Een flag is een extra pad en tijdelijke flags horen weg. Bij tientallen flags wil je juist zien wie welke flag wanneer omzette, en dat geeft een tool.',
+          why: 'Een flag is een extra pad en tijdelijke flags horen weg. Bij tientallen flags wil je juist zien wie welke flag wanneer omzette, en dat moet je dan bijhouden.',
         },
       ],
       situation: {
@@ -2340,7 +2340,7 @@ export default {
             'Hoe groter het deel dat tegelijk de nieuwe versie krijgt, hoe meer mensen een fout merken. Elke strategie is een manier om dat deel klein te houden of de weg terug kort.',
           ],
           simpler: [
-            'Denk aan een brandgang in een bos: als er vuur ontstaat, blijft de schade beperkt tot het stuk achter de gang. De gang bepaalt hoe groot de schade kan worden.',
+            'Denk aan een brandgang in een bos: als er vuur ontstaat, blijft de schade beperkt tot het stuk waar het begon. De gang bepaalt hoe groot de schade kan worden.',
           ],
           ask: [
             'r2',
@@ -2356,7 +2356,7 @@ export default {
             'Met twee omgevingen naast elkaar blijft de oude versie intact staan. Terugschakelen is dan alleen het verkeer weer naar de oude kant sturen.',
           ],
           simpler: [
-            'Denk aan een theater met een reservezaal ernaast: in de ene zaal speelt het stuk, in de andere wordt het nieuwe decor opgebouwd en uitgeprobeerd. Is het klaar, dan gaat het publiek naar de andere zaal. Gaat het mis, dan loopt het terug.',
+            'Denk aan een boer met een reserveweide naast de weide waar de koeien grazen: op de reserveweide wordt nieuw gras ingezaaid en gekeurd. Is het goed, dan verhuizen de koeien erheen. Gaat het toch mis, dan lopen ze terug.',
           ],
           ask: [
             'r1',
@@ -2372,7 +2372,7 @@ export default {
             'Een kleine groep merkt een fout het eerst en vangt de klap op voordat iedereen er last van heeft. Zo ontdek je een probleem terwijl de schade nog klein is, mits je goed kijkt.',
           ],
           simpler: [
-            'Denk aan nieuwe stoeptegels die eerst in een straat worden uitgeprobeerd. Merkt de buurt dat ze glad worden bij regen, dan is de schade klein en blijft de rest van de stad gespaard.',
+            'Denk aan nieuwe stoeptegels die op proef in een deel van het dorp liggen. Merkt de buurt dat ze glad worden bij regen, dan is de schade klein en blijft de rest van de stad gespaard.',
           ],
           ask: [
             'r0',
@@ -2389,7 +2389,7 @@ export default {
             'Door servers na elkaar te vervangen is er nooit een moment waarop alles tegelijk uit de lucht is, en je hebt geen dubbele apparatuur nodig. Het kost wel tijd, en terugdraaien gaat ook stap voor stap.',
           ],
           simpler: [
-            'Denk aan het vervangen van de lampen in een gang: je draait ze om de beurt uit en in, zodat de gang nooit helemaal donker is. Je hebt geen reservegang nodig, maar het duurt langer dan alles tegelijk.',
+            'Denk aan het vervangen van de matrassen in een hotel: je doet het kamer voor kamer, zodat het hotel nooit helemaal dicht hoeft. Je hebt geen reservehotel nodig, maar het duurt langer dan alle kamers tegelijk.',
           ],
           ask: [
             'r4',
@@ -2807,7 +2807,7 @@ export default {
             'ITIL is een verzameling bewezen werkwijzen om IT betrouwbaar te laten draaien. Het draait om gedeelde woorden, zodat iedereen hetzelfde bedoelt met incident, probleem en wijziging.',
           ],
           simpler: [
-            'Denk aan een fietsroutekaart met bewezen routes. Je leert hem niet uit je hoofd, je slaat hem open als je een weg zoekt. Het helpt vooral omdat iedereen de plekken bij dezelfde naam noemt.',
+            'Denk aan een kookboek met beproefde recepten. Je leert het niet uit je hoofd, je slaat het open als je iets zoekt. Het helpt vooral omdat iedereen de gerechten bij dezelfde naam noemt.',
           ],
           ask: [
             'r4',
@@ -2921,7 +2921,7 @@ export default {
             'Omdat veel incidenten door een wijziging komen',
             'Omdat ITIL die vraag letterlijk als eerste stap voorschrijft',
             'Omdat gebruikers dat graag willen weten',
-            'Omdat wijzigingen in een logboek staan',
+            'Omdat de servicedesk zo de schuldige kan aanwijzen',
           ],
           answer: 'Omdat veel incidenten door een wijziging komen',
           why: 'Een nieuwe versie, driver of instelling is vaak de directe oorzaak. Daarom is een overzicht van wijzigingen zo waardevol.',
@@ -2947,15 +2947,15 @@ export default {
           pairs: [
             [
               'Incident',
-              'De koppeling reageert niet en de lijn wacht',
+              'Het MES reageert niet en de lijn wacht',
             ],
             [
               'Probleem',
-              'Waarom de koppeling steeds op hetzelfde moment uitvalt',
+              'Waarom het MES steeds rond hetzelfde moment vastloopt',
             ],
             [
               'Wijziging',
-              'Een nieuwe versie van een printerdriver installeren',
+              'Een firewall-regel aanpassen',
             ],
           ],
           why: 'Een incident is de storing zelf, een probleem de oorzaak erachter, en een wijziging iets dat je toevoegt, aanpast of weghaalt.',
@@ -3168,7 +3168,7 @@ export default {
           kind: 'all',
           q: 'Waar let je op bij een beschikbaarheidspercentage in een SLA? Kies alle juiste antwoorden.',
           options: [
-            'Of de leverancier een bekende naam heeft',
+            'Dat 99,9% bijna perfect klinkt, dus meer uitleg is niet nodig',
             'Over welke periode het wordt gemeten, een maand of een jaar',
             'Of het percentage met veel cijfers achter de komma is geschreven',
             'Of gepland onderhoud meetelt als uitval',
@@ -3274,7 +3274,7 @@ export default {
             'Wie straf verwacht, meldt minder en vertelt minder. Wie de omstandigheden onderzoekt, hoort wat er echt gebeurde en kan het systeem verbeteren.',
           ],
           simpler: [
-            'Denk aan een fietser die in een kuil in het fietspad valt. Je vraagt waarom de kuil er ligt en niet waarom de fietser niet beter keek. Zo wordt het pad veilig voor iedereen.',
+            'Denk aan een trap waarop mensen steeds uitglijden. Je vraagt waarom de trap glad is en niet waarom iemand niet beter oplette. Zo wordt de trap veilig voor iedereen.',
           ],
           ask: [
             'r1',
@@ -3328,7 +3328,7 @@ export default {
             'Een review bij elke storing kost te veel tijd, bij alleen de grootste mis je patronen. Een goede analyse verandert pas iets als de acties echt worden uitgevoerd.',
           ],
           simpler: [
-            'Denk aan de keuring van een auto: elke dag keuren kost te veel, nooit keuren is te weinig, dus je spreekt een vaste termijn af. Het echte werk is de reparatie die daarna volgt.',
+            'Denk aan het opruimen van de koelkast: elke dag kost te veel tijd, nooit opruimen is te weinig, dus je spreekt een vaste ronde af. Het echte werk is wat je daarna weggooit en aanvult.',
           ],
           ask: [
             'r3',
@@ -3501,7 +3501,7 @@ export default {
           ],
           ask: [
             'r1',
-            'r5',
+            'r0',
           ],
         },
         {
@@ -3514,7 +3514,7 @@ export default {
             'Een signaal werkt alleen als mensen het vertrouwen. Bij veel vals alarm gaan ze het negeren, en bij een alarm waar niemand op reageert stoppen ze met melden.',
           ],
           simpler: [
-            'Denk aan de vlag van een lijnrechter bij voetbal. Wie hem opsteekt, stopt het spel. Gaat de vlag vaak onterecht omhoog, dan luistert niemand meer. Dan heeft het signaal geen waarde.',
+            'Denk aan het fluitsignaal van een scheidsrechter bij voetbal. Zodra het klinkt, stopt het spel. Klinkt het vaak onterecht, dan luistert niemand meer. Dan heeft het signaal geen waarde.',
           ],
           ask: [
             'r2',
@@ -3530,7 +3530,7 @@ export default {
             'Wie alles op een vel moet krijgen, moet kiezen wat ertoe doet. Dat dwingt tot helder denken en maakt het gesprek erover makkelijk.',
           ],
           simpler: [
-            'Denk aan een metrokaart op één groot vel. Alles wat je nodig hebt staat erop, en de details zijn weggelaten. Door het kleine formaat blijft alleen over wat ertoe doet.',
+            'Denk aan een metrokaart op een groot vel. Alles wat je nodig hebt staat erop, en de details zijn weggelaten. Door het kleine formaat blijft alleen over wat ertoe doet.',
           ],
           ask: [
             'r3',
@@ -3555,7 +3555,7 @@ export default {
             reveal: 'De 80 routinewijzigingen worden standaardwijzigingen: vooraf goedgekeurd met een vaste procedure en een vaste weg terug, zonder overleg. Dat is twee derde van de wijzigingen. De 30 normale wijzigingen worden beoordeeld door een collega in het team, met de pipeline als bewijs. De CAB houdt de 10 OT-wijzigingen en heeft daar nu echt tijd voor. Elke maand kijk je naar het faalpercentage per soort; stijgt het bij de standaardwijzigingen, dan stel je de procedure bij, net als een A3-cyclus.',
           },
           ask: [
-            'r0',
+            'r5',
           ],
         },
       ],

@@ -30,7 +30,7 @@ export default {
             'Whoever builds wants change; whoever runs wants calm. While they are separate teams, one team passes the risk on to the other. A team that builds and runs feels for itself what its choices cost.',
           ],
           simpler: [
-            'Picture a bike shop where one employee designs bikes and another handles every complaint about flat tyres. The designer never hears that the tyre is too thin. If the same person designs and repairs, the design changes quickly.',
+            'Picture a bike shop where an employee designs bikes and a colleague handles every complaint about broken chains. The designer never hears that the chain is too weak. If the same person designs and repairs, the design changes quickly.',
           ],
           ask: [
             'r3',
@@ -65,7 +65,7 @@ export default {
             'Think of the baggage belt at an airport: the suitcase is weighed, scanned and only then loaded on the plane. If a step fails, the belt stops and the suitcase does not go on.',
           ],
           ask: [
-            'r2',
+            'r0',
             'r5',
           ],
         },
@@ -97,7 +97,7 @@ export default {
             text: 'A dairy plant has its supplier make a small change to the label software: the best-before date must be in a larger font. This is how that change runs through the pipeline.\n\n09:00 The developer makes a commit with the note “larger date on label”. 09:01 The pipeline starts: the build takes 3 minutes. 09:04 The automated tests run for 8 minutes and check, among other things, that the date is still in the right format. 09:12 The artefact, version 4.7.1, is stored. 09:15 It is on the test environment; the quality department prints a test label.\n\nTotal: 15 minutes from commit to test environment, without a single manual step.',
           },
           ask: [
-            'r0',
+            'r2',
           ],
         },
       ],
@@ -255,10 +255,11 @@ export default {
           ],
           simpler: [
             'Think of the test button on a smoke detector: you press it and a fixed sound shows that it still works. An automated test is such a button for software, except the pipeline presses it by itself on every change.',
-            'Think of a pram you check before lending it out. Testing the brake takes a second. Whether brake and wheel work together takes a bit more time, because you must let the pram roll a little way.',
+            'Think of a pram you check before lending it out. Testing the brake is quick. Whether brake and wheel work together takes a bit more time, because you must let the pram roll a little way.',
           ],
           ask: [
             'r1',
+            'r0',
           ],
         },
         {
@@ -279,7 +280,6 @@ export default {
           },
           ask: [
             'r2',
-            'r0',
             'r4',
           ],
         },
@@ -360,7 +360,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the kinds of test in order from fastest to slowest.',
+          q: 'Put the kinds of test in order from small to large: how much they check at once.',
           items: [
             'Unit test',
             'Integration test',
@@ -468,6 +468,7 @@ export default {
           ],
           ask: [
             'r4',
+            'r0',
           ],
         },
         {
@@ -496,7 +497,7 @@ export default {
             'The shorter a branch lives, the less others change in the meantime and the smaller the chance of a conflict. A code freeze is needed when merging feels scary; with short branches it does not.',
           ],
           simpler: [
-            'Think of a slip road onto the motorway: cars merge calmly one after another between the other traffic. If they all wait until the end of the day and then drive on together, it jams up.',
+            'Think of a slip road onto the motorway: cars merge calmly between the other traffic. If they all wait until the end of the day and then drive on together, it jams up.',
           ],
           ask: [
             'r2',
@@ -522,7 +523,6 @@ export default {
           },
           ask: [
             'r3',
-            'r0',
           ],
         },
         {
@@ -719,7 +719,7 @@ export default {
             'A machine that runs is making product. If the controls change in the middle of a run, quality or safety can be put at risk. A window puts the update at a moment when there is nothing to spoil.',
           ],
           simpler: [
-            'Think of a motorway being resurfaced: that happens at night or at the weekend, when traffic is light. The new layer is ready beforehand, but is only laid once the road is closed.',
+            'Think of a railway track being renewed: that happens at night or at the weekend, when no trains run. The new rails are ready beforehand, but are only laid once the line is closed.',
           ],
           ask: [
             'r1',
@@ -784,15 +784,15 @@ export default {
       said: 'What you hear from an OT engineer: “Here a PLC update goes to the machine on a laptop, and the latest version is on Henk’s USB stick.”',
       recall: [
         {
-          q: 'A colleague says you do continuous deployment. What happens to a version that passes all tests?',
+          q: 'A team lets every version that passes all tests go live without a button or a decision. What is that way of working called?',
           options: [
-            'Every version can go live, but a person picks the moment',
-            'Every version that passes all tests goes live by itself',
-            'Every version goes live in a fixed monthly window',
-            'Every version is built automatically, going live is manual',
+            'Continuous delivery',
+            'Continuous deployment',
+            'Continuous integration',
+            'Going live by hand in a fixed window',
           ],
-          answer: 'Every version that passes all tests goes live by itself',
-          why: 'In continuous delivery the version is ready and a person chooses the moment; in continuous deployment there is no button.',
+          answer: 'Continuous deployment',
+          why: 'In continuous deployment there is no button; in continuous delivery the version is ready and a person chooses the moment.',
         },
         {
           q: 'A factory puts office software live automatically, but not the PLC code of a machine. Why does continuous deployment rarely fit that PLC code?',
@@ -919,15 +919,15 @@ export default {
       title: 'DORA: the four key metrics',
       pre: [
         {
-          q: 'An IT manager says: “If we deliver faster, more will go wrong.” What did the DORA research find about speed and stability?',
+          q: 'An IT team only measures how often it deploys and so thinks it is a top team. What is missing from that picture?',
           options: [
-            'Speed usually comes at the cost of stability',
-            'Stability comes when a team first slows down for a while',
-            'The best teams are fast and stable, the two often go together',
-            'There is no link: teams pick their own balance',
+            'How many developers work in the team',
+            'How many lines of code the team writes a day',
+            'How often it goes wrong and how fast it recovers',
+            'How satisfied the team is with its own work',
           ],
-          answer: 'The best teams are fast and stable, the two often go together',
-          why: 'One of DORA’s best-known findings: teams that deliver often and in small steps also have fewer and shorter outages.',
+          answer: 'How often it goes wrong and how fast it recovers',
+          why: 'Delivering often says nothing about the quality of what is delivered. DORA therefore adds measures of stability next to speed: how often it goes wrong and how fast it recovers.',
         },
       ],
       parts: [
@@ -941,7 +941,7 @@ export default {
             'Without research you do not know which ways of working really go with good results. Every year DORA asks many teams how they work and what they deliver, and looks for what goes together.',
           ],
           simpler: [
-            'Think of an allotment society that asks all its members every year how they look after their tomatoes and how much they harvest. After some years you see which habits go with a good harvest. The yearly overview is the report.',
+            'Think of a beekeepers’ society that asks all its members every year how they look after their hives and how much honey they harvest. After some years you see which habits go with a good harvest. The yearly overview is the report.',
           ],
           ask: [
             'r4',
@@ -957,7 +957,7 @@ export default {
             'Speed shows how often and how quickly value reaches users. Lead time starts at the commit, because the team controls that part of the chain itself.',
           ],
           simpler: [
-            'Think of a delivery service: how often does a van leave each day, and how much time passes between loading and handing over? The first is the frequency, the second the lead time.',
+            'Think of a delivery service: how often does a van leave each day, and how much time passes between loading and handing over? The former is the frequency, the latter the lead time.',
           ],
           ask: [
             'r1',
@@ -973,10 +973,11 @@ export default {
             'A fast delivery is worth little if it often breaks or stays broken long. The fail rate counts how often it goes wrong, the recovery time how long it takes before it works again.',
           ],
           simpler: [
-            'Think of a lift in a block of flats: how often does it stop, and how long does the engineer need to get it going again? The first says how often, the second how long.',
+            'Think of a lift in a block of flats: how often does it stop, and how long does the engineer need to get it going again? The former says how often, the latter how long.',
           ],
           ask: [
             'r2',
+            'r0',
           ],
         },
         {
@@ -1011,7 +1012,7 @@ export default {
             'A rare, big deployment contains many changes at once. That makes a fault hard to find and recovery slow. Whoever counts nothing does not see this.',
           ],
           simpler: [
-            'Think of a gardener who trims the hedge only once a year: that is a drastic job and a wrong cut only shows once everything is trimmed. Trimming often keeps every cut small.',
+            'Think of a gardener who trims the hedge only rarely: that is a drastic job and a wrong cut only shows once everything is trimmed. Trimming often keeps every cut small.',
           ],
           example: {
             kind: 'worked',
@@ -1024,7 +1025,6 @@ export default {
             },
           ],
           ask: [
-            'r0',
             'r5',
           ],
         },
@@ -1190,6 +1190,7 @@ export default {
           ],
           ask: [
             'r4',
+            'r0',
           ],
         },
         {
@@ -1210,7 +1211,6 @@ export default {
           },
           ask: [
             'r1',
-            'r0',
           ],
         },
         {
@@ -1424,7 +1424,7 @@ export default {
           id: 'elite',
           title: 'Elite and low in 2023',
           teach: [
-            'The 2023 report gave for the elite group, about 18% of participants: deploying on demand, often several times a day; change lead time under a day; change fail rate around 5%; recovery within an hour.\n\nThe lowest group, about 17%: deploying between once a week and once a month, recovery in one to six months, and a change fail rate that came out at 64% that year.',
+            'The 2023 report gave for the elite group, about 18% of participants: deploying on demand, often several times a day; change lead time under a day; change fail rate around 5%; recovery within an hour.\n\nThe lowest group, about 18%: deploying between once a week and once a month, recovery in one to six months, and a change fail rate that came out at 64% that year.',
           ],
           why: [
             'The groups were formed by putting teams with similar scores together. That is why each group has a pattern of four figures that belong together.',
@@ -1446,7 +1446,7 @@ export default {
             'A survey asks people to estimate, and people do not all estimate the same way. That is why the figures are a direction. Reading your own systems gives real measurements.',
           ],
           simpler: [
-            'Think of a health survey where people report how much water they drink. It gives a picture, but not a measurement: one person rounds off, another forgets a glass. A smart bottle that counts every sip would know.',
+            'Think of a health survey where people report how much water they drink. It gives a picture, but not a measurement: somebody rounds off, somebody else forgets a glass. A smart bottle that counts every sip would know.',
           ],
           ask: [
             'r2',
@@ -1462,7 +1462,7 @@ export default {
             'Delivering fast says something about the team’s work, reliability something about what users of the service notice. The first can be high while the second disappoints.',
           ],
           simpler: [
-            'Think of a city bus that leaves the depot on time every morning but breaks down on the way. The departure says how well the service starts, not how the passengers arrive.',
+            'Think of a taxi that leaves its stand on time every morning but breaks down on the way. The departure says how well the service starts, not how the passengers arrive.',
           ],
           ask: [
             'r3',
@@ -1702,13 +1702,13 @@ export default {
           id: 'jcurve',
           title: 'The J-curve',
           teach: [
-            'Don’t expect a straight line up. DORA described the J-curve in its 2018 report: with a change, such as automating tests, the numbers first get worse, because the team is learning and clearing old work. Only after that do they rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip.',
+            'Don’t expect a straight line up. DORA describes the J-curve: with a change, such as automating tests, the numbers first get worse, because the team is learning and clearing old work. Only after that do they rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip.',
           ],
           why: [
             'A new way of working first costs time and attention while the old work carries on. That is why performance dips before it rises. Stop in the dip and you have paid the cost without the gain.',
           ],
           simpler: [
-            'Think of an orchestra rehearsing a new piece: at first it sounds worse than the familiar piece, because everybody is still searching. Only after enough rehearsal does it sound better than ever.',
+            'Think of an orchestra rehearsing a new piece: in the beginning it sounds worse than the familiar piece, because everybody is still searching. Only after enough rehearsal does it sound better than ever.',
           ],
           ask: [
             'r2',
@@ -1744,11 +1744,11 @@ export default {
           q: 'A team talks about the capabilities of DORA. What does DORA mean by that?',
           options: [
             'The four or five metrics DORA reports yearly',
-            'Practices such as test automation that improve the metrics',
+            'Practices like test automation that improve metrics',
             'The targets that are set per team in a bonus',
             'The skills a developer needs to get a job',
           ],
-          answer: 'Practices such as test automation that improve the metrics',
+          answer: 'Practices like test automation that improve metrics',
           why: 'The metrics are the outcome; the capabilities are what you work on.',
         },
         {
@@ -1917,7 +1917,7 @@ export default {
             'The same code behaves differently with different settings, such as another database address or another printer. If environments drift apart, you test something on acceptance other than what runs in production.',
           ],
           simpler: [
-            'Think of the same radio in two homes: in one home it works perfectly, in the other it crackles, because the socket and the aerial are different. The radio did not change, the surroundings did.',
+            'Think of the same radio in different homes: at yours it works perfectly, at a neighbour’s it crackles, because the socket and the aerial are different. The radio did not change, the surroundings did.',
           ],
           ask: [
             'r2',
@@ -2123,7 +2123,7 @@ export default {
           ],
           simpler: [
             'Think of a shop that puts in new shelves on Tuesday but opens the curtains only on Saturday. Putting them in is getting ready, opening the curtains is the moment customers see it.',
-            'Think of a light switch in a house where the lamps already hang: the lamp is there, the switch decides whether it burns. You can turn on the light in one room without the rest of the house.',
+            'Think of a light switch in a house where the lamps already hang: the lamp is there, the switch decides whether it burns. You can turn on the light in a room without the rest of the house.',
           ],
           example: {
             kind: 'worked',
@@ -2176,7 +2176,7 @@ export default {
             'Each flag doubles the number of paths that can occur in theory. The number of combinations then grows faster than anybody can test, and old flags keep causing surprises.',
           ],
           simpler: [
-            'Think of a shed full of power strips, each with its own switch. With a few you keep track, but with dozens nobody knows which switch runs which device, and a forgotten switch causes surprises.',
+            'Think of a shed full of power strips, each with its own switch. With little you keep track, but with many nobody knows which switch runs which device, and a forgotten switch causes surprises.',
           ],
           ask: [
             'r0',
@@ -2257,13 +2257,13 @@ export default {
             'A flag is an extra path in the code that has to be tested',
             'With a flag you need not test the new code',
             'Temporary flags should get an end date',
-            'Building a flag system yourself is better than buying a tool when there are dozens of flags',
+            'With dozens of flags you need not track who switched which flag',
           ],
           answers: [
             'A flag is an extra path in the code that has to be tested',
             'Temporary flags should get an end date',
           ],
-          why: 'A flag is an extra path and temporary flags should go. With dozens of flags you want to see who switched which flag when, and a tool gives you that.',
+          why: 'A flag is an extra path and temporary flags should go. With dozens of flags you want to see who switched which flag when, and you have to keep track of that.',
         },
       ],
       situation: {
@@ -2340,7 +2340,7 @@ export default {
             'The bigger the part that gets the new version at the same time, the more people notice a fault. Each strategy is a way to keep that part small or the way back short.',
           ],
           simpler: [
-            'Think of a firebreak in a forest: if a fire starts, the damage stays limited to the stretch behind the break. The break decides how big the damage can get.',
+            'Think of a firebreak in a forest: if a fire starts, the damage stays limited to the stretch where it started. The break decides how big the damage can get.',
           ],
           ask: [
             'r2',
@@ -2356,7 +2356,7 @@ export default {
             'With two environments side by side the old version stays intact. Switching back then only means sending the traffic to the old side again.',
           ],
           simpler: [
-            'Think of a theatre with a spare hall next door: in one hall the play runs, in the other the new set is built and tried out. When it is ready the audience moves to the other hall. If it goes wrong, they walk back.',
+            'Think of a farmer with a spare meadow next to the meadow where the cows graze: on the spare meadow new grass is sown and checked. When it is good, the cows move over. If it still goes wrong, they walk back.',
           ],
           ask: [
             'r1',
@@ -2372,7 +2372,7 @@ export default {
             'A small group notices a fault first and takes the blow before everybody suffers. That way you discover a problem while the damage is still small, provided you watch closely.',
           ],
           simpler: [
-            'Think of new paving tiles that are first tried out in one street. If the neighbourhood notices they get slippery in the rain, the damage is small and the rest of the town is spared.',
+            'Think of new paving tiles that are laid as a trial in part of the town. If the neighbourhood notices they get slippery in the rain, the damage is small and the rest of the town is spared.',
           ],
           ask: [
             'r0',
@@ -2389,7 +2389,7 @@ export default {
             'By replacing servers after each other there is never a moment when everything is down at once, and you need no double equipment. It does take time, and rolling back also goes step by step.',
           ],
           simpler: [
-            'Think of replacing the lamps in a corridor: you swap them in turn, so the corridor is never completely dark. You need no spare corridor, but it takes longer than doing everything at once.',
+            'Think of replacing the mattresses in a hotel: you do it room by room, so the hotel never has to close completely. You need no spare hotel, but it takes longer than closing every room at once.',
           ],
           ask: [
             'r4',
@@ -2682,9 +2682,9 @@ export default {
           q: 'A team writes a rollback plan for an MES go-live. What belongs in it?',
           options: [
             'Who decides, on which signal, how long it takes and who does it',
-            'The cost of the update and who pays for it',
-            'The list of changes and who tests them',
-            'The list of database users and their rights',
+            'The total cost of the update and who has to pay for it',
+            'The list of new features and who is going to test them',
+            'The list of database users and the rights they have',
           ],
           answer: 'Who decides, on which signal, how long it takes and who does it',
           why: 'During an outage there is no time to work that out. Recording and practising beforehand saves precious minutes.',
@@ -2807,7 +2807,7 @@ export default {
             'ITIL is a collection of proven ways of working to keep IT running reliably. It is about shared words, so that everybody means the same by incident, problem and change.',
           ],
           simpler: [
-            'Think of a cycling route map with proven routes. You do not learn it by heart, you open it when you look for a way. It helps mostly because everybody calls the places by the same name.',
+            'Think of a cookbook with tried recipes. You do not learn it by heart, you open it when you look for something. It helps mostly because everybody calls the dishes by the same name.',
           ],
           ask: [
             'r4',
@@ -2921,7 +2921,7 @@ export default {
             'Because many incidents come from a change',
             'Because ITIL literally prescribes that question as the first step',
             'Because users like to know that',
-            'Because changes are in a logbook',
+            'Because the service desk can then point out who is to blame',
           ],
           answer: 'Because many incidents come from a change',
           why: 'A new version, driver or setting is often the direct cause. That is why an overview of changes is so valuable.',
@@ -2947,15 +2947,15 @@ export default {
           pairs: [
             [
               'Incident',
-              'The link does not respond and the line waits',
+              'The MES does not respond and the line waits',
             ],
             [
               'Problem',
-              'Why the link keeps failing at the same moment',
+              'Why the MES keeps freezing around the same moment',
             ],
             [
               'Change',
-              'Installing a new version of a printer driver',
+              'Changing a firewall rule',
             ],
           ],
           why: 'An incident is the outage itself, a problem the cause behind it, and a change something you add, modify or remove.',
@@ -3168,7 +3168,7 @@ export default {
           kind: 'all',
           q: 'What do you check in an availability percentage in an SLA? Pick all the right answers.',
           options: [
-            'Whether the supplier has a well-known name',
+            'That 99.9% sounds nearly perfect, so no more explanation is needed',
             'Over which period it is measured, a month or a year',
             'Whether the percentage is written with many digits after the point',
             'Whether planned maintenance counts as downtime',
@@ -3274,7 +3274,7 @@ export default {
             'Whoever expects punishment reports less and tells less. Whoever examines the circumstances hears what really happened and can improve the system.',
           ],
           simpler: [
-            'Think of a cyclist who falls in a pothole in the cycle path. You ask why the hole is there and not why the cyclist did not look better. That way the path becomes safe for everybody.',
+            'Think of a staircase where people keep slipping. You ask why the stairs are slippery and not why somebody did not watch out better. That way the stairs become safe for everybody.',
           ],
           ask: [
             'r1',
@@ -3328,7 +3328,7 @@ export default {
             'A review for every outage costs too much time, with only the biggest you miss patterns. A good analysis only changes something when the actions are really carried out.',
           ],
           simpler: [
-            'Think of the inspection of a car: inspecting daily costs too much, never inspecting is too little, so you agree a fixed interval. The real work is the repair that follows.',
+            'Think of cleaning out the fridge: doing it daily costs too much time, never doing it is too little, so you agree a fixed round. The real work is what you throw away and restock afterwards.',
           ],
           ask: [
             'r3',
@@ -3501,7 +3501,7 @@ export default {
           ],
           ask: [
             'r1',
-            'r5',
+            'r0',
           ],
         },
         {
@@ -3514,7 +3514,7 @@ export default {
             'A signal only works when people trust it. With many false alarms they start to ignore it, and with an alarm nobody responds to they stop reporting.',
           ],
           simpler: [
-            'Think of a linesman’s flag in football. Whoever raises it stops the game. If the flag goes up wrongly all the time, nobody listens any more. Then the signal is worth nothing.',
+            'Think of a referee’s whistle in football. As soon as it sounds, the game stops. If it sounds wrongly all the time, nobody listens any more. Then the signal is worth nothing.',
           ],
           ask: [
             'r2',
@@ -3530,7 +3530,7 @@ export default {
             'Whoever has to fit everything on one sheet must choose what matters. That forces clear thinking and makes the conversation about it easy.',
           ],
           simpler: [
-            'Think of a metro map on one large sheet. Everything you need is on it, and the details are left out. The small format leaves only what matters.',
+            'Think of a metro map on a large sheet. Everything you need is on it, and the details are left out. The small format leaves only what matters.',
           ],
           ask: [
             'r3',
@@ -3555,7 +3555,7 @@ export default {
             reveal: 'The 80 routine changes become standard changes: pre-approved with a fixed procedure and a fixed way back, without a meeting. That is two thirds of the changes. The 30 normal changes are reviewed by a colleague in the team, with the pipeline as evidence. The CAB keeps the 10 OT changes and now really has time for them. Every month you look at the change fail rate per kind; if it rises for the standard changes, you adjust the procedure, just like an A3 cycle.',
           },
           ask: [
-            'r0',
+            'r5',
           ],
         },
       ],
