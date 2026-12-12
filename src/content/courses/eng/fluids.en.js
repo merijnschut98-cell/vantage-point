@@ -21,6 +21,12 @@ export default {
           teach: [
             'Liquids flow from high to low pressure. A pump makes the pressure; pipes, bends, valves, filters and heat exchangers (units that pass heat from one liquid to another) use it up through friction.\n\nPump people talk in head: the height in metres to which the pump could lift the liquid. 10 m of water is about 1 bar. A centrifugal pump, one with a spinning wheel inside, gives the same head with any thin liquid; the pressure that head gives scales with density, the mass per m³.',
           ],
+          why: [
+            'Liquid seeks lower pressure, so the pump builds pressure at the start and friction takes it away. A column of liquid presses down with its weight, so pressure can also be given as a height in metres.',
+          ],
+          simpler: [
+            'Think of a water tower above a village. The higher the water stands, the harder it comes out of the tap. That is why pump people say a pump can lift liquid so many metres, instead of giving so much pressure. On the way through the pipes some of that push is lost.',
+          ],
           ask: ['r1', 'r2'],
         },
         {
@@ -28,6 +34,12 @@ export default {
           title: 'Pressure drop and flow',
           teach: [
             'The pressure drop is the pressure lost to friction between two points. In turbulent flow, the swirling flow found in most process pipes, it rises roughly with the velocity squared. Double the flow in the same pipe and the drop roughly quadruples.\n\nThat is why pushing more through an existing line often fails: the pump can’t deliver the extra pressure. One pipe size larger lowers the velocity, and the drop falls sharply.',
+          ],
+          why: [
+            'In turbulent flow the liquid swirls against the wall and against itself. More speed means more liquid colliding every second, and each collision is also harder, so the friction grows with the square.',
+          ],
+          simpler: [
+            'Think of a busy corridor after a concert. When everyone walks faster, people bump into each other and the walls more often and harder, and it takes much more effort to get ahead. A wider corridor gives everyone more room, so it is much calmer there.',
           ],
           ask: ['r0'],
         },
@@ -37,6 +49,12 @@ export default {
           teach: [
             'Velocity = flow / pipe cross-section, the area of the inside circle. Typical design velocities for water-like liquids are 1 to 3 m/s. Above that, erosion (the liquid wearing the pipe away), noise and pressure drop climb; below it, solids may settle.\n\nPipe size is given as DN, the nominal diameter in mm: DN50 is roughly 50 mm inside. The real bore depends on the wall thickness, so ask for it when the numbers get tight.',
           ],
+          why: [
+            'The same amount of liquid has to pass through less cross-section, so it moves faster. Fast liquid scours and makes noise; slow liquid can no longer carry its solid particles, which then sink to the bottom.',
+          ],
+          simpler: [
+            'Think of a stream. Where it is wide, it flows slowly and the sand stays on the bed. Where it narrows, it flows fast and scours away the bank. A pipe therefore gets a size in the middle: not too narrow, not too wide.',
+          ],
           ask: ['r4'],
         },
         {
@@ -45,6 +63,12 @@ export default {
           teach: [
             'Slow, thick flow is laminar: layers slide smoothly past each other, fastest in the centre. Most flows of thin liquids are turbulent.\n\nThe Reynolds number tells which: density × velocity × diameter / viscosity (how thick the liquid is). Below about 2,300 the flow is laminar, above about 4,000 turbulent. Water at 1.4 m/s in a 50 mm pipe gives about 70,000; a thick syrup in the same pipe can drop below 100. Turbulence mixes and transfers heat well; laminar flow heats up slowly.',
           ],
+          why: [
+            'Stickiness damps every disturbance, so a slow or thick liquid stays in neat layers. At high speed the tendency to keep moving straight on wins and small disturbances turn into eddies. The Reynolds number weighs the two against each other.',
+          ],
+          simpler: [
+            'Honey dripping off a spoon flows in smooth layers: its thickness damps every unrest. Water tumbling down as a waterfall swirls and splashes, because it is too fast to stay calm. That swirling mixes everything, the heat included.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -52,6 +76,12 @@ export default {
           title: 'Fittings, filters and pipe choice',
           teach: [
             'In practice every bend, valve and filter adds its own pressure drop; engineers count each as a length of straight pipe that loses the same. A clogged strainer, a coarse filter that catches debris, can lose several times the pressure of a clean one.\n\nExperts argue over pipe size: a bigger pipe costs more to buy, a smaller one costs pumping energy for twenty years. A sharp question when a line won’t deliver: “What is the pressure before and after each filter and valve, right now?”',
+          ],
+          why: [
+            'Where the flow turns or has to squeeze through a narrowing, it breaks away from the wall and swirls. That costs energy just like friction. A clogged filter forces everything through a smaller opening, so the loss grows there.',
+          ],
+          simpler: [
+            'Think of a motorway. On the straight stretch everyone drives smoothly on. At a sharp bend or where lanes merge, cars brake and speed up again, and that costs time and fuel. A pipe with bends and filters loses pressure in the same way.',
           ],
           example: {
             kind: 'worked',
@@ -154,13 +184,25 @@ export default {
           teach: [
             'Engineers calculate pipe friction with the Darcy–Weisbach equation: pressure drop = f × (L / D) × ρ × v² / 2. L is the pipe length, D the inside diameter, ρ (rho) the density and v the velocity.\n\nThe last part, ρ × v² / 2, is the velocity head expressed as pressure: for water at 2 m/s it is 2,000 Pa, 0.02 bar. Twice the length doubles the drop; twice the velocity makes it four times larger.',
           ],
+          why: [
+            'Every bit of pipe rubs the same, so more length simply adds up. A narrower pipe has more wall for each litre of liquid, hence L divided by D. Speed enters squared, because more liquid hits the wall harder.',
+          ],
+          simpler: [
+            'Think of a cyclist riding into the wind. Every kilometre costs the same effort, so a longer stretch costs more. But whoever pedals faster feels the wind much more strongly: the resistance grows faster than the speed itself.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'factor',
           title: 'Friction factor and the Moody chart',
           teach: [
-            'f is the friction factor, a number without units. It depends on two things: the Reynolds number from the previous lesson, and the roughness of the wall compared with the diameter.\n\nIn laminar flow it is simply 64 / Reynolds number. In turbulent flow engineers read it from the Moody chart, published by Lewis Moody in 1944: a graph of f against the Reynolds number, with one curve for each relative roughness. For commercial steel pipes in turbulent water flow, f is typically 0.015 to 0.03.',
+            'f is the friction factor, a number without units. It depends on two things: the Reynolds number (the measure of laminar or turbulent) and the roughness of the wall compared with the diameter.\n\nIn laminar flow it is simply 64 / Reynolds number. In turbulent flow engineers read it from the Moody chart, published by Lewis Moody in 1944: a graph of f against the Reynolds number, with one curve for each relative roughness. For commercial steel pipes in turbulent water flow, f is typically 0.015 to 0.03.',
+          ],
+          why: [
+            'The bigger the bumps on the wall compared with the pipe, the more eddies behind them and the bigger f. In laminar flow the layers glide past the bumps, so only the stickiness counts, through Reynolds.',
+          ],
+          simpler: [
+            'A skater on smooth ice glides far; on rough, grainy ice you keep catching. The bigger the bumps compared with the skate, the more resistance. The Moody chart is a map that tells how much resistance to expect at which speed and which roughness.',
           ],
           ask: ['r1', 'r2', 'c0'],
         },
@@ -170,6 +212,12 @@ export default {
           teach: [
             'Roughness is the height of the bumps on the inside wall. New drawn stainless steel, as in food plants, is about 0.0015 mm; new commercial carbon steel about 0.045 mm. Rust and scale make old pipes far rougher and also narrow the bore.\n\nThat is the classic slow loss: the same pump delivers a bit less every year, and nobody notices until a new user is added.',
           ],
+          why: [
+            'Rust and scale are bumps on the wall that the flow swirls away from. The scale layer also makes the pipe narrower, so the same liquid has to move faster, and speed counts squared.',
+          ],
+          simpler: [
+            'Think of a drain that has not been cleaned for years. A crust of soap and grease sits on the wall. The hole is narrower and the wall is rough, so the water runs away with difficulty. Nobody sees it happen, until the sink stays full.',
+          ],
           ask: ['r4'],
         },
         {
@@ -177,6 +225,12 @@ export default {
           title: 'Bends, valves and strainers',
           teach: [
             'Bends, tees, valves and strainers add a minor loss: K × ρ × v² / 2, with K a number per fitting from tables. An open gate valve has K of about 0.2; a 90° elbow roughly 0.2 to 1.5, depending on its type and size; a fully open globe valve, where the flow turns through a seat, around 5 to 10.\n\nIn a compact plant with many fittings, the minor losses can be as large as the straight pipe.',
+          ],
+          why: [
+            'A bend or seat forces the flow to change direction. The liquid then breaks away from the wall and forms an eddy, which loses its energy as heat. The sharper the detour, the bigger K.',
+          ],
+          simpler: [
+            'Think of a shopping trolley in a supermarket. In a straight aisle it rolls smoothly. At every sharp corner you have to slow down and steer, and at a narrow gate you have to zigzag. The sharper the turn, the more speed you lose.',
           ],
           example: {
             kind: 'worked',
@@ -190,16 +244,22 @@ export default {
           teach: [
             'Experts know these numbers are estimates. Fluid mechanics textbooks treat friction factors from the Moody chart as good to roughly 15%, and real roughness after ten years is a guess.\n\nSo a calculated pressure drop is a starting point, not a fact. When a line underperforms, a measured drop beats any calculation. A sharp question: “Is that pressure drop calculated, or did someone measure it at this flow?”',
           ],
+          why: [
+            'The friction factor comes from tests with neat pipes, while real pipes each have their own roughness, welds and scale. A measurement picks up all those deviations in one go.',
+          ],
+          simpler: [
+            'A route planner estimates the travel time from the length and the type of road. But the real trip depends on roadworks, rain and bridges that are open. Whoever really wants to know how long it takes drives the stretch with a stopwatch.',
+          ],
           ask: ['r5'],
         },
       ],
       said: 'What engineers say: “Half the pressure drop in that skid is fittings. Before you buy a bigger pump, count the elbows and look at that globe valve.”',
       recall: [
         {
-          q: 'Water flows through a pipe and the velocity doubles, with the same pipe and the same friction factor. What happens to the friction pressure drop?',
-          options: ['It doubles', 'It becomes four times larger', 'It becomes eight times larger', 'It rises by half'],
-          answer: 'It becomes four times larger',
-          why: 'The pressure drop contains v², so a doubled velocity makes it four times larger. Doubling the length would only double it.',
+          q: 'Two pipes have the same diameter, the same friction factor and the same velocity, but one is twice as long. What is the difference in friction pressure drop?',
+          options: ['They are equal, because the velocity is the same', 'The longer pipe has twice the pressure drop', 'The longer pipe has four times the pressure drop', 'The longer pipe has a quarter more pressure drop'],
+          answer: 'The longer pipe has twice the pressure drop',
+          why: 'In the equation L stands alone in the numerator and nothing else changes, so twice the length gives twice the drop. The factor four belongs to the velocity, which is squared.',
         },
         {
           q: 'A glucose syrup flows laminar through a pipe. What does the friction factor f depend on then?',
@@ -229,8 +289,8 @@ export default {
         {
           q: 'A calculation gives 0.5 bar pressure drop for a line; a measurement at the same flow gives 0.9 bar. What is the best response?',
           kind: 'best',
-          options: ['Stay with the calculation: the Moody chart is accurate enough', 'Trust the measurement and find where the extra loss sits, for example in scale or a strainer', 'Take the average of the two, 0.7 bar, as the pressure drop', 'Order a bigger pump to cover the difference'],
-          answer: 'Trust the measurement and find where the extra loss sits, for example in scale or a strainer',
+          options: ['Stay with the calculation: the Moody chart is accurate enough', 'Trust the measurement and find where the extra loss sits', 'Take the average of the two, 0.7 bar, as the pressure drop', 'Order a bigger pump to cover the difference'],
+          answer: 'Trust the measurement and find where the extra loss sits',
           close: 'Take the average of the two, 0.7 bar, as the pressure drop',
           why: 'A measured drop beats any calculation: friction factors are estimates and the real roughness after years is a guess. A gap of nearly double points to a loss you can find and fix before you spend money on a pump.',
         },
@@ -284,7 +344,13 @@ export default {
           id: 'kv',
           title: 'Kv: the size of a valve',
           teach: [
-            'A control valve changes flow by adding pressure drop. It is the usual final element of a control loop (see Process engineering basics).\n\nValve size is given as the Kv value: the flow of water in m³ per hour through the open valve at a drop of 1 bar. For water, flow = Kv × √(pressure drop in bar); for other liquids divide the drop by the relative density first. Americans use Cv, in US gallons per minute at 1 psi: Cv ≈ 1.16 × Kv.',
+            'A control valve changes flow by adding pressure drop. It is the usual final element of a control loop: the part that carries out the controller’s signal.\n\nValve size is given as the Kv value: the flow of water in m³ per hour through the open valve at a drop of 1 bar. For water, flow = Kv × √(pressure drop in bar); for other liquids divide the drop by the relative density first. Americans use Cv, in US gallons per minute at 1 psi: Cv ≈ 1.16 × Kv.',
+          ],
+          why: [
+            'A valve narrows the passage, and the liquid squeezes through that narrowing at a higher speed, which costs pressure. Kv measures how roomy the passage is: a bigger Kv needs less pressure drop for the same flow.',
+          ],
+          simpler: [
+            'Think of the entrance of a festival. If the gate is wide, many people walk through smoothly without a crush. If it is narrow, they have to push to get the same stream through. Kv says how wide the gate is.',
           ],
           ask: ['r0'],
         },
@@ -294,6 +360,12 @@ export default {
           teach: [
             'Valve authority is the share of the circuit’s pressure drop that the valve takes. Too little and the valve hardly changes the flow until it is almost shut; designers often aim for roughly 0.3 to 0.5.\n\nBut every bar in a valve is pump energy burned. A DOE and Hydraulic Institute sourcebook notes that many control valves normally run less than 50% open: a sign of oversizing. A valve that lives below 20% or above 80% open is worth a look.',
           ],
+          why: [
+            'A valve only steers the flow when it carries a good share of the pressure drop; otherwise the rest of the circuit decides. An oversized valve therefore has to be nearly shut and throttles pump pressure away.',
+          ],
+          simpler: [
+            'Think of an amplifier that is far too powerful for the room. You turn the volume knob only a little and it is already loud, so fine adjustment hardly works. An oversized valve behaves like that: it sits nearly shut, and the pump supplies force that the valve immediately throttles away.',
+          ],
           ask: ['r4'],
         },
         {
@@ -301,6 +373,12 @@ export default {
           title: 'The pressure survey',
           teach: [
             'A pressure survey shows where the pressure goes. Measure, at the real flow, the pressure at pump suction and discharge and before and after each exchanger, strainer and valve. Compare each drop with its datasheet.\n\nYou quickly find the surprise: a strainer losing 1.2 bar where 0.3 is normal, a control valve burning 3 bar, a heat exchanger fouled shut.',
+          ],
+          why: [
+            'Pressure gets used up along the way in every component, and you only see those losses if you measure them separately. The difference between two measuring points is exactly what the component in between eats.',
+          ],
+          simpler: [
+            'Think of your pay that is gone long before it should be. Only when you go through your bank statement do you see which items swallowed it: a subscription here, an expensive dinner there. A pressure survey is that statement for the pump’s pressure.',
           ],
           example: {
             kind: 'faded',
@@ -317,6 +395,14 @@ export default {
             'A pressure surge, water hammer in a liquid line, follows a fast valve closure. The Joukowsky equation gives its size: rise = density × wave speed × change in velocity. In water-filled steel pipe the pressure wave travels at roughly 1,000 to 1,400 m/s; in plastic pipe much slower.\n\nStopping water at 1 m/s with a wave speed of 1,200 m/s gives a surge of about 12 bar. That bursts gaskets and shakes pipe supports loose.',
             'Against surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines.',
           ],
+          why: [
+            'Flowing liquid has mass and speed. When the valve closes, all that motion stops in an instant and the stop travels back as a pressure wave. Water is barely compressible, so the wave is fast and the peak high.',
+            'If you close the valve more slowly than the wave needs to travel there and back, the reflected wave arrives while the valve is open and the surge dies out. A surge vessel has a gas cushion that yields.',
+          ],
+          simpler: [
+            'Think of a long train that suddenly brakes hard. The front carriages stand still, but the rest keeps rolling and crashes into them, and that shock runs like a wave along the whole train. If the driver brakes gently, the carriages run up against each other softly.',
+            'Think of a bouncy castle that children fall onto: the air in it gives way and absorbs the blow, while a stone floor hits straight back. A surge vessel is such a cushion of gas for a pressure surge. A valve that closes slowly lets the flow run out gently.',
+          ],
           ask: ['r1', 'r3'],
         },
         {
@@ -324,6 +410,12 @@ export default {
           title: 'Valve or speed control',
           teach: [
             'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less. Many plants combine them: the drive sets the pressure, the valve trims.\n\nA sharp question: “What is this valve’s position and pressure drop at normal flow?”',
+          ],
+          why: [
+            'A valve throttles away pressure the pump first made, so the pump works as hard as ever. A frequency drive makes the pump itself produce less pressure. So speed control saves energy, while a valve controls faster and finer.',
+          ],
+          simpler: [
+            'Think of a vacuum cleaner on its top setting whose hose you pinch to get less suction. It gets weaker, but the motor races on and the consumption hardly falls. If you turn the setting lower, the motor itself works less hard.',
           ],
           ask: ['r5', 'c0'],
         },
@@ -357,7 +449,7 @@ export default {
         {
           q: 'Which statements about control valves in a cooling water circuit with a centrifugal pump are right? Choose all that apply.',
           kind: 'all',
-          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'Valve authority tells how fast the valve closes', 'A valve that lives at 85% open has been chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'The Kv value is the highest pressure the valve can take'],
+          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'Valve authority is the time the valve needs to close completely', 'A valve that lives at 85% open has been chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'The Kv value is the highest pressure at which the valve still works safely'],
           answers: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat'],
           why: 'The DOE sourcebook notes that many control valves normally run less than half open: a sign of oversizing. The drop across the valve is pump energy burned. Valve authority is the share of the circuit drop the valve takes, Kv is a flow rating, and a valve that is almost fully open is more likely too small than too large.',
         },
@@ -421,6 +513,12 @@ export default {
           teach: [
             'At the same flow the velocity scales with 1 / D², and Darcy–Weisbach divides v² by D once more. So the friction drop scales with about 1 / D⁵.\n\nOne size up, from an 80 to a 100 mm bore: the drop falls by two-thirds. In a worked example in the DOE and Hydraulic Institute pumping sourcebook, going from a 6-inch to an 8-inch pipe cut the yearly friction pumping cost by about four times.',
           ],
+          why: [
+            'A wider pipe wins on two fronts: the cross-section grows with the square of the diameter, so the speed drops, and friction counts that speed squared again. A little extra diameter therefore makes a big difference.',
+          ],
+          simpler: [
+            'Think of lemonade through a straw. If you take a straw that is only a little wider, drinking gets much easier: you suck less hard for the same sip. A pipe a size bigger works like that: the flow gets much more room.',
+          ],
           ask: ['r0'],
         },
         {
@@ -428,6 +526,12 @@ export default {
           title: 'The economic pipe diameter',
           teach: [
             'So pipe size is an economic choice. A bigger pipe costs more to buy, support and insulate; a smaller one costs pumping energy every hour for decades. The economic pipe diameter is where the two together are lowest: the lowest life-cycle cost.\n\nThe usual 1 to 3 m/s design velocities are a stand-in for that sum. When energy gets dearer, the optimum moves to bigger pipes and lower velocities.',
+          ],
+          why: [
+            'Purchase cost grows roughly with pipe size, while pumping cost falls with a high power of it. The lines cross: first a bit more diameter gains a lot, later extra steel costs more than it saves.',
+          ],
+          simpler: [
+            'An LED lamp costs more in the shop but uses much less power, so over the years it is cheaper. A lamp that is far more expensive and uses hardly less power no longer pays. With a pipe you look for the point where buying and using together are cheapest.',
           ],
           ask: ['r2', 'r5'],
         },
@@ -437,6 +541,12 @@ export default {
           teach: [
             'Friction power is the power a pipe takes: pressure drop in Pa × flow in m³ per second gives watts of hydraulic power. Divide by the efficiency from grid to water, often only 50 to 70%, to get electricity.\n\nExample: 0.5 bar extra at 100 m³ per hour is about 1.4 kW hydraulic, about 2.1 kW electric at 65%, some 17,000 kWh a year at 8,000 hours.',
           ],
+          why: [
+            'Power is force times speed: the pressure drop pushes against a volume that passes every second. What the pump delivers for that, the motor must draw from the grid through a chain of conversions that each lose something.',
+          ],
+          simpler: [
+            'Think of a wheelbarrow full of sand that you push up a slope. What you deliver depends on how heavy it is and how fast you walk. But your body has to eat more than that: your muscles get only a part of what is in your bread.',
+          ],
           ask: ['r1'],
         },
         {
@@ -445,6 +555,12 @@ export default {
           teach: [
             'Thick food products break the simple rules. Yoghurt, sauces and chocolate are often shear-thinning: they get thinner the faster they are sheared, so viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.\n\nSizing them needs rheology data, measurements of how thickness changes with shear, and usually positive displacement pumps.',
           ],
+          why: [
+            'In shear thinning, long particles line up when sheared faster and slide past each other more easily, so the thickness depends on the speed. In laminar flow only layers slide past each other, so the friction grows with the speed.',
+          ],
+          simpler: [
+            'Think of ketchup in a bottle: it stays put until you hit it or shake it hard, and then it suddenly flows easily. It is thin when you move it and thick when it lies still. That is why such stuff has no fixed thickness.',
+          ],
           ask: ['r3'],
         },
         {
@@ -452,6 +568,12 @@ export default {
           title: 'Relieving an existing line',
           teach: [
             'Experts in existing plants debate how to debottleneck a line. Replacing it with a bigger one stops production; a parallel line next to it splits the flow, and two equal lines each carry half, so the drop falls to about a quarter.\n\nTypical failure: a project picks the cheapest pipe and hands operations a pumping bill. A sharp question: “What does this line cost in pumping energy per year, compared with one size larger?”',
+          ],
+          why: [
+            'In parallel pipes the liquid moves slower, and because friction goes with the speed squared, the pressure drop falls far more than the flow per pipe. An extra pipe acts like a wider one, without tearing out the old.',
+          ],
+          simpler: [
+            'In a busy supermarket there is a queue at the till. Replacing the till with a faster one shuts the shop down. Opening an extra till next to the existing one splits the waiting people, and the queues at both get much shorter.',
           ],
           example: {
             kind: 'faded',
@@ -555,6 +677,12 @@ export default {
           teach: [
             'Two pump families. A centrifugal pump spins an impeller, a wheel with curved vanes, and flings the liquid outward. It is simple, cheap and ideal for thin liquids and large flows.\n\nIts flow drops as the pressure against it rises, and against a closed valve it just churns: pressure tops out, flow is zero, and the trapped liquid heats up.',
           ],
+          why: [
+            'The impeller gives the liquid speed and the casing turns it into pressure. With more back pressure, liquid slips back past the vanes, so the flow falls. Against a closed valve only churning is left.',
+          ],
+          simpler: [
+            'Turn the handle of a salad spinner. The lettuce flies to the outer wall and the water is flung out. If you press against that wall with your hand to hold the water back, less and less comes out, while the handle simply keeps turning.',
+          ],
           ask: ['r4'],
         },
         {
@@ -562,6 +690,12 @@ export default {
           title: 'The positive displacement pump',
           teach: [
             'A positive displacement pump (gear, lobe, screw, piston, diaphragm) pushes a fixed volume per turn, so its flow barely changes with pressure. It suits thick liquids, dosing and high pressures.\n\nBut against a closed valve the pressure climbs until something breaks. So it needs a relief valve: a spring-loaded valve that opens at a set pressure and sends the liquid back.',
+          ],
+          why: [
+            'A displacement pump traps a fixed volume and pushes it forward, whatever the back pressure. If the outlet is closed, the pressure rises until something gives way. A relief valve is the way out.',
+          ],
+          simpler: [
+            'Think of a syringe whose tip you hold shut. You push the plunger and it does not give way: the pressure in the syringe rises until something tears or pops off. A relief valve is a side channel that opens before that point, so the liquid can go back.',
           ],
           ask: ['r0'],
         },
@@ -571,6 +705,12 @@ export default {
           teach: [
             'A centrifugal pump has a pump curve: head against flow, high at low flow and falling as flow rises. The pipework has a system curve: static head (height difference and vessel pressure to overcome) plus friction, which grows with flow squared.\n\nWhere the two curves cross is the duty point: the flow and head you actually get. Change the pipework, and the duty point moves along the pump curve.',
           ],
+          why: [
+            'The pump gives less pressure the more flows through it, while the piping asks for more pressure the more must pass. Only where the two are equal is the flow in balance, and there the flow settles.',
+          ],
+          simpler: [
+            'Think of an electric scooter on a flat road. The faster it goes, the less the motor can still push and the more the wind pushes back. The scooter settles at the speed where both forces are equal. That is how a pump finds its flow in a piping system.',
+          ],
           ask: ['r1', 'r5'],
         },
         {
@@ -579,6 +719,12 @@ export default {
           teach: [
             'Every pump has a best efficiency point (BEP), the flow where it runs most efficiently and most smoothly. Running far from it, roughly below 70% or above 120% of the BEP flow, causes vibration, heating, and wear on the seals and bearings.\n\nThe mechanical seal, where the spinning shaft leaves the casing, is usually the first to go; vibration monitoring is in the module Maintenance. Many “bad pumps” are good pumps in the wrong place on their curve.',
           ],
+          why: [
+            'Impeller and casing are made for a particular flow pattern. At another flow the liquid hits the vanes in the wrong place and swirls away behind them, and that unrest shakes the shaft, bearings and seal.',
+          ],
+          simpler: [
+            'Runners have a pace at which they run most smoothly. Force the pace far above or below it, and the stride gets clumsy and knees and ankles wear faster. A pump has such a pace: the BEP.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -586,6 +732,12 @@ export default {
           title: 'Throttling and oversized pumps',
           teach: [
             'Throttling, closing a valve to cut the flow, moves the duty point by adding friction: it works, but burns energy across the valve. Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.\n\nWhy are so many pumps oversized? Each designer adds a safety margin on flow and head, and the margins stack up. A sharp question: “What are the real flow and head now, compared with the BEP?”',
+          ],
+          why: [
+            'Throttling changes nothing about what the pump makes: at the same speed it gives the same pressure. The valve destroys the surplus as heat in the liquid. Margins from every designer pile up into a pump that is too big.',
+          ],
+          simpler: [
+            'Think of a room where the heating is on full and you open a window because it gets too warm. It works, it gets cooler, but the heating keeps burning and the heat goes outside. Throttling is that open window.',
           ],
           example: {
             kind: 'worked',
@@ -610,7 +762,7 @@ export default {
         },
         {
           q: 'A pump must keep delivering the same flow, but now against twice the head. What happens to the hydraulic power it gives to the water?',
-          options: ['It stays the same, because the flow does not change', 'It becomes four times larger', 'It drops by half', 'It doubles, because power scales with the head'],
+          options: ['It stays the same, because the flow does not change', 'It becomes four times larger, because the head counts squared', 'It halves, because a higher head slows the pump down', 'It doubles, because power scales with the head'],
           answer: 'It doubles, because power scales with the head',
           why: 'Hydraulic power = density × g × flow × head. At the same flow and density the power doubles with the head: it is not a square.',
         },
@@ -623,8 +775,8 @@ export default {
         {
           q: 'Which statements about a centrifugal pump are right? Choose all that apply.',
           kind: 'all',
-          options: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'Its flow barely changes with pressure', 'It is simple and suits thin liquids and large flows', 'Against a closed valve it needs a relief valve'],
-          answers: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'It is simple and suits thin liquids and large flows'],
+          options: ['Its flow drops as the pressure against it rises', 'It flings the liquid outward with a turning impeller', 'Its flow barely changes with pressure', 'It is simple and suits thin liquids and large flows', 'Against a closed valve it needs a relief valve'],
+          answers: ['Its flow drops as the pressure against it rises', 'It flings the liquid outward with a turning impeller', 'It is simple and suits thin liquids and large flows'],
           why: 'A centrifugal pump flings the liquid outward, so its flow drops as the pressure against it rises, and against a closed valve the pressure does not climb further. A fixed flow and a relief valve belong to the positive displacement pump.',
         },
         {
@@ -686,6 +838,12 @@ export default {
           teach: [
             'A VFD, variable frequency drive, changes motor speed by changing the frequency of the electricity it feeds the motor: 50 Hz is full speed on a European grid, 40 Hz is 80%.\n\nFor a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.',
           ],
+          why: [
+            'A turning impeller gives the liquid a speed proportional to the rotation speed. The pressure comes from that speed squared, and power is pressure times flow. So the rotation speed enters the power to the third power.',
+          ],
+          simpler: [
+            'Think of a wind turbine. If the wind blows a little softer, it yields much less power, because the energy in the wind grows faster than the wind speed itself. A pump works the same way: a small step back in speed gives a much bigger step less in power.',
+          ],
           ask: ['r0', 'r1'],
         },
         {
@@ -693,6 +851,12 @@ export default {
           title: 'Throttling or speed control',
           teach: [
             'Compare that with throttling: closing a valve to cut the flow. To get 80% flow that way, the pump keeps running at full speed and its power drops only a little, because the valve burns the extra head.\n\nOn systems that are mostly friction, such as circulation loops, ventilation and cooling circuits, speed control usually saves far more.',
+          ],
+          why: [
+            'Throttling lets the pump run at full pressure and pinches the surplus away, so the power hardly falls. A lower speed makes the pump itself produce less pressure, and the power falls with the cube of the speed.',
+          ],
+          simpler: [
+            'Think of a drill at full speed where you hold your hand against the chuck to drill more slowly. The motor works hard and gets hot, and the energy is lost. If you control the speed with the trigger, it uses much less.',
           ],
           ask: ['r4'],
         },
@@ -702,6 +866,12 @@ export default {
           teach: [
             'The catch is static head: the height or pressure the pump must overcome even at zero flow. If the pump has to lift liquid 30 m or push into a vessel at 5 bar, it must reach that head before any flow starts. Turn the speed down too far and flow collapses to zero.\n\nIn such systems the savings are smaller than the cube law suggests: ask what share of the head is static.',
           ],
+          why: [
+            'Static head is a threshold that the pump has to reach before anything flows. At a lower speed the pump pressure lies below the threshold, so the flow stops, while only the part above the threshold scales with the speed.',
+          ],
+          simpler: [
+            'Think of a heavy door with a strong door closer. If you push too softly, it does not move at all. Only above a certain force does it open. In the same way a pump to a high vessel needs a minimum speed before anything flows.',
+          ],
           ask: ['r2'],
         },
         {
@@ -710,6 +880,12 @@ export default {
           teach: [
             'Other gains: gentle starts, no water hammer (the bang when flow stops suddenly), and control of pressure or flow straight from a sensor instead of a valve.\n\nCosts: the drive itself, about 3% drive losses, harmonics (distortion of the mains voltage that can heat transformers and upset other equipment), and bearing currents: small currents through the motor bearings that pit them. Motors and drives in depth: module Motors, drives and fluid power.',
           ],
+          why: [
+            'A drive builds up the speed gradually, so the flow accelerates gently and there is no surge. It makes its voltage with fast-switching semiconductors; that costs some heat, distorts the current and sends switching voltage to the bearings.',
+          ],
+          simpler: [
+            'Think of a dimmer in the living room. The light comes on gently instead of with a bang, and you set exactly how much you want. But the dimmer itself gets warm and can make a lamp hum or put noise on the power. A pump’s drive is such a dimmer.',
+          ],
           ask: ['r5'],
         },
         {
@@ -717,6 +893,12 @@ export default {
           title: 'The load profile',
           teach: [
             'Experts warn that the cube law is optimistic: at low speed the motor and pump efficiencies drop too, so real savings are smaller. A common failure: a drive fitted but left at 50 Hz, with the old valve still throttling.\n\nSo engineers size the case with a load profile: how many hours a year at each flow. A sharp question: “Show me the speed and valve position over a normal week.”',
+          ],
+          why: [
+            'The cube law holds for an ideal pump. In reality the efficiency of pump and motor also falls at low speed, and that eats part of the gain. How long which flow runs decides how much is left.',
+          ],
+          simpler: [
+            'Think of a gym membership. Whether it pays off depends not only on the price, but on how often you really go. A drive is such a membership: the saving depends on how long the pump runs at low flow.',
           ],
           example: {
             kind: 'worked',
@@ -819,6 +1001,12 @@ export default {
           teach: [
             'A liquid boils when the pressure on it falls below its vapour pressure, and that rises with temperature. Water at 20 °C boils at about 0.023 bar absolute (measured from vacuum); at 80 °C already at about 0.47 bar absolute.\n\nSo boiling is not only about heat. Lower the pressure enough and cold water boils too.',
           ],
+          why: [
+            'Molecules in a liquid keep escaping as vapour, and the pressure above pushes them back. If that pressure is lower than the vapour pressure, the escaping molecules win and vapour forms inside the liquid. Heat increases the urge to escape.',
+          ],
+          simpler: [
+            'Think of boiling at high altitude. On top of a high mountain the air pressure is lower, so water boils there at a lower temperature, long before it is really hot. A pump that sucks in water makes such a low-pressure area at its inlet.',
+          ],
           ask: ['r0'],
         },
         {
@@ -826,6 +1014,12 @@ export default {
           title: 'Cavitation in the pump',
           teach: [
             'The pump inlet is where the pressure dips lowest. If it falls below the vapour pressure, vapour bubbles form there and collapse violently further along the impeller, the spinning wheel. That is cavitation.\n\nSymptoms: a crackling, gravel-like noise, vibration, falling flow and head, and pitted, sponge-like damage on the impeller. Seals and bearings suffer too. Heavy cavitation can wreck an impeller within weeks.',
+          ],
+          why: [
+            'The bubbles form where the pressure is low and are carried to higher pressure in the impeller. There they collapse, and the water filling the space hits the metal. Every blow chips off a bit of metal.',
+          ],
+          simpler: [
+            'Think of bubble wrap that you step on: the air in the bubbles is compressed and the plastic collapses with a bang. Vapour bubbles in a pump do that over and over, right against the metal of the impeller, and knock pieces out of it.',
           ],
           ask: ['r4'],
         },
@@ -835,6 +1029,12 @@ export default {
           teach: [
             'Engineers check it with NPSH, net positive suction head, in metres. NPSHr (required) comes from the pump maker’s curve and rises with flow.\n\nNPSHa (available) comes from the installation: the pressure on the liquid surface as head, plus the liquid height above the pump inlet, minus friction in the suction line (the pipe from tank to pump), minus the vapour pressure as head. The rule: NPSHa must stay above NPSHr, with a margin.',
           ],
+          why: [
+            'NPSHa is the pressure left at the inlet: surface pressure plus height, minus friction in the suction line and minus vapour pressure. NPSHr is what the pump itself needs, because the liquid loses more pressure in the impeller.',
+          ],
+          simpler: [
+            'Think of a hiker with a full water bottle. On the way some is lost through leaking and evaporating. What is left at the summit must be enough for what you need there. NPSHa is the water that arrives, NPSHr what you need at least.',
+          ],
           ask: ['r1', 'r2', 'c0'],
         },
         {
@@ -843,6 +1043,12 @@ export default {
           teach: [
             'What lowers NPSHa: a low tank level, hot liquid, a long or narrow suction line, a clogged suction strainer (coarse filter), a partly closed suction valve, a vessel under vacuum.\n\nFixes: raise the tank or lower the pump, a wider and shorter suction line, cooler liquid, a clean strainer, and never throttle on the suction side. Running above design flow raises NPSHr.',
           ],
+          why: [
+            'Everything that takes pressure away at the inlet makes the margin against boiling shrink: less height above, more friction in the suction line, or a higher vapour pressure from heat. Each fix reverses one of those causes.',
+          ],
+          simpler: [
+            'A fire engine that sucks water from a canal does badly if the hose is long, thin and kinked, or if the canal is low. Put the engine closer to the water and take a wide, short hose, and it works again. Hot water makes it harder still.',
+          ],
           ask: ['r3'],
         },
         {
@@ -850,6 +1056,12 @@ export default {
           title: 'How much margin is enough',
           teach: [
             'A detail many miss: makers measure NPSHr at the point where the head has already dropped 3% from cavitation. So at NPSHa = NPSHr the pump already cavitates.\n\nExperts argue about how much margin is enough. The guideline of the Hydraulic Institute, the American pump association, suggests NPSHa of roughly 1.1 to 2 times NPSHr, depending on the application: more for large, fast pumps. A sharp question: “What is NPSHa at the lowest tank level and the hottest day, not at design?”',
+          ],
+          why: [
+            'Manufacturers define NPSHr as the point where the head has noticeably dropped, and by then the bubbles are already there. With NPSHa equal to NPSHr they are already knocking pieces out of the impeller, which is why you need margin.',
+          ],
+          simpler: [
+            'Think of a bridge with a sign that gives the maximum weight. That sign gives the limit at which the bridge already takes damage, not the point where it still stays fully intact. A sensible driver stays well below it, even in heavy rain and with a full load.',
           ],
           example: {
             kind: 'faded',
@@ -898,8 +1110,8 @@ export default {
         {
           q: 'A pump has an NPSHr of 4.0 m at the duty flow and an NPSHa of 4.3 m at design. What is the best conclusion?',
           kind: 'best',
-          options: ['The pump is safe, because NPSHa is above NPSHr', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: test NPSHa at the lowest level and the hottest day too'],
-          answer: 'The margin is thin: test NPSHa at the lowest level and the hottest day too',
+          options: ['The pump is safe, because NPSHa is above NPSHr', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: test at the lowest level and hottest day too'],
+          answer: 'The margin is thin: test at the lowest level and hottest day too',
           close: 'The pump is safe, because NPSHa is above NPSHr',
           why: 'NPSHr is measured where the head has already dropped 3%, so a margin of a few percent is too little. The Hydraulic Institute suggests roughly 1.1 to 2 times NPSHr, and NPSHa must hold for the worst case, not for design.',
         },
@@ -955,6 +1167,12 @@ export default {
           teach: [
             'Wire-to-water efficiency is the hydraulic power that reaches the water divided by the electricity taken from the grid: motor × drive × pump. With 95%, 97% and 70% that comes to about 64%.\n\nA DOE and Hydraulic Institute sourcebook notes that pump efficiencies of 50 to 60% or lower are common in plants, and that a pump can lose 10 to 25% of its efficiency before it is replaced, from worn wear rings and impellers.',
           ],
+          why: [
+            'Each link passes on only part of what it receives, and the next cannot recover a loss. So you multiply the efficiencies: less is left than even the weakest link passes on alone.',
+          ],
+          simpler: [
+            'Think of people passing buckets of water along a line to put out a fire. At every handover a splash goes over the rim. The more links in the line, the less arrives at the end.',
+          ],
           ask: ['r0'],
         },
         {
@@ -962,6 +1180,12 @@ export default {
           title: 'Specific pumping energy',
           teach: [
             'A handy plant number is specific pumping energy: kWh per m³ pumped. It shows drift over months, and compares pumps that do the same job.\n\nThe same sourcebook flags two warning signs: a pump running 30% or more away from its BEP flow, and a system imbalance above 20%, where the hydraulic power delivered exceeds what the users need by more than a fifth.',
+          ],
+          why: [
+            'A pump that does its job worse needs more energy for the same volume. By dividing energy by volume you read that off directly, even when the flow changes, and you see wear growing long before there is a failure.',
+          ],
+          simpler: [
+            'Think of the consumption of a coffee machine per cup. If you put in more and more power for the same cup, something is wrong. The number per cup shows that, even if you make a lot of coffee on one day and little on another.',
           ],
           ask: ['r1'],
         },
@@ -971,13 +1195,25 @@ export default {
           teach: [
             'The options, roughly in order: switch off what isn’t needed (pumps for nothing, open bypass lines); remove system losses (open valves, clean strainers); right-size, by impeller trimming or a smaller pump; speed control; restore efficiency by refurbishing.\n\nImpeller trimming follows the affinity laws for diameter: flow scales with it, head with its square, power roughly with its cube. A 2% trim gives about 2% less flow, 4% less head and 6 to 8% less power (the sourcebook quotes 8%). Impellers are rarely trimmed below about 70% of their original size.',
           ],
+          why: [
+            'You start with what is cheapest and removes the most: what you switch off, you need not make more efficient. A trimmed impeller is smaller at the rim, so the liquid gets less speed and the pump makes less pressure.',
+          ],
+          simpler: [
+            'Think of clearing up before a house move. You throw away what you do not use, repair what is broken, then choose a suitable size and only at the end buy new furniture. The order makes sure you do not pay for things you never needed.',
+          ],
           ask: ['r2', 'r4'],
         },
         {
           id: 'parallel',
           title: 'Pumps in parallel',
           teach: [
-            'Parallel pumps are common in cooling and water systems. Starting a second identical pump does not double the flow where the system has much friction: the system curve steepens, so the second pump adds far less.\n\nStaging means running as few pumps as possible, each near its BEP. With speed drives, two pumps at reduced speed can beat one at full speed; the curves decide, not habit.',
+            'Parallel pumps are common in cooling and water systems. Starting a second identical pump does not double the flow where the system has much friction: the system curve climbs steeply, so the second pump adds far less.\n\nStaging means running as few pumps as possible, each near its BEP. With speed drives, two pumps at reduced speed can beat one at full speed; the curves decide, not habit.',
+          ],
+          why: [
+            'At the same head the pumps together deliver twice the flow. But in a system with much friction the required head rises with the flow squared, so the new operating point lies higher, where each pump delivers less.',
+          ],
+          simpler: [
+            'Think of a rowing boat that gets an extra rower. Together they push harder, but the boat only goes a little faster, because the resistance of the water grows quickly with speed. The higher the speed, the less an extra rower adds.',
           ],
           ask: ['r3'],
         },
@@ -985,7 +1221,13 @@ export default {
           id: 'measure',
           title: 'Measure before you buy',
           teach: [
-            'Experts measure before they buy: a clamp-on flow meter, two pressure gauges and a power meter give the real duty point and efficiency in a day. In US manufacturing, the same source says, pumps use about 27% of the electricity of industrial systems, so this matters.\n\nEnergy is usually the largest cost over a pump’s life when it runs many hours. A sharp question: “What is the kWh per m³ of this pump, and what should it be?”',
+            'Experts measure before they buy: a clamp-on flow meter, two pressure gauges and a power meter give the real duty point and efficiency in a day. In US manufacturing, the same source says, pumps use roughly a quarter of the electricity of industrial motor systems, so this matters.\n\nEnergy is usually the largest cost over a pump’s life when it runs many hours. A sharp question: “What is the kWh per m³ of this pump, and what should it be?”',
+          ],
+          why: [
+            'With flow, pressure difference across the pump and power drawn you know everything needed: flow times pressure difference is what the water gets, and the power is what the grid delivers. Their ratio is the real efficiency.',
+          ],
+          simpler: [
+            'If you want to lose weight, you start by measuring what you eat and weigh yourself, before you buy a diet plan. Without measuring you do not know where the weight comes from. In the same way engineers measure flow, pressure and power before they buy a pump.',
           ],
           example: {
             kind: 'faded',
@@ -1020,7 +1262,7 @@ export default {
           q: 'A cooling loop with a lot of friction runs one pump. A second identical pump is started in parallel. What happens to the flow?',
           options: ['It rises, but far less than double', 'It doubles, because the pumps are identical', 'It drops, because the pumps work against one another', 'It stays the same, because the pipe cannot carry more'],
           answer: 'It rises, but far less than double',
-          why: 'More flow means more friction: the system curve steepens, so the duty point moves to a higher head and the second pump adds much less.',
+          why: 'More flow means more friction: the system curve climbs steeply, so the duty point moves to a higher head and the second pump adds much less.',
         },
         {
           q: 'Put the saving options for a pump system in the order in which you usually tackle them.',
@@ -1086,6 +1328,12 @@ export default {
           teach: [
             'Heat flows from hot to cold in three ways. Conduction: through a solid or a still layer, from molecule to molecule. Convection: a moving liquid or gas carries the heat away. Radiation: hot surfaces glow heat, visible or not.\n\nFor walls and pipes engineers combine them: heat flow Q = U × A × ΔT. A is the area, ΔT the temperature difference and U the U-value, in W per m² per °C: how easily heat passes.',
           ],
+          why: [
+            'Heat moves from warm to cold because fast molecules pass their energy on to slow ones. The bigger the difference, the stronger that transfer. More surface lets more molecules take part, so Q grows with both A and ΔT.',
+          ],
+          simpler: [
+            'Think of a campfire. Your face feels the radiant heat without touching anything. A metal poker in the fire gets warm on your side too, because the heat creeps through the metal. And the hot air rises and carries heat upward.',
+          ],
           ask: ['r0', 'r4'],
         },
         {
@@ -1093,6 +1341,12 @@ export default {
           title: 'Conduction and insulation',
           teach: [
             'Thermal conductivity tells how well a material conducts heat, in W per metre per °C. Copper about 400, carbon steel about 50, stainless steel about 16, water 0.6, mineral wool about 0.04.\n\nInsulation works because it traps still air in fibres or foam. 50 mm of mineral wool holds back heat about as well as a steel wall some 60 m thick would.',
+          ],
+          why: [
+            'In metal, free electrons carry the heat on at lightning speed. Fibres or foam hold still air, and a gas conducts poorly because its molecules sit far apart. Insulation is mainly a way of keeping air still.',
+          ],
+          simpler: [
+            'A down jacket keeps you warm, not because of the down itself, but because it holds still air between the fluffs. A metal bench feels much colder in winter than a wooden bench, even though they have the same temperature, because metal carries the heat of your body away much faster.',
           ],
           ask: ['r2'],
         },
@@ -1102,6 +1356,12 @@ export default {
           teach: [
             'At every surface a thin film of liquid or gas clings to the wall and resists heat. Still air outside a pipe is a poor carrier, around 10 W per m² per °C including radiation; turbulent water inside carries thousands.\n\nEngineers add the resistances like links in a chain: 1 / U = the sum of all the film and wall resistances. The weakest film sets U, so improve that side first.',
           ],
+          why: [
+            'Right next to a wall the liquid is almost still, so the heat has to get through mainly by conduction. That layer is thin but conducts poorly. The resistances sit in series, so the biggest one nearly decides the whole.',
+          ],
+          simpler: [
+            'A parcel passes through several links and the sorting centre is the slowest. If you make the courier faster, you notice nothing: the delivery time is set by the sorting centre. In the same way the worst-conducting layer sets the heat transfer.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1109,6 +1369,12 @@ export default {
           title: 'Bare pipes and valves',
           teach: [
             'Bare hot surfaces are energy waste you can see. A DOE steam tip sheet puts the loss of a bare 2-inch (about DN50) steam line at about 10 bar(g) at roughly 500 W per metre, all year, and says insulation typically cuts such losses by 90%. DOE advises insulating any surface above about 50 °C.\n\nA bare DN100 valve at 150 °C loses roughly 0.7 kW. Valves and flanges are often stripped for maintenance and never re-covered.',
+          ],
+          why: [
+            'A hot surface gives off heat to the air and by radiation, in proportion to its area and temperature difference. Insulation puts still air around the metal, so the outer surface is much cooler and the loss drops sharply.',
+          ],
+          simpler: [
+            'Think of tea in an open cup or in a thermos flask. In the open cup it cools quickly, because the heat goes freely to the air. In the thermos flask the insulation holds the heat for a long time. A bare valve is that open cup, day and night.',
           ],
           example: {
             kind: 'worked',
@@ -1121,6 +1387,12 @@ export default {
           title: 'Insulation thickness and upkeep',
           teach: [
             'Experts argue about insulation thickness: more saves heat but costs more and takes space; free software such as 3E Plus finds the optimum. Wet insulation insulates badly, and water trapped under cladding causes corrosion under insulation.\n\nInsulation also protects people from burns. A sharp question on a walk: “Which hot valves and flanges were opened in maintenance and never re-insulated?”',
+          ],
+          why: [
+            'Water in insulation takes the place of still air, and water conducts heat much better, so the layer loses its effect. It also stays against the metal, where it causes corrosion under the cladding, unseen.',
+          ],
+          simpler: [
+            'A wet woollen jumper keeps you much less warm than a dry one, because water takes the place of the air in the fibres and carries heat away. If you keep wearing it, it also gets clammy on your skin. Wet insulation does the same to a pipe.',
           ],
           ask: ['r5'],
         },
@@ -1216,6 +1488,12 @@ export default {
           teach: [
             'A heat exchanger moves heat from a hot stream to a cold one through a wall, without mixing them.\n\nA plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles. A shell and tube exchanger has a bundle of tubes inside a large shell: it handles high pressures, high temperatures and dirty streams; common in chemicals and refineries.',
           ],
+          why: [
+            'A wall lets heat through but no liquid. Many thin plates give much wall and turbulence per volume, but the gaskets hold only low pressure. A tube bundle in a shell is sturdy and can take pressure and dirt.',
+          ],
+          simpler: [
+            'Think of a booklet. Each page is a wall that heat passes through, and you can easily open it to clean, but it does not hold high pressure. A tube bundle is a sturdy pipe case: less contact per volume, but it can take a lot.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1223,6 +1501,12 @@ export default {
           title: 'The heat duty',
           teach: [
             'The heat duty is the heat moved per second, in kW. It follows from either stream: Q = m × cp × ΔT (mass flow × specific heat × temperature change). At steady state the hot side gives what the cold side takes, minus small losses.\n\nWhat an exchanger can transfer is Q = U × A × ΔT mean: U is how well heat passes through the wall and the liquid films on it, A the area, and ΔT mean the average temperature difference between the streams.',
+          ],
+          why: [
+            'What one stream loses in heat, the other takes up, because heat does not disappear. Per kilo of liquid a temperature change always goes with the same heat, so mass, specific heat and temperature change set the heat duty.',
+          ],
+          simpler: [
+            'Think of filling a bathtub. Every litre of hot water you let in gives off heat to the colder water in the bath. The heat the hot water loses is exactly what the bathwater gains.',
           ],
           example: {
             kind: 'worked',
@@ -1236,6 +1520,12 @@ export default {
           teach: [
             'Counterflow, with the streams in opposite directions, keeps a temperature difference along the whole length. It transfers the most heat for a given area, and the cold stream can leave hotter than the hot stream leaves.\n\nIn parallel flow, both streams in the same direction, the cold outlet can never get above the hot outlet.',
           ],
+          why: [
+            'In counter-flow the coldest product meets the coolest part of the warm stream, the warmest product the hottest part. So a driving difference stays everywhere. In parallel flow the temperatures approach each other and the difference dies away.',
+          ],
+          simpler: [
+            'Think of the legs of a duck in cold water. The blood on its way to the foot gives its heat to the blood coming back, because they flow past each other in opposite directions. So the foot gets cold, but the heat stays in the body.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1244,6 +1534,12 @@ export default {
           teach: [
             'The approach is the smallest temperature gap between the two streams. A tight approach of 2 to 5 °C recovers a lot of heat but needs a large area.\n\nIf an exchanger stops reaching its temperature, ask what changed: higher flow, fouling on the wall (deposits that lower U), a warmer cooling medium, or air or condensate (condensed steam) blocking part of the area.',
           ],
+          why: [
+            'Heat flows only where there is a difference, and a smaller difference goes slower. To bring the streams close together you need much wall for the last degrees. Fouling or a warmer coolant eats that difference.',
+          ],
+          simpler: [
+            'Think of tanks of water connected by a little tube. If the water in one tank stands much higher, it flows over quickly. If the levels are nearly equal, it runs more and more slowly. For the very last bit you need a much wider tube.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -1251,6 +1547,12 @@ export default {
           title: 'Cleaning and leak safety',
           teach: [
             'Experts argue about cleaning: clean on a fixed schedule, or when U has dropped by an agreed share? Too early wastes production time, too late wastes energy.\n\nA classic failure in food: a pinhole in a plate lets raw product leak into pasteurised product. So the pasteurised side is kept at higher pressure: a leak then flows the safe way. A sharp question: “What is U now, compared with U just after cleaning?”',
+          ],
+          why: [
+            'A layer of deposit acts as insulation in the wall, so while it grows, U falls. A leak runs from high to low pressure; keep the safe side at higher pressure and clean product leaks into the raw side.',
+          ],
+          simpler: [
+            'Think of dental plaque. A layer grows every day and you do not feel it. If you never brush, you get cavities; if you brush all the time, it is a waste of your time. Cleaning an exchanger is a search for the right rhythm.',
           ],
           ask: ['r5'],
         },
@@ -1351,6 +1653,12 @@ export default {
           teach: [
             'The rating formula is Q = U × A × LMTD. The LMTD, log mean temperature difference, is the true average gap: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), with ΔT1 and ΔT2 the gaps at the two ends.\n\nIn counterflow one end pairs hot in with cold out, the other hot out with cold in. Gaps of 30 and 10 °C give an LMTD of about 18.2 °C, not the simple average of 20.',
           ],
+          why: [
+            'The difference between the streams does not change linearly along the exchanger: where it is large it falls quickly, where it is small more slowly. An ordinary average counts the large difference too heavily; the logarithmic mean corrects that.',
+          ],
+          simpler: [
+            'A hot pan on the counter cools quickly to begin with, and more and more slowly as it gets lukewarm. The average pace of cooling therefore does not lie in the middle between the start and the end. The temperature difference in an exchanger works the same way.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1358,6 +1666,12 @@ export default {
           title: 'U values and the approach',
           teach: [
             'Typical U values, as rough orders of size: a plate exchanger water to water about 3,000 to 7,000 W per m² per °C; shell and tube water to water about 800 to 1,500; anything with a gas side far lower.\n\nA tight approach shrinks the LMTD, so the area must grow. When both streams carry similar heat per degree, halving the approach roughly doubles the area. That is the energy-versus-area trade-off behind ΔTmin in pinch analysis (Process engineering basics).',
+          ],
+          why: [
+            'A tight approach means a small driving difference, and Q = U × A × LMTD must deliver the same heat with less LMTD. More area is then the only way. A gas side conducts poorly, so U stays low.',
+          ],
+          simpler: [
+            'Think of solar panels. A sunny day gives a lot of power per panel, a grey day much less. If you want the same power on a grey day, you need many more panels. A tight approach is that grey day.',
           ],
           ask: ['r3', 'r1'],
         },
@@ -1367,6 +1681,12 @@ export default {
           teach: [
             'Fouling adds a resistance: 1 / U dirty = 1 / U clean + fouling resistance, in m² °C per W. Designers add extra area as a fouling margin, often 10 to 25%, from tables such as those of TEMA, the US association of shell and tube makers.\n\nFouling is faster at low velocity and high wall temperature; milk protein, for example, burns on hot plates.',
           ],
+          why: [
+            'Deposit is an extra layer in the series of resistances, and layers add up. At low speed the flow does not wash the particles away, and at high wall temperature substances such as protein bake onto the wall.',
+          ],
+          simpler: [
+            'A kettle in an area with hard water gets a crust on the heating element. The heat has difficulty getting into the water and it takes longer and longer. That is how deposit works in an exchanger: a thin layer holds the heat back.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1374,6 +1694,12 @@ export default {
           title: 'Rating from the plant’s own data',
           teach: [
             'Rating means checking what a given exchanger delivers: U = Q / (A × LMTD), calculated from the plant’s own flows and temperatures. Trend it daily and you see fouling grow and the effect of each clean.\n\nWhy coolers struggle in summer: warmer cooling water shrinks the LMTD, and nothing else changes. Lower flow on one side also lowers its film coefficient, so U drops too.',
+          ],
+          why: [
+            'You know the heat duty, area and mean difference from measurements, so U is what remains in the equation. If U falls over time with the same fluids, there is an extra resistance in the wall: deposit.',
+          ],
+          simpler: [
+            'Think of your gas meter. From the meter readings and the weather you can work out how much gas your house needs per degree of cold. If that number rises over the years, your house leaks heat, for example through gaps or wet insulation.',
           ],
           example: {
             kind: 'faded',
@@ -1388,6 +1714,12 @@ export default {
           title: 'Traps in the data',
           teach: [
             'Experts know the traps. Temperature sensors are often off by 0.5 °C; with a 2 °C approach that alone swings the calculated U by a quarter. Multi-pass and crossflow designs need a correction factor below 1 on the LMTD.\n\nWhen outlet temperatures are unknown, engineers use the effectiveness method instead. A sharp question: “Show me U over the last six months, from the plant’s own temperatures.”',
+          ],
+          why: [
+            'U comes from dividing by a small temperature difference, so a small error becomes a big error in the answer. In cross-flow the streams do not run purely against each other, so a correction factor scales the LMTD down.',
+          ],
+          simpler: [
+            'Think of weighing a cat by weighing yourself with and without the cat on the scale. If the scale is off by only a little, the weight of the cat suddenly does not add up, because you subtract large numbers from each other. A tight approach works the same way.',
           ],
           ask: ['r5'],
         },
@@ -1484,13 +1816,25 @@ export default {
           teach: [
             'A pasteuriser recovers heat in its regeneration section: hot pasteurised milk preheats the cold raw milk. Regeneration efficiency = temperature gained in regeneration / total rise from raw to pasteurisation temperature.\n\nThe Tetra Pak Dairy Processing Handbook uses 90 to 94% in its design example for a milk pasteuriser. Each extra point saves twice: less heating at the hot end and less cooling at the cold end.',
           ],
+          why: [
+            'The hot milk has to be cooled anyway, and the cold milk has to be heated. If you let them help each other through a wall, one side supplies the heat the other needs, without an external source.',
+          ],
+          simpler: [
+            'Think of the ventilation system of a school with heat recovery. The warm air going out warms the cold fresh air coming in, in a small unit, without them mixing. You have to heat much less as a result.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'cost',
           title: 'What extra plates cost',
           teach: [
-            'More regeneration is not free. More plates mean more area, more pressure drop, so a stronger booster pump, and more product held up inside.\n\nThe safety rule from the heat exchanger lesson still holds: the pasteurised side must stay at the higher pressure, so a pinhole leaks the safe way. Plate packs are pressure-tested regularly for that reason.',
+            'More regeneration is not free. More plates mean more area, more pressure drop, so a stronger booster pump, and more product held up inside.\n\nA leak in a plate must not contaminate the product: the pasteurised side must stay at the higher pressure, so a pinhole leaks the safe way. Plate packs are pressure-tested regularly for that reason.',
+          ],
+          why: [
+            'More plates means more wall to force the milk along, so the pump has to work harder. A leak flows from high to low pressure, so with the clean side at higher pressure the product stays clean.',
+          ],
+          simpler: [
+            'A face mask with an extra layer catches more, but breathing gets harder, because the air has to pass through more fabric. An exchanger with extra plates works like that: you recover more heat, but the pump has to push harder to get the milk through.',
           ],
           ask: ['r4'],
         },
@@ -1500,6 +1844,12 @@ export default {
           teach: [
             'Fouling makes cleaning a cost balance. Between cleans U falls, so steam and ice water use rise, or throughput drops; a clean costs downtime, water and chemicals.\n\nThe cleaning interval that costs least is where the average cost per production hour, energy loss plus cleaning, is lowest. Plants that clean “every Friday” rarely know where that point is.',
           ],
+          why: [
+            'Every day the losses grow, but a cleaning costs a fixed amount. Averaged per day, waiting wins at first because the fixed cost spreads; later the growing loss wins. The minimum lies where they balance.',
+          ],
+          simpler: [
+            'Think of going to the hairdresser. If you go far too often, it costs a lot of time and money. If you never go, your hair gets worse and worse and you cannot see anything. Somewhere in the middle you have the lowest cost for a neat head. Cleaning works the same way.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1508,6 +1858,12 @@ export default {
           teach: [
             'Beyond one machine: match hot streams that need cooling with cold streams that need heating, as pinch analysis does in Process engineering basics. In batch plants the timing rarely fits, so thermal storage, such as a hot water buffer tank, bridges the gap.\n\nOther sources: boiler flue gas through an economiser, a heat exchanger that preheats the boiler feed water, typically saving a few percent of fuel; compressor heat (module Motors, drives and fluid power); heat pumps for low-temperature heat.',
           ],
+          why: [
+            'Heat only goes from warm to cold, so a warm stream can only heat what is colder. If supply and demand do not coincide, an insulated tank keeps the heat. A heat pump pumps heat against that direction, with electricity.',
+          ],
+          simpler: [
+            'Think of the hot shower water flowing to the sewer. An exchanger in the drain gives its heat to the cold water going to the shower. If no shower is running at the same time, you store the heat in a boiler. That way you use heat that would otherwise wash away.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -1515,6 +1871,12 @@ export default {
           title: 'Complexity of recovery loops',
           teach: [
             'Experts argue about complexity: every recovery loop adds pumps, controls and a dependency between two process steps. When one stops, the other must still run on steam or cooling water.\n\nTypical failure: a recovery exchanger that fouled years ago, now bypassed, while everyone thinks it works. A sharp question: “Which recovery exchangers are actually in service, and what temperature do they reach today?”',
+          ],
+          why: [
+            'A recovery loop connects two processes that then depend on each other. If the source drops out, the user misses its heat. A clogged exchanger goes unnoticed, because the bypass simply lets the flow through and the process keeps running.',
+          ],
+          simpler: [
+            'Think of a carpool group. Driving together saves petrol, but as soon as the driver is ill, all the others have to get to work another way. And if the car has quietly broken down and everyone takes the bus anyway, nobody notices that the carpool no longer works.',
           ],
           example: {
             kind: 'faded',
@@ -1607,7 +1969,7 @@ export default {
       pre: [
         {
           q: 'Why do many plants heat with steam rather than hot water?',
-          options: ['Steam costs nothing once the boiler itself has been paid for', 'Steam needs no pipes, valves or insulation', 'Hot water cannot be pumped above 60 °C', 'Condensing steam gives much heat at a fixed temperature'],
+          options: ['Steam costs nothing once the boiler itself has been paid for', 'Steam is heavier than water and so carries more heat per m³ of pipe', 'Hot water flows slowly through pipes, so the heat arrives later', 'Condensing steam gives much heat at a fixed temperature'],
           answer: 'Condensing steam gives much heat at a fixed temperature',
           why: 'Most of steam’s heat is latent heat, released when it turns back into water, at the condensing temperature set by its pressure.',
         },
@@ -1619,6 +1981,12 @@ export default {
           teach: [
             'Plants mostly use saturated steam: steam at the boiling point that belongs to its pressure. It carries its heat mainly as latent heat, the heat released when it turns back into water. Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.\n\nThat makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature. Raise the pressure and the temperature rises with it.',
           ],
+          why: [
+            'Boiling water takes a lot of energy to pull molecules apart, and it is released again on condensing. At a fixed pressure that happens at a fixed temperature, so the pressure sets the heating temperature.',
+          ],
+          simpler: [
+            'Think of a whistling kettle. The steam coming out of the spout burns your hand much worse than hot air of the same temperature, because it gives off an enormous amount of heat when it condenses on your skin. That is why steam is such a good heater.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1627,13 +1995,25 @@ export default {
           teach: [
             'After condensing, the water, called condensate, must leave the heat exchanger, or it floods the surface and heating drops. A steam trap does that: an automatic valve that lets condensate out and keeps steam in.\n\nA trap stuck open blows live steam, fresh steam straight from the supply, into the condensate line. A trap stuck closed waterlogs the exchanger and can cause water hammer: steam slams slugs of water through the pipes, with bangs that break pipes and gaskets.',
           ],
+          why: [
+            'A steam trap works on the difference between water and steam: a float, bimetal or disc reacts to density or temperature. It lets water through, and the lighter, hotter steam closes it.',
+          ],
+          simpler: [
+            'Think of the float in a toilet cistern: it rises with the water and shuts off the supply, and sinks when the water is gone. A steam trap works in the same way: it lets water run away and holds steam back.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'fail',
           title: 'Steam traps fail quietly',
           teach: [
-            'Traps fail quietly. In systems without a test programme, 15 to 30% of the traps can be failed: the US DOE gives that range for systems not maintained for three to five years. Good plants test every trap regularly by listening with an ultrasound tester or measuring the temperature on both sides.\n\nCondensate is hot, clean water: returning it to the boiler saves fuel, water and treatment chemicals. It still holds roughly a tenth of the heat the boiler put into the steam.',
+            'Traps fail quietly. In systems without a test programme, 15 to 30% of the traps can be failed: the US DOE gives that range for systems not maintained for three to five years. Good plants test every trap regularly by listening with an ultrasound tester or measuring the temperature on both sides.\n\nCondensate is hot, clean water: returning it to the boiler saves fuel, water and treatment chemicals. It still holds a good part of the heat the boiler put into the steam.',
+          ],
+          why: [
+            'A trap that stays open lets steam escape without noise or a visible leak, and a trap that closes only lets the process weaken. Nothing sounds an alarm. Only testing shows which trap is broken.',
+          ],
+          simpler: [
+            'Think of a smoke detector with a flat battery. It does not beep, no light is on, and nobody notices anything until there is a fire. A broken steam trap works like that: quietly defective. Only whoever tests it knows whether it still works.',
           ],
           ask: ['r2'],
         },
@@ -1641,7 +2021,13 @@ export default {
           id: 'flash',
           title: 'Flash steam and real leaks',
           teach: [
-            'Not every plume means a leak. When hot condensate drops to a lower pressure, part of it boils off as flash steam: from 7 bar(g) to the open air, about 13% of the condensate. A vent (an open pipe to the air) on a condensate tank always shows some.\n\nExperts tell them apart by the look: live steam from a failed trap is clear for a few centimetres from the outlet; flash steam is white from the start, lazy and wet.',
+            'Not every plume means a leak. When hot condensate drops to a lower pressure, part of it boils off as flash steam: from 7 bar(g) to the open air, about 13% of the condensate. A vent (an open pipe to the air) on a condensate tank often shows some.\n\nExperts tell them apart by the look: live steam from a failed trap is clear for a few centimetres from the outlet; flash steam is white from the start, lazy and wet.',
+          ],
+          why: [
+            'Condensate under high pressure is hotter than the boiling point at low pressure. When the pressure drops, the water has too much energy and part of it boils away, while the rest cools down to the new boiling point.',
+          ],
+          simpler: [
+            'Think of a pressure cooker that you open while the contents are still hot. The pressure falls away, and the hot contents boil up a little immediately: the vapour comes out as a cloud without you adding any heat.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -1650,6 +2036,12 @@ export default {
           title: 'The numbers to ask for',
           teach: [
             'Steam leaks and uninsulated pipes and valves are visible money. The numbers to ask for: boiler efficiency, the share of condensate returned, and steam use per tonne of product.\n\nFouling in steam-heated exchangers, such as scale (hard mineral deposits) or burnt-on product, lowers heat transfer like in any exchanger. A sharp question: “When was every trap last tested, and what share failed?”',
+          ],
+          why: [
+            'Each number shows a different link in the chain: boiler efficiency the generation, the return the reuse, steam per tonne the end use. A deviation points to where to look, even without knowing what is wrong.',
+          ],
+          simpler: [
+            'Think of a doctor who looks at a few figures: blood pressure, weight and blood values. Each figure says something different and together they point to where it chafes. That is how you look at a steam system: efficiency, return and consumption per tonne.',
           ],
           example: {
             kind: 'worked',
@@ -1662,7 +2054,7 @@ export default {
       recall: [
         {
           q: 'A heater gets a heat duty twice as large from condensing steam, at the same steam pressure. Roughly what happens to its steam use in kg per hour?',
-          options: ['It stays the same, because the steam pressure sets the use', 'The steam use becomes about four times larger', 'The steam use roughly halves', 'It roughly doubles, because each kg of steam gives up the same heat'],
+          options: ['It stays the same, because the steam pressure sets the use', 'The steam use becomes about four times larger, because heat scales with the square', 'The steam use roughly halves, because a bigger load uses steam more efficiently', 'It roughly doubles, because each kg of steam gives up the same heat'],
           answer: 'It roughly doubles, because each kg of steam gives up the same heat',
           why: 'At a fixed pressure each kg of steam gives up the same heat as it condenses, so steam use follows the duty: twice the duty, twice the kg of steam per hour.',
         },
@@ -1749,6 +2141,12 @@ export default {
           teach: [
             'Plants cool in four ways. Once-through cooling uses tap or ground water once and drains it: simple and wasteful. An open cooling tower cools by evaporation. A dry cooler blows air over finned coils and can never get below the air temperature. A chiller, a refrigeration machine, makes water colder than the outside air, at the cost of electricity.\n\nEach is a utility: a service the process needs but does not sell.',
           ],
+          why: [
+            'The lower the temperature you want, the more you have to do. Air cools only to the air temperature, evaporation goes below that to the wet-bulb temperature, and only a machine with electricity pumps heat from cold to warm.',
+          ],
+          simpler: [
+            'Think of hot soup that you want to let cool. If you leave it standing, it cools to room temperature. If you blow on it, it goes faster because a little evaporates. If you want it colder than the room, it has to go in the fridge, and that needs electricity.',
+          ],
           ask: ['r4'],
         },
         {
@@ -1757,6 +2155,12 @@ export default {
           teach: [
             'Evaporating 1 kg of water takes about 2,400 kJ. So a cooling tower loses roughly 1% of its circulating water for every 6 °C of cooling. The range is the drop from warm water in to cold water out.\n\nA tower can only cool towards the wet-bulb temperature: the lowest temperature evaporation can reach in the outside air. The gap between cold water out and wet bulb is the tower’s approach, as with heat exchangers, often a few degrees.',
           ],
+          why: [
+            'The fastest molecules escape when liquid evaporates and take a lot of energy with them, so the rest cools. Evaporation stops when the air is saturated, so the wet-bulb temperature, which includes humidity, is the lower limit.',
+          ],
+          simpler: [
+            'Think of sweating on a warm day. The moisture that evaporates from your skin takes heat with it and cools you. On a dry day that works well, on a muggy day with damp air little evaporates and you stay sticky and warm. A cooling tower works like that.',
+          ],
           ask: ['r0', 'r2'],
         },
         {
@@ -1764,6 +2168,12 @@ export default {
           title: 'Cycles and blowdown',
           teach: [
             'Evaporation leaves the salts behind. Cycles of concentration tell how many times more concentrated the tower water is than the make-up water, measured by conductivity. To hold the salts at a limit, part of the water is drained: the blowdown.\n\nBlowdown = evaporation / (cycles − 1). The US Federal Energy Management Program notes many systems run at 2 to 4 cycles, while 6 or more may be possible with good water treatment.',
+          ],
+          why: [
+            'Evaporated water takes no salts with it, so they stay in the circuit. Add fresh water and the concentration climbs until you bleed some off. The higher the concentration, the less bleeding is needed for the same salt limit.',
+          ],
+          simpler: [
+            'Think of a lake without an outlet, like the Dead Sea. Rivers bring in salt, the sun evaporates only the water, and the salt stays behind. The lake gets saltier and saltier. To prevent that, water has to go out and fresh water in.',
           ],
           example: {
             kind: 'worked',
@@ -1777,6 +2187,12 @@ export default {
           teach: [
             'A chiller’s COP, coefficient of performance, is cold delivered per unit of electricity, often around 3 to 6 for water-cooled machines. Every degree warmer chilled water typically saves a few percent.\n\nIn the Netherlands a wet cooling tower also needs a Legionella risk analysis, a management plan and a logbook, under the Dutch decree on environmental activities (Bal). Legionella bacteria grow in warm water and spread in the spray.',
           ],
+          why: [
+            'A chiller pumps heat from cold to warm and needs less energy the smaller that temperature difference is. So warmer chilled water is more efficient. Legionella thrives in warm, still water, and spray carries it into the air.',
+          ],
+          simpler: [
+            'Think of pumping water up to a roof terrace. The higher the terrace, the more force it costs. A chiller pumps heat up in temperature. The less far it has to lift that heat, the more efficiently it works.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1784,6 +2200,12 @@ export default {
           title: 'Waste in cooling water',
           teach: [
             'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 7 °C used where 28 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
+          ],
+          why: [
+            'Cold costs energy, and the colder the more. If you use chilled water for something warm water also does, you pay a machine for a temperature nobody needs. Free air can do the same job in winter without a compressor.',
+          ],
+          simpler: [
+            'Think of an office where the heating and the air conditioning simply keep running at night, while the building is empty. Nobody wanted it that way; it was set up like that and nobody asked why. Waste of cooling water is often such a habit.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1882,6 +2304,12 @@ export default {
           teach: [
             'The cost of a tonne of steam follows from three numbers: the heat in the steam minus the heat already in the feed water, the boiler efficiency, and the fuel price. Steam at 10 bar(g) holds about 2,780 kJ per kg; feed water at 80 °C about 335.\n\nSo each tonne needs about 2,445 MJ; at 88% efficiency 2,780 MJ of gas, about 88 m³ of Dutch natural gas (31.65 MJ per m³). At €0.45 per m³ that is about €40 per tonne.',
           ],
+          why: [
+            'The water has to go from feed-water temperature to steam, and that energy comes from fuel of which the boiler delivers only part. Dividing by efficiency gives what you buy, times the price gives what you pay.',
+          ],
+          simpler: [
+            'Think of a geyser that heats cold tap water. What you use in gas depends on how cold the water started, how warm it has to get and how much heat the geyser itself loses. Making steam is that, only at much higher temperatures.',
+          ],
           ask: ['r0', 'c0'],
         },
         {
@@ -1890,13 +2318,25 @@ export default {
           teach: [
             'In the boiler house, the flue gas loss is the biggest: heat leaving with the exhaust. An economiser recovers part of it. Blowdown, draining concentrated boiler water, takes a few percent more.\n\nA boiler that cycles on and off at low load wastes too: each restart purges the hot furnace with cold air, and casing losses stay the same at any load. Boiler efficiency is the share of fuel energy that ends up in the steam.',
           ],
+          why: [
+            'Flue gas leaves hot through the stack and so always takes heat with it. At low load the boiler cycles on and off, and each restart purges the furnace with cold air, while the shell keeps losing heat.',
+          ],
+          simpler: [
+            'Think of an open fireplace. The heat of the flames warms the room, but a large part goes up the chimney with the hot smoke. Each time you relight the fire, cold air is drawn through and cools it down.',
+          ],
           ask: ['r3'],
         },
         {
           id: 'distribution',
           title: 'Losses in distribution',
           teach: [
-            'In distribution: leaks, failed traps, bare pipes and valves (lesson How heat moves), and dead legs, unused branches still kept hot. DOE advises testing traps weekly to monthly at high pressure, monthly to quarterly at medium and at least yearly at low pressure.\n\nHot condensate from high pressure can feed a flash vessel: a tank at lower pressure where the flash steam is separated and used, for example for low-pressure heating.',
+            'In distribution: leaks, failed traps, bare pipes and valves that give heat to the hall, and dead legs, unused branches still kept hot. DOE advises testing traps weekly to monthly at high pressure, monthly to quarterly at medium and at least yearly at low pressure.\n\nHot condensate from high pressure can feed a flash vessel: a tank at lower pressure where the flash steam is separated and used, for example for low-pressure heating.',
+          ],
+          why: [
+            'Steam loses wherever it can: through holes, through the metal into the air, and in branches nobody uses but that fill with steam and condense. A flash vessel lets hot condensate boil at lower pressure and uses that steam.',
+          ],
+          simpler: [
+            'Think of a long garden hose to the back garden with a few holes and a side branch that goes nowhere but is still full of water. At the end less arrives than went in at the start. In a steam network the holes are leaks and broken traps, and the side branch is a dead leg.',
           ],
           ask: ['r1', 'r4'],
         },
@@ -1905,6 +2345,12 @@ export default {
           title: 'Condensate return',
           teach: [
             'Condensate return is the share of condensate that gets back to the boiler. Every tonne drained loses its heat, some 335 MJ at 90 °C compared with make-up water at 10 °C, plus the water, the treatment chemicals and the discharge fee.\n\nSome condensate is drained because it might be contaminated with product. A conductivity or turbidity monitor can divert only the bad batches instead of draining everything.',
+          ],
+          why: [
+            'Condensate is already hot water that has been treated by the boiler. If you throw it away, you pay again for heating from cold water, for the chemicals and for the discharge. A meter can tell which part is clean.',
+          ],
+          simpler: [
+            'Think of frying oil. If you throw the oil away after each portion of chips and add cold oil, you have to heat everything again. If you filter the oil only where needed and reuse the rest, you save a lot.',
           ],
           example: {
             kind: 'faded',
@@ -1920,6 +2366,12 @@ export default {
           teach: [
             'Experts draw a steam balance: steam produced against steam used per area, measured, with the gap as losses. The unexplained gap is often larger than anyone expected. Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.\n\nA sharp question: “What does a tonne of our steam cost, and how much of it reaches a product?”',
           ],
+          why: [
+            'What the boiler makes in steam has to arrive somewhere. If you measure each department separately, the difference remains as a loss that is charged to nobody. That turns a suspicion into a number and a department.',
+          ],
+          simpler: [
+            'Think of a rain barrel with taps. You know how much water went in and measure at each tap what came out. If less came out than went in, something leaks somewhere. That is how you find the loss in a steam network: what does not come out is gone.',
+          ],
           ask: ['r5'],
         },
       ],
@@ -1933,8 +2385,8 @@ export default {
         },
         {
           q: 'A plant has 400 steam traps that nobody has tested for four years. Roughly how many failed traps do you expect?',
-          options: ['Probably nothing is wrong, because steam traps are robust', 'Probably about 15 to 30% have failed: a good number worth testing for', 'Probably about 1 to 2% have failed: a stray trap', 'Probably more than half have failed'],
-          answer: 'Probably about 15 to 30% have failed: a good number worth testing for',
+          options: ['Probably nothing is wrong, because steam traps are robust', 'Probably about 15 to 30% have failed: testing pays off', 'Probably about 1 to 2% have failed: a stray trap', 'Probably more than half have failed'],
+          answer: 'Probably about 15 to 30% have failed: testing pays off',
           why: 'The US DOE gives 15 to 30% failed traps for systems not maintained for three to five years. Steam traps fail quietly, so without a test programme nobody notices.',
         },
         {
@@ -2011,6 +2463,12 @@ export default {
           teach: [
             'Utility waste hides because nobody owns it. Treat it like any waste: go and see. The weekend test shows the base load: air compressors still loading (leaks, often 20 to 30% of output in plants without a leak programme; see Motors, drives and fluid power), steam still flowing, chillers and tower fans running, pumps circulating for nothing.\n\nWrite each finding down with an estimate of kW and hours.',
           ],
+          why: [
+            'Without production nothing needs to run, so everything that still consumes goes to leaks, losses and forgotten equipment. That stays hidden on a working day, because the useful consumption then lies on top of it.',
+          ],
+          simpler: [
+            'Think of the water meter of your house. If you close all the taps and the meter still turns, a pipe leaks somewhere. A weekend test is that meter reading with the taps closed: whatever still runs is loss.',
+          ],
           ask: ['r4'],
         },
         {
@@ -2019,6 +2477,12 @@ export default {
           teach: [
             'Savings need an energy baseline (Motors, drives and fluid power shows how to prove savings with one): the energy a plant would have used without the change, normalised for output. A common form is a straight line fitted through monthly data: energy = fixed part + variable part × tonnes.\n\nThe fixed part is the base load, the variable part the kWh per tonne. A drop in the fixed part after a leak campaign is visible; a drop hidden by a busier month is not.',
           ],
+          why: [
+            'Consumption has a part that grows with production and a part that does not depend on it. Separate them with a straight line and you see a drop in the fixed part, even in a busy month.',
+          ],
+          simpler: [
+            'Think of a phone plan: a fixed amount plus a rate per call. A higher bill can come from the fixed amount or from more calling. Whoever separates them sees which part has fallen.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -2026,6 +2490,12 @@ export default {
           title: 'Priorities and payback',
           teach: [
             'Prioritise by money and effort, and in the right order: first reduce demand (switch off, fix leaks, lower pressures and temperatures), then make the supply efficient, then change the source.\n\nPayback time, investment divided by yearly cash saving, is the common first filter; Cost engineering covers NPV and the rest. Fix leaks before sizing a new compressor or boiler, or you buy capacity for losses.',
+          ],
+          why: [
+            'Every kWh you do not demand, you do not have to generate, distribute and cool. A measure at the front of the chain therefore works through everything after it. Whoever sizes the source first buys capacity for losses.',
+          ],
+          simpler: [
+            'Think of a swimming pool that leaks water. You can buy a heavier pump and a bigger reservoir to keep the level up, or close the hole. If you close the hole, you do not need to buy anything bigger.',
           ],
           example: {
             kind: 'faded',
@@ -2042,6 +2512,14 @@ export default {
             'In the Netherlands the energy-saving obligation applies to sites using 50,000 kWh of electricity or 25,000 m³ of natural gas (or equivalent) a year or more. They must take all measures with a payback time of five years or less, calculated with a legally fixed method and prices. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency).\n\nThey report every four years, using RVO’s recognised measures list of accepted measures per sector.',
             'Sites from 10 million kWh or 170,000 m³ of gas a year may also have a separate research duty: an energy audit of their processes.',
           ],
+          why: [
+            'The rule only asks for what pays back quickly, so that nobody ends up financially worse off. A fixed payback time does not let companies choose for themselves what they include, and fixed prices and a list make it checkable.',
+            'Large users have far more to gain and more processes in which waste hides, so a general list is not enough for them. A study finds out where their energy really goes, instead of just ticking off standard measures.',
+          ],
+          simpler: [
+            'Think of a rule for home owners: do the improvements that pay themselves back quickly, such as insulating glass or cavity wall insulation. The owner pays nothing extra, because the saving covers the cost. Only measures that lie far off do not have to be done.',
+            'Think of school. For a small subject a short test is enough. For a large subject with a lot of material an extensive exam is needed, because a short test does not show where the gaps are.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2049,6 +2527,12 @@ export default {
           title: 'Making savings stick',
           teach: [
             'Experts know savings fade: a fixed leak returns, a valve gets closed again. Savings stick with an owner, a daily or weekly kWh per tonne on the board, and a check in the routine.\n\nAvoid double counting between projects that claim the same kWh. A sharp question: “Who looks at this utility’s number every week, and what do they do when it rises?”',
+          ],
+          why: [
+            'A repaired leak does not stay repaired: hoses wear, valves get turned shut again and new leaks appear. Without someone who follows the number, consumption drifts back. An owner and a visible figure keep attention on it.',
+          ],
+          simpler: [
+            'Think of a garden. You weed it and it looks lovely, but weeds keep growing. Without someone who looks regularly, it is full again in a short time.',
           ],
           ask: ['r5'],
         },
@@ -2089,7 +2573,7 @@ export default {
         {
           q: 'A leak campaign saved a lot of compressed air last year, but this year the consumption is creeping up again. What is the best first question?',
           kind: 'best',
-          options: ['Should we start a new leak detection campaign?', 'Who looks at this number every week, and what do they do when it rises?', 'Which measure has the longest payback time?', 'What does the next compressor cost?'],
+          options: ['Should we start a new leak detection campaign?', 'Who looks at this number every week, and what do they do when it rises?', 'Which measure has the longest payback time?', 'What does the next compressor cost if consumption keeps rising?'],
           answer: 'Who looks at this number every week, and what do they do when it rises?',
           close: 'Should we start a new leak detection campaign?',
           why: 'Savings fade: a fixed leak returns. They only stay with an owner, a number on the board and a check in the routine. A new campaign without that grip gives the same decay.',
