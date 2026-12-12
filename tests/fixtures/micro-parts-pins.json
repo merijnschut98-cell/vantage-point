@@ -3079,6 +3079,118 @@
       "joint",
       "bridge",
       "rare"
+    ],
+    "pm.outside.director": [
+      "shift",
+      "owner",
+      "answers",
+      "checks",
+      "debate"
+    ],
+    "pm.outside.humility": [
+      "curious",
+      "trap",
+      "beginner",
+      "ask",
+      "rule"
+    ],
+    "pm.outside.credibility": [
+      "trust",
+      "reliable",
+      "self",
+      "followup",
+      "bluff"
+    ],
+    "pm.outside.keep": [
+      "three",
+      "accountable",
+      "risks",
+      "decisions",
+      "tradeoff"
+    ],
+    "pm.outside.phasequestions": [
+      "areas",
+      "scope",
+      "risk",
+      "depend",
+      "sets"
+    ],
+    "pm.outside.fail": [
+      "two",
+      "premortem",
+      "spof",
+      "evidence",
+      "answer"
+    ],
+    "pm.outside.estimates": [
+      "tools",
+      "range",
+      "reference",
+      "second",
+      "forecast"
+    ],
+    "pm.outside.jargon": [
+      "translate",
+      "listen",
+      "paraphrase",
+      "teachback",
+      "failures"
+    ],
+    "pm.outside.trust": [
+      "verify",
+      "results",
+      "risk",
+      "ask",
+      "pushback"
+    ],
+    "pm.outside.disagree": [
+      "criteria",
+      "fact",
+      "weights",
+      "second",
+      "failures"
+    ],
+    "pm.outside.time": [
+      "scarce",
+      "blocks",
+      "drivers",
+      "foryou",
+      "lever"
+    ],
+    "pm.outside.redflags": [
+      "flag",
+      "almost",
+      "vague",
+      "demo",
+      "careful"
+    ],
+    "pm.outside.progress": [
+      "milestone",
+      "percent",
+      "criteria",
+      "fat",
+      "demo"
+    ],
+    "pm.outside.decide": [
+      "doors",
+      "speed",
+      "escalate",
+      "memo",
+      "failures"
+    ],
+    "pm.outside.stakeholders": [
+      "translator",
+      "pyramid",
+      "confidence",
+      "hedge",
+      "failures"
+    ],
+    "pm.outside.learnfast": [
+      "plan",
+      "words",
+      "model",
+      "contribute",
+      "failures"
     ]
   }
 }
