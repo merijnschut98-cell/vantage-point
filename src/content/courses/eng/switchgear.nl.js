@@ -665,6 +665,12 @@ export default {
           teach: [
             'In een onderstation is de MS-installatie een rij stalen kasten. Elke kast is een veld (panel), één per uitgaande kabel of transformator, met een vermogensschakelaar, meettransformatoren die stroom en spanning terugschalen, en een beveiligingsrelais.\n\nOudere luchtgeïsoleerde installaties (AIS) zijn groot: de lucht tussen de spanningvoerende delen isoleert, dus die hebben afstand nodig. Gasgeïsoleerde installaties (GIS) zetten de spanningvoerende delen in een gesloten tank met SF6, een isolerend gas, en zijn daardoor veel compacter.',
           ],
+          why: [
+            'Lucht houdt spanning maar over een bepaalde afstand tegen; daarna slaat er een vonk over. SF6 houdt veel meer spanning tegen over dezelfde afstand. In een gesloten tank met SF6 mogen de spanningvoerende delen dus dichter bij elkaar zitten.',
+          ],
+          simpler: [
+            'Denk aan kunstwerken in een museum. Zonder afscherming moet je veel afstand houden. Achter glazen vitrines kan alles dicht bij elkaar staan. Een gasgeïsoleerde installatie zet de spanningvoerende delen als het ware in zo’n vitrine, en is daardoor veel compacter.',
+          ],
           ask: ['r2'],
         },
         {
@@ -674,13 +680,28 @@ export default {
           teach: [
             'In een netstation is het MS-deel meestal een RMU, een ring main unit: één compact blok met twee kabelvelden voor de ring en één transformatorveld. Veel RMU’s van de afgelopen decennia zijn met SF6 geïsoleerd.\n\nOudere types staan nog in heel veel Nederlandse netstations, zoals de Magnefix, die met vaste kunsthars geïsoleerd is in plaats van gas. Voor sommige oudere types hebben netbeheerders extra regels over hoe en wanneer ze bediend mogen worden.',
           ],
+          why: [
+            'Een netstation heeft weinig ruimte en niemand die er dagelijks werkt. Eén gesloten blok met alle benodigde velden is klein, standaard en snel te plaatsen. Daarom is de RMU de standaard geworden in de ring.',
+          ],
+          simpler: [
+            'Denk aan een kampeerkeuken in een camper. Alles wat je nodig hebt zit in één compact blok dat je op zijn plek schuift. Een RMU is zo’n blok: de aansluitingen voor de ring en voor de transformator zitten samen in één kast in een klein station.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'sf6',
           title: 'SF6 en de F-gassenregel',
           teach: [
-            'SF6 isoleert en dooft vlambogen extreem goed, maar het is het sterkste broeikasgas dat veel gebruikt wordt: zo’n 23.500 keer CO2 per kilo. Door de Europese F-gassenverordening (2024/573) mogen nieuwe MS-installaties tot 24 kV vanaf 2026 geen F-gassen zoals SF6 meer gebruiken, en tot 52 kV vanaf 2030.\n\nDe alternatieven onderbreken de boog in een vacuümschakelbuis, een gesloten buis met vacuüm erin, en isoleren met droge lucht of vaste materialen.',
+            'SF6 isoleert en dooft vlambogen extreem goed, maar het is een van de sterkste broeikasgassen die veel gebruikt worden: zo’n 23.500 keer CO2 per kilo. Door de Europese F-gassenverordening (2024/573) mogen nieuwe MS-installaties tot 24 kV vanaf 2026 niet meer met F-gassen zoals SF6 in bedrijf komen, en tot 52 kV vanaf 2030.\n\nDe alternatieven onderbreken de boog in een vacuümschakelbuis, een gesloten buis met vacuüm erin, en isoleren met droge lucht of vaste materialen.',
+          ],
+          why: [
+            'SF6 is een heel stabiel gas dat in de lucht nauwelijks afbreekt en veel warmte vasthoudt. Een kilo die ontsnapt, werkt daardoor eeuwenlang als broeikasgas, dus een paar kilo telt al zwaar.',
+          ],
+          whyMore: [
+            'Dezelfde eigenschap maakt SF6 een goed isolatiegas: de moleculen vangen vrije elektronen weg, waardoor een vonk of boog zich niet kan opbouwen en snel dooft. Het gas reageert verder met bijna niets, dus het is ook rustig voor de contacten.',
+          ],
+          simpler: [
+            'Denk aan een deken om je heen. Hoe dikker hij is, hoe meer warmte hij binnenhoudt. SF6 is een bijzonder dikke deken voor de aarde, en wat ontsnapt blijft heel lang liggen. Daarom telt een kleine hoeveelheid van dit gas zwaarder dan het gewicht doet vermoeden.',
           ],
           example: {
             kind: 'worked',
@@ -694,6 +715,12 @@ export default {
           teach: [
             'Ter plaatse zie je een blindschema (mimic diagram) op de voorkant van de installatie: een lijntekening van het circuit met standaanwijzers die laten zien welke schakelaar open, dicht of geaard is. Een drukmeter laat zien of het gas er nog in zit. Vergrendelingen en hangsloten blokkeren verkeerde handelingen.\n\nHet grootste risico is een interne boog, een fout binnen in de kast. Goede installaties zijn daarop beproefd (internal arc classification), zodat de klap weg van de bediener wordt afgevoerd.',
           ],
+          why: [
+            'In een gesloten kast heeft de boog nergens heen: de hitte zet het gas razendsnel onder druk. Zonder uitweg kan de kast openbarsten. Een geteste installatie leidt die druk langs een bekende route, weg van de bediener.',
+          ],
+          simpler: [
+            'Denk aan een snelkookpan. De stoom kan er niet uit, dus de druk loopt op. Daarom heeft de pan een ventiel dat de stoom op een veilige plek naar buiten laat. Een geteste installatie voert de klap van een interne boog zo af, weg van de bediener.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -702,20 +729,26 @@ export default {
           teach: [
             'Keuzes voor installaties zijn langjarig: een installatie staat er 30 tot 50 jaar. Daarom zijn ze een groot onderwerp in standaardisatie, inkoop en veiligheid. Experts discussiëren of SF6-vrije installaties zich in de praktijk al bewezen hebben; netbeheerders antwoorden dat de wet weinig ruimte laat.\n\nEen scherpe vraag als iemand het over “de installatie” heeft: “Welk type is het?” Het antwoord vertelt je hoe hij bediend, onderhouden en vervangen wordt.',
           ],
+          why: [
+            'Een installatie is duur om te vervangen en moet decennia meegaan. Een keuze nu legt dus vast hoe er 30 tot 50 jaar wordt bediend, onderhouden en vervangen, en dat is moeilijk terug te draaien.',
+          ],
+          simpler: [
+            'Denk aan een tegelvloer die je laat leggen. Is hij gelegd, dan ligt hij er heel lang, en de tegels en het patroon dat je nu kiest bepalen hoe je er later mee leeft, schoonmaakt en repareert. Zo bepaalt het type installatie hoe je er jarenlang mee werkt.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'Wat engineers zeggen: “Nieuwe stations worden vanaf nu SF6-vrij. Zelfde maat, andere bediening, dus iedereen gaat op cursus.”',
       recall: [
         {
-          q: 'Een RMU bevat een paar kilo SF6. Waarom telt dat voor het klimaat zwaarder dan het gewicht doet vermoeden?',
-          options: ['Het gas is zwaarder dan lucht en zakt weg in het station', 'Het gas werkt per kilo zo’n 23.500 keer zo sterk op het klimaat als CO2', 'Het gas is brandbaar en kan door een vonk in het veld ontbranden', 'Het gas lekt bij het schakelen een deel weg'],
-          answer: 'Het gas werkt per kilo zo’n 23.500 keer zo sterk op het klimaat als CO2',
-          why: 'SF6 is het sterkste broeikasgas dat veel gebruikt wordt: zo’n 23.500 keer CO2 per kilo. Een paar kilo in een RMU weegt daarom klimaatmatig als tientallen tonnen CO2.',
+          q: 'Een inkoper vraagt waarom netbeheerders jarenlang SF6-installaties kochten, terwijl dat gas zo slecht is voor het klimaat. Wat is het antwoord?',
+          options: ['Het is lichter dan lucht en blijft daardoor boven de contacten hangen', 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact', 'Het breekt in de lucht snel af, dus de netbeheerder zag geen klimaatprobleem', 'Voor MS bestond er lange tijd nog geen ander gas dat goed isoleert'],
+          answer: 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact',
+          why: 'SF6 isoleert veel beter dan lucht en dooft vlambogen goed, waardoor een installatie klein kan zijn. Het nadeel is het enorme broeikaseffect per kilo.',
         },
         {
           q: 'Wat zit er in een typische RMU?',
-          options: ['Eén vermogensschakelaar met eigen relais voor elk huis aan de ring', 'Een 150/10 kV-transformator met een eigen rail', 'Twee kabelvelden voor de ring en één transformatorveld', 'Alleen de LS-zekeringen voor de uitgaande straatkabels, niets op MS'],
+          options: ['Een rij velden met elk een eigen vermogensschakelaar en relais, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Alleen een transformatorveld; de ringkabels worden apart geschakeld'],
           answer: 'Twee kabelvelden voor de ring en één transformatorveld',
           why: 'De RMU koppelt het netstation in de ring en voedt de transformator.',
         },
@@ -727,7 +760,7 @@ export default {
         },
         {
           q: 'Wat gebruiken SF6-vrije MS-alternatieven meestal?',
-          options: ['Olie voor zowel de isolatie als het doven van de boog', 'Een hogere bedrijfsspanning, zodat er minder stroom door de contacten loopt', 'Waterstofgas onder druk in een gesloten tank', 'Vacuüm voor de boog en droge lucht of vaste isolatie'],
+          options: ['Olie voor zowel de isolatie als het doven van de boog', 'Een hogere bedrijfsspanning, zodat er minder stroom door de contacten loopt', 'Een ander F-gas met een lagere GWP, onder druk in een gesloten tank', 'Vacuüm voor de boog en droge lucht of vaste isolatie'],
           answer: 'Vacuüm voor de boog en droge lucht of vaste isolatie',
           why: 'Vacuümschakelbuizen doven de boog; lucht of vaste materialen zorgen voor de isolatie.',
         },
@@ -798,6 +831,12 @@ export default {
           teach: [
             'Zonder automatisering rijdt een monteur van station naar station, leest de verklikkers af en schakelt met de hand: één à twee uur zonder stroom voor de meeste klanten.\n\nDistributieautomatisering betekent bediening op afstand en bewaking van het MS-net. Een aantal netstations krijgt een afstandsbediende schakelaar: een lastscheider met motoraandrijving die het bedrijfsvoeringscentrum (control room) via een communicatieverbinding open en dicht kan zetten. De bedrijfsvoerder ziet waar de fout zit en schakelt in minuten.',
           ],
+          why: [
+            'Een schakelaar met motor kan door een signaal worden bediend, zonder dat iemand ernaartoe hoeft. De bedrijfsvoerder ziet via de verbinding waar de fout zit en stuurt de opdracht binnen minuten, terwijl een monteur eerst moet rijden.',
+          ],
+          simpler: [
+            'Denk aan een slagboom bij een parkeerterrein. Zonder afstandsbediening moet iemand erheen lopen om hem te openen. Met een knop in het kantoor gaat hij meteen open. Zo scheelt het ook bij netstations: de bedrijfsvoerder schakelt vanuit het centrum, zonder rit.',
+          ],
           film: true,
           ask: ['r0'],
         },
@@ -807,6 +846,12 @@ export default {
           teach: [
             'Een kortsluitverklikker gaat branden of geeft een signaal als er foutstroom langs is gekomen. Foutstroom loopt van de bron naar de fout en niet verder, dus de fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nVerklikkers die naar het bedrijfsvoeringscentrum melden, besparen de rit om ze af te lezen. Ook zonder schakelen op afstand scheelt dat alleen al veel minuten. Hoe het bedrijfsvoeringscentrum de hele storing afhandelt, staat in Netbedrijf en assetmanagement.',
           ],
+          why: [
+            'Foutstroom loopt van de bron naar de fout en gaat niet verder. Elke verklikker langs de ring ziet die stroom wel of niet. De grens tussen “gezien” en “niet gezien” wijst zo de plek van de fout aan.',
+          ],
+          simpler: [
+            'Denk aan natte voetafdrukken in een gang. Ze lopen tot de plek waar iemand is gestopt. Loop je het spoor na, dan zie je waar het ophoudt. Verklikkers laten zo zien tot waar de foutstroom is gekomen, en dus tussen welke stations de fout zit.',
+          ],
           ask: ['r1'],
         },
         {
@@ -815,6 +860,12 @@ export default {
           teach: [
             'Een zelfherstellende ring gaat een stap verder: het systeem vindt de fout, opent de schakelaars eromheen en sluit het openpunt, helemaal zelf, vaak binnen een minuut. Dat vraagt betrouwbare communicatie, kloppende netdata en goed geteste logica, dus netbeheerders voeren het stap voor stap in.\n\nExperts discussiëren over vertrouwen: sommige bedrijfsvoeringscentra willen dat een bedrijfsvoerder elke stap bevestigt; andere laten de logica zijn gang gaan.',
           ],
+          why: [
+            'Het systeem volgt dezelfde stappen als een bedrijfsvoerder, maar als vaste regels en zonder te wachten op een mens. Uit de meldingen van de verklikkers weet het waar de fout zit, dus het kan direct de juiste schakelaars bedienen.',
+          ],
+          simpler: [
+            'Denk aan een automatische piloot. Hij ziet zelf dat er iets afwijkt en stuurt meteen bij, zonder dat iemand ingrijpt. Een zelfherstellende ring doet dat bij een storing: hij vindt de fout, schakelt eromheen en zet de stroom weer aan. Daarom bouw je het stap voor stap op.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -822,6 +873,12 @@ export default {
           title: 'Sleutelstations en businesscase',
           teach: [
             'Elk netstation automatiseren is te duur. Netbeheerders kiezen per ring een paar sleutelstations, vaak twee of drie, waar een afstandsbediende schakelaar de ring in stukken verdeelt.\n\nDat is een businesscase: kosten per station tegenover minder klantminuten, het aantal klanten zonder stroom maal de minuten dat ze zonder zitten, en minder rijden. Een Nederlandse klant zit gemiddeld zo’n 20 tot 25 minuten per jaar zonder stroom door onvoorziene storingen (in 2025 zo’n 23: 23,4, Netbeheer Nederland), en de toezichthouder koppelt een deel van de inkomsten van netbeheerders aan kwaliteit.',
+          ],
+          why: [
+            'Elk extra station verdeelt de ring in kleinere stukken, maar de winst per station wordt steeds kleiner terwijl de kosten gelijk blijven. De meeste klantminuten zijn al bespaard met schakelaars op de juiste plekken.',
+          ],
+          simpler: [
+            'Denk aan een lange wandelroute met rustbankjes. De bankjes op de goede plekken helpen het meest, want zonder hen is elk stuk veel te lang. Elk extra bankje helpt minder en kost evenveel. Zo kiest een netbeheerder sleutelstations op de plekken waar ze het meeste opleveren.',
           ],
           example: {
             kind: 'worked',
@@ -835,6 +892,12 @@ export default {
           teach: [
             'Ter plaatse zie je in het station een kastje met een modem, een accu en de motoraandrijving op de schakelaar.\n\nTypische fouten: accu’s die leeg zijn als het erop aankomt, communicatie die wegvalt tijdens een storm, netdata die niet kloppen met de werkelijkheid. Een scherpe vraag: “Welke ringen veroorzaken de meeste klantminuten, en waar helpt één afstandsbediende schakelaar het meest?”',
           ],
+          why: [
+            'Afstandsbediening hangt aan een keten van delen: communicatie, voeding en motor. Valt één schakel stil, dan werkt het niet, juist bij een storm of storing, wanneer je het nodig hebt.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder. Hij werkt alleen als zijn batterij vol is, en je merkt pas dat hij leeg was als er brand is. Zo gaat het met een station op afstand: de accu, de modem en de motor moeten werken op het moment dat het nodig is.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -842,8 +905,8 @@ export default {
       recall: [
         {
           q: 'Op een ring van enkele honderden klanten ontstaat een kabelstoring. Hoe verandert afstandsbediening in sleutelstations de klantminuten?',
-          options: ['De klantminuten veranderen weinig, omdat klanten pas terug zijn als de kabel gerepareerd is', 'De meeste klanten zijn in minuten terug in plaats van na één à twee uur, dus de klantminuten dalen sterk', 'Er komen minder storingen, maar de duur van een storing blijft gelijk', 'De winst zit bij de klant naast de fout; de rest van de ring blijft even lang zonder stroom'],
-          answer: 'De meeste klanten zijn in minuten terug in plaats van na één à twee uur, dus de klantminuten dalen sterk',
+          options: ['De klantminuten veranderen weinig, omdat klanten pas terug zijn als de kabel gerepareerd is', 'De meeste klanten zijn in minuten terug in plaats van na uren, dus de klantminuten dalen sterk', 'Er komen minder storingen, maar de duur van een storing blijft gelijk', 'De winst zit bij de klant naast de fout; de rest van de ring blijft even lang zonder stroom'],
+          answer: 'De meeste klanten zijn in minuten terug in plaats van na uren, dus de klantminuten dalen sterk',
           why: 'Het bedrijfsvoeringscentrum schakelt het defecte stuk op afstand vrij, zodat de meeste klanten in minuten weer stroom hebben in plaats van na één à twee uur: veel minder klantminuten.',
         },
         {
@@ -854,13 +917,13 @@ export default {
         },
         {
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['Het is door de toezichthouder verboden in stations die minder dan 500 woningen voeden', 'Afstandsbediening werkt niet in een ring', 'Automatisering geeft meer storingen dan ze voorkomt', 'Het is te duur; een paar sleutelstations per ring geven het meeste voordeel'],
-          answer: 'Het is te duur; een paar sleutelstations per ring geven het meeste voordeel',
+          options: ['De kosten per station wegen niet op tegen de winst, in geen enkel station van de ring', 'Afstandsbediening werkt alleen in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
           why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
         },
         {
           q: 'Wat doet een zelfherstellende ring?',
-          options: ['Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut', 'Hij repareert het kabelstuk helemaal zelf, met een moffenrobot', 'Hij voorkomt alle storingen door warme kabels af te schakelen', 'Hij vervangt de beveiligingsrelais in het onderstation door software'],
+          options: ['Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut', 'Hij repareert het defecte kabelstuk zelf, zonder dat er een monteur nodig is', 'Hij voorkomt storingen door kabels die te warm lopen vooraf af te schakelen', 'Hij vervangt de beveiligingsrelais in het onderstation door software'],
           answer: 'Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut',
           why: 'Het systeem voert de schakelstappen zelf uit in plaats van een bedrijfsvoerder.',
         },
@@ -926,6 +989,12 @@ export default {
           teach: [
             'Een HS/MS-onderstation transformeert hoogspanning, bijvoorbeeld 150 kV, naar 10 of 20 kV voor de MS-velden. Het hart aan de MS-kant is de rail (busbar): de dikke geleider in een station waar alle inkomende en uitgaande circuits op aansluiten.\n\nTransformatoren voeden de rail via hun eigen schakelaar, het inkomende veld (incomer); elke uitgaande kabel vertrekt via zijn eigen veld. Een groot station heeft zijn rail in secties, zodat één fout of één klus niet alles platlegt.',
           ],
+          why: [
+            'Een rail is één elektrisch punt: een fout op de rail raakt alles wat eraan hangt. Door de rail in secties te verdelen blijft een fout of een werkklus beperkt tot één sectie.',
+          ],
+          simpler: [
+            'Denk aan een stekkerdoos waar alles aan hangt. Valt hij uit, dan valt alles uit. Met losse stekkerdozen in verschillende kamers raakt een storing maar een deel van de apparaten. Zo beperken de secties van een rail de gevolgen van een fout of van onderhoud.',
+          ],
           ask: ['r5'],
         },
         {
@@ -933,6 +1002,12 @@ export default {
           title: 'Railkoppeling en schakelstation',
           teach: [
             'Twee secties zijn verbonden met een railkoppeling (bus coupler): een veld met een schakelaar dat ze verbindt of scheidt. Open heeft elke sectie zijn eigen transformator, wat het kortsluitvermogen laag houdt. Dicht delen beide transformatoren de belasting, en valt er één uit, dan gaat de ander door.\n\nSommige stations hebben een dubbel railsysteem (double busbar): twee parallelle rails, zodat je elk veld kunt omzetten, voor onderhoud zonder stroomonderbreking. Tussen onderstation en ring hebben sommige netbeheerders een schakelstation (switching station): een station met alleen MS en vermogensschakelaars, dat lange strengen opknipt.',
+          ],
+          why: [
+            'Met de koppeling open staan twee secties los van elkaar, elk met eigen bronnen. Met de koppeling dicht zijn ze één elektrisch geheel. Dat deelt belasting en reserve, maar ook de foutstroom.',
+          ],
+          simpler: [
+            'Denk aan twee zalen met een schuifwand ertussen. Met de wand dicht heeft elke zaal zijn eigen publiek en geluid. Staat hij open, dan kan de drukte over beide zalen verdeeld worden, maar het lawaai uit de ene zaal hoor je dan ook in de andere.',
           ],
           ask: ['r1'],
         },
@@ -942,6 +1017,12 @@ export default {
           teach: [
             'Alles wat beveiligt, draait op gelijkspanning uit de stationsbatterij (station battery), vaak 110 V, met een lader aan de wisselspanning. Die voedt de relais, de uitschakelspoelen (trip coils) die de schakelaars openen, en de verbinding voor afstandsbediening. Zo werkt de beveiliging ook als een fout de wisselspanning heeft weggenomen, precies wanneer het nodig is.\n\nDe batterij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind.',
           ],
+          why: [
+            'Een fout kan de wisselspanning wegnemen, precies als de beveiliging moet werken. Een batterij levert zelf gelijkspanning, ook als het net weg is. Daarom hangt alles wat moet schakelen eraan.',
+          ],
+          simpler: [
+            'Denk aan een zaklamp in de la voor een stroomstoring. Hij werkt juist als het licht uitvalt, omdat hij zijn eigen batterij heeft. De stationsbatterij is zo het eigen reservelicht van de beveiliging: relais en uitschakelspoelen draaien erop als de wisselspanning wegvalt.',
+          ],
           ask: ['r0', 'r2'],
         },
         {
@@ -949,6 +1030,12 @@ export default {
           title: 'Het uitschakelcircuit en de faalketen',
           teach: [
             'Een schakelaar opent alleen als zijn uitschakelcircuit, de bedrading van relais naar uitschakelspoel, heel is. Een losse draad of een doorgebrande spoel laat in normaal bedrijf niets zien. Uitschakelcircuitbewaking (trip circuit supervision) stuurt er voortdurend een klein stroompje door en alarmeert als het onderbroken is.\n\nDe faalketen is stil: batterij leeg of uitschakelcircuit kapot, fout op een veld, schakelaar gaat niet open. Dan schakelt de reservebeveiliging hogerop het inkomende veld van de transformator af, en ligt een hele railsectie plat in plaats van één veld.',
+          ],
+          why: [
+            'Een losse draad of doorgebrande spoel breekt de keten zonder dat iets verandert. De bewaking stuurt er daarom steeds een klein stroompje doorheen, en een alarm volgt zodra dat stroompje stopt.',
+          ],
+          simpler: [
+            'Denk aan een slinger kerstlampjes. Een stuk draad dat los zit, merk je pas als je hem aanzet. Met een klein testlampje dat steeds meeloopt, zie je het meteen. Zo werkt bewaking van het uitschakelcircuit: een klein stroompje loopt steeds mee en slaat alarm als het stopt.',
           ],
           example: {
             kind: 'faded',
@@ -964,14 +1051,20 @@ export default {
           teach: [
             'Ter plaatse zie je een aparte batterijruimte of -kast, een lader met alarmlampjes, en relais die “uitschakelcircuit gezond” laten zien. Veel netbeheerders testen batterijen jaarlijks met een belastingtest.\n\nTypische fouten: een laderalarm dat al weken aanstaat, batterijen over hun leeftijd, een alarm op het uitschakelcircuit dat is uitgezet omdat het steeds knipperde. Experts discussiëren over dubbele batterijen en spoelen in MS-stations; HS-stations hebben er meestal twee. Een scherpe vraag: “Wanneer is de stationsbatterij voor het laatst belast getest, en wie ziet de alarmen?”',
           ],
+          why: [
+            'Een alarm van de batterij of het uitschakelcircuit zegt dat de beveiliging niet meer zeker werkt, ook al lijkt alles normaal. Wie het alarm laat staan, blijft zonder zekerheid. Daarom hoort er een eigenaar en prioriteit bij.',
+          ],
+          simpler: [
+            'Denk aan het verhaal van de jongen die steeds “wolf” riep. Niemand schrok nog toen er echt een wolf kwam. Een laderalarm dat weken aanstaat werkt zo: het lijkt gewoon geworden, terwijl het zegt dat de beveiliging niet meer te vertrouwen is.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'Wat engineers zeggen: “De schakelaar van het veld kreeg nooit het uitschakelsignaal. De stationsbatterij was op, dus het inkomende veld heeft de hele sectie eruit gegooid.”',
       recall: [
         {
-          q: 'Een storm haalt de wisselspanning van een onderstation weg. Waarop moet de stationsbatterij berekend zijn om de beveiliging dan te laten werken?',
-          options: ['De stroom van de klanten op de rail voor de duur van de storing', 'Uren ruststroom van relais en afstandsbediening, plus de uitschakelpulsen aan het eind', 'Een paar seconden, genoeg om één schakelaar te openen', 'Energie om het station na de storing opnieuw op te starten'],
+          q: 'Een netbeheerder dimensioneert de stationsbatterij van een nieuw onderstation. Waarop moet die berekend zijn?',
+          options: ['De stroom van de klanten op de rail voor de duur van een uitval van het net', 'Uren ruststroom van relais en afstandsbediening, plus de uitschakelpulsen aan het eind', 'Een paar seconden, genoeg om één schakelaar te openen zodra er een fout komt', 'Energie om het station na een uitval van het net opnieuw op te starten'],
           answer: 'Uren ruststroom van relais en afstandsbediening, plus de uitschakelpulsen aan het eind',
           why: 'Relais, uitschakelspoelen en afstandsbediening draaien op de batterij. Hij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind, zodat de beveiliging werkt als de wisselspanning wegvalt.',
         },
@@ -982,10 +1075,10 @@ export default {
           why: 'Dicht werken beide secties en hun transformatoren samen; de prijs is een hoger kortsluitvermogen.',
         },
         {
-          q: 'Waarom draait de beveiliging in een onderstation op gelijkspanning uit een batterij?',
-          options: ['Zodat hij werkt als een fout de wisselspanning wegneemt', 'Omdat relais gelijkstroom nauwkeuriger meten dan wisselstroom', 'Omdat schakelaars alleen met gelijkstroom geopend kunnen worden', 'Om energie te besparen'],
-          answer: 'Zodat hij werkt als een fout de wisselspanning wegneemt',
-          why: 'Fouten nemen vaak de wisselspanning weg; juist dan moet de beveiliging werken.',
+          q: 'Een monteur zoekt uit welke delen van een onderstation aan de stationsbatterij hangen. Welke zijn dat?',
+          options: ['De relais, de uitschakelspoelen en de verbinding voor afstandsbediening', 'De vermogenstransformator en zijn koeling', 'De kantoorcomputers van het bedrijfsvoeringscentrum', 'De meters waarmee de netbeheerder zijn klanten afrekent'],
+          answer: 'De relais, de uitschakelspoelen en de verbinding voor afstandsbediening',
+          why: 'De batterij voedt wat bij een fout moet werken: relais, uitschakelspoelen en afstandsbediening. De transformator en de kantoorapparatuur draaien op de gewone voeding.',
         },
         {
           q: 'Wat ziet uitschakelcircuitbewaking?',
@@ -1063,6 +1156,12 @@ export default {
           teach: [
             'De F-gassenverordening (EU) 2024/573 legt per spanning vast vanaf wanneer nieuwe schakelinstallaties met F-gassen niet meer in bedrijf mogen. MS tot 24 kV: vanaf 1 januari 2026. Boven 24 tot 52 kV: vanaf 1 januari 2030. HS van 52 tot 145 kV: vanaf 2028, en boven 145 kV (of boven 50 kA) vanaf 2032, voor gassen met een GWP van 1 of meer.\n\nGWP, het aardopwarmingsvermogen (global warming potential), vergelijkt een gas met CO2 over 100 jaar: CO2 is 1, SF6 zo’n 23.500.',
           ],
+          why: [
+            'De regels volgen wat technisch kan: voor lagere spanningen bestaan al goede alternatieven, voor de hoogste nog niet. Daarom gaat de verbodsdatum later naarmate de spanning stijgt en het apparaat zwaarder en moeilijker te vervangen is.',
+          ],
+          simpler: [
+            'Denk aan het verbod op plastic rietjes. Waar een goed alternatief bestaat, gaat het verbod eerder in; bij zware toepassingen waar nog geen goede vervanger is, volgt het later. Zo loopt ook de datum voor SF6 op met de spanning van de installatie.',
+          ],
           ask: ['r1', 'r2', 'c1'],
         },
         {
@@ -1070,6 +1169,12 @@ export default {
           title: 'De smalle uitzonderingen',
           teach: [
             'De uitzonderingen zijn smal. Wat vóór 11 maart 2024 besteld is (contract getekend), mag nog geplaatst worden, met bewijs. Uitbreidingen die volledige vervanging voorkomen en reparaties met hetzelfde gas en dezelfde hoeveelheid mogen ook.\n\nDe uitzondering bij aanbesteding (tender exemption): vindt een aanbesteding geen of maar één leverancier van een geschikt F-gasvrij ontwerp, dan mag twee jaar lang een F-gas met een GWP onder 1.000. De netbeheerder meldt dat bij de ILT, de Inspectie Leefomgeving en Transport; elke nieuwe MS-installatie tot 24 kV met F-gas meld je daar ook.',
+          ],
+          why: [
+            'Een verbod zonder uitzondering zou lopende bestellingen en projecten stilleggen. De uitzonderingen zijn smal en vragen bewijs: wat al besteld was, en wat nergens anders te krijgen is. Zo blijft de regel hard maar uitvoerbaar.',
+          ],
+          simpler: [
+            'Denk aan een inleverdeadline voor een opdracht. Wie al voor de deadline bezig was, of kan bewijzen dat het materiaal nergens te krijgen was, krijgt uitstel. Zonder bewijs geldt de deadline gewoon. Zo werken de uitzonderingen op het verbod.',
           ],
           example: {
             kind: 'faded',
@@ -1085,6 +1190,12 @@ export default {
           teach: [
             'Wat er al staat, mag blijven. Maar vanaf 1 januari 2035 moet onderhoud in principe met gerecycled SF6: gas dat uit oude apparatuur is teruggewonnen en gereinigd, geen nieuw gemaakt gas. Elke installatie die eruit gaat, moet dus door gecertificeerde monteurs geleegd worden, en het gas geteld.\n\nVoor een netbeheerder is dit een programma van decennia: tienduizenden SF6-installaties blijven in bedrijf, terwijl elk nieuw station SF6-vrij is.',
           ],
+          why: [
+            'Het gas zit opgesloten in de installatie, dus wat al staat, vervuilt pas als het lekt. Alles slopen zou meer kosten dan het oplevert. Daarom regelt de wet vooral onderhoud en terugwinnen: zo blijft het gas binnen.',
+          ],
+          simpler: [
+            'Denk aan een oude koelkast met koelgas erin. Zolang hij dicht blijft, doet het gas geen kwaad. Pas als hij wordt afgevoerd, moet iemand het gas netjes verwijderen. Zo gaat het met oude SF6-installaties: ze mogen blijven, maar het gas moet binnen blijven en netjes terug.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1093,6 +1204,12 @@ export default {
           teach: [
             'De overgang geeft een gemengd installatiebestand (mixed fleet): SF6, vacuüm met droge lucht, vaste isolatie en oude Magnefix in één regio, vaak in één ring. Elk type heeft zijn eigen bedieningsstappen, reservedelen en training. Meer types betekent meer kans op een verkeerde stap.\n\nOok de alternatieven verschillen. Vacuüm met droge lucht is groter bij hogere spanningen; gasmengsels met fluornitrillen hebben een veel lagere GWP dan SF6, maar zijn nog steeds F-gassen en dus uitgesloten voor nieuwe MS tot 24 kV.',
           ],
+          why: [
+            'Elk type heeft zijn eigen onderdelen, bedieningsvolgorde en veiligheidsregels. Wie meer types in één regio beheert, moet al dat verschil onthouden en ondersteunen. Daar komt de kans op een verkeerde handeling vandaan.',
+          ],
+          simpler: [
+            'Denk aan een sleutelbos met sleutels die er bijna hetzelfde uitzien. Hoe meer verschillende sleutels, hoe groter de kans dat je de verkeerde pakt. Zo is een regio met veel typen installaties: elk type heeft zijn eigen stappen, en een verkeerde stap ligt op de loer.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1100,6 +1217,12 @@ export default {
           title: 'Volgorde en register',
           teach: [
             'Experts discussiëren over de volgorde van vervangen. Sommigen zeggen: SF6-installaties pas aan het eind van hun leven vervangen, want ze lekken weinig. Anderen zeggen: eerst de lekkende installaties en types met bekende problemen, want één lek kan tonnen CO2 waard zijn.\n\nTypische fout: geen betrouwbaar register van hoeveel gas waar zit, zodat lekken en terugwinning niet te controleren zijn. Een scherpe vraag: “Weten we per station hoeveel SF6 er staat en hoeveel we vorig jaar hebben bijgevuld?”',
+          ],
+          why: [
+            'Lekken zie je niet: het gas is kleurloos en geurloos, en een lek is klein. Alleen een register van wat erin zat en wat is bijgevuld laat het verschil zien. Zonder register is er niets om tegen te meten.',
+          ],
+          simpler: [
+            'Denk aan het kasboek van een vereniging. Wie niet bijhoudt wat erin gaat en wat eruit, ziet niet dat er geld wegloopt. Zo kun je een lek van SF6 alleen vinden als je per station weet hoeveel gas er hoort te zitten en wat er is bijgevuld.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1143,8 +1266,8 @@ export default {
         },
         {
           q: 'Een regio krijgt in één ring SF6-RMU’s, vacuümtypes met droge lucht en oude Magnefix-types naast elkaar. Wat wordt daardoor het grootste operationele risico?',
-          options: ['Hogere netverliezen, omdat de types elk een eigen spanningsval hebben', 'Een lagere beschikbaarheid van gas, omdat SF6 schaars wordt', 'Een verkeerde bedieningsstap, omdat elk type eigen stappen, onderdelen en training heeft', 'Een lager kortsluitvermogen op de rail, omdat de types verschillen'],
-          answer: 'Een verkeerde bedieningsstap, omdat elk type eigen stappen, onderdelen en training heeft',
+          options: ['Hogere netverliezen, omdat de types elk een eigen spanningsval hebben', 'Een lagere beschikbaarheid van gas, omdat SF6 schaars wordt', 'Een verkeerde bedieningsstap, want elk type heeft eigen stappen en training', 'Een lager kortsluitvermogen op de rail, omdat de types verschillen'],
+          answer: 'Een verkeerde bedieningsstap, want elk type heeft eigen stappen en training',
           why: 'Elk type heeft zijn eigen bedieningsstappen, reservedelen en training. Meer types in één ring betekent meer kans op een verkeerde stap.',
         },
       ],

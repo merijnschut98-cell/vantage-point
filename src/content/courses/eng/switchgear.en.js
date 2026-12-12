@@ -665,6 +665,12 @@ export default {
           teach: [
             'In a substation, the MV switchgear is a row of steel cabinets. Each cabinet is a panel, one per feeder or transformer, with a circuit breaker, measuring transformers that scale current and voltage down, and a protection relay.\n\nOlder air-insulated switchgear (AIS) is large: air between the live parts insulates them, so they need distance. Gas-insulated switchgear (GIS) puts the live parts in a sealed tank filled with SF6, an insulating gas, which makes it much more compact.',
           ],
+          why: [
+            'Air only holds back voltage over a certain distance; beyond that a spark jumps across. SF6 holds back much more voltage over the same distance. In a closed tank with SF6 the live parts can therefore sit closer together.',
+          ],
+          simpler: [
+            'Think of artworks in a museum. Without protection you have to keep a lot of distance. Behind glass cases everything can stand close together. A gas-insulated installation puts the live parts in such a case, as it were, and is therefore far more compact.',
+          ],
           ask: ['r2'],
         },
         {
@@ -674,13 +680,28 @@ export default {
           teach: [
             'In a secondary substation, the MV part is usually an RMU, a ring main unit: one compact block with two cable panels for the ring and one transformer panel. Many RMUs from recent decades are SF6-insulated.\n\nOlder types are still very common in Dutch stations, such as the Magnefix, which is insulated with solid resin instead of gas. For some older types, operators have extra rules on how and when they may be operated.',
           ],
+          why: [
+            'A secondary substation has little space and nobody working there daily. One closed unit with all the necessary panels is small, standard and quick to install. That is why the RMU became the standard in the ring.',
+          ],
+          simpler: [
+            'Think of a camping kitchen in a camper van. Everything you need is in one compact unit that you slide into place. An RMU is such a unit: the connections for the ring and for the transformer sit together in one cabinet in a small substation.',
+          ],
           ask: ['r1'],
         },
         {
           id: 'sf6',
           title: 'SF6 and the F-gas rule',
           teach: [
-            'SF6 insulates and quenches arcs extremely well, but it is the strongest greenhouse gas in common use: about 23,500 times CO2 per kilogram. Under the EU F-gas Regulation (2024/573), new MV switchgear up to 24 kV may no longer use F-gases such as SF6 from 2026, and up to 52 kV from 2030.\n\nThe alternatives break the arc in a vacuum interrupter, a sealed bottle with a vacuum inside, and insulate with dry air or solid materials.',
+            'SF6 insulates and quenches arcs extremely well, but it is the one of the strongest greenhouse gases in common use: about 23,500 times CO2 per kilogram. Under the EU F-gas Regulation (2024/573), new MV switchgear up to 24 kV may no longer be put into service with F-gases such as SF6 from 2026, and up to 52 kV from 2030.\n\nThe alternatives break the arc in a vacuum interrupter, a sealed bottle with a vacuum inside, and insulate with dry air or solid materials.',
+          ],
+          why: [
+            'SF6 is a very stable gas that hardly breaks down in the air and traps a lot of heat. A kilo that escapes therefore acts as a greenhouse gas for centuries, so a few kilos already weigh heavily.',
+          ],
+          whyMore: [
+            'The same property makes SF6 a good insulating gas: its molecules capture free electrons, so a spark or arc cannot build up and dies quickly. The gas also reacts with almost nothing, so it is gentle on the contacts too.',
+          ],
+          simpler: [
+            'Think of a blanket wrapped around you. The thicker it is, the more heat it keeps in. SF6 is an exceptionally thick blanket for the earth, and what escapes stays there for a very long time. That is why a small amount of this gas weighs heavier than its weight suggests.',
           ],
           example: {
             kind: 'worked',
@@ -694,6 +715,12 @@ export default {
           teach: [
             'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block wrong operations.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
           ],
+          why: [
+            'In a closed cabinet the arc has nowhere to go: the heat pressurises the gas at lightning speed. Without an outlet the cabinet can burst. A tested installation channels that pressure along a known route, away from the operator.',
+          ],
+          simpler: [
+            'Think of a pressure cooker. The steam cannot escape, so the pressure rises. That is why the cooker has a valve that lets the steam out at a safe spot. A tested installation vents the blast of an internal arc in the same way, away from the operator.',
+          ],
           ask: ['r5', 'c0'],
         },
         {
@@ -702,20 +729,26 @@ export default {
           teach: [
             'Switchgear choices are long-term: an installation stays 30 to 50 years. That makes it a big topic in standardisation, purchasing and safety. Experts argue whether SF6-free units have proven themselves in the field yet; operators reply that the law leaves little room.\n\nA sharp question when someone says “the installation”: “Which type is it?” The answer tells you how it is operated, maintained and replaced.',
           ],
+          why: [
+            'An installation is expensive to replace and has to last decades. A choice now therefore fixes how it will be operated, maintained and replaced for 30 to 50 years, and that is hard to undo.',
+          ],
+          simpler: [
+            'Think of a tiled floor you have laid. When it is laid it stays there for a very long time, and the tiles and the pattern you choose now decide how you live with it, clean it and repair it later. The type of installation likewise decides how you work with it for years.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “From now on it’s SF6-free for new stations. Same footprint, different operating steps, so we retrain everyone.”',
       recall: [
         {
-          q: 'An RMU holds a few kilos of SF6. Why does that weigh more heavily on the climate than its mass suggests?',
-          options: ['The gas is heavier than air and sinks away in the substation', 'Per kilo the gas warms the climate about 23,500 times as much as CO2', 'The gas is flammable and a spark in the panel can ignite it', 'The gas leaks out partly when the switch operates'],
-          answer: 'Per kilo the gas warms the climate about 23,500 times as much as CO2',
-          why: 'SF6 is the strongest greenhouse gas in common use: about 23,500 times CO2 per kilo. A few kilos in an RMU therefore weigh climate-wise like tens of tonnes of CO2.',
+          q: 'A buyer asks why grid operators bought SF6 installations for years, while the gas is so bad for the climate. What is the answer?',
+          options: ['It is lighter than air and so stays above the contacts', 'It insulates and quenches arcs extremely well, so installations can be compact', 'It breaks down quickly in the air, so the operator saw no climate problem', 'For MV there was for a long time no other gas that insulates well'],
+          answer: 'It insulates and quenches arcs extremely well, so installations can be compact',
+          why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
         {
           q: 'What does a typical ring main unit contain?',
-          options: ['One circuit breaker with its own relay for every house on the ring', 'A 150/10 kV transformer with its own busbar', 'Two cable panels for the ring and one transformer panel', 'Only the LV fuses for the outgoing street cables, nothing on MV'],
+          options: ['A row of panels, each with its own circuit breaker and relay, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'Only a transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
         },
@@ -727,7 +760,7 @@ export default {
         },
         {
           q: 'What do SF6-free MV alternatives typically use?',
-          options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Hydrogen gas under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
+          options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Another F-gas with a lower GWP, under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
           answer: 'Vacuum to interrupt the arc and dry air or solid insulation',
           why: 'Vacuum interrupters handle the arc; air or solid materials provide insulation.',
         },
@@ -798,6 +831,12 @@ export default {
           teach: [
             'Without automation, a technician drives from station to station, reads the indicators and switches by hand: one to two hours without power for most customers.\n\nDistribution automation means remote control and monitoring of the MV grid. Some secondary substations get a remote-controlled switch: a motor-driven load-break switch that the control room can open and close over a communication link. The operator sees where the fault is and switches in minutes.',
           ],
+          why: [
+            'A switch with a motor can be operated by a signal, without anyone having to go there. The operator sees through the link where the fault is and sends the order within minutes, while a technician first has to drive.',
+          ],
+          simpler: [
+            'Think of a barrier at a car park. Without remote control someone has to walk over to open it. With a button in the office it opens immediately. It saves time at substations the same way: the operator switches from the control room, without a drive.',
+          ],
           film: true,
           ask: ['r0'],
         },
@@ -807,6 +846,12 @@ export default {
           teach: [
             'A fault indicator lights up or sends a signal when fault current has passed it. Fault current flows from the source to the fault and no further, so the fault lies between the last indicator that saw it and the first that did not.\n\nIndicators that report to the control room save the drive to read them. Even without remote switching, that alone can save many minutes. How the control room handles the whole outage is in Grid operations and assets.',
           ],
+          why: [
+            'Fault current flows from the source to the fault and no further. Every indicator along the ring either saw that current or did not. The line between “seen” and “not seen” therefore points to the location of the fault.',
+          ],
+          simpler: [
+            'Think of wet footprints in a corridor. They lead up to the spot where someone stopped. Follow the trail and you see where it ends. Indicators show in the same way how far the fault current came, and so between which stations the fault sits.',
+          ],
           ask: ['r1'],
         },
         {
@@ -815,6 +860,12 @@ export default {
           teach: [
             'A self-healing ring goes one step further: the system locates the fault, opens the switches around it and closes the open point by itself, often within a minute. It needs reliable communication, accurate network data and well-tested logic, so operators introduce it step by step.\n\nExperts argue about trust: some control rooms want an operator to confirm each step; others let the logic run.',
           ],
+          why: [
+            'The system follows the same steps as an operator, but as fixed rules and without waiting for a person. From the indicators’ reports it knows where the fault is, so it can operate the right switches directly.',
+          ],
+          simpler: [
+            'Think of an autopilot. It notices by itself that something deviates and corrects immediately, without anyone stepping in. A self-healing ring does that in a fault: it finds the fault, switches around it and restores power. That is why you build it up step by step.',
+          ],
           ask: ['r3', 'c0'],
         },
         {
@@ -822,6 +873,12 @@ export default {
           title: 'Key stations and the business case',
           teach: [
             'Automating every station is too expensive. Operators choose a few key stations per ring, often two or three, where a remote-controlled switch splits the ring into sections.\n\nThat is a business case: cost per station against fewer customer minutes, the number of customers off times the minutes they are off, and less driving. Dutch customers lose power for around 20 to 25 minutes a year on average through unplanned outages (about 23 in 2025: 23.4, Netbeheer Nederland), and the regulator links part of the operators’ income to quality.',
+          ],
+          why: [
+            'Every extra station divides the ring into smaller pieces, but the gain per station keeps shrinking while the cost stays the same. Most customer minutes are already saved with switches in the right places.',
+          ],
+          simpler: [
+            'Think of a long hiking route with benches. The benches in the right places help most, because without them every stretch is far too long. Every extra bench helps less and costs the same. That is how a grid operator picks key stations in the places where they pay off most.',
           ],
           example: {
             kind: 'worked',
@@ -835,6 +892,12 @@ export default {
           teach: [
             'On site you see a small cabinet in the station with a modem, a battery and the motor drive on the switch.\n\nTypical failures: batteries that are flat when needed, communication that drops during storms, network data that do not match reality. A sharp question: “Which rings cause the most customer minutes, and where would one remote switch help most?”',
           ],
+          why: [
+            'Remote control depends on a chain of parts: communication, power supply and motor. If a single link goes quiet, it does not work, precisely in a storm or fault, when you need it.',
+          ],
+          simpler: [
+            'Think of a smoke detector. It only works if its battery is full, and you only notice it was empty when there is a fire. A remote-controlled station is like that: the battery, the modem and the motor must work at the moment they are needed.',
+          ],
           ask: ['r4'],
         },
       ],
@@ -842,8 +905,8 @@ export default {
       recall: [
         {
           q: 'A cable fault occurs on a ring of a few hundred customers. How does remote operation in key stations change the customer minutes?',
-          options: ['The customer minutes hardly change, because customers are back once the cable is repaired', 'Most customers are back in minutes instead of after one to two hours, so the customer minutes drop sharply', 'There are fewer faults, but the duration of a fault stays the same', 'The gain is for the customer next to the fault; the rest of the ring stays out just as long'],
-          answer: 'Most customers are back in minutes instead of after one to two hours, so the customer minutes drop sharply',
+          options: ['The customer minutes hardly change, because customers are back once the cable is repaired', 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply', 'There are fewer faults, but the duration of a fault stays the same', 'The gain is for the customer next to the fault; the rest of the ring stays out just as long'],
+          answer: 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply',
           why: 'The control room isolates the faulty section remotely, so most customers have power again in minutes instead of after one to two hours: far fewer customer minutes.',
         },
         {
@@ -854,13 +917,13 @@ export default {
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['It is forbidden by the regulator for stations that feed fewer than 500 homes', 'Remote-controlled switches do not work in a ring', 'Automation causes more outages than it prevents', 'The cost is too high; a few key stations per ring give most of the benefit'],
-          answer: 'The cost is too high; a few key stations per ring give most of the benefit',
+          options: ['The cost per station never outweighs the gain, in any station of the ring', 'Remote control only works in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          answer: 'It costs too much; key stations in the right places already give most of the benefit',
           why: 'Two or three switch points split the ring into sections that can be restored separately.',
         },
         {
           q: 'What does a self-healing ring do?',
-          options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the damaged cable section by itself, using a jointing robot', 'Prevents all faults by switching off cables that run too warm', 'Replaces the protection relays in the substation with software'],
+          options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
           answer: 'Locates, isolates and restores automatically, often within a minute',
           why: 'The system runs the switching steps itself instead of an operator.',
         },
@@ -926,6 +989,12 @@ export default {
           teach: [
             'An HV/MV substation steps high voltage, for example 150 kV, down to 10 or 20 kV for the MV feeders. Its heart on the MV side is the busbar: the thick conductor in a station that all incoming and outgoing circuits connect to.\n\nTransformers feed the busbar through their own breakers, the incomers; every feeder leaves through its own panel. A large station has its busbar in sections, so one fault or one job does not take everything out.',
           ],
+          why: [
+            'A busbar is a single electrical point: a fault on it hits everything connected to it. Dividing the busbar into sections keeps a fault or a job limited to one section.',
+          ],
+          simpler: [
+            'Think of a power strip with everything plugged into it. If it fails, everything fails. With separate power strips in different rooms a failure only affects part of the appliances. The sections of a busbar likewise limit the consequences of a fault or of maintenance.',
+          ],
           ask: ['r5'],
         },
         {
@@ -933,6 +1002,12 @@ export default {
           title: 'Bus coupler and switching station',
           teach: [
             'Two sections are joined by a bus coupler: a panel with a breaker that connects or separates them. Open, each section has its own transformer, which keeps the fault level down. Closed, both transformers share the load, and if one trips the other carries on.\n\nSome stations have a double busbar: two parallel busbars, so each feeder can be moved from one to the other, for maintenance without an outage. Between substation and ring, some operators have switching stations: MV-only stations with breakers that split long feeders.',
+          ],
+          why: [
+            'With the coupler open, two sections stand apart, each with its own sources. With it closed they are one electrical whole. That shares load and reserve, but also the fault current.',
+          ],
+          simpler: [
+            'Think of two halls with a sliding wall between them. With the wall closed each hall has its own audience and sound. With it open the crowd can be spread over both halls, but the noise from one hall is then heard in the other.',
           ],
           ask: ['r1'],
         },
@@ -942,6 +1017,12 @@ export default {
           teach: [
             'Everything that protects runs on DC from the station battery, often 110 V, with a charger on the AC supply. It feeds the relays, the trip coils that open the breakers, and the remote control link. That way the protection still works when a fault has taken the AC away, which is exactly when it is needed.\n\nThe battery is sized for hours of standing load plus the trip pulses at the end.',
           ],
+          why: [
+            'A fault can take away the AC voltage, exactly when the protection must work. A battery supplies DC voltage itself, even when the grid is gone. That is why everything that must switch hangs on it.',
+          ],
+          simpler: [
+            'Think of a torch in the drawer for a power cut. It works precisely when the lights go out, because it has its own battery. The station battery is likewise the protection’s own reserve light: relays and trip coils run on it when the AC voltage disappears.',
+          ],
           ask: ['r0', 'r2'],
         },
         {
@@ -949,6 +1030,12 @@ export default {
           title: 'Trip circuit and the failure chain',
           teach: [
             'A breaker only opens if its trip circuit, the wiring from relay to trip coil, is intact. A loose wire or a burnt coil shows nothing in normal service. Trip circuit supervision sends a small current through it all the time and alarms when it is broken.\n\nThe failure chain is quiet: battery flat or trip circuit broken, feeder fault, breaker does not open. Then the backup protection upstream trips the transformer incomer, and a whole busbar section is out instead of one feeder.',
+          ],
+          why: [
+            'A loose wire or burnt-out coil breaks the chain without anything changing. The supervision therefore keeps sending a small current through it, and an alarm follows as soon as that current stops.',
+          ],
+          simpler: [
+            'Think of a string of fairy lights. A loose piece of wire you only notice when you switch it on. With a small test light that keeps running along you see it immediately. Trip circuit supervision works like that: a small current keeps flowing along and raises an alarm when it stops.',
           ],
           example: {
             kind: 'faded',
@@ -964,14 +1051,20 @@ export default {
           teach: [
             'On site you see a separate battery room or cabinet, a charger with alarm lights, and relays that show “trip circuit healthy”. Many operators test batteries yearly with a load test.\n\nTypical failures: a charger alarm that has been on for weeks, batteries past their life, a trip circuit alarm switched off because it kept flickering. Experts argue about duplicating batteries and trip coils in MV stations; HV stations usually have two. A sharp question: “When was the station battery last load-tested, and who sees its alarms?”',
           ],
+          why: [
+            'An alarm from the battery or the trip circuit says the protection no longer works for certain, even if everything looks normal. Leaving the alarm on leaves you without certainty. That is why it needs an owner and a priority.',
+          ],
+          simpler: [
+            'Think of the story of the boy who kept crying “wolf”. Nobody was alarmed any more when a wolf really came. A charger alarm that stays on for weeks works like that: it seems ordinary by now, while it says the protection can no longer be trusted.',
+          ],
           ask: ['r4'],
         },
       ],
       said: 'What engineers say: “The feeder breaker never got the trip. The station battery was gone, so the incomer took the whole section out.”',
       recall: [
         {
-          q: 'A storm takes the AC supply away from a substation. What must the station battery be sized for to keep the protection working then?',
-          options: ['The current of the customers on the busbar for the length of the outage', 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end', 'A few seconds, enough to open one breaker', 'Energy to restart the station after the outage'],
+          q: 'A grid operator sizes the station battery of a new substation. What must it be sized for?',
+          options: ['The current of the customers on the busbar for the length of a grid outage', 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end', 'A few seconds, enough to open one breaker as soon as a fault comes', 'Energy to restart the station after a grid outage'],
           answer: 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end',
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
         },
@@ -982,10 +1075,10 @@ export default {
           why: 'Closed, both sections and their transformers work together; the price is a higher fault level.',
         },
         {
-          q: 'Why does protection in a substation run on DC from a battery?',
-          options: ['So it works when a fault takes away the AC supply', 'Because relays measure DC currents more precisely than AC', 'Because breakers can only be opened by direct current', 'To save energy'],
-          answer: 'So it works when a fault takes away the AC supply',
-          why: 'Faults often take the AC supply away; the protection must work exactly then.',
+          q: 'A technician finds out which parts of a substation hang on the station battery. Which are they?',
+          options: ['The relays, the trip coils and the link for remote control', 'The power transformer and its cooling', 'The office computers of the control room', 'The meters with which the operator bills its customers'],
+          answer: 'The relays, the trip coils and the link for remote control',
+          why: 'The battery powers what has to work in a fault: relays, trip coils and remote control. The transformer and office equipment run on the ordinary supply.',
         },
         {
           q: 'What does trip circuit supervision detect?',
@@ -1063,6 +1156,12 @@ export default {
           teach: [
             'The F-gas Regulation (EU) 2024/573 sets dates by voltage for putting new switchgear with F-gases into service. MV up to 24 kV: from 1 January 2026. Above 24 up to 52 kV: from 1 January 2030. HV from 52 up to 145 kV: from 2028, and above 145 kV (or above 50 kA) from 2032, for gases with a GWP of 1 or more.\n\nGWP, global warming potential, compares a gas with CO2 over 100 years: CO2 is 1, SF6 about 23,500.',
           ],
+          why: [
+            'The rules follow what is technically possible: good alternatives already exist for lower voltages, but not yet for the highest. That is why the ban date comes later as voltage rises and the device is heavier and harder to replace.',
+          ],
+          simpler: [
+            'Think of the ban on plastic straws. Where a good alternative exists, the ban starts earlier; for heavy uses where no good replacement exists yet, it follows later. The date for SF6 likewise rises with the voltage of the installation.',
+          ],
           ask: ['r1', 'r2', 'c1'],
         },
         {
@@ -1070,6 +1169,12 @@ export default {
           title: 'The narrow exceptions',
           teach: [
             'The exceptions are narrow. Switchgear ordered (contract signed) before 11 March 2024 may still be installed, with proof. Extensions that avoid replacing a whole board, and repairs with the same gas and amount, are allowed.\n\nThe tender exemption: if a tender finds no or only one supplier of a suitable F-gas-free design, an F-gas with a GWP below 1,000 is allowed for two years. The operator informs the ILT, the Dutch environment and transport inspectorate, which must also hear of every new F-gas MV unit up to 24 kV.',
+          ],
+          why: [
+            'A ban with no exceptions would halt orders and projects already under way. The exceptions are narrow and require proof: what was already ordered, and what cannot be had anywhere else. That keeps the rule firm but workable.',
+          ],
+          simpler: [
+            'Think of a hand-in deadline for an assignment. Anyone who was already under way before the deadline, or can prove the material could not be had anywhere, gets an extension. Without proof the deadline simply applies. The exceptions to the ban work like that.',
           ],
           example: {
             kind: 'faded',
@@ -1085,6 +1190,12 @@ export default {
           teach: [
             'The installed fleet may stay. But from 1 January 2035 servicing must in principle use recycled SF6: gas recovered from old equipment and cleaned, not newly made gas. So every unit taken out must be emptied by certified technicians, and the gas counted.\n\nFor a grid operator this is a decades-long programme: tens of thousands of SF6 units remain in service, while every new station is SF6-free.',
           ],
+          why: [
+            'The gas is sealed inside the installation, so what already stands only pollutes when it leaks. Tearing everything out would cost more than it gains. That is why the law mainly regulates maintenance and recovery: that keeps the gas inside.',
+          ],
+          simpler: [
+            'Think of an old refrigerator with coolant gas in it. As long as it stays sealed, the gas does no harm. Only when it is scrapped must someone remove the gas properly. Old SF6 installations are like that: they may stay, but the gas must stay inside and be returned properly.',
+          ],
           ask: ['r3'],
         },
         {
@@ -1093,6 +1204,12 @@ export default {
           teach: [
             'The transition creates a mixed fleet: SF6, vacuum with dry air, solid-insulated, and old Magnefix in one region, often in one ring. Each type has its own operating steps, spare parts and training. More types means more chances of a wrong step.\n\nAlternatives differ too. Vacuum with dry air is larger at higher voltages; gas mixtures with fluoronitriles have a much lower GWP than SF6, but are still F-gases and so out for new MV up to 24 kV.',
           ],
+          why: [
+            'Each type has its own parts, operating sequence and safety rules. Whoever manages several types in one region has to remember and support all that difference. That is where the chance of a wrong action comes from.',
+          ],
+          simpler: [
+            'Think of a bunch of keys that look almost the same. The more different keys, the greater the chance you pick the wrong one. A region with many types of installation is like that: each type has its own steps, and a wrong step lies in wait.',
+          ],
           ask: ['r5'],
         },
         {
@@ -1100,6 +1217,12 @@ export default {
           title: 'Order and register',
           teach: [
             'Experts argue about the order of replacement. Some say: only replace SF6 units at end of life, because their leak rate is low. Others say: first the leaking units and types with known issues, because one leak can equal tonnes of CO2.\n\nTypical failure: no reliable register of how much gas is where, so leaks and recovery cannot be checked. A sharp question: “Do we know, per station, how much SF6 is installed and how much we topped up last year?”',
+          ],
+          why: [
+            'You cannot see leaks: the gas is colourless and odourless, and a leak is small. Only a register of what was in and what was topped up shows the difference. Without a register there is nothing to measure against.',
+          ],
+          simpler: [
+            'Think of a society’s cash book. Whoever does not record what goes in and what comes out does not see that money is leaking away. An SF6 leak can only be found if you know per station how much gas should be there and what has been topped up.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1143,8 +1266,8 @@ export default {
         },
         {
           q: 'A region gets SF6 RMUs, vacuum types with dry air and old Magnefix types side by side in one ring. What becomes the biggest operational risk?',
-          options: ['Higher network losses, because each type has its own voltage drop', 'Lower availability of gas, because SF6 becomes scarce', 'A wrong operating step, because each type has its own steps, parts and training', 'A lower fault level on the busbar, because the types differ'],
-          answer: 'A wrong operating step, because each type has its own steps, parts and training',
+          options: ['Higher network losses, because each type has its own voltage drop', 'Lower availability of gas, because SF6 becomes scarce', 'A wrong operating step, because each type has its own steps and training', 'A lower fault level on the busbar, because the types differ'],
+          answer: 'A wrong operating step, because each type has its own steps and training',
           why: 'Each type has its own operating steps, spare parts and training. More types in one ring means more chance of a wrong step.',
         },
       ],
