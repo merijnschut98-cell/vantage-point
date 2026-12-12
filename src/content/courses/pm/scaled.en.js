@@ -18,41 +18,110 @@ export default {
           why: 'With many teams on one product, the dependencies between the teams are the biggest risk. Scaling is mostly about making those dependencies visible and plannable.',
         },
       ],
-      teach: [
-        'Maasveld Netbeheer, a regional grid operator for electricity and gas, is building the Digital Grid programme (Digitaal Net). A data platform brings the measurements of the substations together, and a portal lets customers apply for a connection and follow it.\n\nEight Scrum teams work on it. Each team does well, and still the whole gets stuck. The portal team can only continue when the Interfaces team has delivered a link. That is called a dependency: you cannot go on as long as another team has not finished something.',
-        'Scaling means: agreements that let many teams plan and deliver as one whole. A well-known approach is SAFe, the Scaled Agile Framework.\n\nIts heart is the Agile Release Train, the train for short: a fixed group of teams, usually 50 to 125 people, that builds one product together and stays together for a long time. The work comes to the train. You do not put a new team together for every new idea.',
-        'The Digitaal Net train has eight teams of eight people, each with a Product Owner and a Scrum Master. The Product Owner decides the order of the work of his own team.\n\nFor the whole train there is Product Management (Joost and Fatima): they decide which features the train builds. A feature is a piece of functionality that a user notices and that can be finished within one PI, such as the capacity check for an address. What a PI is follows below.',
-        'The Release Train Engineer, RTE for short (Sanne), is the coach of the train. She guides the meetings that all teams hold together and removes obstacles; she does not hand out tasks. The System Architect (Pieter) makes sure everything fits together technically, for example the interfaces between the teams.\n\nThe Business Owners are the managers with business responsibility for what the train delivers. At Maasveld they are two directors, Marloes van Dijk (Grid Operations) and Kees Hoekstra (Customer and Market), and Anouk Verbeek, head of information security.',
-        'The train works in a fixed rhythm. One round is called a Planning Interval, PI for short, and usually lasts 8 to 12 weeks. At Digitaal Net a PI lasts ten weeks: five iterations of two weeks. An iteration is what a Scrum team calls a sprint.\n\nIn the first four iterations the teams build. At the end of every iteration all teams show one working whole together in a System Demo. The fifth is the IP iteration: in it the train looks back and plans the next PI.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.why.train',
-          after: 3,
-          alt: 'Tree of the Digitaal Net train: eight teams with a Product Owner and Scrum Master, plus the Release Train Engineer, Product Management, System Architect and Business Owners.',
+          id: 'stuck',
+          title: 'Why teams get stuck',
+          teach: [
+            'Maasveld Netbeheer, a regional grid operator for electricity and gas, is building the Digital Grid programme (Digitaal Net). A data platform brings the measurements of the substations together, and a portal lets customers apply for a connection and follow it.\n\nEight Scrum teams work on it. Each team does well, and still the whole gets stuck. The portal team can only continue when the Interfaces team has delivered a link. That is called a dependency: you cannot go on as long as another team has not finished something.',
+          ],
+          why: [
+            'Each team plans at its own rhythm. So nobody sees that team A can only start once team B is done, and that shows only when it is already too late.',
+          ],
+          simpler: [
+            'Think of house builders: the electrician can only run cables after the bricklayer has put up the walls. If the walls are not there yet, the electrician just stands idle. Teams wait on each other in the same way, without anybody seeing it.',
+          ],
+          ask: [
+            'r4',
+          ],
         },
         {
-          id: 'pm.scaled.why.pi',
-          after: 4,
-          alt: 'Timeline of one ten-week PI: four iterations of two weeks and then the IP iteration.',
+          id: 'train',
+          title: 'The train: a fixed group',
+          teach: [
+            'Scaling means: agreements that let many teams plan and deliver as one whole. A well-known approach is SAFe, the Scaled Agile Framework.\n\nIts heart is the Agile Release Train, the train for short: a fixed group of teams, usually 50 to 125 people, that builds one product together and stays together for a long time. The work comes to the train. You do not put a new team together for every new idea.',
+          ],
+          why: [
+            'Teams that work together for a long time know each other and each other’s work. Dependencies are then known and easy to talk about, and nobody has to agree everything afresh for every new idea.',
+          ],
+          simpler: [
+            'Think of rowers who go out on the water together every morning. They know each other’s stroke and need no new agreements. The train works like that: the same group of teams stays with the same product, instead of gathering new people every time.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Who does what in the train',
+          teach: [
+            'The Digitaal Net train has eight teams of eight people, each with a Product Owner and a Scrum Master. The Product Owner decides the order of the work of their own team.\n\nFor the whole train there is Product Management (Joost and Fatima): they decide which features the train builds. A feature is a piece of functionality that a user notices and that can be finished within one PI, such as the capacity check for an address. A PI is a fixed round of several weeks.',
+            'The Release Train Engineer, RTE for short (Sanne), is the coach of the train. She guides the meetings that all teams hold together and removes obstacles; she does not hand out tasks. The System Architect (Pieter) makes sure everything fits together technically, for example the interfaces between the teams.\n\nThe Business Owners are the managers with business responsibility for what the train delivers. At Maasveld they are two directors, Marloes van Dijk (Grid Operations) and Kees Hoekstra (Customer and Market), and Anouk Verbeek, head of information security.',
+          ],
+          why: [
+            'If each team decides for itself which features are needed, they contradict each other. So one group chooses for the whole train what gets built, and each team only decides the order of its own work.',
+            'Teams build their own part and look little at the whole. That is why there are roles for the whole: someone who removes obstacles, someone who guards the technology and managers who decide the business value.',
+          ],
+          simpler: [
+            'Think of a restaurant: the head chef decides what is on the menu for the whole house. The cook at the stove then picks the order in which their own orders go out. In the same way Product Management chooses the features and each Product Owner orders the work of their own team.',
+            'Think of a film set: the assistant director makes sure nobody waits on anybody else, the set builder checks that the sets fit together, and the producers pay and decide what the film must deliver. None of them appears on screen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.why.train',
+              alt: 'Tree of the Digitaal Net train: eight teams with a Product Owner and Scrum Master, plus the Release Train Engineer, Product Management, System Architect and Business Owners.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'The rhythm: PI and iterations',
+          teach: [
+            'The train works in a fixed rhythm. One round is called a Planning Interval, PI for short, and usually lasts 8 to 12 weeks. At Digitaal Net a PI lasts ten weeks: five iterations of two weeks. An iteration is what a Scrum team calls a sprint.\n\nIn the first four iterations the teams build. At the end of every iteration all teams show one working whole together in a System Demo. The fifth is the IP iteration: in it the train looks back and plans the next PI.',
+          ],
+          why: [
+            'A fixed rhythm makes planning and learning predictable. All teams know when the next shared demo and planning come, and match their work to it.',
+          ],
+          simpler: [
+            'Think of a market gardener working by season: filling the greenhouses, harvesting again and again, and at the end cleaning the greenhouse and planning the next season. Nothing new is sown in that last stretch; it exists for looking back and planning ahead.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Digitaal Net has 8 teams of 8 people and 4 people with a train role: 8 × 8 + 4 = 68 people. That is within the 50 to 125 of one train.\n\nA PI of ten weeks with iterations of two weeks gives 10 / 2 = 5 iterations: iteration 1 (weeks 1-2), iteration 2 (weeks 3-4), iteration 3 (weeks 5-6), iteration 4 (weeks 7-8) and the IP iteration (weeks 9-10).\n\nIP stands for Innovation and Planning. In that last round the whole train looks back in Inspect and Adapt, and all teams plan the next PI together in PI Planning. Per year: 52 / 10 = 5.2, so about five PIs.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.why.pi',
+              alt: 'Timeline of one ten-week PI: four iterations of two weeks and then the IP iteration.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Digitaal Net has 8 teams of 8 people and 4 people with a train role: 8 × 8 + 4 = 68 people. That is within the 50 to 125 of one train.\n\nA PI of ten weeks with iterations of two weeks gives 10 / 2 = 5 iterations: iteration 1 (weeks 1-2), iteration 2 (weeks 3-4), iteration 3 (weeks 5-6), iteration 4 (weeks 7-8) and the IP iteration (weeks 9-10).\n\nIP stands for Innovation and Planning. In that last round the whole train looks back in Inspect and Adapt, and all teams plan the next PI together in PI Planning. Per year: 52 / 10 = 5.2, so about five PIs.',
-      },
       said: 'What you hear in the corridor at Maasveld: “Now we are suddenly called a train. Am I not simply still in the grid systems department?”',
       recall: [
         {
-          q: 'A PI lasts 10 weeks and consists of iterations of 2 weeks. The last one is the IP iteration. How many iterations are left to build in?',
-          number: 4,
+          q: 'A PI lasts 12 weeks and consists of iterations of 3 weeks. The last one is the IP iteration. How many iterations are left to build in?',
+          number: 3,
           tolerance: 0.5,
           unit: 'iterations',
-          why: '10 / 2 = 5 iterations in total. The last one is the IP iteration, so 5 − 1 = 4 to build in.',
+          why: '12 / 3 = 4 iterations in total. The last one is the IP iteration, so 4 − 1 = 3 to build in.',
         },
         {
           q: 'Sanne guides the meetings of all Digitaal Net teams, removes obstacles and does not hand out tasks. Which role does she have in the train?',
-          options: ['Product Management', 'Business Owner', 'Scrum Master of one team', 'Release Train Engineer'],
+          options: [
+            'Product Management',
+            'Business Owner',
+            'Scrum Master of one team',
+            'Release Train Engineer',
+          ],
           answer: 'Release Train Engineer',
           why: 'The Release Train Engineer is the coach of the whole train. A Scrum Master does such work for one team, not for the meetings of all the teams. Product Management chooses the features and the Business Owners are responsible for the business side.',
         },
@@ -69,9 +138,53 @@ export default {
         },
         {
           q: 'How big is a train usually, according to SAFe?',
-          options: ['Up to 10 people', '50 to 125 people', '20 to 40 people', '200 to 500 people'],
+          options: [
+            'Up to 10 people',
+            '50 to 125 people',
+            '20 to 40 people',
+            '200 to 500 people',
+          ],
           answer: '50 to 125 people',
           why: 'SAFe gives 50 to 125 people: big enough for a product with several teams, small enough to still know each other. Ten or fewer is the size of one Scrum team.',
+        },
+        {
+          kind: 'all',
+          q: 'Maasveld builds Digitaal Net with several teams. Which situations are a dependency between teams? Select all that apply.',
+          options: [
+            'The portal team can test after the Interfaces team has delivered the link',
+            'Two teams hold their sprint review in the same room',
+            'The portal team’s screen can show data when the data platform supplies it',
+            'A team has more work than it can finish in the sprint',
+            'A team’s Product Owner wants to change the order of the team’s own stories',
+          ],
+          answers: [
+            'The portal team can test after the Interfaces team has delivered the link',
+            'The portal team’s screen can show data when the data platform supplies it',
+          ],
+          why: 'A dependency means you cannot go on while another team has not finished something. A full sprint, a shared room or the order of your own work has nothing to do with another team.',
+        },
+        {
+          kind: 'match',
+          q: 'Who in the train takes which decision? Match decision and role.',
+          pairs: [
+            [
+              'Which features the train builds',
+              'Product Management',
+            ],
+            [
+              'Whether the teams’ technology fits together',
+              'System Architect',
+            ],
+            [
+              'What the work is worth to the business',
+              'Business Owners',
+            ],
+            [
+              'In which order the team takes up its own work',
+              'Product Owner',
+            ],
+          ],
+          why: 'The train divides the decisions: features for the whole train with Product Management, technology with the System Architect, business value with the Business Owners and the order of a team’s own work with the Product Owner.',
         },
       ],
       situation: {
@@ -141,32 +254,111 @@ export default {
           why: 'The goal of PI Planning is alignment: everyone hears the same goal, and dependencies are solved in the room instead of in weeks of email.',
         },
       ],
-      teach: [
-        'PI Planning is the event in which the whole train plans the coming PI: usually two days, preferably in one room. At Digitaal Net there are 68 people and the three Business Owners. It falls in the IP iteration of the previous PI, so it costs no build time.\n\nThe goal is to solve dependencies in the room. The portal team then hears straight from the Interfaces team when the link can be ready, instead of emailing for weeks.',
-        'Day 1 starts with the business side. Marloes explains what the grid needs in the coming period, and Joost and Fatima present the most important features from the ART Backlog, the ordered list of features of the train. Then the teams make a first plan themselves, per iteration.\n\nAt the end of day 1 the managers look at the draft plans: where is capacity too low, where do priorities clash? On day 2 the teams adjust their plan and present it.',
-        'Each team first works out what it can take on. It takes its average number of points per iteration (story points, the relative measure of size), multiplies that by the number of build iterations and keeps about 20% free for faults and unexpected work. That percentage is a common choice, not a rule.\n\nThe IP iteration does not count: it is for looking back and planning.',
-        'Each team writes PI objectives: short goals in business language, such as “applicant sees at their address whether there is capacity”. If it does not fit in the capacity, or a goal depends on another team, it becomes uncommitted: planned, but not promised.\n\nThe Business Owners give each objective a business value from 1 to 10. That way a team hears straight away what weighs more. An objective with value 9 goes before one with value 3 when it gets tight.',
-        'Dependencies go on the ART Planning Board: teams in rows, iterations in columns, and a red string from the work that waits to the work it waits for. The train discusses risks with ROAM: Resolved, Owned (someone takes it on), Accepted (we live with it) or Mitigated (we make it smaller).\n\nThe finale is the confidence vote: everyone holds up one to five fingers for how sure they are of the plan. An average of three or higher is a common lower limit. Whoever shows one or two speaks.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.piplanning.board',
-          after: 4,
-          alt: 'The ART Planning Board of three teams over four iterations, with the chain from Interfaces to the portal team marked.',
+          id: 'room',
+          title: 'Two days in one room',
+          teach: [
+            'PI Planning is the event in which the whole train plans the coming PI: usually two days, preferably in one room. At Digitaal Net there are 68 people and the three Business Owners. It falls in the IP iteration of the previous PI, so it costs no build time.\n\nThe goal is to solve dependencies in the room. The portal team then hears straight from the Interfaces team when the link can be ready, instead of emailing for weeks.',
+          ],
+          why: [
+            'In one room a question gets an answer straight away. So a dependency is settled within hours, instead of after weeks of emailing back and forth.',
+          ],
+          simpler: [
+            'Think of the stall holders of a weekly market who divide the pitches together on the square. Anybody who needs a spot asks the person standing there right away. That saves days of phone calls.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'days',
+          title: 'How the two days run',
+          teach: [
+            'Day 1 starts with the business side. Marloes explains what the grid needs in the coming period, and Joost and Fatima present the most important features from the ART Backlog, the ordered list of features of the train. Then the teams make a first plan themselves, per iteration.\n\nAt the end of day 1 the managers look at the draft plans: where is capacity too low, where do priorities clash? On day 2 the teams adjust their plan and present it.',
+          ],
+          why: [
+            'The business goal comes before the team plan, then the managers’ check and the adjusting: each step gives the next something to build on. So after day two the plan is both achievable and wanted.',
+          ],
+          simpler: [
+            'Think of a carnival parade: the committee names the theme, the groups sketch their float, the committee looks at the sketches and the groups adjust their design. Only after that does the building begin.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'capacity',
+          title: 'How much fits',
+          teach: [
+            'Each team first works out what it can take on. It takes its average number of points per iteration (story points, the relative measure of size), multiplies that by the number of build iterations and keeps about 20% free for faults and unexpected work. That percentage is a common choice, not a rule.\n\nThe IP iteration does not count: it is for looking back and planning.',
+          ],
+          why: [
+            'Whoever promises the full capacity has nothing left when something goes wrong. The reserve stops a single fault from breaking the whole plan.',
+          ],
+          simpler: [
+            'Think of the baggage trolleys at an airport, which the loaders do not fill to the brim. With space left, the late suitcase can still go on without everything toppling over.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'objectives',
+          title: 'Objectives and value',
+          teach: [
+            'Each team writes PI objectives: short goals in business language, such as “applicant sees at their address whether there is capacity”. If it does not fit in the capacity, or a goal depends on another team, it becomes uncommitted: planned, but not promised.\n\nThe Business Owners give each objective a business value from 1 to 10. That way a team hears straight away what weighs more. An objective with value 9 goes before one with value 3 when it gets tight.',
+          ],
+          why: [
+            'A promise that depends on another team cannot be kept by a team alone. That is why such a goal becomes uncommitted, and the value shows what goes first when it gets tight.',
+          ],
+          simpler: [
+            'Think of parents promising a cake for a birthday party. If the bakery still has to confirm the order, they say: we will try. That is how an uncommitted goal separates a promise from a hope.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'board',
+          title: 'Board, risks and confidence',
+          teach: [
+            'Dependencies go on the ART Planning Board: teams in rows, iterations in columns, and a red string from the work that waits to the work it waits for. The train discusses risks with ROAM: Resolved, Owned (someone takes it on), Accepted (we live with it) or Mitigated (we make it smaller).\n\nThe finale is the confidence vote: everyone holds up one to five fingers for how sure they are of the plan. An average of three or higher is a common lower limit. Whoever shows one or two speaks.',
+          ],
+          why: [
+            'A dependency that is on the board can be seen and discussed by everyone. ROAM gives each risk a fixed outcome, and the confidence vote lets concerns surface that are still hidden in words.',
+          ],
+          simpler: [
+            'Think of the departure board at a station: you see which train waits for which connection, so a delay is visible right away. At the end the station manager has the conductors show thumbs up or down: will this timetable work?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The Connection Portal team averages 30 points per iteration. Capacity: 4 build iterations × 30 = 120 points. With 20% free: 120 × 0.8 = 96 points to really plan.\n\nObjectives: “Capacity check for an address” (40 points, value 9), “Link with work management” (30 points, value 7) and “Follow application status” (30 points, value 6). Together 100 points: that does not fit in 96.\n\nThe team promises the two with the highest value: 40 + 30 = 70 points. “Follow application status” at 30 no longer fits in the 26 points left and becomes uncommitted. The capacity check also depends on a link from Interfaces: that red string is on the ART Planning Board in the Interfaces row.\n\nOn that board the train sees the chain. In iteration 1 Substation Data works on the load data intake, Interfaces on the grid-model link and the portal team on the capacity-check screen. In iteration 2 and iteration 3 Interfaces builds the capacity API and Substation Data goes on with the load data validation. Meanwhile the portal team does the work-management link (iteration 2) and, if there is room, follow application status (iteration 3, uncommitted). In iteration 4 comes the capacity check for an address, with the red string to the capacity API. Substation Data then delivers the report for the regulator and Interfaces the GIS link.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.piplanning.board',
+              alt: 'The ART Planning Board of three teams over four iterations, with the chain from Interfaces to the portal team marked.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The Connection Portal team averages 30 points per iteration. Capacity: 4 build iterations × 30 = 120 points. With 20% free: 120 × 0.8 = 96 points to really plan.\n\nObjectives: “Capacity check for an address” (40 points, value 9), “Link with work management” (30 points, value 7) and “Follow application status” (30 points, value 6). Together 100 points: that does not fit in 96.\n\nThe team promises the two with the highest value: 40 + 30 = 70 points. “Follow application status” at 30 no longer fits in the 26 points left and becomes uncommitted. The capacity check also depends on a link from Interfaces: that red string is on the ART Planning Board in the Interfaces row.\n\nOn that board the train sees the chain. In iteration 1 Substation Data works on the load data intake, Interfaces on the grid-model link and the portal team on the capacity-check screen. In iteration 2 and iteration 3 Interfaces builds the capacity API and Substation Data goes on with the load data validation. Meanwhile the portal team does the work-management link (iteration 2) and, if there is room, follow application status (iteration 3, uncommitted). In iteration 4 comes the capacity check for an address, with the red string to the capacity API. Substation Data then delivers the report for the regulator and Interfaces the GIS link.',
-      },
       said: 'What you hear after the first PI Planning: “Two days in a room with seventy people. But in those two days I arranged more than in three months of emailing.”',
       recall: [
         {
-          q: 'In the confidence vote ten people show: 3, 4, 3, 2, 4, 3, 5, 3, 4, 3 fingers. What is the average?',
-          number: 3.4,
-          tolerance: 0.05,
-          unit: 'fingers',
-          why: '3 + 4 + 3 + 2 + 4 + 3 + 5 + 3 + 4 + 3 = 34, divided by 10 is 3.4. That is above the lower limit of three, but do ask the person who showed two why.',
+          q: 'The train’s confidence vote averages 3.4, but one team member shows two fingers. What does the train do?',
+          why: 'Whoever shows one or two speaks: the concern may be a risk the train has not seen yet. An average above three hides that voice.',
+          options: [
+            'The Business Owners decide whether the plan goes ahead',
+            'That team member gets the floor to voice the concern',
+            'That vote does not count, because the average is above the lower limit',
+            'The train starts planning again',
+          ],
+          answer: 'That team member gets the floor to voice the concern',
         },
         {
           q: 'The Faults team averages 24 points per iteration, has 4 build iterations and keeps 20% free. How many points can it plan?',
@@ -188,9 +380,42 @@ export default {
         },
         {
           q: 'The Interfaces team can only deliver a link in iteration 3 and the train decides to live with that. Which letter of ROAM fits?',
-          options: ['R: Resolved', 'O: Owned', 'A: Accepted', 'M: Mitigated'],
+          options: [
+            'R: Resolved',
+            'O: Owned',
+            'A: Accepted',
+            'M: Mitigated',
+          ],
           answer: 'A: Accepted',
           why: 'Accepted: the train knowingly takes the risk on board. With Owned one person takes it on, with Mitigated the risk is made smaller.',
+        },
+        {
+          kind: 'all',
+          q: 'Why does the train hold PI Planning in the IP iteration and with all teams in one room? Select all that apply.',
+          options: [
+            'The Business Owners can then divide the teams anew',
+            'It costs the teams no build time',
+            'Teams no longer need to work out their capacity',
+            'Dependencies get solved in the room instead of in weeks of emailing',
+            'That way everybody gets a personal task list for the PI',
+          ],
+          answers: [
+            'It costs the teams no build time',
+            'Dependencies get solved in the room instead of in weeks of emailing',
+          ],
+          why: 'The IP iteration is meant for planning, so it costs no build time, and in the room dependencies come straight to the table. Teams still work out their own capacity and a task list per person is not the goal.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the parts of PI Planning in the right order.',
+          items: [
+            'A Business Owner explains what the grid needs in the coming period',
+            'Product Management presents the most important features',
+            'The teams make a first plan per iteration',
+            'The managers look at the draft plans',
+            'The teams adjust their plan and present it',
+          ],
+          why: 'First it must be clear what the grid needs and which features exist, then the teams can plan. The managers check those drafts, and only then can the teams adjust and present them.',
         },
       ],
       situation: {
@@ -251,8 +476,8 @@ export default {
         {
           q: 'Product Management of Digitaal Net wants the portal team to do “Follow application status” first. That team’s Product Owner sees that the capacity check must come first because of a dependency. Who normally decides the order of those two features?',
           options: [
-            'The Product Owner, because it is his team’s backlog',
-            'The Release Train Engineer, because she guards the planning',
+            'The Product Owner, because it is the team’s own backlog',
+            'The Release Train Engineer, because that role guards the planning',
             'The portal team itself, with a vote in the Daily Scrum',
             'Product Management, once the consequence is visible',
           ],
@@ -260,31 +485,107 @@ export default {
           why: 'Product Management orders the features for the whole train; the Product Owner orders his team’s stories within those features. With a visible dependency Product Management can take a good decision.',
         },
       ],
-      teach: [
-        'Who decides what? During the PI everyone decides something different. Order of features: Product Management, for the whole train. Order of stories: the Product Owner, for his own team. How it is built: the team. Value of an objective: the Business Owners. Removing obstacles: the Release Train Engineer. She does not decide on content, but makes sure nothing blocks the others.',
-        'What if they disagree? Fatima (Product Management) wants “Follow application status” first, but Ahmed, the Product Owner of the portal team, sees that the capacity check must come first. First make the consequence visible: what waits for what, and what drops out if you reverse the order?\n\nThen Product Management decides the order of features, with the Business Owners when it is about value. Ahmed decides how his team orders the stories within that.',
-        'Sanne, the RTE, does not make a task list per team. She keeps a list of obstacles: the control room’s test environment is not available, a team waits for a decision from a manager. She finds the owner, removes the obstacle or puts it with the right manager.\n\nIn the weekly meeting of the Scrum Masters, the Coach Sync, she sees where dependencies shift. That way she steers on the flow of work, not on tasks.',
-        'Whether it works you see every iteration in the System Demo: all teams show one integrated whole together to the stakeholders, including the Business Owners. No separate team demos and no slides: what does not work together shows here.\n\nIt is the heartbeat of the train. You do not have to tell Marloes that a link is “almost done”: in iteration 3 she sees whether the capacity API really delivers data.',
-        'The rhythm runs in a circle: PI Planning, iterations with System Demo, Inspect and Adapt and PI Planning again. Inspect and Adapt falls in the IP iteration: a demo of the whole PI, a measurement and a workshop.\n\nThe measurement is the ART predictability measure: business value achieved divided by planned value. Planned counts only the committed objectives; an achieved uncommitted objective does count in achieved, so the score can go above 100%. SAFe calls 80 to 100% healthy. In the workshop the train tackles one or two big problems.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.roles.decides',
-          after: 1,
-          alt: 'Table: who decides what during the PI, from the order of features to removing obstacles.',
+          id: 'decides',
+          title: 'Who decides what',
+          teach: [
+            'Who decides what? During the PI everyone decides something different. Order of features: Product Management, for the whole train. Order of stories: the Product Owner, for the team’s own backlog. How it is built: the team. Value of an objective: the Business Owners. Removing obstacles: the Release Train Engineer. The RTE does not decide on content, but makes sure nothing blocks the others.',
+          ],
+          why: [
+            'When several people decide the same thing, they block each other. By giving each decision to one role, everyone knows whom a question belongs to and what that role does not decide.',
+          ],
+          simpler: [
+            'Think of an orchestra: the composer decides what is played, the conductor how the tempo runs and the musician how their own part sounds. That way everybody knows who owns which decision.',
+          ],
+          ask: [
+            'r4',
+          ],
         },
         {
-          id: 'pm.scaled.roles.cycle',
-          after: 4,
-          alt: 'Cycle of the PI rhythm: PI Planning, iterations with System Demo, Inspect and Adapt and PI Planning again.',
+          id: 'conflict',
+          title: 'When they disagree',
+          teach: [
+            'What if they disagree? Fatima (Product Management) wants “Follow application status” first, but Ahmed, the Product Owner of the portal team, sees that the capacity check must come first. First make the consequence visible: what waits for what, and what drops out if you reverse the order?\n\nThen Product Management decides the order of features, with the Business Owners when it is about value. Ahmed decides how his team orders the stories within that.',
+          ],
+          why: [
+            'Roles see different interests, so they often clash. Whoever makes the consequence visible gives the decider the facts to choose with, without the RTE choosing.',
+          ],
+          simpler: [
+            'Think of travellers in the car arguing about the route. The satnav that shows the motorway is closed does not choose by itself, but it makes the choice almost automatic.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.roles.decides',
+              alt: 'Table: who decides what during the PI, from the order of features to removing obstacles.',
+            },
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'obstacles',
+          title: 'The RTE removes obstacles',
+          teach: [
+            'Sanne, the RTE, does not make a task list per team. She keeps a list of obstacles: the control room’s test environment is not available, a team waits for a decision from a manager. She finds the owner, removes the obstacle or puts it with the right manager.\n\nIn the weekly meeting of the Scrum Masters, the Coach Sync, she sees where dependencies shift. That way she steers on the flow of work, not on tasks.',
+          ],
+          why: [
+            'A team usually cannot solve an obstacle outside the train by itself, because it has no say over other departments. The RTE knows the owners and can put it with the right manager.',
+          ],
+          simpler: [
+            'Think of the sailing club where the boats cannot go out because the bridge keeper has not opened the bridge yet. The harbour master does not push the boats around, but finds the bridge keeper and sorts it out.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'The System Demo',
+          teach: [
+            'Whether it works you see every iteration in the System Demo: all teams show one integrated whole together to the stakeholders, including the Business Owners. No separate team demos and no slides: what does not work together shows here.\n\nIt is the heartbeat of the train. You do not have to tell Marloes that a link is “almost done”: in iteration 3 she sees whether the capacity API really delivers data.',
+          ],
+          why: [
+            'A part can work on its own and still not fit the whole. Only when all teams run their work together does a wrong link show up, and nobody can hide behind “almost done”.',
+          ],
+          simpler: [
+            'Think of a choir that hears its singers well apart, but only sings together at the dress rehearsal. Then it shows whether the voices fit together, even if each singer knows their own part.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'cycle',
+          title: 'The rhythm and the measure',
+          teach: [
+            'The rhythm runs in a circle: PI Planning, iterations with System Demo, Inspect and Adapt and PI Planning again. Inspect and Adapt falls in the IP iteration: a demo of the whole PI, a measurement and a workshop.\n\nThe measurement is the ART predictability measure: business value achieved divided by planned value. Planned counts only the committed objectives; an achieved uncommitted objective does count in achieved, so the score can go above 100%. SAFe calls 80 to 100% healthy. In the workshop the train tackles one or two big problems.',
+          ],
+          why: [
+            'Each round ends with a measurement and a workshop, so the train learns from what happened. The score divides achieved by planned, so the number shows how well the teams judge their promises.',
+          ],
+          simpler: [
+            'Think of the baker who at the end of the month counts how many loaves of the orders really left the door, divided by what was promised. The figure tells whether the promises were realistic.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams promise less next PI?”',
+            ask: 'What do you say, and what do you have the train do in the workshop?',
+            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. Promising less does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering on the number instead of on the work.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.roles.cycle',
+              alt: 'Cycle of the PI rhythm: PI Planning, iterations with System Demo, Inspect and Adapt and PI Planning again.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams promise less next PI?”',
-        ask: 'What do you say, and what do you have the train do in the workshop?',
-        reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. Promising less does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering on the number instead of on the work.',
-      },
       said: 'What you hear from a team member: “We have a PO, a PM, an RTE and an architect. But when I want to know something, I still call the old department head.”',
       recall: [
         {
@@ -332,6 +633,35 @@ export default {
           ],
           answer: 'Only the integrated whole shows whether the parts work together',
           why: 'Partial results can each be good while the link between them does not work. The time saved is a side benefit, not the reason, and the teams simply keep their own review.',
+        },
+        {
+          kind: 'match',
+          q: 'Who takes which decision during the PI? Match decision and role.',
+          pairs: [
+            [
+              'In which order the team’s stories come',
+              'The Product Owner',
+            ],
+            [
+              'How the team builds something',
+              'The team itself',
+            ],
+            [
+              'What an objective is worth to the business',
+              'The Business Owners',
+            ],
+          ],
+          why: 'The stories belong to the Product Owner, the way of building to the team, and the business value to the Business Owners. Each decision is taken where the knowledge is.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the train’s rhythm in the right order.',
+          items: [
+            'PI Planning',
+            'Iterations with a System Demo',
+            'Inspect and Adapt',
+          ],
+          why: 'The train plans, builds and shows the whole every iteration, and looks back at the end in Inspect and Adapt. Then PI Planning starts again.',
         },
       ],
       situation: {
@@ -397,26 +727,89 @@ export default {
           why: 'Each layer solves a problem of its own. A layer that solves no problem is over-processing in Lean terms and costs people and time.',
         },
       ],
-      teach: [
-        'First the question which teams belong in one train. The best question: which teams must deliver together to give a user something working? At Digitaal Net those are the portal team, Interfaces and Substation Data, even though they sit in three departments.\n\nConway’s law, from the lesson on descaling, says why: organisations build systems that copy their own communication structure. A train along department lines therefore gets the same bottlenecks as the org chart.',
-        'SAFe has four configurations, each with a problem of its own. Essential SAFe solves: teams on one product do not move in step. It is the train with its roles, PI Planning and fixed events.\n\nLarge Solution SAFe solves: one system is too big for one train. Then comes the Solution Train: several trains and suppliers building one system together, with its own Solution Train Engineer, the RTE of the trains.',
-        'Portfolio SAFe solves: money and strategy run per project and per year. It adds the portfolio layer, with funding per value stream. Full SAFe is all the layers together, for an organisation with a big system and a big portfolio.\n\nBigger is not better. A layer adds roles, meetings and costs. Whoever puts six trains in Full SAFe for one product mainly builds organisation.',
-        'When is a Solution Train needed? Suppose Maasveld renews its grid control system: software and substation hardware, built by three trains and two suppliers, with one date on which everything has to work together. No single train can do that alone. That is cyber-physical work, and SAFe has a part for it, Enterprise Solution Delivery.\n\nDigitaal Net itself stays one train.',
-        'Also watch the names. If you hear program board, program backlog or Program Increment, the organisation was set up on a SAFe from before version 6.0. That is no disaster, but a question worth asking: what has been learned since?\n\nThe questions of a senior are always the same. Which problem does each layer solve? Who is in it and how do you know? What does the layer cost, and what does the user notice of it? If nobody can say, it is organisation for the sake of organisation.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.configs.ladder',
-          after: 2,
-          alt: 'Table with the four SAFe configurations, what each layer adds and which problem it solves.',
+          id: 'unit',
+          title: 'Which teams in one train',
+          teach: [
+            'First the question which teams belong in one train. The best question: which teams must deliver together to give a user something working? At Digitaal Net those are the portal team, Interfaces and Substation Data, even though they sit in three departments.\n\nConway’s law says why: organisations build systems that copy their own communication structure. A train along department lines therefore gets the same bottlenecks as the org chart.',
+          ],
+          why: [
+            'A train along departments leaves the dependencies in place, because each request still has to pass several trains. A train around the work that delivers together keeps the work together.',
+          ],
+          simpler: [
+            'Think of a removal crew: the people who get the sofa up the stairs together work in the same crew, not sorted by who carries the boxes and who carries the lamps. Teams that deliver together belong together.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'layers',
+          title: 'The layers and their cost',
+          teach: [
+            'SAFe has four configurations, each with a problem of its own. Essential SAFe solves: teams on one product do not move in step. It is the train with its roles, PI Planning and fixed events.\n\nLarge Solution SAFe solves: one system is too big for one train. Then comes the Solution Train: several trains and suppliers building one system together, with its own Solution Train Engineer, the RTE of the trains.',
+            'Portfolio SAFe solves: money and strategy run per project and per year. It adds the portfolio layer, with funding per value stream, the series of steps through which a product or service reaches the customer. Full SAFe is all the layers together, for an organisation with a big system and a big portfolio.\n\nBigger is not better. A layer adds roles, meetings and costs. Whoever puts six trains in Full SAFe for one product mainly builds organisation.',
+          ],
+          why: [
+            'A layer exists to solve a problem the lower layer cannot. The train solves teams out of step; only when the system is too big for that train does a Solution Train help.',
+            'Each layer brings roles and meetings of its own, and that costs the time and money of the people in it. If the layer solves no problem, only the cost remains.',
+          ],
+          simpler: [
+            'Think of a crossing: with little traffic a priority sign is enough, with more traffic comes a roundabout, and only for the traffic of whole districts an interchange with a flyover. Each facility fits the problem it solves.',
+            'Think of the tools in the garage: whoever buys the most expensive machine for every possible job pays for and maintains them all, even if the job never comes. Buy the machine only when the job is there.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.configs.ladder',
+              alt: 'Table with the four SAFe configurations, what each layer adds and which problem it solves.',
+            },
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'solution',
+          title: 'When a Solution Train',
+          teach: [
+            'When is a Solution Train needed? Suppose Maasveld renews its grid control system: software and substation hardware, built by three trains and two suppliers, with one date on which everything has to work together. No single train can do that alone. That is cyber-physical work, and SAFe has a part for it, Enterprise Solution Delivery.\n\nDigitaal Net itself stays one train.',
+          ],
+          why: [
+            'One train has a limited number of people and no say over suppliers. A system made of several trains and suppliers needs a layer of its own to make them work together on one date.',
+          ],
+          simpler: [
+            'Think of a tunnel bored from the sides of the mountain. Each drilling crew does its own work, but somebody makes sure the bores meet exactly in the middle on the agreed day.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'names',
+          title: 'Names, questions and costs',
+          teach: [
+            'Also watch the names. If you hear program board, program backlog or Program Increment, the organisation was set up on a SAFe from before version 6.0. That is no disaster, but a question worth asking: what has been learned since?\n\nThe questions of a senior are always the same. Which problem does each layer solve? Who is in it and how do you know? What does the layer cost, and what does the user notice of it? If nobody can say, it is organisation for the sake of organisation.',
+          ],
+          why: [
+            'Names reveal the version an organisation was set up on. If you see the old names, the way of working and the meetings probably date from before the revision as well, and you can ask about that.',
+          ],
+          simpler: [
+            'Think of the old city map in the drawer: the streets are still named as they used to be. Whoever wants to drive with it asks whether the roads still exist. In the same way you ask what has changed since when you hear old SAFe names.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Joost de Haan tells you that Maasveld’s IT director wants to divide the trains by department: one train for infrastructure, one for applications, one for data. On top he wants a portfolio layer for all IT projects, “just to be safe”.\n\nThe current customer requests, such as a capacity check, touch all three departments.',
+            ask: 'What is wrong with this proposal, and what do you ask the IT director?',
+            reveal: 'The trains follow the org chart, not the value. Every customer request would then have to pass three trains, and the dependencies remain, only between trains instead of between teams. Ask: which teams must deliver together to give the applicant something working? Put those in one train, like Digitaal Net. For the portfolio layer: which problem does Maasveld have with money and strategy that the train does not solve? Without an answer you start with Essential SAFe and add a layer when the problem is there.',
+          },
+          ask: [
+            'r3',
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Joost de Haan tells you that Maasveld’s IT director wants to divide the trains by department: one train for infrastructure, one for applications, one for data. On top he wants a portfolio layer for all IT projects, “just to be safe”.\n\nThe current customer requests, such as a capacity check, touch all three departments.',
-        ask: 'What is wrong with this proposal, and what do you ask the IT director?',
-        reveal: 'The trains follow the org chart, not the value. Every customer request would then have to pass three trains, and the dependencies remain, only between trains instead of between teams. Ask: which teams must deliver together to give the applicant something working? Put those in one train, like Digitaal Net. For the portfolio layer: which problem does Maasveld have with money and strategy that the train does not solve? Without an answer you start with Essential SAFe and add a layer when the problem is there.',
-      },
       said: 'What you hear from a team leader: “We have the whole chart on the wall, all the layers. But I would not know who actually sits in the portfolio layer.”',
       recall: [
         {
@@ -464,6 +857,42 @@ export default {
           ],
           answer: 'Set up on pre-6.0 SAFe; ask what has been learned since',
           why: 'The names changed in 6.0 (ART Planning Board, ART Backlog, Planning Interval), in every configuration. Old names are no mistake, but a reason to ask what has been learned.',
+        },
+        {
+          kind: 'match',
+          q: 'Which problem does each SAFe configuration solve? Match them.',
+          pairs: [
+            [
+              'Essential SAFe',
+              'Teams on one product do not move in step',
+            ],
+            [
+              'Large Solution SAFe',
+              'One system is too big for one train',
+            ],
+            [
+              'Portfolio SAFe',
+              'Money and strategy run per project and per year',
+            ],
+          ],
+          why: 'Each configuration adds a layer for a problem of its own: the train for teams out of step, the Solution Train for a system that is too big, and the portfolio layer for money and strategy.',
+        },
+        {
+          kind: 'all',
+          q: 'An organisation adds a SAFe layer to a working train. What does that layer bring for certain? Select all that apply.',
+          options: [
+            'Extra roles in the organisation',
+            'Fewer dependencies between teams',
+            'Extra meetings between those roles',
+            'A faster train at the start',
+            'Extra costs for the people in it',
+          ],
+          answers: [
+            'Extra roles in the organisation',
+            'Extra meetings between those roles',
+            'Extra costs for the people in it',
+          ],
+          why: 'A layer adds roles, meetings and costs. Whether the train becomes faster or has fewer dependencies depends on whether the layer solves a real problem.',
         },
       ],
       situation: {
@@ -552,7 +981,12 @@ export default {
       recall: [
         {
           q: 'Who orders the ART Backlog, the list of features for the whole train, at Digitaal Net?',
-          options: ['The Epic Owner', 'The Product Owners together', 'Product Management', 'The Business Owners'],
+          options: [
+            'The Epic Owner',
+            'The Product Owners together',
+            'Product Management',
+            'The Business Owners',
+          ],
           answer: 'Product Management',
           why: 'Product Management manages and orders the ART Backlog. The Product Owners order the stories in the backlog of their own team.',
         },
@@ -1122,12 +1556,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds to a project manager at asset management why the station decides at gates and what the software train does inside them.',
       terms: [
-        { term: 'Gate', def: 'A gate in stage-gate: a decision moment between two stages where management chooses between going on, stopping, holding or redoing.' },
-        { term: 'Cost of change', def: 'What a change costs; rises sharply the further a hardware design is, especially after testing and installation.' },
-        { term: 'Type test', def: 'A test at the supplier in which one specimen of the design has to show that it meets the standard.' },
-        { term: 'FAT', def: 'Factory acceptance test: the test of the delivered station in the factory, before it leaves.' },
-        { term: 'SAT', def: 'Site acceptance test: the test of the installed station on location.' },
-        { term: 'Wave', def: 'A part of the roll-out, at Maasveld one grid area; every wave gets its own decision.' },
+        {
+          term: 'Gate',
+          def: 'A gate in stage-gate: a decision moment between two stages where management chooses between going on, stopping, holding or redoing.',
+        },
+        {
+          term: 'Cost of change',
+          def: 'What a change costs; rises sharply the further a hardware design is, especially after testing and installation.',
+        },
+        {
+          term: 'Type test',
+          def: 'A test at the supplier in which one specimen of the design has to show that it meets the standard.',
+        },
+        {
+          term: 'FAT',
+          def: 'Factory acceptance test: the test of the delivered station in the factory, before it leaves.',
+        },
+        {
+          term: 'SAT',
+          def: 'Site acceptance test: the test of the installed station on location.',
+        },
+        {
+          term: 'Wave',
+          def: 'A part of the roll-out, at Maasveld one grid area; every wave gets its own decision.',
+        },
       ],
     },
     {
@@ -1232,10 +1684,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how you count back from the start of wave 1 to the design freeze of the switchgear.',
       terms: [
-        { term: 'Long-lead item', def: 'A part with such a long lead time that it determines the planning, such as the switchgear or the transformer.' },
-        { term: 'Backward planning', def: 'Counting back from a fixed end date to find which steps must start when at the latest.' },
-        { term: 'Design freeze', def: 'The moment after which the design of a part is fixed; changes then go through a formal change procedure.' },
-        { term: 'Set-based design', def: 'Keeping a few design options open at the same time and letting them drop out only when enough is known.' },
+        {
+          term: 'Long-lead item',
+          def: 'A part with such a long lead time that it determines the planning, such as the switchgear or the transformer.',
+        },
+        {
+          term: 'Backward planning',
+          def: 'Counting back from a fixed end date to find which steps must start when at the latest.',
+        },
+        {
+          term: 'Design freeze',
+          def: 'The moment after which the design of a part is fixed; changes then go through a formal change procedure.',
+        },
+        {
+          term: 'Set-based design',
+          def: 'Keeping a few design options open at the same time and letting them drop out only when enough is known.',
+        },
       ],
     },
     {
@@ -1348,10 +1812,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how Maasveld integrates the controller more often than the three physical rounds allow.',
       terms: [
-        { term: 'Integration point', def: 'A moment when hardware, electronics and software come together and are tested as one system.' },
-        { term: 'Virtual integration', def: 'Testing the system with models and simulations instead of real parts.' },
-        { term: 'Digital twin', def: 'A model that behaves like the real station or the real machine.' },
-        { term: 'Hardware-in-the-loop', def: 'The real controller runs against a simulated station on a computer, so that you can test without a station.' },
+        {
+          term: 'Integration point',
+          def: 'A moment when hardware, electronics and software come together and are tested as one system.',
+        },
+        {
+          term: 'Virtual integration',
+          def: 'Testing the system with models and simulations instead of real parts.',
+        },
+        {
+          term: 'Digital twin',
+          def: 'A model that behaves like the real station or the real machine.',
+        },
+        {
+          term: 'Hardware-in-the-loop',
+          def: 'The real controller runs against a simulated station on a computer, so that you can test without a station.',
+        },
       ],
     },
     {
@@ -1466,10 +1942,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds to a Business Owner how you set up a gate on evidence without falling into Water-Scrum-Fall.',
       terms: [
-        { term: 'Gate criteria', def: 'What has to be on the table at a gate to decide; in a good hybrid evidence, not only documents.' },
-        { term: 'Conditional go', def: 'Going on at a gate, on condition that something is still shown before an agreed moment.' },
-        { term: 'Water-Scrum-Fall', def: 'Agile in the middle, but requirements and budget fixed up front and a long test and hand-over stage afterwards (Dave West, Forrester, 2011).' },
-        { term: 'Rolling wave planning', def: 'Planning the near term in detail, the far term coarsely, and refining at every planning round.' },
+        {
+          term: 'Gate criteria',
+          def: 'What has to be on the table at a gate to decide; in a good hybrid evidence, not only documents.',
+        },
+        {
+          term: 'Conditional go',
+          def: 'Going on at a gate, on condition that something is still shown before an agreed moment.',
+        },
+        {
+          term: 'Water-Scrum-Fall',
+          def: 'Agile in the middle, but requirements and budget fixed up front and a long test and hand-over stage afterwards (Dave West, Forrester, 2011).',
+        },
+        {
+          term: 'Rolling wave planning',
+          def: 'Planning the near term in detail, the far term coarsely, and refining at every planning round.',
+        },
       ],
     },
     {
@@ -1511,7 +1999,12 @@ export default {
       recall: [
         {
           q: 'Which approach adds a small integration team that guards one working whole every sprint?',
-          options: ['LeSS', 'Nexus', 'SAFe', 'The Spotify model'],
+          options: [
+            'LeSS',
+            'Nexus',
+            'SAFe',
+            'The Spotify model',
+          ],
           answer: 'Nexus',
           why: 'The Nexus Integration Team is the core of Nexus. LeSS adds nothing but leaves out, SAFe adds a train and layers, and the Spotify model is a description.',
         },
@@ -1573,10 +2066,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what Nexus, LeSS and SAFe each add to Scrum, and why the Spotify model does not belong with them.',
       terms: [
-        { term: 'Nexus', def: 'Framework from Ken Schwaber and Scrum.org for roughly three to nine Scrum teams that deliver one product together.' },
-        { term: 'Nexus Integration Team', def: 'Product Owner, Scrum Master and a few experienced members who make sure the Nexus delivers one working whole every sprint.' },
-        { term: 'LeSS', def: 'Large-Scale Scrum from Craig Larman and Bas Vodde: Scrum for up to about eight teams, with one Product Owner, backlog and sprint.' },
-        { term: 'Spotify model', def: 'A description from 2012 of how Spotify worked, with squads and tribes; not a framework. A squad is a team, a tribe a group of squads.' },
+        {
+          term: 'Nexus',
+          def: 'Framework from Ken Schwaber and Scrum.org for roughly three to nine Scrum teams that deliver one product together.',
+        },
+        {
+          term: 'Nexus Integration Team',
+          def: 'Product Owner, Scrum Master and a few experienced members who make sure the Nexus delivers one working whole every sprint.',
+        },
+        {
+          term: 'LeSS',
+          def: 'Large-Scale Scrum from Craig Larman and Bas Vodde: Scrum for up to about eight teams, with one Product Owner, backlog and sprint.',
+        },
+        {
+          term: 'Spotify model',
+          def: 'A description from 2012 of how Spotify worked, with squads and tribes; not a framework. A squad is a team, a tribe a group of squads.',
+        },
       ],
     },
     {
@@ -1681,12 +2186,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how a sprint with three teams goes in LeSS and in Nexus.',
       terms: [
-        { term: 'Sprint Planning One', def: 'First part of the sprint planning in LeSS: representatives of all teams divide the backlog items with the Product Owner.' },
-        { term: 'Overall Retrospective', def: 'Improvement session in LeSS after the team retrospectives, for the problems between the teams and in the whole system.' },
-        { term: 'Cross-Team Refinement', def: 'Event in Nexus in which teams refine the work together and look for dependencies before they turn up in the sprint.' },
-        { term: 'Integrated Increment', def: 'The working whole of what all the teams of a Nexus made in the sprint.' },
-        { term: 'Feature team', def: 'A team that builds a customer wish from start to finish, through all technical layers.' },
-        { term: 'Component team', def: 'A team that builds one technical component; every customer wish then runs past several teams.' },
+        {
+          term: 'Sprint Planning One',
+          def: 'First part of the sprint planning in LeSS: representatives of all teams divide the backlog items with the Product Owner.',
+        },
+        {
+          term: 'Overall Retrospective',
+          def: 'Improvement session in LeSS after the team retrospectives, for the problems between the teams and in the whole system.',
+        },
+        {
+          term: 'Cross-Team Refinement',
+          def: 'Event in Nexus in which teams refine the work together and look for dependencies before they turn up in the sprint.',
+        },
+        {
+          term: 'Integrated Increment',
+          def: 'The working whole of what all the teams of a Nexus made in the sprint.',
+        },
+        {
+          term: 'Feature team',
+          def: 'A team that builds a customer wish from start to finish, through all technical layers.',
+        },
+        {
+          term: 'Component team',
+          def: 'A team that builds one technical component; every customer wish then runs past several teams.',
+        },
       ],
     },
     {
@@ -1799,11 +2322,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why you first reduce dependencies and only then coordinate, with an example from Maasveld.',
       terms: [
-        { term: 'Descaling', def: 'First reducing dependencies, with feature teams and simpler architecture, before you add coordination.' },
-        { term: 'Conway’s law', def: 'Organisations design systems that copy the communication structure of the organisation (Melvin Conway, 1968).' },
-        { term: 'Chapter', def: 'Group of people with the same craft within a tribe; the chapter lead is their line manager.' },
-        { term: 'Guild', def: 'Voluntary community across the whole organisation around a subject, such as test automation.' },
-        { term: 'Matrix organisation', def: 'An organisation in which you work daily for one team and have a boss in another line.' },
+        {
+          term: 'Descaling',
+          def: 'First reducing dependencies, with feature teams and simpler architecture, before you add coordination.',
+        },
+        {
+          term: 'Conway’s law',
+          def: 'Organisations design systems that copy the communication structure of the organisation (Melvin Conway, 1968).',
+        },
+        {
+          term: 'Chapter',
+          def: 'Group of people with the same craft within a tribe; the chapter lead is their line manager.',
+        },
+        {
+          term: 'Guild',
+          def: 'Voluntary community across the whole organisation around a subject, such as test automation.',
+        },
+        {
+          term: 'Matrix organisation',
+          def: 'An organisation in which you work daily for one team and have a boss in another line.',
+        },
       ],
     },
     {
@@ -1909,9 +2447,18 @@ export default {
       },
       sayIt: 'Give in 60 seconds the two strongest points of criticism of SAFe and the two strongest arguments for it, with an example from Maasveld.',
       terms: [
-        { term: 'Agile Industrial Complex', def: 'Term from Martin Fowler (2018) for an industry that imposes agile methods on people instead of letting teams choose themselves.' },
-        { term: 'Cargo cult', def: 'Copying the forms of a way of working, such as boards and titles, without the mechanism behind them.' },
-        { term: 'Mini waterfall', def: 'A plan for ten weeks that is treated as a promise, so that learning no longer changes the plan.' },
+        {
+          term: 'Agile Industrial Complex',
+          def: 'Term from Martin Fowler (2018) for an industry that imposes agile methods on people instead of letting teams choose themselves.',
+        },
+        {
+          term: 'Cargo cult',
+          def: 'Copying the forms of a way of working, such as boards and titles, without the mechanism behind them.',
+        },
+        {
+          term: 'Mini waterfall',
+          def: 'A plan for ten weeks that is treated as a promise, so that learning no longer changes the plan.',
+        },
       ],
     },
   ],

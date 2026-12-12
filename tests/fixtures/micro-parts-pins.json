@@ -2984,6 +2984,32 @@
       "response",
       "measure",
       "start"
+    ],
+    "pm.scaled.why": [
+      "stuck",
+      "train",
+      "roles",
+      "rhythm"
+    ],
+    "pm.scaled.piplanning": [
+      "room",
+      "days",
+      "capacity",
+      "objectives",
+      "board"
+    ],
+    "pm.scaled.roles": [
+      "decides",
+      "conflict",
+      "obstacles",
+      "demo",
+      "cycle"
+    ],
+    "pm.scaled.configs": [
+      "unit",
+      "layers",
+      "solution",
+      "names"
     ]
   }
 }

@@ -18,41 +18,110 @@ export default {
           why: 'Bij veel teams op één product zijn de afhankelijkheden tussen de teams het grootste risico. Opschalen is vooral: die afhankelijkheden zichtbaar en planbaar maken.',
         },
       ],
-      teach: [
-        'Maasveld Netbeheer, een regionale netbeheerder voor stroom en gas, bouwt het programma Digitaal Net. Een dataplatform brengt de meetgegevens van de stations bij elkaar, en een portaal laat klanten een aansluiting aanvragen en volgen.\n\nDaar werken acht Scrum-teams aan. Elk team doet het goed, en toch loopt het vast. Het portaalteam kan pas verder als het team Koppelvlakken een koppeling heeft opgeleverd. Dat heet een afhankelijkheid: je kunt niet verder zolang een ander team iets niet af heeft.',
-        'Opschalen betekent: afspraken waarmee veel teams als één geheel plannen en opleveren. Een bekende aanpak daarvoor is SAFe, het Scaled Agile Framework.\n\nHet hart daarvan is de Agile Release Train, kortweg de trein: een vaste groep teams, meestal 50 tot 125 mensen, die samen één product bouwt en lang bij elkaar blijft. Het werk komt naar de trein toe. Je zet niet voor elk nieuw idee een nieuw team bij elkaar.',
-        'De trein Digitaal Net telt acht teams van acht mensen, elk met een Product Owner en een Scrum Master. De Product Owner bepaalt de volgorde van het werk van zijn eigen team.\n\nVoor de hele trein is er Product Management (Joost en Fatima): zij bepalen welke features de trein bouwt. Een feature is een stuk functionaliteit dat een gebruiker merkt en dat binnen één PI klaar kan zijn, zoals de capaciteitscheck op een adres. Wat een PI is, staat hieronder.',
-        'De Release Train Engineer, kortweg RTE (Sanne), is de coach van de trein. Ze begeleidt de bijeenkomsten die alle teams samen hebben en haalt obstakels weg; ze deelt geen taken uit. De System Architect (Pieter) bewaakt dat alles technisch op elkaar past, bijvoorbeeld de koppelvlakken tussen de teams.\n\nDe Business Owners zijn de managers die zakelijk verantwoordelijk zijn voor wat de trein oplevert. Bij Maasveld zijn dat twee directeuren, Marloes van Dijk (Netbeheer) en Kees Hoekstra (Klant en Markt), en Anouk Verbeek, hoofd informatiebeveiliging.',
-        'De trein werkt in een vast ritme. Eén ronde heet een Planning Interval, kortweg PI, en duurt meestal 8 tot 12 weken. Bij Digitaal Net duurt een PI tien weken: vijf iteraties van twee weken. Een iteratie is wat een Scrum-team een sprint noemt.\n\nIn de eerste vier iteraties bouwen de teams. Aan het eind van elke iteratie laten alle teams samen in een System Demo één werkend geheel zien. De vijfde is de IP-iteratie: daarin kijkt de trein terug en plant hij de volgende PI.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.why.train',
-          after: 3,
-          alt: 'Boom van de trein Digitaal Net: acht teams met een Product Owner en Scrum Master, plus de Release Train Engineer, Product Management, System Architect en Business Owners.',
+          id: 'stuck',
+          title: 'Waarom teams vastlopen',
+          teach: [
+            'Maasveld Netbeheer, een regionale netbeheerder voor stroom en gas, bouwt het programma Digitaal Net. Een dataplatform brengt de meetgegevens van de stations bij elkaar, en een portaal laat klanten een aansluiting aanvragen en volgen.\n\nDaar werken acht Scrum-teams aan. Elk team doet het goed, en toch loopt het vast. Het portaalteam kan pas verder als het team Koppelvlakken een koppeling heeft opgeleverd. Dat heet een afhankelijkheid: je kunt niet verder zolang een ander team iets niet af heeft.',
+          ],
+          why: [
+            'Elk team plant op het eigen ritme. Daardoor ziet niemand dat team A pas kan beginnen als team B klaar is, en dat blijkt pas als het al te laat is.',
+          ],
+          simpler: [
+            'Denk aan huizenbouwers: de elektricien kan pas draden leggen als de metselaar de muren heeft gezet. Staan de muren er nog niet, dan staat de elektricien stil. Zo wachten teams op elkaar zonder dat iemand het ziet.',
+          ],
+          ask: [
+            'r4',
+          ],
         },
         {
-          id: 'pm.scaled.why.pi',
-          after: 4,
-          alt: 'Tijdlijn van één PI van tien weken: vier iteraties van twee weken en daarna de IP-iteratie.',
+          id: 'train',
+          title: 'De trein: vaste groep teams',
+          teach: [
+            'Opschalen betekent: afspraken waarmee veel teams als één geheel plannen en opleveren. Een bekende aanpak daarvoor is SAFe, het Scaled Agile Framework.\n\nHet hart daarvan is de Agile Release Train, kortweg de trein: een vaste groep teams, meestal 50 tot 125 mensen, die samen één product bouwt en lang bij elkaar blijft. Het werk komt naar de trein toe. Je zet niet voor elk nieuw idee een nieuw team bij elkaar.',
+          ],
+          why: [
+            'Teams die lang samenwerken, kennen elkaar en elkaars werk. Afhankelijkheden zijn dan bekend en makkelijk te bespreken, en niemand hoeft voor elk nieuw idee opnieuw af te stemmen.',
+          ],
+          simpler: [
+            'Denk aan roeiers die elke ochtend samen het water op gaan. Ze kennen elkaars slag en hebben geen nieuwe afspraken nodig. Zo werkt de trein: dezelfde groep teams blijft bij hetzelfde product, in plaats van telkens nieuwe mensen bij elkaar te zoeken.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'roles',
+          title: 'Wie doet wat in de trein',
+          teach: [
+            'De trein Digitaal Net telt acht teams van acht mensen, elk met een Product Owner en een Scrum Master. De Product Owner bepaalt de volgorde van het werk van het eigen team.\n\nVoor de hele trein is er Product Management (Joost en Fatima): zij bepalen welke features de trein bouwt. Een feature is een stuk functionaliteit dat een gebruiker merkt en dat binnen één PI klaar kan zijn, zoals de capaciteitscheck op een adres. Een PI is een vaste ronde van enkele weken.',
+            'De Release Train Engineer, kortweg RTE (Sanne), is de coach van de trein. Ze begeleidt de bijeenkomsten die alle teams samen hebben en haalt obstakels weg; ze deelt geen taken uit. De System Architect (Pieter) bewaakt dat alles technisch op elkaar past, bijvoorbeeld de koppelvlakken tussen de teams.\n\nDe Business Owners zijn de managers die zakelijk verantwoordelijk zijn voor wat de trein oplevert. Bij Maasveld zijn dat twee directeuren, Marloes van Dijk (Netbeheer) en Kees Hoekstra (Klant en Markt), en Anouk Verbeek, hoofd informatiebeveiliging.',
+          ],
+          why: [
+            'Als elk team zelf bepaalt welke features nodig zijn, spreken ze elkaar tegen. Daarom kiest één groep voor de hele trein wat er gebouwd wordt, en bepaalt elk team alleen de volgorde van het eigen werk.',
+            'Teams bouwen hun eigen deel en kijken weinig naar het geheel. Daarom zijn er rollen voor het geheel: iemand die obstakels weghaalt, iemand die de techniek bewaakt en managers die de zakelijke waarde bepalen.',
+          ],
+          simpler: [
+            'Denk aan het restaurant: de chef bepaalt wat er voor het hele huis op de kaart komt. De kok bij het fornuis kiest daarna in welke volgorde de eigen bestellingen klaarkomen. Zo kiest Product Management de features en ordent elke Product Owner het werk van het eigen team.',
+            'Denk aan de filmset: de regieassistent zorgt dat niemand op de ander hoeft te wachten, de constructeur let op dat de decors in elkaar passen, en de producenten betalen en bepalen wat de film moet opleveren. Niemand van hen staat in beeld.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.why.train',
+              alt: 'Boom van de trein Digitaal Net: acht teams met een Product Owner en Scrum Master, plus de Release Train Engineer, Product Management, System Architect en Business Owners.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'Het ritme: PI en iteraties',
+          teach: [
+            'De trein werkt in een vast ritme. Eén ronde heet een Planning Interval, kortweg PI, en duurt meestal 8 tot 12 weken. Bij Digitaal Net duurt een PI tien weken: vijf iteraties van twee weken. Een iteratie is wat een Scrum-team een sprint noemt.\n\nIn de eerste vier iteraties bouwen de teams. Aan het eind van elke iteratie laten alle teams samen in een System Demo één werkend geheel zien. De vijfde is de IP-iteratie: daarin kijkt de trein terug en plant hij de volgende PI.',
+          ],
+          why: [
+            'Een vast ritme maakt plannen en leren voorspelbaar. Alle teams weten wanneer de volgende gezamenlijke demo en planning komen, en stemmen hun werk daarop af.',
+          ],
+          simpler: [
+            'Denk aan de tuinder die per seizoen werkt: de kassen vullen, telkens oogsten, en aan het eind de kas schoonmaken en het volgende seizoen plannen. In die laatste ronde wordt niets nieuws gezaaid; die is er om terug te kijken en vooruit te plannen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Digitaal Net heeft 8 teams van 8 mensen en 4 mensen met een treinrol: 8 × 8 + 4 = 68 mensen. Dat valt binnen de 50 tot 125 van één trein.\n\nEen PI van tien weken met iteraties van twee weken geeft 10 / 2 = 5 iteraties: iteratie 1 (weken 1-2), iteratie 2 (weken 3-4), iteratie 3 (weken 5-6), iteratie 4 (weken 7-8) en de IP-iteratie (weken 9-10).\n\nIP staat voor Innovation and Planning. In die laatste ronde kijkt de hele trein terug in Inspect and Adapt, en plannen alle teams samen de volgende PI in PI Planning. Per jaar: 52 / 10 = 5,2, dus ongeveer vijf PI’s.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.why.pi',
+              alt: 'Tijdlijn van één PI van tien weken: vier iteraties van twee weken en daarna de IP-iteratie.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Digitaal Net heeft 8 teams van 8 mensen en 4 mensen met een treinrol: 8 × 8 + 4 = 68 mensen. Dat valt binnen de 50 tot 125 van één trein.\n\nEen PI van tien weken met iteraties van twee weken geeft 10 / 2 = 5 iteraties: iteratie 1 (weken 1-2), iteratie 2 (weken 3-4), iteratie 3 (weken 5-6), iteratie 4 (weken 7-8) en de IP-iteratie (weken 9-10).\n\nIP staat voor Innovation and Planning. In die laatste ronde kijkt de hele trein terug in Inspect and Adapt, en plannen alle teams samen de volgende PI in PI Planning. Per jaar: 52 / 10 = 5,2, dus ongeveer vijf PI’s.',
-      },
       said: 'Wat je hoort in de gang bij Maasveld: “Nu heten we ineens een trein. Ik zit toch gewoon nog bij de afdeling netbeheersystemen?”',
       recall: [
         {
-          q: 'Een PI duurt 10 weken en bestaat uit iteraties van 2 weken. De laatste is de IP-iteratie. Hoeveel iteraties blijven er over om te bouwen?',
-          number: 4,
+          q: 'Een PI duurt 12 weken en bestaat uit iteraties van 3 weken. De laatste is de IP-iteratie. Hoeveel iteraties blijven er over om te bouwen?',
+          number: 3,
           tolerance: 0.5,
           unit: 'iteraties',
-          why: '10 / 2 = 5 iteraties in totaal. De laatste is de IP-iteratie, dus 5 − 1 = 4 om te bouwen.',
+          why: '12 / 3 = 4 iteraties in totaal. De laatste is de IP-iteratie, dus 4 − 1 = 3 om te bouwen.',
         },
         {
           q: 'Sanne begeleidt de bijeenkomsten van alle teams van Digitaal Net, haalt obstakels weg en deelt geen taken uit. Welke rol heeft zij in de trein?',
-          options: ['Product Management', 'Business Owner', 'Scrum Master van een team', 'Release Train Engineer'],
+          options: [
+            'Product Management',
+            'Business Owner',
+            'Scrum Master van een team',
+            'Release Train Engineer',
+          ],
           answer: 'Release Train Engineer',
           why: 'De Release Train Engineer is de coach van de hele trein. Een Scrum Master doet zulk werk voor één team, niet voor de bijeenkomsten van alle teams. Product Management kiest de features en de Business Owners zijn zakelijk verantwoordelijk.',
         },
@@ -69,9 +138,53 @@ export default {
         },
         {
           q: 'Hoe groot is een trein volgens SAFe meestal?',
-          options: ['Tot 10 mensen', '50 tot 125 mensen', '20 tot 40 mensen', '200 tot 500 mensen'],
+          options: [
+            'Tot 10 mensen',
+            '50 tot 125 mensen',
+            '20 tot 40 mensen',
+            '200 tot 500 mensen',
+          ],
           answer: '50 tot 125 mensen',
           why: 'SAFe noemt 50 tot 125 mensen: groot genoeg voor een product met meerdere teams, klein genoeg om elkaar nog te kennen. Tien of minder is de grootte van één Scrum-team.',
+        },
+        {
+          kind: 'all',
+          q: 'Maasveld bouwt Digitaal Net met meerdere teams. Welke situaties zijn een afhankelijkheid tussen teams? Kies alle juiste antwoorden.',
+          options: [
+            'Het portaalteam kan pas testen als het team Koppelvlakken de koppeling heeft opgeleverd',
+            'Twee teams houden hun sprintreview in dezelfde zaal',
+            'Het scherm van het portaalteam kan gegevens tonen als het dataplatform die levert',
+            'Een team heeft meer werk dan het in de sprint kan afmaken',
+            'De Product Owner van een team wil de volgorde van de eigen stories aanpassen',
+          ],
+          answers: [
+            'Het portaalteam kan pas testen als het team Koppelvlakken de koppeling heeft opgeleverd',
+            'Het scherm van het portaalteam kan gegevens tonen als het dataplatform die levert',
+          ],
+          why: 'Een afhankelijkheid is: je kunt niet verder zolang een ander team iets niet af heeft. Een volle sprint, een gedeelde zaal of de volgorde van het eigen werk heeft met een ander team niets te maken.',
+        },
+        {
+          kind: 'match',
+          q: 'Wie in de trein neemt welk besluit? Koppel besluit en rol.',
+          pairs: [
+            [
+              'Welke features de trein bouwt',
+              'Product Management',
+            ],
+            [
+              'Of de techniek van de teams op elkaar past',
+              'System Architect',
+            ],
+            [
+              'Wat het werk zakelijk waard is voor de organisatie',
+              'Business Owners',
+            ],
+            [
+              'In welke volgorde het eigen team het werk oppakt',
+              'Product Owner',
+            ],
+          ],
+          why: 'De trein verdeelt de besluiten: features voor de hele trein bij Product Management, techniek bij de System Architect, zakelijke waarde bij de Business Owners en de volgorde van het eigen werk bij de Product Owner.',
         },
       ],
       situation: {
@@ -141,32 +254,111 @@ export default {
           why: 'Het doel van PI Planning is afstemming: iedereen hoort hetzelfde doel, en afhankelijkheden worden in de zaal opgelost in plaats van in weken mailen.',
         },
       ],
-      teach: [
-        'PI Planning is het event waarin de hele trein de komende PI plant: meestal twee dagen, liefst in één zaal. Bij Digitaal Net zitten er 68 mensen en de drie Business Owners. Het valt in de IP-iteratie van de vorige PI, dus het kost geen bouwtijd.\n\nHet doel is dat afhankelijkheden in de zaal opgelost worden. Het portaalteam hoort dan direct van het team Koppelvlakken wanneer de koppeling klaar kan zijn, in plaats van weken te mailen.',
-        'Dag 1 begint met de zakelijke kant. Marloes vertelt wat het net de komende periode nodig heeft, en Joost en Fatima presenteren de belangrijkste features uit de ART Backlog, de geordende lijst features van de trein. Daarna maken de teams zelf een eerste plan per iteratie.\n\nAan het eind van dag 1 bekijken de managers de conceptplannen: waar is te weinig capaciteit, waar botsen prioriteiten? Op dag 2 passen de teams hun plan aan en presenteren ze het.',
-        'Elk team rekent eerst uit wat het aankan. Het neemt zijn gemiddelde aantal punten per iteratie (story points, de relatieve maat voor omvang), vermenigvuldigt dat met het aantal bouw-iteraties en houdt ongeveer 20% vrij voor storingen en onverwacht werk. Dat percentage is een veelgebruikte keuze, geen regel.\n\nDe IP-iteratie telt niet mee: die is voor terugkijken en plannen.',
-        'Elk team schrijft PI-objectives: korte doelen in zakelijke taal, zoals “aanvrager ziet bij zijn adres of er capaciteit is”. Past het niet in de capaciteit, of hangt een doel af van een ander team, dan wordt het uncommitted: gepland, maar niet beloofd.\n\nDe Business Owners geven elk objective een zakelijke waarde van 1 tot 10. Zo hoort een team direct wat zwaarder weegt. Een objective met waarde 9 gaat voor een met waarde 3 als het krap wordt.',
-        'Afhankelijkheden komen op het ART Planning Board: teams in rijen, iteraties in kolommen, en een rode draad van het werk dat wacht naar het werk waarop het wacht. Risico’s bespreekt de trein met ROAM: Resolved (opgelost), Owned (iemand neemt het op zich), Accepted (we leven ermee) of Mitigated (we verkleinen het).\n\nHet slot is de confidence vote: iedereen steekt één tot vijf vingers op voor hoe zeker hij is van het plan. Gemiddeld drie of hoger is een gangbare ondergrens. Wie één of twee steekt, krijgt het woord.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.piplanning.board',
-          after: 4,
-          alt: 'Het ART Planning Board van drie teams over vier iteraties, met de keten van Koppelvlakken naar het portaalteam gemarkeerd.',
+          id: 'room',
+          title: 'Twee dagen in één zaal',
+          teach: [
+            'PI Planning is het event waarin de hele trein de komende PI plant: meestal twee dagen, liefst in één zaal. Bij Digitaal Net zitten er 68 mensen en de drie Business Owners. Het valt in de IP-iteratie van de vorige PI, dus het kost geen bouwtijd.\n\nHet doel is dat afhankelijkheden in de zaal opgelost worden. Het portaalteam hoort dan direct van het team Koppelvlakken wanneer de koppeling klaar kan zijn, in plaats van weken te mailen.',
+          ],
+          why: [
+            'In één zaal krijgt een vraag meteen antwoord. Zo is een afhankelijkheid binnen uren geregeld, in plaats van na weken heen en weer mailen.',
+          ],
+          simpler: [
+            'Denk aan de kraamhouders van de weekmarkt die samen op het plein de standplaatsen verdelen. Wie plek nodig heeft, vraagt het meteen aan degene die daar staat. Dat scheelt dagen bellen.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'days',
+          title: 'Het verloop van de twee dagen',
+          teach: [
+            'Dag 1 begint met de zakelijke kant. Marloes vertelt wat het net de komende periode nodig heeft, en Joost en Fatima presenteren de belangrijkste features uit de ART Backlog, de geordende lijst features van de trein. Daarna maken de teams zelf een eerste plan per iteratie.\n\nAan het eind van dag 1 bekijken de managers de conceptplannen: waar is te weinig capaciteit, waar botsen prioriteiten? Op dag 2 passen de teams hun plan aan en presenteren ze het.',
+          ],
+          why: [
+            'Eerst het zakelijke doel, dan het teamplan, dan de toets door de managers en het bijstellen: elke stap geeft de volgende iets om op voort te bouwen. Zo is het plan na dag twee zowel haalbaar als gewenst.',
+          ],
+          simpler: [
+            'Denk aan de optocht van het carnaval: de commissie noemt het thema, de groepen schetsen hun wagen, de commissie bekijkt de schetsen en de groepen passen hun ontwerp aan. Pas daarna begint het bouwen.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'capacity',
+          title: 'Hoeveel past erin',
+          teach: [
+            'Elk team rekent eerst uit wat het aankan. Het neemt zijn gemiddelde aantal punten per iteratie (story points, de relatieve maat voor omvang), vermenigvuldigt dat met het aantal bouw-iteraties en houdt ongeveer 20% vrij voor storingen en onverwacht werk. Dat percentage is een veelgebruikte keuze, geen regel.\n\nDe IP-iteratie telt niet mee: die is voor terugkijken en plannen.',
+          ],
+          why: [
+            'Wie de volle capaciteit belooft, heeft niets over als er iets misgaat. De reserve voorkomt dat één storing het hele plan breekt.',
+          ],
+          simpler: [
+            'Denk aan de bagagewagens op het vliegveld, die de laders niet tot de rand vullen. Blijft er ruimte over, dan kan de late koffer er nog bij zonder dat alles omvalt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'objectives',
+          title: 'Objectives en waarde',
+          teach: [
+            'Elk team schrijft PI-objectives: korte doelen in zakelijke taal, zoals “aanvrager ziet bij zijn adres of er capaciteit is”. Past het niet in de capaciteit, of hangt een doel af van een ander team, dan wordt het uncommitted: gepland, maar niet beloofd.\n\nDe Business Owners geven elk objective een zakelijke waarde van 1 tot 10. Zo hoort een team direct wat zwaarder weegt. Een objective met waarde 9 gaat voor een met waarde 3 als het krap wordt.',
+          ],
+          why: [
+            'Een belofte die van een ander team afhangt, kan een team niet zelf waarmaken. Daarom wordt zo’n doel uncommitted, en wijst de waarde aan wat bij krapte voorgaat.',
+          ],
+          simpler: [
+            'Denk aan ouders die voor het verjaardagsfeest de taart beloven. Moet de bakker de bestelling nog bevestigen, dan zeggen ze: we proberen het. Zo scheidt het uncommitted doel de belofte van de hoop.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'board',
+          title: 'Bord, risico’s en vertrouwen',
+          teach: [
+            'Afhankelijkheden komen op het ART Planning Board: teams in rijen, iteraties in kolommen, en een rode draad van het werk dat wacht naar het werk waarop het wacht. Risico’s bespreekt de trein met ROAM: Resolved (opgelost), Owned (iemand neemt het op zich), Accepted (we leven ermee) of Mitigated (we verkleinen het).\n\nHet slot is de confidence vote: iedereen steekt één tot vijf vingers op voor hoe zeker ze zijn van het plan. Gemiddeld drie of hoger is een gangbare ondergrens. Wie één of twee steekt, krijgt het woord.',
+          ],
+          why: [
+            'Een afhankelijkheid die op het bord staat, kan iedereen zien en bespreken. ROAM geeft elk risico een vaste uitkomst, en de confidence vote laat zorgen horen die in woorden nog verborgen blijven.',
+          ],
+          simpler: [
+            'Denk aan het vertrekbord op het station: je ziet welke trein op welke aansluiting wacht, dus vertraging is meteen zichtbaar. Aan het eind laat de stationschef de conducteurs duimen omhoog of omlaag steken: gaat deze dienstregeling lukken?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Het team Aansluitportaal haalt gemiddeld 30 punten per iteratie. Capaciteit: 4 bouw-iteraties × 30 = 120 punten. Met 20% vrij: 120 × 0,8 = 96 punten om echt in te plannen.\n\nObjectives: “Capaciteitscheck op adres” (40 punten, waarde 9), “Koppeling met werkbeheer” (30 punten, waarde 7) en “Aanvraagstatus volgen” (30 punten, waarde 6). Samen 100 punten: dat past niet in 96.\n\nHet team belooft de twee met de hoogste waarde: 40 + 30 = 70 punten. “Aanvraagstatus volgen” past met 30 niet meer in de 26 punten die overblijven en wordt uncommitted. De Capaciteitscheck hangt bovendien van een koppeling van Koppelvlakken af: die rode draad staat op het ART Planning Board in de rij Koppelvlakken.\n\nOp dat bord ziet de trein de keten. In iteratie 1 doet Stationsdata Belastingdata inlezen, Koppelvlakken bouwt de Koppeling netmodel en het portaalteam maakt het Scherm capaciteitscheck. In iteratie 2 en iteratie 3 bouwt Koppelvlakken de Capaciteit-API en gaat Stationsdata verder met Belastingdata valideren. Het portaalteam doet in die tijd de Koppeling werkbeheer (iteratie 2) en, als er ruimte is, Aanvraagstatus volgen (iteratie 3, uncommitted). In iteratie 4 komt de Capaciteitscheck op adres, met de rode draad naar de Capaciteit-API. Stationsdata levert dan de Rapportage toezichthouder en Koppelvlakken de Koppeling GIS.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.piplanning.board',
+              alt: 'Het ART Planning Board van drie teams over vier iteraties, met de keten van Koppelvlakken naar het portaalteam gemarkeerd.',
+            },
+          ],
+          ask: [
+            'r0',
+            'r3',
+          ],
         },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Het team Aansluitportaal haalt gemiddeld 30 punten per iteratie. Capaciteit: 4 bouw-iteraties × 30 = 120 punten. Met 20% vrij: 120 × 0,8 = 96 punten om echt in te plannen.\n\nObjectives: “Capaciteitscheck op adres” (40 punten, waarde 9), “Koppeling met werkbeheer” (30 punten, waarde 7) en “Aanvraagstatus volgen” (30 punten, waarde 6). Samen 100 punten: dat past niet in 96.\n\nHet team belooft de twee met de hoogste waarde: 40 + 30 = 70 punten. “Aanvraagstatus volgen” past met 30 niet meer in de 26 punten die overblijven en wordt uncommitted. De Capaciteitscheck hangt bovendien van een koppeling van Koppelvlakken af: die rode draad staat op het ART Planning Board in de rij Koppelvlakken.\n\nOp dat bord ziet de trein de keten. In iteratie 1 doet Stationsdata Belastingdata inlezen, Koppelvlakken bouwt de Koppeling netmodel en het portaalteam maakt het Scherm capaciteitscheck. In iteratie 2 en iteratie 3 bouwt Koppelvlakken de Capaciteit-API en gaat Stationsdata verder met Belastingdata valideren. Het portaalteam doet in die tijd de Koppeling werkbeheer (iteratie 2) en, als er ruimte is, Aanvraagstatus volgen (iteratie 3, uncommitted). In iteratie 4 komt de Capaciteitscheck op adres, met de rode draad naar de Capaciteit-API. Stationsdata levert dan de Rapportage toezichthouder en Koppelvlakken de Koppeling GIS.',
-      },
       said: 'Wat je hoort na de eerste PI Planning: “Twee dagen in een zaal met zeventig man. Maar ik heb in die twee dagen meer geregeld dan in drie maanden mailen.”',
       recall: [
         {
-          q: 'Bij de confidence vote steken tien mensen: 3, 4, 3, 2, 4, 3, 5, 3, 4, 3 vingers. Wat is het gemiddelde?',
-          number: 3.4,
-          tolerance: 0.05,
-          unit: 'vingers',
-          why: '3 + 4 + 3 + 2 + 4 + 3 + 5 + 3 + 4 + 3 = 34, gedeeld door 10 is 3,4. Dat is boven de ondergrens van drie, maar vraag wel aan degene met de twee waarom.',
+          q: 'De confidence vote van de trein geeft gemiddeld 3,4, maar één teamlid steekt twee vingers op. Wat doet de trein?',
+          why: 'Wie één of twee steekt, krijgt het woord: de zorg kan een risico zijn dat de trein nog niet zag. Een gemiddelde boven drie verbergt die stem.',
+          options: [
+            'De Business Owners beslissen of het plan doorgaat',
+            'Dat teamlid krijgt het woord om de zorg te horen',
+            'Die stem telt niet mee, want het gemiddelde ligt boven de ondergrens',
+            'De trein begint met plannen opnieuw',
+          ],
+          answer: 'Dat teamlid krijgt het woord om de zorg te horen',
         },
         {
           q: 'Team Storingen haalt 24 punten per iteratie, heeft 4 bouw-iteraties en houdt 20% vrij. Hoeveel punten kan het inplannen?',
@@ -188,9 +380,42 @@ export default {
         },
         {
           q: 'Het team Koppelvlakken kan een koppeling pas in iteratie 3 leveren en de trein besluit daarmee te leven. Welke letter van ROAM past?',
-          options: ['R: Resolved', 'O: Owned', 'A: Accepted', 'M: Mitigated'],
+          options: [
+            'R: Resolved',
+            'O: Owned',
+            'A: Accepted',
+            'M: Mitigated',
+          ],
           answer: 'A: Accepted',
           why: 'Accepted: de trein neemt het risico bewust op de koop toe. Bij Owned neemt één persoon het op zich, bij Mitigated wordt het risico kleiner gemaakt.',
+        },
+        {
+          kind: 'all',
+          q: 'Waarom houdt de trein PI Planning in de IP-iteratie en met alle teams in één zaal? Kies alle juiste antwoorden.',
+          options: [
+            'De Business Owners kunnen de teams dan opnieuw indelen',
+            'Het kost de teams geen bouwtijd',
+            'Teams hoeven hun capaciteit dan niet meer uit te rekenen',
+            'Afhankelijkheden worden in de zaal opgelost in plaats van in weken mailen',
+            'Zo krijgt iedereen een persoonlijke takenlijst voor de PI',
+          ],
+          answers: [
+            'Het kost de teams geen bouwtijd',
+            'Afhankelijkheden worden in de zaal opgelost in plaats van in weken mailen',
+          ],
+          why: 'De IP-iteratie is bedoeld voor plannen, dus het kost geen bouwtijd, en in de zaal komen afhankelijkheden direct op tafel. Teams rekenen hun capaciteit nog steeds zelf uit en een takenlijst per persoon is niet het doel.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de onderdelen van PI Planning in de goede volgorde.',
+          items: [
+            'Een Business Owner vertelt wat het net de komende periode nodig heeft',
+            'Product Management presenteert de belangrijkste features',
+            'De teams maken een eerste plan per iteratie',
+            'De managers bekijken de conceptplannen',
+            'De teams passen hun plan aan en presenteren het',
+          ],
+          why: 'Eerst moet duidelijk zijn wat het net nodig heeft en welke features er zijn, dan kunnen de teams plannen. De managers toetsen die concepten, en pas daarna kunnen de teams ze bijstellen en presenteren.',
         },
       ],
       situation: {
@@ -251,7 +476,7 @@ export default {
         {
           q: 'Product Management van Digitaal Net wil dat het portaalteam eerst “Aanvraagstatus volgen” doet. De Product Owner van dat team ziet dat de Capaciteitscheck door een afhankelijkheid eerst moet. Wie beslist normaal over de volgorde van die twee features?',
           options: [
-            'De Product Owner, want het is de backlog van zijn team',
+            'De Product Owner, want het is de backlog van het eigen team',
             'De Release Train Engineer, omdat die de planning bewaakt',
             'Het portaalteam zelf, met een stemming in de Daily Scrum',
             'Product Management, zodra het gevolg zichtbaar is',
@@ -260,31 +485,107 @@ export default {
           why: 'Product Management ordent de features voor de hele trein; de Product Owner ordent de stories van zijn team binnen die features. Met een zichtbare afhankelijkheid kan Product Management een goed besluit nemen.',
         },
       ],
-      teach: [
-        'Wie beslist wat? Tijdens de PI beslist iedereen over iets anders. Volgorde van features: Product Management, voor de hele trein. Volgorde van stories: de Product Owner, voor zijn eigen team. Hoe er gebouwd wordt: het team. Waarde van een objective: de Business Owners. Obstakels wegnemen: de Release Train Engineer. Zij beslist niet over de inhoud, maar zorgt dat niets de anderen blokkeert.',
-        'Wat als ze het oneens zijn? Fatima (Product Management) wil “Aanvraagstatus volgen” eerst, maar Ahmed, de Product Owner van het portaalteam, ziet dat de Capaciteitscheck eerst moet. Maak dan eerst het gevolg zichtbaar: wat wacht waarop, en wat valt af als je de volgorde omdraait?\n\nDaarna beslist Product Management over de volgorde van features, met de Business Owners als het om waarde gaat. Ahmed beslist hoe zijn team de stories daarbinnen ordent.',
-        'Sanne, de RTE, maakt geen takenlijst per team. Ze houdt een lijst obstakels bij: de testomgeving van de controlekamer is niet beschikbaar, een team wacht op een besluit van een manager. Ze zoekt de eigenaar, haalt het obstakel weg of legt het bij de juiste manager neer.\n\nIn het wekelijkse overleg van de Scrum Masters, de Coach Sync, ziet ze waar afhankelijkheden schuiven. Zo stuurt ze op doorstroming van het werk, niet op taken.',
-        'Of het werkt, zie je elke iteratie in de System Demo: alle teams laten samen één geïntegreerd geheel zien aan de belanghebbenden, ook aan de Business Owners. Geen losse teamdemo’s en geen dia’s: wat niet samenwerkt, zie je hier.\n\nHet is de hartslag van de trein. Aan Marloes hoef je niet uit te leggen dat een koppeling “bijna af” is: ze ziet in iteratie 3 of de Capaciteit-API echt data levert.',
-        'Zo loopt het ritme rond: PI Planning, iteraties met System Demo, Inspect and Adapt en weer PI Planning. Inspect and Adapt valt in de IP-iteratie: een demo van de hele PI, een meting en een workshop.\n\nDe meting is de ART predictability measure: behaalde zakelijke waarde gedeeld door geplande waarde. Gepland telt alleen de beloofde objectives; een gehaald uncommitted objective telt wel mee bij behaald, dus de score kan boven 100% komen. SAFe noemt 80 tot 100% gezond. In de workshop pakt de trein één of twee grote problemen aan.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.roles.decides',
-          after: 1,
-          alt: 'Tabel: wie beslist waarover tijdens de PI, van de volgorde van features tot het wegnemen van obstakels.',
+          id: 'decides',
+          title: 'Wie beslist waarover',
+          teach: [
+            'Wie beslist wat? Tijdens de PI beslist iedereen over iets anders. Volgorde van features: Product Management, voor de hele trein. Volgorde van stories: de Product Owner, voor het eigen team. Hoe er gebouwd wordt: het team. Waarde van een objective: de Business Owners. Obstakels wegnemen: de Release Train Engineer. De RTE beslist niet over de inhoud, maar zorgt dat niets de anderen blokkeert.',
+          ],
+          why: [
+            'Als meerdere mensen over hetzelfde besluit beslissen, blokkeren ze elkaar. Door elk besluit bij één rol te leggen, weet iedereen bij wie een vraag hoort en wat die rol niet beslist.',
+          ],
+          simpler: [
+            'Denk aan het orkest: de componist bepaalt wat er klinkt, de dirigent hoe het tempo loopt en de muzikant hoe de eigen partij klinkt. Zo weet iedereen bij wie welk besluit hoort.',
+          ],
+          ask: [
+            'r4',
+          ],
         },
         {
-          id: 'pm.scaled.roles.cycle',
-          after: 4,
-          alt: 'Cirkel van het PI-ritme: PI Planning, iteraties met System Demo, Inspect and Adapt en weer PI Planning.',
+          id: 'conflict',
+          title: 'Als ze het oneens zijn',
+          teach: [
+            'Wat als ze het oneens zijn? Fatima (Product Management) wil “Aanvraagstatus volgen” eerst, maar Ahmed, de Product Owner van het portaalteam, ziet dat de Capaciteitscheck eerst moet. Maak dan eerst het gevolg zichtbaar: wat wacht waarop, en wat valt af als je de volgorde omdraait?\n\nDaarna beslist Product Management over de volgorde van features, met de Business Owners als het om waarde gaat. Ahmed beslist hoe zijn team de stories daarbinnen ordent.',
+          ],
+          why: [
+            'Rollen zien andere belangen, dus botsen ze vaak. Wie het gevolg zichtbaar maakt, geeft degene die beslist de feiten om te kiezen, zonder dat de RTE zelf kiest.',
+          ],
+          simpler: [
+            'Denk aan reizigers in de auto die ruziën over de route. De navigatie die laat zien dat de snelweg is afgesloten, kiest niet zelf, maar maakt de keuze zo goed als vanzelf.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.roles.decides',
+              alt: 'Tabel: wie beslist waarover tijdens de PI, van de volgorde van features tot het wegnemen van obstakels.',
+            },
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'obstacles',
+          title: 'De RTE haalt obstakels weg',
+          teach: [
+            'Sanne, de RTE, maakt geen takenlijst per team. Ze houdt een lijst obstakels bij: de testomgeving van de controlekamer is niet beschikbaar, een team wacht op een besluit van een manager. Ze zoekt de eigenaar, haalt het obstakel weg of legt het bij de juiste manager neer.\n\nIn het wekelijkse overleg van de Scrum Masters, de Coach Sync, ziet ze waar afhankelijkheden schuiven. Zo stuurt ze op doorstroming van het werk, niet op taken.',
+          ],
+          why: [
+            'Een team kan een obstakel buiten de trein zelf meestal niet oplossen, want het heeft geen zeggenschap over andere afdelingen. De RTE kent de eigenaars en kan het bij de juiste manager neerleggen.',
+          ],
+          simpler: [
+            'Denk aan de zeilclub waar de boten niet kunnen uitvaren omdat de brugwachter de brug nog niet opent. De havenmeester duwt de boten niet om, maar zoekt de brugwachter op en regelt het.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'De System Demo',
+          teach: [
+            'Of het werkt, zie je elke iteratie in de System Demo: alle teams laten samen één geïntegreerd geheel zien aan de belanghebbenden, ook aan de Business Owners. Geen losse teamdemo’s en geen dia’s: wat niet samenwerkt, zie je hier.\n\nHet is de hartslag van de trein. Aan Marloes hoef je niet uit te leggen dat een koppeling “bijna af” is: ze ziet in iteratie 3 of de Capaciteit-API echt data levert.',
+          ],
+          why: [
+            'Een deel kan op zichzelf werken en toch niet op het geheel passen. Pas als alle teams hun werk samen laten draaien, komt een foute koppeling aan het licht, en kan niemand zich achter “bijna af” verschuilen.',
+          ],
+          simpler: [
+            'Denk aan het koor dat de zangers apart goed laat horen, maar pas bij de generale repetitie samen zingt. Dan blijkt of de stemmen bij elkaar passen, ook als iedere zanger de eigen partij kent.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'cycle',
+          title: 'Het ritme en de meting',
+          teach: [
+            'Zo loopt het ritme rond: PI Planning, iteraties met System Demo, Inspect and Adapt en weer PI Planning. Inspect and Adapt valt in de IP-iteratie: een demo van de hele PI, een meting en een workshop.\n\nDe meting is de ART predictability measure: behaalde zakelijke waarde gedeeld door geplande waarde. Gepland telt alleen de beloofde objectives; een gehaald uncommitted objective telt wel mee bij behaald, dus de score kan boven 100% komen. SAFe noemt 80 tot 100% gezond. In de workshop pakt de trein één of twee grote problemen aan.',
+          ],
+          why: [
+            'Elke ronde eindigt met een meting en een workshop, zodat de trein leert van wat er gebeurde. De score deelt behaald door gepland, dus het getal laat zien hoe goed de teams hun beloften inschatten.',
+          ],
+          simpler: [
+            'Denk aan de bakker die aan het eind van de maand telt hoeveel broden van de bestellingen echt de deur uit gingen, gedeeld door wat beloofd was. Het cijfer vertelt of de beloften reëel waren.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Aan het eind van een PI bij Digitaal Net hadden de beloofde objectives samen 90 punten waarde van de Business Owners. Behaald is 70 punten. Sanne rekent 70 / 90 = 78%.\n\nDe twee gemiste objectives hingen allebei af van de Capaciteit-API van het team Koppelvlakken, die in de System Demo van iteratie 2 al te langzaam bleek. Kees vraagt in Inspect and Adapt: “Dit is onder de 80%. Moeten de teams volgende PI minder beloven?”',
+            ask: 'Wat zeg je, en wat laat je de trein in de workshop doen?',
+            reveal: 'Het getal alleen zegt weinig: 78% ligt net onder de 80 tot 100% die als gezond geldt, maar twee mislukte objectives met één oorzaak is een signaal. Minder beloven lost de oorzaak niet op. Gebruik de workshop om de wortel te vinden: waarom bleef de Capaciteit-API na de System Demo van iteratie 2 liggen, en waarom escaleerde niemand? Mogelijke maatregelen: de API eerder plannen, Koppelvlakken meer ruimte geven, of de afhankelijkheid bij PI Planning als risico bespreken. Voorkom dat de trein het getal gaat sturen in plaats van het werk.',
+          },
+          pictures: [
+            {
+              id: 'pm.scaled.roles.cycle',
+              alt: 'Cirkel van het PI-ritme: PI Planning, iteraties met System Demo, Inspect and Adapt en weer PI Planning.',
+            },
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Aan het eind van een PI bij Digitaal Net hadden de beloofde objectives samen 90 punten waarde van de Business Owners. Behaald is 70 punten. Sanne rekent 70 / 90 = 78%.\n\nDe twee gemiste objectives hingen allebei af van de Capaciteit-API van het team Koppelvlakken, die in de System Demo van iteratie 2 al te langzaam bleek. Kees vraagt in Inspect and Adapt: “Dit is onder de 80%. Moeten de teams volgende PI minder beloven?”',
-        ask: 'Wat zeg je, en wat laat je de trein in de workshop doen?',
-        reveal: 'Het getal alleen zegt weinig: 78% ligt net onder de 80 tot 100% die als gezond geldt, maar twee mislukte objectives met één oorzaak is een signaal. Minder beloven lost de oorzaak niet op. Gebruik de workshop om de wortel te vinden: waarom bleef de Capaciteit-API na de System Demo van iteratie 2 liggen, en waarom escaleerde niemand? Mogelijke maatregelen: de API eerder plannen, Koppelvlakken meer ruimte geven, of de afhankelijkheid bij PI Planning als risico bespreken. Voorkom dat de trein het getal gaat sturen in plaats van het werk.',
-      },
       said: 'Wat je hoort van een teamlid: “We hebben een PO, een PM, een RTE en een architect. Maar als ik iets wil weten, bel ik nog steeds de oude afdelingschef.”',
       recall: [
         {
@@ -332,6 +633,35 @@ export default {
           ],
           answer: 'Alleen het geïntegreerde geheel toont of de delen samenwerken',
           why: 'Deelresultaten kunnen elk goed zijn terwijl de koppeling ertussen niet werkt. De tijdwinst is een bijkomend voordeel, niet de reden, en de teams houden hun eigen review gewoon.',
+        },
+        {
+          kind: 'match',
+          q: 'Wie neemt welk besluit tijdens de PI? Koppel besluit en rol.',
+          pairs: [
+            [
+              'In welke volgorde de stories van het team komen',
+              'De Product Owner',
+            ],
+            [
+              'Hoe het team iets bouwt',
+              'Het team zelf',
+            ],
+            [
+              'Wat een objective zakelijk waard is',
+              'De Business Owners',
+            ],
+          ],
+          why: 'De stories horen bij de Product Owner, de manier van bouwen bij het team, en de zakelijke waarde bij de Business Owners. Zo beslist elk besluit op de plek waar de kennis zit.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet het ritme van de trein in de goede volgorde.',
+          items: [
+            'PI Planning',
+            'Iteraties met een System Demo',
+            'Inspect and Adapt',
+          ],
+          why: 'De trein plant, bouwt en laat elke iteratie het geheel zien, en kijkt aan het eind terug in Inspect and Adapt. Daarna begint PI Planning opnieuw.',
         },
       ],
       situation: {
@@ -397,26 +727,89 @@ export default {
           why: 'Elke laag lost een eigen probleem op. Een laag die geen probleem oplost, is overbewerking in Lean-termen en kost mensen en tijd.',
         },
       ],
-      teach: [
-        'Eerst de vraag welke teams in één trein horen. De beste vraag: welke teams moeten samen opleveren om een gebruiker iets werkends te geven? Bij Digitaal Net zijn dat het portaalteam, Koppelvlakken en Stationsdata, ook al zitten ze in drie afdelingen.\n\nDe wet van Conway, uit de les over descaling, zegt waarom: organisaties bouwen systemen die hun eigen communicatiestructuur nabootsen. Een trein langs de afdelingsgrenzen krijgt dus dezelfde knelpunten als het organigram.',
-        'SAFe kent vier configuraties, elk met een eigen probleem. Essential SAFe lost op: teams op één product lopen niet in de pas. Het is de trein met zijn rollen, PI Planning en vaste events.\n\nLarge Solution SAFe lost op: één systeem is te groot voor één trein. Dan komt er een Solution Train: meerdere treinen en leveranciers die samen één systeem bouwen, met een eigen Solution Train Engineer, de RTE van de treinen.',
-        'Portfolio SAFe lost op: geld en strategie lopen per project en per jaar. Het voegt de portfoliolaag toe, met financiering per waardestroom. Full SAFe is alle lagen samen, voor een organisatie met een groot systeem én een groot portfolio.\n\nGroter is niet beter. Een laag voegt rollen, overleg en kosten toe. Wie zes treinen in Full SAFe zet voor één product, bouwt vooral organisatie.',
-        'Wanneer is een Solution Train nodig? Stel dat Maasveld het netbesturingssysteem vernieuwt: software én stationshardware, gebouwd door drie treinen en twee leveranciers, met één datum waarop alles samen moet werken. Geen enkele trein kan dat alleen. Dat is cyber-fysiek werk, en SAFe heeft er een eigen deel voor, Enterprise Solution Delivery.\n\nDigitaal Net zelf blijft één trein.',
-        'Let ook op namen. Hoor je program board, program backlog of Program Increment, dan is de organisatie ingericht op een SAFe van vóór versie 6.0. Dat is geen ramp, maar een vraag waard: wat is er sindsdien geleerd?\n\nDe vragen van een senior zijn steeds dezelfde. Welk probleem lost elke laag op? Wie zit erin en hoe weet je dat? Wat kost de laag, en wat merkt de gebruiker ervan? Kan niemand het zeggen, dan is het organisatie om de organisatie.',
-      ],
-      pictures: [
+      parts: [
         {
-          id: 'pm.scaled.configs.ladder',
-          after: 2,
-          alt: 'Tabel met de vier SAFe-configuraties, wat elke laag toevoegt en welk probleem ze oplost.',
+          id: 'unit',
+          title: 'Welke teams in één trein',
+          teach: [
+            'Eerst de vraag welke teams in één trein horen. De beste vraag: welke teams moeten samen opleveren om een gebruiker iets werkends te geven? Bij Digitaal Net zijn dat het portaalteam, Koppelvlakken en Stationsdata, ook al zitten ze in drie afdelingen.\n\nDe wet van Conway zegt waarom: organisaties bouwen systemen die hun eigen communicatiestructuur nabootsen. Een trein langs de afdelingsgrenzen krijgt dus dezelfde knelpunten als het organigram.',
+          ],
+          why: [
+            'Een trein langs afdelingen laat de afhankelijkheden zitten, want elk verzoek moet toch langs meerdere treinen. Een trein rond het werk dat samen oplevert, houdt het werk bij elkaar.',
+          ],
+          simpler: [
+            'Denk aan de verhuisploeg: de mensen die samen de bank de trap op krijgen, werken in dezelfde ploeg, niet gesorteerd op wie de dozen en wie de lampen draagt. Teams die samen iets opleveren, horen samen.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'layers',
+          title: 'De lagen en hun prijs',
+          teach: [
+            'SAFe kent vier configuraties, elk met een eigen probleem. Essential SAFe lost op: teams op één product lopen niet in de pas. Het is de trein met zijn rollen, PI Planning en vaste events.\n\nLarge Solution SAFe lost op: één systeem is te groot voor één trein. Dan komt er een Solution Train: meerdere treinen en leveranciers die samen één systeem bouwen, met een eigen Solution Train Engineer, de RTE van de treinen.',
+            'Portfolio SAFe lost op: geld en strategie lopen per project en per jaar. Het voegt de portfoliolaag toe, met financiering per waardestroom, de reeks stappen waarmee een product of dienst bij de klant komt. Full SAFe is alle lagen samen, voor een organisatie met een groot systeem én een groot portfolio.\n\nGroter is niet beter. Een laag voegt rollen, overleg en kosten toe. Wie zes treinen in Full SAFe zet voor één product, bouwt vooral organisatie.',
+          ],
+          why: [
+            'Een laag bestaat om een probleem op te lossen dat de lagere laag niet kan. De trein lost uit de pas lopende teams op; pas als het systeem te groot is voor die trein, helpt een Solution Train.',
+            'Elke laag brengt eigen rollen en overleg mee, en dat kost tijd en geld van de mensen erin. Is er geen probleem dat de laag oplost, dan blijft alleen de kostenpost over.',
+          ],
+          simpler: [
+            'Denk aan het kruispunt: bij weinig verkeer volstaat het voorrangsbord, bij meer verkeer komt de rotonde, en pas bij het verkeer van hele wijken het verkeersplein met viaduct. Elke voorziening hoort bij het probleem dat ze oplost.',
+            'Denk aan het gereedschap in de garage: wie voor elke mogelijke klus de duurste machine koopt, betaalt en onderhoudt ze allemaal, ook als de klus nooit komt. Koop de machine pas als de klus er is.',
+          ],
+          pictures: [
+            {
+              id: 'pm.scaled.configs.ladder',
+              alt: 'Tabel met de vier SAFe-configuraties, wat elke laag toevoegt en welk probleem ze oplost.',
+            },
+          ],
+          ask: [
+            'r4',
+            'r5',
+          ],
+        },
+        {
+          id: 'solution',
+          title: 'Wanneer een Solution Train',
+          teach: [
+            'Wanneer is een Solution Train nodig? Stel dat Maasveld het netbesturingssysteem vernieuwt: software én stationshardware, gebouwd door drie treinen en twee leveranciers, met één datum waarop alles samen moet werken. Geen enkele trein kan dat alleen. Dat is cyber-fysiek werk, en SAFe heeft er een eigen deel voor, Enterprise Solution Delivery.\n\nDigitaal Net zelf blijft één trein.',
+          ],
+          why: [
+            'Eén trein heeft een beperkt aantal mensen en geen zeggenschap over leveranciers. Een systeem dat uit meerdere treinen en leveranciers bestaat, heeft een eigen laag nodig om ze op één datum te laten samenwerken.',
+          ],
+          simpler: [
+            'Denk aan de tunnel die vanaf de zijden van de berg wordt geboord. Elke boorploeg doet het eigen werk, maar iemand bewaakt dat de gaten in het midden op de afgesproken dag precies op elkaar uitkomen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'names',
+          title: 'Namen, vragen en kosten',
+          teach: [
+            'Let ook op namen. Hoor je program board, program backlog of Program Increment, dan is de organisatie ingericht op een SAFe van vóór versie 6.0. Dat is geen ramp, maar een vraag waard: wat is er sindsdien geleerd?\n\nDe vragen van een senior zijn steeds dezelfde. Welk probleem lost elke laag op? Wie zit erin en hoe weet je dat? Wat kost de laag, en wat merkt de gebruiker ervan? Kan niemand het zeggen, dan is het organisatie om de organisatie.',
+          ],
+          why: [
+            'Namen verraden de versie waarop een organisatie is ingericht. Zie je de oude namen, dan zijn werkwijze en overleg waarschijnlijk ook van vóór de herziening, en daar kun je naar vragen.',
+          ],
+          simpler: [
+            'Denk aan de oude plattegrond van de stad in de la: de straten heten nog zoals vroeger. Wie ermee wil rijden, vraagt of de wegen nog bestaan. Zo vraag je bij oude SAFe-namen wat er sindsdien is veranderd.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Joost de Haan vertelt dat de ICT-directeur van Maasveld de treinen wil indelen naar afdeling: één trein voor infrastructuur, één voor applicaties, één voor data. Daarbovenop wil hij een portfoliolaag voor alle ICT-projecten, “voor de zekerheid”.\n\nDe huidige klantvragen, zoals een capaciteitscheck, raken alle drie de afdelingen.',
+            ask: 'Wat is er mis met dit voorstel, en wat vraag je de ICT-directeur?',
+            reveal: 'De treinen volgen het organigram, niet de waarde. Elke klantvraag zou dan langs drie treinen moeten, en de afhankelijkheden blijven bestaan, alleen tussen treinen in plaats van tussen teams. Vraag: welke teams moeten samen opleveren om de aanvrager iets werkends te geven? Zet die in één trein, zoals Digitaal Net. Voor de portfoliolaag: welk probleem heeft Maasveld nu met geld en strategie, dat de trein niet oplost? Zonder antwoord begin je met Essential SAFe en voeg je een laag toe als het probleem er is.',
+          },
+          ask: [
+            'r3',
+            'r2',
+          ],
         },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Joost de Haan vertelt dat de ICT-directeur van Maasveld de treinen wil indelen naar afdeling: één trein voor infrastructuur, één voor applicaties, één voor data. Daarbovenop wil hij een portfoliolaag voor alle ICT-projecten, “voor de zekerheid”.\n\nDe huidige klantvragen, zoals een capaciteitscheck, raken alle drie de afdelingen.',
-        ask: 'Wat is er mis met dit voorstel, en wat vraag je de ICT-directeur?',
-        reveal: 'De treinen volgen het organigram, niet de waarde. Elke klantvraag zou dan langs drie treinen moeten, en de afhankelijkheden blijven bestaan, alleen tussen treinen in plaats van tussen teams. Vraag: welke teams moeten samen opleveren om de aanvrager iets werkends te geven? Zet die in één trein, zoals Digitaal Net. Voor de portfoliolaag: welk probleem heeft Maasveld nu met geld en strategie, dat de trein niet oplost? Zonder antwoord begin je met Essential SAFe en voeg je een laag toe als het probleem er is.',
-      },
       said: 'Wat je hoort van een teamleider: “We hebben de hele plaat aan de muur, alle lagen. Maar ik zou niet weten wie er op de portfoliolaag eigenlijk zit.”',
       recall: [
         {
@@ -464,6 +857,42 @@ export default {
           ],
           answer: 'Ingericht op SAFe van vóór 6.0; vraag wat sindsdien is geleerd',
           why: 'De namen veranderden in 6.0 (ART Planning Board, ART Backlog, Planning Interval), in alle configuraties. Oude namen zijn geen fout, wel een aanleiding om te vragen wat er is bijgeleerd.',
+        },
+        {
+          kind: 'match',
+          q: 'Welk probleem lost elke SAFe-configuratie op? Koppel ze.',
+          pairs: [
+            [
+              'Essential SAFe',
+              'Teams op één product lopen niet in de pas',
+            ],
+            [
+              'Large Solution SAFe',
+              'Eén systeem is te groot voor één trein',
+            ],
+            [
+              'Portfolio SAFe',
+              'Geld en strategie lopen per project en per jaar',
+            ],
+          ],
+          why: 'Elke configuratie voegt een laag toe voor een eigen probleem: de trein voor teams die niet in de pas lopen, de Solution Train voor een te groot systeem en de portfoliolaag voor geld en strategie.',
+        },
+        {
+          kind: 'all',
+          q: 'Een organisatie voegt een SAFe-laag toe aan een werkende trein. Wat brengt die laag in elk geval mee? Kies alle juiste antwoorden.',
+          options: [
+            'Extra rollen in de organisatie',
+            'Minder afhankelijkheden tussen teams',
+            'Extra overleg tussen die rollen',
+            'Een snellere trein bij de start',
+            'Extra kosten voor de mensen erin',
+          ],
+          answers: [
+            'Extra rollen in de organisatie',
+            'Extra overleg tussen die rollen',
+            'Extra kosten voor de mensen erin',
+          ],
+          why: 'Een laag voegt rollen, overleg en kosten toe. Of de trein sneller wordt of er minder afhankelijkheden zijn, hangt af van of de laag een echt probleem oplost.',
         },
       ],
       situation: {
@@ -552,7 +981,12 @@ export default {
       recall: [
         {
           q: 'Wie ordent bij Digitaal Net de ART Backlog, de lijst met features voor de hele trein?',
-          options: ['De Epic Owner', 'De Product Owners samen', 'Product Management', 'De Business Owners'],
+          options: [
+            'De Epic Owner',
+            'De Product Owners samen',
+            'Product Management',
+            'De Business Owners',
+          ],
           answer: 'Product Management',
           why: 'Product Management beheert en ordent de ART Backlog. De Product Owners ordenen de stories in de backlog van hun eigen team.',
         },
@@ -1122,12 +1556,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een projectleider van asset management uit waarom het station bij poorten besluit en wat de softwaretrein daarbinnen doet.',
       terms: [
-        { term: 'Poort', def: 'Een gate in stage-gate: een beslismoment tussen twee fases waar het management kiest tussen doorgaan, stoppen, aanhouden of overdoen.' },
-        { term: 'Kosten van verandering', def: 'Wat een wijziging kost; stijgt sterk naarmate een hardwareontwerp verder is, zeker na test en plaatsing.' },
-        { term: 'Typetest', def: 'Test bij de leverancier waarin één exemplaar van het ontwerp moet aantonen dat het aan de norm voldoet.' },
-        { term: 'FAT', def: 'Factory acceptance test: de test van het geleverde station in de fabriek, voordat het vertrekt.' },
-        { term: 'SAT', def: 'Site acceptance test: de test van het geplaatste station op locatie.' },
-        { term: 'Golf', def: 'Een deel van de uitrol, bij Maasveld een netgebied; elke golf krijgt een eigen besluit.' },
+        {
+          term: 'Poort',
+          def: 'Een gate in stage-gate: een beslismoment tussen twee fases waar het management kiest tussen doorgaan, stoppen, aanhouden of overdoen.',
+        },
+        {
+          term: 'Kosten van verandering',
+          def: 'Wat een wijziging kost; stijgt sterk naarmate een hardwareontwerp verder is, zeker na test en plaatsing.',
+        },
+        {
+          term: 'Typetest',
+          def: 'Test bij de leverancier waarin één exemplaar van het ontwerp moet aantonen dat het aan de norm voldoet.',
+        },
+        {
+          term: 'FAT',
+          def: 'Factory acceptance test: de test van het geleverde station in de fabriek, voordat het vertrekt.',
+        },
+        {
+          term: 'SAT',
+          def: 'Site acceptance test: de test van het geplaatste station op locatie.',
+        },
+        {
+          term: 'Golf',
+          def: 'Een deel van de uitrol, bij Maasveld een netgebied; elke golf krijgt een eigen besluit.',
+        },
       ],
     },
     {
@@ -1232,10 +1684,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe je vanaf de start van golf 1 terugrekent naar de design freeze van de schakelinstallatie.',
       terms: [
-        { term: 'Long-lead item', def: 'Onderdeel met zo’n lange levertijd dat het de planning bepaalt, zoals de schakelinstallatie of de transformator.' },
-        { term: 'Terugplannen', def: 'Vanaf een vaste einddatum terugrekenen welke stappen wanneer uiterlijk moeten starten.' },
-        { term: 'Design freeze', def: 'Moment waarna het ontwerp van een onderdeel vastligt; wijzigingen lopen daarna via een formele wijzigingsprocedure.' },
-        { term: 'Set-based design', def: 'Een paar ontwerpopties tegelijk openhouden en pas laten afvallen als er genoeg kennis is.' },
+        {
+          term: 'Long-lead item',
+          def: 'Onderdeel met zo’n lange levertijd dat het de planning bepaalt, zoals de schakelinstallatie of de transformator.',
+        },
+        {
+          term: 'Terugplannen',
+          def: 'Vanaf een vaste einddatum terugrekenen welke stappen wanneer uiterlijk moeten starten.',
+        },
+        {
+          term: 'Design freeze',
+          def: 'Moment waarna het ontwerp van een onderdeel vastligt; wijzigingen lopen daarna via een formele wijzigingsprocedure.',
+        },
+        {
+          term: 'Set-based design',
+          def: 'Een paar ontwerpopties tegelijk openhouden en pas laten afvallen als er genoeg kennis is.',
+        },
       ],
     },
     {
@@ -1348,10 +1812,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe Maasveld de regelaar vaker integreert dan de drie fysieke rondes toelaten.',
       terms: [
-        { term: 'Integratiepunt', def: 'Moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest.' },
-        { term: 'Virtueel integreren', def: 'Het systeem testen met modellen en simulaties in plaats van echte onderdelen.' },
-        { term: 'Digitale tweeling', def: 'Een model dat zich gedraagt als het echte station of de echte machine.' },
-        { term: 'Hardware-in-the-loop', def: 'De echte regelaar draait tegen een gesimuleerd station op een computer, zodat je zonder station kunt testen.' },
+        {
+          term: 'Integratiepunt',
+          def: 'Moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest.',
+        },
+        {
+          term: 'Virtueel integreren',
+          def: 'Het systeem testen met modellen en simulaties in plaats van echte onderdelen.',
+        },
+        {
+          term: 'Digitale tweeling',
+          def: 'Een model dat zich gedraagt als het echte station of de echte machine.',
+        },
+        {
+          term: 'Hardware-in-the-loop',
+          def: 'De echte regelaar draait tegen een gesimuleerd station op een computer, zodat je zonder station kunt testen.',
+        },
       ],
     },
     {
@@ -1466,10 +1942,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een Business Owner uit hoe je een poort op bewijs inricht zonder in Water-Scrum-Fall te vallen.',
       terms: [
-        { term: 'Poortcriteria', def: 'Wat er bij een poort moet liggen om te beslissen; in een goede hybride bewijs, niet alleen documenten.' },
-        { term: 'Voorwaardelijke go', def: 'Doorgaan bij een poort, op voorwaarde dat iets vóór een afgesproken moment alsnog wordt aangetoond.' },
-        { term: 'Water-Scrum-Fall', def: 'Agile in het midden, maar eisen en budget vooraf vast en een lange test- en opleverfase erna (Dave West, Forrester, 2011).' },
-        { term: 'Rolling wave planning', def: 'Dichtbij in detail plannen, verder weg grof, en bij elke planningsronde verfijnen.' },
+        {
+          term: 'Poortcriteria',
+          def: 'Wat er bij een poort moet liggen om te beslissen; in een goede hybride bewijs, niet alleen documenten.',
+        },
+        {
+          term: 'Voorwaardelijke go',
+          def: 'Doorgaan bij een poort, op voorwaarde dat iets vóór een afgesproken moment alsnog wordt aangetoond.',
+        },
+        {
+          term: 'Water-Scrum-Fall',
+          def: 'Agile in het midden, maar eisen en budget vooraf vast en een lange test- en opleverfase erna (Dave West, Forrester, 2011).',
+        },
+        {
+          term: 'Rolling wave planning',
+          def: 'Dichtbij in detail plannen, verder weg grof, en bij elke planningsronde verfijnen.',
+        },
       ],
     },
     {
@@ -1511,7 +1999,12 @@ export default {
       recall: [
         {
           q: 'Welke aanpak voegt een klein integratieteam toe dat elke sprint één werkend geheel bewaakt?',
-          options: ['LeSS', 'Nexus', 'SAFe', 'Het Spotify-model'],
+          options: [
+            'LeSS',
+            'Nexus',
+            'SAFe',
+            'Het Spotify-model',
+          ],
           answer: 'Nexus',
           why: 'Het Nexus Integration Team is de kern van Nexus. LeSS voegt niets toe maar laat weg, SAFe voegt een trein en lagen toe en het Spotify-model is een beschrijving.',
         },
@@ -1573,10 +2066,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat Nexus, LeSS en SAFe elk toevoegen aan Scrum, en waarom het Spotify-model daar niet bij hoort.',
       terms: [
-        { term: 'Nexus', def: 'Raamwerk van Ken Schwaber en Scrum.org voor ongeveer drie tot negen Scrum-teams die samen één product leveren.' },
-        { term: 'Nexus Integration Team', def: 'Product Owner, Scrum Master en enkele ervaren leden die zorgen dat de Nexus elke sprint één werkend geheel oplevert.' },
-        { term: 'LeSS', def: 'Large-Scale Scrum van Craig Larman en Bas Vodde: Scrum voor tot ongeveer acht teams, met één Product Owner, backlog en sprint.' },
-        { term: 'Spotify-model', def: 'Beschrijving uit 2012 van hoe Spotify werkte, met squads en tribes; geen raamwerk. Een squad is een team, een tribe een groep squads.' },
+        {
+          term: 'Nexus',
+          def: 'Raamwerk van Ken Schwaber en Scrum.org voor ongeveer drie tot negen Scrum-teams die samen één product leveren.',
+        },
+        {
+          term: 'Nexus Integration Team',
+          def: 'Product Owner, Scrum Master en enkele ervaren leden die zorgen dat de Nexus elke sprint één werkend geheel oplevert.',
+        },
+        {
+          term: 'LeSS',
+          def: 'Large-Scale Scrum van Craig Larman en Bas Vodde: Scrum voor tot ongeveer acht teams, met één Product Owner, backlog en sprint.',
+        },
+        {
+          term: 'Spotify-model',
+          def: 'Beschrijving uit 2012 van hoe Spotify werkte, met squads en tribes; geen raamwerk. Een squad is een team, een tribe een groep squads.',
+        },
       ],
     },
     {
@@ -1681,12 +2186,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe een sprint met drie teams verloopt in LeSS en in Nexus.',
       terms: [
-        { term: 'Sprint Planning One', def: 'Eerste deel van de sprintplanning in LeSS: vertegenwoordigers van alle teams verdelen met de Product Owner de backlogitems.' },
-        { term: 'Overall Retrospective', def: 'Verbetersessie in LeSS na de teamretrospectives, voor de problemen tussen de teams en in het hele systeem.' },
-        { term: 'Cross-Team Refinement', def: 'Event in Nexus waarin teams samen het werk verfijnen en afhankelijkheden zoeken voordat die in de sprint opduiken.' },
-        { term: 'Integrated Increment', def: 'Het werkende geheel van wat alle teams van een Nexus in de sprint maakten.' },
-        { term: 'Feature team', def: 'Team dat een klantwens van begin tot eind bouwt, door alle technische lagen heen.' },
-        { term: 'Component team', def: 'Team dat één technisch onderdeel bouwt; elke klantwens loopt dan langs meerdere teams.' },
+        {
+          term: 'Sprint Planning One',
+          def: 'Eerste deel van de sprintplanning in LeSS: vertegenwoordigers van alle teams verdelen met de Product Owner de backlogitems.',
+        },
+        {
+          term: 'Overall Retrospective',
+          def: 'Verbetersessie in LeSS na de teamretrospectives, voor de problemen tussen de teams en in het hele systeem.',
+        },
+        {
+          term: 'Cross-Team Refinement',
+          def: 'Event in Nexus waarin teams samen het werk verfijnen en afhankelijkheden zoeken voordat die in de sprint opduiken.',
+        },
+        {
+          term: 'Integrated Increment',
+          def: 'Het werkende geheel van wat alle teams van een Nexus in de sprint maakten.',
+        },
+        {
+          term: 'Feature team',
+          def: 'Team dat een klantwens van begin tot eind bouwt, door alle technische lagen heen.',
+        },
+        {
+          term: 'Component team',
+          def: 'Team dat één technisch onderdeel bouwt; elke klantwens loopt dan langs meerdere teams.',
+        },
       ],
     },
     {
@@ -1799,11 +2322,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom je eerst afhankelijkheden vermindert en pas daarna coördineert, met een voorbeeld van Maasveld.',
       terms: [
-        { term: 'Descaling', def: 'Eerst afhankelijkheden verminderen, met feature teams en eenvoudiger architectuur, voordat je coördinatie toevoegt.' },
-        { term: 'Wet van Conway', def: 'Organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren (Melvin Conway, 1968).' },
-        { term: 'Chapter', def: 'Groep mensen met hetzelfde vak binnen een tribe; de chapter lead is hun lijnmanager.' },
-        { term: 'Guild', def: 'Vrijwillige gemeenschap over de hele organisatie rond een onderwerp, zoals testautomatisering.' },
-        { term: 'Matrixorganisatie', def: 'Organisatie waarin je dagelijks voor het ene team werkt en een baas in een andere lijn hebt.' },
+        {
+          term: 'Descaling',
+          def: 'Eerst afhankelijkheden verminderen, met feature teams en eenvoudiger architectuur, voordat je coördinatie toevoegt.',
+        },
+        {
+          term: 'Wet van Conway',
+          def: 'Organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren (Melvin Conway, 1968).',
+        },
+        {
+          term: 'Chapter',
+          def: 'Groep mensen met hetzelfde vak binnen een tribe; de chapter lead is hun lijnmanager.',
+        },
+        {
+          term: 'Guild',
+          def: 'Vrijwillige gemeenschap over de hele organisatie rond een onderwerp, zoals testautomatisering.',
+        },
+        {
+          term: 'Matrixorganisatie',
+          def: 'Organisatie waarin je dagelijks voor het ene team werkt en een baas in een andere lijn hebt.',
+        },
       ],
     },
     {
@@ -1909,9 +2447,18 @@ export default {
       },
       sayIt: 'Geef in 60 seconden de twee sterkste kritiekpunten op SAFe en de twee sterkste argumenten ervoor, met een voorbeeld van Maasveld.',
       terms: [
-        { term: 'Agile Industrial Complex', def: 'Term van Martin Fowler (2018) voor een industrie die agile methodes aan mensen oplegt in plaats van teams zelf te laten kiezen.' },
-        { term: 'Cargo cult', def: 'De vormen van een werkwijze kopiëren, zoals borden en titels, zonder de werking erachter.' },
-        { term: 'Mini-waterval', def: 'Een plan voor tien weken dat als belofte wordt behandeld, zodat leren het plan niet meer verandert.' },
+        {
+          term: 'Agile Industrial Complex',
+          def: 'Term van Martin Fowler (2018) voor een industrie die agile methodes aan mensen oplegt in plaats van teams zelf te laten kiezen.',
+        },
+        {
+          term: 'Cargo cult',
+          def: 'De vormen van een werkwijze kopiëren, zoals borden en titels, zonder de werking erachter.',
+        },
+        {
+          term: 'Mini-waterval',
+          def: 'Een plan voor tien weken dat als belofte wordt behandeld, zodat leren het plan niet meer verandert.',
+        },
       ],
     },
   ],
