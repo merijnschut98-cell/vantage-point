@@ -58,12 +58,13 @@
     "definition": 8
   },
   "eng.moulding": {
-    "length": 51,
-    "absolute": 23,
+    "length": 42,
+    "absolute": 17,
     "echo": 10,
-    "offtopic": 59,
+    "offtopic": 52,
     "shortstem": 23,
-    "definition": 6
+    "definition": 6,
+    "duplicate": 0
   },
   "eng.lines": {
     "absolute": 44,

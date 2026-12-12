@@ -1290,10 +1290,6 @@ export default {
       id: 'eng.moulding.materials',
       gist: 'Een matrijs is gemaakt voor de krimp van één kunststof; hygroscopische typen zoals PA en PC moeten eerst gedroogd, en maalgoed maakt kunststof zwakker.',
       figure: 'eng.moulding.dryer',
-      pictures: [
-        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Tabel van de vier veelgebruikte kunststoffen PP, ABS, PA en PC en waarvoor elk wordt gebruikt.' },
-        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'Het droogvoorbeeld in drie stappen: 4 keer 12 is 48 kilo, de nachtdienst laat hem leeg lopen, 20 kilo is in zo’n 1,7 uur op.' },
-      ],
       title: 'Kunststoffen, drogen en maalgoed',
       pre: [
         {
@@ -1303,17 +1299,93 @@ export default {
           why: 'Nylon neemt vocht op uit de lucht; in de hete cilinder tast dat water de kunststof aan en geeft het stoomstrepen.',
         },
       ],
-      teach: [
-        'Spuitgietkunststoffen zijn thermoplasten: ze smelten bij verwarmen en worden weer vast bij afkoelen, keer op keer, net als kaarsvet. Met vier kom je al een heel eind.\n\nPP (polypropeen): goedkoop, taai, bestand tegen chemicaliën; doppen, kratten, auto-interieurs. ABS: stijf, mooi oppervlak; behuizingen. PA (polyamide, beter bekend als nylon): sterk en hittebestendig, vaak glasgevuld, met korte glasvezels erdoor voor stijfheid; delen onder de motorkap. PC (polycarbonaat): helder en bijna onbreekbaar; lenzen en kappen.',
-        'Engineers delen kunststoffen in twee families. Amorfe kunststoffen zoals ABS en PC stollen als glas, met de moleculen kriskras door elkaar: ze krimpen weinig, zo’n 0,5%, en kunnen helder zijn.\n\nSemi-kristallijn zijn onder meer PP en PA. Die vormen bij het afkoelen piepkleine geordende kristallen: ze krimpen meer, vaak 1 tot 2%, en minder gelijkmatig, dus ze trekken makkelijker krom. Daarom maakt een matrijs voor ABS in PP niet de goede maat: het staal is groter gefreesd met de krimp van de geplande kunststof.',
-        'Sommige kunststoffen zijn hygroscopisch: ze nemen water op uit de lucht. PA, PC, PET (de flessenkunststof) en PBT (voor stekkers en connectoren) moeten eerst gedroogd worden, meestal 2 tot 4 uur op 80 tot 120 °C (PET heter), in een droger die heel droge lucht door de korrels blaast.\n\nJe controleert het dauwpunt van die lucht, de temperatuur waarbij het vocht erin zou condenseren; −40 °C betekent heel droog. Nat materiaal geeft splay, zilverstrepen, en erger: zwakke producten die er goed uitzien maar later breken. PP neemt nauwelijks water op.',
-        'Maalgoed is kunststof die vermalen wordt en terug de trechter in gaat: aanspuitingen, de kanaaltjes kunststof die de holtes voedden, en afgekeurde producten. Dat bespaart materiaal, maar elke keer door de hete cilinder worden de lange moleculen wat korter, en wordt de kunststof zwakker.\n\nKlanten staan vaak een maximum toe, bijvoorbeeld 10 tot 25%, en sommige veiligheids- of medische producten niks. Een maalmolen naast de pers is normaal; een onduidelijke mengverhouding is een kwaliteitsrisico.',
-        'Kleur komt meestal uit masterbatch: gekleurde korrels die er voor een paar procent bij gaan. Een kleurwissel betekent spoelen: nieuw materiaal door de cilinder duwen tot er geen oude kleur meer te zien is.\n\nDonker naar licht is het traagst; van zwart naar wit kan een uur en veel afval kosten. Goede planners plannen van licht naar donker. Waar engineers over steggelen: of een goedkopere kunststof van een andere leverancier “hetzelfde” is. Vraag om een proef en een vrijgegeven wijziging, nooit een stille wissel.',
+      parts: [
+        {
+          id: 'families',
+          title: 'Vier gangbare kunststoffen',
+          teach: [
+            'Spuitgietkunststoffen zijn thermoplasten: ze smelten bij verwarmen en worden weer vast bij afkoelen, keer op keer, net als kaarsvet. Met vier kom je al een heel eind.\n\nPP (polypropeen): goedkoop, taai, bestand tegen chemicaliën; doppen, kratten, auto-interieurs. ABS: stijf, mooi oppervlak; behuizingen. PA (polyamide, beter bekend als nylon): sterk en hittebestendig, vaak glasgevuld, met korte glasvezels erdoor voor stijfheid; delen onder de motorkap. PC (polycarbonaat): helder en bijna onbreekbaar; lenzen en kappen.',
+          ],
+          why: [
+            'De ketens van een thermoplast houden maar los aan elkaar vast. Warmte maakt ze beweeglijk, afkoelen zet ze weer vast, en dat kan telkens opnieuw.',
+          ],
+          simpler: [
+            'Denk aan boter in een pan. Het smelt, wordt in de koelkast weer vast, en je kunt het opnieuw smelten zonder dat er iets verandert. Zo gedraagt een thermoplast zich, en daarom kun je dezelfde kunststof opnieuw verwerken.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'crystals',
+          title: 'Amorf of semi-kristallijn',
+          teach: [
+            'Engineers delen kunststoffen in twee families. Amorfe kunststoffen zoals ABS en PC stollen als glas, met de moleculen kriskras door elkaar: ze krimpen weinig, zo’n 0,5%, en kunnen helder zijn.\n\nSemi-kristallijn zijn onder meer PP en PA. Die vormen bij het afkoelen piepkleine geordende kristallen: ze krimpen meer, vaak 1 tot 2%, en minder gelijkmatig, dus ze trekken makkelijker krom. Daarom maakt een matrijs voor ABS in PP niet de goede maat: het staal is groter gefreesd met de krimp van de geplande kunststof.',
+          ],
+          why: [
+            'Bij kristalvorming pakken de ketens dichter op elkaar dan in een kluwen. Dat dichter pakken is extra krimp, en omdat het niet overal even snel gebeurt, krimpt het product ongelijk.',
+          ],
+          simpler: [
+            'Denk aan spaghetti. Een kluwen door elkaar neemt meer ruimte in dan dezelfde spaghetti netjes naast elkaar. Kristallen zijn dat nette stapelen: de ketens pakken dichter, dus het product wordt kleiner. Dat gebeurt niet overal even snel, dus het kan krom trekken.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.materials.plastics', alt: 'Tabel van de vier veelgebruikte kunststoffen PP, ABS, PA en PC en waarvoor elk wordt gebruikt.' },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'water',
+          title: 'Water in de korrels',
+          teach: [
+            'Sommige kunststoffen zijn hygroscopisch: ze nemen water op uit de lucht. PA, PC, PET (de flessenkunststof) en PBT (voor stekkers en connectoren) moeten eerst gedroogd worden, meestal 2 tot 4 uur op 80 tot 120 °C (PET heter), in een droger die heel droge lucht door de korrels blaast.\n\nJe controleert het dauwpunt van die lucht, de temperatuur waarbij het vocht erin zou condenseren; −40 °C betekent heel droog. Nat materiaal geeft splay, zilverstrepen, en erger: zwakke producten die er goed uitzien maar later breken. PP neemt nauwelijks water op.',
+          ],
+          why: [
+            'Water trekt in de korrels en komt in de hete cilinder vrij. Bij PA en PC tast het ook de ketens aan, dus een product kan er goed uitzien en toch brosser zijn.',
+          ],
+          simpler: [
+            'Denk aan een zoutvaatje in een vochtige keuken. Het zout trekt water uit de lucht en klontert. Sommige kunststofkorrels doen hetzelfde, en dat water moet eruit voordat de korrels de hete cilinder in gaan.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'regrind',
+          title: 'Maalgoed maakt zwakker',
+          teach: [
+            'Maalgoed is kunststof die vermalen wordt en terug de trechter in gaat: aanspuitingen, de kanaaltjes kunststof die de holtes voedden, en afgekeurde producten. Dat bespaart materiaal, maar elke keer door de hete cilinder worden de lange moleculen wat korter, en wordt de kunststof zwakker.\n\nKlanten staan vaak een maximum toe, bijvoorbeeld 10 tot 25%, en sommige veiligheids- of medische producten niks. Een maalmolen naast de pers is normaal; een onduidelijke mengverhouding is een kwaliteitsrisico.',
+          ],
+          why: [
+            'Elke ronde door de hete cilinder en langs de schroef knipt een deel van de lange ketens door. Kortere ketens houden minder kracht vast, dus meer maalgoed geeft zwakkere producten.',
+          ],
+          simpler: [
+            'Denk aan papier dat van oud papier wordt gemaakt. Bij elke ronde worden de vezels korter, dus het papier wordt zwakker. Maalgoed werkt zo: de ketens worden korter bij elke ronde door de hete cilinder.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'colour',
+          title: 'Kleur en wisselen',
+          teach: [
+            'Kleur komt meestal uit masterbatch: gekleurde korrels die er voor een paar procent bij gaan. Een kleurwissel betekent spoelen: nieuw materiaal door de cilinder duwen tot er geen oude kleur meer te zien is.\n\nDonker naar licht is het traagst; van zwart naar wit kan een uur en veel afval kosten. Goede planners plannen van licht naar donker. Waar engineers over steggelen: of een goedkopere kunststof van een andere leverancier “hetzelfde” is. Vraag om een proef en een vrijgegeven wijziging, nooit een stille wissel.',
+          ],
+          why: [
+            'Resten van de vorige kleur blijven in de cilinder hangen tot nieuw materiaal ze meeneemt. Een beetje licht in donker valt niet op, een beetje donker in licht wel.',
+          ],
+          simpler: [
+            'Denk aan een blender die je niet goed uitspoelt. Na rode bietensap blijft er een kleurrand zitten, en die zie je in een lichte smoothie. In een donkere smoothie merk je niets, dus je maakt eerst licht en dan donker.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'dryer',
+          title: 'Een droger die leegloopt',
+          example: {
+            kind: 'worked',
+            text: 'Een spuitgieter maakt een beugel van PA6 met 30% glasvezel: nylon versterkt met korte glasvezels. De droger houdt 50 kg en de pers verbruikt 12 kg per uur. De droogtijd is 4 uur, dus de droger moet minstens 4 × 12 = 48 kg bevatten om continu droog materiaal te leveren: net genoeg.\n\nDe nachtdienst laat hem leeg lopen en gooit er dan in één keer 20 kg verse, natte korrels bij. Die 20 kg is binnen 20 / 12 ≈ 1,7 uur op, dus niets daarvan heeft 4 uur gedroogd. De volgende ochtend vindt kwaliteit brosse beugels uit de nacht.',
+          },
+          pictures: [
+            { id: 'eng.moulding.materials.dryer', alt: 'Het droogvoorbeeld in drie stappen: 4 keer 12 is 48 kilo, de nachtdienst laat hem leeg lopen, 20 kilo is in zo’n 1,7 uur op.' },
+          ],
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een spuitgieter maakt een beugel van PA6 met 30% glasvezel: nylon versterkt met korte glasvezels. De droger houdt 50 kg en de pers verbruikt 12 kg per uur. De droogtijd is 4 uur, dus de droger moet minstens 4 × 12 = 48 kg bevatten om continu droog materiaal te leveren: net genoeg.\n\nDe nachtdienst laat hem leeg lopen en gooit er dan in één keer 20 kg verse, natte korrels bij. Die 20 kg is binnen 20 / 12 ≈ 1,7 uur op, dus niets daarvan heeft 4 uur gedroogd. De volgende ochtend vindt kwaliteit brosse beugels uit de nacht.',
-      },
       said: 'Wat engineers zeggen: “Dat is splay. Check eerst het dauwpunt van de droger voordat je aan het proces zit.”',
       recall: [
         {
@@ -1325,14 +1397,14 @@ export default {
         },
         {
           q: 'Welke kunststof hoeft meestal niet gedroogd te worden?',
-          options: ['PA (nylon)', 'PP (polypropeen)', 'PC (polycarbonaat)', 'PET'],
+          options: ['PA (nylon)', 'PP (polypropeen)', 'PC (polycarbonaat)', 'PET (flessenkunststof)'],
           answer: 'PP (polypropeen)',
           why: 'PP neemt nauwelijks vocht op; PA, PC en PET zijn hygroscopisch.',
         },
         {
           q: 'Waarom beperken klanten het percentage maalgoed?',
-          options: ['Maalgoed is duurder', 'Maalgoed verandert de kleur', 'Elke keer door de hete cilinder wordt de kunststof zwakker', 'Maalgoed verstopt de trechter'],
-          answer: 'Elke keer door de hete cilinder wordt de kunststof zwakker',
+          options: ['Maalgoed is duurder dan nieuwe korrels', 'Maalgoed geeft het product een andere kleur', 'Elke ronde door de cilinder maakt de kunststof zwakker', 'Maalgoed blijft in de trechter hangen'],
+          answer: 'Elke ronde door de cilinder maakt de kunststof zwakker',
           why: 'Warmte en het wrijven in de schroef maken de lange moleculen korter, en dan daalt de sterkte.',
         },
         {
@@ -1340,6 +1412,38 @@ export default {
           options: ['Van licht naar donker', 'Van donker naar licht', 'Licht en donker afwisselen', 'De volgorde maakt niet uit'],
           answer: 'Van licht naar donker',
           why: 'Een beetje lichte rest verdwijnt in een donkere kleur; andersom moet je lang spoelen.',
+        },
+        {
+          q: 'Welke eigenschap maakt een kunststof een thermoplast?',
+          options: ['Hij smelt en wordt telkens weer vast', 'Hij wordt na verwarmen voorgoed hard', 'Hij smelt niet bij verwarmen', 'Hij bestaat uit glasvezels'],
+          answer: 'Hij smelt en wordt telkens weer vast',
+          why: 'De ketens houden los aan elkaar vast, dus warmte maakt ze beweeglijk en afkoelen zet ze weer vast. Daarom kan maalgoed opnieuw door de pers.',
+        },
+        {
+          q: 'Welke kunststoffen krimpen meer en trekken makkelijker krom?',
+          options: ['Amorfe, zoals ABS en PC', 'Semi-kristallijne, zoals PP en PA', 'Beide families krimpen even veel', 'Dat hangt van de kleur af'],
+          answer: 'Semi-kristallijne, zoals PP en PA',
+          why: 'Alleen in semi-kristallijne kunststof vormen zich kristallen, en die pakken de ketens dichter. Dat is extra krimp, en ze vormen zich niet overal even snel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke kunststof aan een typisch product.',
+          kind: 'match',
+          pairs: [
+            ['PP', 'Doppen en kratten'],
+            ['ABS', 'Behuizingen met een mooi oppervlak'],
+            ['PA', 'Delen onder de motorkap'],
+            ['PC', 'Lenzen en kappen'],
+          ],
+          why: 'PP is goedkoop en taai, ABS heeft een mooi oppervlak, PA is sterk en hittebestendig en PC is helder en bijna onbreekbaar.',
+        },
+        {
+          q: 'Welke kunststoffen moeten meestal gedroogd worden? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['PA', 'PP', 'PC', 'PBT', 'PET'],
+          answers: ['PA', 'PC', 'PBT', 'PET'],
+          why: 'PA, PC, PBT en PET nemen water op uit de lucht. PP neemt nauwelijks water op, dus dat gaat meestal zonder drogen de cilinder in.',
         },
       ],
       situation: {
@@ -1371,29 +1475,86 @@ export default {
       pre: [
         {
           q: 'Een matrijs is gebouwd voor ABS, dat zo’n 0,5% krimpt. Iemand draait er PP in, dat zo’n 1,5% krimpt. Wat gebeurt er met de maat?',
-          options: ['De producten worden zo’n 1% te klein', 'De producten worden groter', 'Er verandert niets', 'De producten lopen niet vol'],
+          options: ['De producten worden zo’n 1% te klein', 'De producten worden iets te groot', 'De maat verandert door de wissel niet', 'De producten vullen de holte niet'],
           answer: 'De producten worden zo’n 1% te klein',
           why: 'De holte is voor ABS 0,5% groter gefreesd; PP krimpt zo’n 1% meer, dus de producten worden zo’n 1% kleiner.',
         },
       ],
-      teach: [
-        'Elke kunststof hoort bij een van twee families, en de familie vertelt de insteller hoe hij zich gedraagt. In een amorf materiaal, zoals ABS, PC of acrylaat (PMMA), blijven de lange moleculen willekeurig in elkaar verstrengeld.\n\nHet heeft geen scherp smeltpunt. Boven de glasovergangstemperatuur wordt het geleidelijk zachter, van hard via rubberachtig naar vloeibaar, zoals warme toffee. Voor PC ligt die rond 145 °C; daarom houdt PC zijn vorm in kokend water en wordt ABS al veel eerder zacht.',
-        'Een semi-kristallijne kunststof, zoals PP, PA of POM, vormt bij afkoelen piepkleine geordende kristallen. Hij heeft een scherp smeltpunt (melting point), voor PA6 zo’n 220 °C, en stolt snel zodra hij daaronder zakt. Daarom moet hij snel ingespoten worden, met een aanspuitpunt dat niet te vroeg bevriest.\n\nHet deel van de kunststof dat kristalliseert, heet de kristalliniteit. Die bepaalt stijfheid, chemische bestendigheid en krimp, en hangt af van hoe langzaam het product afkoelt: een warmere matrijs geeft meer kristallen.',
-        'Zo hangt de matrijstemperatuur samen met de maat. Een semi-kristallijn product uit een te koude matrijs heeft te weinig kristallen, en die vormen zich dagen tot weken later op kamertemperatuur alsnog. Door die nakrimp passen producten bij de pers wel en bij de klant niet.\n\nAmorfe kunststoffen krimpen minder en gelijkmatiger, dus halen ze makkelijker nauwe toleranties en kunnen ze helder zijn. Hun zwakke plek is spanningsscheuren: ingevroren spanning plus een chemische stof, zoals een schoonmaakmiddel, geeft fijne scheurtjes.',
-        'De krimp bepaalt de matrijs. De matrijzenmaker freest de holte groter dan het product, met de geplande krimp: holtemaat is ongeveer productmaat × (1 + krimp). Een matrijs is dus gemaakt voor één kunststof, of een familie vergelijkbare typen.\n\nPP draaien in een matrijs voor ABS geeft producten die zo’n 1% kleiner zijn: op een product van 100 mm een millimeter. Daarom vraagt een materiaalwissel een proef en metingen, nooit alleen een nieuwe zak in de trechter.',
+      parts: [
+        {
+          id: 'amorph',
+          title: 'Amorf: geleidelijk zacht',
+          teach: [
+            'Elke kunststof hoort bij een van twee families, en de familie vertelt de insteller hoe hij zich gedraagt. In een amorf materiaal, zoals ABS, PC of acrylaat (PMMA), blijven de lange moleculen willekeurig in elkaar verstrengeld.\n\nHet heeft geen scherp smeltpunt. Boven de glasovergangstemperatuur wordt het geleidelijk zachter, van hard via rubberachtig naar vloeibaar, zoals warme toffee. Voor PC ligt die rond 145 °C; daarom houdt PC zijn vorm in kokend water en wordt ABS al veel eerder zacht.',
+          ],
+          why: [
+            'De ketens zitten kriskras door elkaar zonder vaste plek. Er is dus geen moment waarop alles tegelijk losraakt; ze komen geleidelijk los naarmate het warmer wordt.',
+          ],
+          simpler: [
+            'Denk aan stroop die je uit de koelkast haalt. Het wordt niet in één keer vloeibaar, maar langzaam dunner naarmate het warmer wordt. Zo wordt een amorfe kunststof geleidelijk zachter, zonder een scherp punt waarop het smelt.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'crystal',
+          title: 'Semi-kristallijn: scherp smeltpunt',
+          teach: [
+            'Een semi-kristallijne kunststof, zoals PP, PA of POM, vormt bij afkoelen piepkleine geordende kristallen. Hij heeft een scherp smeltpunt (melting point), voor PA6 zo’n 220 °C, en stolt snel zodra hij daaronder zakt. Daarom moet hij snel ingespoten worden, met een aanspuitpunt dat niet te vroeg bevriest.\n\nHet deel van de kunststof dat kristalliseert, heet de kristalliniteit. Die bepaalt stijfheid, chemische bestendigheid en krimp, en hangt af van hoe langzaam het product afkoelt: een warmere matrijs geeft meer kristallen.',
+          ],
+          why: [
+            'Kristallen smelten allemaal rond dezelfde temperatuur, dus er is een scherp smeltpunt. Onder die temperatuur vormen ze zich snel, en dat verstopt een te koud aanspuitpunt.',
+          ],
+          simpler: [
+            'Denk aan spekvet in een koude pan. Het blijft vloeibaar zolang het heet is, maar zodra de pan afkoelt, zet het snel op. Zo stolt een semi-kristallijne kunststof ook snel, zodra het onder het smeltpunt komt.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'aftershrink',
+          title: 'Nakrimp en spanningsscheuren',
+          teach: [
+            'Zo hangt de matrijstemperatuur samen met de maat. Een semi-kristallijn product uit een te koude matrijs heeft te weinig kristallen, en die vormen zich dagen tot weken later op kamertemperatuur alsnog. Door die nakrimp passen producten bij de pers wel en bij de klant niet.\n\nAmorfe kunststoffen krimpen minder en gelijkmatiger, dus halen ze makkelijker nauwe toleranties en kunnen ze helder zijn. Hun zwakke plek is spanningsscheuren: ingevroren spanning plus een chemische stof, zoals een schoonmaakmiddel, geeft fijne scheurtjes.',
+          ],
+          why: [
+            'In een koude matrijs krijgen de ketens geen tijd om te ordenen. Op kamertemperatuur gaan ze dat langzaam alsnog doen, en omdat ze dan dichter pakken, krimpt het product verder.',
+          ],
+          simpler: [
+            'Denk aan een pot honing die weken in de kast staat. Er vormen zich langzaam kristallen, ook als je er niet naar kijkt. Zo vormen zich in een product uit een koude matrijs nog kristallen, en dan krimpt het product verder.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'cavity',
+          title: 'Holte groter dan het product',
+          teach: [
+            'De krimp bepaalt de matrijs. De matrijzenmaker freest de holte groter dan het product, met de geplande krimp: holtemaat is ongeveer productmaat × (1 + krimp). Een matrijs is dus gemaakt voor één kunststof, of een familie vergelijkbare typen.\n\nPP draaien in een matrijs voor ABS geeft producten die zo’n 1% kleiner zijn: op een product van 100 mm een millimeter. Daarom vraagt een materiaalwissel een proef en metingen, nooit alleen een nieuwe zak in de trechter.',
+          ],
+          why: [
+            'De kunststof krimpt in de matrijs tijdens het afkoelen. De holte moet dus groter zijn dan het product, precies zoveel als de krimp.',
+          ],
+          simpler: [
+            'Denk aan een kleermaker die een pak ruimer snijdt omdat de stof krimpt bij het wassen. De kleermaker snijdt voor de stof die gebruikt wordt. Zo is een matrijs gemaakt voor de krimp van één kunststof.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'absmould',
+          title: 'PP-holte met ABS',
+          example: {
+            kind: 'worked',
+            text: 'Een PP-product moet 100,0 mm lang zijn, en PP krimpt zo’n 1,5%. De matrijzenmaker freest de holte op 100,0 × 1,015 = 101,5 mm, en het PP-product komt eruit op 100,0 mm.\n\nNu wil de klant hetzelfde product in ABS, dat zo’n 0,5% krimpt. Uit dezelfde holte van 101,5 mm komt het op ongeveer 101,5 × (1 − 0,005) ≈ 101,0 mm: een millimeter te lang. Met een tolerantie van ±0,2 mm moet de holte aangepast worden of komt er een nieuwe matrijs.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een PP-product moet 100,0 mm lang zijn, en PP krimpt zo’n 1,5%. De matrijzenmaker freest de holte op 100,0 × 1,015 = 101,5 mm, en het PP-product komt eruit op 100,0 mm.\n\nNu wil de klant hetzelfde product in ABS, dat zo’n 0,5% krimpt. Uit dezelfde holte van 101,5 mm komt het op ongeveer 101,5 × (1 − 0,005) ≈ 101,0 mm: een millimeter te lang. Met een tolerantie van ±0,2 mm moet de holte aangepast worden of komt er een nieuwe matrijs.',
-      },
       said: 'Wat engineers zeggen: “Het is semi-kristallijn. Geef hem een warme matrijs, anders krimpt hij in de doos verder.”',
       recall: [
         {
-          q: 'Een product moet 50,0 mm lang zijn. De kunststof krimpt 2%. Hoe lang freest de matrijzenmaker de holte, in mm?',
-          number: 51,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '50,0 × (1 + 0,02) = 51,0 mm.',
+          q: 'Een product moet 50 mm lang zijn en de kunststof krimpt 2%. Wat klopt voor de holte van de matrijs?',
+          options: ['Even lang als het product zelf', 'Langer dan 50 mm: het product krimpt erna', 'Korter dan 50 mm, want het product krimpt', 'De lengte maakt voor de maat niet uit'],
+          answer: 'Langer dan 50 mm: het product krimpt erna',
+          why: 'De kunststof wordt kleiner tijdens het afkoelen. De holte moet daarom langer zijn dan het product: zo komt het product na het krimpen op maat.',
         },
         {
           q: 'Welke van deze kunststoffen is amorf?',
@@ -1403,15 +1564,46 @@ export default {
         },
         {
           q: 'Wat is nakrimp?',
-          options: ['Krimp in de matrijs tijdens de nadruk', 'Krimp die na het spuitgieten dagen doorgaat doordat er nog kristallen bij komen', 'Krimp van het matrijsstaal', 'Krimp van de korrels in de droger'],
-          answer: 'Krimp die na het spuitgieten dagen doorgaat doordat er nog kristallen bij komen',
+          options: ['Krimp die in de matrijs plaatsvindt tijdens de nadruk', 'Krimp die dagen doorgaat doordat er nog kristallen bijkomen', 'Krimp van het matrijsstaal na het afkoelen van de matrijs', 'Krimp van de korrels tijdens het drogen in de droger'],
+          answer: 'Krimp die dagen doorgaat doordat er nog kristallen bijkomen',
           why: 'Kristallen die zich in een koude matrijs niet vormden, vormen zich later, en dan krimpt het product verder.',
         },
         {
           q: 'Waarom moet een semi-kristallijne kunststof snel ingespoten worden?',
-          options: ['Hij heeft een scherp smeltpunt en stolt snel zodra hij daaronder zakt', 'Hij is heel dun vloeibaar', 'Hij neemt water op', 'Hij is goedkoper'],
-          answer: 'Hij heeft een scherp smeltpunt en stolt snel zodra hij daaronder zakt',
+          options: ['Het smelt scherp en stolt snel onder het smeltpunt', 'Het is zo dun vloeibaar dat het uit de holte loopt', 'Het neemt water op tijdens het vullen van de holte', 'Het is goedkoper dan een amorfe kunststof'],
+          answer: 'Het smelt scherp en stolt snel onder het smeltpunt',
           why: 'Zakt de smelt onder het smeltpunt, dan bevriest hij snel, dus de holte moet daarvoor vol zijn.',
+        },
+        {
+          q: 'Wat gebeurt er met de kristallen als de matrijs warmer is?',
+          options: ['Er vormen zich meer kristallen', 'Het aantal kristallen blijft gelijk', 'De kristallen smelten in het product', 'Het product wordt amorf'],
+          answer: 'Er vormen zich meer kristallen',
+          why: 'In een warmere matrijs koelt het product langzamer af, en dan hebben de ketens meer tijd om zich te ordenen.',
+        },
+        {
+          q: 'Een holte is voor PP gefreesd. Er gaat PC in, dat minder krimpt. Wat gebeurt er met de maat?',
+          options: ['De producten worden te groot', 'De producten worden te klein', 'De producten behouden de maat', 'De producten vullen niet'],
+          answer: 'De producten worden te groot',
+          why: 'De holte is ruimer gefreesd dan voor PC nodig is. PC krimpt minder, dus het product blijft groter dan bedoeld.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk kenmerk aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['PC', 'Amorf: wordt geleidelijk zacht'],
+            ['PA6', 'Semi-kristallijn: scherp smeltpunt'],
+            ['Warme matrijs', 'Meer kristallen in het product'],
+            ['Koude matrijs', 'Nakrimp dagen later'],
+          ],
+          why: 'Amorf zacht geleidelijk, semi-kristallijn stolt scherp, een warme matrijs geeft meer kristallen en een koude geeft nakrimp.',
+        },
+        {
+          q: 'Zet in volgorde wat er gebeurt met een semi-kristallijn product uit een te koude matrijs.',
+          kind: 'order',
+          items: ['Er vormen zich te weinig kristallen in de matrijs', 'Het product past bij de pers', 'Er vormen zich alsnog kristallen op kamertemperatuur', 'Het product krimpt na en past niet meer bij de klant'],
+          why: 'Eerst een koude matrijs met te weinig kristallen, dan een product dat nog past, daarna de laatste kristallen en tot slot de nakrimp.',
         },
       ],
       situation: {
@@ -1437,58 +1629,146 @@ export default {
       id: 'eng.moulding.drying',
       gist: 'Te veel restvocht (typisch PC maximaal 0,02%) maakt PC, PET en PBT bros zonder dat je het ziet; meet het vocht en log het dauwpunt.',
       figure: 'eng.moulding.dryer',
-      pictures: [
-        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Tabel van de grenzen voor restvocht: PC maximaal 0,02%, PET maximaal 0,005%, PA van zo’n 0,03 tot 0,15%.' },
-        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'Het vochtvoorbeeld in drie stappen: 0,006 g verlies, 0,03%, boven de grens van 0,02%.' },
-      ],
       title: 'Drogen tot in detail',
       pre: [
         {
           q: 'Een vochtmeting geeft 0,04% in PC-korrels. De grens van de leverancier voor spuitgieten is 0,02%. Wat doe je?',
-          options: ['Toch spuiten, het scheelt weinig', 'Verder drogen en uitzoeken waarom de droger de grens niet haalde', 'De cilindertemperatuur verhogen om het water weg te koken', 'Meer maalgoed bijmengen'],
-          answer: 'Verder drogen en uitzoeken waarom de droger de grens niet haalde',
+          options: ['Toch spuiten, de korrels zijn bijna droog', 'Verder drogen en de droger onderzoeken', 'De cilinder heter zetten tegen het water', 'Maalgoed bijmengen om te verdunnen'],
+          answer: 'Verder drogen en de droger onderzoeken',
           why: 'Boven de grens beschadigt water het PC in de smelt; dat los je op in de droger, niet in het proces.',
         },
       ],
-      teach: [
-        'Elke kunststof heeft een grens voor restvocht: het meeste water dat de korrels nog mogen bevatten als ze de cilinder in gaan. Typische leverancierscijfers: PC maximaal 0,02%, PET maximaal 0,005% (50 ppm), PA afhankelijk van het type van zo’n 0,03 tot 0,15%.\n\nDat zijn piepkleine hoeveelheden: 0,02% van een kilo is 0,2 gram water. Je ziet of voelt het niet, dus je moet het meten.',
-        'Water doet in elke kunststof andere schade. In PC, PET en PBT geeft het hydrolyse in de hete smelt: het water knipt de lange moleculen door. Producten zien er perfect uit maar zijn bros, en geen instelling lost dat achteraf op.\n\nIn PA maakt wat te veel vocht vooral de smelt dunner, met splay en spreiding; ver boven de grens knipt het ook moleculen. Ook overdrogen is een risico: PA dat te lang of te heet droogt, vergeelt door oxidatie. Daarom draaien PA-drogers op zo’n 80 °C, niet op 120.',
-        'Meten: een vochtmeter weegt een monster, verwarmt het en weegt opnieuw; het gewichtsverlies is het vocht. Snel, en goed genoeg voor PA en PC. Voor grenzen zo laag als die van PET gebruikt het lab Karl Fischer-titratie, een chemische methode die alleen op water reageert.\n\nDe droger zelf check je op vier punten: luchttemperatuur bij de inlaat van de droogtrechter, dauwpunt, luchtdebiet, en droogtijd: hoe lang elke korrel in de droogtrechter zit.',
-        'Veelvoorkomende fouten: het droogmiddel in de droger is verzadigd en het dauwpunt kruipt omhoog; een verstopt filter verlaagt het luchtdebiet; de trechter draait half leeg, zodat korrels te kort drogen; of gedroogde korrels nemen in een lange transportleiding weer vocht op.\n\nDaarom logt een procesengineer dauwpunt en vochtmetingen, en is een meting boven de grens een stop, geen afweging.',
+      parts: [
+        {
+          id: 'limit',
+          title: 'Een grens voor restvocht',
+          teach: [
+            'Elke kunststof heeft een grens voor restvocht: het meeste water dat de korrels nog mogen bevatten als ze de cilinder in gaan. Typische leverancierscijfers: PC maximaal 0,02%, PET maximaal 0,005% (50 ppm), PA afhankelijk van het type van zo’n 0,03 tot 0,15%.\n\nDat zijn piepkleine hoeveelheden: 0,02% van een kilo is 0,2 gram water. Je ziet of voelt het niet, dus je moet het meten.',
+          ],
+          why: [
+            'Water doet al schade in zeer kleine hoeveelheden. Wat je niet kunt zien of voelen, kun je alleen met een meting vinden.',
+          ],
+          simpler: [
+            'Denk aan een druppel inkt in een zwembad. Je ziet er niets van, maar het is wel aanwezig. Zo is een klein beetje water in korrels niet te zien of te voelen, dus je moet het meten.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.drying.limits', alt: 'Tabel van de grenzen voor restvocht: PC maximaal 0,02%, PET maximaal 0,005%, PA van zo’n 0,03 tot 0,15%.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'damage',
+          title: 'Water knipt ketens door',
+          teach: [
+            'Water doet in elke kunststof andere schade. In PC, PET en PBT geeft het hydrolyse in de hete smelt: het water knipt de lange moleculen door. Producten zien er perfect uit maar zijn bros, en geen instelling lost dat achteraf op.\n\nIn PA maakt wat te veel vocht vooral de smelt dunner, met splay en spreiding; ver boven de grens knipt het ook moleculen. Ook overdrogen is een risico: PA dat te lang of te heet droogt, vergeelt door oxidatie. Daarom draaien PA-drogers op zo’n 80 °C, niet op 120.',
+          ],
+          why: [
+            'In de hete smelt knipt water de ketens van PC, PET en PBT door, en kortere ketens houden minder kracht vast. PA verkleurt juist door te lang of te heet drogen, doordat het oxideert.',
+          ],
+          simpler: [
+            'Denk aan een touw waarvan de vezels doorgeknipt zijn. Het ziet er nog normaal uit, maar het houdt geen gewicht meer. Zo knipt water de ketens door en wordt een product bros zonder dat je het ziet.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Vocht meten en de droger controleren',
+          teach: [
+            'Meten: een vochtmeter weegt een monster, verwarmt het en weegt opnieuw; het gewichtsverlies is het vocht. Snel, en goed genoeg voor PA en PC. Voor grenzen zo laag als die van PET gebruikt het lab Karl Fischer-titratie, een chemische methode die alleen op water reageert.\n\nDe droger zelf check je op vier punten: luchttemperatuur bij de inlaat van de droogtrechter, dauwpunt, luchtdebiet, en droogtijd: hoe lang elke korrel in de droogtrechter zit.',
+          ],
+          why: [
+            'Verwarm je een monster, dan verdampt het water en daalt het gewicht. Dat verschil is het vocht, en bij hele lage grenzen is een chemische methode nodig die alleen op water reageert.',
+          ],
+          simpler: [
+            'Denk aan een natte spons die je weegt, laat drogen en opnieuw weegt. Het gewicht dat eraf is, was water. Zo meet een vochtmeter het water in een monster van de korrels.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'faults',
+          title: 'Waarom een droger faalt',
+          teach: [
+            'Veelvoorkomende fouten: het droogmiddel in de droger is verzadigd en het dauwpunt kruipt omhoog; een verstopt filter verlaagt het luchtdebiet; de trechter draait half leeg, zodat korrels te kort drogen; of gedroogde korrels nemen in een lange transportleiding weer vocht op.\n\nDaarom logt een procesengineer dauwpunt en vochtmetingen, en is een meting boven de grens een stop, geen afweging.',
+          ],
+          why: [
+            'Een droger werkt alleen met heel droge lucht die lang genoeg langs de korrels stroomt. Valt een van die drie weg, dan blijven de korrels vochtig terwijl de droger gewoon draait.',
+          ],
+          simpler: [
+            'Denk aan een ontvochtiger in een kelder. Is het bakje vol of het filter dicht, dan blijft de lucht vochtig terwijl het apparaat gewoon aan staat. Zo kan een droger aan staan en toch niet drogen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sample',
+          title: 'Een PC-lens met een monster',
+          example: {
+            kind: 'faded',
+            text: 'Een spuitgieter maakt een PC-lens, met een grens van 0,02% restvocht. De insteller neemt een monster van 20,000 g bij de uitloop van de trechter en zet het in de vochtmeter. Na het verwarmen weegt het 19,994 g.\n\nHet verlies is 20,000 − 19,994 = 0,006 g, en 0,006 / 20 = 0,03% van het monster.',
+            ask: 'Mag de lens draaien, en waar kijk je eerst?',
+            reveal: 'Nee: 0,03% ligt boven de grens van 0,02%. Check eerst de droger: dauwpunt, inlaattemperatuur, luchtdebiet, en of de trechter vol genoeg is om elke korrel zijn 2 tot 4 uur te geven.',
+          },
+          pictures: [
+            { id: 'eng.moulding.drying.sample', alt: 'Het vochtvoorbeeld in drie stappen: 0,006 g verlies, 0,03%, boven de grens van 0,02%.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een spuitgieter maakt een PC-lens, met een grens van 0,02% restvocht. De insteller neemt een monster van 20,000 g bij de uitloop van de trechter en zet het in de vochtmeter. Na het verwarmen weegt het 19,994 g.',
-        ask: 'Wat is het vochtgehalte, mag de lens draaien, en waar kijk je eerst?',
-        reveal: 'Verlies: 20,000 − 19,994 = 0,006 g, en 0,006 / 20 = 0,03%: boven de grens van 0,02%, dus nee. Check eerst de droger: dauwpunt, inlaattemperatuur, luchtdebiet, en of de trechter vol genoeg is om elke korrel zijn 2 tot 4 uur te geven.',
-      },
       said: 'Wat engineers zeggen: “Het dauwpunt is naar min vijftien gekropen. Eerst het droogmiddel regenereren, dan pas PC draaien.”',
       recall: [
         {
-          q: 'Een monster PA van 10,000 g weegt na de vochtmeter 9,990 g. Wat is het vochtgehalte, in procent?',
-          number: 0.1,
-          tolerance: 0.01,
-          unit: '%',
-          why: 'Verlies 0,010 g; 0,010 / 10 = 0,001, dus 0,1%.',
+          q: 'Waarom meet je het vocht in korrels in plaats van te kijken?',
+          options: ['Droge en natte korrels zien er verschillend uit', 'De hoeveelheid water is te klein om te zien of te voelen', 'Je vertrouwt op het vocht dat de leverancier opgeeft', 'Water zit zichtbaar aan de buitenkant van de korrel'],
+          answer: 'De hoeveelheid water is te klein om te zien of te voelen',
+          why: 'Een grens als 0,02% is maar een paar gram water per honderd kilo. Dat zie of voel je niet, dus alleen een meting laat zien of de korrels droog genoeg zijn.',
         },
         {
-          q: 'PET mag maximaal 0,005% water bevatten. Hoeveel gram water is dat in 100 kg PET?',
-          number: 5,
-          tolerance: 0.2,
-          unit: 'g',
-          why: '100 kg = 100.000 g; 0,005% daarvan is 100.000 × 0,00005 = 5 g.',
+          q: 'Voor PET is de grens voor restvocht veel lager dan voor PA. Welke meetmethode past daarbij?',
+          options: ['Een vochtmeter, net als voor PA', 'Karl Fischer-titratie in het lab', 'Ruiken aan de korrels', 'De kleur van de korrels vergelijken'],
+          answer: 'Karl Fischer-titratie in het lab',
+          why: 'Bij hele lage grenzen is een gewichtsverlies te onnauwkeurig. Titratie reageert alleen op water, dus die meet ook heel kleine hoeveelheden betrouwbaar.',
         },
         {
           q: 'Waarom kan geen instelling een door hydrolyse beschadigd PC-product redden?',
-          options: ['De kleur is veranderd', 'De moleculen zijn al korter geknipt, dus het product blijft bros', 'De matrijs is beschadigd', 'Hydrolyse raakt alleen het oppervlak'],
-          answer: 'De moleculen zijn al korter geknipt, dus het product blijft bros',
+          options: ['De kleur van het product is veranderd door het water', 'Het product blijft bros: de ketens zijn al kort geknipt', 'De matrijs is beschadigd door het hete water', 'Hydrolyse raakt het oppervlak, niet de kern'],
+          answer: 'Het product blijft bros: de ketens zijn al kort geknipt',
           why: 'Hydrolyse breekt de moleculen in de smelt; dat sterkteverlies maak je niet meer ongedaan.',
         },
         {
           q: 'Waarom droog je PA op zo’n 80 °C en niet heter?',
-          options: ['Heter smelt de korrels', 'Te heet of te lang laat het vergelen door oxidatie', 'PA neemt geen water op', 'Drogers kunnen niet heter'],
-          answer: 'Te heet of te lang laat het vergelen door oxidatie',
+          options: ['Heter laat de korrels aan elkaar smelten', 'Te heet of te lang geeft vergeling door oxidatie', 'PA neemt geen water op en hoeft niet gedroogd', 'Een heter model droger bestaat niet'],
+          answer: 'Te heet of te lang geeft vergeling door oxidatie',
           why: 'Overdrogen verkleurt PA; de droogtemperatuur van de leverancier voorkomt dat.',
+        },
+        {
+          q: 'Het dauwpunt van de lucht in de droger kruipt omhoog. Wat is een waarschijnlijke oorzaak?',
+          options: ['Het droogmiddel is verzadigd', 'De schroef draait te snel', 'De droger staat te dicht bij de pers', 'De korrels zijn te donker'],
+          answer: 'Het droogmiddel is verzadigd',
+          why: 'Het droogmiddel neemt het water uit de lucht op. Is het vol, dan blijft het water in de lucht en stijgt het dauwpunt.',
+        },
+        {
+          q: 'Een lens-monster uit de droger zit boven de grens voor restvocht. Wat is de verstandigste eerste stap?',
+          options: ['De droger nalopen op dauwpunt en luchtdebiet', 'De cilindertemperatuur verhogen tot het monster droog is', 'Het monster nog eens meten en dan toch spuiten', 'Meer maalgoed bijmengen om het te verdunnen'],
+          answer: 'De droger nalopen op dauwpunt en luchtdebiet',
+          why: 'De oorzaak zit in de droger, niet in de pers. Dat controleer je op de vier punten, voordat er nog meer producten met water in de smelt worden gemaakt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de controle van de droger in een logische volgorde.',
+          kind: 'order',
+          items: ['Een meting boven de grens is een stop', 'Het dauwpunt en de vochtmeting loggen', 'De vier punten van de droger nalopen', 'De oorzaak oplossen en opnieuw meten'],
+          why: 'Eerst stop je bij een te hoge meting, dan loop je de droger na en leg je vast, en pas daarna meet je opnieuw.',
+        },
+        {
+          q: 'Koppel elke fout aan wat er in de droger gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Droogmiddel verzadigd', 'Het dauwpunt kruipt omhoog'],
+            ['Verstopt filter', 'Het luchtdebiet daalt'],
+            ['Trechter half leeg', 'Korrels drogen te kort'],
+            ['Lange transportleiding', 'Droge korrels nemen weer vocht op'],
+          ],
+          why: 'Elke fout raakt een ander punt van de droger: de lucht, de stroming, de tijd of het transport erna.',
         },
       ],
       situation: {
@@ -1520,50 +1800,138 @@ export default {
       pre: [
         {
           q: 'Hoe krimpt een PA6-product met 30% glasvezel vergeleken met ongevuld PA6?',
-          options: ['Minder, en anders in de vloeirichting dan dwars erop', 'Meer, in alle richtingen gelijk', 'Precies hetzelfde', 'Helemaal niet'],
-          answer: 'Minder, en anders in de vloeirichting dan dwars erop',
+          options: ['Minder, en verschillend per richting', 'Meer, en gelijk in de richtingen', 'Net zoveel als ongevuld PA6', 'Het krimpt bijna niet meer'],
+          answer: 'Minder, en verschillend per richting',
           why: 'De vezels richten zich naar de stroming en houden het product in die richting vast, dus het krimpt in de lengte veel minder dan dwars.',
         },
       ],
-      teach: [
-        'Vulstoffen (fillers) veranderen de eigenschappen van een kunststof. Korte glasvezels, vaak 15 tot 50% van het gewicht (GF30 is 30%), maken PA, PP of PBT veel stijver en sterker, zodat ze metalen beugels kunnen vervangen. Talk en andere minerale vulstoffen maken PP goedkoop stijver en maatvaster.\n\nDe prijs is abrasie: glasvezel slijpt schroeven, cilinders en matrijzen als schuurpapier. Spuitgieters draaien deze typen op geharde cilinders en plannen vaker matrijsonderhoud.',
-        'Vezels richten zich naar de stroming. Die vezeloriëntatie laat een glasgevuld product in de vloeirichting veel minder krimpen dan dwars erop: voor een PA6-type met glasvezel zo’n 0,3% in de lengte en 0,7% dwars. Deze anisotrope krimp, verschillend per richting, is de hoofdoorzaak van kromtrekken bij glasgevulde producten.\n\nDe plek van het aanspuitpunt bepaalt dus hoe het product kromtrekt. Een vulsimulatie (fill simulation), een computermodel van hoe de kunststof de matrijs vult, laat de vezeloriëntatie zien voordat het staal gefreesd wordt.',
-        'Recyclaat is kunststof uit gebruikte producten (post-consumer) of uit productieafval (post-industrial), gereinigd en opnieuw tot korrels gemaakt. Klanten vragen er steeds vaker een aandeel van.\n\nDe uitdaging is spreiding. De smeltindex (MFI), een standaardtest voor hoe makkelijk de smelt vloeit, kan per batch verschillen, net als kleur, geur en vervuiling. Een proces dat op nieuw materiaal is ingesteld, kan buiten zijn venster raken. Specificeer de MFI-spreiding per batch, niet alleen het gemiddelde.',
-        'Materiaalkeuze is een kosten- en risicobeslissing. Vergelijk de prijs per stuk, niet per kilo: volume × dichtheid × prijs. Een type dat per kilo goedkoper is maar zwaarder, kan per stuk toch duurder zijn.\n\nEen expert weegt ook stijfheid bij temperatuur, kromtrekken, matrijsslijtage, leverzekerheid en recyclebaarheid; glasgevulde typen zijn lastiger te recyclen. Een geloofwaardige vraag: “Wat gebeurt er met product en proces als dit type drie maanden niet leverbaar is?”',
+      parts: [
+        {
+          id: 'glass',
+          title: 'Glasvezel: stijf maar schurend',
+          teach: [
+            'Vulstoffen (fillers) veranderen de eigenschappen van een kunststof. Korte glasvezels, vaak 15 tot 50% van het gewicht (GF30 is 30%), maken PA, PP of PBT veel stijver en sterker, zodat ze metalen beugels kunnen vervangen. Talk en andere minerale vulstoffen maken PP goedkoop stijver en maatvaster.\n\nDe prijs is abrasie: glasvezel slijpt schroeven, cilinders en matrijzen als schuurpapier. Spuitgieters draaien deze typen op geharde cilinders en plannen vaker matrijsonderhoud.',
+          ],
+          why: [
+            'Vezels in de kunststof dragen de belasting mee, dus het product wordt stijver en sterker. Harde glasvezels schuren ook langs schroef, cilinder en matrijs, en dat geeft slijtage.',
+          ],
+          simpler: [
+            'Denk aan leem met stro erdoor. De halmen maken de muur stijver, maar een mes wordt er sneller bot van. Zo maakt glasvezel een kunststof stijver, maar slijt het de schroef, de cilinder en de matrijs.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'orient',
+          title: 'Vezels richten zich naar de stroming',
+          teach: [
+            'Vezels richten zich naar de stroming. Die vezeloriëntatie laat een glasgevuld product in de vloeirichting veel minder krimpen dan dwars erop: voor een PA6-type met glasvezel zo’n 0,3% in de lengte en 0,7% dwars. Deze anisotrope krimp, verschillend per richting, is de hoofdoorzaak van kromtrekken bij glasgevulde producten.\n\nDe plek van het aanspuitpunt bepaalt dus hoe het product kromtrekt. Een vulsimulatie (fill simulation), een computermodel van hoe de kunststof de matrijs vult, laat de vezeloriëntatie zien voordat het staal gefreesd wordt.',
+          ],
+          why: [
+            'De stroming legt de korte vezels in de vloeirichting. Dwars erop houden ze het materiaal niet vast, dus daar krimpt het meer en trekt het product krom.',
+          ],
+          simpler: [
+            'Denk aan een plank. Langs de nerf blijft ze bijna even lang, dwars erop werkt ze veel meer. Een glasgevuld product krimpt zo ook anders in de vloeirichting dan dwars erop, en dat trekt het krom.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'recyclate',
+          title: 'Recyclaat: spreiding per batch',
+          teach: [
+            'Recyclaat is kunststof uit gebruikte producten (post-consumer) of uit productieafval (post-industrial), gereinigd en opnieuw tot korrels gemaakt. Klanten vragen er steeds vaker een aandeel van.\n\nDe uitdaging is spreiding. De smeltindex (MFI), een standaardtest voor hoe makkelijk de smelt vloeit, kan per batch verschillen, net als kleur, geur en vervuiling. Een proces dat op nieuw materiaal is ingesteld, kan buiten zijn venster raken. Specificeer de MFI-spreiding per batch, niet alleen het gemiddelde.',
+          ],
+          why: [
+            'Elke batch recyclaat komt uit andere bronnen en heeft een andere smeltindex. Een proces dat op één waarde is ingesteld, raakt daardoor buiten zijn venster.',
+          ],
+          simpler: [
+            'Denk aan hergebruikte tegels van een sloop. De ene stapel verschilt in dikte en kleur van de andere. Daarom let je op het verschil per stapel, en niet op het gemiddelde, net als bij recyclaat.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'choice',
+          title: 'Kies op prijs per stuk',
+          teach: [
+            'Materiaalkeuze is een kosten- en risicobeslissing. Vergelijk de prijs per stuk, niet per kilo: volume × dichtheid × prijs. Een type dat per kilo goedkoper is maar zwaarder, kan per stuk toch duurder zijn.\n\nEen expert weegt ook stijfheid bij temperatuur, kromtrekken, matrijsslijtage, leverzekerheid en recyclebaarheid; glasgevulde typen zijn lastiger te recyclen. Een geloofwaardige vraag: “Wat gebeurt er met product en proces als dit type drie maanden niet leverbaar is?”',
+          ],
+          why: [
+            'Een zwaarder type heeft meer kilo’s nodig voor hetzelfde product. De prijs per stuk is daarom volume maal dichtheid maal prijs per kilo, en dat kan de volgorde omdraaien.',
+          ],
+          simpler: [
+            'Denk aan pasta in de winkel. Een merk is per kilo goedkoper, maar je hebt er meer van nodig voor een maaltijd. Je rekent dus per maaltijd en niet per kilo, zoals je per stuk rekent.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bracket',
+          title: 'Een beugel in PA66 of PP',
+          example: {
+            kind: 'faded',
+            text: 'Een beugel van 50 cm³ kan in PA66 GF30 of PP GF30. Neem aan: PA66 GF30 voor € 4,00 per kg met een dichtheid van zo’n 1,36 g/cm³, en PP GF30 voor € 2,20 per kg met zo’n 1,12 g/cm³ (gangbare dichtheden uit databladen; de prijzen zijn aannames).\n\nPA66 GF30: 50 × 1,36 = 68 g, × € 4,00 per kg ≈ € 0,272 per stuk.',
+            ask: 'Wat kost de beugel in PP GF30, en wat moeten de engineers checken voordat ze overstappen?',
+            reveal: 'PP GF30: 50 × 1,12 = 56 g, × € 2,20 per kg ≈ € 0,123 per stuk, minder dan de helft. Voor de overstap: stijfheid en kruip bij de gebruikstemperatuur, want PP wordt veel eerder zacht dan PA, plus kromtrekken, de holtemaat voor de andere krimp, en vrijgave door de klant.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een beugel van 50 cm³ kan in PA66 GF30 of PP GF30. Neem aan: PA66 GF30 voor € 4,00 per kg met een dichtheid van zo’n 1,36 g/cm³, en PP GF30 voor € 2,20 per kg met zo’n 1,12 g/cm³ (gangbare dichtheden uit databladen; de prijzen zijn aannames).\n\nPA66 GF30: 50 × 1,36 = 68 g, × € 4,00 per kg ≈ € 0,272 per stuk.',
-        ask: 'Wat kost de beugel in PP GF30, en wat moeten de engineers checken voordat ze overstappen?',
-        reveal: 'PP GF30: 50 × 1,12 = 56 g, × € 2,20 per kg ≈ € 0,123 per stuk, minder dan de helft. Voor de overstap: stijfheid en kruip bij de gebruikstemperatuur, want PP wordt veel eerder zacht dan PA, plus kromtrekken, de holtemaat voor de andere krimp, en vrijgave door de klant.',
-      },
       said: 'Wat engineers zeggen: “Hij trekt krom omdat de vezels in de lengte liggen. Verplaats het aanspuitpunt, anders blijven we het met het proces bevechten.”',
       recall: [
         {
-          q: 'Een glasgevuld product van 200 mm krimpt 0,3% in de vloeirichting en 0,9% dwars. Hoeveel mm krimpt het dwars meer dan in de lengte, over 200 mm?',
-          number: 1.2,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: 'Het verschil is 0,6% van 200 mm: 0,006 × 200 = 1,2 mm.',
+          q: 'Een glasgevuld product krimpt in de vloeirichting 0,3% en dwars daarop 0,9%. Wat is het gevolg?',
+          options: ['Het product trekt krom door verschil in krimp', 'Het product krimpt overal even weinig', 'Het product wordt groter dan de holte', 'De vezels lossen op in de smelt'],
+          answer: 'Het product trekt krom door verschil in krimp',
+          why: 'Dwars krimpt het product meer dan in de vloeirichting. Dat verschil trekt het in een richting harder aan, dus het product kromt.',
         },
         {
-          q: 'Een product van 40 cm³ wordt gemaakt in een type met dichtheid 1,25 g/cm³ voor € 3,00 per kg. Wat zijn de materiaalkosten per stuk, in euro?',
-          number: 0.15,
-          tolerance: 0.005,
-          unit: '€',
-          why: '40 × 1,25 = 50 g = 0,050 kg; 0,050 × € 3,00 = € 0,15.',
+          q: 'Waarom vergelijk je materialen op prijs per stuk en niet op prijs per kilo?',
+          options: ['Per kilo goedkoper kan per stuk duurder zijn door het gewicht', 'De prijs per kilo staat niet in de offerte van de leverancier', 'Het gewicht van een product wisselt per batch van de pers', 'Een lagere prijs per stuk betekent een beter product'],
+          answer: 'Per kilo goedkoper kan per stuk duurder zijn door het gewicht',
+          why: 'Een zwaarder type heeft meer kilo’s nodig voor hetzelfde volume. Prijs per stuk is volume maal dichtheid maal prijs per kilo.',
         },
         {
           q: 'Wat is de hoofdoorzaak van kromtrekken bij glasgevulde producten?',
-          options: ['Nat materiaal', 'Te veel sluitkracht', 'Verschillende krimp in en dwars op de vezeloriëntatie', 'Een te korte cyclus'],
-          answer: 'Verschillende krimp in en dwars op de vezeloriëntatie',
+          options: ['Nat materiaal dat vocht in de smelt brengt', 'Te veel sluitkracht op de matrijshelften', 'Verschillende krimp langs en dwars op de vezels', 'Een te korte cyclus met te weinig koeltijd'],
+          answer: 'Verschillende krimp langs en dwars op de vezels',
           why: 'Anisotrope krimp trekt in de ene richting harder aan het product dan in de andere.',
         },
         {
           q: 'Wat moet een specificatie voor recyclaat vragen naast de gemiddelde smeltindex?',
-          options: ['De kleur van de zakken', 'De spreiding van de MFI per batch', 'Het logo van de leverancier op het etiket', 'Alleen de korrelgrootte'],
+          options: ['De kleur van de zakken met granulaat', 'De spreiding van de MFI per batch', 'Het logo van de leverancier naast de gemiddelde MFI', 'De korrelgrootte van het recyclaat'],
           answer: 'De spreiding van de MFI per batch',
           why: 'De variatie per batch, niet het gemiddelde, duwt een proces buiten zijn venster.',
+        },
+        {
+          q: 'Welk nadeel heeft glasvezel in een kunststof voor de apparatuur van de spuitgieter?',
+          options: ['Het slijpt schroeven, cilinders en matrijzen', 'Het maakt het product zachter', 'Het maakt de smelt dikker en moeilijk te dosseren', 'Het laat het product helderder worden'],
+          answer: 'Het slijpt schroeven, cilinders en matrijzen',
+          why: 'Glasvezels zijn hard en schuren als schuurpapier langs het staal. Daarom draaien deze typen op geharde cilinders en is er vaker matrijsonderhoud.',
+        },
+        {
+          q: 'Een goedkoper type heeft een andere krimp dan het huidige. Wat moet de matrijzenmaker aanpassen?',
+          options: ['De holte, gemaakt voor de oude krimp', 'De kleur van het matrijsstaal', 'De pers, die harder moet sluiten voor de krimp', 'Niets, de matrijs past bij een ander type'],
+          answer: 'De holte, gemaakt voor de oude krimp',
+          why: 'De holte is groter gefreesd met de krimp van het oude type. Een andere krimp geeft een ander formaat, dus de holte moet mee veranderen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat geldt voor glasgevulde kunststof in een spuitgietproces? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het wordt stijver en sterker', 'Het krimpt langs en dwars even veel', 'Het slijt schroef, cilinder en matrijs', 'Het is makkelijk te recyclen', 'Het kromtrekken hangt af van het aanspuitpunt'],
+          answers: ['Het wordt stijver en sterker', 'Het slijt schroef, cilinder en matrijs', 'Het kromtrekken hangt af van het aanspuitpunt'],
+          why: 'Vezels geven stijfheid maar schuren, en omdat ze zich naar de stroming richten, bepaalt het aanspuitpunt hoe het product krimpt en kromt.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Vezeloriëntatie', 'Vezels liggen in de vloeirichting'],
+            ['Anisotrope krimp', 'Krimp die per richting verschilt'],
+            ['MFI', 'Hoe makkelijk de smelt vloeit'],
+            ['Vulsimulatie', 'Computermodel van hoe de kunststof de matrijs vult'],
+          ],
+          why: 'Vezeloriëntatie geeft anisotrope krimp, de MFI zegt hoe de smelt vloeit en een vulsimulatie laat de oriëntatie van tevoren zien.',
         },
       ],
       situation: {

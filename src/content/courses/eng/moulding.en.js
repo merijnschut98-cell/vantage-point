@@ -1290,10 +1290,6 @@ export default {
       id: 'eng.moulding.materials',
       gist: 'A mould is made for the shrinkage of one plastic; hygroscopic types such as PA and PC must be dried first, and regrind weakens plastic.',
       figure: 'eng.moulding.dryer',
-      pictures: [
-        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Table of the four common plastics PP, ABS, PA and PC and the parts each is used for.' },
-        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'The dryer example in three steps: 4 times 12 is 48 kilos, the night shift lets it run low, 20 kilos last about 1.7 hours.' },
-      ],
       title: 'Plastics, drying and regrind',
       pre: [
         {
@@ -1303,17 +1299,93 @@ export default {
           why: 'Nylon absorbs moisture from the air; in the hot barrel that water attacks the plastic and turns to steam streaks.',
         },
       ],
-      teach: [
-        'Moulding plastics are thermoplastics: they melt when heated and set when cooled, again and again, like candle wax. Four cover much of what you see.\n\nPP (polypropylene): cheap, tough, resists chemicals; caps, crates, car interiors. ABS: stiff with a nice surface; housings. PA (polyamide, better known as nylon): strong and heat-resistant, often glass-filled, with short glass fibres mixed in for stiffness; parts under the bonnet. PC (polycarbonate): clear and hard to break; lenses and covers.',
-        'Engineers split plastics into two families. Amorphous plastics such as ABS and PC set like glass, their molecules in a random tangle: they shrink little, about 0.5%, and can be clear.\n\nSemi-crystalline plastics such as PP and PA form tiny ordered crystals as they cool: they shrink more, often 1 to 2%, and less evenly, so they warp more easily. That is why a mould built for ABS does not make the right size part in PP: the steel was cut larger by the shrinkage of the planned plastic.',
-        'Some plastics are hygroscopic: they absorb water from the air. PA, PC, PET (the bottle plastic) and PBT (used for plugs and connectors) must be dried first, typically 2 to 4 hours at 80 to 120 °C (PET hotter) in a dryer that blows very dry air through the granules.\n\nShops check that air’s dew point, the temperature at which its moisture would condense; −40 °C means very dry. Wet material gives splay, silver streaks, and worse, weak parts that look fine but break later. PP hardly absorbs water.',
-        'Regrind is plastic that is ground up and fed back into the hopper: runners, the plastic channels that fed the cavities, and rejected parts. It saves material, but each pass through the hot barrel shortens the long molecules a little, so the plastic gets weaker.\n\nCustomers often allow a maximum, for example 10 to 25%, and some safety or medical parts none. A grinder next to the press is normal; an unclear mixing ratio is a quality risk.',
-        'Colour usually comes from masterbatch: coloured granules mixed in at a few percent. A colour change means purging: pushing new material through the barrel until no old colour shows.\n\nDark to light is slowest; black to white can take an hour and a lot of scrap. Good planners sequence light to dark. What engineers argue about: whether a cheaper version of the plastic from another supplier is “the same”. Ask for a trial and a signed-off change, never a silent swap.',
+      parts: [
+        {
+          id: 'families',
+          title: 'Four common plastics',
+          teach: [
+            'Moulding plastics are thermoplastics: they melt when heated and set when cooled, again and again, like candle wax. Four cover much of what you see.\n\nPP (polypropylene): cheap, tough, resists chemicals; caps, crates, car interiors. ABS: stiff with a nice surface; housings. PA (polyamide, better known as nylon): strong and heat-resistant, often glass-filled, with short glass fibres mixed in for stiffness; parts under the bonnet. PC (polycarbonate): clear and hard to break; lenses and covers.',
+          ],
+          why: [
+            'The chains of a thermoplastic hold on to each other only loosely. Heat makes them mobile, cooling sets them again, and that can be repeated each time.',
+          ],
+          simpler: [
+            'Think of butter in a pan. It melts, sets again in the fridge, and you can melt it again without anything changing. A thermoplastic behaves like this, which is why the same plastic can be processed again.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'crystals',
+          title: 'Amorphous or semi-crystalline',
+          teach: [
+            'Engineers split plastics into two families. Amorphous plastics such as ABS and PC set like glass, their molecules in a random tangle: they shrink little, about 0.5%, and can be clear.\n\nSemi-crystalline plastics such as PP and PA form tiny ordered crystals as they cool: they shrink more, often 1 to 2%, and less evenly, so they warp more easily. That is why a mould built for ABS does not make the right size part in PP: the steel was cut larger by the shrinkage of the planned plastic.',
+          ],
+          why: [
+            'When crystals form, the chains pack closer than in a tangle. That closer packing is extra shrinkage, and because it does not happen at the same speed everywhere, the part shrinks unevenly.',
+          ],
+          simpler: [
+            'Think of spaghetti. A tangle takes more room than the same spaghetti laid neatly side by side. Crystals are that neat stacking: the chains pack closer, so the part gets smaller. It does not happen at the same speed everywhere, so it can warp.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.materials.plastics', alt: 'Table of the four common plastics PP, ABS, PA and PC and the parts each is used for.' },
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'water',
+          title: 'Water in the granules',
+          teach: [
+            'Some plastics are hygroscopic: they absorb water from the air. PA, PC, PET (the bottle plastic) and PBT (used for plugs and connectors) must be dried first, typically 2 to 4 hours at 80 to 120 °C (PET hotter) in a dryer that blows very dry air through the granules.\n\nShops check that air’s dew point, the temperature at which its moisture would condense; −40 °C means very dry. Wet material gives splay, silver streaks, and worse, weak parts that look fine but break later. PP hardly absorbs water.',
+          ],
+          why: [
+            'Water soaks into the granules and is released in the hot barrel. In PA and PC it also attacks the chains, so a part can look fine and still be more brittle.',
+          ],
+          simpler: [
+            'Think of a salt shaker in a humid kitchen. The salt pulls water from the air and clumps. Some plastic granules do the same, and that water has to go before the granules enter the hot barrel.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'regrind',
+          title: 'Regrind weakens plastic',
+          teach: [
+            'Regrind is plastic that is ground up and fed back into the hopper: runners, the plastic channels that fed the cavities, and rejected parts. It saves material, but each pass through the hot barrel shortens the long molecules a little, so the plastic gets weaker.\n\nCustomers often allow a maximum, for example 10 to 25%, and some safety or medical parts none. A grinder next to the press is normal; an unclear mixing ratio is a quality risk.',
+          ],
+          why: [
+            'Each pass through the hot barrel and along the screw cuts some of the long chains. Shorter chains carry less force, so more regrind gives weaker parts.',
+          ],
+          simpler: [
+            'Think of paper made from old paper. With every round the fibres get shorter, so the paper gets weaker. Regrind works like this: the chains get shorter with every pass through the hot barrel.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'colour',
+          title: 'Colour and changeovers',
+          teach: [
+            'Colour usually comes from masterbatch: coloured granules mixed in at a few percent. A colour change means purging: pushing new material through the barrel until no old colour shows.\n\nDark to light is slowest; black to white can take an hour and a lot of scrap. Good planners sequence light to dark. What engineers argue about: whether a cheaper version of the plastic from another supplier is “the same”. Ask for a trial and a signed-off change, never a silent swap.',
+          ],
+          why: [
+            'Traces of the previous colour stay in the barrel until new material carries them off. A little light in dark goes unnoticed, a little dark in light does not.',
+          ],
+          simpler: [
+            'Think of a blender you do not rinse well. After beetroot juice a coloured ring stays behind, and you notice it in a light smoothie. In a dark smoothie you see nothing, so you make light smoothies before dark ones.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'dryer',
+          title: 'A dryer that runs low',
+          example: {
+            kind: 'worked',
+            text: 'A shop moulds a bracket from PA6 with 30% glass fibre: nylon reinforced with short glass fibres. The dryer holds 50 kg and the press uses 12 kg per hour. Drying time is 4 hours, so the dryer must hold at least 4 × 12 = 48 kg to deliver dry material continuously: just enough.\n\nThe night shift lets it run low, then tops it up with 20 kg of fresh, wet granules at once. Those 20 kg are used up within 20 / 12 ≈ 1.7 hours, so none of it dried 4 hours. The next morning, quality finds brittle brackets from the night.',
+          },
+          pictures: [
+            { id: 'eng.moulding.materials.dryer', alt: 'The dryer example in three steps: 4 times 12 is 48 kilos, the night shift lets it run low, 20 kilos last about 1.7 hours.' },
+          ],
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A shop moulds a bracket from PA6 with 30% glass fibre: nylon reinforced with short glass fibres. The dryer holds 50 kg and the press uses 12 kg per hour. Drying time is 4 hours, so the dryer must hold at least 4 × 12 = 48 kg to deliver dry material continuously: just enough.\n\nThe night shift lets it run low, then tops it up with 20 kg of fresh, wet granules at once. Those 20 kg are used up within 20 / 12 ≈ 1.7 hours, so none of it dried 4 hours. The next morning, quality finds brittle brackets from the night.',
-      },
       said: 'What engineers say: “That’s splay. Check the dew point on the dryer before you touch the process.”',
       recall: [
         {
@@ -1325,14 +1397,14 @@ export default {
         },
         {
           q: 'Which plastic usually needs no drying?',
-          options: ['PA (nylon)', 'PP (polypropylene)', 'PC (polycarbonate)', 'PET'],
+          options: ['PA (nylon)', 'PP (polypropylene)', 'PC (polycarbonate)', 'PET (bottle plastic)'],
           answer: 'PP (polypropylene)',
           why: 'PP hardly absorbs moisture; PA, PC and PET are hygroscopic.',
         },
         {
           q: 'Why do customers limit the percentage of regrind?',
-          options: ['Regrind is more expensive', 'Regrind changes the colour', 'Each pass through the hot barrel weakens the plastic', 'Regrind blocks the hopper'],
-          answer: 'Each pass through the hot barrel weakens the plastic',
+          options: ['Regrind is more expensive than new granules', 'Regrind gives the part another colour', 'Each pass through the barrel weakens the plastic', 'Regrind sticks in the hopper and blocks it'],
+          answer: 'Each pass through the barrel weakens the plastic',
           why: 'Heat and the rubbing in the screw shorten the long molecules, which lowers strength.',
         },
         {
@@ -1340,6 +1412,38 @@ export default {
           options: ['Light to dark', 'Dark to light', 'Alternate light and dark', 'Order does not matter'],
           answer: 'Light to dark',
           why: 'A little light residue disappears in a dark colour; the reverse needs long purging.',
+        },
+        {
+          q: 'What makes a plastic a thermoplastic?',
+          options: ['It melts and sets again, again and again', 'It stays hard for good after heating', 'It does not melt when heated', 'It consists of glass fibres'],
+          answer: 'It melts and sets again, again and again',
+          why: 'The chains hold on to each other loosely, so heat makes them mobile and cooling sets them again. That is why regrind can go through the press again.',
+        },
+        {
+          q: 'Which plastics shrink more and warp more easily?',
+          options: ['Amorphous ones, such as ABS and PC', 'Semi-crystalline ones, such as PP and PA', 'Both families shrink equally', 'That depends on the colour'],
+          answer: 'Semi-crystalline ones, such as PP and PA',
+          why: 'Crystals form only in semi-crystalline plastic, and they pack the chains closer. That is extra shrinkage, and they do not form at the same speed everywhere.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each plastic to a typical product.',
+          kind: 'match',
+          pairs: [
+            ['PP', 'Caps and crates'],
+            ['ABS', 'Housings with a nice surface'],
+            ['PA', 'Parts under the bonnet'],
+            ['PC', 'Lenses and covers'],
+          ],
+          why: 'PP is cheap and tough, ABS has a nice surface, PA is strong and heat-resistant and PC is clear and hard to break.',
+        },
+        {
+          q: 'Which plastics usually have to be dried? Select all that apply.',
+          kind: 'all',
+          options: ['PA', 'PP', 'PC', 'PBT', 'PET'],
+          answers: ['PA', 'PC', 'PBT', 'PET'],
+          why: 'PA, PC, PBT and PET absorb water from the air. PP hardly absorbs water, so it usually goes into the barrel without drying.',
         },
       ],
       situation: {
@@ -1371,29 +1475,86 @@ export default {
       pre: [
         {
           q: 'A mould was built for ABS, which shrinks about 0.5%. Someone runs PP, which shrinks about 1.5%, in it. What happens to the part size?',
-          options: ['Parts come out about 1% too small', 'Parts come out larger', 'Nothing changes', 'The parts will not fill'],
+          options: ['Parts come out about 1% too small', 'Parts come out a little too large', 'The size stays the same', 'The parts do not fill the cavity'],
           answer: 'Parts come out about 1% too small',
           why: 'The cavity was cut 0.5% oversize for ABS; PP shrinks about 1% more, so its parts end up about 1% smaller.',
         },
       ],
-      teach: [
-        'Every plastic belongs to one of two families, and the family tells the setter how it behaves. In an amorphous plastic, such as ABS, PC or acrylic (PMMA), the long molecules stay tangled at random.\n\nIt has no sharp melting point. Above its glass transition temperature it slowly softens from hard to rubbery to runny, like warm toffee. For PC that is around 145 °C, which is why PC keeps its shape in boiling water and ABS softens a lot earlier.',
-        'A semi-crystalline plastic, such as PP, PA or POM, forms tiny ordered crystals as it cools. It has a sharp melting point, about 220 °C for PA6, and sets quickly once it drops below it. So it needs fast injection and a gate that does not freeze too soon.\n\nThe share of the plastic that crystallises is its crystallinity. It decides stiffness, chemical resistance and shrinkage, and it depends on how slowly the part cools: a warmer mould gives more crystals.',
-        'That links mould temperature to dimensions. A semi-crystalline part from a too-cold mould has too few crystals, and they keep forming at room temperature for days or weeks. That post-shrinkage means parts that fit at the press may not fit at the customer.\n\nAmorphous plastics shrink less and more evenly, so they hold tight tolerances more easily and can be clear. Their weak spot is stress cracking: frozen-in stress plus a chemical, such as a cleaning agent, gives fine cracks.',
-        'Shrinkage decides the mould. The toolmaker cuts the cavity larger than the part by the planned shrinkage: cavity size is roughly part size × (1 + shrinkage). So a mould is made for one plastic, or one family of similar grades.\n\nRunning PP in a mould cut for ABS gives parts about 1% smaller: on a 100 mm part, a millimetre. That is why a material change needs a trial and measurements, never just a new bag in the hopper.',
+      parts: [
+        {
+          id: 'amorph',
+          title: 'Amorphous: softens gradually',
+          teach: [
+            'Every plastic belongs to one of two families, and the family tells the setter how it behaves. In an amorphous plastic, such as ABS, PC or acrylic (PMMA), the long molecules stay tangled at random.\n\nIt has no sharp melting point. Above its glass transition temperature it slowly softens from hard to rubbery to runny, like warm toffee. For PC that is around 145 °C, which is why PC keeps its shape in boiling water and ABS softens a lot earlier.',
+          ],
+          why: [
+            'The chains lie in a tangle with no fixed place. So there is no moment when everything lets go at once; they come loose gradually as it gets warmer.',
+          ],
+          simpler: [
+            'Think of syrup from the fridge. It does not turn runny all at once but gets thinner slowly as it warms. An amorphous plastic softens gradually in the same way, with no sharp point where it melts.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'crystal',
+          title: 'Semi-crystalline: sharp melting point',
+          teach: [
+            'A semi-crystalline plastic, such as PP, PA or POM, forms tiny ordered crystals as it cools. It has a sharp melting point, about 220 °C for PA6, and sets quickly once it drops below it. So it needs fast injection and a gate that does not freeze too soon.\n\nThe share of the plastic that crystallises is its crystallinity. It decides stiffness, chemical resistance and shrinkage, and it depends on how slowly the part cools: a warmer mould gives more crystals.',
+          ],
+          why: [
+            'Crystals all melt around the same temperature, so there is a sharp melting point. Below it they form quickly, and that blocks a gate that is too cold.',
+          ],
+          simpler: [
+            'Think of bacon fat in a cold pan. It stays liquid while hot, but as soon as the pan cools it sets fast. A semi-crystalline plastic also sets quickly once it drops below its melting point.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'aftershrink',
+          title: 'Post-shrinkage and stress cracking',
+          teach: [
+            'That links mould temperature to dimensions. A semi-crystalline part from a too-cold mould has too few crystals, and they keep forming at room temperature for days or weeks. That post-shrinkage means parts that fit at the press may not fit at the customer.\n\nAmorphous plastics shrink less and more evenly, so they hold tight tolerances more easily and can be clear. Their weak spot is stress cracking: frozen-in stress plus a chemical, such as a cleaning agent, gives fine cracks.',
+          ],
+          why: [
+            'In a cold mould the chains get no time to order themselves. At room temperature they slowly do so anyway, and because they then pack closer, the part keeps shrinking.',
+          ],
+          simpler: [
+            'Think of a jar of honey left in the cupboard for weeks. Crystals form slowly, even when nobody looks. Likewise a part from a cold mould still forms crystals later, and then it keeps shrinking.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'cavity',
+          title: 'Cavity bigger than the part',
+          teach: [
+            'Shrinkage decides the mould. The toolmaker cuts the cavity larger than the part by the planned shrinkage: cavity size is roughly part size × (1 + shrinkage). So a mould is made for one plastic, or one family of similar grades.\n\nRunning PP in a mould cut for ABS gives parts about 1% smaller: on a 100 mm part, a millimetre. That is why a material change needs a trial and measurements, never just a new bag in the hopper.',
+          ],
+          why: [
+            'The plastic shrinks in the mould while it cools. So the cavity has to be bigger than the part, by exactly the amount of the shrinkage.',
+          ],
+          simpler: [
+            'Think of a tailor who cuts a suit roomier because the fabric shrinks in the wash. They cut for the fabric they will use. A mould is made for the shrinkage of one plastic in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'absmould',
+          title: 'A PP cavity with ABS',
+          example: {
+            kind: 'worked',
+            text: 'A PP part must be 100.0 mm long, and PP shrinks about 1.5%. The toolmaker cuts the cavity at 100.0 × 1.015 = 101.5 mm, and the PP part comes out at 100.0 mm.\n\nNow the customer wants the same part in ABS, which shrinks about 0.5%. From the same 101.5 mm cavity it comes out at about 101.5 × (1 − 0.005) ≈ 101.0 mm: a millimetre too long. With a tolerance of ±0.2 mm, the cavity must be changed or a new mould made.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A PP part must be 100.0 mm long, and PP shrinks about 1.5%. The toolmaker cuts the cavity at 100.0 × 1.015 = 101.5 mm, and the PP part comes out at 100.0 mm.\n\nNow the customer wants the same part in ABS, which shrinks about 0.5%. From the same 101.5 mm cavity it comes out at about 101.5 × (1 − 0.005) ≈ 101.0 mm: a millimetre too long. With a tolerance of ±0.2 mm, the cavity must be changed or a new mould made.',
-      },
       said: 'What engineers say: “It’s semi-crystalline. Give it a warm mould, or it keeps shrinking in the box.”',
       recall: [
         {
-          q: 'A part must be 50.0 mm long. The plastic shrinks 2%. How long does the toolmaker cut the cavity, in mm?',
-          number: 51,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '50.0 × (1 + 0.02) = 51.0 mm.',
+          q: 'A part must be 50 mm long and the plastic shrinks 2%. What is right for the cavity of the mould?',
+          options: ['As long as the part itself', 'Longer than 50 mm: the part shrinks afterwards', 'Shorter than 50 mm, to save room', 'The length does not matter for the size'],
+          answer: 'Longer than 50 mm: the part shrinks afterwards',
+          why: 'The plastic gets smaller while it cools. So the cavity has to be longer than the part: that way the part ends up on size after shrinking.',
         },
         {
           q: 'Which of these plastics is amorphous?',
@@ -1403,15 +1564,46 @@ export default {
         },
         {
           q: 'What is post-shrinkage?',
-          options: ['Shrinkage in the mould during holding pressure', 'Shrinkage that continues for days after moulding as crystals keep forming', 'Shrinkage of the mould steel', 'Shrinkage of granules in the dryer'],
-          answer: 'Shrinkage that continues for days after moulding as crystals keep forming',
+          options: ['Shrinkage in the mould during the holding pressure phase', 'Shrinkage that goes on for days as crystals keep forming', 'Shrinkage of the mould steel after the mould has cooled', 'Shrinkage of the granules while they dry in the dryer'],
+          answer: 'Shrinkage that goes on for days as crystals keep forming',
           why: 'Crystals that did not form in a cold mould form later, and the part keeps shrinking.',
         },
         {
           q: 'Why does a semi-crystalline plastic need fast injection?',
-          options: ['It has a sharp melting point and sets quickly once below it', 'It is very runny', 'It absorbs water', 'It is cheaper'],
-          answer: 'It has a sharp melting point and sets quickly once below it',
+          options: ['It melts sharply and sets fast below its melting point', 'It is so runny that it leaks out of the cavity', 'It absorbs water while the cavity is filling', 'It is cheaper than an amorphous plastic'],
+          answer: 'It melts sharply and sets fast below its melting point',
           why: 'Once the melt drops below its melting point it freezes fast, so the cavity must be filled before that.',
+        },
+        {
+          q: 'What happens to the crystals if the mould is warmer?',
+          options: ['More crystals form', 'The number of crystals stays the same', 'The crystals melt in the part', 'The part becomes amorphous'],
+          answer: 'More crystals form',
+          why: 'In a warmer mould the part cools more slowly, and then the chains have more time to order themselves.',
+        },
+        {
+          q: 'A cavity was cut for PP. PC, which shrinks less, runs in it. What happens to the size?',
+          options: ['The parts come out too big', 'The parts come out too small', 'The parts keep their size', 'The parts do not fill'],
+          answer: 'The parts come out too big',
+          why: 'The cavity was cut roomier than PC needs. PC shrinks less, so the part stays bigger than intended.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each feature to what it means.',
+          kind: 'match',
+          pairs: [
+            ['PC', 'Amorphous: softens gradually'],
+            ['PA6', 'Semi-crystalline: sharp melting point'],
+            ['Warm mould', 'More crystals in the part'],
+            ['Cold mould', 'Post-shrinkage days later'],
+          ],
+          why: 'Amorphous softens gradually, semi-crystalline sets sharply, a warm mould gives more crystals and a cold one gives post-shrinkage.',
+        },
+        {
+          q: 'Put in order what happens to a semi-crystalline part from a mould that is too cold.',
+          kind: 'order',
+          items: ['Too few crystals form in the mould', 'The part fits at the press', 'Crystals still form at room temperature', 'The part shrinks further and no longer fits the customer'],
+          why: 'First a cold mould with too few crystals, then a part that still fits, then the last crystals and finally the post-shrinkage.',
         },
       ],
       situation: {
@@ -1437,58 +1629,146 @@ export default {
       id: 'eng.moulding.drying',
       gist: 'Too much residual moisture (typically PC at most 0.02%) makes PC, PET and PBT brittle without showing; measure the moisture and log the dew point.',
       figure: 'eng.moulding.dryer',
-      pictures: [
-        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Table of the residual moisture limits: PC at most 0.02%, PET at most 0.005%, PA from about 0.03 to 0.15%.' },
-        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'The moisture example in three steps: a loss of 0.006 g, 0.03%, above the 0.02% limit.' },
-      ],
       title: 'Drying in detail',
       pre: [
         {
           q: 'A moisture reading shows 0.04% in PC granules. The supplier’s limit for moulding is 0.02%. What do you do?',
-          options: ['Mould anyway, it is close', 'Keep drying and find out why the dryer did not reach the limit', 'Raise the barrel temperature to boil the water off', 'Add more regrind'],
-          answer: 'Keep drying and find out why the dryer did not reach the limit',
+          options: ['Mould anyway, the gap is small', 'Keep drying and check the dryer', 'Heat the barrel to boil the water off', 'Add more regrind'],
+          answer: 'Keep drying and check the dryer',
           why: 'Above the limit, water damages PC in the melt; the dryer, not the process, must solve it.',
         },
       ],
-      teach: [
-        'Each plastic has a residual moisture limit: the most water the granules may still hold when they enter the barrel. Typical supplier figures: PC at most 0.02%, PET at most 0.005% (50 parts per million), PA depending on the grade from about 0.03 to 0.15%.\n\nThese are tiny amounts: 0.02% of a kilo is 0.2 grams of water. You cannot see or feel it, so it has to be measured.',
-        'Water does different damage in different plastics. In PC, PET and PBT it causes hydrolysis in the hot melt: the water cuts the long molecules. Parts look perfect but are brittle, and no setting can fix that afterwards.\n\nIn PA a little extra moisture mainly makes the melt runnier and gives splay and variation; well above the limit it cuts molecules too. Over-drying is a risk too: PA dried too long or too hot turns yellow from oxidation, which is why PA dryers run at about 80 °C, not 120.',
-        'Measuring: a moisture analyser weighs a sample, heats it and weighs it again; the weight loss is the moisture. It is fast and good enough for PA and PC. For limits as low as PET’s, labs use Karl Fischer titration, a chemical method that reacts only to water.\n\nThe dryer is checked on four points: air temperature at the hopper inlet, dew point, airflow, and drying time, how long each granule stays in the drying hopper.',
-        'Common faults: the desiccant, the drying agent inside the dryer, is saturated and the dew point creeps up; a clogged filter cuts the airflow; the hopper runs half empty so granules get too little time; or dried granules pick up moisture again in a long conveying line.\n\nSo a process engineer logs dew point and moisture readings, and treats a reading above the limit as a stop, not a judgment call.',
+      parts: [
+        {
+          id: 'limit',
+          title: 'A limit for residual moisture',
+          teach: [
+            'Each plastic has a residual moisture limit: the most water the granules may still hold when they enter the barrel. Typical supplier figures: PC at most 0.02%, PET at most 0.005% (50 parts per million), PA depending on the grade from about 0.03 to 0.15%.\n\nThese are tiny amounts: 0.02% of a kilo is 0.2 grams of water. You cannot see or feel it, so it has to be measured.',
+          ],
+          why: [
+            'Water does damage even in very small amounts. What you cannot see or feel you can only find with a measurement.',
+          ],
+          simpler: [
+            'Think of a drop of ink in a swimming pool. You see nothing of it, but it is there. A little water in granules cannot be seen or felt either, so you have to measure it.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.drying.limits', alt: 'Table of the residual moisture limits: PC at most 0.02%, PET at most 0.005%, PA from about 0.03 to 0.15%.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'damage',
+          title: 'Water cuts the chains',
+          teach: [
+            'Water does different damage in different plastics. In PC, PET and PBT it causes hydrolysis in the hot melt: the water cuts the long molecules. Parts look perfect but are brittle, and no setting can fix that afterwards.\n\nIn PA a little extra moisture mainly makes the melt runnier and gives splay and variation; well above the limit it cuts molecules too. Over-drying is a risk too: PA dried too long or too hot turns yellow from oxidation, which is why PA dryers run at about 80 °C, not 120.',
+          ],
+          why: [
+            'In the hot melt water cuts the chains of PC, PET and PBT, and shorter chains carry less force. PA turns colour from drying too long or too hot, because it oxidises.',
+          ],
+          simpler: [
+            'Think of a rope whose fibres have been cut through. It still looks normal, but it no longer holds weight. Water cuts the chains in the same way, and a part turns brittle without you seeing it.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Measuring moisture and checking the dryer',
+          teach: [
+            'Measuring: a moisture analyser weighs a sample, heats it and weighs it again; the weight loss is the moisture. It is fast and good enough for PA and PC. For limits as low as PET’s, labs use Karl Fischer titration, a chemical method that reacts only to water.\n\nThe dryer is checked on four points: air temperature at the hopper inlet, dew point, airflow, and drying time, how long each granule stays in the drying hopper.',
+          ],
+          why: [
+            'When you heat a sample, the water evaporates and the weight drops. That difference is the moisture, and for very low limits a chemical method that reacts only to water is needed.',
+          ],
+          simpler: [
+            'Think of a wet sponge that you weigh, let dry and weigh again. The weight that is gone was water. A moisture analyser measures the water in a sample of granules in the same way.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'faults',
+          title: 'Why a dryer fails',
+          teach: [
+            'Common faults: the desiccant, the drying agent inside the dryer, is saturated and the dew point creeps up; a clogged filter cuts the airflow; the hopper runs half empty so granules get too little time; or dried granules pick up moisture again in a long conveying line.\n\nSo a process engineer logs dew point and moisture readings, and treats a reading above the limit as a stop, not a judgment call.',
+          ],
+          why: [
+            'A dryer works only with very dry air that flows past the granules for long enough. If one of those three drops out, the granules stay moist while the dryer runs normally.',
+          ],
+          simpler: [
+            'Think of a dehumidifier in a cellar. If its tray is full or its filter blocked, the air stays damp while the device is still switched on. A dryer can likewise be on and still not dry.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sample',
+          title: 'A PC lens with a sample',
+          example: {
+            kind: 'faded',
+            text: 'A shop moulds a PC lens, with a limit of 0.02% residual moisture. The setter takes a 20.000 g sample at the hopper outlet and puts it in the moisture analyser. After heating it weighs 19.994 g.\n\nThe loss is 20.000 − 19.994 = 0.006 g, and 0.006 / 20 = 0.03% of the sample.',
+            ask: 'May the lens run, and where do you look first?',
+            reveal: 'No: 0.03% is above the 0.02% limit. Check the dryer first: dew point, inlet temperature, airflow, and whether the hopper is full enough to give every granule its 2 to 4 hours.',
+          },
+          pictures: [
+            { id: 'eng.moulding.drying.sample', alt: 'The moisture example in three steps: a loss of 0.006 g, 0.03%, above the 0.02% limit.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A shop moulds a PC lens, with a limit of 0.02% residual moisture. The setter takes a 20.000 g sample at the hopper outlet and puts it in the moisture analyser. After heating it weighs 19.994 g.',
-        ask: 'What is the moisture content, may the lens run, and where do you look first?',
-        reveal: 'Loss: 20.000 − 19.994 = 0.006 g, and 0.006 / 20 = 0.03%: above the 0.02% limit, so no. Check the dryer first: dew point, inlet temperature, airflow, and whether the hopper is full enough to give every granule its 2 to 4 hours.',
-      },
       said: 'What engineers say: “Dew point has crept up to minus fifteen. Regenerate the desiccant before we run any PC.”',
       recall: [
         {
-          q: 'A 10.000 g sample of PA weighs 9.990 g after the moisture analyser. What is the moisture content, in percent?',
-          number: 0.1,
-          tolerance: 0.01,
-          unit: '%',
-          why: 'Loss 0.010 g; 0.010 / 10 = 0.001, so 0.1%.',
+          q: 'Why do you measure the moisture in granules instead of looking at them?',
+          options: ['Dry and wet granules look different', 'The amount of water is too small to see or feel', 'You look at the supplier’s bag', 'Water is visible on the outside of the granule'],
+          answer: 'The amount of water is too small to see or feel',
+          why: 'A limit such as 0.02% is only a few grams of water per hundred kilos. You cannot see or feel that, so only a measurement shows whether the granules are dry enough.',
         },
         {
-          q: 'PET may hold at most 0.005% water. How many grams of water is that in 100 kg of PET?',
-          number: 5,
-          tolerance: 0.2,
-          unit: 'g',
-          why: '100 kg = 100,000 g; 0.005% of that is 100,000 × 0.00005 = 5 g.',
+          q: 'The moisture limit for PET is much lower than for PA. Which measuring method fits?',
+          options: ['A moisture analyser, as for PA', 'Karl Fischer titration in the lab', 'Smelling the granules', 'Comparing the colour of the granules'],
+          answer: 'Karl Fischer titration in the lab',
+          why: 'At very low limits a weight loss is too inaccurate. Titration reacts only to water, so it measures even very small amounts reliably.',
         },
         {
           q: 'Why can settings not save a PC part damaged by hydrolysis?',
-          options: ['The colour has changed', 'The molecules are already cut shorter, so the part stays brittle', 'The mould is damaged', 'Hydrolysis only affects the surface'],
-          answer: 'The molecules are already cut shorter, so the part stays brittle',
+          options: ['The colour of the part has changed because of the water', 'The part stays brittle: the chains are already cut short', 'The mould is damaged by the hot water vapour', 'Hydrolysis touches the surface, not the core'],
+          answer: 'The part stays brittle: the chains are already cut short',
           why: 'Hydrolysis breaks the molecules in the melt; that loss of strength cannot be undone.',
         },
         {
           q: 'Why is PA dried at about 80 °C rather than hotter?',
-          options: ['Hotter would melt the granules', 'Too hot or too long turns it yellow from oxidation', 'PA does not absorb water', 'Dryers cannot go hotter'],
-          answer: 'Too hot or too long turns it yellow from oxidation',
+          options: ['Hotter would make the granules melt together', 'Too hot or too long yellows it through oxidation', 'PA does not absorb water so needs no drying', 'A hotter dryer model does not exist'],
+          answer: 'Too hot or too long yellows it through oxidation',
           why: 'Over-drying PA discolours it; the supplier’s drying temperature avoids that.',
+        },
+        {
+          q: 'The dew point of the air in the dryer creeps up. What is a likely cause?',
+          options: ['The desiccant is saturated', 'The screw runs too fast', 'The mould is too cold', 'The granules are too dark'],
+          answer: 'The desiccant is saturated',
+          why: 'The desiccant takes the water out of the air. When it is full, the water stays in the air and the dew point rises.',
+        },
+        {
+          q: 'A lens sample from the dryer is above the moisture limit. What is the wisest first step?',
+          options: ['Go through the dryer for dew point and airflow', 'Raise the barrel temperature until the sample is dry', 'Measure the sample again and mould anyway', 'Add more regrind to the dryer'],
+          answer: 'Go through the dryer for dew point and airflow',
+          why: 'The cause is in the dryer, not in the press. You check it on the four points, before more parts are made with water in the melt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the checks of the dryer in a sensible order.',
+          kind: 'order',
+          items: ['A reading above the limit is a stop', 'Log the dew point and the moisture reading', 'Go through the four points of the dryer', 'Fix the cause and measure again'],
+          why: 'First you stop on a reading that is too high, then you go through the dryer and record, and only then do you measure again.',
+        },
+        {
+          q: 'Match each fault to what happens in the dryer.',
+          kind: 'match',
+          pairs: [
+            ['Saturated desiccant', 'The dew point creeps up'],
+            ['Clogged filter', 'The airflow drops'],
+            ['Hopper half empty', 'Granules dry too briefly'],
+            ['Long conveying line', 'Dry granules pick up moisture again'],
+          ],
+          why: 'Each fault hits a different point of the dryer: the air, the flow, the time or the transport afterwards.',
         },
       ],
       situation: {
@@ -1520,50 +1800,138 @@ export default {
       pre: [
         {
           q: 'Compared with unfilled PA6, how does a PA6 part with 30% glass fibre shrink?',
-          options: ['Less overall, and differently along and across the flow', 'More, equally in all directions', 'Exactly the same', 'Not at all'],
-          answer: 'Less overall, and differently along and across the flow',
+          options: ['Less, and different per direction', 'More, and equal in the directions', 'As much as unfilled PA6', 'It almost does not shrink'],
+          answer: 'Less, and different per direction',
           why: 'The fibres line up with the flow and hold the part along that direction, so it shrinks much less along than across.',
         },
       ],
-      teach: [
-        'Fillers change a plastic’s properties. Short glass fibres, often 15 to 50% by weight (GF30 means 30%), make PA, PP or PBT much stiffer and stronger, so they can replace metal brackets. Talc and other mineral fillers make PP stiffer and more stable in size, cheaply.\n\nThe price is abrasion: glass fibre wears screws, barrels and moulds like sandpaper. Shops run these grades on hardened barrels and plan mould maintenance more often.',
-        'Fibres line up with the flow. That fibre orientation makes a glass-filled part shrink much less along the flow than across it: for one PA6 grade with glass fibre, about 0.3% along and 0.7% across. This anisotropic shrinkage, different by direction, is the main cause of warpage in glass-filled parts.\n\nSo the gate position decides how the part warps. A fill simulation, a computer model of how the plastic fills the mould, shows the fibre orientation before the steel is cut.',
-        'Recyclate is plastic from used products (post-consumer) or from production waste (post-industrial), cleaned and made into granules again. Customers increasingly ask for a share of it.\n\nThe challenge is variation. The melt flow index (MFI), a standard test of how easily the melt flows, can differ from batch to batch, and so can colour, smell and contamination. A process set on virgin material may drift out of its window. Specify the MFI spread per batch, not just the average.',
-        'Material choice is a cost and risk decision. Compare price per part, not per kilo: volume × density × price. A grade that is cheaper per kilo but denser can still cost more per part.\n\nAn expert also weighs stiffness at temperature, warpage, mould wear, supply security and recyclability; glass-filled grades are harder to recycle. A credible question: “What happens to the part and the process if this grade is unavailable for three months?”',
+      parts: [
+        {
+          id: 'glass',
+          title: 'Glass fibre: stiff but abrasive',
+          teach: [
+            'Fillers change a plastic’s properties. Short glass fibres, often 15 to 50% by weight (GF30 means 30%), make PA, PP or PBT much stiffer and stronger, so they can replace metal brackets. Talc and other mineral fillers make PP stiffer and more stable in size, cheaply.\n\nThe price is abrasion: glass fibre wears screws, barrels and moulds like sandpaper. Shops run these grades on hardened barrels and plan mould maintenance more often.',
+          ],
+          why: [
+            'Fibres in the plastic carry part of the load, so the part gets stiffer and stronger. Hard glass fibres also scrape along screw, barrel and mould, and that wears them.',
+          ],
+          simpler: [
+            'Think of loam with straw mixed in. The stalks make the wall stiffer, but a knife goes blunt on it faster. Glass fibre makes plastic stiffer in the same way, but it wears the screw, the barrel and the mould.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'orient',
+          title: 'Fibres line up with the flow',
+          teach: [
+            'Fibres line up with the flow. That fibre orientation makes a glass-filled part shrink much less along the flow than across it: for one PA6 grade with glass fibre, about 0.3% along and 0.7% across. This anisotropic shrinkage, different by direction, is the main cause of warpage in glass-filled parts.\n\nSo the gate position decides how the part warps. A fill simulation, a computer model of how the plastic fills the mould, shows the fibre orientation before the steel is cut.',
+          ],
+          why: [
+            'The flow lays the short fibres along the flow direction. Across it they do not hold the material back, so it shrinks more there and the part warps.',
+          ],
+          simpler: [
+            'Think of a plank. Along the grain it stays nearly the same length, across it moves far more. A glass-filled part also shrinks differently along the flow than across it, and that warps it.',
+          ],
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'recyclate',
+          title: 'Recyclate: spread per batch',
+          teach: [
+            'Recyclate is plastic from used products (post-consumer) or from production waste (post-industrial), cleaned and made into granules again. Customers increasingly ask for a share of it.\n\nThe challenge is variation. The melt flow index (MFI), a standard test of how easily the melt flows, can differ from batch to batch, and so can colour, smell and contamination. A process set on virgin material may drift out of its window. Specify the MFI spread per batch, not just the average.',
+          ],
+          why: [
+            'Each batch of recyclate comes from other sources and has another melt flow index. A process set for one value therefore drifts out of its window.',
+          ],
+          simpler: [
+            'Think of reused tiles from a demolition. One stack differs in thickness and colour from the next. So you look at the difference per stack, not at the average, just as with recyclate.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'choice',
+          title: 'Choose on price per part',
+          teach: [
+            'Material choice is a cost and risk decision. Compare price per part, not per kilo: volume × density × price. A grade that is cheaper per kilo but denser can still cost more per part.\n\nAn expert also weighs stiffness at temperature, warpage, mould wear, supply security and recyclability; glass-filled grades are harder to recycle. A credible question: “What happens to the part and the process if this grade is unavailable for three months?”',
+          ],
+          why: [
+            'A denser grade needs more kilos for the same part. The price per part is therefore volume times density times price per kilo, and that can reverse the order.',
+          ],
+          simpler: [
+            'Think of pasta in a shop. A brand is cheaper per kilo, but you need more of it for a meal. So you count per meal and not per kilo, as you count per part.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bracket',
+          title: 'A bracket in PA66 or PP',
+          example: {
+            kind: 'faded',
+            text: 'A 50 cm³ bracket can be made in PA66 GF30 or PP GF30. Assume PA66 GF30 at €4.00 per kg with a density of about 1.36 g/cm³, and PP GF30 at €2.20 per kg with about 1.12 g/cm³ (typical datasheet densities; the prices are assumptions).\n\nPA66 GF30: 50 × 1.36 = 68 g, × €4.00 per kg ≈ €0.272 per part.',
+            ask: 'What does the bracket cost in PP GF30, and what must the engineers check before switching?',
+            reveal: 'PP GF30: 50 × 1.12 = 56 g, × €2.20 per kg ≈ €0.123 per part, less than half. Before switching: stiffness and creep at the working temperature, because PP softens far earlier than PA, plus warpage, the cavity size for the different shrinkage, and customer approval.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 50 cm³ bracket can be made in PA66 GF30 or PP GF30. Assume PA66 GF30 at €4.00 per kg with a density of about 1.36 g/cm³, and PP GF30 at €2.20 per kg with about 1.12 g/cm³ (typical datasheet densities; the prices are assumptions).\n\nPA66 GF30: 50 × 1.36 = 68 g, × €4.00 per kg ≈ €0.272 per part.',
-        ask: 'What does the bracket cost in PP GF30, and what must the engineers check before switching?',
-        reveal: 'PP GF30: 50 × 1.12 = 56 g, × €2.20 per kg ≈ €0.123 per part, less than half. Before switching: stiffness and creep at the working temperature, because PP softens far earlier than PA, plus warpage, the cavity size for the different shrinkage, and customer approval.',
-      },
       said: 'What engineers say: “It warps because the fibres run along the length. Move the gate, or we fight it with the process forever.”',
       recall: [
         {
-          q: 'A 200 mm glass-filled part shrinks 0.3% along the flow and 0.9% across it. How many mm more does it shrink across than along, over 200 mm?',
-          number: 1.2,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: 'The difference is 0.6% of 200 mm: 0.006 × 200 = 1.2 mm.',
+          q: 'A glass-filled part shrinks 0.3% along the flow and 0.9% across it. What is the consequence?',
+          options: ['The part warps because the shrinkage differs', 'The part shrinks equally little everywhere', 'The part becomes bigger than the cavity', 'The fibres dissolve in the melt'],
+          answer: 'The part warps because the shrinkage differs',
+          why: 'Across the flow the part shrinks more than along it. That difference pulls harder in one direction, so the part bends.',
         },
         {
-          q: 'A 40 cm³ part is made in a grade with density 1.25 g/cm³ at €3.00 per kg. What is the material cost per part, in euros?',
-          number: 0.15,
-          tolerance: 0.005,
-          unit: '€',
-          why: '40 × 1.25 = 50 g = 0.050 kg; 0.050 × €3.00 = €0.15.',
+          q: 'Why compare materials on price per part and not on price per kilo?',
+          options: ['Cheaper per kilo can still cost more per part through its weight', 'The price per kilo is not in the quote of the supplier', 'The weight of a part varies per batch of the press', 'A lower price per part means a better product'],
+          answer: 'Cheaper per kilo can still cost more per part through its weight',
+          why: 'A denser grade needs more kilos for the same volume. Price per part is volume times density times price per kilo.',
         },
         {
           q: 'What is the main cause of warpage in glass-filled parts?',
-          options: ['Wet material', 'Too much clamp force', 'Different shrinkage along and across the fibre orientation', 'Too short a cycle'],
-          answer: 'Different shrinkage along and across the fibre orientation',
+          options: ['Wet material that brings moisture into the melt', 'Too much clamp force on the mould halves', 'Different shrinkage along and across the fibres', 'Too short a cycle with too little cooling'],
+          answer: 'Different shrinkage along and across the fibres',
           why: 'Anisotropic shrinkage pulls the part harder in one direction than the other.',
         },
         {
           q: 'Besides the average melt flow index, what should a specification for recyclate ask for?',
-          options: ['The colour of the bags', 'The spread of the MFI per batch', 'The supplier’s logo on the label', 'Only the granule size'],
+          options: ['The colour of the bags of granules', 'The spread of the MFI per batch', 'The supplier’s logo next to the average MFI', 'The granule size of the recyclate'],
           answer: 'The spread of the MFI per batch',
           why: 'Batch-to-batch variation, not the average, pushes a process out of its window.',
+        },
+        {
+          q: 'Which drawback does glass fibre bring to the equipment of the moulder?',
+          options: ['It grinds screws, barrels and moulds', 'It makes the part softer', 'It makes the melt thicker and hard to dose', 'It makes the part clearer'],
+          answer: 'It grinds screws, barrels and moulds',
+          why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often.',
+        },
+        {
+          q: 'A cheaper grade shrinks differently from the current one. What must the toolmaker adjust?',
+          options: ['The cavity, made for the old shrinkage', 'The colour of the mould steel', 'The press, which must close harder', 'Nothing, the mould fits another grade'],
+          answer: 'The cavity, made for the old shrinkage',
+          why: 'The cavity was cut larger by the shrinkage of the old grade. Another shrinkage gives another size, so the cavity has to change with it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What holds for glass-filled plastic in an injection moulding process? Select all that apply.',
+          kind: 'all',
+          options: ['It becomes stiffer and stronger', 'It shrinks equally along and across', 'It wears screw, barrel and mould', 'It is easy to recycle', 'Its warpage depends on the gate position'],
+          answers: ['It becomes stiffer and stronger', 'It wears screw, barrel and mould', 'Its warpage depends on the gate position'],
+          why: 'Fibres give stiffness but abrade, and because they line up with the flow, the gate position decides how the part shrinks and warps.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Fibre orientation', 'Fibres lie along the flow'],
+            ['Anisotropic shrinkage', 'Shrinkage that differs by direction'],
+            ['MFI', 'How easily the melt flows'],
+            ['Fill simulation', 'Computer model of how plastic fills the mould'],
+          ],
+          why: 'Fibre orientation gives anisotropic shrinkage, the MFI says how the melt flows and a fill simulation shows the orientation in advance.',
         },
       ],
       situation: {

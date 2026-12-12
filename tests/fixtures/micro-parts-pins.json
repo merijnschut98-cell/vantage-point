@@ -2366,6 +2366,35 @@
       "mould",
       "questions",
       "pp"
+    ],
+    "eng.moulding.materials": [
+      "families",
+      "crystals",
+      "water",
+      "regrind",
+      "colour",
+      "dryer"
+    ],
+    "eng.moulding.polymers": [
+      "amorph",
+      "crystal",
+      "aftershrink",
+      "cavity",
+      "absmould"
+    ],
+    "eng.moulding.drying": [
+      "limit",
+      "damage",
+      "measure",
+      "faults",
+      "sample"
+    ],
+    "eng.moulding.fillers": [
+      "glass",
+      "orient",
+      "recyclate",
+      "choice",
+      "bracket"
     ]
   }
 }
