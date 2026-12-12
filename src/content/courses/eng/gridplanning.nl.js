@@ -18,7 +18,7 @@ export default {
           id: 'factor',
           title: 'De gelijktijdigheidsfactor',
           teach: [
-            'Elke netplanning begint met de vraag hoeveel vermogen er straks tegelijk loopt. Gelijktijdigheid, uitgelegd in Het elektriciteitsnet, is het deel van ieders maximum dat op hetzelfde moment optreedt.\n\nPlanners rekenen met een gelijktijdigheidsfactor (coincidence factor): de gezamenlijke piek gedeeld door de som van de losse pieken. Piek van een groep = aantal × losse piek × factor. Een factor 0,1 betekent dat de groep in de piek een tiende vraagt van wat alle aansluitingen samen kunnen.',
+            'Elke netplanning begint met de vraag hoeveel vermogen er straks tegelijk loopt. Gelijktijdigheid is het deel van ieders maximum dat op hetzelfde moment optreedt.\n\nPlanners rekenen met een gelijktijdigheidsfactor (coincidence factor): de gezamenlijke piek gedeeld door de som van de losse pieken. Piek van een groep = aantal × losse piek × factor. Een factor 0,1 betekent dat de groep in de piek een tiende vraagt van wat alle aansluitingen samen kunnen.',
           ],
           why: [
             'Niet iedereen zet op hetzelfde moment alles aan: de een wast, de ander kookt, een derde is niet thuis. Zo vallen de pieken van losse aansluitingen deels naast elkaar en is de gezamenlijke piek kleiner dan de som.',
@@ -46,7 +46,7 @@ export default {
           id: 'categories',
           title: 'Elke categorie een eigen factor',
           teach: [
-            'Nieuwe apparaten hebben elk hun eigen factor, dus planners rekenen per categorie. Warmtepompen draaien op een koude avond bijna allemaal: factor 0,8 tot 1. Laadpalen van 11 kW zonder slim laden: in een straat zo’n 0,2 tot 0,3 (het voorbeeld in Het elektriciteitsnet rekent met 0,3). Zonnepanelen leveren op een zonnige middag allemaal tegelijk terug.\n\nEen studie uit 2025 met slimmemeterdata, voor RVO en Netbeheer Nederland (de branchevereniging van netbeheerders), mat zo’n 2,3 kW per volledig elektrische woning na gelijktijdigheid; planners rekenen met marge voor koudere winters.',
+            'Nieuwe apparaten hebben elk hun eigen factor, dus planners rekenen per categorie. Warmtepompen draaien op een koude avond bijna allemaal: factor 0,8 tot 1. Laadpalen van 11 kW zonder slim laden: in een straat zo’n 0,2 tot 0,3. Zonnepanelen leveren op een zonnige middag allemaal tegelijk terug.\n\nEen studie uit 2025 met slimmemeterdata, voor RVO en Netbeheer Nederland (de branchevereniging van netbeheerders), mat zo’n 2,3 kW per volledig elektrische woning na gelijktijdigheid; planners rekenen met marge voor koudere winters.',
           ],
           why: [
             'Elk soort apparaat volgt een eigen ritme: een warmtepomp reageert op het weer, dus op alle huizen tegelijk, een laadpaal op wanneer mensen thuiskomen. Hoe meer apparaten door dezelfde oorzaak starten, hoe hoger hun factor.',
@@ -74,7 +74,7 @@ export default {
           id: 'pitfalls',
           title: 'Valkuilen en de scherpe vraag',
           teach: [
-            'Valkuilen: factoren uit een oude wijk overnemen voor een wijk met warmtepompen, of één getal per woning gebruiken terwijl de mix verandert. Slimme meters geven nu echte, opgetelde profielen per straat, maar alleen met de beperkingen voor privacy (zie Het elektriciteitsnet).\n\nExperts discussiëren hoe snel slim laden de factor van laadpalen omlaag brengt. Een scherpe vraag: “Met welke gelijktijdigheid per categorie rekenen we hier, en op welk netniveau?”',
+            'Valkuilen: factoren uit een oude wijk overnemen voor een wijk met warmtepompen, of één getal per woning gebruiken terwijl de mix verandert. Slimme meters geven nu echte, opgetelde profielen per straat, maar alleen binnen de grenzen van de privacy.\n\nExperts discussiëren hoe snel slim laden de factor van laadpalen omlaag brengt. Een scherpe vraag: “Met welke gelijktijdigheid per categorie rekenen we hier, en op welk netniveau?”',
           ],
           why: [
             'Een factor hoort bij een bepaalde mix van apparaten en een bepaalde groepsgrootte. Verandert de mix, bijvoorbeeld door warmtepompen, dan klopt het oude getal niet meer, want het is gemeten aan gedrag dat er niet meer is.',
@@ -359,7 +359,7 @@ export default {
           id: 'layers',
           title: 'De lagen van een stationsprognose',
           teach: [
-            'Een stationsprognose bouwt een planner uit lagen. Eerst de gemeten piek, gecorrigeerd voor temperatuur en ontdaan van omschakelingen na storingen (zie de belastingduurkromme in Het elektriciteitsnet). Daarbovenop de toegezegde capaciteit van klanten die nog bouwen. Dan de autonome groei (autonomous growth): bestaande klanten die elk jaar iets meer gebruiken.\n\nTot slot de groei uit scenario’s: warmtepompen, laadpalen en zonnepanelen per wijk, uit warmteplannen van gemeenten en de regionale energiestrategieën (RES).',
+            'Een stationsprognose bouwt een planner uit lagen. Eerst de gemeten piek, gecorrigeerd voor temperatuur en ontdaan van omschakelingen na storingen. Daarbovenop de toegezegde capaciteit van klanten die nog bouwen. Dan de autonome groei (autonomous growth): bestaande klanten die elk jaar iets meer gebruiken.\n\nTot slot de groei uit scenario’s: warmtepompen, laadpalen en zonnepanelen per wijk, uit warmteplannen van gemeenten en de regionale energiestrategieën (RES).',
           ],
           why: [
             'Elke laag heeft een eigen bron en onzekerheid: wat gemeten is staat vast, wat toegezegd is komt waarschijnlijk, wat uit scenario’s volgt is een verwachting. Gescheiden houden laat zien waar de prognose zeker is.',
@@ -387,7 +387,7 @@ export default {
           id: 'promises',
           title: 'Toegezegd is niet gebouwd',
           teach: [
-            'Niet alles wat is toegezegd, komt ook. Planners rekenen daarom met een realisatiefactor (realisation factor): het deel van de toegezegde capaciteit dat naar verwachting echt gebruikt wordt, vaak ergens tussen de helft en driekwart (vuistregel; elke netbeheerder kiest zijn eigen waarde). GOTORK, uit Het elektriciteitsnet, haalt ongebruikte capaciteit terug.\n\nEén grote aanvraag, zoals een datacenter of een elektrolyser, telt niet als groeipercentage maar als aparte stap in het jaar dat hij aansluit.',
+            'Niet alles wat is toegezegd, komt ook. Planners rekenen daarom met een realisatiefactor (realisation factor): het deel van de toegezegde capaciteit dat naar verwachting echt gebruikt wordt, vaak ergens tussen de helft en driekwart (vuistregel; elke netbeheerder kiest zijn eigen waarde). GOTORK, een regeling, haalt ongebruikte capaciteit terug.\n\nEén grote aanvraag, zoals een datacenter of een elektrolyser, telt niet als groeipercentage maar als aparte stap in het jaar dat hij aansluit.',
           ],
           why: [
             'Een toezegging is een recht, geen bouwvergunning of een draaiend bedrijf. Klanten vragen vaak meer dan ze uiteindelijk bouwen of gebruiken, dus telt een planner maar een deel mee. Een groot project komt als een sprong, niet als glijdende groei.',
@@ -401,7 +401,7 @@ export default {
           id: 'exceedance',
           title: 'Het jaar van overschrijding',
           teach: [
-            'De uitkomst per asset en per scenario is het jaar van overschrijding (year of exceedance): het eerste jaar waarin de prognose boven de grens komt. Dat wordt een knelpunt in het investeringsplan.\n\nDe afstand tussen het lage en het hoge scenario laat zien hoe onzeker dat jaar is. Liggen ze ver uit elkaar, dan zijn no-regretstappen, uitgelegd in de les over investeringsplanning, extra waardevol.',
+            'De uitkomst per asset en per scenario is het jaar van overschrijding (year of exceedance): het eerste jaar waarin de prognose boven de grens komt. Dat wordt een knelpunt in het investeringsplan.\n\nDe afstand tussen het lage en het hoge scenario laat zien hoe onzeker dat jaar is. Liggen ze ver uit elkaar, dan zijn no-regretstappen (stappen die in elk scenario nuttig zijn) extra waardevol.',
           ],
           why: [
             'Zet je de groeilijn uit de prognose tegen de vaste grens van een asset, dan snijden ze elkaar in een bepaald jaar. Verschilt de groei per scenario, dan schuift dat snijpunt, en de afstand ertussen is de onzekerheid.',
@@ -522,7 +522,7 @@ export default {
           id: 'series',
           title: 'Alle uren van het jaar',
           teach: [
-            'De klassieke methode rekent twee momentopnamen door: de winteravond voor afname en de zonnige middag voor invoeding, met vaste gelijktijdigheid. Dat is veilig, maar vaak te voorzichtig.\n\nEen tijdreeksberekening (time-series load flow) rekent de loadflow voor alle 8.760 uren of 35.040 kwartieren van een jaar, met een profiel per type aansluiting. Per asset krijg je dan de overschrijdingsduur en de energie boven de grens, uitgelegd bij de belastingduurkromme in Het elektriciteitsnet.',
+            'De klassieke methode rekent twee momentopnamen door: de winteravond voor afname en de zonnige middag voor invoeding, met vaste gelijktijdigheid. Dat is veilig, maar vaak te voorzichtig.\n\nEen tijdreeksberekening (time-series load flow) rekent de loadflow voor alle 8.760 uren of 35.040 kwartieren van een jaar, met een profiel per type aansluiting. Per asset krijg je dan de overschrijdingsduur (hoeveel uur) en de energie boven de grens, af te lezen in de belastingduurkromme: alle uren van het jaar gesorteerd van hoogste naar laagste belasting.',
           ],
           why: [
             'Een momentopname kijkt naar het ergste moment, dat zelden voorkomt. Reken je alle uren door, dan zie je hoe vaak en hoe lang een grens echt wordt geraakt, en hoeveel marge in de aanname zat.',
@@ -564,7 +564,7 @@ export default {
           id: 'value',
           title: 'Wat het oplevert en vraagt',
           teach: [
-            'Wat het oplevert: vaak blijkt een grens maar een paar uur per jaar geraakt te worden, en dan is flexibiliteit goedkoper dan verzwaren (zie het onderwerp flexibiliteit). Wat het vraagt: een kloppende netopbouw in het GIS en goede meetdata (zie Netbedrijf en assetmanagement).\n\nEn een referentiejaar (reference year): het weerjaar waarmee je rekent. Een zacht jaar onderschat de warmtepompen; veel netbeheerders kiezen een koud jaar, bijvoorbeeld een winter die eens in de tien jaar voorkomt.',
+            'Wat het oplevert: vaak blijkt een grens maar een paar uur per jaar geraakt te worden, en dan is flexibiliteit goedkoper dan verzwaren. Wat het vraagt: een kloppende netopbouw in het GIS en goede meetdata.\n\nEn een referentiejaar (reference year): het weerjaar waarmee je rekent. Een zacht jaar onderschat de warmtepompen; veel netbeheerders kiezen een koud jaar, bijvoorbeeld een winter die eens in de tien jaar voorkomt.',
           ],
           why: [
             'Een rekenmodel laat zien dat een grens maar kort wordt gehaald; dan hoeft het net niet zwaarder, alleen ontlast. Het model is zo goed als zijn gegevens: een fout in het GIS of een gemiste meter schuift de uitkomst.',
@@ -692,7 +692,7 @@ export default {
           id: 'checks',
           title: 'De vier toetsen',
           teach: [
-            'Elk netontwerp moet door vier toetsen. Thermisch: blijft de stroom onder de belastbaarheid van kabels en trafo’s? Spanning: blijft de klant binnen de spanningsband? Kortsluiting: kan de apparatuur de kortsluitstroom aan, en is die stroom aan het eind van de kabel groot genoeg om de beveiliging snel te laten afschakelen (zie Schakelinstallaties en beveiliging)? Reserve: wat gebeurt er als er iets uitvalt?\n\nDe toets die het eerst faalt, is maatgevend.',
+            'Elk netontwerp moet door vier toetsen. Thermisch: blijft de stroom onder de belastbaarheid van kabels en trafo’s? Spanning: blijft de klant binnen de spanningsband? Kortsluiting: kan de apparatuur de kortsluitstroom aan, en is die stroom aan het eind van de kabel groot genoeg om de beveiliging snel te laten afschakelen? Reserve: wat gebeurt er als er iets uitvalt?\n\nDe toets die het eerst faalt, is maatgevend.',
           ],
           why: [
             'Een net kan op vier manieren falen: een te hete kabel, een spanning buiten de band, een te grote of te kleine kortsluitstroom, of een uitval zonder reserve. Elke toets vangt een andere zwakte, dus alle vier moeten slagen.',
@@ -734,7 +734,7 @@ export default {
           id: 'shortcircuit',
           title: 'Kortsluitvastheid',
           teach: [
-            'Kortsluitvastheid (short-circuit withstand) is of schakelaars, kabels en rails de enorme stroom bij een kortsluiting een korte tijd doorstaan. Meer opwek en zwaardere trafo’s verhogen die stroom, dus een nieuwe trafo kan een oude installatie te zwak maken.\n\nAan het eind van een lange, dunne LS-kabel is de kortsluitstroom juist klein, en dan smelt de zekering te traag. Ontwerpers gebruiken standaardkabels en -trafo’s (zie Transformatoren en kabels), zodat deze toetsen grotendeels vooraf gedaan zijn.',
+            'Kortsluitvastheid (short-circuit withstand) is of schakelaars, kabels en rails de enorme stroom bij een kortsluiting een korte tijd doorstaan. Meer opwek en zwaardere trafo’s verhogen die stroom, dus een nieuwe trafo kan een oude installatie te zwak maken.\n\nAan het eind van een lange, dunne LS-kabel is de kortsluitstroom juist klein, en dan smelt de zekering te traag. Ontwerpers gebruiken standaardkabels en -trafo’s, zodat deze toetsen grotendeels vooraf gedaan zijn.',
           ],
           why: [
             'Bij kortsluiting begrenzen alleen de weerstand van bron en kabel de stroom. Een sterke bron dichtbij geeft een enorme stroom die apparatuur kan beschadigen, een zwakke bron ver weg te weinig om de zekering snel te laten smelten.',
@@ -854,7 +854,7 @@ export default {
           id: 'ring',
           title: 'Hoe een MS-ring werkt',
           teach: [
-            'Een MS-ring bestaat uit twee strengen die elkaar raken bij een normaal openpunt: een schakelaar die openstaat. Valt een stuk kabel uit, dan scheiden monteurs het af en sluiten ze het openpunt, zodat de andere streng het gezonde deel overneemt. Hoe dat in de praktijk gaat, laten Transformatoren en kabels en Netbedrijf en assetmanagement zien.\n\nVoor de planner telt één vraag: is er na het omschakelen genoeg ruimte?',
+            'Een MS-ring bestaat uit twee strengen die elkaar raken bij een normaal openpunt: een schakelaar die openstaat. Valt een stuk kabel uit, dan scheiden monteurs het af en sluiten ze het openpunt, zodat de andere streng het gezonde deel overneemt.\n\nVoor de planner telt één vraag: is er na het omschakelen genoeg ruimte?',
           ],
           why: [
             'De strengen van een ring zijn met elkaar verbonden via een open schakelaar. Valt een stuk uit, dan sluit je die schakelaar en voedt de andere streng het gezonde deel, zonder te wachten op de reparatie.',
@@ -896,7 +896,7 @@ export default {
           id: 'restoration',
           title: 'Hersteltijd',
           teach: [
-            'De hersteltijd (restoration time) is hoe lang klanten zonder stroom zitten tot er omgeschakeld is. Met de hand, monteurs die naar de stations rijden, is dat vaak één tot twee uur. Met afstandsbediende schakelaars, uit Schakelinstallaties en beveiliging, kan het in minuten.\n\nWaar je die schakelaars plaatst, is een planningskeuze: waar zitten de meeste klanten maal de meeste minuten? Dat stuurt de jaarlijkse uitvalduur, uitgelegd in Netbedrijf en assetmanagement.',
+            'De hersteltijd (restoration time) is hoe lang klanten zonder stroom zitten tot er omgeschakeld is. Met de hand, monteurs die naar de stations rijden, is dat vaak één tot twee uur. Met afstandsbediende schakelaars, die vanuit het bedrijfsvoeringscentrum werken, kan het in minuten.\n\nWaar je die schakelaars plaatst, is een planningskeuze: waar zitten de meeste klanten maal de meeste minuten? Dat stuurt de jaarlijkse uitvalduur: de minuten per klant per jaar zonder stroom.',
           ],
           why: [
             'Een klant zonder stroom wacht tot iemand schakelt. Een monteur moet naar het station rijden, een afstandsbediende schakelaar werkt vanuit het bedrijfsvoeringscentrum. De wachttijd is dus de rijtijd van een mens of de seconden van een signaal.',
@@ -1183,7 +1183,7 @@ export default {
           id: 'risk',
           title: 'Risico in euro’s per jaar',
           teach: [
-            'Strikte N-1 is deterministisch: het ontwerp voldoet of niet. Risicogestuurd ontwerpen vraagt hoeveel een tekort kost. Risico in euro’s, uit Betrouwbaarheid en assetstrategie, is de kans op falen per jaar maal het gevolg in euro’s.\n\nBij een net is het gevolg vooral niet-geleverde energie (energy not served): de MWh die klanten niet krijgen, plus schade en herstelkosten. Zo kun je een zeldzame, grote onderbreking vergelijken met een maatregel die elk jaar geld kost.',
+            'Strikte N-1 is deterministisch: het ontwerp voldoet of niet. Risicogestuurd ontwerpen vraagt hoeveel een tekort kost. Risico in euro’s is de kans op falen per jaar maal het gevolg in euro’s.\n\nBij een net is het gevolg vooral niet-geleverde energie (energy not served): de MWh die klanten niet krijgen, plus schade en herstelkosten. Zo kun je een zeldzame, grote onderbreking vergelijken met een maatregel die elk jaar geld kost.',
           ],
           why: [
             'Strikte N-1 zegt alleen of het ontwerp voldoet. Door kans en gevolg te vermenigvuldigen krijg je een bedrag per jaar, zodat een zeldzame grote onderbreking en een maatregel die elk jaar geld kost, in dezelfde eenheid te vergelijken zijn.',
@@ -1211,7 +1211,7 @@ export default {
           id: 'sum',
           title: 'Risico tegen jaarkosten',
           teach: [
-            'De rekensom: kans dat het misgaat per jaar × niet-geleverde energie als het misgaat × waarde per MWh. Daartegenover staan de equivalente jaarkosten van de maatregel: bij 4% rente over 40 jaar zo’n 5,05% van de prijs per jaar, zoals Betrouwbaarheid en assetstrategie uitlegt.\n\nIs het weggenomen risico groter dan de jaarkosten, dan loont de maatregel. Is het kleiner, dan kun je beter met non-firm contracten, omschakelen of een mobiele trafo als noodmaatregel werken.',
+            'De rekensom: kans dat het misgaat per jaar × niet-geleverde energie als het misgaat × waarde per MWh. Daartegenover staan de equivalente jaarkosten van de maatregel: bij 4% rente over 40 jaar zo’n 5,05% van de prijs per jaar.\n\nIs het weggenomen risico groter dan de jaarkosten, dan loont de maatregel. Is het kleiner, dan kun je beter met non-firm contracten, omschakelen of een mobiele trafo als noodmaatregel werken.',
           ],
           why: [
             'Een maatregel loont als het risico dat hij wegneemt groter is dan zijn kosten per jaar. Daarom reken je de prijs om naar een bedrag per jaar met rente en levensduur, en zet je het risico ook per jaar neer.',
@@ -1249,7 +1249,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA en een piek boven de vaste capaciteit, zoals in de les over N-1. Een derde trafo kost met velden en bouw €3 miljoen en gaat 40 jaar mee. De equivalente jaarkosten zijn bij 4% zo’n €151.500 per jaar.\n\nZonder derde trafo: de kans dat een trafo in de winter uitvalt is zo’n 1% per jaar. Herstel duurt vier weken; zelfs na omschakelen via het MS-net kan dan zo’n 250 MWh niet geleverd worden, dus verwacht je 2,5 MWh per jaar. Met de eigen waarde van de netbeheerder, €20 per kWh, is dat €50.000 risico per jaar. Met de VOLL van de ACM, €68.887 per MWh, zo’n €172.000 per jaar.',
+            text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA en een piek boven de vaste capaciteit. Een derde trafo kost met velden en bouw €3 miljoen en gaat 40 jaar mee. De equivalente jaarkosten zijn bij 4% zo’n €151.500 per jaar.\n\nZonder derde trafo: de kans dat een trafo in de winter uitvalt is zo’n 1% per jaar. Herstel duurt vier weken; zelfs na omschakelen via het MS-net kan dan zo’n 250 MWh niet geleverd worden, dus verwacht je 2,5 MWh per jaar. Met de eigen waarde van de netbeheerder, €20 per kWh, is dat €50.000 risico per jaar. Met de VOLL van de ACM, €68.887 per MWh, zo’n €172.000 per jaar.',
             ask: 'Wat zou jij nu doen?',
             reveal: 'Met de VOLL ligt het risico boven de jaarkosten: bouwen loont. Met €20 per kWh ligt het eronder: dan niet. De waarde per MWh beslist dus.\n\nLeg beide uitkomsten voor, vraag wat er aan het station hangt (een ziekenhuis verandert het beeld), en kijk naar tussenwegen: een mobiele trafo op afroep of non-firm contracten voor nieuwe klanten. Toets ook of de kans van 1% gemeten is of gegokt.',
           },
@@ -1389,7 +1389,7 @@ export default {
           id: 'money',
           title: 'Geld en de planningscyclus',
           teach: [
-            'Het geld: netbeheerders investeerden ruim €8 miljard in 2024 en verwachten samen meer dan €200 miljard te moeten investeren in de komende decennia (zie Het elektriciteitsnet). Onder de kostengebaseerde regulering van 2027–2031 krijgen ze efficiënte kosten terug, en toetst de ACM de plannen inhoudelijker.\n\nHet plan is de openbare kant van een interne cyclus: prognose, knelpunten, oplossingen, prioriteren, werkpakket. De volgende lessen lopen die stappen door.',
+            'Het geld: netbeheerders investeerden ruim €8 miljard in 2024 en verwachten samen meer dan €200 miljard te moeten investeren in de komende decennia. Onder de kostengebaseerde regulering van 2027–2031 krijgen ze efficiënte kosten terug, en toetst de ACM de plannen inhoudelijker.\n\nHet plan is de openbare kant van een interne cyclus: prognose, knelpunten, oplossingen, prioriteren, werkpakket. De volgende lessen lopen die stappen door.',
           ],
           why: [
             'Een net bouwen kost geld dat de beheerder voorschiet; hij verdient het terug via tarieven die klanten betalen. Daarom bepaalt de regulering welke kosten hij mag terugvragen, en daarom kijkt de toezichthouder naar de inhoud van de plannen.',
@@ -1512,7 +1512,7 @@ export default {
           id: 'scenarios',
           title: 'Plannen tegen een scenario',
           teach: [
-            'Netbeheerders plannen tegen een scenario, nooit tegen één prognose (forecast): een samenhangend beeld van toekomstige vraag en opwek.\n\nLandelijk zijn er gedeelde scenario’s voor 2030 tot 2050: II3050, de gezamenlijke verkenning van de netbeheerders, uitgewerkt in de scenario’s van Netbeheer Nederland (zie de les over prognoses). Regionaal tellen de regionale energiestrategieën (RES), de warmteplannen van gemeenten en de echte wachtrij (queue).',
+            'Netbeheerders plannen tegen een scenario, nooit tegen één prognose (forecast): een samenhangend beeld van toekomstige vraag en opwek.\n\nLandelijk zijn er gedeelde scenario’s voor 2030 tot 2050: II3050, de gezamenlijke verkenning van de netbeheerders, uitgewerkt in de scenario’s van Netbeheer Nederland. Regionaal tellen de regionale energiestrategieën (RES), de warmteplannen van gemeenten en de echte wachtrij (queue).',
           ],
           why: [
             'Een plan is alleen verdedigbaar als de toekomst waarop het steunt duidelijk is. Daarom gebruikt men gedeelde scenario’s als achtergrond en vult men ze regionaal aan met echte gegevens: plannen van gemeenten en de wachtrij.',
@@ -1540,7 +1540,7 @@ export default {
           id: 'queue',
           title: 'Voorrang in de wachtrij',
           teach: [
-            'Prioriteren. Er is meer nodig dan er mensen en geld zijn, dus knelpunten worden gerangschikt op risico (overbelasting, veiligheid), wachtende klanten en hoe klaar de oplossing is (meer in de volgende les).\n\nVoor de wachtrij van aansluitingen mag een netbeheerder van de ACM projecten met maatschappelijke waarde voorrang geven: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen, hulpdiensten en defensie), dan basisbehoeften (zoals wonen en onderwijs). Het herziene kader houdt die volgorde, en sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik.',
+            'Prioriteren. Er is meer nodig dan er mensen en geld zijn, dus knelpunten worden gerangschikt op risico (overbelasting, veiligheid), wachtende klanten en hoe klaar de oplossing is.\n\nVoor de wachtrij van aansluitingen mag een netbeheerder van de ACM projecten met maatschappelijke waarde voorrang geven: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen, hulpdiensten en defensie), dan basisbehoeften (zoals wonen en onderwijs). Het herziene kader houdt die volgorde, en sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik.',
           ],
           why: [
             'Er zijn te weinig mensen en geld voor alles tegelijk, dus de volgorde bepaalt wie het eerst geholpen wordt. Voorrang voor projecten die congestie verlichten of veiligheid dienen, houdt het net werkbaar voor een zo groot mogelijk maatschappelijk belang.',
@@ -1674,7 +1674,7 @@ export default {
           id: 'criteria',
           title: 'Een handvol criteria',
           teach: [
-            'Netbeheerders rangschikken knelpunten op een handvol criteria (per netbeheerder anders gewogen): wettelijke plicht en veiligheid, het risico in euro’s van het bestaande net (zie Betrouwbaarheid en assetstrategie), wachtende klanten in MW, en hoe klaar de oplossing is: grond, vergunning, ontwerp.\n\nLet op: het prioriteringskader van de ACM bepaalt de volgorde van klanten in de wachtrij, niet welk project eerst gebouwd wordt. In de praktijk kijken planners wel naar welke projecten maatschappelijke aanvragen ontsluiten.',
+            'Netbeheerders rangschikken knelpunten op een handvol criteria (per netbeheerder anders gewogen): wettelijke plicht en veiligheid, het risico in euro’s van het bestaande net, wachtende klanten in MW, en hoe klaar de oplossing is: grond, vergunning, ontwerp.\n\nLet op: het prioriteringskader van de ACM bepaalt de volgorde van klanten in de wachtrij, niet welk project eerst gebouwd wordt. In de praktijk kijken planners wel naar welke projecten maatschappelijke aanvragen ontsluiten.',
           ],
           why: [
             'Als er meer knelpunten zijn dan capaciteit, moet elk project op dezelfde manier gemeten worden. Door criteria als veiligheid, risico, wachtende klanten en gereedheid naast elkaar te zetten, komt het project dat het meeste oplost en het snelst kan, bovenaan.',
@@ -1688,7 +1688,7 @@ export default {
           id: 'npv',
           title: 'De businesscase en de NCW',
           teach: [
-            'Per maatregel hoort een businesscase. De NCW (netto contante waarde) telt alle toekomstige kasstromen, teruggerekend naar vandaag, min de investering; terugrekenen gaat met de discontovoet (discount rate). Kostprijs en investeringen legt dat stap voor stap uit; netbeheerders nemen vaak het rendement dat de ACM ze op hun vermogen toestaat.\n\nBaten zijn weggenomen risico, vermeden verliezen en aangesloten klanten. Voor grote projecten maakt men soms een MKBA, een maatschappelijke kosten-batenanalyse (social cost-benefit analysis), die ook baten voor de samenleving telt.',
+            'Per maatregel hoort een businesscase. De NCW (netto contante waarde) telt alle toekomstige kasstromen, teruggerekend naar vandaag, min de investering; terugrekenen gaat met de discontovoet (discount rate). Netbeheerders nemen vaak het rendement dat de ACM ze op hun vermogen toestaat.\n\nBaten zijn weggenomen risico, vermeden verliezen en aangesloten klanten. Voor grote projecten maakt men soms een MKBA, een maatschappelijke kosten-batenanalyse (social cost-benefit analysis), die ook baten voor de samenleving telt.',
           ],
           why: [
             'Een euro later is minder waard dan een euro nu, want je kunt hem nu al ergens voor inzetten. De discontovoet rekent toekomstige baten terug naar vandaag, zodat je ze eerlijk naast de investering legt.',
@@ -1702,7 +1702,7 @@ export default {
           id: 'bundling',
           title: 'Bundelen',
           teach: [
-            'Bundelen (bundling) bespaart vaak meer dan slim rangschikken: verzwaring combineren met vervanging van oude kabels (zie de vervangingsgolf in Transformatoren en kabels) en met straatwerk van de gemeente. Eén keer graven, één keer schakelen.\n\nDat kan betekenen dat een project iets eerder of later gaat dan de ranglijst zegt, omdat het bundelen de doorslag geeft.',
+            'Bundelen (bundling) bespaart vaak meer dan slim rangschikken: verzwaring combineren met vervanging van oude kabels die toch aan de beurt zijn, en met straatwerk van de gemeente. Eén keer graven, één keer schakelen.\n\nDat kan betekenen dat een project iets eerder of later gaat dan de ranglijst zegt, omdat het bundelen de doorslag geeft.',
           ],
           why: [
             'Elke keer graven en elke keer schakelen kost vaste tijd en overlast, ongeacht hoeveel je in dat gat legt. Doe je verzwaring, vervanging en straatwerk in een klus, dan deel je die vaste kosten.',
@@ -1848,7 +1848,7 @@ export default {
           id: 'chain',
           title: 'De smalste stap van de keten',
           teach: [
-            'Een plan gaat zo snel als de smalste stap van de keten: ontwerp, werkvoorbereiding, vergunningen, materiaal, schakelen, ploegen, inbedrijfname (commissioning). Werkvoorbereiding maakt van een ontwerp een complete, bouwbare klus: tekeningen, materiaal, vergunningen, schakelplan. De keten van één aansluiting staat in Netbedrijf en assetmanagement.\n\nNederlandse netbeheerders komen al jaren monteurs en werkvoorbereiders tekort. Het budget verdubbelen helpt niks als de werkvoorbereiders maar zoveel klussen per week kunnen voorbereiden.',
+            'Een plan gaat zo snel als de smalste stap van de keten: ontwerp, werkvoorbereiding, vergunningen, materiaal, schakelen, ploegen, inbedrijfname (commissioning). Werkvoorbereiding maakt van een ontwerp een complete, bouwbare klus: tekeningen, materiaal, vergunningen, schakelplan.\n\nNederlandse netbeheerders komen al jaren monteurs en werkvoorbereiders tekort. Het budget verdubbelen helpt niks als de werkvoorbereiders maar zoveel klussen per week kunnen voorbereiden.',
           ],
           why: [
             'Werk gaat pas door naar de volgende stap als de vorige klaar is, dus de langzaamste stap bepaalt hoeveel er per jaar afkomt. Meer geld voor het hele plan verandert niets als alle klussen door dezelfde smalle stap moeten.',
@@ -2047,7 +2047,7 @@ export default {
           id: 'rights',
           title: 'Alternatieve transportrechten',
           teach: [
-            'Alternatieve transportrechten (alternative transport rights): transport dat niet altijd gegarandeerd is. Een tijdsblokgebonden recht geeft capaciteit alleen in vaste blokken, op regionale netten; een tijdsduurgebonden recht in minstens 85% van de uren, op het hoogspanningsnet van TenneT. Beide staan sinds 1 april 2025 in de code. Non-firm, uit de les over N-1, geeft transport alleen als er ruimte is.\n\nVoor congestiemanagement is sinds mei 2026 het capaciteitssturingscontract (CSC) het hoofdcontract: de klant beperkt of verhoogt zijn gebruik op afroep of in vaste blokken, tegen een vergoeding.',
+            'Alternatieve transportrechten (alternative transport rights): transport dat niet altijd gegarandeerd is. Een tijdsblokgebonden recht geeft capaciteit alleen in vaste blokken, op regionale netten; een tijdsduurgebonden recht in minstens 85% van de uren, op het hoogspanningsnet van TenneT. Beide staan sinds 1 april 2025 in de code. Non-firm geeft transport alleen als er ruimte is.\n\nVoor congestiemanagement is sinds mei 2026 het capaciteitssturingscontract (CSC) het hoofdcontract: de klant beperkt of verhoogt zijn gebruik op afroep of in vaste blokken, tegen een vergoeding.',
           ],
           why: [
             'Een gegarandeerd recht moet altijd gedekt zijn, ook op het ergste moment, en vraagt veel reserve. Een recht in bepaalde blokken of een deel van de uren mag de beheerder beperken; de klant ruilt zekerheid voor eerdere toegang.',
@@ -2521,7 +2521,7 @@ export default {
           id: 'value',
           title: 'De waarde van uitstel',
           teach: [
-            'Flex vervangt verzwaring zelden; het verschuift de datum. De winst is de waarde van uitstel (deferral value): een investering die later komt, kost vandaag minder. Met de discontovoet uit Kostprijs en investeringen: €5 miljoen drie jaar uitstellen bij 4% scheelt zo’n €0,56 miljoen.\n\nVuistregel per jaar: investering maal discontovoet. €8 miljoen een jaar later bij 4% scheelt zo’n €320.000.',
+            'Flex vervangt verzwaring zelden; het verschuift de datum. De winst is de waarde van uitstel (deferral value): een investering die later komt, kost vandaag minder. Bij een discontovoet van 4% (de rente waarmee je terugrekent): €5 miljoen drie jaar uitstellen bij 4% scheelt zo’n €0,56 miljoen.\n\nVuistregel per jaar: investering maal discontovoet. €8 miljoen een jaar later bij 4% scheelt zo’n €320.000.',
           ],
           why: [
             'Geld dat je later uitgeeft, kun je tot die tijd laten renderen, dus een uitgestelde investering kost nu minder. Hoe groter het bedrag en hoe hoger de discontovoet, hoe meer uitstel waard is.',
@@ -2549,7 +2549,7 @@ export default {
           id: 'risk',
           title: 'Als de flex niet komt',
           teach: [
-            'Het risico: flex die niet komt. Een klant die niet terugregelt, of een koude week waarin te weinig flex beschikbaar is. De planner heeft dan een vangnet nodig: een afschakelplan, omschakelen, of een mobiele trafo.\n\nEn flex vraagt werk: contracten, metingen, een congestiedienstverlener (CSP) en een bedrijfsvoeringscentrum dat elke dag voorspelt en afroept (zie Netbedrijf en assetmanagement). Die kosten horen ook in de som.',
+            'Het risico: flex die niet komt. Een klant die niet terugregelt, of een koude week waarin te weinig flex beschikbaar is. De planner heeft dan een vangnet nodig: een afschakelplan, omschakelen, of een mobiele trafo.\n\nEn flex vraagt werk: contracten, metingen, een congestiedienstverlener (CSP) en een bedrijfsvoeringscentrum dat elke dag voorspelt en afroept. Die kosten horen ook in de som.',
           ],
           why: [
             'Flex is een afspraak, geen apparaat: levert de klant niet, dan is de ruimte er niet. Daarom heeft de planner een vangnet nodig dat los van de afspraak werkt, en moet de organisatie voorspellen, afroepen en controleren.',
@@ -2563,7 +2563,7 @@ export default {
           id: 'regulation',
           title: 'De regulering speelt mee',
           teach: [
-            'De regulering speelt mee. Onder kostengebaseerde regulering, 2027–2031, krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn (zie Het elektriciteitsnet).\n\nDe ACM schreef in april 2026 dat slimmer benutten de investeringsbehoefte kan verkleinen en dat netbeheerders dat nog te weinig meenemen. Experts discussiëren of flex bij netbeheerders genoeg gewicht krijgt naast de vertrouwde verzwaring.',
+            'De regulering speelt mee. Onder kostengebaseerde regulering, 2027–2031, krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn.\n\nDe ACM schreef in april 2026 dat slimmer benutten de investeringsbehoefte kan verkleinen en dat netbeheerders dat nog te weinig meenemen. Experts discussiëren of flex bij netbeheerders genoeg gewicht krijgt naast de vertrouwde verzwaring.',
           ],
           why: [
             'Een netbeheerder kiest wat hij terugkrijgt. Betaalt de regulering efficiënte kosten van flexcontracten even goed als van kabels, dan is er geen financiële reden om verzwaring te verkiezen. Verschilt dat, dan trekt het geld de keuze.',

@@ -18,7 +18,7 @@ export default {
           id: 'factor',
           title: 'The coincidence factor',
           teach: [
-            'All grid planning starts with how much power will flow at the same moment. Simultaneity, explained in The electricity grid, is the share of everyone’s maximum that occurs at the same time.\n\nPlanners use a coincidence factor: the group’s combined peak divided by the sum of the individual peaks. Group peak = number × individual peak × factor. A factor of 0.1 means the group at peak asks a tenth of what all connections together could draw.',
+            'All grid planning starts with how much power will flow at the same moment. Simultaneity is the share of everyone’s maximum that occurs at the same time.\n\nPlanners use a coincidence factor: the group’s combined peak divided by the sum of the individual peaks. Group peak = number × individual peak × factor. A factor of 0.1 means the group at peak asks a tenth of what all connections together could draw.',
           ],
           why: [
             'Not everyone switches everything on at the same moment: one person does the laundry, another cooks, a third is out. So the peaks of single connections partly miss each other, and the combined peak is smaller than the sum.',
@@ -46,7 +46,7 @@ export default {
           id: 'categories',
           title: 'Each category has its own factor',
           teach: [
-            'New appliances each have their own factor, so planners work per category. Heat pumps almost all run on a cold evening: factor 0.8 to 1. 11 kW chargers without smart charging: about 0.2 to 0.3 in a street (the example in The electricity grid uses 0.3). Solar panels all feed in at once on a sunny afternoon.\n\nA 2025 smart-meter study for RVO and Netbeheer Nederland, the grid operators’ association, measured about 2.3 kW per all-electric home after diversity; planners add margin for colder winters.',
+            'New appliances each have their own factor, so planners work per category. Heat pumps almost all run on a cold evening: factor 0.8 to 1. 11 kW chargers without smart charging: about 0.2 to 0.3 in a street. Solar panels all feed in at once on a sunny afternoon.\n\nA 2025 smart-meter study for RVO and Netbeheer Nederland, the grid operators’ association, measured about 2.3 kW per all-electric home after diversity; planners add margin for colder winters.',
           ],
           why: [
             'Each kind of appliance follows its own rhythm: a heat pump reacts to the weather, so to all homes at once, a charge point to when people get home. The more appliances share a cause, the higher their factor.',
@@ -74,7 +74,7 @@ export default {
           id: 'pitfalls',
           title: 'Pitfalls and the sharp question',
           teach: [
-            'Pitfalls: copying factors from an old district to one with heat pumps, or using one number per home while the mix changes. Smart meters now give real, summed profiles per street, but only within the privacy limits (see The electricity grid).\n\nExperts argue about how fast smart charging will lower the factor for chargers. A sharp question: “Which simultaneity per category are we assuming here, and at which grid level?”',
+            'Pitfalls: copying factors from an old district to one with heat pumps, or using one number per home while the mix changes. Smart meters now give real, summed profiles per street, but only within the limits of privacy.\n\nExperts argue about how fast smart charging will lower the factor for chargers. A sharp question: “Which simultaneity per category are we assuming here, and at which grid level?”',
           ],
           why: [
             'A factor belongs to a certain mix of appliances and a certain group size. If the mix changes, for example through heat pumps, the old number no longer holds, because it was measured on behaviour that is gone.',
@@ -359,7 +359,7 @@ export default {
           id: 'layers',
           title: 'The layers of a station forecast',
           teach: [
-            'A planner builds a station forecast in layers. First the measured peak, corrected for temperature and cleaned of switching after faults (see the load duration curve in The electricity grid). On top come the capacity promised to customers who are still building. Then autonomous growth: existing customers who use a bit more each year.\n\nFinally growth from scenarios: heat pumps, chargers and solar panels per district, from municipal heat plans and the regional energy strategies (RES).',
+            'A planner builds a station forecast in layers. First the measured peak, corrected for temperature and cleaned of switching after faults. On top come the capacity promised to customers who are still building. Then autonomous growth: existing customers who use a bit more each year.\n\nFinally growth from scenarios: heat pumps, chargers and solar panels per district, from municipal heat plans and the regional energy strategies (RES).',
           ],
           why: [
             'Each layer has its own source and uncertainty: what is measured is fixed, what is promised probably comes, what follows from scenarios is an expectation. Keeping them apart shows where the forecast is certain.',
@@ -387,7 +387,7 @@ export default {
           id: 'promises',
           title: 'Promised is not built',
           teach: [
-            'Not everything promised arrives. Planners therefore use a realisation factor: the share of promised capacity that is expected to be really used, often somewhere between half and three quarters (rule of thumb; each operator picks its own value). Use it or lose it, from The electricity grid, takes unused capacity back.\n\nOne large request, such as a data centre or an electrolyser, doesn’t count as a growth percentage but as a separate step in the year it connects.',
+            'Not everything promised arrives. Planners therefore use a realisation factor: the share of promised capacity that is expected to be really used, often somewhere between half and three quarters (rule of thumb; each operator picks its own value). Use it or lose it, a rule, takes unused capacity back.\n\nOne large request, such as a data centre or an electrolyser, doesn’t count as a growth percentage but as a separate step in the year it connects.',
           ],
           why: [
             'A commitment is a right, not a building permit or a running business. Customers often ask for more than they build or use, so a planner counts only part of it. A large project arrives as a jump.',
@@ -401,7 +401,7 @@ export default {
           id: 'exceedance',
           title: 'The year of exceedance',
           teach: [
-            'The output per asset and per scenario is the year of exceedance: the first year the forecast goes above the limit. That becomes a bottleneck in the investment plan.\n\nThe distance between the low and the high scenario shows how uncertain that year is. If they are far apart, no-regret steps, explained in the lesson on investment planning, are extra valuable.',
+            'The output per asset and per scenario is the year of exceedance: the first year the forecast goes above the limit. That becomes a bottleneck in the investment plan.\n\nThe distance between the low and the high scenario shows how uncertain that year is. If they are far apart, no-regret steps (steps that pay off in every scenario) are extra valuable.',
           ],
           why: [
             'If you put the growth line of the forecast against the fixed limit of an asset, they cross in a certain year. If growth differs per scenario, that crossing moves, and the distance between them is the uncertainty.',
@@ -522,7 +522,7 @@ export default {
           id: 'series',
           title: 'All hours of the year',
           teach: [
-            'The classic method calculates two snapshots: the winter evening for offtake and the sunny afternoon for feed-in, with fixed simultaneity. That is safe, but often too cautious.\n\nA time-series load flow runs the load flow for all 8,760 hours or 35,040 quarter-hours of a year, with a profile per connection type. Per asset you then get the exceedance duration and the energy above the limit, explained with the load duration curve in The electricity grid.',
+            'The classic method calculates two snapshots: the winter evening for offtake and the sunny afternoon for feed-in, with fixed simultaneity. That is safe, but often too cautious.\n\nA time-series load flow runs the load flow for all 8,760 hours or 35,040 quarter-hours of a year, with a profile per connection type. Per asset you then get the exceedance duration (how many hours) and the energy above the limit, readable in the load duration curve: all hours of the year sorted from highest to lowest load.',
           ],
           why: [
             'A snapshot looks at the worst moment, which seldom occurs. Calculate all hours and you see how often and how long a limit is really reached, and how much margin was in the assumption.',
@@ -564,7 +564,7 @@ export default {
           id: 'value',
           title: 'What it yields and needs',
           teach: [
-            'What it delivers: often a limit turns out to be hit only a few hours a year, and then flexibility is cheaper than reinforcement (see the flexibility topic). What it needs: a correct network model in the GIS and good measurement data (see Grid operations and assets).\n\nAnd a reference year: the weather year you calculate with. A mild year underestimates heat pumps; many grid operators choose a cold year, for example a winter that occurs once in ten years.',
+            'What it delivers: often a limit turns out to be hit only a few hours a year, and then flexibility is cheaper than reinforcement. What it needs: a correct network model in the GIS and good measurement data.\n\nAnd a reference year: the weather year you calculate with. A mild year underestimates heat pumps; many grid operators choose a cold year, for example a winter that occurs once in ten years.',
           ],
           why: [
             'A model shows that a limit is reached only briefly; then the grid need not be heavier, only relieved. The model is only as good as its data: an error in the GIS or a missing meter shifts the outcome.',
@@ -692,7 +692,7 @@ export default {
           id: 'checks',
           title: 'The four checks',
           teach: [
-            'Every grid design has to pass four checks. Thermal: does the current stay below the rating of cables and transformers? Voltage: does the customer stay within the voltage band? Short circuit: can the equipment handle the fault current, and is that current at the end of the cable large enough for the protection to trip quickly (see Switchgear and protection)? Reserve: what happens if something fails?\n\nThe check that fails first is decisive.',
+            'Every grid design has to pass four checks. Thermal: does the current stay below the rating of cables and transformers? Voltage: does the customer stay within the voltage band? Short circuit: can the equipment handle the fault current, and is that current at the end of the cable large enough for the protection to trip quickly? Reserve: what happens if something fails?\n\nThe check that fails first is decisive.',
           ],
           why: [
             'A grid can fail in four ways: an overheated cable, a voltage outside the band, a short-circuit current that is too large or too small, or an outage without reserve. Each check catches another weakness, so all four must pass.',
@@ -734,7 +734,7 @@ export default {
           id: 'shortcircuit',
           title: 'Short-circuit withstand',
           teach: [
-            'Short-circuit withstand is whether switches, cables and busbars survive the huge current of a fault for a short time. More generation and bigger transformers raise that current, so a new transformer can make an old installation too weak.\n\nAt the end of a long, thin LV cable the fault current is small instead, and then the fuse blows too slowly. Designers use standard cables and transformers (see Transformers and cables), so these checks are largely done in advance.',
+            'Short-circuit withstand is whether switches, cables and busbars survive the huge current of a fault for a short time. More generation and bigger transformers raise that current, so a new transformer can make an old installation too weak.\n\nAt the end of a long, thin LV cable the fault current is small instead, and then the fuse blows too slowly. Designers use standard cables and transformers, so these checks are largely done in advance.',
           ],
           why: [
             'In a short circuit only the resistance of source and cable limits the current. A strong source nearby gives an enormous current that can damage equipment, a weak source far away too little to melt the fuse quickly.',
@@ -854,7 +854,7 @@ export default {
           id: 'ring',
           title: 'How an MV ring works',
           teach: [
-            'An MV ring consists of two feeders that meet at a normally open point: a switch that is kept open. If a stretch of cable fails, field crews isolate it and close the open point, so the other feeder takes over the healthy part. How that works in practice is shown in Transformers and cables and in Grid operations and assets.\n\nFor the planner one question counts: is there enough room after switching?',
+            'An MV ring consists of two feeders that meet at a normally open point: a switch that is kept open. If a stretch of cable fails, field crews isolate it and close the open point, so the other feeder takes over the healthy part.\n\nFor the planner one question counts: is there enough room after switching?',
           ],
           why: [
             'The feeders of a ring are connected to each other through an open switch. If a section fails, you close that switch and the other feeder supplies the healthy part, without waiting for the repair.',
@@ -896,7 +896,7 @@ export default {
           id: 'restoration',
           title: 'Restoration time',
           teach: [
-            'Restoration time is how long customers are without power until they are switched over. By hand, with crews driving to the stations, that is often one to two hours. With remote-controlled switches, from Switchgear and protection, it can take minutes.\n\nWhere you put those switches is a planning choice: where are the most customers times the most minutes? That drives the yearly outage duration, explained in Grid operations and assets.',
+            'Restoration time is how long customers are without power until they are switched over. By hand, with crews driving to the stations, that is often one to two hours. With remote-controlled switches, which work from the control room, it can take minutes.\n\nWhere you put those switches is a planning choice: where are the most customers times the most minutes? That drives the yearly outage duration: the minutes per customer per year without power.',
           ],
           why: [
             'A customer without power waits until someone switches. A fitter has to drive to the substation; a remote-controlled switch works from the control room. The wait is a person’s driving time or a signal’s seconds.',
@@ -1183,7 +1183,7 @@ export default {
           id: 'risk',
           title: 'Risk in euros per year',
           teach: [
-            'Strict N-1 is deterministic: the design passes or not. Risk-based design asks what a shortfall costs. Monetised risk, from Reliability and asset strategy, is the probability of failure per year times the consequence in euros.\n\nFor a grid the consequence is mainly energy not served: the MWh customers don’t get, plus damage and repair costs. That lets you compare a rare, large interruption with a measure that costs money every year.',
+            'Strict N-1 is deterministic: the design passes or not. Risk-based design asks what a shortfall costs. Monetised risk is the probability of failure per year times the consequence in euros.\n\nFor a grid the consequence is mainly energy not served: the MWh customers don’t get, plus damage and repair costs. That lets you compare a rare, large interruption with a measure that costs money every year.',
           ],
           why: [
             'Strict N-1 only says whether the design complies. By multiplying chance and consequence you get an amount per year, so that a rare large outage and a measure that costs money every year can be compared in the same unit.',
@@ -1211,7 +1211,7 @@ export default {
           id: 'sum',
           title: 'Risk against annual cost',
           teach: [
-            'The sum: probability of it going wrong per year × energy not served when it does × value per MWh. Against it stands the equivalent annual cost of the measure: at 4% over 40 years about 5.05% of the price per year, as Reliability and asset strategy explains.\n\nIf the risk removed is larger than the yearly cost, the measure pays. If it is smaller, you are better off with non-firm contracts, switching, or a mobile transformer as an emergency measure.',
+            'The sum: probability of it going wrong per year × energy not served when it does × value per MWh. Against it stands the equivalent annual cost of the measure: at 4% over 40 years about 5.05% of the price per year.\n\nIf the risk removed is larger than the yearly cost, the measure pays. If it is smaller, you are better off with non-firm contracts, switching, or a mobile transformer as an emergency measure.',
           ],
           why: [
             'A measure pays off if the risk it removes is greater than its yearly cost. So you convert the price into an amount per year using interest and lifetime, and put the risk down per year too.',
@@ -1249,7 +1249,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'An HV/MV station has two 40 MVA transformers and a peak above firm capacity, as in the N-1 lesson. A third transformer with bays and building costs €3 million and lasts 40 years. The equivalent annual cost at 4% is about €151,500 a year.\n\nWithout a third transformer: the chance that a transformer fails in winter is about 1% a year. Repair takes four weeks; even after switching through the MV grid, about 250 MWh can then not be delivered, so you expect 2.5 MWh a year. With the grid operator’s own value, €20 per kWh, that is €50,000 of risk a year. With the ACM’s VOLL, €68,887 per MWh, about €172,000 a year.',
+            text: 'An HV/MV station has two 40 MVA transformers and a peak above firm capacity. A third transformer with bays and building costs €3 million and lasts 40 years. The equivalent annual cost at 4% is about €151,500 a year.\n\nWithout a third transformer: the chance that a transformer fails in winter is about 1% a year. Repair takes four weeks; even after switching through the MV grid, about 250 MWh can then not be delivered, so you expect 2.5 MWh a year. With the grid operator’s own value, €20 per kWh, that is €50,000 of risk a year. With the ACM’s VOLL, €68,887 per MWh, about €172,000 a year.',
             ask: 'What would you do now?',
             reveal: 'With the VOLL the risk is above the annual cost: building pays. At €20 per kWh it is below: then it doesn’t. So the value per MWh decides.\n\nPresent both outcomes, ask what hangs off the station (a hospital changes the picture), and look at middle routes: a mobile transformer on call or non-firm contracts for new customers. Also check whether the 1% chance is measured or guessed.',
           },
@@ -1389,7 +1389,7 @@ export default {
           id: 'money',
           title: 'Money and the planning cycle',
           teach: [
-            'The money: grid operators invested over €8 billion in 2024 and expect to have to invest more than €200 billion together in the coming decades (see The electricity grid). Under the cost-based regulation of 2027–2031 they recover efficient costs, and the ACM reviews the plans more on substance.\n\nThe plan is the public face of an internal cycle: forecast, bottlenecks, solutions, prioritisation, work package. The next lessons walk through those steps.',
+            'The money: grid operators invested over €8 billion in 2024 and expect to have to invest more than €200 billion together in the coming decades. Under the cost-based regulation of 2027–2031 they recover efficient costs, and the ACM reviews the plans more on substance.\n\nThe plan is the public face of an internal cycle: forecast, bottlenecks, solutions, prioritisation, work package. The next lessons walk through those steps.',
           ],
           why: [
             'Building a grid costs money the operator advances; it earns it back through tariffs customers pay. That is why regulation decides which costs it may recover, and why the regulator looks at the content of the plans.',
@@ -1512,7 +1512,7 @@ export default {
           id: 'scenarios',
           title: 'Planning against a scenario',
           teach: [
-            'Grid operators plan against a scenario, never against a single forecast: a consistent picture of future demand and generation.\n\nNationally there are shared scenarios for 2030 to 2050: II3050, the grid operators’ joint outlook, worked out in Netbeheer Nederland’s scenarios (see the lesson on forecasts). Regionally the regional energy strategies (RES), municipal heat plans and the real queue count.',
+            'Grid operators plan against a scenario, never against a single forecast: a consistent picture of future demand and generation.\n\nNationally there are shared scenarios for 2030 to 2050: II3050, the grid operators’ joint outlook, worked out in Netbeheer Nederland’s scenarios. Regionally the regional energy strategies (RES), municipal heat plans and the real queue count.',
           ],
           why: [
             'A plan can only be defended if the future it rests on is clear. So shared scenarios serve as the background and are supplemented regionally with real data: municipal plans and the queue.',
@@ -1540,7 +1540,7 @@ export default {
           id: 'queue',
           title: 'Priority in the queue',
           teach: [
-            'Prioritising. More is needed than there are people and money, so bottlenecks are ranked by risk (overload, safety), waiting customers and how ready the solution is (more in the next lesson).\n\nFor the connection queue, the ACM lets grid operators give priority to projects with social value: first projects that relieve congestion, then safety (such as hospitals, emergency services and defence), then basic needs (such as housing and education). The revised framework keeps that order, and since 1 July 2026 there is one queue for small and large consumption.',
+            'Prioritising. More is needed than there are people and money, so bottlenecks are ranked by risk (overload, safety), waiting customers and how ready the solution is.\n\nFor the connection queue, the ACM lets grid operators give priority to projects with social value: first projects that relieve congestion, then safety (such as hospitals, emergency services and defence), then basic needs (such as housing and education). The revised framework keeps that order, and since 1 July 2026 there is one queue for small and large consumption.',
           ],
           why: [
             'There are too few people and too little money for everything at once, so the order decides who is helped first. Priority for projects that relieve congestion or serve safety keeps the grid workable for the greatest possible public interest.',
@@ -1674,7 +1674,7 @@ export default {
           id: 'criteria',
           title: 'A handful of criteria',
           teach: [
-            'Grid operators rank bottlenecks on a handful of criteria (weighted differently per operator): legal duty and safety, the monetised risk of the existing grid (see Reliability and asset strategy), waiting customers in MW, and how ready the solution is: land, permit, design.\n\nNote: the ACM’s prioritisation framework sets the order of customers in the queue, not which project is built first. In practice planners do look at which projects unlock socially important requests.',
+            'Grid operators rank bottlenecks on a handful of criteria (weighted differently per operator): legal duty and safety, the monetised risk of the existing grid, waiting customers in MW, and how ready the solution is: land, permit, design.\n\nNote: the ACM’s prioritisation framework sets the order of customers in the queue, not which project is built first. In practice planners do look at which projects unlock socially important requests.',
           ],
           why: [
             'When there are more bottlenecks than capacity, every project must be measured the same way. Put criteria such as safety, risk, waiting customers and readiness side by side and the project that solves most and is fastest comes first.',
@@ -1688,7 +1688,7 @@ export default {
           id: 'npv',
           title: 'The business case and NPV',
           teach: [
-            'Each measure needs a business case. The NPV (net present value) counts all future cash flows, discounted to today, minus the investment; discounting uses the discount rate. Cost engineering explains this step by step; grid operators often take the return the ACM allows on their capital.\n\nBenefits are risk removed, losses avoided and customers connected. For large projects there is sometimes a social cost-benefit analysis (SCBA), which also counts benefits to society.',
+            'Each measure needs a business case. The NPV (net present value) counts all future cash flows, discounted to today, minus the investment; discounting uses the discount rate. Grid operators often take the return the ACM allows on their capital.\n\nBenefits are risk removed, losses avoided and customers connected. For large projects there is sometimes a social cost-benefit analysis (SCBA), which also counts benefits to society.',
           ],
           why: [
             'A euro later is worth less than a euro now, because you can put it to use now. The discount rate converts future benefits back to today, so you can fairly set them next to the investment.',
@@ -1702,7 +1702,7 @@ export default {
           id: 'bundling',
           title: 'Bundling',
           teach: [
-            'Bundling often saves more than clever ranking: combining reinforcement with the replacement of old cables (see the replacement wave in Transformers and cables) and with the municipality’s street works. Dig once, switch once.\n\nThat can mean a project goes a bit earlier or later than the ranking says, because bundling tips the balance.',
+            'Bundling often saves more than clever ranking: combining reinforcement with the replacement of old cables that are due anyway, and with the municipality’s street works. Dig once, switch once.\n\nThat can mean a project goes a bit earlier or later than the ranking says, because bundling tips the balance.',
           ],
           why: [
             'Every dig and every switching operation costs fixed time and disruption, no matter how much you put in that hole. If you do reinforcement, replacement and street works in one job, you share those fixed costs.',
@@ -1848,7 +1848,7 @@ export default {
           id: 'chain',
           title: 'The narrowest step in the chain',
           teach: [
-            'A plan moves as fast as the narrowest step of the chain: design, work preparation, permits, materials, switching, crews, commissioning. Work preparation turns a design into a complete, buildable job: drawings, materials, permits, switching plan. The chain of a single connection is in Grid operations and assets.\n\nDutch grid operators have been short of field technicians and work planners for years. Doubling the budget does nothing if the work planners can only prepare so many jobs a week.',
+            'A plan moves as fast as the narrowest step of the chain: design, work preparation, permits, materials, switching, crews, commissioning. Work preparation turns a design into a complete, buildable job: drawings, materials, permits, switching plan.\n\nDutch grid operators have been short of field technicians and work planners for years. Doubling the budget does nothing if the work planners can only prepare so many jobs a week.',
           ],
           why: [
             'Work moves to the next step only when the previous is done, so the slowest step decides how much is finished per year. More money for the plan changes nothing if all jobs pass through the same narrow step.',
@@ -2047,7 +2047,7 @@ export default {
           id: 'rights',
           title: 'Alternative transport rights',
           teach: [
-            'Alternative transport rights: transport that is not always guaranteed. A time-block right gives capacity only in fixed blocks, on regional grids; a time-duration right in at least 85% of the hours, on TenneT’s high-voltage grid. Both are in the code since 1 April 2025. Non-firm, from the N-1 lesson, gives transport only when there is room.\n\nFor congestion management the capacity steering contract (CSC) has been the main contract since May 2026: the customer lowers or raises its use on call or in fixed blocks, for a fee.',
+            'Alternative transport rights: transport that is not always guaranteed. A time-block right gives capacity only in fixed blocks, on regional grids; a time-duration right in at least 85% of the hours, on TenneT’s high-voltage grid. Both are in the code since 1 April 2025. Non-firm gives transport only when there is room.\n\nFor congestion management the capacity steering contract (CSC) has been the main contract since May 2026: the customer lowers or raises its use on call or in fixed blocks, for a fee.',
           ],
           why: [
             'A guaranteed right must always be covered, even at the worst moment, and needs a lot of reserve. A right in certain blocks or part of the hours may be restricted; the customer trades certainty for earlier access.',
@@ -2521,7 +2521,7 @@ export default {
           id: 'value',
           title: 'The value of deferral',
           teach: [
-            'Flex rarely replaces reinforcement; it moves the date. The gain is the deferral value: an investment that comes later costs less today. With the discount rate from Cost engineering: deferring €5 million by three years at 4% saves about €0.56 million.\n\nRule of thumb per year: investment times discount rate. €8 million a year later at 4% saves about €320,000.',
+            'Flex rarely replaces reinforcement; it moves the date. The gain is the deferral value: an investment that comes later costs less today. At a discount rate of 4% (the rate you discount with): deferring €5 million by three years saves about €0.56 million.\n\nRule of thumb per year: investment times discount rate. €8 million a year later at 4% saves about €320,000.',
           ],
           why: [
             'Money you spend later can earn a return until then, so a postponed investment costs less now. The larger the amount and the higher the discount rate, the more postponement is worth.',
@@ -2549,7 +2549,7 @@ export default {
           id: 'risk',
           title: 'If the flex does not come',
           teach: [
-            'The risk: flex that doesn’t come. A customer who doesn’t curtail, or a cold week with too little flex available. The planner then needs a safety net: a load-shedding plan, switching, or a mobile transformer.\n\nAnd flex takes work: contracts, metering, a congestion service provider (CSP) and a control room that forecasts and calls every day (see Grid operations and assets). Those costs belong in the sum too.',
+            'The risk: flex that doesn’t come. A customer who doesn’t curtail, or a cold week with too little flex available. The planner then needs a safety net: a load-shedding plan, switching, or a mobile transformer.\n\nAnd flex takes work: contracts, metering, a congestion service provider (CSP) and a control room that forecasts and calls every day. Those costs belong in the sum too.',
           ],
           why: [
             'Flex is an agreement, not a device: if the customer does not deliver, the room is not there. So the planner needs a safety net that works independently, and the organisation must forecast, call and check.',
@@ -2563,7 +2563,7 @@ export default {
           id: 'regulation',
           title: 'Regulation plays a part',
           teach: [
-            'Regulation plays a part. Under cost-based regulation, 2027–2031, grid operators recover efficient costs, whether they are investments or flex contracts (see The electricity grid).\n\nIn April 2026 the ACM wrote that smarter use can shrink the investment need and that grid operators still take too little account of it. Experts argue whether flex gets enough weight at grid operators next to familiar reinforcement.',
+            'Regulation plays a part. Under cost-based regulation, 2027–2031, grid operators recover efficient costs, whether they are investments or flex contracts.\n\nIn April 2026 the ACM wrote that smarter use can shrink the investment need and that grid operators still take too little account of it. Experts argue whether flex gets enough weight at grid operators next to familiar reinforcement.',
           ],
           why: [
             'A grid operator chooses what it gets back. If regulation pays efficient costs of flex contracts as well as of cables, there is no financial reason to prefer reinforcement. If that differs, the money pulls the choice.',
