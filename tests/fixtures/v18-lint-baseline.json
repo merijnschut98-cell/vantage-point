@@ -52,9 +52,8 @@
     "echo": 5
   },
   "eng.joining": {
-    "length": 22,
-    "offtopic": 22,
-    "absolute": 17,
+    "offtopic": 19,
+    "absolute": 12,
     "shortstem": 5,
     "definition": 4
   },
