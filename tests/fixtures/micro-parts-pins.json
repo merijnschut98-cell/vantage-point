@@ -2309,6 +2309,34 @@
       "options",
       "utilities",
       "proven"
+    ],
+    "eng.moulding.machine": [
+      "halves",
+      "shot",
+      "force",
+      "planning",
+      "housing"
+    ],
+    "eng.moulding.screw": [
+      "zones",
+      "melt",
+      "ring",
+      "dwell",
+      "smallshot"
+    ],
+    "eng.moulding.clamp": [
+      "force",
+      "volume",
+      "fit",
+      "bigger",
+      "lid"
+    ],
+    "eng.moulding.electric": [
+      "drives",
+      "energy",
+      "multi",
+      "invest",
+      "payback"
     ]
   }
 }

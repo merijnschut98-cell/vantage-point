@@ -15,17 +15,77 @@ export default {
           why: 'Machines worden ingedeeld op sluitkracht: de kracht die de twee helften van de matrijs dichthoudt tegen de druk van de gesmolten kunststof.',
         },
       ],
-      teach: [
-        'Een spuitgietmachine, op de vloer gewoon “de pers”, maakt kunststof producten door gesmolten kunststof in een stalen matrijs (de mal) te spuiten en te laten stollen. Hij heeft twee helften.\n\nDe spuitunit smelt de kunststof. Korrels, kunststof zo groot als rijstkorrels, vallen uit de trechter bovenop in de cilinder: een stalen buis met verwarmingsbanden eromheen. Daarin draait de schroef, een dikke stalen vijzel zoals in een gehaktmolen, die de kunststof smelt, mengt en naar voren duwt.',
-        'De sluitunit houdt de matrijs vast: een stalen blok waarin de vorm van het product is uitgefreesd, in twee helften. De ene helft zit op de vaste plaat, een dikke stalen plaat. De andere zit op de bewegende plaat, die over vier geleidekolommen schuift: dikke stalen kolommen op de hoeken.\n\nHet is dus een grote, nauwkeurige pers met aan één kant een verwarmde injectiespuit. Oudere hydraulische persen sissen en brommen; moderne elektrische zoemen vooral.',
-        'Eén cyclus, een shot, heeft zes stappen. De matrijs sluit. De schroef schuift als een zuiger naar voren en duwt de smelt, de gesmolten kunststof, via het aanspuitpunt, een kleine opening, de holte in: de productvormige ruimte (inspuiten). Daarna blijft hij drukken om kunststof na te persen terwijl het product krimpt (nadruk), tot het aanspuitpunt bevriest: de kunststof daarin stolt.\n\nHet product koelt terwijl de schroef terugdraait en het volgende shot doseert, afmeet. De matrijs gaat open, uitwerppennen (stalen staafjes) duwen het product eruit. En opnieuw.',
-        'Machines worden ingedeeld op sluitkracht in ton: de kracht die de helften dichthoudt. De smelt drukt ze met honderden bar uit elkaar; 1 bar is ongeveer 1 kg per cm², dus 400 bar op 1 cm² is 0,4 ton.\n\nVuistregel: meestal 0,3 tot 0,6 ton per cm² geprojecteerd oppervlak, de schaduw van het product gezien vanuit de persrichting, afhankelijk van de kunststof. Te weinig kracht en de matrijs gaat een haarbreed open op de deellijn, waar de helften op elkaar sluiten: de kunststof lekt eruit als braam, een dun vliesje.',
-        'De matrijs is het dure, productspecifieke deel; de machine is generiek. Eén pers draait veel matrijzen, dus een spuitgieterij plant met twee lijsten: welke tonnage (sluitkracht) en maat elke pers heeft, en welke matrijs past op welke persen. Een matrijs die maar op één pers past, maakt die pers een knelpunt.\n\nEngineers discussiëren over de match: een te grote pers kost energie en een hoger uurtarief, een te kleine geeft braam. Een goede vraag: “Op welke persen is deze matrijs vrijgegeven (goedgekeurd), en waarom?”',
+      parts: [
+        {
+          id: 'halves',
+          title: 'Twee helften: spuiten en sluiten',
+          teach: [
+            'Een spuitgietmachine, op de vloer gewoon “de pers”, maakt kunststof producten door gesmolten kunststof in een stalen matrijs (de mal) te spuiten en te laten stollen. Hij heeft twee helften.\n\nDe spuitunit smelt de kunststof. Korrels, kunststof zo groot als rijstkorrels, vallen uit de trechter bovenop in de cilinder: een stalen buis met verwarmingsbanden eromheen. Daarin draait de schroef, een dikke stalen vijzel zoals in een gehaktmolen, die de kunststof smelt, mengt en naar voren duwt.',
+            'De sluitunit houdt de matrijs vast: een stalen blok waarin de vorm van het product is uitgefreesd, in twee helften. De ene helft zit op de vaste plaat, een dikke stalen plaat. De andere zit op de bewegende plaat, die over vier geleidekolommen schuift: dikke stalen kolommen op de hoeken.\n\nHet is dus een grote, nauwkeurige pers met aan één kant een verwarmde injectiespuit. Oudere hydraulische persen sissen en brommen; moderne elektrische zoemen vooral.',
+          ],
+          why: [
+            'Kunststof moet eerst vloeibaar worden en daarna in een gesloten mal weer vast. De schroef en de verwarmingsbanden smelten de kunststof in de spuitunit, de matrijs geeft het product zijn vorm: twee aparte klussen.',
+            'De smelt perst met hoge druk tegen de matrijs en wil de helften uit elkaar duwen. Daarom is de sluitunit een zware pers met vier stevige kolommen, die de bewegende plaat recht en de matrijs dicht houden.',
+          ],
+          simpler: [
+            'Denk aan een lijmpistool. Een stokje lijm smelt in het pistool, en als je de trekker indrukt, perst de hete lijm door de punt. Een spuitgietmachine doet hetzelfde met korrels, en spuit de smelt in een stalen mal.',
+            'Denk aan een wafelijzer. Je klapt het dicht en houdt het dicht terwijl het beslag zich door het ijzer verspreidt. Duwt het beslag te hard, dan lekt het langs de rand. De sluitunit houdt de matrijs op dezelfde manier dicht.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'shot',
+          title: 'Eén cyclus: het shot',
+          teach: [
+            'Eén cyclus, een shot, heeft zes stappen. De matrijs sluit. De schroef schuift als een zuiger naar voren en duwt de smelt, de gesmolten kunststof, via het aanspuitpunt, een kleine opening, de holte in: de productvormige ruimte (inspuiten). Daarna blijft hij drukken om kunststof na te persen terwijl het product krimpt (nadruk), tot het aanspuitpunt bevriest: de kunststof daarin stolt.\n\nHet product koelt terwijl de schroef terugdraait en het volgende shot doseert, afmeet. De matrijs gaat open, uitwerppennen (stalen staafjes) duwen het product eruit. En opnieuw.',
+          ],
+          why: [
+            'Kunststof krimpt bij het afkoelen, en bij het aanspuitpunt vriest het eerst dicht. Tot dat moment perst de schroef smelt na om de krimp op te vullen; daarna kan er niets meer de holte in of uit.',
+          ],
+          simpler: [
+            'Denk aan een kaars die je giet. De was is heet en vloeibaar, en terwijl de was afkoelt, zakt ze in en ontstaat er een kuiltje rond het lontje. Giet je er nog wat bij, dan blijft het oppervlak vol.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'force',
+          title: 'Sluitkracht en braam',
+          teach: [
+            'Machines worden ingedeeld op sluitkracht in ton: de kracht die de helften dichthoudt. De smelt drukt ze met honderden bar uit elkaar; 1 bar is ongeveer 1 kg per cm², dus 400 bar op 1 cm² is 0,4 ton.\n\nVuistregel: meestal 0,3 tot 0,6 ton per cm² geprojecteerd oppervlak, de schaduw van het product gezien vanuit de persrichting, afhankelijk van de kunststof. Te weinig kracht en de matrijs gaat een haarbreed open op de deellijn, waar de helften op elkaar sluiten: de kunststof lekt eruit als braam, een dun vliesje.',
+          ],
+          why: [
+            'De smelt drukt in de holte met honderden bar op elke vierkante centimeter. Dat is samen een kracht die de matrijshelften uit elkaar duwt, en pas als de sluitkracht groter is, blijft de deellijn dicht.',
+          ],
+          simpler: [
+            'Denk aan een pan met stomende soep. Ligt er een licht deksel op, dan tilt de stoom het op en sist het langs de rand. Een zwaar deksel blijft dicht. Zo houdt sluitkracht de matrijs dicht tegen de druk van binnen.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'planning',
+          title: 'Welke matrijs op welke pers',
+          teach: [
+            'De matrijs is het dure, productspecifieke deel; de machine is generiek. Eén pers draait veel matrijzen, dus een spuitgieterij plant met twee lijsten: welke tonnage (sluitkracht) en maat elke pers heeft, en welke matrijs past op welke persen. Een matrijs die maar op één pers past, maakt die pers een knelpunt.\n\nEngineers discussiëren over de match: een te grote pers kost energie en een hoger uurtarief, een te kleine geeft braam. Een goede vraag: “Op welke persen is deze matrijs vrijgegeven (goedgekeurd), en waarom?”',
+          ],
+          why: [
+            'Een matrijs is voor één product gemaakt en past alleen op persen met de juiste maat en kracht. Een pers draait veel matrijzen, dus die lijst bepaalt waar een order kan draaien en waar die moet wachten.',
+          ],
+          simpler: [
+            'Denk aan een treinstation met perrons. Een lange trein past maar op sommige perrons. Staan er veel lange treinen te wachten, dan wordt dat perron het knelpunt, ook als de andere perrons leeg zijn.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'housing',
+          title: 'Een ABS-behuizing',
+          example: {
+            kind: 'worked',
+            text: 'Een behuizing heeft een geprojecteerd oppervlak van 15 × 20 cm = 300 cm². Het is ABS, een stijve kunststof voor behuizingen, met normale wanddiktes, dus de engineer rekent met 0,4 ton per cm²: 300 × 0,4 = 120 ton.\n\nEen matrijs met 2 holtes, dus twee producten per shot, verdubbelt het oppervlak naar 600 cm², dus 240 ton. Met 10 tot 20% marge gaat de matrijs op een pers van 280 of 300 ton, niet op de 200-tonner die toevallig vrij is.',
+          },
+          film: true,
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een behuizing heeft een geprojecteerd oppervlak van 15 × 20 cm = 300 cm². Het is ABS, een stijve kunststof voor behuizingen, met normale wanddiktes, dus de engineer rekent met 0,4 ton per cm²: 300 × 0,4 = 120 ton.\n\nEen matrijs met 2 holtes, dus twee producten per shot, verdubbelt het oppervlak naar 600 cm², dus 240 ton. Met 10 tot 20% marge gaat de matrijs op een pers van 280 of 300 ton, niet op de 200-tonner die toevallig vrij is.',
-      },
       said: 'Wat engineers zeggen: “Die matrijs geeft braam op de 200-tonner. Zet hem op de 300, hij heeft die tonnage nodig.”',
       recall: [
         {
@@ -37,14 +97,14 @@ export default {
         },
         {
           q: 'Wat gebeurt er tijdens de nadruk?',
-          options: ['De schroef blijft drukken om kunststof na te persen terwijl het product krimpt', 'De matrijs gaat een stukje open om lucht eruit te laten', 'De schroef draait terug om het volgende shot te doseren', 'De uitwerppennen duwen het product eruit'],
-          answer: 'De schroef blijft drukken om kunststof na te persen terwijl het product krimpt',
+          options: ['De schroef blijft drukken terwijl het product krimpt', 'De matrijs gaat een stukje open om lucht eruit te laten', 'De schroef draait terug om het volgende shot te doseren', 'De uitwerppennen duwen het product eruit'],
+          answer: 'De schroef blijft drukken terwijl het product krimpt',
           why: 'Kunststof krimpt bij het afkoelen; de nadruk perst smelt na tot het aanspuitpunt bevroren is.',
         },
         {
           q: 'Wanneer doseert (afmeten) de schroef het volgende shot?',
-          options: ['Nadat de matrijs opengaat', 'Voordat de matrijs sluit', 'Tijdens het inspuiten', 'Terwijl het product in de matrijs afkoelt'],
-          answer: 'Terwijl het product in de matrijs afkoelt',
+          options: ['Nadat de matrijs opengaat', 'Voordat de matrijs sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
+          answer: 'Terwijl het product afkoelt',
           why: 'Doseren loopt parallel aan het koelen, dus meestal kost het geen extra cyclustijd.',
         },
         {
@@ -52,6 +112,43 @@ export default {
           options: ['Brandplekken', 'Braam op de deellijn', 'Deukjes boven dikke delen', 'Natte korrels'],
           answer: 'Braam op de deellijn',
           why: 'De smelt drukt de matrijs een fractie open en de kunststof perst zich tussen de helften door.',
+        },
+        {
+          q: 'De kunststofkorrels worden niet goed gesmolten en komen als stukjes in het product terecht. Bij welk deel van de machine zoek je de oorzaak?',
+          options: ['De sluitunit met de geleidekolommen', 'De spuitunit met de cilinder en de schroef', 'De uitwerppennen in de matrijs', 'De vaste plaat met de matrijshelft'],
+          answer: 'De spuitunit met de cilinder en de schroef',
+          why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht.',
+        },
+        {
+          q: 'Een matrijs is alleen vrijgegeven op pers 4, en steeds meer orders willen daar draaien. Wat verwacht je?',
+          options: ['De andere persen nemen de matrijs zonder vrijgave over', 'De matrijs slijt minder, want één pers is genoeg', 'Pers 4 wordt een knelpunt waar orders op wachten', 'Pers 4 krijgt vanzelf een grotere sluitkracht'],
+          answer: 'Pers 4 wordt een knelpunt waar orders op wachten',
+          why: 'Alles wat alleen op pers 4 kan, moet in de rij voor die pers, ook als andere persen stilstaan.',
+        },
+        {
+          q: 'Een ontwerper maakt een behuizing van 15 × 20 cm vijf millimeter hoger, in de richting waarin de matrijs opent. Wat gebeurt er met het geprojecteerd oppervlak?',
+          options: ['Het oppervlak groeit mee met de extra hoogte', 'Het oppervlak blijft gelijk: je kijkt in de persrichting', 'Het oppervlak wordt kleiner doordat de behuizing steviger is', 'Het oppervlak verdubbelt doordat de wand hoger is'],
+          answer: 'Het oppervlak blijft gelijk: je kijkt in de persrichting',
+          why: 'Het geprojecteerd oppervlak is de schaduw vanuit de persrichting. Extra hoogte in die richting verandert de schaduw niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Cilinder met schroef', 'Smelt en mengt de kunststof'],
+            ['Matrijs', 'Geeft het product zijn vorm'],
+            ['Geleidekolommen', 'Laten de bewegende plaat recht schuiven'],
+            ['Uitwerppennen', 'Duwen het afgekoelde product eruit'],
+          ],
+          why: 'De cilinder en de schroef smelten, de matrijs vormt, de kolommen geleiden de plaat en de pennen werpen het product uit.',
+        },
+        {
+          q: 'Zet de stappen van één shot in de goede volgorde.',
+          kind: 'order',
+          items: ['De matrijs sluit', 'De schroef spuit de smelt in de holte', 'De nadruk perst kunststof na tot het aanspuitpunt bevriest', 'De matrijs gaat open en de pennen werpen het product uit'],
+          why: 'Eerst dicht en vullen, dan nadruk tegen de krimp, en pas als het product koel is gaat de matrijs open.',
         },
       ],
       situation: {
@@ -83,29 +180,86 @@ export default {
       pre: [
         {
           q: 'Terwijl het product in de matrijs afkoelt, draait de schroef en schuift hij langzaam naar achteren. Wat doet hij?',
-          options: ['De cilinder schoonmaken', 'De kunststof voor het volgende shot smelten en afmeten', 'Druk van de matrijs halen', 'De kunststof afkoelen'],
-          answer: 'De kunststof voor het volgende shot smelten en afmeten',
+          options: ['De cilinder schoonmaken en spoelen', 'Het volgende shot smelten en afmeten', 'De druk van de matrijs afhalen', 'De kunststof snel afkoelen'],
+          answer: 'Het volgende shot smelten en afmeten',
           why: 'Dit is doseren: de draaiende schroef smelt kunststof en verzamelt die vóór zijn punt, en die smelt duwt de schroef terug.',
         },
       ],
-      teach: [
-        'De schroef doet twee dingen. Draaiend smelt en transporteert hij de kunststof; als een zuiger naar voren schuivend spuit hij in. Een gewone schroef is ongeveer 20 keer zo lang als hij dik is.\n\nHij heeft drie zones. In de intrekzone achterin trekken diepe gangen (flights), de spiraalvormige ribben, de koude korrels naar binnen. In de compressiezone wordt het kanaal ondieper, zodat de kunststof wordt samengeperst en gekneed tot hij smelt. De doseerzone voorin maakt de smelt gelijkmatig van temperatuur en menging.',
-        'De meeste warmte komt niet van de verwarmingsbanden maar van wrijving: de schroef kneedt de kunststof terwijl hij draait. De banden houden vooral de cilinder op temperatuur.\n\nDoseren gaat zo: de schroef draait, smelt verzamelt zich vóór de punt, en die smelt duwt de schroef terug tot hij de ingestelde doseerslag heeft afgelegd, de afstand die precies één shot is. Stuwdruk, de weerstand waartegen de schroef terugschuift, maakt de smelt dichter en beter gemengd.',
-        'Op de punt zit de terugslagring, een ventielring die smelt doorlaat bij het doseren en dichtgaat bij het inspuiten, zodat er niets terugstroomt. Een versleten ring geeft een wisselende shotgrootte: het restkussen, de smelt die na het inspuiten vóór de schroef overblijft, springt van shot tot shot.\n\nDoseren gebeurt terwijl het product koelt, dus de doseertijd moet binnen de koeltijd passen. Zo niet, dan bepaalt de schroef de cyclus: de pers is doseer-gelimiteerd (recovery-limited).',
-        'De verblijftijd is hoe lang de kunststof heet in de cilinder zit voordat hij wordt ingespoten. Reken grofweg: het aantal shots dat in de cilinder past, keer de cyclustijd.\n\nTe lang, en warmtegevoelige kunststoffen zoals vlamvertraagd PC of PVC degraderen: zwarte puntjes, vergeling, brosse producten. Dat gebeurt bij een klein shot in een grote cilinder, of als de pers op volle temperatuur stilstaat. Een goede insteller zet bij een lange stop de cilindertemperaturen lager en spoelt de oude smelt eruit (purgen) voor de herstart.',
+      parts: [
+        {
+          id: 'zones',
+          title: 'Drie zones van de schroef',
+          teach: [
+            'De schroef doet twee dingen. Draaiend smelt en transporteert hij de kunststof; als een zuiger naar voren schuivend spuit hij in. Een gewone schroef is ongeveer 20 keer zo lang als hij dik is.\n\nHij heeft drie zones. In de intrekzone achterin trekken diepe gangen (flights), de spiraalvormige ribben, de koude korrels naar binnen. In de compressiezone wordt het kanaal ondieper, zodat de kunststof wordt samengeperst en gekneed tot hij smelt. De doseerzone voorin maakt de smelt gelijkmatig van temperatuur en menging.',
+          ],
+          why: [
+            'Korrels moeten eerst naar binnen, dan samengeperst en gekneed worden, en pas daarna gelijkmatig zijn. Elke zone doet één stap: een diep kanaal trekt in, een ondieper kanaal perst en kneedt, het laatste stuk maakt egaal.',
+          ],
+          simpler: [
+            'Denk aan een soft-ijsmachine met een draaiende vijzel. Het ijs wordt naar voren geduwd, geperst en gemengd, en komt gelijkmatig uit de tuit. Zo werken de drie zones van de schroef, maar dan met heet kunststof.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'melt',
+          title: 'Waar de warmte vandaan komt',
+          teach: [
+            'De meeste warmte komt niet van de verwarmingsbanden maar van wrijving: de schroef kneedt de kunststof terwijl hij draait. De banden houden vooral de cilinder op temperatuur.\n\nDoseren gaat zo: de schroef draait, smelt verzamelt zich vóór de punt, en die smelt duwt de schroef terug tot hij de ingestelde doseerslag heeft afgelegd, de afstand die precies één shot is. Stuwdruk, de weerstand waartegen de schroef terugschuift, maakt de smelt dichter en beter gemengd.',
+          ],
+          why: [
+            'Kneden kost kracht en die kracht wordt warmte, net als wrijving tussen je handen. Doordat de kunststof tussen schroef en cilinderwand wordt geschuurd, ontstaat de meeste warmte in de kunststof zelf.',
+          ],
+          simpler: [
+            'Denk aan het hard wrijven van je handen in de kou. Ze worden warm door de wrijving, zonder dat iemand ze verwarmt. Zo komt de warmte in de kunststof vooral uit het kneden door de schroef.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'ring',
+          title: 'De terugslagring en het doseren',
+          teach: [
+            'Op de punt zit de terugslagring, een ventielring die smelt doorlaat bij het doseren en dichtgaat bij het inspuiten, zodat er niets terugstroomt. Een versleten ring geeft een wisselende shotgrootte: het restkussen, de smelt die na het inspuiten vóór de schroef overblijft, springt van shot tot shot.\n\nDoseren gebeurt terwijl het product koelt, dus de doseertijd moet binnen de koeltijd passen. Zo niet, dan bepaalt de schroef de cyclus: de pers is doseer-gelimiteerd (recovery-limited).',
+          ],
+          why: [
+            'Bij het inspuiten duwt de schroef als een zuiger, en zonder klep zou de smelt langs de gangen terugstromen. De ring sluit door de druk en houdt het shot vast; een versleten ring laat het shot wisselen.',
+          ],
+          simpler: [
+            'Denk aan het ventiel van een fietsband. Pomp je, dan gaat het ventiel open voor de lucht. Stop je, dan sluit het en blijft de lucht in de band. De terugslagring laat smelt door, maar niet terug.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'dwell',
+          title: 'Verblijftijd in de cilinder',
+          teach: [
+            'De verblijftijd is hoe lang de kunststof heet in de cilinder zit voordat hij wordt ingespoten. Reken grofweg: het aantal shots dat in de cilinder past, keer de cyclustijd.\n\nTe lang, en warmtegevoelige kunststoffen zoals vlamvertraagd PC of PVC degraderen: zwarte puntjes, vergeling, brosse producten. Dat gebeurt bij een klein shot in een grote cilinder, of als de pers op volle temperatuur stilstaat. Een goede insteller zet bij een lange stop de cilindertemperaturen lager en spoelt de oude smelt eruit (purgen) voor de herstart.',
+          ],
+          why: [
+            'Kunststof die lang heet blijft, wordt bij elke minuut iets verder afgebroken. Hoe meer shots er in de cilinder passen, hoe langer elk shot wacht, en een pers die op temperatuur stilstaat laat alles wachten.',
+          ],
+          simpler: [
+            'Denk aan een pot thee die lang blijft staan. Hoe langer het blad in het water zit, hoe bitterder de thee. Warmtegevoelige kunststof wordt ook slechter naarmate de kunststof langer heet in de cilinder zit.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'smallshot',
+          title: 'Klein product, grote pers',
+          example: {
+            kind: 'worked',
+            text: 'In de cilinder van een pers past zo’n 600 g smelt van deze kunststof. Product plus aanspuiting weegt 150 g en de cyclus is 30 seconden. De cilinder bevat 600 / 150 = 4 shots, dus een korrel zit zo’n 4 × 30 = 120 seconden, 2 minuten, heet voordat hij wordt ingespoten.\n\nNu komt een klein product van 60 g op dezelfde pers: 600 / 60 = 10 shots, 10 × 30 = 300 seconden, 5 minuten. Staat in het datablad van de leverancier voor dit type bijvoorbeeld maximaal 4 minuten, dan hoort dat kleine product op een kleinere pers.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'In de cilinder van een pers past zo’n 600 g smelt van deze kunststof. Product plus aanspuiting weegt 150 g en de cyclus is 30 seconden. De cilinder bevat 600 / 150 = 4 shots, dus een korrel zit zo’n 4 × 30 = 120 seconden, 2 minuten, heet voordat hij wordt ingespoten.\n\nNu komt een klein product van 60 g op dezelfde pers: 600 / 60 = 10 shots, 10 × 30 = 300 seconden, 5 minuten. Staat in het datablad van de leverancier voor dit type bijvoorbeeld maximaal 4 minuten, dan hoort dat kleine product op een kleinere pers.',
-      },
       said: 'Wat instellers zeggen: “Doseren duurt elf seconden en koelen tien. De schroef houdt de cyclus op, niet de matrijs.”',
       recall: [
         {
-          q: 'In een cilinder past 450 g smelt. Elk shot is 90 g en de cyclus is 24 seconden. Hoe lang zit de kunststof ongeveer in de cilinder, in seconden?',
-          number: 120,
-          tolerance: 3,
-          unit: 's',
-          why: '450 / 90 = 5 shots in de cilinder; 5 × 24 s = 120 seconden.',
+          q: 'In een cilinder passen vijf shots en de cyclus duurt 24 seconden. Hoe lang zit de kunststof ongeveer in de cilinder voordat hij wordt ingespoten?',
+          options: ['Ongeveer twee minuten', 'Ongeveer 24 seconden', 'Ongeveer 5 seconden', 'Ongeveer 20 minuten'],
+          answer: 'Ongeveer twee minuten',
+          why: 'Vijf shots keer 24 seconden is 120 seconden: de kunststof wacht tot al die shots voor hem zijn ingespoten.',
         },
         {
           q: 'In welke zone van de schroef wordt het kanaal ondieper, zodat de kunststof wordt samengeperst en smelt?',
@@ -115,15 +269,41 @@ export default {
         },
         {
           q: 'Doseren duurt 14 seconden en koelen 10 seconden. Wat bepaalt de cyclus?',
-          options: ['De koeltijd', 'Het openen van de matrijs', 'Het doseren: de pers is doseer-gelimiteerd', 'De inspuitsnelheid'],
+          options: ['De koeltijd van het product in de matrijs', 'Het openen en sluiten van de matrijs', 'Het doseren: de pers is doseer-gelimiteerd', 'De snelheid waarmee wordt ingespoten'],
           answer: 'Het doseren: de pers is doseer-gelimiteerd',
           why: 'De matrijs kan pas weer schieten als de schroef het shot heeft gedoseerd, dus die 4 seconden extra komen bij de cyclus.',
         },
         {
           q: 'Waar komt de meeste warmte vandaan die de kunststof smelt?',
-          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden', 'De hete matrijs', 'De droger'],
+          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden om de cilinder', 'De hete matrijs bij het mondstuk', 'De warme lucht uit de droger'],
           answer: 'Wrijving door de draaiende schroef',
           why: 'De schroef kneedt de kunststof terwijl hij draait; de verwarmingsbanden houden de cilinder vooral op temperatuur.',
+        },
+        {
+          q: 'Een datablad noemt een maximale verblijftijd van 5 minuten. De berekende verblijftijd is 3 minuten, maar de pers staat elke middag een uur stil op temperatuur. Waar let je op?',
+          options: ['Op de stilstand: de kunststof zit dan veel langer heet', 'Op de berekening: 3 minuten blijft onder de grens', 'Op de cilinder: die moet groter worden voor de pers', 'Op de temperatuur van de pers bij het opstarten'],
+          answer: 'Op de stilstand: de kunststof zit dan veel langer heet',
+          why: 'De berekening gaat uit van een draaiende pers. Tijdens een stop zit de kunststof heet te wachten, dus de echte verblijftijd is veel langer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk deel van de schroef aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Intrekzone', 'Trekt de koude korrels naar binnen'],
+            ['Compressiezone', 'Perst en kneedt de kunststof tot hij smelt'],
+            ['Doseerzone', 'Maakt de smelt gelijkmatig'],
+            ['Terugslagring', 'Sluit bij het inspuiten zodat niets terugstroomt'],
+          ],
+          why: 'Elke zone doet één stap, en de ring voorkomt dat de smelt bij het inspuiten teruglekt.',
+        },
+        {
+          q: 'Wat maakt de verblijftijd van de kunststof in de cilinder langer? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een klein shot in een grote cilinder', 'Een kortere cyclustijd', 'Een pers die op temperatuur stilstaat', 'Een groter shot in dezelfde cilinder', 'Een snellere schroef'],
+          answers: ['Een klein shot in een grote cilinder', 'Een pers die op temperatuur stilstaat'],
+          why: 'De verblijftijd is ongeveer het aantal shots in de cilinder keer de cyclustijd, en een stilstaande pers laat de kunststof gewoon wachten.',
         },
       ],
       situation: {
@@ -149,58 +329,147 @@ export default {
       id: 'eng.moulding.clamp',
       gist: 'Een pers moet vier checks halen: sluitkracht, shotvolume, inbouw en openingsslag; een grotere pers is niet veiliger.',
       figure: 'eng.moulding.screw',
-      pictures: [
-        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'Tabel met de vier checks voordat een matrijs op een pers gaat, elk met zijn vuistregel.' },
-        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'Tabel van pers A tegenover pers B: sluitkracht, maximaal shotvolume en cilinderbenutting.' },
-      ],
       title: 'De juiste pers kiezen',
       pre: [
         {
           q: 'Een matrijs heeft 180 ton nodig. Twee persen zijn vrij: 200 ton met een cilinder voor 120 cm³, en 250 ton met een cilinder voor 250 cm³. Het shot is 100 cm³. Welke pers past beter?',
-          options: ['De 200 ton: die zit het dichtst bij de tonnage', 'De 250 ton: het shot gebruikt een gezond deel van de cilinder', 'Allebei: alleen de tonnage telt', 'Geen van beide: hij heeft 300 ton nodig'],
-          answer: 'De 250 ton: het shot gebruikt een gezond deel van de cilinder',
+          options: ['De 200 ton: die zit het dichtst bij de tonnage', 'De 250 ton: het shot past goed in de cilinder', 'Allebei: de tonnage is genoeg om te kiezen', 'Geen van beide: er is 300 ton nodig'],
+          answer: 'De 250 ton: het shot past goed in de cilinder',
           why: 'Op de 200-tonner neemt het shot 83% van de cilinder, te veel; op de 250-tonner 40%, precies goed.',
         },
       ],
-      teach: [
-        'Voordat een matrijs op een pers gaat, checkt de procesengineer vier dingen: sluitkracht, shotvolume, inbouw en openingsslag.\n\nSluitkracht is het geprojecteerd oppervlak van alle holtes plus de aanspuiting, keer de gemiddelde holtedruk: de druk van de smelt in de holte. Die ligt meestal rond 300 tot 600 bar, oftewel 0,3 tot 0,6 ton per cm². Makkelijk vloeiend PP zit laag; dunne wanden, lange vloeiwegen en glasgevuld PA zitten hoog, rond 0,65 ton per cm² of meer.',
-        'Het shotvolume is het volume kunststof per shot: alle producten plus de aanspuiting. Deel dat door het maximale shotvolume van de cilinder, dat volgt uit schroefdiameter en slag, en je hebt de cilinderbenutting.\n\nVuistregel: 20 tot 80%, liefst 40 tot 60%. Onder de 20% zit de kunststof te lang in de cilinder en degradeert hij. Boven de 80% krijgt de schroef hem niet op tijd gelijkmatig gesmolten: ongesmolten korrels, en een cyclus die op doseren wacht. Sommige engineers houden 65% als plafond.',
-        'Daarna moet de matrijs fysiek passen. Hij moet tussen de geleidekolommen door, de vier kolommen van de sluitunit. Zijn inbouwhoogte, de dikte van de gesloten matrijs, moet tussen het minimum en maximum van de pers liggen.\n\nDe openingsslag, hoe ver de bewegende plaat kan openen, moet het product laten vallen of een robot erbij laten: een gangbare vuistregel is twee keer de diepte van het product plus ruimte voor de grijper. Diepe emmers vragen een lange slag, niet alleen meer ton.',
-        'Groter is niet veiliger. Een te grote pers kost een hoger uurtarief en meer energie, en zijn grote schroef doseert kleine shots slecht. Te veel sluitkracht drukt bovendien de ontluchting dicht en laat de deellijn slijten.\n\nDaarom zetten spuitgieters de sluitkracht op wat de matrijs nodig heeft plus zo’n 10 tot 20% marge, niet op het maximum van de pers. Een goede vraag bij de lijst van welke matrijs op welke pers mag: “Welke persen halen alle vier de checks, niet alleen de tonnage?”',
+      parts: [
+        {
+          id: 'force',
+          title: 'De sluitkracht van de matrijs',
+          teach: [
+            'Voordat een matrijs op een pers gaat, checkt de procesengineer vier dingen: sluitkracht, shotvolume, inbouw en openingsslag.\n\nSluitkracht is het geprojecteerd oppervlak van alle holtes plus de aanspuiting, keer de gemiddelde holtedruk: de druk van de smelt in de holte. Die ligt meestal rond 300 tot 600 bar, oftewel 0,3 tot 0,6 ton per cm². Makkelijk vloeiend PP zit laag; dunne wanden, lange vloeiwegen en glasgevuld PA zitten hoog, rond 0,65 ton per cm² of meer.',
+          ],
+          why: [
+            'De smelt drukt in elke holte met een gemiddelde druk, en die werkt op het hele geprojecteerde oppervlak. Meer oppervlak of een hogere druk betekent meer kracht die de matrijs open wil duwen, en de pers houdt daar tegenin.',
+          ],
+          simpler: [
+            'Denk aan een autoband. Het stukje dat de weg raakt, draagt de auto: hoe groter dat stukje en hoe hoger de bandenspanning, hoe meer kracht de band kan opvangen. De kracht in een matrijs is ook druk maal oppervlak.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.clamp.checks', alt: 'Tabel met de vier checks voordat een matrijs op een pers gaat, elk met zijn vuistregel.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'volume',
+          title: 'Het shot en de cilinder',
+          teach: [
+            'Het shotvolume is het volume kunststof per shot: alle producten plus de aanspuiting. Deel dat door het maximale shotvolume van de cilinder, dat volgt uit schroefdiameter en slag, en je hebt de cilinderbenutting.\n\nVuistregel: 20 tot 80%, liefst 40 tot 60%. Onder de 20% zit de kunststof te lang in de cilinder en degradeert hij. Boven de 80% krijgt de schroef hem niet op tijd gelijkmatig gesmolten: ongesmolten korrels, en een cyclus die op doseren wacht. Sommige engineers houden 65% als plafond.',
+          ],
+          why: [
+            'De kunststof heeft tijd nodig om te smelten. Een shot dat de cilinder bijna leegt, geeft de kunststof te weinig tijd en smelt niet gelijkmatig; een shot dat maar een klein deel leegt, laat de rest te lang heet wachten.',
+          ],
+          simpler: [
+            'Denk aan een wasmachine. Zit de trommel propvol, dan kunnen de kleren niet bewegen en worden ze niet schoon. Draait de machine met maar een sok erin, dan verspil je water en stroom. Zo moet een shot de cilinder redelijk vullen.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'fit',
+          title: 'Past de matrijs fysiek?',
+          teach: [
+            'Daarna moet de matrijs fysiek passen. Hij moet tussen de geleidekolommen door, de vier kolommen van de sluitunit. Zijn inbouwhoogte, de dikte van de gesloten matrijs, moet tussen het minimum en maximum van de pers liggen.\n\nDe openingsslag, hoe ver de bewegende plaat kan openen, moet het product laten vallen of een robot erbij laten: een gangbare vuistregel is twee keer de diepte van het product plus ruimte voor de grijper. Diepe emmers vragen een lange slag, niet alleen meer ton.',
+          ],
+          why: [
+            'Een matrijs is een vast stalen blok dat tussen de kolommen moet en tussen de platen moet sluiten. De pers kan niet dikker of dunner worden, en de plaat moet ver genoeg opengaan om het product vrij te laten.',
+          ],
+          simpler: [
+            'Denk aan een kast die je in een nis wilt zetten. De kast moet tussen de wanden passen, niet te hoog zijn en de deur moet nog open kunnen. Zo moet een matrijs tussen de kolommen en binnen de slag van de pers passen.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'bigger',
+          title: 'Groter is niet veiliger',
+          teach: [
+            'Groter is niet veiliger. Een te grote pers kost een hoger uurtarief en meer energie, en zijn grote schroef doseert kleine shots slecht. Te veel sluitkracht drukt bovendien de ontluchting dicht en laat de deellijn slijten.\n\nDaarom zetten spuitgieters de sluitkracht op wat de matrijs nodig heeft plus zo’n 10 tot 20% marge, niet op het maximum van de pers. Een goede vraag bij de lijst van welke matrijs op welke pers mag: “Welke persen halen alle vier de checks, niet alleen de tonnage?”',
+          ],
+          why: [
+            'Een grote pers draait een grote schroef en een grote sluiting, ook voor een klein product. Dat kost meer energie per uur, een grote schroef doseert een klein shot slecht, en te veel kracht drukt de ontluchting dicht.',
+          ],
+          simpler: [
+            'Denk aan een vrachtwagen die een klein pakketje bezorgt. Dat kost veel brandstof en staat in de weg, terwijl een bestelbus genoeg was. Een te grote pers kost zo ook meer per uur en doseert een klein shot slecht.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lid',
+          title: 'Een PP-deksel op twee persen',
+          example: {
+            kind: 'faded',
+            text: 'Een PP-deksel draait in een 2-voudige matrijs. Het geprojecteerd oppervlak is 180 cm² per product plus 20 cm² aanspuiting: 380 cm² totaal. Met dunne wanden rekent de engineer met een gemiddelde holtedruk van 450 bar, zo’n 0,45 ton per cm². Elk product is 45 cm³ en de aanspuiting 10 cm³: een shot van 100 cm³.\n\nDe sluitkracht komt met 15% marge op zo’n 197 ton. Twee persen zijn vrij, en de matrijs past op allebei qua inbouwhoogte en kolommen. Pers A: 200 ton, maximaal shotvolume 120 cm³, dus het shot is 83% van de cilinder. Pers B: 250 ton, maximaal shotvolume 250 cm³, dus 40%.',
+            ask: 'Welke pers kies je, en waarom is de tonnage alleen niet genoeg?',
+            reveal: 'Pers B. De tonnage is op beide persen genoeg, maar op pers A zit het shot boven de 80%: ongesmolten korrels en een cyclus die op doseren wacht. Op pers B is het 40%, precies goed. Wie alleen naar de tonnage kijkt, kiest de verkeerde.',
+          },
+          pictures: [
+            { id: 'eng.moulding.clamp.presses', alt: 'Tabel van pers A tegenover pers B: sluitkracht, maximaal shotvolume en cilinderbenutting.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een PP-deksel draait in een 2-voudige matrijs. Het geprojecteerd oppervlak is 180 cm² per product plus 20 cm² aanspuiting: 380 cm² totaal. Met dunne wanden rekent de engineer met een gemiddelde holtedruk van 450 bar, zo’n 0,45 ton per cm². Elk product is 45 cm³ en de aanspuiting 10 cm³: een shot van 100 cm³.\n\nTwee persen zijn vrij, en de matrijs past op allebei qua inbouwhoogte en kolommen. Pers A: 200 ton, maximaal shotvolume 120 cm³. Pers B: 250 ton, maximaal shotvolume 250 cm³.',
-        ask: 'Welke pers kies je? Reken de sluitkracht uit met 15% marge, en de cilinderbenutting op elke pers.',
-        reveal: 'Sluitkracht: 380 × 0,45 = 171 ton, plus 15% ≈ 197 ton, dus beide persen zijn sterk genoeg. Cilinderbenutting: op A 100 / 120 = 83%, boven de 80%; op B 100 / 250 = 40%, precies goed. Pers B: op tonnage alleen had je de verkeerde gekozen.',
-      },
       said: 'Wat engineers zeggen: “Tonnage is prima op de 200, maar het shot is drieëntachtig procent van de cilinder. Zet hem op de 250.”',
       recall: [
         {
-          q: 'Het geprojecteerd oppervlak inclusief aanspuiting is 600 cm². De engineer rekent met een gemiddelde holtedruk van 350 bar (0,35 ton per cm²). Hoeveel sluitkracht is nodig, zonder marge, in ton?',
-          number: 210,
-          tolerance: 3,
-          unit: 't',
-          why: '600 cm² × 0,35 ton per cm² = 210 ton, nog zonder de 10 tot 20% marge.',
+          q: 'Een matrijs gaat van makkelijk vloeiend PP naar glasgevuld PA, in precies dezelfde vorm. Wat gebeurt er met de benodigde sluitkracht?',
+          options: ['Die blijft gelijk: het oppervlak is hetzelfde', 'Die daalt, want glasvezel maakt de kunststof stijver', 'Die stijgt, want de smelt vraagt een hogere druk in de holte', 'Die verdwijnt zodra het product afkoelt'],
+          answer: 'Die stijgt, want de smelt vraagt een hogere druk in de holte',
+          why: 'Stroperige, glasgevulde smelt vraagt meer druk om de holte te vullen, en die druk werkt op hetzelfde oppervlak. Dus de sluitkracht stijgt.',
         },
         {
-          q: 'Een shot van 90 cm³ draait op een pers met een maximaal shotvolume van 300 cm³. Wat is de cilinderbenutting, in procent?',
-          number: 30,
-          tolerance: 1,
-          unit: '%',
-          why: '90 / 300 = 0,30, dus 30%: binnen 20 tot 80%, iets onder het ideaal van 40 tot 60%.',
+          q: 'Een shot is 30% van het maximale shotvolume van de pers. Wat zeg je?',
+          options: ['Het valt in het bereik, maar onder het ideaal van 40 tot 60%', 'Het is te veel: boven de 80% smelt de kunststof niet gelijkmatig', 'Het is ideaal: bij 30% doseert de schroef het beste', 'Het is te weinig: onder de 40% mag een pers niet draaien'],
+          answer: 'Het valt in het bereik, maar onder het ideaal van 40 tot 60%',
+          why: 'Het bereik is 20 tot 80%, liefst 40 tot 60%. Op 30% mag het, maar de kunststof zit er al wat langer heet.',
         },
         {
           q: 'Wat is het grootste risico van een shot dat maar 10% van de cilinder gebruikt?',
-          options: ['Braam op de deellijn', 'De kunststof zit te lang in de cilinder en degradeert', 'De matrijs past niet', 'De pers haalt zijn sluitkracht niet'],
-          answer: 'De kunststof zit te lang in de cilinder en degradeert',
+          options: ['Braam op de deellijn van het product', 'De kunststof degradeert doordat die te lang heet blijft', 'De matrijs past niet tussen de kolommen', 'De pers haalt de sluitkracht van de matrijs niet'],
+          answer: 'De kunststof degradeert doordat die te lang heet blijft',
           why: 'Met tien shots in de cilinder wacht elke korrel tien cycli op smelttemperatuur.',
         },
         {
           q: 'Een matrijs heeft 150 ton nodig en past op een pers van 400 ton. Waarom is dat niet de veilige keus?',
-          options: ['Een 400-tonner kan niet onder de 300 ton werken', 'Hoger uurtarief en energie, slecht doseren van een klein shot, en slijtage door te veel kracht', 'De matrijs geeft zeker braam', 'Een grote pers kan een kleine matrijs niet vasthouden'],
-          answer: 'Hoger uurtarief en energie, slecht doseren van een klein shot, en slijtage door te veel kracht',
+          options: ['Een 400-tonner kan niet onder de 300 ton draaien', 'De pers kost meer per uur en doseert een klein shot slecht', 'De matrijs gaat daardoor braam geven op de deellijn', 'Een grote pers houdt een kleine matrijs niet stevig vast'],
+          answer: 'De pers kost meer per uur en doseert een klein shot slecht',
           why: 'Een te grote pers kost meer per uur, doseert een klein shot slecht, en te veel sluitkracht drukt de ontluchting dicht en laat de deellijn slijten.',
+        },
+        {
+          q: 'Een matrijs haalt de sluitkracht op pers 9, maar het product is een diepe emmer en de robot kan er niet bij. Welke check mist?',
+          options: ['De sluitkracht', 'Het shotvolume', 'De openingsslag', 'De inbouwhoogte'],
+          answer: 'De openingsslag',
+          why: 'De openingsslag is hoe ver de plaat opengaat. Voor een diepe emmer en een robot is een lange slag nodig, ook als de tonnage klopt.',
+        },
+        {
+          q: 'Een matrijs haalt de tonnage op drie persen. Op pers 1 is het shot 12% van de cilinder, op pers 2 55% en op pers 3 90%. Welke kies je?',
+          options: ['Pers 1: het meeste ruimte in de cilinder', 'Pers 2: 55% ligt in het bereik, bij het ideaal', 'Pers 3: hoe voller de cilinder, hoe zuiniger', 'Maakt niet uit: de tonnage is voldoende'],
+          answer: 'Pers 2: 55% ligt in het bereik, bij het ideaal',
+          why: 'Pers 1 laat de kunststof te lang wachten, pers 3 zit boven de 80%. Pers 2 zit in het bereik, dicht bij 40 tot 60%.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat zorgt voor meer sluitkracht per cm²? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Dunne wanden', 'Makkelijk vloeiend PP', 'Lange vloeiwegen', 'Een lagere cilinderbenutting', 'Glasgevuld nylon (PA)'],
+          answers: ['Dunne wanden', 'Lange vloeiwegen', 'Glasgevuld nylon (PA)'],
+          why: 'Dunne wanden en lange vloeiwegen vragen meer druk om te vullen, en glasgevuld PA stroomt stroperig. Makkelijk PP zit juist laag.',
+        },
+        {
+          q: 'Koppel elke check aan zijn vuistregel.',
+          kind: 'match',
+          pairs: [
+            ['Sluitkracht', 'Oppervlak keer holtedruk, plus 10 tot 20% marge'],
+            ['Cilinderbenutting', 'Shot gedeeld door het maximum, liefst 40 tot 60%'],
+            ['Inbouwhoogte', 'Dikte van de gesloten matrijs binnen het bereik van de pers'],
+            ['Openingsslag', 'Genoeg om het product te laten vallen of een robot erbij te laten'],
+          ],
+          why: 'Elke check let op iets anders: kracht, vulling van de cilinder, de dikte van de matrijs en de ruimte om te openen.',
         },
       ],
       situation: {
@@ -226,51 +495,108 @@ export default {
       id: 'eng.moulding.electric',
       gist: 'Elektrische persen verbruiken minder kWh per kg dan hydraulische, maar studies verschillen; meet het op je eigen producten en weeg ook de prijs mee.',
       figure: 'eng.moulding.screw',
-      pictures: [
-        { id: 'eng.moulding.electric.types', after: 0, alt: 'Tabel van de hydraulische, volelektrische en hybride pers en hoe elk zijn bewegingen aandrijft.' },
-        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'Het energievoorbeeld in drie stappen: bespaarde kWh, euro per jaar en de terugverdientijd in jaren.' },
-      ],
       title: 'Hydraulisch, elektrisch en speciale persen',
       pre: [
         {
           q: 'Een spuitgieter vervangt een oude hydraulische pers door een volelektrische pers van dezelfde maat. Welk voordeel is het zekerst?',
-          options: ['Meer sluitkracht', 'Minder energie per kilo kunststof', 'Goedkopere matrijzen', 'Een kortere koeltijd'],
+          options: ['Meer sluitkracht voor dezelfde pers', 'Minder energie per kilo kunststof', 'Goedkopere matrijzen voor de pers', 'Een kortere koeltijd in de matrijs'],
           answer: 'Minder energie per kilo kunststof',
           why: 'Elektrische aandrijvingen gebruiken alleen stroom als een as beweegt; sluitkracht, matrijsprijs en koeltijd hangen af van matrijs en kunststof.',
         },
       ],
-      teach: [
-        'Een hydraulische pers drijft elke beweging aan met olie: een pomp, kleppen en cilinders. Hij is robuust, levert goedkoop grote krachten, en stuurt makkelijk cilinders in de matrijs aan, bijvoorbeeld om kernen te trekken (core pulls).\n\nEen volelektrische pers heeft per as een servomotor, een nauwkeurig geregelde elektromotor. Hij gebruikt alleen stroom als hij beweegt, herhaalt preciezer, is stiller en lekt geen olie; daarom kiezen medische spuitgieters hem graag. Een hybride machine combineert beide, meestal een elektrische schroef met een hydraulische sluiting.',
-        'Energie vergelijk je als specifiek energieverbruik: kWh per kg verwerkte kunststof. De gepubliceerde cijfers verschillen, maar het gat is groot. Een Amerikaanse studie mat zo’n 0,6 kWh/kg op een hydraulische en 0,16 op een volelektrische pers; een MIT-analyse inclusief koelers en drogers vond voor elektrisch ongeveer een derde minder.\n\nModerne hydraulische persen met servogestuurde pompen dichten een deel van dat gat. Vraag dus naar de gemeten kWh per kg op je eigen producten, niet naar het folder-cijfer.',
-        'Tweecomponenten-spuitgieten, op de vloer 2K, gebruikt twee spuitunits op één pers om twee kunststoffen tot één product te spuiten: een harde PP-greep met een zachte laag TPE, een rubberachtige kunststof, bijvoorbeeld. Vaak draait de matrijs tussen de twee shots op een draaitafel. Eén pers vervangt twee matrijzen en een montagestap.\n\nBij omspuiten gaat er een metalen deel in de matrijs, zoals een draadbus of een contactpen (insert), en wordt de kunststof eromheen gespoten, vaak op een verticale pers waar de inserts blijven liggen.',
-        'Bij een investering weegt een manufacturing engineer meer dan energie. Elektrische persen zijn duurder in aanschaf, en bij heel grote persen zijn hydraulisch en hybride nog gangbaar. 2K en omspuiten schrappen montage, maar vragen complexere matrijzen, automatisering en een langere vrijgave.\n\nVragen die geloofwaardig klinken: “Wat is ons gemeten kWh per kg vandaag?”, “Wat levert betere herhaalbaarheid ons op aan afkeur?” en “Welke van onze matrijzen hebben hydraulische kerntrekkers nodig?”',
+      parts: [
+        {
+          id: 'drives',
+          title: 'Hydraulisch, elektrisch of hybride',
+          teach: [
+            'Een hydraulische pers drijft elke beweging aan met olie: een pomp, kleppen en cilinders. Hij is robuust, levert goedkoop grote krachten, en stuurt makkelijk cilinders in de matrijs aan, bijvoorbeeld om kernen te trekken (core pulls).\n\nEen volelektrische pers heeft per as een servomotor, een nauwkeurig geregelde elektromotor. Hij gebruikt alleen stroom als hij beweegt, herhaalt preciezer, is stiller en lekt geen olie; daarom kiezen medische spuitgieters hem graag. Een hybride machine combineert beide, meestal een elektrische schroef met een hydraulische sluiting.',
+          ],
+          why: [
+            'Een hydraulische pers laat een pomp olie door leidingen en cilinders persen, en dat kan lekken en warm worden. Een servomotor per as gebruikt alleen stroom tijdens de beweging en stuurt die nauwkeurig, zonder olie.',
+          ],
+          simpler: [
+            'Denk aan een lamp met een bewegingsmelder. Een gewone lamp brandt de hele dag, deze alleen als er iemand loopt. Een volelektrische pers gebruikt zo ook alleen stroom als een as beweegt, en een hydraulische houdt de pomp aan.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.electric.types', alt: 'Tabel van de hydraulische, volelektrische en hybride pers en hoe elk zijn bewegingen aandrijft.' },
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'energy',
+          title: 'Energie per kilo kunststof',
+          teach: [
+            'Energie vergelijk je als specifiek energieverbruik: kWh per kg verwerkte kunststof. De gepubliceerde cijfers verschillen, maar het gat is groot. Een Amerikaanse studie mat zo’n 0,6 kWh/kg op een hydraulische en 0,16 op een volelektrische pers; een MIT-analyse inclusief koelers en drogers vond voor elektrisch ongeveer een derde minder.\n\nModerne hydraulische persen met servogestuurde pompen dichten een deel van dat gat. Vraag dus naar de gemeten kWh per kg op je eigen producten, niet naar het folder-cijfer.',
+          ],
+          why: [
+            'Een gewone hydraulische pomp draait door en perst olie rond, ook als er weinig beweegt, en dat verlies wordt warmte. Een servomotor gebruikt alleen stroom tijdens de beweging, dus het verschil zit vooral in de pauzes van de cyclus.',
+          ],
+          simpler: [
+            'Denk aan een inductiekookplaat. Die verwarmt alleen de pan, terwijl een gasbrander ook de lucht eromheen warm maakt. Vergelijk je beide per liter gekookt water, dan zie je het verschil. Zo vergelijk je persen per kilo kunststof.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'multi',
+          title: '2K en omspuiten',
+          teach: [
+            'Tweecomponenten-spuitgieten, op de vloer 2K, gebruikt twee spuitunits op één pers om twee kunststoffen tot één product te spuiten: een harde PP-greep met een zachte laag TPE, een rubberachtige kunststof, bijvoorbeeld. Vaak draait de matrijs tussen de twee shots op een draaitafel. Eén pers vervangt twee matrijzen en een montagestap.\n\nBij omspuiten gaat er een metalen deel in de matrijs, zoals een draadbus of een contactpen (insert), en wordt de kunststof eromheen gespoten, vaak op een verticale pers waar de inserts blijven liggen.',
+          ],
+          why: [
+            'De tweede kunststof wordt tegen de eerste gespoten, zolang die nog warm is, en hecht eraan. Een draaitafel of schuif brengt het eerste deel naar de tweede holte; bij omspuiten ligt het metalen deel al in de matrijs.',
+          ],
+          simpler: [
+            'Denk aan een ijslolly. Het stokje ligt eerst in het vormpje en het sap wordt eromheen bevroren, zodat het stokje vastzit. Bij omspuiten ligt een metalen deel in de matrijs en wordt de kunststof eromheen gespoten.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'invest',
+          title: 'Meer dan energie alleen',
+          teach: [
+            'Bij een investering weegt een manufacturing engineer meer dan energie. Elektrische persen zijn duurder in aanschaf, en bij heel grote persen zijn hydraulisch en hybride nog gangbaar. 2K en omspuiten schrappen montage, maar vragen complexere matrijzen, automatisering en een langere vrijgave.\n\nVragen die geloofwaardig klinken: “Wat is ons gemeten kWh per kg vandaag?”, “Wat levert betere herhaalbaarheid ons op aan afkeur?” en “Welke van onze matrijzen hebben hydraulische kerntrekkers nodig?”',
+          ],
+          why: [
+            'Elke winst heeft een prijs elders. Wat de elektrische pers aan energie bespaart, staat tegenover een hogere aanschafprijs, en wat 2K aan montage bespaart, tegenover een duurdere matrijs en meer vrijgavewerk.',
+          ],
+          simpler: [
+            'Denk aan zonnepanelen op een dak. Ze kosten bij de aanschaf veel en besparen daarna op stroom. Of het zich terugverdient, hangt af van meer dan de prijs van stroom, zoals hoeveel zon er echt komt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'payback',
+          title: 'Pers van 30 kilo per uur',
+          example: {
+            kind: 'faded',
+            text: 'Een pers maakt 30 kg producten per uur en draait 6.000 uur per jaar: 180.000 kg. Neem aan dat de oude hydraulische pers 0,6 kWh per kg verbruikt en een nieuwe volelektrische 0,3 kWh per kg, een voorzichtige besparing naast de gepubliceerde studies. Neem stroom aan op € 0,20 per kWh en € 40.000 meerprijs voor de elektrische pers.\n\nDat geeft een terugverdientijd van zo’n 3,7 jaar op energie alleen.',
+            ask: 'Is die terugverdientijd genoeg reden om de elektrische pers te kopen, en welke vragen stel je nog meer?',
+            reveal: 'Besparing: 0,3 kWh per kg × 180.000 kg = 54.000 kWh, × € 0,20 = € 10.800 per jaar. Terugverdientijd: 40.000 / 10.800 ≈ 3,7 jaar. Netjes, maar niet doorslaggevend: precisie, afkeur en schoon werken geven vaak de doorslag. Vraag ook of die 0,3 kWh per kg op onze eigen producten is gemeten, en welke matrijzen hydraulische kerntrekkers nodig hebben.',
+          },
+          pictures: [
+            { id: 'eng.moulding.electric.payback', alt: 'Het energievoorbeeld in drie stappen: bespaarde kWh, euro per jaar en de terugverdientijd in jaren.' },
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een pers maakt 30 kg producten per uur en draait 6.000 uur per jaar: 180.000 kg. Neem aan dat de oude hydraulische pers 0,6 kWh per kg verbruikt en een nieuwe volelektrische 0,3 kWh per kg, een voorzichtige besparing naast de gepubliceerde studies. Neem stroom aan op € 0,20 per kWh en € 40.000 meerprijs voor de elektrische pers.',
-        ask: 'Hoeveel energie en geld bespaart de elektrische pers per jaar, en wat is de terugverdientijd op energie alleen?',
-        reveal: 'Besparing: 0,3 kWh per kg × 180.000 kg = 54.000 kWh, × € 0,20 = € 10.800 per jaar. Terugverdientijd: 40.000 / 10.800 ≈ 3,7 jaar. Netjes, maar niet doorslaggevend; precisie, afkeur en schoon werken geven vaak de doorslag.',
-      },
       said: 'Wat engineers zeggen: “De elektrische verdient zich op energie in minder dan vier jaar terug, en het shotgewicht staat als een huis.”',
       recall: [
         {
-          q: 'Een spuitgieter verwerkt 100.000 kg per jaar. Een elektrische pers zou 0,25 kWh per kg besparen. Hoeveel kWh per jaar is dat?',
-          number: 25000,
-          tolerance: 100,
-          unit: 'kWh',
-          why: '0,25 kWh per kg × 100.000 kg = 25.000 kWh per jaar.',
+          q: 'Een spuitgieter wil twee persen eerlijk vergelijken op energie. Welke maat is het meest bruikbaar?',
+          options: ['Het aansluitvermogen van de pers op het typeplaatje', 'Het foldercijfer van de leverancier voor de besparing', 'De gemeten kWh per kg kunststof op eigen producten', 'De sluitkracht in ton per kW'],
+          answer: 'De gemeten kWh per kg kunststof op eigen producten',
+          why: 'Energie per kilo kunststof, gemeten op jouw producten en cycli, is de eerlijke vergelijking. Typeplaatje en folder zeggen niets over wat de pers echt gebruikt.',
         },
         {
-          q: 'De energiebesparing is € 8.000 per jaar en de elektrische pers kost € 32.000 meer. Wat is de terugverdientijd op energie alleen, in jaren?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'jaar',
-          why: '32.000 / 8.000 = 4 jaar.',
+          q: 'Een spuitgieter wil de business case voor een elektrische pers stevig maken. Welke vraag helpt het meest?',
+          options: ['Wat is ons gemeten kWh per kg en wat scheelt de afkeur?', 'Welke leverancier heeft de mooiste folder?', 'Hoe snel kan de pers zonder product openen en sluiten?', 'Hoeveel persen in het land zijn al elektrisch?'],
+          answer: 'Wat is ons gemeten kWh per kg en wat scheelt de afkeur?',
+          why: 'Een case staat of valt met eigen metingen: kWh per kg vandaag, en wat betere herhaalbaarheid aan afkeur oplevert. Foldercijfers gaan uit van een ander product.',
         },
         {
           q: 'Welk product is typisch werk voor tweecomponenten-spuitgieten?',
-          options: ['Een tandenborstel met harde steel en zachte rubberachtige grip', 'Een eenkleurig PP-krat', 'Een heldere PC-lens', 'Een glasgevulde nylon beugel'],
-          answer: 'Een tandenborstel met harde steel en zachte rubberachtige grip',
+          options: ['Een eenkleurig PP-krat met deksel', 'Een tandenborstel met een zachte grip', 'Een heldere PC-lens voor een lamp', 'Een glasgevulde nylon motorbeugel'],
+          answer: 'Een tandenborstel met een zachte grip',
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht.',
         },
         {
@@ -278,6 +604,31 @@ export default {
           options: ['Ze zijn goedkoper in aanschaf', 'Geen olie, schoon en heel herhaalbaar', 'Ze hebben meer sluitkracht', 'Ze hebben geen koelwater nodig'],
           answer: 'Geen olie, schoon en heel herhaalbaar',
           why: 'Zonder hydraulische olie geen lekkage in een schone ruimte, en servomotoren herhalen elke beweging nauwkeurig.',
+        },
+        {
+          q: 'De terugverdientijd op energie van een elektrische pers is 3,7 jaar bij 6.000 draaiuren per jaar. Wat gebeurt er als de pers maar 3.000 uur per jaar draait?',
+          options: ['Hij wordt ongeveer twee keer zo lang', 'Hij blijft gelijk, want de meerprijs verandert niet', 'Hij wordt korter, want de pers verbruikt minder', 'Hij wordt ongeveer de helft zo lang'],
+          answer: 'Hij wordt ongeveer twee keer zo lang',
+          why: 'Met halve draaiuren is de besparing per jaar ook de helft, terwijl de meerprijs gelijk blijft. De terugverdientijd wordt dus ongeveer twee keer zo lang.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke machine aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Hydraulische pers', 'Olie, pompen en kleppen: goedkoop veel kracht'],
+            ['Volelektrische pers', 'Een servomotor per as, stroom alleen bij beweging'],
+            ['Hybride pers', 'Elektrische schroef met een hydraulische sluiting'],
+            ['2K-pers', 'Twee spuitunits voor twee kunststoffen in één product'],
+          ],
+          why: 'Elke pers drijft zijn bewegingen anders aan, en de 2K-pers heeft juist een tweede spuitunit.',
+        },
+        {
+          q: 'Zet de stappen van omspuiten in de goede volgorde.',
+          kind: 'order',
+          items: ['Het metalen deel in de open matrijs leggen', 'De matrijs sluiten', 'De kunststof rond het metalen deel spuiten', 'Het afgekoelde product uitnemen'],
+          why: 'Eerst moet het metalen deel op zijn plek liggen, dan gaat de matrijs dicht en pas daarna wordt de kunststof eromheen gespoten.',
         },
       ],
       situation: {

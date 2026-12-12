@@ -15,17 +15,77 @@ export default {
           why: 'Machines are sized by clamp force: the force that keeps the two halves of the mould closed against the pressure of the molten plastic.',
         },
       ],
-      teach: [
-        'An injection moulding machine, a moulding press for short, makes plastic parts by squirting molten plastic into a steel mould and letting it set. It has two halves.\n\nThe injection unit melts the plastic. Granules, rice-sized plastic pellets, drop from the hopper, a funnel on top, into the barrel: a heated steel tube with heater bands around it. Inside turns the screw, a thick steel auger like the one in a meat grinder, which melts, mixes and pushes the plastic forward.',
-        'The clamp unit holds the mould: a steel block with the shape of the part cut into it, split in two halves. One half is bolted to the fixed platen, a thick steel plate. The other sits on the moving platen, which slides along four tie bars, thick steel columns at the corners.\n\nSo the machine is a large, precise press with a heated syringe on one side. Older hydraulic presses hiss and hum; modern all-electric ones mostly whir.',
-        'One cycle, a shot, has six steps. The mould closes. The screw moves forward like a plunger and pushes the melt, the molten plastic, through the gate, a small opening, into the cavity, the part-shaped hollow (injection). It keeps pushing to pack in extra plastic as the part shrinks (holding pressure), until the gate freezes: the plastic in it sets.\n\nThe part cools while the screw turns back and doses, measures out, the next shot. The mould opens, ejector pins (steel rods) push the part out. Repeat.',
-        'Machines are sized by clamp force in tonnes: the force holding the halves shut. The melt pushes them apart at hundreds of bar; 1 bar is about 1 kg per cm², so 400 bar on 1 cm² is 0.4 tonne.\n\nRule of thumb: typically 0.3 to 0.6 tonne per cm² of projected area, the part’s shadow seen from the press direction, depending on the plastic. Too little force and the mould opens a hair at the parting line, where the halves meet: plastic leaks out as flash, a thin fin.',
-        'The mould is the expensive, part-specific bit; the machine is generic. One press runs many moulds, so a moulding shop plans with two lists: each press’s tonnage (clamp force) and size, and which moulds fit on which presses. A mould that fits only one press makes that press a bottleneck.\n\nEngineers argue about the match: a press that is too big wastes energy and costs a higher hourly rate, one too small gives flash. A good question: “Which presses is this mould approved for, and why?”',
+      parts: [
+        {
+          id: 'halves',
+          title: 'Two halves: injecting and clamping',
+          teach: [
+            'An injection moulding machine, a moulding press for short, makes plastic parts by squirting molten plastic into a steel mould and letting it set. It has two halves.\n\nThe injection unit melts the plastic. Granules, rice-sized plastic pellets, drop from the hopper, a funnel on top, into the barrel: a heated steel tube with heater bands around it. Inside turns the screw, a thick steel auger like the one in a meat grinder, which melts, mixes and pushes the plastic forward.',
+            'The clamp unit holds the mould: a steel block with the shape of the part cut into it, split in two halves. One half is bolted to the fixed platen, a thick steel plate. The other sits on the moving platen, which slides along four tie bars, thick steel columns at the corners.\n\nSo the machine is a large, precise press with a heated syringe on one side. Older hydraulic presses hiss and hum; modern all-electric ones mostly whir.',
+          ],
+          why: [
+            'Plastic has to turn liquid first and then set again in a closed mould. The screw and the heater bands melt it in the injection unit, and the mould gives it its shape: two separate jobs.',
+            'The melt presses on the mould at high pressure and wants to push the halves apart. That is why the clamp unit is a heavy press with four sturdy columns that keep the moving plate straight and the mould shut.',
+          ],
+          simpler: [
+            'Think of a glue gun. A stick of glue melts inside it, and when you squeeze the trigger the hot glue is pushed out through the tip. A moulding machine does the same with granules, and injects the melt into a steel mould.',
+            'Think of a waffle iron. You close it and keep it shut while the batter spreads through the iron. If the batter pushes too hard, it leaks along the edge. The clamp unit keeps the mould closed in the same way.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'shot',
+          title: 'One cycle: the shot',
+          teach: [
+            'One cycle, a shot, has six steps. The mould closes. The screw moves forward like a plunger and pushes the melt, the molten plastic, through the gate, a small opening, into the cavity, the part-shaped hollow (injection). It keeps pushing to pack in extra plastic as the part shrinks (holding pressure), until the gate freezes: the plastic in it sets.\n\nThe part cools while the screw turns back and doses, measures out, the next shot. The mould opens, ejector pins (steel rods) push the part out. Repeat.',
+          ],
+          why: [
+            'Plastic shrinks as it cools, and at the gate it freezes first. Until then the screw keeps pushing in melt to fill the shrinkage; after that nothing can get into or out of the cavity.',
+          ],
+          simpler: [
+            'Think of pouring a candle. The wax is hot and liquid, and as it cools it sinks and leaves a dip around the wick. If you pour in a little more, the surface stays full.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
+        {
+          id: 'force',
+          title: 'Clamp force and flash',
+          teach: [
+            'Machines are sized by clamp force in tonnes: the force holding the halves shut. The melt pushes them apart at hundreds of bar; 1 bar is about 1 kg per cm², so 400 bar on 1 cm² is 0.4 tonne.\n\nRule of thumb: typically 0.3 to 0.6 tonne per cm² of projected area, the part’s shadow seen from the press direction, depending on the plastic. Too little force and the mould opens a hair at the parting line, where the halves meet: plastic leaks out as flash, a thin fin.',
+          ],
+          why: [
+            'The melt pushes on every square centimetre of the cavity with hundreds of bar. Together that is a force that pushes the mould halves apart, and only when the clamp force is larger does the parting line stay closed.',
+          ],
+          simpler: [
+            'Think of a pan of steaming soup. A light lid is lifted by the steam and it hisses along the rim. A heavy lid stays shut. Clamp force keeps the mould shut against the pressure from the inside in the same way.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'planning',
+          title: 'Which mould on which press',
+          teach: [
+            'The mould is the expensive, part-specific bit; the machine is generic. One press runs many moulds, so a moulding shop plans with two lists: each press’s tonnage (clamp force) and size, and which moulds fit on which presses. A mould that fits only one press makes that press a bottleneck.\n\nEngineers argue about the match: a press that is too big wastes energy and costs a higher hourly rate, one too small gives flash. A good question: “Which presses is this mould approved for, and why?”',
+          ],
+          why: [
+            'A mould is made for one product and only fits presses of the right size and force. A press runs many moulds, so that list decides where an order can run and where it has to wait.',
+          ],
+          simpler: [
+            'Think of a railway station with platforms. A long train only fits some platforms. If many long trains are waiting, that platform becomes the bottleneck, even when the other platforms are empty.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'housing',
+          title: 'An ABS housing',
+          example: {
+            kind: 'worked',
+            text: 'A housing has a projected area of 15 × 20 cm = 300 cm². It is ABS, a stiff plastic used for housings, with normal walls, so the engineer uses 0.4 tonne per cm²: 300 × 0.4 = 120 tonnes.\n\nA 2-cavity mould, with two part-shaped hollows so two parts per shot, doubles the area to 600 cm², so 240 tonnes. With a margin of about 10 to 20%, the mould goes on a 280- or 300-tonne press, not on the 200-tonne press that happens to be free.',
+          },
+          film: true,
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A housing has a projected area of 15 × 20 cm = 300 cm². It is ABS, a stiff plastic used for housings, with normal walls, so the engineer uses 0.4 tonne per cm²: 300 × 0.4 = 120 tonnes.\n\nA 2-cavity mould, with two part-shaped hollows so two parts per shot, doubles the area to 600 cm², so 240 tonnes. With a margin of about 10 to 20%, the mould goes on a 280- or 300-tonne press, not on the 200-tonne press that happens to be free.',
-      },
       said: 'What engineers say: “That tool is flashing on the 200-tonner. Move it to the 300, it needs the tonnage.” (Tool is shop talk for mould; flashing means it makes flash.)',
       recall: [
         {
@@ -37,14 +97,14 @@ export default {
         },
         {
           q: 'What happens during the holding pressure phase?',
-          options: ['The screw keeps pushing to pack in plastic as the part shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
-          answer: 'The screw keeps pushing to pack in plastic as the part shrinks',
+          options: ['The screw keeps pushing as the part shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
+          answer: 'The screw keeps pushing as the part shrinks',
           why: 'Plastic shrinks as it cools; holding pressure pushes in extra melt until the gate freezes.',
         },
         {
           q: 'When does the screw dose (measure out) the next shot?',
-          options: ['After the mould opens', 'Before the mould closes', 'During injection', 'While the part cools in the mould'],
-          answer: 'While the part cools in the mould',
+          options: ['After the mould opens', 'Before the mould closes', 'During injection', 'While the part cools'],
+          answer: 'While the part cools',
           why: 'Dosing runs in parallel with cooling, so it usually adds no time to the cycle.',
         },
         {
@@ -52,6 +112,43 @@ export default {
           options: ['Burn marks', 'Flash at the parting line', 'Dents above thick sections', 'Wet granules'],
           answer: 'Flash at the parting line',
           why: 'The melt pushes the mould open a fraction and plastic squeezes out between the halves.',
+        },
+        {
+          q: 'The plastic granules are not melting properly and end up as lumps in the part. Which part of the machine do you check?',
+          options: ['The clamp unit with the tie bars', 'The injection unit: barrel and screw', 'The ejector pins in the mould', 'The fixed platen with the mould half'],
+          answer: 'The injection unit: barrel and screw',
+          why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut.',
+        },
+        {
+          q: 'A mould is released for press 4 only, and more and more orders want to run there. What do you expect?',
+          options: ['Other presses take the mould over without a release', 'The mould wears less, because one press is enough', 'Press 4 becomes a bottleneck that orders wait for', 'Press 4 gets more clamp force on its own'],
+          answer: 'Press 4 becomes a bottleneck that orders wait for',
+          why: 'Everything that only fits press 4 has to queue for that press, even when other presses stand still.',
+        },
+        {
+          q: 'A designer makes a 15 × 20 cm housing five millimetres taller, in the direction the mould opens. What happens to the projected area?',
+          options: ['The area grows with the extra height', 'The area stays the same: you look along the press direction', 'The area gets smaller because the housing is sturdier', 'The area doubles because the wall is taller'],
+          answer: 'The area stays the same: you look along the press direction',
+          why: 'The projected area is the shadow seen along the press direction. Extra height in that direction does not change the shadow.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part to its job.',
+          kind: 'match',
+          pairs: [
+            ['Barrel with screw', 'Melts and mixes the plastic'],
+            ['Mould', 'Gives the part its shape'],
+            ['Tie bars', 'Let the moving plate slide straight'],
+            ['Ejector pins', 'Push the cooled part out'],
+          ],
+          why: 'The barrel and screw melt, the mould shapes, the tie bars guide the plate and the pins push the part out.',
+        },
+        {
+          q: 'Put the steps of one shot in the right order.',
+          kind: 'order',
+          items: ['The mould closes', 'The screw injects the melt into the cavity', 'Holding pressure packs in plastic until the gate freezes', 'The mould opens and the pins eject the part'],
+          why: 'First close and fill, then holding pressure against the shrinkage, and only when the part is cool does the mould open.',
         },
       ],
       situation: {
@@ -83,29 +180,86 @@ export default {
       pre: [
         {
           q: 'While the part cools in the mould, the screw turns and slides slowly backwards. What is it doing?',
-          options: ['Cleaning the barrel', 'Melting and measuring out the plastic for the next shot', 'Releasing pressure from the mould', 'Cooling the plastic down'],
-          answer: 'Melting and measuring out the plastic for the next shot',
+          options: ['Cleaning the barrel and flushing it', 'Melting and measuring out the next shot', 'Releasing the pressure from the mould', 'Cooling the plastic down quickly'],
+          answer: 'Melting and measuring out the next shot',
           why: 'This is dosing: the turning screw melts plastic and collects it in front of its tip, and that melt pushes the screw back.',
         },
       ],
-      teach: [
-        'The screw does two jobs. Turning, it melts and conveys the plastic; sliding forward like a plunger, it injects. A typical screw is about 20 times as long as it is wide.\n\nIt has three zones. In the feed zone at the back, deep flights, the spiral ridges, pull in cold granules. In the compression zone the channel gets shallower, squeezing and shearing the plastic until it melts. The metering zone at the front makes the melt even in temperature and mix.',
-        'Most of the heat comes not from the heater bands but from friction: the screw shears the plastic as it turns. The heater bands mainly keep the barrel at temperature.\n\nDosing works like this: the screw turns, melt collects in front of its tip, and that melt pushes the screw back until it has travelled the set dosing stroke, the distance that equals one shot. Back pressure, the resistance the screw pushes against while it slides back, makes the melt denser and better mixed.',
-        'At the tip sits the check ring, a valve ring that lets melt pass forward while dosing and closes when the screw injects, so nothing flows back. A worn check ring makes the shot size vary: the cushion, the melt left in front of the screw after injection, jumps from shot to shot.\n\nDosing happens while the part cools, so the dosing time must fit inside the cooling time. If it does not, the screw sets the cycle: engineers call the press recovery-limited.',
-        'Residence time is how long the plastic stays hot in the barrel before it is injected. Estimate it as the number of shots the barrel holds times the cycle time.\n\nToo long, and heat-sensitive plastics such as flame-retardant PC or PVC degrade: black specks, yellowing, brittle parts. That happens with a small shot on a big barrel, or when the press stands still at full temperature. A good setter lowers the barrel temperatures during a long stop and purges, pushes the old melt out, before restarting.',
+      parts: [
+        {
+          id: 'zones',
+          title: 'Three zones of the screw',
+          teach: [
+            'The screw does two jobs. Turning, it melts and conveys the plastic; sliding forward like a plunger, it injects. A typical screw is about 20 times as long as it is wide.\n\nIt has three zones. In the feed zone at the back, deep flights, the spiral ridges, pull in cold granules. In the compression zone the channel gets shallower, squeezing and shearing the plastic until it melts. The metering zone at the front makes the melt even in temperature and mix.',
+          ],
+          why: [
+            'Granules first have to be pulled in, then squeezed and kneaded, and only then are they even. Each zone does one step: a deep channel pulls in, a shallower one squeezes and kneads, the last evens out.',
+          ],
+          simpler: [
+            'Think of a soft-serve ice cream machine with a turning auger. The ice cream is pushed forward, squeezed and mixed, and comes out evenly from the nozzle. The three zones of the screw work like that, but with hot plastic.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'melt',
+          title: 'Where the heat comes from',
+          teach: [
+            'Most of the heat comes not from the heater bands but from friction: the screw shears the plastic as it turns. The heater bands mainly keep the barrel at temperature.\n\nDosing works like this: the screw turns, melt collects in front of its tip, and that melt pushes the screw back until it has travelled the set dosing stroke, the distance that equals one shot. Back pressure, the resistance the screw pushes against while it slides back, makes the melt denser and better mixed.',
+          ],
+          why: [
+            'Kneading takes force and that force turns into heat, like rubbing your hands together. The plastic is sheared between the screw and the barrel wall, so most of the heat arises in the plastic itself.',
+          ],
+          simpler: [
+            'Think of rubbing your hands hard together in the cold. They get warm from the friction, without anyone heating them. The heat in the plastic comes mostly from the kneading by the screw in the same way.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'ring',
+          title: 'The check ring and dosing',
+          teach: [
+            'At the tip sits the check ring, a valve ring that lets melt pass forward while dosing and closes when the screw injects, so nothing flows back. A worn check ring makes the shot size vary: the cushion, the melt left in front of the screw after injection, jumps from shot to shot.\n\nDosing happens while the part cools, so the dosing time must fit inside the cooling time. If it does not, the screw sets the cycle: engineers call the press recovery-limited.',
+          ],
+          why: [
+            'When injecting, the screw pushes like a piston, and without a valve the melt would flow back along the flights. The ring closes under the pressure and holds the shot; a worn ring lets the shot vary.',
+          ],
+          simpler: [
+            'Think of the valve of a bicycle tyre. When you pump, the valve opens for the air. When you stop, it closes and the air stays in the tyre. The check ring lets melt through, but not back.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'dwell',
+          title: 'Residence time in the barrel',
+          teach: [
+            'Residence time is how long the plastic stays hot in the barrel before it is injected. Estimate it as the number of shots the barrel holds times the cycle time.\n\nToo long, and heat-sensitive plastics such as flame-retardant PC or PVC degrade: black specks, yellowing, brittle parts. That happens with a small shot on a big barrel, or when the press stands still at full temperature. A good setter lowers the barrel temperatures during a long stop and purges, pushes the old melt out, before restarting.',
+          ],
+          why: [
+            'Plastic that stays hot for long is broken down a little further with every minute. The more shots fit in the barrel, the longer each shot waits, and a press that stands still at temperature makes everything wait.',
+          ],
+          simpler: [
+            'Think of a pot of tea left standing. The longer the leaves sit in the water, the more bitter the tea gets. Heat-sensitive plastic also gets worse the longer it sits hot in the barrel.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'smallshot',
+          title: 'Small part, big press',
+          example: {
+            kind: 'worked',
+            text: 'A press has a barrel that holds about 600 g of melt of this plastic. The part plus its runner weighs 150 g and the cycle is 30 seconds. The barrel holds 600 / 150 = 4 shots, so a granule spends about 4 × 30 = 120 seconds, 2 minutes, hot before it is injected.\n\nNow a small 60 g part goes on the same press: 600 / 60 = 10 shots, 10 × 30 = 300 seconds, 5 minutes. If the supplier’s datasheet allows, say, 4 minutes for this grade, that small part belongs on a smaller press.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A press has a barrel that holds about 600 g of melt of this plastic. The part plus its runner weighs 150 g and the cycle is 30 seconds. The barrel holds 600 / 150 = 4 shots, so a granule spends about 4 × 30 = 120 seconds, 2 minutes, hot before it is injected.\n\nNow a small 60 g part goes on the same press: 600 / 60 = 10 shots, 10 × 30 = 300 seconds, 5 minutes. If the supplier’s datasheet allows, say, 4 minutes for this grade, that small part belongs on a smaller press.',
-      },
       said: 'What setters say: “Dosing takes eleven seconds and cooling ten. The screw is holding up the cycle, not the mould.”',
       recall: [
         {
-          q: 'A barrel holds 450 g of melt. Each shot is 90 g and the cycle is 24 seconds. Roughly how long does the plastic stay in the barrel, in seconds?',
-          number: 120,
-          tolerance: 3,
-          unit: 's',
-          why: '450 / 90 = 5 shots in the barrel; 5 × 24 s = 120 seconds.',
+          q: 'Five shots fit in the barrel and the cycle takes 24 seconds. Roughly how long does the plastic sit in the barrel before it is injected?',
+          options: ['About two minutes', 'About 24 seconds', 'About 5 seconds', 'About 20 minutes'],
+          answer: 'About two minutes',
+          why: 'Five shots times 24 seconds is 120 seconds: the plastic waits until all those shots ahead of it have been injected.',
         },
         {
           q: 'In which zone of the screw does the channel get shallower, so that the plastic is squeezed and melts?',
@@ -115,15 +269,41 @@ export default {
         },
         {
           q: 'Dosing takes 14 seconds and cooling 10 seconds. What sets the cycle?',
-          options: ['The cooling time', 'The mould opening', 'The dosing: the press is recovery-limited', 'The injection speed'],
+          options: ['The cooling time of the part in the mould', 'The opening and closing of the mould', 'The dosing: the press is recovery-limited', 'The speed at which the shot is injected'],
           answer: 'The dosing: the press is recovery-limited',
           why: 'The mould cannot open for the next shot before the screw has dosed it, so the 4 extra seconds of dosing add to the cycle.',
         },
         {
           q: 'Where does most of the heat that melts the plastic come from?',
-          options: ['Friction from the turning screw', 'The heater bands', 'The hot mould', 'The dryer'],
+          options: ['Friction from the turning screw', 'The heater bands around the barrel', 'The hot mould at the nozzle', 'The warm air from the dryer'],
           answer: 'Friction from the turning screw',
           why: 'The screw shears the plastic as it turns; the heater bands mainly hold the barrel at temperature.',
+        },
+        {
+          q: 'A data sheet gives a maximum residence time of 5 minutes. The calculated residence time is 3 minutes, but the press stands still at temperature for an hour every afternoon. What do you look at?',
+          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
+          answer: 'The standstill: the plastic then sits hot for much longer',
+          why: 'The calculation assumes a running press. During a stop the plastic sits hot and waits, so the real residence time is much longer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part of the screw to its job.',
+          kind: 'match',
+          pairs: [
+            ['Feed zone', 'Pulls the cold granules in'],
+            ['Compression zone', 'Squeezes and kneads the plastic until it melts'],
+            ['Metering zone', 'Evens out the melt'],
+            ['Check ring', 'Closes during injection so nothing flows back'],
+          ],
+          why: 'Each zone does one step, and the ring stops the melt from leaking back during injection.',
+        },
+        {
+          q: 'What makes the residence time of the plastic in the barrel longer? Select all that apply.',
+          kind: 'all',
+          options: ['A small shot in a large barrel', 'A shorter cycle time', 'A press standing still at temperature', 'A bigger shot in the same barrel', 'A faster screw'],
+          answers: ['A small shot in a large barrel', 'A press standing still at temperature'],
+          why: 'Residence time is roughly the number of shots in the barrel times the cycle time, and a press that stands still simply lets the plastic wait.',
         },
       ],
       situation: {
@@ -149,58 +329,147 @@ export default {
       id: 'eng.moulding.clamp',
       gist: 'A press must pass four checks: clamp force, shot volume, mould fit and opening stroke; a bigger press is not safer.',
       figure: 'eng.moulding.screw',
-      pictures: [
-        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'A table of the four checks before a mould goes on a press, each with its rule of thumb.' },
-        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'A table of press A against press B: clamp force, maximum shot volume and barrel utilisation.' },
-      ],
       title: 'Choosing the right press',
       pre: [
         {
           q: 'A mould needs 180 tonnes. Two presses are free: 200 t with a barrel for 120 cm³, and 250 t with a barrel for 250 cm³. The shot is 100 cm³. Which press fits better?',
-          options: ['The 200 t: closest in tonnage', 'The 250 t: the shot uses a sensible share of its barrel', 'Either: tonnage is all that counts', 'Neither: it needs 300 t'],
-          answer: 'The 250 t: the shot uses a sensible share of its barrel',
+          options: ['The 200 t: closest in tonnage', 'The 250 t: the shot fits the barrel well', 'Either: the tonnage is enough to decide', 'Neither: it needs 300 t'],
+          answer: 'The 250 t: the shot fits the barrel well',
           why: 'On the 200-tonner the shot takes 83% of the barrel, too much; on the 250-tonner 40%, right in the sweet spot.',
         },
       ],
-      teach: [
-        'Before a mould goes on a press, the process engineer checks four things: clamp force, shot volume, physical fit and opening stroke.\n\nClamp force is the projected area of all cavities plus the runner, times the mean cavity pressure: the average pressure of the melt inside the cavity. That is typically about 300 to 600 bar, or 0.3 to 0.6 tonne per cm². Easy-flowing PP sits low; thin walls, long flow paths and glass-filled PA sit high, about 0.65 tonne per cm² or more.',
-        'Shot volume is the volume of plastic per shot: all parts plus the runner. Divide it by the barrel’s maximum shot volume, which follows from the screw diameter and stroke, and you get the barrel utilisation.\n\nRule of thumb: 20 to 80%, ideally 40 to 60%. Below 20%, the plastic stays too long in the barrel and degrades. Above 80%, the screw cannot melt it evenly in time: unmelted granules, and a cycle limited by dosing. Some engineers keep 65% as their ceiling.',
-        'Then the mould must physically fit. It must pass between the tie bars, the four columns of the clamp unit. Its mould height, the thickness of the closed mould, must lie between the press’s minimum and maximum.\n\nThe opening stroke, how far the moving platen can travel, must let the part drop out or a robot reach in: a common rule of thumb is twice the part’s depth plus room for the gripper. Deep buckets need presses with a long stroke, not just more tonnes.',
-        'Bigger is not safer. An oversized press costs a higher hourly rate and more energy, and its large screw doses small shots poorly. Too much clamp force also squeezes the vents shut and wears the parting line.\n\nSo shops set the clamp force to what the mould needs plus a margin of about 10 to 20%, not to the press maximum. A good question at the list of which moulds are approved on which presses: “Which presses pass all four checks, not just the tonnage?”',
+      parts: [
+        {
+          id: 'force',
+          title: 'The clamp force of the mould',
+          teach: [
+            'Before a mould goes on a press, the process engineer checks four things: clamp force, shot volume, physical fit and opening stroke.\n\nClamp force is the projected area of all cavities plus the runner, times the mean cavity pressure: the average pressure of the melt inside the cavity. That is typically about 300 to 600 bar, or 0.3 to 0.6 tonne per cm². Easy-flowing PP sits low; thin walls, long flow paths and glass-filled PA sit high, about 0.65 tonne per cm² or more.',
+          ],
+          why: [
+            'The melt presses in each cavity at a mean pressure, and that acts on the whole projected area. More area or a higher pressure means more force trying to push the mould open, and the press holds against it.',
+          ],
+          simpler: [
+            'Think of a car tyre. The patch that touches the road carries the car: the bigger that patch and the higher the tyre pressure, the more force the tyre can carry. The force in a mould is also pressure times area.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.clamp.checks', alt: 'A table of the four checks before a mould goes on a press, each with its rule of thumb.' },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'volume',
+          title: 'The shot and the barrel',
+          teach: [
+            'Shot volume is the volume of plastic per shot: all parts plus the runner. Divide it by the barrel’s maximum shot volume, which follows from the screw diameter and stroke, and you get the barrel utilisation.\n\nRule of thumb: 20 to 80%, ideally 40 to 60%. Below 20%, the plastic stays too long in the barrel and degrades. Above 80%, the screw cannot melt it evenly in time: unmelted granules, and a cycle limited by dosing. Some engineers keep 65% as their ceiling.',
+          ],
+          why: [
+            'The plastic needs time to melt. A shot that nearly empties the barrel gives the plastic too little time and does not melt evenly; a shot that empties only a small part leaves the rest waiting hot for too long.',
+          ],
+          simpler: [
+            'Think of a washing machine. Packed full, the clothes cannot move and do not come clean. Run with only a sock in it, and you waste water and power. A shot should fill a sensible part of the barrel.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'fit',
+          title: 'Does the mould physically fit?',
+          teach: [
+            'Then the mould must physically fit. It must pass between the tie bars, the four columns of the clamp unit. Its mould height, the thickness of the closed mould, must lie between the press’s minimum and maximum.\n\nThe opening stroke, how far the moving platen can travel, must let the part drop out or a robot reach in: a common rule of thumb is twice the part’s depth plus room for the gripper. Deep buckets need presses with a long stroke, not just more tonnes.',
+          ],
+          why: [
+            'A mould is a fixed block of steel that has to go between the tie bars and close between the platens. The press cannot get thicker or thinner, and the platen has to open far enough to free the part.',
+          ],
+          simpler: [
+            'Think of a wardrobe you want to put in an alcove. It has to fit between the walls, not be too tall, and the door must still open. A mould has to fit between the tie bars and within the stroke of the press in the same way.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'bigger',
+          title: 'Bigger is not safer',
+          teach: [
+            'Bigger is not safer. An oversized press costs a higher hourly rate and more energy, and its large screw doses small shots poorly. Too much clamp force also squeezes the vents shut and wears the parting line.\n\nSo shops set the clamp force to what the mould needs plus a margin of about 10 to 20%, not to the press maximum. A good question at the list of which moulds are approved on which presses: “Which presses pass all four checks, not just the tonnage?”',
+          ],
+          why: [
+            'A big press runs a big screw and a big clamp, even for a small part. That costs more energy per hour, a big screw doses a small shot poorly, and too much force squeezes the vents shut.',
+          ],
+          simpler: [
+            'Think of a lorry delivering a small parcel. It burns a lot of fuel and blocks the road, while a small van would have done. An oversized press also costs more per hour and doses a small shot poorly.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lid',
+          title: 'A PP lid on two presses',
+          example: {
+            kind: 'faded',
+            text: 'A PP lid runs in a 2-cavity mould. Projected area is 180 cm² per part plus 20 cm² of runner: 380 cm² in total. With thin walls, the engineer assumes a mean cavity pressure of 450 bar, about 0.45 tonne per cm². Each part is 45 cm³ and the runner 10 cm³: a shot of 100 cm³.\n\nWith a 15% margin the clamp force comes to about 197 tonnes. Two presses are free, and the mould fits both for height and tie bars. Press A: 200 tonnes, maximum shot volume 120 cm³, so the shot is 83% of the barrel. Press B: 250 tonnes, maximum shot volume 250 cm³, so 40%.',
+            ask: 'Which press do you choose, and why is tonnage alone not enough?',
+            reveal: 'Press B. The tonnage is enough on both presses, but on press A the shot is above 80%: unmelted granules and a cycle that waits for dosing. On press B it is 40%, in the sweet spot. Anyone who looks at tonnage alone picks the wrong one.',
+          },
+          pictures: [
+            { id: 'eng.moulding.clamp.presses', alt: 'A table of press A against press B: clamp force, maximum shot volume and barrel utilisation.' },
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A PP lid runs in a 2-cavity mould. Projected area is 180 cm² per part plus 20 cm² of runner: 380 cm² in total. With thin walls, the engineer assumes a mean cavity pressure of 450 bar, about 0.45 tonne per cm². Each part is 45 cm³ and the runner 10 cm³: a shot of 100 cm³.\n\nTwo presses are free, and the mould fits both for height and tie bars. Press A: 200 tonnes, maximum shot volume 120 cm³. Press B: 250 tonnes, maximum shot volume 250 cm³.',
-        ask: 'Which press do you choose? Work out the clamp force with a 15% margin and the barrel utilisation on each press.',
-        reveal: 'Clamp force: 380 × 0.45 = 171 tonnes, plus 15% ≈ 197 tonnes, so both presses are strong enough. Barrel utilisation: on A 100 / 120 = 83%, above 80%; on B 100 / 250 = 40%, in the sweet spot. Press B: tonnage alone would have picked the wrong one.',
-      },
       said: 'What engineers say: “Tonnage is fine on the 200, but the shot is eighty-three percent of the barrel. Put it on the 250.”',
       recall: [
         {
-          q: 'Projected area including the runner is 600 cm². The engineer assumes a mean cavity pressure of 350 bar (0.35 tonne per cm²). What clamp force is needed before margin, in tonnes?',
-          number: 210,
-          tolerance: 3,
-          unit: 't',
-          why: '600 cm² × 0.35 t per cm² = 210 tonnes, before the 10 to 20% margin.',
+          q: 'A mould changes from easy-flowing PP to glass-filled PA, in exactly the same shape. What happens to the clamp force it needs?',
+          options: ['It stays the same: the area is the same', 'It drops, because glass fibre makes the plastic stiffer', 'It rises, because the melt needs more pressure to fill', 'It disappears once the part cools'],
+          answer: 'It rises, because the melt needs more pressure to fill',
+          why: 'A stiff, glass-filled melt needs more pressure to fill the cavity, and that pressure acts on the same area. So the clamp force rises.',
         },
         {
-          q: 'A shot of 90 cm³ runs on a press with a maximum shot volume of 300 cm³. What is the barrel utilisation, in percent?',
-          number: 30,
-          tolerance: 1,
-          unit: '%',
-          why: '90 / 300 = 0.30, so 30%: inside 20 to 80%, a little below the ideal 40 to 60%.',
+          q: 'A shot is 30% of the maximum shot volume of the press. What do you say?',
+          options: ['It is in the range, but under the ideal of 40 to 60%', 'It is too much: above 80% the plastic does not melt evenly', 'It is ideal: at 30% the screw doses best', 'It is too little: below 40% a press may not run'],
+          answer: 'It is in the range, but under the ideal of 40 to 60%',
+          why: 'The range is 20 to 80%, ideally 40 to 60%. At 30% it is allowed, but the plastic already sits hot a little longer.',
         },
         {
           q: 'What is the main risk of a shot that uses only 10% of the barrel?',
-          options: ['Flash at the parting line', 'The plastic stays too long in the barrel and degrades', 'The mould does not fit', 'The press cannot reach its clamp force'],
-          answer: 'The plastic stays too long in the barrel and degrades',
+          options: ['Flash on the parting line', 'The plastic degrades because it stays hot too long', 'The mould does not fit between the tie bars', 'The press cannot reach the clamp force of the mould'],
+          answer: 'The plastic degrades because it stays hot too long',
           why: 'With ten shots in the barrel, each granule waits ten cycles at melt temperature.',
         },
         {
           q: 'A mould needs 150 tonnes and fits a 400-tonne press. Why is that not the safe choice?',
-          options: ['A 400-tonne press cannot run below 300 tonnes', 'Higher hourly rate and energy, poor dosing of a small shot, and wear from too much force', 'The mould will certainly flash', 'Bigger presses cannot hold a small mould'],
-          answer: 'Higher hourly rate and energy, poor dosing of a small shot, and wear from too much force',
+          options: ['A 400-tonne press cannot run below 300 tonnes', 'The press costs more per hour and doses a small shot poorly', 'The mould will then flash at the parting line', 'A big press cannot hold a small mould firmly'],
+          answer: 'The press costs more per hour and doses a small shot poorly',
           why: 'An oversized press costs more per hour, doses a small shot poorly, and too much clamp force closes vents and wears the parting line.',
+        },
+        {
+          q: 'A mould reaches the clamp force on press 9, but the part is a deep bucket and the robot cannot reach in. Which check is missing?',
+          options: ['The clamp force', 'The shot volume', 'The opening stroke', 'The mould height'],
+          answer: 'The opening stroke',
+          why: 'The opening stroke is how far the platen opens. A deep bucket and a robot need a long stroke, even when the tonnage is right.',
+        },
+        {
+          q: 'A mould passes the tonnage on three presses. On press 1 the shot is 12% of the barrel, on press 2 55% and on press 3 90%. Which do you choose?',
+          options: ['Press 1: the most room in the barrel', 'Press 2: 55% is in the range, near the ideal', 'Press 3: the fuller the barrel, the more economical', 'It makes no difference: the tonnage is enough'],
+          answer: 'Press 2: 55% is in the range, near the ideal',
+          why: 'Press 1 leaves the plastic waiting too long, press 3 is above 80%. Press 2 is in the range, close to 40 to 60%.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What calls for more clamp force per cm²? Select all that apply.',
+          kind: 'all',
+          options: ['Thin walls', 'Easy-flowing PP', 'Long flow paths', 'A lower barrel utilisation', 'Glass-filled nylon (PA)'],
+          answers: ['Thin walls', 'Long flow paths', 'Glass-filled nylon (PA)'],
+          why: 'Thin walls and long flow paths need more pressure to fill, and glass-filled PA flows stiffly. Easy PP sits low.',
+        },
+        {
+          q: 'Match each check to its rule of thumb.',
+          kind: 'match',
+          pairs: [
+            ['Clamp force', 'Area times cavity pressure, plus 10 to 20% margin'],
+            ['Barrel utilisation', 'Shot divided by the maximum, ideally 40 to 60%'],
+            ['Mould height', 'Thickness of the closed mould within the range of the press'],
+            ['Opening stroke', 'Enough to let the part drop or a robot reach in'],
+          ],
+          why: 'Each check looks at something different: force, how full the barrel is, the thickness of the mould and the room to open.',
         },
       ],
       situation: {
@@ -226,51 +495,108 @@ export default {
       id: 'eng.moulding.electric',
       gist: 'All-electric presses use less energy per kg than hydraulic ones, but studies differ; measure kWh per kg on your own parts and weigh price too.',
       figure: 'eng.moulding.screw',
-      pictures: [
-        { id: 'eng.moulding.electric.types', after: 0, alt: 'A table of the hydraulic, all-electric and hybrid press and how each drives its movements.' },
-        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'The energy example in three steps: kWh saved, euros per year and the payback in years.' },
-      ],
       title: 'Hydraulic, electric and special presses',
       pre: [
         {
           q: 'A moulder replaces an old hydraulic press with an all-electric press of the same size. Which benefit is most certain?',
-          options: ['More clamp force', 'Lower energy use per kilo of plastic', 'Cheaper moulds', 'A shorter cooling time'],
+          options: ['More clamp force from the same press', 'Lower energy use per kilo of plastic', 'Cheaper moulds for the press', 'A shorter cooling time in the mould'],
           answer: 'Lower energy use per kilo of plastic',
           why: 'Electric drives only use power when an axis moves; clamp force, mould cost and cooling time depend on the mould and the plastic.',
         },
       ],
-      teach: [
-        'A hydraulic press drives every movement with oil: a pump, valves and cylinders. It is robust, gives high forces cheaply, and easily drives cylinders in the mould, for example to pull cores.\n\nAn all-electric press uses a servo motor, a precisely controlled electric motor, for every axis. It uses power only when it moves, repeats more precisely, runs quieter and leaks no oil, which is why medical moulders like it. A hybrid machine combines both, typically an electric screw with a hydraulic clamp.',
-        'Energy is compared as specific energy consumption: kWh per kg of plastic processed. Published figures differ, but the gap is large. One US study measured about 0.6 kWh/kg on a hydraulic and 0.16 on an all-electric press; an MIT analysis that included chillers and dryers found about a third less for electric.\n\nModern hydraulic presses with servo-driven pumps close part of that gap. So ask for the measured kWh per kg on your own parts, not the brochure figure.',
-        'Two-component moulding, 2K on the floor, uses two injection units on one press to mould two plastics into one part: a hard PP grip with a soft TPE layer, a rubbery plastic, for example. Often the mould turns on a rotary table between the two shots. One press replaces two moulds and an assembly step.\n\nInsert moulding places a metal part, such as a threaded brass insert or a contact pin, in the mould and moulds plastic around it, often on a vertical press where the inserts stay put.',
-        'For an investment, a manufacturing engineer weighs more than energy. Electric presses cost more to buy, and for very large presses hydraulic and hybrid designs are still common. 2K and insert moulding remove assembly, but need more complex moulds, automation and longer approvals.\n\nQuestions that make you credible: “What is our measured kWh per kg today?”, “What would better repeatability save us in scrap?” and “Which of our moulds need hydraulic core pulls?”',
+      parts: [
+        {
+          id: 'drives',
+          title: 'Hydraulic, electric or hybrid',
+          teach: [
+            'A hydraulic press drives every movement with oil: a pump, valves and cylinders. It is robust, gives high forces cheaply, and easily drives cylinders in the mould, for example to pull cores.\n\nAn all-electric press uses a servo motor, a precisely controlled electric motor, for every axis. It uses power only when it moves, repeats more precisely, runs quieter and leaks no oil, which is why medical moulders like it. A hybrid machine combines both, typically an electric screw with a hydraulic clamp.',
+          ],
+          why: [
+            'A hydraulic press has a pump push oil through pipes and cylinders, which can leak and heat up. A servo motor on each axis only uses power while it moves and controls that movement accurately, without oil.',
+          ],
+          simpler: [
+            'Think of a lamp with a motion sensor. An ordinary lamp burns all day, while this lamp only burns when someone walks by. An all-electric press also only uses power when an axis moves, while a hydraulic press keeps the pump running.',
+          ],
+          pictures: [
+            { id: 'eng.moulding.electric.types', alt: 'A table of the hydraulic, all-electric and hybrid press and how each drives its movements.' },
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'energy',
+          title: 'Energy per kilo of plastic',
+          teach: [
+            'Energy is compared as specific energy consumption: kWh per kg of plastic processed. Published figures differ, but the gap is large. One US study measured about 0.6 kWh/kg on a hydraulic and 0.16 on an all-electric press; an MIT analysis that included chillers and dryers found about a third less for electric.\n\nModern hydraulic presses with servo-driven pumps close part of that gap. So ask for the measured kWh per kg on your own parts, not the brochure figure.',
+          ],
+          why: [
+            'An ordinary hydraulic pump keeps running and pushes oil around even when little moves, and that loss turns into heat. A servo motor only uses power while it moves, so the difference is mostly in the pauses of the cycle.',
+          ],
+          simpler: [
+            'Think of an induction hob. It only heats the pan, while a gas burner also warms the air around it. Compare both per litre of boiled water and you see the difference. That is how you compare presses per kilo of plastic.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'multi',
+          title: '2K and overmoulding',
+          teach: [
+            'Two-component moulding, 2K on the floor, uses two injection units on one press to mould two plastics into one part: a hard PP grip with a soft TPE layer, a rubbery plastic, for example. Often the mould turns on a rotary table between the two shots. One press replaces two moulds and an assembly step.\n\nInsert moulding places a metal part, such as a threaded brass insert or a contact pin, in the mould and moulds plastic around it, often on a vertical press where the inserts stay put.',
+          ],
+          why: [
+            'The second plastic is injected against the first while that is still warm, and bonds to it. A rotary table or slide brings the first part to the second cavity; in overmoulding the metal part is already in the mould.',
+          ],
+          simpler: [
+            'Think of an ice lolly. The stick lies in the mould first and the juice freezes around it, so the stick stays put. In overmoulding a metal part lies in the mould and the plastic is injected around it.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'invest',
+          title: 'More than energy alone',
+          teach: [
+            'For an investment, a manufacturing engineer weighs more than energy. Electric presses cost more to buy, and for very large presses hydraulic and hybrid designs are still common. 2K and insert moulding remove assembly, but need more complex moulds, automation and longer approvals.\n\nQuestions that make you credible: “What is our measured kWh per kg today?”, “What would better repeatability save us in scrap?” and “Which of our moulds need hydraulic core pulls?”',
+          ],
+          why: [
+            'Every gain has a price elsewhere. What the electric press saves in energy is set against a higher purchase price, and what 2K saves in assembly against a more expensive mould and more release work.',
+          ],
+          simpler: [
+            'Think of solar panels on a roof. They cost a lot to buy and then save on electricity. Whether they pay back depends on more than the price of power, such as how much sun really arrives.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'payback',
+          title: 'Press making 30 kilos an hour',
+          example: {
+            kind: 'faded',
+            text: 'A press makes 30 kg of parts per hour and runs 6,000 hours a year: 180,000 kg. Assume the old hydraulic press uses 0.6 kWh per kg and a new all-electric one 0.3 kWh per kg, a cautious saving next to the published studies. Assume electricity at €0.20 per kWh and €40,000 extra purchase price for the electric press.\n\nThat gives a payback of about 3.7 years on energy alone.',
+            ask: 'Is that payback reason enough to buy the electric press, and what else do you ask?',
+            reveal: 'Saving: 0.3 kWh per kg × 180,000 kg = 54,000 kWh, × €0.20 = €10,800 a year. Payback: 40,000 / 10,800 ≈ 3.7 years. Respectable but not decisive: precision, scrap and cleanliness often tip the decision. Also ask whether that 0.3 kWh per kg was measured on our own parts, and which moulds need hydraulic core pulls.',
+          },
+          pictures: [
+            { id: 'eng.moulding.electric.payback', alt: 'The energy example in three steps: kWh saved, euros per year and the payback in years.' },
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A press makes 30 kg of parts per hour and runs 6,000 hours a year: 180,000 kg. Assume the old hydraulic press uses 0.6 kWh per kg and a new all-electric one 0.3 kWh per kg, a cautious saving next to the published studies. Assume electricity at €0.20 per kWh and €40,000 extra purchase price for the electric press.',
-        ask: 'How much energy and money does the electric press save per year, and what is the payback on energy alone?',
-        reveal: 'Saving: 0.3 kWh per kg × 180,000 kg = 54,000 kWh, × €0.20 = €10,800 a year. Payback: 40,000 / 10,800 ≈ 3.7 years. Respectable but not decisive, so precision, scrap and cleanliness often tip the decision.',
-      },
       said: 'What engineers say: “The electric pays back on energy in under four years, and the shot weight is rock steady.”',
       recall: [
         {
-          q: 'A moulder processes 100,000 kg a year. An electric press would save 0.25 kWh per kg. How many kWh a year is that?',
-          number: 25000,
-          tolerance: 100,
-          unit: 'kWh',
-          why: '0.25 kWh per kg × 100,000 kg = 25,000 kWh a year.',
+          q: 'A moulder wants to compare two presses fairly on energy. Which measure is most useful?',
+          options: ['The connected power of the press on the rating plate', 'The supplier’s brochure figure for the saving', 'The measured kWh per kg of plastic on our own parts', 'The clamp force in tonnes per kW'],
+          answer: 'The measured kWh per kg of plastic on our own parts',
+          why: 'Energy per kilo of plastic, measured on your parts and cycles, is the fair comparison. A rating plate and a brochure say nothing about what the press really uses.',
         },
         {
-          q: 'Energy savings are €8,000 a year and the electric press costs €32,000 more. What is the payback on energy alone, in years?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'years',
-          why: '32,000 / 8,000 = 4 years.',
+          q: 'A moulder wants to make the business case for an electric press solid. Which question helps most?',
+          options: ['What is our measured kWh per kg, and what does it save in scrap?', 'Which supplier has the nicest brochure?', 'How fast can the press open and close without a part?', 'How many presses in the country are already electric?'],
+          answer: 'What is our measured kWh per kg, and what does it save in scrap?',
+          why: 'A case stands or falls with your own measurements: kWh per kg today, and what better repeatability saves in scrap. Brochure figures assume a different part.',
         },
         {
           q: 'Which part is a typical job for two-component moulding?',
-          options: ['A toothbrush with a hard handle and a soft rubbery grip', 'A PP crate in one colour', 'A clear PC lens', 'A glass-filled nylon bracket'],
-          answer: 'A toothbrush with a hard handle and a soft rubbery grip',
+          options: ['A single-colour PP crate with a lid', 'A toothbrush with a soft grip', 'A clear PC lens for a lamp', 'A glass-filled nylon motor bracket'],
+          answer: 'A toothbrush with a soft grip',
           why: '2K moulds two plastics into one part in one press, here hard and soft.',
         },
         {
@@ -278,6 +604,31 @@ export default {
           options: ['They are cheaper to buy', 'No oil, clean and very repeatable', 'They have more clamp force', 'They need no cooling water'],
           answer: 'No oil, clean and very repeatable',
           why: 'No hydraulic oil means no leaks in a clean area, and servo drives repeat every movement precisely.',
+        },
+        {
+          q: 'The energy payback of an electric press is 3.7 years at 6,000 running hours a year. What happens if the press only runs 3,000 hours a year?',
+          options: ['The payback becomes about twice as long', 'The payback stays the same, because the extra price does not change', 'The payback becomes shorter, because the press uses less', 'The payback becomes about half as long'],
+          answer: 'The payback becomes about twice as long',
+          why: 'With half the running hours the yearly saving is also half, while the extra price stays the same. So the payback becomes about twice as long.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each machine to its trait.',
+          kind: 'match',
+          pairs: [
+            ['Hydraulic press', 'Oil, pumps and valves: cheap high force'],
+            ['All-electric press', 'A servo motor per axis, power only while moving'],
+            ['Hybrid press', 'Electric screw with a hydraulic clamp'],
+            ['2K press', 'Two injection units for two plastics in one part'],
+          ],
+          why: 'Each press drives its movements differently, and the 2K press has a second injection unit.',
+        },
+        {
+          q: 'Put the steps of overmoulding in the right order.',
+          kind: 'order',
+          items: ['Place the metal part in the open mould', 'Close the mould', 'Inject the plastic around the metal part', 'Take out the cooled part'],
+          why: 'The metal part has to be in place first, then the mould closes and only then is the plastic injected around it.',
         },
       ],
       situation: {
