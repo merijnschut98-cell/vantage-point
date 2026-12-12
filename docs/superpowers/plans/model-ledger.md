@@ -590,4 +590,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | eng.gridops whys and simpler texts | sonnet | 52 | 24 min | 356k | 80 whys and simpler texts, 10 pointers, ~22 keys, 9 off-topic distractors, 6 repeated questions; review started |
 | 2026-12-12 | Review eng.gridops whys and simpler | sonnet | 70 | 13 min | 264k | FIXED: reversed auction picture, 4 duplicate subjects, unsourced CSC/Enexis claims softened, repeated pre replaced; €55 key confirmed |
 | 2026-12-12 | pm.stuck as micro lessons | sonnet | 108 | 43 min | 275k | DONE: 16 lessons split (4-5 parts), 80 whys and simpler per language, pointers glossed, facts hedged |
-| 2026-12-12 | Review pm.stuck micro lessons | sonnet | ? | ? | ? | FIXED: reversed laundry picture, many repeated subjects, number words, grammar, bank near-copies, key lengths; facts confirmed |
+| 2026-12-12 | Review pm.stuck micro lessons | sonnet | 50 | 12 min | 294k | FIXED: reversed laundry picture, many repeated subjects, number words, grammar, bank near-copies, key lengths; facts confirmed |
