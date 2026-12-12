@@ -3012,17 +3012,94 @@ export default {
           "why": "Completed milestones with evidence are checkable; percentages and effort are not."
         }
       ],
-      "teach": [
-        "Outside your field you can’t look at the work and judge how far along it is. So measure progress by things that are either done or not done, with evidence you can see.\n\nA milestone is a point in the project where a clear result has to exist: “interface tested with real orders”, “switchgear energised”. It’s a yes-or-no, not a percentage.",
-        "Percent complete, the share of work said to be finished, is the weakest measure outside your field: it’s an opinion, and it tends to stall near 90%. Budget spent tells you about money, not progress.\n\nCount finished milestones instead, and only count a milestone when its evidence exists: a signed test report, a demo, an approved drawing.",
-        "Acceptance criteria are the conditions a result must meet to count as accepted, written before the work starts. “The label prints in under 3 seconds and all 12 fields match the order.” Agree them with the expert and the user, so “done” isn’t argued about later.\n\nThe definition of done is the shared quality standard that work must meet to count as finished, such as tested, documented, reviewed. It comes from the Scrum Guide; most teams keep it as a short checklist, and it works on any project.",
-        "In automation and electrical projects, two formal milestones are common. The factory acceptance test (FAT) is the test of a machine at the supplier’s site before shipping. The site acceptance test (SAT) is the test after installation at the client.\n\nA FAT passed with a list of open points is common; make sure the list has owners and dates before you ship.",
-        "Demos are your best progress meter: regular, short, with real data. A two-weekly demo shows more than ten status reports.\n\nA typical failure: milestones so far apart that nothing can be checked for months. A rough rule many project leaders use is a checkable result at least every two to four weeks. A sharp question: “What will you be able to show me in two weeks?”"
+      "parts": [
+        {
+          "id": "milestone",
+          "title": "Milestones: yes or no",
+          "teach": [
+            "Outside your field you can’t look at the work and judge how far along it is. So measure progress by things that are either done or not done, with evidence you can see.\n\nA milestone is a point in the project where a clear result has to exist: “interface tested with real orders”, “switchgear energised”. It’s a yes-or-no, not a percentage."
+          ],
+          "why": [
+            "A percentage is a feeling, whereas a milestone is a state that either exists or does not. When you cannot see the work, only yes-or-no results with evidence are something you can check yourself."
+          ],
+          "simpler": [
+            "Think of climbing a ladder. You are on a rung or you are not. Saying you are well on your way tells little, but standing on the roof can be seen by everybody."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "percent",
+          "title": "Percent complete is an opinion",
+          "teach": [
+            "Percent complete, the share of work said to be finished, is the weakest measure outside your field: it’s an opinion, and it tends to stall near 90%. Budget spent tells you about money, not progress.\n\nCount finished milestones instead, and only count a milestone when its evidence exists: a signed test report, a demo, an approved drawing."
+          ],
+          "why": [
+            "Effort and progress are different: hours can be spent without a result. Work also stalls near the end because the hard last part is underestimated, so a percentage flatters, while a signed report shows what really exists."
+          ],
+          "simpler": [
+            "Think of a hiker who says “nearly at the top” for an hour. Effort is easy to report, and the last stretch is steep and slow. A photo from the summit cross shows where they really are."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "criteria",
+          "title": "Acceptance criteria and done",
+          "teach": [
+            "Acceptance criteria are the conditions a result must meet to count as accepted, written before the work starts. “The label prints in under 3 seconds and all 12 fields match the order.” Agree them with the expert and the user, so “done” isn’t argued about later.\n\nThe definition of done is the shared quality standard that work must meet to count as finished, such as tested, documented, reviewed. It comes from the Scrum Guide; most teams keep it as a short checklist, and it works on any project."
+          ],
+          "why": [
+            "If “done” is agreed before the work starts, nobody can redefine it afterwards to fit what was built. Written criteria turn a dispute about opinions into a check against a list."
+          ],
+          "simpler": [
+            "Think of a baking contest with a rule sheet agreed beforehand: risen, cooked through, decorated. When it is time to judge, nobody can argue about what “done” means."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "fat",
+          "title": "FAT and SAT",
+          "teach": [
+            "In automation and electrical projects, two formal milestones are common. The factory acceptance test (FAT) is the test of a machine at the supplier’s site before shipping. The site acceptance test (SAT) is the test after installation at the client.\n\nA FAT passed with a list of open points is common; make sure the list has owners and dates before you ship."
+          ],
+          "why": [
+            "Problems found at the supplier cost little to fix, while the same problems on site cost shipping, rework and delay. A separate test after installation shows whether the machine works in its real setting."
+          ],
+          "simpler": [
+            "Think of a sofa you try out in the shop before it is delivered. Problems found there are cheap to solve. A check in your own living room shows whether it fits the stairs and the room."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "demo",
+          "title": "Demos as your progress meter",
+          "teach": [
+            "Demos are your best progress meter: regular, short, with real data. A two-weekly demo shows more than ten status reports.\n\nA typical failure: milestones so far apart that nothing can be checked for months. A rough rule many project leaders use is a checkable result at least every two to four weeks. A sharp question: “What will you be able to show me in two weeks?”"
+          ],
+          "why": [
+            "A working demo with real data shows that the parts fit together, and the short gap between demos means a problem surfaces within weeks, not at the end. Reports can describe progress that is not there."
+          ],
+          "simpler": [
+            "Think of a chef who sends a small plate to the owner every fortnight instead of describing the menu. Tasting shows more than any description, and a bad sauce is found early."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "MES project. The supplier reports “70% complete”. You rebuild the progress view.\n\nStep 1: list the milestones with the supplier: 1 design approved, 2 test environment running, 3 master data loaded, 4 interface tested with real orders, 5 operator screens accepted, 6 go-live rehearsal passed.\nStep 2: for each, the evidence: signed design, a demo, a data check, a test report, user sign-off, a rehearsal report.\nStep 3: count what has evidence: 1 and 2 only. Milestone 3 is “almost done” without a check.\nStep 4: report 2 of 6 with evidence, the third due in two weeks.\n\nThe “70%” was effort spent. Two of six is what you can prove."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "MES project. The supplier reports “70% complete”. You rebuild the progress view.\n\nStep 1: list the milestones with the supplier: 1 design approved, 2 test environment running, 3 master data loaded, 4 interface tested with real orders, 5 operator screens accepted, 6 go-live rehearsal passed.\nStep 2: for each, the evidence: signed design, a demo, a data check, a test report, user sign-off, a rehearsal report.\nStep 3: count what has evidence: 1 and 2 only. Milestone 3 is “almost done” without a check.\nStep 4: report 2 of 6 with evidence, the third due in two weeks.\n\nThe “70%” was effort spent. Two of six is what you can prove."
-      },
       "said": "What you hear in projects: “We’re at 70%.” The better question: “70% of what, and what can you show me?”",
       "recall": [
         {
@@ -3064,6 +3141,53 @@ export default {
           "tolerance": 0.5,
           "unit": "milestones",
           "why": "Only milestones with evidence count; the other 2 are claims until checked."
+        },
+        {
+          "q": "Which of these is a good milestone for an interface project?",
+          "options": [
+            "The team has put in extra hours on the interface",
+            "The interface has been tested with real orders, and the report is signed",
+            "The interface work is about three quarters complete",
+            "The supplier feels good about the interface"
+          ],
+          "answer": "The interface has been tested with real orders, and the report is signed",
+          "why": "A milestone is a yes-or-no result with evidence you can see; hours, percentages and feelings are not."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Milestone",
+              "A point where a clear result has to exist"
+            ],
+            [
+              "Acceptance criteria",
+              "Conditions a result must meet, written before the work"
+            ],
+            [
+              "Definition of done",
+              "A shared quality standard work must meet to count as finished"
+            ],
+            [
+              "Factory acceptance test",
+              "A test of the machine at the supplier before shipping"
+            ]
+          ],
+          "why": "Each term helps you decide, with evidence, whether something is really done."
+        },
+        {
+          "q": "Put these steps of a robot-cell project in order, from earliest to latest.",
+          "kind": "order",
+          "items": [
+            "Acceptance criteria agreed with the user",
+            "Factory acceptance test at the supplier",
+            "Shipping to the client",
+            "Site acceptance test after installation"
+          ],
+          "why": "The criteria come before the work, the factory test before shipping, and the site test after installation."
         }
       ],
       "situation": {
@@ -3129,17 +3253,94 @@ export default {
           "why": "If a decision can be undone at low cost, waiting for certainty usually costs more than being a bit wrong."
         }
       ],
-      "teach": [
-        "Outside your field you will rarely have certainty. The skill is deciding well with what you have, and knowing when it isn’t your decision to make.\n\nFirst ask: is it a reversible decision, one you can undo at low cost, or not? Jeff Bezos (shareholder letter for 2015, published in 2016) called irreversible ones one-way doors: walk through and you can’t come back. Reversible ones are two-way doors.",
-        "For two-way doors, decide fairly fast and learn. In his letter for 2016 he suggested most decisions can be made with around 70% of the information you’d like; wait for 90% and you’re usually too slow. A rule of thumb, not a law.\n\nFor one-way doors, such as ordering switchgear with a long lead time (the time from order to delivery) or shutting down the old system, slow down: more evidence, a second opinion, the sponsor deciding.",
-        "Escalation is taking a decision or problem to someone with more authority because it is beyond yours. It is not failure; it is the system working. Escalate when it’s outside your mandate, when experts are stuck, or when the goal, budget or date is at risk.\n\nEscalate early, with options, not just a problem: “Here are two options, what each costs, and my recommendation.”",
-        "A decision memo makes this concrete: one page with the question, the options, the criteria, the expert advice, your recommendation and the deadline. It forces you to translate the technical part into consequences.\n\nThen communicate the decision clearly and without apology. Jeffrey Pfeffer’s 7 Rules of Power apply here: show up in powerful fashion, state it calmly and firmly, and don’t undercut it with “sorry, maybe”.",
-        "Typical failures: escalating too late, when there are no options left; escalating without a recommendation, so the sponsor has to do your thinking; and revisiting decisions every week.\n\nA sharp question for any stuck decision: “If we can’t undo this, who should decide it, and by when? If we can, what’s the cost of waiting another week?”"
+      "parts": [
+        {
+          "id": "doors",
+          "title": "One-way and two-way doors",
+          "teach": [
+            "Outside your field you will rarely have certainty. The skill is deciding well with what you have, and knowing when it isn’t your decision to make.\n\nFirst ask: is it a reversible decision, one you can undo at low cost, or not? Jeff Bezos (shareholder letter for 2015, published in 2016) called irreversible ones one-way doors: walk through and you can’t come back. Reversible ones are two-way doors."
+          ],
+          "why": [
+            "The cost of a wrong decision depends on whether it can be undone. A reversible choice is cheap to correct, so waiting costs more than a mistake; an irreversible one locks you in and justifies waiting for evidence."
+          ],
+          "simpler": [
+            "Think of trying on a jacket in a shop versus ordering a tailored suit. You can take the jacket back; cut cloth cannot be uncut. The more you can undo, the less sure you need to be."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "speed",
+          "title": "Decide fast on two-way doors",
+          "teach": [
+            "For two-way doors, decide fairly fast and learn. In his letter for 2016 he suggested most decisions can be made with around 70% of the information you’d like; wait for 90% and you’re usually too slow. A rule of thumb, not a law.\n\nFor one-way doors, such as ordering switchgear with a long lead time (the time from order to delivery) or shutting down the old system, slow down: more evidence, a second opinion, the sponsor deciding."
+          ],
+          "why": [
+            "Waiting for near-certainty lets the opportunity pass and the team stall. For a two-way door, acting teaches more than waiting, while a one-way door needs evidence and the right person deciding."
+          ],
+          "simpler": [
+            "Think of buying cheese at a market. You taste a slice and decide in a moment, because a poor choice costs little. Ordering a custom-made staircase is different: there you measure, ask more and ask the right person."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "escalate",
+          "title": "Escalate early with options",
+          "teach": [
+            "Escalation is taking a decision or problem to someone with more authority because it is beyond yours. It is not failure; it is the system working. Escalate when it’s outside your mandate, when experts are stuck, or when the goal, budget or date is at risk.\n\nEscalate early, with options, not just a problem: “Here are two options, what each costs, and my recommendation.”"
+          ],
+          "why": [
+            "People with more authority can free money, time or priorities that you cannot. Arriving early with options leaves room to choose; arriving late leaves only the problem, because the options are gone."
+          ],
+          "simpler": [
+            "Think of an airline pilot who tells the control tower about a storm ahead while other routes are still free. The tower can redirect planes in time. A message after the storm arrives finds no routes left."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "memo",
+          "title": "The decision memo",
+          "teach": [
+            "A decision memo makes this concrete: one page with the question, the options, the criteria, the expert advice, your recommendation and the deadline. It forces you to translate the technical part into consequences.\n\nThen communicate the decision clearly and without apology. Jeffrey Pfeffer, a Stanford professor who writes about power, argues that people read confidence as competence: state it calmly and firmly, and don’t undercut it with “sorry, maybe”."
+          ],
+          "why": [
+            "Forcing the technical story into a question, options, criteria and a recommendation makes you translate it into consequences. The sponsor can decide in minutes, and a record exists of what was chosen."
+          ],
+          "simpler": [
+            "Think of the flyer for a village fair: where, when, what to bring, who to call. Everybody decides in seconds. A flyer that retells the whole planning history goes in the bin."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Failures and a sharp question",
+          "teach": [
+            "Typical failures: escalating too late, when there are no options left; escalating without a recommendation, so the sponsor has to do your thinking; and revisiting decisions every week.\n\nA sharp question for any stuck decision: “If we can’t undo this, who should decide it, and by when? If we can, what’s the cost of waiting another week?”"
+          ],
+          "why": [
+            "Late escalation, no recommendation and endless reopening all push the cost of the decision onto someone else or onto the schedule. Asking who decides, and what another week costs, brings that cost into view."
+          ],
+          "simpler": [
+            "Think of a club committee that postpones choosing the new pitch at every meeting. By spring the field has been given to somebody else. Asking who decides, by when, and what waiting costs closes the matter."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Grid project. The switchgear has a 26-week lead time, the time from order to delivery. The final load figures of the factory won’t be known for 4 more weeks. If you wait, energising slips by about a month.\n\nStep 1, door type: ordering is a one-way door; cancelling costs a lot.\nStep 2, ask the expert: “Would the final load figures change the switchgear?” Grid engineer: “Only if the load goes up by more than 30%.”\nStep 3, ask the factory: “How likely is that?” “Very unlikely.”\nStep 4, decision memo to the sponsor: order now with the current sizing, risk named; or wait 4 weeks and slip a month. Recommendation: order now.\nStep 5, the sponsor decides; you record and announce it plainly."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Grid project. The switchgear has a 26-week lead time, the time from order to delivery. The final load figures of the factory won’t be known for 4 more weeks. If you wait, energising slips by about a month.\n\nStep 1, door type: ordering is a one-way door; cancelling costs a lot.\nStep 2, ask the expert: “Would the final load figures change the switchgear?” Grid engineer: “Only if the load goes up by more than 30%.”\nStep 3, ask the factory: “How likely is that?” “Very unlikely.”\nStep 4, decision memo to the sponsor: order now with the current sizing, risk named; or wait 4 weeks and slip a month. Recommendation: order now.\nStep 5, the sponsor decides; you record and announce it plainly."
-      },
       "said": "What you hear in projects: “Let’s wait until we know more.” Sometimes wise. Often expensive.",
       "recall": [
         {
@@ -3176,7 +3377,7 @@ export default {
           "why": "Early keeps options open; a recommendation saves the sponsor’s thinking time."
         },
         {
-          "q": "Which advice about communicating a decision fits Pfeffer’s 7 Rules of Power?",
+          "q": "Which advice about communicating a decision fits Pfeffer’s view that people read confidence as competence?",
           "options": [
             "Start with an apology so people don’t feel overruled",
             "State it calmly and firmly, without undercutting it",
@@ -3184,7 +3385,61 @@ export default {
             "Let the expert announce it"
           ],
           "answer": "State it calmly and firmly, without undercutting it",
-          "why": "Showing up in powerful fashion: hedging and apologising weaken a decision that has been properly made."
+          "why": "Hedging and apologising weaken a decision that has been properly made."
+        },
+        {
+          "q": "Which message is the best way to escalate a late cable delivery to the sponsor?",
+          "options": [
+            "The supplier is late and I would like your help with it",
+            "Can we find a moment next week to discuss the supplier?",
+            "The supplier is late: air freight or a month’s delay, and I recommend air freight",
+            "The supplier is late, which worries me about the date"
+          ],
+          "answer": "The supplier is late: air freight or a month’s delay, and I recommend air freight",
+          "why": "Escalating early with options and a recommendation lets the sponsor decide quickly instead of doing your thinking."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Reversible decision",
+              "One you can undo at low cost"
+            ],
+            [
+              "One-way door",
+              "An irreversible decision, hard to undo"
+            ],
+            [
+              "Escalation",
+              "Taking a decision to someone with more authority"
+            ],
+            [
+              "Decision memo",
+              "A page with the question, options, advice and deadline"
+            ]
+          ],
+          "why": "The four terms are the steps from judging how reversible a choice is to getting it decided."
+        },
+        {
+          "q": "Which of these belong in a decision memo? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The question to decide",
+            "The options with their costs",
+            "A full history of the technical discussion",
+            "Your recommendation",
+            "The deadline for the decision"
+          ],
+          "answers": [
+            "The question to decide",
+            "The options with their costs",
+            "Your recommendation",
+            "The deadline for the decision"
+          ],
+          "why": "The memo holds the question, the options, the advice, your recommendation and the deadline. A full history makes it long and hides the decision."
         }
       ],
       "situation": {
@@ -3250,19 +3505,96 @@ export default {
           "why": "Senior people want the point first; the background comes if they ask for it."
         }
       ],
-      "teach": [
-        "A stakeholder is anyone who affects or is affected by the project: the sponsor, the factory director, the operators, the grid operator, the supplier. Outside your field, you are often the only person who speaks to all of them, so you are the translator.\n\nEach group needs the same facts in its own language: the director in money and dates, operators in what changes on their shift, experts in technical terms.",
-        "The pyramid principle, from Barbara Minto (The Pyramid Principle, 1987, written from her work at McKinsey), says: start with the conclusion, then the main reasons, then the detail. Senior people read the first two lines and decide whether to read on.\n\nFor a decision or bad news: what happened, what it means for them, what we’re doing, what we need from them. Four sentences, then stop.",
-        "How you say it matters as much as what. Jeffrey Pfeffer’s 7 Rules of Power (2022) argue that people judge competence partly from how confident you appear. For you that means: announce a decision plainly, stand straight, don’t over-explain, and don’t apologise for a decision that was made properly.\n\nIt doesn’t mean pretending: confidence is about how you speak, honesty is about what you say.",
-        "Use a hedge, a phrase that shows how certain you are, deliberately. “We expect” versus “we will” is useful precision. Hedging every sentence (“maybe”, “I think”, “sort of”) makes you sound unsure even about what you know.\n\nRule: hedge the forecast, not the facts. “The cable is laid and tested. We expect energising in week 42.”",
-        "Typical failures: forwarding the expert’s email with “see below”; giving the director the full technical story; telling operators last. Another: good news to everyone, bad news only when asked.\n\nA sharp check before you send anything: “If he reads only the first two lines, does he know what he needs to know and what I need from him?”"
+      "parts": [
+        {
+          "id": "translator",
+          "title": "You are the translator",
+          "teach": [
+            "A stakeholder is anyone who affects or is affected by the project: the sponsor, the factory director, the operators, the grid operator, the supplier. Outside your field, you are often the only person who speaks to all of them, so you are the translator.\n\nEach group needs the same facts in its own language: the director in money and dates, operators in what changes on their shift, experts in technical terms."
+          ],
+          "why": [
+            "Each group decides differently with different information: money and dates for the director, shifts for operators, detail for experts. As the only one who speaks to all, you decide whether the same facts reach each in a usable form."
+          ],
+          "simpler": [
+            "Think of a tour guide who speaks to visitors from many countries. The facts about the castle stay the same, but the guide tells the children a story, the historians the dates and the tired visitors where the café is."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pyramid",
+          "title": "Conclusion first",
+          "teach": [
+            "The pyramid principle, from Barbara Minto (The Pyramid Principle, 1987, written from her work at McKinsey), says: start with the conclusion, then the main reasons, then the detail. Senior people read the first two lines and decide whether to read on.\n\nFor a decision or bad news: what happened, what it means for them, what we’re doing, what we need from them. Four sentences, then stop."
+          ],
+          "why": [
+            "Busy readers decide from the first lines whether to read on, so the conclusion must come first. Reasons and detail then support what they already know instead of hiding it."
+          ],
+          "simpler": [
+            "Think of a newspaper front page. The headline gives the news, the opening paragraph the main reasons and the rest the detail. A busy reader who stops after the headline still knows what happened."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "confidence",
+          "title": "Sound confident, stay honest",
+          "teach": [
+            "How you say it matters as much as what. Jeffrey Pfeffer’s 7 Rules of Power (2022) argue that people judge competence partly from how confident you appear. For you that means: announce a decision plainly, stand straight, don’t over-explain, and don’t apologise for a decision that was made properly.\n\nIt doesn’t mean pretending: confidence is about how you speak, honesty is about what you say."
+          ],
+          "why": [
+            "People judge competence partly from how sure you sound, and apologising for a sound decision invites doubt. Sounding confident about a decision you made properly is not bluffing, as long as the content is true."
+          ],
+          "simpler": [
+            "Think of a station announcer who reports a delay calmly and clearly. Passengers feel looked after. An announcer who stammers and keeps apologising makes everybody nervous, though the delay is the same."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "hedge",
+          "title": "Hedge the forecast, not facts",
+          "teach": [
+            "Use a hedge, a phrase that shows how certain you are, deliberately. “We expect” versus “we will” is useful precision. Hedging every sentence (“maybe”, “I think”, “sort of”) makes you sound unsure even about what you know.\n\nRule: hedge the forecast, not the facts. “The cable is laid and tested. We expect energising in week 42.”"
+          ],
+          "why": [
+            "A hedge on facts makes you sound unsure about what you know, while a hedge on a forecast tells the truth about what nobody can know yet. Keeping the two apart protects both credibility and honesty."
+          ],
+          "simpler": [
+            "Think of a weather presenter who says “rain is likely tomorrow” and “it is raining now”. The forecast is hedged and the fact is plain. A presenter who hedged both would sound lost."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Failures and a quick check",
+          "teach": [
+            "Typical failures: forwarding the expert’s email with “see below”; giving the director the full technical story; telling operators last. Another: good news to everyone, bad news only when asked.\n\nA sharp check before you send anything: “If he reads only the first two lines, does he know what he needs to know and what I need from him?”"
+          ],
+          "why": [
+            "Forwarding raw expert emails passes the translation work on to the reader, and telling people late or only when asked loses trust. Checking the first two lines forces you to put the reader’s needs first."
+          ],
+          "simpler": [
+            "Think of a friend who forwards you a long insurance letter with the words “see below”. You must do all the reading and thinking. A friend who writes “the claim is accepted, send the bank number by Friday” saves you the trouble."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Robot cell project. The FAT at the supplier showed the cell reaches 10 boxes per minute, not the 12 in the contract. The supplier says a gripper change will fix it in three weeks, delaying shipping. You must inform the factory director, the line operators and the client’s sponsor.\n\nA draft to the director starts: “Last week we attended the factory acceptance test, where several measurements were taken under different conditions…”",
+            "ask": "How would you rewrite the opening for the director, and what would you tell the operators?",
+            "reveal": "Director, conclusion first: “The robot cell ships three weeks later, on 12 May, because it reached 10 of the 12 boxes per minute at the test. The supplier fixes the gripper at its own cost. Line 3 keeps its manual stacking until then. I need nothing from you; I’ll confirm the new date on 20 April.”\n\nOperators, at the shift start, in their terms: “The robot comes three weeks later. Until then nothing changes for you; the training moves to the week of 12 May.”"
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Robot cell project. The FAT at the supplier showed the cell reaches 10 boxes per minute, not the 12 in the contract. The supplier says a gripper change will fix it in three weeks, delaying shipping. You must inform the factory director, the line operators and the client’s sponsor.\n\nA draft to the director starts: “Last week we attended the factory acceptance test, where several measurements were taken under different conditions…”",
-        "ask": "How would you rewrite the opening for the director, and what would you tell the operators?",
-        "reveal": "Director, conclusion first: “The robot cell ships three weeks later, on 12 May, because it reached 10 of the 12 boxes per minute at the test. The supplier fixes the gripper at its own cost. Line 3 keeps its manual stacking until then. I need nothing from you; I’ll confirm the new date on 20 April.”\n\nOperators, at the shift start, in their terms: “The robot comes three weeks later. Until then nothing changes for you; the training moves to the week of 12 May.”"
-      },
       "said": "What you hear in projects: “Can you just tell me what it means for me?”",
       "recall": [
         {
@@ -3308,6 +3640,59 @@ export default {
           ],
           "answer": "Forwarding the expert’s email with “see below”",
           "why": "It hands the translation work to people who can’t do it."
+        },
+        {
+          "q": "Which of these is confidence in how you speak, while staying honest?",
+          "options": [
+            "Telling people the risk is gone when you just hope so",
+            "Leaving out the risk so the message sounds firmer",
+            "Announcing a properly made decision plainly, without apologising",
+            "Saying the cable will arrive on time when you do not know"
+          ],
+          "answer": "Announcing a properly made decision plainly, without apologising",
+          "why": "Confidence is about how you speak; honesty is about what you say. A properly made decision can be announced plainly."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Stakeholder",
+              "Anyone who affects or is affected by the project"
+            ],
+            [
+              "Pyramid principle",
+              "Conclusion first, then reasons, then detail"
+            ],
+            [
+              "7 Rules of Power",
+              "Pfeffer’s book arguing that people read confidence as competence"
+            ],
+            [
+              "Hedge",
+              "A phrase that shows how certain you are"
+            ]
+          ],
+          "why": "The four terms cover who you speak to, how you order the message, how you sound and how sure you say you are."
+        },
+        {
+          "q": "Which of these are failures when you communicate with stakeholders? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Forwarding an expert’s email with “see below”",
+            "Starting with the conclusion",
+            "Giving the director the full technical story",
+            "Telling operators last",
+            "Hedging the forecast, not the facts"
+          ],
+          "answers": [
+            "Forwarding an expert’s email with “see below”",
+            "Giving the director the full technical story",
+            "Telling operators last"
+          ],
+          "why": "Passing on raw emails, giving the director the technical story and telling operators last are failures. Conclusion first and hedging only the forecast are good practice."
         }
       ],
       "situation": {
@@ -3369,19 +3754,96 @@ export default {
           "why": "A small core vocabulary lets you follow the meetings fast; depth can come later."
         }
       ],
-      "teach": [
-        "You don’t need to become an expert, but you need to learn fast enough to follow, ask good questions and spot nonsense. Michael Watkins (The First 90 Days, 2003) argues that new leaders should plan their learning deliberately rather than absorb it by chance.\n\nA common way is a 30-60-90 plan: what you will learn and do in your first 30, 60 and 90 days.",
-        "First 30 days: learn. Build your domain vocabulary, the ten words that keep coming back in the meetings: for a grid project maybe connection capacity, congestion, medium voltage, switchgear, protection, transformer, cable route, energising, outage, load. For each: what it is, and why it matters to the project.\n\nKeep a glossary: your own list of terms with a one-line meaning and an example.",
-        "Days 31–60: understand the system. Draw a mental model, a simple picture in your head and on paper of how the parts connect: where power comes from, through what, to which machines. Ask an expert to correct your drawing; wrong drawings teach fast.\n\nShadowing is spending time alongside an expert while they work: a day with the installer, an hour with the planner. You learn what matters to them, and they get to know you.",
-        "Days 61–90: contribute. By now you should be able to explain the project in plain words to an outsider, name the three biggest technical risks and why, and ask questions experts find useful.\n\nTest yourself: explain the system to someone outside the project in five minutes. Where you stumble is what to learn next.",
-        "Typical failures: reading theory for weeks without talking to anyone; trying to learn everything rather than what the project needs; or stopping at day 30 because the words now sound familiar.\n\nExperts argue about depth: some say spend 10% of your time on the content throughout; others say front-load it. Either way, a sharp question to every expert in your first month: “What do new people always get wrong about this?”"
+      "parts": [
+        {
+          "id": "plan",
+          "title": "A 30-60-90 plan",
+          "teach": [
+            "You don’t need to become an expert, but you need to learn fast enough to follow, ask good questions and spot nonsense. Michael Watkins (The First 90 Days, 2003) argues that new leaders should plan their learning deliberately rather than absorb it by chance.\n\nA common way is a 30-60-90 plan: what you will learn and do in your first 30, 60 and 90 days."
+          ],
+          "why": [
+            "Learning that is planned goes to what the job needs, while learning by chance follows what is easiest to find. Three stages stop you from studying forever or from stopping once the words feel familiar."
+          ],
+          "simpler": [
+            "Think of learning chess in stages. You begin with how the pieces move, then study how they work together, and at the end you play real games. Learning at random leaves gaps."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "words",
+          "title": "Days 1–30: words",
+          "teach": [
+            "First 30 days: learn. Build your domain vocabulary, the ten words that keep coming back in the meetings: for a grid project maybe connection capacity, congestion, medium voltage, switchgear, protection, transformer, cable route, energising, outage, load. For each: what it is, and why it matters to the project.\n\nKeep a glossary: your own list of terms with a one-line meaning and an example."
+          ],
+          "why": [
+            "Meetings are a stream of terms; if you cannot follow them you cannot ask good questions. A small core vocabulary, with the reason each word matters, gives you the thread quickly, and depth can follow."
+          ],
+          "simpler": [
+            "Think of arriving in a foreign town and learning the words you hear everywhere: bread, station, ticket, how much. A small set of common words lets you follow most of what happens around you."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "model",
+          "title": "Days 31–60: draw the system",
+          "teach": [
+            "Days 31–60: understand the system. Draw a mental model, a simple picture in your head and on paper of how the parts connect: where power comes from, through what, to which machines. Ask an expert to correct your drawing; wrong drawings teach fast.\n\nShadowing is spending time alongside an expert while they work: a day with the installer, an hour with the planner. You learn what matters to them, and they get to know you."
+          ],
+          "why": [
+            "A drawing shows what you think the system is, and an expert’s corrections show exactly where you are wrong. Being corrected on paper is cheap and fast, while being wrong in a meeting is slow and costly."
+          ],
+          "simpler": [
+            "Think of drawing a map of the city you just arrived in and showing it to a local. They point out where the river really runs and where you mixed up streets. A wrong map that gets corrected teaches fast."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "contribute",
+          "title": "Days 61–90: contribute",
+          "teach": [
+            "Days 61–90: contribute. By now you should be able to explain the project in plain words to an outsider, name the three biggest technical risks and why, and ask questions experts find useful.\n\nTest yourself: explain the system to someone outside the project in five minutes. Where you stumble is what to learn next."
+          ],
+          "why": [
+            "Explaining to an outsider forces you to find the simple version, and the places where you stumble are the places you do not understand yet. Naming the biggest risks proves you can see what matters."
+          ],
+          "simpler": [
+            "Think of explaining the rules of a board game you just learned to somebody who has never played. Where you stumble, you have not understood yet. When you can name the tricky parts, you really know it."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Failures and the key question",
+          "teach": [
+            "Typical failures: reading theory for weeks without talking to anyone; trying to learn everything rather than what the project needs; or stopping at day 30 because the words now sound familiar.\n\nExperts argue about depth: some say spend 10% of your time on the content throughout; others say front-load it. Either way, a sharp question to every expert in your first month: “What do new people always get wrong about this?”"
+          ],
+          "why": [
+            "Reading alone feels like progress but brings no correction, and trying to learn everything has no stopping point. Asking experts what newcomers get wrong shows where the real traps are."
+          ],
+          "simpler": [
+            "Think of someone who studies guitar chords from videos for weeks without playing with anybody. Asking players which mistakes beginners make shows the traps that videos leave out."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "You’ll lead the client side of an MES project at a metal parts maker in six weeks. You know Lean and the shop floor, not IT.\n\nWeek 1 you collect the words from the tender and the supplier’s proposal: MES, ERP, interface, master data, routing, work order, integration, test environment, cutover (switching from the old system to the new one), hypercare (extra support in the first weeks after go-live).",
+            "ask": "How would you plan your first 90 days?",
+            "reveal": "Days 1–30: a glossary of those ten words with the IT lead’s help; ask “why does this matter for us?” for each. Sit with a planner for a day to see the work orders.\n\nDays 31–60: draw the system: ERP sends work orders through the interface to the MES, the MES tracks them on the machines and sends back what was made. Have the architect correct it.\n\nDays 61–90: explain the project to the plant manager in five minutes; name the top three risks, such as master data, the interface and cutover weekend."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "You’ll lead the client side of an MES project at a metal parts maker in six weeks. You know Lean and the shop floor, not IT.\n\nWeek 1 you collect the words from the tender and the supplier’s proposal: MES, ERP, interface, master data, routing, work order, integration, test environment, cutover (switching from the old system to the new one), hypercare (extra support in the first weeks after go-live).",
-        "ask": "How would you plan your first 90 days?",
-        "reveal": "Days 1–30: a glossary of those ten words with the IT lead’s help; ask “why does this matter for us?” for each. Sit with a planner for a day to see the work orders.\n\nDays 31–60: draw the system: ERP sends work orders through the interface to the MES, the MES tracks them on the machines and sends back what was made. Have the architect correct it.\n\nDays 61–90: explain the project to the plant manager in five minutes; name the top three risks, such as master data, the interface and cutover weekend."
-      },
       "said": "What you hear in projects: “You’ll pick it up as you go.” Faster if you plan it.",
       "recall": [
         {
@@ -3427,6 +3889,53 @@ export default {
           ],
           "answer": "Reading theory for weeks before talking to anyone",
           "why": "You learn what matters for the project from the people in it."
+        },
+        {
+          "q": "How can you test whether you know enough of a new field to contribute?",
+          "options": [
+            "Count how many technical words you can now recite",
+            "Explain the system to an outsider; where you stumble is what to learn next",
+            "Read the whole project manual once more",
+            "Ask the experts whether they think you know enough"
+          ],
+          "answer": "Explain the system to an outsider; where you stumble is what to learn next",
+          "why": "Explaining in plain words shows at once where your understanding stops, and tells you what to learn next."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "30-60-90 plan",
+              "What you will learn and do in your first 30, 60 and 90 days"
+            ],
+            [
+              "Domain vocabulary",
+              "The words that keep coming back in the meetings"
+            ],
+            [
+              "Glossary",
+              "Your own list of terms with a one-line meaning and an example"
+            ],
+            [
+              "Shadowing",
+              "Spending time alongside an expert while they work"
+            ]
+          ],
+          "why": "The four terms are the tools of learning a field on purpose: a plan, words, a list to keep them and time next to an expert."
+        },
+        {
+          "q": "Put these activities in the order of a 30-60-90 plan.",
+          "kind": "order",
+          "items": [
+            "Build your domain vocabulary",
+            "Draw the system and have an expert correct it",
+            "Name the biggest technical risks and why",
+            "Explain the project to an outsider in five minutes"
+          ],
+          "why": "Words come first, then the drawing of the system, then you can name risks and explain the project to an outsider."
         }
       ],
       "situation": {

@@ -3012,17 +3012,94 @@ export default {
           "why": "Afgeronde mijlpalen met bewijs zijn controleerbaar; percentages en inspanning niet."
         }
       ],
-      "teach": [
-        "Buiten je vak kun je niet naar het werk kijken en beoordelen hoe ver het is. Meet voortgang dus aan dingen die af zijn of niet af, met bewijs dat je kunt zien.\n\nEen mijlpaal (milestone) is een punt in het project waarop een duidelijk resultaat er moet zijn: “koppeling getest met echte orders”, “schakelinstallatie onder spanning”. Het is ja of nee, geen percentage.",
-        "Percentage gereed, het deel van het werk dat af zou zijn, is buiten je vak de zwakste maat: het is een mening, en het blijft vaak rond de 90% hangen. Uitgegeven budget zegt iets over geld, niet over voortgang.\n\nTel in plaats daarvan afgeronde mijlpalen, en tel een mijlpaal pas als het bewijs er is: een getekend testrapport, een demo, een goedgekeurde tekening.",
-        "Acceptatiecriteria zijn de voorwaarden waaraan een resultaat moet voldoen om geaccepteerd te worden, opgeschreven voordat het werk begint. “Het label print in minder dan 3 seconden en alle 12 velden kloppen met de order.” Spreek ze af met expert en gebruiker, dan is “klaar” later geen discussiepunt.\n\nDe definition of done is de gedeelde kwaliteitsnorm waaraan werk moet voldoen om als af te tellen, zoals getest, gedocumenteerd, gereviewd. Hij komt uit de Scrum Guide; de meeste teams houden hem bij als korte checklist, en hij werkt in elk project.",
-        "In automatiserings- en elektrotechnische projecten zijn twee formele mijlpalen gangbaar. De fabrieksacceptatietest (FAT, factory acceptance test) is de test van een machine bij de leverancier, voor verzending. De locatieacceptatietest (SAT, site acceptance test) is de test na installatie bij de klant.\n\nEen FAT die geslaagd is met een lijst open punten is gewoon; zorg dat die lijst eigenaren en data heeft voordat je verzendt.",
-        "Demo’s zijn je beste voortgangsmeter: regelmatig, kort, met echte data. Een demo om de twee weken laat meer zien dan tien statusrapporten.\n\nEen klassieke fout: mijlpalen zo ver uit elkaar dat er maandenlang niks te controleren valt. Een grove vuistregel die veel projectleiders gebruiken: minstens elke twee tot vier weken een controleerbaar resultaat. Een scherpe vraag: “Wat kun je me over twee weken laten zien?”"
+      "parts": [
+        {
+          "id": "milestone",
+          "title": "Mijlpalen: ja of nee",
+          "teach": [
+            "Buiten je vak kun je niet naar het werk kijken en beoordelen hoe ver het is. Meet voortgang dus aan dingen die af zijn of niet af, met bewijs dat je kunt zien.\n\nEen mijlpaal (milestone) is een punt in het project waarop een duidelijk resultaat er moet zijn: “koppeling getest met echte orders”, “schakelinstallatie onder spanning”. Het is ja of nee, geen percentage."
+          ],
+          "why": [
+            "Een percentage is een gevoel, terwijl een mijlpaal een toestand is die er wel of niet is. Als je het werk niet kunt zien, kun je alleen ja-of-nee-resultaten met bewijs zelf controleren."
+          ],
+          "simpler": [
+            "Denk aan het beklimmen van de ladder. Je staat op de sport of niet. “Ik ben al aardig onderweg” zegt weinig, maar op het dak staan kan iedereen zien."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "percent",
+          "title": "Percentage gereed is een mening",
+          "teach": [
+            "Percentage gereed, het deel van het werk dat af zou zijn, is buiten je vak de zwakste maat: het is een mening, en het blijft vaak rond de 90% hangen. Uitgegeven budget zegt iets over geld, niet over voortgang.\n\nTel in plaats daarvan afgeronde mijlpalen, en tel een mijlpaal pas als het bewijs er is: een getekend testrapport, een demo, een goedgekeurde tekening."
+          ],
+          "why": [
+            "Inspanning en voortgang verschillen: er kunnen uren worden besteed zonder resultaat. Werk loopt ook vast tegen het eind omdat het moeilijke laatste deel wordt onderschat, dus een percentage flatteert, terwijl een getekend rapport toont wat er echt is."
+          ],
+          "simpler": [
+            "Denk aan de wandelaar die al uren zegt “bijna boven”. Inspanning is makkelijk te melden, en het laatste stuk is steil en traag. De foto bij het topkruis laat zien waar die echt is."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "criteria",
+          "title": "Acceptatiecriteria en klaar",
+          "teach": [
+            "Acceptatiecriteria zijn de voorwaarden waaraan een resultaat moet voldoen om geaccepteerd te worden, opgeschreven voordat het werk begint. “Het label print in minder dan 3 seconden en alle 12 velden kloppen met de order.” Spreek ze af met expert en gebruiker, dan is “klaar” later geen discussiepunt.\n\nDe definition of done is de gedeelde kwaliteitsnorm waaraan werk moet voldoen om als af te tellen, zoals getest, gedocumenteerd, gereviewd. Hij komt uit de Scrum Guide; de meeste teams houden hem bij als korte checklist, en hij werkt in elk project."
+          ],
+          "why": [
+            "Als “klaar” vooraf is afgesproken, kan niemand het achteraf herdefiniëren om bij het gebouwde te passen. Opgeschreven criteria maken van een meningsverschil een controle tegen een lijst."
+          ],
+          "simpler": [
+            "Denk aan de bakwedstrijd met het regelblad dat vooraf is afgesproken: gerezen, gaar, versierd. Als het tijd is om te jureren, kan niemand twisten over wat “klaar” betekent."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "fat",
+          "title": "FAT en SAT",
+          "teach": [
+            "In automatiserings- en elektrotechnische projecten zijn twee formele mijlpalen gangbaar. De fabrieksacceptatietest (FAT, factory acceptance test) is de test van een machine bij de leverancier, voor verzending. De locatieacceptatietest (SAT, site acceptance test) is de test na installatie bij de klant.\n\nEen FAT die geslaagd is met een lijst open punten is gewoon; zorg dat die lijst eigenaren en data heeft voordat je verzendt."
+          ],
+          "why": [
+            "Problemen bij de leverancier kosten weinig om op te lossen, terwijl dezelfde problemen op locatie verzending, herstelwerk en vertraging kosten. Een aparte test na installatie toont of de machine werkt in de echte omgeving."
+          ],
+          "simpler": [
+            "Denk aan de bank die je in de winkel uitprobeert voordat hij wordt bezorgd. Problemen die daar opduiken zijn goedkoop op te lossen. Controleren in de eigen woonkamer toont of hij door de trap en in de ruimte past."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "demo",
+          "title": "Demo’s als voortgangsmeter",
+          "teach": [
+            "Demo’s zijn je beste voortgangsmeter: regelmatig, kort, met echte data. Een demo om de twee weken laat meer zien dan tien statusrapporten.\n\nEen klassieke fout: mijlpalen zo ver uit elkaar dat er maandenlang niks te controleren valt. Een grove vuistregel die veel projectleiders gebruiken: minstens elke twee tot vier weken een controleerbaar resultaat. Een scherpe vraag: “Wat kun je me over twee weken laten zien?”"
+          ],
+          "why": [
+            "Een werkende demo met echte data toont dat de onderdelen passen, en de korte tussenpozen betekenen dat een probleem binnen weken opduikt, niet aan het eind. Rapporten kunnen voortgang beschrijven die er niet is."
+          ],
+          "simpler": [
+            "Denk aan de kok die elke veertien dagen kleine borden naar de eigenaar stuurt in plaats van het menu te beschrijven. Proeven toont meer dan welke beschrijving ook, en slechte saus wordt vroeg gevonden."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "MES-project. De leverancier meldt “70% gereed”. Jij bouwt het voortgangsbeeld opnieuw op.\n\nStap 1: zet met de leverancier de mijlpalen op een rij: 1 ontwerp goedgekeurd, 2 testomgeving draait, 3 stamgegevens geladen, 4 koppeling getest met echte orders, 5 operatorschermen geaccepteerd, 6 generale repetitie van de livegang geslaagd.\nStap 2: bij elk het bewijs: getekend ontwerp, een demo, een datacontrole, een testrapport, akkoord van de gebruikers, een verslag van de repetitie.\nStap 3: tel wat bewijs heeft: alleen 1 en 2. Mijlpaal 3 is “bijna klaar” zonder controle.\nStap 4: meld 2 van de 6 met bewijs, de derde over twee weken.\n\nDie “70%” was bestede inspanning. Twee van de zes kun je bewijzen."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "MES-project. De leverancier meldt “70% gereed”. Jij bouwt het voortgangsbeeld opnieuw op.\n\nStap 1: zet met de leverancier de mijlpalen op een rij: 1 ontwerp goedgekeurd, 2 testomgeving draait, 3 stamgegevens geladen, 4 koppeling getest met echte orders, 5 operatorschermen geaccepteerd, 6 generale repetitie van de livegang geslaagd.\nStap 2: bij elk het bewijs: getekend ontwerp, een demo, een datacontrole, een testrapport, akkoord van de gebruikers, een verslag van de repetitie.\nStap 3: tel wat bewijs heeft: alleen 1 en 2. Mijlpaal 3 is “bijna klaar” zonder controle.\nStap 4: meld 2 van de 6 met bewijs, de derde over twee weken.\n\nDie “70%” was bestede inspanning. Twee van de zes kun je bewijzen."
-      },
       "said": "Wat je hoort in projecten: “We zitten op 70%.” De betere vraag: “70% van wat, en wat kun je me laten zien?”",
       "recall": [
         {
@@ -3064,6 +3141,53 @@ export default {
           "tolerance": 0.5,
           "unit": "mijlpalen",
           "why": "Alleen mijlpalen met bewijs tellen; de andere 2 zijn beweringen tot ze gecontroleerd zijn."
+        },
+        {
+          "q": "Welke van deze is een goede mijlpaal voor een koppelingsproject?",
+          "options": [
+            "Het team heeft extra uren in de koppeling gestoken",
+            "De koppeling is getest met echte orders en het rapport is getekend",
+            "Het werk aan de koppeling is ongeveer driekwart klaar",
+            "De leverancier heeft een goed gevoel over de koppeling"
+          ],
+          "answer": "De koppeling is getest met echte orders en het rapport is getekend",
+          "why": "Een mijlpaal is een ja-of-nee-resultaat met bewijs dat je kunt zien; uren, percentages en gevoel zijn dat niet."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Mijlpaal",
+              "Een punt waarop een helder resultaat moet bestaan"
+            ],
+            [
+              "Acceptatiecriteria",
+              "Voorwaarden waaraan een resultaat moet voldoen, vooraf opgeschreven"
+            ],
+            [
+              "Definition of done",
+              "Een gedeelde kwaliteitsnorm waaraan werk moet voldoen om af te zijn"
+            ],
+            [
+              "Fabrieksacceptatietest",
+              "Een test van de machine bij de leverancier vóór verzending"
+            ]
+          ],
+          "why": "Elk begrip helpt je met bewijs te beslissen of iets echt klaar is."
+        },
+        {
+          "q": "Zet deze stappen van een robotcelproject op volgorde, van vroegst naar laatst.",
+          "kind": "order",
+          "items": [
+            "Acceptatiecriteria afgesproken met de gebruiker",
+            "Fabrieksacceptatietest bij de leverancier",
+            "Verzending naar de klant",
+            "Locatieacceptatietest na installatie"
+          ],
+          "why": "De criteria komen voor het werk, de fabrieksacceptatie voor de verzending en de locatietest na de installatie."
         }
       ],
       "situation": {
@@ -3129,17 +3253,94 @@ export default {
           "why": "Als een besluit goedkoop terug te draaien is, kost wachten op zekerheid meestal meer dan er een beetje naast zitten."
         }
       ],
-      "teach": [
-        "Buiten je vak heb je zelden zekerheid. De kunst is goed beslissen met wat je hebt, en weten wanneer het niet jouw besluit is.\n\nVraag eerst: is het een omkeerbaar besluit, een besluit dat je goedkoop terug kunt draaien, of niet? Jeff Bezos (aandeelhoudersbrief over 2015, verschenen in 2016) noemde onomkeerbare besluiten eenrichtingsdeuren (one-way doors): eenmaal erdoor kun je niet terug. Omkeerbare zijn tweerichtingsdeuren.",
-        "Bij tweerichtingsdeuren: beslis vrij snel en leer. In zijn brief over 2016 stelde hij dat de meeste besluiten genomen kunnen worden met ongeveer 70% van de informatie die je zou willen; wacht je op 90%, dan ben je meestal te laat. Een vuistregel, geen wet.\n\nBij eenrichtingsdeuren, zoals een schakelinstallatie met een lange levertijd (de tijd van bestelling tot levering) bestellen of het oude systeem uitzetten, vertraag je: meer bewijs, een second opinion, de sponsor die beslist.",
-        "Escalatie is een besluit of probleem voorleggen aan iemand met meer bevoegdheid omdat het buiten de jouwe valt. Het is geen falen; het is het systeem dat werkt. Escaleer als het buiten je mandaat valt, als experts vastzitten, of als het doel, het budget of de datum in gevaar is.\n\nEscaleer vroeg, met opties, niet alleen met een probleem: “Hier zijn twee opties, wat elk kost, en mijn advies.”",
-        "Een beslisnotitie maakt dit concreet: één A4 met de vraag, de opties, de criteria, het advies van de experts, jouw aanbeveling en de deadline. Hij dwingt je het technische deel te vertalen naar gevolgen.\n\nBreng het besluit daarna helder en zonder excuus. De 7 Rules of Power van Jeffrey Pfeffer gelden hier: kom krachtig over (show up in powerful fashion), zeg het rustig en stevig, en ondergraaf het niet met “sorry, misschien”.",
-        "Klassieke fouten: te laat escaleren, als er geen opties meer zijn; escaleren zonder advies, zodat de sponsor jouw denkwerk moet doen; en besluiten elke week weer openbreken.\n\nEen scherpe vraag bij elk vastgelopen besluit: “Als we dit niet terug kunnen draaien, wie moet het dan beslissen, en wanneer? Als het wel kan, wat kost het om nog een week te wachten?”"
+      "parts": [
+        {
+          "id": "doors",
+          "title": "Eenrichtings- en tweerichtingsdeuren",
+          "teach": [
+            "Buiten je vak heb je zelden zekerheid. De kunst is goed beslissen met wat je hebt, en weten wanneer het niet jouw besluit is.\n\nVraag eerst: is het een omkeerbaar besluit, een besluit dat je goedkoop terug kunt draaien, of niet? Jeff Bezos (aandeelhoudersbrief over 2015, verschenen in 2016) noemde onomkeerbare besluiten eenrichtingsdeuren (one-way doors): eenmaal erdoor kun je niet terug. Omkeerbare zijn tweerichtingsdeuren."
+          ],
+          "why": [
+            "De kosten van een verkeerd besluit hangen af van of het terug te draaien is. Een omkeerbare keuze is goedkoop te herstellen, dus wachten kost meer dan een fout; een onomkeerbare zet je vast en rechtvaardigt wachten op bewijs."
+          ],
+          "simpler": [
+            "Denk aan het passen van de jas in de winkel tegenover het laten maken van de jas op maat. De jas breng je terug; gesneden stof kun je niet ongesneden maken. Hoe meer je kunt terugdraaien, hoe minder zeker je hoeft te zijn."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "speed",
+          "title": "Beslis snel bij tweerichtingsdeuren",
+          "teach": [
+            "Bij tweerichtingsdeuren: beslis vrij snel en leer. In zijn brief over 2016 stelde hij dat de meeste besluiten genomen kunnen worden met ongeveer 70% van de informatie die je zou willen; wacht je op 90%, dan ben je meestal te laat. Een vuistregel, geen wet.\n\nBij eenrichtingsdeuren, zoals een schakelinstallatie met een lange levertijd (de tijd van bestelling tot levering) bestellen of het oude systeem uitzetten, vertraag je: meer bewijs, een second opinion, de sponsor die beslist."
+          ],
+          "why": [
+            "Wachten op bijna-zekerheid laat de kans voorbijgaan en het team stilvallen. Bij een tweerichtingsdeur leert handelen meer dan wachten, terwijl een eenrichtingsdeur bewijs en de juiste beslisser nodig heeft."
+          ],
+          "simpler": [
+            "Denk aan het kopen van kaas op de markt. Je proeft het plakje en beslist meteen, want slechte keuzes kosten weinig. Het bestellen van de trap op maat is anders: dan meet je, vraag je meer en vraag je de juiste persoon."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "escalate",
+          "title": "Escaleer vroeg met opties",
+          "teach": [
+            "Escalatie is een besluit of probleem voorleggen aan iemand met meer bevoegdheid omdat het buiten de jouwe valt. Het is geen falen; het is het systeem dat werkt. Escaleer als het buiten je mandaat valt, als experts vastzitten, of als het doel, het budget of de datum in gevaar is.\n\nEscaleer vroeg, met opties, niet alleen met een probleem: “Hier zijn twee opties, wat elk kost, en mijn advies.”"
+          ],
+          "why": [
+            "Mensen met meer gezag kunnen geld, tijd of prioriteiten vrijmaken die jij niet kunt. Vroeg komen met opties laat ruimte om te kiezen; laat komen laat alleen het probleem over, omdat de opties weg zijn."
+          ],
+          "simpler": [
+            "Denk aan de piloot die de verkeerstoren over de storm voor zich meldt terwijl andere routes nog vrij zijn. De toren kan de vliegtuigen op tijd omleiden. Berichten nadat de storm er is, vinden geen routes meer."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "memo",
+          "title": "De beslisnotitie",
+          "teach": [
+            "Een beslisnotitie maakt dit concreet: één A4 met de vraag, de opties, de criteria, het advies van de experts, jouw aanbeveling en de deadline. Hij dwingt je het technische deel te vertalen naar gevolgen.\n\nBreng het besluit daarna helder en zonder excuus. Jeffrey Pfeffer, hoogleraar in Stanford die over macht schrijft, stelt dat mensen zekerheid als competentie lezen: zeg het rustig en stevig, en ondergraaf het niet met “sorry, misschien”."
+          ],
+          "why": [
+            "Het technische verhaal dwingen in een vraag, opties, criteria en een aanbeveling dwingt je het te vertalen naar gevolgen. De sponsor kan in minuten beslissen, en er is een vastlegging van wat gekozen is."
+          ],
+          "simpler": [
+            "Denk aan de flyer voor de dorpskermis: waar, wanneer, wat meenemen, wie bellen. Iedereen beslist in seconden. De flyer die de hele planningsgeschiedenis navertelt, gaat de prullenbak in."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Fouten en een scherpe vraag",
+          "teach": [
+            "Klassieke fouten: te laat escaleren, als er geen opties meer zijn; escaleren zonder advies, zodat de sponsor jouw denkwerk moet doen; en besluiten elke week weer openbreken.\n\nEen scherpe vraag bij elk vastgelopen besluit: “Als we dit niet terug kunnen draaien, wie moet het dan beslissen, en wanneer? Als het wel kan, wat kost het om nog een week te wachten?”"
+          ],
+          "why": [
+            "Laat escaleren, geen aanbeveling en eindeloos heropenen schuiven de kosten van het besluit naar een ander of naar de planning. Vragen wie beslist, en wat nog een week kost, brengt die kosten in beeld."
+          ],
+          "simpler": [
+            "Denk aan het verenigingsbestuur dat bij elke vergadering het kiezen van het nieuwe veld uitstelt. Tegen de lente is het terrein aan anderen gegeven. Vragen wie beslist, wanneer, en wat wachten kost, sluit de zaak."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Netproject. De schakelinstallatie heeft een levertijd van 26 weken. De definitieve belastingcijfers van de fabriek zijn pas over 4 weken bekend. Wacht je, dan schuift het inschakelen ongeveer een maand op.\n\nStap 1, soort deur: bestellen is een eenrichtingsdeur; annuleren kost veel.\nStap 2, vraag de expert: “Zouden de definitieve belastingcijfers de schakelinstallatie veranderen?” Netengineer: “Alleen als de belasting meer dan 30% stijgt.”\nStap 3, vraag de fabriek: “Hoe waarschijnlijk is dat?” “Heel onwaarschijnlijk.”\nStap 4, beslisnotitie aan de sponsor: nu bestellen op de huidige dimensionering, risico benoemd; of 4 weken wachten en een maand schuiven. Advies: nu bestellen.\nStap 5, de sponsor beslist; jij legt het vast en kondigt het helder aan."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Netproject. De schakelinstallatie heeft een levertijd van 26 weken. De definitieve belastingcijfers van de fabriek zijn pas over 4 weken bekend. Wacht je, dan schuift het inschakelen ongeveer een maand op.\n\nStap 1, soort deur: bestellen is een eenrichtingsdeur; annuleren kost veel.\nStap 2, vraag de expert: “Zouden de definitieve belastingcijfers de schakelinstallatie veranderen?” Netengineer: “Alleen als de belasting meer dan 30% stijgt.”\nStap 3, vraag de fabriek: “Hoe waarschijnlijk is dat?” “Heel onwaarschijnlijk.”\nStap 4, beslisnotitie aan de sponsor: nu bestellen op de huidige dimensionering, risico benoemd; of 4 weken wachten en een maand schuiven. Advies: nu bestellen.\nStap 5, de sponsor beslist; jij legt het vast en kondigt het helder aan."
-      },
       "said": "Wat je hoort in projecten: “Laten we wachten tot we meer weten.” Soms verstandig. Vaak duur.",
       "recall": [
         {
@@ -3176,7 +3377,7 @@ export default {
           "why": "Vroeg houdt opties open; een advies spaart de denktijd van de sponsor."
         },
         {
-          "q": "Welk advies over het brengen van een besluit past bij de 7 Rules of Power van Pfeffer?",
+          "q": "Welk advies over het brengen van een besluit past bij Pfeffers idee dat mensen zekerheid als competentie lezen?",
           "options": [
             "Begin met een excuus zodat mensen zich niet overruled voelen",
             "Zeg het rustig en stevig, zonder het te ondergraven",
@@ -3184,7 +3385,61 @@ export default {
             "Laat de expert het aankondigen"
           ],
           "answer": "Zeg het rustig en stevig, zonder het te ondergraven",
-          "why": "Krachtig overkomen: voorbehouden en excuses verzwakken een besluit dat goed genomen is."
+          "why": "Voorbehouden en excuses verzwakken een besluit dat goed genomen is."
+        },
+        {
+          "q": "Welk bericht is de beste manier om een late kabellevering bij de sponsor te escaleren?",
+          "options": [
+            "De leverancier is te laat en ik wil graag je hulp daarbij",
+            "Kunnen we volgende week een moment vinden om de leverancier te bespreken?",
+            "De leverancier is te laat: luchtvracht of een maand vertraging, en ik adviseer luchtvracht",
+            "De leverancier is te laat, wat me zorgen baart over de datum"
+          ],
+          "answer": "De leverancier is te laat: luchtvracht of een maand vertraging, en ik adviseer luchtvracht",
+          "why": "Vroeg escaleren met opties en een aanbeveling laat de sponsor snel beslissen in plaats van jouw denkwerk te doen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Omkeerbaar besluit",
+              "Eén dat je tegen lage kosten kunt terugdraaien"
+            ],
+            [
+              "Eenrichtingsdeur",
+              "Een onomkeerbaar besluit, moeilijk terug te draaien"
+            ],
+            [
+              "Escalatie",
+              "Een besluit voorleggen aan iemand met meer bevoegdheid"
+            ],
+            [
+              "Beslisnotitie",
+              "Een A4 met de vraag, opties, advies en deadline"
+            ]
+          ],
+          "why": "De vier begrippen zijn de stappen van beoordelen hoe omkeerbaar een keuze is tot het laten beslissen."
+        },
+        {
+          "q": "Welke van deze dingen horen in een beslisnotitie? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "De vraag die beslist moet worden",
+            "De opties met hun kosten",
+            "Een volledige geschiedenis van de technische discussie",
+            "Jouw aanbeveling",
+            "De deadline voor het besluit"
+          ],
+          "answers": [
+            "De vraag die beslist moet worden",
+            "De opties met hun kosten",
+            "Jouw aanbeveling",
+            "De deadline voor het besluit"
+          ],
+          "why": "De notitie bevat de vraag, de opties, het advies, jouw aanbeveling en de deadline. Een volledige geschiedenis maakt haar lang en verstopt het besluit."
         }
       ],
       "situation": {
@@ -3250,19 +3505,96 @@ export default {
           "why": "Senior mensen willen eerst de kern; de achtergrond komt als ze erom vragen."
         }
       ],
-      "teach": [
-        "Een stakeholder is iedereen die het project beïnvloedt of erdoor geraakt wordt: de sponsor, de fabrieksdirecteur, de operators, de netbeheerder, de leverancier. Buiten je vak ben jij vaak de enige die met allemaal praat, dus jij bent de vertaler.\n\nElke groep heeft dezelfde feiten nodig in zijn eigen taal: de directeur in geld en data, operators in wat er op hun dienst verandert, experts in technische termen.",
-        "Het piramideprincipe, van Barbara Minto (The Pyramid Principle, 1987, geschreven vanuit haar werk bij McKinsey), zegt: begin met de conclusie, dan de belangrijkste redenen, dan het detail. Senior mensen lezen de eerste twee regels en beslissen of ze verder lezen.\n\nBij een besluit of slecht nieuws: wat er gebeurd is, wat het voor hen betekent, wat we doen, wat we van hen nodig hebben. Vier zinnen, dan stoppen.",
-        "Hoe je het zegt doet net zoveel als wat. De 7 Rules of Power van Jeffrey Pfeffer (2022) stellen dat mensen competentie deels afleiden uit hoe zeker je overkomt. Voor jou betekent dat: kondig een besluit helder aan, sta rechtop, leg niet te veel uit, en bied geen excuses aan voor een besluit dat goed genomen is.\n\nHet betekent niet doen alsof: zekerheid gaat over hoe je spreekt, eerlijkheid over wat je zegt.",
-        "Gebruik een voorbehoud (hedge), een formulering die laat zien hoe zeker je bent, bewust. “We verwachten” tegenover “we gaan” is nuttige precisie. Elke zin indekken (“misschien”, “ik denk”, “een beetje”) laat je onzeker klinken, zelfs over wat je wel weet.\n\nRegel: maak een voorbehoud bij de voorspelling, niet bij de feiten. “De kabel ligt en is getest. We verwachten in week 42 in te schakelen.”",
-        "Klassieke fouten: de mail van de expert doorsturen met “zie hieronder”; de directeur het hele technische verhaal geven; operators als laatste inlichten. Een andere: goed nieuws aan iedereen, slecht nieuws alleen als erom gevraagd wordt.\n\nEen scherpe check voordat je iets verstuurt: “Als hij alleen de eerste twee regels leest, weet hij dan wat hij moet weten en wat ik van hem nodig heb?”"
+      "parts": [
+        {
+          "id": "translator",
+          "title": "Jij bent de vertaler",
+          "teach": [
+            "Een stakeholder is iedereen die het project beïnvloedt of erdoor geraakt wordt: de sponsor, de fabrieksdirecteur, de operators, de netbeheerder, de leverancier. Buiten je vak ben jij vaak de enige die met allemaal praat, dus jij bent de vertaler.\n\nElke groep heeft dezelfde feiten nodig in zijn eigen taal: de directeur in geld en data, operators in wat er op hun dienst verandert, experts in technische termen."
+          ],
+          "why": [
+            "Elke groep beslist anders met andere informatie: geld en data voor de directeur, diensten voor operators, detail voor experts. Als enige die met allen praat, bepaal jij of dezelfde feiten bij ieder bruikbaar aankomen."
+          ],
+          "simpler": [
+            "Denk aan de gids die spreekt voor bezoekers uit veel landen. De feiten over het kasteel blijven gelijk, maar de gids vertelt de kinderen het verhaal, de historici de data en de vermoeide bezoekers waar het café is."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pyramid",
+          "title": "Conclusie eerst",
+          "teach": [
+            "Het piramideprincipe, van Barbara Minto (The Pyramid Principle, 1987, geschreven vanuit haar werk bij McKinsey), zegt: begin met de conclusie, dan de belangrijkste redenen, dan het detail. Senior mensen lezen de eerste twee regels en beslissen of ze verder lezen.\n\nBij een besluit of slecht nieuws: wat er gebeurd is, wat het voor hen betekent, wat we doen, wat we van hen nodig hebben. Vier zinnen, dan stoppen."
+          ],
+          "why": [
+            "Drukke lezers beslissen aan de eerste regels of ze doorlezen, dus de conclusie moet vooraan. Redenen en detail ondersteunen dan wat ze al weten in plaats van het te verstoppen."
+          ],
+          "simpler": [
+            "Denk aan de voorpagina van de krant. De kop geeft het nieuws, de openingsalinea de belangrijkste redenen en de rest het detail. De drukke lezer die na de kop stopt, weet toch wat er gebeurd is."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "confidence",
+          "title": "Zeker klinken, eerlijk blijven",
+          "teach": [
+            "Hoe je het zegt doet net zoveel als wat. De 7 Rules of Power van Jeffrey Pfeffer (2022) stellen dat mensen competentie deels afleiden uit hoe zeker je overkomt. Voor jou betekent dat: kondig een besluit helder aan, sta rechtop, leg niet te veel uit, en bied geen excuses aan voor een besluit dat goed genomen is.\n\nHet betekent niet doen alsof: zekerheid gaat over hoe je spreekt, eerlijkheid over wat je zegt."
+          ],
+          "why": [
+            "Mensen beoordelen competentie deels aan hoe zeker je klinkt, en excuses voor een goed besluit nodigen uit tot twijfel. Zeker klinken over een goed genomen besluit is geen bluf, zolang de inhoud klopt."
+          ],
+          "simpler": [
+            "Denk aan de stationsomroeper die de vertraging rustig en duidelijk meldt. Reizigers voelen zich geholpen. De omroeper die stamelt en blijft excuseren maakt iedereen nerveus, terwijl de vertraging gelijk is."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "hedge",
+          "title": "Voorbehoud op voorspelling, niet feiten",
+          "teach": [
+            "Gebruik een voorbehoud (hedge), een formulering die laat zien hoe zeker je bent, bewust. “We verwachten” tegenover “we gaan” is nuttige precisie. Elke zin indekken (“misschien”, “ik denk”, “een beetje”) laat je onzeker klinken, zelfs over wat je wel weet.\n\nRegel: maak een voorbehoud bij de voorspelling, niet bij de feiten. “De kabel ligt en is getest. We verwachten in week 42 in te schakelen.”"
+          ],
+          "why": [
+            "Een voorbehoud op feiten laat je onzeker klinken over wat je weet, terwijl een voorbehoud op een voorspelling de waarheid vertelt over wat niemand nog kan weten. Beide uit elkaar houden beschermt geloofwaardigheid en eerlijkheid."
+          ],
+          "simpler": [
+            "Denk aan de weerpresentator die zegt “morgen is regen waarschijnlijk” en “het regent nu”. De voorspelling heeft voorbehoud en het feit is helder. De presentator die beide met voorbehoud zou zeggen, klinkt verloren."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Fouten en een snelle check",
+          "teach": [
+            "Klassieke fouten: de mail van de expert doorsturen met “zie hieronder”; de directeur het hele technische verhaal geven; operators als laatste inlichten. Een andere: goed nieuws aan iedereen, slecht nieuws alleen als erom gevraagd wordt.\n\nEen scherpe check voordat je iets verstuurt: “Als hij alleen de eerste twee regels leest, weet hij dan wat hij moet weten en wat ik van hem nodig heb?”"
+          ],
+          "why": [
+            "Ruwe expertmails doorsturen schuift het vertaalwerk naar de lezer, en mensen laat of alleen op verzoek informeren kost vertrouwen. De eerste regels controleren dwingt je de behoefte van de lezer voorop te zetten."
+          ],
+          "simpler": [
+            "Denk aan de vriend die je de lange verzekeringsbrief doorstuurt met de woorden “zie hieronder”. Jij moet al het lezen en denken doen. De vriend die schrijft “de claim is geaccepteerd, stuur vrijdag het rekeningnummer” bespaart je moeite."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Robotcelproject. De FAT bij de leverancier liet zien dat de cel 10 dozen per minuut haalt, niet de 12 uit het contract. De leverancier zegt dat een andere grijper (gripper) het in drie weken oplost, waardoor de verzending uitloopt. Je moet de fabrieksdirecteur, de lijnoperators en de sponsor van de klant inlichten.\n\nEen concept aan de directeur begint: “Vorige week waren we bij de fabrieksacceptatietest, waar onder verschillende omstandigheden diverse metingen zijn gedaan…”",
+            "ask": "Hoe zou je de opening voor de directeur herschrijven, en wat vertel je de operators?",
+            "reveal": "Directeur, conclusie eerst: “De robotcel wordt drie weken later verzonden, op 12 mei, omdat hij bij de test 10 van de 12 dozen per minuut haalde. De leverancier past de grijper op eigen kosten aan. Lijn 3 stapelt tot dan handmatig door. Ik heb niets van je nodig; op 20 april bevestig ik de nieuwe datum.”\n\nOperators, bij de dienststart, in hun termen: “De robot komt drie weken later. Tot dan verandert er voor jullie niks; de training schuift naar de week van 12 mei.”"
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Robotcelproject. De FAT bij de leverancier liet zien dat de cel 10 dozen per minuut haalt, niet de 12 uit het contract. De leverancier zegt dat een andere grijper (gripper) het in drie weken oplost, waardoor de verzending uitloopt. Je moet de fabrieksdirecteur, de lijnoperators en de sponsor van de klant inlichten.\n\nEen concept aan de directeur begint: “Vorige week waren we bij de fabrieksacceptatietest, waar onder verschillende omstandigheden diverse metingen zijn gedaan…”",
-        "ask": "Hoe zou je de opening voor de directeur herschrijven, en wat vertel je de operators?",
-        "reveal": "Directeur, conclusie eerst: “De robotcel wordt drie weken later verzonden, op 12 mei, omdat hij bij de test 10 van de 12 dozen per minuut haalde. De leverancier past de grijper op eigen kosten aan. Lijn 3 stapelt tot dan handmatig door. Ik heb niets van je nodig; op 20 april bevestig ik de nieuwe datum.”\n\nOperators, bij de dienststart, in hun termen: “De robot komt drie weken later. Tot dan verandert er voor jullie niks; de training schuift naar de week van 12 mei.”"
-      },
       "said": "Wat je hoort in projecten: “Kun je me gewoon vertellen wat het voor mij betekent?”",
       "recall": [
         {
@@ -3308,6 +3640,59 @@ export default {
           ],
           "answer": "De mail van de expert doorsturen met “zie hieronder”",
           "why": "Dan leg je het vertaalwerk bij mensen die het niet kunnen doen."
+        },
+        {
+          "q": "Welke van deze is zekerheid in hoe je spreekt, terwijl je eerlijk blijft?",
+          "options": [
+            "Mensen vertellen dat het risico weg is terwijl je dat hoopt",
+            "Het risico verzwijgen zodat het besluit steviger klinkt",
+            "Een goed genomen besluit helder aankondigen, zonder excuses",
+            "Zeggen dat de kabel op tijd komt terwijl je het niet weet"
+          ],
+          "answer": "Een goed genomen besluit helder aankondigen, zonder excuses",
+          "why": "Zekerheid gaat over hoe je spreekt; eerlijkheid over wat je zegt. Een goed genomen besluit kun je helder aankondigen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Stakeholder",
+              "Iedereen die het project beïnvloedt of erdoor geraakt wordt"
+            ],
+            [
+              "Piramideprincipe",
+              "Conclusie eerst, dan redenen, dan detail"
+            ],
+            [
+              "7 Rules of Power",
+              "Pfeffers boek dat stelt dat mensen zekerheid als competentie lezen"
+            ],
+            [
+              "Voorbehoud",
+              "Een formulering die laat zien hoe zeker je bent"
+            ]
+          ],
+          "why": "De vier begrippen gaan over tegen wie je spreekt, hoe je het bericht ordent, hoe je klinkt en hoe zeker je zegt te zijn."
+        },
+        {
+          "q": "Welke van deze dingen zijn fouten in je communicatie met stakeholders? Kies alles wat past.",
+          "kind": "all",
+          "options": [
+            "De mail van een expert doorsturen met “zie hieronder”",
+            "Beginnen met de conclusie",
+            "De directeur het volledige technische verhaal geven",
+            "Operators als laatste informeren",
+            "Voorbehoud maken bij de voorspelling, niet bij de feiten"
+          ],
+          "answers": [
+            "De mail van een expert doorsturen met “zie hieronder”",
+            "De directeur het volledige technische verhaal geven",
+            "Operators als laatste informeren"
+          ],
+          "why": "Ruwe mails doorsturen, de directeur het technische verhaal geven en operators als laatste informeren zijn fouten. Conclusie eerst en alleen de voorspelling met voorbehoud zijn goede praktijk."
         }
       ],
       "situation": {
@@ -3369,19 +3754,96 @@ export default {
           "why": "Met een kleine kernwoordenschat volg je de overleggen snel; diepgang kan later."
         }
       ],
-      "teach": [
-        "Je hoeft geen expert te worden, maar je moet snel genoeg leren om te volgen, goede vragen te stellen en onzin te herkennen. Michael Watkins (The First 90 Days, 2003) stelt dat nieuwe leiders hun leren bewust moeten plannen in plaats van het toevallig op te pikken.\n\nEen gangbare manier is een 30-60-90-plan: wat je in je eerste 30, 60 en 90 dagen gaat leren en doen.",
-        "Eerste 30 dagen: leren. Bouw je vakwoordenschat op, de tien woorden die steeds terugkomen in de overleggen: voor een netproject bijvoorbeeld transportcapaciteit, netcongestie, middenspanning, schakelinstallatie, beveiliging, transformator, kabeltracé, inschakelen, onderbreking, belasting. Bij elk: wat het is, en waarom het belangrijk is voor het project.\n\nHoud een begrippenlijst (glossary) bij: je eigen lijst termen met een betekenis in één regel en een voorbeeld.",
-        "Dag 31–60: het systeem snappen. Teken een mentaal model, een simpel beeld in je hoofd en op papier van hoe de delen samenhangen: waar de stroom vandaan komt, waardoor, naar welke machines. Vraag een expert je tekening te verbeteren; foute tekeningen leren snel.\n\nMeelopen (shadowing) is tijd doorbrengen naast een expert terwijl hij werkt: een dag met de installateur, een uur met de planner. Je leert wat voor hen telt, en zij leren jou kennen.",
-        "Dag 61–90: bijdragen. Nu moet je het project in gewone woorden aan een buitenstaander kunnen uitleggen, de drie grootste technische risico’s kunnen noemen en waarom, en vragen stellen waar experts iets aan hebben.\n\nTest jezelf: leg het systeem in vijf minuten uit aan iemand buiten het project. Waar je hapert, is wat je hierna leert.",
-        "Klassieke fouten: wekenlang theorie lezen zonder met iemand te praten; alles willen leren in plaats van wat het project nodig heeft; of stoppen op dag 30 omdat de woorden nu bekend klinken.\n\nExperts twisten over diepgang: sommigen zeggen dat je de hele tijd 10% van je tijd aan de inhoud besteedt; anderen zeggen dat je het vooraan moet doen. Hoe dan ook, een scherpe vraag aan elke expert in je eerste maand: “Wat doen nieuwe mensen hier altijd fout?”"
+      "parts": [
+        {
+          "id": "plan",
+          "title": "Een 30-60-90-plan",
+          "teach": [
+            "Je hoeft geen expert te worden, maar je moet snel genoeg leren om te volgen, goede vragen te stellen en onzin te herkennen. Michael Watkins (The First 90 Days, 2003) stelt dat nieuwe leiders hun leren bewust moeten plannen in plaats van het toevallig op te pikken.\n\nEen gangbare manier is een 30-60-90-plan: wat je in je eerste 30, 60 en 90 dagen gaat leren en doen."
+          ],
+          "why": [
+            "Gepland leren gaat naar wat de klus nodig heeft, terwijl leren bij toeval volgt wat het makkelijkst te vinden is. Drie fasen voorkomen dat je eindeloos studeert of stopt zodra de woorden bekend klinken."
+          ],
+          "simpler": [
+            "Denk aan schaken leren in fasen. Je begint met hoe de stukken lopen, bestudeert dan hoe ze samenwerken, en speelt aan het eind echte partijen. Leren zonder plan laat gaten."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "words",
+          "title": "Dag 1–30: woorden",
+          "teach": [
+            "Eerste 30 dagen: leren. Bouw je vakwoordenschat op, de tien woorden die steeds terugkomen in de overleggen: voor een netproject bijvoorbeeld transportcapaciteit, netcongestie, middenspanning, schakelinstallatie, beveiliging, transformator, kabeltracé, inschakelen, onderbreking, belasting. Bij elk: wat het is, en waarom het belangrijk is voor het project.\n\nHoud een begrippenlijst (glossary) bij: je eigen lijst termen met een betekenis in één regel en een voorbeeld."
+          ],
+          "why": [
+            "Overleggen zijn een stroom begrippen; als je ze niet kunt volgen, kun je geen goede vragen stellen. Een kleine kernwoordenschat, met de reden waarom elk woord ertoe doet, geeft je snel de draad, en diepte kan volgen."
+          ],
+          "simpler": [
+            "Denk aan aankomen in het buitenlandse stadje en de woorden leren die je overal hoort: brood, station, kaartje, hoeveel. Kleine set veelgebruikte woorden laat je het meeste van wat om je heen gebeurt volgen."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "model",
+          "title": "Dag 31–60: teken het systeem",
+          "teach": [
+            "Dag 31–60: het systeem snappen. Teken een mentaal model, een simpel beeld in je hoofd en op papier van hoe de delen samenhangen: waar de stroom vandaan komt, waardoor, naar welke machines. Vraag een expert je tekening te verbeteren; foute tekeningen leren snel.\n\nMeelopen (shadowing) is tijd doorbrengen naast een expert terwijl hij werkt: een dag met de installateur, een uur met de planner. Je leert wat voor hen telt, en zij leren jou kennen."
+          ],
+          "why": [
+            "Een tekening toont wat jij denkt dat het systeem is, en de correcties van een expert tonen precies waar je ernaast zit. Op papier gecorrigeerd worden is goedkoop en snel, terwijl fout zitten in een overleg duur is."
+          ],
+          "simpler": [
+            "Denk aan het tekenen van de plattegrond van de stad waar je net bent aangekomen en die laten zien aan iemand die er woont. Die wijst aan waar de rivier echt loopt en waar je straten verwisselde. Foute kaart die wordt verbeterd leert snel."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "contribute",
+          "title": "Dag 61–90: bijdragen",
+          "teach": [
+            "Dag 61–90: bijdragen. Nu moet je het project in gewone woorden aan een buitenstaander kunnen uitleggen, de drie grootste technische risico’s kunnen noemen en waarom, en vragen stellen waar experts iets aan hebben.\n\nTest jezelf: leg het systeem in vijf minuten uit aan iemand buiten het project. Waar je hapert, is wat je hierna leert."
+          ],
+          "why": [
+            "Uitleggen aan een buitenstaander dwingt je de eenvoudige versie te vinden, en waar je struikelt begrijp je het nog niet. De grootste risico’s noemen bewijst dat je ziet wat telt."
+          ],
+          "simpler": [
+            "Denk aan het uitleggen van de regels van het bordspel dat je net leerde aan wie nooit speelde. Waar je struikelt, begrijp je het nog niet. Kun je de lastige delen noemen, dan ken je het echt."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "failures",
+          "title": "Fouten en de kernvraag",
+          "teach": [
+            "Klassieke fouten: wekenlang theorie lezen zonder met iemand te praten; alles willen leren in plaats van wat het project nodig heeft; of stoppen op dag 30 omdat de woorden nu bekend klinken.\n\nExperts twisten over diepgang: sommigen zeggen dat je de hele tijd 10% van je tijd aan de inhoud besteedt; anderen zeggen dat je het vooraan moet doen. Hoe dan ook, een scherpe vraag aan elke expert in je eerste maand: “Wat doen nieuwe mensen hier altijd fout?”"
+          ],
+          "why": [
+            "Alleen lezen voelt als vooruitgang maar geeft geen correctie, en alles willen leren heeft geen eindpunt. Experts vragen wat nieuwkomers verkeerd doen toont waar de echte valkuilen zijn."
+          ],
+          "simpler": [
+            "Denk aan wie weken gitaarakkoorden leert van video’s zonder met iemand te spelen. Spelers vragen welke fouten beginners maken toont de valkuilen die video’s weglaten."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Over zes weken leid je de klantkant van een MES-project bij een maker van metalen onderdelen. Je kent Lean en de werkvloer, geen IT.\n\nIn week 1 verzamel je de woorden uit de aanbesteding en het voorstel van de leverancier: MES, ERP, koppeling, stamgegevens, routing, werkorder, integratie, testomgeving, cutover (de overstap van het oude naar het nieuwe systeem), hypercare (extra ondersteuning in de eerste weken na livegang).",
+            "ask": "Hoe zou je je eerste 90 dagen plannen?",
+            "reveal": "Dag 1–30: een begrippenlijst van die tien woorden met hulp van de IT-lead; vraag bij elk “waarom is dit belangrijk voor ons?” Zit een dag naast een planner om de werkorders te zien.\n\nDag 31–60: teken het systeem: het ERP stuurt werkorders via de koppeling naar het MES, het MES volgt ze op de machines en stuurt terug wat er gemaakt is. Laat de architect het verbeteren.\n\nDag 61–90: leg het project in vijf minuten uit aan de plantmanager; noem de drie grootste risico’s, zoals stamgegevens, de koppeling en het cutoverweekend."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Over zes weken leid je de klantkant van een MES-project bij een maker van metalen onderdelen. Je kent Lean en de werkvloer, geen IT.\n\nIn week 1 verzamel je de woorden uit de aanbesteding en het voorstel van de leverancier: MES, ERP, koppeling, stamgegevens, routing, werkorder, integratie, testomgeving, cutover (de overstap van het oude naar het nieuwe systeem), hypercare (extra ondersteuning in de eerste weken na livegang).",
-        "ask": "Hoe zou je je eerste 90 dagen plannen?",
-        "reveal": "Dag 1–30: een begrippenlijst van die tien woorden met hulp van de IT-lead; vraag bij elk “waarom is dit belangrijk voor ons?” Zit een dag naast een planner om de werkorders te zien.\n\nDag 31–60: teken het systeem: het ERP stuurt werkorders via de koppeling naar het MES, het MES volgt ze op de machines en stuurt terug wat er gemaakt is. Laat de architect het verbeteren.\n\nDag 61–90: leg het project in vijf minuten uit aan de plantmanager; noem de drie grootste risico’s, zoals stamgegevens, de koppeling en het cutoverweekend."
-      },
       "said": "Wat je hoort in projecten: “Dat pik je onderweg wel op.” Sneller als je het plant.",
       "recall": [
         {
@@ -3427,6 +3889,53 @@ export default {
           ],
           "answer": "Wekenlang theorie lezen voordat je met iemand praat",
           "why": "Wat belangrijk is voor het project, leer je van de mensen erin."
+        },
+        {
+          "q": "Hoe toets je of je genoeg van een nieuw vakgebied weet om bij te dragen?",
+          "options": [
+            "Tellen hoeveel technische woorden je nu kunt opzeggen",
+            "Het systeem aan een buitenstaander uitleggen; waar je struikelt leer je daarna",
+            "De hele projecthandleiding nog eens lezen",
+            "De experts vragen of ze denken dat je genoeg weet"
+          ],
+          "answer": "Het systeem aan een buitenstaander uitleggen; waar je struikelt leer je daarna",
+          "why": "Uitleggen in gewone woorden toont meteen waar je begrip ophoudt, en wat je daarna moet leren."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "30-60-90-plan",
+              "Wat je leert en doet in je eerste 30, 60 en 90 dagen"
+            ],
+            [
+              "Vakwoordenschat",
+              "De woorden die steeds terugkomen in de overleggen"
+            ],
+            [
+              "Begrippenlijst",
+              "Je eigen lijst met begrippen, een uitleg van een regel en een voorbeeld"
+            ],
+            [
+              "Meelopen",
+              "Tijd doorbrengen naast een expert terwijl die werkt"
+            ]
+          ],
+          "why": "De vier begrippen zijn de middelen om een vak bewust te leren: een plan, woorden, een lijst om ze te bewaren en tijd naast een expert."
+        },
+        {
+          "q": "Zet deze activiteiten op de volgorde van een 30-60-90-plan.",
+          "kind": "order",
+          "items": [
+            "Bouw je vakwoordenschat op",
+            "Teken het systeem en laat een expert het corrigeren",
+            "Noem de grootste technische risico’s en waarom",
+            "Leg het project in vijf minuten aan een buitenstaander uit"
+          ],
+          "why": "Woorden komen eerst, dan de tekening van het systeem, dan kun je risico’s noemen en het project aan een buitenstaander uitleggen."
         }
       ],
       "situation": {
