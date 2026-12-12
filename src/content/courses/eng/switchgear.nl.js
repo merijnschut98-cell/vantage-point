@@ -1960,6 +1960,12 @@ export default {
           teach: [
             'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor op een bekende bron onder spanning is gecontroleerd. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
           ],
+          why: [
+            'Elke regel sluit een ander gat: vrijschakelen haalt de bron weg, vergrendelen houdt hem weg, meten bewijst het, aarden vangt wat toch binnenkomt en afschermen dekt wat nog onder spanning staat.',
+          ],
+          simpler: [
+            'Denk aan een duiker die zijn uitrusting nakijkt voordat hij het water in gaat: lucht open, slangen vast, ventiel getest, reserve klaar. Elke controle vangt iets anders dat mis kan gaan, en geen ervan vervangt een andere.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -1967,6 +1973,12 @@ export default {
           title: 'Wat elke regel afdekt',
           teach: [
             'Elke regel dekt een echte fout: het verkeerde veld schakelen; iemand die weer inschakelt; terugvoeding, spanning die van de andere kant binnenkomt, uit een aggregaat, zonnepanelen of een andere ring; geïnduceerde of achtergebleven spanning; een spanningvoerend deel binnen handbereik.\n\nAarden komt pas na spanningsloos meten: een deel aarden dat nog onder spanning staat geeft kortsluiting en een vlamboog bij de monteur. Een stap overslaan omdat “hij is echt uit” is precies hoe ernstige ongevallen gebeuren.',
+          ],
+          why: [
+            'Terugvoeding, inductie of achtergebleven lading komen niet via de schakelaar die je opende. Aarden en kortsluiten geeft die spanning een weg met zeer lage weerstand naar aarde, zodat ze het deel niet kan opladen en de beveiliging afschakelt.',
+          ],
+          simpler: [
+            'Een loodgieter sluit de hoofdkraan en haalt toch een leiding open om te zien of er water uit komt, want een andere toevoer kan de leiding nog vullen. Pas als hij dat gezien heeft, begint hij te zagen.',
           ],
           ask: ['r3'],
         },
@@ -1976,6 +1988,12 @@ export default {
           teach: [
             'In Nederland past NEN 3140 deze regels toe op laagspanningsinstallaties, tot 1.000 V wisselspanning of 1.500 V gelijkspanning, en NEN 3840 op hogere spanningen, dus MS en HS. Beide bouwen op NEN-EN 50110; netbeheerders werken daarbovenop met eigen sectorregels (BEI, voor LS en HS).\n\nDe belangrijkste rollen: de IV, de installatieverantwoordelijke, die verantwoordelijk is voor de veilige bedrijfsvoering en toestemming geeft voor werk; en de WV, de werkverantwoordelijke, die één klus ter plaatse leidt.',
           ],
+          why: [
+            'De normen splitsen op spanning omdat het gevaar en de aanpak daar verschillen: op MS en HS is een fout zwaarder en het werk ingewikkelder. Beide delen de basis van EN 50110, zodat de vijf regels overal gelijk zijn.',
+          ],
+          simpler: [
+            'Denk aan een zwembad: er zijn algemene regels voor alle baden en daarbovenop huisregels van elk bad. De norm geeft de basis, en de netbeheerder voegt toe wat bij zijn eigen werk past.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1984,6 +2002,12 @@ export default {
           teach: [
             'Een VP, een vakbekwaam persoon (skilled person), heeft de opleiding en ervaring om de elektrische risico’s te beoordelen; een VOP, een voldoende onderricht persoon (instructed person), heeft genoeg geleerd voor bepaalde taken. Ieder ander is een leek.\n\nDe werkgever geeft ieder een schriftelijke aanwijzing voor een rol, bepaalde werkzaamheden en bepaalde installaties, nadat hij de bekwaamheid heeft gecheckt. Kunde alleen is niet genoeg om als VP te werken; de aanwijzing telt. Als consultant ben je leek: je gaat alleen naar binnen met een bevoegd persoon, en je raakt niks aan.',
           ],
+          why: [
+            'Bekwaamheid is een oordeel over wat iemand kan, de aanwijzing legt vast wat hij hier mag. De werkgever koppelt die twee, zodat niemand werkt buiten wat is getoetst.',
+          ],
+          simpler: [
+            'Een lasser met een goed diploma mag nog niet elke las op een drukvat zetten: het bedrijf wijst hem aan voor dit soort werk, na controle van wat hij echt kan. Het papier maakt het werk toegestaan, niet het diploma alleen.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1991,6 +2015,12 @@ export default {
           title: 'Veiligheid ter plaatse',
           teach: [
             'Ter plaatse zie je waarschuwingsborden op de deur van het station, hangsloten en labels op schakelaars, aardgarnituren die op de geleiders geklemd zijn, en ploegen in boogbestendige kleding.\n\nTypische fouten: een aanwijzing die verlopen is, een schakelstap uit het hoofd, een spanningzoeker die niet gecontroleerd is. Experts discussiëren hoe vaak aanwijzingen herbeoordeeld moeten worden; veel bedrijven doen dat om de paar jaar. Een scherpe vraag: “Wie is hier de IV, en wie is de WV voor deze klus?”',
+          ],
+          why: [
+            'Een verlopen aanwijzing of overgeslagen controle werkt als een ontbrekende schakel: er gebeurt niets tot de situatie erom vraagt. Daarom let je ter plaatse op bewijs, niet op aannames.',
+          ],
+          simpler: [
+            'Een bouwvakker op de rand van een dak klikt zijn harnas vast voordat hij gaat lopen. Een vergeten haak merk je pas bij de val. Zo gaat het ook met een stap die je overslaat: het gat blijft onzichtbaar tot het misgaat.',
           ],
           example: {
             kind: 'worked',
@@ -2090,6 +2120,12 @@ export default {
           teach: [
             'Regel 3, spanningsloosheid vaststellen, ziet er op MS anders uit dan op LS. Je kunt geen kleine tester tegen een 10 kV-geleider houden in een gesloten RMU. Daarom heeft de meeste MS-apparatuur een spanningsaanwijssysteem (voltage detecting system): ingebouwde capacitieve sensoren per fase met contactbussen of lampjes aan de voorkant, genormeerd in IEC 61243-5.\n\nDe monteur controleert eerst de aanwijzer zelf, met een testkastje of op een veld waarvan bekend is dat het onder spanning staat, en leest dan alle drie de fasen af van de kabel die geaard moet worden.',
           ],
+          why: [
+            'Een geleider onder spanning laadt via een kleine capaciteit een sensor op, die een signaal geeft zonder aan te raken. Dat werkt alleen als de sensor intact is, dus test je de aanwijzer vooraf op een bekend veld.',
+          ],
+          simpler: [
+            'Een peilglas aan de zijkant van een tank laat zien hoeveel erin zit, zonder dat je het deksel opent. Een aanwijssysteem doet dat voor spanning in een gesloten kast. Maar een kapot glas toont ook leeg, dus controleer je het glas zelf.',
+          ],
           ask: ['r5'],
         },
         {
@@ -2097,6 +2133,12 @@ export default {
           title: 'De spanningzoeker',
           teach: [
             'Waar geleiders open liggen, zoals in oudere luchtgeïsoleerde velden of bij een kabeleind, gebruikt de monteur een spanningzoeker (voltage detector): een draagbare tester op een isolerende stok, voor de juiste spanning, vlak voor en na gebruik gecontroleerd op een deel onder spanning.\n\nDe regels van de netbeheerder zeggen welke aanwijzer als bewijs telt. Een donker lampje alleen niet: dat kan ook een kapot lampje of een kapotte sensor betekenen.',
+          ],
+          why: [
+            'Een tester die donker blijft, kan dat doen omdat er geen spanning is of omdat hij kapot is. Door hem vlak ervoor en erna op een bekende bron te testen, bewijs je dat hij tijdens de meting werkte.',
+          ],
+          simpler: [
+            'Een koortsthermometer die niets aanwijst, zegt weinig als je niet weet of hij werkt. Je houdt hem eerst in warm water en meet daarna pas. Voor een spanningzoeker geldt hetzelfde: test hem op een bekende bron, en dan pas op het deel.',
           ],
           ask: ['r1'],
         },
@@ -2106,6 +2148,12 @@ export default {
           teach: [
             'Dan regel 4. In een moderne RMU doet de aardingsschakelaar het: vergrendeld met de lastscheider, zodat hij alleen dicht kan als de kabelschakelaar open is. Aardingsschakelaars met een inschakelvermogen (klasse E1 of E2 in IEC 62271-102) kunnen een paar keer op een kabel onder spanning inschakelen; klasse E0 niet.\n\nOp de werkplek zelf, zoals een geopende kabel in een sleuf, plaatst de ploeg een aardgarnituur (earthing set): draagbare klemmen en kabels die alle drie de fasen met elkaar en met aarde verbinden, zichtbaar ter plaatse.',
           ],
+          why: [
+            'De aardingsschakelaar sluit de kabel kort naar aarde, zodat spanning die toch binnenkomt een weg met zeer lage weerstand vindt. Door de vergrendeling kan hij alleen dicht als de kabelschakelaar open is.',
+          ],
+          simpler: [
+            'Een bliksemafleider geeft de ontlading een dikke, korte route naar de grond, zodat ze niet door het dak en de muren zoekt. Een aarding doet dat voor onverwachte spanning: de stroom kiest de weg met de minste weerstand.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2114,6 +2162,12 @@ export default {
           teach: [
             'Een aardgarnituur moet berekend zijn op het kortsluitvermogen op die plek, in kA gedurende een opgegeven tijd: schakelt iemand per ongeluk in, dan moet hij de foutstroom voeren tot de beveiliging afschakelt, zonder te smelten. Een garnituur onder het kortsluitvermogen kan doorbranden precies wanneer hij nodig is.\n\nLange kabels die naast kabels onder spanning lopen, kunnen geïnduceerde spanning (induced voltage) krijgen, erin gedrukt door het magnetisch veld van de kabel onder spanning. Daarom worden beide einden geaard, en blijven de aardingen erop tot iedereen weg is.',
           ],
+          why: [
+            'Bij een fout stroomt de volle kortsluitstroom door het garnituur tot de beveiliging afschakelt. Die stroom verhit de kabels en trekt de klemmen met grote kracht uit elkaar; is het garnituur te licht, dan smelt of breekt het.',
+          ],
+          simpler: [
+            'Een plank waar iemand over moet lopen kies je op het zwaarste gewicht dat erop kan komen, niet op een gewone situatie. Een te zwakke plank breekt precies op het moment dat iemand erop staat.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -2121,6 +2175,12 @@ export default {
           title: 'Aarden in de praktijk',
           teach: [
             'Ter plaatse zie je monteurs een tester in de contactbussen van elke fase steken, aardgarnituren in gelabelde tassen met hun kA-waarde, en een bord in het station waarop staat waar aardingen zitten. Typische fouten: een aanwijzer als bewijs nemen zonder hem te controleren, een garnituur te licht voor een station vlak bij een onderstation, een aarding die erop blijft als de kabel weer ingeschakeld wordt.\n\nEen scherpe vraag: “Hoe toon je hier aan dat deze kabel spanningsloos is, en is de aardgarnituur berekend op het kortsluitvermogen van dit station?”',
+          ],
+          why: [
+            'Elke vraag ter plaatse controleert een schakel waar bewijs kan ontbreken: werkt de aanwijzer, hoeveel stroom kan hier komen, en zit er nog een aarding op. Gaat een daarvan mis, dan faalt de veiligheid onzichtbaar.',
+          ],
+          simpler: [
+            'Voordat je op een ladder stapt, kijk je naar de poten, de sporten en of hij voor jouw gewicht gemaakt is. Zo werkt het bij aarden: je ziet dat het garnituur bij de plek past voordat je erop vertrouwt.',
           ],
           example: {
             kind: 'worked',
@@ -2224,6 +2284,12 @@ export default {
           teach: [
             'Nederlandse netbeheerders delen hun sectorregels: BEI-BHS voor hoogspanning, wat in de praktijk MS en hoger betekent, en BEI-BLS voor laagspanning. Ze maken van NEN 3840 en NEN 3140 één manier van bedrijfsvoering en één aanwijzingsbeleid voor de hele sector, zodat een ploeg van een aannemer op dezelfde manier werkt bij Liander, Stedin of Enexis.\n\nElke netbeheerder voegt daar eigen aanvullingen aan toe. TenneT voegt bijvoorbeeld regels toe voor zijn platforms op zee.',
           ],
+          why: [
+            'Gedeelde sectorregels maken werkwijze en aanwijzing voor alle netbeheerders gelijk. Een aannemer hoeft dan niet bij elke beheerder opnieuw te leren wat een handeling inhoudt, en fouten door verwarring nemen af.',
+          ],
+          simpler: [
+            'Een voetbalcompetitie heeft gedeelde spelregels voor alle clubs, met per club eigen huisregels. Zo kan een scheidsrechter overal fluiten zonder opnieuw te hoeven leren hoe het spel werkt.',
+          ],
           ask: ['r0'],
         },
         {
@@ -2232,6 +2298,12 @@ export default {
           teach: [
             'Niet elke handeling vraagt een aanwijzing. Volgens NEN 3840 mag een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, alleen door iemand die ervoor is opgeleid en aangewezen. Een drukknop indrukken op een bedieningslessenaar op afstand is niet zo’n handeling.\n\nDe schriftelijke aanwijzing zegt ook of iemand uit zichzelf mag schakelen of alleen op opdracht van de IV of WV. Hoe een schakelprogramma (switching plan) geschreven en goedgekeurd wordt, staat in Netbedrijf en assetmanagement.',
           ],
+          why: [
+            'De aanwijzing hangt aan het gevaar van de handeling: wie een vermogensschakelaar uitrijdt, staat dicht bij energie die bij een fout vrijkomt. Een knop op afstand heeft die blootstelling niet.',
+          ],
+          simpler: [
+            'Een cirkelzaag gebruik je pas na een training, terwijl een schroevendraaier iedereen mag pakken. Het verschil zit in wat er gebeurt als iemand een fout maakt, niet in hoe vaak je het gereedschap gebruikt.',
+          ],
           ask: ['r1'],
         },
         {
@@ -2239,6 +2311,12 @@ export default {
           title: 'Overdracht en terugmelding',
           teach: [
             'De kern van veilig werken is de overdracht (handover). De IV, of het bedrijfsvoeringscentrum namens hem, maakt de werkplek veilig en draagt hem over aan de WV: schriftelijk, met wat er uitgeschakeld is, waar de sloten en aardingen zitten, en waar het veilige gebied ophoudt.\n\nAan het eind meldt de WV terug (handback): iedereen weg, werkaardingen eraf, gereedschap eruit. Pas dan mag de IV weer inschakelen. Twee klussen op één sectie betekent twee overdrachten, en weer inschakelen wacht op allebei.',
+          ],
+          why: [
+            'Een verantwoordelijke tegelijk voorkomt dat twee mensen denken dat de ander het regelt. De schriftelijke overdracht legt vast wat veilig is, en de terugmelding bewijst dat niemand meer in het gebied staat voordat het weer onder spanning komt.',
+          ],
+          simpler: [
+            'Bij een estafette gaat de stok in een vak van hand naar hand: pas als de aflopende loper hem loslaat en de nieuwe hem vast heeft, is de wissel klaar. Zo draagt de IV de werkplek over, en later weer terug.',
           ],
           example: {
             kind: 'faded',
@@ -2254,6 +2332,12 @@ export default {
           teach: [
             'Opdrachten per telefoon of portofoon volgen een herhaalprocedure (repeat-back): de ontvanger herhaalt de opdracht woord voor woord, de zender bevestigt, en pas dan wordt hij uitgevoerd en gereedgemeld. Zo vang je het verkeerde stationsnummer of de verkeerde schakelaar op voordat het te laat is.\n\nIn een grote organisatie wordt de rol van IV opgeknipt: per regio, per type installatie, per dienst. NEN 3840 vraagt dat alleen te doen waar het nodig is, want elke grens tussen twee IV’s is een plek waar iets tussen wal en schip kan vallen.',
           ],
+          why: [
+            'Door een opdracht woord voor woord terug te zeggen laat de ontvanger zien wat hij echt gehoord heeft. De zender hoort een verhaspeling, zoals een verkeerd stationsnummer, direct en kan corrigeren voordat er geschakeld wordt.',
+          ],
+          simpler: [
+            'Een ober herhaalt de bestelling aan tafel, zodat je hoort of het goed is opgeschreven. Een foute bestelling vang je zo aan tafel, niet pas als het bord in de keuken staat.',
+          ],
           ask: ['r3'],
         },
         {
@@ -2261,6 +2345,12 @@ export default {
           title: 'Overdrachten in de praktijk',
           teach: [
             'In de praktijk zie je overdrachtsformulieren, steeds vaker in een app, aardingsregisters in het station, en medewerkers van het bedrijfsvoeringscentrum die streng zijn op de exacte herhaling. Typische fouten: alleen een mondelinge overdracht, een tweede ploeg die begint op een overdracht voor de eerste, een sectie die weer ingeschakeld wordt terwijl er nog een werkaarding op zat.\n\nExperts discussiëren of digitale overdrachten werk veiliger maken of uitnodigen tot doorklikken. Een scherpe vraag: “Laat me de overdracht voor deze klus zien: wat staat er als veilig, en wie heeft teruggemeld?”',
+          ],
+          why: [
+            'Een formulier is alleen veilig als het klopt met de situatie ter plaatse. Daarom vraag je bij elke klus naar het formulier: wat erop staat is veilig gemaakt, en wat ontbreekt, is dat niet.',
+          ],
+          simpler: [
+            'Voor een reis loop je een paklijst af: wat erop staat zit in de tas, en wat ontbreekt val je op. Een overdrachtsformulier werkt zo: het dwingt je elk punt te benoemen voordat iemand vertrekt.',
           ],
           ask: ['r4'],
         },
@@ -2355,6 +2445,12 @@ export default {
           teach: [
             'Een grote klant, zoals een fabriek, ziekenhuis of datacenter, heeft vaak een eigen MS-installatie: een klantstation (customer station) met eigen schakelinstallatie, transformatoren en kabels achter de netaansluiting. De eigendomsgrens (ownership boundary), vastgelegd in de aansluitovereenkomst (connection agreement), verdeelt het: aan de ene kant de netbeheerder, aan de andere kant de klant.\n\nAchter die grens is de klant eigenaar en verantwoordelijk. Volgens NEN 3840 betekent dat een IV voor de installatie, vaak een externe IV van een servicebedrijf als het bedrijf zelf geen MS-kennis heeft.',
           ],
+          why: [
+            'De netbeheerder kan alleen beheren wat hij bezit en kent. Daarom legt de aansluitovereenkomst vast waar zijn verantwoordelijkheid ophoudt, en moet de klant daarachter zelf iemand aanwijzen die de installatie veilig bedrijft.',
+          ],
+          simpler: [
+            'Bij de brievenbus houdt de bezorger op: wat erin ligt is van jou. Zo werkt de eigendomsgrens: voorbij die grens ben jij eigenaar en dus ook degene die moet zorgen dat het veilig blijft.',
+          ],
           ask: ['r1'],
         },
         {
@@ -2363,13 +2459,25 @@ export default {
           teach: [
             'De netbeheerder stelt eisen aan de grens. De belangrijkste is de hoofdbeveiliging (main protection): de inkomende vermogensschakelaar van de klant met relais die sneller moeten afschakelen dan de schakelaar van het veld van de netbeheerder, zodat een fout in de fabriek niet de hele streng platlegt. Dat is selectiviteit over de grens heen.\n\nSchakelt het relais van de netbeheerder af na 0,7 s, en is de tijdtrap 0,3 s, dan moet de hoofdbeveiliging van de klant binnen 0,4 s afschakelen.',
           ],
+          why: [
+            'Door de hoofdbeveiliging van de klant sneller in te stellen dan het relais van de netbeheerder, schakelt een fout in de fabriek af voordat de streng reageert. Het verschil in tijd is de tijdtrap.',
+          ],
+          simpler: [
+            'In een winkelcentrum springt bij kortsluiting in een winkel de groep van die winkel uit, niet de groep van het hele centrum. Zo blijven de andere winkels licht houden.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'inspection',
           title: 'Inspectie en stand der techniek',
           teach: [
-            'NEN 3840 vraagt een periodieke inspectie (periodic inspection): minstens eens per jaar een visuele controle van de schakelruimten, en de IV beslist of er metingen nodig zijn, zoals aardverspreidingsweerstand (earth resistance), thermografie (warmtebeelden) of partiële ontladingen (partial discharge), kleine vonkjes in isolatie (zie Onderhoud).\n\nDe maatstaf is de stand der techniek (state of the art): het veiligheidsniveau van nu, niet dat van het bouwjaar. Volgens NEN 3840 is een afwijking daarvan een gebrek, en de IV beoordeelt het risico, van “nu uitschakelen” tot “accepteren”.',
+            'NEN 3840 vraagt een periodieke inspectie (periodic inspection): minstens eens per jaar een visuele controle van de schakelruimten, en de IV beslist of er metingen nodig zijn, zoals aardverspreidingsweerstand (earth resistance), thermografie (warmtebeelden) of partiële ontladingen (partial discharge), kleine vonkjes in isolatie.\n\nDe maatstaf is de stand der techniek (state of the art): het veiligheidsniveau van nu, niet dat van het bouwjaar. Volgens NEN 3840 is een afwijking daarvan een gebrek, en de IV beoordeelt het risico, van “nu uitschakelen” tot “accepteren”.',
+          ],
+          why: [
+            'Isolatie, contacten en verbindingen verouderen langzaam en onzichtbaar, tot een fout. Periodiek kijken en meten vindt de veroudering voordat ze een storing wordt, en vergelijken met de stand van nu laat zien wat niet meer volstaat.',
+          ],
+          simpler: [
+            'Bij een speeltuin kijkt de beheerder periodiek naar roest, losse bouten en versleten scharnieren, ook als niemand klaagt. Veel gebreken zie je alleen door er gericht naar te kijken.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -2379,6 +2487,12 @@ export default {
           teach: [
             'Veel klantinstallaties zijn oud: oliegevulde vermogensschakelaars uit de jaren zeventig of tachtig, velden zonder interne-boogklasse, relais met instellingen die niemand kan vinden. Onderhoud schiet er vaak bij in omdat de installatie “gewoon werkt” en uitschakelen de productie stillegt.\n\nAls het net verandert, merkt de klant dat misschien niet: een hoger kortsluitvermogen, nieuwe instellingen bij de netbeheerder. De netbeheerder informeert; de klant moet handelen.',
           ],
+          why: [
+            'Een installatie is gebouwd voor het kortsluitvermogen van toen. Groeit het net, dan stroomt er bij een fout meer stroom dan de schakelaars aankunnen, ook als de klant zelf niets veranderde.',
+          ],
+          simpler: [
+            'Een oude schuur is gebouwd voor wat er toen op het erf kwam: een kleine tractor. Komt er later een veel zwaardere machine, dan houdt de vloer dat misschien niet. Het gebouw is niet veranderd, de belasting wel.',
+          ],
           ask: ['r5'],
         },
         {
@@ -2386,6 +2500,12 @@ export default {
           title: 'De klantkant in de praktijk',
           teach: [
             'In de praktijk zie je een afgesloten MS-ruimte met de naam van de IV op de deur, een inspectierapport met openstaande gebreken, en een schakelpunt van de netbeheerder waar de fabriek niet aan mag komen. Experts discussiëren over externe IV’s die twee keer per jaar langskomen: hebben die het echt in de hand?\n\nEen scherpe vraag bij een fabriek: “Wie is jullie IV voor de MS-installatie, wanneer was de laatste inspectie, en wat staat daar nog van open?”',
+          ],
+          why: [
+            'Een externe IV ziet alleen wat er tijdens een bezoek te zien is. Gebreken die zich tussendoor ontwikkelen, zoals een verdwenen instelling of een schakelaar die onder zijn waarde komt, blijven onopgemerkt tot de volgende fout.',
+          ],
+          simpler: [
+            'Een imker kijkt in de kasten, niet alleen naar buiten: de bijen kunnen van buiten gezond lijken terwijl er een ziekte in de raten zit. Een inspecteur die af en toe langskomt ziet dus vooral wat zichtbaar is.',
           ],
           example: {
             kind: 'faded',

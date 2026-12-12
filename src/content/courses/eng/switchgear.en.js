@@ -1960,6 +1960,12 @@ export default {
           teach: [
             'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a known live source just before use. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
           ],
+          why: [
+            'Each rule closes a different gap: isolating removes the source, locking keeps it away, testing proves it, earthing catches what still gets in and screening covers what is still live.',
+          ],
+          simpler: [
+            'Think of a diver checking their kit before going into the water: air on, hoses tight, regulator tested, spare ready. Each check catches something different that can go wrong, and none replaces another.',
+          ],
           ask: ['r1', 'c0'],
         },
         {
@@ -1967,6 +1973,12 @@ export default {
           title: 'What each rule covers',
           teach: [
             'Each rule covers a real failure: switching the wrong panel; someone switching back on; a back-feed, power coming in from the other side, from a generator, solar panels or another ring; induced or leftover voltage; a live part within reach.\n\nEarthing only comes after verifying dead: earthing a part that is still live causes a short circuit and an arc at the worker. Skipping a step because “it’s definitely off” is how serious accidents happen.',
+          ],
+          why: [
+            'Back-feed, induction or trapped charge do not come through the switch you opened. Earthing and short-circuiting give that voltage a path of very low resistance to earth, so it cannot charge the part and the protection trips.',
+          ],
+          simpler: [
+            'A plumber closes the main valve and still opens a pipe to see whether water comes out, because another supply can still fill the line. Only when they have seen that do they start sawing.',
           ],
           ask: ['r3'],
         },
@@ -1976,6 +1988,12 @@ export default {
           teach: [
             'In the Netherlands, NEN 3140 applies these rules to low-voltage installations, up to 1,000 V AC or 1,500 V DC, and NEN 3840 to higher voltages, so MV and HV. Both build on NEN-EN 50110; grid operators add sector rules on top (BEI, for LV and HV).\n\nThe key roles: the IV, the person in control of the installation, who is responsible for its safe operation and gives permission for work on it; and the WV, the person in control of the work, who leads one job on site.',
           ],
+          why: [
+            'The standards split by voltage because the danger and the approach differ: on MV and HV a fault is heavier and the work more complex. Both share the basis of EN 50110, so the five rules are the same everywhere.',
+          ],
+          simpler: [
+            'Think of a swimming pool: there are general rules for all pools and on top of those the house rules of each pool. The standard gives the base, and the network operator adds what fits its own work.',
+          ],
           ask: ['r0'],
         },
         {
@@ -1984,6 +2002,12 @@ export default {
           teach: [
             'A VP, a skilled person, has the training and experience to judge the electrical risks; a VOP, an instructed person, has been taught enough for specific tasks. Everyone else is a layperson.\n\nThe employer gives each person a written appointment for a role, specific work and specific installations, after checking their competence. Skill alone does not let you work as a VP; the written appointment does. As a consultant you are a layperson: you enter only with a qualified person and touch nothing.',
           ],
+          why: [
+            'Skill is a judgement of what someone can do, the appointment records what they may do here. The employer links the two, so nobody works outside what has been assessed.',
+          ],
+          simpler: [
+            'A welder with a good diploma may not yet make every weld on a pressure vessel: the company appoints them for this kind of work, after checking what they can really do. The paper makes the work allowed, not the diploma alone.',
+          ],
           ask: ['r2'],
         },
         {
@@ -1991,6 +2015,12 @@ export default {
           title: 'Safety on site',
           teach: [
             'On site you see warning signs on the station door, padlocks and tags on switches, earthing sets clamped onto the conductors, and crews in arc-rated clothing.\n\nTypical failures: an appointment that expired, a switching step done from memory, a tester not checked. Experts argue how often appointments should be reassessed; many firms do it every few years. A sharp question: “Who is the IV here, and who is the WV for this job?”',
+          ],
+          why: [
+            'An expired appointment or a skipped check works like a missing link: nothing happens until the situation demands it. That is why on site you look for proof, not for assumptions.',
+          ],
+          simpler: [
+            'A roofer on the edge of a roof clips on their harness before walking. A forgotten hook you only notice in the fall. A skipped step works the same: the gap stays invisible until it goes wrong.',
           ],
           example: {
             kind: 'worked',
@@ -2090,6 +2120,12 @@ export default {
           teach: [
             'Rule 3, verify dead, looks different on MV than on LV. You cannot hold a small tester against a 10 kV conductor inside a sealed RMU. So most MV switchgear has a voltage detecting system: built-in capacitive sensors per phase with sockets or lamps on the front, standardised in IEC 61243-5.\n\nThe technician first checks the indicator itself, with a test unit or on a panel known to be live, then reads all three phases of the cable to be earthed.',
           ],
+          why: [
+            'A live conductor charges a sensor through a small capacitance, which gives a signal without touching. That only works if the sensor is intact, so you test the indicator beforehand on a known live panel.',
+          ],
+          simpler: [
+            'A sight glass on the side of a tank shows how much is inside, without opening the lid. A voltage detecting system does that for voltage in a closed cabinet. But a broken glass also reads empty, so you check the glass itself.',
+          ],
           ask: ['r5'],
         },
         {
@@ -2097,6 +2133,12 @@ export default {
           title: 'The voltage detector',
           teach: [
             'Where conductors are open, as in older air-insulated panels or at a cable end, the technician uses a voltage detector: a portable tester on an insulating stick, for the right voltage, proven on a live part just before and after use.\n\nOperators’ rules say which indicator counts as proof. A dark lamp alone does not: it can also mean a failed lamp or sensor.',
+          ],
+          why: [
+            'A tester that stays dark can do so because there is no voltage or because it is broken. By testing it just before and after on a known live source, you prove it worked during the measurement.',
+          ],
+          simpler: [
+            'A fever thermometer that shows nothing says little if you do not know whether it works. You hold it in warm water and only then measure. The same goes for a voltage detector: test it on a known source, and only then on the part.',
           ],
           ask: ['r1'],
         },
@@ -2106,6 +2148,12 @@ export default {
           teach: [
             'Then rule 4. In a modern RMU the earthing switch does it: interlocked with the load-break switch, so it can only close when the cable switch is open. Earthing switches with a making capacity (class E1 or E2 in IEC 62271-102) can close onto a live cable a few times; class E0 cannot.\n\nAt the work location itself, such as an opened cable in a trench, the crew adds an earthing set: portable clamps and cables that connect all three phases to each other and to earth, visible on site.',
           ],
+          why: [
+            'The earthing switch shorts the cable to earth, so that voltage which still gets in finds a path of very low resistance. Because of the interlock it can only close when the cable switch is open.',
+          ],
+          simpler: [
+            'A lightning rod gives the discharge a thick, short route to the ground, so it does not search through the roof and walls. Earthing does that for unexpected voltage: the current takes the path of least resistance.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2114,6 +2162,12 @@ export default {
           teach: [
             'An earthing set must be rated for the fault level at that spot, in kA for a stated time: if someone switches on by mistake, it must carry the fault current until the protection trips, without melting. A set rated below the fault level can burn through exactly when it is needed.\n\nLong cables that run parallel to live ones can carry induced voltage, pushed in by the magnetic field of the live cable. That is why both ends are earthed, and earths stay on until everyone is clear.',
           ],
+          why: [
+            'In a fault the full fault current flows through the earthing set until the protection trips. That current heats the cables and pulls the clamps apart with great force; if the set is too light, it melts or breaks.',
+          ],
+          simpler: [
+            'A plank someone has to walk over you choose for the heaviest weight that can come onto it, not for an ordinary situation. A plank that is too weak breaks exactly when someone is standing on it.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -2121,6 +2175,12 @@ export default {
           title: 'Earthing in practice',
           teach: [
             'On site you see technicians plug a tester into the sockets of each phase, earthing sets in labelled bags with their kA rating, and a board in the station listing where earths are applied. Typical failures: an indicator taken as proof without checking it, a set too light for a station near a substation, an earth left on when the cable is switched back in.\n\nA sharp question: “How do you prove this cable is dead here, and is the earthing set rated for the fault level of this station?”',
+          ],
+          why: [
+            'Each question on site checks a link where proof may be missing: does the indicator work, how much current can come here, and is an earth still on. If any of these goes wrong, safety fails invisibly.',
+          ],
+          simpler: [
+            'Before you climb a ladder, you look at the feet, the rungs and whether it is made for your weight. Earthing works the same: you see that the set fits the spot before you trust it.',
           ],
           example: {
             kind: 'worked',
@@ -2224,6 +2284,12 @@ export default {
           teach: [
             'Dutch grid operators share their sector rules: BEI-BHS for high voltage, which in practice means MV and up, and BEI-BLS for low voltage. They turn NEN 3840 and NEN 3140 into one way of operating and one appointment policy for the whole sector, so a contractor’s crew works the same way at Liander, Stedin or Enexis.\n\nEach operator adds its own supplements on top. TenneT, for example, adds rules for its offshore platforms.',
           ],
+          why: [
+            'Shared sector rules make working method and appointment the same for all network operators. A contractor then does not have to relearn at each operator what an action means, and errors from confusion decrease.',
+          ],
+          simpler: [
+            'A football league has shared rules of the game for all clubs, with each club having its own house rules. That way a referee can whistle anywhere without having to relearn how the game works.',
+          ],
           ask: ['r0'],
         },
         {
@@ -2232,6 +2298,12 @@ export default {
           teach: [
             'Not every action needs an appointment. Under NEN 3840, an operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Pressing a push button on a remote control desk is not such an action.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
           ],
+          why: [
+            'The appointment follows the danger of the action: whoever racks out a circuit breaker stands close to energy that is released in a fault. A button at a distance has no such exposure.',
+          ],
+          simpler: [
+            'A circular saw you use only after training, while anyone may pick up a screwdriver. The difference lies in what happens when someone makes a mistake, not in how often you use the tool.',
+          ],
           ask: ['r1'],
         },
         {
@@ -2239,6 +2311,12 @@ export default {
           title: 'Handover and handback',
           teach: [
             'The core of safe work is the handover. The IV, or the control room on his behalf, makes the work location safe and hands it to the WV: in writing, naming what is switched off, where the locks and earths are, and where the safe area ends.\n\nAt the end the WV hands back: everyone clear, work earths off, tools out. Only then may the IV switch back on. Two jobs on one section mean two handovers, and switching back waits for both.',
+          ],
+          why: [
+            'A single person responsible at a time prevents two people from thinking the other has it covered. The written handover records what is safe, and the handback proves nobody is left in the area before it is energised again.',
+          ],
+          simpler: [
+            'In a relay the baton passes from hand to hand in a zone: only when the outgoing runner lets go and the new one holds it is the exchange done. The IV hands the work site over in the same way, and back later.',
           ],
           example: {
             kind: 'faded',
@@ -2254,6 +2332,12 @@ export default {
           teach: [
             'Instructions by phone or radio follow a repeat-back: the receiver repeats the instruction word for word, the sender confirms, and only then is it carried out and reported done. It catches the wrong station number or the wrong switch before it is too late.\n\nIn a large organisation the IV role is split: per region, per installation type, per shift. NEN 3840 asks that split only where it is needed, because every boundary between two IVs is a place where something can fall between them.',
           ],
+          why: [
+            'By repeating an order back word for word the receiver shows what they actually heard. The sender hears a garble, such as a wrong station number, immediately and can correct it before anything is switched.',
+          ],
+          simpler: [
+            'A waiter repeats the order at the table, so you hear whether it was written down correctly. A wrong order is caught at the table this way, not only when the plate sits in the kitchen.',
+          ],
           ask: ['r3'],
         },
         {
@@ -2261,6 +2345,12 @@ export default {
           title: 'Handovers in practice',
           teach: [
             'In practice you see handover forms, more and more in an app, earth registers in the station, and control room staff who insist on the exact repeat-back. Typical failures: a verbal handover only, a second crew starting on a handover meant for the first, a section switched back while a work earth was still on.\n\nExperts argue whether digital handovers make work safer or tempt people to click through. A sharp question: “Show me the handover for this job: what does it say is safe, and who handed it back?”',
+          ],
+          why: [
+            'A form is only safe if it matches the situation on site. That is why for every job you ask for the form: what is on it has been made safe, and what is missing has not.',
+          ],
+          simpler: [
+            'Before a trip you go through a packing list: what is on it is in the bag, and what is missing you notice. A handover form works like that: it forces you to name every point before anyone leaves.',
           ],
           ask: ['r4'],
         },
@@ -2355,6 +2445,12 @@ export default {
           teach: [
             'A large customer, such as a factory, hospital or data centre, often has its own MV installation: a customer station with its own switchgear, transformers and cables behind the grid connection. The ownership boundary, set in the connection agreement, divides it: on one side the grid operator’s equipment, on the other the customer’s.\n\nBehind that boundary the customer is owner and responsible. Under NEN 3840 that means an IV for the installation, often an external IV hired from a service company when the firm has no MV expertise itself.',
           ],
+          why: [
+            'The network operator can only manage what it owns and knows. That is why the connection agreement records where its responsibility ends, and the customer behind it must appoint someone to operate the installation safely.',
+          ],
+          simpler: [
+            'The delivery person stops at the letterbox: what lies inside is yours. The ownership boundary works the same: beyond that line you are the owner and so also the one who must see that it stays safe.',
+          ],
           ask: ['r1'],
         },
         {
@@ -2363,13 +2459,25 @@ export default {
           teach: [
             'The grid operator sets requirements at the boundary. The most important is the main protection: the customer’s incoming breaker with relays that must trip faster than the operator’s feeder breaker, so a fault in the factory does not take the feeder out. That is selectivity across the boundary.\n\nIf the operator’s relay trips at 0.7 s, and the grading margin is 0.3 s, the customer’s main protection must trip within 0.4 s.',
           ],
+          why: [
+            'By setting the customer’s main protection faster than the network operator’s relay, a fault in the factory trips before the feeder reacts. The difference in time is the time step.',
+          ],
+          simpler: [
+            'In a shopping centre a short circuit in a shop trips the circuit of that shop, not the circuit of the whole centre. That way the other shops keep their lights on.',
+          ],
           ask: ['r0'],
         },
         {
           id: 'inspection',
           title: 'Inspection and state of the art',
           teach: [
-            'NEN 3840 asks a periodic inspection: at least once a year a visual check of the switch rooms, and the IV decides whether measurements are needed, such as earth resistance, thermography (heat images) or partial discharge, tiny sparks in insulation (see Maintenance).\n\nThe reference is the state of the art: the installation must meet today’s safety level, not the level of the year it was built. Under NEN 3840 a deviation from it is a defect, and the IV judges its risk, from “switch off now” to “accept”.',
+            'NEN 3840 asks a periodic inspection: at least once a year a visual check of the switch rooms, and the IV decides whether measurements are needed, such as earth resistance, thermography (heat images) or partial discharge, tiny sparks in insulation.\n\nThe reference is the state of the art: the installation must meet today’s safety level, not the level of the year it was built. Under NEN 3840 a deviation from it is a defect, and the IV judges its risk, from “switch off now” to “accept”.',
+          ],
+          why: [
+            'Insulation, contacts and joints age slowly and invisibly until a fault. Looking and measuring periodically finds the ageing before it becomes a failure, and comparing with today’s state of the art shows what no longer suffices.',
+          ],
+          simpler: [
+            'At a playground the keeper looks periodically for rust, loose bolts and worn hinges, even when nobody complains. Many defects you only see by looking for them on purpose.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -2379,6 +2487,12 @@ export default {
           teach: [
             'Many customer installations are old: oil-filled breakers from the 1970s or 1980s, panels without internal arc classification, relays with settings nobody can find. Maintenance is often skipped because the installation “just works” and shutting it down stops production.\n\nWhen the grid changes, the customer may not notice: a higher fault level, new settings at the operator. The operator informs; the customer must act.',
           ],
+          why: [
+            'An installation is built for the fault level of that time. If the grid grows, more current flows in a fault than the switches can handle, even if the customer changed nothing.',
+          ],
+          simpler: [
+            'An old barn was built for what came onto the farmyard then: a small tractor. If a much heavier machine arrives later, the floor may not hold it. The building did not change, the load did.',
+          ],
           ask: ['r5'],
         },
         {
@@ -2386,6 +2500,12 @@ export default {
           title: 'The customer side in practice',
           teach: [
             'In practice you see a locked MV room with the IV’s name on the door, an inspection report with open defects, and an operator’s switching point the factory may not touch. Experts argue about external IVs who visit twice a year: are they really in control?\n\nA sharp question at a factory: “Who is your IV for the MV installation, when was the last inspection, and what is still open from it?”',
+          ],
+          why: [
+            'An external IV only sees what can be seen during a visit. Defects that develop in between, such as a lost setting or a breaker that falls below its rating, go unnoticed until the next fault.',
+          ],
+          simpler: [
+            'A beekeeper looks inside the hives, not only from the outside: the bees can look healthy from outside while a disease sits in the combs. An inspector who drops by now and then therefore mostly sees what is visible.',
           ],
           example: {
             kind: 'faded',
