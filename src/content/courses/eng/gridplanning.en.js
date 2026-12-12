@@ -115,10 +115,10 @@ export default {
           why: 'In a large group the peaks average out; the factor falls with the number of connections.',
         },
         {
-          q: 'Which new load has the highest simultaneity on a cold winter evening?',
-          options: ['Chargers without smart charging', 'Dishwashers', 'Induction hobs in the kitchen', 'Heat pumps for space heating'],
-          answer: 'Heat pumps for space heating',
-          why: 'In the cold almost all heat pumps run at once: a factor of 0.8 to 1.',
+          q: 'A study measures a peak of 2.3 kW per all-electric home. Why does a planner still use a higher value?',
+          options: ['Because a study of a few homes reads too low at peaks', 'Because the planner designs for a colder winter than the study covered', 'Because the peak per home grows when the group gets larger', 'Because the grid operator may pass the difference on to customers'],
+          answer: 'Because the planner designs for a colder winter than the study covered',
+          why: 'A measurement holds for the weather of the measurement period; a planner designs for a colder winter, when more heat pumps run at once.',
         },
         {
           q: 'Which statements about the coincidence factor are correct? Select all that apply.',
@@ -471,9 +471,9 @@ export default {
         {
           q: 'A station has 8 MVA of promises of which nobody knows how much will really come. What is the best way to handle them in the forecast?',
           kind: 'best',
-          options: ['Count the promises in full, so the bottleneck is certainly not late', 'Leave the promises out until the customers are really connected', 'Choose a realisation factor and show what a higher or lower factor does to the year', 'Take the average of what the neighbouring stations use'],
-          answer: 'Choose a realisation factor and show what a higher or lower factor does to the year',
-          close: 'Count the promises in full, so the bottleneck is certainly not late',
+          options: ['Count the promises in full, so the bottleneck does not come too late', 'Leave the promises out until the customers are really connected, then adjust', 'Choose a realisation factor and show what another factor does to the year', 'Take the average of what the neighbouring stations use of their promises'],
+          answer: 'Choose a realisation factor and show what another factor does to the year',
+          close: 'Count the promises in full, so the bottleneck does not come too late',
           why: 'A factor with support and a sensitivity shows how strongly the year of exceedance depends on the assumption. Counting everything can be too cautious, counting nothing too optimistic.',
         },
         {
@@ -636,9 +636,9 @@ export default {
         {
           q: 'A colleague presents a time-series calculation of an LV street as proof that reinforcement is not needed. Which question is best to ask first?',
           kind: 'best',
-          options: ['How much the reinforcement costs per metre of cable', 'Which percentile and reference year were used, and what happens in the worst hour', 'How many homes in the street already have a heat pump', 'How good the grid data and the measurement data of the street are'],
-          answer: 'Which percentile and reference year were used, and what happens in the worst hour',
-          close: 'How good the grid data and the measurement data of the street are',
+          options: ['How much the reinforcement costs per metre of cable, on an average route', 'Which percentile and reference year were used, and what the worst hour is', 'How many homes in the street already have a heat pump, and since when', 'How good the grid data and measurement data of the street are, and how old'],
+          answer: 'Which percentile and reference year were used, and what the worst hour is',
+          close: 'How good the grid data and measurement data of the street are, and how old',
           why: 'The result depends on the percentile and reference year, and on what happens in the worst hour. Data quality is a good question too, but first it must be clear which risk is being taken.',
         },
       ],
@@ -1266,7 +1266,7 @@ export default {
         },
         {
           q: 'A measure has annual costs of €100,000. When does it pay according to the risk reasoning?',
-          options: ['When the risk it removes per year is larger than that €100,000', 'When the measure lasts more than 40 years', 'When the chance of the outage is below 1% a year', 'When the grid operator uses the ACM’s VOLL'],
+          options: ['When the risk it removes per year is larger than that €100,000', 'When the measure lasts more than 40 years, without maintenance', 'When the chance of the fault is below 1% per year, without consequences', 'When the grid operator uses the ACM’s VOLL for the outcome'],
           answer: 'When the risk it removes per year is larger than that €100,000',
           why: 'A measure pays if the risk it removes per year exceeds its equivalent annual cost; otherwise a cheaper route, such as non-firm contracts, is wiser.',
         },
@@ -1663,10 +1663,10 @@ export default {
       title: 'Prioritising: risk, NPV and scarce people',
       pre: [
         {
-          q: 'A region can tackle only part of its bottlenecks this year. What is usually the scarcest resource to rank on?',
-          options: ['People, such as substation engineers and cable crews', 'Money: the budget is always spent before the year ends', 'Land: there is simply no room left anywhere for stations', 'Copper, because of the high price on the world market'],
-          answer: 'People, such as substation engineers and cable crews',
-          why: 'Budgets have grown fast; the number of people who can design and build has not.',
+          q: 'What does a planner rank a region’s bottlenecks on when not everything can be done at once?',
+          options: ['On the age of the assets in the bottleneck', 'On the order in which complaints came in', 'On the effect per scarce unit of people or time', 'On the size of the area the bottleneck covers'],
+          answer: 'On the effect per scarce unit of people or time',
+          why: 'When people and time are scarce, you rank on what a bottleneck yields per scarce unit, not on age or order of arrival.',
         },
       ],
       parts: [
@@ -1778,9 +1778,9 @@ export default {
         {
           q: 'A cable reinforcement is at rank 9, replacing old cables in the same street at rank 14. What is the best consideration?',
           kind: 'best',
-          options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait', 'Combine both and do the reinforcement a bit later if that means digging and switching once', 'Combine both, even if the reinforcement then comes years later'],
-          answer: 'Combine both and do the reinforcement a bit later if that means digging and switching once',
-          close: 'Follow the ranking strictly, because the order is already justified',
+          options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait until later', 'Combine both and do the reinforcement a bit later, if that saves digging', 'Combine both, even if the reinforcement then comes years later'],
+          answer: 'Combine both and do the reinforcement a bit later, if that saves digging',
+          close: 'Combine both, even if the reinforcement then comes years later',
           why: 'Bundling often saves more than clever ranking. A project may go a bit earlier or later than the ranking says if bundling is decisive, but not by years.',
         },
         {
@@ -1837,10 +1837,10 @@ export default {
       title: 'From plan to built grid',
       pre: [
         {
-          q: 'When grid operators can’t build fast enough, what is usually the tightest constraint?',
-          options: ['Skilled people across the chain', 'Money for investment', 'Customer demand for connections', 'The price of copper and aluminium'],
-          answer: 'Skilled people across the chain',
-          why: 'Budgets have grown fast; the number of people who can design, prepare and build has not.',
+          q: 'A grid operator doubles its budget for grid expansion. Why does that not give twice as much built grid?',
+          options: ['People and crews, not money', 'Contractors who raise their rates when there is more work', 'The ACM, which only releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
+          answer: 'People and crews, not money',
+          why: 'The budget does not decide how much gets built; people and crews are the limit, and they do not grow with the money.',
         },
       ],
       parts: [
@@ -1925,12 +1925,12 @@ export default {
       recall: [
         {
           q: 'What determines how many jobs a team of work planners gets ready per year for the crews in the field?',
-          options: ['The number of crews in the field and their hourly rates', 'The budget the grid operator has set for next year', 'People, jobs per week and working weeks, with rework taking capacity away', 'The number of requests in the grid operator’s queue'],
+          options: ['The number of crews in the field and the contractor’s hourly rates', 'The budget the grid operator has set for next year', 'People, jobs per week and working weeks, with rework taking capacity away', 'The number of requests in the grid operator’s queue for the coming year'],
           answer: 'People, jobs per week and working weeks, with rework taking capacity away',
           why: 'Preparation is a capacity: people times jobs per week times working weeks. Rework costs preparation time again and lowers what comes out net.',
         },
         {
-          q: 'Why do standard designs speed up grid expansion?',
+          q: 'Why do standard designs speed up grid expansion for a grid operator?',
           options: ['The ACM requires them under the Energy Act', 'Less design, bulk buying, faster crews', 'They make a digging permit unnecessary', 'They make cable cheaper per metre at the factory'],
           answer: 'Less design, bulk buying, faster crews',
           why: 'Standardisation saves time in almost every step of the chain, and materials can move between jobs.',
@@ -2008,10 +2008,10 @@ export default {
       title: 'Using the grid smarter instead of building',
       pre: [
         {
-          q: 'A rural feeder can take 12 MW of feed-in and already has 4 MW on it. Requests come in for a 10 MWp solar farm and a 6 MW wind farm. Can that work without a new cable?',
-          options: ['No: 4 + 10 + 6 is more than 12', 'Only if TenneT takes over the feeder and builds a new station', 'Yes: solar farms never feed in', 'Perhaps, with clipping and one shared connection'],
-          answer: 'Perhaps, with clipping and one shared connection',
-          why: 'Sun and wind rarely peak together, and a solar farm rarely reaches its peak power.',
+          q: 'A solar farm and a wind farm both ask for a connection on the same feeder. Solar mostly delivers by day, wind also at night. What fits without a new cable?',
+          options: ['Each its own connection, so their peaks do not affect each other', 'First reinforce the feeder, because sharing is only possible afterwards', 'Build first and check afterwards whether it fits on the feeder', 'Share one connection, because they rarely peak at the same time'],
+          answer: 'Share one connection, because they rarely peak at the same time',
+          why: 'Solar and wind rarely peak at the same time; sharing one connection uses the feeder better than two full connections.',
         },
       ],
       parts: [
@@ -2111,7 +2111,7 @@ export default {
         },
         {
           q: 'What is a time-duration transport right?',
-          options: ['Transport only at night, between ten in the evening and six', 'Transport guaranteed in at least 85% of the hours', 'A connection that lapses after ten years unless it is used', 'Transport that only applies in the summer half-year'],
+          options: ['Transport in the night hours, between ten in the evening and six', 'Transport guaranteed in at least 85% of the hours', 'A connection that lapses after ten years if it is not used', 'Transport that is delivered in the summer half-year'],
           answer: 'Transport guaranteed in at least 85% of the hours',
           why: 'In the remaining hours the grid operator may limit it, announced a day ahead.',
         },
@@ -2124,9 +2124,9 @@ export default {
         {
           q: 'A grid operator sees a bottleneck on a rural feeder. What is the best first question before planning a reinforcement?',
           kind: 'best',
-          options: ['How long the reinforcement takes and what it costs', 'Which options make room without building, and how many MW they yield', 'Whether the customers on the feeder are willing to pay more', 'Whether the ACM wants to approve the reinforcement'],
+          options: ['How long the reinforcement takes and what it costs per kilometre', 'Which options make room without building, and how many MW they yield', 'Whether the customers on the feeder are willing to pay more for transport', 'Whether the ACM is willing to approve the reinforcement before work starts'],
           answer: 'Which options make room without building, and how many MW they yield',
-          close: 'How long the reinforcement takes and what it costs',
+          close: 'How long the reinforcement takes and what it costs per kilometre',
           why: 'Every bottleneck calls for the question whether it can be done without building, or later. Knowing what reinforcing costs and takes is needed, but comes after that question.',
         },
         {
@@ -2177,8 +2177,8 @@ export default {
       pre: [
         {
           q: 'An MV feeder is above its limit at peak. Roughly how many hours a year is a typical congested feeder actually over the limit?',
-          options: ['Often a few hundred hours or less', 'Almost always, all year round', 'Every working day from nine to five', 'Exactly half a year, the whole winter'],
-          answer: 'Often a few hundred hours or less',
+          options: ['Often a few hundred hours or fewer', 'Usually about 1,000 to 2,000 hours', 'Usually about 3,000 to 4,000 hours', 'Usually about 5,000 to 6,000 hours'],
+          answer: 'Often a few hundred hours or fewer',
           why: 'Peaks are short; a year has 8,760 hours. That is why flexibility is worth so much.',
         },
       ],
@@ -2262,12 +2262,12 @@ export default {
       said: 'What engineers say: “We can connect them tomorrow if they sign a time-dependent contract and stay off the grid between five and eight.”',
       recall: [
         {
-          q: 'A 10 MWp solar farm (10 MW peak panel power) is connected at 70% of its peak power. What is its connection capacity, in MW?',
+          q: 'A 14 MWp solar farm (14 MW of panel peak power) is connected at half of its peak power. What is its connection capacity, in MW?',
           number: 7,
           tolerance: 0.1,
           unit: 'MW',
-          hint: 'Take the stated percentage of the peak power.',
-          why: '70% of 10 MW is 7 MW; what you lose by clipping the peaks is small.',
+          hint: 'Take half of the peak power.',
+          why: 'Half of 14 MW is 7 MW; what you lose by clipping the peaks is small.',
         },
         {
           q: 'What is GOPACS mainly used for?',
@@ -2345,9 +2345,9 @@ export default {
       title: 'Batteries on the grid',
       pre: [
         {
-          q: 'A large battery is built in a congestion area. Does it always help against the congestion?',
-          options: ['Yes, batteries always help against congestion in the area', 'Only if it is larger than 10 MW and placed at the substation', 'No, batteries can never help', 'No: on market prices it sometimes charges at the peak'],
-          answer: 'No: on market prices it sometimes charges at the peak',
+          q: 'A large battery is built in a congestion area. Does it then help against the congestion by itself?',
+          options: ['Yes, a battery in the area removes the peak', 'Yes, with a battery over 10 MW next to the substation', 'No, batteries do not help against congestion', 'No: on market prices it sometimes charges during the peak'],
+          answer: 'No: on market prices it sometimes charges during the peak',
           why: 'National prices and local congestion are different signals; they don’t always line up.',
         },
       ],
@@ -2433,12 +2433,12 @@ export default {
       said: 'What engineers say: “A battery helps if we can steer it at five o’clock. If it chases prices, it’s just another big connection.”',
       recall: [
         {
-          q: 'A 20 MW / 40 MWh battery is fully charged. How many hours can it deliver full power?',
+          q: 'A home battery of 6 kW / 12 kWh is fully charged. How many hours can it deliver full power?',
           number: 2,
           tolerance: 0.1,
           unit: 'hours',
-          hint: 'Divide the energy in MWh by the power in MW.',
-          why: '40 MWh / 20 MW = 2 hours.',
+          hint: 'Divide the energy in kWh by the power in kW.',
+          why: '12 kWh / 6 kW = 2 hours.',
         },
         {
           q: 'A grid operator wants to cover a four-hour evening peak with a battery. What should he mainly look at when choosing?',
@@ -2447,15 +2447,15 @@ export default {
           why: 'Power (MW) says how fast it can discharge, energy (MWh) how long. A peak of several hours calls for enough MWh, not only enough MW.',
         },
         {
-          q: 'When is a grid battery most likely to make local congestion worse?',
+          q: 'In which situation is a grid battery most likely to make local congestion in an area worse?',
           options: ['When it shares a connection with a solar farm', 'When the grid operator steers it through a contract', 'When it cuts a factory’s peaks behind the meter', 'When it trades freely on national prices'],
           answer: 'When it trades freely on national prices',
           why: 'Prices follow the national system, so it may charge just when the local grid is fullest.',
         },
         {
           q: 'A battery signs a contract that guarantees transport 85% of the time. What does it give up?',
-          options: ['Its feed-in, for ever', 'The guarantee in the other 15% of the time', 'Its right to trade on the day-ahead market for good', 'Nothing: it is free extra room'],
-          answer: 'The guarantee in the other 15% of the time',
+          options: ['Its feed-in, until the contract ends', 'Guarantee in the remaining 15% of the time', 'Its right to a connection to TenneT’s grid', 'Nothing: it is free extra room'],
+          answer: 'Guarantee in the remaining 15% of the time',
           why: 'In those hours the grid operator may limit it, which is why it can be connected sooner.',
         },
         {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Why can a grid operator not own and operate batteries itself to resolve congestion?',
-          options: ['The European Electricity Directive forbids it except for a few narrow exceptions, so it steers through contracts and prices', 'The ACM has prescribed in the Energy Act that batteries for grid operators are owned by third parties', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion'],
-          answer: 'The European Electricity Directive forbids it except for a few narrow exceptions, so it steers through contracts and prices',
+          options: ['The European directive bars it except for narrow exceptions; he steers by contracts and prices', 'The ACM has made third-party ownership of batteries for grid operators a rule in the Energy Act', 'Batteries are too expensive for a grid operator to be profitable', 'A battery technically cannot relieve feed-in congestion, but it can relieve offtake'],
+          answer: 'The European directive bars it except for narrow exceptions; he steers by contracts and prices',
           why: 'Under the European directive (2019/944) grid operators may not own or operate batteries themselves except for narrow exceptions. So they steer through contracts and prices, and the question is who decides in the peak hour.',
         },
       ],
@@ -2510,9 +2510,9 @@ export default {
       title: 'Flex or build: the value of deferral',
       pre: [
         {
-          q: 'An €8 million reinforcement can be done two years later with flex contracts. What is the main gain from that deferral?',
-          options: ['The reinforcement is no longer needed afterwards, for good', 'The ACM pays back all the flex costs to the operator', 'The cable gets cheaper in two years as prices fall', 'The money is spent later, which saves interest'],
-          answer: 'The money is spent later, which saves interest',
+          q: 'A €6 million reinforcement can be done three years later with flex contracts. What is the main gain from that deferral?',
+          options: ['The reinforcement turns out not to be needed afterwards, not even later', 'The ACM pays the flex costs back to you afterwards, largely', 'The cable gets cheaper in three years because prices fall', 'The money is spent later, and that saves interest'],
+          answer: 'The money is spent later, and that saves interest',
           why: 'Deferral moves the investment; money you spend later is worth less today.',
         },
       ],
@@ -2615,9 +2615,9 @@ export default {
           why: 'Flex costs a fixed payment to stand ready and a payment for actually shifting; the break-even year is the year in which those costs exceed the deferral.',
         },
         {
-          q: 'When does deferring with flex stop paying?',
-          options: ['When the customer with flex pays a higher tariff', 'When flex costs more per year than deferral saves', 'After exactly five years, as the System Code says', 'When the cable is loaded above 80%'],
-          answer: 'When flex costs more per year than deferral saves',
+          q: 'When does deferring a reinforcement with flex stop paying off?',
+          options: ['When the customer with flex pays a higher tariff', 'When the flex costs more per year than the deferral yields', 'After five years, according to the System Code', 'When the cable is more than 80% loaded'],
+          answer: 'When the flex costs more per year than the deferral yields',
           why: 'From that break-even year, building is cheaper than continuing to shift.',
         },
         {
@@ -2635,8 +2635,8 @@ export default {
         },
         {
           q: 'How does the cost-based regulation of 2027 to 2031 treat flex contracts compared with investments?',
-          options: ['Flex contracts earn a lower return than reinforcements', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, whether they are investments or flex contracts', 'Flex contracts must be paid from the grid operator’s profit'],
-          answer: 'The grid operator gets efficient costs back, whether they are investments or flex contracts',
+          options: ['Flex contracts get a lower return than reinforcements of the cable', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, for investments and flex contracts alike', 'Flex contracts must be paid from the grid operator’s profit'],
+          answer: 'The grid operator gets efficient costs back, for investments and flex contracts alike',
           why: 'Under cost-based regulation grid operators get efficient costs back, whether they are investments or flex contracts.',
         },
       ],
@@ -2644,9 +2644,9 @@ export default {
         {
           q: 'Flex costs more in year 3 than the deferral yields, and a reinforcement needs preparation. What is the best plan?',
           kind: 'best',
-          options: ['Start the reinforcement in year 3, when the flex becomes too expensive', 'Extend the flex until the reinforcement is no longer needed', 'Scrap the reinforcement, because flex started cheaper', 'Start preparation now, so the reinforcement stands in year 3, and set up a safety net'],
-          answer: 'Start preparation now, so the reinforcement stands in year 3, and set up a safety net',
-          close: 'Start the reinforcement in year 3, when the flex becomes too expensive',
+          options: ['Start the reinforcement only in year 3, when flex gets too expensive, and then build fast', 'Extend the flex until the reinforcement is no longer needed, without building', 'Scrap the reinforcement, because flex started cheaper, and have no safety net', 'Start preparing now, so the reinforcement stands in year 3, with a safety net'],
+          answer: 'Start preparing now, so the reinforcement stands in year 3, with a safety net',
+          close: 'Start the reinforcement only in year 3, when flex gets too expensive, and then build fast',
           why: 'Building takes long, so preparation must start before the break-even year. A safety net covers the risk that the flex does not come.',
         },
       ],

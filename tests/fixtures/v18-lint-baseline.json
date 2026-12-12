@@ -103,12 +103,12 @@
     "nobody": 0
   },
   "eng.gridplanning": {
-    "absolute": 24,
-    "offtopic": 23,
+    "absolute": 14,
+    "offtopic": 19,
     "echo": 1,
-    "shortstem": 11,
+    "shortstem": 7,
     "definition": 4,
-    "length": 1
+    "length": 0
   },
   "pm.stuck": {
     "offtopic": 37

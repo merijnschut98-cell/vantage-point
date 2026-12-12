@@ -115,10 +115,10 @@ export default {
           why: 'In een grote groep middelen de pieken uit; de factor zakt met het aantal aansluitingen.',
         },
         {
-          q: 'Welke nieuwe belasting heeft op een koude winteravond de hoogste gelijktijdigheid?',
-          options: ['Laadpalen zonder slim laden', 'Vaatwassers', 'Inductiekookplaten in de keuken', 'Warmtepompen voor de verwarming'],
-          answer: 'Warmtepompen voor de verwarming',
-          why: 'Bij kou draaien bijna alle warmtepompen tegelijk: een factor van 0,8 tot 1.',
+          q: 'Een onderzoek meet 2,3 kW piek per volledig elektrische woning. Waarom rekent een planner toch met een hogere waarde?',
+          options: ['Omdat meters in woningen bij pieken te laag aflezen', 'Omdat de planner op een koudere winter ontwerpt dan in de meetperiode', 'Omdat de piek per woning toeneemt als de groep groter wordt', 'Omdat de netbeheerder het verschil mag doorberekenen aan klanten'],
+          answer: 'Omdat de planner op een koudere winter ontwerpt dan in de meetperiode',
+          why: 'Een meting geldt voor het weer van de meetperiode; een planner ontwerpt voor een koudere winter, waarin meer warmtepompen tegelijk draaien.',
         },
         {
           q: 'Welke uitspraken over de gelijktijdigheidsfactor kloppen? Kies alle juiste.',
@@ -471,9 +471,9 @@ export default {
         {
           q: 'Een station heeft 8 MVA aan toezeggingen waarvan niemand weet hoeveel er echt komt. Wat is de beste manier om daar in de prognose mee om te gaan?',
           kind: 'best',
-          options: ['De toezeggingen volledig meetellen, zodat het knelpunt zeker niet te laat komt', 'De toezeggingen weglaten tot de klanten echt zijn aangesloten', 'Een realisatiefactor kiezen en laten zien wat een hogere of lagere factor met het jaar doet', 'Het gemiddelde nemen van wat de buurstations gebruiken'],
-          answer: 'Een realisatiefactor kiezen en laten zien wat een hogere of lagere factor met het jaar doet',
-          close: 'De toezeggingen volledig meetellen, zodat het knelpunt zeker niet te laat komt',
+          options: ['De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt', 'De toezeggingen weglaten tot de klanten echt zijn aangesloten, en dan bijstellen', 'Een realisatiefactor kiezen en laten zien wat een andere factor met het jaar doet', 'Het gemiddelde nemen van wat de buurstations aan toezeggingen gebruiken'],
+          answer: 'Een realisatiefactor kiezen en laten zien wat een andere factor met het jaar doet',
+          close: 'De toezeggingen volledig meetellen, zodat het knelpunt niet te laat komt',
           why: 'Een factor met onderbouwing en een gevoeligheid laat zien hoe sterk het jaar van overschrijding van de aanname afhangt. Alles meetellen kan te voorzichtig zijn, niets meetellen te optimistisch.',
         },
         {
@@ -636,9 +636,9 @@ export default {
         {
           q: 'Een collega presenteert een tijdreeksberekening van een LS-straat als bewijs dat verzwaren niet hoeft. Welke vraag is de beste om als eerste te stellen?',
           kind: 'best',
-          options: ['Hoeveel de verzwaring per meter kabel kost', 'Welk percentiel en referentiejaar zijn gebruikt, en wat er in het slechtste uur gebeurt', 'Hoeveel woningen in de straat al een warmtepomp hebben', 'Hoe goed de netdata en de meetdata van de straat zijn'],
-          answer: 'Welk percentiel en referentiejaar zijn gebruikt, en wat er in het slechtste uur gebeurt',
-          close: 'Hoe goed de netdata en de meetdata van de straat zijn',
+          options: ['Hoeveel de verzwaring per meter kabel kost, bij een gemiddeld tracé', 'Welk percentiel en referentiejaar zijn gebruikt, en wat het slechtste uur is', 'Hoeveel woningen in de straat al een warmtepomp hebben, en sinds wanneer', 'Hoe goed de netdata en de meetdata van de straat zijn, en hoe oud'],
+          answer: 'Welk percentiel en referentiejaar zijn gebruikt, en wat het slechtste uur is',
+          close: 'Hoe goed de netdata en de meetdata van de straat zijn, en hoe oud',
           why: 'De uitkomst hangt af van percentiel en referentiejaar, en van wat er in het slechtste uur gebeurt. Datakwaliteit is ook een goede vraag, maar eerst moet duidelijk zijn welk risico er genomen wordt.',
         },
       ],
@@ -1266,7 +1266,7 @@ export default {
         },
         {
           q: 'Een maatregel heeft jaarkosten van €100.000. Wanneer loont hij volgens de risicoredenering?',
-          options: ['Als het risico dat hij per jaar wegneemt groter is dan die €100.000', 'Als de maatregel meer dan 40 jaar meegaat', 'Als de kans op de storing kleiner is dan 1% per jaar', 'Als de netbeheerder de VOLL van de ACM gebruikt'],
+          options: ['Als het risico dat hij per jaar wegneemt groter is dan die €100.000', 'Als de maatregel meer dan 40 jaar meegaat, zonder onderhoud', 'Als de kans op de storing kleiner is dan 1% per jaar, zonder gevolgen', 'Als de netbeheerder de VOLL van de ACM gebruikt voor de uitkomst'],
           answer: 'Als het risico dat hij per jaar wegneemt groter is dan die €100.000',
           why: 'Een maatregel loont als het weggenomen risico per jaar groter is dan zijn equivalente jaarkosten; anders is een goedkopere route, zoals non-firm contracten, verstandiger.',
         },
@@ -1663,10 +1663,10 @@ export default {
       title: 'Prioriteren: risico, NCW en schaarse mensen',
       pre: [
         {
-          q: 'Een regio kan dit jaar maar een deel van zijn knelpunten aanpakken. Wat is meestal de krapste hulpbron om op te rangschikken?',
-          options: ['Mensen, zoals stationsengineers en kabelploegen', 'Geld: het budget is altijd al op voor het jaar om is', 'Grond: er is nergens meer ruimte voor nieuwe stations', 'Koper, door de hoge prijs op de wereldmarkt van nu'],
-          answer: 'Mensen, zoals stationsengineers en kabelploegen',
-          why: 'Budgetten zijn hard gegroeid; het aantal mensen dat kan ontwerpen en bouwen niet.',
+          q: 'Waarop rangschikt een planner de knelpunten van een regio, als niet alles tegelijk kan?',
+          options: ['Op de leeftijd van de assets in het knelpunt', 'Op de volgorde waarin de klachten binnenkwamen', 'Op het effect per schaarse eenheid mensen of tijd', 'Op de grootte van het gebied dat het knelpunt dekt'],
+          answer: 'Op het effect per schaarse eenheid mensen of tijd',
+          why: 'Als mensen en tijd schaars zijn, rangschik je op wat een knelpunt oplevert per schaarse eenheid, niet op leeftijd of volgorde van binnenkomst.',
         },
       ],
       parts: [
@@ -1778,9 +1778,9 @@ export default {
         {
           q: 'Een kabelverzwaring staat op rang 9, het vervangen van oude kabels in dezelfde straat op rang 14. Wat is de beste afweging?',
           kind: 'best',
-          options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten', 'Beide combineren en de verzwaring iets later doen als dat één keer graven en schakelen oplevert', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
-          answer: 'Beide combineren en de verzwaring iets later doen als dat één keer graven en schakelen oplevert',
-          close: 'De ranglijst strikt volgen, want de volgorde is al onderbouwd',
+          options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten tot later', 'Beide combineren en de verzwaring iets later doen, als dat graven scheelt', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
+          answer: 'Beide combineren en de verzwaring iets later doen, als dat graven scheelt',
+          close: 'Beide combineren, ook als de verzwaring daardoor jaren later komt',
           why: 'Bundelen bespaart vaak meer dan slim rangschikken. Een project mag iets eerder of later gaan dan de ranglijst zegt als het bundelen de doorslag geeft, maar niet jaren.',
         },
         {
@@ -1837,10 +1837,10 @@ export default {
       title: 'Van plan naar gebouwd net',
       pre: [
         {
-          q: 'Als netbeheerders niet snel genoeg kunnen bouwen, wat is dan meestal de krapste beperking?',
-          options: ['Vakmensen in de hele keten', 'Geld voor investeringen', 'Vraag van klanten naar aansluitingen', 'De prijs van koper en aluminium'],
-          answer: 'Vakmensen in de hele keten',
-          why: 'De budgetten zijn hard gegroeid; het aantal mensen dat kan ontwerpen, voorbereiden en bouwen niet.',
+          q: 'Een netbeheerder verdubbelt zijn budget voor netuitbreiding. Waarom levert dat niet twee keer zoveel gebouwd net op?',
+          options: ['Mensen en ploegen, niet het geld', 'Aannemers die bij meer werk hun tarieven verhogen', 'De ACM die het extra geld pas na een jaar vrijgeeft', 'Koper en aluminium die door de vraag schaarser worden'],
+          answer: 'Mensen en ploegen, niet het geld',
+          why: 'Het budget bepaalt niet hoeveel er gebouwd wordt; mensen en ploegen zijn de beperking, en die groeien niet mee met het geld.',
         },
       ],
       parts: [
@@ -1925,12 +1925,12 @@ export default {
       recall: [
         {
           q: 'Wat bepaalt hoeveel klussen een team werkvoorbereiders per jaar klaar krijgt voor de ploegen in het veld?',
-          options: ['Het aantal ploegen in het veld en hun tarieven per uur', 'Het budget dat de netbeheerder voor het volgende jaar heeft vastgesteld', 'Mensen, klussen per week en werkweken, waarbij herstelwerk er capaciteit van afhaalt', 'Het aantal aanvragen in de wachtrij van de netbeheerder'],
+          options: ['Het aantal ploegen in het veld en hun tarieven per uur van de aannemer', 'Het budget dat de netbeheerder voor het volgende jaar heeft vastgesteld', 'Mensen, klussen per week en werkweken, waarbij herstelwerk er capaciteit van afhaalt', 'Het aantal aanvragen in de wachtrij van de netbeheerder voor het komende jaar'],
           answer: 'Mensen, klussen per week en werkweken, waarbij herstelwerk er capaciteit van afhaalt',
           why: 'De voorbereiding is een capaciteit: mensen maal klussen per week maal werkweken. Herstelwerk kost elke keer opnieuw voorbereidingstijd en verlaagt wat er netto uitkomt.',
         },
         {
-          q: 'Waarom versnellen standaardontwerpen de netuitbreiding?',
+          q: 'Waarom versnellen standaardontwerpen de uitbreiding van het net van een netbeheerder?',
           options: ['De ACM verplicht ze sinds de Energiewet', 'Minder ontwerp, inkoop in bulk, snellere ploegen', 'Ze maken een graafvergunning overbodig', 'Ze maken kabel per meter goedkoper bij de fabriek'],
           answer: 'Minder ontwerp, inkoop in bulk, snellere ploegen',
           why: 'Standaardiseren scheelt tijd in bijna elke stap van de keten, en materiaal kan tussen klussen schuiven.',
@@ -2008,10 +2008,10 @@ export default {
       title: 'Slimmer benutten in plaats van bouwen',
       pre: [
         {
-          q: 'Een landelijke streng kan 12 MW invoeding aan en heeft er al 4 MW op. Er komen aanvragen voor een zonnepark van 10 MWp en een windpark van 6 MW. Kan dat zonder nieuwe kabel?',
-          options: ['Nee: 4 + 10 + 6 is meer dan 12', 'Alleen als TenneT de streng overneemt en een nieuw station bouwt', 'Ja: zonneparken leveren nooit invoeding', 'Misschien, met aftoppen en één gedeelde aansluiting'],
-          answer: 'Misschien, met aftoppen en één gedeelde aansluiting',
-          why: 'Zon en wind pieken zelden tegelijk, en een zonnepark haalt zijn piekvermogen zelden.',
+          q: 'Een zonnepark en een windpark vragen allebei aansluiting op dezelfde streng. Zon levert vooral overdag, wind ook ’s nachts. Welke oplossing past zonder nieuwe kabel?',
+          options: ['Elk een eigen aansluiting, zodat hun pieken elkaar niet beïnvloeden', 'Eerst de streng verzwaren, want delen kan pas daarna', 'Bouwen en pas daarna kijken of het op de streng past', 'Één aansluiting delen, omdat ze zelden tegelijk hun piek halen'],
+          answer: 'Één aansluiting delen, omdat ze zelden tegelijk hun piek halen',
+          why: 'Zon en wind halen zelden tegelijk hun piek; samen één aansluiting delen gebruikt de streng beter dan twee volle aansluitingen.',
         },
       ],
       parts: [
@@ -2111,7 +2111,7 @@ export default {
         },
         {
           q: 'Wat is een tijdsduurgebonden transportrecht?',
-          options: ['Transport alleen ’s nachts, tussen tien uur ’s avonds en zes uur', 'Transport gegarandeerd in minstens 85% van de uren', 'Een aansluiting die na tien jaar vervalt als hij niet wordt gebruikt', 'Transport dat alleen in het zomerhalfjaar wordt geleverd'],
+          options: ['Transport in de nachtelijke uren, tussen tien uur ’s avonds en zes uur', 'Transport gegarandeerd in minstens 85% van de uren', 'Een aansluiting die na tien jaar vervalt als hij niet wordt gebruikt', 'Transport dat in het zomerhalfjaar wordt geleverd'],
           answer: 'Transport gegarandeerd in minstens 85% van de uren',
           why: 'In de overige uren mag de netbeheerder beperken, een dag van tevoren aangekondigd.',
         },
@@ -2124,9 +2124,9 @@ export default {
         {
           q: 'Een netbeheerder ziet een knelpunt op een landelijke streng. Wat is de beste eerste vraag voordat hij een verzwaring plant?',
           kind: 'best',
-          options: ['Hoe lang de verzwaring duurt en wat die kost', 'Welke opties ruimte maken zonder bouwen, en hoeveel MW leveren ze op', 'Of de klanten op de streng bereid zijn meer te betalen', 'Of de ACM de verzwaring wil goedkeuren'],
-          answer: 'Welke opties ruimte maken zonder bouwen, en hoeveel MW leveren ze op',
-          close: 'Hoe lang de verzwaring duurt en wat die kost',
+          options: ['Hoe lang de verzwaring duurt en wat die kost per kilometer', 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren', 'Of de klanten op de streng bereid zijn meer te betalen voor transport', 'Of de ACM de verzwaring wil goedkeuren voordat de netbeheerder begint'],
+          answer: 'Welke opties ruimte maken zonder bouwen, en hoeveel MW ze opleveren',
+          close: 'Hoe lang de verzwaring duurt en wat die kost per kilometer',
           why: 'Bij elk knelpunt hoort de vraag of het zonder bouwen kan, of later. Weten wat verzwaren kost en duurt is nodig, maar komt na die vraag.',
         },
         {
@@ -2177,7 +2177,7 @@ export default {
       pre: [
         {
           q: 'Een MS-streng zit in de piek boven zijn grens. Hoeveel uur per jaar zit een typische congestiestreng ongeveer echt boven de grens?',
-          options: ['Vaak een paar honderd uur of minder', 'Bijna altijd, het hele jaar door', 'Elke werkdag van negen tot vijf', 'Precies een half jaar, de hele winter'],
+          options: ['Vaak een paar honderd uur of minder', 'Meestal zo’n 1.000 tot 2.000 uur', 'Meestal zo’n 3.000 tot 4.000 uur', 'Meestal zo’n 5.000 tot 6.000 uur'],
           answer: 'Vaak een paar honderd uur of minder',
           why: 'Pieken zijn kort; een jaar heeft 8.760 uur. Daarom is flexibiliteit zoveel waard.',
         },
@@ -2262,12 +2262,12 @@ export default {
       said: 'Wat engineers zeggen: “We kunnen ze morgen aansluiten als ze een tijdsafhankelijk contract tekenen en tussen vijf en acht van het net af blijven.”',
       recall: [
         {
-          q: 'Een zonnepark van 10 MWp (10 MW piekvermogen aan panelen) wordt aangesloten op 70% van zijn piekvermogen. Wat is het aansluitvermogen, in MW?',
+          q: 'Een zonnepark van 14 MWp (14 MW piekvermogen aan panelen) wordt aangesloten op de helft van zijn piekvermogen. Wat is het aansluitvermogen, in MW?',
           number: 7,
           tolerance: 0.1,
           unit: 'MW',
-          hint: 'Neem het genoemde percentage van het piekvermogen.',
-          why: '70% van 10 MW is 7 MW; wat je verliest door de pieken af te toppen is weinig.',
+          hint: 'Neem de helft van het piekvermogen.',
+          why: 'De helft van 14 MW is 7 MW; wat je verliest door de pieken af te toppen is weinig.',
         },
         {
           q: 'Waar wordt GOPACS vooral voor gebruikt?',
@@ -2345,8 +2345,8 @@ export default {
       title: 'Batterijen in het net',
       pre: [
         {
-          q: 'Er komt een grote batterij in een congestiegebied. Helpt die altijd tegen de congestie?',
-          options: ['Ja, batterijen helpen altijd tegen congestie in het gebied', 'Alleen als hij groter is dan 10 MW en bij het onderstation staat', 'Nee, batterijen kunnen nooit helpen', 'Nee: op marktprijzen laadt hij soms in de piek'],
+          q: 'Er komt een grote batterij in een congestiegebied. Helpt die dan vanzelf tegen de congestie?',
+          options: ['Ja, een batterij in het gebied haalt de piek weg', 'Ja, bij een batterij groter dan 10 MW bij het onderstation', 'Nee, batterijen helpen niet tegen congestie', 'Nee: op marktprijzen laadt hij soms in de piek'],
           answer: 'Nee: op marktprijzen laadt hij soms in de piek',
           why: 'Landelijke prijzen en lokale congestie zijn verschillende signalen; ze lopen niet altijd gelijk.',
         },
@@ -2433,12 +2433,12 @@ export default {
       said: 'Wat engineers zeggen: “Een batterij helpt als wij hem om vijf uur kunnen sturen. Jaagt hij op prijzen, dan is het gewoon weer een grote aansluiting.”',
       recall: [
         {
-          q: 'Een batterij van 20 MW / 40 MWh is helemaal vol. Hoeveel uur kan hij vol vermogen leveren?',
+          q: 'Een thuisbatterij van 6 kW / 12 kWh is helemaal vol. Hoeveel uur kan hij vol vermogen leveren?',
           number: 2,
           tolerance: 0.1,
           unit: 'uur',
-          hint: 'Deel de energie in MWh door het vermogen in MW.',
-          why: '40 MWh / 20 MW = 2 uur.',
+          hint: 'Deel de energie in kWh door het vermogen in kW.',
+          why: '12 kWh / 6 kW = 2 uur.',
         },
         {
           q: 'Een netbeheerder wil een avondpiek van vier uur met een batterij opvangen. Waar moet hij vooral op letten bij de keuze?',
@@ -2447,14 +2447,14 @@ export default {
           why: 'Vermogen (MW) zegt hoe snel hij kan ontladen, energie (MWh) hoe lang. Een piek van meerdere uren vraagt om genoeg MWh, niet alleen om genoeg MW.',
         },
         {
-          q: 'Wanneer maakt een netbatterij lokale congestie het eerst erger?',
+          q: 'Onder welke omstandigheid maakt een netbatterij lokale congestie in een gebied het eerst erger?',
           options: ['Als hij een aansluiting deelt met een zonnepark', 'Als de netbeheerder hem via een contract stuurt', 'Als hij achter de meter de pieken van een fabriek aftopt', 'Als hij vrij op landelijke prijzen handelt'],
           answer: 'Als hij vrij op landelijke prijzen handelt',
           why: 'Prijzen volgen het landelijke systeem, dus hij laadt misschien net als het lokale net het volst is.',
         },
         {
           q: 'Een batterij tekent een contract dat 85% van de tijd transport garandeert. Wat levert hij in?',
-          options: ['Zijn invoeding, voor altijd', 'Garantie in de overige 15% van de tijd', 'Zijn recht om voorgoed op de day-aheadmarkt te handelen', 'Niks: het is gratis extra ruimte'],
+          options: ['Zijn invoeding, tot het contract afloopt', 'Garantie in de overige 15% van de tijd', 'Zijn recht op een aansluiting op het net van TenneT', 'Niets: het is gratis extra ruimte'],
           answer: 'Garantie in de overige 15% van de tijd',
           why: 'In die uren mag de netbeheerder hem beperken, en daarom kan hij eerder aangesloten worden.',
         },
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Waarom kan een netbeheerder niet zelf batterijen bezitten en bedrijven om congestie op te lossen?',
-          options: ['De Europese Elektriciteitsrichtlijn verbiedt dat op een paar smalle uitzonderingen na, dus stuurt hij via contracten en prijzen', 'De ACM heeft batterijen voor netbeheerders in de Energiewet voorgeschreven als eigendom van derden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten'],
-          answer: 'De Europese Elektriciteitsrichtlijn verbiedt dat op een paar smalle uitzonderingen na, dus stuurt hij via contracten en prijzen',
+          options: ['De Europese richtlijn verbiedt dat op smalle uitzonderingen na; hij stuurt via contracten en prijzen', 'De ACM heeft eigendom van batterijen door derden voor netbeheerders in de Energiewet voorgeschreven', 'Batterijen zijn voor een netbeheerder te duur om rendabel te kunnen zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, maar wel afname'],
+          answer: 'De Europese richtlijn verbiedt dat op smalle uitzonderingen na; hij stuurt via contracten en prijzen',
           why: 'Netbeheerders mogen batterijen volgens de Europese richtlijn (2019/944) op smalle uitzonderingen na niet zelf bezitten of bedrijven. Ze sturen dus via contracten en prijzen, en dan is de vraag wie in het piekuur beslist.',
         },
       ],
@@ -2510,8 +2510,8 @@ export default {
       title: 'Flex of verzwaren: de waarde van uitstel',
       pre: [
         {
-          q: 'Een verzwaring van €8 miljoen kan met flexcontracten twee jaar later. Wat is de belangrijkste winst van dat uitstel?',
-          options: ['De verzwaring is daarna helemaal niet meer nodig, voorgoed', 'De ACM betaalt de flexkosten achteraf helemaal aan je terug', 'De kabel wordt in twee jaar goedkoper doordat prijzen dalen', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
+          q: 'Een verzwaring van €6 miljoen kan met flexcontracten drie jaar later. Wat is de belangrijkste winst van dat uitstel?',
+          options: ['De verzwaring blijkt daarna niet meer nodig te zijn, ook niet op termijn', 'De ACM betaalt de flexkosten achteraf grotendeels aan je terug', 'De kabel wordt in drie jaar goedkoper doordat prijzen dalen', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
           answer: 'Het geld wordt later uitgegeven, en dat scheelt rente',
           why: 'Uitstel verschuift de investering; geld dat je later uitgeeft is vandaag minder waard.',
         },
@@ -2615,8 +2615,8 @@ export default {
           why: 'Flex kost een vaste vergoeding om klaar te staan en een vergoeding voor het echt schuiven; het omslagjaar is het jaar waarin die kosten het uitstel overtreffen.',
         },
         {
-          q: 'Wanneer stopt uitstellen met flex met lonen?',
-          options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na precies vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
+          q: 'Wanneer stopt het uitstellen van een verzwaring met flex met lonen?',
+          options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
           answer: 'Als de flex per jaar meer kost dan het uitstel',
           why: 'Vanaf dat omslagjaar is bouwen goedkoper dan blijven schuiven.',
         },
@@ -2635,8 +2635,8 @@ export default {
         },
         {
           q: 'Hoe behandelt de kostengebaseerde regulering van 2027 tot 2031 flexcontracten ten opzichte van investeringen?',
-          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'Efficiënte kosten krijgt de netbeheerder terug, of het nu investeringen of flexcontracten zijn', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
-          answer: 'Efficiënte kosten krijgt de netbeheerder terug, of het nu investeringen of flexcontracten zijn',
+          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen van de kabel', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'Efficiënte kosten krijgt de netbeheerder terug, voor investeringen en flexcontracten', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
+          answer: 'Efficiënte kosten krijgt de netbeheerder terug, voor investeringen en flexcontracten',
           why: 'Onder kostengebaseerde regulering krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn.',
         },
       ],
@@ -2644,9 +2644,9 @@ export default {
         {
           q: 'Flex kost in jaar 3 meer dan het uitstel oplevert, en een verzwaring heeft voorbereiding nodig. Wat is de beste planning?',
           kind: 'best',
-          options: ['De verzwaring pas starten in jaar 3, als de flex te duur wordt', 'De flex verlengen tot de verzwaring niet meer nodig is', 'De verzwaring schrappen, omdat flex goedkoper begon', 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, en een vangnet vastleggen'],
-          answer: 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, en een vangnet vastleggen',
-          close: 'De verzwaring pas starten in jaar 3, als de flex te duur wordt',
+          options: ['De verzwaring pas starten in jaar 3, als de flex te duur wordt, en dan snel bouwen', 'De flex verlengen tot de verzwaring niet meer nodig is, zonder te bouwen', 'De verzwaring schrappen, omdat flex goedkoper begon, en geen vangnet', 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, met een vangnet'],
+          answer: 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, met een vangnet',
+          close: 'De verzwaring pas starten in jaar 3, als de flex te duur wordt, en dan snel bouwen',
           why: 'Bouwen duurt lang, dus de voorbereiding moet voor het omslagjaar beginnen. Een vangnet dekt het risico dat de flex niet komt.',
         },
       ],
