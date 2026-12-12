@@ -587,3 +587,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review eng.fluids whys and simpler | sonnet | 21 | 7 min | 176k | reversed steam-trap float picture, 4 weak pictures, 4 whys (throttle physics, cube law), en naturalness, flash 13% checked |
 | 2026-12-12 | eng.moulding as micro lessons | sonnet | 49 after resume | 25 min after resume | 118k | 24 lessons, 106 parts, whys and simpler texts, 3 pinned slots retyped, 4 calc items, lint length 68 to 3; review started |
 | 2026-12-12 | Review eng.moulding micro lessons | sonnet | 54 | 19 min | 91k | 10 pictures, 5 whys, ~40 repeated questions, 2 examples to stated facts, scientific curve data slip, lint lowered |
+| 2026-12-12 | eng.gridops whys and simpler texts | sonnet | 52 | 24 min | 356k | 80 whys and simpler texts, 10 pointers, ~22 keys, 9 off-topic distractors, 6 repeated questions; review started |
+| 2026-12-12 | Review eng.gridops whys and simpler | sonnet | 70 | 13 min | 264k | FIXED: reversed auction picture, 4 duplicate subjects, unsourced CSC/Enexis claims softened, repeated pre replaced; €55 key confirmed |
