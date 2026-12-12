@@ -1,10 +1,10 @@
 {
   "eng.flow": {},
   "eng.quality": {
-    "absolute": 36,
-    "offtopic": 35,
-    "shortstem": 20,
-    "length": 7,
+    "absolute": 24,
+    "offtopic": 30,
+    "shortstem": 18,
+    "length": 6,
     "definition": 6,
     "nobody": 2,
     "echo": 2

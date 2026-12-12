@@ -3408,6 +3408,38 @@
       "cfd",
       "util",
       "mistakes"
+    ],
+    "eng.quality.tolerance": [
+      "nominal",
+      "unequal",
+      "general",
+      "cost",
+      "outspec",
+      "batch"
+    ],
+    "eng.quality.gauges": [
+      "tools",
+      "holes",
+      "rule",
+      "calibrate",
+      "warm",
+      "bushing"
+    ],
+    "eng.quality.gdt": [
+      "beyond",
+      "frame",
+      "flatpos",
+      "mmc",
+      "norms",
+      "plate"
+    ],
+    "eng.quality.stackup": [
+      "chain",
+      "worst",
+      "rss",
+      "bender",
+      "traps",
+      "motor"
     ]
   }
 }
