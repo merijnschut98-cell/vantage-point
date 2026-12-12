@@ -9,48 +9,169 @@ export default {
       pre: [
         {
           q: 'Een softwareteam bij een fabriek zet nieuwe code één keer per kwartaal live, na een week handmatig testen. Wat gebeurt er meestal met zo’n grote kwartaalrelease?',
-          options: ['Hij gaat vaak goed, omdat er een week is getest', 'Gebruikers merken weinig, want het is één moment', 'Er zitten veel wijzigingen in, dus een fout is lastig te vinden', 'Het team kan daarna een kwartaal rustig aan nieuwe functies werken'],
+          options: [
+            'Hij gaat vaak goed, omdat er een week is getest',
+            'Gebruikers merken weinig, want het is één moment',
+            'Er zitten veel wijzigingen in, dus een fout is lastig te vinden',
+            'Het team kan daarna een kwartaal rustig aan nieuwe functies werken',
+          ],
           answer: 'Er zitten veel wijzigingen in, dus een fout is lastig te vinden',
           why: 'Hoe meer wijzigingen in één keer live gaan, hoe groter de kans op een fout en hoe moeilijker het is om te vinden welke wijziging hem veroorzaakte. DevOps werkt daarom in kleine stappen.',
         },
       ],
-      teach: [
-        'Vroeger waren er in IT twee kampen. Ontwikkelaars (development) bouwden nieuwe software; beheerders (operations) hielden de systemen draaiend. De een wilde snel veranderen, de ander wilde rust. Code werd “over de muur gegooid”.\n\nDevOps is de werkwijze die die muur weghaalt: één team is verantwoordelijk voor bouwen én draaien, en automatiseert alles wat vaak terugkomt. Het woord ontstond rond 2009, toen Patrick Debois in Gent de eerste DevOpsDays organiseerde.',
-        'Het hart van DevOps is de pipeline: een geautomatiseerde lopende band die elke wijziging in de code dezelfde stappen laat doorlopen, van ontwikkelaar tot gebruiker.\n\nHet begint bij versiebeheer (version control): een systeem, meestal Git, dat elke versie van de code bewaart en laat zien wie wat veranderde. Een ontwikkelaar slaat een wijziging op met een commit: een pakketje veranderingen met een korte uitleg.',
-        'Na een commit start de pipeline vanzelf. Stap 1 is de build: de code wordt omgezet in iets wat een computer kan draaien. Stap 2: automatische tests controleren of alles nog werkt.\n\nStap 3: het resultaat wordt bewaard als artefact, een vast pakket dat niet meer verandert. Stap 4: dat artefact wordt geïnstalleerd op een testomgeving en later op de echte systemen. Faalt een stap, dan stopt de band en krijgt het team direct een melding.',
-        'Voor jou als Lean-consultant is dit een bekend beeld. Een pipeline werkt als standaardwerk voor software: elke wijziging volgt dezelfde route, dus de uitkomst is voorspelbaar. Stoppen bij een fout is jidoka, de Toyota-gedachte dat een machine stopt zodra er iets misgaat, zodat je geen fouten doorgeeft.\n\nEn kleine commits lijken op kleine series: minder tussenvoorraad, sneller zien wat er fout gaat. In offertes heet zo’n pipeline vaak CI/CD (continuous integration en continuous delivery); die twee komen in de volgende lessen.',
-        'Wat je in fabrieken hoort: “Wij zijn geen softwarebedrijf, DevOps is niets voor ons.” Maar een MES (Manufacturing Execution System, het systeem dat orders en productie op de vloer bijhoudt), etiketsoftware en koppelingen met het ERP worden ook steeds aangepast.\n\nEen scherpe vraag: “Hoe komt een wijziging nu van de ontwikkelaar op de vloer, en welke stappen gaan met de hand?” Elke handmatige stap is een plek waar fouten en wachttijd ontstaan.',
+      parts: [
+        {
+          id: 'wall',
+          title: 'Waarom DevOps bestaat',
+          teach: [
+            'Vroeger waren er in IT twee kampen. Ontwikkelaars (development) bouwden nieuwe software; beheerders (operations) hielden de systemen draaiend. De een wilde snel veranderen, de ander wilde rust. Code werd “over de muur gegooid”.\n\nDevOps is de werkwijze die die muur weghaalt: één team is verantwoordelijk voor bouwen én draaien, en automatiseert alles wat vaak terugkomt. Het woord ontstond rond 2009, toen Patrick Debois in Gent de eerste DevOpsDays organiseerde.',
+          ],
+          why: [
+            'Wie bouwt, wil veranderen; wie beheert, wil rust. Zolang dat aparte teams zijn, schuift het ene team het risico door naar het andere. Eén team dat bouwt én draait, voelt zelf wat zijn keuzes kosten.',
+          ],
+          simpler: [
+            'Denk aan een fietsenwinkel waar de ene medewerker fietsen ontwerpt en de ander alle klachten over lekke banden afhandelt. De ontwerper hoort nooit dat de band te dun is. Doet dezelfde persoon het ontwerpen en het repareren, dan verandert het ontwerp snel.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'line',
+          title: 'De pipeline als lopende band',
+          teach: [
+            'Het hart van DevOps is de pipeline: een geautomatiseerde lopende band die elke wijziging in de code dezelfde stappen laat doorlopen, van ontwikkelaar tot gebruiker.\n\nHet begint bij versiebeheer (version control): een systeem, meestal Git, dat elke versie van de code bewaart en laat zien wie wat veranderde. Een ontwikkelaar slaat een wijziging op met een commit: een pakketje veranderingen met een korte uitleg.',
+          ],
+          why: [
+            'Een lopende band werkt omdat elk product dezelfde stappen krijgt. Door elke wijziging via dezelfde band te sturen, hangt de uitkomst niet meer af van wie het toevallig doet. Versiebeheer maakt elke stap terug te vinden.',
+          ],
+          simpler: [
+            'Denk aan een sorteercentrum voor pakketten: elk pakket gaat langs dezelfde bandjes en scanners, ongeacht wie het verstuurde. Een logboek bewaart bij elk pakket wie het wanneer aannam. Zo weet je waar iets is misgegaan.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'steps',
+          title: 'De vier stappen van de band',
+          teach: [
+            'Na een commit start de pipeline vanzelf. Stap 1 is de build: de code wordt omgezet in iets wat een computer kan draaien. Stap 2: automatische tests controleren of alles nog werkt.\n\nStap 3: het resultaat wordt bewaard als artefact, een vast pakket dat niet meer verandert. Stap 4: dat artefact wordt geïnstalleerd op een testomgeving en later op de echte systemen. Faalt een stap, dan stopt de band en krijgt het team direct een melding.',
+          ],
+          why: [
+            'Elke stap controleert iets wat de vorige niet kan. Daarom stopt de band zodra een stap faalt: wat nog niet klopt, mag niet verder richting de echte systemen.',
+          ],
+          simpler: [
+            'Denk aan de bagageband op een luchthaven: de koffer wordt gewogen, gescand en pas daarna op het vliegtuig geladen. Valt er een stap uit, dan stopt de band en gaat de koffer niet door.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'Lean en de fabrieksvloer',
+          teach: [
+            'Voor jou als Lean-consultant is dit een bekend beeld. Een pipeline werkt als standaardwerk voor software: elke wijziging volgt dezelfde route, dus de uitkomst is voorspelbaar. Stoppen bij een fout is jidoka, de Toyota-gedachte dat een machine stopt zodra er iets misgaat, zodat je geen fouten doorgeeft.\n\nEn kleine commits lijken op kleine series: minder tussenvoorraad, sneller zien wat er fout gaat. In offertes heet zo’n pipeline vaak CI/CD (continuous integration en continuous delivery); die twee komen in de volgende lessen.',
+            'Wat je in fabrieken hoort: “Wij zijn geen softwarebedrijf, DevOps is niets voor ons.” Maar een MES (Manufacturing Execution System, het systeem dat orders en productie op de vloer bijhoudt), etiketsoftware en koppelingen met het ERP worden ook steeds aangepast.\n\nEen scherpe vraag: “Hoe komt een wijziging nu van de ontwikkelaar op de vloer, en welke stappen gaan met de hand?” Elke handmatige stap is een plek waar fouten en wachttijd ontstaan.',
+          ],
+          why: [
+            'Standaardwerk maakt de uitkomst voorspelbaar, omdat elke wijziging dezelfde route volgt. Door te stoppen bij een fout blijft die fout klein. Kleine wijzigingen laten zien waar het misging.',
+            'Waar iets vaak verandert, ontstaan dezelfde wachttijd en dezelfde kans op fouten, ook in een fabriek. Elke handmatige stap is een moment waarop iets verloren gaat of wacht.',
+          ],
+          simpler: [
+            'Denk aan een tram die elke dag dezelfde lijn rijdt: de route is vast, dus de aankomst is voorspelbaar. Gaat er een deur niet dicht, dan blijft de tram staan tot het is opgelost, in plaats van door te rijden met een open deur.',
+            'Denk aan een school die zegt: wij zijn geen reisbureau, dus wij hoeven niets te plannen. Toch moet elke schoolreis geregeld worden, met lijsten, bussen en handtekeningen. Doe je dat met de hand, dan wacht elke klas op iemand.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'Een wijziging door de pipeline',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'Een zuivelfabriek laat de leverancier een kleine wijziging maken in de etiketsoftware: de houdbaarheidsdatum moet in een groter lettertype. Zo loopt die wijziging door de pipeline.\n\n09:00 De ontwikkelaar doet een commit met de uitleg “datum op etiket groter”. 09:01 De pipeline start: de build duurt 3 minuten. 09:04 De automatische tests draaien 8 minuten en controleren onder andere dat de datum nog in het juiste formaat staat. 09:12 Het artefact, versie 4.7.1, wordt bewaard. 09:15 Het staat op de testomgeving; de kwaliteitsafdeling print een proefetiket.\n\nTotaal: 15 minuten van commit tot testomgeving, zonder één handmatige stap.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een zuivelfabriek laat de leverancier een kleine wijziging maken in de etiketsoftware: de houdbaarheidsdatum moet in een groter lettertype. Zo loopt die wijziging door de pipeline.\n\n09:00 De ontwikkelaar doet een commit met de uitleg “datum op etiket groter”. 09:01 De pipeline start: de build duurt 3 minuten. 09:04 De automatische tests draaien 8 minuten en controleren onder andere dat de datum nog in het juiste formaat staat. 09:12 Het artefact, versie 4.7.1, wordt bewaard. 09:15 Het staat op de testomgeving; de kwaliteitsafdeling print een proefetiket.\n\nTotaal: 15 minuten van commit tot testomgeving, zonder één handmatige stap.',
-      },
       said: 'Wat je hoort van een IT-manager: “Bij ons is elke release een weekendklus met pizza en zweet. Daarom doen we er maar vier per jaar.”',
       recall: [
         {
-          q: 'Een pipeline heeft een build van 3 minuten, tests van 8 minuten en installatie op de testomgeving van 4 minuten. Hoeveel minuten duurt het van commit tot testomgeving, als er geen wachttijd is?',
+          q: 'Een pipeline heeft een build van 2 minuten, tests van 9 minuten en installatie op de testomgeving van 4 minuten. Hoeveel minuten duurt het van commit tot testomgeving, als er geen wachttijd is?',
           number: 15,
           tolerance: 0.5,
           unit: 'minuten',
-          why: '3 + 8 + 4 = 15 minuten. De stappen volgen elkaar op, dus je telt de tijden op.',
+          why: '2 + 9 + 4 = 15 minuten. De stappen volgen elkaar op, dus je telt de tijden op.',
         },
         {
           q: 'Wat gebeurt er in een pipeline als een automatische test faalt?',
-          options: ['De wijziging gaat door en de test wordt later herhaald', 'De band stopt en het team krijgt direct een melding', 'De test wordt overgeslagen als de build wel lukte', 'Het artefact gaat alvast naar de testomgeving'],
+          options: [
+            'De wijziging gaat door en de test wordt later herhaald',
+            'De band stopt en het team krijgt direct een melding',
+            'De test wordt overgeslagen als de build wel lukte',
+            'Het artefact gaat alvast naar de testomgeving',
+          ],
           answer: 'De band stopt en het team krijgt direct een melding',
           why: 'Net als jidoka in Lean: stoppen bij een fout, zodat je geen fout doorgeeft naar de volgende stap.',
         },
         {
           q: 'Wat is een artefact in een pipeline?',
-          options: ['Het vaste pakket gebouwde software dat niet meer verandert', 'Het verslag met alle uitkomsten van de tests bij die versie', 'De lijst met wijzigingen sinds de vorige versie', 'Een tijdelijke kopie van de code om op te bouwen'],
+          options: [
+            'Het vaste pakket gebouwde software dat niet meer verandert',
+            'Het verslag met de uitkomsten van de tests bij die versie',
+            'De lijst met wijzigingen sinds de vorige versie',
+            'Een tijdelijke kopie van de code om op te bouwen',
+          ],
           answer: 'Het vaste pakket gebouwde software dat niet meer verandert',
           why: 'Juist omdat het artefact niet meer verandert, weet je zeker dat precies wat getest is ook op de echte systemen komt.',
         },
         {
           q: 'Welk probleem wilde DevOps oplossen?',
-          options: ['Te weinig servers voor alle nieuwe software', 'Te dure licenties voor ontwikkeltools', 'Te lange vergaderingen tussen IT en de business over prioriteiten en budget', 'De muur tussen bouwers die willen veranderen en beheerders die rust willen'],
+          options: [
+            'Te weinig servers voor de nieuwe software',
+            'Te dure licenties voor de software van de ontwikkelaars',
+            'Te veel vergaderingen tussen IT en de business over de software',
+            'De muur tussen bouwers die willen veranderen en beheerders die rust willen',
+          ],
           answer: 'De muur tussen bouwers die willen veranderen en beheerders die rust willen',
           why: 'DevOps legt bouwen en draaien bij één team en automatiseert het overdragen, zodat code niet meer over de muur gaat.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Versiebeheer',
+              'Bewaart elke versie van de code en laat zien wie wat veranderde',
+            ],
+            [
+              'Commit',
+              'Een pakketje veranderingen met een korte uitleg',
+            ],
+            [
+              'Pipeline',
+              'Een geautomatiseerde lopende band van ontwikkelaar tot gebruiker',
+            ],
+          ],
+          why: 'Versiebeheer is het geheugen van de code, een commit is een opgeslagen wijziging daarin, en de pipeline gaat na die commit vanzelf aan de slag.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen die een pipeline na een commit doorloopt in de goede volgorde.',
+          items: [
+            'De code bouwen (build)',
+            'De automatische tests draaien',
+            'Het resultaat bewaren als artefact',
+            'Het artefact installeren op de testomgeving',
+          ],
+          why: 'Er moet eerst iets draaiends zijn, dan test je dat, dan bewaar je precies wat getest is, en dat pakket gaat daarna naar de testomgeving.',
         },
       ],
       situation: {
@@ -77,12 +198,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een plantmanager uit wat een pipeline is, met de lopende band als vergelijking.',
       terms: [
-        { term: 'DevOps', def: 'Werkwijze waarin één team software bouwt én draaiend houdt, en alles automatiseert wat vaak terugkomt.' },
-        { term: 'Pipeline', def: 'Geautomatiseerde reeks stappen die elke wijziging in de code doorloopt, van commit tot de echte systemen.' },
-        { term: 'Versiebeheer', def: 'Systeem, meestal Git, dat elke versie van de code bewaart en laat zien wie wat veranderde.' },
-        { term: 'Commit', def: 'Een opgeslagen pakketje veranderingen in de code, met een korte uitleg erbij.' },
-        { term: 'Build', def: 'De stap die code omzet in software die een computer kan draaien.' },
-        { term: 'Artefact', def: 'Het vaste pakket gebouwde software dat de pipeline bewaart en ongewijzigd verder installeert.' },
+        {
+          term: 'DevOps',
+          def: 'Werkwijze waarin één team software bouwt én draaiend houdt, en alles automatiseert wat vaak terugkomt.',
+        },
+        {
+          term: 'Pipeline',
+          def: 'Geautomatiseerde reeks stappen die elke wijziging in de code doorloopt, van commit tot de echte systemen.',
+        },
+        {
+          term: 'Versiebeheer',
+          def: 'Systeem, meestal Git, dat elke versie van de code bewaart en laat zien wie wat veranderde.',
+        },
+        {
+          term: 'Commit',
+          def: 'Een opgeslagen pakketje veranderingen in de code, met een korte uitleg erbij.',
+        },
+        {
+          term: 'Build',
+          def: 'De stap die code omzet in software die een computer kan draaien.',
+        },
+        {
+          term: 'Artefact',
+          def: 'Het vaste pakket gebouwde software dat de pipeline bewaart en ongewijzigd verder installeert.',
+        },
       ],
     },
     {
@@ -92,48 +231,159 @@ export default {
       pre: [
         {
           q: 'Een team heeft 2.000 automatische tests. Welke soort test draait het snelst?',
-          options: ['Een test die een hele order door MES en ERP laat lopen', 'Een test die controleert of het MES de database leest', 'Een test die één klein stukje code los controleert', 'Een test waarin iemand met de hand alle schermen één voor één doorloopt'],
+          options: [
+            'Een test die een hele order door MES en ERP laat lopen',
+            'Een test die controleert of het MES de database leest',
+            'Een test die één klein stukje code los controleert',
+            'Een test waarin iemand met de hand de schermen één voor één doorloopt',
+          ],
           answer: 'Een test die één klein stukje code los controleert',
           why: 'Een unittest raakt geen database, netwerk of scherm, dus hij duurt milliseconden. Tests over het hele systeem duren seconden tot minuten.',
         },
       ],
-      teach: [
-        'Een automatische test is een klein programma dat controleert of de software doet wat hij moet doen. Hij geeft een vaste input en kijkt of de uitkomst klopt. Draait hij in de pipeline, dan controleert hij elke wijziging opnieuw, zonder dat iemand hoeft te klikken.\n\nEr zijn drie soorten, van klein naar groot: unittests, integratietests en end-to-end-tests.',
-        'Een unittest controleert één klein stukje code, bijvoorbeeld de functie die een houdbaarheidsdatum berekent, los van de rest. Hij duurt milliseconden. Een team heeft er vaak duizenden.\n\nEen integratietest controleert of twee delen goed samenwerken, bijvoorbeeld of het MES een order goed uit de database leest. Die duurt langer, omdat er echte onderdelen bij komen.',
-        'Een end-to-end-test (end-to-end test) speelt een hele handeling na zoals een gebruiker die doet: order aanmaken in het ERP, starten op de lijn, etiket printen. Hij is het dichtst bij de werkelijkheid, maar traag en gevoelig: een knop die verschuift kan hem al laten falen.\n\nDaarom raden veel teams de testpiramide aan: veel unittests onderaan, minder integratietests, en weinig end-to-end-tests bovenaan. Mike Cohn maakte dit beeld bekend in 2009.',
-        'Een bekende valkuil is de wankele test (flaky test): een test die soms slaagt en soms faalt, zonder dat de code veranderde. Bijvoorbeeld omdat hij afhangt van de tijd of van een traag netwerk.\n\nWankele tests zijn gevaarlijk, omdat het team rode meldingen gaat negeren. Dan stopt niemand meer bij een echte fout. Het is hetzelfde als een andonlamp (andon) die steeds vals alarm geeft: na een week kijkt niemand meer.',
-        'Waar experts over discussiëren: is de piramide nog de juiste vorm? Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten. De richting blijft hetzelfde: veel snelle tests, weinig trage.\n\nEen scherpe vraag aan een leverancier: “Hoe lang duren jullie automatische tests, en welke delen test je nog met de hand?” Als het antwoord “we testen alles met de hand in de acceptatieweek” is, weet je waar de vertraging zit.',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'De drie soorten tests',
+          teach: [
+            'Een automatische test is een klein programma dat controleert of de software doet wat hij moet doen. Hij geeft een vaste input en kijkt of de uitkomst klopt. Draait hij in de pipeline, dan controleert hij elke wijziging opnieuw, zonder dat iemand hoeft te klikken.\n\nEr zijn drie soorten, van klein naar groot: unittests, integratietests en end-to-end-tests.',
+            'Een unittest controleert één klein stukje code, bijvoorbeeld de functie die een houdbaarheidsdatum berekent, los van de rest. Hij duurt milliseconden. Een team heeft er vaak duizenden.\n\nEen integratietest controleert of twee delen goed samenwerken, bijvoorbeeld of het MES een order goed uit de database leest. Die duurt langer, omdat er echte onderdelen bij komen.',
+          ],
+          why: [
+            'Een test herhaalt dezelfde controle steeds op dezelfde manier. Omdat de pipeline hem bij elke wijziging draait, hoeft niemand te onthouden dat er iets gecontroleerd moet worden.',
+            'Hoe kleiner het stukje dat je test, hoe minder er meedoet en hoe sneller de uitkomst er is. Een integratietest zet er echte onderdelen bij en wordt daardoor trager.',
+          ],
+          simpler: [
+            'Denk aan de proefknop op een rookmelder: je drukt erop en een vast geluid laat horen dat hij nog werkt. Een automatische test is zo’n knop voor software, maar dan drukt de pipeline er zelf op bij elke wijziging.',
+            'Denk aan een kinderwagen die je controleert voor je hem uitleent. De rem testen kost een seconde. Of rem en wiel samen goed werken, kost wat meer tijd, want je moet de wagen een stukje laten rollen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'pyramid',
+          title: 'De testpiramide',
+          teach: [
+            'Een end-to-end-test (end-to-end test) speelt een hele handeling na zoals een gebruiker die doet: order aanmaken in het ERP, starten op de lijn, etiket printen. Hij is het dichtst bij de werkelijkheid, maar traag en gevoelig: een knop die verschuift kan hem al laten falen.\n\nDaarom raden veel teams de testpiramide aan: veel unittests onderaan, minder integratietests, en weinig end-to-end-tests bovenaan. Mike Cohn maakte dit beeld bekend in 2009.',
+          ],
+          why: [
+            'Een test die de hele keten naspeelt, raakt veel onderdelen, dus hij is traag en breekt snel. Daarom houd je er weinig van en vang je de meeste fouten met snelle tests onderaan.',
+          ],
+          simpler: [
+            'Denk aan een garage die een auto controleert. Metingen aan losse onderdelen gaan snel. Een volle proefrit door de stad vertelt het meest, maar kost een middag en een file kan hem verstoren. Daarom doe je veel metingen en weinig proefritten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een leverancier van MES-software (MES: het systeem dat orders en productie op de vloer bijhoudt) heeft deze tests in de pipeline.\n\nUnittests: 3.000 stuks van gemiddeld 0,02 seconde. Dat is 3.000 × 0,02 = 60 seconden, 1 minuut.\nIntegratietests: 200 stuks van 1,5 seconde. 200 × 1,5 = 300 seconden, 5 minuten.\nEnd-to-end-tests: 20 stuks van 45 seconden. 20 × 45 = 900 seconden, 15 minuten.\n\nTotaal 21 minuten. De 20 end-to-end-tests, nog geen 1% van alle tests, kosten 15 van de 21 minuten. Dat is de reden voor de piramide: wil je de pipeline sneller, kijk dan eerst naar de trage tests bovenin.',
+          },
+          ask: [
+            'r2',
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'flaky',
+          title: 'De wankele test',
+          teach: [
+            'Een bekende valkuil is de wankele test (flaky test): een test die soms slaagt en soms faalt, zonder dat de code veranderde. Bijvoorbeeld omdat hij afhangt van de tijd of van een traag netwerk.\n\nWankele tests zijn gevaarlijk, omdat het team rode meldingen gaat negeren. Dan stopt niemand meer bij een echte fout. Het is hetzelfde als een andonlamp (andon) die steeds vals alarm geeft: na een week kijkt niemand meer.',
+          ],
+          why: [
+            'Een test die soms faalt zonder reden, leert het team dat rood niets betekent. Als rood niets meer betekent, valt een echte fout niet meer op.',
+          ],
+          simpler: [
+            'Denk aan een autoalarm dat elke nacht afgaat door een kat op de motorkap. Na een week draait niemand zich meer om. De nacht dat er echt iemand aan het portier zit, slaapt de hele straat door.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Waar experts over twisten',
+          teach: [
+            'Waar experts over discussiëren: is de piramide nog de juiste vorm? Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten. De richting blijft hetzelfde: veel snelle tests, weinig trage.\n\nEen scherpe vraag aan een leverancier: “Hoe lang duren jullie automatische tests, en welke delen test je nog met de hand?” Als het antwoord “we testen alles met de hand in de acceptatieweek” is, weet je waar de vertraging zit.',
+          ],
+          why: [
+            'De meeste fouten zitten op de plek waar systemen elkaar raken, daarom willen sommige teams meer integratietests. Het doel blijft dat snelle tests het meeste werk doen en trage tests zeldzaam zijn.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing: de meeste schade ontstaat niet in de losse kasten maar bij het sjouwen door de smalle gang. Je controleert dus liever vaak hoe kasten door de gang passen, en loopt maar af en toe de hele route na.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een leverancier van MES-software (MES: het systeem dat orders en productie op de vloer bijhoudt) heeft deze tests in de pipeline.\n\nUnittests: 3.000 stuks van gemiddeld 0,02 seconde. Dat is 3.000 × 0,02 = 60 seconden, 1 minuut.\nIntegratietests: 200 stuks van 1,5 seconde. 200 × 1,5 = 300 seconden, 5 minuten.\nEnd-to-end-tests: 20 stuks van 45 seconden. 20 × 45 = 900 seconden, 15 minuten.\n\nTotaal 21 minuten. De 20 end-to-end-tests, nog geen 1% van alle tests, kosten 15 van de 21 minuten. Dat is de reden voor de piramide: wil je de pipeline sneller, kijk dan eerst naar de trage tests bovenin.',
-      },
       said: 'Wat een tester zegt: “Die test is gewoon wankel, druk nog maar een keer op opnieuw. Meestal gaat hij dan wel.”',
       recall: [
         {
-          q: 'Een pipeline heeft 20 end-to-end-tests (tests die een hele handeling naspelen) van elk 45 seconden. Hoeveel minuten duren die samen, als ze na elkaar draaien?',
+          q: 'Een pipeline heeft 30 end-to-end-tests (tests die een hele handeling naspelen) van elk 30 seconden. Hoeveel minuten duren die samen, als ze na elkaar draaien?',
           number: 15,
           tolerance: 0.5,
           unit: 'minuten',
-          why: '20 × 45 seconden = 900 seconden. 900 / 60 = 15 minuten.',
+          why: '30 × 30 seconden = 900 seconden. 900 / 60 = 15 minuten.',
         },
         {
           q: 'Wat controleert een integratietest?',
-          options: ['Of één functie los de juiste uitkomst geeft', 'Of een gebruiker de hele handeling kan afronden', 'Of de server genoeg geheugen en rekenkracht heeft', 'Of twee delen van het systeem goed samenwerken'],
+          options: [
+            'Of één functie los de juiste uitkomst geeft',
+            'Of een gebruiker de hele handeling kan afronden',
+            'Of de server genoeg geheugen en rekenkracht heeft voor de test',
+            'Of twee delen van het systeem goed samenwerken',
+          ],
           answer: 'Of twee delen van het systeem goed samenwerken',
           why: 'Bijvoorbeeld het MES en de database. Een unittest controleert één stukje los; een end-to-end-test de hele handeling.',
         },
         {
           q: 'Wat zegt de testpiramide?',
-          options: ['Veel snelle unittests, minder integratietests, weinig end-to-end', 'Vooral end-to-end-tests, omdat die het meest echt zijn', 'Van elke soort ongeveer evenveel, voor de balans', 'Eerst met de hand testen, daarna pas automatiseren'],
+          options: [
+            'Veel snelle unittests, minder integratietests, weinig end-to-end',
+            'Vooral end-to-end-tests, omdat die het meest echt zijn',
+            'Van de drie soorten ongeveer evenveel, voor de balans',
+            'Eerst met de hand testen, daarna pas automatiseren',
+          ],
           answer: 'Veel snelle unittests, minder integratietests, weinig end-to-end',
           why: 'Zo blijft de pipeline snel en vind je de meeste fouten vroeg, terwijl een paar brede tests de hele keten controleren.',
         },
         {
           q: 'Waarom is een wankele test (een test die soms faalt zonder dat de code veranderde) gevaarlijk?',
-          options: ['Hij laat de pipeline te lang draaien', 'Het team gaat rode meldingen negeren, ook bij echte fouten', 'Hij controleert te veel delen van het systeem tegelijk', 'Hij maakt de build groter dan nodig'],
+          options: [
+            'Hij laat de pipeline te lang draaien',
+            'Het team gaat rode meldingen negeren, ook bij echte fouten',
+            'Hij controleert te veel delen van het systeem tegelijk',
+            'Hij maakt de build groter dan nodig',
+          ],
           answer: 'Het team gaat rode meldingen negeren, ook bij echte fouten',
           why: 'Net als een andonlamp die vaak vals alarm geeft: mensen stoppen met reageren, en dan glipt een echte fout erdoor.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de testsoorten van snelst naar traagst.',
+          items: [
+            'Unittest',
+            'Integratietest',
+            'End-to-end-test',
+          ],
+          why: 'Een unittest raakt één stukje code, een integratietest zet er echte onderdelen bij, en een end-to-end-test speelt de hele handeling na.',
+        },
+        {
+          kind: 'all',
+          q: 'Een testteam bespreekt hoe het zijn tests moet inrichten. Wat is waar? Kies alle juiste antwoorden.',
+          options: [
+            'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
+            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
+            'Een wankele test los je op door hem gewoon opnieuw te draaien',
+            'Over de richting is geen discussie: veel snelle tests, weinig trage',
+            'Wie meer end-to-end-tests toevoegt, maakt de pipeline sneller',
+          ],
+          answers: [
+            'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
+            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
+            'Over de richting is geen discussie: veel snelle tests, weinig trage',
+          ],
+          why: 'De richting blijft veel snelle en weinig trage tests, en handmatig testen in een acceptatieweek is waar de wachttijd zit. Een wankele test opnieuw draaien verbergt het probleem, en meer trage tests maken de pipeline trager.',
         },
       ],
       situation: {
@@ -160,12 +410,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het verschil uit tussen een unittest, een integratietest en een end-to-end-test, met een voorbeeld uit een fabriek.',
       terms: [
-        { term: 'Automatische test', def: 'Klein programma dat met een vaste input controleert of de software de juiste uitkomst geeft, zonder dat iemand hoeft te klikken.' },
-        { term: 'Unittest', def: 'Test die één klein stukje code los controleert. Duurt milliseconden.' },
-        { term: 'Integratietest', def: 'Test die controleert of twee delen van een systeem goed samenwerken, zoals een applicatie en zijn database.' },
-        { term: 'End-to-end-test', def: 'Test die een hele handeling naspeelt zoals een gebruiker die doet. Realistisch, maar traag en gevoelig.' },
-        { term: 'Testpiramide', def: 'Vuistregel: veel snelle unittests, minder integratietests en weinig trage end-to-end-tests.' },
-        { term: 'Wankele test', def: 'Test die soms slaagt en soms faalt zonder dat de code veranderde, waardoor het team meldingen gaat negeren.' },
+        {
+          term: 'Automatische test',
+          def: 'Klein programma dat met een vaste input controleert of de software de juiste uitkomst geeft, zonder dat iemand hoeft te klikken.',
+        },
+        {
+          term: 'Unittest',
+          def: 'Test die één klein stukje code los controleert. Duurt milliseconden.',
+        },
+        {
+          term: 'Integratietest',
+          def: 'Test die controleert of twee delen van een systeem goed samenwerken, zoals een applicatie en zijn database.',
+        },
+        {
+          term: 'End-to-end-test',
+          def: 'Test die een hele handeling naspeelt zoals een gebruiker die doet. Realistisch, maar traag en gevoelig.',
+        },
+        {
+          term: 'Testpiramide',
+          def: 'Vuistregel: veel snelle unittests, minder integratietests en weinig trage end-to-end-tests.',
+        },
+        {
+          term: 'Wankele test',
+          def: 'Test die soms slaagt en soms faalt zonder dat de code veranderde, waardoor het team meldingen gaat negeren.',
+        },
       ],
     },
     {
@@ -175,50 +443,186 @@ export default {
       pre: [
         {
           q: 'Twee ontwikkelaars werken elk zes weken apart aan een eigen kopie van de code en voegen die dan samen. Wat gebeurt er vaak?',
-          options: ['Het samenvoegen gaat vanzelf, versiebeheer regelt dat', 'Ze hebben dezelfde stukken anders aangepast en puzzelen dagen', 'De tests worden overbodig, want ieder testte zijn eigen deel', 'Ze moeten alleen de nieuwste kopie kiezen en de andere weggooien'],
+          options: [
+            'Het samenvoegen gaat vanzelf, versiebeheer regelt dat',
+            'Ze hebben dezelfde stukken anders aangepast en puzzelen dagen',
+            'De tests worden overbodig, want de ontwikkelaars testten hun eigen deel',
+            'Ze kiezen de nieuwste kopie en gooien de andere weg',
+          ],
           answer: 'Ze hebben dezelfde stukken anders aangepast en puzzelen dagen',
           why: 'Hoe langer apart, hoe meer de kopieën uit elkaar lopen. Dat heet integratiepijn.',
         },
       ],
-      teach: [
-        'In versiebeheer werkt een ontwikkelaar vaak op een branch: een aparte kopie van de code, zodat hij kan bouwen zonder anderen te storen. De hoofdlijn waar alles samenkomt heet de trunk of main.\n\nHoe langer een branch apart blijft, hoe verder hij afwijkt van de trunk. Bij het samenvoegen (merge) ontstaan dan merge-conflicten: twee mensen hebben dezelfde regels anders veranderd, en iemand moet met de hand uitzoeken wat klopt.',
-        'Continuous integration (CI) is het antwoord: iedereen voegt zijn werk minstens dagelijks samen in de trunk, en bij elke samenvoeging draaien de build en de automatische tests. Zo vind je een conflict of fout binnen minuten, als je nog weet wat je deed.\n\nDe CI in CI/CD is dus geen tool, maar een gewoonte. Een team met een CI-server dat pas na weken samenvoegt, doet geen continuous integration.',
-        'Trunk-based development gaat nog een stap verder: branches leven hooguit een paar uur tot een dag. DORA, het onderzoeksprogramma achter de State of DevOps-rapporten, noemt als kenmerken: drie of minder actieve branches, minstens dagelijks samenvoegen, en geen code freeze (een periode waarin niemand code mag toevoegen).\n\nHet tegenovergestelde zijn feature branches die weken leven, gevolgd door een integratiefase. DORA koppelt die aan lagere prestaties.',
-        'Hoe kan dat, als een functie weken werk is? Door het werk in kleine stukken te knippen die elk al veilig in de trunk kunnen, ook al is de functie nog niet af. Het nog niet afgemaakte deel staat dan uit, met een schakelaar die we later behandelen.\n\nVoor Lean-mensen: een lange branch is tussenvoorraad. Hij levert niets, veroudert, en verbergt fouten tot het samenvoegen. Dagelijks integreren is kleine series maken.',
-        'Waar teams over discussiëren: werken met pull requests, waarbij een collega elke wijziging leest voordat hij de trunk in mag. Dat is goed voor kwaliteit, maar wachten op een review kan uren of dagen kosten. Veel teams houden pull requests daarom klein en reviewen binnen een paar uur.\n\nEen scherpe vraag: “Hoe oud is jullie oudste openstaande branch?” Weken oud betekent dat de integratiepijn nog moet komen.',
+      parts: [
+        {
+          id: 'branch',
+          title: 'Branches en merge-conflicten',
+          teach: [
+            'In versiebeheer werkt een ontwikkelaar vaak op een branch: een aparte kopie van de code, zodat hij kan bouwen zonder anderen te storen. De hoofdlijn waar alles samenkomt heet de trunk of main.\n\nHoe langer een branch apart blijft, hoe verder hij afwijkt van de trunk. Bij het samenvoegen (merge) ontstaan dan merge-conflicten: twee mensen hebben dezelfde regels anders veranderd, en iemand moet met de hand uitzoeken wat klopt.',
+          ],
+          why: [
+            'Een kopie die niemand bijwerkt, loopt achter op het origineel. Hoe meer tijd erin zit, hoe meer regels ondertussen door anderen zijn veranderd. Dat botst bij het samenvoegen.',
+          ],
+          simpler: [
+            'Denk aan een gezin waar iedereen een eigen kopie van de boodschappenlijst bijwerkt, zonder die te delen. Na een week staat op elke kopie iets anders. Dan moet iemand regel voor regel uitzoeken wat klopt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'ci',
+          title: 'Continuous integration is een gewoonte',
+          teach: [
+            'Continuous integration (CI) is het antwoord: iedereen voegt zijn werk minstens dagelijks samen in de trunk, en bij elke samenvoeging draaien de build en de automatische tests. Zo vind je een conflict of fout binnen minuten, als je nog weet wat je deed.\n\nDe CI in CI/CD is dus geen tool, maar een gewoonte. Een team met een CI-server dat pas na weken samenvoegt, doet geen continuous integration.',
+          ],
+          why: [
+            'Een fout is het goedkoopst te vinden vlak nadat je hem maakte, want dan weet je nog wat je deed. Daarom werkt CI met kleine, dagelijkse samenvoegingen en een automatische controle bij elke samenvoeging.',
+          ],
+          simpler: [
+            'Denk aan een groepsreis waar iedereen elke avond zijn uitgaven in het gedeelde schrift zet. Klopt er iets niet, dan weet iedereen nog wat er die dag was. Wie pas na weken afrekent, zoekt in een kluwen van bonnetjes.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'trunk',
+          title: 'Trunk-based development',
+          teach: [
+            'Trunk-based development gaat nog een stap verder: branches leven hooguit een paar uur tot een dag. DORA, het onderzoeksprogramma achter de State of DevOps-rapporten, noemt als kenmerken: drie of minder actieve branches, minstens dagelijks samenvoegen, en geen code freeze (een periode waarin niemand code mag toevoegen).\n\nHet tegenovergestelde zijn feature branches die weken leven, gevolgd door een integratiefase. DORA koppelt die aan lagere prestaties.',
+          ],
+          why: [
+            'Hoe korter een branch leeft, hoe minder anderen ondertussen veranderen en hoe kleiner de kans op een conflict. Een code freeze is nodig als samenvoegen eng is; met korte branches is dat niet zo.',
+          ],
+          simpler: [
+            'Denk aan een invoegstrook op de snelweg: auto’s voegen steeds rustig in tussen het andere verkeer. Wachten ze tot het eind van de dag en rijden ze dan tegelijk de weg op, dan loopt het vast.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'small',
+          title: 'Werk in kleine stukken knippen',
+          teach: [
+            'Hoe kan dat, als een functie weken werk is? Door het werk in kleine stukken te knippen die elk al veilig in de trunk kunnen, ook al is de functie nog niet af. Het nog niet afgemaakte deel staat dan uit, achter een aan-uitschakelaar in de code (feature flag).\n\nVoor Lean-mensen: een lange branch is tussenvoorraad. Hij levert niets, veroudert, en verbergt fouten tot het samenvoegen. Dagelijks integreren is kleine series maken.',
+          ],
+          why: [
+            'Een functie hoeft niet af te zijn om veilig in de trunk te staan, zolang het onafgemaakte deel uitstaat. Een lange branch is werk dat klaarligt maar nog niets oplevert, net als halffabricaten in een rek.',
+          ],
+          simpler: [
+            'Denk aan het verbouwen van een huis terwijl je er blijft wonen: je sloopt niet alle muren tegelijk, maar kamer voor kamer. Het bewoonde deel blijft heel, en wat nog niet af is, zit achter een dichte deur.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een team van 6 ontwikkelaars bouwt een planningsmodule voor een machinebouwer. Ze werken met feature branches van gemiddeld 3 weken. Elke 3 weken is er een “mergeweek”: 2 ontwikkelaars zijn 4 dagen bezig met conflicten oplossen en fouten zoeken die pas na het samenvoegen opduiken.\n\nStap 1, de kosten: 2 ontwikkelaars × 4 dagen = 8 ontwikkeldagen per 3 weken. In 3 weken heeft het team 6 × 15 = 90 werkdagen. Dat is 8 / 90, ongeveer 9% van de capaciteit, aan samenvoegen alleen.\n\nStap 2, de oorzaak: de branches leven zo lang dat ze ver van de trunk afdrijven.',
+            ask: 'Welke verandering stel je voor, en welke drie dingen heeft het team nodig om die veilig te maken?',
+            reveal: 'Overstappen op trunk-based development: branches van hooguit een dag, minstens dagelijks samenvoegen. Daarvoor nodig: (1) snelle automatische tests die bij elke samenvoeging draaien, zodat een fout direct zichtbaar is; (2) werk in kleine stukken knippen die elk veilig in de trunk kunnen; (3) een schakelaar om half afgemaakte functies uit te zetten. De mergeweek verdwijnt niet in één keer, maar wordt kleiner met elke stap.',
+          },
+          ask: [
+            'r3',
+            'r0',
+          ],
+        },
+        {
+          id: 'review',
+          title: 'Pull requests: kwaliteit tegen wachttijd',
+          teach: [
+            'Waar teams over discussiëren: werken met pull requests, waarbij een collega elke wijziging leest voordat hij de trunk in mag. Dat is goed voor kwaliteit, maar wachten op een review kan uren of dagen kosten. Veel teams houden pull requests daarom klein en reviewen binnen een paar uur.\n\nEen scherpe vraag: “Hoe oud is jullie oudste openstaande branch?” Weken oud betekent dat de integratiepijn nog moet komen.',
+          ],
+          why: [
+            'Een extra paar ogen vangt fouten voor ze de trunk in gaan. Maar elke review is wachttijd, en hoe groter de wijziging, hoe langer hij leest en hoe langer hij wacht. Daarom werken teams met kleine pull requests.',
+          ],
+          simpler: [
+            'Denk aan een krant die voor het drukken door een extra lezer wordt nagekeken. Dat vangt fouten, maar de krant wacht tot de lezer klaar is. Een korte pagina leest snel, een dik katern kost uren en staat dan stil.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een team van 6 ontwikkelaars bouwt een planningsmodule voor een machinebouwer. Ze werken met feature branches van gemiddeld 3 weken. Elke 3 weken is er een “mergeweek”: 2 ontwikkelaars zijn 4 dagen bezig met conflicten oplossen en fouten zoeken die pas na het samenvoegen opduiken.\n\nStap 1, de kosten: 2 ontwikkelaars × 4 dagen = 8 ontwikkeldagen per 3 weken. In 3 weken heeft het team 6 × 15 = 90 werkdagen. Dat is 8 / 90, ongeveer 9% van de capaciteit, aan samenvoegen alleen.\n\nStap 2, de oorzaak: de branches leven zo lang dat ze ver van de trunk afdrijven.',
-        ask: 'Welke verandering stel je voor, en welke drie dingen heeft het team nodig om die veilig te maken?',
-        reveal: 'Overstappen op trunk-based development: branches van hooguit een dag, minstens dagelijks samenvoegen. Daarvoor nodig: (1) snelle automatische tests die bij elke samenvoeging draaien, zodat een fout direct zichtbaar is; (2) werk in kleine stukken knippen die elk veilig in de trunk kunnen; (3) een schakelaar om half afgemaakte functies uit te zetten. De mergeweek verdwijnt niet in één keer, maar wordt kleiner met elke stap.',
-      },
       said: 'Wat je hoort van een ontwikkelaar: “Ik merge pas als mijn feature helemaal af is, anders maak ik de trunk kapot.”',
       recall: [
         {
-          q: 'Een team van 6 ontwikkelaars heeft per 3 weken 90 werkdagen. Elke 3 weken kosten merge-conflicten 8 ontwikkeldagen. Welk percentage van de capaciteit is dat, afgerond op hele procenten?',
+          q: 'Een team van 10 ontwikkelaars heeft per 4 weken 200 werkdagen. Elke 4 weken kosten merge-conflicten 18 ontwikkeldagen. Welk percentage van de capaciteit is dat, afgerond op hele procenten?',
           number: 9,
           tolerance: 0.6,
           unit: '%',
-          why: '8 / 90 = 0,089, dus ongeveer 9% van de capaciteit gaat naar samenvoegen.',
+          why: '18 / 200 = 0,09, dus 9% van de capaciteit gaat naar samenvoegen.',
         },
         {
-          q: 'Wat betekent continuous integration (CI)?',
-          options: ['Een server die de code bouwt zodra iemand daarom vraagt', 'Eén keer per sprint al het werk samenvoegen en testen', 'Iedereen voegt minstens dagelijks samen, met build en tests', 'Alleen de testers werken in de trunk, de ontwikkelaars op eigen branches'],
-          answer: 'Iedereen voegt minstens dagelijks samen, met build en tests',
+          q: 'Een team zegt dat het continuous integration doet. Welke beschrijving past echt bij die werkwijze?',
+          options: [
+            'Een server die de code bouwt zodra iemand daarom vraagt',
+            'Aan het eind van de sprint de branches samenvoegen en testen',
+            'Minstens dagelijks samenvoegen in de trunk, met build en tests erbij',
+            'De testers werken in de trunk, de ontwikkelaars op eigen branches',
+          ],
+          answer: 'Minstens dagelijks samenvoegen in de trunk, met build en tests erbij',
           why: 'CI is een gewoonte. Wie een CI-server heeft maar weken apart werkt, integreert niet continu.',
         },
         {
-          q: 'Welk kenmerk hoort volgens DORA bij trunk-based development?',
-          options: ['Drie of minder actieve branches, minstens dagelijks samenvoegen', 'Een korte code freeze voor elke release, voor de zekerheid', 'Feature branches per functie, samengevoegd als de functie af is', 'Een vaste integratieweek aan het eind van elke maand'],
+          q: 'Een team wil naar de kenmerken van DORA toewerken voor trunk-based development. Welk kenmerk hoort daarbij?',
+          options: [
+            'Drie of minder actieve branches, minstens dagelijks samenvoegen',
+            'Een korte code freeze voor de release, voor de zekerheid',
+            'Feature branches per functie, samengevoegd als de functie af is',
+            'Een vaste integratiefase van enkele dagen na de ontwikkelfase',
+          ],
           answer: 'Drie of minder actieve branches, minstens dagelijks samenvoegen',
           why: 'DORA noemt ook: geen code freezes en geen integratiefases. Lange branches en freezes horen bij lagere prestaties.',
         },
         {
-          q: 'Wat is in Lean-termen een branch die weken apart blijft?',
-          options: ['Een buffer die de trunk beschermt tegen fouten', 'Standaardwerk, omdat iedereen zo apart werkt', 'Een poka-yoke die verkeerd samenvoegen in de trunk voorkomt', 'Tussenvoorraad die niets levert en fouten verbergt'],
+          q: 'Een ontwikkelaar werkt weken op een eigen branch en voegt pas aan het eind samen. Hoe noem je dat in Lean-termen?',
+          options: [
+            'Een buffer die de trunk beschermt tegen fouten',
+            'Standaardwerk, omdat iedereen zo apart werkt',
+            'Een poka-yoke die verkeerd samenvoegen in de trunk voorkomt',
+            'Tussenvoorraad die niets levert en fouten verbergt',
+          ],
           answer: 'Tussenvoorraad die niets levert en fouten verbergt',
           why: 'Net als halffabricaten in een rek: het werk is gedaan, maar levert pas iets op als het samengevoegd en live is.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Branch',
+              'Een aparte kopie van de code om te bouwen zonder anderen te storen',
+            ],
+            [
+              'Trunk (main)',
+              'De hoofdlijn waar alles samenkomt',
+            ],
+            [
+              'Samenvoegen (merge)',
+              'Het werk van een branch terugbrengen in de trunk',
+            ],
+            [
+              'Merge-conflict',
+              'Twee mensen veranderden dezelfde regels op een andere manier',
+            ],
+          ],
+          why: 'Een branch is een zijpad, de trunk is de hoofdweg, samenvoegen brengt het zijpad terug naar de hoofdweg, en een conflict ontstaat als beide dezelfde regels anders aanpasten.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team overweegt pull requests. Wat is waar? Kies alle juiste antwoorden.',
+          options: [
+            'Hoe langer een pull request openstaat, hoe minder conflicten er ontstaan',
+            'Een collega leest de wijziging voordat die de trunk in mag',
+            'Het is goed voor de kwaliteit, maar wachten op een review kost uren of dagen',
+            'Een pull request maakt dagelijks samenvoegen overbodig',
+            'Veel teams houden pull requests klein en reviewen binnen een paar uur',
+          ],
+          answers: [
+            'Een collega leest de wijziging voordat die de trunk in mag',
+            'Het is goed voor de kwaliteit, maar wachten op een review kost uren of dagen',
+            'Veel teams houden pull requests klein en reviewen binnen een paar uur',
+          ],
+          why: 'Pull requests geven kwaliteit maar kosten wachttijd, dus teams houden ze klein en snel. Een lang openstaande pull request loopt juist uit de pas met de trunk, en hij vervangt het dagelijks samenvoegen niet.',
         },
       ],
       situation: {
@@ -245,12 +649,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom dagelijks samenvoegen veiliger is dan na weken, met de vergelijking van kleine series.',
       terms: [
-        { term: 'Branch', def: 'Aparte kopie van de code in versiebeheer, waarop iemand kan werken zonder anderen te storen.' },
-        { term: 'Trunk', def: 'De hoofdlijn van de code waar al het werk samenkomt, ook wel main genoemd.' },
-        { term: 'Merge-conflict', def: 'Situatie waarin twee mensen dezelfde regels code anders veranderden, zodat iemand met de hand moet kiezen wat klopt.' },
-        { term: 'Continuous integration', def: 'Gewoonte waarbij iedereen minstens dagelijks samenvoegt in de trunk, met build en automatische tests bij elke samenvoeging.' },
-        { term: 'Trunk-based development', def: 'Werkwijze met branches van hooguit een dag, drie of minder actieve branches en geen code freezes.' },
-        { term: 'Code freeze', def: 'Periode, vaak voor een release, waarin niemand nieuwe code mag toevoegen.' },
+        {
+          term: 'Branch',
+          def: 'Aparte kopie van de code in versiebeheer, waarop iemand kan werken zonder anderen te storen.',
+        },
+        {
+          term: 'Trunk',
+          def: 'De hoofdlijn van de code waar al het werk samenkomt, ook wel main genoemd.',
+        },
+        {
+          term: 'Merge-conflict',
+          def: 'Situatie waarin twee mensen dezelfde regels code anders veranderden, zodat iemand met de hand moet kiezen wat klopt.',
+        },
+        {
+          term: 'Continuous integration',
+          def: 'Gewoonte waarbij iedereen minstens dagelijks samenvoegt in de trunk, met build en automatische tests bij elke samenvoeging.',
+        },
+        {
+          term: 'Trunk-based development',
+          def: 'Werkwijze met branches van hooguit een dag, drie of minder actieve branches en geen code freezes.',
+        },
+        {
+          term: 'Code freeze',
+          def: 'Periode, vaak voor een release, waarin niemand nieuwe code mag toevoegen.',
+        },
       ],
     },
     {
@@ -260,49 +682,189 @@ export default {
       pre: [
         {
           q: 'Wat is het verschil tussen continuous delivery en continuous deployment?',
-          options: ['Er is geen verschil, het zijn twee namen voor hetzelfde', 'Delivery gaat over hardware, deployment over software', 'Bij deployment test je alleen, bij delivery zet je het ook echt live', 'Bij delivery beslist een mens over live gaan, bij deployment niet'],
+          options: [
+            'Het zijn twee namen voor dezelfde werkwijze',
+            'Delivery gaat over hardware, deployment over software',
+            'Bij deployment blijft het bij testen, bij delivery gaat het ook echt live',
+            'Bij delivery beslist een mens over live gaan, bij deployment niet',
+          ],
           answer: 'Bij delivery beslist een mens over live gaan, bij deployment niet',
           why: 'Het verschil is de laatste stap: bij continuous delivery drukt iemand op de knop, bij continuous deployment niet.',
         },
       ],
-      teach: [
-        'De CD in CI/CD heeft twee betekenissen. Continuous delivery: elke versie die door de pipeline komt, kán op elk moment live, maar een mens kiest wanneer. Continuous deployment: elke versie die alle tests haalt, gaat vanzelf live, zonder knop.\n\nHet boek Continuous Delivery van Jez Humble en David Farley (2010) maakte het eerste idee bekend. De kern: live gaan is een saaie routine, geen project.',
-        'In een fabriek past continuous deployment zelden overal. Software die een machine aanstuurt, zoals PLC-code (de programmeerbare besturing in een machine) of SCADA (het systeem waarmee operators een installatie bewaken en bedienen), wijzig je liever niet tijdens een productierun, ook al kan de PLC wijzigingen hebben terwijl hij draait.\n\nDaar werk je met een onderhoudsvenster (maintenance window): een afgesproken moment, bijvoorbeeld bij een ploegwissel of geplande stop, waarop een update mag. Continuous delivery kan dan nog steeds: de versie staat klaar, getest, en wacht op het venster.',
-        'Een tweede verschil met kantoor-IT: in de productie hangt veiligheid of voedselveiligheid aan software. In de farmaceutische industrie moet software bovendien gevalideerd zijn: aantoonbaar getest volgens vaste regels, met documentatie.\n\nDat betekent niet dat automatiseren niet mag. Een pipeline die elke test vastlegt, levert juist het bewijs dat een auditor wil zien. Veel validatiewerk is handwerk dat een pipeline kan overnemen.',
-        'Binnen een team geldt één regel: een kapotte build (broken build), een pipeline die rood staat, heeft voorrang op al het andere werk. Niemand voegt nieuwe code toe tot hij weer groen is.\n\nDat is het andonkoord van Toyota in software: de lijn stopt, het team duikt er samen op, en pas als het opgelost is gaat het werk verder. Een team dat een rode pipeline dagen laat staan, werkt zonder vangnet.',
-        'Waar experts over discussiëren: hoe ver je OT (operationele technologie: de systemen die machines en processen aansturen) moet meenemen in dezelfde pipeline als IT. Sommige leveranciers bieden versiebeheer en automatische tests voor PLC-code; veel fabrieken doen het nog met de hand en een USB-stick.\n\nEen scherpe vraag: “Als we morgen een fout in de lijnbesturing vinden, hoe lang duurt het voordat de oplossing veilig op de machine staat?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Delivery en deployment',
+          teach: [
+            'De CD in CI/CD heeft twee betekenissen. Continuous delivery: elke versie die door de pipeline komt, kán op elk moment live, maar een mens kiest wanneer. Continuous deployment: elke versie die alle tests haalt, gaat vanzelf live, zonder knop.\n\nHet boek Continuous Delivery van Jez Humble en David Farley (2010) maakte het eerste idee bekend. De kern: live gaan is een saaie routine, geen project.',
+          ],
+          why: [
+            'Alles ervoor is gelijk: bouwen, testen en klaarzetten. Het verschil is wie beslist over live gaan, een mens of de pipeline zelf. Door live gaan te automatiseren wordt het een saaie routine.',
+          ],
+          simpler: [
+            'Denk aan een nieuwbouwwoning die af en gekeurd is. Bij continuous delivery overhandigt de makelaar de sleutel op een dag die de kopers kiezen. Bij continuous deployment valt de sleutel vanzelf in de bus zodra de keuring klaar is.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'window',
+          title: 'Het onderhoudsvenster',
+          teach: [
+            'In een fabriek past continuous deployment zelden overal. Software die een machine aanstuurt, zoals PLC-code (de programmeerbare besturing in een machine) of SCADA (het systeem waarmee operators een installatie bewaken en bedienen), wijzig je liever niet tijdens een productierun, ook al kan de PLC wijzigingen hebben terwijl hij draait.\n\nDaar werk je met een onderhoudsvenster (maintenance window): een afgesproken moment, bijvoorbeeld bij een ploegwissel of geplande stop, waarop een update mag. Continuous delivery kan dan nog steeds: de versie staat klaar, getest, en wacht op het venster.',
+          ],
+          why: [
+            'Een machine die draait, maakt product. Verandert de besturing midden in een run, dan kan kwaliteit of veiligheid in gevaar komen. Een venster legt de update op een moment dat er niets te verpesten valt.',
+          ],
+          simpler: [
+            'Denk aan een snelweg die wordt opgeknapt: dat gebeurt ’s nachts of in het weekend, als er weinig verkeer is. De nieuwe laag ligt al klaar, maar wordt pas gelegd als de weg is afgesloten.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'valid',
+          title: 'Veiligheid en validatie',
+          teach: [
+            'Een tweede verschil met kantoor-IT: in de productie hangt veiligheid of voedselveiligheid aan software. In de farmaceutische industrie moet software bovendien gevalideerd zijn: aantoonbaar getest volgens vaste regels, met documentatie.\n\nDat betekent niet dat automatiseren niet mag. Een pipeline die elke test vastlegt, levert juist het bewijs dat een auditor wil zien. Veel validatiewerk is handwerk dat een pipeline kan overnemen.',
+          ],
+          why: [
+            'Waar een fout schade geeft aan mensen of product, moet je kunnen bewijzen dat je gecontroleerd hebt. Een pipeline die elke test vastlegt, levert dat bewijs vanzelf, terwijl handwerk fouten maakt en tijd kost.',
+          ],
+          simpler: [
+            'Denk aan een restaurant dat voor de voedselinspectie de temperatuur van de koelcel bijhoudt. Schrijft een sensor die metingen vanzelf op, dan heb je het bewijs zonder extra werk en zonder dat iemand een regel vergeet.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'broken',
+          title: 'Een kapotte build gaat voor',
+          teach: [
+            'Binnen een team geldt één regel: een kapotte build (broken build), een pipeline die rood staat, heeft voorrang op al het andere werk. Niemand voegt nieuwe code toe tot hij weer groen is.\n\nDat is het andonkoord van Toyota in software: de lijn stopt, het team duikt er samen op, en pas als het opgelost is gaat het werk verder. Een team dat een rode pipeline dagen laat staan, werkt zonder vangnet.',
+          ],
+          why: [
+            'Een rode pipeline betekent dat niemand meer weet of nieuwe code werkt. Bouw je er toch op door, dan stapelen fouten zich op bovenop de oude. Stoppen en samen oplossen houdt de fout klein.',
+          ],
+          simpler: [
+            'Denk aan een lek in een kampeertent. Gooi je er nog wat spullen in en wacht je tot morgen, dan is alles nat. Dicht je het lek meteen, dan blijft de schade klein.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'ot',
+          title: 'OT in dezelfde pipeline?',
+          teach: [
+            'Waar experts over discussiëren: hoe ver je OT (operationele technologie: de systemen die machines en processen aansturen) moet meenemen in dezelfde pipeline als IT. Sommige leveranciers bieden versiebeheer en automatische tests voor PLC-code; veel fabrieken doen het nog met de hand en een USB-stick.\n\nEen scherpe vraag: “Als we morgen een fout in de lijnbesturing vinden, hoe lang duurt het voordat de oplossing veilig op de machine staat?”',
+          ],
+          why: [
+            'OT stuurt echte machines aan, waar een update voorzichtiger moet dan op kantoor. Maar zonder versiebeheer en tests weet niemand precies welke code op de machine staat, en dat maakt elke reparatie trager.',
+          ],
+          simpler: [
+            'Denk aan een oude vrachtwagen die jarenlang door verschillende monteurs is bijgewerkt, zonder onderhoudsboekje. Valt hij uit, dan weet niemand welke onderdelen erin zitten en duurt de reparatie lang. Met een boekje weet je het meteen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een frisdrankfabriek heeft drie soorten software. De vraag is per soort: continuous deployment, continuous delivery of handmatig met een vast venster?\n\nSoort 1, het dashboard dat OEE (Overall Equipment Effectiveness, hoe goed een lijn zijn tijd benut) toont in de kantine. Gaat het een uur mis, dan stopt er niets. Advies: continuous deployment, elke goedgekeurde versie gaat vanzelf live.\n\nSoort 2, het MES dat orders naar de lijnen stuurt. Een fout kan de productie stilleggen. Advies: continuous delivery, de versie staat getest klaar en gaat live in een afgesproken venster bij de ploegwissel, met iemand van productie erbij.',
+            ask: 'Soort 3 is de PLC-code van de vulmachine, die de vulhoogte en de doseerpomp regelt. Wat adviseer je?',
+            reveal: 'Geen continuous deployment. Update alleen in een gepland onderhoudsvenster bij stilstand, na een test op een simulatie of testopstelling, met een vastgelegde versie die je kunt terugzetten, en een controle met productie voordat de lijn weer start. Versiebeheer en automatische controles helpen hier wél: zo weet je precies welke code op de machine staat. Het tempo is lager omdat een fout hier productkwaliteit of veiligheid raakt.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een frisdrankfabriek heeft drie soorten software. De vraag is per soort: continuous deployment, continuous delivery of handmatig met een vast venster?\n\nSoort 1, het dashboard dat OEE (Overall Equipment Effectiveness, hoe goed een lijn zijn tijd benut) toont in de kantine. Gaat het een uur mis, dan stopt er niets. Advies: continuous deployment, elke goedgekeurde versie gaat vanzelf live.\n\nSoort 2, het MES dat orders naar de lijnen stuurt. Een fout kan de productie stilleggen. Advies: continuous delivery, de versie staat getest klaar en gaat live in een afgesproken venster bij de ploegwissel, met iemand van productie erbij.',
-        ask: 'Soort 3 is de PLC-code van de vulmachine, die de vulhoogte en de doseerpomp regelt. Wat adviseer je?',
-        reveal: 'Geen continuous deployment. Update alleen in een gepland onderhoudsvenster bij stilstand, na een test op een simulatie of testopstelling, met een vastgelegde versie die je kunt terugzetten, en een controle met productie voordat de lijn weer start. Versiebeheer en automatische controles helpen hier wél: zo weet je precies welke code op de machine staat. Het tempo is lager omdat een fout hier productkwaliteit of veiligheid raakt.',
-      },
       said: 'Wat je hoort van een OT-engineer: “Bij ons gaat een PLC-update met een laptop naar de machine, en de laatste versie staat op de USB-stick van Henk.”',
       recall: [
         {
-          q: 'Wat betekent continuous deployment?',
-          options: ['Elke versie kan live, maar een mens kiest het moment', 'Elke versie die alle tests haalt, gaat vanzelf live', 'Elke versie gaat live in een vast maandelijks venster', 'Elke versie wordt automatisch gebouwd, live gaan is handwerk'],
+          q: 'Een collega zegt dat jullie continuous deployment doen. Wat gebeurt er dan met een versie die alle tests haalt?',
+          options: [
+            'Elke versie kan live, maar een mens kiest het moment',
+            'Elke versie die alle tests haalt, gaat vanzelf live',
+            'Elke versie gaat live in een vast maandelijks venster',
+            'Elke versie wordt automatisch gebouwd, live gaan is handwerk',
+          ],
           answer: 'Elke versie die alle tests haalt, gaat vanzelf live',
           why: 'Bij continuous delivery staat de versie klaar en kiest een mens het moment; bij continuous deployment is er geen knop meer.',
         },
         {
-          q: 'Waarom past continuous deployment zelden bij PLC-code van een machine?',
-          options: ['PLC-code is zo klein dat automatiseren niet loont', 'PLC’s kun je technisch niet koppelen aan versiebeheer of een pipeline', 'Een wijziging midden in een run kan kwaliteit of veiligheid raken', 'PLC-code verandert bijna nooit, dus het is niet nodig'],
+          q: 'Een fabriek zet kantoorsoftware automatisch live, maar PLC-code van een machine niet. Waarom past continuous deployment zelden bij die PLC-code?',
+          options: [
+            'PLC-code is zo klein dat automatiseren niet loont',
+            'PLC’s kun je technisch niet koppelen aan versiebeheer of een pipeline',
+            'Een wijziging midden in een run kan kwaliteit of veiligheid raken',
+            'PLC-code verandert bijna niet, dus het is niet nodig',
+          ],
           answer: 'Een wijziging midden in een run kan kwaliteit of veiligheid raken',
           why: 'Daarom update je OT bij een geplande stop of ploegwissel. Continuous delivery, de versie getest klaar hebben, kan nog wel.',
         },
         {
-          q: 'Wat doet een team als de build kapot is, volgens de gangbare regel?',
-          options: ['Eerst de build weer groen maken, dan pas nieuwe code', 'Doorgaan met nieuwe functies en de build vrijdag repareren', 'De falende test tijdelijk uitzetten zodat het werk doorgaat', 'De build negeren zolang de wijziging nog niet in productie staat'],
+          q: 'De pipeline van een team staat sinds vanochtend rood en er ligt nieuw werk klaar. Wat doet het team volgens de gangbare regel?',
+          options: [
+            'Eerst de build weer groen maken, dan pas nieuwe code',
+            'Doorgaan met nieuwe functies en de build vrijdag repareren',
+            'De falende test tijdelijk uitzetten zodat het werk doorgaat',
+            'De build negeren zolang de wijziging nog niet in productie staat',
+          ],
           answer: 'Eerst de build weer groen maken, dan pas nieuwe code',
           why: 'Net als aan het andonkoord trekken: de lijn stopt tot het probleem is opgelost, zodat fouten zich niet opstapelen.',
         },
         {
           q: 'Hoe helpt een pipeline bij software die gevalideerd moet zijn, zoals in de farmaceutische industrie?',
-          options: ['Hij maakt validatie overbodig, want alles is automatisch', 'Hij legt elke test en versie vast als bewijs voor de auditor', 'Hij mag in de farmacie niet gebruikt worden', 'Hij vervangt de kwaliteitsafdeling bij het goedkeuren'],
+          options: [
+            'Hij maakt validatie overbodig, want alles is automatisch',
+            'Hij legt elke test en versie vast als bewijs voor de auditor',
+            'Hij is in de farmaceutische industrie niet toegestaan',
+            'Hij vervangt de kwaliteitsafdeling bij de validatie',
+          ],
           answer: 'Hij legt elke test en versie vast als bewijs voor de auditor',
           why: 'Validatie vraagt aantoonbaar testen met documentatie. Een pipeline levert dat automatisch, waar handwerk fouten maakt.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Continuous delivery',
+              'Elke versie kan live, een mens kiest wanneer',
+            ],
+            [
+              'Onderhoudsvenster',
+              'Een afgesproken moment, bij een ploegwissel of geplande stop, waarop een update mag',
+            ],
+            [
+              'Kapotte build',
+              'Een rode pipeline die voorrang heeft op ander werk',
+            ],
+            [
+              'Validatie',
+              'Aantoonbaar testen volgens vaste regels, met documentatie',
+            ],
+          ],
+          why: 'Delivery betekent klaarstaan met een mens die kiest, een venster legt het moment vast, een kapotte build gaat voor alles, en validatie vraagt bewijs dat je kunt tonen.',
+        },
+        {
+          kind: 'all',
+          q: 'Een fabriek wil de PLC-code van een vulmachine bijwerken. Wat hoort bij een goede aanpak? Kies alle juiste antwoorden.',
+          options: [
+            'Updaten midden in een productierun, want een PLC kan wijzigingen aan terwijl hij draait',
+            'Updaten in een afgesproken onderhoudsvenster, bijvoorbeeld bij een ploegwissel of geplande stop',
+            'De versie zonder knop live zetten zodra de tests slagen',
+            'De nieuwe versie getest klaar hebben staan op het moment dat het venster begint',
+            'Pas testen nadat de update op de machine staat',
+          ],
+          answers: [
+            'Updaten in een afgesproken onderhoudsvenster, bijvoorbeeld bij een ploegwissel of geplande stop',
+            'De nieuwe versie getest klaar hebben staan op het moment dat het venster begint',
+          ],
+          why: 'Een venster en een getest klaarstaande versie horen bij continuous delivery voor machinesoftware. Midden in een run updaten raakt kwaliteit en veiligheid, en testen achteraf is te laat.',
         },
       ],
       situation: {
@@ -329,25 +891,53 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom je in een fabriek niet alle software hetzelfde behandelt in de pipeline.',
       terms: [
-        { term: 'Continuous delivery', def: 'Elke versie uit de pipeline kan op elk moment live; een mens kiest wanneer.' },
-        { term: 'Continuous deployment', def: 'Elke versie die alle tests haalt, gaat zonder menselijke stap vanzelf live.' },
-        { term: 'Onderhoudsvenster', def: 'Afgesproken moment, zoals een geplande stop of ploegwissel, waarop een update mag worden uitgevoerd.' },
-        { term: 'Kapotte build', def: 'Een pipeline die rood staat. Volgens de gangbare regel gaat het repareren ervan voor op al het andere werk.' },
-        { term: 'OT', def: 'Operationele technologie: de systemen die machines en processen aansturen, zoals PLC’s en SCADA.' },
+        {
+          term: 'Continuous delivery',
+          def: 'Elke versie uit de pipeline kan op elk moment live; een mens kiest wanneer.',
+        },
+        {
+          term: 'Continuous deployment',
+          def: 'Elke versie die alle tests haalt, gaat zonder menselijke stap vanzelf live.',
+        },
+        {
+          term: 'Onderhoudsvenster',
+          def: 'Afgesproken moment, zoals een geplande stop of ploegwissel, waarop een update mag worden uitgevoerd.',
+        },
+        {
+          term: 'Kapotte build',
+          def: 'Een pipeline die rood staat. Volgens de gangbare regel gaat het repareren ervan voor op al het andere werk.',
+        },
+        {
+          term: 'OT',
+          def: 'Operationele technologie: de systemen die machines en processen aansturen, zoals PLC’s en SCADA.',
+        },
       ],
     },
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA meet vier sleutels: deployfrequentie en doorlooptijd voor snelheid, faalpercentage en hersteltijd voor stabiliteit, en bij de beste teams gaan ze samen.',
       pictures: [
-        { id: 'pm.devops.fourkeys.keys', after: 3, alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.' },
-        { id: 'pm.devops.fourkeys.plant', after: 'example', alt: 'Vier cijfers van een snoepfabriek: 2 deploys per week, 6 werkdagen doorlooptijd, 25% faalpercentage en herstel na 1 en 3 uur.' },
+        {
+          id: 'pm.devops.fourkeys.keys',
+          after: 3,
+          alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.',
+        },
+        {
+          id: 'pm.devops.fourkeys.plant',
+          after: 'example',
+          alt: 'Vier cijfers van een snoepfabriek: 2 deploys per week, 6 werkdagen doorlooptijd, 25% faalpercentage en herstel na 1 en 3 uur.',
+        },
       ],
       title: 'DORA: de vier sleutelmetingen',
       pre: [
         {
           q: 'Een IT-manager zegt: “Als we sneller gaan opleveren, gaat er meer mis.” Wat vond het DORA-onderzoek over snelheid en stabiliteit?',
-          options: ['Snelheid gaat meestal ten koste van stabiliteit', 'Stabiliteit komt pas als een team eerst een tijd langzamer gaat', 'De beste teams zijn snel én stabiel, die gaan vaak samen', 'Er is geen verband: elk team kiest zijn eigen balans'],
+          options: [
+            'Snelheid gaat meestal ten koste van stabiliteit',
+            'Stabiliteit komt pas als een team eerst een tijd langzamer gaat',
+            'De beste teams zijn snel én stabiel, die gaan vaak samen',
+            'Er is geen verband: elk team kiest zijn eigen balans',
+          ],
           answer: 'De beste teams zijn snel én stabiel, die gaan vaak samen',
           why: 'Een van de bekendste uitkomsten van DORA: teams die vaak en in kleine stappen opleveren, hebben ook minder en kortere storingen.',
         },
@@ -374,19 +964,34 @@ export default {
         },
         {
           q: 'Wat meet de doorlooptijd van een wijziging (change lead time) volgens DORA?',
-          options: ['De tijd van het eerste idee tot de wijziging in productie draait', 'De tijd van commit tot de wijziging in productie draait', 'De tijd die een wijziging in de testomgeving staat', 'De tijd van een melding tot de storing is opgelost'],
+          options: [
+            'De tijd van het eerste idee tot de wijziging in productie draait',
+            'De tijd van commit tot de wijziging in productie draait',
+            'De tijd die een wijziging in de testomgeving staat',
+            'De tijd van een melding tot de storing is opgelost',
+          ],
           answer: 'De tijd van commit tot de wijziging in productie draait',
           why: 'DORA begint bij de commit, omdat het team dat deel van de keten zelf in de hand heeft.',
         },
         {
           q: 'Welke twee DORA-metingen gaan over stabiliteit?',
-          options: ['Deployfrequentie en doorlooptijd van een wijziging', 'Faalpercentage en hersteltijd na een mislukte deploy', 'Aantal automatische tests en het aandeel geslaagde builds', 'Beschikbaarheid en het aantal meldingen per maand'],
+          options: [
+            'Deployfrequentie en doorlooptijd van een wijziging',
+            'Faalpercentage en hersteltijd na een mislukte deploy',
+            'Aantal automatische tests en het aandeel geslaagde builds',
+            'Beschikbaarheid en het aantal meldingen per maand',
+          ],
           answer: 'Faalpercentage en hersteltijd na een mislukte deploy',
           why: 'Deployfrequentie en doorlooptijd gaan over snelheid; faalpercentage en hersteltijd over hoe goed het gaat.',
         },
         {
           q: 'Wat is volgens DORA de relatie tussen snelheid en stabiliteit?',
-          options: ['Je moet kiezen: wie sneller gaat, levert minder stabiel', 'Eerst stabiliteit opbouwen, pas daarna kan snelheid', 'Snelheid helpt alleen bij kleine teams, niet bij grote', 'Ze gaan bij de beste teams samen'],
+          options: [
+            'Je moet kiezen: wie sneller gaat, levert minder stabiel',
+            'Eerst stabiliteit opbouwen, pas daarna kan snelheid',
+            'Snelheid helpt alleen bij kleine teams, niet bij grote',
+            'Ze gaan bij de beste teams samen',
+          ],
           answer: 'Ze gaan bij de beste teams samen',
           why: 'Kleine, frequente wijzigingen zijn makkelijker te testen en terug te draaien, dus snel en stabiel versterken elkaar.',
         },
@@ -415,12 +1020,30 @@ export default {
       },
       sayIt: 'Noem in 60 seconden de vier DORA-sleutelmetingen en zeg bij elke meting wat hij meet.',
       terms: [
-        { term: 'DORA', def: 'DevOps Research and Assessment: onderzoeksprogramma dat sinds 2014 jaarlijks meet hoe goed IT-teams software leveren. Sinds 2018 bij Google Cloud.' },
-        { term: 'Deployfrequentie', def: 'Hoe vaak een team een nieuwe versie in productie zet, per dag, week of maand.' },
-        { term: 'Doorlooptijd van een wijziging', def: 'De tijd van een commit tot die wijziging in productie draait.' },
-        { term: 'Faalpercentage van wijzigingen', def: 'Het aandeel deploys dat direct ingrijpen nodig heeft, zoals terugdraaien of een spoedreparatie.' },
-        { term: 'Hersteltijd na een mislukte deploy', def: 'Hoe lang het duurt om te herstellen van een deploy die misging. Tot 2023 MTTR genoemd.' },
-        { term: 'Productie', def: 'De echte systemen die gebruikers en de fabriek gebruiken, in tegenstelling tot test- en ontwikkelomgevingen.' },
+        {
+          term: 'DORA',
+          def: 'DevOps Research and Assessment: onderzoeksprogramma dat sinds 2014 jaarlijks meet hoe goed IT-teams software leveren. Sinds 2018 bij Google Cloud.',
+        },
+        {
+          term: 'Deployfrequentie',
+          def: 'Hoe vaak een team een nieuwe versie in productie zet, per dag, week of maand.',
+        },
+        {
+          term: 'Doorlooptijd van een wijziging',
+          def: 'De tijd van een commit tot die wijziging in productie draait.',
+        },
+        {
+          term: 'Faalpercentage van wijzigingen',
+          def: 'Het aandeel deploys dat direct ingrijpen nodig heeft, zoals terugdraaien of een spoedreparatie.',
+        },
+        {
+          term: 'Hersteltijd na een mislukte deploy',
+          def: 'Hoe lang het duurt om te herstellen van een deploy die misging. Tot 2023 MTTR genoemd.',
+        },
+        {
+          term: 'Productie',
+          def: 'De echte systemen die gebruikers en de fabriek gebruiken, in tegenstelling tot test- en ontwikkelomgevingen.',
+        },
       ],
     },
     {
@@ -430,7 +1053,12 @@ export default {
       pre: [
         {
           q: 'Vijf wijzigingen hebben een doorlooptijd van 2 uur, 5 uur, 1 dag, 3 dagen en 12 dagen. Welk getal geeft het beste beeld van een typische wijziging?',
-          options: ['Het gemiddelde, ruim 3 dagen', 'De langste, 12 dagen', 'De kortste, 2 uur', 'De mediaan, 1 dag'],
+          options: [
+            'Het gemiddelde, ruim 3 dagen',
+            'De langste, 12 dagen',
+            'De kortste, 2 uur',
+            'De mediaan, 1 dag',
+          ],
           answer: 'De mediaan, 1 dag',
           why: 'Eén uitschieter van 12 dagen trekt het gemiddelde omhoog. De mediaan, het middelste getal, laat zien wat typisch is.',
         },
@@ -457,19 +1085,34 @@ export default {
         },
         {
           q: 'Waarom gebruik je voor doorlooptijden liever de mediaan dan het gemiddelde?',
-          options: ['De mediaan valt altijd lager uit, dat oogt beter', 'Het gemiddelde vraagt meer rekenwerk in de meeste tools en dashboards', 'Een uitschieter trekt het gemiddelde omhoog, de mediaan nauwelijks', 'DORA schrijft de mediaan voor in zijn definities'],
+          options: [
+            'De mediaan valt altijd lager uit, dat oogt beter',
+            'Het gemiddelde vraagt meer rekenwerk in de meeste tools en dashboards',
+            'Een uitschieter trekt het gemiddelde omhoog, de mediaan nauwelijks',
+            'DORA schrijft de mediaan voor in zijn definities',
+          ],
           answer: 'Een uitschieter trekt het gemiddelde omhoog, de mediaan nauwelijks',
           why: 'Doorlooptijden hebben vaak een paar extreme waarden. De mediaan laat zien wat typisch is.',
         },
         {
           q: 'Wat meet het herwerkpercentage (deployment rework rate), de meting die DORA in 2024 toevoegde?',
-          options: ['Het aandeel code dat binnen een maand opnieuw is geschreven', 'Het aandeel ongeplande deploys om een storing op te lossen', 'Het aandeel tests dat na een fout opnieuw moest draaien', 'Het aandeel uren dat ontwikkelaars aan oud werk besteden'],
+          options: [
+            'Het aandeel code dat binnen een maand opnieuw is geschreven',
+            'Het aandeel ongeplande deploys om een storing op te lossen',
+            'Het aandeel tests dat na een fout opnieuw moest draaien',
+            'Het aandeel uren dat ontwikkelaars aan oud werk besteden',
+          ],
           answer: 'Het aandeel ongeplande deploys om een storing op te lossen',
           why: 'Het telt de deploys die geen nieuwe waarde brengen, maar een fout in productie repareren.',
         },
         {
           q: 'Een manager wil ontwikkelaars vergelijken op hun aantal deploys. Wat is het risico?',
-          options: ['Ze gaan kleine nep-deploys doen om het cijfer op te krikken', 'De pipeline raakt overbelast door te veel deploys', 'Ontwikkelaars gaan minder tests schrijven om tijd te winnen', 'Er verandert weinig, want het aantal deploys tellen is objectief'],
+          options: [
+            'Ze gaan kleine nep-deploys doen om het cijfer op te krikken',
+            'De pipeline raakt overbelast door te veel deploys',
+            'Ontwikkelaars gaan minder tests schrijven om tijd te winnen',
+            'Er verandert weinig, want het aantal deploys tellen is objectief',
+          ],
           answer: 'Ze gaan kleine nep-deploys doen om het cijfer op te krikken',
           why: 'DORA meet teams en hun manier van werken. Op persoon meten nodigt uit tot spel met de cijfers.',
         },
@@ -498,11 +1141,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom je voor doorlooptijd de mediaan gebruikt en niet het gemiddelde, met een voorbeeld.',
       terms: [
-        { term: 'Mediaan', def: 'Het middelste getal als je alle waarden op volgorde zet. Minder gevoelig voor uitschieters dan het gemiddelde.' },
-        { term: 'Spreiding', def: 'Hoe ver de waarden uit elkaar liggen. Veel spreiding betekent minder voorspelbaar.' },
-        { term: 'Herwerkpercentage', def: 'Het aandeel deploys dat niet gepland was, maar nodig om een storing in productie op te lossen. DORA-meting sinds 2024.' },
-        { term: 'Doorvoer', def: 'In DORA: hoeveel wijzigingen er door het systeem gaan; deployfrequentie, doorlooptijd en hersteltijd.' },
-        { term: 'Instabiliteit', def: 'In DORA: hoe goed deploys gaan; faalpercentage en herwerkpercentage.' },
+        {
+          term: 'Mediaan',
+          def: 'Het middelste getal als je alle waarden op volgorde zet. Minder gevoelig voor uitschieters dan het gemiddelde.',
+        },
+        {
+          term: 'Spreiding',
+          def: 'Hoe ver de waarden uit elkaar liggen. Veel spreiding betekent minder voorspelbaar.',
+        },
+        {
+          term: 'Herwerkpercentage',
+          def: 'Het aandeel deploys dat niet gepland was, maar nodig om een storing in productie op te lossen. DORA-meting sinds 2024.',
+        },
+        {
+          term: 'Doorvoer',
+          def: 'In DORA: hoeveel wijzigingen er door het systeem gaan; deployfrequentie, doorlooptijd en hersteltijd.',
+        },
+        {
+          term: 'Instabiliteit',
+          def: 'In DORA: hoe goed deploys gaan; faalpercentage en herwerkpercentage.',
+        },
       ],
     },
     {
@@ -512,7 +1170,12 @@ export default {
       pre: [
         {
           q: 'Hoe verzamelt DORA de cijfers voor de State of DevOps-rapporten vooral?',
-          options: ['Door de pipelines van bedrijven direct uit te lezen', 'Met audits ter plaatse bij een steekproef van bedrijven', 'Uit jaarverslagen en openbare gegevens van grote technologiebedrijven', 'Met een enquête onder duizenden IT-professionals'],
+          options: [
+            'Door de pipelines van bedrijven direct uit te lezen',
+            'Met audits ter plaatse bij een steekproef van bedrijven',
+            'Uit jaarverslagen en openbare gegevens van grote technologiebedrijven',
+            'Met een enquête onder duizenden IT-professionals',
+          ],
           answer: 'Met een enquête onder duizenden IT-professionals',
           why: 'Mensen schatten hun eigen cijfers in. Dat maakt de rapporten breed, maar de getallen zijn schattingen, geen metingen.',
         },
@@ -534,25 +1197,45 @@ export default {
       recall: [
         {
           q: 'Volgens het DORA-rapport van 2023: welk faalpercentage van wijzigingen hoorde ongeveer bij de elitegroep?',
-          options: ['Rond 15%', 'Rond 5%', 'Rond 25%', 'Precies 0%'],
+          options: [
+            'Rond 15%',
+            'Rond 5%',
+            'Rond 25%',
+            'Precies 0%',
+          ],
           answer: 'Rond 5%',
           why: 'In 2023: elite rond 5%, de laagste groep op 64%. De grenzen verschuiven per jaar, dus noem altijd het jaartal.',
         },
         {
           q: 'Waarom noem je bij een DORA-benchmark altijd het jaar?',
-          options: ['Omdat de groepen uit dat jaar komen en de grenzen verschuiven', 'Omdat DORA elk jaar nieuwe metingen bedenkt en de oude schrapt', 'Omdat oudere cijfers altijd strenger waren', 'Omdat de rapporten anders niet geciteerd mogen worden'],
+          options: [
+            'Omdat de groepen uit dat jaar komen en de grenzen verschuiven',
+            'Omdat DORA elk jaar nieuwe metingen bedenkt en de oude schrapt',
+            'Omdat oudere cijfers altijd strenger waren',
+            'Omdat de rapporten anders niet geciteerd mogen worden',
+          ],
           answer: 'Omdat de groepen uit dat jaar komen en de grenzen verschuiven',
           why: 'In 2022 was er zelfs geen elitegroep. In 2025 werkte DORA met zeven teamprofielen in plaats van vier groepen.',
         },
         {
           q: 'Wat is de belangrijkste beperking van de DORA-benchmarkcijfers?',
-          options: ['Ze gaan alleen over grote bedrijven in de Verenigde Staten en Azië', 'Ze komen uit een enquête: vooral softwareteams schatten zelf in', 'Ze zijn gebaseerd op minder dan honderd teams', 'Ze meten alleen snelheid en niets over stabiliteit'],
+          options: [
+            'Ze gaan alleen over grote bedrijven in de Verenigde Staten en Azië',
+            'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
+            'Ze zijn gebaseerd op minder dan honderd teams',
+            'Ze meten alleen snelheid en niets over stabiliteit',
+          ],
           answer: 'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
           why: 'Daarom zijn ze een richting, geen meetlat. Een OT-team in een fabriek zit in een andere context.',
         },
         {
           q: 'Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
-          options: ['Dat het de belangrijkste van de leveringsmetingen is', 'Dat het precies hetzelfde meet als de hersteltijd na een mislukte deploy', 'Dat het eerder een operationele meting is dan een leveringsmeting', 'Dat het sinds 2021 niet meer wordt gemeten'],
+          options: [
+            'Dat het de belangrijkste van de leveringsmetingen is',
+            'Dat het precies hetzelfde meet als de hersteltijd na een mislukte deploy',
+            'Dat het eerder een operationele meting is dan een leveringsmeting',
+            'Dat het sinds 2021 niet meer wordt gemeten',
+          ],
           answer: 'Dat het eerder een operationele meting is dan een leveringsmeting',
           why: 'Het rapport van 2021 noemde het een vijfde meting; DORA corrigeerde dat later. Een team kan snel leveren met een haperende dienst.',
         },
@@ -581,11 +1264,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat de elitegroep in het DORA-rapport van 2023 betekende, en waarom je die cijfers voorzichtig gebruikt.',
       terms: [
-        { term: 'State of DevOps-rapport', def: 'Jaarlijks rapport van DORA op basis van een enquête onder IT-professionals. In 2025 heette het State of AI-assisted Software Development.' },
-        { term: 'Prestatiecluster', def: 'Groep teams met vergelijkbare scores (laag, gemiddeld, hoog, elite), elk jaar opnieuw bepaald uit de antwoorden.' },
-        { term: 'Elite', def: 'De best presterende DORA-groep. In 2023 ongeveer 18% van de deelnemers; in 2022 werd de groep niet gevonden.' },
-        { term: 'Betrouwbaarheid', def: 'Of een dienst doet wat gebruikers verwachten: beschikbaar, snel genoeg en schaalbaar. Volgens DORA eerder een operationele meting.' },
-        { term: 'Teamprofiel', def: 'Een van de zeven typen teams in het DORA-rapport van 2025, die de vier prestatiegroepen vervingen.' },
+        {
+          term: 'State of DevOps-rapport',
+          def: 'Jaarlijks rapport van DORA op basis van een enquête onder IT-professionals. In 2025 heette het State of AI-assisted Software Development.',
+        },
+        {
+          term: 'Prestatiecluster',
+          def: 'Groep teams met vergelijkbare scores (laag, gemiddeld, hoog, elite), elk jaar opnieuw bepaald uit de antwoorden.',
+        },
+        {
+          term: 'Elite',
+          def: 'De best presterende DORA-groep. In 2023 ongeveer 18% van de deelnemers; in 2022 werd de groep niet gevonden.',
+        },
+        {
+          term: 'Betrouwbaarheid',
+          def: 'Of een dienst doet wat gebruikers verwachten: beschikbaar, snel genoeg en schaalbaar. Volgens DORA eerder een operationele meting.',
+        },
+        {
+          term: 'Teamprofiel',
+          def: 'Een van de zeven typen teams in het DORA-rapport van 2025, die de vier prestatiegroepen vervingen.',
+        },
       ],
     },
     {
@@ -595,7 +1293,12 @@ export default {
       pre: [
         {
           q: 'Een directeur koppelt de bonus van IT aan “minstens 50 deploys per maand”. Wat gebeurt er waarschijnlijk?',
-          options: ['Het team knipt werk in betekenisloze stukjes om het te halen', 'Het team gaat vanzelf beter werken door de prikkel', 'Het faalpercentage daalt, omdat elk stuk kleiner is', 'Er verandert weinig, want het team deployt nu al bijna zo vaak'],
+          options: [
+            'Het team knipt werk in betekenisloze stukjes om het te halen',
+            'Het team gaat vanzelf beter werken door de prikkel',
+            'Het faalpercentage daalt, omdat elk stuk kleiner is',
+            'Er verandert weinig, want het team deployt nu al bijna zo vaak',
+          ],
           answer: 'Het team knipt werk in betekenisloze stukjes om het te halen',
           why: 'Zodra een meting een doel met een beloning wordt, gaan mensen het getal halen in plaats van het doel erachter.',
         },
@@ -624,19 +1327,34 @@ export default {
         },
         {
           q: 'Wat noemt DORA capabilities?',
-          options: ['De vier of vijf metingen die DORA elk jaar rapporteert', 'Praktijken zoals testautomatisering die de metingen verbeteren', 'De groepen laag, gemiddeld, hoog en elite', 'De vaardigheden die een ontwikkelaar moet hebben voor een baan'],
+          options: [
+            'De vier of vijf metingen die DORA elk jaar rapporteert',
+            'Praktijken zoals testautomatisering die de metingen verbeteren',
+            'De groepen laag, gemiddeld, hoog en elite',
+            'De vaardigheden die een ontwikkelaar moet hebben voor een baan',
+          ],
           answer: 'Praktijken zoals testautomatisering die de metingen verbeteren',
           why: 'De metingen zijn de uitkomst; de capabilities zijn waar je aan werkt.',
         },
         {
           q: 'Wat is de J-curve bij een verbetering?',
-          options: ['De cijfers verbeteren direct en vlakken daarna af', 'De cijfers dalen blijvend als je te veel tegelijk wilt', 'De cijfers worden eerst slechter, daarna beter', 'De kosten stijgen eerst en dalen nooit meer'],
+          options: [
+            'De cijfers verbeteren direct en vlakken daarna af',
+            'De cijfers dalen blijvend als je te veel tegelijk wilt',
+            'De cijfers worden eerst slechter, daarna beter',
+            'De kosten stijgen eerst en dalen nooit meer',
+          ],
           answer: 'De cijfers worden eerst slechter, daarna beter',
           why: 'Wie in het dal stopt, mist de verbetering. Dat is belangrijk voor de verwachtingen van een directie.',
         },
         {
           q: 'De deployfrequentie stijgt van 2 naar 12 per maand, en het faalpercentage stijgt van 5% naar 20%. Wat is je conclusie?',
-          options: ['Sterke verbetering, want vaker deployen is het doel', 'Prima, een hoger faalpercentage hoort bij vaker deployen', 'Nog niet genoeg, de frequentie moet eerst verder omhoog', 'Niets gewonnen: vaker deployen, maar veel meer gaat mis'],
+          options: [
+            'Sterke verbetering, want vaker deployen is het doel',
+            'Prima, een hoger faalpercentage hoort bij vaker deployen',
+            'Nog niet genoeg, de frequentie moet eerst verder omhoog',
+            'Niets gewonnen: vaker deployen, maar veel meer gaat mis',
+          ],
           answer: 'Niets gewonnen: vaker deployen, maar veel meer gaat mis',
           why: 'Daarom bekijk je alle metingen samen. Eén getal dat verbetert terwijl een ander verslechtert, is geen vooruitgang.',
         },
@@ -665,10 +1383,22 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom je DORA-cijfers niet aan een bonus koppelt, met een voorbeeld van gamen.',
       terms: [
-        { term: 'Capability', def: 'In DORA: een praktijk of vaardigheid, zoals testautomatisering of trunk-based development, die de metingen verbetert.' },
-        { term: 'Gamen van een meting', def: 'Het getal halen zonder dat er echt iets verbetert, bijvoorbeeld door werk in nep-stukjes te knippen.' },
-        { term: 'Lokale optimalisatie', def: 'Eén stap sneller maken terwijl de hele keten niet sneller wordt, omdat het werk ergens anders wacht.' },
-        { term: 'J-curve', def: 'Patroon bij een verandering: de cijfers worden eerst slechter terwijl het team leert, en pas daarna beter.' },
+        {
+          term: 'Capability',
+          def: 'In DORA: een praktijk of vaardigheid, zoals testautomatisering of trunk-based development, die de metingen verbetert.',
+        },
+        {
+          term: 'Gamen van een meting',
+          def: 'Het getal halen zonder dat er echt iets verbetert, bijvoorbeeld door werk in nep-stukjes te knippen.',
+        },
+        {
+          term: 'Lokale optimalisatie',
+          def: 'Eén stap sneller maken terwijl de hele keten niet sneller wordt, omdat het werk ergens anders wacht.',
+        },
+        {
+          term: 'J-curve',
+          def: 'Patroon bij een verandering: de cijfers worden eerst slechter terwijl het team leert, en pas daarna beter.',
+        },
       ],
     },
     {
@@ -678,7 +1408,12 @@ export default {
       pre: [
         {
           q: 'Een nieuwe versie van de etiketsoftware werkte perfect op de laptop van de ontwikkelaar, maar faalt in de fabriek. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['De ontwikkelaar heeft de verkeerde versie gestuurd', 'De software is te zwaar voor de oudere computers in de fabriekshal', 'Laptop en fabriek zijn anders ingesteld, zoals printer of database', 'De operators gebruiken de software op een andere manier'],
+          options: [
+            'De ontwikkelaar heeft de verkeerde versie gestuurd',
+            'De software is te zwaar voor de oudere computers in de fabriekshal',
+            'Laptop en fabriek zijn anders ingesteld, zoals printer of database',
+            'De operators gebruiken de software op een andere manier',
+          ],
           answer: 'Laptop en fabriek zijn anders ingesteld, zoals printer of database',
           why: 'Daarom bestaan omgevingen: tussenstappen die steeds meer op de echte situatie lijken, zodat verschillen vroeg opvallen.',
         },
@@ -698,25 +1433,45 @@ export default {
       recall: [
         {
           q: 'Waar staat de afkorting OTAP voor?',
-          options: ['Ontwerp, Test, Analyse, Productie', 'Ontwikkeling, Training, Acceptatie, Productie', 'Ontwikkeling, Test, Audit, Planning', 'Ontwikkeling, Test, Acceptatie, Productie'],
+          options: [
+            'Ontwerp, Test, Analyse, Productie',
+            'Ontwikkeling, Training, Acceptatie, Productie',
+            'Ontwikkeling, Test, Audit, Planning',
+            'Ontwikkeling, Test, Acceptatie, Productie',
+          ],
           answer: 'Ontwikkeling, Test, Acceptatie, Productie',
           why: 'In het Engels DTAP: development, test, acceptance, production. Elke stap lijkt meer op de echte situatie.',
         },
         {
           q: 'Wat is het doel van de acceptatieomgeving?',
-          options: ['Gebruikers controleren op een kopie van productie of het klopt', 'Ontwikkelaars proberen daar nieuwe ideeën uit', 'De automatische unittests draaien daar bij elke commit van een ontwikkelaar', 'Oude versies worden daar bewaard voor een rollback'],
+          options: [
+            'Gebruikers controleren op een kopie van productie of het klopt',
+            'Ontwikkelaars proberen daar nieuwe ideeën uit',
+            'De automatische unittests draaien daar bij elke commit van een ontwikkelaar',
+            'Oude versies worden daar bewaard voor een rollback',
+          ],
           answer: 'Gebruikers controleren op een kopie van productie of het klopt',
           why: 'Hoe getrouwer de kopie, hoe meer een goedkeuring op acceptatie zegt over wat er in productie gebeurt.',
         },
         {
           q: 'Wat is configuratie?',
-          options: ['De code van de software zelf', 'Instellingen buiten de code, zoals database of printer', 'Het contract met de leverancier over de dienst en de prijs', 'De handleiding voor de gebruikers op de vloer'],
+          options: [
+            'De code van de software zelf',
+            'Instellingen buiten de code, zoals database of printer',
+            'Het contract met de leverancier over de dienst en de prijs',
+            'De handleiding voor de gebruikers op de vloer',
+          ],
           answer: 'Instellingen buiten de code, zoals database of printer',
           why: 'Dezelfde code kan in elke omgeving anders zijn ingesteld. Veel fouten zitten in configuratie, niet in code.',
         },
         {
           q: 'Waarom is een volledige kopie van productie in een fabriek vaak lastig?',
-          options: ['Echte machines en PLC’s zijn er maar één keer, een kopie is duur', 'Software van een fabriek is niet te kopiëren', 'De AVG verbiedt kopieën van productiegegevens', 'De productie verandert te vaak om een kopie bij te kunnen houden'],
+          options: [
+            'Echte machines en PLC’s zijn er maar één keer, een kopie is duur',
+            'Software van een fabriek is niet te kopiëren',
+            'De AVG verbiedt kopieën van productiegegevens',
+            'De productie verandert te vaak om een kopie bij te kunnen houden',
+          ],
           answer: 'Echte machines en PLC’s zijn er maar één keer, een kopie is duur',
           why: 'Daarom werk je met simulaties, een testopstelling of testen tijdens een geplande stop.',
         },
@@ -745,11 +1500,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden aan een ploegleider uit wat OTAP is en waarom hij gevraagd wordt om op acceptatie te testen.',
       terms: [
-        { term: 'Omgeving', def: 'Complete opstelling waarop software draait: servers, database, koppelingen en instellingen.' },
-        { term: 'OTAP', def: 'Ontwikkeling, Test, Acceptatie, Productie: de reeks omgevingen die software doorloopt. In het Engels DTAP.' },
-        { term: 'Testomgeving', def: 'Omgeving waar automatische tests draaien en testers controleren of de delen samenwerken.' },
-        { term: 'Acceptatieomgeving', def: 'Zo getrouw mogelijke kopie van productie, waar gebruikers de software goedkeuren.' },
-        { term: 'Configuratie', def: 'Instellingen die niet in de code staan, zoals database-adres, printer of wachtwoorden.' },
+        {
+          term: 'Omgeving',
+          def: 'Complete opstelling waarop software draait: servers, database, koppelingen en instellingen.',
+        },
+        {
+          term: 'OTAP',
+          def: 'Ontwikkeling, Test, Acceptatie, Productie: de reeks omgevingen die software doorloopt. In het Engels DTAP.',
+        },
+        {
+          term: 'Testomgeving',
+          def: 'Omgeving waar automatische tests draaien en testers controleren of de delen samenwerken.',
+        },
+        {
+          term: 'Acceptatieomgeving',
+          def: 'Zo getrouw mogelijke kopie van productie, waar gebruikers de software goedkeuren.',
+        },
+        {
+          term: 'Configuratie',
+          def: 'Instellingen die niet in de code staan, zoals database-adres, printer of wachtwoorden.',
+        },
       ],
     },
     {
@@ -759,7 +1529,12 @@ export default {
       pre: [
         {
           q: 'Een team zet maandag nieuwe code in productie, maar gebruikers zien de nieuwe functie pas vrijdag. Hoe kan dat?',
-          options: ['De installatie duurt vier dagen voordat alle servers klaar zijn', 'De functie staat uit met een schakelaar en gaat vrijdag aan', 'De gebruikers moeten eerst een training volgen', 'De servers verwerken de update pas in het weekend'],
+          options: [
+            'De installatie duurt vier dagen voordat alle servers klaar zijn',
+            'De functie staat uit met een schakelaar en gaat vrijdag aan',
+            'De gebruikers moeten eerst een training volgen',
+            'De servers verwerken de update pas in het weekend',
+          ],
           answer: 'De functie staat uit met een schakelaar en gaat vrijdag aan',
           why: 'Installeren en zichtbaar maken zijn twee aparte stappen. Met een schakelaar kies je zelf wanneer gebruikers iets zien.',
         },
@@ -786,19 +1561,34 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een deploy en een release?',
-          options: ['Een release is installeren, een deploy is aanzetten voor gebruikers', 'Ze betekenen hetzelfde, alleen de afdeling verschilt', 'Een deploy is installeren, een release is aanzetten voor gebruikers', 'Een deploy is voor servers, een release voor apps'],
+          options: [
+            'Een release is installeren, een deploy is aanzetten voor gebruikers',
+            'Ze betekenen hetzelfde, alleen de afdeling verschilt',
+            'Een deploy is installeren, een release is aanzetten voor gebruikers',
+            'Een deploy is voor servers, een release voor apps',
+          ],
           answer: 'Een deploy is installeren, een release is aanzetten voor gebruikers',
           why: 'Door die twee los te koppelen, met feature flags, kan IT vaak deployen terwijl het bedrijf kiest wanneer het releaset.',
         },
         {
           q: 'Wat doet een dark launch?',
-          options: ['Nieuwe code draait op echte gegevens, zonder dat het resultaat zichtbaar is', 'Nieuwe code wordt ’s nachts geïnstalleerd, als niemand in de fabriek werkt', 'Een nieuwe functie gaat live zonder aankondiging aan gebruikers', 'De oude versie blijft verborgen draaien als reserve'],
+          options: [
+            'Nieuwe code draait op echte gegevens, zonder dat het resultaat zichtbaar is',
+            'Nieuwe code wordt ’s nachts geïnstalleerd, als niemand in de fabriek werkt',
+            'Een nieuwe functie gaat live zonder aankondiging aan gebruikers',
+            'De oude versie blijft verborgen draaien als reserve',
+          ],
           answer: 'Nieuwe code draait op echte gegevens, zonder dat het resultaat zichtbaar is',
           why: 'Zo vergelijk je bijvoorbeeld een nieuwe berekening met de oude, zonder dat gebruikers erop vertrouwen.',
         },
         {
           q: 'Welke soort flag blijft bewust lang in de code staan?',
-          options: ['Een release-flag, tot de volgende grote versie van de software', 'Een ops-flag, als noodknop bij problemen', 'Een testflag, zodat testers altijd kunnen kiezen', 'Geen enkele, elke flag hoort binnen een week weg'],
+          options: [
+            'Een release-flag, tot de volgende grote versie van de software',
+            'Een ops-flag, als noodknop bij problemen',
+            'Een testflag, zodat testers altijd kunnen kiezen',
+            'Geen enkele, elke flag hoort binnen een week weg',
+          ],
           answer: 'Een ops-flag, als noodknop bij problemen',
           why: 'Release-flags zijn tijdelijk en horen weg te gaan zodra de functie voor iedereen aan staat.',
         },
@@ -827,11 +1617,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat het verschil is tussen een deploy en een release, met een feature flag als voorbeeld.',
       terms: [
-        { term: 'Deploy', def: 'Het technisch installeren van een nieuwe versie in een omgeving.' },
-        { term: 'Release', def: 'Het moment dat gebruikers een nieuwe functie echt kunnen gebruiken.' },
-        { term: 'Feature flag', def: 'Schakelaar in de software die een functie aan- of uitzet zonder nieuwe deploy, ook voor een deel van de gebruikers.' },
-        { term: 'Dark launch', def: 'Nieuwe code draait al in productie op echte gegevens, maar het resultaat wordt nog niet getoond.' },
-        { term: 'Ops-flag', def: 'Blijvende schakelaar die als noodknop een zware functie uitzet bij problemen.' },
+        {
+          term: 'Deploy',
+          def: 'Het technisch installeren van een nieuwe versie in een omgeving.',
+        },
+        {
+          term: 'Release',
+          def: 'Het moment dat gebruikers een nieuwe functie echt kunnen gebruiken.',
+        },
+        {
+          term: 'Feature flag',
+          def: 'Schakelaar in de software die een functie aan- of uitzet zonder nieuwe deploy, ook voor een deel van de gebruikers.',
+        },
+        {
+          term: 'Dark launch',
+          def: 'Nieuwe code draait al in productie op echte gegevens, maar het resultaat wordt nog niet getoond.',
+        },
+        {
+          term: 'Ops-flag',
+          def: 'Blijvende schakelaar die als noodknop een zware functie uitzet bij problemen.',
+        },
       ],
     },
     {
@@ -841,7 +1646,12 @@ export default {
       pre: [
         {
           q: 'Een team zet een nieuwe versie eerst aan voor 5% van de gebruikers, kijkt een uur naar foutmeldingen, en gaat dan verder. Hoe heet dat?',
-          options: ['Een dark launch', 'Een rolling update', 'Een canary release', 'Een blue-green deployment'],
+          options: [
+            'Een dark launch',
+            'Een rolling update',
+            'Een canary release',
+            'Een blue-green deployment',
+          ],
           answer: 'Een canary release',
           why: 'Genoemd naar de kanarie die mijnwerkers meenamen als vroeg waarschuwingssignaal. Een kleine groep merkt het eerst.',
         },
@@ -870,19 +1680,34 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van blue-green deployment?',
-          options: ['Je hebt maar één productieomgeving nodig', 'De database hoeft niet mee te veranderen', 'Je hebt minder automatische tests nodig voor de nieuwe versie', 'Je kunt in seconden terugschakelen naar de oude omgeving'],
+          options: [
+            'Je hebt maar één productieomgeving nodig',
+            'De database hoeft niet mee te veranderen',
+            'Je hebt minder automatische tests nodig voor de nieuwe versie',
+            'Je kunt in seconden terugschakelen naar de oude omgeving',
+          ],
           answer: 'Je kunt in seconden terugschakelen naar de oude omgeving',
           why: 'De oude versie draait nog op blauw. Het nadeel is dubbele apparatuur, en de database blijft lastig.',
         },
         {
           q: 'Wat is de impactstraal (blast radius) van een update?',
-          options: ['Hoeveel servers de update tegelijk krijgen', 'Hoeveel gebruikers, lijnen of orders een fout raakt', 'Hoe lang de deploy duurt van start tot eind', 'Hoeveel regels code er in de update veranderd of toegevoegd zijn'],
+          options: [
+            'Hoeveel servers de update tegelijk krijgen',
+            'Hoeveel gebruikers, lijnen of orders een fout raakt',
+            'Hoe lang de deploy duurt van start tot eind',
+            'Hoeveel regels code er in de update veranderd of toegevoegd zijn',
+          ],
           answer: 'Hoeveel gebruikers, lijnen of orders een fout raakt',
           why: 'Elke strategie probeert die straal klein te houden: een kleine groep, één lijn, of een snelle weg terug.',
         },
         {
           q: 'Waarom werkt een canary release slecht bij een MES met 30 gebruikers?',
-          options: ['MES-software kan maar één versie tegelijk draaien', 'Bij zo weinig gebruikers is canary te duur', 'Canary werkt alleen voor apps op telefoons en websites', 'Bij 5% zijn er te weinig gebruikers om iets te zien'],
+          options: [
+            'MES-software kan maar één versie tegelijk draaien',
+            'Bij zo weinig gebruikers is canary te duur',
+            'Canary werkt alleen voor apps op telefoons en websites',
+            'Bij 5% zijn er te weinig gebruikers om iets te zien',
+          ],
           answer: 'Bij 5% zijn er te weinig gebruikers om iets te zien',
           why: '5% van 30 is anderhalve persoon. Per lijn of per ploeg uitrollen geeft dan meer informatie.',
         },
@@ -911,11 +1736,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het verschil uit tussen blue-green, canary en rolling, en wanneer je welke kiest.',
       terms: [
-        { term: 'Impactstraal', def: 'Hoeveel gebruikers, lijnen of orders een fout raakt als een update misgaat (blast radius).' },
-        { term: 'Blue-green deployment', def: 'Twee bijna gelijke productieomgevingen; je schakelt al het verkeer van de oude naar de nieuwe en kunt in seconden terug.' },
-        { term: 'Canary release', def: 'Een nieuwe versie gaat eerst naar een klein deel van het verkeer, en pas bij goede resultaten naar iedereen.' },
-        { term: 'Monitoring', def: 'Automatisch meten hoe een systeem zich gedraagt, zoals foutmeldingen en snelheid.' },
-        { term: 'Rolling update', def: 'Servers of werkstations één voor één of in kleine groepen vervangen door de nieuwe versie.' },
+        {
+          term: 'Impactstraal',
+          def: 'Hoeveel gebruikers, lijnen of orders een fout raakt als een update misgaat (blast radius).',
+        },
+        {
+          term: 'Blue-green deployment',
+          def: 'Twee bijna gelijke productieomgevingen; je schakelt al het verkeer van de oude naar de nieuwe en kunt in seconden terug.',
+        },
+        {
+          term: 'Canary release',
+          def: 'Een nieuwe versie gaat eerst naar een klein deel van het verkeer, en pas bij goede resultaten naar iedereen.',
+        },
+        {
+          term: 'Monitoring',
+          def: 'Automatisch meten hoe een systeem zich gedraagt, zoals foutmeldingen en snelheid.',
+        },
+        {
+          term: 'Rolling update',
+          def: 'Servers of werkstations één voor één of in kleine groepen vervangen door de nieuwe versie.',
+        },
       ],
     },
     {
@@ -925,7 +1765,12 @@ export default {
       pre: [
         {
           q: 'Een nieuwe versie van het MES heeft de database aangepast: een kolom is gesplitst in twee. Na een uur blijkt een fout. Waarom is terugzetten naar de oude versie nu lastig?',
-          options: ['Oude versies worden na een update automatisch verwijderd', 'De oude versie verwacht de oude database, nieuwe gegevens passen niet', 'Terugzetten mag alleen met schriftelijke toestemming van de leverancier', 'De oude versie heeft geen licentie meer na de update'],
+          options: [
+            'Oude versies worden na een update automatisch verwijderd',
+            'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
+            'Terugzetten mag alleen met schriftelijke toestemming van de leverancier',
+            'De oude versie heeft geen licentie meer na de update',
+          ],
           answer: 'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
           why: 'Code is makkelijk terug te zetten; gegevens niet. Daarom plan je databasewijzigingen apart en in kleine stappen.',
         },
@@ -947,25 +1792,45 @@ export default {
       recall: [
         {
           q: 'Wat is het verschil tussen rollback en roll forward?',
-          options: ['Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe', 'Rollback is voor servers, roll forward voor de database', 'Roll forward bewaart de oude versie als reserve, rollback gooit hem definitief weg', 'Ze betekenen hetzelfde, alleen het moment verschilt'],
+          options: [
+            'Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe',
+            'Rollback is voor servers, roll forward voor de database',
+            'Roll forward bewaart de oude versie als reserve, rollback gooit hem definitief weg',
+            'Ze betekenen hetzelfde, alleen het moment verschilt',
+          ],
           answer: 'Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe',
           why: 'Rollback leunt op een bewezen versie; roll forward op een snelle pipeline en een kleine, duidelijke fout.',
         },
         {
           q: 'Waarom werken teams met expand-contract bij een databasemigratie?',
-          options: ['Omdat het in één stap sneller klaar is', 'Omdat de database er kleiner van wordt', 'Zodat oude en nieuwe code werken en terug kan', 'Omdat de AVG kleine stappen voorschrijft bij persoonsgegevens'],
+          options: [
+            'Omdat het in één stap sneller klaar is',
+            'Omdat de database er kleiner van wordt',
+            'Zodat oude en nieuwe code werken en terug kan',
+            'Omdat de AVG kleine stappen voorschrijft bij persoonsgegevens',
+          ],
           answer: 'Zodat oude en nieuwe code werken en terug kan',
           why: 'Pas als alles stabiel is, haal je het oude deel weg. Tot dan kun je terug.',
         },
         {
           q: 'Wat ging er mis bij Knight Capital in 2012?',
-          options: ['Een stroomstoring legde alle handelsservers tegelijk stil', 'Een hacker zette via een lek een verborgen functie aan in de handelssoftware', 'Een database liep vol en weigerde nieuwe orders', 'Een hergebruikte flag zette oude code aan op een niet-bijgewerkte server'],
+          options: [
+            'Een stroomstoring legde alle handelsservers tegelijk stil',
+            'Een hacker zette via een lek een verborgen functie aan in de handelssoftware',
+            'Een database liep vol en weigerde nieuwe orders',
+            'Een hergebruikte flag zette oude code aan op een niet-bijgewerkte server',
+          ],
           answer: 'Een hergebruikte flag zette oude code aan op een niet-bijgewerkte server',
           why: 'In ongeveer 45 minuten verloor de firma naar schatting 440 tot 460 miljoen dollar. Een les over flagschuld en gelijke deploys.',
         },
         {
           q: 'Wat hoort in een rollbackplan?',
-          options: ['Wie besluit, op welk signaal, hoe lang het duurt en wie het doet', 'De kosten van de update en wie die betaalt', 'De lijst met nieuwe functies en wie ze test', 'De contactgegevens van de leverancier en de afspraken uit zijn SLA'],
+          options: [
+            'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
+            'De kosten van de update en wie die betaalt',
+            'De lijst met nieuwe functies en wie ze test',
+            'De contactgegevens van de leverancier en de afspraken uit zijn SLA',
+          ],
           answer: 'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
           why: 'Tijdens een storing is geen tijd om dat te bedenken. Vooraf vastleggen en oefenen scheelt kostbare minuten.',
         },
@@ -994,12 +1859,30 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom een databasewijziging terugdraaien lastig maakt, en hoe expand-contract helpt.',
       terms: [
-        { term: 'Rollback', def: 'Terugzetten naar de vorige versie die wel werkte.' },
-        { term: 'Roll forward', def: 'Een fout herstellen door snel een nieuwe versie met de oplossing te maken en die door de pipeline te sturen.' },
-        { term: 'Databasemigratie', def: 'Een wijziging in de structuur van een database, zoals een kolom splitsen of toevoegen.' },
-        { term: 'Expand-contract', def: 'Databasewijziging in stappen: eerst uitbreiden zodat oude en nieuwe code werken, later het oude deel weghalen.' },
-        { term: 'Flagschuld', def: 'Oude feature flags die niemand heeft opgeruimd, waardoor de code onoverzichtelijk en riskant wordt.' },
-        { term: 'Rollbackplan', def: 'Vooraf vastgelegd: wie besluit tot terugdraaien, op welk signaal, hoe lang het duurt en wie het doet.' },
+        {
+          term: 'Rollback',
+          def: 'Terugzetten naar de vorige versie die wel werkte.',
+        },
+        {
+          term: 'Roll forward',
+          def: 'Een fout herstellen door snel een nieuwe versie met de oplossing te maken en die door de pipeline te sturen.',
+        },
+        {
+          term: 'Databasemigratie',
+          def: 'Een wijziging in de structuur van een database, zoals een kolom splitsen of toevoegen.',
+        },
+        {
+          term: 'Expand-contract',
+          def: 'Databasewijziging in stappen: eerst uitbreiden zodat oude en nieuwe code werken, later het oude deel weghalen.',
+        },
+        {
+          term: 'Flagschuld',
+          def: 'Oude feature flags die niemand heeft opgeruimd, waardoor de code onoverzichtelijk en riskant wordt.',
+        },
+        {
+          term: 'Rollbackplan',
+          def: 'Vooraf vastgelegd: wie besluit tot terugdraaien, op welk signaal, hoe lang het duurt en wie het doet.',
+        },
       ],
     },
     {
@@ -1009,7 +1892,12 @@ export default {
       pre: [
         {
           q: 'De etiketprinter op lijn 4 valt elke week een keer uit. Elke keer zet de servicedesk hem opnieuw aan en werkt hij weer. Wat ontbreekt er?',
-          options: ['Niets, de printer werkt na elke herstart weer', 'Een extra printer als reserve naast de lijn', 'Iemand die zoekt waarom hij steeds uitvalt', 'Meer mensen op de servicedesk om sneller te zijn'],
+          options: [
+            'Niets, de printer werkt na elke herstart weer',
+            'Een extra printer als reserve naast de lijn',
+            'Iemand die zoekt waarom hij steeds uitvalt',
+            'Meer mensen op de servicedesk om sneller te zijn',
+          ],
           answer: 'Iemand die zoekt waarom hij steeds uitvalt',
           why: 'Elke uitval snel verhelpen is goed, maar zolang niemand de oorzaak zoekt, komt hij elke week terug.',
         },
@@ -1037,19 +1925,34 @@ export default {
         },
         {
           q: 'Wat is in ITIL een probleem?',
-          options: ['Een incident dat langer dan een dag duurt', 'De oorzaak, of mogelijke oorzaak, van incidenten', 'Een melding van een gebruiker die al vaker belde', 'Een wijziging die niet goedgekeurd is'],
+          options: [
+            'Een incident dat langer dan een dag duurt',
+            'De oorzaak, of mogelijke oorzaak, van incidenten',
+            'Een melding van een gebruiker die al vaker belde',
+            'Een wijziging die niet goedgekeurd is',
+          ],
           answer: 'De oorzaak, of mogelijke oorzaak, van incidenten',
           why: 'Een incident is de storing zelf; het probleem is waarom die gebeurt. Het doel bij een probleem is dat het niet terugkomt.',
         },
         {
           q: 'Wat is het doel bij een incident?',
-          options: ['De oorzaak vinden voordat je iets aanraakt', 'Vastleggen wie de storing veroorzaakte', 'Een wijziging plannen die het blijvend oplost', 'Snel weer werken, ook zonder bekende oorzaak'],
+          options: [
+            'De oorzaak vinden voordat je iets aanraakt',
+            'Vastleggen wie de storing veroorzaakte',
+            'Een wijziging plannen die het blijvend oplost',
+            'Snel weer werken, ook zonder bekende oorzaak',
+          ],
           answer: 'Snel weer werken, ook zonder bekende oorzaak',
           why: 'Eerst de dienst herstellen. De oorzaak zoeken is het werk van probleembeheer.',
         },
         {
           q: 'Waarom is “wat is er recent veranderd?” vaak de eerste vraag bij een storing?',
-          options: ['Omdat veel incidenten door een wijziging komen', 'Omdat ITIL die vraag letterlijk als eerste stap voorschrijft', 'Omdat gebruikers dat graag willen weten', 'Omdat wijzigingen altijd worden gelogd'],
+          options: [
+            'Omdat veel incidenten door een wijziging komen',
+            'Omdat ITIL die vraag letterlijk als eerste stap voorschrijft',
+            'Omdat gebruikers dat graag willen weten',
+            'Omdat wijzigingen altijd worden gelogd',
+          ],
           answer: 'Omdat veel incidenten door een wijziging komen',
           why: 'Een nieuwe versie, driver of instelling is vaak de directe oorzaak. Daarom is een overzicht van wijzigingen zo waardevol.',
         },
@@ -1078,11 +1981,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het verschil uit tussen een incident, een probleem en een wijziging, met een voorbeeld uit een fabriek.',
       terms: [
-        { term: 'ITIL', def: 'Bekendste verzameling goede praktijken voor IT-servicemanagement. Huidige versie ITIL 4, uit 2019.' },
-        { term: 'Incident', def: 'Onverwachte onderbreking van een dienst, of een dienst die slechter werkt dan zou moeten. Doel: snel weer werken.' },
-        { term: 'Probleem', def: 'In ITIL: de oorzaak of mogelijke oorzaak van een of meer incidenten. Doel: voorkomen dat het terugkomt.' },
-        { term: 'Wijziging', def: 'Het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst.' },
-        { term: 'Servicedesk', def: 'Centraal meldpunt waar gebruikers storingen en vragen melden.' },
+        {
+          term: 'ITIL',
+          def: 'Bekendste verzameling goede praktijken voor IT-servicemanagement. Huidige versie ITIL 4, uit 2019.',
+        },
+        {
+          term: 'Incident',
+          def: 'Onverwachte onderbreking van een dienst, of een dienst die slechter werkt dan zou moeten. Doel: snel weer werken.',
+        },
+        {
+          term: 'Probleem',
+          def: 'In ITIL: de oorzaak of mogelijke oorzaak van een of meer incidenten. Doel: voorkomen dat het terugkomt.',
+        },
+        {
+          term: 'Wijziging',
+          def: 'Het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst.',
+        },
+        {
+          term: 'Servicedesk',
+          def: 'Centraal meldpunt waar gebruikers storingen en vragen melden.',
+        },
       ],
     },
     {
@@ -1092,7 +2010,12 @@ export default {
       pre: [
         {
           q: 'Een leverancier belooft 99,5% beschikbaarheid van het MES. Hoeveel uur mag het systeem dan ongeveer per maand van 30 dagen uitvallen?',
-          options: ['Ongeveer 36 minuten', 'Ongeveer 3,6 uur', 'Ongeveer 36 uur', 'Ongeveer 7,2 uur'],
+          options: [
+            'Ongeveer 36 minuten',
+            'Ongeveer 3,6 uur',
+            'Ongeveer 36 uur',
+            'Ongeveer 7,2 uur',
+          ],
           answer: 'Ongeveer 3,6 uur',
           why: '30 dagen × 24 uur = 720 uur. 0,5% daarvan is 3,6 uur. Voor een fabriek die 24 uur draait kan dat flink zijn.',
         },
@@ -1119,19 +2042,34 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen responstijd en oplostijd?',
-          options: ['Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is', 'Responstijd: hoe snel het verholpen is; oplostijd: hoe snel iemand begint', 'Responstijd geldt voor werkuren, oplostijd voor alle uren', 'Ze zijn hetzelfde, alleen de leverancier gebruikt andere woorden'],
+          options: [
+            'Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is',
+            'Responstijd: hoe snel het verholpen is; oplostijd: hoe snel iemand begint',
+            'Responstijd geldt voor werkuren, oplostijd voor alle uren',
+            'Ze zijn hetzelfde, alleen de leverancier gebruikt andere woorden',
+          ],
           answer: 'Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is',
           why: 'Een snelle reactie zegt niets over wanneer de lijn weer draait. Lees altijd welke tijd er bedoeld wordt.',
         },
         {
           q: 'Hoe bepaal je de prioriteit van een incident met een prioriteitsmatrix?',
-          options: ['Op volgorde van binnenkomst bij de servicedesk', 'Op basis van de functie en afdeling van degene die belt', 'Met impact en urgentie: hoeveel geraakt en hoe snel schade', 'Op basis van hoe lang het oplossen waarschijnlijk duurt'],
+          options: [
+            'Op volgorde van binnenkomst bij de servicedesk',
+            'Op basis van de functie en afdeling van degene die belt',
+            'Met impact en urgentie: hoeveel geraakt en hoe snel schade',
+            'Op basis van hoe lang het oplossen waarschijnlijk duurt',
+          ],
           answer: 'Met impact en urgentie: hoeveel geraakt en hoe snel schade',
           why: 'Een stilstaande lijn met een spoedorder is prioriteit 1; een printer met drie alternatieven prioriteit 4.',
         },
         {
           q: 'Wat is een watermeloen-SLA?',
-          options: ['Een SLA die alleen in het hoogseizoen geldt', 'Een SLA zonder boete als de leverancier faalt', 'Een SLA die elk kwartaal opnieuw met de leverancier wordt afgesproken', 'Cijfers groen, gebruikers ontevreden: het meet het verkeerde'],
+          options: [
+            'Een SLA die alleen in het hoogseizoen geldt',
+            'Een SLA zonder boete als de leverancier faalt',
+            'Een SLA die elk kwartaal opnieuw met de leverancier wordt afgesproken',
+            'Cijfers groen, gebruikers ontevreden: het meet het verkeerde',
+          ],
           answer: 'Cijfers groen, gebruikers ontevreden: het meet het verkeerde',
           why: 'Groen buiten, rood binnen. Vraag altijd of de SLA meet wat de vloer echt merkt.',
         },
@@ -1160,12 +2098,30 @@ export default {
       },
       sayIt: 'Reken in 60 seconden voor wat 99,5% beschikbaarheid betekent in uren per maand, en noem twee dingen die je verder in een SLA controleert.',
       terms: [
-        { term: 'SLA', def: 'Service level agreement: afspraak over hoe goed een dienst moet zijn, zoals responstijd, oplostijd en beschikbaarheid.' },
-        { term: 'Responstijd', def: 'Hoe snel na een melding iemand begint met de storing.' },
-        { term: 'Oplostijd', def: 'Hoe snel een storing echt verholpen is.' },
-        { term: 'Prioriteitsmatrix', def: 'Tabel die de prioriteit van een incident bepaalt uit impact (hoeveel geraakt) en urgentie (hoe snel schade).' },
-        { term: 'Beschikbaarheid', def: 'Het deel van de tijd dat een dienst werkt, meestal als percentage per maand of jaar.' },
-        { term: 'Watermeloen-SLA', def: 'SLA waarvan alle cijfers groen zijn terwijl gebruikers ontevreden zijn, omdat het verkeerde wordt gemeten.' },
+        {
+          term: 'SLA',
+          def: 'Service level agreement: afspraak over hoe goed een dienst moet zijn, zoals responstijd, oplostijd en beschikbaarheid.',
+        },
+        {
+          term: 'Responstijd',
+          def: 'Hoe snel na een melding iemand begint met de storing.',
+        },
+        {
+          term: 'Oplostijd',
+          def: 'Hoe snel een storing echt verholpen is.',
+        },
+        {
+          term: 'Prioriteitsmatrix',
+          def: 'Tabel die de prioriteit van een incident bepaalt uit impact (hoeveel geraakt) en urgentie (hoe snel schade).',
+        },
+        {
+          term: 'Beschikbaarheid',
+          def: 'Het deel van de tijd dat een dienst werkt, meestal als percentage per maand of jaar.',
+        },
+        {
+          term: 'Watermeloen-SLA',
+          def: 'SLA waarvan alle cijfers groen zijn terwijl gebruikers ontevreden zijn, omdat het verkeerde wordt gemeten.',
+        },
       ],
     },
     {
@@ -1175,7 +2131,12 @@ export default {
       pre: [
         {
           q: 'Na een storing van vier uur vraagt de directeur: “Wie heeft dit gedaan?” Wat is het gevolg als die vraag de standaard wordt?',
-          options: ['Mensen worden voorzichtiger en er komen minder storingen', 'De schuldige leert ervan, de rest blijft gewoon werken', 'Mensen gaan fouten verzwijgen en het systeem leert niets', 'Er verandert weinig, want storingen blijven toch komen'],
+          options: [
+            'Mensen worden voorzichtiger en er komen minder storingen',
+            'De schuldige leert ervan, de rest blijft gewoon werken',
+            'Mensen gaan fouten verzwijgen en het systeem leert niets',
+            'Er verandert weinig, want storingen blijven toch komen',
+          ],
           answer: 'Mensen gaan fouten verzwijgen en het systeem leert niets',
           why: 'Als fouten melden straf oplevert, hoort niemand meer de informatie die nodig is om herhaling te voorkomen.',
         },
@@ -1204,19 +2165,34 @@ export default {
         },
         {
           q: 'Wat betekent schuldvrij (blameless) in een post-mortem?',
-          options: ['Niemand wordt ooit ergens op aangesproken', 'Je zoekt wat de fout mogelijk maakte, niet wie', 'De leverancier krijgt standaard de schuld', 'Je bespreekt alleen storingen waarbij geen mens een fout maakte'],
+          options: [
+            'Niemand wordt ooit ergens op aangesproken',
+            'Je zoekt wat de fout mogelijk maakte, niet wie',
+            'De leverancier krijgt standaard de schuld',
+            'Je bespreekt alleen storingen waarbij geen mens een fout maakte',
+          ],
           answer: 'Je zoekt wat de fout mogelijk maakte, niet wie',
           why: 'Een gewone vergissing is informatie. Wie bewust regels overtreedt, wordt wel aangesproken.',
         },
         {
           q: 'Wat is een bekende fout (known error) in ITIL?',
-          options: ['Een fout die iedereen kent maar niemand meldt', 'Een fout van een gebruiker die vaker voorkomt', 'Een opgeloste storing die in de kennisbank staat', 'Een probleem met bekende oorzaak, nog niet opgelost'],
+          options: [
+            'Een fout die iedereen kent maar niemand meldt',
+            'Een fout van een gebruiker die vaker voorkomt',
+            'Een opgeloste storing die in de kennisbank staat',
+            'Een probleem met bekende oorzaak, nog niet opgelost',
+          ],
           answer: 'Een probleem met bekende oorzaak, nog niet opgelost',
           why: 'Je legt hem vast met de workaround, zodat de servicedesk bij een volgende melding meteen weet wat te doen.',
         },
         {
           q: 'Wat is meestal het zwakste punt van post-mortems?',
-          options: ['De tijdlijn, die bijna nooit precies klopt', 'De opvolging: acties zonder eigenaar en datum', 'Het aantal deelnemers, dat meestal te groot is', 'De duur, omdat ze vaak te kort zijn'],
+          options: [
+            'De tijdlijn, die bijna nooit precies klopt',
+            'De opvolging: acties zonder eigenaar en datum',
+            'Het aantal deelnemers, dat meestal te groot is',
+            'De duur, omdat ze vaak te kort zijn',
+          ],
           answer: 'De opvolging: acties zonder eigenaar en datum',
           why: 'Een goede analyse zonder uitgevoerde acties verandert niets. Vraag daarom welke acties uit de vorige keer af zijn.',
         },
@@ -1245,11 +2221,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat een schuldvrije post-mortem is en waarom die meer oplevert dan een schuldige zoeken.',
       terms: [
-        { term: 'Post-mortem', def: 'Gestructureerde bespreking na een grote storing, met tijdlijn, oorzaken en acties met eigenaar.' },
-        { term: 'Schuldvrij', def: 'Zoeken naar wat in het systeem een fout mogelijk maakte, niet naar wie hem maakte (blameless).' },
-        { term: '5 keer waarom', def: 'Steeds opnieuw “waarom?” vragen tot je bij een oorzaak komt die je kunt veranderen. Bekend van Toyota.' },
-        { term: 'Workaround', def: 'Tijdelijke manier om verder te werken terwijl de echte oorzaak nog niet is opgelost.' },
-        { term: 'Bekende fout', def: 'In ITIL: een probleem waarvan de oorzaak bekend is, maar dat nog niet is opgelost.' },
+        {
+          term: 'Post-mortem',
+          def: 'Gestructureerde bespreking na een grote storing, met tijdlijn, oorzaken en acties met eigenaar.',
+        },
+        {
+          term: 'Schuldvrij',
+          def: 'Zoeken naar wat in het systeem een fout mogelijk maakte, niet naar wie hem maakte (blameless).',
+        },
+        {
+          term: '5 keer waarom',
+          def: 'Steeds opnieuw “waarom?” vragen tot je bij een oorzaak komt die je kunt veranderen. Bekend van Toyota.',
+        },
+        {
+          term: 'Workaround',
+          def: 'Tijdelijke manier om verder te werken terwijl de echte oorzaak nog niet is opgelost.',
+        },
+        {
+          term: 'Bekende fout',
+          def: 'In ITIL: een probleem waarvan de oorzaak bekend is, maar dat nog niet is opgelost.',
+        },
       ],
     },
     {
@@ -1259,7 +2250,12 @@ export default {
       pre: [
         {
           q: 'Elke wijziging in IT moet langs een wekelijks overleg van managers die de techniek niet kennen. Wat vond DORA in 2019 over zo’n zware goedkeuring?',
-          options: ['Hij voorkomt de meeste storingen, maar kost tijd', 'Hij is verplicht voor elke organisatie die ITIL volgt', 'Geen bewijs voor minder mislukte wijzigingen, wel vertraging', 'Hij maakt teams sneller, omdat er na het overleg minder discussie is'],
+          options: [
+            'Hij voorkomt de meeste storingen, maar kost tijd',
+            'Hij is verplicht voor elke organisatie die ITIL volgt',
+            'Geen bewijs voor minder mislukte wijzigingen, wel vertraging',
+            'Hij maakt teams sneller, omdat er na het overleg minder discussie is',
+          ],
           answer: 'Geen bewijs voor minder mislukte wijzigingen, wel vertraging',
           why: 'Zware externe goedkeuring leidt tot grotere, zeldzamere wijzigingen, en die zijn juist riskanter.',
         },
@@ -1288,19 +2284,34 @@ export default {
         },
         {
           q: 'Wat is een standaardwijziging in ITIL 4?',
-          options: ['Een wijziging die altijd langs de CAB moet', 'Een spoedwijziging om een storing te verhelpen', 'Een wijziging die niet getest hoeft te worden', 'Een vooraf goedgekeurde wijziging met laag risico'],
+          options: [
+            'Een wijziging die altijd langs de CAB moet',
+            'Een spoedwijziging om een storing te verhelpen',
+            'Een wijziging die niet getest hoeft te worden',
+            'Een vooraf goedgekeurde wijziging met laag risico',
+          ],
           answer: 'Een vooraf goedgekeurde wijziging met laag risico',
           why: 'Meer wijzigingen standaard maken, met tests en een weg terug, is waar de winst van change enablement zit.',
         },
         {
           q: 'Wat is de voorwaarde voor een goed werkend andon-systeem, in de fabriek én in IT?',
-          options: ['Weinig vals alarm, en iemand die echt komt', 'Zo veel mogelijk alarmen, zodat niets gemist wordt', 'Alleen teamleiders mogen het alarm geven', 'Het alarm gaat direct naar de leverancier'],
+          options: [
+            'Weinig vals alarm, en iemand die echt komt',
+            'Zo veel mogelijk alarmen, zodat niets gemist wordt',
+            'Alleen teamleiders mogen het alarm geven',
+            'Het alarm gaat direct naar de leverancier',
+          ],
           answer: 'Weinig vals alarm, en iemand die echt komt',
           why: 'Vals alarm leert mensen negeren; een alarm waar niemand op reageert leert mensen niet meer te trekken.',
         },
         {
           q: 'Wat is een A3?',
-          options: ['Een serverklasse voor productieomgevingen', 'Een ITIL-certificaat op het derde niveau', 'Een probleemoplosrapport op één A3-vel', 'Een prioriteitsniveau voor incidenten met impact en urgentie 3'],
+          options: [
+            'Een serverklasse voor productieomgevingen',
+            'Een ITIL-certificaat op het derde niveau',
+            'Een probleemoplosrapport op één A3-vel',
+            'Een prioriteitsniveau voor incidenten met impact en urgentie 3',
+          ],
           answer: 'Een probleemoplosrapport op één A3-vel',
           why: 'Ontstaan bij Toyota. Het dwingt tot kort en zichtbaar denken, en de eigenaar bespreekt het met een coach.',
         },
@@ -1329,11 +2340,26 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit waarom een strengere CAB niet altijd minder storingen geeft, en wat je in plaats daarvan doet.',
       terms: [
-        { term: 'CAB', def: 'Change advisory board: overleg dat wijzigingen beoordeelt en goedkeurt voordat ze live gaan.' },
-        { term: 'Change enablement', def: 'ITIL 4-praktijk: wijzigingen mogelijk maken met zo min mogelijk risico en vertraging.' },
-        { term: 'Standaardwijziging', def: 'Wijziging met laag risico die vooraf is goedgekeurd en zonder overleg mag.' },
-        { term: 'Andon', def: 'Toyota-systeem waarmee een operator een probleem meldt, zodat hulp komt en de lijn zo nodig stopt.' },
-        { term: 'A3', def: 'Probleemoplosrapport op één vel A3-papier: achtergrond, huidige situatie, doel, oorzaken, maatregelen en opvolging.' },
+        {
+          term: 'CAB',
+          def: 'Change advisory board: overleg dat wijzigingen beoordeelt en goedkeurt voordat ze live gaan.',
+        },
+        {
+          term: 'Change enablement',
+          def: 'ITIL 4-praktijk: wijzigingen mogelijk maken met zo min mogelijk risico en vertraging.',
+        },
+        {
+          term: 'Standaardwijziging',
+          def: 'Wijziging met laag risico die vooraf is goedgekeurd en zonder overleg mag.',
+        },
+        {
+          term: 'Andon',
+          def: 'Toyota-systeem waarmee een operator een probleem meldt, zodat hulp komt en de lijn zo nodig stopt.',
+        },
+        {
+          term: 'A3',
+          def: 'Probleemoplosrapport op één vel A3-papier: achtergrond, huidige situatie, doel, oorzaken, maatregelen en opvolging.',
+        },
       ],
     },
   ],

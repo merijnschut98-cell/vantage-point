@@ -9,48 +9,169 @@ export default {
       pre: [
         {
           q: 'A software team at a factory puts new code live once a quarter, after a week of manual testing. What usually happens with such a big quarterly release?',
-          options: ['It often goes well, because there was a week of testing', 'Users notice little, because it is a single moment', 'It holds many changes, so a fault is hard to trace', 'The team can then spend a quiet quarter on new features'],
+          options: [
+            'It often goes well, because there was a week of testing',
+            'Users notice little, because it is a single moment',
+            'It holds many changes, so a fault is hard to trace',
+            'The team can then spend a quiet quarter on new features',
+          ],
           answer: 'It holds many changes, so a fault is hard to trace',
           why: 'The more changes go live at once, the bigger the chance of a fault and the harder it is to find which change caused it. DevOps therefore works in small steps.',
         },
       ],
-      teach: [
-        'IT used to have two camps. Developers (development) built new software; operators (operations) kept the systems running. One side wanted fast change, the other wanted calm. Code was “thrown over the wall”.\n\nDevOps is the way of working that removes that wall: one team is responsible for building and running, and automates everything that recurs. The word appeared around 2009, when Patrick Debois organised the first DevOpsDays in Ghent, Belgium.',
-        'The heart of DevOps is the pipeline: an automated conveyor that takes every change to the code through the same steps, from developer to user.\n\nIt starts with version control: a system, usually Git, that keeps every version of the code and shows who changed what. A developer saves a change with a commit: a small package of changes with a short explanation.',
-        'After a commit the pipeline starts by itself. Step 1 is the build: the code is turned into something a computer can run. Step 2: automated tests check that everything still works.\n\nStep 3: the result is stored as an artefact, a fixed package that no longer changes. Step 4: that artefact is installed on a test environment and later on the real systems. If a step fails, the conveyor stops and the team is told at once.',
-        'For a Lean consultant this is familiar. A pipeline works like standard work for software: every change follows the same route, so the outcome is predictable. Stopping at a fault is jidoka, the Toyota idea that a machine stops as soon as something goes wrong, so faults are not passed on.\n\nAnd small commits are like small batches: less work in between, and you see sooner what goes wrong. In proposals such a pipeline is often called CI/CD (continuous integration and continuous delivery); both come in the next lessons.',
-        'What you hear in factories: “We are not a software company, DevOps is not for us.” But an MES (Manufacturing Execution System, the system that tracks orders and production on the floor), label software and links to the ERP are changed more and more often.\n\nA sharp question: “How does a change get from the developer to the floor today, and which steps are manual?” Every manual step is a place where errors and waiting arise.',
+      parts: [
+        {
+          id: 'wall',
+          title: 'Why DevOps exists',
+          teach: [
+            'IT used to have two camps. Developers (development) built new software; operators (operations) kept the systems running. One side wanted fast change, the other wanted calm. Code was “thrown over the wall”.\n\nDevOps is the way of working that removes that wall: one team is responsible for building and running, and automates everything that recurs. The word appeared around 2009, when Patrick Debois organised the first DevOpsDays in Ghent, Belgium.',
+          ],
+          why: [
+            'Whoever builds wants change; whoever runs wants calm. While they are separate teams, one team passes the risk on to the other. A team that builds and runs feels for itself what its choices cost.',
+          ],
+          simpler: [
+            'Picture a bike shop where one employee designs bikes and another handles every complaint about flat tyres. The designer never hears that the tyre is too thin. If the same person designs and repairs, the design changes quickly.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'line',
+          title: 'The pipeline as a conveyor belt',
+          teach: [
+            'The heart of DevOps is the pipeline: an automated conveyor that takes every change to the code through the same steps, from developer to user.\n\nIt starts with version control: a system, usually Git, that keeps every version of the code and shows who changed what. A developer saves a change with a commit: a small package of changes with a short explanation.',
+          ],
+          why: [
+            'A conveyor works because every product gets the same steps. By sending every change over the same belt, the outcome no longer depends on who happens to do it. Version control makes every step traceable.',
+          ],
+          simpler: [
+            'Picture a parcel sorting centre: every parcel passes the same belts and scanners, no matter who sent it. A logbook records who took in each parcel and when. That way you can see where something went wrong.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'steps',
+          title: 'The four steps of the belt',
+          teach: [
+            'After a commit the pipeline starts by itself. Step 1 is the build: the code is turned into something a computer can run. Step 2: automated tests check that everything still works.\n\nStep 3: the result is stored as an artefact, a fixed package that no longer changes. Step 4: that artefact is installed on a test environment and later on the real systems. If a step fails, the conveyor stops and the team is told at once.',
+          ],
+          why: [
+            'Each step checks something the previous step cannot. That is why the belt stops as soon as a step fails: what is not right yet must not move on towards the real systems.',
+          ],
+          simpler: [
+            'Think of the baggage belt at an airport: the suitcase is weighed, scanned and only then loaded on the plane. If a step fails, the belt stops and the suitcase does not go on.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'Lean and the factory floor',
+          teach: [
+            'For a Lean consultant this is familiar. A pipeline works like standard work for software: every change follows the same route, so the outcome is predictable. Stopping at a fault is jidoka, the Toyota idea that a machine stops as soon as something goes wrong, so faults are not passed on.\n\nAnd small commits are like small batches: less work in between, and you see sooner what goes wrong. In proposals such a pipeline is often called CI/CD (continuous integration and continuous delivery); both come in the next lessons.',
+            'What you hear in factories: “We are not a software company, DevOps is not for us.” But an MES (Manufacturing Execution System, the system that tracks orders and production on the floor), label software and links to the ERP are changed more and more often.\n\nA sharp question: “How does a change get from the developer to the floor today, and which steps are manual?” Every manual step is a place where errors and waiting arise.',
+          ],
+          why: [
+            'Standard work makes the outcome predictable, because every change follows the same route. Stopping at a fault keeps that fault small. Small changes show where it went wrong.',
+            'Wherever something changes often, the same waiting time and the same chance of faults appear, in a factory too. Every manual step is a moment where something gets lost or waits.',
+          ],
+          simpler: [
+            'Think of a tram that runs the same line every day: the route is fixed, so the arrival is predictable. If a door will not close, the tram stays put until it is fixed, instead of driving on with an open door.',
+            'Picture a school that says: we are not a travel agency, so we need not plan anything. Yet every school trip still has to be arranged, with lists, buses and signatures. Do that by hand, and every class waits for someone.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'demo',
+          title: 'A change through the pipeline',
+          film: true,
+          example: {
+            kind: 'worked',
+            text: 'A dairy plant has its supplier make a small change to the label software: the best-before date must be in a larger font. This is how that change runs through the pipeline.\n\n09:00 The developer makes a commit with the note “larger date on label”. 09:01 The pipeline starts: the build takes 3 minutes. 09:04 The automated tests run for 8 minutes and check, among other things, that the date is still in the right format. 09:12 The artefact, version 4.7.1, is stored. 09:15 It is on the test environment; the quality department prints a test label.\n\nTotal: 15 minutes from commit to test environment, without a single manual step.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A dairy plant has its supplier make a small change to the label software: the best-before date must be in a larger font. This is how that change runs through the pipeline.\n\n09:00 The developer makes a commit with the note “larger date on label”. 09:01 The pipeline starts: the build takes 3 minutes. 09:04 The automated tests run for 8 minutes and check, among other things, that the date is still in the right format. 09:12 The artefact, version 4.7.1, is stored. 09:15 It is on the test environment; the quality department prints a test label.\n\nTotal: 15 minutes from commit to test environment, without a single manual step.',
-      },
       said: 'What you hear from an IT manager: “Every release here is a weekend job with pizza and sweat. That’s why we only do four a year.”',
       recall: [
         {
-          q: 'A pipeline has a build of 3 minutes, tests of 8 minutes and installation on the test environment of 4 minutes. How many minutes from commit to test environment, with no waiting?',
+          q: 'A pipeline has a build of 2 minutes, tests of 9 minutes and installation on the test environment of 4 minutes. How many minutes does it take from commit to test environment, if there is no waiting time?',
           number: 15,
           tolerance: 0.5,
           unit: 'minutes',
-          why: '3 + 8 + 4 = 15 minutes. The steps follow each other, so you add the times.',
+          why: '2 + 9 + 4 = 15 minutes. The steps follow each other, so you add the times.',
         },
         {
           q: 'What happens in a pipeline when an automated test fails?',
-          options: ['The change goes through and the test is repeated later', 'The conveyor stops and the team is told at once', 'The test is skipped if the build did succeed', 'The artefact goes ahead to the test environment'],
+          options: [
+            'The change goes through and the test is repeated later',
+            'The conveyor stops and the team is told at once',
+            'The test is skipped if the build did succeed',
+            'The artefact goes ahead to the test environment',
+          ],
           answer: 'The conveyor stops and the team is told at once',
           why: 'Like jidoka in Lean: stop at a fault, so you don’t pass it on to the next step.',
         },
         {
           q: 'What is an artefact in a pipeline?',
-          options: ['The fixed package of built software that no longer changes', 'The report with all the test results for that version', 'The list of changes since the previous version', 'A temporary copy of the code to build from'],
+          options: [
+            'The fixed package of built software that no longer changes',
+            'The report with the test results for that version',
+            'The list of changes since the previous version',
+            'A temporary copy of the code to build from',
+          ],
           answer: 'The fixed package of built software that no longer changes',
           why: 'Because the artefact no longer changes, you know for sure that exactly what was tested reaches the real systems.',
         },
         {
           q: 'Which problem did DevOps set out to solve?',
-          options: ['Too few servers for all the new software', 'Too expensive licences for development tools', 'Too long meetings between IT and the business about priorities and budget', 'The wall between builders who want change and operators who want calm'],
+          options: [
+            'Too few servers for the new software',
+            'Too expensive licences for development tools',
+            'Too many meetings between IT and the business about the software',
+            'The wall between builders who want change and operators who want calm',
+          ],
           answer: 'The wall between builders who want change and operators who want calm',
           why: 'DevOps gives building and running to one team and automates the hand-over, so code no longer goes over the wall.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Version control',
+              'Keeps every version of the code and shows who changed what',
+            ],
+            [
+              'Commit',
+              'A small package of changes with a short explanation',
+            ],
+            [
+              'Pipeline',
+              'An automated conveyor from developer to user',
+            ],
+          ],
+          why: 'Version control is the memory of the code, a commit is one saved change in it, and after that commit the pipeline gets to work by itself.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps a pipeline runs after a commit in the right order.',
+          items: [
+            'Build the code (build)',
+            'Run the automated tests',
+            'Keep the result as an artefact',
+            'Install the artefact on the test environment',
+          ],
+          why: 'There must be something that runs first, then you test it, then you keep exactly what was tested, and that package goes to the test environment next.',
         },
       ],
       situation: {
@@ -77,12 +198,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds to a plant manager what a pipeline is, using the conveyor as a comparison.',
       terms: [
-        { term: 'DevOps', def: 'Way of working in which one team builds software and keeps it running, and automates everything that recurs.' },
-        { term: 'Pipeline', def: 'Automated series of steps every change to the code goes through, from commit to the real systems.' },
-        { term: 'Version control', def: 'System, usually Git, that keeps every version of the code and shows who changed what.' },
-        { term: 'Commit', def: 'A saved package of changes to the code, with a short explanation.' },
-        { term: 'Build', def: 'The step that turns code into software a computer can run.' },
-        { term: 'Artefact', def: 'The fixed package of built software that the pipeline stores and installs further unchanged.' },
+        {
+          term: 'DevOps',
+          def: 'Way of working in which one team builds software and keeps it running, and automates everything that recurs.',
+        },
+        {
+          term: 'Pipeline',
+          def: 'Automated series of steps every change to the code goes through, from commit to the real systems.',
+        },
+        {
+          term: 'Version control',
+          def: 'System, usually Git, that keeps every version of the code and shows who changed what.',
+        },
+        {
+          term: 'Commit',
+          def: 'A saved package of changes to the code, with a short explanation.',
+        },
+        {
+          term: 'Build',
+          def: 'The step that turns code into software a computer can run.',
+        },
+        {
+          term: 'Artefact',
+          def: 'The fixed package of built software that the pipeline stores and installs further unchanged.',
+        },
       ],
     },
     {
@@ -92,48 +231,159 @@ export default {
       pre: [
         {
           q: 'A team has 2,000 automated tests. Which kind of test runs fastest?',
-          options: ['A test that runs a whole order through MES and ERP', 'A test that checks whether the MES reads the database', 'A test that checks one small piece of code on its own', 'A test in which someone goes through all the screens one by one by hand'],
+          options: [
+            'A test that runs a whole order through MES and ERP',
+            'A test that checks whether the MES reads the database',
+            'A test that checks one small piece of code on its own',
+            'A test in which someone goes through the screens one by one by hand',
+          ],
           answer: 'A test that checks one small piece of code on its own',
           why: 'A unit test touches no database, network or screen, so it takes milliseconds. Tests across the whole system take seconds to minutes.',
         },
       ],
-      teach: [
-        'An automated test is a small program that checks whether the software does what it should. It gives a fixed input and checks whether the outcome is right. Run in the pipeline, it checks every change again, without anyone having to click.\n\nThere are three kinds, from small to large: unit tests, integration tests and end-to-end tests.',
-        'A unit test checks one small piece of code, for example the function that calculates a best-before date, on its own. It takes milliseconds. A team often has thousands.\n\nAn integration test checks whether two parts work together properly, for example whether the MES reads an order correctly from the database. It takes longer, because real components are involved.',
-        'An end-to-end test plays through a whole task the way a user does it: create an order in the ERP, start it on the line, print the label. It is closest to reality, but slow and fragile: a button that moves can already make it fail.\n\nThat is why many teams recommend the test pyramid: many unit tests at the bottom, fewer integration tests, and few end-to-end tests at the top. Mike Cohn made this picture popular in 2009.',
-        'A well-known trap is the flaky test: a test that sometimes passes and sometimes fails, without the code having changed. For example because it depends on the time of day or on a slow network.\n\nFlaky tests are dangerous because the team starts ignoring red alerts. Then nobody stops at a real fault any more. It is the same as an andon light that keeps giving false alarms: after a week nobody looks.',
-        'What experts argue about: is the pyramid still the right shape? Some argue for more integration tests, because most faults sit between systems. The direction stays the same: many fast tests, few slow ones.\n\nA sharp question for a supplier: “How long do your automated tests take, and which parts do you still test by hand?” If the answer is “we test everything by hand in the acceptance week”, you know where the delay is.',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'The three kinds of test',
+          teach: [
+            'An automated test is a small program that checks whether the software does what it should. It gives a fixed input and checks whether the outcome is right. Run in the pipeline, it checks every change again, without anyone having to click.\n\nThere are three kinds, from small to large: unit tests, integration tests and end-to-end tests.',
+            'A unit test checks one small piece of code, for example the function that calculates a best-before date, on its own. It takes milliseconds. A team often has thousands.\n\nAn integration test checks whether two parts work together properly, for example whether the MES reads an order correctly from the database. It takes longer, because real components are involved.',
+          ],
+          why: [
+            'A test repeats the same check the same way every time. Because the pipeline runs it on every change, nobody has to remember that something must be checked.',
+            'The smaller the piece you test, the less takes part and the faster the answer comes. An integration test adds real parts and becomes slower because of it.',
+          ],
+          simpler: [
+            'Think of the test button on a smoke detector: you press it and a fixed sound shows that it still works. An automated test is such a button for software, except the pipeline presses it by itself on every change.',
+            'Think of a pram you check before lending it out. Testing the brake takes a second. Whether brake and wheel work together takes a bit more time, because you must let the pram roll a little way.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'pyramid',
+          title: 'The test pyramid',
+          teach: [
+            'An end-to-end test plays through a whole task the way a user does it: create an order in the ERP, start it on the line, print the label. It is closest to reality, but slow and fragile: a button that moves can already make it fail.\n\nThat is why many teams recommend the test pyramid: many unit tests at the bottom, fewer integration tests, and few end-to-end tests at the top. Mike Cohn made this picture popular in 2009.',
+          ],
+          why: [
+            'A test that replays the whole chain touches many parts, so it is slow and breaks easily. That is why you keep few of them and catch most faults with fast tests at the bottom.',
+          ],
+          simpler: [
+            'Think of a garage checking a car. Measurements on separate parts go quickly. A full test drive through town tells the most, but takes an afternoon and a traffic jam can spoil it. So you do many measurements and few test drives.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A supplier of MES software (MES: the system that tracks orders and production on the floor) has these tests in its pipeline.\n\nUnit tests: 3,000 at an average of 0.02 seconds. That is 3,000 × 0.02 = 60 seconds, 1 minute.\nIntegration tests: 200 at 1.5 seconds. 200 × 1.5 = 300 seconds, 5 minutes.\nEnd-to-end tests: 20 at 45 seconds. 20 × 45 = 900 seconds, 15 minutes.\n\nTotal 21 minutes. The 20 end-to-end tests, less than 1% of all tests, take 15 of the 21 minutes. That is the reason for the pyramid: if you want a faster pipeline, look first at the slow tests at the top.',
+          },
+          ask: [
+            'r2',
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'flaky',
+          title: 'The flaky test',
+          teach: [
+            'A well-known trap is the flaky test: a test that sometimes passes and sometimes fails, without the code having changed. For example because it depends on the time of day or on a slow network.\n\nFlaky tests are dangerous because the team starts ignoring red alerts. Then nobody stops at a real fault any more. It is the same as an andon light that keeps giving false alarms: after a week nobody looks.',
+          ],
+          why: [
+            'A test that sometimes fails for no reason teaches the team that red means nothing. Once red means nothing, a real fault no longer stands out.',
+          ],
+          simpler: [
+            'Think of a car alarm that goes off every night because of a cat on the bonnet. After a week nobody turns over any more. The night someone really is at the door, the whole street sleeps on.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'What experts argue about',
+          teach: [
+            'What experts argue about: is the pyramid still the right shape? Some argue for more integration tests, because most faults sit between systems. The direction stays the same: many fast tests, few slow ones.\n\nA sharp question for a supplier: “How long do your automated tests take, and which parts do you still test by hand?” If the answer is “we test everything by hand in the acceptance week”, you know where the delay is.',
+          ],
+          why: [
+            'Most faults sit where systems meet, which is why some teams want more integration tests. The aim stays the same: fast tests do most of the work and slow tests are rare.',
+          ],
+          simpler: [
+            'Think of a house move: most damage does not happen inside the cupboards but while carrying them through the narrow hallway. So you would rather check often how cupboards fit through the hallway, and walk the whole route only now and then.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A supplier of MES software (MES: the system that tracks orders and production on the floor) has these tests in its pipeline.\n\nUnit tests: 3,000 at an average of 0.02 seconds. That is 3,000 × 0.02 = 60 seconds, 1 minute.\nIntegration tests: 200 at 1.5 seconds. 200 × 1.5 = 300 seconds, 5 minutes.\nEnd-to-end tests: 20 at 45 seconds. 20 × 45 = 900 seconds, 15 minutes.\n\nTotal 21 minutes. The 20 end-to-end tests, less than 1% of all tests, take 15 of the 21 minutes. That is the reason for the pyramid: if you want a faster pipeline, look first at the slow tests at the top.',
-      },
       said: 'What a tester says: “That test is just flaky, hit re-run again. It usually passes then.”',
       recall: [
         {
-          q: 'A pipeline has 20 end-to-end tests (tests that play through a whole task) of 45 seconds each. How many minutes do they take together, run one after the other?',
+          q: 'A pipeline has 30 end-to-end tests (tests that replay a whole action) of 30 seconds each. How many minutes do they take together, if they run one after the other?',
           number: 15,
           tolerance: 0.5,
           unit: 'minutes',
-          why: '20 × 45 seconds = 900 seconds. 900 / 60 = 15 minutes.',
+          why: '30 × 30 seconds = 900 seconds. 900 / 60 = 15 minutes.',
         },
         {
           q: 'What does an integration test check?',
-          options: ['Whether one function on its own gives the right outcome', 'Whether a user can complete the whole task', 'Whether the server has enough memory and processing power', 'Whether two parts of the system work together properly'],
+          options: [
+            'Whether one function on its own gives the right outcome',
+            'Whether a user can complete the whole task',
+            'Whether the server has enough memory and processing power',
+            'Whether two parts of the system work together properly',
+          ],
           answer: 'Whether two parts of the system work together properly',
           why: 'For example the MES and the database. A unit test checks one piece on its own; an end-to-end test the whole task.',
         },
         {
           q: 'What does the test pyramid say?',
-          options: ['Many fast unit tests, fewer integration tests, few end-to-end', 'Mostly end-to-end tests, because they are the most real', 'Roughly as many of each kind, for balance', 'Test by hand first, automate only afterwards'],
+          options: [
+            'Many fast unit tests, fewer integration tests, few end-to-end',
+            'Mostly end-to-end tests, because they are the most real',
+            'Roughly as many of the three kinds, for balance',
+            'Test by hand first, automate afterwards',
+          ],
           answer: 'Many fast unit tests, fewer integration tests, few end-to-end',
           why: 'That keeps the pipeline fast and finds most faults early, while a few broad tests check the whole chain.',
         },
         {
           q: 'Why is a flaky test (a test that sometimes fails without the code changing) dangerous?',
-          options: ['It makes the pipeline run too long', 'The team starts ignoring red alerts, even for real faults', 'It checks too many parts of the system at once', 'It makes the build bigger than needed'],
+          options: [
+            'It makes the pipeline run too long',
+            'The team starts ignoring red alerts, even for real faults',
+            'It checks too many parts of the system at once',
+            'It makes the build bigger than needed',
+          ],
           answer: 'The team starts ignoring red alerts, even for real faults',
           why: 'Like an andon light that often gives false alarms: people stop reacting, and then a real fault slips through.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the kinds of test in order from fastest to slowest.',
+          items: [
+            'Unit test',
+            'Integration test',
+            'End-to-end test',
+          ],
+          why: 'A unit test touches one piece of code, an integration test adds real parts, and an end-to-end test replays the whole action.',
+        },
+        {
+          kind: 'all',
+          q: 'A test team discusses how to set up its tests. What is true? Pick all the right answers.',
+          options: [
+            'Some argue for more integration tests, because most faults sit between systems',
+            'A team that tests everything by hand in the acceptance week has its delay there',
+            'You fix a flaky test by simply running it again and again',
+            'There is no argument about the direction: many fast tests, few slow ones',
+            'Adding more end-to-end tests makes the pipeline faster',
+          ],
+          answers: [
+            'Some argue for more integration tests, because most faults sit between systems',
+            'A team that tests everything by hand in the acceptance week has its delay there',
+            'There is no argument about the direction: many fast tests, few slow ones',
+          ],
+          why: 'The direction stays many fast and few slow tests, and testing by hand in an acceptance week is where the waiting sits. Rerunning a flaky test hides the problem, and more slow tests make the pipeline slower.',
         },
       ],
       situation: {
@@ -160,12 +410,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between a unit test, an integration test and an end-to-end test, with an example from a factory.',
       terms: [
-        { term: 'Automated test', def: 'Small program that checks with a fixed input whether the software gives the right outcome, without anyone clicking.' },
-        { term: 'Unit test', def: 'Test that checks one small piece of code on its own. Takes milliseconds.' },
-        { term: 'Integration test', def: 'Test that checks whether two parts of a system work together, such as an application and its database.' },
-        { term: 'End-to-end test', def: 'Test that plays through a whole task as a user does it. Realistic, but slow and fragile.' },
-        { term: 'Test pyramid', def: 'Rule of thumb: many fast unit tests, fewer integration tests and few slow end-to-end tests.' },
-        { term: 'Flaky test', def: 'Test that sometimes passes and sometimes fails without the code changing, so the team starts ignoring alerts.' },
+        {
+          term: 'Automated test',
+          def: 'Small program that checks with a fixed input whether the software gives the right outcome, without anyone clicking.',
+        },
+        {
+          term: 'Unit test',
+          def: 'Test that checks one small piece of code on its own. Takes milliseconds.',
+        },
+        {
+          term: 'Integration test',
+          def: 'Test that checks whether two parts of a system work together, such as an application and its database.',
+        },
+        {
+          term: 'End-to-end test',
+          def: 'Test that plays through a whole task as a user does it. Realistic, but slow and fragile.',
+        },
+        {
+          term: 'Test pyramid',
+          def: 'Rule of thumb: many fast unit tests, fewer integration tests and few slow end-to-end tests.',
+        },
+        {
+          term: 'Flaky test',
+          def: 'Test that sometimes passes and sometimes fails without the code changing, so the team starts ignoring alerts.',
+        },
       ],
     },
     {
@@ -175,50 +443,186 @@ export default {
       pre: [
         {
           q: 'Two developers each work six weeks on their own copy of the code and then combine them. What often happens?',
-          options: ['Combining goes by itself, version control handles it', 'They changed the same parts differently and spend days untangling', 'Tests become unnecessary, since each tested his own part', 'They only have to pick the newest copy and discard the other'],
+          options: [
+            'Combining goes by itself, version control handles it',
+            'They changed the same parts differently and spend days untangling',
+            'Tests become unnecessary, since both tested their own part',
+            'They pick the newest copy and discard the other',
+          ],
           answer: 'They changed the same parts differently and spend days untangling',
           why: 'The longer apart, the further the copies drift. That is called integration pain.',
         },
       ],
-      teach: [
-        'In version control a developer often works on a branch: a separate copy of the code, so he can build without disturbing others. The main line where everything comes together is called the trunk or main.\n\nThe longer a branch stays apart, the further it drifts from the trunk. When combining (merging), merge conflicts arise: two people changed the same lines differently, and someone has to work out by hand what is right.',
-        'Continuous integration (CI) is the answer: everyone merges their work into the trunk at least daily, and every merge runs the build and the automated tests. That way you find a conflict or fault within minutes, while you still remember what you did.\n\nThe CI in CI/CD is therefore not a tool but a habit. A team with a CI server that only merges after weeks is not doing continuous integration.',
-        'Trunk-based development goes a step further: branches live a few hours to a day at most. DORA, the research programme behind the State of DevOps reports, lists as signs: three or fewer active branches, merging at least daily, and no code freeze (a period in which nobody may add code).\n\nThe opposite is feature branches that live for weeks, followed by an integration phase. DORA links those to lower performance.',
-        'How is that possible when a feature is weeks of work? By cutting the work into small pieces that can each go safely into the trunk, even though the feature isn’t finished. The unfinished part is switched off, with a switch we cover later.\n\nFor Lean people: a long branch is work in progress. It delivers nothing, ages, and hides faults until the merge. Integrating daily is making small batches.',
-        'What teams argue about: working with pull requests, where a colleague reads every change before it may enter the trunk. That is good for quality, but waiting for a review can take hours or days. Many teams therefore keep pull requests small and review within a few hours.\n\nA sharp question: “How old is your oldest open branch?” Weeks old means the integration pain is still to come.',
+      parts: [
+        {
+          id: 'branch',
+          title: 'Branches and merge conflicts',
+          teach: [
+            'In version control a developer often works on a branch: a separate copy of the code, so he can build without disturbing others. The main line where everything comes together is called the trunk or main.\n\nThe longer a branch stays apart, the further it drifts from the trunk. When combining (merging), merge conflicts arise: two people changed the same lines differently, and someone has to work out by hand what is right.',
+          ],
+          why: [
+            'A copy nobody updates falls behind the original. The more time passes, the more lines others have changed in the meantime. That clashes at merge time.',
+          ],
+          simpler: [
+            'Think of a family where everybody updates a private copy of the shopping list without sharing it. After a week every copy says something different. Then somebody must work out line by line what is right.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'ci',
+          title: 'Continuous integration is a habit',
+          teach: [
+            'Continuous integration (CI) is the answer: everyone merges their work into the trunk at least daily, and every merge runs the build and the automated tests. That way you find a conflict or fault within minutes, while you still remember what you did.\n\nThe CI in CI/CD is therefore not a tool but a habit. A team with a CI server that only merges after weeks is not doing continuous integration.',
+          ],
+          why: [
+            'A fault is cheapest to find right after you made it, because you still remember what you did. That is why CI uses small daily merges and an automatic check on every merge.',
+          ],
+          simpler: [
+            'Think of a group trip where everybody writes their spending in the shared notebook every evening. If something does not add up, everybody still remembers that day. Whoever settles up after weeks digs through a heap of receipts.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'trunk',
+          title: 'Trunk-based development',
+          teach: [
+            'Trunk-based development goes a step further: branches live a few hours to a day at most. DORA, the research programme behind the State of DevOps reports, lists as signs: three or fewer active branches, merging at least daily, and no code freeze (a period in which nobody may add code).\n\nThe opposite is feature branches that live for weeks, followed by an integration phase. DORA links those to lower performance.',
+          ],
+          why: [
+            'The shorter a branch lives, the less others change in the meantime and the smaller the chance of a conflict. A code freeze is needed when merging feels scary; with short branches it does not.',
+          ],
+          simpler: [
+            'Think of a slip road onto the motorway: cars merge calmly one after another between the other traffic. If they all wait until the end of the day and then drive on together, it jams up.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'small',
+          title: 'Cutting work into small pieces',
+          teach: [
+            'How is that possible when a feature is weeks of work? By cutting the work into small pieces that can each go safely into the trunk, even though the feature isn’t finished. The unfinished part is switched off, behind an on/off switch in the code (a feature flag).\n\nFor Lean people: a long branch is work in progress. It delivers nothing, ages, and hides faults until the merge. Integrating daily is making small batches.',
+          ],
+          why: [
+            'A feature need not be finished to sit safely in the trunk, as long as the unfinished part is switched off. A long branch is work that is ready but yields nothing yet, like semi-finished goods on a shelf.',
+          ],
+          simpler: [
+            'Think of renovating a house while you keep living in it: you do not knock down all the walls at once but room by room. The lived-in part stays intact, and whatever is not finished sits behind a closed door.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team of 6 developers is building a planning module for a machine builder. They work with feature branches of 3 weeks on average. Every 3 weeks there is a “merge week”: 2 developers spend 4 days resolving conflicts and hunting faults that only show up after the merge.\n\nStep 1, the cost: 2 developers × 4 days = 8 developer-days per 3 weeks. In 3 weeks the team has 6 × 15 = 90 working days. That is 8 / 90, about 9% of capacity, on merging alone.\n\nStep 2, the cause: the branches live so long that they drift far from the trunk.',
+            ask: 'Which change do you propose, and which three things does the team need to make it safe?',
+            reveal: 'Moving to trunk-based development: branches of a day at most, merging at least daily. What it needs: (1) fast automated tests that run on every merge, so a fault shows at once; (2) cutting work into small pieces that can each go safely into the trunk; (3) a switch to turn off half-finished features. The merge week doesn’t vanish in one go, but shrinks with every step.',
+          },
+          ask: [
+            'r3',
+            'r0',
+          ],
+        },
+        {
+          id: 'review',
+          title: 'Pull requests: quality against waiting',
+          teach: [
+            'What teams argue about: working with pull requests, where a colleague reads every change before it may enter the trunk. That is good for quality, but waiting for a review can take hours or days. Many teams therefore keep pull requests small and review within a few hours.\n\nA sharp question: “How old is your oldest open branch?” Weeks old means the integration pain is still to come.',
+          ],
+          why: [
+            'An extra pair of eyes catches faults before they enter the trunk. But every review is waiting time, and a bigger change waits longer. That is why teams use small pull requests.',
+          ],
+          simpler: [
+            'Think of a newspaper that is proofread by an extra reader before printing. That catches mistakes, but the paper waits until the reader is done. A short page reads quickly, a thick supplement takes hours and then stands still.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team of 6 developers is building a planning module for a machine builder. They work with feature branches of 3 weeks on average. Every 3 weeks there is a “merge week”: 2 developers spend 4 days resolving conflicts and hunting faults that only show up after the merge.\n\nStep 1, the cost: 2 developers × 4 days = 8 developer-days per 3 weeks. In 3 weeks the team has 6 × 15 = 90 working days. That is 8 / 90, about 9% of capacity, on merging alone.\n\nStep 2, the cause: the branches live so long that they drift far from the trunk.',
-        ask: 'Which change do you propose, and which three things does the team need to make it safe?',
-        reveal: 'Moving to trunk-based development: branches of a day at most, merging at least daily. What it needs: (1) fast automated tests that run on every merge, so a fault shows at once; (2) cutting work into small pieces that can each go safely into the trunk; (3) a switch to turn off half-finished features. The merge week doesn’t vanish in one go, but shrinks with every step.',
-      },
       said: 'What you hear from a developer: “I only merge when my feature is completely done, otherwise I break the trunk.”',
       recall: [
         {
-          q: 'A team of 6 developers has 90 working days per 3 weeks. Every 3 weeks merge conflicts cost 8 developer-days. What percentage of capacity is that, rounded to whole percent?',
+          q: 'A team of 10 developers has 200 working days per 4 weeks. Every 4 weeks merge conflicts cost 18 developer days. What percentage of the capacity is that, rounded to whole percent?',
           number: 9,
           tolerance: 0.6,
           unit: '%',
-          why: '8 / 90 = 0.089, so about 9% of capacity goes on merging.',
+          why: '18 / 200 = 0.09, so 9% of the capacity goes into merging.',
         },
         {
-          q: 'What does continuous integration (CI) mean?',
-          options: ['A server that builds the code whenever someone asks it to', 'Merging and testing all the work once per sprint', 'Everyone merges at least daily, with build and tests', 'Only the testers work in the trunk, the developers on their own branches'],
-          answer: 'Everyone merges at least daily, with build and tests',
+          q: 'A team says it does continuous integration. Which description really fits that way of working?',
+          options: [
+            'A server that builds the code whenever someone asks it to',
+            'At the end of the sprint, merge the branches and test',
+            'Merge into the trunk at least daily, with build and tests',
+            'The testers work in the trunk, the developers on their own branches',
+          ],
+          answer: 'Merge into the trunk at least daily, with build and tests',
           why: 'CI is a habit. Whoever has a CI server but works apart for weeks is not integrating continuously.',
         },
         {
-          q: 'Which sign belongs to trunk-based development according to DORA?',
-          options: ['Three or fewer active branches, merging at least daily', 'A short code freeze before each release, to be safe', 'Feature branches per feature, merged when the feature is done', 'A fixed integration week at the end of each month'],
+          q: 'A team wants to work towards the DORA signs of trunk-based development. Which sign belongs to it?',
+          options: [
+            'Three or fewer active branches, merging at least daily',
+            'A short code freeze before the release, to be safe',
+            'Feature branches per feature, merged when the feature is done',
+            'An integration phase of several days after the development phase',
+          ],
           answer: 'Three or fewer active branches, merging at least daily',
           why: 'DORA also names: no code freezes and no integration phases. Long branches and freezes go with lower performance.',
         },
         {
-          q: 'In Lean terms, what is a branch that stays apart for weeks?',
-          options: ['A buffer that protects the trunk from faults', 'Standard work, because everyone works apart that way', 'A poka-yoke that prevents wrong merges into the trunk', 'Work in progress that delivers nothing and hides faults'],
+          q: 'A developer works for weeks on their own branch and merges only at the end. What do you call that in Lean terms?',
+          options: [
+            'A buffer that protects the trunk from faults',
+            'Standard work, because everyone works apart that way',
+            'A poka-yoke that prevents wrong merges into the trunk',
+            'Work in progress that delivers nothing and hides faults',
+          ],
           answer: 'Work in progress that delivers nothing and hides faults',
           why: 'Like semi-finished goods on a rack: the work is done, but only pays off once it is merged and live.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Branch',
+              'A separate copy of the code to build without disturbing others',
+            ],
+            [
+              'Trunk (main)',
+              'The main line where everything comes together',
+            ],
+            [
+              'Merging',
+              'Bringing the work of a branch back into the trunk',
+            ],
+            [
+              'Merge conflict',
+              'Two people changed the same lines in different ways',
+            ],
+          ],
+          why: 'A branch is a side path, the trunk is the main road, merging brings the side path back to the main road, and a conflict arises when the same lines were changed in different ways.',
+        },
+        {
+          kind: 'all',
+          q: 'A team considers pull requests. What is true? Pick all the right answers.',
+          options: [
+            'The longer a pull request stays open, the fewer conflicts arise',
+            'A colleague reads the change before it may enter the trunk',
+            'It is good for quality, but waiting for a review can cost hours or days',
+            'A pull request makes merging daily unnecessary',
+            'Many teams keep pull requests small and review within a few hours',
+          ],
+          answers: [
+            'A colleague reads the change before it may enter the trunk',
+            'It is good for quality, but waiting for a review can cost hours or days',
+            'Many teams keep pull requests small and review within a few hours',
+          ],
+          why: 'Pull requests give quality but cost waiting time, so teams keep them small and quick. A pull request that stays open drifts away from the trunk, and it does not replace merging daily.',
         },
       ],
       situation: {
@@ -245,12 +649,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why merging daily is safer than after weeks, using the comparison with small batches.',
       terms: [
-        { term: 'Branch', def: 'Separate copy of the code in version control, on which someone can work without disturbing others.' },
-        { term: 'Trunk', def: 'The main line of the code where all work comes together, also called main.' },
-        { term: 'Merge conflict', def: 'Situation in which two people changed the same lines of code differently, so someone has to choose by hand what is right.' },
-        { term: 'Continuous integration', def: 'Habit in which everyone merges into the trunk at least daily, with build and automated tests on every merge.' },
-        { term: 'Trunk-based development', def: 'Way of working with branches of a day at most, three or fewer active branches and no code freezes.' },
-        { term: 'Code freeze', def: 'Period, often before a release, in which nobody may add new code.' },
+        {
+          term: 'Branch',
+          def: 'Separate copy of the code in version control, on which someone can work without disturbing others.',
+        },
+        {
+          term: 'Trunk',
+          def: 'The main line of the code where all work comes together, also called main.',
+        },
+        {
+          term: 'Merge conflict',
+          def: 'Situation in which two people changed the same lines of code differently, so someone has to choose by hand what is right.',
+        },
+        {
+          term: 'Continuous integration',
+          def: 'Habit in which everyone merges into the trunk at least daily, with build and automated tests on every merge.',
+        },
+        {
+          term: 'Trunk-based development',
+          def: 'Way of working with branches of a day at most, three or fewer active branches and no code freezes.',
+        },
+        {
+          term: 'Code freeze',
+          def: 'Period, often before a release, in which nobody may add new code.',
+        },
       ],
     },
     {
@@ -260,49 +682,189 @@ export default {
       pre: [
         {
           q: 'What is the difference between continuous delivery and continuous deployment?',
-          options: ['There is no difference, they are two names for the same thing', 'Delivery is about hardware, deployment about software', 'With deployment you only test, with delivery you really put it live too', 'With delivery a person decides on going live, with deployment not'],
+          options: [
+            'They are two names for the same way of working',
+            'Delivery is about hardware, deployment about software',
+            'With deployment it stays at testing, with delivery it also really goes live',
+            'With delivery a person decides on going live, with deployment not',
+          ],
           answer: 'With delivery a person decides on going live, with deployment not',
           why: 'The difference is the last step: in continuous delivery someone presses the button, in continuous deployment nobody does.',
         },
       ],
-      teach: [
-        'The CD in CI/CD has two meanings. Continuous delivery: every version that comes through the pipeline can go live at any moment, but a person chooses when. Continuous deployment: every version that passes all tests goes live by itself, without a button.\n\nThe book Continuous Delivery by Jez Humble and David Farley (2010) made the first idea popular. The core: going live is a boring routine, not a project.',
-        'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t change during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift change or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
-        'A second difference from office IT: in production, safety or food safety depends on software. In the pharmaceutical industry software must also be validated: demonstrably tested according to fixed rules, with documentation.\n\nThat does not mean automation is forbidden. A pipeline that records every test delivers exactly the evidence an auditor wants to see. Much validation work is manual work a pipeline can take over.',
-        'Within a team one rule applies: a broken build, a pipeline that shows red, takes priority over all other work. Nobody adds new code until it is green again.\n\nThat is Toyota’s andon cord in software: the line stops, the team swarms on the problem, and only when it is solved does work continue. A team that leaves a red pipeline for days is working without a safety net.',
-        'What experts argue about: how far to bring OT (operational technology: the systems that control machines and processes) into the same pipeline as IT. Some vendors offer version control and automated tests for PLC code; many factories still do it by hand with a USB stick.\n\nA sharp question: “If we find a fault in the line control tomorrow, how long until the fix is safely on the machine?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Delivery and deployment',
+          teach: [
+            'The CD in CI/CD has two meanings. Continuous delivery: every version that comes through the pipeline can go live at any moment, but a person chooses when. Continuous deployment: every version that passes all tests goes live by itself, without a button.\n\nThe book Continuous Delivery by Jez Humble and David Farley (2010) made the first idea popular. The core: going live is a boring routine, not a project.',
+          ],
+          why: [
+            'Everything before it is the same: building, testing and getting ready. The difference is who decides on going live, a person or the pipeline itself. Automating going live turns it into a boring routine.',
+          ],
+          simpler: [
+            'Think of a new-build house that is finished and inspected. With continuous delivery the agent hands over the key on a day the buyers choose. With continuous deployment the key drops into the letterbox by itself as soon as the inspection is done.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'window',
+          title: 'The maintenance window',
+          teach: [
+            'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t change during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift change or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
+          ],
+          why: [
+            'A machine that runs is making product. If the controls change in the middle of a run, quality or safety can be put at risk. A window puts the update at a moment when there is nothing to spoil.',
+          ],
+          simpler: [
+            'Think of a motorway being resurfaced: that happens at night or at the weekend, when traffic is light. The new layer is ready beforehand, but is only laid once the road is closed.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'valid',
+          title: 'Safety and validation',
+          teach: [
+            'A second difference from office IT: in production, safety or food safety depends on software. In the pharmaceutical industry software must also be validated: demonstrably tested according to fixed rules, with documentation.\n\nThat does not mean automation is forbidden. A pipeline that records every test delivers exactly the evidence an auditor wants to see. Much validation work is manual work a pipeline can take over.',
+          ],
+          why: [
+            'Where a fault harms people or product, you must be able to prove that you checked. A pipeline that records every test provides that proof by itself, whereas handwork makes mistakes and costs time.',
+          ],
+          simpler: [
+            'Think of a restaurant that keeps the cold-room temperature on record for the food inspection. If a sensor writes those readings down by itself, you have the proof without extra work and without anybody forgetting a line.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'broken',
+          title: 'A broken build comes first',
+          teach: [
+            'Within a team one rule applies: a broken build, a pipeline that shows red, takes priority over all other work. Nobody adds new code until it is green again.\n\nThat is Toyota’s andon cord in software: the line stops, the team swarms on the problem, and only when it is solved does work continue. A team that leaves a red pipeline for days is working without a safety net.',
+          ],
+          why: [
+            'A red pipeline means nobody knows any longer whether new code works. If you keep building on it, faults pile up on top of the old ones. Stopping and fixing together keeps the fault small.',
+          ],
+          simpler: [
+            'Think of a leak in a camping tent. If you toss more stuff in and wait until tomorrow, everything is wet. If you patch the leak at once, the damage stays small.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'ot',
+          title: 'OT in the same pipeline?',
+          teach: [
+            'What experts argue about: how far to bring OT (operational technology: the systems that control machines and processes) into the same pipeline as IT. Some vendors offer version control and automated tests for PLC code; many factories still do it by hand with a USB stick.\n\nA sharp question: “If we find a fault in the line control tomorrow, how long until the fix is safely on the machine?”',
+          ],
+          why: [
+            'OT drives real machines, where an update has to be handled more carefully than in an office. But without version control and tests nobody knows exactly which code is on the machine, and that makes every repair slower.',
+          ],
+          simpler: [
+            'Think of an old lorry that has been patched by different mechanics over the years, with no service book. If it breaks down, nobody knows which parts are in it and the repair takes long. With a book you know at once.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A soft-drinks plant has three kinds of software. The question per kind: continuous deployment, continuous delivery or manual with a fixed window?\n\nKind 1, the dashboard showing OEE (Overall Equipment Effectiveness, how well a line uses its time) in the canteen. If it goes wrong for an hour, nothing stops. Advice: continuous deployment, every approved version goes live by itself.\n\nKind 2, the MES that sends orders to the lines. A fault can stop production. Advice: continuous delivery, the version waits tested and goes live in an agreed window at the shift change, with someone from production present.',
+            ask: 'Kind 3 is the PLC code of the filling machine, which controls fill height and the dosing pump. What do you advise?',
+            reveal: 'No continuous deployment. Update only in a planned maintenance window during a stop, after a test on a simulation or test rig, with a recorded version you can restore, and a check with production before the line restarts. Version control and automated checks do help here: you know exactly which code is on the machine. The pace is lower because a fault here touches product quality or safety.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A soft-drinks plant has three kinds of software. The question per kind: continuous deployment, continuous delivery or manual with a fixed window?\n\nKind 1, the dashboard showing OEE (Overall Equipment Effectiveness, how well a line uses its time) in the canteen. If it goes wrong for an hour, nothing stops. Advice: continuous deployment, every approved version goes live by itself.\n\nKind 2, the MES that sends orders to the lines. A fault can stop production. Advice: continuous delivery, the version waits tested and goes live in an agreed window at the shift change, with someone from production present.',
-        ask: 'Kind 3 is the PLC code of the filling machine, which controls fill height and the dosing pump. What do you advise?',
-        reveal: 'No continuous deployment. Update only in a planned maintenance window during a stop, after a test on a simulation or test rig, with a recorded version you can restore, and a check with production before the line restarts. Version control and automated checks do help here: you know exactly which code is on the machine. The pace is lower because a fault here touches product quality or safety.',
-      },
       said: 'What you hear from an OT engineer: “Here a PLC update goes to the machine on a laptop, and the latest version is on Henk’s USB stick.”',
       recall: [
         {
-          q: 'What does continuous deployment mean?',
-          options: ['Every version can go live, but a person picks the moment', 'Every version that passes all tests goes live by itself', 'Every version goes live in a fixed monthly window', 'Every version is built automatically, going live is manual'],
+          q: 'A colleague says you do continuous deployment. What happens to a version that passes all tests?',
+          options: [
+            'Every version can go live, but a person picks the moment',
+            'Every version that passes all tests goes live by itself',
+            'Every version goes live in a fixed monthly window',
+            'Every version is built automatically, going live is manual',
+          ],
           answer: 'Every version that passes all tests goes live by itself',
           why: 'In continuous delivery the version is ready and a person chooses the moment; in continuous deployment there is no button.',
         },
         {
-          q: 'Why does continuous deployment rarely suit a machine’s PLC code?',
-          options: ['PLC code is so small that automating doesn’t pay', 'PLCs technically cannot be linked to version control or a pipeline', 'A change in the middle of a run can affect quality or safety', 'PLC code hardly ever changes, so it isn’t needed'],
+          q: 'A factory puts office software live automatically, but not the PLC code of a machine. Why does continuous deployment rarely fit that PLC code?',
+          options: [
+            'PLC code is so small that automating doesn’t pay',
+            'PLCs technically cannot be linked to version control or a pipeline',
+            'A change in the middle of a run can affect quality or safety',
+            'PLC code hardly ever changes, so it isn’t needed',
+          ],
           answer: 'A change in the middle of a run can affect quality or safety',
           why: 'That is why you update OT at a planned stop or shift change. Continuous delivery, having the version tested and ready, is still possible.',
         },
         {
-          q: 'What does a team do when the build is broken, by the common rule?',
-          options: ['Make the build green again first, only then new code', 'Carry on with new features and fix the build on Friday', 'Switch off the failing test for now so work continues', 'Ignore the build as long as the change is not in production'],
+          q: 'A team’s pipeline has been red since this morning and new work is ready. What does the team do by the common rule?',
+          options: [
+            'Make the build green again first, only then new code',
+            'Carry on with new features and fix the build on Friday',
+            'Switch off the failing test for now so work continues',
+            'Leave the build alone as long as the change is not in production',
+          ],
           answer: 'Make the build green again first, only then new code',
           why: 'Like pulling the andon cord: the line stops until the problem is solved, so faults don’t pile up.',
         },
         {
           q: 'How does a pipeline help with software that must be validated, as in the pharmaceutical industry?',
-          options: ['It makes validation unnecessary, since everything is automatic', 'It records every test and version as evidence for the auditor', 'It may not be used in pharma', 'It replaces the quality department in approving'],
+          options: [
+            'It makes validation unnecessary, since everything is automatic',
+            'It records every test and version as evidence for the auditor',
+            'It is not permitted in the pharmaceutical industry',
+            'It replaces the quality department in the validation',
+          ],
           answer: 'It records every test and version as evidence for the auditor',
           why: 'Validation asks for demonstrable testing with documentation. A pipeline delivers that automatically, where manual work makes errors.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is.',
+          pairs: [
+            [
+              'Continuous delivery',
+              'Every version can go live, a person chooses when',
+            ],
+            [
+              'Maintenance window',
+              'An agreed moment, at a shift change or planned stop, when an update is allowed',
+            ],
+            [
+              'Broken build',
+              'A red pipeline that takes priority over other work',
+            ],
+            [
+              'Validation',
+              'Demonstrable testing under fixed rules, with documentation',
+            ],
+          ],
+          why: 'Delivery means being ready with a person who chooses, a window fixes the moment, a broken build comes before other work, and validation asks for proof you can show.',
+        },
+        {
+          kind: 'all',
+          q: 'A factory wants to update the PLC code of a filling machine. What belongs to a good approach? Pick all the right answers.',
+          options: [
+            'Update in the middle of a production run, because a PLC can take changes while it runs',
+            'Update in an agreed maintenance window, for example at a shift change or planned stop',
+            'Put the version live without a button as soon as the tests pass',
+            'Have the new version tested and ready when the window starts',
+            'Test after the update is on the machine, not before',
+          ],
+          answers: [
+            'Update in an agreed maintenance window, for example at a shift change or planned stop',
+            'Have the new version tested and ready when the window starts',
+          ],
+          why: 'A window and a tested version standing ready belong to continuous delivery for machine software. Updating mid-run touches quality and safety, and testing afterwards is too late.',
         },
       ],
       situation: {
@@ -329,25 +891,53 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why in a factory you don’t treat all software the same way in the pipeline.',
       terms: [
-        { term: 'Continuous delivery', def: 'Every version from the pipeline can go live at any moment; a person chooses when.' },
-        { term: 'Continuous deployment', def: 'Every version that passes all tests goes live by itself, without a human step.' },
-        { term: 'Maintenance window', def: 'Agreed moment, such as a planned stop or shift change, when an update may be carried out.' },
-        { term: 'Broken build', def: 'A pipeline that shows red. By the common rule, fixing it comes before all other work.' },
-        { term: 'OT', def: 'Operational technology: the systems that control machines and processes, such as PLCs and SCADA.' },
+        {
+          term: 'Continuous delivery',
+          def: 'Every version from the pipeline can go live at any moment; a person chooses when.',
+        },
+        {
+          term: 'Continuous deployment',
+          def: 'Every version that passes all tests goes live by itself, without a human step.',
+        },
+        {
+          term: 'Maintenance window',
+          def: 'Agreed moment, such as a planned stop or shift change, when an update may be carried out.',
+        },
+        {
+          term: 'Broken build',
+          def: 'A pipeline that shows red. By the common rule, fixing it comes before all other work.',
+        },
+        {
+          term: 'OT',
+          def: 'Operational technology: the systems that control machines and processes, such as PLCs and SCADA.',
+        },
       ],
     },
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA measures four keys: deployment frequency and lead time for speed, change fail rate and recovery time for stability, and the best teams have both.',
       pictures: [
-        { id: 'pm.devops.fourkeys.keys', after: 3, alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.' },
-        { id: 'pm.devops.fourkeys.plant', after: 'example', alt: 'The four numbers of a confectionery plant: 2 deployments a week, 6 working days lead time, 25% fail rate and recovery after 1 and 3 hours.' },
+        {
+          id: 'pm.devops.fourkeys.keys',
+          after: 3,
+          alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.',
+        },
+        {
+          id: 'pm.devops.fourkeys.plant',
+          after: 'example',
+          alt: 'The four numbers of a confectionery plant: 2 deployments a week, 6 working days lead time, 25% fail rate and recovery after 1 and 3 hours.',
+        },
       ],
       title: 'DORA: the four key metrics',
       pre: [
         {
           q: 'An IT manager says: “If we deliver faster, more will go wrong.” What did the DORA research find about speed and stability?',
-          options: ['Speed usually comes at the cost of stability', 'Stability only comes when a team first slows down for a while', 'The best teams are fast and stable, the two often go together', 'There is no link: each team picks its own balance'],
+          options: [
+            'Speed usually comes at the cost of stability',
+            'Stability only comes when a team first slows down for a while',
+            'The best teams are fast and stable, the two often go together',
+            'There is no link: each team picks its own balance',
+          ],
           answer: 'The best teams are fast and stable, the two often go together',
           why: 'One of DORA’s best-known findings: teams that deliver often and in small steps also have fewer and shorter outages.',
         },
@@ -374,19 +964,34 @@ export default {
         },
         {
           q: 'What does change lead time measure according to DORA?',
-          options: ['The time from the first idea until the change runs in production', 'The time from commit until the change runs in production', 'The time a change sits in the test environment', 'The time from a report until the outage is solved'],
+          options: [
+            'The time from the first idea until the change runs in production',
+            'The time from commit until the change runs in production',
+            'The time a change sits in the test environment',
+            'The time from a report until the outage is solved',
+          ],
           answer: 'The time from commit until the change runs in production',
           why: 'DORA starts at the commit, because the team controls that part of the chain itself.',
         },
         {
           q: 'Which two DORA metrics are about stability?',
-          options: ['Deployment frequency and change lead time', 'Change fail rate and failed deployment recovery time', 'Number of automated tests and share of successful builds', 'Availability and number of reports per month'],
+          options: [
+            'Deployment frequency and change lead time',
+            'Change fail rate and failed deployment recovery time',
+            'Number of automated tests and share of successful builds',
+            'Availability and number of reports per month',
+          ],
           answer: 'Change fail rate and failed deployment recovery time',
           why: 'Deployment frequency and lead time are about speed; fail rate and recovery time about how well it goes.',
         },
         {
           q: 'What is, according to DORA, the relationship between speed and stability?',
-          options: ['You have to choose: whoever goes faster delivers less stably', 'Build stability first, speed can only come after', 'Speed only helps small teams, not large ones', 'In the best teams they go together'],
+          options: [
+            'You have to choose: whoever goes faster delivers less stably',
+            'Build stability first, speed can only come after',
+            'Speed only helps small teams, not large ones',
+            'In the best teams they go together',
+          ],
           answer: 'In the best teams they go together',
           why: 'Small, frequent changes are easier to test and roll back, so fast and stable reinforce each other.',
         },
@@ -415,12 +1020,30 @@ export default {
       },
       sayIt: 'Name the four DORA key metrics in 60 seconds and say for each what it measures.',
       terms: [
-        { term: 'DORA', def: 'DevOps Research and Assessment: research programme that since 2014 measures yearly how well IT teams deliver software. Part of Google Cloud since 2018.' },
-        { term: 'Deployment frequency', def: 'How often a team puts a new version into production, per day, week or month.' },
-        { term: 'Change lead time', def: 'The time from a commit until that change runs in production.' },
-        { term: 'Change fail rate', def: 'The share of deployments that need immediate intervention, such as a rollback or urgent fix.' },
-        { term: 'Failed deployment recovery time', def: 'How long it takes to recover from a deployment that went wrong. Called MTTR until 2023.' },
-        { term: 'Production', def: 'The real systems that users and the factory use, as opposed to test and development environments.' },
+        {
+          term: 'DORA',
+          def: 'DevOps Research and Assessment: research programme that since 2014 measures yearly how well IT teams deliver software. Part of Google Cloud since 2018.',
+        },
+        {
+          term: 'Deployment frequency',
+          def: 'How often a team puts a new version into production, per day, week or month.',
+        },
+        {
+          term: 'Change lead time',
+          def: 'The time from a commit until that change runs in production.',
+        },
+        {
+          term: 'Change fail rate',
+          def: 'The share of deployments that need immediate intervention, such as a rollback or urgent fix.',
+        },
+        {
+          term: 'Failed deployment recovery time',
+          def: 'How long it takes to recover from a deployment that went wrong. Called MTTR until 2023.',
+        },
+        {
+          term: 'Production',
+          def: 'The real systems that users and the factory use, as opposed to test and development environments.',
+        },
       ],
     },
     {
@@ -430,7 +1053,12 @@ export default {
       pre: [
         {
           q: 'Five changes have a lead time of 2 hours, 5 hours, 1 day, 3 days and 12 days. Which number best describes a typical change?',
-          options: ['The average, just over 3 days', 'The longest, 12 days', 'The shortest, 2 hours', 'The median, 1 day'],
+          options: [
+            'The average, just over 3 days',
+            'The longest, 12 days',
+            'The shortest, 2 hours',
+            'The median, 1 day',
+          ],
           answer: 'The median, 1 day',
           why: 'One outlier of 12 days pulls the average up. The median, the middle number, shows what is typical.',
         },
@@ -457,19 +1085,34 @@ export default {
         },
         {
           q: 'Why do you prefer the median to the average for lead times?',
-          options: ['The median always comes out lower, which looks better', 'The average needs more calculation in most tools and dashboards', 'An outlier pulls the average up, the median hardly moves', 'DORA prescribes the median in its definitions'],
+          options: [
+            'The median always comes out lower, which looks better',
+            'The average needs more calculation in most tools and dashboards',
+            'An outlier pulls the average up, the median hardly moves',
+            'DORA prescribes the median in its definitions',
+          ],
           answer: 'An outlier pulls the average up, the median hardly moves',
           why: 'Lead times often have a few extreme values. The median shows what is typical.',
         },
         {
           q: 'What does deployment rework rate, the metric DORA added in 2024, measure?',
-          options: ['The share of code rewritten within a month', 'The share of unplanned deployments to fix an incident', 'The share of tests that had to be re-run after a fault', 'The share of hours developers spend on old work'],
+          options: [
+            'The share of code rewritten within a month',
+            'The share of unplanned deployments to fix an incident',
+            'The share of tests that had to be re-run after a fault',
+            'The share of hours developers spend on old work',
+          ],
           answer: 'The share of unplanned deployments to fix an incident',
           why: 'It counts the deployments that bring no new value but repair a fault in production.',
         },
         {
           q: 'A manager wants to compare developers on their number of deployments. What is the risk?',
-          options: ['They start doing small fake deployments to push the number up', 'The pipeline gets overloaded by too many deployments', 'Developers write fewer tests to save time', 'Little changes, because counting deployments is objective'],
+          options: [
+            'They start doing small fake deployments to push the number up',
+            'The pipeline gets overloaded by too many deployments',
+            'Developers write fewer tests to save time',
+            'Little changes, because counting deployments is objective',
+          ],
           answer: 'They start doing small fake deployments to push the number up',
           why: 'DORA measures teams and their way of working. Measuring per person invites games with the numbers.',
         },
@@ -498,11 +1141,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why you use the median for lead time and not the average, with an example.',
       terms: [
-        { term: 'Median', def: 'The middle number when you put all values in order. Less sensitive to outliers than the average.' },
-        { term: 'Spread', def: 'How far apart the values are. A lot of spread means less predictable.' },
-        { term: 'Deployment rework rate', def: 'The share of deployments that were not planned but needed to fix an incident in production. DORA metric since 2024.' },
-        { term: 'Throughput', def: 'In DORA: how many changes move through the system; deployment frequency, lead time and recovery time.' },
-        { term: 'Instability', def: 'In DORA: how well deployments go; change fail rate and rework rate.' },
+        {
+          term: 'Median',
+          def: 'The middle number when you put all values in order. Less sensitive to outliers than the average.',
+        },
+        {
+          term: 'Spread',
+          def: 'How far apart the values are. A lot of spread means less predictable.',
+        },
+        {
+          term: 'Deployment rework rate',
+          def: 'The share of deployments that were not planned but needed to fix an incident in production. DORA metric since 2024.',
+        },
+        {
+          term: 'Throughput',
+          def: 'In DORA: how many changes move through the system; deployment frequency, lead time and recovery time.',
+        },
+        {
+          term: 'Instability',
+          def: 'In DORA: how well deployments go; change fail rate and rework rate.',
+        },
       ],
     },
     {
@@ -512,7 +1170,12 @@ export default {
       pre: [
         {
           q: 'How does DORA mainly collect the numbers for the State of DevOps reports?',
-          options: ['By reading companies’ pipelines directly', 'With on-site audits at a sample of companies', 'From annual reports and public data of large technology companies', 'With a survey of thousands of IT professionals'],
+          options: [
+            'By reading companies’ pipelines directly',
+            'With on-site audits at a sample of companies',
+            'From annual reports and public data of large technology companies',
+            'With a survey of thousands of IT professionals',
+          ],
           answer: 'With a survey of thousands of IT professionals',
           why: 'People estimate their own numbers. That makes the reports broad, but the figures are estimates, not measurements.',
         },
@@ -534,25 +1197,45 @@ export default {
       recall: [
         {
           q: 'According to the 2023 DORA report: roughly which change fail rate belonged to the elite group?',
-          options: ['Around 15%', 'Around 5%', 'Around 25%', 'Exactly 0%'],
+          options: [
+            'Around 15%',
+            'Around 5%',
+            'Around 25%',
+            'Exactly 0%',
+          ],
           answer: 'Around 5%',
           why: 'In 2023: elite around 5%, the lowest group at 64%. The thresholds shift per year, so always name the year.',
         },
         {
           q: 'Why do you always name the year with a DORA benchmark?',
-          options: ['Because the groups come from that year and the thresholds shift', 'Because DORA invents new metrics every year and drops the old ones', 'Because older figures were always stricter', 'Because otherwise the reports may not be quoted'],
+          options: [
+            'Because the groups come from that year and the thresholds shift',
+            'Because DORA invents new metrics every year and drops the old ones',
+            'Because older figures were always stricter',
+            'Because otherwise the reports may not be quoted',
+          ],
           answer: 'Because the groups come from that year and the thresholds shift',
           why: 'In 2022 there was not even an elite group. In 2025 DORA worked with seven team profiles instead of four groups.',
         },
         {
           q: 'What is the main limitation of the DORA benchmark figures?',
-          options: ['They only cover large companies in the United States and Asia', 'They come from a survey: mostly software teams estimate themselves', 'They are based on fewer than a hundred teams', 'They only measure speed and nothing about stability'],
+          options: [
+            'They only cover large companies in the United States and Asia',
+            'They come from a survey: mostly software teams estimate themselves',
+            'They are based on fewer than a hundred teams',
+            'They only measure speed and nothing about stability',
+          ],
           answer: 'They come from a survey: mostly software teams estimate themselves',
           why: 'That makes them a direction, not a yardstick. An OT team in a factory is in a different context.',
         },
         {
           q: 'What does DORA itself now say about reliability?',
-          options: ['That it is the most important of the delivery metrics', 'That it measures exactly the same as the failed deployment recovery time', 'That it is more an operational measure than a delivery measure', 'That it has not been measured since 2021'],
+          options: [
+            'That it is the most important of the delivery metrics',
+            'That it measures exactly the same as the failed deployment recovery time',
+            'That it is more an operational measure than a delivery measure',
+            'That it has not been measured since 2021',
+          ],
           answer: 'That it is more an operational measure than a delivery measure',
           why: 'The 2021 report called it a fifth metric; DORA corrected that later. A team can deliver fast with a stalling service.',
         },
@@ -581,11 +1264,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what the elite group in the 2023 DORA report meant, and why you use those figures carefully.',
       terms: [
-        { term: 'State of DevOps report', def: 'Yearly DORA report based on a survey of IT professionals. In 2025 it was called State of AI-assisted Software Development.' },
-        { term: 'Performance cluster', def: 'Group of teams with similar scores (low, medium, high, elite), determined anew each year from the answers.' },
-        { term: 'Elite', def: 'The best-performing DORA group. In 2023 about 18% of participants; in 2022 the group was not found.' },
-        { term: 'Reliability', def: 'Whether a service does what users expect: available, fast enough and scalable. According to DORA more an operational measure.' },
-        { term: 'Team profile', def: 'One of the seven types of team in the 2025 DORA report, which replaced the four performance groups.' },
+        {
+          term: 'State of DevOps report',
+          def: 'Yearly DORA report based on a survey of IT professionals. In 2025 it was called State of AI-assisted Software Development.',
+        },
+        {
+          term: 'Performance cluster',
+          def: 'Group of teams with similar scores (low, medium, high, elite), determined anew each year from the answers.',
+        },
+        {
+          term: 'Elite',
+          def: 'The best-performing DORA group. In 2023 about 18% of participants; in 2022 the group was not found.',
+        },
+        {
+          term: 'Reliability',
+          def: 'Whether a service does what users expect: available, fast enough and scalable. According to DORA more an operational measure.',
+        },
+        {
+          term: 'Team profile',
+          def: 'One of the seven types of team in the 2025 DORA report, which replaced the four performance groups.',
+        },
       ],
     },
     {
@@ -595,7 +1293,12 @@ export default {
       pre: [
         {
           q: 'A director ties IT’s bonus to “at least 50 deployments a month”. What is likely to happen?',
-          options: ['The team cuts work into meaningless pieces to hit it', 'The team will work better by itself thanks to the incentive', 'The fail rate drops, because each piece is smaller', 'Little changes, because the team already deploys nearly that often'],
+          options: [
+            'The team cuts work into meaningless pieces to hit it',
+            'The team will work better by itself thanks to the incentive',
+            'The fail rate drops, because each piece is smaller',
+            'Little changes, because the team already deploys nearly that often',
+          ],
           answer: 'The team cuts work into meaningless pieces to hit it',
           why: 'Once a measure becomes a target with a reward, people hit the number instead of the goal behind it.',
         },
@@ -624,19 +1327,34 @@ export default {
         },
         {
           q: 'What does DORA call capabilities?',
-          options: ['The four or five metrics DORA reports every year', 'Practices such as test automation that improve the metrics', 'The groups low, medium, high and elite', 'The skills a developer needs to get a job'],
+          options: [
+            'The four or five metrics DORA reports every year',
+            'Practices such as test automation that improve the metrics',
+            'The groups low, medium, high and elite',
+            'The skills a developer needs to get a job',
+          ],
           answer: 'Practices such as test automation that improve the metrics',
           why: 'The metrics are the outcome; the capabilities are what you work on.',
         },
         {
           q: 'What is the J-curve in an improvement?',
-          options: ['The numbers improve at once and then level off', 'The numbers drop for good if you want too much at once', 'The numbers first get worse, then better', 'The costs rise first and never fall again'],
+          options: [
+            'The numbers improve at once and then level off',
+            'The numbers drop for good if you want too much at once',
+            'The numbers first get worse, then better',
+            'The costs rise first and never fall again',
+          ],
           answer: 'The numbers first get worse, then better',
           why: 'Whoever stops in the dip misses the improvement. That matters for a board’s expectations.',
         },
         {
           q: 'Deployment frequency rises from 2 to 12 a month, and the change fail rate rises from 5% to 20%. What is your conclusion?',
-          options: ['Strong improvement, because deploying more often is the goal', 'Fine, a higher fail rate comes with deploying more often', 'Not enough yet, frequency must first go up further', 'Nothing gained: more deployments, but much more goes wrong'],
+          options: [
+            'Strong improvement, because deploying more often is the goal',
+            'Fine, a higher fail rate comes with deploying more often',
+            'Not enough yet, frequency must first go up further',
+            'Nothing gained: more deployments, but much more goes wrong',
+          ],
           answer: 'Nothing gained: more deployments, but much more goes wrong',
           why: 'That is why you look at all metrics together. One number improving while another worsens is no progress.',
         },
@@ -665,10 +1383,22 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why you don’t tie DORA numbers to a bonus, with an example of gaming.',
       terms: [
-        { term: 'Capability', def: 'In DORA: a practice or skill, such as test automation or trunk-based development, that improves the metrics.' },
-        { term: 'Gaming a metric', def: 'Hitting the number without anything really improving, for example by cutting work into fake pieces.' },
-        { term: 'Local optimisation', def: 'Making one step faster while the whole chain doesn’t get faster, because the work waits elsewhere.' },
-        { term: 'J-curve', def: 'Pattern in a change: the numbers first get worse while the team learns, and only then better.' },
+        {
+          term: 'Capability',
+          def: 'In DORA: a practice or skill, such as test automation or trunk-based development, that improves the metrics.',
+        },
+        {
+          term: 'Gaming a metric',
+          def: 'Hitting the number without anything really improving, for example by cutting work into fake pieces.',
+        },
+        {
+          term: 'Local optimisation',
+          def: 'Making one step faster while the whole chain doesn’t get faster, because the work waits elsewhere.',
+        },
+        {
+          term: 'J-curve',
+          def: 'Pattern in a change: the numbers first get worse while the team learns, and only then better.',
+        },
       ],
     },
     {
@@ -678,7 +1408,12 @@ export default {
       pre: [
         {
           q: 'A new version of the label software worked perfectly on the developer’s laptop, but fails in the factory. What is the most likely cause?',
-          options: ['The developer sent the wrong version', 'The software is too heavy for the older computers in the factory hall', 'Laptop and factory are set up differently, such as printer or database', 'The operators use the software in a different way'],
+          options: [
+            'The developer sent the wrong version',
+            'The software is too heavy for the older computers in the factory hall',
+            'Laptop and factory are set up differently, such as printer or database',
+            'The operators use the software in a different way',
+          ],
           answer: 'Laptop and factory are set up differently, such as printer or database',
           why: 'That is why environments exist: in-between steps that look more and more like the real situation, so differences show up early.',
         },
@@ -698,25 +1433,45 @@ export default {
       recall: [
         {
           q: 'What does the acronym DTAP stand for?',
-          options: ['Design, test, analysis, production', 'Development, training, acceptance, production', 'Development, test, audit, planning', 'Development, test, acceptance, production'],
+          options: [
+            'Design, test, analysis, production',
+            'Development, training, acceptance, production',
+            'Development, test, audit, planning',
+            'Development, test, acceptance, production',
+          ],
           answer: 'Development, test, acceptance, production',
           why: 'Each step looks more like the real situation.',
         },
         {
           q: 'What is the purpose of the acceptance environment?',
-          options: ['Users check on a copy of production whether it is right', 'Developers try out new ideas there', 'The automated unit tests run there on every commit by a developer', 'Old versions are kept there for a rollback'],
+          options: [
+            'Users check on a copy of production whether it is right',
+            'Developers try out new ideas there',
+            'The automated unit tests run there on every commit by a developer',
+            'Old versions are kept there for a rollback',
+          ],
           answer: 'Users check on a copy of production whether it is right',
           why: 'The more faithful the copy, the more an approval on acceptance says about what happens in production.',
         },
         {
           q: 'What is configuration?',
-          options: ['The code of the software itself', 'Settings outside the code, such as database or printer', 'The contract with the supplier about the service and the price', 'The manual for the users on the floor'],
+          options: [
+            'The code of the software itself',
+            'Settings outside the code, such as database or printer',
+            'The contract with the supplier about the service and the price',
+            'The manual for the users on the floor',
+          ],
           answer: 'Settings outside the code, such as database or printer',
           why: 'The same code can be set up differently in each environment. Many faults are in configuration, not code.',
         },
         {
           q: 'Why is a full copy of production often hard in a factory?',
-          options: ['Real machines and PLCs exist only once, a copy is expensive', 'Factory software cannot be copied', 'The GDPR forbids copies of production data', 'Production changes too often to keep a copy up to date'],
+          options: [
+            'Real machines and PLCs exist only once, a copy is expensive',
+            'Factory software cannot be copied',
+            'The GDPR forbids copies of production data',
+            'Production changes too often to keep a copy up to date',
+          ],
           answer: 'Real machines and PLCs exist only once, a copy is expensive',
           why: 'That is why you work with simulations, a test rig or testing during a planned stop.',
         },
@@ -745,11 +1500,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds to a shift leader what DTAP is and why he is asked to test on acceptance.',
       terms: [
-        { term: 'Environment', def: 'Complete set-up on which software runs: servers, database, links and settings.' },
-        { term: 'DTAP', def: 'Development, test, acceptance, production: the series of environments software goes through.' },
-        { term: 'Test environment', def: 'Environment where automated tests run and testers check whether the parts work together.' },
-        { term: 'Acceptance environment', def: 'As faithful a copy of production as possible, where users approve the software.' },
-        { term: 'Configuration', def: 'Settings that are not in the code, such as database address, printer or passwords.' },
+        {
+          term: 'Environment',
+          def: 'Complete set-up on which software runs: servers, database, links and settings.',
+        },
+        {
+          term: 'DTAP',
+          def: 'Development, test, acceptance, production: the series of environments software goes through.',
+        },
+        {
+          term: 'Test environment',
+          def: 'Environment where automated tests run and testers check whether the parts work together.',
+        },
+        {
+          term: 'Acceptance environment',
+          def: 'As faithful a copy of production as possible, where users approve the software.',
+        },
+        {
+          term: 'Configuration',
+          def: 'Settings that are not in the code, such as database address, printer or passwords.',
+        },
       ],
     },
     {
@@ -759,7 +1529,12 @@ export default {
       pre: [
         {
           q: 'A team puts new code into production on Monday, but users only see the new feature on Friday. How is that possible?',
-          options: ['The installation takes four days before all servers are ready', 'The feature is off with a switch and goes on on Friday', 'The users must first follow a training', 'The servers only process the update at the weekend'],
+          options: [
+            'The installation takes four days before all servers are ready',
+            'The feature is off with a switch and goes on on Friday',
+            'The users must first follow a training',
+            'The servers only process the update at the weekend',
+          ],
           answer: 'The feature is off with a switch and goes on on Friday',
           why: 'Installing and making visible are two separate steps. With a switch you choose yourself when users see something.',
         },
@@ -786,19 +1561,34 @@ export default {
         },
         {
           q: 'What is the difference between a deploy and a release?',
-          options: ['A release is installing, a deploy is switching on for users', 'They mean the same, only the department differs', 'A deploy is installing, a release is switching on for users', 'A deploy is for servers, a release for apps'],
+          options: [
+            'A release is installing, a deploy is switching on for users',
+            'They mean the same, only the department differs',
+            'A deploy is installing, a release is switching on for users',
+            'A deploy is for servers, a release for apps',
+          ],
           answer: 'A deploy is installing, a release is switching on for users',
           why: 'By separating the two, with feature flags, IT can deploy often while the business chooses when to release.',
         },
         {
           q: 'What does a dark launch do?',
-          options: ['New code runs on real data, without the result being visible', 'New code is installed at night, when nobody in the factory is working', 'A new feature goes live without announcing it to users', 'The old version keeps running hidden as a reserve'],
+          options: [
+            'New code runs on real data, without the result being visible',
+            'New code is installed at night, when nobody in the factory is working',
+            'A new feature goes live without announcing it to users',
+            'The old version keeps running hidden as a reserve',
+          ],
           answer: 'New code runs on real data, without the result being visible',
           why: 'That way you compare, for example, a new calculation with the old one, without users relying on it.',
         },
         {
           q: 'Which kind of flag deliberately stays in the code for a long time?',
-          options: ['A release flag, until the next major version of the software', 'An ops flag, as an emergency button for problems', 'A test flag, so testers can always choose', 'None, every flag should go within a week'],
+          options: [
+            'A release flag, until the next major version of the software',
+            'An ops flag, as an emergency button for problems',
+            'A test flag, so testers can always choose',
+            'None, every flag should go within a week',
+          ],
           answer: 'An ops flag, as an emergency button for problems',
           why: 'Release flags are temporary and should go once the feature is on for everyone.',
         },
@@ -827,11 +1617,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between a deploy and a release, with a feature flag as an example.',
       terms: [
-        { term: 'Deploy', def: 'The technical installation of a new version in an environment.' },
-        { term: 'Release', def: 'The moment users can really use a new feature.' },
-        { term: 'Feature flag', def: 'Switch in the software that turns a feature on or off without a new deploy, also for part of the users.' },
-        { term: 'Dark launch', def: 'New code already runs in production on real data, but the result is not shown yet.' },
-        { term: 'Ops flag', def: 'Permanent switch that acts as an emergency button to turn off a heavy feature when problems arise.' },
+        {
+          term: 'Deploy',
+          def: 'The technical installation of a new version in an environment.',
+        },
+        {
+          term: 'Release',
+          def: 'The moment users can really use a new feature.',
+        },
+        {
+          term: 'Feature flag',
+          def: 'Switch in the software that turns a feature on or off without a new deploy, also for part of the users.',
+        },
+        {
+          term: 'Dark launch',
+          def: 'New code already runs in production on real data, but the result is not shown yet.',
+        },
+        {
+          term: 'Ops flag',
+          def: 'Permanent switch that acts as an emergency button to turn off a heavy feature when problems arise.',
+        },
       ],
     },
     {
@@ -841,7 +1646,12 @@ export default {
       pre: [
         {
           q: 'A team first switches a new version on for 5% of users, watches error reports for an hour, and then continues. What is that called?',
-          options: ['A dark launch', 'A rolling update', 'A canary release', 'A blue-green deployment'],
+          options: [
+            'A dark launch',
+            'A rolling update',
+            'A canary release',
+            'A blue-green deployment',
+          ],
           answer: 'A canary release',
           why: 'Named after the canary miners took down as an early warning. A small group notices first.',
         },
@@ -870,19 +1680,34 @@ export default {
         },
         {
           q: 'What is the biggest advantage of blue-green deployment?',
-          options: ['You need only one production environment', 'The database doesn’t have to change along', 'You need fewer automated tests for the new version', 'You can switch back to the old environment in seconds'],
+          options: [
+            'You need only one production environment',
+            'The database doesn’t have to change along',
+            'You need fewer automated tests for the new version',
+            'You can switch back to the old environment in seconds',
+          ],
           answer: 'You can switch back to the old environment in seconds',
           why: 'The old version is still running on blue. The downside is double hardware, and the database stays tricky.',
         },
         {
           q: 'What is the blast radius of an update?',
-          options: ['How many servers get the update at the same time', 'How many users, lines or orders a fault hits', 'How long the deploy takes from start to end', 'How many lines of code were changed or added in the update'],
+          options: [
+            'How many servers get the update at the same time',
+            'How many users, lines or orders a fault hits',
+            'How long the deploy takes from start to end',
+            'How many lines of code were changed or added in the update',
+          ],
           answer: 'How many users, lines or orders a fault hits',
           why: 'Every strategy tries to keep that radius small: a small group, one line, or a fast way back.',
         },
         {
           q: 'Why does a canary release work badly for an MES with 30 users?',
-          options: ['MES software can only run one version at a time', 'With so few users canary is too expensive', 'Canary only works for phone apps and websites', 'At 5% there are too few users to see anything'],
+          options: [
+            'MES software can only run one version at a time',
+            'With so few users canary is too expensive',
+            'Canary only works for phone apps and websites',
+            'At 5% there are too few users to see anything',
+          ],
           answer: 'At 5% there are too few users to see anything',
           why: '5% of 30 is one and a half people. Rolling out per line or per shift then gives more information.',
         },
@@ -911,11 +1736,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between blue-green, canary and rolling, and when you choose which.',
       terms: [
-        { term: 'Blast radius', def: 'How many users, lines or orders a fault hits if an update goes wrong.' },
-        { term: 'Blue-green deployment', def: 'Two nearly identical production environments; you switch all traffic from the old to the new and can go back in seconds.' },
-        { term: 'Canary release', def: 'A new version first goes to a small part of the traffic, and only to everyone after good results.' },
-        { term: 'Monitoring', def: 'Automatically measuring how a system behaves, such as error reports and speed.' },
-        { term: 'Rolling update', def: 'Replacing servers or workstations one by one or in small groups with the new version.' },
+        {
+          term: 'Blast radius',
+          def: 'How many users, lines or orders a fault hits if an update goes wrong.',
+        },
+        {
+          term: 'Blue-green deployment',
+          def: 'Two nearly identical production environments; you switch all traffic from the old to the new and can go back in seconds.',
+        },
+        {
+          term: 'Canary release',
+          def: 'A new version first goes to a small part of the traffic, and only to everyone after good results.',
+        },
+        {
+          term: 'Monitoring',
+          def: 'Automatically measuring how a system behaves, such as error reports and speed.',
+        },
+        {
+          term: 'Rolling update',
+          def: 'Replacing servers or workstations one by one or in small groups with the new version.',
+        },
       ],
     },
     {
@@ -925,7 +1765,12 @@ export default {
       pre: [
         {
           q: 'A new version of the MES changed the database: one column was split into two. After an hour a fault appears. Why is going back to the old version now hard?',
-          options: ['Old versions are deleted automatically after an update', 'The old version expects the old database, new data doesn’t fit', 'Going back is only allowed with the supplier’s written permission', 'The old version no longer has a licence after the update'],
+          options: [
+            'Old versions are deleted automatically after an update',
+            'The old version expects the old database, new data doesn’t fit',
+            'Going back is only allowed with the supplier’s written permission',
+            'The old version no longer has a licence after the update',
+          ],
           answer: 'The old version expects the old database, new data doesn’t fit',
           why: 'Code is easy to put back; data is not. That is why you plan database changes separately and in small steps.',
         },
@@ -947,25 +1792,45 @@ export default {
       recall: [
         {
           q: 'What is the difference between rollback and roll forward?',
-          options: ['Rollback restores the previous version; roll forward quickly makes a new one', 'Rollback is for servers, roll forward for the database', 'Roll forward keeps the old version as a reserve, rollback throws it away for good', 'They mean the same, only the moment differs'],
+          options: [
+            'Rollback restores the previous version; roll forward quickly makes a new one',
+            'Rollback is for servers, roll forward for the database',
+            'Roll forward keeps the old version as a reserve, rollback throws it away for good',
+            'They mean the same, only the moment differs',
+          ],
           answer: 'Rollback restores the previous version; roll forward quickly makes a new one',
           why: 'Rollback leans on a proven version; roll forward on a fast pipeline and a small, clear fault.',
         },
         {
           q: 'Why do teams use expand-contract for a database migration?',
-          options: ['Because it is finished faster in one step', 'Because the database gets smaller from it', 'So old and new code work and you can go back', 'Because the GDPR prescribes small steps for personal data'],
+          options: [
+            'Because it is finished faster in one step',
+            'Because the database gets smaller from it',
+            'So old and new code work and you can go back',
+            'Because the GDPR prescribes small steps for personal data',
+          ],
           answer: 'So old and new code work and you can go back',
           why: 'Only when everything is stable do you remove the old part. Until then you can go back.',
         },
         {
           q: 'What went wrong at Knight Capital in 2012?',
-          options: ['A power cut stopped all trading servers at once', 'A hacker used a leak to switch on a hidden feature in the trading software', 'A database filled up and refused new orders', 'A reused flag switched on old code on a server that wasn’t updated'],
+          options: [
+            'A power cut stopped all trading servers at once',
+            'A hacker used a leak to switch on a hidden feature in the trading software',
+            'A database filled up and refused new orders',
+            'A reused flag switched on old code on a server that wasn’t updated',
+          ],
           answer: 'A reused flag switched on old code on a server that wasn’t updated',
           why: 'In about 45 minutes the firm lost an estimated 440 to 460 million dollars. A lesson about flag debt and identical deploys.',
         },
         {
           q: 'What belongs in a rollback plan?',
-          options: ['Who decides, on which signal, how long it takes and who does it', 'The cost of the update and who pays for it', 'The list of new features and who tests them', 'The supplier’s contact details and the agreements in its SLA'],
+          options: [
+            'Who decides, on which signal, how long it takes and who does it',
+            'The cost of the update and who pays for it',
+            'The list of new features and who tests them',
+            'The supplier’s contact details and the agreements in its SLA',
+          ],
           answer: 'Who decides, on which signal, how long it takes and who does it',
           why: 'During an outage there is no time to work that out. Recording and practising beforehand saves precious minutes.',
         },
@@ -994,12 +1859,30 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why a database change makes rolling back hard, and how expand-contract helps.',
       terms: [
-        { term: 'Rollback', def: 'Going back to the previous version that did work.' },
-        { term: 'Roll forward', def: 'Fixing a fault by quickly making a new version with the fix and sending it through the pipeline.' },
-        { term: 'Database migration', def: 'A change to the structure of a database, such as splitting or adding a column.' },
-        { term: 'Expand-contract', def: 'Database change in steps: first expand so old and new code work, later remove the old part.' },
-        { term: 'Flag debt', def: 'Old feature flags nobody has cleaned up, making the code confusing and risky.' },
-        { term: 'Rollback plan', def: 'Recorded beforehand: who decides to roll back, on which signal, how long it takes and who does it.' },
+        {
+          term: 'Rollback',
+          def: 'Going back to the previous version that did work.',
+        },
+        {
+          term: 'Roll forward',
+          def: 'Fixing a fault by quickly making a new version with the fix and sending it through the pipeline.',
+        },
+        {
+          term: 'Database migration',
+          def: 'A change to the structure of a database, such as splitting or adding a column.',
+        },
+        {
+          term: 'Expand-contract',
+          def: 'Database change in steps: first expand so old and new code work, later remove the old part.',
+        },
+        {
+          term: 'Flag debt',
+          def: 'Old feature flags nobody has cleaned up, making the code confusing and risky.',
+        },
+        {
+          term: 'Rollback plan',
+          def: 'Recorded beforehand: who decides to roll back, on which signal, how long it takes and who does it.',
+        },
       ],
     },
     {
@@ -1009,7 +1892,12 @@ export default {
       pre: [
         {
           q: 'The label printer on line 4 fails once every week. Each time the service desk restarts it and it works again. What is missing?',
-          options: ['Nothing, the printer works again after every restart', 'A spare printer as a reserve next to the line', 'Someone who finds out why it keeps failing', 'More people on the service desk to be faster'],
+          options: [
+            'Nothing, the printer works again after every restart',
+            'A spare printer as a reserve next to the line',
+            'Someone who finds out why it keeps failing',
+            'More people on the service desk to be faster',
+          ],
           answer: 'Someone who finds out why it keeps failing',
           why: 'Fixing every failure fast is good, but as long as nobody looks for the cause, it comes back every week.',
         },
@@ -1037,19 +1925,34 @@ export default {
         },
         {
           q: 'What is a problem in ITIL?',
-          options: ['An incident that lasts longer than a day', 'The cause, or potential cause, of incidents', 'A report from a user who has called before', 'A change that has not been approved'],
+          options: [
+            'An incident that lasts longer than a day',
+            'The cause, or potential cause, of incidents',
+            'A report from a user who has called before',
+            'A change that has not been approved',
+          ],
           answer: 'The cause, or potential cause, of incidents',
           why: 'An incident is the outage itself; the problem is why it happens. The goal with a problem is that it doesn’t come back.',
         },
         {
           q: 'What is the goal with an incident?',
-          options: ['Find the cause before you touch anything', 'Record who caused the outage', 'Plan a change that fixes it for good', 'Work again fast, even without a known cause'],
+          options: [
+            'Find the cause before you touch anything',
+            'Record who caused the outage',
+            'Plan a change that fixes it for good',
+            'Work again fast, even without a known cause',
+          ],
           answer: 'Work again fast, even without a known cause',
           why: 'Restore the service first. Looking for the cause is the work of problem management.',
         },
         {
           q: 'Why is “what changed recently?” often the first question at an outage?',
-          options: ['Because many incidents come from a change', 'Because ITIL literally prescribes that question as the first step', 'Because users like to know that', 'Because changes are always logged'],
+          options: [
+            'Because many incidents come from a change',
+            'Because ITIL literally prescribes that question as the first step',
+            'Because users like to know that',
+            'Because changes are always logged',
+          ],
           answer: 'Because many incidents come from a change',
           why: 'A new version, driver or setting is often the direct cause. That is why an overview of changes is so valuable.',
         },
@@ -1078,11 +1981,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds the difference between an incident, a problem and a change, with an example from a factory.',
       terms: [
-        { term: 'ITIL', def: 'Best-known collection of good practice for IT service management. Current version ITIL 4, from 2019.' },
-        { term: 'Incident', def: 'Unplanned interruption of a service, or a service working worse than it should. Goal: working again fast.' },
-        { term: 'Problem', def: 'In ITIL: the cause or potential cause of one or more incidents. Goal: preventing it from coming back.' },
-        { term: 'Change', def: 'The addition, modification or removal of anything that could affect a service.' },
-        { term: 'Service desk', def: 'Central point where users report outages and questions.' },
+        {
+          term: 'ITIL',
+          def: 'Best-known collection of good practice for IT service management. Current version ITIL 4, from 2019.',
+        },
+        {
+          term: 'Incident',
+          def: 'Unplanned interruption of a service, or a service working worse than it should. Goal: working again fast.',
+        },
+        {
+          term: 'Problem',
+          def: 'In ITIL: the cause or potential cause of one or more incidents. Goal: preventing it from coming back.',
+        },
+        {
+          term: 'Change',
+          def: 'The addition, modification or removal of anything that could affect a service.',
+        },
+        {
+          term: 'Service desk',
+          def: 'Central point where users report outages and questions.',
+        },
       ],
     },
     {
@@ -1092,7 +2010,12 @@ export default {
       pre: [
         {
           q: 'A supplier promises 99.5% availability of the MES. Roughly how many hours may the system be down in a 30-day month?',
-          options: ['About 36 minutes', 'About 3.6 hours', 'About 36 hours', 'About 7.2 hours'],
+          options: [
+            'About 36 minutes',
+            'About 3.6 hours',
+            'About 36 hours',
+            'About 7.2 hours',
+          ],
           answer: 'About 3.6 hours',
           why: '30 days × 24 hours = 720 hours. 0.5% of that is 3.6 hours. For a factory running 24 hours that can be a lot.',
         },
@@ -1119,19 +2042,34 @@ export default {
         },
         {
           q: 'What is the difference between response time and resolution time?',
-          options: ['Response: how soon someone starts; resolution: how soon it is fixed', 'Response: how soon it is fixed; resolution: how soon someone starts', 'Response counts working hours, resolution all hours', 'They are the same, only the supplier uses other words'],
+          options: [
+            'Response: how soon someone starts; resolution: how soon it is fixed',
+            'Response: how soon it is fixed; resolution: how soon someone starts',
+            'Response counts working hours, resolution all hours',
+            'They are the same, only the supplier uses other words',
+          ],
           answer: 'Response: how soon someone starts; resolution: how soon it is fixed',
           why: 'A fast response says nothing about when the line runs again. Always read which time is meant.',
         },
         {
           q: 'How do you set the priority of an incident with a priority matrix?',
-          options: ['In order of arrival at the service desk', 'Based on the job and department of the caller', 'With impact and urgency: how much is hit and how fast the damage', 'Based on how long the fix will probably take the service desk team'],
+          options: [
+            'In order of arrival at the service desk',
+            'Based on the job and department of the caller',
+            'With impact and urgency: how much is hit and how fast the damage',
+            'Based on how long the fix will probably take the service desk team',
+          ],
           answer: 'With impact and urgency: how much is hit and how fast the damage',
           why: 'A stopped line with a rush order is priority 1; a printer with three alternatives priority 4.',
         },
         {
           q: 'What is a watermelon SLA?',
-          options: ['An SLA that only applies in peak season', 'An SLA without a penalty if the supplier fails', 'An SLA that is agreed anew with the supplier every quarter', 'Numbers green, users unhappy: it measures the wrong thing'],
+          options: [
+            'An SLA that only applies in peak season',
+            'An SLA without a penalty if the supplier fails',
+            'An SLA that is agreed anew with the supplier every quarter',
+            'Numbers green, users unhappy: it measures the wrong thing',
+          ],
           answer: 'Numbers green, users unhappy: it measures the wrong thing',
           why: 'Green outside, red inside. Always ask whether the SLA measures what the floor really notices.',
         },
@@ -1160,12 +2098,30 @@ export default {
       },
       sayIt: 'Work out in 60 seconds what 99.5% availability means in hours per month, and name two more things you check in an SLA.',
       terms: [
-        { term: 'SLA', def: 'Service level agreement: agreement on how good a service must be, such as response time, resolution time and availability.' },
-        { term: 'Response time', def: 'How soon after a report someone starts on the outage.' },
-        { term: 'Resolution time', def: 'How soon an outage is really fixed.' },
-        { term: 'Priority matrix', def: 'Table that sets an incident’s priority from impact (how much is hit) and urgency (how fast the damage).' },
-        { term: 'Availability', def: 'The share of time a service works, usually as a percentage per month or year.' },
-        { term: 'Watermelon SLA', def: 'SLA whose numbers are all green while users are unhappy, because it measures the wrong thing.' },
+        {
+          term: 'SLA',
+          def: 'Service level agreement: agreement on how good a service must be, such as response time, resolution time and availability.',
+        },
+        {
+          term: 'Response time',
+          def: 'How soon after a report someone starts on the outage.',
+        },
+        {
+          term: 'Resolution time',
+          def: 'How soon an outage is really fixed.',
+        },
+        {
+          term: 'Priority matrix',
+          def: 'Table that sets an incident’s priority from impact (how much is hit) and urgency (how fast the damage).',
+        },
+        {
+          term: 'Availability',
+          def: 'The share of time a service works, usually as a percentage per month or year.',
+        },
+        {
+          term: 'Watermelon SLA',
+          def: 'SLA whose numbers are all green while users are unhappy, because it measures the wrong thing.',
+        },
       ],
     },
     {
@@ -1175,7 +2131,12 @@ export default {
       pre: [
         {
           q: 'After a four-hour outage the director asks: “Who did this?” What happens if that question becomes the standard?',
-          options: ['People become more careful and there are fewer outages', 'The culprit learns from it, the rest just carry on', 'People start hiding mistakes and the system learns nothing', 'Little changes, because outages keep coming anyway'],
+          options: [
+            'People become more careful and there are fewer outages',
+            'The culprit learns from it, the rest just carry on',
+            'People start hiding mistakes and the system learns nothing',
+            'Little changes, because outages keep coming anyway',
+          ],
           answer: 'People start hiding mistakes and the system learns nothing',
           why: 'If reporting mistakes brings punishment, nobody hears the information needed to prevent a repeat.',
         },
@@ -1204,19 +2165,34 @@ export default {
         },
         {
           q: 'What does blameless mean in a post-mortem?',
-          options: ['Nobody is ever held to account for anything', 'You look for what made the mistake possible, not who', 'The supplier gets the blame by default', 'You only discuss outages in which no person made a mistake'],
+          options: [
+            'Nobody is ever held to account for anything',
+            'You look for what made the mistake possible, not who',
+            'The supplier gets the blame by default',
+            'You only discuss outages in which no person made a mistake',
+          ],
           answer: 'You look for what made the mistake possible, not who',
           why: 'An ordinary slip is information. Whoever deliberately breaks rules is held to account.',
         },
         {
           q: 'What is a known error in ITIL?',
-          options: ['A mistake everyone knows but nobody reports', 'A user mistake that happens more often', 'A solved outage that is in the knowledge base', 'A problem with a known cause, not yet solved'],
+          options: [
+            'A mistake everyone knows but nobody reports',
+            'A user mistake that happens more often',
+            'A solved outage that is in the knowledge base',
+            'A problem with a known cause, not yet solved',
+          ],
           answer: 'A problem with a known cause, not yet solved',
           why: 'You record it with the workaround, so the service desk knows straight away what to do at the next report.',
         },
         {
           q: 'What is usually the weakest point of post-mortems?',
-          options: ['The timeline, which is hardly ever exactly right', 'The follow-up: actions without an owner and date', 'The number of participants, usually too large', 'The length, because they are often too short'],
+          options: [
+            'The timeline, which is hardly ever exactly right',
+            'The follow-up: actions without an owner and date',
+            'The number of participants, usually too large',
+            'The length, because they are often too short',
+          ],
           answer: 'The follow-up: actions without an owner and date',
           why: 'A good analysis without actions carried out changes nothing. So ask which actions from last time are done.',
         },
@@ -1245,11 +2221,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what a blameless post-mortem is and why it yields more than finding a culprit.',
       terms: [
-        { term: 'Post-mortem', def: 'Structured discussion after a major outage, with timeline, causes and actions with an owner.' },
-        { term: 'Blameless', def: 'Looking for what in the system made a mistake possible, not for who made it.' },
-        { term: '5 Whys', def: 'Asking “why?” again and again until you reach a cause you can change. Known from Toyota.' },
-        { term: 'Workaround', def: 'Temporary way to keep working while the real cause is not yet solved.' },
-        { term: 'Known error', def: 'In ITIL: a problem whose cause is known, but that has not been solved yet.' },
+        {
+          term: 'Post-mortem',
+          def: 'Structured discussion after a major outage, with timeline, causes and actions with an owner.',
+        },
+        {
+          term: 'Blameless',
+          def: 'Looking for what in the system made a mistake possible, not for who made it.',
+        },
+        {
+          term: '5 Whys',
+          def: 'Asking “why?” again and again until you reach a cause you can change. Known from Toyota.',
+        },
+        {
+          term: 'Workaround',
+          def: 'Temporary way to keep working while the real cause is not yet solved.',
+        },
+        {
+          term: 'Known error',
+          def: 'In ITIL: a problem whose cause is known, but that has not been solved yet.',
+        },
       ],
     },
     {
@@ -1259,7 +2250,12 @@ export default {
       pre: [
         {
           q: 'Every IT change must pass a weekly meeting of managers who don’t know the technology. What did DORA find in 2019 about such heavyweight approval?',
-          options: ['It prevents most outages, but costs time', 'It is mandatory for every organisation that follows ITIL', 'No evidence of fewer failed changes, but it slows delivery', 'It makes teams faster, because there is less discussion after the meeting'],
+          options: [
+            'It prevents most outages, but costs time',
+            'It is mandatory for every organisation that follows ITIL',
+            'No evidence of fewer failed changes, but it slows delivery',
+            'It makes teams faster, because there is less discussion after the meeting',
+          ],
           answer: 'No evidence of fewer failed changes, but it slows delivery',
           why: 'Heavyweight external approval leads to bigger, rarer changes, and those are riskier.',
         },
@@ -1288,19 +2284,34 @@ export default {
         },
         {
           q: 'What is a standard change in ITIL 4?',
-          options: ['A change that must always go through the CAB', 'An emergency change to fix an outage', 'A change that doesn’t need testing', 'A pre-approved change with low risk'],
+          options: [
+            'A change that must always go through the CAB',
+            'An emergency change to fix an outage',
+            'A change that doesn’t need testing',
+            'A pre-approved change with low risk',
+          ],
           answer: 'A pre-approved change with low risk',
           why: 'Making more changes standard, with tests and a way back, is where the gain of change enablement lies.',
         },
         {
           q: 'What is the condition for a working andon system, in the factory and in IT?',
-          options: ['Few false alarms, and someone who really comes', 'As many alarms as possible, so nothing is missed', 'Only team leaders may raise the alarm', 'The alarm goes straight to the supplier'],
+          options: [
+            'Few false alarms, and someone who really comes',
+            'As many alarms as possible, so nothing is missed',
+            'Only team leaders may raise the alarm',
+            'The alarm goes straight to the supplier',
+          ],
           answer: 'Few false alarms, and someone who really comes',
           why: 'False alarms teach people to ignore; an alarm nobody responds to teaches people to stop pulling.',
         },
         {
           q: 'What is an A3?',
-          options: ['A class of server for production environments', 'An ITIL certificate at the third level', 'A problem-solving report on one A3 sheet', 'A priority level for incidents with impact and urgency 3'],
+          options: [
+            'A class of server for production environments',
+            'An ITIL certificate at the third level',
+            'A problem-solving report on one A3 sheet',
+            'A priority level for incidents with impact and urgency 3',
+          ],
           answer: 'A problem-solving report on one A3 sheet',
           why: 'Originated at Toyota. It forces short, visible thinking, and the owner discusses it with a coach.',
         },
@@ -1329,11 +2340,26 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why a stricter CAB doesn’t always mean fewer outages, and what you do instead.',
       terms: [
-        { term: 'CAB', def: 'Change advisory board: meeting that assesses and approves changes before they go live.' },
-        { term: 'Change enablement', def: 'ITIL 4 practice: making changes possible with as little risk and delay as possible.' },
-        { term: 'Standard change', def: 'Change with low risk that is pre-approved and may go ahead without a meeting.' },
-        { term: 'Andon', def: 'Toyota system with which an operator reports a problem, so help comes and the line stops if needed.' },
-        { term: 'A3', def: 'Problem-solving report on one A3 sheet: background, current situation, goal, causes, countermeasures and follow-up.' },
+        {
+          term: 'CAB',
+          def: 'Change advisory board: meeting that assesses and approves changes before they go live.',
+        },
+        {
+          term: 'Change enablement',
+          def: 'ITIL 4 practice: making changes possible with as little risk and delay as possible.',
+        },
+        {
+          term: 'Standard change',
+          def: 'Change with low risk that is pre-approved and may go ahead without a meeting.',
+        },
+        {
+          term: 'Andon',
+          def: 'Toyota system with which an operator reports a problem, so help comes and the line stops if needed.',
+        },
+        {
+          term: 'A3',
+          def: 'Problem-solving report on one A3 sheet: background, current situation, goal, causes, countermeasures and follow-up.',
+        },
       ],
     },
   ],

@@ -3079,6 +3079,33 @@
       "joint",
       "bridge",
       "rare"
+    ],
+    "pm.devops.pipeline": [
+      "wall",
+      "line",
+      "steps",
+      "lean",
+      "demo"
+    ],
+    "pm.devops.tests": [
+      "kinds",
+      "pyramid",
+      "flaky",
+      "debate"
+    ],
+    "pm.devops.trunk": [
+      "branch",
+      "ci",
+      "trunk",
+      "small",
+      "review"
+    ],
+    "pm.devops.cdflow": [
+      "kinds",
+      "window",
+      "valid",
+      "broken",
+      "ot"
     ]
   }
 }
