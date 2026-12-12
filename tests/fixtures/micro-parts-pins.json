@@ -2585,6 +2585,183 @@
       "coordinator",
       "manager",
       "bridge"
+    ],
+    "eng.moulding.machine": [
+      "halves",
+      "shot",
+      "force",
+      "planning",
+      "housing"
+    ],
+    "eng.moulding.screw": [
+      "zones",
+      "melt",
+      "ring",
+      "dwell",
+      "smallshot"
+    ],
+    "eng.moulding.clamp": [
+      "force",
+      "volume",
+      "fit",
+      "bigger",
+      "lid"
+    ],
+    "eng.moulding.electric": [
+      "drives",
+      "energy",
+      "multi",
+      "invest",
+      "payback"
+    ],
+    "eng.moulding.cycle": [
+      "steps",
+      "wall",
+      "output",
+      "commercial",
+      "hidden",
+      "cap"
+    ],
+    "eng.moulding.cooling": [
+      "eject",
+      "mouldtemp",
+      "flow",
+      "steps",
+      "minimum"
+    ],
+    "eng.moulding.cavities": [
+      "cost",
+      "balance",
+      "hot",
+      "family",
+      "twomoulds"
+    ],
+    "eng.moulding.partcost": [
+      "posts",
+      "size",
+      "mould",
+      "questions",
+      "pp"
+    ],
+    "eng.moulding.materials": [
+      "families",
+      "crystals",
+      "water",
+      "regrind",
+      "colour",
+      "dryer"
+    ],
+    "eng.moulding.polymers": [
+      "amorph",
+      "crystal",
+      "aftershrink",
+      "cavity",
+      "absmould"
+    ],
+    "eng.moulding.drying": [
+      "limit",
+      "damage",
+      "measure",
+      "faults",
+      "sample"
+    ],
+    "eng.moulding.fillers": [
+      "glass",
+      "orient",
+      "recyclate",
+      "choice",
+      "bracket"
+    ],
+    "eng.moulding.defects": [
+      "short",
+      "flash",
+      "sink",
+      "warp",
+      "burn",
+      "crate"
+    ],
+    "eng.moulding.diagnose": [
+      "questions",
+      "fillstudy",
+      "shapes",
+      "onechange",
+      "limit",
+      "lid"
+    ],
+    "eng.moulding.warpage": [
+      "sources",
+      "corner",
+      "shrink",
+      "choice",
+      "cover"
+    ],
+    "eng.moulding.defectdata": [
+      "lasting",
+      "doe",
+      "sensor",
+      "monitor",
+      "business",
+      "dome"
+    ],
+    "eng.moulding.setup": [
+      "groups",
+      "temps",
+      "speed",
+      "hold",
+      "faults",
+      "card"
+    ],
+    "eng.moulding.process": [
+      "card",
+      "window",
+      "scientific",
+      "tweak",
+      "cause",
+      "lens"
+    ],
+    "eng.moulding.scientific": [
+      "order",
+      "viscosity",
+      "pressure",
+      "gate",
+      "curve"
+    ],
+    "eng.moulding.validation": [
+      "meaning",
+      "steps",
+      "monitor",
+      "revalid",
+      "cap"
+    ],
+    "eng.moulding.tooling": [
+      "cost",
+      "runners",
+      "upkeep",
+      "changeover",
+      "ownership",
+      "smed"
+    ],
+    "eng.moulding.mouldparts": [
+      "halves",
+      "gates",
+      "eject",
+      "undercut",
+      "housing"
+    ],
+    "eng.moulding.mouldcare": [
+      "calendar",
+      "wear",
+      "lastshot",
+      "smed",
+      "caps"
+    ],
+    "eng.moulding.newmould": [
+      "steps",
+      "dfm",
+      "spi",
+      "ppap",
+      "manager",
+      "quotes"
     ]
   }
 }
