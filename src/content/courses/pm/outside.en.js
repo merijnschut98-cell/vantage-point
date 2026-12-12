@@ -32,7 +32,7 @@ export default {
             "Think of a conductor in front of an orchestra. The conductor plays no instrument, yet decides the tempo and makes sure the players come in together. The musicians know their instruments; the conductor knows how the piece must sound as a whole."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -48,8 +48,7 @@ export default {
             "Think of a taxi ride. The driver knows the car and how to handle it in traffic. You say where you are going and keep an eye on the clock. The driver owns the engine side, you own the route."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -65,7 +64,7 @@ export default {
             "Think of ordering a new kitchen. You tell the builder how many people cook there and what you can spend. How the cupboards hang on the wall is the builder’s business. If you argue about screws, you lose time you need for the budget and the delivery date."
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -81,7 +80,8 @@ export default {
             "Think of a house move. Every room has a named person who packs it, and the boxes carry labels you can read. You do not need to know how to wrap a vase to see that the box is closed and marked."
           ],
           "ask": [
-            "r3",
+            "r2",
+            "c0",
             "c1"
           ]
         },
@@ -102,7 +102,7 @@ export default {
             "text": "You join an automation supplier’s project at a food manufacturer: a robot cell that stacks boxes on pallets. You know Lean, not robots.\n\nStep 1: write the goal in one line with the client: “Line 3 palletises 12 boxes per minute without an operator from June.”\nStep 2: list the deliverables: the cell, the safety fencing, the PLC program (the software in the industrial computer that controls the cell), the test, the training.\nStep 3: give each an expert owner and a visible check: “safety fencing: owner the safety engineer; check: signed risk assessment.”\nStep 4: a weekly 30-minute meeting where each owner shows the check, not just says it.\n\nResult: you steer the whole cell without judging a single line of code."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
@@ -153,15 +153,15 @@ export default {
           "why": "You burn credibility on ground you can’t hold, and neglect the planning and the people meanwhile."
         },
         {
-          "q": "A meeting about a robot cell is starting and the experts are about to argue. Which question keeps you in your role?",
+          "q": "You are asked to lead a robot-cell project and you have never worked with robots. Which view of your role fits a director?",
           "options": [
-            "Which gripper design does the most senior engineer prefer?",
-            "How quickly can we settle this technical item and move on?",
-            "What has to be decided here, and who is the right person?",
-            "Who in this room understands the robot best and can settle it?"
+            "Learn the robot technology fast enough to judge the engineers’ work",
+            "Leave the goal to the engineers and keep the minutes",
+            "Decide what the project is for and see that everyone works towards it",
+            "Check the technical choices yourself before the experts go ahead"
           ],
-          "answer": "What has to be decided here, and who is the right person?",
-          "why": "The question stays on what and who, which are yours, and off the technical content, which is theirs."
+          "answer": "Decide what the project is for and see that everyone works towards it",
+          "why": "A director decides what the work is for and keeps everyone pointed at it; the experts own the content."
         }
       ],
       "practice": [
@@ -286,7 +286,7 @@ export default {
           "id": "trap",
           "title": "The Dunning-Kruger trap",
           "teach": [
-            "The trap is the Dunning-Kruger effect: in experiments by David Dunning and Justin Kruger (1999), people with the least skill in a task tended to overestimate their score the most. Later researchers argue about how big the effect is, but the warning holds for you: after three weeks in a new field you feel you understand it, and that is exactly when you start making confident mistakes."
+            "The trap is the Dunning-Kruger effect: in experiments by David Dunning and Justin Kruger (1999), people with the least skill in a task tended to overestimate their score the most. Later researchers argue about how big the effect is, and some think part of it is a statistical artefact, but the warning holds for you: after three weeks in a new field you feel you understand it, and that is exactly when you start making confident mistakes."
           ],
           "why": [
             "When you know little, you also lack the knowledge to see what is missing, so the gaps stay invisible. Early progress then feels like mastery, which is why confidence runs ahead of skill before the real difficulty shows."
@@ -295,8 +295,7 @@ export default {
             "Think of a beginner on a bicycle who rode a short stretch without falling and now feels ready for the hills. The hill shows what was missing. The beginner could not see it before, because they did not know what hills ask."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -309,10 +308,10 @@ export default {
             "Insiders stop noticing what they take for granted. A newcomer’s basic question forces a reason to be said out loud, and that is where hidden assumptions and risks come to light."
           ],
           "simpler": [
-            "Think of your visit to the old house of friends. You ask why the front door is so low. They have used it for years and never wondered. The answer, an old beam above it, turns out to matter for the renovation."
+            "Think of a new tenant in an old house who asks the landlord why the front door is so low. The landlord has used it for years and never wondered. The answer, an old beam above it, turns out to matter for the renovation."
           ],
           "ask": [
-            "r2"
+            "r4"
           ]
         },
         {
@@ -325,10 +324,11 @@ export default {
             "A question that states its purpose is heard as interest, not as a test. Asking about consequences keeps the answer within your role, and using the answer next time proves you listened, so experts keep investing in you."
           ],
           "simpler": [
-            "Think of a traveller asking the way in a village. “I want to reach the lake before dark, which road is best?” gets a helpful answer. A vague “where am I?” gets a shrug. Saying why you ask makes people help."
+            "Think of a cyclist asking the way at a farm. “I want to reach the lake before dark, which road is best?” gets a helpful answer. A vague “where am I?” gets a shrug. Saying why you ask makes people help."
           ],
           "ask": [
-            "r3",
+            "r2",
+            "c0",
             "c1"
           ]
         },
@@ -342,14 +342,14 @@ export default {
             "Every meeting in which you let a word pass makes asking about it more awkward, because people assume you understood. A question about what the expert sees invites the risk that nobody has named yet."
           ],
           "simpler": [
-            "Think of someone who keeps meeting the names of unknown spices in recipes. After some recipes, asking in the shop gets awkward, because everyone assumes you know. Asking early costs little and saves the ruined dinner later."
+            "Think of someone who keeps meeting the names of unknown spices in recipes. After some recipes, asking in the shop gets awkward, because everyone assumes you know. Asking early costs little and saves the wrong dish later."
           ],
           "example": {
             "kind": "worked",
             "text": "Week 2 of an MES project at a metal parts maker. The IT lead says: “We’ll do the integration with the ERP, the company’s main system for orders, stock and finance, through middleware, so the order data stays consistent.”\n\nStep 1, admit it: “I don’t know middleware. Can you explain it in one sentence?” Answer: “Software in between that passes messages between the two systems.”\nStep 2, ask the consequence: “What happens to production if the middleware stops?” Answer: “The MES stops getting new orders after about an hour.”\nStep 3, write down the risk and the owner.\nStep 4, next week use the word correctly yourself.\n\nYou spent a minute, learned a word and found a risk."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
@@ -400,15 +400,15 @@ export default {
           "why": "Real humility learns; asking the same thing again costs them time and you credibility."
         },
         {
-          "q": "In your third meeting you again hear the word “redundancy” and still cannot explain it. What do you do?",
+          "q": "In your first week an engineer shows the plant layout. You notice that two buildings are linked by a very long cable run, and you wonder why. What does a beginner’s mind do?",
           "options": [
-            "Wait; the word will usually become clear from context",
-            "Use the word yourself, so the experts think you follow",
-            "Steer the topic away so the word is not needed",
-            "Ask now, and say why: “I want to understand the risk”"
+            "Assume the experts have a good reason and stay quiet",
+            "Assume it is a mistake and report the risk to the sponsor",
+            "Ask why out loud, even if the question sounds basic",
+            "Look it up quietly afterwards instead of asking a question"
           ],
-          "answer": "Ask now, and say why: “I want to understand the risk”",
-          "why": "A word that is still unclear after a few meetings only gets harder to ask about; asking with a reason costs seconds."
+          "answer": "Ask why out loud, even if the question sounds basic",
+          "why": "Insiders stop seeing what they take for granted, so a basic question asked out loud makes the reason visible."
         }
       ],
       "practice": [
@@ -545,8 +545,7 @@ export default {
             "Think of a bus that leaves on time every morning. Nobody applauds, yet that is why people plan their day around it. Passengers also warn the driver about a loose seat only when earlier warnings were thanked."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r4"
           ]
         },
         {
@@ -562,7 +561,7 @@ export default {
             "Think of a shop assistant who is clearly after the commission. However polite the advice, you hear the sales pitch behind it. The same words from an assistant who wants you to find the right product sound far more trustworthy."
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -578,7 +577,8 @@ export default {
             "Think of a parcel with a tracking number. Because you can follow it step by step, you stop worrying. Saying you will chase something is the promise; reporting back is the tracking number."
           ],
           "ask": [
-            "r3",
+            "r2",
+            "c0",
             "c1"
           ]
         },
@@ -601,7 +601,7 @@ export default {
             "reveal": "Reliability, and a little intimacy. Don’t explain at length. Name it: “You’re right, I promised the load data in one week and it took three. That made your planning harder.”\n\nThen repair with small, kept promises: “For the next items I’ll give you a date I’m sure of, and I’ll tell you a day before if it slips.” Keep the next three promises exactly. Trust comes back in deeds, usually slower than it went."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
@@ -652,15 +652,15 @@ export default {
           "why": "Trust comes back through kept promises, not through explanations."
         },
         {
-          "q": "Which of these raises self-orientation the most in an expert’s eyes?",
+          "q": "A team member brings you bad news about a delay. Which reaction builds the safety that the trust equation calls intimacy?",
           "options": [
-            "Sending out the minutes on the day of the meeting",
-            "Admitting in the meeting that you do not know a term",
-            "Chasing an open question and then reporting back",
-            "Pushing for a green status mainly to please your manager"
+            "Ask first who is to blame for the delay",
+            "Thank them for telling you and ask how you can help",
+            "Tell them to come back with solutions next time",
+            "Say you are disappointed that the bad news came so late"
           ],
-          "answer": "Pushing for a green status mainly to please your manager",
-          "why": "Self-orientation is how much you seem focused on yourself; wanting a green status for your own manager shows exactly that."
+          "answer": "Thank them for telling you and ask how you can help",
+          "why": "People bring bad news to someone who does not punish them for it; thanking the messenger keeps the news coming."
         }
       ],
       "practice": [
@@ -779,7 +779,7 @@ export default {
             "The goal, the risks and the decisions decide what the project is for and what it may cost. Experts optimise their own part, so if these three move to them, nobody guards the whole."
           ],
           "simpler": [
-            "Think of the person who plans a family holiday. The relatives book their own parts, the hotel and the flights, but the planner keeps the destination, the worries and the final choices. If those go too, the planner just forwards messages."
+            "Think of a harbour master. Pilots, tug crews and dockworkers each handle their own task, but the harbour master keeps the aim, the worries about weather and the final say on when ships come in. If those go to others, the harbour master only forwards messages."
           ],
           "ask": [
             "r0"
@@ -798,8 +798,7 @@ export default {
             "Think of a sports club outing. Several parents drive the cars, but the organiser named on the form answers to the club for every child. If every parent were named, nobody would truly answer."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -828,10 +827,11 @@ export default {
             "A written decision stops people from reopening it and from remembering it differently. Without a record, a choice that nobody noted leaves no one answerable and no trail to learn from."
           ],
           "simpler": [
-            "Think of a notebook in the kitchen where the family writes what was agreed about the holiday budget. When a family member says it was never agreed, the page ends the argument. A decision nobody wrote down is easily denied."
+            "Think of a signed receipt for a repair. Weeks later the shop says you never paid, and people remember it differently. The paper ends the argument. A decision that nobody wrote down is easily denied."
           ],
           "ask": [
-            "r3",
+            "r4",
+            "c0",
             "c1"
           ]
         },
@@ -854,7 +854,7 @@ export default {
             "reveal": "This is presented as technical but it is a risk decision. Don’t approve it in the email thread and don’t let the production manager’s enthusiasm decide it.\n\nAsk the installer and the grid operator’s engineer in writing what the risk is, how likely and how bad: a wrong trip stops the factory; a missing trip can damage equipment. Put it on one page with the options (keep the date with that risk, or a week later fully tested) and have the sponsor decide. Record it in the decision log."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
@@ -907,7 +907,7 @@ export default {
         {
           "q": "A decision was taken in a quick corridor talk. What makes it count as made?",
           "options": [
-            "Everyone nodded when you mentioned it afterwards",
+            "The people involved nodded when you mentioned it afterwards",
             "It is recorded with who decided, when and why",
             "The expert who advised it confirms it by phone",
             "The team starts acting on the decision straight away"
@@ -1050,8 +1050,7 @@ export default {
             "Think of a picnic plan. “We bring food” hides who brings the drinks. And “it will be sunny” is an assumption nobody has checked against the forecast. The gaps and the unchecked guesses are where the day goes wrong."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -1064,10 +1063,11 @@ export default {
             "Experts in a group tend to follow the senior voice, so risks that contradict it stay unsaid. A forecast is a guess with a margin, and asking how sure someone is and what the guess rests on shows that margin."
           ],
           "simpler": [
-            "Think of planning a party. Ask the guests together and the loudest voice sets the mood; ask each of them alone and you hear that the garden has no light. For the cooking time, ask how sure the cook is and what the guess rests on."
+            "Think of planning a party. Ask the guests together and the loudest voice sets the mood; ask each of them alone and you hear that the garden has no light. For the cooking time, ask the host how sure they are and what the guess rests on."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "c0"
           ]
         },
         {
@@ -1285,7 +1285,7 @@ export default {
             "Think of buying a used car without knowing engines. You cannot check the engine, but you can ask what could go wrong with this car, and how the seller knows. The answers show how much of it is solid."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -1301,8 +1301,7 @@ export default {
             "Think of packing for a holiday. If you picture yourself already standing at the airport without your passport, you quickly list what went wrong. Asking “any risks?” just gets a shrug."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -1318,7 +1317,8 @@ export default {
             "Think of a village with only a narrow road leading to its bridge. If that road floods, the whole village is cut off, however strong the bridge is. Spotting that road early lets you build another way in."
           ],
           "ask": [
-            "r2"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -1334,7 +1334,7 @@ export default {
             "Think of a fish seller who says the fish is fresh. Asking “when did it come in?” gets a better answer than “trust me”. A catch time on the box beats the claim. Asking about the fish, not about the seller, keeps things friendly."
           ],
           "ask": [
-            "r3",
+            "r2",
             "c1"
           ]
         },
@@ -1342,20 +1342,20 @@ export default {
           "id": "answer",
           "title": "Beyond the first answer",
           "teach": [
-            "The typical failure is asking the questions and accepting the first answer. The first answer is usually the comfortable one; the useful one comes after a pause or a second question. That is silence and inquiry, two skills from active-listening checklists such as MORE PIES: stay quiet, then ask one level deeper: “And if that happened, what would we see first?”\n\nA rough rule many project leaders use: if a premortem produces no risk that surprises you, people haven’t been honest yet."
+            "The typical failure is asking the questions and accepting the first answer. The first answer is usually the comfortable one; the useful one comes after a pause or a second question. That is Silence and Inquiry from MORE PIES, a listening checklist you’ll meet in full later: stay quiet, then ask one level deeper: “And if that happened, what would we see first?”\n\nA rough rule many project leaders use: if a premortem produces no risk that surprises you, people haven’t been honest yet."
           ],
           "why": [
             "The first answer is the prepared and comfortable one. A pause and a deeper question reach what the speaker actually expects, and a premortem without surprises means people are still holding back."
           ],
           "simpler": [
-            "Think of asking a friend back from a trip how it went. “Fine” is the quick answer. Wait a moment and ask where it got hard, and the real story comes out."
+            "Think of a hairdresser who asks how you like the cut. “Fine” is the quick answer. Wait a moment and ask what you would change, and the real opinion comes out."
           ],
           "example": {
             "kind": "worked",
             "text": "Two months before an MES go-live, you run a 30-minute premortem with eight people.\n\nStep 1: “It’s September. The go-live failed. Write down why, alone, for 5 minutes.”\nStep 2: read them out one by one. Answers include: “The barcode scanners on line 2 didn’t connect”, “Operators weren’t trained on night shift”, “Only Ahmed knows the interface”.\nStep 3: group them and pick the three most serious.\nStep 4: for each, ask “How do we know it won’t happen?” For the scanners: “We tested them in the office, not on the line.” That’s weak evidence.\nStep 5: a mitigation and owner: a scanner test on line 2 next week, owner the IT lead.\n\nThe single point of failure, Ahmed, gets a second person trained."
           },
           "ask": [
-            "r4"
+            "r1"
           ]
         }
       ],
@@ -1406,15 +1406,15 @@ export default {
           "why": "One server, one expert, one cable: no backup means one failure stops the whole."
         },
         {
-          "q": "In a premortem, why does everybody write their reasons down before anyone speaks?",
+          "q": "The installer tells you the new cable route is safe and on schedule. You cannot judge the technology. Which pair of questions does the most work for you?",
           "options": [
-            "So the senior voice does not set the tone",
-            "So the minutes of the meeting are complete",
-            "So the sponsor can read them afterwards",
-            "So quiet people can skip the meeting"
+            "Who is the owner of the cable, and when is it due?",
+            "What would make this fail, and how do you know?",
+            "How much does it cost, and who approved it?",
+            "Is the team happy, and can we start earlier?"
           ],
-          "answer": "So the senior voice does not set the tone",
-          "why": "Writing first keeps the most senior voice from steering the others, so more and more honest reasons come up."
+          "answer": "What would make this fail, and how do you know?",
+          "why": "The first question finds the risks and the second checks the claims, so together they test a plan you cannot judge line by line."
         }
       ],
       "practice": [
@@ -1497,7 +1497,7 @@ export default {
         },
         {
           "term": "MORE PIES",
-          "def": "A mnemonic for active-listening skills; versions differ, and include open questions, reflecting, paraphrasing and effective pauses."
+          "def": "A checklist for active listening: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence (from the book Order Out of Chaos)."
         },
         {
           "term": "Evidence",
@@ -1533,7 +1533,7 @@ export default {
             "Optimism about your own task is built in: people picture the plan going well and forget the delays of similar tasks. So the check is not whether the work is hard but whether the estimate shows doubt and experience."
           ],
           "simpler": [
-            "Think of a friend who says they can paint the room in a weekend. You cannot judge painting, but you can ask how long the last room took. People are always a bit hopeful about their own jobs."
+            "Think of a plasterer who promises to finish the room in a weekend. You cannot judge plastering, but you can ask how long the previous room took. People are always a bit hopeful about their own jobs."
           ],
           "ask": [
             "r0"
@@ -1552,8 +1552,7 @@ export default {
             "Think of a commuter train. The timetable gives a plain time, yet you know from experience that it is sometimes much later. A range from early to late tells the truth about the trip, while the plain timetable time hides it."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -1582,7 +1581,7 @@ export default {
             "Two independent views come from different experience. When they agree, the estimate is sturdier; when they differ, the gap shows an assumption that one of them sees and the other does not."
           ],
           "simpler": [
-            "Think of mountain guides who each name the walking time to a hut without hearing the other. If their answers are close, plan on it. If they are far apart, ask the longer guide what they see: maybe a steep stretch or a broken bridge."
+            "Think of carpenters who each name the time for a staircase without hearing each other. If their answers are close, plan on it. If they are far apart, ask the one with the longer time what they see: maybe a rotten beam or a tricky corner."
           ],
           "ask": [
             "r3",
@@ -1608,7 +1607,8 @@ export default {
             "reveal": "Three-point: (6 + 4 × 8 + 16) ÷ 6 = 54 ÷ 6 = 9 weeks.\n\nThe reference class, 9 to 11 weeks on their own last three cells, says 9 is at the optimistic end of what they actually did. So plan around 10 to 11 weeks, and ask: “The last three took 9 to 11. What makes this one faster?” If there’s a real reason, such as reusing code, fine. If not, put the longer figure in the plan."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -1784,24 +1784,23 @@ export default {
             "Think of a contract in small print. The lawyer reads it fluently, but you only sign after hearing in plain words what you owe and when. Jargon is fine until a decision hides inside it."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
           "id": "listen",
           "title": "Active listening, two skills",
           "teach": [
-            "A mnemonic behind this is MORE PIES, a checklist for active listening: listening to understand rather than to reply. Versions of the list differ, but they include skills such as open questions, reflecting back, paraphrasing, empathy and effective pauses.\n\nTwo skills matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence."
+            "The listening framework behind this is MORE PIES, a checklist for active listening, listening to understand rather than to reply: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence. The list comes from the crisis-negotiation book Order Out of Chaos (Scott Walker, 2023); negotiation trainers sometimes fill the letters a little differently.\n\nTwo letters matter most here. Paraphrasing: restating the content in your own words to check you understood. Inquiry: asking one level deeper, until you reach the consequence."
           ],
           "why": [
             "People who listen in order to reply miss much of what is said, because they are busy preparing their answer. Listening to understand takes skills, and paraphrasing and going deeper are the ones that expose a gap in your understanding."
           ],
           "simpler": [
-            "Think of someone at a dinner who is busy preparing the next joke while others talk. They miss the story. A person who listens to understand repeats a detail and asks what happened next."
+            "Think of a guest at a wedding table who is busy preparing the next joke while others talk. The story passes by. A guest who listens to understand repeats a detail and asks what happened next."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -1817,7 +1816,7 @@ export default {
             "Think of a passenger at the ferry office who says: “So the boat to the island leaves from the far quay, right?” The clerk corrects the quay. Then comes the question that matters: will I still catch my train?"
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -1830,10 +1829,11 @@ export default {
             "Explaining something back is the quickest test of whether it was understood, because gaps show when you must put it in your own words. Letting the expert repair your version gives a sentence that nobody will be misquoted by."
           ],
           "simpler": [
-            "Think of a patient at a pharmacy who repeats the instructions: “So the tablets go with food, in the evening.” The pharmacist corrects a detail. Both leave knowing the same thing."
+            "Think of a patient at a pharmacy who repeats the instructions: “So the tablets go with food, in the evening.” The pharmacist corrects a detail. Afterwards they know the same thing."
           ],
           "ask": [
-            "r3",
+            "r2",
+            "c0",
             "c1"
           ]
         },
@@ -1847,7 +1847,7 @@ export default {
             "Loose translation changes the meaning without anyone noticing, and jargon passed on unexplained moves the confusion up the line. Agreeing one plain sentence with the expert beforehand fixes both."
           ],
           "simpler": [
-            "Think of the children’s game of whispers. Each person passes the message on a little looser, and the last child hears something quite different. A short sentence agreed with the speaker beforehand survives the whole line."
+            "Think of the children’s game of whispers. Each person passes the message on a little looser, and the child at the end hears something quite different. A short sentence agreed with the speaker beforehand survives the whole line."
           ],
           "example": {
             "kind": "faded",
@@ -1856,22 +1856,22 @@ export default {
             "reveal": "Ask honestly: “Idempotency on retries, what does that mean in plain words, and what’s the consequence?” Answer: “If a message is sent twice, an order might appear twice.”\n\nInquiry: “What would that cost us on the floor, and how often?” Then teach-back: “So I’d tell the sponsor: orders can arrive up to 15 minutes late, and if the link hiccups an order can be doubled, so we need a check for doubles. Is that fair?” He adjusts one word. That sentence goes to the steering meeting."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
       "said": "What you hear in projects: “So what you’re saying is…” The most useful five words a project leader has.",
       "recall": [
         {
-          "q": "You want to turn an expert’s jargon into something you can act on. Which pair of listening skills, from checklists such as MORE PIES, does most of the work?",
+          "q": "You want to listen actively in a conversation with an expert, using MORE PIES. Which list sits behind the letters?",
           "options": [
-            "Nodding along and summarising the jargon at the end",
-            "Paraphrasing, then asking one level deeper",
-            "Mirroring his last words and agreeing",
-            "Naming his feelings and proposing a fix for the jargon"
+            "Mood, Open questions, Reflecting, Empathy, Positivity, Interest, Evaluation, Summarising",
+            "Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence",
+            "Motivation, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Evaluation, Silence",
+            "Mood, Observing, Reflecting, Encouraging, Paraphrasing, Interest, Experience, Summarising"
           ],
-          "answer": "Paraphrasing, then asking one level deeper",
-          "why": "Paraphrasing checks you understood, and asking one level deeper reaches the consequence for the project."
+          "answer": "Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence",
+          "why": "A checklist for active listening; Paraphrasing and Inquiry do most of the translating work."
         },
         {
           "q": "An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?",
@@ -1907,15 +1907,15 @@ export default {
           "why": "A loose translation invites a polite yes and loses the risk."
         },
         {
-          "q": "An expert is about to present to the board in his own jargon. What is the best preparation?",
+          "q": "On a project with many specialists, when does jargon become a problem?",
           "options": [
-            "Ask the board to read his technical report beforehand",
-            "Ask him to add a slide of jargon terms for the board",
-            "Agree with him the plain sentence the board must remember",
-            "Let him decide how much jargon the talk has"
+            "When experts use technical words among themselves",
+            "When a document holds more abbreviations than the sponsor knows",
+            "When decisions are made in it and outsiders do not understand them",
+            "When a supplier uses terms that are not in the contract"
           ],
-          "answer": "Agree with him the plain sentence the board must remember",
-          "why": "A sentence the board must remember, agreed in plain words with the expert, keeps the talk from getting lost in jargon."
+          "answer": "When decisions are made in it and outsiders do not understand them",
+          "why": "Jargon is precise for insiders; it only becomes a problem when decisions are made in it and the people who must follow them cannot."
         }
       ],
       "practice": [
@@ -2044,11 +2044,10 @@ export default {
             "You cannot judge a method without the field, but a result can be seen: a test that passes, a signature of someone qualified. A second pair of eyes catches errors the first pair is blind to."
           ],
           "simpler": [
-            "Think of a restaurant kitchen. You cannot judge the sauce technique, but you can see the inspection certificate on the wall and watch the plate come out hot. You judge the results, not the method."
+            "Think of a lift with an inspection sticker. You cannot judge how the brakes work, but you can see the signed sticker and watch the lift stop level with the floor. You judge the results, not the method."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2101,7 +2100,8 @@ export default {
             "text": "Robot cell project. Forty items on the supplier’s checklist. You can’t judge any of them yourself.\n\nStep 1: sort by risk with the client’s safety engineer. Five items are safety (emergency stops; the light curtain, a beam that stops the robot when someone reaches in; fence interlocks that stop it when a gate opens), three are contract performance (speed, uptime), thirty-two are routine.\nStep 2: safety and performance get a full check: you watch the test, and the safety engineer signs.\nStep 3: routine gets a spot check: you pick three at random and ask to see them.\nStep 4: you agree this with the supplier at the start: “This is how I check, on every project.”\n\nResult: full grip on the eight items that matter, a light touch on the rest."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -2152,15 +2152,15 @@ export default {
           "why": "Agreed upfront it is normal; introduced after trouble it feels like suspicion."
         },
         {
-          "q": "You only ask a supplier for test reports after the supplier has missed a deadline. What is wrong with that check?",
+          "q": "An expert complains: “We don’t have time for paperwork.” Which reply keeps the useful checks and shows respect?",
           "options": [
-            "It asks too much of a supplier who is already behind",
-            "It leaves the supplier too little time to react",
-            "It comes too late and feels like suspicion",
-            "It puts the blame for the missed deadline on you"
+            "“Paperwork is part of the project, so the checks stay as they are.”",
+            "“Which checks do you think actually catch problems? Those we keep.”",
+            "“Fine, then the checks go and you are responsible.”",
+            "“I will ask the sponsor to make the checks compulsory.”"
           ],
-          "answer": "It comes too late and feels like suspicion",
-          "why": "A check introduced after a problem feels like suspicion and arrives too late; agreed at the start, it is routine."
+          "answer": "“Which checks do you think actually catch problems? Those we keep.”",
+          "why": "Some checks are only ritual; asking which ones really catch problems keeps those and treats the expert’s experience as useful."
         }
       ],
       "practice": [
@@ -2294,8 +2294,7 @@ export default {
             "Think of the weather. “It rained yesterday” is a fact you can check. “It will rain tomorrow” is a judgement. Forecasters may agree on the facts and still differ on the judgement, and asking what would change their mind shows why."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2308,7 +2307,7 @@ export default {
             "Multiplying scores by weights makes the trade-offs visible, so the sponsor can see why an option wins. The weights express what the business values, which is why a technical expert should not set them alone."
           ],
           "simpler": [
-            "Think of a student choosing a flat by scoring rent, distance and noise. The scores are simple; the weights are personal, because for some a short commute counts most. If a small shift in weights flips the winner, the choice is close."
+            "Think of a couple choosing a flat by scoring rent, distance and noise. The scores are simple; the weights are personal, because for some a short commute counts most. If a small shift in the weights flips the winner, the choice is close."
           ],
           "ask": [
             "r2"
@@ -2341,14 +2340,15 @@ export default {
             "Seniority, loudness and splitting the difference all replace the actual reasons with something easier. Turning the other option into its risks makes both views comparable on the same scale."
           ],
           "simpler": [
-            "Think of a village council that settles a quarrel over the playground by building something neither group wanted: a bit of both plans that fits nobody. Asking each side what would go wrong with the other plan makes the options comparable."
+            "Think of a city council that settles a quarrel over a playground by building a bit of both plans: something nobody wanted and that fits nobody. Asking each side what would go wrong with the other plan makes the options comparable."
           ],
           "example": {
             "kind": "worked",
             "text": "Grid project at a factory. The factory’s own electrical engineer wants to keep the old transformer and service it; the installer wants to replace it.\n\nStep 1, criteria with the sponsor: cost over 10 years, risk of unplanned outage, downtime during the work.\nStep 2, fact versus judgement: fact, the oil test shows rising moisture. Judgement: “it will last 10 years” versus “it may fail within 5”.\nStep 3, what would change your mind? The factory engineer: “A worse oil test next year.” The installer: “A clean test.”\nStep 4, a second opinion from an independent test company on the oil results.\n\nThe second opinion supports replacing within 3 years; the sponsor plans it for next summer’s shutdown."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -2521,7 +2521,7 @@ export default {
             "Each task switch costs time to rebuild the picture in your head, so adding projects takes hours away without adding any. Few people hold the skill, many projects want it, and a plan is only real when their time is."
           ],
           "simpler": [
-            "Think of a parent who tries to cook, answer the phone and help with homework at the same moment. Each switch costs a moment to find the thread again, and by evening little is done. More tasks do not give more time."
+            "Think of a waiter who tries to serve several tables, answer the phone and clear plates at the same moment. Each switch costs a moment to find the thread again, and by closing time little is done. More tasks do not give more time."
           ],
           "ask": [
             "r0"
@@ -2540,8 +2540,7 @@ export default {
             "Think of booking a piano tuner for a fixed morning instead of scattered minutes each day. The tuner settles in, listens closely and finishes the job. Scattered minutes would go on unpacking and packing the tools."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -2587,7 +2586,7 @@ export default {
             "A manager’s decision gives you the hours; the expert’s own choice gives you the attention. Asking what would make the project worth their time shows which of the drivers they care about."
           ],
           "simpler": [
-            "Think of asking a lifeboat volunteer to help at the village fair. Nobody can order it. You earn the help by asking what would make it worth their evening and by thanking them by name."
+            "Think of asking a lifeboat volunteer to help at a charity fair. Nobody can order it. You earn the help by asking what would make it worth their evening, and by thanking them by name."
           ],
           "example": {
             "kind": "faded",
@@ -2596,7 +2595,8 @@ export default {
             "reveal": "On paper, 25% of 8 weeks × 40 hours is 80 hours. At Weinberg’s rough 10% it is about 32 hours, short of the 40 you need.\n\nTranslate the percentage into blocks: ask his manager for one fixed 8-hour day every two weeks (4 days, 32 hours), plus two half days for the safety test (8 hours), booked now. That is 40 hours of concentrated time.\n\nPrepare each day: questions, drawings and decisions ready, so no hour is wasted. Ask him what would make the project worth his while, perhaps fewer late calls from the site. Then credit his work in the steering meeting by name."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -2777,7 +2777,7 @@ export default {
             "Think of a smoke detector. It does not tell you what is burning, but it warns you before the flames spread, and then you go and look. A red flag works the same way."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -2793,8 +2793,7 @@ export default {
             "Think of a garden shed that has been “nearly finished” for months. The walls went up fast; the roof, the door and the wiring take as long as all the rest. “Nearly” stays in place while the hard part waits."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -2810,7 +2809,7 @@ export default {
             "Think of a child who answers “okay” when asked about school. Ask which lesson and what happened. A child with nothing to hide tells a short story; a child with a problem gets vaguer."
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -2826,7 +2825,7 @@ export default {
             "Think of a band that talks about its new song for months but never plays it. Only hearing the song shows whether it works. Discussions and slides cannot tell you that."
           ],
           "ask": [
-            "r3",
+            "r2",
             "c1"
           ]
         },
@@ -2849,7 +2848,8 @@ export default {
             "reveal": "At least four: almost done for weeks, vague “small issues”, a postponed demo, and the key person leaving. The green status may be a watermelon.\n\nThis week: ask for the open issues as a list with an owner and date each. Ask for the demo on a fixed day, on any environment that works, even a laptop. Ask who now owns the module and how the handover was done. Tell the sponsor it is amber until the demo, with the reasons."
           },
           "ask": [
-            "r4"
+            "r3",
+            "c0"
           ]
         }
       ],
@@ -2900,15 +2900,15 @@ export default {
           "why": "One flag is a reason to ask, not proof; questions and evidence show whether there is a problem."
         },
         {
-          "q": "You hear “a few small issues” for the third week running. Which question works best?",
+          "q": "You cannot judge the technical work. Which of these can still warn you that a project is in trouble?",
           "options": [
-            "Can you try to wrap them up this week?",
-            "How many hours has the team put in?",
-            "Would a daily status meeting help here?",
-            "Which issues exactly, and what is the next step on each?"
+            "The total number of hours the team has booked",
+            "How people talk and report, such as always saying “almost done”",
+            "How detailed the technical drawings look at a glance",
+            "How many meetings the team holds each week"
           ],
-          "answer": "Which issues exactly, and what is the next step on each?",
-          "why": "Someone in control can name the issues and the next step in a sentence; vagueness gets vaguer without a request for specifics."
+          "answer": "How people talk and report, such as always saying “almost done”",
+          "why": "Trouble shows in how people talk and report before it shows in the plan, and you can see that without judging the technical work."
         }
       ],
       "practice": [
@@ -3026,7 +3026,7 @@ export default {
             "Think of climbing a ladder. You are on a rung or you are not. Saying you are well on your way tells little, but standing on the roof can be seen by everybody."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -3042,8 +3042,7 @@ export default {
             "Think of a hiker who says “nearly at the top” for an hour. Effort is easy to report, and the last stretch is steep and slow. A photo from the summit cross shows where they really are."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -3059,7 +3058,7 @@ export default {
             "Think of a baking contest with a rule sheet agreed beforehand: risen, cooked through, decorated. When it is time to judge, nobody can argue about what “done” means."
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -3075,7 +3074,8 @@ export default {
             "Think of a sofa you try out in the shop before it is delivered. Problems found there are cheap to solve. A check in your own living room shows whether it fits the stairs and the room."
           ],
           "ask": [
-            "r3",
+            "r2",
+            "c0",
             "c1"
           ]
         },
@@ -3089,14 +3089,14 @@ export default {
             "A working demo with real data shows that the parts fit together, and the short gap between demos means a problem surfaces within weeks, not at the end. Reports can describe progress that is not there."
           ],
           "simpler": [
-            "Think of a chef who sends a small plate to the owner every fortnight instead of describing the menu. Tasting shows more than any description, and a bad sauce is found early."
+            "Think of a painter who shows the client a small test patch on the wall regularly instead of describing the colours. Seeing shows more than any description, and a wrong shade is found early."
           ],
           "example": {
             "kind": "worked",
             "text": "MES project. The supplier reports “70% complete”. You rebuild the progress view.\n\nStep 1: list the milestones with the supplier: 1 design approved, 2 test environment running, 3 master data loaded, 4 interface tested with real orders, 5 operator screens accepted, 6 go-live rehearsal passed.\nStep 2: for each, the evidence: signed design, a demo, a data check, a test report, user sign-off, a rehearsal report.\nStep 3: count what has evidence: 1 and 2 only. Milestone 3 is “almost done” without a check.\nStep 4: report 2 of 6 with evidence, the third due in two weeks.\n\nThe “70%” was effort spent. Two of six is what you can prove."
           },
           "ask": [
-            "r4"
+            "r3"
           ]
         }
       ],
@@ -3143,14 +3143,14 @@ export default {
           "why": "Only milestones with evidence count; the other 2 are claims until checked."
         },
         {
-          "q": "Which of these is a good milestone for an interface project?",
+          "q": "Which of these is a good milestone for a cable-laying project?",
           "options": [
-            "The team has put in extra hours on the interface",
-            "The interface has been tested with real orders, and the report is signed",
-            "The interface work is about three quarters complete",
-            "The supplier feels good about the interface"
+            "The installers have put in extra hours on the project",
+            "The cable has been tested and the signed test report exists",
+            "The cable work is about three quarters complete, says the installer",
+            "The installer feels good about how the cable work is going"
           ],
-          "answer": "The interface has been tested with real orders, and the report is signed",
+          "answer": "The cable has been tested and the signed test report exists",
           "why": "A milestone is a yes-or-no result with evidence you can see; hours, percentages and feelings are not."
         }
       ],
@@ -3283,8 +3283,7 @@ export default {
             "Think of buying cheese at a market. You taste a slice and decide in a moment, because a poor choice costs little. Ordering a custom-made staircase is different: there you measure, ask more and ask the right person."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -3307,13 +3306,13 @@ export default {
           "id": "memo",
           "title": "The decision memo",
           "teach": [
-            "A decision memo makes this concrete: one page with the question, the options, the criteria, the expert advice, your recommendation and the deadline. It forces you to translate the technical part into consequences.\n\nThen communicate the decision clearly and without apology. Jeffrey Pfeffer, a Stanford professor who writes about power, argues that people read confidence as competence: state it calmly and firmly, and don’t undercut it with “sorry, maybe”."
+            "A decision memo makes this concrete: one page with the question, the options, the criteria, the expert advice, your recommendation and the deadline. It forces you to translate the technical part into consequences.\n\nThen communicate the decision clearly and without apology. Jeffrey Pfeffer, a Stanford professor who writes about power, lists among his 7 Rules of Power: show up in powerful fashion. State it calmly and firmly, and don’t undercut it with “sorry, maybe”."
           ],
           "why": [
             "Forcing the technical story into a question, options, criteria and a recommendation makes you translate it into consequences. The sponsor can decide in minutes, and a record exists of what was chosen."
           ],
           "simpler": [
-            "Think of the flyer for a village fair: where, when, what to bring, who to call. Everybody decides in seconds. A flyer that retells the whole planning history goes in the bin."
+            "Think of a road sign at a junction: an arrow for each direction, with the town and the distance. A driver decides in a moment. A sign that told the history of each town would cause crashes."
           ],
           "ask": [
             "r3",
@@ -3330,14 +3329,15 @@ export default {
             "Late escalation, no recommendation and endless reopening all push the cost of the decision onto someone else or onto the schedule. Asking who decides, and what another week costs, brings that cost into view."
           ],
           "simpler": [
-            "Think of a club committee that postpones choosing the new pitch at every meeting. By spring the field has been given to somebody else. Asking who decides, by when, and what waiting costs closes the matter."
+            "Think of a farmer who keeps postponing the choice of a seed supplier. By spring the best seed is sold out. Asking who decides, by when, and what waiting costs ends the stalling."
           ],
           "example": {
             "kind": "worked",
             "text": "Grid project. The switchgear has a 26-week lead time, the time from order to delivery. The final load figures of the factory won’t be known for 4 more weeks. If you wait, energising slips by about a month.\n\nStep 1, door type: ordering is a one-way door; cancelling costs a lot.\nStep 2, ask the expert: “Would the final load figures change the switchgear?” Grid engineer: “Only if the load goes up by more than 30%.”\nStep 3, ask the factory: “How likely is that?” “Very unlikely.”\nStep 4, decision memo to the sponsor: order now with the current sizing, risk named; or wait 4 weeks and slip a month. Recommendation: order now.\nStep 5, the sponsor decides; you record and announce it plainly."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -3370,14 +3370,14 @@ export default {
           "options": [
             "Late, once you are sure there really is a problem",
             "With the expert in the room to explain it",
-            "By email to the people involved, so nobody is surprised",
+            "By email to the sponsor and the people involved, so nobody is surprised",
             "Early, with options and a recommendation"
           ],
           "answer": "Early, with options and a recommendation",
           "why": "Early keeps options open; a recommendation saves the sponsor’s thinking time."
         },
         {
-          "q": "Which advice about communicating a decision fits Pfeffer’s view that people read confidence as competence?",
+          "q": "Which advice about communicating a decision fits Pfeffer’s rule to show up in powerful fashion?",
           "options": [
             "Start with an apology so people don’t feel overruled",
             "State it calmly and firmly, without undercutting it",
@@ -3385,18 +3385,18 @@ export default {
             "Let the expert announce it"
           ],
           "answer": "State it calmly and firmly, without undercutting it",
-          "why": "Hedging and apologising weaken a decision that has been properly made."
+          "why": "Showing up in powerful fashion: hedging and apologising weaken a decision that has been properly made."
         },
         {
-          "q": "Which message is the best way to escalate a late cable delivery to the sponsor?",
+          "q": "A team has postponed a choice between two tools for three weekly meetings. The choice can be undone later at little cost. Which question helps most?",
           "options": [
-            "The supplier is late and I would like your help with it",
-            "Can we find a moment next week to discuss the supplier?",
-            "The supplier is late: air freight or a month’s delay, and I recommend air freight",
-            "The supplier is late, which worries me about the date"
+            "What does it cost us to wait another week?",
+            "Which tool does the most senior person prefer?",
+            "How can we collect more test data before deciding?",
+            "Who should escalate this to the sponsor?"
           ],
-          "answer": "The supplier is late: air freight or a month’s delay, and I recommend air freight",
-          "why": "Escalating early with options and a recommendation lets the sponsor decide quickly instead of doing your thinking."
+          "answer": "What does it cost us to wait another week?",
+          "why": "Because the choice can be undone, waiting costs more than a wrong pick; putting a price on another week shows that and gets it decided."
         }
       ],
       "practice": [
@@ -3519,7 +3519,7 @@ export default {
             "Think of a tour guide who speaks to visitors from many countries. The facts about the castle stay the same, but the guide tells the children a story, the historians the dates and the tired visitors where the café is."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -3535,8 +3535,7 @@ export default {
             "Think of a newspaper front page. The headline gives the news, the opening paragraph the main reasons and the rest the detail. A busy reader who stops after the headline still knows what happened."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r0"
           ]
         },
         {
@@ -3552,7 +3551,7 @@ export default {
             "Think of a station announcer who reports a delay calmly and clearly. Passengers feel looked after. An announcer who stammers and keeps apologising makes everybody nervous, though the delay is the same."
           ],
           "ask": [
-            "r2"
+            "r1"
           ]
         },
         {
@@ -3565,11 +3564,10 @@ export default {
             "A hedge on facts makes you sound unsure about what you know, while a hedge on a forecast tells the truth about what nobody can know yet. Keeping the two apart protects both credibility and honesty."
           ],
           "simpler": [
-            "Think of a weather presenter who says “rain is likely tomorrow” and “it is raining now”. The forecast is hedged and the fact is plain. A presenter who hedged both would sound lost."
+            "Think of a football commentator who says “that is a goal” and “they will probably win”. The goal is a fact, the win a forecast. A commentator who hedged both would sound lost."
           ],
           "ask": [
-            "r3",
-            "c1"
+            "r2"
           ]
         },
         {
@@ -3582,7 +3580,7 @@ export default {
             "Forwarding raw expert emails passes the translation work on to the reader, and telling people late or only when asked loses trust. Checking the first two lines forces you to put the reader’s needs first."
           ],
           "simpler": [
-            "Think of a friend who forwards you a long insurance letter with the words “see below”. You must do all the reading and thinking. A friend who writes “the claim is accepted, send the bank number by Friday” saves you the trouble."
+            "Think of an agent who forwards you a long insurance letter with the words “see below”. You must do all the reading and thinking. An agent who writes “the claim is accepted, send the bank number by Friday” saves you the trouble."
           ],
           "example": {
             "kind": "faded",
@@ -3591,7 +3589,9 @@ export default {
             "reveal": "Director, conclusion first: “The robot cell ships three weeks later, on 12 May, because it reached 10 of the 12 boxes per minute at the test. The supplier fixes the gripper at its own cost. Line 3 keeps its manual stacking until then. I need nothing from you; I’ll confirm the new date on 20 April.”\n\nOperators, at the shift start, in their terms: “The robot comes three weeks later. Until then nothing changes for you; the training moves to the week of 12 May.”"
           },
           "ask": [
-            "r4"
+            "r3",
+            "c0",
+            "c1"
           ]
         }
       ],
@@ -3642,15 +3642,15 @@ export default {
           "why": "It hands the translation work to people who can’t do it."
         },
         {
-          "q": "Which of these is confidence in how you speak, while staying honest?",
+          "q": "A delay affects the factory director, the line operators and the supplier’s engineers. How do you tell them?",
           "options": [
-            "Telling people the risk is gone when you just hope so",
-            "Leaving out the risk so the message sounds firmer",
-            "Announcing a properly made decision plainly, without apologising",
-            "Saying the cable will arrive on time when you do not know"
+            "One technical report for the whole group, so the facts stay identical",
+            "The same facts for each group, in its own terms",
+            "The director, who will pass it on to the others",
+            "Each group the facts it happens to ask about"
           ],
-          "answer": "Announcing a properly made decision plainly, without apologising",
-          "why": "Confidence is about how you speak; honesty is about what you say. A properly made decision can be announced plainly."
+          "answer": "The same facts for each group, in its own terms",
+          "why": "Each group decides with different information, so the same facts must reach each in a form it can use."
         }
       ],
       "practice": [
@@ -3768,7 +3768,7 @@ export default {
             "Think of learning chess in stages. You begin with how the pieces move, then study how they work together, and at the end you play real games. Learning at random leaves gaps."
           ],
           "ask": [
-            "r0"
+            "r4"
           ]
         },
         {
@@ -3784,8 +3784,7 @@ export default {
             "Think of arriving in a foreign town and learning the words you hear everywhere: bread, station, ticket, how much. A small set of common words lets you follow most of what happens around you."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -3798,7 +3797,7 @@ export default {
             "A drawing shows what you think the system is, and an expert’s corrections show exactly where you are wrong. Being corrected on paper is cheap and fast, while being wrong in a meeting is slow and costly."
           ],
           "simpler": [
-            "Think of drawing a map of the city you just arrived in and showing it to a local. They point out where the river really runs and where you mixed up streets. A wrong map that gets corrected teaches fast."
+            "Think of drawing the family tree of your new partner’s family and showing it to your partner. They point out where you mixed up cousins and uncles. A wrong tree that gets corrected teaches fast."
           ],
           "ask": [
             "r2"
@@ -3817,8 +3816,8 @@ export default {
             "Think of explaining the rules of a board game you just learned to somebody who has never played. Where you stumble, you have not understood yet. When you can name the tricky parts, you really know it."
           ],
           "ask": [
-            "r3",
-            "c1"
+            "r0",
+            "c0"
           ]
         },
         {
@@ -3840,7 +3839,8 @@ export default {
             "reveal": "Days 1–30: a glossary of those ten words with the IT lead’s help; ask “why does this matter for us?” for each. Sit with a planner for a day to see the work orders.\n\nDays 31–60: draw the system: ERP sends work orders through the interface to the MES, the MES tracks them on the machines and sends back what was made. Have the architect correct it.\n\nDays 61–90: explain the project to the plant manager in five minutes; name the top three risks, such as master data, the interface and cutover weekend."
           },
           "ask": [
-            "r4"
+            "r3",
+            "c1"
           ]
         }
       ],
@@ -3891,15 +3891,15 @@ export default {
           "why": "You learn what matters for the project from the people in it."
         },
         {
-          "q": "How can you test whether you know enough of a new field to contribute?",
+          "q": "You start on a project in a field you don’t know. What is the point of a 30-60-90 plan?",
           "options": [
-            "Count how many technical words you can now recite",
-            "Explain the system to an outsider; where you stumble is what to learn next",
-            "Read the whole project manual once more",
-            "Ask the experts whether they think you know enough"
+            "To become a recognised expert in the field within three months",
+            "To plan deliberately what you will learn and do, stage by stage",
+            "To show the sponsor how many hours you will spend learning",
+            "To leave it to the experts to decide what you need to know"
           ],
-          "answer": "Explain the system to an outsider; where you stumble is what to learn next",
-          "why": "Explaining in plain words shows at once where your understanding stops, and tells you what to learn next."
+          "answer": "To plan deliberately what you will learn and do, stage by stage",
+          "why": "The plan makes learning deliberate: you choose what to learn in each stage, so you can follow the field fast without becoming an expert."
         }
       ],
       "practice": [
@@ -3932,10 +3932,9 @@ export default {
           "items": [
             "Build your domain vocabulary",
             "Draw the system and have an expert correct it",
-            "Name the biggest technical risks and why",
             "Explain the project to an outsider in five minutes"
           ],
-          "why": "Words come first, then the drawing of the system, then you can name risks and explain the project to an outsider."
+          "why": "Words come first, then the drawing of the system, then you can explain the project to an outsider."
         }
       ],
       "situation": {
