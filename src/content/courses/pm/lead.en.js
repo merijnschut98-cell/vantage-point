@@ -45,7 +45,7 @@ export default {
             'Position power is borrowed from the organisation: it belongs to the role, not to you. When you use your sponsor’s power you draw on their credit, and each request leaves less.',
           ],
           simpler: [
-            'Think of a house guest who keeps borrowing the host’s car. Whenever it happens the tank is a bit emptier and the host a bit less happy. This never builds you a car of your own.',
+            'Think of a lodger who keeps borrowing the landlord’s car. Each time the tank is a bit emptier and the landlord a bit less happy. This never builds you a car of your own.',
           ],
           ask: [
             'r4',
@@ -77,7 +77,7 @@ export default {
             'Someone who must do something does the minimum, because the plan is not theirs. Someone who agrees treats it as their own work and solves what nobody asked. That is why an improvement only lasts with commitment.',
           ],
           simpler: [
-            'Think of a child who tidies their room because they must, and a child who does it because they want a neat corner. The reluctant child stops where the order stops; the keen child also clears the mess nobody mentioned.',
+            'Think of a student who cleans the shared kitchen because the rota says so, and a student who does it because they want a tidy kitchen. The reluctant student stops where the rota stops; the keen student also wipes the shelves nobody mentioned.',
           ],
           ask: [
             'r1',
@@ -194,12 +194,12 @@ export default {
           q: 'A shift lead who does not report to you thinks your measurement is pointless. What is the best way to win their commitment?',
           options: [
             'Show them their own breakdowns in your measurement and ask them to look with you',
-            'Ask the sponsor to make the measurement compulsory for the crew',
-            'Say the director wants the measurement and the crew takes part',
-            'Praise them for their work and let the subject rest afterwards',
+            'Ask the sponsor to make the measurement compulsory for the crew, so nobody can skip it',
+            'Say the director wants this measurement and expects the whole crew to take part',
+            'Praise them warmly for their work and let the subject rest for a good while afterwards',
           ],
           answer: 'Show them their own breakdowns in your measurement and ask them to look with you',
-          close: 'Ask the sponsor to make the measurement compulsory for the crew',
+          close: 'Ask the sponsor to make the measurement compulsory for the crew, so nobody can skip it',
           why: 'Their own figures and their own question build commitment. Via the sponsor you get compliance at best and spend authority that runs out.',
         },
       ],
@@ -452,8 +452,8 @@ export default {
           options: [
             'Let them talk to a technician on another line who already uses the card',
             'Let them hear that the director expects the technician to use the card',
-            'Say the card is nearly gone, so they have to decide now',
-            'Give them compliments until they say yes to the card',
+            'Say the card is nearly gone, so they have to decide today before it runs out',
+            'Give them one compliment after another until they finally say yes to the card',
           ],
           answer: 'Let them talk to a technician on another line who already uses the card',
           close: 'Let them hear that the director expects the technician to use the card',
@@ -587,7 +587,7 @@ export default {
             'Your time is limited, so you pick who makes the most difference. A neutral, influential person whom others listen to can still be moved and takes others along. You already have the supporters; fierce critics rarely turn first.',
           ],
           simpler: [
-            'Think of a village with a respected smith, a loud innkeeper and a quiet notary. When the notary says what they think, the village follows. The loud innkeeper only convinces those who already agreed.',
+            'Think of a village with a loud innkeeper and a quiet notary whom everyone trusts. When the notary says what they think, the village follows. The loud innkeeper only convinces those who already agreed.',
           ],
           ask: [
             'r1',
@@ -690,7 +690,7 @@ export default {
             ],
             [
               'Information',
-              'You show a finding before the steering committee hears it',
+              'You tell a planner about a supplier delay before it reaches the schedule',
             ],
             [
               'Visibility',
@@ -710,12 +710,12 @@ export default {
           q: 'You want a planner to back a proposal in the group meeting, but they are still unsure. What is the best preparation?',
           options: [
             'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
-            'Ask the planner in the group meeting what they think of it',
-            'Ask the sponsor to back the proposal in the meeting',
-            'Mail the proposal round with a request for objections',
+            'Ask the planner in the group meeting itself what they think of the proposal',
+            'Ask the sponsor to back the proposal in the meeting, so the planner sees the support',
+            'Mail the proposal round beforehand with a request for any objections',
           ],
           answer: 'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
-          close: 'Ask the sponsor to back the proposal in the meeting',
+          close: 'Ask the sponsor to back the proposal in the meeting, so the planner sees the support',
           why: 'Alone, the planner can voice doubts and think along; in the group the planner will defend their position. The sponsor’s authority buys compliance at best and borrows credit.',
         },
       ],
@@ -854,7 +854,7 @@ export default {
             'A sponsor has attention for little at once. When something new comes in, a project slides down the list, and you see it in what they drop: meetings, steering committees, answers.',
           ],
           simpler: [
-            'Think of a coffee cup on the edge of a table. At the start it stands firm, then it creeps closer to the edge as other things get added. Whoever looks early enough can still move it.',
+            'Think of a coffee cup on a crowded table. Every new thing put down pushes the cup a little closer to the edge. Whoever looks early enough can still move it back.',
           ],
           example: {
             kind: 'faded',
@@ -918,7 +918,7 @@ export default {
           kind: 'order',
           q: 'Put in order how you build a coalition.',
           items: [
-            'Map the informal network',
+            'Find out whom people go to for advice and trust',
             'Let two or three respected people shape the plan',
             'Bring in their networks',
           ],
@@ -954,13 +954,13 @@ export default {
           q: 'Your sponsor cancels a meeting for the third time and lets a deputy run the steering committee. What is the best next step?',
           options: [
             'Ask whether this project is still in their top three and agree anew',
-            'Find a second senior backer without telling them',
-            'Wait until they have time for the project again',
-            'Ask the deputy to replace the sponsor',
+            'Replace the sponsor with a second senior backer straight away',
+            'Wait until they have time for the project again, then pick it up',
+            'Ask the deputy to take over the sponsor’s role on the project',
           ],
           answer: 'Ask whether this project is still in their top three and agree anew',
-          close: 'Find a second senior backer without telling them',
-          why: 'First find out whether the attention is really gone, then make agreements. A second backer is good, but going behind their back damages the relationship you still need.',
+          close: 'Replace the sponsor with a second senior backer straight away',
+          why: 'First find out whether the attention is really gone, then make agreements. A second backer is good as an addition, but replacing the sponsor at once skips that question and damages the relationship you still need.',
         },
       ],
       situation: {
@@ -1281,7 +1281,7 @@ export default {
           id: 'axes',
           title: 'Two axes',
           teach: [
-            'Radical Candor is a framework from Kim Scott, a former manager at Google and Apple, in her book of the same name (2017). It has two axes: care personally (you show you care about the person) and challenge directly (you say what isn’t working).\n\nBoth high is Radical Candor: “I want you to do well on Thursday, and your summary slide hides the main result.” Her point: caring and challenging are not opposites; you need both at once.',
+            'Radical Candor is a framework from Kim Scott, who led teams at Google and taught at Apple, in her book of the same name (2017). It has two axes: care personally (you show you care about the person) and challenge directly (you say what isn’t working).\n\nBoth high is Radical Candor: “I want you to do well on Thursday, and your summary slide hides the main result.” Her point: caring and challenging are not opposites; you need both at once.',
           ],
           why: [
             'Someone who only challenges is not heard, because the other feels attacked. Someone who only cares says nothing that stings. Only together can the other listen and change something.',
@@ -1303,7 +1303,7 @@ export default {
             'Someone afraid for the relationship takes the polite route and keeps quiet about what does not work. That is why ruinous empathy is the commonest mistake: it feels kind, and the other never hears what holds them back.',
           ],
           simpler: [
-            'Think of a friend looking at your new coat. If the friend says “lovely!” while the sleeves are too short, that is kind but useless. If someone says “ugly” without explanation, it hurts. Kind and honest helps.',
+            'Think of a shop assistant when you try on a new coat. If the assistant says “lovely!” while the sleeves are too short, that is kind but useless. If the assistant says “ugly” without explanation, it hurts. Kind and honest helps.',
           ],
           ask: [
             'r1',
@@ -1320,7 +1320,7 @@ export default {
             'Someone who asks for criticism and listens shows it is not dangerous. That makes the other person dare to hear criticism later. Praise only works when the other knows what to repeat, so keep it as specific as criticism.',
           ],
           simpler: [
-            'Think of a climbing guide who begins with: “What should I do differently to help you?” Whoever hears that trusts the guide at the next instruction. The guide shows that criticism can go both ways.',
+            'Think of a head chef who begins with: “What should I do differently to help you?” Whoever hears that trusts the chef at the next instruction. The chef shows that criticism may run in either direction.',
           ],
           ask: [
             'r2',
@@ -1337,7 +1337,7 @@ export default {
             'A model from experience sums up what worked for an experienced coach, not what came from testing in many teams. Culture changes what direct means: the same sentence can land as openness or as an attack.',
           ],
           simpler: [
-            'Think of a diet book by an experienced coach. It may work well for many people, but it has not been tested in large studies, and taking it too literally overshoots. Radical Candor is like that.',
+            'Think of a diet book that a nutritionist wrote from their own experience. It may work well for many people, but it has not been tested in large studies, and taking it too literally overshoots. Radical Candor is like that.',
           ],
           ask: [
             'r3',
@@ -1582,7 +1582,7 @@ export default {
             'The first words set the tone. An opening that blames puts the other on the defensive before they have heard anything. A neutral picture of the difference lets you look together instead of at each other.',
           ],
           simpler: [
-            'Think of a land surveyor measuring a boundary. The surveyor does not say who is right, but shows what the map indicates. That way both neighbours talk about the same ground.',
+            'Think of a land surveyor measuring a boundary. The surveyor does not say who is right, but shows what the map indicates. That way the owners on either side talk about the same ground.',
           ],
           ask: [
             'r1',
@@ -1598,7 +1598,7 @@ export default {
             'You only know your own experience. You cannot see the other’s intention, so if you assume it you accuse. Asking lets the other explain, and a named emotion can lose some of its edge.',
           ],
           simpler: [
-            'Think of someone who steps on your foot. You know how much it hurts; the other does not know whether it was an accident. So say what you feel and ask what the other meant.',
+            'Think of someone who steps on your foot. You know how much it hurts, but only the other person knows whether it was an accident. So say what it did to you and ask what the other meant.',
           ],
           ask: [
             'r2',
@@ -1695,9 +1695,9 @@ export default {
           kind: 'order',
           q: 'Put the close of the conversation in the right order.',
           items: [
-            'Say aloud who does what and when',
+            'Agree who does what by when',
             'Agree how you will check it',
-            'Confirm it the same day in two sentences',
+            'Confirm it in two lines the same day',
           ],
           why: 'First the agreement, then the check and then the confirmation: that fixes what you both heard.',
         },
@@ -1839,7 +1839,7 @@ export default {
             'Appreciation, coaching and evaluation each serve something different: being seen, learning, and knowing where you stand. If you get one when you asked for another, your question stays unanswered. An evaluation drowns out a tip.',
           ],
           simpler: [
-            'Think of a swimmer who wants to improve their stroke and hears only a race result from the trainer. A result says where you stand, not how to do better. Ask beforehand what kind of answer you want.',
+            'Think of a runner who wants to improve their pace and hears only a finishing time. A time says where you stand, not how to do better. Ask beforehand what kind of answer you want.',
           ],
           ask: [
             'r2',
@@ -1923,7 +1923,7 @@ export default {
             'Ask what the colleague saw that made it come across so',
             'Refute the label at once with your preparation',
             'Ask how the colleague would have seen it done differently',
-            'Ask others whether they also find it theoretical',
+            'Agree with the label and promise to make the analysis less theoretical',
             'Ask what you do that gets in your own way',
           ],
           answers: [
@@ -1931,7 +1931,7 @@ export default {
             'Ask how the colleague would have seen it done differently',
             'Ask what you do that gets in your own way',
           ],
-          why: 'You want to know where the label comes from, where it should go and what your blind spot is. Refuting it at once or polling others leaves the observation beneath it untouched.',
+          why: 'You want to know where the label comes from, where it should go and what your blind spot is. Refuting it at once or simply accepting it leaves the observation beneath it untouched.',
         },
         {
           kind: 'match',
@@ -1960,8 +1960,8 @@ export default {
           options: [
             'Ask on another day for the coaching part: what would you do differently next time?',
             'Ask straight away whether the grade can go up if you take on the points',
-            'Go over the evaluation again to see where you were right',
-            'Wait for the next evaluation and see whether it is better',
+            'Go over the evaluation again to check in which places you were right',
+            'Wait for the next evaluation and see whether it turns out better by itself',
           ],
           answer: 'Ask on another day for the coaching part: what would you do differently next time?',
           close: 'Ask straight away whether the grade can go up if you take on the points',
@@ -2470,12 +2470,12 @@ export default {
           q: 'A team leader says at the board that the last step achieved nothing and asks: “What should I do now?” What is the best reaction from the coach?',
           options: [
             'Ask back what the team leader expected, what happened and what it taught',
-            'Suggest a better step, since the team leader is stuck',
-            'Ask which obstacle the team leader is working on now',
-            'Say the experiment failed and have a new plan made',
+            'Suggest a better step yourself, since the team leader is clearly stuck',
+            'Move straight on and ask which obstacle the team leader will work on now',
+            'Say the experiment failed and ask the team leader to make a new plan',
           ],
           answer: 'Ask back what the team leader expected, what happened and what it taught',
-          close: 'Ask which obstacle the team leader is working on now',
+          close: 'Move straight on and ask which obstacle the team leader will work on now',
           why: 'The gap between expectation and outcome is the lesson. Picking a new obstacle straight away skips it, and a proposal or verdict from the coach takes the thinking over.',
         },
       ],
@@ -2798,7 +2798,7 @@ export default {
         {
           q: 'A new operator has never done a changeover. Is coaching with questions the best approach right now?',
           options: [
-            'Yes: asking works better than telling for everyone',
+            'Yes: asking works better than telling',
             'Yes, but then with the five coaching questions',
             'No: let them work it out themselves and check afterwards',
             'No: with no experience yet, they first need clear instruction',
@@ -2818,7 +2818,7 @@ export default {
             'Whoever can do little or dares little needs clarity; whoever can do much but doubts needs support. The same style for everyone therefore helps some and hinders others. Skill and motivation change from task to task.',
           ],
           simpler: [
-            'Think of a roofer breaking in a new colleague. On the steep roof the roofer stays close and points out every step. On the flat roof the roofer lets go of the work. The style follows the difficulty of the stretch, not the colleague.',
+            'Think of a roofer breaking in an apprentice. On the steep roof, where the apprentice is still unsure, the roofer stays close and points out every step. On the flat roof the apprentice copes and the roofer lets go of the work. The style follows what the apprentice can handle on that stretch.',
           ],
           ask: [
             'r0',
@@ -2985,7 +2985,7 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'An experienced planner knows the work well but doubts the approach for a new client. Which style is the best?',
+          q: 'An experienced planner has done this kind of analysis many times and has all the skill, but feels unsure about the approach and asks you to check every step. Which style is the best?',
           options: [
             'Supporting: think along and leave the decision with the planner',
             'Coaching: explain why first, then ask questions',
@@ -3174,7 +3174,7 @@ export default {
           why: 'It’s honest and comes with a commitment; bluffing gets found out.',
         },
         {
-          q: 'You have to present in a moment and feel your nerves rising. Which breathing pattern helps fastest?',
+          q: 'You have to present in a moment and feel your nerves rising. Which breathing pattern can help calm your heart rate?',
           options: [
             'Short, quick breaths, so you take in more oxygen',
             'Breathing in deeply and then holding your breath',
@@ -3182,7 +3182,7 @@ export default {
             'Breathing out longer than in',
           ],
           answer: 'Breathing out longer than in',
-          why: 'A long exhale engages the body’s calming system, and within a minute or two your heart rate can drop.',
+          why: 'A long exhale can engage the body’s calming system, and within a minute or two your heart rate may drop.',
         },
         {
           q: 'What do you do first after a meeting that went badly?',
@@ -3250,12 +3250,12 @@ export default {
           q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
           options: [
             'Acknowledge the point, say what the data shows and ask how the senior sees it',
-            'Withdraw the proposal at once, since the senior knows better',
-            'Go over the data again at length',
+            'Withdraw the proposal at once, since the senior probably knows better',
+            'Go over the data again at length until the senior is convinced',
             'Ask whether a more experienced colleague can present the rest',
           ],
           answer: 'Acknowledge the point, say what the data shows and ask how the senior sees it',
-          close: 'Go over the data again at length',
+          close: 'Go over the data again at length until the senior is convinced',
           why: 'Acknowledging and asking keeps the conversation calm and leaves your facts standing. Only repeating feels like contradicting, and withdrawing or handing over gives away your position.',
         },
       ],
@@ -3382,7 +3382,7 @@ export default {
             'Stages as words help name what is going on; a fixed schedule does not suit every team. Gersick found a shift around the midpoint: the team notices time pressing and is open to change. A review uses that.',
           ],
           simpler: [
-            'Think of a building crew at the highest point of a building. At that moment the crew takes stock and adjusts the plan for the rest. A moment like that in the middle is a natural moment for a team to adjust.',
+            'Think of a hiker who passes the marker in the middle of a long trail. There the hiker checks the time and the water left, and adjusts the plan for the rest of the trip. A moment like that in the middle is a natural moment for a team to adjust.',
           ],
           ask: [
             'r1',
@@ -3496,11 +3496,11 @@ export default {
             'Discuss the clash openly and keep it about the work',
             'Let them settle the clash in private, outside the meeting',
             'Drop the subject for now so the team stays calm',
-            'Organise a drink for the team',
+            'Ask the sponsor to decide who decides what',
           ],
           answer: 'Discuss the clash openly and keep it about the work',
           close: 'Let them settle the clash in private, outside the meeting',
-          why: 'A clash over goals and roles belongs to the team’s work, so it has to become visible. Outside the meeting, dropping it or a drink lets it carry on underground.',
+          why: 'A clash over goals and roles belongs to the team’s work, so it has to become visible. Outside the meeting, dropping it or leaving it to the sponsor lets it carry on underground.',
         },
       ],
       situation: {
@@ -3624,13 +3624,13 @@ export default {
           id: 'outsider',
           title: 'Making disagreement safe',
           teach: [
-            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which imagining the failure had already happened made people about 30% better at finding the reasons.',
+            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which imagining the failure had already happened made people about 30% better at finding the reasons. Then use the reasons to adjust the plan.',
           ],
           why: [
             'As an outsider you have no authority, but you shape how the meeting runs. Letting the quiet people start stops them from adapting to the louder voices. A pre-mortem makes criticism safe because it is about an imagined failure.',
           ],
           simpler: [
-            'Think of the chair of a neighbourhood meeting who asks: “Who sees it differently?” and gives the floor to whoever has not spoken yet. That way the room hears the quiet voices too, not just the loud ones.',
+            'Think of the chair of a club meeting who asks: “Who sees it differently?” and gives the floor to whoever has not spoken yet. That way the room hears the quiet voices too, not just the loud ones.',
           ],
           ask: [
             'r2',
@@ -3747,8 +3747,8 @@ export default {
           q: 'Put a pre-mortem in the right order.',
           items: [
             'Imagine the project has failed months from now',
-            'Have everyone write down how that happened',
-            'Discuss the causes and adjust the plan',
+            'Ask everyone why it failed',
+            'Use the reasons to adjust the plan',
           ],
           why: 'The imagined failure comes first, then the causes and then the plan is adjusted. That brings doubts up before it goes wrong.',
         },
@@ -3774,13 +3774,13 @@ export default {
           kind: 'best',
           q: 'A decision is made in a meeting, and the operators say nothing. What is the best way to close?',
           options: [
-            'Summarise the decision with an owner and a date, and ask the operators by name if they can live with it',
-            'Summarise the decision and ask whether there are any objections',
-            'Take silence as agreement and move on',
-            'Confirm the decision by e-mail without reopening the meeting',
+            'Summarise it with an owner and a date, then ask the operators by name if they can live with it',
+            'Summarise the decision with an owner and a date, and ask whether anyone has objections',
+            'Take their silence as agreement and move on to the next point on the agenda',
+            'Confirm the decision by e-mail afterwards, without reopening it in the meeting',
           ],
-          answer: 'Summarise the decision with an owner and a date, and ask the operators by name if they can live with it',
-          close: 'Summarise the decision and ask whether there are any objections',
+          answer: 'Summarise it with an owner and a date, then ask the operators by name if they can live with it',
+          close: 'Summarise the decision with an owner and a date, and ask whether anyone has objections',
           why: 'Silence is not a yes, so you ask the quiet people by name. A general question about objections leaves the silence standing, and taking silence as yes or only e-mailing leaves doubt invisible.',
         },
       ],
@@ -3858,7 +3858,7 @@ export default {
             'Safety decides whether people speak, standards decide whether there is something to say. Safety alone gives comfort without growth, high standards alone give fear. Only both together let people seek their limits.',
           ],
           simpler: [
-            'Think of a trapeze artist with a safety net. With the net the artist dares a bold jump and sometimes a fall. With a net but only a small jump the artist learns nothing. Without a net the artist risks nothing.',
+            'Think of a trapeze artist with a safety net. With the net the artist dares a bold jump and sometimes a fall. With a net but only a small jump the artist learns nothing. Without a net the artist stays on the platform.',
           ],
           ask: [
             'r2',
@@ -3960,15 +3960,15 @@ export default {
           why: 'Appreciation plus a real question teaches the team that speaking up pays.',
         },
         {
-          q: 'A team feels safe, but nobody is really stretched. Which zone is it in?',
+          q: 'A team has a pleasant atmosphere, but nobody is really stretched. What is most likely to happen?',
           options: [
-            'The comfort zone',
-            'The learning zone',
-            'The anxiety zone',
-            'The apathy zone',
+            'Meetings are pleasant, but there is little learning or improvement',
+            'People hide mistakes because they fear being punished',
+            'People speak up, but the targets are too tough to reach',
+            'People do the bare minimum and nobody speaks up',
           ],
-          answer: 'The comfort zone',
-          why: 'People feel safe but aren’t stretched; the learning zone needs both high.',
+          answer: 'Meetings are pleasant, but there is little learning or improvement',
+          why: 'Safe but undemanding is the comfort zone: pleasant, but without growth. The learning zone needs high standards as well.',
         },
         {
           q: 'A manager says psychological safety means nobody is held accountable for anything any more. Is that right?',
@@ -4032,12 +4032,12 @@ export default {
           q: 'A new employee reports one of their own mistakes in the meeting. What is the best reaction from the team leader?',
           options: [
             '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-            'Say first that it is no big deal and then discuss the mistake',
-            'Make clear that such a mistake must not happen again',
-            'Report the incident to the HR department',
+            'Say first that it is no big deal, then discuss the mistake with the person',
+            'Make clear that such a mistake must not happen again in this team',
+            'Pass the incident on to the HR department for follow-up',
           ],
           answer: '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-          close: 'Say first that it is no big deal and then discuss the mistake',
+          close: 'Say first that it is no big deal, then discuss the mistake with the person',
           why: 'Thanking and asking makes reporting worth the effort and yields information. Playing it down yields no information, and punishing or passing it on teaches the team to stay silent.',
         },
       ],
