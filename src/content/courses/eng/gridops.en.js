@@ -33,13 +33,13 @@ export default {
           id: 'offer',
           title: 'Quote and realisation',
           teach: [
-            'After a complete request the operator sends an offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days; in 2025 the ACM still rapped Enexis for an offer that took four months.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
+            'After a complete request the operator sends an offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
           ],
           why: [
             'For an offer the operator first has to make a design and a price, and that only works with all the customer’s details. If something is missing, that work cannot start and the request goes back.',
           ],
           simpler: [
-            'A builder who has to price a kitchen needs the measurements and the wishes before anything else. Without a drawing there is nothing to calculate, so the builder asks again. Only when everything is on the table does the price get written down. Then come agreement, payment and the real work.',
+            'A builder who has to price an extension needs the measurements and the wishes before anything else. Without a drawing there is nothing to calculate, so the builder asks again. Only when everything is on the table does the price get written down. Then come agreement, payment and the real work.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -422,8 +422,8 @@ export default {
         },
         {
           q: 'A region has finished a big clean-up project for the GIS. A year later there are as many errors in it again. What is the most likely cause?',
-          options: ['The clean-up should have been given more time', 'Paper drawings cannot be repaired', 'New errors keep arriving, because the source was not fixed', 'Smart meters keep overwriting the map'],
-          answer: 'New errors keep arriving, because the source was not fixed',
+          options: ['The clean-up should have been given more time', 'Paper drawings cannot be repaired', 'New errors keep arriving: the source was not fixed', 'Smart meters keep overwriting the map'],
+          answer: 'New errors keep arriving: the source was not fixed',
           why: 'A clean-up removes the old errors, but as long as the source keeps making errors, new ones arrive. Targeted fixes at the source beat a big cleanup that decays again.',
         },
         {
@@ -531,7 +531,7 @@ export default {
             'An unclear status or a missed date makes customers call. Those conversations cost the same people time as the orders themselves, so the orders go slower and even more questions come in.',
           ],
           simpler: [
-            'In a hospital with poor signs, visitors ask the desk the way. The receptionist spends the whole day explaining and never gets to the real work. Put up clear signs and the question itself disappears. A clear status removes many calls in the same way.',
+            'At a swimming pool that does not post its opening hours, visitors keep asking the desk when it opens. The attendant spends the whole day answering and never gets to the real work. Put the hours on the door and the question itself disappears. A clear status removes many calls in the same way.',
           ],
           ask: ['r4'],
         },
@@ -591,8 +591,8 @@ export default {
         },
         {
           q: 'Inside the work stock the grid operator chooses the order of jobs. What limits that choice?',
-          options: ['He has to follow the ACM rules on prioritising by social importance, as in the queue', 'He has to treat customers equally, but has more room than in the queue', 'He has to do the jobs strictly in order of arrival', 'He may choose freely, including the customer who calls the loudest'],
-          answer: 'He has to treat customers equally, but has more room than in the queue',
+          options: ['It has to follow the ACM rules on prioritising by social importance, as in the queue', 'It has to treat customers equally, but has more room than in the queue', 'It has to do the jobs strictly in order of arrival', 'It may choose freely, including the customer who calls the loudest'],
+          answer: 'It has to treat customers equally, but has more room than in the queue',
           why: 'The queue for capacity follows the ACM rules on prioritising by social importance. In the work stock the operator has more room, but it must treat customers equally.',
         },
       ],
@@ -655,7 +655,7 @@ export default {
             'Reinforcing can only be done by trained people, and they cannot be grown quickly. As long as the demand for work grows faster than the number of hands, the work falls behind and customers end up in the queue.',
           ],
           simpler: [
-            'A road was built for the traffic of the past. If more and more cars use it, it fills up and has to be wider. A street full of heat pumps and charge points is the same: the cable of back then is too narrow, so a heavier cable goes into the ground.',
+            'A school canteen was built for the pupils of the past. If many more children eat there now, it fills up and the queue grows until the canteen is made bigger. A street full of heat pumps and charge points is the same: the cable of back then is too narrow, so a heavier cable goes into the ground.',
             'A bakery that suddenly has to supply far more loaves cannot just add bakers, because baking is not learnt overnight. The oven and the dough are there, but without hands the line at the counter keeps growing. The grid is the same.',
           ],
           ask: ['r4'],
@@ -1146,7 +1146,7 @@ export default {
           id: 'contractors',
           title: 'Contractors and framework contracts',
           teach: [
-            'Much of the work is done by contractors, often under a framework agreement: a long-term contract with a contractor for a stream of jobs at agreed terms. Lean only works there if the operator hands over jobs that are ready; a contractor standing at a job that isn’t ready bills hours and loses motivation.\n\nMaking more people multi-skilled helps too: a technician who may switch or do a simple measurement himself need not wait for a colleague.',
+            'Much of the work is done by contractors, often under a framework agreement: a long-term contract with a contractor for a stream of jobs at agreed terms. Lean only works there if the operator hands over jobs that are ready; a contractor standing at a job that isn’t ready bills hours and loses motivation.\n\nMaking more people multi-skilled helps too: a technician who may switch or do a simple measurement themselves need not wait for a colleague.',
           ],
           why: [
             'A contractor charges per hour and pays the crew even when it waits. If the crew stands still at a job that is not ready, the operator pays for nothing and the crew feels the work cannot go ahead.',
@@ -1166,7 +1166,7 @@ export default {
             'A short start puts yesterday’s problems and today’s needs on the table while something can still be done about them. What the crew cannot solve goes up the same day to someone with more authority.',
           ],
           simpler: [
-            'Before the match a football team talks in the dressing room about what went wrong last time and what is the plan now. If the coach notices something is missing, it can still be arranged before kick-off. A short start of the day does that for a crew: problems come up before the work begins.',
+            'Before the race a relay team talks about what went wrong last time and what the plan is now. If the coach notices something is missing, such as a baton, it can still be arranged before the starting shot. A short start of the day does that for a crew: problems come up before the work begins.',
           ],
           example: {
             kind: 'faded',
@@ -1182,8 +1182,8 @@ export default {
         {
           q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
           kind: 'best',
-          options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer extra technicians are needed', 'More work, but after recruiting extra technicians first'],
-          answer: 'More work with the same people, so fewer extra technicians are needed',
+          options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer recruits are needed', 'More work, but after recruiting extra technicians first'],
+          answer: 'More work with the same people, so fewer recruits are needed',
           close: 'More work, but after recruiting extra technicians first',
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
@@ -1843,8 +1843,8 @@ export default {
         },
         {
           q: 'Digging damage is the biggest external cause of outages. Why does it not have to be the cause with the most customer minutes?',
-          options: ['Digging damage is usually repaired within minutes', 'Customer minutes do not count external damage', 'It usually hits one LV cable, so few customers per outage', 'Digging damage mostly happens in MV rings'],
-          answer: 'It usually hits one LV cable, so few customers per outage',
+          options: ['Digging damage is usually repaired within minutes', 'Customer minutes do not count external damage', 'It usually hits one LV cable, so few customers', 'Digging damage mostly happens in MV rings'],
+          answer: 'It usually hits one LV cable, so few customers',
           why: 'Digging damage usually hits one LV cable and so few customers, while a joint that fails in an MV ring costs far more customer minutes. The count of outages alone does not say where the gain is.',
         },
         {
@@ -1941,7 +1941,7 @@ export default {
             'In the whole grid production and consumption must be equal at every moment. So if you shift something inside the bottleneck, exactly the opposite must happen outside it, or the national balance goes out of equilibrium.',
           ],
           simpler: [
-            'A ship lists if there is too much weight on the left side. The crew pumps ballast water from that side to the other side. The ship stays equally heavy, only the distribution changes. Redispatch moves power from inside to outside the bottleneck in the same way.',
+            'A rucksack hangs heavy to the left because everything is in the left pocket. Move part of it to the right pocket: the rucksack weighs just as much, only the balance changes. Redispatch moves power from inside to outside the bottleneck in the same way.',
           ],
           ask: ['r1'],
         },
@@ -1949,10 +1949,10 @@ export default {
           id: 'contract',
           title: 'CSP and capacity contract',
           teach: [
-            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; since May 2026 the capacity steering contract (CSC) has largely replaced it. That is surer than hoping for bids.',
+            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; the capacity steering contract (CSC) builds on it. That is surer than hoping for bids.',
           ],
           why: [
-            'In a contract the volume, limit and call time are fixed in advance, and the customer is paid for it beforehand. The operator does not have to hope that someone makes a bid at the right moment.',
+            'In a contract the volume, limit and call time are fixed in advance, and the compensation is agreed. The operator does not have to hope that someone makes a bid at the right moment.',
           ],
           simpler: [
             'A company keeps a plumber on call for a fixed fee, so the plumber comes when something goes wrong. You pay even when nothing happens, but you know help is there. A bid on a marketplace is cheaper, but nobody guarantees anyone responds. A contract works that way next to redispatch.',
@@ -1969,7 +1969,7 @@ export default {
             'If there are few parties in a small area, a bidder can ask a high price, because the operator needs them. A compensation fixed in advance rules out that price pressure.',
           ],
           simpler: [
-            'If just a lone bidder shows up at an auction, that bidder can name any price, because the seller needs them. The organiser then sets a fixed price. A region with few providers of flexibility is the same: the operator then switches to a fixed compensation.',
+            'A village has a lone caterer, and the club needs lunch for a party tomorrow. The caterer can ask any price, because the club has no choice. Then the club agrees a fixed price beforehand. A region with few providers of flexibility is the same: the operator then switches to a fixed compensation.',
           ],
           ask: ['r0'],
         },
@@ -2020,8 +2020,8 @@ export default {
         },
         {
           q: 'Which description fits congestion management?',
-          options: ['Making a transformer heavier so the grid is less full', 'Disconnecting customers from the grid once it gets too busy', 'Building a new substation so that the peak fits in it', 'Steering consumption or feed-in at peaks, with contracts or flexibility'],
-          answer: 'Steering consumption or feed-in at peaks, with contracts or flexibility',
+          options: ['Making a transformer heavier so the grid is less full', 'Disconnecting customers from the grid once it gets too busy', 'Building a new substation so that the peak fits in it', 'Steering consumption or feed-in at peaks with flexibility'],
+          answer: 'Steering consumption or feed-in at peaks with flexibility',
           why: 'Congestion management steers consumption or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. Reinforcing is what it bridges.',
         },
         {
@@ -2066,7 +2066,7 @@ export default {
         { term: 'GOPACS', def: 'The joint platform of the Dutch grid operators for buying flexibility against congestion, mainly as redispatch.' },
         { term: 'Redispatch', def: 'Moving production or demand from inside a congested area to outside it.' },
         { term: 'CSP', def: 'Congestion service provider: a party that pools customers’ flexible capacity and offers it for congestion management.' },
-        { term: 'Capacity-limiting contract', def: 'CBC: a customer is paid to stay below an agreed limit when the grid operator asks; since May 2026 largely replaced by the CSC.' },
+        { term: 'Capacity-limiting contract', def: 'CBC: a customer is paid to stay below an agreed limit when the grid operator asks; the CSC builds on it.' },
       ],
     },
     {
@@ -2114,7 +2114,7 @@ export default {
           id: 'mandatory',
           title: 'Mandatory participation',
           teach: [
-            'Mandatory participation: in a congested area the operator can oblige customers with a connection from 1 MW to take part; it sets the lower bound itself. Businesses with 60 MW or more of contracted capacity always take part, also outside congested areas. Businesses in vital infrastructure are exempt.\n\nEven when obliged, the customer sets its own price. In principle it offers all its contracted capacity; a consumer that cannot must explain in writing why. Producers get three months to make an offer, consumers six.',
+            'Mandatory participation: in a congested area the operator can oblige customers with a connection from 1 MW to take part; it sets the lower bound itself. Businesses with 60 MW or more of contracted capacity always take part, also outside congested areas. Businesses in vital infrastructure are exempt.\n\nEven when obliged, the customer sets its own price. In principle it offers all its contracted capacity; a consumer that cannot must explain in writing why. After an obligation, parties get a lead time; it is longer for consumers than for producers.',
           ],
           why: [
             'The largest connections have the most shiftable load, so a limit on connection size gets the most power from the fewest customers. Vital companies are exempt because their work must not stop.',
@@ -2192,8 +2192,8 @@ export default {
         },
         {
           q: 'Why does a good congestion study look at what is certain at the peak moment, and not at the total capacity offered?',
-          options: ['Because the total capacity offered may not legally be made public', 'Because a business that can reduce 2 MW on paper may not do so on a cold, busy day', 'Because the regulated payment applies to the certain part', 'Because the peak moment decides how much the customer gets per megawatt'],
-          answer: 'Because a business that can reduce 2 MW on paper may not do so on a cold, busy day',
+          options: ['Because the total capacity offered may not legally be made public', 'Because an offer on paper can fall away on a cold day', 'Because the regulated payment applies to the certain part', 'Because the peak moment decides how much the customer gets per megawatt'],
+          answer: 'Because an offer on paper can fall away on a cold day',
           why: 'Offered flexibility is not the same as delivered flexibility. That is why what is certain at the peak moment counts, and you check how much was really delivered last winter.',
         },
       ],
@@ -2397,10 +2397,10 @@ export default {
       title: 'Flexibility or waiting: the trade-off',
       pre: [
         {
-          q: 'An operator can release 12 MW with congestion management until the reinforcement is ready in four years. What is the best measure of whether that is worth it?',
-          options: ['The total cost per year of the whole programme', 'The number of call-offs sent to customers per year', 'Cost per released MW, against what it enables', 'The number of businesses taking part in the area'],
-          answer: 'Cost per released MW, against what it enables',
-          why: 'Cost alone says nothing; it is about what you get back: customers who can start years earlier.',
+          q: 'An operator has handed out all the spare room at a station as flexible, curtailable capacity. On a cold evening a cable in the ring fails. What is the problem?',
+          options: ['The flexibility contracts lapse by themselves when a cable fails', 'The cable cannot be repaired while flexibility contracts are running', 'There is no reserve left to take over the load through another route', 'The operator may no longer run the ring open'],
+          answer: 'There is no reserve left to take over the load through another route',
+          why: 'In an outage another route needs room to take over. If that room was handed out as flex, nothing is left when a cable fails.',
         },
       ],
       parts: [
@@ -2436,7 +2436,7 @@ export default {
           id: 'contract',
           title: 'Smarter contracts: the CSC',
           teach: [
-            'In December 2025 the ACM added the capacity steering contract (CSC) to the code: the operator may ask a customer not only to use less, but also to use more in the direction opposite to the congestion, such as a battery that charges when a lot of solar is fed in. Since May 2026 it has largely replaced the CBC; conditions change, so check the current code.\n\nIn June 2026 the ACM made binding agreements with seven operators, TenneT included, to use the grid better.',
+            'In December 2025 the ACM added the capacity steering contract (CSC) to the code: the operator may ask a customer not only to use less, but also to use more in the direction opposite to the congestion, such as a battery that charges when a lot of solar is fed in. It builds on the CBC; conditions change, so check the current code.\n\nIn June 2026 the ACM made binding agreements with seven operators, TenneT included, to use the grid better.',
           ],
           why: [
             'With the capacity steering contract the customer can move in both directions: use less, or use more. In a feed-in bottleneck a battery can take the surplus solar power, which relieves the bottleneck just as well.',
@@ -2543,7 +2543,7 @@ export default {
         { term: 'Bridging period', def: 'The time until a reinforcement is ready, during which congestion management helps customers.' },
         { term: 'Released capacity', def: 'The capacity the operator can give to customers on the queue thanks to congestion management.' },
         { term: 'Non-firm', def: 'Capacity the operator may curtail, for example when the reserve is needed.' },
-        { term: 'Capacity steering contract', def: 'CSC: a contract in which a customer lowers or raises its use on call or in fixed blocks for a fee; since May 2026 the main contract for congestion management.' },
+        { term: 'Capacity steering contract', def: 'CSC: a contract in which a customer lowers or raises its use on call or in fixed blocks for a fee; builds on the CBC.' },
       ],
     },
   ],

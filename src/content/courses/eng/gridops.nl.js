@@ -22,7 +22,7 @@ export default {
             'Een aansluiting begint met een aanvraag (request) bij de regionale netbeheerder, zoals Liander, Stedin of Enexis. De eerste splitsing is de grootte. Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat (laagspanning, 400/230 V).\n\nWie meer vraagt, is grootverbruiker: een eigen kabel uit het netstation of een MS-aansluiting (middenspanning, 10 of 20 kV).',
           ],
           why: [
-            'LS-kabels in de straat delen hun beperkte capaciteit met veel aansluitingen. Een grote klant zou de ruimte van de buren opslokken, dus krijgt hij een eigen kabel uit het netstation of een aansluiting op MS.',
+            'LS-kabels in de straat delen hun beperkte capaciteit met veel aansluitingen. Een grote klant zou de ruimte van de buren opslokken, dus krijgt zo’n klant een eigen kabel uit het netstation of een aansluiting op MS.',
           ],
           simpler: [
             'Denk aan een flatgebouw met een gedeelde lift. Gewone bewoners met hun boodschappen passen er gemakkelijk bij. Een bedrijf dat zware machines wil vervoeren, krijgt een eigen goederenlift, anders houdt het de lift voor iedereen bezet. Zo gaat het ook met de straatkabel en een grote klant.',
@@ -33,13 +33,13 @@ export default {
           id: 'offer',
           title: 'Offerte en realisatie',
           teach: [
-            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn; de ACM tikte Enexis in 2025 nog op de vingers voor een offerte die vier maanden duurde.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
+            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
           ],
           why: [
             'Voor een offerte moet de netbeheerder eerst een ontwerp en een prijs maken, en dat lukt alleen met alle gegevens van de klant. Ontbreekt er iets, dan kan dat werk niet beginnen en gaat de aanvraag terug.',
           ],
           simpler: [
-            'Een aannemer die een keuken moet prijzen, heeft eerst de maten en de wensen nodig. Zonder tekening valt er niets te rekenen, dus vraagt de aannemer eerst door. Pas als alles op tafel ligt, schrijft de aannemer de prijs op. Daarna volgt akkoord, betaling en het echte werk.',
+            'Een aannemer die een aanbouw moet prijzen, heeft eerst de maten en de wensen nodig. Zonder tekening valt er niets te rekenen, dus vraagt de aannemer eerst door. Pas als alles op tafel ligt, schrijft de aannemer de prijs op. Daarna volgt akkoord, betaling en het echte werk.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -531,7 +531,7 @@ export default {
             'Een onduidelijke status of een gemiste datum zet klanten aan tot bellen. Die gesprekken kosten dezelfde mensen tijd als de orders zelf, dus de orders gaan trager en er komen weer meer vragen.',
           ],
           simpler: [
-            'In een ziekenhuis met slechte bordjes vragen bezoekers de weg aan de balie. De baliemedewerker is de hele dag bezig met uitleggen en komt niet toe aan het eigenlijke werk. Hang je duidelijke bordjes op, dan verdwijnt de vraag zelf. Zo haalt een duidelijke status veel telefoontjes weg.',
+            'Bij een zwembad dat de openingstijden nergens ophangt, vragen bezoekers aan de balie steeds wanneer het open is. De medewerker is de hele dag bezig met antwoorden en komt niet toe aan het eigenlijke werk. Hang je de tijden bij de deur, dan verdwijnt de vraag zelf. Zo haalt een duidelijke status veel telefoontjes weg.',
           ],
           ask: ['r4'],
         },
@@ -560,8 +560,8 @@ export default {
       recall: [
         {
           q: 'Een afdeling houdt zijn werkvoorraad gelijk, maar de doorstroom verdubbelt na een betere werkvoorbereiding. Wat gebeurt er volgens de wet van Little met de gemiddelde doorlooptijd?',
-          options: ['Die verdubbelt, want meer werk afmaken kost meer tijd', 'Die blijft gelijk, want de voorraad is niet veranderd', 'Die halveert, want dezelfde voorraad is twee keer zo snel weg', 'Die daalt met een kwart, doordat ploegen bijleren'],
-          answer: 'Die halveert, want dezelfde voorraad is twee keer zo snel weg',
+          options: ['Die verdubbelt, want meer werk afmaken kost meer tijd', 'Die blijft gelijk, want de voorraad is niet veranderd', 'Die halveert: dezelfde voorraad is twee keer zo snel weg', 'Die daalt met een kwart, doordat ploegen bijleren'],
+          answer: 'Die halveert: dezelfde voorraad is twee keer zo snel weg',
           why: 'Doorlooptijd is voorraad gedeeld door doorstroom. Bij gelijke voorraad en dubbele doorstroom halveert de doorlooptijd.',
         },
         {
@@ -655,7 +655,7 @@ export default {
             'Verzwaren kan alleen met geschoolde mensen, en die zijn niet snel te kweken. Zolang de vraag naar werk sneller groeit dan het aantal handen, loopt het werk achter en komen klanten in de wachtrij.',
           ],
           simpler: [
-            'Een weg is aangelegd voor het verkeer van vroeger. Komen er steeds meer auto’s op af, dan staat het vol en moet de weg breder. Zo is het ook met een straat vol warmtepompen en laadpalen: de kabel van toen is te smal, dus er komt een zwaardere in de grond.',
+            'Een schoolkantine is gebouwd voor de leerlingen van vroeger. Eten er nu veel meer kinderen, dan zit de kantine vol en groeit de rij, tot de kantine groter is gemaakt. Zo is het ook met een straat vol warmtepompen en laadpalen: de kabel van toen is te smal, dus er komt een zwaardere in de grond.',
             'Een bakkerij die ineens veel meer broden moet leveren, kan niet meteen meer bakkers inzetten, want bakken leer je niet zomaar. De oven en het deeg zijn er, maar zonder handen blijft de rij voor de toonbank groeien. Zo is het ook bij het net.',
           ],
           ask: ['r4'],
@@ -1166,7 +1166,7 @@ export default {
             'Een korte start zet de problemen van gisteren en de wensen van vandaag op tafel zolang er nog iets aan te doen is. Wat de ploeg niet oplost, gaat dezelfde dag omhoog naar iemand met meer bevoegdheid.',
           ],
           simpler: [
-            'Voor de wedstrijd bespreekt een voetbalteam in de kleedkamer wat er vorige keer misging en wat nu de bedoeling is. Merkt de trainer dat er iets ontbreekt, dan kan dat nog geregeld worden voor de aftrap. Een korte dagstart doet dat voor een ploeg: problemen komen op tafel voordat het werk begint.',
+            'Voor de race bespreekt een estafetteploeg wat er vorige keer misging en wat nu het plan is. Merkt de coach dat er iets ontbreekt, zoals een stokje, dan kan dat nog geregeld worden voor het startschot. Een korte dagstart doet dat voor een ploeg: problemen komen op tafel voordat het werk begint.',
           ],
           example: {
             kind: 'faded',
@@ -1941,7 +1941,7 @@ export default {
             'In het hele net moet productie en verbruik elk moment gelijk zijn. Verschuif je dus binnen het knelpunt iets, dan moet buiten het knelpunt precies het omgekeerde gebeuren, anders raakt de landelijke balans uit evenwicht.',
           ],
           simpler: [
-            'Een schip ligt scheef als er te veel gewicht aan de linkerkant zit. De bemanning pompt ballastwater van die kant naar de andere kant. Het schip blijft even zwaar, alleen de verdeling verandert. Zo verplaatst redispatch stroom van binnen naar buiten het knelpunt.',
+            'Een rugzak hangt zwaar naar links omdat alles in het linkervak zit. Verplaats een deel naar het rechtervak: de rugzak weegt precies evenveel, alleen de verdeling verandert. Zo verplaatst redispatch stroom van binnen naar buiten het knelpunt.',
           ],
           ask: ['r1'],
         },
@@ -1949,10 +1949,10 @@ export default {
           id: 'contract',
           title: 'CSP en capaciteitscontract',
           teach: [
-            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; sinds mei 2026 heeft het capaciteitssturingscontract (CSC) het grotendeels vervangen. Dat is zekerder dan hopen op biedingen.',
+            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
           ],
           why: [
-            'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en krijgt de klant er vooraf voor betaald. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
+            'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en is de vergoeding afgesproken. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
           ],
           simpler: [
             'Een bedrijf houdt een loodgieter op afroep voor een vast bedrag, zodat die komt als het misgaat. Je betaalt ook als er niets gebeurt, maar je weet dat er hulp is. Een bod op een marktplaats is goedkoper, maar niemand garandeert dat iemand reageert. Zo werkt een contract naast redispatch.',
@@ -1969,7 +1969,7 @@ export default {
             'Zijn er maar weinig partijen in een klein gebied, dan kan een bieder een hoge prijs vragen, want de netbeheerder heeft die nodig. Een vooraf vastgestelde vergoeding sluit die prijsdruk uit.',
           ],
           simpler: [
-            'Als er op een veiling maar een bieder is, kan die elke prijs noemen, want de verkoper heeft die bieder nodig. Dan stelt de organisator een vaste prijs vast. Zo gaat het ook als een gebied weinig aanbieders van flexibiliteit heeft: de netbeheerder stapt dan over op een vaste vergoeding.',
+            'In een dorp is een enkele cateraar, en de club heeft morgen een lunch nodig voor een feest. De cateraar kan elke prijs vragen, want de club heeft geen keuze. Dan spreekt de club vooraf een vaste prijs af. Zo gaat het ook als een gebied weinig aanbieders van flexibiliteit heeft: de netbeheerder stapt dan over op een vaste vergoeding.',
           ],
           ask: ['r0'],
         },
@@ -2066,7 +2066,7 @@ export default {
         { term: 'GOPACS', def: 'Het gezamenlijke platform van de Nederlandse netbeheerders om flexibiliteit tegen congestie in te kopen, vooral als redispatch.' },
         { term: 'Redispatch', def: 'Productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten.' },
         { term: 'CSP', def: 'Congestion service provider: een partij die het flexibele vermogen van klanten bundelt en aanbiedt voor congestiemanagement.' },
-        { term: 'Capaciteitsbeperkingscontract', def: 'CBC: een klant krijgt betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt; sinds mei 2026 grotendeels vervangen door het CSC.' },
+        { term: 'Capaciteitsbeperkingscontract', def: 'CBC: een klant krijgt betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt; het CSC bouwt hierop voort.' },
       ],
     },
     {
@@ -2114,7 +2114,7 @@ export default {
           id: 'mandatory',
           title: 'Verplichte deelname',
           teach: [
-            'Verplichte deelname: in een congestiegebied kan de netbeheerder klanten met een aansluiting vanaf 1 MW verplichten om mee te doen; hij legt zelf de ondergrens vast. Bedrijven met 60 MW of meer gecontracteerd vermogen doen altijd mee, ook buiten congestiegebieden. Bedrijven in de vitale infrastructuur zijn vrijgesteld.\n\nOok verplicht bepaalt de klant zelf zijn prijs. In principe biedt hij al zijn gecontracteerd vermogen aan; een afnemer die dat niet kan, legt schriftelijk uit waarom. Producenten krijgen drie maanden voor een aanbod, afnemers zes.',
+            'Verplichte deelname: in een congestiegebied kan de netbeheerder klanten met een aansluiting vanaf 1 MW verplichten om mee te doen; hij legt zelf de ondergrens vast. Bedrijven met 60 MW of meer gecontracteerd vermogen doen altijd mee, ook buiten congestiegebieden. Bedrijven in de vitale infrastructuur zijn vrijgesteld.\n\nOok verplicht bepaalt de klant zelf zijn prijs. In principe biedt hij al zijn gecontracteerd vermogen aan; een afnemer die dat niet kan, legt schriftelijk uit waarom. Na een verplichting krijgen partijen een aanlooptermijn; die is voor afnemers langer dan voor producenten.',
           ],
           why: [
             'De grootste aansluitingen hebben de meeste verschuifbare belasting, dus een grens op aansluitgrootte haalt het meeste vermogen met de minste klanten. Vitale bedrijven zijn vrijgesteld omdat hun werk niet mag stoppen.',
@@ -2397,10 +2397,10 @@ export default {
       title: 'Flexibiliteit of wachten: de afweging',
       pre: [
         {
-          q: 'Een netbeheerder kan met congestiemanagement 12 MW vrijspelen tot de verzwaring over vier jaar klaar is. Wat is de beste maat om te zien of dat de moeite waard is?',
-          options: ['De totale kosten van het hele programma per jaar, in euro’s', 'Het aantal afroepen dat per jaar naar klanten in het gebied gaat', 'Kosten per vrijgespeelde MW, tegen wat het mogelijk maakt', 'Het aantal bedrijven dat in het gebied meedoet aan congestiemanagement'],
-          answer: 'Kosten per vrijgespeelde MW, tegen wat het mogelijk maakt',
-          why: 'Kosten alleen zeggen niets; het gaat om wat je ervoor terugkrijgt: klanten die jaren eerder aan de slag kunnen.',
+          q: 'Een netbeheerder heeft alle vrije ruimte op een station als flexibel, afschakelbaar vermogen uitgegeven. Op een koude avond valt een kabel in de ring uit. Wat is het probleem?',
+          options: ['De flexcontracten vervallen vanzelf zodra een kabel uitvalt', 'De kabel kan niet worden hersteld zolang flexcontracten lopen', 'Er is geen reserve meer om de belasting via een andere route over te nemen', 'De netbeheerder mag de ring dan niet meer open laten staan'],
+          answer: 'Er is geen reserve meer om de belasting via een andere route over te nemen',
+          why: 'Bij een uitval moet een andere route ruimte hebben om het over te nemen. Is die ruimte als flex weggegeven, dan blijft er niets over wanneer een kabel uitvalt.',
         },
       ],
       parts: [
@@ -2436,7 +2436,7 @@ export default {
           id: 'contract',
           title: 'Slimmere contracten: het CSC',
           teach: [
-            'De contracten worden slimmer. In december 2025 nam de ACM het capaciteitssturingscontract (CSC) op in de code: de netbeheerder mag een klant niet alleen vragen minder te gebruiken, maar ook méér in de richting tegengesteld aan de congestie, bijvoorbeeld een batterij die juist laadt als er veel zon wordt ingevoed. Sinds mei 2026 heeft het het CBC grotendeels vervangen; de voorwaarden veranderen nog, dus check de actuele code.\n\nDe ACM zet druk: in juni 2026 maakte ze bindende afspraken met zeven netbeheerders, TenneT inbegrepen, om het net beter te benutten.',
+            'De contracten worden slimmer. In december 2025 nam de ACM het capaciteitssturingscontract (CSC) op in de code: de netbeheerder mag een klant niet alleen vragen minder te gebruiken, maar ook méér in de richting tegengesteld aan de congestie, bijvoorbeeld een batterij die juist laadt als er veel zon wordt ingevoed. Het bouwt voort op het CBC; de voorwaarden veranderen nog, dus check de actuele code.\n\nDe ACM zet druk: in juni 2026 maakte ze bindende afspraken met zeven netbeheerders, TenneT inbegrepen, om het net beter te benutten.',
           ],
           why: [
             'Bij het capaciteitssturingscontract kan de klant naar beide kanten bewegen: minder gebruiken, of juist meer. Bij een invoedingsknelpunt neemt een batterij bijvoorbeeld het teveel aan zonnestroom op, wat het knelpunt net zo goed verlicht.',
@@ -2543,7 +2543,7 @@ export default {
         { term: 'Overbruggingsperiode', def: 'De tijd tot een verzwaring klaar is, waarin congestiemanagement de klanten helpt.' },
         { term: 'Vrijgespeelde capaciteit', def: 'Het vermogen dat de netbeheerder dankzij congestiemanagement aan klanten op de wachtrij kan geven.' },
         { term: 'Non-firm', def: 'Capaciteit die de netbeheerder mag terugregelen, bijvoorbeeld als de reserve nodig is.' },
-        { term: 'Capaciteitssturingscontract', def: 'CSC: een contract waarin een klant zijn gebruik op afroep of in vaste blokken beperkt of verhoogt tegen een vergoeding; sinds mei 2026 het hoofdcontract voor congestiemanagement.' },
+        { term: 'Capaciteitssturingscontract', def: 'CSC: een contract waarin een klant zijn gebruik op afroep of in vaste blokken beperkt of verhoogt tegen een vergoeding; bouwt voort op het CBC.' },
       ],
     },
   ],
