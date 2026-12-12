@@ -665,17 +665,88 @@ export default {
           why: 'Vullen gaat snel; het grootste deel van de cyclus wacht je tot het product genoeg is afgekoeld om eruit te duwen.',
         },
       ],
-      teach: [
-        'De cyclustijd is de tijd van het ene sluiten van de matrijs tot het volgende. Een typische cyclus van 30 seconden: matrijs sluiten 2 s, inspuiten 1,5 s, nadruk 6 s, koelen 15 s, matrijs openen 2 s, uitwerpen en uitnemen 3,5 s.\n\nKoelen is vaak 50 tot 80% van de cyclus. Het product moet stijf genoeg zijn om zijn vorm te houden als de uitwerppennen het eruit duwen. Je hoort het op de vloer: een korte sis van het inspuiten, dan een lange stilte.',
-        'De koeltijd groeit met het kwadraat van de wanddikte, omdat kunststof warmte slecht geleidt en de warmte door de hele wand naar buiten moet. Een twee keer zo dikke wand vraagt ruwweg vier keer zoveel koeltijd.\n\nDaarom vechten ontwerpers voor dunne, gelijkmatige wanden, en kan één dikke bus, een massief nokje voor een schroef, de cyclus van het hele product bepalen. Ook de matrijstemperatuur telt mee, hoe warm het staal gehouden wordt, en de koelkanalen: gaten door het staal waar water doorheen stroomt.',
-        'Output per uur = 3.600 seconden / cyclustijd × aantal holtes, waarbij een holte één productvormige ruimte in de matrijs is. Een 4-voudige matrijs op 24 seconden geeft 3.600 / 24 × 4 = 600 stuks per uur.\n\nMeer holtes betekent meer stuks per cyclus, maar ook een grotere, duurdere matrijs en een grotere pers. Is één holte beschadigd, dan wordt die vaak dichtgezet en draait de matrijs op de andere drie: 25% minder output.',
-        'Cyclustijd is een commercieel getal. De verkoopprijs van een product is berekend met een cyclustijd. Loopt de echte cyclus 10% langzamer, dan heeft de pers 10% meer uren nodig voor dezelfde producten, en kan de marge verdwijnen.\n\nZegt iemand dat een matrijs “op 28 seconden loopt”, vraag dan welke: de gecalculeerde cyclus uit de prijs, de ingestelde op de machine, of het gemiddelde dat een week lang echt gehaald is.',
-        'De machine weet niet wanneer het product koel genoeg is; de koeltijd is een vast aantal seconden dat de insteller, de technicus die de pers instelt, intikt. Instellers zetten er dus vaak een paar seconden “voor de zekerheid” bij, en halen die er nooit meer af.\n\nAndere verstopte tijd: een matrijs die verder opengaat dan nodig, een robotarm die wacht, of een hete plek, een stuk staal waar het water niet komt. Een scherpe vraag: “Wat begrenst deze cyclus, en heeft iemand al geprobeerd er een seconde af te halen?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Wat er in een cyclus gebeurt',
+          teach: [
+            'De cyclustijd is de tijd van het ene sluiten van de matrijs tot het volgende. Een typische cyclus van 30 seconden: matrijs sluiten 2 s, inspuiten 1,5 s, nadruk 6 s, koelen 15 s, matrijs openen 2 s, uitwerpen en uitnemen 3,5 s.\n\nKoelen is vaak 50 tot 80% van de cyclus. Het product moet stijf genoeg zijn om zijn vorm te houden als de uitwerppennen het eruit duwen. Je hoort het op de vloer: een korte sis van het inspuiten, dan een lange stilte.',
+          ],
+          why: [
+            'Vullen en openen gaan snel, maar de kunststof moet stijf worden voordat de pennen het product eruit duwen. De warmte verlaat het product maar langzaam via het koude staal, dus koelen is het grootste deel van de cyclus.',
+          ],
+          simpler: [
+            'Denk aan het verven van een deur. Het verven zelf gaat snel, maar het wachten tot de verf droog is, duurt veel langer. Dat wachten bepaalt wanneer je verder kunt, en zo bepaalt het koelen de cyclus.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'wall',
+          title: 'Koeltijd en wanddikte',
+          teach: [
+            'De koeltijd groeit met het kwadraat van de wanddikte, omdat kunststof warmte slecht geleidt en de warmte door de hele wand naar buiten moet. Een twee keer zo dikke wand vraagt ruwweg vier keer zoveel koeltijd.\n\nDaarom vechten ontwerpers voor dunne, gelijkmatige wanden, en kan één dikke bus, een massief nokje voor een schroef, de cyclus van het hele product bepalen. Ook de matrijstemperatuur telt mee, hoe warm het staal gehouden wordt, en de koelkanalen: gaten door het staal waar water doorheen stroomt.',
+          ],
+          why: [
+            'Kunststof geleidt warmte slecht, dus de warmte moet door de hele wand naar het koude staal. Een dikkere wand heeft meer warmte en een langere weg, en samen laten die de tijd met het kwadraat groeien.',
+          ],
+          simpler: [
+            'Denk aan een laag ijs op de stoep. Een dun laagje is snel weg, maar een dikke laag blijft veel langer liggen, omdat de warmte door de hele laag moet. Zo kost een dikke wand veel meer koeltijd.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'output',
+          title: 'Output per uur',
+          teach: [
+            'Output per uur = 3.600 seconden / cyclustijd × aantal holtes, waarbij een holte één productvormige ruimte in de matrijs is. Een 4-voudige matrijs op 24 seconden geeft 3.600 / 24 × 4 = 600 stuks per uur.\n\nMeer holtes betekent meer stuks per cyclus, maar ook een grotere, duurdere matrijs en een grotere pers. Is één holte beschadigd, dan wordt die vaak dichtgezet en draait de matrijs op de andere drie: 25% minder output.',
+          ],
+          why: [
+            'Elke cyclus levert één shot, en in elk shot zit één product per holte. De output volgt dus uit hoe vaak je schiet en hoeveel holtes je daarbij vult.',
+          ],
+          simpler: [
+            'Denk aan een lift die telkens meerdere mensen meeneemt. Hoeveel mensen per uur boven komen, hangt af van hoe vaak de lift rijdt en hoeveel er elke keer in passen. Zo werkt de output van een matrijs.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'commercial',
+          title: 'De cyclus is een prijs',
+          teach: [
+            'Cyclustijd is een commercieel getal. De verkoopprijs van een product is berekend met een cyclustijd. Loopt de echte cyclus 10% langzamer, dan heeft de pers 10% meer uren nodig voor dezelfde producten, en kan de marge verdwijnen.\n\nZegt iemand dat een matrijs “op 28 seconden loopt”, vraag dan welke: de gecalculeerde cyclus uit de prijs, de ingestelde op de machine, of het gemiddelde dat een week lang echt gehaald is.',
+          ],
+          why: [
+            'De prijs per product is berekend op een aantal machine-uren per stuk. Gaat de echte cyclus langzamer, dan kost elk product meer machinetijd terwijl de prijs gelijk blijft, en dat verschil komt uit de marge.',
+          ],
+          simpler: [
+            'Denk aan een verhuisbedrijf dat een vaste prijs afspreekt en rekent op een aantal uren. Gaat het inpakken trager, dan kost elke verhuizing meer uren en blijft de prijs gelijk, dus de winst slinkt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'hidden',
+          title: 'Verstopte seconden',
+          teach: [
+            'De machine weet niet wanneer het product koel genoeg is; de koeltijd is een vast aantal seconden dat de insteller, de technicus die de pers instelt, intikt. Instellers zetten er dus vaak een paar seconden “voor de zekerheid” bij, en halen die er nooit meer af.\n\nAndere verstopte tijd: een matrijs die verder opengaat dan nodig, een robotarm die wacht, of een hete plek, een stuk staal waar het water niet komt. Een scherpe vraag: “Wat begrenst deze cyclus, en heeft iemand al geprobeerd er een seconde af te halen?”',
+          ],
+          why: [
+            'De pers kent de temperatuur van het product niet, dus de koeltijd is een getal dat iemand intikt. Een zekerheidsmarge geeft nooit een storing, dus die seconden blijven staan tot iemand ernaar vraagt.',
+          ],
+          simpler: [
+            'Denk aan een eierwekker die je steeds iets langer zet voor de zekerheid. Het ei is allang klaar, maar niemand merkt het, dus de wekker blijft zo staan. Zo blijft een koeltijd te lang staan.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cap',
+          title: 'Een flessendop dunner maken',
+          example: {
+            kind: 'worked',
+            text: 'Een 2-voudige matrijs voor een flessendop loopt op 20 seconden: 3.600 / 20 × 2 = 360 doppen per uur. Koelen is 12 van de 20 seconden. De dikste wand is 3 mm. De ontwerper kan die naar 2,4 mm brengen.\n\nKoeltijd schaalt met het kwadraat van de dikte: (2,4 / 3)² = 0,64, dus de koeltijd zakt van 12 naar zo’n 7,7 seconden en de cyclus naar zo’n 15,7 seconden. De output stijgt naar 3.600 / 15,7 × 2 ≈ 459 per uur, ruim een kwart meer, op dezelfde machine.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een 2-voudige matrijs voor een flessendop loopt op 20 seconden: 3.600 / 20 × 2 = 360 doppen per uur. Koelen is 12 van de 20 seconden. De dikste wand is 3 mm. De ontwerper kan die naar 2,4 mm brengen.\n\nKoeltijd schaalt met het kwadraat van de dikte: (2,4 / 3)² = 0,64, dus de koeltijd zakt van 12 naar zo’n 7,7 seconden en de cyclus naar zo’n 15,7 seconden. De output stijgt naar 3.600 / 15,7 × 2 ≈ 459 per uur, ruim een kwart meer, op dezelfde machine.',
-      },
       said: 'Wat engineers zeggen: “Hij is koeltijd-gelimiteerd. Haal een millimeter uit die wand en we winnen seconden.” (Koeltijd-gelimiteerd: het koelen bepaalt de cyclus, niet de machine.)',
       recall: [
         {
@@ -686,11 +757,10 @@ export default {
           why: '3.600 / 30 = 120 cycli per uur; 120 × 8 = 960 stuks.',
         },
         {
-          q: 'De wanddikte van een product gaat van 2 mm naar 4 mm; de rest blijft gelijk. Met welke factor groeit de koeltijd ongeveer?',
-          number: 4,
-          tolerance: 0.3,
-          unit: '×',
-          why: 'Koeltijd schaalt met het kwadraat van de dikte: (4 / 2)² = 4.',
+          q: 'Een ontwerper zet in een deksel met een dunne wand een massief nokje voor een schroef. Welk deel bepaalt de koeltijd van het hele product?',
+          options: ['Het gemiddelde van de wanden', 'Het massieve nokje: het dikste deel moet stijf zijn', 'De dunne wand: daar zit de meeste kunststof', 'De kolommen van de pers'],
+          answer: 'Het massieve nokje: het dikste deel moet stijf zijn',
+          why: 'Het product mag er pas uit als het dikste deel stijf genoeg is. Een massief nokje koelt veel langzamer dan de dunne wand eromheen.',
         },
         {
           q: 'Welke fase is meestal het grootste deel van de cyclus?',
@@ -700,9 +770,41 @@ export default {
         },
         {
           q: 'Waarom doet een echte cyclus die langzamer is dan de gecalculeerde cyclus pijn?',
-          options: ['De prijs is berekend op de gecalculeerde cyclus, dus de marge krimpt', 'De kunststof wordt duurder', 'De machine verbruikt minder stroom', 'De matrijs slijt sneller'],
-          answer: 'De prijs is berekend op de gecalculeerde cyclus, dus de marge krimpt',
+          options: ['De prijs gaat uit van de gecalculeerde cyclus', 'De kunststof wordt er duurder van', 'De machine verbruikt minder stroom', 'De matrijs slijt er sneller van'],
+          answer: 'De prijs gaat uit van de gecalculeerde cyclus',
           why: 'Er gaan meer machine-uren in elk product, terwijl de prijs vastligt.',
+        },
+        {
+          q: 'Een matrijs heeft een koeltijd die de insteller jaren geleden “voor de zekerheid” verlengde. Welke vraag levert het meeste op?',
+          options: ['Welke insteller heeft de koeltijd ingesteld?', 'Kan de matrijs op een grotere pers draaien?', 'Is er een goedkopere kunststof voor dit product?', 'Wat begrenst de cyclus, en is er al een seconde afgehaald?'],
+          answer: 'Wat begrenst de cyclus, en is er al een seconde afgehaald?',
+          why: 'Een koeltijd die niemand heeft getest, is waarschijnlijk te lang. De vraag wat de cyclus begrenst, brengt de ruimte naar boven.',
+        },
+        {
+          q: 'Een ontwerper wil de wand van een product dunner maken, van 3 naar 2 mm. Een collega zegt dat de koeltijd dan twee derde wordt. Wat zeg je?',
+          options: ['Dat klopt: de wand is twee derde, dus de koeltijd ook', 'Nee: de koeltijd daalt met het kwadraat, tot zo’n 45%', 'Nee: de koeltijd verandert niet door de wanddikte', 'Nee: de koeltijd daalt met de wortel, tot zo’n 80%'],
+          answer: 'Nee: de koeltijd daalt met het kwadraat, tot zo’n 45%',
+          why: 'De koeltijd volgt het kwadraat van de dikte: (2 / 3)² is ongeveer 0,44. Een derde dunner geeft dus meer dan een derde winst.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke fase van de cyclus aan wat er gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Inspuiten', 'De smelt vult de holte snel'],
+            ['Nadruk', 'Perst smelt na tegen de krimp'],
+            ['Koelen', 'Het product wordt stijf genoeg om eruit te gaan'],
+            ['Uitwerpen', 'Pennen duwen het product uit de matrijs'],
+          ],
+          why: 'Inspuiten vult, nadruk vult de krimp aan, koelen maakt het product stijf en uitwerpen haalt het eruit.',
+        },
+        {
+          q: 'Wat verhoogt de output per uur van een matrijs? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Meer holtes in dezelfde matrijs', 'Een dunnere wand zonder andere wijzigingen', 'Een koeltijd die er extra bij wordt gezet', 'Een kortere cyclustijd'],
+          answers: ['Meer holtes in dezelfde matrijs', 'Een dunnere wand zonder andere wijzigingen', 'Een kortere cyclustijd'],
+          why: 'Output is shots per uur keer holtes. Meer holtes, een dunnere wand die de koeltijd inkort en een kortere cyclus verhogen hem; extra koeltijd verlaagt hem.',
         },
       ],
       situation: {
@@ -732,48 +834,129 @@ export default {
       pre: [
         {
           q: 'Een insteller zet de matrijstemperatuur van 60 naar 30 °C om koeltijd te winnen. Wat kan er misgaan?',
-          options: ['Niks: kouder is altijd beter', 'Een slechter oppervlak, meer spanning, en sommige kunststoffen krimpen later nog na', 'De pers verliest sluitkracht', 'De kunststof verbrandt'],
-          answer: 'Een slechter oppervlak, meer spanning, en sommige kunststoffen krimpen later nog na',
+          options: ['Niets: een kouder staal is voordeliger', 'Een dof oppervlak, spanning en later nakrimpen', 'De pers verliest daardoor sluitkracht', 'De kunststof verbrandt in de matrijs'],
+          answer: 'Een dof oppervlak, spanning en later nakrimpen',
           why: 'Kouder staal koelt sneller, maar vriest spanning in, maakt het oppervlak dof en laat semi-kristallijne kunststoffen in de matrijs niet volledig kristalliseren.',
         },
       ],
-      teach: [
-        'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is om eruit geduwd te worden zonder te vervormen. De temperatuur waarbij dat zo is, heet de uitwerptemperatuur (ook wel ontvormtemperatuur), een waarde die de materiaalleverancier in het datablad geeft.\n\nDrie dingen bepalen hoe snel het product daar komt: de wanddikte, die in het kwadraat telt; de matrijstemperatuur, hoe warm het staal gehouden wordt; en hoe goed het water de warmte afvoert. De insteller regelt de laatste twee.',
-        'De matrijstemperatuur stel je in op een temperatuurregelaar: een kast naast de pers die water, of olie, verwarmt of koelt en door de koelkanalen pompt. Kouder staal koelt sneller, maar niet gratis.\n\nTe koud geeft een dof oppervlak, zichtbare vloeilijnen en ingevroren spanning. Semi-kristallijne kunststoffen zoals PA kunnen dan in de matrijs niet al hun kristallen vormen, en krimpen dagen later nog. Daarom geeft het datablad een matrijstemperatuur, voor PA6 bijvoorbeeld 80 °C.',
-        'Het water moet hard genoeg stromen voor turbulente stroming: wervelend in plaats van in laagjes glijdend, want wervelend water voert veel beter warmte af. Kalkaanslag in de kanalen werkt als isolatie.\n\nEen goede check: het water komt er maar een paar graden warmer uit dan het erin ging. Een groot verschil betekent te weinig doorstroming. Hete plekken, plekken waar het water niet komt, zoals een lange kern zonder kanaal erin, bepalen de cyclus van het hele product.',
-        'Instellers zetten er vaak seconden koeltijd “voor de zekerheid” bij. De nette manier om het echte minimum te vinden: verlaag de koeltijd in kleine stapjes, bijvoorbeeld een seconde, en meet bij elke stap de kritische maat of het kromtrekken, nadat de producten op kamertemperatuur zijn.\n\nDe laatste stap waarbij alles binnen de tolerantie valt, plus een kleine marge, wordt de instelling. Leg die vast met de reden, zodat niemand de seconden er zonder data weer bij zet.',
+      parts: [
+        {
+          id: 'eject',
+          title: 'Wanneer het product eruit mag',
+          teach: [
+            'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is om eruit geduwd te worden zonder te vervormen. De temperatuur waarbij dat zo is, heet de uitwerptemperatuur (ook wel ontvormtemperatuur), een waarde die de materiaalleverancier in het datablad geeft.\n\nDrie dingen bepalen hoe snel het product daar komt: de wanddikte, die in het kwadraat telt; de matrijstemperatuur, hoe warm het staal gehouden wordt; en hoe goed het water de warmte afvoert. De insteller regelt de laatste twee.',
+          ],
+          why: [
+            'Het product wordt pas stijf als het dikste deel onder de uitwerptemperatuur is. De warmte moet via de wand naar het koude staal en het water, dus wanddikte, staaltemperatuur en wateraanvoer bepalen samen hoe snel dat gaat.',
+          ],
+          simpler: [
+            'Denk aan een vers koekje dat zacht is en doorbuigt als je het van de plaat tilt. Je wacht tot ook de dikste koekjes stevig genoeg zijn om op te pakken. Zo wacht de matrijs tot het dikste deel stijf is.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'mouldtemp',
+          title: 'De matrijstemperatuur',
+          teach: [
+            'De matrijstemperatuur stel je in op een temperatuurregelaar: een kast naast de pers die water, of olie, verwarmt of koelt en door de koelkanalen pompt. Kouder staal koelt sneller, maar niet gratis.\n\nTe koud geeft een dof oppervlak, zichtbare vloeilijnen en ingevroren spanning. Semi-kristallijne kunststoffen zoals PA kunnen dan in de matrijs niet al hun kristallen vormen, en krimpen dagen later nog. Daarom geeft het datablad een matrijstemperatuur, voor PA6 bijvoorbeeld 80 °C.',
+          ],
+          why: [
+            'Kouder staal haalt de warmte sneller weg, maar een te koude wand laat de buitenlaag meteen stollen. Dat geeft een dof oppervlak en ingevroren spanning, en bij PA hebben de kristallen te weinig tijd om zich te vormen.',
+          ],
+          simpler: [
+            'Denk aan chocolade die je op een koude plaat giet. De buitenkant stolt meteen en wordt dof, en er blijft spanning in zitten. Te koud afkoelen heeft dus een prijs, ook al gaat het snel.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flow',
+          title: 'Water dat goed stroomt',
+          teach: [
+            'Het water moet hard genoeg stromen voor turbulente stroming: wervelend in plaats van in laagjes glijdend, want wervelend water voert veel beter warmte af. Kalkaanslag in de kanalen werkt als isolatie.\n\nEen goede check: het water komt er maar een paar graden warmer uit dan het erin ging. Een groot verschil betekent te weinig doorstroming. Hete plekken, plekken waar het water niet komt, zoals een lange kern zonder kanaal erin, bepalen de cyclus van het hele product.',
+          ],
+          why: [
+            'In water dat in laagjes glijdt, neemt alleen de laag langs de wand warmte op. Wervelend water mengt koud en warm door elkaar, dus er komt steeds nieuw koud water bij de wand en het voert veel meer warmte af.',
+          ],
+          simpler: [
+            'Denk aan een pan water op het vuur. Zonder roeren warmt alleen de laag onderin op. Met een lepel mengt alles door elkaar en komt de warmte overal aan. Wervelend koelwater voert warmte zo veel beter af.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'De koeltijd stap voor stap',
+          teach: [
+            'Instellers zetten er vaak seconden koeltijd “voor de zekerheid” bij. De nette manier om het echte minimum te vinden: verlaag de koeltijd in kleine stapjes, bijvoorbeeld een seconde, en meet bij elke stap de kritische maat of het kromtrekken, nadat de producten op kamertemperatuur zijn.\n\nDe laatste stap waarbij alles binnen de tolerantie valt, plus een kleine marge, wordt de instelling. Leg die vast met de reden, zodat niemand de seconden er zonder data weer bij zet.',
+          ],
+          why: [
+            'Zonder meting is elke extra seconde een gok. Door stap voor stap te verlagen, vind je de grens waar de maat net buiten de tolerantie valt, en met een kleine marge daarvoor heb je het echte minimum.',
+          ],
+          simpler: [
+            'Denk aan de verwarming thuis. Je zet de thermostaat stap voor stap lager tot het te koud wordt, en kiest dan de laatste stand waarbij het nog fijn was. Zo zoek je ook de laagste koeltijd.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'minimum',
+          title: 'Een matrijs met vier holtes',
+          example: {
+            kind: 'worked',
+            text: 'Een 4-voudige matrijs draait een cyclus van 24 seconden met 14 seconden koelen: 3.600 / 24 × 4 = 600 stuks per uur. De insteller verlaagt het koelen in stappen van een seconde en meet de kritische lengte van elke stap na 24 uur. Op 11 seconden zijn alle producten goed; op 10 seconden valt de lengte buiten de tolerantie.\n\nZe zet 11,5 seconden. De cyclus wordt 24 − 2,5 = 21,5 seconden en de output 3.600 / 21,5 × 4 ≈ 670 stuks per uur: zo’n 12% meer op dezelfde pers en matrijs.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een 4-voudige matrijs draait een cyclus van 24 seconden met 14 seconden koelen: 3.600 / 24 × 4 = 600 stuks per uur. De insteller verlaagt het koelen in stappen van een seconde en meet de kritische lengte van elke stap na 24 uur. Op 11 seconden zijn alle producten goed; op 10 seconden valt de lengte buiten de tolerantie.\n\nZe zet 11,5 seconden. De cyclus wordt 24 − 2,5 = 21,5 seconden en de output 3.600 / 21,5 × 4 ≈ 670 stuks per uur: zo’n 12% meer op dezelfde pers en matrijs.',
-      },
       said: 'Wat instellers zeggen: “Het water komt er acht graden warmer uit dan het erin gaat. Dat circuit zit half dicht; eerst ontkalken, dan pas aan de koeltijd zitten.”',
       recall: [
         {
-          q: 'Een product heeft 10 seconden koeltijd bij een wand van 2,5 mm. De wand wordt 2,0 mm. Welke koeltijd volgt er ongeveer, in seconden?',
-          number: 6.4,
-          tolerance: 0.2,
-          unit: 's',
-          why: 'Koeltijd schaalt met het kwadraat van de dikte: (2,0 / 2,5)² = 0,64, en 0,64 × 10 = 6,4 seconden.',
+          q: 'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is. Welke twee dingen kan de insteller zelf veranderen om dat sneller te bereiken?',
+          options: ['De wanddikte en het gewicht van het shot', 'De matrijstemperatuur en de waterstroming', 'De sluitkracht en de holtedruk', 'De schroefsnelheid en de doseerslag'],
+          answer: 'De matrijstemperatuur en de waterstroming',
+          why: 'De wanddikte ligt vast in het ontwerp. De insteller regelt de matrijstemperatuur en de doorstroming van het koelwater.',
         },
         {
-          q: 'Een 2-voudige matrijs gaat van een cyclus van 25 naar 20 seconden. Hoeveel stuks per uur extra maakt hij?',
-          number: 72,
-          tolerance: 1,
-          unit: 'stuks/uur',
-          why: '3.600 / 25 × 2 = 288 en 3.600 / 20 × 2 = 360 stuks per uur: 72 meer.',
+          q: 'De insteller meet de producten pas nadat ze op kamertemperatuur zijn. Waarom?',
+          options: ['Ze krimpen en vervormen nog tijdens het afkoelen', 'De meetmachine werkt goed bij kamertemperatuur', 'Warme producten zijn te zacht om te meten', 'Het datablad schrijft kamertemperatuur voor bij de maten'],
+          answer: 'Ze krimpen en vervormen nog tijdens het afkoelen',
+          why: 'Een warm product is nog niet uitgekrompen. De maat die je meteen meet, klopt niet met de maat die de klant krijgt.',
         },
         {
           q: 'Het water komt veel warmer uit de matrijs dan het erin ging. Waar wijst dat op?',
-          options: ['Te weinig doorstroming, bijvoorbeeld door kalk of een geknikte slang', 'De matrijstemperatuur staat te laag', 'De kunststof is nat', 'De sluitkracht is te hoog'],
-          answer: 'Te weinig doorstroming, bijvoorbeeld door kalk of een geknikte slang',
+          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De kunststof is te nat verwerkt', 'De sluitkracht staat te hoog ingesteld'],
+          answer: 'Te weinig doorstroming, door kalk of een knik',
           why: 'Bij genoeg doorstroming warmt het water maar een paar graden op; een grote stijging betekent dat het te langzaam stroomt om de warmte mee te nemen.',
         },
         {
           q: 'Waarom geven databladen voor PA een vrij warme matrijstemperatuur?',
-          options: ['Om de verwarmingsbanden te sparen', 'Een te koude matrijs remt de kristalvorming, dus de producten krimpen later na', 'Zodat de producten makkelijker kleuren', 'Om energie te besparen'],
-          answer: 'Een te koude matrijs remt de kristalvorming, dus de producten krimpen later na',
+          options: ['Zodat de verwarmingsbanden langer meegaan', 'Kou remt kristallen, dus later nakrimpen', 'Zodat de producten mooier kleuren', 'Om per product energie te besparen'],
+          answer: 'Kou remt kristallen, dus later nakrimpen',
           why: 'PA is semi-kristallijn; kristallen die zich niet in de matrijs vormen, vormen zich later, en dan krimpt het product in het magazijn.',
+        },
+        {
+          q: 'Na de proef staat de koeltijd van een matrijs op 11,5 seconden. Wat leg je vast?',
+          options: ['Het getal zonder meer, de rest staat in het hoofd van de insteller', 'De waarde met de reden en de meetgegevens', 'De laagste koeltijd waarbij een product nog uit de matrijs kwam', 'De koeltijd van de vorige matrijs voor hetzelfde product'],
+          answer: 'De waarde met de reden en de meetgegevens',
+          why: 'Met de reden en de metingen erbij kan niemand de seconden er zonder data weer bij zetten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk teken of elke oorzaak aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Water komt veel warmer uit', 'Te weinig doorstroming'],
+            ['Een lange kern zonder kanaal', 'Een hete plek die de cyclus bepaalt'],
+            ['Kalkaanslag in de kanalen', 'Isolatie die warmte tegenhoudt'],
+            ['Wervelend water', 'Voert veel beter warmte af dan laagjes water'],
+          ],
+          why: 'Het water neemt meer warmte mee als het wervelt en vrij kan stromen; een plek zonder kanaal of met kalk koelt slecht.',
+        },
+        {
+          q: 'Zet de stappen om de minimale koeltijd te vinden in de goede volgorde.',
+          kind: 'order',
+          items: ['De koeltijd in een kleine stap verlagen', 'De producten op kamertemperatuur laten komen', 'De kritische maat meten', 'De laatste goede stap plus een kleine marge vastleggen'],
+          why: 'Verlagen, afkoelen en meten herhaal je tot de maat net buiten tolerantie valt; dan leg je de laatste goede stap met marge vast.',
         },
       ],
       situation: {
@@ -807,33 +990,89 @@ export default {
           why: '3.600 / 24 × 8 = 1.200 en 3.600 / 20 × 4 = 720 stuks per uur.',
         },
       ],
-      teach: [
-        'Output kan op twee manieren groeien: meer holtes per shot, of een kortere cyclus. Meer holtes zijn zelden gratis in tijd: een groter shot doseert en vult langer, en de grotere matrijs vraagt een grotere pers met een hoger uurtarief.\n\nDe matrijsprijs stijgt met elke holte, wel minder dan evenredig, want het matrijsframe, het stalen frame waarin de holtes zitten, en het ontwerp worden gedeeld. Dus vergelijkt de engineer de opties op kosten per stuk over het verwachte volume, niet op output alleen.',
-        'In een meervoudige matrijs hoort elke holte op hetzelfde moment met dezelfde druk vol te lopen: vulbalans. Een natuurlijk gebalanceerde aanspuiting geeft elke holte dezelfde vloeiweg, bijvoorbeeld in een H-patroon, waarbij het verdeelkanaal zich in tweeën splitst en daarna weer in tweeën.\n\nSlechte balans zie je aan verschillende productgewichten. De holte die het eerst vol is, wordt hard nagedrukt en kan braam geven; de laatste kan onvolledig zijn of inzakken. Weeg dus de producten per holte: de spreiding laat zien hoe gebalanceerd de matrijs is.',
-        'Een heetkanaal, het verwarmde verdeelblok dat de kunststof vloeibaar houdt tot aan de holtes, scheelt aanspuitmateriaal en vaak cyclustijd. Elke spuitmond heeft zijn eigen verwarmingszone, dus de insteller kan de balans bijsturen met temperatuur.\n\nEen naaldsluiting gaat verder: een naald in elke spuitmond opent en sluit het aanspuitpunt op commando. Dat geeft een strak aanspuitpunt op het product en controle over wanneer elke holte vult.',
-        'Een familiematrijs maakt verschillende producten in één shot, zoals een deksel en een bak. Handig voor een set die altijd samen besteld wordt, maar de producten vullen zelden gelijk, en heeft één product een probleem of is het in andere aantallen nodig, dan lijdt de hele matrijs eronder.\n\nMeer holtes is ook meer risico in één matrijs. Raakt één holte beschadigd, dan zet je hem dicht en draai je op de rest: een 8-voudige die er één verliest, draait op 7/8 van zijn output.',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Meer holtes: output en prijs',
+          teach: [
+            'Output kan op twee manieren groeien: meer holtes per shot, of een kortere cyclus. Meer holtes zijn zelden gratis in tijd: een groter shot doseert en vult langer, en de grotere matrijs vraagt een grotere pers met een hoger uurtarief.\n\nDe matrijsprijs stijgt met elke holte, wel minder dan evenredig, want het matrijsframe, het stalen frame waarin de holtes zitten, en het ontwerp worden gedeeld. Dus vergelijkt de engineer de opties op kosten per stuk over het verwachte volume, niet op output alleen.',
+          ],
+          why: [
+            'Een holte erbij geeft meer stuks per shot, maar het shot wordt groter. Het doseert en vult langer, de matrijs wordt groter en de pers zwaarder, dus de winst per stuk reken je over het hele volume uit.',
+          ],
+          simpler: [
+            'Denk aan een ijsblokjesbakje met veel vakjes. Meer vakjes geven meer blokjes per keer, maar het bakje is groter en past slecht in het vriesvak. Je kijkt dus naar wat elk blokje kost, niet alleen naar hoeveel er uitkomen.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'balance',
+          title: 'Vulbalans',
+          teach: [
+            'In een meervoudige matrijs hoort elke holte op hetzelfde moment met dezelfde druk vol te lopen: vulbalans. Een natuurlijk gebalanceerde aanspuiting geeft elke holte dezelfde vloeiweg, bijvoorbeeld in een H-patroon, waarbij het verdeelkanaal zich in tweeën splitst en daarna weer in tweeën.\n\nSlechte balans zie je aan verschillende productgewichten. De holte die het eerst vol is, wordt hard nagedrukt en kan braam geven; de laatste kan onvolledig zijn of inzakken. Weeg dus de producten per holte: de spreiding laat zien hoe gebalanceerd de matrijs is.',
+          ],
+          why: [
+            'De smelt kiest de weg van de minste weerstand. Heeft elke holte dezelfde vloeiweg, dan vullen ze tegelijk; anders is de ene holte al vol en wordt hard nagedrukt terwijl de andere nog vult.',
+          ],
+          simpler: [
+            'Denk aan een tuinsproeier die water naar meerdere slangen verdeelt. Zijn de slangen even lang, dan komt overal tegelijk water. Is een slang langer, dan blijft die achter. Zo vult elke holte tegelijk als de vloeiwegen gelijk zijn.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hot',
+          title: 'Heetkanaal en naaldsluiting',
+          teach: [
+            'Een heetkanaal, het verwarmde verdeelblok dat de kunststof vloeibaar houdt tot aan de holtes, scheelt aanspuitmateriaal en vaak cyclustijd. Elke spuitmond heeft zijn eigen verwarmingszone, dus de insteller kan de balans bijsturen met temperatuur.\n\nEen naaldsluiting gaat verder: een naald in elke spuitmond opent en sluit het aanspuitpunt op commando. Dat geeft een strak aanspuitpunt op het product en controle over wanneer elke holte vult.',
+          ],
+          why: [
+            'Een heetkanaal houdt de kunststof tot aan de holte vloeibaar, dus er stolt geen aanspuiting die je moet weggooien of opnieuw smelten. Een naald maakt het sluiten van elk punt een commando in plaats van bevriezen.',
+          ],
+          simpler: [
+            'Denk aan een thermoskan met een kraantje. De koffie blijft warm tot je inschenkt, en het kraantje gaat open en dicht wanneer jij dat wilt. Zo houdt een heetkanaal de kunststof warm, en laat een naald het punt op commando open.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'family',
+          title: 'Familiematrijs en risico',
+          teach: [
+            'Een familiematrijs maakt verschillende producten in één shot, zoals een deksel en een bak. Handig voor een set die altijd samen besteld wordt, maar de producten vullen zelden gelijk, en heeft één product een probleem of is het in andere aantallen nodig, dan lijdt de hele matrijs eronder.\n\nMeer holtes is ook meer risico in één matrijs. Raakt één holte beschadigd, dan zet je hem dicht en draai je op de rest: een 8-voudige die er één verliest, draait op 7/8 van zijn output.',
+          ],
+          why: [
+            'Alle holtes delen één shot en één cyclus, dus elk probleem met één holte raakt de hele matrijs. Producten van verschillende grootte vullen verschillend, en een holte die dicht moet, kost direct een deel van de output.',
+          ],
+          simpler: [
+            'Denk aan een lunchbox met vakjes voor verschillende dingen. Valt de doos, dan raakt alles mee. Is een vakje kapot, dan kun je het niet gebruiken en heeft de doos minder ruimte. Zo raakt een probleem met een holte de hele matrijs.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'twomoulds',
+          title: 'Twee matrijzen voor doppen',
+          example: {
+            kind: 'faded',
+            text: 'Een klant wil 2 miljoen doppen per jaar. Optie A: een 4-voudige matrijs op 20 seconden, op een pers van € 60 per uur; matrijs € 80.000. Optie B: een 8-voudige op 24 seconden, op een grotere pers van € 75 per uur; matrijs € 140.000. Uurtarieven en prijzen zijn aannames.\n\nA maakt 3.600 / 20 × 4 = 720 doppen per uur, dus 2.000.000 / 720 ≈ 2.778 persuren: zo’n € 166.700 per jaar. B maakt 3.600 / 24 × 8 = 1.200 doppen per uur.',
+            ask: 'Wat kost B per jaar aan persuren, en hoe snel verdient B de € 60.000 extra matrijskosten terug?',
+            reveal: 'B heeft 2.000.000 / 1.200 ≈ 1.667 uur × € 75 = € 125.000 per jaar nodig: zo’n € 41.700 minder dan A. Terugverdientijd: 60.000 / 41.700 ≈ 1,4 jaar, zo’n 17 maanden. Bij dit volume wint B; bij een kwart van het volume zou het bijna zes jaar duren.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een klant wil 2 miljoen doppen per jaar. Optie A: een 4-voudige matrijs op 20 seconden, op een pers van € 60 per uur; matrijs € 80.000. Optie B: een 8-voudige op 24 seconden, op een grotere pers van € 75 per uur; matrijs € 140.000. Uurtarieven en prijzen zijn aannames.\n\nA maakt 3.600 / 20 × 4 = 720 doppen per uur, dus 2.000.000 / 720 ≈ 2.778 persuren: zo’n € 166.700 per jaar. B maakt 3.600 / 24 × 8 = 1.200 doppen per uur.',
-        ask: 'Wat kost B per jaar aan persuren, en hoe snel verdient B de € 60.000 extra matrijskosten terug?',
-        reveal: 'B heeft 2.000.000 / 1.200 ≈ 1.667 uur × € 75 = € 125.000 per jaar nodig: zo’n € 41.700 minder dan A. Terugverdientijd: 60.000 / 41.700 ≈ 1,4 jaar, zo’n 17 maanden. Bij dit volume wint B; bij een kwart van het volume zou het bijna zes jaar duren.',
-      },
       said: 'Wat engineers zeggen: “Holte drie loopt zwaar. Haal vijf graden van die spuitmond en weeg opnieuw.”',
       recall: [
         {
-          q: 'Een 6-voudige matrijs draait een cyclus van 30 seconden. Eén holte is dichtgezet. Hoeveel stuks per uur maakt hij nu?',
-          number: 600,
-          tolerance: 5,
-          unit: 'stuks/uur',
-          why: '3.600 / 30 = 120 shots per uur × 5 werkende holtes = 600 stuks.',
+          q: 'Een 8-voudige matrijs verliest een holte, die wordt dichtgezet. Wat gebeurt er met de output per uur?',
+          options: ['De output daalt tot zeven achtste', 'De output daalt tot de helft', 'De output blijft gelijk, want de cyclus is hetzelfde', 'De output stijgt, want de pers wordt minder belast'],
+          answer: 'De output daalt tot zeven achtste',
+          why: 'De cyclus blijft gelijk en er werken nog zeven van de acht holtes, dus de output is zeven achtste.',
         },
         {
-          q: 'Optie A kost € 90.000 per jaar aan persuren, optie B € 70.000, maar de matrijs van B is € 50.000 duurder. Wat is de terugverdientijd van B, in jaren?',
-          number: 2.5,
-          tolerance: 0.1,
-          unit: 'jaar',
-          why: 'B bespaart € 20.000 per jaar; 50.000 / 20.000 = 2,5 jaar.',
+          q: 'Een 8-voudige matrijs kost veel meer dan een 4-voudige. Waar vergelijk je ze op?',
+          options: ['Op de output per uur van de pers', 'Op de prijs van de matrijs zelf', 'Op kosten per stuk over het volume', 'Op de cyclustijd van de matrijs'],
+          answer: 'Op kosten per stuk over het volume',
+          why: 'Meer holtes geven meer output maar ook een duurdere matrijs en grotere pers. Alleen kosten per stuk over het volume wegen dat samen.',
         },
         {
           q: 'In een meervoudige matrijs geeft één holte braam en is een andere onvolledig. Wat is de waarschijnlijke oorzaak?',
@@ -843,9 +1082,35 @@ export default {
         },
         {
           q: 'Wat voegt een naaldsluiting toe aan een heetkanaal?',
-          options: ['Een koudkanaal', 'Een naald die elk aanspuitpunt op commando opent en sluit', 'Extra sluitkracht', 'Een tweede spuitunit'],
-          answer: 'Een naald die elk aanspuitpunt op commando opent en sluit',
+          options: ['Een koudkanaal als extra verdeelblok', 'Een naald die het aanspuitpunt op commando sluit', 'Extra sluitkracht voor de matrijs', 'Een tweede spuitunit naast de eerste'],
+          answer: 'Een naald die het aanspuitpunt op commando sluit',
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
+        },
+        {
+          q: 'Een klant bestelt maar 300.000 doppen per jaar in plaats van 2 miljoen. Wat doe je met de keus tussen een goedkope en een dure meervoudige matrijs?',
+          options: ['Je kiest de matrijs met de meeste holtes, want output wint', 'Je rekent opnieuw: de extra matrijskosten worden over minder stuks verdeeld', 'Je kiest de goedkoopste matrijs, want de pers haalt het volume wel', 'Je laat de klant kiezen op de cyclustijd'],
+          answer: 'Je rekent opnieuw: de extra matrijskosten worden over minder stuks verdeeld',
+          why: 'Bij een lager volume duurt het veel langer voordat een duurdere matrijs zich terugverdient, dus de keus kan omslaan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat wijst op een slechte vulbalans in een matrijs met meer holtes? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Gelijk gewicht in de holtes', 'Wisselend gewicht tussen de holtes', 'Een versleten terugslagring', 'Braam in de ene holte en onvolledige producten in een andere', 'Een verdeelkanaal in een H-patroon'],
+          answers: ['Wisselend gewicht tussen de holtes', 'Braam in de ene holte en onvolledige producten in een andere'],
+          why: 'Een slechte balans geeft verschillend gewicht per holte, braam bij de eerste vulling en onvolledige producten bij de laatste.',
+        },
+        {
+          q: 'Koppel elk onderdeel aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['Heetkanaal', 'Houdt de kunststof vloeibaar tot aan de holtes'],
+            ['Naaldsluiting', 'Opent en sluit elk aanspuitpunt op commando'],
+            ['Verdeelkanaal in H-patroon', 'Geeft elke holte dezelfde vloeiweg'],
+            ['Familiematrijs', 'Maakt verschillende producten in één shot'],
+          ],
+          why: 'Het heetkanaal houdt de smelt vloeibaar, de naald regelt het aanspuitpunt, het H-patroon balanceert en de familiematrijs combineert producten.',
         },
       ],
       situation: {
@@ -872,38 +1137,93 @@ export default {
       pre: [
         {
           q: 'Welke kostenpost is bij een typisch klein technisch product vaak de grootste per stuk?',
-          options: ['De verpakking', 'De machinetijd: uurtarief gedeeld door goede stuks per uur', 'De kleur-masterbatch', 'De droogenergie'],
-          answer: 'De machinetijd: uurtarief gedeeld door goede stuks per uur',
+          options: ['De verpakking van het product', 'De machinetijd: het uurtarief per stuk', 'De kleurstof (masterbatch) in de kunststof', 'De energie van de droger'],
+          answer: 'De machinetijd: het uurtarief per stuk',
           why: 'Bij kleine producten domineert meestal de perstijd; bij grote, zware producten neemt materiaal het vaak over.',
         },
       ],
-      teach: [
-        'De kostprijs van een spuitgietproduct heeft vier hoofdposten. Materiaal: gewicht per stuk keer prijs per kg, plus afkeur. Machine: het machine-uurtarief, wat een uur perstijd kost inclusief operator, energie, afschrijving en vloerruimte, gedeeld door goede stuks per uur. Matrijs: de prijs verdeeld over de stuks die hij maakt. En de rest: verpakking, nabewerkingen, transport.\n\nDe module Kostprijs en investeringen legt uit hoe een uurtarief is opgebouwd; hier gebruiken we het.',
-        'In goede stuks per uur zit de cyclustijd verstopt: 3.600 / cyclus × holtes × rendement. Het rendement dekt omstellen, opstartafkeur en storingen; een planner rekent bijvoorbeeld met 85%.\n\nBij kleine producten domineert dus meestal de machinepost, en elke seconde cyclus zie je terug in de prijs. Bij grote, zware producten zoals een krat neemt het materiaal het over, en wegen een paar gram wand zwaarder dan een seconde cyclus.',
-        'Matrijsafschrijving: de spuitgieter verdeelt de matrijskosten over een afgesproken aantal stuks, of de klant betaalt de matrijs apart en is eigenaar. Beide komen veel voor, dus vraag welke. Zit hij in de stuksprijs en vallen de volumes tegen, dan verdient de spuitgieter de matrijs nooit terug.\n\nAfkeur telt dubbel: verloren materiaal én verloren perstijd. Een afkeurpercentage van 3% maakt de hele kostprijs zo’n 3% duurder, niet alleen het materiaal.',
-        'Een manufacturing engineer of manager weegt welke post het meest beweegt voor de minste moeite: een seconde cyclus, een gram materiaal, een goedkoper type, of minder holtes in een goedkopere matrijs.\n\nVragen die geloofwaardig klinken: “Op welke cyclus en welk rendement is deze prijs berekend?”, “Zit de matrijs in de stuksprijs of wordt hij apart betaald?” en “Bij welk volume wordt deze offerte verliesgevend?”',
+      parts: [
+        {
+          id: 'posts',
+          title: 'De vier kostenposten',
+          teach: [
+            'De kostprijs van een spuitgietproduct heeft vier hoofdposten. Materiaal: gewicht per stuk keer prijs per kg, plus afkeur. Machine: het machine-uurtarief, wat een uur perstijd kost inclusief operator, energie, afschrijving en vloerruimte, gedeeld door goede stuks per uur. Matrijs: de prijs verdeeld over de stuks die hij maakt. En de rest: verpakking, nabewerkingen, transport.\n\nDe module Kostprijs en investeringen legt uit hoe een uurtarief is opgebouwd; hier gebruiken we het.',
+          ],
+          why: [
+            'Een product kost materiaal, perstijd en een deel van de matrijs. Elke post groeit met iets anders: gewicht, tijd of aantal stuks, dus je rekent ze apart uit en telt ze op.',
+          ],
+          simpler: [
+            'Denk aan een kop koffie in een café. De bonen zijn het materiaal, de barista en de machine zijn de perstijd, en de huur van de zaak is de matrijs. De prijs van de kop is alle posten bij elkaar.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'size',
+          title: 'Licht of zwaar product',
+          teach: [
+            'In goede stuks per uur zit de cyclustijd verstopt: 3.600 / cyclus × holtes × rendement. Het rendement dekt omstellen, opstartafkeur en storingen; een planner rekent bijvoorbeeld met 85%.\n\nBij kleine producten domineert dus meestal de machinepost, en elke seconde cyclus zie je terug in de prijs. Bij grote, zware producten zoals een krat neemt het materiaal het over, en wegen een paar gram wand zwaarder dan een seconde cyclus.',
+          ],
+          why: [
+            'Machinekosten per stuk zijn het uurtarief gedeeld door het aantal goede stuks per uur. Bij een licht product maak je er veel per uur, dus elke seconde cyclus telt; bij een zwaar product weegt de kunststof zwaarder dan de tijd.',
+          ],
+          simpler: [
+            'Denk aan een kopieerapparaat. Bij een kort briefje kost vooral de tijd aan het apparaat, bij een dik boek weegt het papier zwaarder. Zo domineert bij een licht product de machine, en bij een zwaar product het materiaal.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'mould',
+          title: 'Matrijs en afkeur',
+          teach: [
+            'Matrijsafschrijving: de spuitgieter verdeelt de matrijskosten over een afgesproken aantal stuks, of de klant betaalt de matrijs apart en is eigenaar. Beide komen veel voor, dus vraag welke. Zit hij in de stuksprijs en vallen de volumes tegen, dan verdient de spuitgieter de matrijs nooit terug.\n\nAfkeur telt dubbel: verloren materiaal én verloren perstijd. Een afkeurpercentage van 3% maakt de hele kostprijs zo’n 3% duurder, niet alleen het materiaal.',
+          ],
+          why: [
+            'De matrijs wordt terugverdiend door de stuks die erop worden gemaakt, dus tegenvallende volumes laten een gat. Afkeur kost de kunststof én de tijd waarin het is gemaakt, dus het telt op twee plekken.',
+          ],
+          simpler: [
+            'Denk aan het inschrijfgeld van een sportschool. Je verdeelt het over alle bezoeken die je gaat doen. Ga je minder vaak, dan is elk bezoek duurder. Zo verdeelt een spuitgieter de matrijs over de verwachte stuks.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'questions',
+          title: 'Vragen die ertoe doen',
+          teach: [
+            'Een manufacturing engineer of manager weegt welke post het meest beweegt voor de minste moeite: een seconde cyclus, een gram materiaal, een goedkoper type, of minder holtes in een goedkopere matrijs.\n\nVragen die geloofwaardig klinken: “Op welke cyclus en welk rendement is deze prijs berekend?”, “Zit de matrijs in de stuksprijs of wordt hij apart betaald?” en “Bij welk volume wordt deze offerte verliesgevend?”',
+          ],
+          why: [
+            'Een prijs staat of valt met zijn aannames: cyclustijd, rendement en volume. Wie die kent, ziet welke post het meest beweegt voor de minste moeite; wie ze niet kent, rekent op andermans getallen.',
+          ],
+          simpler: [
+            'Denk aan de prijs van een groepsreis, berekend op een bepaald aantal deelnemers. Komen er minder, dan klopt de prijs niet meer. Daarom vraag je bij elke prijs op welke aannames die is gebaseerd.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pp',
+          title: 'Een PP-product van 40 gram',
+          example: {
+            kind: 'faded',
+            text: 'Een PP-product van 40 g draait in een 4-voudige heetkanaalmatrijs op een cyclus van 30 seconden. Neem aan: PP voor € 2,00 per kg, 3% afkeur, een machine-uurtarief van € 60, 85% rendement, en een matrijs van € 80.000 verdeeld over 1 miljoen stuks.\n\nDe materiaalkosten komen op zo’n € 0,082 per stuk en de matrijs op € 0,080. Er komen zo’n 408 goede stuks per uur uit de pers, dus de machine kost zo’n € 0,147 per stuk.',
+            ask: 'Welke post is het grootst, en wat is dan de slimste eerste vraag om de kostprijs te verlagen?',
+            reveal: 'Het totaal is zo’n € 0,31 per stuk en de machinetijd is ongeveer de helft. Een seconde cyclus is hier meer waard dan een gram kunststof; vraag dus eerst wat de cyclus begrenst en hoe het rendement van 85% is opgebouwd.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een PP-product van 40 g draait in een 4-voudige heetkanaalmatrijs op een cyclus van 30 seconden. Neem aan: PP voor € 2,00 per kg, 3% afkeur, een machine-uurtarief van € 60, 85% rendement, en een matrijs van € 80.000 verdeeld over 1 miljoen stuks.\n\nMateriaal: 0,040 kg × € 2,00 = € 0,080, plus 3% afkeur ≈ € 0,082. Matrijs: € 80.000 / 1.000.000 = € 0,080.',
-        ask: 'Wat zijn de machinekosten per stuk, wat is het totaal, en welke post is het grootst?',
-        reveal: 'Goede stuks per uur: 3.600 / 30 × 4 × 0,85 = 408. Machine: € 60 / 408 ≈ € 0,147. Totaal: € 0,082 + € 0,147 + € 0,080 ≈ € 0,31. De machinetijd is ongeveer de helft van de kosten, dus hier is een seconde cyclus meer waard dan een gram kunststof.',
-      },
       said: 'Wat een kostprijscalculator zegt: “Op dit product is een seconde cyclus een halve cent waard, een gram kunststof twee tiende cent. Begin bij de cyclus.”',
       recall: [
         {
-          q: 'Het machine-uurtarief is € 50 en de pers maakt 300 goede stuks per uur. Wat zijn de machinekosten per stuk, in euro?',
-          number: 0.167,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€ 50 / 300 stuks ≈ € 0,167 per stuk.',
+          q: 'Welke kosten zitten er in het machine-uurtarief van een pers in de offerte?',
+          options: ['Het verbruikte materiaal en de kleurstof', 'De prijs van de matrijs, verdeeld over de stuks', 'Operator, energie, afschrijving en vloerruimte', 'Verpakking, nabewerking en transport'],
+          answer: 'Operator, energie, afschrijving en vloerruimte',
+          why: 'Het uurtarief is wat een uur perstijd kost: operator, energie, afschrijving en vloerruimte. Materiaal, matrijs en verpakking zijn aparte posten.',
         },
         {
-          q: 'Een matrijs van € 60.000 wordt verdeeld over 400.000 stuks. Wat zijn de matrijskosten per stuk, in euro?',
-          number: 0.15,
-          tolerance: 0.005,
-          unit: '€',
-          why: '60.000 / 400.000 = € 0,15 per stuk.',
+          q: 'De matrijs zit in de stuksprijs, maar de volumes vallen tegen. Wat gebeurt er met de spuitgieter?',
+          options: ['De matrijskosten per stuk dalen doordat de matrijs minder slijt', 'De spuitgieter verdient de matrijs niet terug zolang het volume tegenvalt', 'De klant betaalt automatisch het verschil bij', 'De machinekosten per stuk dalen mee met het volume'],
+          answer: 'De spuitgieter verdient de matrijs niet terug zolang het volume tegenvalt',
+          why: 'De matrijs wordt over een afgesproken aantal stuks verdeeld. Worden het er minder, dan blijft er een deel van de matrijs onbetaald.',
         },
         {
           q: 'Welke post domineert meestal de kostprijs van een groot, zwaar krat?',
@@ -916,6 +1236,37 @@ export default {
           options: ['Het kost ook de perstijd waarin het gemaakt is', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het verhoogt de sluitkracht'],
           answer: 'Het kost ook de perstijd waarin het gemaakt is',
           why: 'Een afgekeurd product kostte evenveel perstijd als een goed product, dus afkeur drukt ook op de machinepost.',
+        },
+        {
+          q: 'Welke vraag over een offerte is geloofwaardig voor een engineer die de prijs wil begrijpen?',
+          options: ['Op welke cyclus en welk rendement is dit berekend?', 'Kan de pers sneller sluiten met meer olie erbij?', 'Waarom is PP goedkoper dan ABS per kilo?', 'Hoeveel operators werken er op deze pers vandaag?'],
+          answer: 'Op welke cyclus en welk rendement is dit berekend?',
+          why: 'Een prijs hangt af van zijn aannames. De cyclus en het rendement bepalen de machinepost, vaak de grootste.',
+        },
+        {
+          q: 'De klant wil de matrijs in het voorbeeld apart betalen en zelf bezitten. Wat verandert er in de kostprijs per stuk?',
+          options: ['De matrijspost verdwijnt uit de stuksprijs, de rest blijft', 'De machinepost verdwijnt, want de matrijs is betaald', 'Het materiaal wordt goedkoper, want er is minder afkeur', 'Niets: een matrijs hoort in de stuksprijs'],
+          answer: 'De matrijspost verdwijnt uit de stuksprijs, de rest blijft',
+          why: 'Wordt de matrijs apart betaald, dan hoeft de spuitgieter hem niet over de stuks te verdelen. Materiaal en machine blijven.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke kostenpost aan hoe je hem uitrekent.',
+          kind: 'match',
+          pairs: [
+            ['Materiaal', 'Gewicht per stuk keer prijs per kg, plus afkeur'],
+            ['Machine', 'Uurtarief gedeeld door goede stuks per uur'],
+            ['Matrijs', 'Prijs verdeeld over de stuks die hij maakt'],
+            ['Overig', 'Verpakking, nabewerking en transport'],
+          ],
+          why: 'Elke post heeft zijn eigen deler: gewicht, goede stuks per uur of het aantal stuks van de matrijs.',
+        },
+        {
+          q: 'Zet de stappen om goede stuks per uur uit te rekenen in de goede volgorde.',
+          kind: 'order',
+          items: ['De cyclustijd in seconden nemen', '3.600 delen door de cyclustijd', 'Vermenigvuldigen met het aantal holtes', 'Vermenigvuldigen met het rendement'],
+          why: 'Eerst het aantal shots per uur, dan de holtes erbij en tot slot het rendement voor omstellen en storingen.',
         },
       ],
       situation: {

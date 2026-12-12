@@ -2337,6 +2337,35 @@
       "multi",
       "invest",
       "payback"
+    ],
+    "eng.moulding.cycle": [
+      "steps",
+      "wall",
+      "output",
+      "commercial",
+      "hidden",
+      "cap"
+    ],
+    "eng.moulding.cooling": [
+      "eject",
+      "mouldtemp",
+      "flow",
+      "steps",
+      "minimum"
+    ],
+    "eng.moulding.cavities": [
+      "cost",
+      "balance",
+      "hot",
+      "family",
+      "twomoulds"
+    ],
+    "eng.moulding.partcost": [
+      "posts",
+      "size",
+      "mould",
+      "questions",
+      "pp"
     ]
   }
 }

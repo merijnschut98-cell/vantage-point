@@ -665,17 +665,88 @@ export default {
           why: 'Filling is fast; most of the cycle is waiting for the part to cool enough to be pushed out.',
         },
       ],
-      teach: [
-        'Cycle time is the time from one mould close to the next. A typical 30-second cycle: mould close 2 s, injection 1.5 s, holding 6 s, cooling 15 s, mould open 2 s, eject and remove 3.5 s.\n\nCooling is often 50 to 80% of the cycle. The plastic has to become stiff enough that the part keeps its shape when the ejector pins push it out. On the floor you hear it: a short hiss of injection, then a long silence.',
-        'Cooling time grows with the square of the wall thickness, because plastic conducts heat badly and the heat has to travel out through the wall. A wall twice as thick needs roughly four times the cooling.\n\nThat is why designers fight for thin, even walls, and why one thick boss, a solid stud for a screw, can set the cycle of the whole part. Mould temperature, how warm the steel is kept, matters, and so do cooling channels: holes drilled through the steel that carry water.',
-        'Output per hour = 3,600 seconds / cycle time × number of cavities, where a cavity is one part-shaped hollow. A 4-cavity mould at 24 seconds gives 3,600 / 24 × 4 = 600 parts per hour.\n\nMore cavities means more parts per cycle, but a bigger, more expensive mould and a bigger press. If one cavity is damaged, shops often block it off and run on the other three: 25% less output.',
-        'Cycle time is a commercial number. The quoted price of a part was calculated with a cycle time. If the real cycle runs 10% slower, the press needs 10% more hours for the same parts, and the margin can disappear.\n\nWhen someone says a mould “runs at 28 seconds”, ask which one: the quoted cycle in the price, the set cycle on the machine, or the average actually achieved over a week.',
-        'The machine does not know when the part is cool enough; cooling time is a fixed number of seconds that the setter, the technician who sets up the press, types in. So setters often add a few safe seconds and never take them out.\n\nOther hidden time: a mould that opens further than needed, a robot arm that waits, or a hot spot, an area of steel the water does not reach. A sharp question: “What limits this cycle, and has anyone tried taking a second off?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'What happens in a cycle',
+          teach: [
+            'Cycle time is the time from one mould close to the next. A typical 30-second cycle: mould close 2 s, injection 1.5 s, holding 6 s, cooling 15 s, mould open 2 s, eject and remove 3.5 s.\n\nCooling is often 50 to 80% of the cycle. The plastic has to become stiff enough that the part keeps its shape when the ejector pins push it out. On the floor you hear it: a short hiss of injection, then a long silence.',
+          ],
+          why: [
+            'Filling and opening are quick, but the plastic has to stiffen before the pins push it out. Heat only leaves the part slowly through the cold steel, so cooling is the biggest part of the cycle.',
+          ],
+          simpler: [
+            'Think of painting a door. The painting itself goes fast, but waiting for the paint to dry takes far longer. That waiting decides when you can carry on, and cooling decides the cycle in the same way.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'wall',
+          title: 'Cooling time and wall thickness',
+          teach: [
+            'Cooling time grows with the square of the wall thickness, because plastic conducts heat badly and the heat has to travel out through the wall. A wall twice as thick needs roughly four times the cooling.\n\nThat is why designers fight for thin, even walls, and why one thick boss, a solid stud for a screw, can set the cycle of the whole part. Mould temperature, how warm the steel is kept, matters, and so do cooling channels: holes drilled through the steel that carry water.',
+          ],
+          why: [
+            'Plastic conducts heat poorly, so the heat has to travel through the whole wall to the cold steel. A thicker wall holds more heat and has a longer path, and together those make the time grow with the square.',
+          ],
+          simpler: [
+            'Think of a layer of ice on the pavement. A thin film is gone quickly, but a thick layer stays much longer, because the warmth has to get through the whole layer. A thick wall needs much more cooling time in the same way.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'output',
+          title: 'Output per hour',
+          teach: [
+            'Output per hour = 3,600 seconds / cycle time × number of cavities, where a cavity is one part-shaped hollow. A 4-cavity mould at 24 seconds gives 3,600 / 24 × 4 = 600 parts per hour.\n\nMore cavities means more parts per cycle, but a bigger, more expensive mould and a bigger press. If one cavity is damaged, shops often block it off and run on the other three: 25% less output.',
+          ],
+          why: [
+            'Each cycle delivers one shot, and each shot holds one part per cavity. So output follows from how often you shoot and how many cavities you fill each time.',
+          ],
+          simpler: [
+            'Think of a lift that takes several people at a time. How many people reach the top per hour depends on how often the lift runs and how many fit in each trip. The output of a mould works like that.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'commercial',
+          title: 'The cycle is a price',
+          teach: [
+            'Cycle time is a commercial number. The quoted price of a part was calculated with a cycle time. If the real cycle runs 10% slower, the press needs 10% more hours for the same parts, and the margin can disappear.\n\nWhen someone says a mould “runs at 28 seconds”, ask which one: the quoted cycle in the price, the set cycle on the machine, or the average actually achieved over a week.',
+          ],
+          why: [
+            'The price per part is calculated on a number of machine hours per piece. If the real cycle is slower, every part takes more machine time while the price stays the same, and that difference comes out of the margin.',
+          ],
+          simpler: [
+            'Think of a removals company that agrees a fixed price and counts on a number of hours. If the packing goes slower, every move takes more hours while the price stays the same, so the profit shrinks.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'hidden',
+          title: 'Hidden seconds',
+          teach: [
+            'The machine does not know when the part is cool enough; cooling time is a fixed number of seconds that the setter, the technician who sets up the press, types in. So setters often add a few safe seconds and never take them out.\n\nOther hidden time: a mould that opens further than needed, a robot arm that waits, or a hot spot, an area of steel the water does not reach. A sharp question: “What limits this cycle, and has anyone tried taking a second off?”',
+          ],
+          why: [
+            'The press does not know the temperature of the part, so cooling time is a number someone types in. A safety margin never causes an alarm, so those seconds stay until someone asks about them.',
+          ],
+          simpler: [
+            'Think of an egg timer you keep setting a little longer to be safe. The egg has been done for ages, but nobody notices, so the timer stays like that. A cooling time stays too long in the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cap',
+          title: 'Thinning a bottle cap',
+          example: {
+            kind: 'worked',
+            text: 'A 2-cavity mould for a bottle cap runs at 20 seconds: 3,600 / 20 × 2 = 360 caps per hour. Cooling is 12 of the 20 seconds. The thickest wall is 3 mm. The designer can bring it to 2.4 mm.\n\nCooling scales with thickness squared: (2.4 / 3)² = 0.64, so cooling drops from 12 to about 7.7 seconds and the cycle to about 15.7 seconds. Output rises to 3,600 / 15.7 × 2 ≈ 459 per hour, more than a quarter more, from the same machine.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 2-cavity mould for a bottle cap runs at 20 seconds: 3,600 / 20 × 2 = 360 caps per hour. Cooling is 12 of the 20 seconds. The thickest wall is 3 mm. The designer can bring it to 2.4 mm.\n\nCooling scales with thickness squared: (2.4 / 3)² = 0.64, so cooling drops from 12 to about 7.7 seconds and the cycle to about 15.7 seconds. Output rises to 3,600 / 15.7 × 2 ≈ 459 per hour, more than a quarter more, from the same machine.',
-      },
       said: 'What engineers say: “We’re cooling-limited. Take a millimetre out of that wall and we gain seconds.” (Cooling-limited: cooling, not the machine, sets the cycle.)',
       recall: [
         {
@@ -686,11 +757,10 @@ export default {
           why: '3,600 / 30 = 120 cycles per hour; 120 × 8 = 960 parts.',
         },
         {
-          q: 'A part’s wall thickness goes from 2 mm to 4 mm; everything else stays the same. By what factor does the cooling time roughly grow?',
-          number: 4,
-          tolerance: 0.3,
-          unit: '×',
-          why: 'Cooling time scales with thickness squared: (4 / 2)² = 4.',
+          q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
+          options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most plastic is', 'The tie bars of the press'],
+          answer: 'The solid boss: the thickest part must be stiff',
+          why: 'The part may only leave when its thickest section is stiff enough. A solid boss cools much more slowly than the thin wall around it.',
         },
         {
           q: 'Which phase is usually the largest part of the cycle?',
@@ -700,9 +770,41 @@ export default {
         },
         {
           q: 'Why does a real cycle that is slower than the quoted cycle hurt the business?',
-          options: ['The part price was calculated on the quoted cycle, so the margin shrinks', 'The plastic gets more expensive', 'The machine uses less power', 'The mould wears faster'],
-          answer: 'The part price was calculated on the quoted cycle, so the margin shrinks',
+          options: ['The price assumes the calculated cycle', 'The plastic gets more expensive because of it', 'The machine uses less power', 'The mould wears faster because of it'],
+          answer: 'The price assumes the calculated cycle',
           why: 'More machine hours go into each part while the price stays fixed.',
+        },
+        {
+          q: 'A mould has a cooling time that the setter lengthened “to be safe” years ago. Which question gains the most?',
+          options: ['Which setter set the cooling time?', 'Can the mould run on a bigger press?', 'Is there a cheaper plastic for this part?', 'What limits the cycle, and was a second tried?'],
+          answer: 'What limits the cycle, and was a second tried?',
+          why: 'A cooling time nobody has tested is probably too long. Asking what limits the cycle brings the room to the surface.',
+        },
+        {
+          q: 'A designer wants a thinner wall on a part, from 3 to 2 mm. A colleague says the cooling time becomes two thirds. What do you say?',
+          options: ['That is right: the wall is two thirds, so the cooling time too', 'No: cooling time falls with the square, to about 45%', 'No: cooling time does not change with wall thickness', 'No: cooling time falls with the square root, to about 80%'],
+          answer: 'No: cooling time falls with the square, to about 45%',
+          why: 'Cooling time follows the square of the thickness: (2 / 3)² is about 0.44. A third thinner gives more than a third saved.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each phase of the cycle to what happens.',
+          kind: 'match',
+          pairs: [
+            ['Injection', 'The melt fills the cavity quickly'],
+            ['Holding pressure', 'Packs in melt against the shrinkage'],
+            ['Cooling', 'The part becomes stiff enough to leave'],
+            ['Ejection', 'Pins push the part out of the mould'],
+          ],
+          why: 'Injection fills, holding pressure makes up the shrinkage, cooling makes the part stiff and ejection takes it out.',
+        },
+        {
+          q: 'What raises the output per hour of a mould? Select all that apply.',
+          kind: 'all',
+          options: ['More cavities in the same mould', 'A thinner wall with no other changes', 'A cooling time added on top', 'A shorter cycle time'],
+          answers: ['More cavities in the same mould', 'A thinner wall with no other changes', 'A shorter cycle time'],
+          why: 'Output is shots per hour times cavities. More cavities, a thinner wall that shortens the cooling and a shorter cycle raise it; extra cooling time lowers it.',
         },
       ],
       situation: {
@@ -732,48 +834,129 @@ export default {
       pre: [
         {
           q: 'A setter lowers the mould temperature from 60 to 30 °C to save cooling time. What can go wrong?',
-          options: ['Nothing: colder is always better', 'A poorer surface, more stress, and some plastics keep shrinking later', 'The press loses clamp force', 'The plastic burns'],
-          answer: 'A poorer surface, more stress, and some plastics keep shrinking later',
+          options: ['Nothing: colder steel is simply better', 'A dull surface, stress and shrinkage later on', 'The press loses clamp force because of it', 'The plastic burns in the mould'],
+          answer: 'A dull surface, stress and shrinkage later on',
           why: 'Colder steel cools faster, but freezes in stress, dulls the surface and stops semi-crystalline plastics from crystallising fully in the mould.',
         },
       ],
-      teach: [
-        'A part may leave the mould once its thickest section is stiff enough to be pushed out without deforming. The temperature at which that is true is the ejection temperature, a value the material supplier gives in the datasheet.\n\nThree things decide how fast the part gets there: the wall thickness, which counts squared; the mould temperature, how warm the steel is kept; and how well the water takes the heat away. The setter controls the last two.',
-        'The mould temperature is set on a temperature control unit: a box next to the press that heats or cools water, or oil, and pumps it through the cooling channels. Colder steel cools faster, but not for free.\n\nToo cold gives a dull surface, visible flow lines and frozen-in stress. Semi-crystalline plastics such as PA then cannot form all their crystals in the mould, so they keep shrinking for days. That is why datasheets give a mould temperature, for example 80 °C for PA6.',
-        'Water must flow fast enough for turbulent flow: swirling rather than gliding in layers, because swirling water takes heat away much better. Limescale in the channels works like insulation.\n\nA good check: the water should come out only a few degrees warmer than it went in. A big difference means too little flow. Hot spots, places the water does not reach, such as a long core with no channel inside, set the cycle for the whole part.',
-        'Setters often add seconds of cooling “to be safe”. The professional way to find the real minimum: lower the cooling time in small steps, for example one second, and measure the critical dimension or the warp of each step after the parts have cooled to room temperature.\n\nThe last step where every part is in spec, plus a small margin, becomes the setting. Then log it with the reason, so nobody adds the seconds back without data.',
+      parts: [
+        {
+          id: 'eject',
+          title: 'When the part may leave',
+          teach: [
+            'A part may leave the mould once its thickest section is stiff enough to be pushed out without deforming. The temperature at which that is true is the ejection temperature, a value the material supplier gives in the datasheet.\n\nThree things decide how fast the part gets there: the wall thickness, which counts squared; the mould temperature, how warm the steel is kept; and how well the water takes the heat away. The setter controls the last two.',
+          ],
+          why: [
+            'The part only becomes stiff when its thickest section is below the ejection temperature. The heat travels through the wall to the cold steel and the water, so wall thickness, steel temperature and water supply decide how fast.',
+          ],
+          simpler: [
+            'Think of a fresh cookie that is soft and bends when you lift it off the tray. You wait until even the thickest cookies are firm enough to pick up. The mould waits in the same way until the thickest part is stiff.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'mouldtemp',
+          title: 'The mould temperature',
+          teach: [
+            'The mould temperature is set on a temperature control unit: a box next to the press that heats or cools water, or oil, and pumps it through the cooling channels. Colder steel cools faster, but not for free.\n\nToo cold gives a dull surface, visible flow lines and frozen-in stress. Semi-crystalline plastics such as PA then cannot form all their crystals in the mould, so they keep shrinking for days. That is why datasheets give a mould temperature, for example 80 °C for PA6.',
+          ],
+          why: [
+            'Colder steel removes heat faster, but a wall that is too cold makes the outer layer freeze at once. That gives a dull surface and frozen-in stress, and in PA the crystals have too little time to form.',
+          ],
+          simpler: [
+            'Think of chocolate poured on a cold plate. The outside sets at once and turns dull, and stress stays locked in. Cooling too cold has a price, even though it is fast.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'flow',
+          title: 'Water that flows well',
+          teach: [
+            'Water must flow fast enough for turbulent flow: swirling rather than gliding in layers, because swirling water takes heat away much better. Limescale in the channels works like insulation.\n\nA good check: the water should come out only a few degrees warmer than it went in. A big difference means too little flow. Hot spots, places the water does not reach, such as a long core with no channel inside, set the cycle for the whole part.',
+          ],
+          why: [
+            'In water that glides in layers, only the layer along the wall picks up heat. Swirling water mixes cold and warm together, so fresh cold water keeps reaching the wall and it carries away much more heat.',
+          ],
+          simpler: [
+            'Think of a pan of water on the stove. Without stirring, only the bottom layer heats up. With a spoon everything mixes and the heat reaches everywhere. Swirling cooling water carries heat away much better in the same way.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'steps',
+          title: 'Cooling time step by step',
+          teach: [
+            'Setters often add seconds of cooling “to be safe”. The professional way to find the real minimum: lower the cooling time in small steps, for example one second, and measure the critical dimension or the warp of each step after the parts have cooled to room temperature.\n\nThe last step where every part is in spec, plus a small margin, becomes the setting. Then log it with the reason, so nobody adds the seconds back without data.',
+          ],
+          why: [
+            'Without measuring, every extra second is a guess. Lowering step by step finds the limit where the dimension just falls outside tolerance, and a small margin before that is the true minimum.',
+          ],
+          simpler: [
+            'Think of the heating at home. You turn the thermostat lower step by step until it gets too cold, and then pick the last setting that still felt fine. You look for the lowest cooling time the same way.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'minimum',
+          title: 'A mould with four cavities',
+          example: {
+            kind: 'worked',
+            text: 'A 4-cavity mould runs a 24-second cycle with 14 seconds of cooling: 3,600 / 24 × 4 = 600 parts per hour. The setter lowers cooling in one-second steps and measures the critical length of each step after 24 hours. At 11 seconds every part is in spec; at 10 seconds the length goes out.\n\nShe sets 11.5 seconds. The cycle becomes 24 − 2.5 = 21.5 seconds and output 3,600 / 21.5 × 4 ≈ 670 parts per hour: about 12% more from the same press and mould.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 4-cavity mould runs a 24-second cycle with 14 seconds of cooling: 3,600 / 24 × 4 = 600 parts per hour. The setter lowers cooling in one-second steps and measures the critical length of each step after 24 hours. At 11 seconds every part is in spec; at 10 seconds the length goes out.\n\nShe sets 11.5 seconds. The cycle becomes 24 − 2.5 = 21.5 seconds and output 3,600 / 21.5 × 4 ≈ 670 parts per hour: about 12% more from the same press and mould.',
-      },
       said: 'What setters say: “Water out is eight degrees warmer than water in. That circuit is half blocked; descale it before you touch the cooling time.”',
       recall: [
         {
-          q: 'A part needs 10 seconds of cooling at a 2.5 mm wall. The wall becomes 2.0 mm. Roughly what cooling time follows, in seconds?',
-          number: 6.4,
-          tolerance: 0.2,
-          unit: 's',
-          why: 'Cooling scales with thickness squared: (2.0 / 2.5)² = 0.64, and 0.64 × 10 = 6.4 seconds.',
+          q: 'A part may leave the mould as soon as its thickest section is stiff enough. Which two things can the setter change to get there faster?',
+          options: ['The wall thickness and the weight of the shot', 'The mould temperature and the water flow', 'The clamp force and the cavity pressure', 'The screw speed and the metering stroke'],
+          answer: 'The mould temperature and the water flow',
+          why: 'The wall thickness is fixed in the design. The setter controls the mould temperature and the flow of the cooling water.',
         },
         {
-          q: 'A 2-cavity mould goes from a 25-second to a 20-second cycle. How many extra parts per hour does it make?',
-          number: 72,
-          tolerance: 1,
-          unit: 'parts/h',
-          why: '3,600 / 25 × 2 = 288 and 3,600 / 20 × 2 = 360 parts per hour: 72 more.',
+          q: 'The setter only measures the parts after they have reached room temperature. Why?',
+          options: ['They still shrink and distort while cooling', 'The measuring machine works well at room temperature', 'Warm parts are too soft to measure', 'The data sheet prescribes room temperature for the dimensions'],
+          answer: 'They still shrink and distort while cooling',
+          why: 'A warm part has not finished shrinking. The dimension you measure at once does not match the one the customer gets.',
         },
         {
           q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow, for example from limescale or a kinked hose', 'The mould temperature is set too low', 'The plastic is wet', 'The clamp force is too high'],
-          answer: 'Too little flow, for example from limescale or a kinked hose',
+          options: ['Too little flow, through scale or a kink', 'The mould temperature is set too low', 'The plastic was processed too wet', 'The clamp force is set too high'],
+          answer: 'Too little flow, through scale or a kink',
           why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
         },
         {
           q: 'Why do datasheets for PA give a fairly warm mould temperature?',
-          options: ['To protect the heater bands', 'Too cold a mould stops crystals forming, so parts keep shrinking afterwards', 'To make the parts easier to colour', 'To save energy'],
-          answer: 'Too cold a mould stops crystals forming, so parts keep shrinking afterwards',
+          options: ['So that the heater bands last longer', 'Cold slows crystals, so later shrinkage', 'So that the parts take colour better', 'To save energy per part'],
+          answer: 'Cold slows crystals, so later shrinkage',
           why: 'PA is semi-crystalline; crystals that do not form in the mould form later, and the part shrinks in stock.',
+        },
+        {
+          q: 'After the trial, the cooling time of a mould is set to 11.5 seconds. What do you record?',
+          options: ['The bare number, the rest stays in the setter’s head', 'The value with its reason and the measurements', 'The lowest cooling time at which a part still left the mould', 'The cooling time of the previous mould for the same part'],
+          answer: 'The value with its reason and the measurements',
+          why: 'With the reason and the measurements recorded, nobody can add the seconds back without data.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each sign or cause to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Water leaves much warmer', 'Too little flow'],
+            ['A long core with no channel', 'A hot spot that sets the cycle'],
+            ['Scale in the channels', 'Insulation that holds heat back'],
+            ['Swirling water', 'Carries heat away far better than layered water'],
+          ],
+          why: 'Water carries more heat when it swirls and flows freely; a spot with no channel or with scale cools badly.',
+        },
+        {
+          q: 'Put the steps for finding the minimum cooling time in the right order.',
+          kind: 'order',
+          items: ['Lower the cooling time by a small step', 'Let the parts reach room temperature', 'Measure the critical dimension', 'Record the last good step plus a small margin'],
+          why: 'You repeat lowering, cooling and measuring until the dimension just falls outside tolerance; then you record the last good step with a margin.',
         },
       ],
       situation: {
@@ -807,45 +990,127 @@ export default {
           why: '3,600 / 24 × 8 = 1,200 and 3,600 / 20 × 4 = 720 parts per hour.',
         },
       ],
-      teach: [
-        'Output can grow in two ways: more cavities per shot, or a shorter cycle. More cavities rarely come free in time: a bigger shot takes longer to dose and fill, and the bigger mould needs a bigger press with a higher hourly rate.\n\nMould cost rises with every cavity, though less than in proportion, because the mould base, the steel frame that holds the cavities, and the design are shared. So the engineer compares options on cost per part over the expected volume, not on output alone.',
-        'In a multi-cavity mould every cavity should fill at the same moment with the same pressure: fill balance. A naturally balanced runner gives each cavity the same flow path, for example in an H-pattern, where the runner splits in two and then in two again.\n\nPoor balance shows as different part weights. The cavity that fills first gets packed hard and may flash; the last one may be short or sink. So weigh the parts per cavity: the spread tells you how balanced the mould is.',
-        'A hot runner, the heated manifold that keeps the plastic molten up to the cavities, saves runner material and often cycle time. Each nozzle has its own heater zone, so the setter can trim the balance with temperature.\n\nA valve gate goes further: a needle in each nozzle opens and closes the gate on command. That gives a clean gate mark and control over when each cavity fills.',
-        'A family mould makes different parts in one shot, such as a lid and its base. Handy for a set that is always ordered together, but the parts rarely fill alike, and if one part has a problem or is needed in other numbers, the whole mould suffers.\n\nMore cavities also means more risk in one tool. If one cavity is damaged, the shop blocks it and runs on the rest: an 8-cavity mould that loses one runs at 7/8 of its output.',
+      parts: [
+        {
+          id: 'cost',
+          title: 'More cavities: output and price',
+          teach: [
+            'Output can grow in two ways: more cavities per shot, or a shorter cycle. More cavities rarely come free in time: a bigger shot takes longer to dose and fill, and the bigger mould needs a bigger press with a higher hourly rate.\n\nMould cost rises with every cavity, though less than in proportion, because the mould base, the steel frame that holds the cavities, and the design are shared. So the engineer compares options on cost per part over the expected volume, not on output alone.',
+          ],
+          why: [
+            'An extra cavity gives more parts per shot, but the shot gets bigger. It doses and fills for longer, the mould gets bigger and the press heavier, so you work out the gain per part over the whole volume.',
+          ],
+          simpler: [
+            'Think of an ice cube tray with many compartments. More compartments give more cubes at a time, but the tray is bigger and fits the freezer badly. You look at what each cube costs, not just how many come out.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'balance',
+          title: 'Fill balance',
+          teach: [
+            'In a multi-cavity mould every cavity should fill at the same moment with the same pressure: fill balance. A naturally balanced runner gives each cavity the same flow path, for example in an H-pattern, where the runner splits in two and then in two again.\n\nPoor balance shows as different part weights. The cavity that fills first gets packed hard and may flash; the last one may be short or sink. So weigh the parts per cavity: the spread tells you how balanced the mould is.',
+          ],
+          why: [
+            'The melt takes the path of least resistance. If every cavity has the same flow path, they fill together; otherwise one cavity is already full and packed hard while the other is still filling.',
+          ],
+          simpler: [
+            'Think of a garden sprinkler that divides water over several hoses. If the hoses are equally long, water arrives everywhere at the same time. If one hose is longer, it falls behind. Each cavity fills together when the flow paths are equal.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'hot',
+          title: 'Hot runner and valve gate',
+          teach: [
+            'A hot runner, the heated manifold that keeps the plastic molten up to the cavities, saves runner material and often cycle time. Each nozzle has its own heater zone, so the setter can trim the balance with temperature.\n\nA valve gate goes further: a needle in each nozzle opens and closes the gate on command. That gives a clean gate mark and control over when each cavity fills.',
+          ],
+          why: [
+            'A hot runner keeps the plastic liquid up to the cavity, so no runner freezes that you have to scrap or melt again. A needle turns the closing of each gate into a command instead of a matter of freezing.',
+          ],
+          simpler: [
+            'Think of a flask with a little tap. The coffee stays warm until you pour, and the tap opens and closes whenever you want. A hot runner keeps the plastic warm in the same way, and a needle opens the gate on command.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'family',
+          title: 'Family mould and risk',
+          teach: [
+            'A family mould makes different parts in one shot, such as a lid and its base. Handy for a set that is always ordered together, but the parts rarely fill alike, and if one part has a problem or is needed in other numbers, the whole mould suffers.\n\nMore cavities also means more risk in one tool. If one cavity is damaged, the shop blocks it and runs on the rest: an 8-cavity mould that loses one runs at 7/8 of its output.',
+          ],
+          why: [
+            'All cavities share one shot and one cycle, so any problem with one cavity affects the whole mould. Parts of different sizes fill differently, and a cavity that has to be closed off costs part of the output at once.',
+          ],
+          simpler: [
+            'Think of a lunchbox with compartments for different things. If the box is dropped, everything is affected. If one compartment breaks, you cannot use it and the box holds less. A problem with one cavity affects the whole mould in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'twomoulds',
+          title: 'Two moulds for caps',
+          example: {
+            kind: 'faded',
+            text: 'A customer needs 2 million caps a year. Option A: a 4-cavity mould at a 20-second cycle, on a press at €60 per hour; mould €80,000. Option B: an 8-cavity mould at 24 seconds, on a bigger press at €75 per hour; mould €140,000. Hour rates and prices are assumptions.\n\nA makes 3,600 / 20 × 4 = 720 caps per hour, so 2,000,000 / 720 ≈ 2,778 press hours: about €166,700 a year. B makes 3,600 / 24 × 8 = 1,200 caps per hour.',
+            ask: 'What does B cost in press hours per year, and how long does B’s extra €60,000 of mould take to earn back?',
+            reveal: 'B needs 2,000,000 / 1,200 ≈ 1,667 hours × €75 = €125,000 a year: about €41,700 less than A. Payback: 60,000 / 41,700 ≈ 1.4 years, about 17 months. At this volume B wins; at a quarter of the volume, the payback would be almost six years.',
+          },
+          film: true,
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A customer needs 2 million caps a year. Option A: a 4-cavity mould at a 20-second cycle, on a press at €60 per hour; mould €80,000. Option B: an 8-cavity mould at 24 seconds, on a bigger press at €75 per hour; mould €140,000. Hour rates and prices are assumptions.\n\nA makes 3,600 / 20 × 4 = 720 caps per hour, so 2,000,000 / 720 ≈ 2,778 press hours: about €166,700 a year. B makes 3,600 / 24 × 8 = 1,200 caps per hour.',
-        ask: 'What does B cost in press hours per year, and how long does B’s extra €60,000 of mould take to earn back?',
-        reveal: 'B needs 2,000,000 / 1,200 ≈ 1,667 hours × €75 = €125,000 a year: about €41,700 less than A. Payback: 60,000 / 41,700 ≈ 1.4 years, about 17 months. At this volume B wins; at a quarter of the volume, the payback would be almost six years.',
-      },
       said: 'What engineers say: “Cavity three runs heavy. Take five degrees off that nozzle and weigh again.”',
       recall: [
         {
-          q: 'A 6-cavity mould runs a 30-second cycle. One cavity is blocked. How many parts per hour does it make now?',
-          number: 600,
-          tolerance: 5,
-          unit: 'parts/h',
-          why: '3,600 / 30 = 120 shots per hour × 5 working cavities = 600 parts.',
+          q: 'An 8-cavity mould loses a cavity, which is closed off. What happens to the output per hour?',
+          options: ['The output drops to seven eighths', 'The output drops to half', 'The output stays the same, because the cycle is the same', 'The output rises, because the press is less loaded'],
+          answer: 'The output drops to seven eighths',
+          why: 'The cycle stays the same and seven of the eight cavities still work, so the output is seven eighths.',
         },
         {
-          q: 'Option A costs €90,000 a year in press hours, option B €70,000, but B’s mould is €50,000 dearer. What is B’s payback, in years?',
-          number: 2.5,
-          tolerance: 0.1,
-          unit: 'years',
-          why: 'B saves €20,000 a year; 50,000 / 20,000 = 2.5 years.',
+          q: 'An 8-cavity mould costs much more than a 4-cavity one. What do you compare them on?',
+          options: ['On the output per hour of the press', 'On the price of the mould itself', 'On cost per part over the volume', 'On the cycle time of the mould'],
+          answer: 'On cost per part over the volume',
+          why: 'More cavities give more output but also a pricier mould and a bigger press. Only cost per part over the volume weighs that together.',
         },
         {
           q: 'In a multi-cavity mould one cavity flashes and another one is short. What is the likely cause?',
-          options: ['Wet material', 'Too long a cooling time', 'Poor fill balance between the cavities', 'A worn check ring'],
-          answer: 'Poor fill balance between the cavities',
+          options: ['Wet material', 'A cooling time that is too long', 'Poor fill balance in the mould', 'A worn check ring'],
+          answer: 'Poor fill balance in the mould',
           why: 'The cavity that fills first is over-packed and the last one gets too little: a balance problem, not a material problem.',
         },
         {
           q: 'What does a valve gate add to a hot runner?',
-          options: ['A cold runner', 'A needle that opens and closes each gate on command', 'Extra clamp force', 'A second injection unit'],
-          answer: 'A needle that opens and closes each gate on command',
+          options: ['A cold runner as an extra manifold', 'A needle that closes the gate on command', 'Extra clamp force for the mould', 'A second injection unit next to the first'],
+          answer: 'A needle that closes the gate on command',
           why: 'The needle gives a clean gate mark and lets the setter control when each cavity fills.',
+        },
+        {
+          q: 'A customer orders only 300,000 caps a year instead of 2 million. What do you do with the choice between a cheap and a pricey multi-cavity mould?',
+          options: ['You pick the mould with the most cavities, because output wins', 'You recalculate: the extra mould cost is spread over fewer parts', 'You pick the cheapest mould, because the press can reach the volume', 'You let the customer choose on cycle time'],
+          answer: 'You recalculate: the extra mould cost is spread over fewer parts',
+          why: 'At a lower volume a pricier mould takes much longer to pay back, so the choice can flip.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What points to a poor fill balance? Select all that apply.',
+          kind: 'all',
+          options: ['The same weight in the cavities', 'Varying weight between the cavities', 'A worn check ring', 'Flash in one cavity and short parts in another', 'A manifold in an H pattern'],
+          answers: ['Varying weight between the cavities', 'Flash in one cavity and short parts in another'],
+          why: 'A poor balance gives a different weight per cavity, flash where it fills first and short parts where it fills last.',
+        },
+        {
+          q: 'Match each part to its job.',
+          kind: 'match',
+          pairs: [
+            ['Hot runner', 'Keeps the plastic liquid up to the cavities'],
+            ['Valve gate', 'Opens and closes each gate on command'],
+            ['Manifold in an H pattern', 'Gives every cavity the same flow path'],
+            ['Family mould', 'Makes different parts in one shot'],
+          ],
+          why: 'The hot runner keeps the melt liquid, the needle controls the gate, the H pattern balances and the family mould combines parts.',
         },
       ],
       situation: {
@@ -872,38 +1137,93 @@ export default {
       pre: [
         {
           q: 'For a typical small technical part, which cost line is often the largest per part?',
-          options: ['The packaging', 'The machine time: hour rate divided by good parts per hour', 'The colour masterbatch', 'The drying energy'],
-          answer: 'The machine time: hour rate divided by good parts per hour',
+          options: ['The packaging of the part', 'The machine time: the hourly rate per part', 'The colour masterbatch in the plastic', 'The energy of the dryer'],
+          answer: 'The machine time: the hourly rate per part',
           why: 'For small parts press time usually dominates; for large, heavy parts material often takes over.',
         },
       ],
-      teach: [
-        'A moulded part’s cost has four main lines. Material: weight per part times price per kg, plus scrap. Machine: the machine hour rate, what an hour of press time costs including operator, energy, depreciation and floor space, divided by good parts per hour. Mould: its price spread over the parts it makes. And extras: packaging, secondary operations, transport.\n\nThe Cost engineering module explains how an hour rate is built; here we use it.',
-        'Good parts per hour is where the cycle time hides: 3,600 / cycle × cavities × efficiency. Efficiency covers mould changes, start-up scrap and stops; a planner might assume 85%.\n\nSo for small parts the machine line usually dominates, and every second of cycle shows in the price. For large, heavy parts such as a crate, the material line takes over, and a few grams of wall weigh more than a second of cycle.',
-        'Mould amortisation: the moulder spreads the mould cost over an agreed number of parts, or the customer pays for the mould separately and owns it. Both are common, so ask which. If it sits in the part price and volumes fall, the moulder never earns the mould back.\n\nScrap counts twice: lost material and lost press time. A scrap rate of 3% adds about 3% to the whole part cost, not just to the material.',
-        'A manufacturing engineer or manager weighs which line moves most for the least effort: a second of cycle, a gram of material, a cheaper grade, or fewer cavities in a cheaper mould.\n\nQuestions that sound credible: “What cycle and efficiency is this price calculated on?”, “Is the mould in the part price or paid separately?” and “At what volume does this quote stop being profitable?”',
+      parts: [
+        {
+          id: 'posts',
+          title: 'The four cost items',
+          teach: [
+            'A moulded part’s cost has four main lines. Material: weight per part times price per kg, plus scrap. Machine: the machine hour rate, what an hour of press time costs including operator, energy, depreciation and floor space, divided by good parts per hour. Mould: its price spread over the parts it makes. And extras: packaging, secondary operations, transport.\n\nThe Cost engineering module explains how an hour rate is built; here we use it.',
+          ],
+          why: [
+            'A part costs material, press time and a share of the mould. Each item grows with something different: weight, time or number of parts, so you work them out separately and add them up.',
+          ],
+          simpler: [
+            'Think of a cup of coffee in a cafe. The beans are the material, the barista and the machine are the press time, and the rent of the shop is the mould. The price of the cup is all the items together.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'size',
+          title: 'Light or heavy part',
+          teach: [
+            'Good parts per hour is where the cycle time hides: 3,600 / cycle × cavities × efficiency. Efficiency covers mould changes, start-up scrap and stops; a planner might assume 85%.\n\nSo for small parts the machine line usually dominates, and every second of cycle shows in the price. For large, heavy parts such as a crate, the material line takes over, and a few grams of wall weigh more than a second of cycle.',
+          ],
+          why: [
+            'Machine cost per part is the hourly rate divided by the good parts per hour. A light part is made many times per hour, so every second counts; for a heavy part the plastic weighs more than the time.',
+          ],
+          simpler: [
+            'Think of a photocopier. For a short note the time on the machine costs most, for a thick book the paper weighs more. In the same way the machine dominates a light part, and the material a heavy part.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'mould',
+          title: 'Mould and scrap',
+          teach: [
+            'Mould amortisation: the moulder spreads the mould cost over an agreed number of parts, or the customer pays for the mould separately and owns it. Both are common, so ask which. If it sits in the part price and volumes fall, the moulder never earns the mould back.\n\nScrap counts twice: lost material and lost press time. A scrap rate of 3% adds about 3% to the whole part cost, not just to the material.',
+          ],
+          why: [
+            'The mould is paid back by the parts made on it, so disappointing volumes leave a gap. Scrap costs the plastic and the time in which it was made, so it counts in two places.',
+          ],
+          simpler: [
+            'Think of the joining fee of a gym. You spread it over all the visits you will make. If you go less often, each visit costs more. A moulder spreads the mould over the parts they expect in the same way.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'questions',
+          title: 'Questions that matter',
+          teach: [
+            'A manufacturing engineer or manager weighs which line moves most for the least effort: a second of cycle, a gram of material, a cheaper grade, or fewer cavities in a cheaper mould.\n\nQuestions that sound credible: “What cycle and efficiency is this price calculated on?”, “Is the mould in the part price or paid separately?” and “At what volume does this quote stop being profitable?”',
+          ],
+          why: [
+            'A price stands or falls with its assumptions: cycle time, yield and volume. Whoever knows them sees which item moves most for the least effort; whoever does not is relying on other people’s numbers.',
+          ],
+          simpler: [
+            'Think of the price of a group trip, worked out for a certain number of people. If fewer come, the price no longer holds. That is why you ask of every price which assumptions it is based on.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pp',
+          title: 'A 40-gram PP part',
+          example: {
+            kind: 'faded',
+            text: 'A 40 g PP part runs in a 4-cavity hot runner mould on a 30-second cycle. Assume: PP at €2.00 per kg, 3% scrap, a machine hourly rate of €60, 85% yield, and a mould of €80,000 spread over 1 million parts.\n\nMaterial comes to about €0.082 per part and the mould to €0.080. About 408 good parts per hour leave the press, so the machine costs about €0.147 per part.',
+            ask: 'Which item is the biggest, and what is then the smartest first question to bring the cost down?',
+            reveal: 'The total is about €0.31 per part and machine time is about half. A second of cycle is worth more here than a gram of plastic; so first ask what limits the cycle and how the 85% yield is built up.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 40 g PP part runs in a 4-cavity hot-runner mould at a 30-second cycle. Assume PP at €2.00 per kg, 3% scrap, a machine hour rate of €60, 85% efficiency, and an €80,000 mould spread over 1 million parts.\n\nMaterial: 0.040 kg × €2.00 = €0.080, plus 3% scrap ≈ €0.082. Mould: €80,000 / 1,000,000 = €0.080.',
-        ask: 'What is the machine cost per part, the total, and which line is biggest?',
-        reveal: 'Good parts per hour: 3,600 / 30 × 4 × 0.85 = 408. Machine: €60 / 408 ≈ €0.147. Total: €0.082 + €0.147 + €0.080 ≈ €0.31. Machine time is about half the cost, so here a second of cycle is worth more than a gram of plastic.',
-      },
       said: 'What a cost engineer says: “On this part a second of cycle is worth half a cent, a gram of plastic two-tenths of a cent. Start with the cycle.”',
       recall: [
         {
-          q: 'The machine hour rate is €50 and the press makes 300 good parts per hour. What is the machine cost per part, in euros?',
-          number: 0.167,
-          tolerance: 0.005,
-          unit: '€',
-          why: '€50 / 300 parts ≈ €0.167 per part.',
+          q: 'Which costs are in the machine hourly rate of a press?',
+          options: ['The material used and the colourant', 'The price of the mould, spread over the parts', 'Operator, energy, depreciation and floor space', 'Packaging, finishing and transport'],
+          answer: 'Operator, energy, depreciation and floor space',
+          why: 'The hourly rate is what an hour of press time costs: operator, energy, depreciation and floor space. Material, mould and packaging are separate items.',
         },
         {
-          q: 'A €60,000 mould is spread over 400,000 parts. What is the mould cost per part, in euros?',
-          number: 0.15,
-          tolerance: 0.005,
-          unit: '€',
-          why: '60,000 / 400,000 = €0.15 per part.',
+          q: 'The mould is in the piece price, but the volumes disappoint. What happens to the moulder?',
+          options: ['The mould cost per part falls because the mould wears less', 'The moulder does not earn the mould back while the volume stays low', 'The customer automatically pays the difference', 'The machine cost per part falls with the volume'],
+          answer: 'The moulder does not earn the mould back while the volume stays low',
+          why: 'The mould is spread over an agreed number of parts. If there are fewer, part of the mould stays unpaid.',
         },
         {
           q: 'For a large, heavy crate, which line usually dominates the part cost?',
@@ -916,6 +1236,37 @@ export default {
           options: ['It also costs the press time spent making it', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It raises the clamp force'],
           answer: 'It also costs the press time spent making it',
           why: 'A scrapped part took the same press time as a good one, so scrap raises the machine line too.',
+        },
+        {
+          q: 'Which question about a quote sounds credible to an engineer who wants to understand the price?',
+          options: ['What cycle and yield is this based on?', 'Can the press close faster with extra oil?', 'Why is PP cheaper than ABS per kilo?', 'How many operators work on this press today?'],
+          answer: 'What cycle and yield is this based on?',
+          why: 'A price depends on its assumptions. The cycle and the yield decide the machine item, often the biggest.',
+        },
+        {
+          q: 'The customer wants to pay for the mould in the example separately and own it. What changes in the cost per part?',
+          options: ['The mould item drops out of the piece price, the rest stays', 'The machine item drops out, because the mould is paid for', 'The material gets cheaper, because there is less scrap', 'Nothing: a mould belongs in the piece price'],
+          answer: 'The mould item drops out of the piece price, the rest stays',
+          why: 'If the mould is paid separately, the moulder does not have to spread it over the parts. Material and machine remain.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each cost item to how you work it out.',
+          kind: 'match',
+          pairs: [
+            ['Material', 'Weight per part times price per kg, plus scrap'],
+            ['Machine', 'Hourly rate divided by good parts per hour'],
+            ['Mould', 'Price spread over the parts it makes'],
+            ['Other', 'Packaging, finishing and transport'],
+          ],
+          why: 'Each item has its own divisor: weight, good parts per hour or the number of parts the mould makes.',
+        },
+        {
+          q: 'Put the steps for working out good parts per hour in the right order.',
+          kind: 'order',
+          items: ['Take the cycle time in seconds', 'Divide 3,600 by the cycle time', 'Multiply by the number of cavities', 'Multiply by the yield'],
+          why: 'First the shots per hour, then the cavities and finally the yield for changeovers and breakdowns.',
         },
       ],
       situation: {
