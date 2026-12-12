@@ -2787,7 +2787,7 @@ export default {
         {
           q: 'The label printer on line 4 fails once every week. Each time the service desk restarts it and it works again. What is missing?',
           options: [
-            'Nothing, the printer works again after every restart',
+            'Nothing, the printer works again after a restart',
             'A spare printer as a reserve next to the line',
             'Someone who finds out why it keeps failing',
             'More people on the service desk to be faster',
@@ -2796,26 +2796,102 @@ export default {
           why: 'Fixing every failure fast is good, but as long as nobody looks for the cause, it comes back every week.',
         },
       ],
-      teach: [
-        'ITIL is the best-known collection of good practice for IT service management: organising IT so that users can work reliably. It began in the late 1980s at the British government. The current version, ITIL 4, appeared in 2019 and is now owned by the company PeopleCert.\n\nYou don’t need to know it by heart. But you must keep three words sharply apart: incident, problem and change.',
-        'An incident is an unplanned interruption of a service, or a service working worse than it should. The MES doesn’t respond, the label printer doesn’t print. The goal with an incident is: working again as fast as possible, even if you don’t know the cause yet.\n\nIncidents come in at the service desk: the central point where users report outages and questions, by phone, email or portal.',
-        'A problem in ITIL is the cause, or potential cause, of one or more incidents. With a problem the goal is different: understanding why it happens, so it doesn’t come back.\n\nThe printer that fails every week: that is 52 incidents a year, but maybe only one problem, for example a power supply that dips briefly when the press starts up. Problem management looks for that cause.',
-        'A change is the addition, modification or removal of anything that could affect a service. A new MES version, a different printer driver, an adjusted firewall rule.\n\nMany incidents are caused by a change. That is why the first question at an outage is often: “What changed recently?” ITIL 4 now calls managing changes change enablement (at first: change control), making changes possible, not stopping them.',
-        'For you as a Lean consultant: handling an incident is like quickly fixing a breakdown on the line, problem management like doing a root-cause analysis so it doesn’t return. The difference is in the goal: working again, versus never again.\n\nWhat you often see: a service desk that is good at incidents, while nobody has time for problems. A sharp question: “Which five outages came back most often last month, and who is looking for the cause?”',
+      parts: [
+        {
+          id: 'itil',
+          title: 'What ITIL is',
+          teach: [
+            'ITIL is the best-known collection of good practice for IT service management: organising IT so that users can work reliably. It began in the late 1980s at the British government. The current version, ITIL 4, appeared in 2019 and is now owned by the company PeopleCert.\n\nYou don’t need to know it by heart. But you must keep three words sharply apart: incident, problem and change.',
+          ],
+          why: [
+            'ITIL is a collection of proven ways of working to keep IT running reliably. It is about shared words, so that everybody means the same by incident, problem and change.',
+          ],
+          simpler: [
+            'Think of a cycling route map with proven routes. You do not learn it by heart, you open it when you look for a way. It helps mostly because everybody calls the places by the same name.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'incident',
+          title: 'Incident: working again fast',
+          teach: [
+            'An incident is an unplanned interruption of a service, or a service working worse than it should. The MES doesn’t respond, the label printer doesn’t print. The goal with an incident is: working again as fast as possible, even if you don’t know the cause yet.\n\nIncidents come in at the service desk: the central point where users report outages and questions, by phone, email or portal.',
+          ],
+          why: [
+            'During an outage people wait and the damage grows. That is why you restore the service at once, even without knowing the cause. The finding out comes later.',
+          ],
+          simpler: [
+            'Think of a washing machine with water pouring out. You turn off the supply tap and mop the floor, even though you do not know yet why the hose came loose. The finding out comes afterwards.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'problem',
+          title: 'Problem: the cause',
+          teach: [
+            'A problem in ITIL is the cause, or potential cause, of one or more incidents. With a problem the goal is different: understanding why it happens, so it doesn’t come back.\n\nThe printer that fails every week: that is dozens of incidents a year, but maybe only one problem, for example a power supply that dips briefly when the press starts up. Problem management looks for that cause.',
+          ],
+          why: [
+            'Fixing fast does not remove the cause, so the same outage returns. A problem bundles several incidents into one cause that you can tackle.',
+          ],
+          simpler: [
+            'Think of a damp patch on the ceiling that you keep painting over. Only when you find the broken roof tile up on the roof does the patch stay away.',
+          ],
+          ask: [
+            'r0',
+            'r1',
+          ],
+        },
+        {
+          id: 'change',
+          title: 'Change: what has changed?',
+          teach: [
+            'A change is the addition, modification or removal of anything that could affect a service. A new MES version, a different printer driver, an adjusted firewall rule.\n\nMany incidents are caused by a change. That is why the first question at an outage is often: “What changed recently?” ITIL 4 now calls managing changes change enablement (before that: change management), making changes possible, not stopping them.',
+          ],
+          why: [
+            'A system that worked yesterday and not today has often been adjusted somewhere. That is why you find the cause quickly by asking what changed recently.',
+          ],
+          simpler: [
+            'Think of a door that sticks since the frame got a new coat of paint. Whoever asks what changed recently usually finds the cause quickly.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'Working again versus never again',
+          teach: [
+            'For you as a Lean consultant: handling an incident is like quickly fixing a breakdown on the line, problem management like doing a root-cause analysis so it doesn’t return. The difference is in the goal: working again, versus never again.\n\nWhat you often see: a service desk that is good at incidents, while nobody has time for problems. A sharp question: “Which five outages came back most often last month, and who is looking for the cause?”',
+          ],
+          why: [
+            'A service desk is judged on fixing fast, so problems stay on the shelf. Whoever counts the recurring outages sees where looking for the cause pays off most.',
+          ],
+          simpler: [
+            'Think of a roof gutter that overflows. You sweep away the leaves so the water runs off again, but only when you find out why the drain keeps clogging does the gutter stay dry.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a cooked-meats plant these reports come in at the service desk. This is how you sort them.\n\nMonday 06:10: “Scale on line 2 sends no weights to the MES.” An incident: the service is interrupted. The service desk restarts the link; at 06:25 it works again.\nTuesday 06:05 and Wednesday 06:12: the same report. Two more incidents.\nWednesday afternoon: the IT administrator sees the pattern. Three incidents, always around six o’clock. That becomes one problem: “scale link line 2 fails at shift start”.\nThursday: the cause turns out to be a scheduled backup at 06:00 that blocks the link. Moving the backup to 04:00 is a change, which is first discussed and planned.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a cooked-meats plant these reports come in at the service desk. This is how you sort them.\n\nMonday 06:10: “Scale on line 2 sends no weights to the MES.” An incident: the service is interrupted. The service desk restarts the link; at 06:25 it works again.\nTuesday 06:05 and Wednesday 06:12: the same report. Two more incidents.\nWednesday afternoon: the IT administrator sees the pattern. Three incidents, always around six o’clock. That becomes one problem: “scale link line 2 fails at shift start”.\nThursday: the cause turns out to be a scheduled backup at 06:00 that blocks the link. Moving the backup to 04:00 is a change, which is first discussed and planned.',
-      },
       said: 'What you hear on the floor: “Just call the helpdesk again, they’ll switch it off and on. They’ve been doing that for a year.”',
       recall: [
         {
-          q: 'A printer fails once every week, all year round (52 weeks). How many incidents is that per year?',
+          q: 'A scanner fails every other week, for two years. How many incidents is that in total?',
           number: 52,
           tolerance: 0.5,
           unit: 'incidents',
-          why: '1 per week × 52 weeks = 52 incidents. Possibly all from the same single problem.',
-          hint: 'Count the failures per week, then multiply by the number of weeks in a year.',
+          hint: 'Count the failures per year, then multiply by the number of years.',
+          why: 'Every other week is 26 a year, and 26 × 2 years = 52 incidents. Possibly all from the same single problem.',
         },
         {
           q: 'What is a problem in ITIL?',
@@ -2845,10 +2921,44 @@ export default {
             'Because many incidents come from a change',
             'Because ITIL literally prescribes that question as the first step',
             'Because users like to know that',
-            'Because changes are always logged',
+            'Because changes are in a logbook',
           ],
           answer: 'Because many incidents come from a change',
           why: 'A new version, driver or setting is often the direct cause. That is why an overview of changes is so valuable.',
+        },
+        {
+          kind: 'all',
+          q: 'What is true about ITIL? Pick all the right answers.',
+          options: [
+            'It is a software package that service desks use',
+            'It is a collection of good practice for IT service management',
+            'It is a law for service desks',
+            'It began in the late 1980s at the British government',
+          ],
+          answers: [
+            'It is a collection of good practice for IT service management',
+            'It began in the late 1980s at the British government',
+          ],
+          why: 'ITIL is not a package but a collection of ways of working, and it began in IT at the British government. You do not need to know it by heart.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it is in ITIL.',
+          pairs: [
+            [
+              'Incident',
+              'The link does not respond and the line waits',
+            ],
+            [
+              'Problem',
+              'Why the link keeps failing at the same moment',
+            ],
+            [
+              'Change',
+              'Installing a new version of a printer driver',
+            ],
+          ],
+          why: 'An incident is the outage itself, a problem the cause behind it, and a change something you add, modify or remove.',
         },
       ],
       situation: {
@@ -2899,48 +3009,112 @@ export default {
     },
     {
       id: 'pm.devops.sla',
-      gist: 'An SLA sets response and resolution time per priority, and availability as a percentage: 99.9% over a month is over 43 minutes of outage.',
+      gist: 'An SLA fixes response and resolution time per priority, and availability in percent: 99.9% a month is nearly 45 minutes down.',
       title: 'SLAs, priorities and availability',
       pre: [
         {
-          q: 'A supplier promises 99.5% availability of the MES. Roughly how many hours may the system be down in a 30-day month?',
+          q: 'A supplier promises 99.8% availability of the MES. Roughly how many hours may the system be down in a 30-day month?',
           options: [
-            'About 36 minutes',
-            'About 3.6 hours',
-            'About 36 hours',
-            'About 7.2 hours',
+            'About 14 minutes',
+            'About 1.4 hours',
+            'About 14 hours',
+            'About 2.9 hours',
           ],
-          answer: 'About 3.6 hours',
-          why: '30 days × 24 hours = 720 hours. 0.5% of that is 3.6 hours. For a factory running 24 hours that can be a lot.',
+          answer: 'About 1.4 hours',
+          why: '30 days × 24 hours = 720 hours. 0.2% of that is 1.44 hours. For a factory running 24 hours that can already be a lot.',
         },
       ],
-      teach: [
-        'An SLA (service level agreement) is an agreement between a supplier and a customer about how good a service must be. For example: how fast someone responds to an outage, how fast it is solved, and how much of the time the system must be available.\n\nThe supplier can be an outside party, but also the own IT department. An agreement between internal departments is then often called an OLA (operational level agreement).',
-        'Two times are often confused. The response time: how soon after the report someone starts. The resolution time: how soon the outage is really fixed.\n\nAn SLA with “response within 15 minutes” therefore says nothing about when the line runs again. Always read which time is meant, and whether it is working hours or all hours. A night shift gains nothing from “within 4 working hours”.',
-        'How fast someone responds depends on the priority. You often set it with a priority matrix: impact, how many people or lines are hit, times urgency, how fast it does damage.\n\nA stopped line with a rush order: high impact, high urgency, priority 1. One office printer not working while there are three others: low impact, low urgency, priority 4.',
-        'Availability is the share of time a service works. 99.9% sounds nearly perfect, but in a 30-day month, 720 hours, 0.1% is over 43 minutes of outage. 99.5% is 3.6 hours.\n\nWatch how the supplier measures: over a month or a year, and does planned maintenance count? In a factory that runs continuously, every hour counts.',
-        'A well-known trap is the watermelon SLA: green on the outside, red inside. All numbers meet the agreement, but the users are unhappy, because the SLA measures the wrong thing. For example: every report closed within a day, but the same outage keeps coming back.\n\nA sharp question for a new SLA: “Does this measure what the floor really notices, or what is easy to measure?”',
+      parts: [
+        {
+          id: 'basics',
+          title: 'What an SLA fixes',
+          teach: [
+            'An SLA (service level agreement) is an agreement between a supplier and a customer about how good a service must be. For example: how fast someone responds to an outage, how fast it is solved, and how much of the time the system must be available.\n\nThe supplier can be an outside party, but also the own IT department. An agreement between internal departments is then often called an OLA (operational level agreement).',
+            'Two times are often confused. The response time: how soon after the report someone starts. The resolution time: how soon the outage is really fixed.\n\nAn SLA with “response within 15 minutes” therefore says nothing about when the line runs again. Always read which time is meant, and whether it is working hours or all hours. A night shift gains nothing from “within 4 working hours”.',
+          ],
+          why: [
+            'Without a written agreement nobody knows what a good service is. An SLA makes it measurable: how fast, how long and how often available.',
+            'A fast response only means that someone starts. When it is really fixed is told by another time, and you have to read that one separately.',
+          ],
+          simpler: [
+            'Think of a tenant and a landlord who put on paper how quickly the landlord reacts to a broken boiler. Then everybody knows what is reasonable.',
+            'Think of an ambulance that arrives fast, while the recovery in hospital takes long. Arriving quickly and really getting better are different things.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'priority',
+          title: 'Priority from impact and urgency',
+          teach: [
+            'How fast someone responds depends on the priority. You often set it with a priority matrix: impact, how many people or lines are hit, times urgency, how fast it does damage.\n\nA stopped line with a rush order: high impact, high urgency, priority 1. One office printer not working while there are three others: low impact, low urgency, priority 4.',
+          ],
+          why: [
+            'Not every outage costs the same. By combining impact and urgency, what does the most damage gets the fastest response.',
+          ],
+          simpler: [
+            'Think of the emergency room: someone with a broken leg goes before someone with a splinter. The order depends on how much damage and how fast, not on who is at the top of the list.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'avail',
+          title: 'Availability in hours',
+          teach: [
+            'Availability is the share of time a service works. 99.9% sounds nearly perfect, but in a 30-day month, 720 hours, 0.1% is nearly three quarters of an hour of outage. 99.5% is 3.6 hours.\n\nWatch how the supplier measures: over a month or a year, and does planned maintenance count? In a factory that runs continuously, every hour counts.',
+          ],
+          why: [
+            'A percentage sounds small, but multiplied by the hours of the period it gives the real downtime. What the supplier counts decides what you notice of it.',
+          ],
+          simpler: [
+            'Think of a petrol station that is closed at night. It calls itself almost always open, but whoever must refuel at night gains nothing. What counts is when you need it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food plant runs 24 hours a day, 7 days a week. The MES is in the cloud with a supplier. You read through the SLA.\n\nAvailability: 99.5% per month. Over 30 days × 24 hours = 720 hours it may be down 0.005 × 720 = 3.6 hours.\nResponse for priority 1: within 30 minutes, but only on working days between 8:00 and 17:00.\nResolution time: not specified.\nPlanned maintenance: does not count as downtime.\n\nWhat this means: an outage at 02:00 on Saturday only gets a response on Monday at 8:00, 54 hours later. You advise: 24/7 response for priority 1, and a maximum resolution time.',
+          },
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'melon',
+          title: 'The watermelon SLA',
+          teach: [
+            'A well-known trap is the watermelon SLA: green on the outside, red inside. All numbers meet the agreement, but the users are unhappy, because the SLA measures the wrong thing. For example: every report closed within a day, but the same outage keeps coming back.\n\nA sharp question for a new SLA: “Does this measure what the floor really notices, or what is easy to measure?”',
+          ],
+          why: [
+            'A number that is easy to measure does not always say something about what users experience. So an SLA can be green while the work stands still.',
+          ],
+          simpler: [
+            'Think of a cleaning rota that is ticked off every day, while the office looks messy. The list is right, the room is not. The rota measures ticking off, not tidiness.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant runs 24 hours a day, 7 days a week. The MES is in the cloud with a supplier. You read through the SLA.\n\nAvailability: 99.5% per month. Over 30 days × 24 hours = 720 hours it may be down 0.005 × 720 = 3.6 hours.\nResponse for priority 1: within 30 minutes, but only on working days between 8:00 and 17:00.\nResolution time: not specified.\nPlanned maintenance: does not count as downtime.\n\nWhat this means: an outage at 02:00 on Saturday only gets a response on Monday at 8:00, 54 hours later. You advise: 24/7 response for priority 1, and a maximum resolution time.',
-      },
       said: 'What you hear from a plant manager: “According to the report they meet the SLA every month. So why does my line keep stopping?”',
       recall: [
         {
-          q: 'A service has 99.9% availability over a 30-day month (720 hours). How many minutes may it be down, rounded to whole minutes?',
+          q: 'A service has 99.95% availability over two months of 60 days together (1,440 hours). How many minutes may it be down, rounded to whole minutes?',
           number: 43,
           tolerance: 0.6,
           unit: 'minutes',
-          why: '0.1% of 720 hours = 0.72 hours. 0.72 × 60 = 43.2 minutes, rounded 43.',
+          why: '0.05% of 1,440 hours = 0.72 hours. 0.72 × 60 = 43.2 minutes, rounded 43.',
         },
         {
           q: 'What is the difference between response time and resolution time?',
           options: [
             'Response: how soon someone starts; resolution: how soon it is fixed',
             'Response: how soon it is fixed; resolution: how soon someone starts',
-            'Response counts working hours, resolution all hours',
-            'They are the same, only the supplier uses other words',
+            'Response counts working hours, resolution counts the night hours',
+            'They are the same, the supplier just uses other words',
           ],
           answer: 'Response: how soon someone starts; resolution: how soon it is fixed',
           why: 'A fast response says nothing about when the line runs again. Always read which time is meant.',
@@ -2959,13 +3133,51 @@ export default {
         {
           q: 'What is a watermelon SLA?',
           options: [
-            'An SLA that only applies in peak season',
+            'An SLA whose priority changes per season',
             'An SLA without a penalty if the supplier fails',
-            'An SLA that is agreed anew with the supplier every quarter',
+            'An SLA that is agreed anew with the supplier per quarter',
             'Numbers green, users unhappy: it measures the wrong thing',
           ],
           answer: 'Numbers green, users unhappy: it measures the wrong thing',
           why: 'Green outside, red inside. Always ask whether the SLA measures what the floor really notices.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'SLA',
+              'Agreement between supplier and customer about how good a service must be',
+            ],
+            [
+              'OLA',
+              'Agreement between departments inside the same company',
+            ],
+            [
+              'Response time',
+              'How soon after the report someone starts',
+            ],
+            [
+              'Resolution time',
+              'How soon the outage is really fixed',
+            ],
+          ],
+          why: 'An SLA stands between supplier and customer, an OLA between internal departments. Response is starting, resolution is fixing.',
+        },
+        {
+          kind: 'all',
+          q: 'What do you check in an availability percentage in an SLA? Pick all the right answers.',
+          options: [
+            'Whether the supplier has a well-known name',
+            'Over which period it is measured, a month or a year',
+            'Whether the percentage is written with many digits after the point',
+            'Whether planned maintenance counts as downtime',
+          ],
+          answers: [
+            'Over which period it is measured, a month or a year',
+            'Whether planned maintenance counts as downtime',
+          ],
+          why: 'The period and the treatment of planned maintenance decide how much downtime you can really expect. The name or the way of writing says nothing about that.',
         },
       ],
       situation: {
@@ -3035,41 +3247,117 @@ export default {
           why: 'If reporting mistakes brings punishment, nobody hears the information needed to prevent a repeat.',
         },
       ],
-      teach: [
-        'A post-mortem (also incident review) is a structured discussion after a major outage. The goal: understanding what happened, why, and what changes so it doesn’t come back. The result is a short document with a timeline, causes and actions with an owner.\n\nGoogle made the approach widely known in the book Site Reliability Engineering (2016), with a chapter on postmortem culture.',
-        'The core is that the discussion is blameless: you look for what in the system made the mistake possible, not for who made it. Someone who pressed the wrong button did so because the button was there, the procedure was unclear or it was busy.\n\nThat is not the same as no accountability. Whoever deliberately breaks rules is held to account. But an ordinary slip is information, not guilt.',
-        'A timeline is the backbone: minute by minute what happened, what people saw and what they did. Then you look for causes, for example with the 5 Whys: asking “why?” again and again until you reach something you can change. Taiichi Ohno made the method known at Toyota.\n\nCareful: complex outages often have several contributing causes, not one root.',
-        'Two ITIL words help. A workaround: a temporary way to keep working while the real cause is not yet solved, for example restarting the link by hand every morning.\n\nA known error: a problem whose cause is known, but that has not been solved yet. You record it with the workaround, so the service desk knows straight away what to do at the next report.',
-        'What experts argue about: how many post-mortems do you do? For every outage it costs too much time; only for the biggest you miss patterns. Many teams agree a threshold, for example for priority 1 or for every outage that stops a line for more than an hour.\n\nThe weakest point is usually the follow-up: actions without an owner and date. A sharp question: “Which actions from the last post-mortem are done?”',
+      parts: [
+        {
+          id: 'pm',
+          title: 'What a post-mortem is',
+          teach: [
+            'A post-mortem (also incident review) is a structured discussion after a major outage. The goal: understanding what happened, why, and what changes so it doesn’t come back. The result is a short document with a timeline, causes and actions with an owner.\n\nGoogle made the approach widely known in the book Site Reliability Engineering (2016), with a chapter on postmortem culture.',
+          ],
+          why: [
+            'Without a structured look back the same outages keep returning. A short document with timeline, causes and actions makes the learning visible.',
+          ],
+          simpler: [
+            'Think of the investigation after an aircraft incident: the black box is read out to learn what happened, not to punish anybody. The result is a report that others can learn from.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'blameless',
+          title: 'Blameless means no punishment',
+          teach: [
+            'The core is that the discussion is blameless: you look for what in the system made the mistake possible, not for who made it. Someone who pressed the wrong button did so because the button was there, the procedure was unclear or it was busy.\n\nThat is not the same as no accountability. Whoever deliberately breaks rules is held to account. But an ordinary slip is information, not guilt.',
+          ],
+          why: [
+            'Whoever expects punishment reports less and tells less. Whoever examines the circumstances hears what really happened and can improve the system.',
+          ],
+          simpler: [
+            'Think of a cyclist who falls in a pothole in the cycle path. You ask why the hole is there and not why the cyclist did not look better. That way the path becomes safe for everybody.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'timeline',
+          title: 'Timeline and 5 Whys',
+          teach: [
+            'A timeline is the backbone: minute by minute what happened, what people saw and what they did. Then you look for causes, for example with the 5 Whys: asking “why?” again and again until you reach something you can change. Taiichi Ohno made the method known at Toyota.\n\nCareful: complex outages often have several contributing causes, not one root.',
+          ],
+          why: [
+            'A minute-by-minute timeline shows facts instead of memories. By asking why again and again you get from the symptom to a cause you can change.',
+          ],
+          simpler: [
+            'Think of a stack of boxes in a warehouse that fell over. You look back step by step at what happened and ask why at each step. That way you reach the reason you can change.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'At a soft-drinks manufacturer the MES (MES: the system that tracks orders and production on the floor) was down for hours on Saturday morning. You facilitate the post-mortem.\n\nTimeline: 05:50 a scheduled renewal of the server’s certificate. 06:00 the morning shift cannot log in. 06:20 the on-call team is phoned. 07:40 the cause found. 09:00 everything works again.\n\nWhy 1: why could nobody log in? The new certificate was not recognised by the scanners on the line. Why 2: why was it not recognised? The scanners had an old list of trusted certificates.',
+            ask: 'Continue with why 3 and 4, name a workaround and two actions with an owner.',
+            reveal: 'Why 3: why was that list old? The scanners fall under OT and were never included in the IT updates. Why 4: why not? There is no overview of which devices depend on which certificates, and IT and OT plan their changes separately. Workaround: at a certificate change, first update the list on the scanners. Actions: the OT administrator makes an overview of the dependencies within a month; the IT manager brings OT into the change meeting from now on. No culprit: the administrator who did the update at 05:50 followed the procedure.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'known',
+          title: 'Workaround and known error',
+          teach: [
+            'Two ITIL words help. A workaround: a temporary way to keep working while the real cause is not yet solved, for example restarting the link by hand every morning.\n\nA known error: a problem whose cause is known, but that has not been solved yet. You record it with the workaround, so the service desk knows straight away what to do at the next report.',
+          ],
+          why: [
+            'Solving a cause takes time, and meanwhile the work must go on. A recorded workaround makes the service desk give the same answer at every report.',
+          ],
+          simpler: [
+            'Think of a wobbly table with a folded piece of cardboard under the leg. It keeps the table steady until the leg is repaired. The cardboard is the temporary fix, the broken leg the known error.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Threshold and follow-up',
+          teach: [
+            'What experts argue about: how many post-mortems do you do? For every outage it costs too much time; only for the biggest you miss patterns. Many teams agree a threshold, for example for priority 1 or for every outage that stops a line for more than an hour.\n\nThe weakest point is usually the follow-up: actions without an owner and date. A sharp question: “Which actions from the last post-mortem are done?”',
+          ],
+          why: [
+            'A review for every outage costs too much time, with only the biggest you miss patterns. A good analysis only changes something when the actions are really carried out.',
+          ],
+          simpler: [
+            'Think of the inspection of a car: inspecting daily costs too much, never inspecting is too little, so you agree a fixed interval. The real work is the repair that follows.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a soft-drinks manufacturer the MES (MES: the system that tracks orders and production on the floor) was down for 3 hours on Saturday morning. You facilitate the post-mortem.\n\nTimeline: 05:50 a scheduled renewal of the server’s certificate. 06:00 the morning shift cannot log in. 06:20 the on-call team is phoned. 07:40 the cause found. 09:00 everything works again.\n\nWhy 1: why could nobody log in? The new certificate was not recognised by the scanners on the line. Why 2: why was it not recognised? The scanners had an old list of trusted certificates.',
-        ask: 'Continue with why 3 and 4, name a workaround and two actions with an owner.',
-        reveal: 'Why 3: why was that list old? The scanners fall under OT and were never included in the IT updates. Why 4: why not? There is no overview of which devices depend on which certificates, and IT and OT plan their changes separately. Workaround: at a certificate change, first update the list on the scanners. Actions: the OT administrator makes an overview of the dependencies within a month; the IT manager brings OT into the change meeting from now on. No culprit: the administrator who did the update at 05:50 followed the procedure.',
-      },
       said: 'What you hear after an outage: “Jan did that update, so Jan messed it up.” And a week later: “Jan doesn’t report anything any more.”',
       recall: [
         {
-          q: 'An outage started at 06:00 and everything worked again at 09:00. How many minutes did the outage last?',
+          q: 'An outage started at 13:40 and everything worked again at 16:40. How many minutes did the outage last?',
           number: 180,
           tolerance: 0.5,
           unit: 'minutes',
-          why: 'From 06:00 to 09:00 is 3 hours, and 3 × 60 = 180 minutes.',
+          why: 'From 13:40 to 16:40 is 3 hours, and 3 × 60 = 180 minutes.',
         },
         {
-          q: 'What does blameless mean in a post-mortem?',
+          q: 'A team holds a blameless post-mortem after a major outage. What does that mean?',
           options: [
-            'Nobody is ever held to account for anything',
+            'Nobody is held to account for anything',
             'You look for what made the mistake possible, not who',
-            'The supplier gets the blame by default',
-            'You only discuss outages in which no person made a mistake',
+            'The supplier gets the blame for the outage',
+            'You discuss outages in which no person made a mistake',
           ],
           answer: 'You look for what made the mistake possible, not who',
           why: 'An ordinary slip is information. Whoever deliberately breaks rules is held to account.',
         },
         {
-          q: 'What is a known error in ITIL?',
+          q: 'A service desk records a known error for an outage. What is such a known error in ITIL?',
           options: [
             'A mistake everyone knows but nobody reports',
             'A user mistake that happens more often',
@@ -3080,15 +3368,43 @@ export default {
           why: 'You record it with the workaround, so the service desk knows straight away what to do at the next report.',
         },
         {
-          q: 'What is usually the weakest point of post-mortems?',
+          q: 'After a series of post-mortems a manager wants to know where it goes wrong. What is usually the weakest point?',
           options: [
-            'The timeline, which is hardly ever exactly right',
+            'The timeline, which is rarely right',
             'The follow-up: actions without an owner and date',
             'The number of participants, usually too large',
             'The length, because they are often too short',
           ],
           answer: 'The follow-up: actions without an owner and date',
           why: 'A good analysis without actions carried out changes nothing. So ask which actions from last time are done.',
+        },
+        {
+          kind: 'all',
+          q: 'A team writes the document after a major outage. What belongs in it according to this approach? Pick all the right answers.',
+          options: [
+            'The name of the person who made the mistake',
+            'A timeline of what happened',
+            'The causes the team found',
+            'A decision on which supplier pays for the outage',
+            'Actions with an owner',
+          ],
+          answers: [
+            'A timeline of what happened',
+            'The causes the team found',
+            'Actions with an owner',
+          ],
+          why: 'The document consists of a timeline, causes and actions with an owner. Pointing out a culprit or dividing the damage does not belong in it.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of a post-mortem in the right order.',
+          items: [
+            'Write down the timeline of what happened',
+            'Look for causes, for example with the 5 Whys',
+            'Record actions with an owner and date',
+            'Check whether the actions are done at the next review',
+          ],
+          why: 'You start with the facts, then look for causes, record actions and later check whether they were carried out.',
         },
       ],
       situation: {
@@ -3146,7 +3462,7 @@ export default {
           q: 'Every IT change must pass a weekly meeting of managers who don’t know the technology. What did DORA find in 2019 about such heavyweight approval?',
           options: [
             'It prevents most outages, but costs time',
-            'It is mandatory for every organisation that follows ITIL',
+            'It is mandatory for organisations that follow ITIL',
             'No evidence of fewer failed changes, but it slows delivery',
             'It makes teams faster, because there is less discussion after the meeting',
           ],
@@ -3154,32 +3470,108 @@ export default {
           why: 'Heavyweight external approval leads to bigger, rarer changes, and those are riskier.',
         },
       ],
-      teach: [
-        'Many companies have a CAB (change advisory board): a meeting that assesses and approves changes before they go live. That feels safe. But the 2019 State of DevOps report found no evidence that such heavyweight, external approval lowers the change fail rate. It did find that it slows delivery.\n\nThe explanation: whoever has to wait a week bundles changes. Big bundles are riskier and harder to recover.',
-        'ITIL 4 makes room for that with change enablement: making changes possible with as little risk and delay as possible. There are three kinds. A standard change: low risk, pre-approved, goes ahead without a meeting. A normal change is assessed. An emergency change is fast-tracked.\n\nThe gain lies in making more changes standard, with automated tests and a fast way back as a safety net.',
-        'This is where Lean comes in. Andon at Toyota is the cord or button with which an operator reports a problem: a light comes on, the team leader comes, and if it isn’t solved within the cycle, the line stops.\n\nIn IT the equivalent is an alert from monitoring that makes the team stop at once and look at the problem together. The condition is the same as in the factory: few false alarms, and someone who really comes.',
-        'An A3 is a problem-solving report on one sheet of A3-size paper, which originated at Toyota. From left to right: background, current situation, goal, root-cause analysis, countermeasures, plan and follow-up. It forces short, visible thinking.\n\nA post-mortem and an A3 look alike. The difference: an A3 is often also used for recurring problems without a big outage, and the owner discusses it with his manager as a coach.',
-        'What experts argue about: should the CAB go altogether? Many organisations keep a CAB for the truly risky changes, and let colleagues in the team review the rest, with the pipeline as evidence. Regulators in, for example, pharma ask for demonstrable control, not necessarily a meeting.\n\nA sharp question: “What share of our changes could be a standard change, and what has to happen to make that safe?”',
+      parts: [
+        {
+          id: 'cab',
+          title: 'The CAB and the research',
+          teach: [
+            'Many companies have a CAB (change advisory board): a meeting that assesses and approves changes before they go live. That feels safe. But the 2019 State of DevOps report found no evidence that such heavyweight, external approval lowers the change fail rate. It did find that it slows delivery.\n\nThe explanation: whoever has to wait a week bundles changes. Big bundles are riskier and harder to recover.',
+          ],
+          why: [
+            'Whoever has to wait a week for approval saves up changes into one big package. A big package is harder to assess and recover than a small change.',
+          ],
+          simpler: [
+            'Think of a rubbish collection that only comes on a fixed day. You save up until the container is overflowing, and then it is heavy and awkward to handle. Smaller and more often is safer.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'enable',
+          title: 'Standard, normal, emergency',
+          teach: [
+            'ITIL 4 makes room for that with change enablement: making changes possible with as little risk and delay as possible. There are three kinds. A standard change: low risk, pre-approved, goes ahead without a meeting. A normal change is assessed. An emergency change is fast-tracked.\n\nThe gain lies in making more changes standard, with automated tests and a fast way back as a safety net.',
+          ],
+          why: [
+            'A change with low risk does not need the same checking as a risky one. By distinguishing kinds, routine work goes fast and attention stays with what is dangerous.',
+          ],
+          simpler: [
+            'Think of the permit for an event. A neighbourhood barbecue may go ahead without paperwork, a big festival may not. That way the small one gets no needless fuss and the large one gets the attention it deserves.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'andon',
+          title: 'Andon: the flag for problems',
+          teach: [
+            'This is where Lean comes in. Andon at Toyota is the cord or button with which an operator reports a problem: a light comes on, the team leader comes, and if it isn’t solved within the cycle, the line stops.\n\nIn IT the equivalent is an alert from monitoring that makes the team stop at once and look at the problem together. The condition is the same as in the factory: few false alarms, and someone who really comes.',
+          ],
+          why: [
+            'A signal only works when people trust it. With many false alarms they start to ignore it, and with an alarm nobody responds to they stop reporting.',
+          ],
+          simpler: [
+            'Think of a linesman’s flag in football. Whoever raises it stops the game. If the flag goes up wrongly all the time, nobody listens any more. Then the signal is worth nothing.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'a3',
+          title: 'A3: a problem on one sheet',
+          teach: [
+            'An A3 is a problem-solving report on one sheet of A3-size paper, which originated at Toyota. From left to right: background, current situation, goal, root-cause analysis, countermeasures, plan and follow-up. It forces short, visible thinking.\n\nAn A3 looks like a post-mortem, the blameless look back after a big outage. The difference: an A3 is often also used for recurring problems without a big outage, and the owner discusses it with the manager, who thinks along as a coach.',
+          ],
+          why: [
+            'Whoever has to fit everything on one sheet must choose what matters. That forces clear thinking and makes the conversation about it easy.',
+          ],
+          simpler: [
+            'Think of a metro map on one large sheet. Everything you need is on it, and the details are left out. The small format leaves only what matters.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Should the CAB go altogether?',
+          teach: [
+            'What experts argue about: should the CAB go altogether? Many organisations keep a CAB for the truly risky changes, and let colleagues in the team review the rest, with the pipeline as evidence. Regulators in, for example, pharma ask for demonstrable control, not necessarily a meeting.\n\nA sharp question: “What share of our changes could be a standard change, and what has to happen to make that safe?”',
+          ],
+          why: [
+            'Part of the changes is truly risky and deserves discussion. The rest can be checked by colleagues and the pipeline. The question is which part you can safely make standard.',
+          ],
+          simpler: [
+            'Think of the fast lane at customs for travellers who were checked beforehand. The rest are looked at on the spot. That way ordinary traffic flows and there is time for whoever needs extra attention.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy producer has a weekly CAB for IT and OT together. You collect the numbers over a quarter: 120 changes submitted, all 120 discussed, 117 approved. On average they wait 6 working days for the meeting.\n\nYou sort them. 80 are routine with low risk: a new printer, an extra user, adjusting a report. 30 are normal changes to MES or ERP. 10 touch PLCs or SCADA on the line.\n\nThe CAB spends about as much time a week on a printer as on a PLC update.',
+            ask: 'What do you propose, and how do you make it safe?',
+            reveal: 'The 80 routine changes become standard changes: pre-approved with a fixed procedure and a fixed way back, without a meeting. That is two thirds of the changes. The 30 normal changes are reviewed by a colleague in the team, with the pipeline as evidence. The CAB keeps the 10 OT changes and now really has time for them. Every month you look at the change fail rate per kind; if it rises for the standard changes, you adjust the procedure, just like an A3 cycle.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy producer has a weekly CAB for IT and OT together. You collect the numbers over a quarter: 120 changes submitted, all 120 discussed, 117 approved. On average they wait 6 working days for the meeting.\n\nYou sort them. 80 are routine with low risk: a new printer, an extra user, adjusting a report. 30 are normal changes to MES or ERP. 10 touch PLCs or SCADA on the line.\n\nThe CAB spends about as much time a week on a printer as on a PLC update.',
-        ask: 'What do you propose, and how do you make it safe?',
-        reveal: 'The 80 routine changes become standard changes: pre-approved with a fixed procedure and a fixed way back, without a meeting. That is two thirds of the changes. The 30 normal changes are reviewed by a colleague in the team, with the pipeline as evidence. The CAB keeps the 10 OT changes and now really has time for them. Every month you look at the change fail rate per kind; if it rises for the standard changes, you adjust the procedure, just like an A3 cycle.',
-      },
       said: 'What you hear at a CAB: “It’s just a printer. Why do I have to wait a week for that?”',
       recall: [
         {
-          q: 'Of 120 changes in a quarter, 80 are routine with low risk. What percentage is that, rounded to whole percent?',
+          q: 'Of 90 changes in a quarter, 60 are routine with low risk. What percentage is that, rounded to whole percent?',
           number: 67,
           tolerance: 1,
           unit: '%',
-          why: '80 / 120 = 0.667, so about 67%: two thirds of all changes could go ahead without a meeting.',
+          why: '60 / 90 = 0.667, so about 67%: two thirds of all changes could go ahead without a meeting.',
         },
         {
-          q: 'What is a standard change in ITIL 4?',
+          q: 'A team wants to let more changes go ahead without a meeting. What is a standard change in ITIL 4?',
           options: [
-            'A change that must always go through the CAB',
+            'A change that must go through the CAB before it goes live',
             'An emergency change to fix an outage',
             'A change that doesn’t need testing',
             'A pre-approved change with low risk',
@@ -3188,26 +3580,60 @@ export default {
           why: 'Making more changes standard, with tests and a way back, is where the gain of change enablement lies.',
         },
         {
-          q: 'What is the condition for a working andon system, in the factory and in IT?',
+          q: 'A team introduces an andon system, as at Toyota. What is the condition for a working system, in the factory and in IT?',
           options: [
             'Few false alarms, and someone who really comes',
             'As many alarms as possible, so nothing is missed',
-            'Only team leaders may raise the alarm',
+            'Team leaders raise the alarm, operators do not',
             'The alarm goes straight to the supplier',
           ],
           answer: 'Few false alarms, and someone who really comes',
           why: 'False alarms teach people to ignore; an alarm nobody responds to teaches people to stop pulling.',
         },
         {
-          q: 'What is an A3?',
+          q: 'A Lean team has an A3 on its board. What kind of document is that?',
           options: [
-            'A class of server for production environments',
+            'A form for requesting changes',
             'An ITIL certificate at the third level',
             'A problem-solving report on one A3 sheet',
-            'A priority level for incidents with impact and urgency 3',
+            'A priority level for changes with impact and urgency 3',
           ],
           answer: 'A problem-solving report on one A3 sheet',
           why: 'Originated at Toyota. It forces short, visible thinking, and the owner discusses it with a coach.',
+        },
+        {
+          kind: 'all',
+          q: 'A company sends every change through a heavyweight weekly CAB. What can be expected according to the research? Pick all the right answers.',
+          options: [
+            'The fail rate demonstrably drops',
+            'Changes are bundled into bigger packages',
+            'The team gets more room for small changes',
+            'Delivering changes becomes slower',
+          ],
+          answers: [
+            'Changes are bundled into bigger packages',
+            'Delivering changes becomes slower',
+          ],
+          why: 'Waiting makes bundling attractive, and big packages are riskier. The research found no evidence of fewer failed changes, but it did find slower delivery.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each kind of change to how it proceeds.',
+          pairs: [
+            [
+              'Standard change',
+              'Low risk, pre-approved, without a meeting',
+            ],
+            [
+              'Normal change',
+              'Is assessed before it goes live',
+            ],
+            [
+              'Emergency change',
+              'Is fast-tracked through the assessment',
+            ],
+          ],
+          why: 'Standard is pre-approved, normal is assessed and emergency is fast-tracked. Making more changes standard gives the biggest gain.',
         },
       ],
       situation: {

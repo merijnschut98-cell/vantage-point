@@ -2787,7 +2787,7 @@ export default {
         {
           q: 'De etiketprinter op lijn 4 valt elke week een keer uit. Elke keer zet de servicedesk hem opnieuw aan en werkt hij weer. Wat ontbreekt er?',
           options: [
-            'Niets, de printer werkt na elke herstart weer',
+            'Niets, de printer werkt na een herstart weer',
             'Een extra printer als reserve naast de lijn',
             'Iemand die zoekt waarom hij steeds uitvalt',
             'Meer mensen op de servicedesk om sneller te zijn',
@@ -2796,26 +2796,102 @@ export default {
           why: 'Elke uitval snel verhelpen is goed, maar zolang niemand de oorzaak zoekt, komt hij elke week terug.',
         },
       ],
-      teach: [
-        'ITIL is de bekendste verzameling goede praktijken voor IT-servicemanagement: het zo organiseren van IT dat gebruikers betrouwbaar kunnen werken. Het begon eind jaren tachtig bij de Britse overheid. De huidige versie, ITIL 4, verscheen in 2019 en is nu van het bedrijf PeopleCert.\n\nJe hoeft het niet uit je hoofd te kennen. Wel moet je drie woorden scherp uit elkaar houden: incident, probleem en wijziging.',
-        'Een incident is een onverwachte onderbreking van een dienst, of een dienst die slechter werkt dan zou moeten. Het MES reageert niet, de etiketprinter print niet. Het doel bij een incident is: zo snel mogelijk weer werken, ook als je de oorzaak nog niet kent.\n\nIncidenten komen binnen bij de servicedesk: het centrale meldpunt waar gebruikers storingen en vragen melden, per telefoon, mail of portaal.',
-        'Een probleem is in ITIL de oorzaak, of mogelijke oorzaak, van een of meer incidenten. Bij een probleem is het doel anders: begrijpen waarom het gebeurt, zodat het niet terugkomt.\n\nDe printer die elke week uitvalt: dat zijn 52 incidenten per jaar, maar misschien maar één probleem, bijvoorbeeld een stroomvoorziening die bij het opstarten van de pers even inzakt. Probleembeheer (problem management) zoekt die oorzaak.',
-        'Een wijziging (change) is het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst. Een nieuwe MES-versie, een andere printerdriver, een aangepaste firewall-regel.\n\nVeel incidenten worden veroorzaakt door een wijziging. Daarom is de eerste vraag bij een storing vaak: “Wat is er recent veranderd?” ITIL 4 noemt het beheren van wijzigingen nu change enablement (eerst: change control), wijzigingen mogelijk maken, niet tegenhouden.',
-        'Voor jou als Lean-consultant: incident afhandelen lijkt op een storing op de lijn snel verhelpen, probleembeheer op een oorzaakanalyse doen zodat hij niet terugkomt. Het verschil zit in het doel: weer werken, versus nooit meer.\n\nWat je vaak ziet: een servicedesk die goed is in incidenten, terwijl niemand tijd heeft voor problemen. Een scherpe vraag: “Welke vijf storingen kwamen vorige maand het vaakst terug, en wie zoekt de oorzaak?”',
+      parts: [
+        {
+          id: 'itil',
+          title: 'Wat ITIL is',
+          teach: [
+            'ITIL is de bekendste verzameling goede praktijken voor IT-servicemanagement: het zo organiseren van IT dat gebruikers betrouwbaar kunnen werken. Het begon eind jaren tachtig bij de Britse overheid. De huidige versie, ITIL 4, verscheen in 2019 en is nu van het bedrijf PeopleCert.\n\nJe hoeft het niet uit je hoofd te kennen. Wel moet je drie woorden scherp uit elkaar houden: incident, probleem en wijziging.',
+          ],
+          why: [
+            'ITIL is een verzameling bewezen werkwijzen om IT betrouwbaar te laten draaien. Het draait om gedeelde woorden, zodat iedereen hetzelfde bedoelt met incident, probleem en wijziging.',
+          ],
+          simpler: [
+            'Denk aan een fietsroutekaart met bewezen routes. Je leert hem niet uit je hoofd, je slaat hem open als je een weg zoekt. Het helpt vooral omdat iedereen de plekken bij dezelfde naam noemt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'incident',
+          title: 'Incident: snel weer werken',
+          teach: [
+            'Een incident is een onverwachte onderbreking van een dienst, of een dienst die slechter werkt dan zou moeten. Het MES reageert niet, de etiketprinter print niet. Het doel bij een incident is: zo snel mogelijk weer werken, ook als je de oorzaak nog niet kent.\n\nIncidenten komen binnen bij de servicedesk: het centrale meldpunt waar gebruikers storingen en vragen melden, per telefoon, mail of portaal.',
+          ],
+          why: [
+            'Bij een storing wachten mensen en loopt de schade op. Daarom herstel je de dienst direct, ook zonder de oorzaak te kennen. Het uitzoeken komt later.',
+          ],
+          simpler: [
+            'Denk aan een wasmachine waaruit water stroomt. Je draait de aanvoerkraan dicht en dweilt de vloer, ook al weet je nog niet waarom de slang losschoot. Het uitzoeken komt daarna.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'problem',
+          title: 'Probleem: de oorzaak',
+          teach: [
+            'Een probleem is in ITIL de oorzaak, of mogelijke oorzaak, van een of meer incidenten. Bij een probleem is het doel anders: begrijpen waarom het gebeurt, zodat het niet terugkomt.\n\nDe printer die elke week uitvalt: dat zijn tientallen incidenten per jaar, maar misschien maar één probleem, bijvoorbeeld een stroomvoorziening die bij het opstarten van de pers even inzakt. Probleembeheer (problem management) zoekt die oorzaak.',
+          ],
+          why: [
+            'Snel herstellen haalt de oorzaak niet weg, dus dezelfde storing komt terug. Een probleem bundelt meerdere incidenten tot een oorzaak die je kunt aanpakken.',
+          ],
+          simpler: [
+            'Denk aan een vochtvlek op het plafond die je telkens wegschildert. Pas als je op het dak de kapotte dakpan vindt, komt de vlek niet meer terug.',
+          ],
+          ask: [
+            'r0',
+            'r1',
+          ],
+        },
+        {
+          id: 'change',
+          title: 'Wijziging: wat is er veranderd?',
+          teach: [
+            'Een wijziging (change) is het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst. Een nieuwe MES-versie, een andere printerdriver, een aangepaste firewall-regel.\n\nVeel incidenten worden veroorzaakt door een wijziging. Daarom is de eerste vraag bij een storing vaak: “Wat is er recent veranderd?” ITIL 4 noemt het beheren van wijzigingen nu change enablement (daarvoor: change management), wijzigingen mogelijk maken, niet tegenhouden.',
+          ],
+          why: [
+            'Een systeem dat gisteren werkte en vandaag niet, is vaak ergens aangepast. Daarom vind je de oorzaak snel door te vragen wat er recent is veranderd.',
+          ],
+          simpler: [
+            'Denk aan een deur die klemt sinds het kozijn een nieuwe laag verf kreeg. Wie zich afvraagt wat er recent is veranderd, vindt de oorzaak meestal snel.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'Weer werken versus nooit meer',
+          teach: [
+            'Voor jou als Lean-consultant: incident afhandelen lijkt op een storing op de lijn snel verhelpen, probleembeheer op een oorzaakanalyse doen zodat hij niet terugkomt. Het verschil zit in het doel: weer werken, versus nooit meer.\n\nWat je vaak ziet: een servicedesk die goed is in incidenten, terwijl niemand tijd heeft voor problemen. Een scherpe vraag: “Welke vijf storingen kwamen vorige maand het vaakst terug, en wie zoekt de oorzaak?”',
+          ],
+          why: [
+            'Een servicedesk wordt afgerekend op snel herstellen, dus problemen blijven liggen. Wie de terugkerende storingen telt, ziet waar het zoeken naar de oorzaak het meest oplevert.',
+          ],
+          simpler: [
+            'Denk aan een dakgoot die overloopt. Je veegt het blad weg zodat het water weer afvloeit, maar pas als je uitzoekt waarom de afvoer steeds verstopt raakt, blijft de goot droog.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een vleeswarenfabriek komen deze meldingen binnen op de servicedesk. Zo deel je ze in.\n\nMaandag 06:10: “Weegschaal op lijn 2 stuurt geen gewichten naar het MES.” Een incident: de dienst is onderbroken. De servicedesk herstart de koppeling; om 06:25 werkt het weer.\nDinsdag 06:05 en woensdag 06:12: dezelfde melding. Weer twee incidenten.\nWoensdag middag: de IT-beheerder ziet het patroon. Drie incidenten, steeds rond zes uur. Dat wordt één probleem: “koppeling weegschaal lijn 2 valt uit bij ploegstart”.\nDonderdag: de oorzaak blijkt een geplande back-up om 06:00 die de koppeling blokkeert. De back-up naar 04:00 verplaatsen is een wijziging, die eerst wordt besproken en gepland.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een vleeswarenfabriek komen deze meldingen binnen op de servicedesk. Zo deel je ze in.\n\nMaandag 06:10: “Weegschaal op lijn 2 stuurt geen gewichten naar het MES.” Een incident: de dienst is onderbroken. De servicedesk herstart de koppeling; om 06:25 werkt het weer.\nDinsdag 06:05 en woensdag 06:12: dezelfde melding. Weer twee incidenten.\nWoensdag middag: de IT-beheerder ziet het patroon. Drie incidenten, steeds rond zes uur. Dat wordt één probleem: “koppeling weegschaal lijn 2 valt uit bij ploegstart”.\nDonderdag: de oorzaak blijkt een geplande back-up om 06:00 die de koppeling blokkeert. De back-up naar 04:00 verplaatsen is een wijziging, die eerst wordt besproken en gepland.',
-      },
       said: 'Wat je hoort op de vloer: “Bel de helpdesk maar weer, die zet hem wel uit en aan. Dat doen ze al een jaar.”',
       recall: [
         {
-          q: 'Een printer valt elke week één keer uit, het hele jaar door (52 weken). Hoeveel incidenten zijn dat per jaar?',
+          q: 'Een scanner valt om de week uit, twee jaar lang. Hoeveel incidenten zijn dat samen?',
           number: 52,
           tolerance: 0.5,
           unit: 'incidenten',
-          why: '1 per week × 52 weken = 52 incidenten. Misschien allemaal door hetzelfde ene probleem.',
-          hint: 'Tel de storingen per week, en vermenigvuldig met het aantal weken in een jaar.',
+          hint: 'Tel de storingen per jaar en vermenigvuldig met het aantal jaren.',
+          why: 'Om de week is 26 per jaar, en 26 × 2 jaar = 52 incidenten. Misschien allemaal door hetzelfde ene probleem.',
         },
         {
           q: 'Wat is in ITIL een probleem?',
@@ -2845,10 +2921,44 @@ export default {
             'Omdat veel incidenten door een wijziging komen',
             'Omdat ITIL die vraag letterlijk als eerste stap voorschrijft',
             'Omdat gebruikers dat graag willen weten',
-            'Omdat wijzigingen altijd worden gelogd',
+            'Omdat wijzigingen in een logboek staan',
           ],
           answer: 'Omdat veel incidenten door een wijziging komen',
           why: 'Een nieuwe versie, driver of instelling is vaak de directe oorzaak. Daarom is een overzicht van wijzigingen zo waardevol.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat klopt er over ITIL? Kies alle juiste antwoorden.',
+          options: [
+            'Het is een softwarepakket dat servicedesks gebruiken',
+            'Het is een verzameling goede praktijken voor IT-servicemanagement',
+            'Het is een wet voor servicedesks',
+            'Het begon eind jaren tachtig bij de Britse overheid',
+          ],
+          answers: [
+            'Het is een verzameling goede praktijken voor IT-servicemanagement',
+            'Het begon eind jaren tachtig bij de Britse overheid',
+          ],
+          why: 'ITIL is geen pakket maar een verzameling werkwijzen, en het begon in IT bij de Britse overheid. Je hoeft het niet uit je hoofd te kennen.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke term aan wat het in ITIL is.',
+          pairs: [
+            [
+              'Incident',
+              'De koppeling reageert niet en de lijn wacht',
+            ],
+            [
+              'Probleem',
+              'Waarom de koppeling steeds op hetzelfde moment uitvalt',
+            ],
+            [
+              'Wijziging',
+              'Een nieuwe versie van een printerdriver installeren',
+            ],
+          ],
+          why: 'Een incident is de storing zelf, een probleem de oorzaak erachter, en een wijziging iets dat je toevoegt, aanpast of weghaalt.',
         },
       ],
       situation: {
@@ -2899,48 +3009,112 @@ export default {
     },
     {
       id: 'pm.devops.sla',
-      gist: 'Een SLA legt respons- en oplostijd per prioriteit vast, en beschikbaarheid in procenten: 99,9% over een maand is ruim 43 minuten storing.',
+      gist: 'Een SLA legt respons- en oplostijd per prioriteit vast, en beschikbaarheid in procenten: 99,9% over een maand is bijna drie kwartier storing.',
       title: 'SLA’s, prioriteiten en beschikbaarheid',
       pre: [
         {
-          q: 'Een leverancier belooft 99,5% beschikbaarheid van het MES. Hoeveel uur mag het systeem dan ongeveer per maand van 30 dagen uitvallen?',
+          q: 'Een leverancier belooft 99,8% beschikbaarheid van het MES. Hoeveel uur mag het systeem dan ongeveer per maand van 30 dagen uitvallen?',
           options: [
-            'Ongeveer 36 minuten',
-            'Ongeveer 3,6 uur',
-            'Ongeveer 36 uur',
-            'Ongeveer 7,2 uur',
+            'Ongeveer 14 minuten',
+            'Ongeveer 1,4 uur',
+            'Ongeveer 14 uur',
+            'Ongeveer 2,9 uur',
           ],
-          answer: 'Ongeveer 3,6 uur',
-          why: '30 dagen × 24 uur = 720 uur. 0,5% daarvan is 3,6 uur. Voor een fabriek die 24 uur draait kan dat flink zijn.',
+          answer: 'Ongeveer 1,4 uur',
+          why: '30 dagen × 24 uur = 720 uur. 0,2% daarvan is 1,44 uur. Voor een fabriek die 24 uur draait kan dat al flink zijn.',
         },
       ],
-      teach: [
-        'Een SLA (service level agreement) is een afspraak tussen een leverancier en een klant over hoe goed een dienst moet zijn. Bijvoorbeeld: hoe snel er gereageerd wordt op een storing, hoe snel die opgelost is, en hoeveel het systeem beschikbaar moet zijn.\n\nDe leverancier kan een externe partij zijn, maar ook de eigen IT-afdeling. Een afspraak tussen interne afdelingen heet dan vaak een OLA (operational level agreement).',
-        'Twee tijden worden vaak verward. De responstijd (response time): hoe snel na de melding iemand begint. De oplostijd (resolution time): hoe snel de storing echt verholpen is.\n\nEen SLA met “reactie binnen 15 minuten” zegt dus niets over wanneer de lijn weer draait. Lees altijd welke tijd er bedoeld is, en of het om werkuren of om alle uren gaat. Een nachtploeg heeft niets aan “binnen 4 werkuren”.',
-        'Hoe snel er gereageerd wordt, hangt af van de prioriteit. Die bepaal je vaak met een prioriteitsmatrix (priority matrix): impact, hoeveel mensen of lijnen geraakt worden, keer urgentie, hoe snel het schade doet.\n\nEen stilstaande lijn met een spoedorder: hoge impact, hoge urgentie, prioriteit 1. Eén kantoorprinter die niet werkt terwijl er nog drie zijn: lage impact, lage urgentie, prioriteit 4.',
-        'Beschikbaarheid (availability) is het deel van de tijd dat een dienst werkt. 99,9% klinkt bijna perfect, maar op een maand van 30 dagen, 720 uur, is 0,1% ruim 43 minuten storing. 99,5% is 3,6 uur.\n\nLet op hoe de leverancier meet: over een maand of een jaar, en telt gepland onderhoud mee? In een fabriek die continu draait, telt elk uur.',
-        'Een bekende valkuil is de watermeloen-SLA: groen aan de buitenkant, rood vanbinnen. Alle cijfers halen de afspraak, maar de gebruikers zijn ontevreden, omdat de SLA het verkeerde meet. Bijvoorbeeld: elke melding binnen een dag dicht, maar dezelfde storing komt steeds terug.\n\nEen scherpe vraag bij een nieuwe SLA: “Meet dit wat de vloer echt merkt, of wat makkelijk te meten is?”',
+      parts: [
+        {
+          id: 'basics',
+          title: 'Wat een SLA vastlegt',
+          teach: [
+            'Een SLA (service level agreement) is een afspraak tussen een leverancier en een klant over hoe goed een dienst moet zijn. Bijvoorbeeld: hoe snel er gereageerd wordt op een storing, hoe snel die opgelost is, en hoeveel het systeem beschikbaar moet zijn.\n\nDe leverancier kan een externe partij zijn, maar ook de eigen IT-afdeling. Een afspraak tussen interne afdelingen heet dan vaak een OLA (operational level agreement).',
+            'Twee tijden worden vaak verward. De responstijd (response time): hoe snel na de melding iemand begint. De oplostijd (resolution time): hoe snel de storing echt verholpen is.\n\nEen SLA met “reactie binnen 15 minuten” zegt dus niets over wanneer de lijn weer draait. Lees altijd welke tijd er bedoeld is, en of het om werkuren of om alle uren gaat. Een nachtploeg heeft niets aan “binnen 4 werkuren”.',
+          ],
+          why: [
+            'Zonder afspraak op papier weet niemand wat een goede dienst is. Een SLA maakt het meetbaar: hoe snel, hoe lang en hoe vaak beschikbaar.',
+            'Een snelle reactie betekent alleen dat iemand begint. Wanneer het echt verholpen is, zegt een andere tijd, en die moet je apart lezen.',
+          ],
+          simpler: [
+            'Denk aan een huurder en een verhuurder die op papier zetten hoe snel de verhuurder reageert bij een kapotte verwarmingsketel. Dan weet iedereen wat redelijk is.',
+            'Denk aan een ambulance die snel ter plaatse is, terwijl het herstel in het ziekenhuis nog lang duurt. Snel komen en echt genezen zijn andere dingen.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'priority',
+          title: 'Prioriteit uit impact en urgentie',
+          teach: [
+            'Hoe snel er gereageerd wordt, hangt af van de prioriteit. Die bepaal je vaak met een prioriteitsmatrix (priority matrix): impact, hoeveel mensen of lijnen geraakt worden, keer urgentie, hoe snel het schade doet.\n\nEen stilstaande lijn met een spoedorder: hoge impact, hoge urgentie, prioriteit 1. Eén kantoorprinter die niet werkt terwijl er nog drie zijn: lage impact, lage urgentie, prioriteit 4.',
+          ],
+          why: [
+            'Niet elke storing kost evenveel. Door impact en urgentie te combineren krijgt wat de meeste schade doet de snelste reactie.',
+          ],
+          simpler: [
+            'Denk aan de spoedeisende hulp: iemand met een gebroken been gaat voor iemand met een splinter. De volgorde hangt af van hoeveel schade en hoe snel, niet van wie bovenaan op de lijst staat.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'avail',
+          title: 'Beschikbaarheid in uren',
+          teach: [
+            'Beschikbaarheid (availability) is het deel van de tijd dat een dienst werkt. 99,9% klinkt bijna perfect, maar op een maand van 30 dagen, 720 uur, is 0,1% bijna drie kwartier storing. 99,5% is 3,6 uur.\n\nLet op hoe de leverancier meet: over een maand of een jaar, en telt gepland onderhoud mee? In een fabriek die continu draait, telt elk uur.',
+          ],
+          why: [
+            'Een percentage klinkt klein, maar vermenigvuldigd met de uren van de periode geeft het de echte storingstijd. Wat de leverancier meetelt, bepaalt wat jij daarvan merkt.',
+          ],
+          simpler: [
+            'Denk aan een tankstation dat in de nacht gesloten is. Het noemt zichzelf bijna altijd open, maar wie in de nacht moet tanken heeft er niets aan. Het gaat om wanneer je het nodig hebt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een voedingsmiddelenfabriek draait 24 uur per dag, 7 dagen per week. Het MES staat in de cloud bij een leverancier. Jij leest de SLA na.\n\nBeschikbaarheid: 99,5% per maand. Op 30 dagen × 24 uur = 720 uur mag het 0,005 × 720 = 3,6 uur uitvallen.\nRespons op prioriteit 1: binnen 30 minuten, maar alleen op werkdagen tussen 8:00 en 17:00.\nOplostijd: niet vastgelegd.\nGepland onderhoud: telt niet mee als uitval.\n\nWat dit betekent: een storing om 02:00 op zaterdag krijgt pas maandag om 8:00 een reactie, 54 uur later. Jij adviseert: respons 24/7 voor prioriteit 1, en een maximale oplostijd.',
+          },
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'melon',
+          title: 'De watermeloen-SLA',
+          teach: [
+            'Een bekende valkuil is de watermeloen-SLA: groen aan de buitenkant, rood vanbinnen. Alle cijfers halen de afspraak, maar de gebruikers zijn ontevreden, omdat de SLA het verkeerde meet. Bijvoorbeeld: elke melding binnen een dag dicht, maar dezelfde storing komt steeds terug.\n\nEen scherpe vraag bij een nieuwe SLA: “Meet dit wat de vloer echt merkt, of wat makkelijk te meten is?”',
+          ],
+          why: [
+            'Een cijfer dat makkelijk te meten is, zegt niet altijd iets over wat gebruikers ervaren. Een SLA kan dus groen zijn terwijl het werk stilvalt.',
+          ],
+          simpler: [
+            'Denk aan een schoonmaakrooster dat elke dag is afgevinkt, terwijl het kantoor er rommelig bij ligt. Het lijstje klopt, de ruimte niet. Het rooster meet het afvinken, niet de netheid.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een voedingsmiddelenfabriek draait 24 uur per dag, 7 dagen per week. Het MES staat in de cloud bij een leverancier. Jij leest de SLA na.\n\nBeschikbaarheid: 99,5% per maand. Op 30 dagen × 24 uur = 720 uur mag het 0,005 × 720 = 3,6 uur uitvallen.\nRespons op prioriteit 1: binnen 30 minuten, maar alleen op werkdagen tussen 8:00 en 17:00.\nOplostijd: niet vastgelegd.\nGepland onderhoud: telt niet mee als uitval.\n\nWat dit betekent: een storing om 02:00 op zaterdag krijgt pas maandag om 8:00 een reactie, 54 uur later. Jij adviseert: respons 24/7 voor prioriteit 1, en een maximale oplostijd.',
-      },
       said: 'Wat je hoort van een plantmanager: “Volgens het rapport halen ze de SLA elke maand. Waarom staat mijn lijn dan steeds stil?”',
       recall: [
         {
-          q: 'Een dienst heeft 99,9% beschikbaarheid over een maand van 30 dagen (720 uur). Hoeveel minuten mag hij uitvallen, afgerond op hele minuten?',
+          q: 'Een dienst heeft 99,95% beschikbaarheid over twee maanden van samen 60 dagen (1.440 uur). Hoeveel minuten mag hij uitvallen, afgerond op hele minuten?',
           number: 43,
           tolerance: 0.6,
           unit: 'minuten',
-          why: '0,1% van 720 uur = 0,72 uur. 0,72 × 60 = 43,2 minuten, afgerond 43.',
+          why: '0,05% van 1.440 uur = 0,72 uur. 0,72 × 60 = 43,2 minuten, afgerond 43.',
         },
         {
           q: 'Wat is het verschil tussen responstijd en oplostijd?',
           options: [
             'Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is',
             'Responstijd: hoe snel het verholpen is; oplostijd: hoe snel iemand begint',
-            'Responstijd geldt voor werkuren, oplostijd voor alle uren',
-            'Ze zijn hetzelfde, alleen de leverancier gebruikt andere woorden',
+            'Responstijd geldt voor werkuren, oplostijd voor de nacht',
+            'Ze zijn hetzelfde, de leverancier gebruikt andere woorden',
           ],
           answer: 'Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is',
           why: 'Een snelle reactie zegt niets over wanneer de lijn weer draait. Lees altijd welke tijd er bedoeld wordt.',
@@ -2948,10 +3122,10 @@ export default {
         {
           q: 'Hoe bepaal je de prioriteit van een incident met een prioriteitsmatrix?',
           options: [
-            'Op volgorde van binnenkomst bij de servicedesk',
+            'Op volgorde van binnenkomst van de melding',
             'Op basis van de functie en afdeling van degene die belt',
             'Met impact en urgentie: hoeveel geraakt en hoe snel schade',
-            'Op basis van hoe lang het oplossen waarschijnlijk duurt',
+            'Op basis van hoe lang de storing al duurt',
           ],
           answer: 'Met impact en urgentie: hoeveel geraakt en hoe snel schade',
           why: 'Een stilstaande lijn met een spoedorder is prioriteit 1; een printer met drie alternatieven prioriteit 4.',
@@ -2959,13 +3133,51 @@ export default {
         {
           q: 'Wat is een watermeloen-SLA?',
           options: [
-            'Een SLA die alleen in het hoogseizoen geldt',
+            'Een SLA waarin de prioriteit per seizoen wisselt',
             'Een SLA zonder boete als de leverancier faalt',
-            'Een SLA die elk kwartaal opnieuw met de leverancier wordt afgesproken',
+            'Een SLA die per kwartaal opnieuw met de leverancier wordt afgesproken',
             'Cijfers groen, gebruikers ontevreden: het meet het verkeerde',
           ],
           answer: 'Cijfers groen, gebruikers ontevreden: het meet het verkeerde',
           why: 'Groen buiten, rood binnen. Vraag altijd of de SLA meet wat de vloer echt merkt.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'SLA',
+              'Afspraak tussen leverancier en klant over hoe goed een dienst moet zijn',
+            ],
+            [
+              'OLA',
+              'Afspraak tussen afdelingen binnen hetzelfde bedrijf',
+            ],
+            [
+              'Responstijd',
+              'Hoe snel na de melding iemand begint',
+            ],
+            [
+              'Oplostijd',
+              'Hoe snel de storing echt verholpen is',
+            ],
+          ],
+          why: 'Een SLA staat tussen leverancier en klant, een OLA tussen interne afdelingen. Respons is beginnen, oplossen is verhelpen.',
+        },
+        {
+          kind: 'all',
+          q: 'Waar let je op bij een beschikbaarheidspercentage in een SLA? Kies alle juiste antwoorden.',
+          options: [
+            'Of de leverancier een bekende naam heeft',
+            'Over welke periode het wordt gemeten, een maand of een jaar',
+            'Of het percentage met veel cijfers achter de komma is geschreven',
+            'Of gepland onderhoud meetelt als uitval',
+          ],
+          answers: [
+            'Over welke periode het wordt gemeten, een maand of een jaar',
+            'Of gepland onderhoud meetelt als uitval',
+          ],
+          why: 'De periode en de telling van gepland onderhoud bepalen hoeveel storingstijd je echt mag verwachten. De naam of de schrijfwijze zegt daar niets over.',
         },
       ],
       situation: {
@@ -3035,41 +3247,117 @@ export default {
           why: 'Als fouten melden straf oplevert, hoort niemand meer de informatie die nodig is om herhaling te voorkomen.',
         },
       ],
-      teach: [
-        'Een post-mortem (ook incidentreview) is een gestructureerde bespreking na een grote storing. Het doel: begrijpen wat er gebeurde, waarom, en wat er verandert zodat het niet terugkomt. Het resultaat is een kort document met een tijdlijn, oorzaken en acties met een eigenaar.\n\nGoogle maakte de aanpak breed bekend in het boek Site Reliability Engineering (2016), met een hoofdstuk over een postmortemcultuur.',
-        'De kern is dat de bespreking schuldvrij (blameless) is: je zoekt naar wat in het systeem de fout mogelijk maakte, niet naar wie hem maakte. Iemand die de verkeerde knop indrukte, deed dat omdat de knop daar zat, de procedure onduidelijk was of het druk was.\n\nDat is niet hetzelfde als geen verantwoordelijkheid. Wie bewust regels overtreedt, wordt daarop aangesproken. Maar een gewone vergissing is informatie, geen schuld.',
-        'Een tijdlijn is de ruggengraat: minuut voor minuut wat er gebeurde, wat mensen zagen en wat ze deden. Daarna zoek je oorzaken, bijvoorbeeld met 5 keer waarom (5 Whys): steeds opnieuw “waarom?” vragen tot je bij iets komt dat je kunt veranderen. Taiichi Ohno maakte die methode bekend bij Toyota.\n\nPas op: bij complexe storingen zijn er vaak meerdere bijdragende oorzaken, niet één wortel.',
-        'Twee ITIL-woorden helpen. Een workaround: een tijdelijke manier om verder te werken terwijl de echte oorzaak nog niet is opgelost, bijvoorbeeld de koppeling elke ochtend handmatig herstarten.\n\nEen bekende fout (known error): een probleem waarvan de oorzaak bekend is, maar dat nog niet is opgelost. Die leg je vast met de workaround erbij, zodat de servicedesk bij de volgende melding meteen weet wat te doen.',
-        'Waar experts over discussiëren: hoeveel post-mortems doe je? Bij elke storing kost het te veel tijd; alleen bij de grootste mis je patronen. Veel teams spreken een drempel af, bijvoorbeeld bij prioriteit 1 of bij elke storing die een lijn langer dan een uur stillegt.\n\nHet zwakste punt is meestal de opvolging: acties zonder eigenaar en datum. Een scherpe vraag: “Welke acties uit de vorige post-mortem zijn af?”',
+      parts: [
+        {
+          id: 'pm',
+          title: 'Wat een post-mortem is',
+          teach: [
+            'Een post-mortem (ook incidentreview) is een gestructureerde bespreking na een grote storing. Het doel: begrijpen wat er gebeurde, waarom, en wat er verandert zodat het niet terugkomt. Het resultaat is een kort document met een tijdlijn, oorzaken en acties met een eigenaar.\n\nGoogle maakte de aanpak breed bekend in het boek Site Reliability Engineering (2016), met een hoofdstuk over een postmortemcultuur.',
+          ],
+          why: [
+            'Zonder gestructureerde terugblik blijven dezelfde storingen terugkomen. Een kort document met tijdlijn, oorzaken en acties maakt het leren zichtbaar.',
+          ],
+          simpler: [
+            'Denk aan het onderzoek na een vliegtuigincident: de zwarte doos wordt uitgelezen om te leren wat er gebeurde, niet om iemand te straffen. Het resultaat is een verslag waaruit anderen kunnen leren.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'blameless',
+          title: 'Schuldvrij betekent geen straf',
+          teach: [
+            'De kern is dat de bespreking schuldvrij (blameless) is: je zoekt naar wat in het systeem de fout mogelijk maakte, niet naar wie hem maakte. Iemand die de verkeerde knop indrukte, deed dat omdat de knop daar zat, de procedure onduidelijk was of het druk was.\n\nDat is niet hetzelfde als geen verantwoordelijkheid. Wie bewust regels overtreedt, wordt daarop aangesproken. Maar een gewone vergissing is informatie, geen schuld.',
+          ],
+          why: [
+            'Wie straf verwacht, meldt minder en vertelt minder. Wie de omstandigheden onderzoekt, hoort wat er echt gebeurde en kan het systeem verbeteren.',
+          ],
+          simpler: [
+            'Denk aan een fietser die in een kuil in het fietspad valt. Je vraagt waarom de kuil er ligt en niet waarom de fietser niet beter keek. Zo wordt het pad veilig voor iedereen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'timeline',
+          title: 'Tijdlijn en 5 keer waarom',
+          teach: [
+            'Een tijdlijn is de ruggengraat: minuut voor minuut wat er gebeurde, wat mensen zagen en wat ze deden. Daarna zoek je oorzaken, bijvoorbeeld met 5 keer waarom (5 Whys): steeds opnieuw “waarom?” vragen tot je bij iets komt dat je kunt veranderen. Taiichi Ohno maakte die methode bekend bij Toyota.\n\nPas op: bij complexe storingen zijn er vaak meerdere bijdragende oorzaken, niet één wortel.',
+          ],
+          why: [
+            'Een minuut-voor-minuut tijdlijn laat feiten zien in plaats van herinneringen. Met herhaald waarom vragen kom je van het symptoom bij een oorzaak die je kunt veranderen.',
+          ],
+          simpler: [
+            'Denk aan een stapel dozen in een magazijn die omviel. Je kijkt stap voor stap terug wat er gebeurde en vraagt bij elke stap waarom. Zo kom je bij de reden die je kunt aanpassen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Bij een fabrikant van frisdrank lag het MES (MES: het systeem dat orders en productie op de vloer bijhoudt) op zaterdagochtend urenlang stil. Je begeleidt de post-mortem.\n\nTijdlijn: 05:50 een geplande update van het certificaat van de server. 06:00 de ochtendploeg kan niet inloggen. 06:20 de storingsdienst wordt gebeld. 07:40 de oorzaak gevonden. 09:00 alles werkt weer.\n\nWaarom 1: waarom kon niemand inloggen? Het nieuwe certificaat werd niet herkend door de scanners op de lijn. Waarom 2: waarom werd het niet herkend? De scanners hadden een oude lijst met vertrouwde certificaten.',
+            ask: 'Ga verder met waarom 3 en 4, noem een workaround en twee acties met eigenaar.',
+            reveal: 'Waarom 3: waarom was die lijst oud? De scanners vallen onder OT en zijn nooit meegenomen in de IT-updates. Waarom 4: waarom niet? Er is geen overzicht van welke apparaten van welke certificaten afhangen, en IT en OT plannen hun wijzigingen apart. Workaround: bij een certificaatwissel eerst de lijst op de scanners bijwerken. Acties: OT-beheerder maakt binnen een maand een overzicht van de afhankelijkheden; IT-manager zet OT voortaan in het wijzigingsoverleg. Geen schuldige: de beheerder die om 05:50 de update deed, volgde de procedure.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'known',
+          title: 'Workaround en bekende fout',
+          teach: [
+            'Twee ITIL-woorden helpen. Een workaround: een tijdelijke manier om verder te werken terwijl de echte oorzaak nog niet is opgelost, bijvoorbeeld de koppeling elke ochtend handmatig herstarten.\n\nEen bekende fout (known error): een probleem waarvan de oorzaak bekend is, maar dat nog niet is opgelost. Die leg je vast met de workaround erbij, zodat de servicedesk bij de volgende melding meteen weet wat te doen.',
+          ],
+          why: [
+            'Een oorzaak oplossen kost tijd, en intussen moet het werk doorgaan. Een vastgelegde workaround zorgt dat de servicedesk bij elke melding hetzelfde antwoord geeft.',
+          ],
+          simpler: [
+            'Denk aan een wiebelende tafel met een opgevouwen kartonnetje onder de poot. Het houdt de tafel stabiel tot de poot gerepareerd wordt. Het kartonnetje is de tijdelijke oplossing, de kapotte poot de bekende fout.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Drempel en opvolging',
+          teach: [
+            'Waar experts over discussiëren: hoeveel post-mortems doe je? Bij elke storing kost het te veel tijd; alleen bij de grootste mis je patronen. Veel teams spreken een drempel af, bijvoorbeeld bij prioriteit 1 of bij elke storing die een lijn langer dan een uur stillegt.\n\nHet zwakste punt is meestal de opvolging: acties zonder eigenaar en datum. Een scherpe vraag: “Welke acties uit de vorige post-mortem zijn af?”',
+          ],
+          why: [
+            'Een review bij elke storing kost te veel tijd, bij alleen de grootste mis je patronen. Een goede analyse verandert pas iets als de acties echt worden uitgevoerd.',
+          ],
+          simpler: [
+            'Denk aan de keuring van een auto: elke dag keuren kost te veel, nooit keuren is te weinig, dus je spreekt een vaste termijn af. Het echte werk is de reparatie die daarna volgt.',
+          ],
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een fabrikant van frisdrank lag het MES (MES: het systeem dat orders en productie op de vloer bijhoudt) op zaterdagochtend 3 uur stil. Je begeleidt de post-mortem.\n\nTijdlijn: 05:50 een geplande update van het certificaat van de server. 06:00 de ochtendploeg kan niet inloggen. 06:20 de storingsdienst wordt gebeld. 07:40 de oorzaak gevonden. 09:00 alles werkt weer.\n\nWaarom 1: waarom kon niemand inloggen? Het nieuwe certificaat werd niet herkend door de scanners op de lijn. Waarom 2: waarom werd het niet herkend? De scanners hadden een oude lijst met vertrouwde certificaten.',
-        ask: 'Ga verder met waarom 3 en 4, noem een workaround en twee acties met eigenaar.',
-        reveal: 'Waarom 3: waarom was die lijst oud? De scanners vallen onder OT en zijn nooit meegenomen in de IT-updates. Waarom 4: waarom niet? Er is geen overzicht van welke apparaten van welke certificaten afhangen, en IT en OT plannen hun wijzigingen apart. Workaround: bij een certificaatwissel eerst de lijst op de scanners bijwerken. Acties: OT-beheerder maakt binnen een maand een overzicht van de afhankelijkheden; IT-manager zet OT voortaan in het wijzigingsoverleg. Geen schuldige: de beheerder die om 05:50 de update deed, volgde de procedure.',
-      },
       said: 'Wat je hoort na een storing: “Jan heeft die update gedaan, dus Jan heeft het verpest.” En een week later: “Jan meldt niks meer.”',
       recall: [
         {
-          q: 'Een storing begon om 06:00 en alles werkte om 09:00 weer. Hoeveel minuten duurde de storing?',
+          q: 'Een storing begon om 13:40 en alles werkte om 16:40 weer. Hoeveel minuten duurde de storing?',
           number: 180,
           tolerance: 0.5,
           unit: 'minuten',
-          why: 'Van 06:00 tot 09:00 is 3 uur, en 3 × 60 = 180 minuten.',
+          why: 'Van 13:40 tot 16:40 is 3 uur, en 3 × 60 = 180 minuten.',
         },
         {
-          q: 'Wat betekent schuldvrij (blameless) in een post-mortem?',
+          q: 'Een team houdt een schuldvrije (blameless) post-mortem na een grote storing. Wat houdt dat in?',
           options: [
-            'Niemand wordt ooit ergens op aangesproken',
+            'Niemand wordt ergens op aangesproken',
             'Je zoekt wat de fout mogelijk maakte, niet wie',
             'De leverancier krijgt standaard de schuld',
-            'Je bespreekt alleen storingen waarbij geen mens een fout maakte',
+            'Je bespreekt storingen waarbij geen mens een fout maakte',
           ],
           answer: 'Je zoekt wat de fout mogelijk maakte, niet wie',
           why: 'Een gewone vergissing is informatie. Wie bewust regels overtreedt, wordt wel aangesproken.',
         },
         {
-          q: 'Wat is een bekende fout (known error) in ITIL?',
+          q: 'Een servicedesk legt een bekende fout (known error) vast bij een storing. Wat is zo’n bekende fout in ITIL?',
           options: [
             'Een fout die iedereen kent maar niemand meldt',
             'Een fout van een gebruiker die vaker voorkomt',
@@ -3080,15 +3368,43 @@ export default {
           why: 'Je legt hem vast met de workaround, zodat de servicedesk bij een volgende melding meteen weet wat te doen.',
         },
         {
-          q: 'Wat is meestal het zwakste punt van post-mortems?',
+          q: 'Na een reeks post-mortems wil een manager weten waar het misgaat. Wat is meestal het zwakste punt?',
           options: [
-            'De tijdlijn, die bijna nooit precies klopt',
+            'De tijdlijn, die zelden klopt',
             'De opvolging: acties zonder eigenaar en datum',
             'Het aantal deelnemers, dat meestal te groot is',
             'De duur, omdat ze vaak te kort zijn',
           ],
           answer: 'De opvolging: acties zonder eigenaar en datum',
           why: 'Een goede analyse zonder uitgevoerde acties verandert niets. Vraag daarom welke acties uit de vorige keer af zijn.',
+        },
+        {
+          kind: 'all',
+          q: 'Een team schrijft het document na een grote storing. Wat hoort daarin volgens deze aanpak? Kies alle juiste antwoorden.',
+          options: [
+            'De naam van degene die de fout maakte',
+            'Een tijdlijn van wat er gebeurde',
+            'De oorzaken die het team heeft gevonden',
+            'Een besluit over welke leverancier betaalt voor de storing',
+            'Acties met een eigenaar',
+          ],
+          answers: [
+            'Een tijdlijn van wat er gebeurde',
+            'De oorzaken die het team heeft gevonden',
+            'Acties met een eigenaar',
+          ],
+          why: 'Het document bestaat uit een tijdlijn, oorzaken en acties met een eigenaar. Een schuldige aanwijzen of de schade verdelen hoort er niet bij.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van een post-mortem in de goede volgorde.',
+          items: [
+            'De tijdlijn van wat er gebeurde opschrijven',
+            'Oorzaken zoeken, bijvoorbeeld met 5 keer waarom',
+            'Acties met een eigenaar en datum vastleggen',
+            'Nagaan of de acties af zijn bij de volgende review',
+          ],
+          why: 'Je begint met de feiten, zoekt dan de oorzaken, legt acties vast en kijkt later of ze zijn uitgevoerd.',
         },
       ],
       situation: {
@@ -3146,7 +3462,7 @@ export default {
           q: 'Elke wijziging in IT moet langs een wekelijks overleg van managers die de techniek niet kennen. Wat vond DORA in 2019 over zo’n zware goedkeuring?',
           options: [
             'Hij voorkomt de meeste storingen, maar kost tijd',
-            'Hij is verplicht voor elke organisatie die ITIL volgt',
+            'Hij is verplicht voor organisaties die ITIL volgen',
             'Geen bewijs voor minder mislukte wijzigingen, wel vertraging',
             'Hij maakt teams sneller, omdat er na het overleg minder discussie is',
           ],
@@ -3154,32 +3470,108 @@ export default {
           why: 'Zware externe goedkeuring leidt tot grotere, zeldzamere wijzigingen, en die zijn juist riskanter.',
         },
       ],
-      teach: [
-        'Veel bedrijven hebben een CAB (change advisory board): een overleg dat wijzigingen beoordeelt en goedkeurt voordat ze live gaan. Dat voelt veilig. Maar het State of DevOps-rapport van 2019 vond geen bewijs dat zo’n zware, externe goedkeuring het faalpercentage verlaagt. Wel dat het leveren trager maakt.\n\nDe verklaring: wie een week moet wachten, bundelt wijzigingen. Grote bundels zijn riskanter en moeilijker te herstellen.',
-        'ITIL 4 geeft daar ruimte voor met change enablement: het mogelijk maken van wijzigingen met zo min mogelijk risico en vertraging. Er zijn drie soorten. Een standaardwijziging (standard change): laag risico, vooraf goedgekeurd, gaat zonder overleg. Een normale wijziging wordt beoordeeld. Een spoedwijziging gaat versneld.\n\nDe winst zit in meer wijzigingen standaard maken, met automatische tests en een snelle weg terug als vangnet.',
-        'Hier komt Lean binnen. Andon is bij Toyota het koord of de knop waarmee een operator een probleem meldt: een lamp gaat branden, de teamleider komt, en als het niet binnen de cyclus is opgelost, stopt de lijn.\n\nIn IT is het equivalent een alarm uit monitoring dat het team direct laat stoppen en samen naar het probleem kijken. De voorwaarde is dezelfde als in de fabriek: weinig vals alarm, en iemand die echt komt.',
-        'Een A3 is een probleemoplosrapport op één vel papier van A3-formaat, ontstaan bij Toyota. Van links naar rechts: achtergrond, huidige situatie, doel, oorzaakanalyse, maatregelen, plan en opvolging. Het dwingt tot kort en zichtbaar denken.\n\nEen post-mortem en een A3 lijken op elkaar. Het verschil: een A3 wordt vaak ook gebruikt voor terugkerende problemen zonder grote storing, en de eigenaar bespreekt het met zijn leidinggevende als coach.',
-        'Waar experts over discussiëren: moet de CAB helemaal weg? Veel organisaties houden een CAB voor de echt riskante wijzigingen, en laten de rest door collega’s in het team beoordelen, met de pipeline als bewijs. Toezichthouders in bijvoorbeeld de farmacie vragen aantoonbare controle, niet per se een vergadering.\n\nEen scherpe vraag: “Welk deel van onze wijzigingen zou een standaardwijziging kunnen zijn, en wat moet er gebeuren om dat veilig te maken?”',
+      parts: [
+        {
+          id: 'cab',
+          title: 'De CAB en het onderzoek',
+          teach: [
+            'Veel bedrijven hebben een CAB (change advisory board): een overleg dat wijzigingen beoordeelt en goedkeurt voordat ze live gaan. Dat voelt veilig. Maar het State of DevOps-rapport van 2019 vond geen bewijs dat zo’n zware, externe goedkeuring het faalpercentage verlaagt. Wel dat het leveren trager maakt.\n\nDe verklaring: wie een week moet wachten, bundelt wijzigingen. Grote bundels zijn riskanter en moeilijker te herstellen.',
+          ],
+          why: [
+            'Wie een week op goedkeuring moet wachten, spaart wijzigingen op tot een groot pakket. Een groot pakket is moeilijker te beoordelen en te herstellen dan een kleine wijziging.',
+          ],
+          simpler: [
+            'Denk aan een ophaaldag voor afval die maar op een vaste dag komt. Je spaart tot de container overvol is, en dan is hij zwaar en lastig te hanteren. Kleiner en vaker is veiliger.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'enable',
+          title: 'Standaard, normaal, spoed',
+          teach: [
+            'ITIL 4 geeft daar ruimte voor met change enablement: het mogelijk maken van wijzigingen met zo min mogelijk risico en vertraging. Er zijn drie soorten. Een standaardwijziging (standard change): laag risico, vooraf goedgekeurd, gaat zonder overleg. Een normale wijziging wordt beoordeeld. Een spoedwijziging gaat versneld.\n\nDe winst zit in meer wijzigingen standaard maken, met automatische tests en een snelle weg terug als vangnet.',
+          ],
+          why: [
+            'Een wijziging met laag risico hoeft niet dezelfde controle als een riskante. Door soorten te onderscheiden gaat het routinewerk snel en blijft de aandacht bij wat gevaarlijk is.',
+          ],
+          simpler: [
+            'Denk aan de vergunning voor een evenement. Een buurtbarbecue mag zonder papierwerk, een groot festival niet. Zo krijgt het kleine geen onnodig gedoe en het grote de aandacht die het verdient.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'andon',
+          title: 'Andon: de vlag voor problemen',
+          teach: [
+            'Hier komt Lean binnen. Andon is bij Toyota het koord of de knop waarmee een operator een probleem meldt: een lamp gaat branden, de teamleider komt, en als het niet binnen de cyclus is opgelost, stopt de lijn.\n\nIn IT is het equivalent een alarm uit monitoring dat het team direct laat stoppen en samen naar het probleem kijken. De voorwaarde is dezelfde als in de fabriek: weinig vals alarm, en iemand die echt komt.',
+          ],
+          why: [
+            'Een signaal werkt alleen als mensen het vertrouwen. Bij veel vals alarm gaan ze het negeren, en bij een alarm waar niemand op reageert stoppen ze met melden.',
+          ],
+          simpler: [
+            'Denk aan de vlag van een lijnrechter bij voetbal. Wie hem opsteekt, stopt het spel. Gaat de vlag vaak onterecht omhoog, dan luistert niemand meer. Dan heeft het signaal geen waarde.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'a3',
+          title: 'A3: een probleem op één vel',
+          teach: [
+            'Een A3 is een probleemoplosrapport op één vel papier van A3-formaat, ontstaan bij Toyota. Van links naar rechts: achtergrond, huidige situatie, doel, oorzaakanalyse, maatregelen, plan en opvolging. Het dwingt tot kort en zichtbaar denken.\n\nEen A3 lijkt op een post-mortem, de schuldvrije terugblik na een grote storing. Het verschil: een A3 wordt vaak ook gebruikt voor terugkerende problemen zonder grote storing, en de eigenaar bespreekt het met de leidinggevende, die meedenkt als coach.',
+          ],
+          why: [
+            'Wie alles op een vel moet krijgen, moet kiezen wat ertoe doet. Dat dwingt tot helder denken en maakt het gesprek erover makkelijk.',
+          ],
+          simpler: [
+            'Denk aan een metrokaart op één groot vel. Alles wat je nodig hebt staat erop, en de details zijn weggelaten. Door het kleine formaat blijft alleen over wat ertoe doet.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'debate',
+          title: 'Moet de CAB helemaal weg?',
+          teach: [
+            'Waar experts over discussiëren: moet de CAB helemaal weg? Veel organisaties houden een CAB voor de echt riskante wijzigingen, en laten de rest door collega’s in het team beoordelen, met de pipeline als bewijs. Toezichthouders in bijvoorbeeld de farmacie vragen aantoonbare controle, niet per se een vergadering.\n\nEen scherpe vraag: “Welk deel van onze wijzigingen zou een standaardwijziging kunnen zijn, en wat moet er gebeuren om dat veilig te maken?”',
+          ],
+          why: [
+            'Een deel van de wijzigingen is echt riskant en verdient bespreking. De rest kan door collega’s en de pipeline worden gecontroleerd. De vraag is welk deel je veilig standaard kunt maken.',
+          ],
+          simpler: [
+            'Denk aan de snelle rij bij de douane voor reizigers die vooraf zijn gecontroleerd. De rest wordt ter plekke bekeken. Zo gaat het gewone verkeer vlot en blijft er tijd voor wie extra aandacht nodig heeft.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een producent van zuivel heeft een wekelijkse CAB voor IT en OT samen. Je verzamelt de cijfers over een kwartaal: 120 wijzigingen ingediend, alle 120 besproken, 117 goedgekeurd. Gemiddeld wachten ze 6 werkdagen op het overleg.\n\nJe deelt ze in. 80 zijn routine met laag risico: een nieuwe printer, een extra gebruiker, een rapport aanpassen. 30 zijn normale wijzigingen aan MES of ERP. 10 raken PLC’s of SCADA op de lijn.\n\nDe CAB besteedt per week ongeveer evenveel tijd aan een printer als aan een PLC-update.',
+            ask: 'Wat stel je voor, en hoe maak je dat veilig?',
+            reveal: 'De 80 routinewijzigingen worden standaardwijzigingen: vooraf goedgekeurd met een vaste procedure en een vaste weg terug, zonder overleg. Dat is twee derde van de wijzigingen. De 30 normale wijzigingen worden beoordeeld door een collega in het team, met de pipeline als bewijs. De CAB houdt de 10 OT-wijzigingen en heeft daar nu echt tijd voor. Elke maand kijk je naar het faalpercentage per soort; stijgt het bij de standaardwijzigingen, dan stel je de procedure bij, net als een A3-cyclus.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een producent van zuivel heeft een wekelijkse CAB voor IT en OT samen. Je verzamelt de cijfers over een kwartaal: 120 wijzigingen ingediend, alle 120 besproken, 117 goedgekeurd. Gemiddeld wachten ze 6 werkdagen op het overleg.\n\nJe deelt ze in. 80 zijn routine met laag risico: een nieuwe printer, een extra gebruiker, een rapport aanpassen. 30 zijn normale wijzigingen aan MES of ERP. 10 raken PLC’s of SCADA op de lijn.\n\nDe CAB besteedt per week ongeveer evenveel tijd aan een printer als aan een PLC-update.',
-        ask: 'Wat stel je voor, en hoe maak je dat veilig?',
-        reveal: 'De 80 routinewijzigingen worden standaardwijzigingen: vooraf goedgekeurd met een vaste procedure en een vaste weg terug, zonder overleg. Dat is twee derde van de wijzigingen. De 30 normale wijzigingen worden beoordeeld door een collega in het team, met de pipeline als bewijs. De CAB houdt de 10 OT-wijzigingen en heeft daar nu echt tijd voor. Elke maand kijk je naar het faalpercentage per soort; stijgt het bij de standaardwijzigingen, dan stel je de procedure bij, net als een A3-cyclus.',
-      },
       said: 'Wat je hoort bij een CAB: “Het is gewoon een printer. Waarom moet ik daar een week voor wachten?”',
       recall: [
         {
-          q: 'Van 120 wijzigingen in een kwartaal zijn er 80 routine met laag risico. Welk percentage is dat, afgerond op hele procenten?',
+          q: 'Van 90 wijzigingen in een kwartaal zijn er 60 routine met laag risico. Welk percentage is dat, afgerond op hele procenten?',
           number: 67,
           tolerance: 1,
           unit: '%',
-          why: '80 / 120 = 0,667, dus ongeveer 67%: twee derde van alle wijzigingen zou zonder overleg kunnen.',
+          why: '60 / 90 = 0,667, dus ongeveer 67%: twee derde van alle wijzigingen zou zonder overleg kunnen.',
         },
         {
-          q: 'Wat is een standaardwijziging in ITIL 4?',
+          q: 'Een team wil meer wijzigingen zonder overleg laten doorgaan. Wat is een standaardwijziging in ITIL 4?',
           options: [
-            'Een wijziging die altijd langs de CAB moet',
+            'Een wijziging die langs de CAB moet voordat ze live gaat',
             'Een spoedwijziging om een storing te verhelpen',
             'Een wijziging die niet getest hoeft te worden',
             'Een vooraf goedgekeurde wijziging met laag risico',
@@ -3188,26 +3580,60 @@ export default {
           why: 'Meer wijzigingen standaard maken, met tests en een weg terug, is waar de winst van change enablement zit.',
         },
         {
-          q: 'Wat is de voorwaarde voor een goed werkend andon-systeem, in de fabriek én in IT?',
+          q: 'Een team voert een andon-systeem in, zoals bij Toyota. Wat is de voorwaarde voor een goed werkend systeem, in de fabriek én in IT?',
           options: [
             'Weinig vals alarm, en iemand die echt komt',
             'Zo veel mogelijk alarmen, zodat niets gemist wordt',
-            'Alleen teamleiders mogen het alarm geven',
+            'Teamleiders geven het alarm, operators niet',
             'Het alarm gaat direct naar de leverancier',
           ],
           answer: 'Weinig vals alarm, en iemand die echt komt',
           why: 'Vals alarm leert mensen negeren; een alarm waar niemand op reageert leert mensen niet meer te trekken.',
         },
         {
-          q: 'Wat is een A3?',
+          q: 'Op het bord van een Lean-team hangt een A3. Wat voor document is dat?',
           options: [
-            'Een serverklasse voor productieomgevingen',
+            'Een formulier voor het aanvragen van wijzigingen',
             'Een ITIL-certificaat op het derde niveau',
             'Een probleemoplosrapport op één A3-vel',
-            'Een prioriteitsniveau voor incidenten met impact en urgentie 3',
+            'Een prioriteitsniveau voor wijzigingen met impact en urgentie 3',
           ],
           answer: 'Een probleemoplosrapport op één A3-vel',
           why: 'Ontstaan bij Toyota. Het dwingt tot kort en zichtbaar denken, en de eigenaar bespreekt het met een coach.',
+        },
+        {
+          kind: 'all',
+          q: 'Een bedrijf laat elke wijziging langs een zware wekelijkse CAB gaan. Wat is volgens het onderzoek te verwachten? Kies alle juiste antwoorden.',
+          options: [
+            'Het faalpercentage zakt aantoonbaar',
+            'Wijzigingen worden gebundeld tot grotere pakketten',
+            'Het team krijgt meer ruimte voor kleine wijzigingen',
+            'Het leveren van wijzigingen gaat trager',
+          ],
+          answers: [
+            'Wijzigingen worden gebundeld tot grotere pakketten',
+            'Het leveren van wijzigingen gaat trager',
+          ],
+          why: 'Wachten maakt bundelen aantrekkelijk, en grote pakketten zijn riskanter. Het onderzoek vond geen bewijs voor minder mislukte wijzigingen, wel voor vertraging.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke soort wijziging aan hoe die verloopt.',
+          pairs: [
+            [
+              'Standaardwijziging',
+              'Laag risico, vooraf goedgekeurd, zonder overleg',
+            ],
+            [
+              'Normale wijziging',
+              'Wordt beoordeeld voordat ze live gaat',
+            ],
+            [
+              'Spoedwijziging',
+              'Gaat versneld door de beoordeling',
+            ],
+          ],
+          why: 'Standaard is vooraf goedgekeurd, normaal wordt beoordeeld en spoed gaat versneld. Meer wijzigingen standaard maken geeft de grootste winst.',
         },
       ],
       situation: {

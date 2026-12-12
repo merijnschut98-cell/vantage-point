@@ -3161,6 +3161,33 @@
       "debt",
       "plan",
       "debate"
+    ],
+    "pm.devops.incident": [
+      "itil",
+      "incident",
+      "problem",
+      "change",
+      "lean"
+    ],
+    "pm.devops.sla": [
+      "basics",
+      "priority",
+      "avail",
+      "melon"
+    ],
+    "pm.devops.postmortem": [
+      "pm",
+      "blameless",
+      "timeline",
+      "known",
+      "debate"
+    ],
+    "pm.devops.leanops": [
+      "cab",
+      "enable",
+      "andon",
+      "a3",
+      "debate"
     ]
   }
 }
