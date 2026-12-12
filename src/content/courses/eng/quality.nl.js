@@ -903,41 +903,114 @@ export default {
           why: "Bij hetzelfde gemiddelde duwt een bredere spreiding meer delen over de grenzen.",
         },
       ],
-      teach: [
-        "Geen twee onderdelen zijn gelijk, ook niet van dezelfde machine met een minuut ertussen. Engineers beschrijven die spreiding (variation) met twee getallen.\n\nHet gemiddelde (mean) zegt waar het proces zit. De standaardafwijking (σ, de Griekse letter sigma) is de typische afstand van een onderdeel tot het gemiddelde: hoe breed het proces spreidt. Kleine σ: de delen liggen dicht bij elkaar; grote σ: ze liggen alle kanten op.",
-        "Veel metingen volgen een normale verdeling: de klokvorm, met de meeste delen rond het gemiddelde en steeds minder verder weg. Dan valt zo’n 68% binnen ±1σ van het gemiddelde, 95% binnen ±2σ en 99,7% binnen ±3σ.\n\nGemiddeld 10,00 mm met een σ van 0,01 legt bijna alles tussen 9,97 en 10,03. Echte data is niet altijd een nette klok: slijtage van het gereedschap geeft een helling, twee machines door elkaar geven twee bulten.",
-        "Spreiding met een gewone oorzaak (common cause) komt uit de vele kleine bronnen die er altijd zijn: materiaal, temperatuur, speling in de spil (een heel klein beetje ruimte in de draaiende as), hoe de operator het doet. Dat geeft een stabiele, voorspelbare spreiding.\n\nDie krijg je alleen omlaag door het systeem te veranderen: een betere machine, opspanning (fixture: wat het onderdeel vasthoudt) of methode. Dat is een beslissing van het management, niet iets wat de operator aan de machine oplost.",
-        "Speciale oorzaken (special cause) komen van een concrete gebeurtenis: een gebroken beitel, een nieuwe rol staal, een koude machine op maandagochtend, een nieuwe operator. Je ziet een sprong, een trend of een uitschieter (één punt ver van de rest). Die zoek je op, los je op en voorkom je.\n\nW. Edwards Deming, de Amerikaanse kwaliteitspionier, stelde dat de meeste problemen, meer dan 90%, in het systeem zitten, niet bij mensen.",
-        "Gewone spreiding behandelen als een speciale oorzaak maakt het erger. Een operator die na elk onderdeel de offset (de correctiewaarde in het machineprogramma) bijstelt en zo de ruis achternaloopt, vergroot de spreiding met zo’n 40%: dat heet tampering, of “bijsturen op ruis”.\n\nDe eerste vraag is dus altijd: is er iets veranderd, of is dit gewoon hoe breed het proces is?",
+      parts: [
+        {
+          id: "meansd",
+          title: "Gemiddelde en standaardafwijking",
+          teach: [
+            "Geen twee onderdelen zijn gelijk, ook niet van dezelfde machine met een minuut ertussen. Engineers beschrijven die spreiding (variation) met twee getallen.\n\nHet gemiddelde (mean) zegt waar het proces zit. De standaardafwijking (σ, de Griekse letter sigma) is de typische afstand van een onderdeel tot het gemiddelde: hoe breed het proces spreidt. Kleine σ: de delen liggen dicht bij elkaar; grote σ: ze liggen alle kanten op.",
+          ],
+          why: [
+            "Geen proces maakt twee identieke delen. Met het gemiddelde en de standaardafwijking beschrijf je waar het proces zit en hoe breed het uitwaaiert, zonder elk deel apart te noemen.",
+          ],
+          simpler: [
+            "Denk aan de pijltjes die je op het dartbord gooit. Het midden van alle pijltjes laat zien waar je mikt, de breedte van de wolk laat zien hoe wild je gooit. Veel pijltjes samen zeggen meer dan elk pijltje apart.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "bell",
+          title: "De klokvorm",
+          teach: [
+            "Veel metingen volgen een normale verdeling: de klokvorm, met de meeste delen rond het gemiddelde en steeds minder verder weg. Dan valt zo’n 68% binnen ±1σ van het gemiddelde, 95% binnen ±2σ en 99,7% binnen ±3σ.\n\nGemiddeld 10,00 mm met een σ van 0,01 legt bijna alles tussen 9,97 en 10,03. Echte data is niet altijd een nette klok: slijtage van het gereedschap geeft een helling, twee machines door elkaar geven twee bulten.",
+          ],
+          why: [
+            "Veel kleine invloeden die elkaar deels opheffen geven meestal een klokvorm: de meeste delen vallen midden in, weinig delen ver weg. Daardoor horen bij de afstanden in σ vaste percentages.",
+          ],
+          simpler: [
+            "Denk aan de lengte van de mensen op de markt. De meesten zitten rond het gemiddelde, heel kleine en heel lange mensen zie je zelden. Zo valt ook de maat van onderdelen: veel in het midden, weinig aan de randen.",
+          ],
+          ask: ["r1", "c0"],
+        },
+        {
+          id: "common",
+          title: "Gewone oorzaken",
+          teach: [
+            "Spreiding met een gewone oorzaak (common cause) komt uit de vele kleine bronnen die er altijd zijn: materiaal, temperatuur, speling in de spil (een heel klein beetje ruimte in de draaiende as), hoe de operator het doet. Dat geeft een stabiele, voorspelbare spreiding.\n\nDie krijg je alleen omlaag door het systeem te veranderen: een betere machine, opspanning (fixture: wat het onderdeel vasthoudt) of methode. Dat is een beslissing van het management, niet iets wat de operator aan de machine oplost.",
+          ],
+          why: [
+            "Gewone spreiding komt uit invloeden die bij het systeem horen: materiaal, temperatuur, speling. Zolang je die niet aanpakt, blijft de spreiding gelijk, hoe goed de operator ook werkt.",
+          ],
+          simpler: [
+            "Denk aan de broodrooster, waar het brood soms wat donkerder of lichter uitkomt door kleine verschillen in het brood en de stand. Wil je die schommeling kleiner, dan heb je betere apparatuur nodig, niet meer aandacht bij elke snee.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "special",
+          title: "Speciale oorzaken",
+          teach: [
+            "Speciale oorzaken (special cause) komen van een concrete gebeurtenis: een gebroken beitel, een nieuwe rol staal, een koude machine op maandagochtend, een nieuwe operator. Je ziet een sprong, een trend of een uitschieter (één punt ver van de rest). Die zoek je op, los je op en voorkom je.\n\nW. Edwards Deming, de Amerikaanse kwaliteitspionier, stelde dat de meeste problemen, meer dan 90%, in het systeem zitten, niet bij mensen.",
+          ],
+          why: [
+            "Een speciale oorzaak is een concrete gebeurtenis die het proces verplaatst. Omdat de oorzaak aanwijsbaar is, kun je die vinden en wegnemen, anders dan de achtergrondruis van gewone oorzaken.",
+          ],
+          simpler: [
+            "Denk aan de waterkoker die ineens veel langer over het koken doet. Dat is geen toeval maar kalkaanslag. Zo’n duidelijke oorzaak geeft sprongen in het gedrag, en die kun je opsporen en verhelpen.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tamper",
+          title: "Bijsturen op ruis",
+          teach: [
+            "Gewone spreiding behandelen als een speciale oorzaak maakt het erger. Een operator die na elk onderdeel de offset (de correctiewaarde in het machineprogramma) bijstelt en zo de ruis achternaloopt, vergroot de spreiding met zo’n 40%: dat heet tampering, of “bijsturen op ruis”.\n\nDe eerste vraag is dus altijd: is er iets veranderd, of is dit gewoon hoe breed het proces is?",
+          ],
+          why: [
+            "Elke aanpassing op basis van de laatste meting voegt de ruis van die meting toe aan het proces. Zo komen de ruisbronnen op elkaar, en wordt de spreiding groter.",
+          ],
+          simpler: [
+            "Denk aan de douchekraan die je telkens verstelt omdat het water even warmer of kouder voelt. Je jaagt de schommelingen na en het water wordt onrustiger. Laat de kraan staan, tenzij de temperatuur echt blijvend verandert.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "monday",
+          title: "Voorbeeld: de maandagochtend",
+          example: {
+            kind: "worked",
+            text: "Een draaibank (een machine die het werkstuk laat draaien tegen een snijbeitel) maakt assen Ø20 ±0,05. Donderdag 25 stuks: gemiddeld 20,003, σ 0,008. Drie sigma is 0,024, dus bijna alles zit tussen 19,979 en 20,027: ruim binnen 19,95 tot 20,05. Gewone spreiding; blijf van de machine af.\n\nMaandag 06:00 zitten de eerste 10 stuks gemiddeld op 20,025, en om 07:00 weer op 20,005. Die sprong is een speciale oorzaak: de machine is koud na het weekend en de maten verschuiven tijdens het opwarmen. De oplossing is een opwarmprogramma van 20 minuten, niet elk uur aan de offsets draaien.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een draaibank (een machine die het werkstuk laat draaien tegen een snijbeitel) maakt assen Ø20 ±0,05. Donderdag 25 stuks: gemiddeld 20,003, σ 0,008. Drie sigma is 0,024, dus bijna alles zit tussen 19,979 en 20,027: ruim binnen 19,95 tot 20,05. Gewone spreiding; blijf van de machine af.\n\nMaandag 06:00 zitten de eerste 10 stuks gemiddeld op 20,025, en om 07:00 weer op 20,005. Die sprong is een speciale oorzaak: de machine is koud na het weekend en de maten verschuiven tijdens het opwarmen. De oplossing is een opwarmprogramma van 20 minuten, niet elk uur aan de offsets draaien.",
-      },
       said: "Wat engineers zeggen: “Dat is gewoon de normale spreiding, niet aankomen. Maar die sprong op maandagochtend, daar is iets. Wat is er veranderd?”",
       recall: [
         {
-          q: "Een proces heeft een gemiddelde van 50,00 mm en een σ van 0,02 mm. Waar ligt de bovenkant van de ±3σ-spreiding, in mm?",
-          number: 50.06,
-          tolerance: 0.001,
-          unit: "mm",
-          why: "50,00 + 3 × 0,02 = 50,06.",
+          q: "Een operator zegt dat zijn proces gemiddeld 10,00 mm is met een σ van 0,01 mm. Wat zegt die σ over het proces?",
+          options: [
+            "De typische afstand van een deel tot het gemiddelde",
+            "Het aantal delen dat buiten de specgrenzen valt",
+            "Hoe ver het gemiddelde van de nominale maat af zit",
+            "De afstand van het gemiddelde tot de nominale maat",
+          ],
+          answer: "De typische afstand van een deel tot het gemiddelde",
+          why: "σ zegt hoe breed het proces spreidt rond het gemiddelde. Het gemiddelde zelf zegt waar het proces zit; σ zegt niets over de grenzen op de tekening.",
         },
         {
-          q: "Welk percentage van de onderdelen valt bij een normale verdeling ongeveer binnen ±3σ van het gemiddelde?",
-          number: 99.7,
-          tolerance: 0.2,
-          unit: "%",
-          hint: "Hoe breder de band, hoe meer delen erin: ±1σ bevat zo’n 68%, ±2σ zo’n 95%.",
-          why: "68% binnen 1σ, 95% binnen 2σ, 99,7% binnen 3σ.",
+          q: "Een proces volgt een normale verdeling. Welk deel van de onderdelen valt dan ongeveer binnen ±3σ van het gemiddelde?",
+          options: ["Zo’n 68%", "Zo’n 95%", "Zo’n 99,7%", "Zo’n 50%"],
+          answer: "Zo’n 99,7%",
+          why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
         },
         {
           q: "Een stabiel proces draait. Een operator stelt na elk onderdeel de gereedschapsoffset bij op basis van de laatste meting. Wat gebeurt er?",
           options: [
             "De spreiding wordt groter",
             "De spreiding wordt kleiner",
-            "Er verandert niets",
-            "Het gemiddelde verloopt, maar de spreiding blijft gelijk",
+            "Het proces blijft gelijk",
+            "Het gemiddelde verschuift, de spreiding niet",
           ],
           answer: "De spreiding wordt groter",
           why: "Reageren op gewone ruis voegt spreiding toe: tampering.",
@@ -952,6 +1025,45 @@ export default {
           ],
           answer: "Een nieuwe rol van een andere staalleverancier die een sprong geeft",
           why: "Het is een concrete, aanwijsbare gebeurtenis die het proces verschuift.",
+        },
+        {
+          q: "Welke bronnen van spreiding zijn gewone oorzaken? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Kleine schommelingen in de temperatuur",
+            "Een gebroken beitel",
+            "Een nieuwe rol staal van een andere leverancier",
+            "Een koude machine op maandagochtend",
+            "Speling in de spil",
+          ],
+          answers: ["Kleine schommelingen in de temperatuur", "Speling in de spil"],
+          why: "Temperatuurschommelingen en speling zijn er altijd en horen bij het systeem. Een gebroken beitel, een nieuwe rol en een koude machine zijn concrete gebeurtenissen.",
+        },
+        {
+          q: "Dinsdag springt het gemiddelde van de assen plotseling omhoog, vlak nadat een nieuwe rol staal is binnengekomen. Wat is de beste reactie?",
+          kind: "best",
+          options: [
+            "De offset bijstellen naar het nieuwe gemiddelde",
+            "De sprong als gewone spreiding beschouwen en doorgaan",
+            "Het nieuwe gemiddelde als normaal accepteren",
+            "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
+          ],
+          answer: "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
+          close: "De offset bijstellen naar het nieuwe gemiddelde",
+          why: "Een sprong na een concrete gebeurtenis is een speciale oorzaak: opsporen en wegnemen. Blind bijstellen leert niets en kan de spreiding vergroten.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan wat het betekent.",
+          kind: "match",
+          pairs: [
+            ["Gemiddelde", "Waar het proces zit"],
+            ["Standaardafwijking", "Hoe breed het proces spreidt"],
+            ["Normale verdeling", "De klokvorm met de meeste delen in het midden"],
+            ["Tampering", "Bijsturen op ruis, waardoor de spreiding groeit"],
+          ],
+          why: "Het gemiddelde is de plek, σ de breedte, de normale verdeling de vorm en tampering de fout van bijsturen op ruis.",
         },
       ],
       situation: {
@@ -1006,34 +1118,108 @@ export default {
           why: "Cpk 1,0 betekent dat de specgrenzen op ±3σ liggen, dus 0,3% valt erbuiten: 2.700 ppm.",
         },
       ],
-      teach: [
-        "Procesgeschiktheid (capability) zegt of een proces binnen de tolerantie kan blijven: je vergelijkt de spreiding van het proces met de breedte van de tolerantie.\n\nCp = tolerantiebreedte / 6σ, omdat ±3σ, zes sigma breed, 99,7% van de delen bevat. Met een tolerantie van 0,10 mm en een σ van 0,0125 mm is 6σ 0,075, dus Cp = 1,33: de spreiding gebruikt driekwart van de tolerantie. Cp zegt alleen of het proces zou passen als het precies in het midden zat.",
-        "Cpk telt het centreren mee: de afstand van het gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ.\n\nSchuif hetzelfde proces 0,025 mm richting de bovengrens, dan is er nog 0,025 mm over: Cpk = 0,025 / 0,0375 = 0,67. Cp is nog steeds 1,33, maar nu maak je afkeur. Cpk is nooit hoger dan Cp; ze zijn alleen gelijk als het proces precies in het midden zit.",
-        "Doelen: 1,33 is het gangbare minimum voor lopende productie. Gecentreerd liggen de grenzen dan op ±4σ: zo’n 63 ppm (parts per million, delen per miljoen) erbuiten. 1,67 (±5σ, minder dan 1 ppm) vragen klanten voor nieuwe processen en veiligheidskenmerken.\n\nCpk 1,0 betekent zo’n 2.700 ppm. Onder de 1,0 maak je elke dag afkeur en heb je meestal 100% controle nodig.",
-        "Cp en Cpk gebruiken de korte-termijnspreiding: binnen kleine groepjes delen die direct na elkaar gemaakt zijn. Ppk gebruikt de totale spreiding van alle gemeten delen, inclusief verloop tussen uren en dagen. Klanten vragen hem bij een opstartstudie, vaak met een Ppk van minstens 1,67.\n\nLigt de Ppk veel lager dan de Cpk, dan zwerft het proces in de tijd. En geen van deze getallen zegt iets als het proces niet stabiel was tijdens de meting.",
-        "Het verschil tussen Cp en Cpk vertelt je de oplossing. Cp hoog en Cpk laag: centreren, vaak één offset. Allebei laag: de spreiding moet omlaag, en dat betekent opspanning, machine of methode, en dat kost echt geld.\n\nStatistici waarschuwen dat een Cpk uit 30 delen een grote foutmarge heeft. Klanten willen meestal minstens 50 delen voor een machinestudie, en zo’n 100 of meer, in 25 steekproeven, voor een processtudie. Scherpe vraag: “Hoeveel stuks, over hoeveel dagen?”",
+      parts: [
+        {
+          id: "cp",
+          title: "Cp: past de spreiding?",
+          teach: [
+            "Procesgeschiktheid (capability) zegt of een proces binnen de tolerantie kan blijven: je vergelijkt de spreiding van het proces met de breedte van de tolerantie.\n\nCp = tolerantiebreedte / 6σ, omdat ±3σ, zes sigma breed, 99,7% van de delen bevat. Met een tolerantie van 0,10 mm en een σ van 0,0125 mm is 6σ 0,075, dus Cp = 1,33: de spreiding gebruikt driekwart van de tolerantie. Cp zegt alleen of het proces zou passen als het precies in het midden zat.",
+          ],
+          why: [
+            "Cp zet de breedte van het proces naast de breedte van de tolerantie. Past de brede spreiding ruim in het veld, dan kan het proces binnen de grenzen blijven, mits het gecentreerd zit.",
+          ],
+          simpler: [
+            "Denk aan de auto en het parkeervak. Is de auto smaller dan het vak, dan past de auto er in principe in. Cp vergelijkt de breedte van de auto met die van het vak, en zegt nog niet of je in het midden staat.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "cpk",
+          title: "Cpk: ook het midden telt",
+          teach: [
+            "Cpk telt het centreren mee: de afstand van het gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ.\n\nSchuif hetzelfde proces 0,025 mm richting de bovengrens, dan is er nog 0,025 mm over: Cpk = 0,025 / 0,0375 = 0,67. Cp is nog steeds 1,33, maar nu maak je afkeur. Cpk is nooit hoger dan Cp; ze zijn alleen gelijk als het proces precies in het midden zit.",
+          ],
+          why: [
+            "Een proces dat tegen één grens schuurt, maakt daar afkeur, ook als de spreiding klein is. Cpk kijkt daarom naar de kleinste ruimte tot een grens, de plek waar het misgaat.",
+          ],
+          simpler: [
+            "Denk aan de boot in de sluis. De boot is smaller dan de sluis, maar ligt tegen de wand aan de linkerkant. Dan schuurt de romp, hoeveel ruimte er rechts ook is. De ruimte aan de krappe kant telt.",
+          ],
+          film: true,
+          ask: ["r1"],
+        },
+        {
+          id: "targets",
+          title: "Doelen: 1,33 en 1,67",
+          teach: [
+            "Doelen: 1,33 is het gangbare minimum voor lopende productie. Gecentreerd liggen de grenzen dan op ±4σ: zo’n 63 ppm (parts per million, delen per miljoen) erbuiten. 1,67 (±5σ, minder dan 1 ppm) vragen klanten voor nieuwe processen en veiligheidskenmerken.\n\nCpk 1,0 betekent zo’n 2.700 ppm. Onder de 1,0 maak je elke dag afkeur en heb je meestal 100% controle nodig.",
+          ],
+          why: [
+            "Hoe meer sigma’s tussen het midden en de grens passen, hoe kleiner het stukje van de klokvorm dat erbuiten valt. Daarom hoort bij elke Cpk een vast aantal afgekeurde delen per miljoen.",
+          ],
+          simpler: [
+            "Denk aan de dijk langs de rivier. Hoe hoger de dijk boven het gewone waterpeil, hoe zeldzamer de overstroming. Met hogere Cpk staat de dijk hoger: het gaat veel minder vaak mis.",
+          ],
+          ask: ["r3", "c0"],
+        },
+        {
+          id: "ppk",
+          title: "Ppk: over dagen",
+          teach: [
+            "Cp en Cpk gebruiken de korte-termijnspreiding: binnen kleine groepjes delen die direct na elkaar gemaakt zijn. Ppk gebruikt de totale spreiding van alle gemeten delen, inclusief verloop tussen uren en dagen. Klanten vragen hem bij een opstartstudie, vaak met een Ppk van minstens 1,67.\n\nLigt de Ppk veel lager dan de Cpk, dan zwerft het proces in de tijd. En geen van deze getallen zegt iets als het proces niet stabiel was tijdens de meting.",
+          ],
+          why: [
+            "Binnen een klein groepje delen is de spreiding klein, omdat alles in dezelfde omstandigheden is gemaakt. Over dagen komen verloop, wisselingen en slijtage erbij, dus de totale spreiding is groter.",
+          ],
+          simpler: [
+            "Denk aan de temperatuur in de woonkamer. Binnen het uur blijft die bijna gelijk. Over de hele winter loopt ze op en neer met het weer en de stookgewoonten. De korte en de lange spreiding verschillen dus.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "reading",
+          title: "Het verschil lezen",
+          teach: [
+            "Het verschil tussen Cp en Cpk vertelt je de oplossing. Cp hoog en Cpk laag: centreren, vaak één offset. Allebei laag: de spreiding moet omlaag, en dat betekent opspanning, machine of methode, en dat kost echt geld.\n\nStatistici waarschuwen dat een Cpk uit 30 delen een grote foutmarge heeft. Klanten willen meestal minstens 50 delen voor een machinestudie, en zo’n 100 of meer, in 25 steekproeven, voor een processtudie. Scherpe vraag: “Hoeveel stuks, over hoeveel dagen?”",
+          ],
+          why: [
+            "Cp en Cpk samen laten zien welk probleem je hebt: te breed of te scheef. Een scheef proces corrigeer je met een offset, een te breed proces vraagt een andere machine, opspanning of methode.",
+          ],
+          simpler: [
+            "Denk aan de kledingkast in de slaapkamernis. Is de kast te breed, dan moet je kleiner kopen. Staat de kast te scheef in de nis, dan schuif je de kast op en past ze wel. Te breed en te scheef vragen andere oplossingen.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "bore",
+          title: "Voorbeeld: de boring Ø30",
+          example: {
+            kind: "worked",
+            text: "Een boring is Ø30 +0,04/0: grenzen 30,000 en 30,040, tolerantie 0,040. Vijftig delen geven gemiddeld 30,026 met een σ van 0,004, dus 3σ = 0,012 en 6σ = 0,024. Cp = 0,040 / 0,024 = 1,67: de spreiding is prima.\n\nCpk = (30,040 − 30,026) / 0,012 = 1,17: niet geschikt tegen een doel van 1,33, omdat het gemiddelde te dicht tegen de bovengrens zit. Een offset van −0,006 zet het gemiddelde op 30,020: Cpk = 0,020 / 0,012 = 1,67. Eén offset, geen investering.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een boring is Ø30 +0,04/0: grenzen 30,000 en 30,040, tolerantie 0,040. Vijftig delen geven gemiddeld 30,026 met een σ van 0,004, dus 3σ = 0,012 en 6σ = 0,024. Cp = 0,040 / 0,024 = 1,67: de spreiding is prima.\n\nCpk = (30,040 − 30,026) / 0,012 = 1,17: niet geschikt tegen een doel van 1,33, omdat het gemiddelde te dicht tegen de bovengrens zit. Een offset van −0,006 zet het gemiddelde op 30,020: Cpk = 0,020 / 0,012 = 1,67. Eén offset, geen investering.",
-      },
       said: "Wat engineers zeggen: “Cp is 1,67 maar Cpk is 1,17, dus het is niet de spreiding, hij zit uit het midden. Offset verschuiven en we zijn er.”",
       recall: [
         {
-          q: "De tolerantiebreedte is 0,06 mm en de σ is 0,01 mm. Wat is de Cp?",
+          q: "De tolerantiebreedte is 0,06 mm en 6σ van het proces is ook 0,06 mm. Wat is de Cp?",
           number: 1,
           tolerance: 0.01,
           unit: "",
           hint: "Cp is de tolerantiebreedte gedeeld door zes sigma.",
-          why: "Cp = 0,06 / (6 × 0,01) = 1,0.",
+          why: "Cp = 0,06 / 0,06 = 1,0: de spreiding vult de tolerantie precies.",
         },
         {
-          q: "LSL 9,95 mm, USL 10,05 mm, gemiddelde 10,02 mm, σ 0,01 mm. Wat is de Cpk?",
-          number: 1,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Neem de afstand van het gemiddelde tot de dichtstbijzijnde grens, en deel die door drie sigma.",
-          why: "De dichtstbijzijnde grens is de USL: (10,05 − 10,02) / (3 × 0,01) = 1,0.",
+          q: "Een proces zit dicht tegen de bovengrens van de tolerantie. Welke afstand gebruikt Cpk om dat te beoordelen?",
+          options: [
+            "Van het gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ",
+            "De breedte van de tolerantie, gedeeld door 6σ",
+            "Van het gemiddelde tot de nominale maat, gedeeld door σ",
+            "Van de ondergrens tot de bovengrens, gedeeld door het gemiddelde",
+          ],
+          answer: "Van het gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ",
+          why: "Cpk telt het midden mee: de kleinste afstand van het gemiddelde tot een specgrens, gedeeld door 3σ. De tolerantiebreedte door 6σ is juist Cp.",
         },
         {
           q: "Een proces heeft een Cp van 1,8 en een Cpk van 0,9. Wat doe je eerst?",
@@ -1041,16 +1227,52 @@ export default {
             "Een nauwkeuriger machine kopen",
             "Het proces centreren",
             "De tolerantie verruimen",
-            "100% controle invoeren en het daarbij laten",
+            "Honderd procent controle invoeren en het daarbij laten",
           ],
           answer: "Het proces centreren",
-          why: "De spreiding past ruim; het gemiddelde zit alleen te dicht tegen één grens.",
+          why: "De spreiding past ruim; het gemiddelde zit alleen te dicht tegen een grens.",
         },
         {
-          q: "Wat is het gangbare minimum voor de Cpk van een lopend productieproces?",
+          q: "Een klant vraagt een minimum Cpk voor lopende productie. Welke waarde is daarvoor gangbaar?",
           options: ["0,67", "1,00", "1,33", "3,00"],
           answer: "1,33",
           why: "1,33 is het gebruikelijke minimum; 1,67 voor nieuwe processen en veiligheidskenmerken.",
+        },
+        {
+          q: "Een leverancier meldt een Cpk van 1,6 maar een Ppk van 1,0. Wat wijst dat aan?",
+          options: [
+            "Het gemiddelde ligt naast de nominale maat",
+            "Het proces zwerft in de tijd, tussen uren en dagen",
+            "De tolerantie is te nauw getekend",
+            "Cp moet dan ook laag zijn",
+          ],
+          answer: "Het proces zwerft in de tijd, tussen uren en dagen",
+          why: "Cpk gebruikt de korte-termijnspreiding, Ppk de totale. Ligt Ppk veel lager, dan komt de extra spreiding van verloop over de tijd.",
+        },
+        {
+          q: "Wat klopt er over Cp en Cpk? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Cpk is lager dan Cp of gelijk daaraan",
+            "Cp telt het centreren van het proces mee",
+            "Bij een gecentreerd proces zijn Cp en Cpk gelijk",
+            "Cpk gebruikt de afstand tot de nominale maat",
+            "Cp zegt of de spreiding in de tolerantie zou passen",
+          ],
+          answers: [
+            "Cpk is lager dan Cp of gelijk daaraan",
+            "Bij een gecentreerd proces zijn Cp en Cpk gelijk",
+            "Cp zegt of de spreiding in de tolerantie zou passen",
+          ],
+          why: "Cp kijkt alleen naar breedte, Cpk telt ook het centreren, dus Cpk is nooit hoger en bij een gecentreerd proces gelijk. Cpk meet tot de dichtstbijzijnde specgrens, niet tot de nominale maat.",
+        },
+      ],
+      practice: [
+        {
+          q: "Zet deze Cpk-waarden van veel naar weinig afkeur per miljoen, bij een gecentreerd proces.",
+          kind: "order",
+          items: ["Cpk 1,0", "Cpk 1,33", "Cpk 1,67"],
+          why: "Cpk 1,0 geeft zo’n 2.700 ppm, 1,33 zo’n 63 ppm en 1,67 minder dan 1 ppm.",
         },
       ],
       situation: {

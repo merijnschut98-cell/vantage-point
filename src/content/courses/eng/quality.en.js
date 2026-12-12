@@ -908,55 +908,167 @@ export default {
           why: "With the same average, a wider spread pushes more parts past the limits.",
         },
       ],
-      teach: [
-        "No two parts are identical, even from the same machine a minute apart. Engineers describe that variation with two numbers.\n\nThe mean is the average: where the process is centred. The standard deviation (σ, the Greek letter sigma) is the typical distance of a part from the mean: how wide the process spreads. Small σ, parts close together; big σ, parts all over the place.",
-        "Many measurements follow a normal distribution: the bell curve, with most parts near the mean and fewer further out. Then about 68% of parts fall within ±1σ of the mean, 95% within ±2σ and 99.7% within ±3σ.\n\nA mean of 10.00 mm with σ 0.01 puts nearly every part between 9.97 and 10.03. Real data is not always a neat bell: tool wear gives a slope, two machines mixed give two humps.",
-        "Common cause variation comes from many small sources that are always there: material, temperature, spindle play (tiny looseness in the rotating shaft), operator technique. It gives a stable, predictable spread.\n\nYou only reduce it by changing the system: a better machine, fixture (the device that holds the part) or method. That is a management decision, not something the operator can fix at the machine.",
-        "Special cause variation comes from a specific event: a broken tool, a new coil of steel, a cold machine on Monday morning, a new operator. It shows as a jump, a trend or an outlier (one point far from the rest). You find it, fix it and stop it coming back.\n\nW. Edwards Deming, the American quality pioneer, argued that most problems, over 90%, belong to the system, not to people.",
-        "Treating common cause as special makes things worse. An operator who adjusts the offset (the correction value in the machine program) after every part, chasing normal noise, increases the spread by about 40%: that is called tampering.\n\nSo the first question is always: did something change, or is this just how wide the process is?",
+      parts: [
+        {
+          id: "meansd",
+          title: "Mean and standard deviation",
+          teach: [
+            "No two parts are identical, even from the same machine a minute apart. Engineers describe that variation with two numbers.\n\nThe mean is the average: where the process is centred. The standard deviation (σ, the Greek letter sigma) is the typical distance of a part from the mean: how wide the process spreads. Small σ, parts close together; big σ, parts all over the place.",
+          ],
+          why: [
+            "No process makes two identical parts. With the mean and the standard deviation you describe where the process sits and how widely it spreads, without naming every part.",
+          ],
+          simpler: [
+            "Think of the darts you throw at the dartboard. The centre of all the darts shows where you aim, the width of the cloud shows how wildly you throw. Many darts together say more than each dart alone.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "bell",
+          title: "The bell curve",
+          teach: [
+            "Many measurements follow a normal distribution: the bell curve, with most parts near the mean and fewer further out. Then about 68% of parts fall within ±1σ of the mean, 95% within ±2σ and 99.7% within ±3σ.\n\nA mean of 10.00 mm with σ 0.01 puts nearly every part between 9.97 and 10.03. Real data is not always a neat bell: tool wear gives a slope, two machines mixed give two humps.",
+          ],
+          why: [
+            "Many small influences that partly cancel usually give a bell shape: most parts fall near the middle, few far away. That is why distances in σ come with fixed percentages.",
+          ],
+          simpler: [
+            "Think of the height of the people at the market. Most are near the average, very short and very tall people you rarely see. Part sizes fall that way too: many in the middle, few at the edges.",
+          ],
+          ask: ["r1", "c0"],
+        },
+        {
+          id: "common",
+          title: "Common causes",
+          teach: [
+            "Common cause variation comes from many small sources that are always there: material, temperature, spindle play (tiny looseness in the rotating shaft), operator technique. It gives a stable, predictable spread.\n\nYou only reduce it by changing the system: a better machine, fixture (the device that holds the part) or method. That is a management decision, not something the operator can fix at the machine.",
+          ],
+          why: [
+            "Common variation comes from influences that belong to the system: material, temperature, play. As long as you do not tackle those, the spread stays the same, however well the operator works.",
+          ],
+          simpler: [
+            "Think of the toaster, where the bread comes out slightly darker or lighter because of small differences in the bread and the setting. To shrink that scatter you need better equipment, not more attention at every slice.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "special",
+          title: "Special causes",
+          teach: [
+            "Special cause variation comes from a specific event: a broken tool, a new coil of steel, a cold machine on Monday morning, a new operator. It shows as a jump, a trend or an outlier (one point far from the rest). You find it, fix it and stop it coming back.\n\nW. Edwards Deming, the American quality pioneer, argued that most problems, over 90%, belong to the system, not to people.",
+          ],
+          why: [
+            "A special cause is a concrete event that moves the process. Because it can be pointed at, you can find and remove it, unlike the background noise of common causes.",
+          ],
+          simpler: [
+            "Think of the kettle that suddenly takes much longer to boil. That is not chance but limescale. Such a clear cause gives a jump in behaviour, and that you can track down and fix.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tamper",
+          title: "Chasing noise",
+          teach: [
+            "Treating common cause as special makes things worse. An operator who adjusts the offset (the correction value in the machine program) after every part, chasing normal noise, increases the spread by about 40%: that is called tampering.\n\nSo the first question is always: did something change, or is this just how wide the process is?",
+          ],
+          why: [
+            "Every adjustment based on the last measurement adds the noise of that measurement to the process. The noise sources pile up, and the spread grows.",
+          ],
+          simpler: [
+            "Think of the shower tap that you adjust constantly because the water feels briefly warmer or colder. You chase the fluctuations and the water gets more restless. Leave the tap alone unless the temperature really changes for good.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "monday",
+          title: "Example: Monday morning",
+          example: {
+            kind: "worked",
+            text: "A lathe (a machine that spins the part against a cutting tool) makes Ø20 ±0.05 shafts. 25 parts on Thursday: mean 20.003, σ 0.008. Three sigma is 0.024, so nearly all parts lie between 19.979 and 20.027: well inside 19.95 to 20.05. That is common cause; leave the machine alone.\n\nMonday 06:00, the first 10 parts average 20.025, then drift back to 20.005 by 07:00. That jump is special cause: the machine is cold after the weekend and its parts move as it warms up. The fix is a 20-minute warm-up program, not adjusting offsets every hour.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A lathe (a machine that spins the part against a cutting tool) makes Ø20 ±0.05 shafts. 25 parts on Thursday: mean 20.003, σ 0.008. Three sigma is 0.024, so nearly all parts lie between 19.979 and 20.027: well inside 19.95 to 20.05. That is common cause; leave the machine alone.\n\nMonday 06:00, the first 10 parts average 20.025, then drift back to 20.005 by 07:00. That jump is special cause: the machine is cold after the weekend and its parts move as it warms up. The fix is a 20-minute warm-up program, not adjusting offsets every hour.",
-      },
       said: "What engineers say: “That’s just the normal spread, don’t touch it. But that jump on Monday morning, that’s something. What changed?”",
       recall: [
         {
-          q: "A process has a mean of 50.00 mm and σ of 0.02 mm. Where does the top of the ±3σ spread sit, in mm?",
-          number: 50.06,
-          tolerance: 0.001,
-          unit: "mm",
-          why: "50.00 + 3 × 0.02 = 50.06.",
+          q: "An operator says the process averages 10.00 mm with a σ of 0.01 mm. What does that σ tell you about the process?",
+          options: [
+            "The typical distance of a part from the mean",
+            "The number of parts that fall outside the spec limits",
+            "How far the mean is from the nominal size",
+            "The distance from the mean to the nominal size",
+          ],
+          answer: "The typical distance of a part from the mean",
+          why: "σ says how widely the process spreads around the mean. The mean itself says where the process sits; σ says nothing about the limits on the drawing.",
         },
         {
-          q: "Roughly what percentage of parts fall within ±3σ of the mean in a normal distribution?",
-          number: 99.7,
-          tolerance: 0.2,
-          unit: "%",
-          hint: "The wider the band, the more parts inside: ±1σ holds about 68%, ±2σ about 95%.",
-          why: "68% within 1σ, 95% within 2σ, 99.7% within 3σ.",
+          q: "A process follows a normal distribution. About what share of the parts then falls within ±3σ of the mean?",
+          options: ["About 68%", "About 95%", "About 99.7%", "About 50%"],
+          answer: "About 99.7%",
+          why: "68% falls within 1σ, 95% within 2σ and 99.7% within 3σ. The wider the band, the more parts fall inside.",
         },
         {
           q: "A stable process is running. An operator adjusts the tool offset after every part, based on the last measurement. What happens?",
           options: [
-            "The spread increases",
-            "The spread decreases",
-            "Nothing changes",
-            "The mean drifts but the spread stays the same",
+            "The spread gets bigger",
+            "The spread gets smaller",
+            "The process stays the same",
+            "The mean shifts, the spread does not",
           ],
-          answer: "The spread increases",
-          why: "Reacting to common-cause noise adds variation: tampering.",
+          answer: "The spread gets bigger",
+          why: "Reacting to common noise adds spread: tampering.",
         },
         {
           q: "Which of these is a special cause?",
           options: [
-            "Small temperature changes during the day",
+            "Small temperature swings over the day",
             "Normal play in the spindle bearings",
-            "A new coil from a different steel supplier causing a jump",
+            "A new coil from another steel supplier that gives a jump",
             "The usual difference between parts in one batch",
           ],
-          answer: "A new coil from a different steel supplier causing a jump",
-          why: "It is a specific, identifiable event that shifts the process.",
+          answer: "A new coil from another steel supplier that gives a jump",
+          why: "It is a concrete, identifiable event that shifts the process.",
+        },
+        {
+          q: "Which sources of variation are common causes? Select all that apply.",
+          kind: "all",
+          options: [
+            "Small swings in temperature",
+            "A broken cutting tool",
+            "A new coil of steel from another supplier",
+            "A cold machine on Monday morning",
+            "Play in the spindle",
+          ],
+          answers: ["Small swings in temperature", "Play in the spindle"],
+          why: "Temperature swings and play are always there and belong to the system. A broken tool, a new coil and a cold machine are concrete events.",
+        },
+        {
+          q: "On Tuesday the average of the shafts suddenly jumps up, just after a new coil of steel has arrived. What is the best reaction?",
+          kind: "best",
+          options: [
+            "Adjust the offset toward the new average",
+            "Treat the jump as ordinary scatter and carry on",
+            "Accept the new average as normal",
+            "Look for what has changed, and fix or prevent it",
+          ],
+          answer: "Look for what has changed, and fix or prevent it",
+          close: "Adjust the offset toward the new average",
+          why: "A jump after a concrete event is a special cause: track it down and remove it. Adjusting blindly teaches nothing and can increase the spread.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to what it means.",
+          kind: "match",
+          pairs: [
+            ["Mean", "Where the process sits"],
+            ["Standard deviation", "How widely the process spreads"],
+            ["Normal distribution", "The bell shape with most parts in the middle"],
+            ["Tampering", "Chasing noise, so the spread grows"],
+          ],
+          why: "The mean is the place, σ the width, the normal distribution the shape and tampering the mistake of chasing noise.",
         },
       ],
       situation: {
@@ -1011,51 +1123,161 @@ export default {
           why: "Cpk 1.0 means the spec limits sit at ±3σ, so 0.3% of parts fall outside: 2,700 ppm.",
         },
       ],
-      teach: [
-        "Capability says whether a process can stay inside the tolerance: it compares the spread of the process with the width of the tolerance.\n\nCp = tolerance width / 6σ, because ±3σ, six sigma wide, holds 99.7% of parts. With a tolerance of 0.10 mm and σ of 0.0125 mm, 6σ is 0.075, so Cp = 1.33: the spread uses three quarters of the tolerance. Cp only says whether the process would fit if it were perfectly centred.",
-        "Cpk adds the centring: the distance from the mean to the nearest spec limit, divided by 3σ.\n\nMove that same process 0.025 mm towards the upper limit and it has 0.025 mm left to the limit: Cpk = 0.025 / 0.0375 = 0.67. Cp is still 1.33, but now it makes scrap. Cpk is never higher than Cp; the two are equal only when the process is centred.",
-        "Targets: 1.33 is the common minimum for running production. Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is asked for new processes and safety characteristics.\n\nCpk 1.0 means about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
-        "Cp and Cpk use the short-term spread: within small groups of parts made one after another. Ppk uses the overall spread of all parts measured, including drift between hours and days. Customers ask for it in launch studies, often Ppk of at least 1.67.\n\nIf Ppk is much lower than Cpk, the process wanders over time. And none of these numbers means anything unless the process was stable while you measured.",
-        "The gap between Cp and Cpk tells you the fix. Cp high and Cpk low: centre the process, often one offset. Both low: reduce the spread, which means fixture, machine or method, and costs real money.\n\nStatisticians warn that a Cpk from 30 parts has a wide margin of error. Customers typically want at least 50 parts for a machine study and about 100 or more, in 25 subgroups, for a process study. Sharp question: “How many parts, over how many days?”",
+      parts: [
+        {
+          id: "cp",
+          title: "Cp: does the spread fit?",
+          teach: [
+            "Capability says whether a process can stay inside the tolerance: it compares the spread of the process with the width of the tolerance.\n\nCp = tolerance width / 6σ, because ±3σ, six sigma wide, holds 99.7% of parts. With a tolerance of 0.10 mm and σ of 0.0125 mm, 6σ is 0.075, so Cp = 1.33: the spread uses three quarters of the tolerance. Cp only says whether the process would fit if it were perfectly centred.",
+          ],
+          why: [
+            "Cp puts the width of the process next to the width of the tolerance. If the wide spread fits comfortably in the band, the process can stay within the limits, provided it is centred.",
+          ],
+          simpler: [
+            "Think of the car and the parking space. If the car is narrower than the space, it fits in principle. Cp compares the width of the car with that of the space, and does not yet say whether you are parked in the middle.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "cpk",
+          title: "Cpk: the centre counts too",
+          teach: [
+            "Cpk adds the centring: the distance from the mean to the nearest spec limit, divided by 3σ.\n\nMove that same process 0.025 mm towards the upper limit and it has 0.025 mm left to the limit: Cpk = 0.025 / 0.0375 = 0.67. Cp is still 1.33, but now it makes scrap. Cpk is never higher than Cp; the two are equal only when the process is centred.",
+          ],
+          why: [
+            "A process that rubs against one limit makes scrap there, even when the spread is small. Cpk therefore looks at the smallest room to a limit, the place where it goes wrong.",
+          ],
+          simpler: [
+            "Think of the boat in the lock. The boat is narrower than the lock, but lies against the wall on the left. Then the hull scrapes, however much room there is on the right. The room on the tight side counts.",
+          ],
+          film: true,
+          ask: ["r1"],
+        },
+        {
+          id: "targets",
+          title: "Targets: 1.33 and 1.67",
+          teach: [
+            "Targets: 1.33 is the common minimum for running production. Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is asked for new processes and safety characteristics.\n\nCpk 1.0 means about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
+          ],
+          why: [
+            "The more sigmas fit between the centre and the limit, the smaller the piece of the bell that falls outside. That is why every Cpk comes with a fixed number of rejects per million.",
+          ],
+          simpler: [
+            "Think of the dike along the river. The higher the dike above the usual water level, the rarer the flood. A higher Cpk is such a higher dike: it goes wrong far less often.",
+          ],
+          ask: ["r3", "c0"],
+        },
+        {
+          id: "ppk",
+          title: "Ppk: over days",
+          teach: [
+            "Cp and Cpk use the short-term spread: within small groups of parts made one after another. Ppk uses the overall spread of all parts measured, including drift between hours and days. Customers ask for it in launch studies, often Ppk of at least 1.67.\n\nIf Ppk is much lower than Cpk, the process wanders over time. And none of these numbers means anything unless the process was stable while you measured.",
+          ],
+          why: [
+            "Within a small group of parts the spread is small, because everything was made under the same conditions. Over days drift, changeovers and wear come in, so the total spread is larger.",
+          ],
+          simpler: [
+            "Think of the temperature in the living room. Within the hour it stays almost the same. Over the whole winter it goes up and down with the weather and the heating habits. The short and the long spread therefore differ.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "reading",
+          title: "Reading the difference",
+          teach: [
+            "The gap between Cp and Cpk tells you the fix. Cp high and Cpk low: centre the process, often one offset. Both low: reduce the spread, which means fixture, machine or method, and costs real money.\n\nStatisticians warn that a Cpk from 30 parts has a wide margin of error. Customers typically want at least 50 parts for a machine study and about 100 or more, in 25 subgroups, for a process study. Sharp question: “How many parts, over how many days?”",
+          ],
+          why: [
+            "Cp and Cpk together show which problem you have: too wide or too off-centre. An off-centre process you correct with an offset, a too wide process needs another machine, fixture or method.",
+          ],
+          simpler: [
+            "Think of the wardrobe in the bedroom alcove. If the wardrobe is too wide, you have to buy a smaller wardrobe. If it stands too crooked in the alcove, you slide it over and it fits. Too wide and too crooked call for different fixes.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "bore",
+          title: "Example: the Ø30 bore",
+          example: {
+            kind: "worked",
+            text: "A bore is Ø30 +0.04/0: limits 30.000 and 30.040, tolerance 0.040. Fifty parts give a mean of 30.026 and σ of 0.004, so 3σ = 0.012 and 6σ = 0.024. Cp = 0.040 / 0.024 = 1.67: the spread is fine.\n\nCpk = (30.040 − 30.026) / 0.012 = 1.17: not capable against a target of 1.33, because the mean sits too close to the top. A tool offset of −0.006 moves the mean to 30.020: Cpk = 0.020 / 0.012 = 1.67. One offset, no investment.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A bore is Ø30 +0.04/0: limits 30.000 and 30.040, tolerance 0.040. Fifty parts give a mean of 30.026 and σ of 0.004, so 3σ = 0.012 and 6σ = 0.024. Cp = 0.040 / 0.024 = 1.67: the spread is fine.\n\nCpk = (30.040 − 30.026) / 0.012 = 1.17: not capable against a target of 1.33, because the mean sits too close to the top. A tool offset of −0.006 moves the mean to 30.020: Cpk = 0.020 / 0.012 = 1.67. One offset, no investment.",
-      },
       said: "What engineers say: “Cp is 1.67 but Cpk is 1.17, so it’s not the spread, it’s off-centre. Shift the offset and we’re there.”",
       recall: [
         {
-          q: "Tolerance width is 0.06 mm and σ is 0.01 mm. What is Cp?",
+          q: "The tolerance width is 0.06 mm and 6σ of the process is also 0.06 mm. What is the Cp?",
           number: 1,
           tolerance: 0.01,
           unit: "",
           hint: "Cp is the tolerance width divided by six sigma.",
-          why: "Cp = 0.06 / (6 × 0.01) = 1.0.",
+          why: "Cp = 0.06 / 0.06 = 1.0: the spread just fills the tolerance.",
         },
         {
-          q: "LSL 9.95 mm, USL 10.05 mm, mean 10.02 mm, σ 0.01 mm. What is Cpk?",
-          number: 1,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Take the distance from the mean to the nearest limit, and divide it by three sigma.",
-          why: "The nearest limit is the USL: (10.05 − 10.02) / (3 × 0.01) = 1.0.",
-        },
-        {
-          q: "A process has Cp 1.8 and Cpk 0.9. What is the first thing to do?",
+          q: "A process sits close to the upper limit of the tolerance. Which distance does Cpk use to judge that?",
           options: [
-            "Buy a more precise machine",
+            "From the mean to the nearest spec limit, divided by 3σ",
+            "The width of the tolerance, divided by 6σ",
+            "From the mean to the nominal size, divided by σ",
+            "From the lower limit to the upper limit, divided by the mean",
+          ],
+          answer: "From the mean to the nearest spec limit, divided by 3σ",
+          why: "Cpk counts the centring: the smallest distance from the mean to a spec limit, divided by 3σ. The tolerance width over 6σ is Cp.",
+        },
+        {
+          q: "A process has a Cp of 1.8 and a Cpk of 0.9. What do you do first?",
+          options: [
+            "Buy a more accurate machine",
             "Centre the process",
             "Widen the tolerance",
-            "Start 100% inspection and leave it",
+            "Introduce 100% inspection and leave it at that",
           ],
           answer: "Centre the process",
-          why: "The spread fits easily; the mean is just too close to one limit.",
+          why: "The spread fits comfortably; the mean just sits too close to a limit.",
         },
         {
-          q: "What Cpk is the common minimum target for a running production process?",
+          q: "A customer asks for a minimum Cpk for running production. Which value is usual for that?",
           options: ["0.67", "1.00", "1.33", "3.00"],
           answer: "1.33",
           why: "1.33 is the usual minimum; 1.67 for new processes and safety characteristics.",
+        },
+        {
+          q: "A supplier reports a Cpk of 1.6 but a Ppk of 1.0. What does that point to?",
+          options: [
+            "The mean sits off the nominal size",
+            "The process wanders over time, between hours and days",
+            "The tolerance is drawn too tight",
+            "Cp must then be low as well",
+          ],
+          answer: "The process wanders over time, between hours and days",
+          why: "Cpk uses the short-term spread, Ppk the total. If Ppk is far lower, the extra spread comes from drift over time.",
+        },
+        {
+          q: "What is true about Cp and Cpk? Select all that apply.",
+          kind: "all",
+          options: [
+            "Cpk is lower than or equal to Cp",
+            "Cp counts the centring of the process",
+            "For a centred process Cp and Cpk are equal",
+            "Cpk uses the distance to the nominal size",
+            "Cp says whether the spread would fit in the tolerance",
+          ],
+          answers: [
+            "Cpk is lower than or equal to Cp",
+            "For a centred process Cp and Cpk are equal",
+            "Cp says whether the spread would fit in the tolerance",
+          ],
+          why: "Cp looks at width only, Cpk also counts centring, so Cpk is never higher and equal for a centred process. Cpk measures to the nearest spec limit, not to the nominal size.",
+        },
+      ],
+      practice: [
+        {
+          q: "Put these Cpk values in order from most to least rejects per million, for a centred process.",
+          kind: "order",
+          items: ["Cpk 1.0", "Cpk 1.33", "Cpk 1.67"],
+          why: "Cpk 1.0 gives about 2,700 ppm, 1.33 about 63 ppm and 1.67 less than 1 ppm.",
         },
       ],
       situation: {

@@ -3440,6 +3440,22 @@
       "bender",
       "traps",
       "motor"
+    ],
+    "eng.quality.variation": [
+      "meansd",
+      "bell",
+      "common",
+      "special",
+      "tamper",
+      "monday"
+    ],
+    "eng.quality.capability": [
+      "cp",
+      "cpk",
+      "targets",
+      "ppk",
+      "reading",
+      "bore"
     ]
   }
 }
