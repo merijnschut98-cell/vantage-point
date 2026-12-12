@@ -237,9 +237,9 @@ test('quiz flow: the new kinds go through answerQuiz and the retry pass', () => 
 });
 
 test('existing content has no kind and judges as before', async () => {
-  const meta = MODULES.find((m) => m.id === 'eng.flow');
+  const meta = MODULES.find((m) => m.id === 'eng.quality');
   const mod = await loadModule(meta.subject, meta.id, 'en');
-  for (const l of mod.lessons) for (const q of l.recall) {
+  for (const l of mod.lessons.filter((x) => !x.parts)) for (const q of l.recall) {
     assert.ok(!('kind' in q));
     if (!('number' in q)) { assert.equal(judge(q, q.answer), true); assert.equal(judge(q, 'zzz'), false); }
   }

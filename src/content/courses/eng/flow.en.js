@@ -13,17 +13,85 @@ export default {
           why: 'Most of that time is waiting: in queues and in small stocks between the steps. Processing is often under 1% of the total.',
         },
       ],
-      teach: [
-        'Takt time is the pace the customer asks for: available time divided by customer demand. The word comes from the German Takt, the beat in music.\n\nAvailable time is the shift minus planned breaks and meetings, but not minus breakdowns: those are losses the line has to absorb. A shift of 7.5 net hours is 27,000 seconds. With a demand of 450 units per shift, takt is 60 seconds: one good unit every minute.',
-        'Takt is set by demand, not by the machine. When the customer orders 20% less, takt gets longer. When sales lands a big order, takt gets shorter and every station must keep up.\n\nCycle time is what the line really does: the time between two good parts coming off a station, or off the end of the line. You measure it with a stopwatch, or read it from the machine’s part counter.',
-        'If cycle time is above takt, you fall further behind with every part and need overtime, an extra shift or another machine.\n\nEngineers usually plan cycle time at 85 to 90% of takt, so there is room for stops and scrap (parts that have to be thrown away). At a 60-second takt that means designing the line for 51 to 54 seconds, not for 60.',
-        'Lead time is the calendar time one part spends from raw material to shipping, waiting included. A part with 4 minutes of processing often has a lead time of 3 to 10 days, because it sits in buffers (small stocks between two steps), in the warehouse and in queues.\n\nSo processing is often under 1% of lead time. A long lead time is almost always a waiting problem, not a machine-speed problem.',
-        '“Cycle time” means different things to different people: the machine cycle (only while the machine is cutting or moving), the operator’s cycle, or the interval between good parts leaving the line. Always ask which one.\n\nA robot cycle of 38 seconds can still give a good part only every 45 seconds once loading and rejects (parts that fail the check) are counted. Sharp question: “Is that the machine cycle, or the time between good parts?”',
+      parts: [
+        {
+          id: 'takt',
+          title: 'Takt: the customer’s pace',
+          teach: [
+            'Takt time is the pace the customer asks for: available time divided by customer demand. The word comes from the German Takt, the beat in music.\n\nAvailable time is the shift minus planned breaks and meetings, but not minus breakdowns: those are losses the line has to absorb. With a shift of 7.5 net hours (27,000 seconds) and a demand of 450 units, takt is 60 seconds: one good unit every minute.',
+          ],
+          why: [
+            'Customers buy at their own pace, and the factory cannot force that pace. Dividing the available time by demand turns that pace into seconds per product.',
+          ],
+          simpler: [
+            'Think of the supermarket checkout on a Saturday. The queue sets how fast scanning has to go, not the scanner itself. If the cashier cannot match that pace, the queue grows. The shoppers set the beat, the till follows.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'demand',
+          title: 'Takt follows demand',
+          teach: [
+            'Takt is set by demand, not by the machine. When the customer orders 20% less, takt gets longer. When sales lands a big order, takt gets shorter and every station must keep up.\n\nAvailable time and demand belong together: if either changes, takt changes.',
+          ],
+          why: [
+            'The available time of a shift is fixed, the number of customers is not. More customers in the same time leave fewer seconds per product, fewer customers leave more.',
+          ],
+          simpler: [
+            'Think of the delivery riders of the local pizzeria. On a quiet Tuesday the orders trickle in and there is time to spare. On Friday evening they pour in and every pizza has to leave faster. The orders set the pace, not the oven.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'cycle',
+          title: 'Cycle time against takt',
+          teach: [
+            'Cycle time is what the line really does: the time between two good parts coming off a station, or off the end of the line. You measure it with a stopwatch, or read it from the machine’s part counter.\n\nIf cycle time is above takt, you fall further behind with every part and need overtime, an extra shift or another machine.',
+            'Engineers usually plan cycle time at 85 to 90% of takt, so there is room for stops and scrap (parts that have to be thrown away). At a 60-second takt that means designing the line for 51 to 54 seconds, not for 60.',
+          ],
+          why: [
+            'Takt is what the customer wants, cycle time what the line can do. If the line is slower than the wish, a little more backlog builds with every part, and it adds up.',
+            'On paper a line never stops. Planning exactly at takt leaves no room to absorb a breakdown or a rejected part.',
+          ],
+          simpler: [
+            'Think of lap times on the running track. A runner who is slower than the pace on the board lap after lap drifts further behind the group. The gap grows with every lap. Only running harder or adding runners closes it.',
+            'Think of the trip to the station. Leaving exactly on time means missing the train at the slightest hiccup: a red light, a flat tyre. Leaving with some margin still gets you onto the platform.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lead',
+          title: 'Lead time: the waiting',
+          teach: [
+            'Lead time is the calendar time one part spends from raw material to shipping, waiting included. A part with 4 minutes of processing often has a lead time of 3 to 10 days, because it sits in buffers (small stocks between two steps), in the warehouse and in queues.\n\nSo processing is often under 1% of lead time. A long lead time is almost always a waiting problem, not a machine-speed problem.',
+          ],
+          why: [
+            'A product is worked on only briefly and spends the rest of the time waiting for the next step. The calendar counts that waiting, the machine time does not.',
+          ],
+          simpler: [
+            'Think of a parcel travelling through sorting centres and depots. It is scanned and loaded in moments, and then lies waiting until the next van leaves. The journey takes days, the actual handling of the parcel almost nothing.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'which',
+          title: 'Which cycle time do you mean?',
+          teach: [
+            '“Cycle time” means different things to different people: the machine cycle (only while the machine is cutting or moving), the operator’s cycle, or the interval between good parts leaving the line. Always ask which one.\n\nA robot cycle of 38 seconds can still give a good part only every 45 seconds once loading, short stops and rejects (parts that fail the check) are counted. Sharp question: “Is that the machine cycle, or the time between good parts?”',
+          ],
+          why: [
+            'The machine only counts the time it is busy. Everything around it, such as loading or a stop, is not in that number but still costs time between two good parts.',
+          ],
+          simpler: [
+            'Think of the printer whose box promises a high page speed. That is the speed of the paper feed. Refilling paper, a jammed sheet and a smudged print mean far less usable output in practice.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A packaging line must ship 2,400 boxes a week: 5 days, one 8-hour shift a day. Planned breaks are 2 × 15 minutes, plus a 10-minute start-of-shift meeting.\n\nAvailable time per day: 480 − 40 = 440 minutes = 26,400 seconds. Demand per day: 2,400 / 5 = 480 boxes. Takt = 26,400 / 480 = 55 seconds per box.\n\nThe line makes a box every 52 seconds: it keeps up, but with only 3 seconds (about 5%) margin, so a few jams (a box stuck in the machine) per shift put it behind. Lead time is 3 days, because finished boxes wait in the warehouse.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging line must ship 2,400 boxes a week: 5 days, one 8-hour shift a day. Planned breaks are 2 × 15 minutes, plus a 10-minute start-of-shift meeting.\n\nAvailable time per day: 480 − 40 = 440 minutes = 26,400 seconds. Demand per day: 2,400 / 5 = 480 boxes. Takt = 26,400 / 480 = 55 seconds per box.\n\nThe line makes a box every 52 seconds: it keeps up, but with only 3 seconds (about 5%) margin, so a few jams (a box stuck in the machine) per shift put it behind. Lead time is 3 days, because finished boxes wait in the warehouse.',
-      },
       said: 'What engineers say: “We’re running 52 seconds against a 55-second takt, so one bad hour and we’re behind for the day.”',
       recall: [
         {
@@ -51,6 +119,37 @@ export default {
           answer: 'It can’t meet demand without extra time or capacity',
           why: 'Cycle time above takt means the station falls 10 seconds further behind with every part.',
         },
+        {
+          q: 'A machine has a machine cycle of 30 seconds, but the part counter shows a good part every 36 seconds on average. Which things can explain the difference? Select all that apply.',
+          kind: 'all',
+          options: ['Loading and unloading the part', 'A shorter takt than yesterday', 'Rejected parts that do not count', 'A higher customer demand this week', 'Short stops between cycles'],
+          answers: ['Loading and unloading the part', 'Rejected parts that do not count', 'Short stops between cycles'],
+          why: 'The machine cycle only counts cutting or moving. Loading, rejects and short stops cost time between two good parts. Takt and demand do not change the machine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Takt time', 'The pace the customer asks for'],
+            ['Cycle time', 'The time between two good parts'],
+            ['Lead time', 'The calendar time from raw material to shipping'],
+            ['Buffer', 'A small stock between two steps'],
+          ],
+          why: 'Takt comes from the customer, cycle time from the line, lead time counts the waiting and a buffer is a small stock between two steps.',
+        },
+        {
+          q: 'You need to know whether a station keeps up with demand. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Ask which cycle time is meant',
+            'Measure the time between two good parts',
+            'Work out takt from demand and net time',
+            'Put the two side by side',
+          ],
+          why: 'First be clear which cycle time you mean, then measure it, then work out takt, and only then compare the two.',
+        },
       ],
       situation: {
         scene: 'You’re on a plant walk at an automotive supplier (a company that makes parts for car makers). The production manager says “our takt is 40 seconds”. The screen at the robot cell (a robot with its own fenced work area) shows a cycle time of 38 seconds.',
@@ -73,28 +172,93 @@ export default {
     },
     {
       id: 'eng.flow.balance',
-      gist: 'Spread the work so every station sits just under takt, because the line runs at the pace of its slowest station.',
+      gist: 'Divide the work so every station sits just under takt, because the line runs at the pace of its slowest station.',
       title: 'Line balancing',
       pre: [
         {
-          q: 'An assembly line has 160 seconds of total work per product and a takt of 60 seconds. What is the minimum number of stations (workplaces along the line)?',
+          q: 'An assembly line has 160 seconds of work per product and a takt of 60 seconds. What is the minimum number of stations (workplaces along the line)?',
           options: ['2', '3', '4', '5'],
           answer: '3',
-          why: '160 / 60 = 2.7, rounded up to 3. Most people guess 4 from habit.',
+          why: '160 / 60 = 2.7, rounded up to 3. Most people guess 4 out of habit.',
         },
       ],
-      teach: [
-        'Line balancing divides the work of one product over the stations of a line, so that each station’s cycle time sits just under takt. Work content is the sum of all task times for one product: on an assembly line, every screw, cable and check.\n\nMinimum stations = work content / takt, rounded up. 300 seconds of work at a 60-second takt needs at least 5 stations.',
-        'A line runs at the pace of its slowest station. Stations of 50, 30, 45 and 40 seconds give a line cycle of 50 seconds.\n\nThe others wait every cycle: idle time = 4 × 50 − 165 = 35 seconds per cycle. Balance loss = idle time / (stations × slowest cycle) = 35 / 200 = 17.5%. You pay for 17.5% of the operators’ time to be spent waiting.',
-        'One slow station hurts everyone. If it is over takt, the whole line misses demand, WIP (work in progress) builds up before it and the stations after it starve.\n\nVariation matters too: a station averaging 55 seconds against a 60-second takt but swinging between 45 and 75 seconds will regularly hold up the line. The average is not enough; ask for the spread.',
-        'Fixes: move work elements (small, separate tasks) from the slow station to stations with slack, split a task, add a second operator, or automate.\n\nPrecedence limits what can move: some tasks must come before others, and you can’t fit the screw before the bracket. Engineers draw a precedence diagram, boxes with arrows, before they shuffle tasks around.',
-        'The standard picture is a Yamazumi chart (Japanese for “piled up”): a stacked bar per station, each block one task, with the takt line drawn across. One glance shows which bar sticks out.\n\nA typical failure: balancing on old standard times while the real times on the floor differ. Sharp question: “When were these task times last measured on the line, and by whom?”',
+      parts: [
+        {
+          id: 'stations',
+          title: 'Dividing work over stations',
+          teach: [
+            'Line balancing divides the work on one product over the stations of a line, so that every station sits just under takt. Work content is the sum of all task times for one product: on an assembly line every screw, every cable and every check.\n\nMinimum number of stations = work content / takt, rounded up. 300 seconds of work at a 60-second takt needs at least 5 stations.',
+          ],
+          why: [
+            'Each station can only do as much work per product as fits in takt. If there is more work than one station can take, it has to be spread over more stations.',
+          ],
+          simpler: [
+            'Think of the relay race on the running track. The whole course is cut into stretches of equal length, so that no runner has far more to do than the rest. When the stretches fit, the team keeps moving smoothly.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'slowest',
+          title: 'The slowest station counts',
+          teach: [
+            'A line runs at the pace of its slowest station. Stations of 50, 30, 45 and 40 seconds give a line cycle of 50 seconds.\n\nThe others wait every cycle. That waiting is called balance loss: the share of paid time in which operators cannot do anything. Here the other stations wait 35 of the 200 seconds together: well over a sixth of your operators’ time.',
+          ],
+          why: [
+            'A product can only move to the next station when the current one is done. The slowest station therefore sets how fast products flow, and the faster stations wait for it.',
+          ],
+          simpler: [
+            'Think of the road where everybody follows the tractor. However strong the cars behind it are, the whole queue crawls at the tractor’s pace. Driving faster ahead of it or behind it achieves nothing.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'spread',
+          title: 'One slow station hits everyone',
+          teach: [
+            'One slow station hits everyone. If it is over takt, the whole line misses demand, WIP (work in progress) builds up before the station and the stations after it run dry.\n\nSpread matters too: a station averaging 55 seconds against a 60-second takt but swinging between 45 and 75 seconds will regularly hold up the line. The average does not say enough: ask for the spread, reduce it, or put a buffer (small stock) behind the station.',
+          ],
+          why: [
+            'Every slow cycle makes the stations after it wait. You cannot win those seconds back with a fast cycle, because a station cannot work on a product that is not there yet.',
+          ],
+          simpler: [
+            'Think of the bus that arrives on time on average but is often well behind schedule. Anyone who has to change buses regularly misses the connection. The average sounds fine, the outliers decide how the journey goes.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shift',
+          title: 'Moving work, and the order',
+          teach: [
+            'Fixes: move work elements (small, separate tasks) from the slow station to stations with slack, split a task, add a second operator, or automate.\n\nAssembly order (precedence) limits what can move: some tasks must come before others, and you do not fit the screw before the bracket. Engineers first draw a precedence diagram, boxes with arrows, before they start shifting tasks.',
+          ],
+          why: [
+            'A task is a separate piece of work. Taking such a piece from an overloaded station and giving it to a station with room lowers the first and fills the second. But some pieces can only come after others.',
+          ],
+          simpler: [
+            'Think of movers passing boxes up the stairs. If some movers have stacks piled up while the next stands waiting, you move some boxes over. The work stays the same, it is just divided differently.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'yamazumi',
+          title: 'The Yamazumi and outdated times',
+          teach: [
+            'The standard picture is a Yamazumi (Japanese for “piled up”): a stacked bar per station, each block one task, with the takt line through it. At a glance you see which bar sticks out.\n\nA typical mistake: balancing on old standard times while the real times on the floor are different. Sharp question: “When were these task times last measured on the line, and by whom?”',
+          ],
+          why: [
+            'A bar per station puts all the times side by side on the same scale. If one task time no longer matches reality, the whole stack is wrong, and so is everything built on it.',
+          ],
+          simpler: [
+            'Think of towers of building blocks side by side, with a line marked on the wall. You see straight away which tower sticks out above it. But if the blocks do not match what was really built, the line points at the wrong tower.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An assembly line for e-bike motors with a takt of 72 seconds. Stations: 65, 80, 50 and 70 seconds, 265 in total. Station 2 is above takt, so the line cycle is 80 seconds: 3,600 / 80 = 45 motors per hour instead of the 50 needed.\n\nMinimum number of stations: 265 / 72 = 3.7, so 4 is enough. Move 12 seconds of cable laying from station 2 to station 3: 65, 68, 62, 70. The slowest is now 70 seconds, under takt: the line makes the 50 motors per hour and the waiting has become much shorter.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An e-bike motor assembly line with a takt of 72 seconds. Stations: 65, 80, 50 and 70 seconds, total 265. Station 2 is over takt, so the line cycle is 80 seconds: 3,600 / 80 = 45 motors an hour instead of the 50 needed.\n\nMinimum stations: 265 / 72 = 3.7, so 4 is enough. Move 12 seconds of cable routing from station 2 to station 3: 65, 68, 62, 70. Slowest is now 70 seconds, under takt. Balance loss = (4 × 70 − 265) / 280 = 5.4%.',
-      },
-      said: 'What engineers say: “Station two is over takt, look at the Yamazumi. Can we shift the cable routing to three?”',
+      said: 'What engineers say: “Station two is over takt, look at the Yamazumi. Can we move the cable laying to three?”',
       recall: [
         {
           q: 'Total work content is 420 seconds per product and takt is 50 seconds. What is the minimum number of stations?',
@@ -104,42 +268,76 @@ export default {
           why: '420 / 50 = 8.4, rounded up to 9.',
         },
         {
-          q: 'A line has four stations. Each station takes, per product: 40, 55, 50 and 35 seconds. What is the balance loss, in percent?',
-          number: 18.2,
-          tolerance: 1,
-          unit: '%',
-          why: 'Idle = 4 × 55 − 180 = 40 seconds; 40 / 220 = 18.2%.',
+          q: 'A line has four stations. They do 40, 55, 50 and 35 seconds of work per product. Which station decides how many products the line delivers per hour?',
+          options: ['The 40-second station', 'The 55-second station', 'The 50-second station', 'The 35-second station'],
+          answer: 'The 55-second station',
+          why: 'A product can only move on when the slowest station is done. The other stations wait, and that waiting is called balance loss.',
         },
         {
-          q: 'A station averages 55 seconds against a 60-second takt, but swings between 45 and 75 seconds. What follows?',
-          options: ['Fine, because the average is 5 seconds under takt, and that is what counts', 'Lengthen the takt to 75 seconds so that this particular station keeps up', 'It will often hold the line up; reduce the variation or add a buffer', 'That is a matter of the operator paying closer attention'],
-          answer: 'It will often hold the line up; reduce the variation or add a buffer',
-          why: 'Every slow cycle holds up the stations after it; averages hide that.',
+          q: 'A station averages 55 seconds against a takt of 60, but swings between 45 and 75 seconds. What follows?',
+          options: ['Fine, since the average is 5 seconds under takt and that is what counts', 'Lengthen takt to 75 seconds so this particular station makes it', 'It often holds up the line; reduce the spread or add a buffer', 'That is a matter of the operator paying better attention'],
+          answer: 'It often holds up the line; reduce the spread or add a buffer',
+          why: 'Every slow cycle holds up the stations after it; an average hides that.',
         },
         {
           q: 'Why can’t you simply move any task to any station?',
-          options: ['Precedence: some tasks must happen before others', 'The work content of the product grows when a task is moved', 'The takt of the line does not allow it', 'Balance loss rises as soon as you move a task to another station'],
-          answer: 'Precedence: some tasks must happen before others',
-          why: 'The assembly order limits which work elements can shift.',
+          options: ['Order: some tasks must happen before others', 'The work content of the product grows when you move a task', 'The takt of the line does not allow it', 'Balance loss goes up as soon as you move a task'],
+          answer: 'Order: some tasks must happen before others',
+          why: 'The assembly order decides which work elements can move.',
+        },
+        {
+          q: 'A line is balanced on task times that were set three years ago. On the floor the work now seems to take longer. What is the best first step?',
+          options: ['Put an extra operator at the busiest-looking station', 'Measure how long the tasks really take on the floor', 'Lengthen takt a little until the line feels feasible', 'Redraw the precedence diagram with the shift lead'],
+          answer: 'Measure how long the tasks really take on the floor',
+          why: 'A balance is only as good as its task times. First find out what the tasks really take, and only then move work or add people.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A station is over takt. Which measures belong among the fixes? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Split a task over two stations',
+            'Lengthen takt until the station makes it',
+            'Move work elements to a station with slack',
+            'Make the fastest station even faster',
+            'Stop the slow station more often',
+          ],
+          answers: [
+            'Split a task over two stations',
+            'Move work elements to a station with slack',
+          ],
+          why: 'You lower the load of the slow station by moving or splitting work. Takt comes from the customer, speeding up a station that is not the constraint gains nothing, and stopping lowers output.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Line balancing', 'Dividing work so every station is under takt'],
+            ['Work content', 'The total time of all tasks for one product'],
+            ['Balance loss', 'The time operators wait on the slowest station'],
+            ['Yamazumi', 'Stacked bars per station with the takt line'],
+          ],
+          why: 'Balancing divides the work, work content is the sum of task times, balance loss is the waiting and the Yamazumi shows it in a picture.',
         },
       ],
       situation: {
-        scene: 'You’re at a heat pump assembly line that misses its daily target. The supervisor wants a seventh operator.',
+        scene: 'You’re at an assembly line for heat pumps that doesn’t make its daily target. The supervisor wants a seventh operator.',
         ask: 'What do you ask before agreeing to an extra person?',
-        model: 'Can we see the cycle time per station against takt in a Yamazumi? If one station is over takt and others have slack, moving work may fix it without an extra person. If total work content divided by takt already needs 7 stations, then yes, we need the operator.',
+        model: 'Can we see the cycle time per station against takt, in a Yamazumi? If one station is over takt and others have slack, we may fix it by moving work, without an extra person. If total work content divided by takt already needs 7 stations, then yes, we need that operator.',
         rubric: [
           'Asks for cycle time per station against takt',
-          'Checks minimum stations: work content divided by takt',
+          'Checks the minimum number of stations: work content divided by takt',
           'Considers rebalancing before adding people',
         ],
       },
       sayIt: 'Explain to a supervisor in 60 seconds why one slow station limits the whole line.',
       terms: [
-        { term: 'Line balancing', def: 'Spreading work content over stations so each is just under takt.' },
-        { term: 'Work content', def: 'Total time of all tasks needed for one product.' },
-        { term: 'Balance loss', def: 'Idle time as a share of stations × slowest cycle.' },
-        { term: 'Precedence', def: 'The required order of tasks: what must be done before what.' },
-        { term: 'Yamazumi', def: 'Stacked bar chart of work per station with the takt line.' },
+        { term: 'Line balancing', def: 'Dividing work over stations so each sits just under takt.' },
+        { term: 'Work content', def: 'The total time of all tasks for one product.' },
+        { term: 'Balance loss', def: 'The time operators wait because the slowest station sets the pace.' },
+        { term: 'Assembly order', def: 'The required order of tasks: what must happen before what.' },
+        { term: 'Yamazumi', def: 'Stacked bar chart of the work per station, with the takt line.' },
       ],
     },
     {
@@ -154,28 +352,93 @@ export default {
           why: 'A task with a lot of work waiting behind it blocks the rest if you place it late. That is the idea behind the positional weight.',
         },
       ],
-      teach: [
-        'A precedence diagram draws each work element as a box with its task time, and an arrow for “must come before”. The bracket must be fixed before the motor can go on; that is an arrow from bracket to motor.\n\nTasks with no arrow between them may go in any order, or on different stations at the same time. The fewer arrows, the more freedom you have to balance.',
-        'The positional weight of a task is its own time plus the time of all tasks that must come after it. The RPW method (ranked positional weight) by Helgeson and Birnie, from 1961 at General Electric, uses that weight.\n\nSort the tasks from heavy to light. Fill station 1 with the heaviest tasks whose predecessors are already placed, until it is full. Then station 2. It is a rule of thumb: fast and usually good, but not guaranteed to give the best split.',
-        '“Full” is not the takt itself. You plan on a planned cycle time of about 85 to 90% of takt (the pace the customer asks for), so there is room for small stops.\n\nVariation counts too: a task that sometimes takes 10 and sometimes 25 seconds does not go on a station that is already at its limit. Such a station gets more margin, or a small buffer after it.',
-        'Precedence is not the only limit. A zone constraint says where a task must happen: work on the underside of a cabinet at the station with the tilter, or all tightening torques at the station with the torque wrench (a wrench that stops at a set force).\n\nSafety and the length of the line also limit what can move. A balance that only looks at the arrows often falls over on the floor.',
-        'The best-known mistake: a balance that adds up on paper, with task times that leave out walking and reaching. An operator who walks 4 metres to a rack per product easily loses 3 to 5 seconds.\n\nExperts differ on software: for lines with dozens of tasks an optimisation program pays off; for a small line a whiteboard with a Yamazumi (a stacked bar per station) is enough. Sharp question: “Are walking and reaching times in these task times?”',
+      parts: [
+        {
+          id: 'diagram',
+          title: 'The precedence diagram',
+          teach: [
+            'A precedence diagram draws each work element as a box with its task time, and an arrow for “must come before”. The bracket must be fixed before the motor can go on; that is an arrow from bracket to motor.\n\nTasks with no arrow between them may go in any order, or on different stations at the same time. The fewer arrows, the more freedom you have to balance.',
+          ],
+          why: [
+            'Some tasks need the result of another task. An arrow records which task must be done before the next can start, so nobody plans a task that cannot happen yet.',
+          ],
+          simpler: [
+            'Think of house building. The roof tiles can only go on the roof beams, and those only on the walls. You draw such an order with arrows. Tasks with no arrow between them, like painting the garden gates, you do whenever it suits.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rpw',
+          title: 'Positional weight and RPW',
+          teach: [
+            'The positional weight of a task is its own time plus the time of all tasks that must come after it. The RPW method (ranked positional weight) by Helgeson and Birnie, from 1961, uses that weight.\n\nSort the tasks from heavy to light. Fill station 1 with the heaviest tasks whose predecessors are already placed, until it is full. Then station 2. It is a rule of thumb: fast and usually good, but not guaranteed to give the best split.',
+          ],
+          why: [
+            'A task with a lot of work behind it holds that work back until it is done. Place it early, and room remains later for loose tasks that can move freely.',
+          ],
+          simpler: [
+            'Think of loading the car boot for the holidays. If you load the big suitcases early, you keep room for the loose bags. Start with the small things, and the big ones no longer fit. Same idea: the heaviest work goes up front.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'planned',
+          title: 'Planning with margin',
+          teach: [
+            '“Full” is not the takt itself. You plan on a planned cycle time of about 85 to 90% of takt (the pace the customer asks for), so there is room for small stops.\n\nVariation counts too: a task that sometimes takes 10 and sometimes 25 seconds does not go on a station that is already at its limit. Such a station gets more margin, or a small buffer after it.',
+          ],
+          why: [
+            'Every station sometimes has a longer cycle because of a stop or a slow task. If it is always filled to the brim, it cannot absorb those swings and the whole line jams.',
+          ],
+          simpler: [
+            'Think of a diary with appointments packed tightly together. If an appointment runs over, the whole day shifts. Leaving a little air between appointments absorbs that and keeps you on schedule.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'zones',
+          title: 'Zones and other limits',
+          teach: [
+            'Precedence is not the only limit. A zone constraint says where a task must happen: work on the underside of a cabinet at the station with the tilter, or all tightening torques at the station with the torque wrench (a wrench that stops at a set force).\n\nSafety and the length of the line also limit what can move. A balance that only looks at the arrows often falls over on the floor.',
+          ],
+          why: [
+            'Some tasks need something that stands in only one place: a tilter, a torque wrench or safe room. Such a task can only happen there, however much time is left elsewhere.',
+          ],
+          simpler: [
+            'Think of kitchen drawers. The pans belong by the stove, the knives by the chopping board. However freely you plan, some jobs can only happen where the tools are kept.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'walk',
+          title: 'Walking, reaching and software',
+          teach: [
+            'The best-known mistake: a balance that adds up on paper, with task times that leave out walking and reaching. An operator who walks 4 metres to a rack per product easily loses 3 to 5 seconds.\n\nExperts differ on software: for lines with dozens of tasks an optimisation program pays off; for a small line a whiteboard with a Yamazumi (a stacked bar per station) is enough. Sharp question: “Are walking and reaching times in these task times?”',
+          ],
+          why: [
+            'A stopwatch measures the work done with the hands. Walking and reaching happen between two tasks and often stay outside the measurement, yet they cost seconds with every product.',
+          ],
+          simpler: [
+            'Think of the washing machine in the cellar. The programme lasts only as long as the drum turns, but going down the stairs and back up takes time too. The plan only shows the programme, so the day looks roomier than it is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A small assembly with six tasks and a planned cycle time of 50 seconds per station. A 20 s (first); B 25 s and C 15 s (both after A); D 30 s (after B); E 20 s (after C); F 25 s (after D and E). Work content 135 s, so at least 135 / 50 = 2.7, rounded up 3 stations.\n\nWeights: F = 25. A = everything = 135. B = 25 + 30 + 25 = 80. C = 15 + 20 + 25 = 60.',
+            ask: 'What are the weights of D and E? Then fill the stations in order of weight, with at most 50 seconds per station.',
+            reveal: 'D = 30 + 25 = 55, E = 20 + 25 = 45. Order: A, B, C, D, E, F.\n\nStation 1: A + B = 45 s (adding C makes 60, too much). Station 2: C + D = 45 s (adding E makes 65). Station 3: E + F = 45 s. Three stations of 45 seconds: the line runs at 45 s, zero balance loss, and 5 seconds of margin per station.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A small assembly with six tasks and a planned cycle time of 50 seconds per station. A 20 s (first); B 25 s and C 15 s (both after A); D 30 s (after B); E 20 s (after C); F 25 s (after D and E). Work content 135 s, so at least 135 / 50 = 2.7, rounded up 3 stations.\n\nWeights: F = 25. A = everything = 135. B = 25 + 30 + 25 = 80. C = 15 + 20 + 25 = 60.',
-        ask: 'What are the weights of D and E? Then fill the stations in order of weight, with at most 50 seconds per station.',
-        reveal: 'D = 30 + 25 = 55, E = 20 + 25 = 45. Order: A, B, C, D, E, F.\n\nStation 1: A + B = 45 s (adding C makes 60, too much). Station 2: C + D = 45 s (adding E makes 65). Station 3: E + F = 45 s. Three stations of 45 seconds: the line runs at 45 s, zero balance loss, and 5 seconds of margin per station.',
-      },
       said: 'What engineers say: “On paper we have zero balance loss, but station three walks to the rack every cycle. That metre of walking isn’t in there anywhere.”',
       recall: [
         {
-          q: 'Task C takes 15 seconds. After C comes task E (20 seconds), and then task F (25 seconds). Nothing else follows. What is the positional weight of C, in seconds?',
-          number: 60,
+          q: 'Task G takes 18 seconds. After G come task H (22 seconds) and then task J (14 seconds). Nothing else follows. What is the positional weight of G, in seconds?',
+          number: 54,
           tolerance: 1,
           unit: 's',
           hint: 'Add the task’s own time to all the tasks that must come after it.',
-          why: 'Weight = own time + all tasks after it = 15 + 20 + 25 = 60 seconds.',
+          why: 'Weight = own time + all tasks after it = 18 + 22 + 14 = 54 seconds.',
         },
         {
           q: 'Why does the RPW method place tasks with a high positional weight first?',
@@ -194,6 +457,43 @@ export default {
           options: ['Measure walking and reaching time and add it to the balance', 'Nothing: 4 seconds of margin will easily absorb that bit of walking', 'Lengthen the takt of the whole line', 'Ask for a quote for a robot on this station'],
           answer: 'Measure walking and reaching time and add it to the balance',
           why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
+        },
+        {
+          q: 'On a precedence diagram there is no arrow between task D and task E. What does that mean?',
+          options: ['D must come before E, or it will not fit', 'D and E may go in any order or at the same time', 'D and E have to be done at the same station', 'D and E may not sit directly beside one another on the line'],
+          answer: 'D and E may go in any order or at the same time',
+          why: 'An arrow means “must come before”. With no arrow no order is agreed, so the tasks can go at any moment or on different stations at the same time.',
+        },
+        {
+          q: 'A balance that only looks at the arrows often falls over on the floor. Which other limits belong in it? Select all that apply.',
+          kind: 'all',
+          options: ['Where a task must happen, because of tools or the side of the product', 'The operators’ break times', 'Safety of tasks that happen side by side', 'The number of operators the line would like', 'The length of the line'],
+          answers: ['Where a task must happen, because of tools or the side of the product', 'Safety of tasks that happen side by side', 'The length of the line'],
+          why: 'Besides precedence there are zones (where a task must happen), safety and the length of the line. Breaks are already in the available time and the number of operators follows from the balance, not the other way round.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You fill the stations of a new line with the RPW method. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Work out the positional weight of each task',
+            'Sort the tasks from heavy to light',
+            'Fill station 1 with the heaviest tasks whose predecessors are placed',
+            'Move on to station 2 once station 1 is full',
+          ],
+          why: 'First the weight of each task, then sort, then fill station 1 and only then move on to station 2.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Precedence diagram', 'Boxes with tasks and arrows for what must come before what'],
+            ['Positional weight', 'Own task time plus the tasks that come after'],
+            ['RPW method', 'Sorting tasks by weight and filling the stations that way'],
+            ['Zone constraint', 'A limit on where a task may happen'],
+          ],
+          why: 'The diagram shows the order, the weight counts the work behind a task, the RPW method uses that weight and a zone constraint fixes the place.',
         },
       ],
       situation: {
@@ -217,74 +517,173 @@ export default {
     },
     {
       id: 'eng.flow.staffing',
-      gist: 'When demand changes, takt changes and so does headcount: work content divided by takt, with standard work for each demand level.',
-      title: 'Staffing when demand changes',
+      gist: 'When demand changes, takt changes and so does the number of people: work content divided by takt, with standard work per demand level.',
+      title: 'Staffing as demand changes',
       pre: [
         {
-          q: 'A manual line has 300 seconds of work per product. Demand rises so the takt goes from 60 to 50 seconds. How many operators do you need at least, if each operator mans one station?',
-          options: ['5, the same as now', '4', '7', '6'],
+          q: 'A manual line has 300 seconds of work per product. Demand rises so that takt goes from 60 to 50 seconds. How many operators do you need at least, if each operator staffs one station?',
+          options: ['5, same as now', '4', '7', '6'],
           answer: '6',
-          why: '300 / 50 = 6. At a takt of 60 seconds it was 300 / 60 = 5.',
+          why: '300 / 50 = 6. At a 60-second takt it was 300 / 60 = 5.',
         },
       ],
-      teach: [
-        'When demand changes, the takt changes, and the line has to follow. On a manual line where each operator mans one station: number of operators = work content / takt, rounded up.\n\nExample: 300 seconds of work per product. At a takt of 55 seconds that is 300 / 55 = 5.5, so 6 people. If demand drops to a takt of 75 seconds, it is 300 / 75 = 4. If you fill stations to a planned cycle time below takt, divide by that time instead.',
-        'Good plants balance in advance for three or four demand levels: a line with 4, 5 or 6 operators. Each level has its own standard work: the fixed order and time of the tasks per station.\n\nThat takes people who can work several stations. A skills matrix shows per operator which stations they have mastered. Anyone stuck on one station makes every rebalance harder.',
-        'On a mixed-model line, variants with different work content run mixed together. You then balance on the weighted work content: the average, weighted by the volumes. 70% of 200 seconds plus 30% of 300 seconds is 230 seconds.\n\nBut if five heavy variants come in a row, a station is over takt five times and the backlog builds. A good sequence, heavy and light in turn, keeps the line in step. More on that in Lines and automation.',
-        'What the manager weighs: balance loss is money. With 6 operators and 10% balance loss you pay 0.6 FTE to wait (FTE: one full-time job).\n\nIf the sum comes out at 5.2 people, you choose between 6 people with waiting time, or 5 with overtime and a better balance. Overtime carries a premium that varies by collective labour agreement; ask HR for your own figure before you calculate.',
-        'Experts differ on how to deal with fluctuating demand. Lean says: level demand first with heijunka (planning about the same mix and quantity each day), so the line doesn’t have to change every week. Finance wants as few people per part as possible.\n\nThe trap: staffing up only once the backlog is there, with agency workers who don’t know the stations. Sharp question: “At what demand level do we go from 5 to 6 people, and is that balance ready?”',
+      parts: [
+        {
+          id: 'operators',
+          title: 'Operators follow takt',
+          teach: [
+            'When demand changes, takt changes, and the line has to follow. On a manual line where each operator staffs one station: number of operators = work content / takt, rounded up.\n\nExample: 300 seconds of work per product. At a takt of 55 seconds that is 300 / 55 = 5.5, so 6 people. If demand drops to a takt of 75 seconds, it is 300 / 75 = 4. If you fill stations to a planned cycle time below takt, divide by that time instead.',
+          ],
+          why: [
+            'Each open station needs one operator and can only do as much work per product as fits in takt. More work per product or a shorter takt needs more stations, and so more people.',
+          ],
+          simpler: [
+            'Think of the swimming pool with lane swimming. Every open lane needs supervision. When more swimmers arrive, more lanes open and more staff are needed. With few swimmers, lanes close.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'levels',
+          title: 'Balances per demand level',
+          teach: [
+            'Good plants balance in advance for three or four demand levels: a line with 4, 5 or 6 operators. Each level has its own standard work: the fixed order and time of the tasks per station.\n\nThat takes people who can work several stations. A skills matrix shows per operator which stations they have mastered. Anyone stuck on one station makes every rebalance harder.',
+          ],
+          why: [
+            'Working out a new balance takes days and demand does not wait. If the balance is ready and everyone knows their tasks, you switch over without hunting for who can do what.',
+          ],
+          simpler: [
+            'Think of laying out clothes for different weather: sunny, rainy, freezing. In the morning you choose in seconds and do not have to search. Everything sits in fixed places in the wardrobe.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'mixed',
+          title: 'Variants mixed together',
+          teach: [
+            'On a mixed-model line, variants with different work content run mixed together. You then balance on the weighted work content: the average, weighted by the volumes. 70% of 200 seconds plus 30% of 300 seconds is 230 seconds.\n\nBut if five heavy variants come in a row, a station is over takt five times and the backlog builds. A good sequence, heavy and light in turn, keeps the line in step.',
+          ],
+          why: [
+            'A heavy variant takes longer at every station. A light variant after it gives room to catch up, but several heavy ones in a row leave no room, so the backlog grows.',
+          ],
+          simpler: [
+            'Think of cycling through hilly country. If steep climbs come back to back, your legs are empty and you drop away. If steep and flat stretches alternate, you recover in between and keep going.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'money',
+          title: 'What waiting costs',
+          teach: [
+            'What the manager weighs: balance loss is money. With 6 operators and 10% balance loss you pay 0.6 FTE to wait (FTE: one full-time job).\n\nIf the sum comes out at 5.2 people, you choose between 6 people with waiting time, or 5 with overtime and a better balance. Overtime carries a premium that varies by collective labour agreement; ask HR for your own figure before you calculate.',
+          ],
+          why: [
+            'A staffed station costs wages by the hour, even when there is nothing to do for a moment. Waiting time is therefore pay without output, and overtime has to be weighed against that loss.',
+          ],
+          simpler: [
+            'Think of the gym membership you pay for but do not use. The monthly bill runs on whether you train or not. The pay of waiting operators runs on in the same way, without anything coming out.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'plan',
+          title: 'Heijunka and the trap',
+          teach: [
+            'Experts differ on how to deal with fluctuating demand. Lean says: level demand first with heijunka (planning about the same mix and quantity each day), so the line doesn’t have to change every week. Finance wants as few people per part as possible.\n\nThe trap: staffing up only once the backlog is there, with agency workers who don’t know the stations. Sharp question: “At what demand level do we go from 5 to 6 people, and is that balance ready?”',
+          ],
+          why: [
+            'If demand swings from day to day, the staffing has to swing with it. Levelling flattens demand, so the same staffing and balance keep fitting for longer.',
+          ],
+          simpler: [
+            'Think of studying for an exam. Learning a bit every day keeps the same rhythm each evening. Saving it all for the night before means suddenly working far more hours. An even load is easiest for everyone.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A line has 240 seconds of work per product. There are three demand scenarios with a takt of 60, 50 and 40 seconds; the line is balanced on the takt itself each time.\n\nAt a takt of 60: 240 / 60 = 4 operators.',
+            ask: 'How many operators do you need at a takt of 50 and at 40 seconds? And what does that say about the balance at 50?',
+            reveal: 'At 50: 240 / 50 = 4.8, so 5 operators. The fifth is only partly busy, so there is some waiting time. At 40: 240 / 40 = 6 operators.\n\nThree balances, three sets of standard work, and a skills matrix that shows who can do which station.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A line has 240 seconds of work per product and 27,000 seconds of net available time per shift (7.5 hours). Assume you balance on the takt itself. Three demand scenarios: 450, 540 and 675 parts per shift.\n\nAt 450: takt = 27,000 / 450 = 60 seconds; 240 / 60 = 4 operators.',
-        ask: 'What are the takt and the number of operators at 540 and at 675 parts per shift? And what is the balance loss at 540?',
-        reveal: 'At 540: takt = 27,000 / 540 = 50 seconds; 240 / 50 = 4.8, so 5 operators. Balance loss = (5 × 50 − 240) / (5 × 50) = 10 / 250 = 4%.\n\nAt 675: takt = 27,000 / 675 = 40 seconds; 240 / 40 = 6 operators. Three balances, three sets of standard work, and a skills matrix that shows who can work which station.',
-      },
-      said: 'What engineers say: “The five-person balance is ready. When demand picks up in March, we switch over within a day.”',
+      said: 'What engineers say: “We already have the five-person balance ready. If demand picks up in March, we switch within a day.”',
       recall: [
         {
-          q: 'The work content is 330 seconds per product and the takt is 60 seconds. You fill each station to a planned cycle time of 90% of takt. How many operators do you need at least, on a manual line where each operator mans one station?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'operators',
-          hint: 'First work out the planned cycle time per station. Half an operator doesn’t exist.',
-          why: 'Planned cycle time = 0.9 × 60 = 54 seconds; 330 / 54 = 6.1; rounded up that is 7 operators.',
+          q: 'Work content is 330 seconds per product and takt is 60 seconds. You fill each station to 90% of takt. Why do you need more operators than 330 divided by 60 suggests?',
+          options: ['Operators work more slowly as the shift goes on', 'Work content grows as soon as you build in margin', 'Each station takes less than takt, so the work spreads over more stations', 'Takt gets shorter as soon as you start filling the stations'],
+          answer: 'Each station takes less than takt, so the work spreads over more stations',
+          why: 'At 90% of takt each station holds less work. The same work therefore spreads over more stations, and each station needs an operator.',
         },
         {
-          q: 'One line builds variants A (200 seconds of work) and B (300 seconds) mixed together. To size the staffing you balance on the weighted work content. What do you need to weigh it?',
-          options: ['The plain average of 200 and 300 seconds, as the line builds both', 'The expected share of each variant in the volume, so the work is weighted', 'The work content of B alone, as the longest variant sets the pace', 'The order in which the variants run, as the sequence sets the weight'],
-          answer: 'The expected share of each variant in the volume, so the work is weighted',
-          why: 'Weighted work content is the average weighted by volume, so you need the share of each variant. A plain average ignores the volumes, and B alone overstaffs the line when A is the bulk; the sequence matters later, for the backlog.',
+          q: 'One line builds variants A (200 seconds of work) and B (300 seconds) mixed together. For staffing you balance on the weighted work content. What do you need to weight it?',
+          options: ['The plain average of 200 and 300 seconds, since the line builds both', 'The expected share of each variant in the volume, so you can weight', 'The work content of B alone, since the longest variant sets the pace', 'The order in which the variants run, since the sequence sets the weight'],
+          answer: 'The expected share of each variant in the volume, so you can weight',
+          why: 'Weighted work content is the average weighted by volumes, so you need each variant’s share. A plain average ignores the volumes and B alone gives too many people if A is most of the volume; the order only matters later, for the backlog.',
         },
         {
-          q: 'A mixed-model line is balanced on the weighted work content, under takt. Yet it gets stuck when five heavy variants come in a row. Why?',
-          options: ['The takt gets longer as soon as a heavy variant arrives', 'Heavy variants are over takt on some stations; in a row that piles up', 'The average no longer holds once the mix changes', 'Operators work more slowly on heavy variants, and the balance ignores that'],
-          answer: 'Heavy variants are over takt on some stations; in a row that piles up',
-          why: 'One heavy variant is absorbed by the light one after it. Five in a row are not: the sequence must mix heavy and light.',
+          q: 'A mixed-model line is balanced on weighted work content, below takt. Yet it jams when five heavy variants come in a row. Why?',
+          options: ['Takt gets longer as soon as a heavy variant comes', 'They put some stations over takt; in a row it piles up', 'The average is no longer right as soon as the mix changes', 'Operators work more slowly on heavy variants, and that is nowhere in the balance'],
+          answer: 'They put some stations over takt; in a row it piles up',
+          why: 'One heavy variant is absorbed by the light ones after it. Five in a row are not: the sequence has to mix heavy and light.',
         },
         {
-          q: 'Demand drops by 25% for three months. What is usually the best first step?',
-          options: ['Keep the same staffing and use the spare hours to build up stock', 'Run the line faster than the takt', 'Switch to a balance prepared in advance with fewer operators', 'Automate a station to save people'],
-          answer: 'Switch to a balance prepared in advance with fewer operators',
-          why: 'A longer takt needs fewer people. With a ready balance and standard work that is quick and painless.',
+          q: 'Demand falls by 25% for three months. What is usually the best first step?',
+          options: ['Keep the same staffing and use the spare hours to build stock', 'Run the line faster than takt', 'Switch to a ready-made balance with fewer operators', 'Automate a station to save people'],
+          answer: 'Switch to a ready-made balance with fewer operators',
+          why: 'A longer takt needs fewer people. With a balance and standard work ready, that is quick and clean.',
+        },
+        {
+          q: 'A calculation gives 5.2 operators for a line. What choice does the manager have in practice?',
+          options: ['Six people with waiting time, or five with overtime and a better balance', 'Five people and let the backlog grow without any measure', 'Five and a bit people, because operators can be shared', 'Six people with a new takt of 52 seconds'],
+          answer: 'Six people with waiting time, or five with overtime and a better balance',
+          why: 'You cannot hire part of an operator. Six gives waiting time, five needs overtime or a better balance, and you weigh those two against each other.',
+        },
+        {
+          q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
+          options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand: about the same mix and quantity each day'],
+          answer: 'It levels demand: about the same mix and quantity each day',
+          why: 'Heijunka spreads demand evenly over the days. Then the same staffing and balance keep fitting and the line does not have to change every week.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Standard work', 'The fixed order and time of tasks at a station'],
+            ['Skills matrix', 'Overview of which operator has mastered which stations'],
+            ['Mixed-model line', 'A line where variants run mixed together'],
+            ['Weighted work content', 'The average work, weighted by the volumes'],
+          ],
+          why: 'Standard work fixes the work, the skills matrix shows who can do what, a mixed-model line mixes variants and the weighted work content calculates with that.',
+        },
+        {
+          q: 'Demand in spring rises by 30%. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Work out the new takt from demand and available time',
+            'Divide work content by takt for the number of operators',
+            'Take the ready-made balance with standard work',
+            'Check in the skills matrix who can do which station',
+          ],
+          why: 'First the new takt, then the number of operators, then the balance and standard work for it and finally who can staff which station.',
         },
       ],
       situation: {
-        scene: 'You are at a maker of office coffee machines. Sales expects 30% more demand in spring. The production manager wants to hire two agency workers “to be safe”.',
-        ask: 'What do you ask before anyone is hired?',
-        model: 'What will the takt be at that extra 30%, and what is the work content? Then we know how many operators it really takes, maybe one, maybe two. Is that balance ready, with standard work per station? And who can work which station according to the skills matrix? New people are best put on the easiest stations, so experienced operators take over the hard ones.',
+        scene: 'You’re at a maker of office coffee machines. Sales expects 30% more demand in spring. The production manager therefore wants to hire two agency workers “to be safe”.',
+        ask: 'What do you ask before people are hired?',
+        model: 'What does takt become with that 30% extra, and what is the work content? Then we know how many operators it really takes, maybe one, maybe two. Is that balance already ready, with standard work per station? And who can do which station according to the skills matrix? You put new people on the easiest stations, so experienced operators can take over the hard ones.',
         rubric: [
           'Works out the number of operators from work content and new takt',
-          'Asks for a balance prepared in advance with standard work',
+          'Asks for a ready-made balance with standard work',
           'Brings in the skills matrix and the training time of new people',
         ],
       },
-      sayIt: 'Explain to a production manager in 60 seconds how you let a line’s staffing move with demand.',
+      sayIt: 'Explain to a production manager in 60 seconds how you let the staffing of a line move with demand.',
       terms: [
         { term: 'Standard work', def: 'The fixed order and time of the tasks at a station.' },
         { term: 'Skills matrix', def: 'An overview of which operator has mastered which stations.' },
         { term: 'Mixed-model line', def: 'A line where variants with different work content run mixed together.' },
-        { term: 'Weighted work content', def: 'The average work content, weighted by the volume of each variant.' },
+        { term: 'Weighted work content', def: 'The average work content, weighted by the volumes per variant.' },
         { term: 'Heijunka', def: 'Levelling: planning about the same mix and quantity each day.' },
       ],
     },

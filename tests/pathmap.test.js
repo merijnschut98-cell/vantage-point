@@ -12,7 +12,7 @@ const t = translator('nl');
 const withPassed = (ids, reviews = {}) => ({ ...defaultState(), courseReviews: reviews, courses: { ...defaultState().courses, eng: { ...defaultState().courses.eng, lessons: Object.fromEntries(ids.map((id, i) => [id, { passed: 10 + i }])) } } });
 
 test('pathModel: passed and owned stops, one next stop, hidden levels counted for the stub', () => {
-  const owned = Object.fromEntries([0, 1, 2, 3].map((i) => [`nl|eng.flow.takt#r${i}`, { box: 4, due: '2027-01-01' }]));
+  const owned = Object.fromEntries(Array.from({ length: META.questions['eng.flow.takt'] }, (_, i) => i).map((i) => [`nl|eng.flow.takt#r${i}`, { box: 4, due: '2027-01-01' }]));
   const m = pathModel(withPassed(['eng.flow.takt', 'eng.flow.balance'], owned), META, 'nl');
   const takt = m.topics[0];
   assert.deepEqual(takt.stops.map((s) => s.state), ['owned', 'passed', 'todo']);

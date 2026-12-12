@@ -13,17 +13,85 @@ export default {
           why: 'Het grootste deel van die tijd is wachten: in wachtrijen en in kleine voorraden tussen de stappen. Bewerken is vaak minder dan 1% van het totaal.',
         },
       ],
-      teach: [
-        'Takttijd (takt time) is het tempo dat de klant vraagt: beschikbare tijd gedeeld door de klantvraag. Het woord komt van het Duitse Takt, de maat in muziek.\n\nBeschikbare tijd is de dienst min geplande pauzes en overleg, maar niet min storingen: die verliezen moet de lijn zelf opvangen. Een dienst van 7,5 netto uur is 27.000 seconden. Bij een vraag van 450 stuks per dienst is de takt 60 seconden: elke minuut één goed product.',
-        'Takt hangt af van de vraag, niet van de machine. Bestelt de klant 20% minder, dan wordt de takt langer. Haalt verkoop een grote order binnen, dan wordt de takt korter en moet elk station meekomen.\n\nCyclustijd (cycle time) is wat de lijn echt doet: de tijd tussen twee goede producten van een station, of van het eind van de lijn. Je meet hem met een stopwatch, of leest hem af van de stukteller op de machine.',
-        'Ligt de cyclustijd boven de takt, dan loop je bij elk product verder achter en heb je overwerk, een extra dienst of een extra machine nodig.\n\nEngineers plannen de cyclustijd meestal op 85 tot 90% van de takt, zodat er ruimte is voor stops en uitval (scrap: producten die weg moeten). Bij een takt van 60 seconden ontwerp je de lijn dus op 51 tot 54 seconden, niet op 60.',
-        'Doorlooptijd (lead time) is de kalendertijd die één product erover doet van grondstof tot verzending, wachten meegerekend. Een onderdeel met 4 minuten bewerking heeft vaak 3 tot 10 dagen doorlooptijd, omdat het in buffers (kleine voorraden tussen twee stappen), in het magazijn en in wachtrijen staat.\n\nBewerken is dus vaak minder dan 1% van de doorlooptijd. Een lange doorlooptijd is bijna altijd een wachtprobleem, geen snelheidsprobleem van de machine.',
-        '“Cyclustijd” betekent voor iedereen iets anders: de machinecyclus (alleen de tijd dat de machine snijdt of beweegt), de cyclus van de operator, of de tijd tussen goede producten die de lijn verlaten. Vraag altijd welke.\n\nEen robotcyclus van 38 seconden kan nog steeds maar elke 45 seconden een goed product opleveren als je laden en afkeur (rejects: producten die de controle niet halen) meetelt. Scherpe vraag: “Is dat de machinecyclus, of de tijd tussen goede producten?”',
+      parts: [
+        {
+          id: 'takt',
+          title: 'Takt: het tempo van de klant',
+          teach: [
+            'Takttijd (takt time) is het tempo dat de klant vraagt: beschikbare tijd gedeeld door de klantvraag. Het woord komt van het Duitse Takt, de maat in muziek.\n\nBeschikbare tijd is de dienst min geplande pauzes en overleg, maar niet min storingen: die verliezen moet de lijn zelf opvangen. Bij een dienst van 7,5 netto uur (27.000 seconden) en een vraag van 450 stuks is de takt 60 seconden: elke minuut één goed product.',
+          ],
+          why: [
+            'De klant koopt in een eigen tempo en dat tempo kan de fabriek niet afdwingen. Door de beschikbare tijd door de vraag te delen, vertaal je dat tempo naar seconden per product.',
+          ],
+          simpler: [
+            'Denk aan de supermarktkassa op zaterdag. De rij bepaalt hoe snel er gescand moet worden, niet de scanner zelf. Wie dat tempo niet haalt, ziet de rij langer worden. De klanten stellen de maat, de kassa volgt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'demand',
+          title: 'Takt volgt de vraag',
+          teach: [
+            'Takt hangt af van de vraag, niet van de machine. Bestelt de klant 20% minder, dan wordt de takt langer. Haalt verkoop een grote order binnen, dan wordt de takt korter en moet elk station meekomen.\n\nBeschikbare tijd en vraag horen dus samen: verandert een van de twee, dan verandert de takt.',
+          ],
+          why: [
+            'De beschikbare tijd van een dienst ligt vast, het aantal klanten niet. Meer klanten in dezelfde tijd laten minder seconden per product over, minder klanten juist meer.',
+          ],
+          simpler: [
+            'Denk aan de bezorgers van de buurtpizzeria. Op rustige dinsdagen druppelen de bestellingen binnen en is er tijd genoeg. Op vrijdagavond stromen ze binnen en moet elke pizza sneller de deur uit. De bestellingen bepalen het tempo, niet de oven.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'cycle',
+          title: 'Cyclustijd tegenover takt',
+          teach: [
+            'Cyclustijd (cycle time) is wat de lijn echt doet: de tijd tussen twee goede producten van een station, of van het eind van de lijn. Je meet hem met een stopwatch, of leest hem af van de stukteller op de machine.\n\nLigt de cyclustijd boven de takt, dan loop je bij elk product verder achter en heb je overwerk, een extra dienst of een extra machine nodig.',
+            'Engineers plannen de cyclustijd meestal op 85 tot 90% van de takt, zodat er ruimte is voor stops en uitval (scrap: producten die weg moeten). Bij een takt van 60 seconden ontwerp je de lijn dus op 51 tot 54 seconden, niet op 60.',
+          ],
+          why: [
+            'Takt is wat de klant wil, cyclustijd wat de lijn kan. Is de lijn trager dan de wens, dan komt er bij elk product wat achterstand bij, en dat telt op.',
+            'Op papier loopt een lijn nooit zonder stops. Wie precies op de takt plant, heeft geen ruimte meer om een storing of een afgekeurd product op te vangen.',
+          ],
+          simpler: [
+            'Denk aan rondetijden op de atletiekbaan. Wie ronde na ronde langzamer loopt dan het tempo op het bord, raakt steeds verder achter de groep. Het gat groeit bij elke ronde. Alleen harder lopen of meer lopers inzetten dicht het.',
+            'Denk aan de reistijd naar het station. Wie precies op tijd vertrekt, mist de trein bij het minste of geringste: rood licht, lekke band. Wie wat marge neemt, staat nog steeds op het perron.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'lead',
+          title: 'Doorlooptijd: de wachttijd',
+          teach: [
+            'Doorlooptijd (lead time) is de kalendertijd die één product erover doet van grondstof tot verzending, wachten meegerekend. Een onderdeel met 4 minuten bewerking heeft vaak 3 tot 10 dagen doorlooptijd, omdat het in buffers (kleine voorraden tussen twee stappen), in het magazijn en in wachtrijen staat.\n\nBewerken is dus vaak minder dan 1% van de doorlooptijd. Een lange doorlooptijd is bijna altijd een wachtprobleem, geen snelheidsprobleem van de machine.',
+          ],
+          why: [
+            'Een product wordt maar even bewerkt en staat de rest van de tijd te wachten op de volgende stap. De kalender telt die wachttijd mee, de machinetijd niet.',
+          ],
+          simpler: [
+            'Denk aan pakketjes die langs sorteercentra en depots reizen. Ze worden maar even gescand en ingeladen, en liggen de rest van de reis te wachten tot de volgende wagen vertrekt. De reis duurt dagen, het werk aan het pakketje bijna niets.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'which',
+          title: 'Welke cyclustijd bedoel je?',
+          teach: [
+            '“Cyclustijd” betekent voor iedereen iets anders: de machinecyclus (alleen de tijd dat de machine snijdt of beweegt), de cyclus van de operator, of de tijd tussen goede producten die de lijn verlaten. Vraag altijd welke.\n\nEen robotcyclus van 38 seconden kan nog steeds maar elke 45 seconden een goed product opleveren als je laden, korte stops en afkeur (rejects: producten die de controle niet halen) meetelt. Scherpe vraag: “Is dat de machinecyclus, of de tijd tussen goede producten?”',
+          ],
+          why: [
+            'De machine telt alleen de tijd dat ze bezig is. Alles wat eromheen gebeurt, zoals laden of een stop, zit niet in dat getal maar kost wel tijd tussen twee goede producten.',
+          ],
+          simpler: [
+            'Denk aan printers die op de doos hoge paginasnelheden beloven. Dat is de snelheid van de papierdoorvoer. Met papier bijvullen, vastgelopen vellen en mislukte afdrukken komt er in de praktijk veel minder bruikbaars uit.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een verpakkingslijn moet 2.400 dozen per week leveren: 5 dagen, één dienst van 8 uur per dag. Geplande pauzes: 2 × 15 minuten, plus een startoverleg van 10 minuten.\n\nBeschikbare tijd per dag: 480 − 40 = 440 minuten = 26.400 seconden. Vraag per dag: 2.400 / 5 = 480 dozen. Takt = 26.400 / 480 = 55 seconden per doos.\n\nDe lijn maakt elke 52 seconden een doos: hij haalt het, maar met maar 3 seconden (zo’n 5%) marge, dus een paar storinkjes (een doos die vastloopt) per dienst en je loopt achter. De doorlooptijd is 3 dagen, omdat de dozen in het magazijn wachten.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een verpakkingslijn moet 2.400 dozen per week leveren: 5 dagen, één dienst van 8 uur per dag. Geplande pauzes: 2 × 15 minuten, plus een startoverleg van 10 minuten.\n\nBeschikbare tijd per dag: 480 − 40 = 440 minuten = 26.400 seconden. Vraag per dag: 2.400 / 5 = 480 dozen. Takt = 26.400 / 480 = 55 seconden per doos.\n\nDe lijn maakt elke 52 seconden een doos: hij haalt het, maar met maar 3 seconden (zo’n 5%) marge, dus een paar storinkjes (een doos die vastloopt) per dienst en je loopt achter. De doorlooptijd is 3 dagen, omdat de dozen in het magazijn wachten.',
-      },
       said: 'Wat engineers zeggen: “We draaien 52 seconden op een takt van 55, dus één slecht uur en we lopen de hele dag achter.”',
       recall: [
         {
@@ -50,6 +118,37 @@ export default {
           options: ['Het haalt de vraag niet zonder extra tijd of capaciteit', 'Het is snel genoeg: 10 seconden verschil valt binnen de normale marge', 'De takt moet naar 70 seconden', 'Het station is kapot'],
           answer: 'Het haalt de vraag niet zonder extra tijd of capaciteit',
           why: 'Cyclustijd boven takt betekent dat het station bij elk product 10 seconden verder achterloopt.',
+        },
+        {
+          q: 'Een machine heeft een machinecyclus van 30 seconden, maar de stukteller toont gemiddeld elke 36 seconden een goed product. Welke dingen kunnen dat verschil verklaren? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Laden en lossen van het product', 'Een kortere takt dan gisteren', 'Afgekeurde producten die niet meetellen', 'Een grotere klantvraag deze week', 'Korte stops tussen de cycli'],
+          answers: ['Laden en lossen van het product', 'Afgekeurde producten die niet meetellen', 'Korte stops tussen de cycli'],
+          why: 'De machinecyclus telt alleen het snijden of bewegen. Laden, afkeur en korte stops kosten tijd tussen twee goede producten. Takt en vraag veranderen de machine niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Takttijd', 'Het tempo dat de klant vraagt'],
+            ['Cyclustijd', 'De tijd tussen twee goede producten'],
+            ['Doorlooptijd', 'De kalendertijd van grondstof tot verzending'],
+            ['Buffer', 'Een kleine voorraad tussen twee stappen'],
+          ],
+          why: 'Takt komt van de klant, cyclustijd van de lijn, doorlooptijd telt het wachten mee en een buffer is een voorraadje tussen twee stappen.',
+        },
+        {
+          q: 'Je moet weten of een station de vraag haalt. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Vraag welke cyclustijd bedoeld wordt',
+            'Meet de tijd tussen twee goede producten',
+            'Reken de takt uit met vraag en netto tijd',
+            'Leg de twee naast elkaar',
+          ],
+          why: 'Eerst moet duidelijk zijn welke cyclustijd je bedoelt, dan meet je hem, dan bepaal je de takt en pas daarna vergelijk je ze.',
         },
       ],
       situation: {
@@ -83,17 +182,82 @@ export default {
           why: '160 / 60 = 2,7, naar boven afgerond 3. De meeste mensen gokken uit gewoonte 4.',
         },
       ],
-      teach: [
-        'Lijnbalancering (line balancing) verdeelt het werk aan één product over de stations van een lijn, zodat elk station net onder de takt zit. De werkinhoud is de som van alle taaktijden voor één product: op een assemblagelijn elke schroef, elke kabel en elke controle.\n\nMinimaal aantal stations = werkinhoud / takt, naar boven afgerond. 300 seconden werk bij een takt van 60 seconden vraagt minstens 5 stations.',
-        'Een lijn loopt op het tempo van zijn langzaamste station. Stations van 50, 30, 45 en 40 seconden geven een lijncyclus van 50 seconden.\n\nDe rest wacht elke cyclus: wachttijd (idle time) = 4 × 50 − 165 = 35 seconden per cyclus. Balansverlies = wachttijd / (stations × langzaamste cyclus) = 35 / 200 = 17,5%. Je betaalt 17,5% van de tijd van je operators om te wachten.',
-        'Eén traag station raakt iedereen. Zit het boven de takt, dan haalt de hele lijn de vraag niet, bouwt er WIP (onderhanden werk) op vóór het station en vallen de stations erna droog.\n\nSpreiding telt ook: een station dat gemiddeld 55 seconden doet bij een takt van 60, maar tussen 45 en 75 seconden schommelt, houdt de lijn regelmatig op. Het gemiddelde zegt niet genoeg; vraag naar de spreiding.',
-        'Oplossingen: werkelementen (kleine, losse taken) van het trage station naar stations met ruimte schuiven, een taak opsplitsen, een tweede operator, of automatiseren.\n\nDe montagevolgorde (precedence) beperkt wat kan schuiven: sommige taken moeten vóór andere, en je zet de schroef niet vóór de beugel. Engineers tekenen eerst een volgordediagram, hokjes met pijlen, voordat ze taken gaan schuiven.',
-        'Het standaardplaatje is een Yamazumi (Japans voor “opgestapeld”): een gestapelde balk per station, elk blokje één taak, met de taktlijn erdoorheen. In één oogopslag zie je welke balk uitsteekt.\n\nEen typische fout: balanceren op oude standaardtijden terwijl de echte tijden op de vloer anders zijn. Scherpe vraag: “Wanneer zijn deze taaktijden voor het laatst op de lijn gemeten, en door wie?”',
+      parts: [
+        {
+          id: 'stations',
+          title: 'Werk verdelen over stations',
+          teach: [
+            'Lijnbalancering (line balancing) verdeelt het werk aan één product over de stations van een lijn, zodat elk station net onder de takt zit. De werkinhoud is de som van alle taaktijden voor één product: op een assemblagelijn elke schroef, elke kabel en elke controle.\n\nMinimaal aantal stations = werkinhoud / takt, naar boven afgerond. 300 seconden werk bij een takt van 60 seconden vraagt minstens 5 stations.',
+          ],
+          why: [
+            'Elk station kan per product maar zoveel werk doen als in de takt past. Past er meer werk in dan één station aankan, dan moet het werk over meer stations worden verdeeld.',
+          ],
+          simpler: [
+            'Denk aan de estafette op de atletiekbaan. Het hele parcours wordt in even lange stukken verdeeld, zodat geen loper veel meer te doen heeft dan de rest. Kloppen de stukken, dan loopt het team vlot door.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'slowest',
+          title: 'Het langzaamste station telt',
+          teach: [
+            'Een lijn loopt op het tempo van zijn langzaamste station. Stations van 50, 30, 45 en 40 seconden geven een lijncyclus van 50 seconden.\n\nDe rest wacht elke cyclus. Dat wachten heet balansverlies (balance loss): het deel van de betaalde tijd dat operators niets kunnen doen. Hier wachten de andere stations samen 35 van de 200 seconden: ruim een zesde van de tijd van je operators.',
+          ],
+          why: [
+            'Een product kan pas naar het volgende station als het huidige klaar is. Het langzaamste station bepaalt dus hoe snel producten doorstromen, en de snellere stations wachten tot het klaar is.',
+          ],
+          simpler: [
+            'Denk aan de weg waar iedereen achter de trekker rijdt. Hoe krachtig de auto’s erachter ook zijn, de hele rij kruipt op het tempo van de trekker. Sneller rijden voor of achter de trekker haalt niets uit.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'spread',
+          title: 'Eén traag station raakt iedereen',
+          teach: [
+            'Eén traag station raakt iedereen. Zit het boven de takt, dan haalt de hele lijn de vraag niet, bouwt er WIP (onderhanden werk) op vóór het station en vallen de stations erna droog.\n\nSpreiding telt ook: een station dat gemiddeld 55 seconden doet bij een takt van 60, maar tussen 45 en 75 seconden schommelt, houdt de lijn regelmatig op. Het gemiddelde zegt niet genoeg: vraag naar de spreiding, verklein hem, of zet een buffer (kleine voorraad) achter het station.',
+          ],
+          why: [
+            'Elke trage cyclus laat de volgende stations even wachten. Die seconden haal je niet in met een snelle cyclus, want een station kan niet werken aan een product dat er nog niet is.',
+          ],
+          simpler: [
+            'Denk aan de bus die gemiddeld op tijd aankomt maar soms ruim te laat is. Wie moet overstappen, mist dan geregeld de aansluiting. Het gemiddelde klinkt prima, de uitschieters bepalen hoe de reis verloopt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shift',
+          title: 'Werk verschuiven en de volgorde',
+          teach: [
+            'Oplossingen: werkelementen (kleine, losse taken) van het trage station naar stations met ruimte schuiven, een taak opsplitsen, een tweede operator, of automatiseren.\n\nDe montagevolgorde (precedence) beperkt wat kan schuiven: sommige taken moeten vóór andere, en je zet de schroef niet vóór de beugel. Engineers tekenen eerst een volgordediagram, hokjes met pijlen, voordat ze taken gaan schuiven.',
+          ],
+          why: [
+            'Een taak is een los stukje werk. Haal je zo’n stukje bij een overvol station weg en leg je het bij een station met ruimte, dan daalt het eerste en vult het tweede. Maar sommige stukjes kunnen pas na andere.',
+          ],
+          simpler: [
+            'Denk aan verhuizers die dozen de trap op doorgeven. Heeft de ene verhuizer stapels klaarstaan terwijl de volgende wacht, dan leg je dozen om. Het werk blijft hetzelfde, het is alleen anders verdeeld.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'yamazumi',
+          title: 'De Yamazumi en verouderde tijden',
+          teach: [
+            'Het standaardplaatje is een Yamazumi (Japans voor “opgestapeld”): een gestapelde balk per station, elk blokje één taak, met de taktlijn erdoorheen. In één oogopslag zie je welke balk uitsteekt.\n\nEen typische fout: balanceren op oude standaardtijden terwijl de echte tijden op de vloer anders zijn. Scherpe vraag: “Wanneer zijn deze taaktijden voor het laatst op de lijn gemeten, en door wie?”',
+          ],
+          why: [
+            'Een balk per station zet alle tijden naast elkaar op dezelfde schaal. Klopt een taaktijd niet meer met de werkelijkheid, dan klopt de hele stapel niet, en alles wat je erop baseert ook niet.',
+          ],
+          simpler: [
+            'Denk aan torens van bouwblokken naast elkaar, met op de muur de taktstreep. Je ziet direct welke toren erboven uitsteekt. Maar kloppen de blokken niet met wat er echt gebouwd is, dan wijst de streep naar het verkeerde.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een assemblagelijn voor e-bike motoren met een takt van 72 seconden. Stations: 65, 80, 50 en 70 seconden, samen 265. Station 2 zit boven de takt, dus de lijncyclus is 80 seconden: 3.600 / 80 = 45 motoren per uur in plaats van de benodigde 50.\n\nMinimaal aantal stations: 265 / 72 = 3,7, dus 4 is genoeg. Schuif 12 seconden kabels leggen van station 2 naar station 3: 65, 68, 62, 70. Het langzaamste is nu 70 seconden, onder de takt: de lijn haalt de 50 motoren per uur en het wachten is veel korter geworden.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een assemblagelijn voor e-bike motoren met een takt van 72 seconden. Stations: 65, 80, 50 en 70 seconden, samen 265. Station 2 zit boven de takt, dus de lijncyclus is 80 seconden: 3.600 / 80 = 45 motoren per uur in plaats van de benodigde 50.\n\nMinimaal aantal stations: 265 / 72 = 3,7, dus 4 is genoeg. Schuif 12 seconden kabels leggen van station 2 naar station 3: 65, 68, 62, 70. Het langzaamste is nu 70 seconden, onder de takt. Balansverlies = (4 × 70 − 265) / 280 = 5,4%.',
-      },
       said: 'Wat engineers zeggen: “Station twee zit boven de takt, kijk maar naar de Yamazumi. Kunnen we het kabels leggen naar drie schuiven?”',
       recall: [
         {
@@ -104,11 +268,10 @@ export default {
           why: '420 / 50 = 8,4, naar boven afgerond 9.',
         },
         {
-          q: 'Een lijn heeft vier stations. Elk station doet per product: 40, 55, 50 en 35 seconden. Wat is het balansverlies, in procent?',
-          number: 18.2,
-          tolerance: 1,
-          unit: '%',
-          why: 'Wachttijd = 4 × 55 − 180 = 40 seconden; 40 / 220 = 18,2%.',
+          q: 'Een lijn heeft vier stations. Per product doen ze 40, 55, 50 en 35 seconden werk. Welk station bepaalt hoeveel producten de lijn per uur aflevert?',
+          options: ['Het station van 40 seconden', 'Het station van 55 seconden', 'Het station van 50 seconden', 'Het station van 35 seconden'],
+          answer: 'Het station van 55 seconden',
+          why: 'Een product kan pas verder als het langzaamste station klaar is. De andere stations wachten, en dat wachten heet balansverlies.',
         },
         {
           q: 'Een station doet gemiddeld 55 seconden bij een takt van 60, maar schommelt tussen 45 en 75 seconden. Wat volgt daaruit?',
@@ -121,6 +284,41 @@ export default {
           options: ['Volgorde: sommige taken moeten vóór andere gebeuren', 'De werkinhoud van het product groeit mee als je een taak verschuift', 'De takt van de lijn laat dat niet toe', 'Het balansverlies stijgt zodra je een taak verschuift'],
           answer: 'Volgorde: sommige taken moeten vóór andere gebeuren',
           why: 'De montagevolgorde bepaalt welke werkelementen kunnen schuiven.',
+        },
+        {
+          q: 'Een lijn is gebalanceerd op taaktijden die drie jaar geleden zijn vastgesteld. Op de vloer lijkt het werk nu langer te duren. Wat is de beste eerste stap?',
+          options: ['Een extra operator zetten bij het drukst lijkende station', 'De werkelijke duur van de taken op de vloer meten', 'De takt iets verlengen tot de lijn weer haalbaar voelt', 'Het volgordediagram opnieuw tekenen met de ploegleider'],
+          answer: 'De werkelijke duur van de taken op de vloer meten',
+          why: 'Een balans is zo goed als zijn taaktijden. Eerst weten wat de taken nu echt duren, dan pas verschuiven of mensen toevoegen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een station zit boven de takt. Welke maatregelen horen bij de oplossingen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een taak opsplitsen over twee stations',
+            'De takt verlengen tot het station hem haalt',
+            'Werkelementen naar een station met ruimte schuiven',
+            'Het snelste station nog sneller maken',
+            'Het trage station vaker laten stilstaan',
+          ],
+          answers: [
+            'Een taak opsplitsen over twee stations',
+            'Werkelementen naar een station met ruimte schuiven',
+          ],
+          why: 'Je verlaagt de last van het trage station door werk te verschuiven of op te splitsen. De takt komt van de klant, sneller maken waar geen knelpunt is levert niets op, en stilstaan verlaagt de output.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Lijnbalancering', 'Werk zo verdelen dat elk station onder de takt zit'],
+            ['Werkinhoud', 'De totale tijd van alle taken voor één product'],
+            ['Balansverlies', 'De tijd die operators wachten op het langzaamste station'],
+            ['Yamazumi', 'Gestapelde balken per station met de taktlijn'],
+          ],
+          why: 'Balanceren verdeelt het werk, de werkinhoud is de som van de taaktijden, balansverlies is het wachten en de Yamazumi laat het in beeld zien.',
         },
       ],
       situation: {
@@ -137,7 +335,7 @@ export default {
       terms: [
         { term: 'Lijnbalancering', def: 'Werkinhoud zo over stations verdelen dat elk net onder de takt zit.' },
         { term: 'Werkinhoud', def: 'De totale tijd van alle taken voor één product.' },
-        { term: 'Balansverlies', def: 'Wachttijd als aandeel van stations × langzaamste cyclus.' },
+        { term: 'Balansverlies', def: 'De tijd die operators wachten omdat het langzaamste station het tempo bepaalt.' },
         { term: 'Montagevolgorde', def: 'De verplichte volgorde van taken: wat vóór wat moet gebeuren.' },
         { term: 'Yamazumi', def: 'Gestapeld staafdiagram van het werk per station, met de taktlijn.' },
       ],
@@ -154,28 +352,93 @@ export default {
           why: 'Een taak waar veel werk achter hangt, blokkeert de rest als je hem laat plaatst. Dat is het idee achter het positionele gewicht.',
         },
       ],
-      teach: [
-        'Een volgordediagram (precedence diagram) tekent elk werkelement als een hokje met zijn taaktijd, en een pijl voor “moet vóór”. De beugel moet vastzitten voordat de motor erop kan; dat is een pijl van beugel naar motor.\n\nTaken zonder pijl ertussen mogen in elke volgorde, of op verschillende stations tegelijk. Hoe minder pijlen, hoe meer vrijheid je hebt om te balanceren.',
-        'Het positionele gewicht (positional weight) van een taak is zijn eigen tijd plus de tijd van alle taken die erna moeten komen. De RPW-methode (ranked positional weight) van Helgeson en Birnie, uit 1961 bij General Electric, gebruikt dat gewicht.\n\nSorteer de taken van zwaar naar licht. Vul station 1 met de zwaarste taken waarvan de voorgangers al geplaatst zijn, tot het vol is. Dan station 2. Het is een vuistregel: snel en meestal goed, maar niet gegarandeerd de beste verdeling.',
-        '“Vol” is niet de takt zelf. Je plant op een geplande cyclustijd (planned cycle time) van zo’n 85 tot 90% van de takt (het tempo dat de klant vraagt), zodat er ruimte is voor kleine stops.\n\nSpreiding telt mee: een taak die soms 10 en soms 25 seconden duurt, zet je niet op een station dat al tegen de grens zit. Zo’n station krijgt meer marge, of een kleine buffer erachter.',
-        'Volgorde is niet de enige grens. Een zonebeperking (zone constraint) zegt waar een taak moet gebeuren: werk aan de onderkant van een kast op het station met de kantelaar, of alle aanhaalmomenten op het station met de momentsleutel (een sleutel die op een ingestelde kracht stopt).\n\nOok veiligheid en de lengte van de lijn beperken wat kan. Een balans die alleen naar de pijlen kijkt, valt op de vloer vaak om.',
-        'De bekendste fout: een balans op papier die klopt, met taaktijden zonder lopen en pakken. Een operator die per product 4 meter loopt naar een rek, verliest al snel 3 tot 5 seconden.\n\nExperts verschillen over software: voor lijnen met tientallen taken loont een optimalisatieprogramma, voor een kleine lijn is een whiteboard met een Yamazumi (gestapelde balk per station) genoeg. Scherpe vraag: “Zitten loop- en paktijden in deze taaktijden?”',
+      parts: [
+        {
+          id: 'diagram',
+          title: 'Het volgordediagram',
+          teach: [
+            'Een volgordediagram (precedence diagram) tekent elk werkelement als een hokje met zijn taaktijd, en een pijl voor “moet vóór”. De beugel moet vastzitten voordat de motor erop kan; dat is een pijl van beugel naar motor.\n\nTaken zonder pijl ertussen mogen in elke volgorde, of op verschillende stations tegelijk. Hoe minder pijlen, hoe meer vrijheid je hebt om te balanceren.',
+          ],
+          why: [
+            'Sommige taken hebben het resultaat van een andere taak nodig. Een pijl legt vast welke taak klaar moet zijn voordat de volgende kan beginnen, zodat niemand een taak plant die nog niet kan.',
+          ],
+          simpler: [
+            'Denk aan woningbouw. De dakpannen kunnen pas op de dakbalken, en die pas op de muren. Zulke volgorde teken je met pijlen. Taken zonder pijl ertussen, zoals de tuinhekjes schilderen, doe je wanneer het uitkomt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rpw',
+          title: 'Positioneel gewicht en RPW',
+          teach: [
+            'Het positionele gewicht (positional weight) van een taak is zijn eigen tijd plus de tijd van alle taken die erna moeten komen. De RPW-methode (ranked positional weight) van Helgeson en Birnie, uit 1961, gebruikt dat gewicht.\n\nSorteer de taken van zwaar naar licht. Vul station 1 met de zwaarste taken waarvan de voorgangers al geplaatst zijn, tot het vol is. Dan station 2. Het is een vuistregel: snel en meestal goed, maar niet gegarandeerd de beste verdeling.',
+          ],
+          why: [
+            'Een taak met veel werk erachter houdt dat werk tegen zolang de taak niet klaar is. Zet je de taak vroeg, dan blijft er later ruimte over voor losse taken die flexibel kunnen schuiven.',
+          ],
+          simpler: [
+            'Denk aan de kofferbak laden voor de vakantie. Wie de grote koffers vroeg inlaadt, houdt ruimte over voor de losse tassen. Begin je met de kleine spullen, dan past het grote niet meer. Hetzelfde idee: het zwaarste werk gaat vooraan.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'planned',
+          title: 'Plannen met marge',
+          teach: [
+            '“Vol” is niet de takt zelf. Je plant op een geplande cyclustijd (planned cycle time) van zo’n 85 tot 90% van de takt (het tempo dat de klant vraagt), zodat er ruimte is voor kleine stops.\n\nSpreiding telt mee: een taak die soms 10 en soms 25 seconden duurt, zet je niet op een station dat al tegen de grens zit. Zo’n station krijgt meer marge, of een kleine buffer erachter.',
+          ],
+          why: [
+            'Elk station heeft soms een langere cyclus door een stop of een trage taak. Staat het altijd tot de rand vol, dan kan het die schommelingen niet opvangen en loopt de hele lijn vast.',
+          ],
+          simpler: [
+            'Denk aan de agenda met afspraken die strak op elkaar aansluiten. Loopt de ene afspraak uit, dan schuift de hele dag op. Wie wat lucht tussen afspraken laat, vangt dat op en blijft op schema.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'zones',
+          title: 'Zones en andere grenzen',
+          teach: [
+            'Volgorde is niet de enige grens. Een zonebeperking (zone constraint) zegt waar een taak moet gebeuren: werk aan de onderkant van een kast op het station met de kantelaar, of alle aanhaalmomenten op het station met de momentsleutel (een sleutel die op een ingestelde kracht stopt).\n\nOok veiligheid en de lengte van de lijn beperken wat kan. Een balans die alleen naar de pijlen kijkt, valt op de vloer vaak om.',
+          ],
+          why: [
+            'Sommige taken hebben iets nodig dat maar op één plek staat: een kantelaar, een momentsleutel of veilige ruimte. Zo’n taak kan alleen daar gebeuren, hoeveel tijd er elders ook over is.',
+          ],
+          simpler: [
+            'Denk aan keukenlades. De pannen horen bij het fornuis, de messen bij de snijplank. Hoe vrij je ook plant, bepaalde klussen kunnen alleen op de plek waar het gereedschap ligt.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'walk',
+          title: 'Lopen, pakken en software',
+          teach: [
+            'De bekendste fout: een balans op papier die klopt, met taaktijden zonder lopen en pakken. Een operator die per product 4 meter loopt naar een rek, verliest al snel 3 tot 5 seconden.\n\nExperts verschillen over software: voor lijnen met tientallen taken loont een optimalisatieprogramma, voor een kleine lijn is een whiteboard met een Yamazumi (gestapelde balk per station) genoeg. Scherpe vraag: “Zitten loop- en paktijden in deze taaktijden?”',
+          ],
+          why: [
+            'De stopwatch meet het werk met de handen. Lopen en pakken gebeuren tussen twee taken in en blijven vaak buiten de meting, terwijl ze wel seconden kosten bij elk product.',
+          ],
+          simpler: [
+            'Denk aan de wasmachine in de kelder. Het programma duurt maar zo lang als de trommel draait, maar de trap af en weer op kost ook tijd. In de planning staat alleen het programma, dus de dag lijkt ruimer dan ze is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een kleine montage met zes taken en een geplande cyclustijd van 50 seconden per station. A 20 s (eerst); B 25 s en C 15 s (allebei na A); D 30 s (na B); E 20 s (na C); F 25 s (na D en E). Werkinhoud 135 s, dus minstens 135 / 50 = 2,7, afgerond 3 stations.\n\nGewichten: F = 25. A = alles = 135. B = 25 + 30 + 25 = 80. C = 15 + 20 + 25 = 60.',
+            ask: 'Wat zijn de gewichten van D en E? Vul daarna de stations op volgorde van gewicht, met maximaal 50 seconden per station.',
+            reveal: 'D = 30 + 25 = 55, E = 20 + 25 = 45. Volgorde: A, B, C, D, E, F.\n\nStation 1: A + B = 45 s (C erbij wordt 60, te veel). Station 2: C + D = 45 s (E erbij wordt 65). Station 3: E + F = 45 s. Drie stations van 45 seconden: de lijn draait op 45 s, nul balansverlies, en 5 seconden marge per station.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kleine montage met zes taken en een geplande cyclustijd van 50 seconden per station. A 20 s (eerst); B 25 s en C 15 s (allebei na A); D 30 s (na B); E 20 s (na C); F 25 s (na D en E). Werkinhoud 135 s, dus minstens 135 / 50 = 2,7, afgerond 3 stations.\n\nGewichten: F = 25. A = alles = 135. B = 25 + 30 + 25 = 80. C = 15 + 20 + 25 = 60.',
-        ask: 'Wat zijn de gewichten van D en E? Vul daarna de stations op volgorde van gewicht, met maximaal 50 seconden per station.',
-        reveal: 'D = 30 + 25 = 55, E = 20 + 25 = 45. Volgorde: A, B, C, D, E, F.\n\nStation 1: A + B = 45 s (C erbij wordt 60, te veel). Station 2: C + D = 45 s (E erbij wordt 65). Station 3: E + F = 45 s. Drie stations van 45 seconden: de lijn draait op 45 s, nul balansverlies, en 5 seconden marge per station.',
-      },
       said: 'Wat engineers zeggen: “Op papier hebben we nul balansverlies, maar station drie loopt elke cyclus naar het rek. Die meter lopen staat nergens in.”',
       recall: [
         {
-          q: 'Taak C duurt 15 seconden. Na C moet taak E (20 seconden) komen, en daarna taak F (25 seconden). Verder volgt er niets. Wat is het positionele gewicht van C, in seconden?',
-          number: 60,
+          q: 'Taak G duurt 18 seconden. Na G moeten taak H (22 seconden) en daarna taak J (14 seconden) komen. Verder volgt er niets. Wat is het positionele gewicht van G, in seconden?',
+          number: 54,
           tolerance: 1,
           unit: 's',
           hint: 'Tel de eigen tijd op bij alle taken die erna moeten komen.',
-          why: 'Gewicht = eigen tijd + alle taken erna = 15 + 20 + 25 = 60 seconden.',
+          why: 'Gewicht = eigen tijd + alle taken erna = 18 + 22 + 14 = 54 seconden.',
         },
         {
           q: 'Waarom plaats je bij de RPW-methode taken met een hoog positioneel gewicht als eerste?',
@@ -194,6 +457,43 @@ export default {
           options: ['Loop- en paktijd meten en in de balans opnemen', 'Niets: 4 seconden marge vangt dat beetje lopen wel op', 'De takt van de hele lijn verlengen', 'Een robot op dit station laten offreren'],
           answer: 'Loop- en paktijd meten en in de balans opnemen',
           why: '6 meter heen en terug kost al snel meer dan 4 seconden. Eerst de echte tijd, dan pas beslissen.',
+        },
+        {
+          q: 'Op een volgordediagram loopt tussen taak D en taak E geen pijl. Wat betekent dat?',
+          options: ['D moet vóór E gebeuren, anders past het niet', 'D en E mogen in elke volgorde of tegelijk gebeuren', 'D en E moeten op hetzelfde station worden gedaan', 'D en E mogen niet direct naast elkaar op de lijn'],
+          answer: 'D en E mogen in elke volgorde of tegelijk gebeuren',
+          why: 'Een pijl betekent “moet vóór”. Zonder pijl is er geen volgorde afgesproken, dus de taken kunnen op elk moment of op verschillende stations tegelijk.',
+        },
+        {
+          q: 'Een balans die alleen naar de pijlen kijkt, valt op de vloer vaak om. Welke andere grenzen horen erbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'De pauzetijden van de operators', 'Veiligheid van taken die naast elkaar gebeuren', 'Het aantal operators dat de lijn graag wil', 'De lengte van de lijn'],
+          answers: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'Veiligheid van taken die naast elkaar gebeuren', 'De lengte van de lijn'],
+          why: 'Naast volgorde zijn er zones (waar een taak moet gebeuren), veiligheid en de lengte van de lijn. Pauzes zitten al in de beschikbare tijd en het aantal operators volgt uit de balans, niet andersom.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je vult de stations van een nieuwe lijn met de RPW-methode. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Bereken het positionele gewicht van elke taak',
+            'Sorteer de taken van zwaar naar licht',
+            'Vul station 1 met de zwaarste taken waarvan de voorgangers al staan',
+            'Ga naar station 2 zodra station 1 vol is',
+          ],
+          why: 'Eerst het gewicht van elke taak, dan sorteren, dan station 1 vullen en pas daarna door naar station 2.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Volgordediagram', 'Hokjes met taken en pijlen voor wat vóór wat moet'],
+            ['Positioneel gewicht', 'Eigen taaktijd plus de taken die erna komen'],
+            ['RPW-methode', 'Taken op gewicht sorteren en zo stations vullen'],
+            ['Zonebeperking', 'Een grens op waar een taak mag gebeuren'],
+          ],
+          why: 'Het diagram toont de volgorde, het gewicht telt het werk erachter, de RPW-methode gebruikt dat gewicht en een zonebeperking legt de plek vast.',
         },
       ],
       situation: {
@@ -227,28 +527,91 @@ export default {
           why: '300 / 50 = 6. Bij een takt van 60 seconden was het 300 / 60 = 5.',
         },
       ],
-      teach: [
-        'Als de vraag verandert, verandert de takt, en dan moet de lijn mee. Op een handmatige lijn waar elke operator één station bemant, geldt: aantal operators = werkinhoud / takt, naar boven afgerond.\n\nVoorbeeld: 300 seconden werk per product. Bij een takt van 55 seconden is dat 300 / 55 = 5,5, dus 6 mensen. Zakt de vraag tot een takt van 75 seconden, dan is het 300 / 75 = 4. Vul je stations tot een geplande cyclustijd onder de takt, deel dan door die tijd.',
-        'Goede fabrieken balanceren vooraf voor drie of vier vraagniveaus: een lijn met 4, 5 of 6 operators. Elk niveau heeft zijn eigen standaardwerk (standard work): de vastgelegde volgorde en tijd van de taken per station.\n\nDaar heb je mensen voor nodig die meerdere stations kunnen. Een skillsmatrix (skills matrix) laat per operator zien welke stations iemand beheerst. Wie op één station vastzit, maakt elke herbalancering lastig.',
-        'Op een mixed-model lijn rijden varianten met verschillende werkinhoud door elkaar. Je balanceert dan op de gewogen werkinhoud: het gemiddelde, gewogen naar de aantallen. 70% van 200 seconden plus 30% van 300 seconden is 230 seconden.\n\nMaar komen er vijf zware varianten achter elkaar, dan zit een station vijf keer boven de takt en loopt de achterstand op. Een goede volgorde, zwaar en licht om en om, houdt de lijn in de maat. Meer daarover in Lijnen en automatisering.',
-        'Wat de manager weegt: balansverlies is geld. Met 6 operators en 10% balansverlies betaal je 0,6 fte om te wachten (fte: één voltijdbaan).\n\nKomt de berekening uit op 5,2 mensen, dan kies je tussen 6 mensen met wachttijd, of 5 met overwerk en een betere balans. Overwerk kost een toeslag die per cao verschilt; vraag HR naar het eigen getal voordat je rekent.',
-        'Experts verschillen over hoe je met schommelende vraag omgaat. Lean zegt: egaliseer de vraag eerst met heijunka (egaliseren: elke dag ongeveer dezelfde mix en hoeveelheid plannen), zodat de lijn niet elke week om hoeft. Finance wil zo weinig mogelijk mensen per stuk.\n\nDe valkuil: pas bemensen als de achterstand er al is, met uitzendkrachten die de stations niet kennen. Scherpe vraag: “Bij welk vraagniveau gaan we van 5 naar 6 mensen, en ligt die balans al klaar?”',
+      parts: [
+        {
+          id: 'operators',
+          title: 'Operators volgen de takt',
+          teach: [
+            'Als de vraag verandert, verandert de takt, en dan moet de lijn mee. Op een handmatige lijn waar elke operator één station bemant, geldt: aantal operators = werkinhoud / takt, naar boven afgerond.\n\nVoorbeeld: 300 seconden werk per product. Bij een takt van 55 seconden is dat 300 / 55 = 5,5, dus 6 mensen. Zakt de vraag tot een takt van 75 seconden, dan is het 300 / 75 = 4. Vul je stations tot een geplande cyclustijd onder de takt, deel dan door die tijd.',
+          ],
+          why: [
+            'Elk open station vraagt één operator en kan per product maar zoveel werk doen als in de takt past. Meer werk per product of een kortere takt vraagt dus meer stations, en dus meer mensen.',
+          ],
+          simpler: [
+            'Denk aan het zwembad met banenzwemmen. Elke open baan heeft toezicht nodig. Komen er meer zwemmers, dan gaan er meer banen open en is er meer personeel nodig. Bij weinig zwemmers gaan banen dicht.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'levels',
+          title: 'Balansen per vraagniveau',
+          teach: [
+            'Goede fabrieken balanceren vooraf voor drie of vier vraagniveaus: een lijn met 4, 5 of 6 operators. Elk niveau heeft zijn eigen standaardwerk (standard work): de vastgelegde volgorde en tijd van de taken per station.\n\nDaar heb je mensen voor nodig die meerdere stations kunnen. Een skillsmatrix (skills matrix) laat per operator zien welke stations iemand beheerst. Wie op één station vastzit, maakt elke herbalancering lastig.',
+          ],
+          why: [
+            'Een nieuwe balans uitwerken kost dagen en de vraag wacht niet. Ligt de balans al klaar en weet iedereen wat te doen, dan schakel je om zonder te zoeken wie wat kan.',
+          ],
+          simpler: [
+            'Denk aan kleren klaarleggen voor verschillende weertypen: zonnig, regenachtig, ijskoud. ’s Ochtends kies je in seconden en hoef je niet te zoeken. Alles ligt op vaste plekken in de kast.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'mixed',
+          title: 'Varianten door elkaar',
+          teach: [
+            'Op een mixed-model lijn rijden varianten met verschillende werkinhoud door elkaar. Je balanceert dan op de gewogen werkinhoud: het gemiddelde, gewogen naar de aantallen. 70% van 200 seconden plus 30% van 300 seconden is 230 seconden.\n\nMaar komen er vijf zware varianten achter elkaar, dan zit een station vijf keer boven de takt en loopt de achterstand op. Een goede volgorde, zwaar en licht om en om, houdt de lijn in de maat.',
+          ],
+          why: [
+            'Een zware variant vraagt langer op elk station. Een lichte variant erna geeft ruimte om in te halen, maar meer zware achter elkaar laten die ruimte niet toe, dus de achterstand groeit.',
+          ],
+          simpler: [
+            'Denk aan fietsen door heuvelachtig gebied. Komen er achter elkaar steile stukken, dan zijn de benen leeg en loop je uit. Wisselen steile en vlakke stukken elkaar af, dan herstel je tussendoor en hou je het vol.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'money',
+          title: 'Wat wachttijd kost',
+          teach: [
+            'Wat de manager weegt: balansverlies is geld. Met 6 operators en 10% balansverlies betaal je 0,6 fte om te wachten (fte: één voltijdbaan).\n\nKomt de berekening uit op 5,2 mensen, dan kies je tussen 6 mensen met wachttijd, of 5 met overwerk en een betere balans. Overwerk kost een toeslag die per cao verschilt; vraag HR naar het eigen getal voordat je rekent.',
+          ],
+          why: [
+            'Een bemand station kost loon per uur, ook als er even niets te doen is. Wachttijd is dus loon zonder output, en overwerk moet je tegen dat verlies afwegen.',
+          ],
+          simpler: [
+            'Denk aan het sportschoolabonnement dat je betaalt maar niet gebruikt. De maandelijkse rekening loopt gewoon door, of je nu traint of niet. Zo loopt het loon van wachtende operators ook door, zonder dat er iets uitkomt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'plan',
+          title: 'Heijunka en de valkuil',
+          teach: [
+            'Experts verschillen over hoe je met schommelende vraag omgaat. Lean zegt: egaliseer de vraag eerst met heijunka (egaliseren: elke dag ongeveer dezelfde mix en hoeveelheid plannen), zodat de lijn niet elke week om hoeft. Finance wil zo weinig mogelijk mensen per stuk.\n\nDe valkuil: pas bemensen als de achterstand er al is, met uitzendkrachten die de stations niet kennen. Scherpe vraag: “Bij welk vraagniveau gaan we van 5 naar 6 mensen, en ligt die balans al klaar?”',
+          ],
+          why: [
+            'Schommelt de vraag van dag tot dag, dan moet de bezetting steeds meeschommelen. Egaliseren vlakt de vraag af, zodat dezelfde bezetting en balans langer blijven passen.',
+          ],
+          simpler: [
+            'Denk aan studeren voor tentamens. Wie dagelijks wat leert, houdt elke avond hetzelfde ritme aan. Wie alles opspaart tot de nacht ervoor, moet ineens veel meer uren draaien. Gelijkmatige belasting is voor iedereen het makkelijkst.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een lijn heeft 240 seconden werk per product. Er zijn drie vraagscenario’s met een takt van 60, 50 en 40 seconden; de lijn wordt telkens op de takt zelf gebalanceerd.\n\nBij een takt van 60: 240 / 60 = 4 operators.',
+            ask: 'Hoeveel operators heb je bij een takt van 50 en bij 40 seconden? En wat zegt dat over de balans bij 50?',
+            reveal: 'Bij 50: 240 / 50 = 4,8, dus 5 operators. De vijfde is maar voor een deel bezet, dus daar zit wat wachttijd. Bij 40: 240 / 40 = 6 operators.\n\nDrie balansen, drie keer standaardwerk, en een skillsmatrix die laat zien wie welk station kan.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn heeft 240 seconden werk per product en 27.000 seconden netto beschikbare tijd per dienst (7,5 uur). Neem aan dat je balanceert op de takt zelf. Drie vraagscenario’s: 450, 540 en 675 stuks per dienst.\n\nBij 450: takt = 27.000 / 450 = 60 seconden; 240 / 60 = 4 operators.',
-        ask: 'Wat zijn de takt en het aantal operators bij 540 en bij 675 stuks per dienst? En wat is het balansverlies bij 540?',
-        reveal: 'Bij 540: takt = 27.000 / 540 = 50 seconden; 240 / 50 = 4,8, dus 5 operators. Balansverlies = (5 × 50 − 240) / (5 × 50) = 10 / 250 = 4%.\n\nBij 675: takt = 27.000 / 675 = 40 seconden; 240 / 40 = 6 operators. Drie balansen, drie keer standaardwerk, en een skillsmatrix die laat zien wie welk station kan.',
-      },
       said: 'Wat engineers zeggen: “We hebben de vijfmansbalans al klaarliggen. Als de vraag in maart aantrekt, schakelen we binnen een dag om.”',
       recall: [
         {
-          q: 'De werkinhoud is 330 seconden per product en de takt is 60 seconden. Je vult elk station tot een geplande cyclustijd van 90% van de takt. Hoeveel operators heb je minimaal nodig, op een handmatige lijn waar elke operator één station bemant?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'operators',
-          hint: 'Reken eerst de geplande cyclustijd per station uit. Een halve operator bestaat niet.',
-          why: 'Geplande cyclustijd = 0,9 × 60 = 54 seconden; 330 / 54 = 6,1; naar boven afgerond zijn dat 7 operators.',
+          q: 'De werkinhoud is 330 seconden per product en de takt is 60 seconden. Je vult elk station tot 90% van de takt. Waarom heb je meer operators nodig dan 330 gedeeld door 60 aangeeft?',
+          options: ['Operators werken trager naarmate de dienst vordert', 'De werkinhoud groeit zodra je marge inbouwt', 'Elk station neemt minder dan de takt, dus het werk past over meer stations', 'De takt wordt korter zodra je de stations gaat vullen'],
+          answer: 'Elk station neemt minder dan de takt, dus het werk past over meer stations',
+          why: 'Bij 90% van de takt past op elk station minder werk. Hetzelfde werk verdeelt zich dus over meer stations, en elk station heeft een operator nodig.',
         },
         {
           q: 'Eén lijn bouwt de varianten A (200 seconden werk) en B (300 seconden) door elkaar. Voor de bezetting balanceer je op de gewogen werkinhoud. Wat heb je nodig om die te wegen?',
@@ -267,6 +630,42 @@ export default {
           options: ['Dezelfde bemensing houden en met de vrije uren voorraad gaan opbouwen', 'De lijn sneller laten draaien dan de takt', 'Overschakelen naar een vooraf gemaakte balans met minder operators', 'Een station automatiseren om mensen te sparen'],
           answer: 'Overschakelen naar een vooraf gemaakte balans met minder operators',
           why: 'Een langere takt vraagt minder mensen. Met een klaarliggende balans en standaardwerk is dat snel en zonder gedoe.',
+        },
+        {
+          q: 'Een berekening geeft 5,2 operators voor een lijn. Welke keuze heeft de manager in de praktijk?',
+          options: ['Zes mensen met wachttijd, of vijf met overwerk en een betere balans', 'Vijf mensen en de achterstand laten oplopen zonder maatregel', 'Vijf en een beetje mensen, want operators kun je delen', 'Zes mensen met een nieuwe takt van 52 seconden'],
+          answer: 'Zes mensen met wachttijd, of vijf met overwerk en een betere balans',
+          why: 'Je kunt geen deel van een operator aannemen. Zes geeft wachttijd, vijf geeft overwerk of een betere balans nodig, en die twee weeg je tegen elkaar af.',
+        },
+        {
+          q: 'De verkoop piekt elke maand en de lijn moet steeds van bezetting wisselen. Wat doet heijunka daaraan?',
+          options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag: elke dag ongeveer dezelfde mix en hoeveelheid'],
+          answer: 'Het egaliseert de vraag: elke dag ongeveer dezelfde mix en hoeveelheid',
+          why: 'Heijunka plant de vraag gelijkmatig over de dagen. Dan blijft dezelfde bezetting en balans langer passen en hoeft de lijn niet elke week om.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Standaardwerk', 'De vastgelegde volgorde en tijd van taken op een station'],
+            ['Skillsmatrix', 'Overzicht van welke operator welke stations beheerst'],
+            ['Mixed-model lijn', 'Een lijn waar varianten door elkaar rijden'],
+            ['Gewogen werkinhoud', 'Het gemiddelde werk, gewogen naar de aantallen'],
+          ],
+          why: 'Standaardwerk legt het werk vast, de skillsmatrix toont wie wat kan, een mixed-model lijn mengt varianten en de gewogen werkinhoud rekent daarmee.',
+        },
+        {
+          q: 'De vraag in het voorjaar stijgt met 30%. Zet de stappen in een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Bereken de nieuwe takt uit vraag en beschikbare tijd',
+            'Deel de werkinhoud door de takt voor het aantal operators',
+            'Pak de klaarliggende balans met standaardwerk',
+            'Check in de skillsmatrix wie welk station kan',
+          ],
+          why: 'Eerst de nieuwe takt, dan het aantal operators, dan de balans en het standaardwerk daarvoor en tot slot wie welk station kan bemannen.',
         },
       ],
       situation: {

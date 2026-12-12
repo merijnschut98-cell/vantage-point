@@ -3299,6 +3299,34 @@
       "fair",
       "maasveld",
       "cargo"
+    ],
+    "eng.flow.takt": [
+      "takt",
+      "demand",
+      "cycle",
+      "lead",
+      "which"
+    ],
+    "eng.flow.balance": [
+      "stations",
+      "slowest",
+      "spread",
+      "shift",
+      "yamazumi"
+    ],
+    "eng.flow.precedence": [
+      "diagram",
+      "rpw",
+      "planned",
+      "zones",
+      "walk"
+    ],
+    "eng.flow.staffing": [
+      "operators",
+      "levels",
+      "mixed",
+      "money",
+      "plan"
     ]
   }
 }

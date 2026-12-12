@@ -12,7 +12,9 @@ const { pickWhy } = await import('../src/ui/coursehome.js');
 const { courseTodayPick } = await import('../src/core/course.js');
 
 const t = translator('nl');
-const FLOW = MODULES.find((m) => m.id === 'eng.flow');
+// eng.flow is split now, so the tests that need an unsplit module use it without its parts
+const FLOW = (({ parts, ...rest }) => rest)(MODULES.find((m) => m.id === 'eng.flow'));
+const UNSPLIT = MODULES.map((m) => (m.id === 'eng.flow' ? FLOW : m));
 const IDS = ['a', 'b', 'c', 'd', 'e', 'f'];
 // the real module with its first lesson split into six
 const META = { ...FLOW, parts: { 'eng.flow.takt': IDS } };
@@ -61,7 +63,7 @@ test('the Today card names the part to resume, and a fresh split lesson says how
   assert.deepEqual(fresh.part, { index: 0, total: 6, partId: 'a', resume: false });
   assert.match(pickWhy(t, 'nl', fresh, META, modules), /6 microlessen/);
   // a pick with no part reads as before
-  const plain = courseTodayPick(stateWith({}), 'eng', 'nl', '2026-12-10', MODULES);
+  const plain = courseTodayPick(stateWith({}), 'eng', 'nl', '2026-12-10', UNSPLIT);
   assert.equal(plain.part, undefined);
-  assert.ok(!/microles/i.test(pickWhy(t, 'nl', plain, FLOW, MODULES)));
+  assert.ok(!/microles/i.test(pickWhy(t, 'nl', plain, FLOW, UNSPLIT)));
 });
