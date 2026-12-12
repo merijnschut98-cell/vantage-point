@@ -1019,28 +1019,105 @@ export default {
       title: 'Feedback that lands',
       pre: [
         {
-          q: 'A senior client manager kept checking his phone during your workshop, and the team noticed. When is the best moment to give feedback?',
+          q: 'A senior client manager kept checking their phone during your workshop, and the team noticed. When is the best moment to give feedback?',
           options: [
             'Right then, in front of the group, while it is fresh',
             'At the next steering committee, where the sponsor is present',
-            'Don’t: he’s the client, and it isn’t your place',
-            'Soon after, one-on-one, after asking if he’s open to it',
+            'Don’t: they’re the client, and it isn’t your place',
+            'Soon after, one-on-one, after asking if they’re open to it',
           ],
-          answer: 'Soon after, one-on-one, after asking if he’s open to it',
+          answer: 'Soon after, one-on-one, after asking if they’re open to it',
           why: 'Private, soon, and with permission: the three things that make upward feedback hearable.',
         },
       ],
-      teach: [
-        'SBI is a feedback structure from the Center for Creative Leadership: Situation, Behaviour, Impact.\n\nSituation: when and where. Behaviour: observable behaviour, meaning what a camera would have recorded, without interpretation. Impact: the effect on you, the team or the result.\n\nThen a question. “In yesterday’s workshop (S), you were on your phone for most of the second hour (B). Two operators stopped talking because they thought it was already decided (I). What was going on?”',
-        'Behaviour, not character. “You interrupted Ans twice” is feedback; “you’re dominant” is a label people defend against. Tie the impact to something they care about: their goal, their team, the project they sponsor.\n\nOne point per conversation; three at once turns feedback into a performance review. Many trainers now advise against the feedback sandwich, criticism tucked between two compliments: people learn to brace at every compliment and miss the message.',
-        'Timing. As soon as you can, in private, when you’re both calm: within a day or two. Not right before he presents.\n\nPositive feedback works the same way and should come more often. Specific praise, like “opening with the outage numbers got the crews listening”, builds the credit you need for the harder message. Vague praise (“good job”) builds nothing, because nobody knows what to repeat.',
-        'Upward feedback is feedback to someone above you in rank or power, such as a senior client. Ask permission: “Can I share an observation from this morning?” Make it about the shared goal, keep it small, use “I noticed”.\n\nThen ask and listen. If he pushes back, don’t argue the facts a second time; ask what he saw. When it lands you hear “Hm. Fair.” When it doesn’t, he changes the subject: leave it for today.',
-        'Receiving it. Say thanks, ask for an example, don’t defend on the spot: “Can you give me an example, so I know what to change?” Come back later with what you did with it.\n\nFeedforward, Marshall Goldsmith’s term, looks ahead instead of back: ask for one or two suggestions for next time. A sharp question after any workshop: “What is one thing I should do differently next session?” It is easier to answer honestly than “How did I do?”',
+      parts: [
+        {
+          id: 'sbi',
+          title: 'Situation, behaviour, impact',
+          teach: [
+            'SBI is a feedback structure from the Center for Creative Leadership: Situation, Behaviour, Impact.\n\nSituation: when and where. Behaviour: observable behaviour, meaning what a camera would have recorded, without interpretation. Impact: the effect on you, the team or the result.\n\nThen a question. “In yesterday’s workshop (S), you were on your phone for most of the second hour (B). Two operators stopped talking because they thought it was already decided (I). What was going on?”',
+          ],
+          why: [
+            'Both sides can check an observation, but not a judgement. Someone who hears a fact can hardly call it untrue, and someone who hears the effect sees why it matters. The question afterwards turns it into a conversation.',
+          ],
+          simpler: [
+            'Think of a security camera that records who walks where. The footage shows what happened, without opinion. After that you only say what the effect was and ask what the other person saw.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'behaviour',
+          title: 'Behaviour, not character',
+          teach: [
+            'Behaviour, not character. “You interrupted Ans twice” is feedback; “you’re dominant” is a label people defend against. Tie the impact to something they care about: their goal, their team, the project they sponsor.\n\nOne point per conversation; three at once turns feedback into a performance review. Many trainers now advise against the feedback sandwich, criticism tucked between two compliments: people learn to brace at every compliment and miss the message.',
+          ],
+          why: [
+            'A label is about who someone is, and people defend themselves against that. Behaviour is about what someone did, and that can change. More points at once feel like a verdict on the whole person.',
+          ],
+          simpler: [
+            'Think of a family doctor who says: “Your blood pressure is high”, and not: “You are a stressed person.” A measured fact can be dealt with. A label provokes resistance.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'timing',
+          title: 'The right moment',
+          teach: [
+            'Timing. As soon as you can, in private, when you’re both calm: within a day or two. Not right before they present.\n\nPositive feedback works the same way and should come more often. Specific praise, like “opening with the outage numbers got the crews listening”, builds the credit you need for the harder message. Vague praise (“good job”) builds nothing, because nobody knows what to repeat.',
+          ],
+          why: [
+            'What is fresh, the other still remembers, and two calm people can listen. Just before a presentation the head is full of something else. A specific compliment says what to repeat; a vague one leaves that open.',
+          ],
+          simpler: [
+            'Think of a stain on a shirt. Dab it straight away and it comes out easily. When the stain has dried, the work is bigger and the chance smaller.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'up',
+          title: 'Feedback upwards',
+          teach: [
+            'Upward feedback is feedback to someone above you in rank or power, such as a senior client. Ask permission: “Can I share an observation from this morning?” Make it about the shared goal, keep it small, use “I noticed”.\n\nThen ask and listen. If they push back, don’t argue the facts a second time; ask what they saw. When it lands you hear “Hm. Fair.” When it doesn’t, they change the subject: leave it for today.',
+          ],
+          why: [
+            'Whoever is higher up wants to stay in control. If you ask permission, the other person chooses to listen and it does not feel like an attack. Answer pushback with a question: their view may hold information you missed.',
+          ],
+          simpler: [
+            'Think of a museum guide who asks: “May I show you something special?” Visitors who are asked look openly. A guide who starts pointing without asking is waved away.',
+          ],
+          ask: [
+            'r2',
+            'r3',
+          ],
+        },
+        {
+          id: 'receive',
+          title: 'Receiving feedback yourself',
+          teach: [
+            'Receiving it. Say thanks, ask for an example, don’t defend on the spot: “Can you give me an example, so I know what to change?” Come back later with what you did with it.\n\nFeedforward, Marshall Goldsmith’s term, looks ahead instead of back: ask for one or two suggestions for next time. A sharp question after any workshop: “What is one thing I should do differently next session?” It is easier to answer honestly than “How did I do?”',
+          ],
+          why: [
+            'Whoever defends at once stops hearing what is said and teaches the giver that giving feedback is pointless. Asking for an example makes it concrete. Looking ahead is safer to answer than looking back.',
+          ],
+          simpler: [
+            'Think of a writer who hears from a reader that a chapter reads slowly. Whoever explains straight away why it is good hears nothing new. Whoever asks where it dragged can rewrite.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'This morning’s working session at a food manufacturer. The operations director, 55 and your sponsor, answered every question you addressed to their team leads. After the fourth time, the team leads went quiet. You need them to own the actions, and you have a short slot with them after lunch.\n\nStep 1, permission and their goal: “Can I share an observation from this morning? It’s about getting the team leads to own this, which you asked me for.”\n\nStep 2, SBI. S: “In the session, when I asked the team leads about the changeover data,” B: “you answered the first four questions yourself.” I: “After that, Peter and Sandra didn’t say anything, and I need their commitment on the actions.”\n\nStep 3, ask and stop talking: “How did you see it?” They agree, so you offer: “Next time, could you let them answer first and add yours after?”',
+          },
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'This morning’s working session at a food manufacturer. The operations director, 55 and your sponsor, answered every question you addressed to his team leads. After the fourth time, the team leads went quiet. You need them to own the actions, and you have a short slot with him after lunch.\n\nStep 1, permission and his goal: “Can I share an observation from this morning? It’s about getting the team leads to own this, which you asked me for.”\n\nStep 2, SBI. S: “In the session, when I asked the team leads about the changeover data,” B: “you answered the first four questions yourself.” I: “After that, Peter and Sandra didn’t say anything, and I need their commitment on the actions.”\n\nStep 3, ask and stop talking: “How did you see it?” He agrees, so you offer: “Next time, could you let them answer first and add yours after?”',
-      },
       said: 'What you hear in projects: “Can I share an observation from this morning? It’s small, but it matters for the rollout.”',
       recall: [
         {
@@ -1079,22 +1156,70 @@ export default {
         {
           q: 'A senior manager pushes back on your feedback: “That’s not how it went.” What do you do?',
           options: [
-            'Repeat the facts more firmly, so he can’t dodge them',
+            'Repeat the facts more firmly, so they can’t dodge them',
             'Let it drop and talk about the future instead',
             'Escalate to the sponsor, who can judge it',
-            'Ask what he saw, and listen to his version',
+            'Ask what they saw, and listen to their version',
           ],
-          answer: 'Ask what he saw, and listen to his version',
-          why: 'Arguing the facts again makes it a contest; his view may give you information you missed.',
+          answer: 'Ask what they saw, and listen to their version',
+          why: 'Arguing the facts again makes it a contest; their view may give you information you missed.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each situation to the conclusion.',
+          pairs: [
+            [
+              'Just before the other person must present',
+              'Wait until you are both calm',
+            ],
+            [
+              'A day or two after the incident, in private',
+              'A good moment to discuss it',
+            ],
+            [
+              'A vague “well done”',
+              'Builds nothing, because nobody knows what to repeat',
+            ],
+            [
+              'A specific compliment about your opening',
+              'Builds credit for a harder message',
+            ],
+          ],
+          why: 'Feedback lands when both sides are calm and the incident is fresh. A compliment only builds credit when it says what the other person should repeat.',
+        },
+        {
+          kind: 'order',
+          q: 'Put in order how you receive feedback.',
+          items: [
+            'Thank the giver',
+            'Ask for an example',
+            'Come back later with what you did with it',
+          ],
+          why: 'Thanking first keeps defence out. An example makes it concrete, and coming back shows that asking pays off.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'After a workshop you want honest feedback from a colleague. Which question is the best?',
+          options: [
+            'What should I do differently next session?',
+            'How did the workshop go for you?',
+            'What went well in your view, and what less well?',
+            'Did you think it was a good session?',
+          ],
+          answer: 'What should I do differently next session?',
+          close: 'What went well in your view, and what less well?',
+          why: 'A tip for next time is concrete and safe to give. Asking for a verdict or for good and bad invites a polite answer.',
         },
       ],
       situation: {
         scene: 'You’re at a grid operator. The planning lead, your main contact, sends the weekly data two days late every week, which leaves you one day for your analysis before the Thursday review. You haven’t said anything yet.',
-        ask: 'How do you raise it with him?',
-        model: 'I’d ask for ten minutes and say: “Can I raise something practical? The last three weeks (S), the data came in on Wednesday instead of Monday (B). That leaves me one day before the Thursday review, so the analysis gets thinner (I). What makes Monday hard?” Then I’d look for a fix with him, like an automatic export.',
+        ask: 'How do you raise it with them?',
+        model: 'I’d ask for ten minutes and say: “Can I raise something practical? The last three weeks (S), the data came in on Wednesday instead of Monday (B). That leaves me one day before the Thursday review, so the analysis gets thinner (I). What makes Monday hard?” Then I’d look for a fix with them, like an automatic export.',
         rubric: [
           'Uses situation, observable behaviour and impact',
-          'Asks a question about his side instead of assuming',
+          'Asks a question about their side instead of assuming',
           'Moves to a concrete, shared fix',
         ],
         pushback: {
@@ -1104,9 +1229,9 @@ export default {
           ],
           model: '“I understand, and I do get it, thank you. The two days matter because the analysis gets thin. If the system closes on Tuesday night, let’s move the review to Friday, or set up an automatic export that’s ready first thing Wednesday. Which works better for you?”',
           rubric: [
-            'Acknowledges his workload and the system constraint',
+            'Acknowledges their workload and the system constraint',
             'Restates the impact plainly',
-            'Proposes concrete options and lets him choose',
+            'Proposes concrete options and lets them choose',
           ],
         },
       },
@@ -1140,28 +1265,106 @@ export default {
       title: 'Caring and challenging: Radical Candor',
       pre: [
         {
-          q: 'A teammate’s analysis has a basic error. You like him, so you say “looks good” and quietly fix it yourself. In Kim Scott’s terms, what is this?',
+          q: 'A teammate’s analysis has a basic error. You like them, so you say “looks good” and quietly fix it yourself. In Kim Scott’s terms, what is this?',
           options: [
             'Radical Candor, because you protected the relationship',
-            'Obnoxious aggression, because you went behind his back',
+            'Obnoxious aggression, because you went behind their back',
             'Ruinous empathy: caring without challenging',
             'Manipulative insincerity, because you were polite',
           ],
           answer: 'Ruinous empathy: caring without challenging',
-          why: 'It feels kind, but he’ll make the same error again, maybe in front of the client.',
+          why: 'It feels kind, but they’ll make the same error again, maybe in front of the client.',
         },
       ],
-      teach: [
-        'Radical Candor is a framework from Kim Scott, a former manager at Google and Apple, in her book of the same name (2017). It has two axes: care personally (you show you care about the person) and challenge directly (you say what isn’t working).\n\nBoth high is Radical Candor: “I want you to do well on Thursday, and your summary slide hides the main result.” Her point: caring and challenging are not opposites; you need both at once.',
-        'The other three boxes. Obnoxious aggression: challenging without caring, the brutal “this is rubbish”. Ruinous empathy: caring without challenging, so the person never hears what holds them back. Manipulative insincerity: neither, such as praising someone to their face and criticising them behind their back.\n\nScott says most people fail through ruinous empathy, not aggression. Juniors who want to be liked, and new team captains, are especially prone to it.',
-        'Her order: first ask for criticism, then give praise, then give criticism. Asking first shows you can take it: “What’s one thing I could do that would make working with me easier?” Then wait out the silence. Reward the answer, even if it stings.\n\nPraise should be as specific as criticism, using the SBI structure from the feedback lesson. Criticism goes in private, praise usually in public, though some people dislike public praise: ask them.',
-        'Limits. Radical Candor is a practitioner framework: built on experience, with little peer-reviewed research behind it. Scott herself says it gets misused as a licence to be harsh: people remember “radical” and forget “care”.\n\nCulture matters too. In Dutch workplaces directness is common, so the risk is sliding into obnoxious aggression; with some international colleagues the same words land much harder. Disagreeing with someone senior is covered in the Negotiating module (Disagreeing with someone more senior).',
-        'Lines side by side. Ruinous empathy: “It’s fine, don’t worry.” Radical Candor: “I’m telling you because I want this to land with the plant manager: the slide has three numbers and none of them is the result.”\n\nTypical failure: calling every harsh remark “candid”. The test is not how direct you were, but whether the other person could hear it and act on it. A sharp question before you speak: do they know I’m on their side?',
+      parts: [
+        {
+          id: 'axes',
+          title: 'Two axes',
+          teach: [
+            'Radical Candor is a framework from Kim Scott, a former manager at Google and Apple, in her book of the same name (2017). It has two axes: care personally (you show you care about the person) and challenge directly (you say what isn’t working).\n\nBoth high is Radical Candor: “I want you to do well on Thursday, and your summary slide hides the main result.” Her point: caring and challenging are not opposites; you need both at once.',
+          ],
+          why: [
+            'Someone who only challenges is not heard, because the other feels attacked. Someone who only cares says nothing that stings. Only together can the other listen and change something.',
+          ],
+          simpler: [
+            'Think of a physiotherapist who truly cares about your recovery and also says your exercise goes wrong. Only kind does not help you, only strict scares you off. Together it works.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'quadrants',
+          title: 'The four boxes',
+          teach: [
+            'The other three boxes. Obnoxious aggression: challenging without caring, the brutal “this is rubbish”. Ruinous empathy: caring without challenging, so the person never hears what holds them back. Manipulative insincerity: neither, such as praising someone to their face and criticising them behind their back.\n\nScott says most people fail through ruinous empathy, not aggression. Juniors who want to be liked, and new team captains, are especially prone to it.',
+          ],
+          why: [
+            'Someone afraid for the relationship takes the polite route and keeps quiet about what does not work. That is why ruinous empathy is the commonest mistake: it feels kind, and the other never hears what holds them back.',
+          ],
+          simpler: [
+            'Think of a friend looking at your new coat. If the friend says “lovely!” while the sleeves are too short, that is kind but useless. If someone says “ugly” without explanation, it hurts. Kind and honest helps.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'order',
+          title: 'Ask for criticism first',
+          teach: [
+            'Her order: first ask for criticism, then give praise, then give criticism. Asking first shows you can take it: “What’s one thing I could do that would make working with me easier?” Then wait out the silence. Reward the answer, even if it stings.\n\nPraise should be as specific as criticism, using the same structure as feedback: situation, behaviour, impact. Criticism goes in private, praise usually in public, though some people dislike public praise: ask them.',
+          ],
+          why: [
+            'Someone who asks for criticism and listens shows it is not dangerous. That makes the other person dare to hear criticism later. Praise only works when the other knows what to repeat, so keep it as specific as criticism.',
+          ],
+          simpler: [
+            'Think of a climbing guide who begins with: “What should I do differently to help you?” Whoever hears that trusts the guide at the next instruction. The guide shows that criticism can go both ways.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'limits',
+          title: 'Limits of the model',
+          teach: [
+            'Limits. Radical Candor is a practitioner framework: built on experience, with little peer-reviewed research behind it. Scott herself says it gets misused as a licence to be harsh: people remember “radical” and forget “care”.\n\nCulture matters too. In Dutch workplaces directness is common, so the risk is sliding into obnoxious aggression; with some international colleagues the same words land much harder. Disagreeing with someone senior takes extra tact: keep it about the shared goal.',
+          ],
+          why: [
+            'A model from experience sums up what worked for an experienced coach, not what came from testing in many teams. Culture changes what direct means: the same sentence can land as openness or as an attack.',
+          ],
+          simpler: [
+            'Think of a diet book by an experienced coach. It may work well for many people, but it has not been tested in large studies, and taking it too literally overshoots. Radical Candor is like that.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'sentences',
+          title: 'Sentences side by side',
+          teach: [
+            'Lines side by side. Ruinous empathy: “It’s fine, don’t worry.” Radical Candor: “I’m telling you because I want this to land with the plant manager: the slide has three numbers and none of them is the result.”\n\nTypical failure: calling every harsh remark “candid”. The test is not how direct you were, but whether the other person could hear it and act on it. A sharp question before you speak: do they know I’m on their side?',
+          ],
+          why: [
+            'Whether criticism works is decided by the receiver: can they hear it and act on it? Sounding hard and being right is therefore no yardstick. Showing that you are on the other’s side makes it audible.',
+          ],
+          simpler: [
+            'Think of directions. “You are lost” helps nobody; “at the church you should have turned left” does. What counts is whether the other can use it, not how stern you sound.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You are captain of your own consulting team. Sanne, a colleague, sends client reports full of typos. You like her, have said nothing for weeks, and quietly correct them. That is ruinous empathy.\n\nWhat you do: first ask for criticism in your weekly one-on-one: “What could I do better as captain?” You listen and thank her.\n\nThen the challenge, with the care said out loud: “I want your reports to get the credit your analysis deserves. In the last three reports (S) there were five to ten typos each (B); the plant manager mentioned it to me (I). What would help?”\n\nShe suggests having someone else read each report before it goes out. You agree to swap reports with her for a month.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You are captain of your own consulting team. Sanne, a colleague, sends client reports full of typos. You like her, have said nothing for weeks, and quietly correct them. That is ruinous empathy.\n\nWhat you do: first ask for criticism in your weekly one-on-one: “What could I do better as captain?” You listen and thank her.\n\nThen the challenge, with the care said out loud: “I want your reports to get the credit your analysis deserves. In the last three reports (S) there were five to ten typos each (B); the plant manager mentioned it to me (I). What would help?”\n\nShe suggests having someone else read each report before it goes out. You agree to swap reports with her for a month.',
-      },
       said: 'What you hear in projects: “Why did nobody tell me this three months ago?”',
       recall: [
         {
@@ -1208,13 +1411,77 @@ export default {
           answer: 'It rests on experience, not research, and gets misused as a licence to be harsh',
           why: 'Scott built it on experience, and she warns against the “radical without care” reading herself.',
         },
+        {
+          kind: 'all',
+          q: 'What fits how Kim Scott gives praise and criticism? Select all that apply.',
+          options: [
+            'You give criticism in front of the whole group, so everyone learns',
+            'You give criticism in private',
+            'Praise must be as specific as criticism',
+            'You keep praise general, so nobody feels left out',
+          ],
+          answers: [
+            'You give criticism in private',
+            'Praise must be as specific as criticism',
+          ],
+          why: 'Criticism belongs in a private conversation. Praise works when the other hears what exactly was good; general praise gives them nothing to repeat.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each box of the model to what it lacks.',
+          pairs: [
+            [
+              'Obnoxious aggression',
+              'Caring personally',
+            ],
+            [
+              'Ruinous empathy',
+              'Challenging directly',
+            ],
+            [
+              'Manipulative insincerity',
+              'Both caring and challenging',
+            ],
+            [
+              'Radical Candor',
+              'Nothing: both are there',
+            ],
+          ],
+          why: 'Obnoxious aggression challenges without caring, ruinous empathy cares without challenging, and manipulative insincerity has neither.',
+        },
+        {
+          q: 'What is the test of whether you gave Radical Candor?',
+          options: [
+            'Whether the other could hear it and act on it',
+            'How directly you named the mistake',
+            'Whether you had praised the other first',
+            'Whether the rest of the team found it honest',
+          ],
+          answer: 'Whether the other could hear it and act on it',
+          why: 'Being direct is not a goal in itself. What counts is whether the criticism lands and is usable, and for that the other must sense you are on their side.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A colleague hands in a report with a clear calculation error on the summary page. What is the best way to say so?',
+          options: [
+            'Say you care, point to the error specifically and ask what would help',
+            'Quietly fix the error, so the colleague need not worry',
+            'Say the report is sloppy and cannot go like this',
+            'Point to the error specifically, but without saying you mean well by the colleague',
+          ],
+          answer: 'Say you care, point to the error specifically and ask what would help',
+          close: 'Point to the error specifically, but without saying you mean well by the colleague',
+          why: 'Care and a specific pointer together are Radical Candor. Only naming the error lacks the care, staying silent lacks the challenge, and “sloppy” is a label.',
+        },
       ],
       situation: {
-        scene: 'At a plastics processor, the client project lead, Bas, asks you after a workshop: “Be honest, how did I do?” He talked for about 40 of the 60 minutes; the operators barely spoke.',
+        scene: 'At a plastics processor, the client project lead, Bas, asks you after a workshop: “Be honest, how did I do?” They talked for about 40 of the 60 minutes; the operators barely spoke.',
         ask: 'What do you say?',
         model: 'I’d start with something true and specific that went well, then the challenge, with the care said out loud: “You asked for honest, so here it is, because I want the operators to own this. You spoke for about 40 of the 60 minutes, and after the first round the operators said very little. Next time, shall we agree you ask the first question and then hold back for ten minutes?”',
         rubric: [
-          'Shows care and says why he is telling him',
+          'Shows care and says why they are telling them',
           'Challenges directly with observable facts',
           'Ends with a concrete proposal',
         ],
@@ -1226,7 +1493,7 @@ export default {
           model: '“It was close to that; I timed it because I wanted to know too. You’re right that someone has to steer, and you do it well in the opening. After that, the operators are the ones who know the line. Can we try ten quiet minutes next time and see what comes out?”',
           rubric: [
             'Stays calmly with the facts',
-            'Acknowledges what he does well',
+            'Acknowledges what they do well',
             'Proposes a small trial',
           ],
         },
@@ -1272,19 +1539,96 @@ export default {
           why: 'People prepare arguments and then improvise the start, which sets the tone for everything after.',
         },
       ],
-      teach: [
-        'Every difficult conversation is three conversations at once (Stone, Patton and Heen, Difficult Conversations, 1999).\n\nThe “what happened” conversation: the facts, who’s right. The feelings conversation: anger, embarrassment, hurt. The identity conversation: what this says about me. Am I competent? Am I taken seriously?\n\nUnder pressure the identity conversation runs loudest, especially when you’re the youngest in the room. You notice it in yourself as the urge to prove you’re right.',
-        'Prepare on paper; fifteen minutes is usually enough.\n\nWhat did you see? What is probably their story? What do you feel? What was your contribution: what did you do, or leave undone, that helped create this? The book swaps blame for contribution, because blame looks back and contribution helps you fix it.\n\nWhat do you want at the end: one concrete agreement? Then write the first two sentences and say them out loud; the opening is where most conversations go wrong.',
-        'Open straight, with the “third story”: how a neutral observer would describe the difference between you. “I’d like to talk about the downtime data. We see it differently, and I want to understand how you look at it.”\n\nNo long warm-up; people feel it coming and tense up. Opinions differ on small talk: in a Dutch workplace one sentence is plenty, in some cultures skipping it feels rude. Never open by e-mail; tone gets lost and positions harden in writing.',
-        'Stay with facts and feelings. Separate what happened from what you made of it. Name emotions when they show: “You sound frustrated.”\n\nThen intent versus impact: you know your impact, only they know their intent. So don’t accuse; ask. “I don’t think you meant it this way, but it made it harder for me to get people to talk. What did you mean by it?”',
-        'End with an agreement: who does what by when, and how you check. Say it out loud.\n\n“So you send the downtime log by Thursday, and I take out the shift comparison. Shall we look at it together Monday?” Then confirm it in two lines the same day.\n\nThe typical failure: a good talk, warm feelings, no agreement, and next week the same problem. A sharp closing question: “What will each of us do differently from tomorrow?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three conversations in one',
+          teach: [
+            'Every difficult conversation is three conversations at once (Stone, Patton and Heen, Difficult Conversations, 1999).\n\nThe “what happened” conversation: the facts, who’s right. The feelings conversation: anger, embarrassment, hurt. The identity conversation: what this says about me. Am I competent? Am I taken seriously?\n\nUnder pressure the identity conversation runs loudest, especially when you’re the youngest in the room. You notice it in yourself as the urge to prove you’re right.',
+          ],
+          why: [
+            'Beneath the conversation about the facts, two others run. The feeling is there even if you do not say it, and the question “am I good enough?” makes people defend instead of listen.',
+          ],
+          simpler: [
+            'Think of an argument about the washing-up. It is about who did what, about hurt feelings and about whether you are taken seriously as a housemate. The dishes are the smallest part.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'prepare',
+          title: 'Preparing on paper',
+          teach: [
+            'Prepare on paper; fifteen minutes is usually enough.\n\nWhat did you see? What is probably their story? What do you feel? What was your contribution: what did you do, or leave undone, that helped create this? The book swaps blame for contribution, because blame looks back and contribution helps you fix it.\n\nWhat do you want at the end: one concrete agreement? Then write the first two sentences and say them out loud; the opening is where most conversations go wrong.',
+          ],
+          why: [
+            'Blame looks back and turns the other into an opponent. Contribution asks what you both did or left undone, and that you can solve together. Written sentences do not fall apart when tension rises.',
+          ],
+          simpler: [
+            'Think of a wedding speech. Whoever writes the opening sentences and says them aloud starts calmly. Whoever makes it up on the spot often stumbles over the start.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'open',
+          title: 'Open with the third story',
+          teach: [
+            'Open straight, with the “third story”: how a neutral observer would describe the difference between you. “I’d like to talk about the downtime data. We see it differently, and I want to understand how you look at it.”\n\nNo long warm-up; people feel it coming and tense up. Opinions differ on small talk: in a Dutch workplace one sentence is plenty, in some cultures skipping it feels rude. Never open by e-mail; tone gets lost and positions harden in writing.',
+          ],
+          why: [
+            'The first words set the tone. An opening that blames puts the other on the defensive before they have heard anything. A neutral picture of the difference lets you look together instead of at each other.',
+          ],
+          simpler: [
+            'Think of a land surveyor measuring a boundary. The surveyor does not say who is right, but shows what the map indicates. That way both neighbours talk about the same ground.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'impact',
+          title: 'Impact versus intention',
+          teach: [
+            'Stay with facts and feelings. Separate what happened from what you made of it. Name emotions when they show: “You sound frustrated.”\n\nThen intent versus impact: you know your impact, only they know their intent. So don’t accuse; ask. “I don’t think you meant it this way, but it made it harder for me to get people to talk. What did you mean by it?”',
+          ],
+          why: [
+            'You only know your own experience. You cannot see the other’s intention, so if you assume it you accuse. Asking lets the other explain, and a named emotion can lose some of its edge.',
+          ],
+          simpler: [
+            'Think of someone who steps on your foot. You know how much it hurts; the other does not know whether it was an accident. So say what you feel and ask what the other meant.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'agree',
+          title: 'Closing with an agreement',
+          teach: [
+            'End with an agreement: who does what by when, and how you check. Say it out loud.\n\n“So you send the downtime log by Thursday, and I take out the shift comparison. Shall we look at it together Monday?” Then confirm it in two lines the same day.\n\nThe typical failure: a good talk, warm feelings, no agreement, and next week the same problem. A sharp closing question: “What will each of us do differently from tomorrow?”',
+          ],
+          why: [
+            'Without an agreement each person takes away their own version of what was decided. Saying who does what when aloud makes it checkable, and a message the same day fixes the version before it drifts.',
+          ],
+          simpler: [
+            'Think of a house move where everyone shouts: “I’ll come and help”. Without an agreement on who carries what, the van stays full of things nobody picked up. An agreement says who, what and when.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 3 at a packaging plant. Henk, a team leader in his fifties, told his shift in front of you: “This consultant thinks he knows our line after two weeks.”\n\nYour analysis is due Friday and you still need his line data. You felt your face go red and said nothing.',
+            ask: 'What would you do next?',
+            reveal: 'Book twenty minutes alone with him, today or tomorrow. Prepare: the facts (what he said, data not received), his likely story (an outsider judging his line, his team getting the blame), your feelings (embarrassed, irritated) and your identity trap (wanting to prove you’re competent). Goal: data by Wednesday and Henk checking the analysis before Friday.\n\nOpen: “Henk, I want to talk about Monday’s remark and about the data, because I need your help to get this right.” Then: “When you said that in front of the shift, it made it harder for me to get people to talk. What’s behind it?”\n\nListen. End with the agreement.',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 3 at a packaging plant. Henk, a team leader in his fifties, told his shift in front of you: “This consultant thinks he knows our line after two weeks.”\n\nYour analysis is due Friday and you still need his line data. You felt your face go red and said nothing.',
-        ask: 'What would you do next?',
-        reveal: 'Book twenty minutes alone with him, today or tomorrow. Prepare: the facts (what he said, data not received), his likely story (an outsider judging his line, his team getting the blame), your feelings (embarrassed, irritated) and your identity trap (wanting to prove you’re competent). Goal: data by Wednesday and Henk checking the analysis before Friday.\n\nOpen: “Henk, I want to talk about Monday’s remark and about the data, because I need your help to get this right.” Then: “When you said that in front of the shift, it made it harder for me to get people to talk. What’s behind it?”\n\nListen. End with the agreement.',
-      },
       said: 'What you hear in projects: “I’d like to talk about Monday. I don’t think we see it the same way, and I want to hear how you look at it.”',
       recall: [
         {
@@ -1321,15 +1665,56 @@ export default {
           why: 'You know the impact on you; you don’t know their intent, so you ask.',
         },
         {
-          q: 'The conversation with your client about his shift lead was hard but open. How do you close it well?',
+          q: 'The conversation with your client about their shift lead was hard but open. How do you close it well?',
           options: [
             'With a joke, so you both leave without tension',
             'By agreeing to talk about it again sometime soon, when it suits you both',
             'With a concrete agreement said out loud: who does what by when',
-            'By stressing how valuable the conversation was and thanking him',
+            'By stressing how valuable the conversation was and thanking them',
           ],
           answer: 'With a concrete agreement said out loud: who does what by when',
           why: 'Without a spoken agreement both leave with a different version of what was decided.',
+        },
+        {
+          kind: 'all',
+          q: 'Which sentences are about your own contribution and not about blame? Select all that apply.',
+          options: [
+            'You carry the blame that the data came late',
+            'I did not say when I needed the data',
+            'Because of your remark the project fell behind',
+            'I reacted late, when it was already going wrong',
+            'You are to blame for this going wrong',
+          ],
+          answers: [
+            'I did not say when I needed the data',
+            'I reacted late, when it was already going wrong',
+          ],
+          why: 'Contribution is about what you did or left undone. Sentences about what the other did or should do are blame, and put the other on the defensive.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the close of the conversation in the right order.',
+          items: [
+            'Say aloud who does what and when',
+            'Agree how you will check it',
+            'Confirm it the same day in two sentences',
+          ],
+          why: 'First the agreement, then the check and then the confirmation: that fixes what you both heard.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A planner answers your question with a sigh and curtly: “This again.” What is the best reaction?',
+          options: [
+            '“You sound frustrated. What’s going on?”',
+            '“I understand it is busy, but I really need the data.”',
+            'Pretend you did not hear the sigh and keep asking',
+            'Say that such a sigh is not acceptable',
+          ],
+          answer: '“You sound frustrated. What’s going on?”',
+          close: '“I understand it is busy, but I really need the data.”',
+          why: 'You name a visible emotion, so the other feels heard. Making your own point at once leaves the frustration standing, and so does pretending you heard nothing.',
         },
       ],
       situation: {
@@ -1387,31 +1772,108 @@ export default {
           q: 'A senior partner says your workshop was “chaotic”. You thought it went fine. What do Stone and Heen suggest you do first?',
           options: [
             'Contradict “chaotic” with the agenda you sent beforehand',
-            'Ask other participants whether they agree with him',
-            'Find out what he saw: what “chaotic” means to him',
+            'Ask other participants whether they agree with them',
+            'Find out what they saw: what “chaotic” means to them',
             'Accept it and promise to do better next time',
           ],
-          answer: 'Find out what he saw: what “chaotic” means to him',
+          answer: 'Find out what they saw: what “chaotic” means to them',
           why: 'Labels are vague. Understand first; you can still decide later what to do with it.',
         },
       ],
-      teach: [
-        'Douglas Stone and Sheila Heen, two of the authors of Difficult Conversations, wrote Thanks for the Feedback (2014) about the receiving side. Their argument: the receiver, not the giver, decides whether feedback leads to change.\n\nThey name three triggers that block it. The truth trigger: “that’s wrong”. The relationship trigger: “who are you to tell me?” The identity trigger: “this means I’m bad at my job”. Each one makes you argue instead of learn.',
-        'Against the truth trigger: first understand, then judge. Feedback often comes as a vague label: “chaotic”, “not senior enough”. Ask where it comes from (what did you see?) and where it goes (what would you do instead?). Often the label is wrong and the data under it is right.\n\nLook for your blind spot: what others see in you that you can’t, such as your face when you disagree. Ask: “What do I do that gets in my own way?”',
-        'Against the relationship trigger: watch for switchtracking. He says “your report was late”; you answer “you never send me the data in time”. Both may be true, but now there are two topics and neither gets solved. Name it: “Let’s finish your point about the report, then I’d like to raise the data.”\n\nAgainst the identity trigger: see yourself as someone still learning, not a finished product. A verdict on one meeting is not a verdict on you.',
-        'Three kinds of feedback: appreciation (“I see you, thanks”), coaching (“here’s how to improve”) and evaluation (“this is where you stand”). Stone and Heen note that people often ask for one and get another: you wanted coaching and got a score. That mismatch causes much of the hurt.\n\nAsk explicitly: “Is this coaching or an evaluation?” An evaluation tends to drown out coaching, so after a review, ask for the coaching part on another day.',
-        'You don’t have to take all feedback. Once you’ve understood it, decide: try it, try part of it, or decline it with thanks. “I see why you suggest it; I’m going to keep opening with the data, because the operators respond to it.”\n\nTypical failure: asking for feedback and then defending, which teaches people not to bother. Collecting feedback at the end of a project is covered in the Close module (Your own reflection). A sharp question: what in this feedback might be right?',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three triggers',
+          teach: [
+            'Douglas Stone and Sheila Heen, two of the authors of Difficult Conversations, wrote Thanks for the Feedback (2014) about the receiving side. Their argument: the receiver, not the giver, decides whether feedback leads to change.\n\nThey name three triggers that block it. The truth trigger: “that’s wrong”. The relationship trigger: “who are you to tell me?” The identity trigger: “this means I’m bad at my job”. Each one makes you argue instead of learn.',
+          ],
+          why: [
+            'People protect what they believe about themselves and the other. Feedback that clashes with it triggers a defence faster than thinking: “untrue”, “who are you” or “I am bad”. So you argue instead of learn.',
+          ],
+          simpler: [
+            'Think of a barrier at a car park. At “that is not true”, “who are you” or “then I am bad” the barrier closes and the message cannot get in. Only when you open it can feedback enter.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'truth',
+          title: 'The truth trigger',
+          teach: [
+            'Against the truth trigger: first understand, then judge. Feedback often comes as a vague label: “chaotic”, “not senior enough”. Ask where it comes from (what did you see?) and where it goes (what would you do instead?). Often the label is wrong and the data under it is right.\n\nLook for your blind spot: what others see in you that you can’t, such as your face when you disagree. Ask: “What do I do that gets in my own way?”',
+          ],
+          why: [
+            'A label is a conclusion without the observation beneath it. Ask what the other saw and where it should go, and you bring up the observation and can test it. You cannot see your own blind spot.',
+          ],
+          simpler: [
+            'Think of a smoke detector that goes off while you are only toasting bread. The alarm is wrong, but it points at something: too much heat by the counter. Ask what the detector saw before you switch it off.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'switch',
+          title: 'Switchtracking and identity',
+          teach: [
+            'Against the relationship trigger: watch for switchtracking. They say “your report was late”; you answer “you never send me the data in time”. Both may be true, but now there are two topics and neither gets solved. Name it: “Let’s finish your point about the report, then I’d like to raise the data.”\n\nAgainst the identity trigger: see yourself as someone still learning, not a finished product. A verdict on one meeting is not a verdict on you.',
+          ],
+          why: [
+            'Playing a complaint back moves attention from the point to the sender, and then neither gets solved. Finishing each point separately keeps the talk on the subject. A verdict on one meeting says nothing about who you are.',
+          ],
+          simpler: [
+            'Think of table tennis. To “your report was late” the other hits back “so was your data”. After that the ball goes back and forth and the original point is never finished. Finish each point before you play the next.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'kinds',
+          title: 'Appreciation, coaching, evaluation',
+          teach: [
+            'Three kinds of feedback: appreciation (“I see you, thanks”), coaching (“here’s how to improve”) and evaluation (“this is where you stand”). Stone and Heen note that people often ask for one and get another: you wanted coaching and got a score. That mismatch causes much of the hurt.\n\nAsk explicitly: “Is this coaching or an evaluation?” An evaluation tends to drown out coaching, so after a review, ask for the coaching part on another day.',
+          ],
+          why: [
+            'Appreciation, coaching and evaluation each serve something different: being seen, learning, and knowing where you stand. If you get one when you asked for another, your question stays unanswered. An evaluation drowns out a tip.',
+          ],
+          simpler: [
+            'Think of a swimmer who wants to improve their stroke and hears only a race result from the trainer. A result says where you stand, not how to do better. Ask beforehand what kind of answer you want.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'decide',
+          title: 'Understand, then choose',
+          teach: [
+            'You don’t have to take all feedback. Once you’ve understood it, decide: try it, try part of it, or decline it with thanks. “I see why you suggest it; I’m going to keep opening with the data, because the operators respond to it.”\n\nTypical failure: asking for feedback and then defending, which teaches people not to bother. A sharp question: what in this feedback might be right?',
+          ],
+          why: [
+            'Understanding comes before choosing: only when you know what the other saw can you judge whether it is right. Whoever defends after asking for feedback teaches the other that asking is pointless.',
+          ],
+          simpler: [
+            'Think of an architect who gets comments on a sketch. The architect hears everything, takes over what is right and leaves the rest with thanks. Understanding comes before choosing.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'After the steering committee at a dairy plant, your engagement manager, the senior consultant who runs the client relationship, says: “You’re not senior enough yet in front of the board. You hedge too much.” You feel hot: you prepared hard, and they interrupted you twice, which made you look unsure.',
+            ask: 'What would you do next?',
+            reveal: 'Name the triggers in yourself: identity (“I’m not good enough”), relationship (“they interrupted me”) and truth (“I prepared hard”). Then understand before you judge: “What did you see that looked not senior? What would senior have looked like?” If they say “you said ‘maybe’ six times”, that is data.\n\nKeep your own point for later to avoid switchtracking: “I’d also like to talk about the interruptions, but yours first.” Ask whether this was coaching or evaluation. Then decide what to try: drop the hedges on the facts.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'After the steering committee at a dairy plant, your engagement manager, the senior consultant who runs the client relationship, says: “You’re not senior enough yet in front of the board. You hedge too much.” You feel hot: you prepared hard, and he interrupted you twice, which made you look unsure.',
-        ask: 'What would you do next?',
-        reveal: 'Name the triggers in yourself: identity (“I’m not good enough”), relationship (“he interrupted me”) and truth (“I prepared hard”). Then understand before you judge: “What did you see that looked not senior? What would senior have looked like?” If he says “you said ‘maybe’ six times”, that is data.\n\nKeep your own point for later to avoid switchtracking: “I’d also like to talk about the interruptions, but yours first.” Ask whether this was coaching or evaluation. Then decide what to try: drop the hedges on the facts.',
-      },
       said: 'What you hear in projects: “Thanks. Can you give me an example, so I know what to change?”',
       recall: [
         {
-          q: 'You get feedback and think: “Who is he to tell me that? He’s never on the floor.” Which trigger is this?',
+          q: 'You get feedback and think: “Who are they to tell me that? They’re never on the floor.” Which trigger is this?',
           options: [
             'The truth trigger',
             'The identity trigger',
@@ -1422,12 +1884,12 @@ export default {
           why: 'You react to who gives it, not to what is said.',
         },
         {
-          q: 'A colleague says your reports are late. You answer that his are later still. What is happening, according to Stone and Heen?',
+          q: 'A colleague says your reports are late. You answer that theirs are later still. What is happening, according to Stone and Heen?',
           options: [
             'Switchtracking: the feedback is answered with a complaint, so neither gets solved',
-            'A mismatch: he gave an evaluation while you wanted coaching',
+            'A mismatch: they gave an evaluation while you wanted coaching',
             'A blind spot: you cannot see how your work comes across',
-            'Reflecting: you repeat his point to show you are listening',
+            'Reflecting: you repeat their point to show you are listening',
           ],
           answer: 'Switchtracking: the feedback is answered with a complaint, so neither gets solved',
           why: 'Both topics may be valid; take them one at a time.',
@@ -1436,11 +1898,11 @@ export default {
           q: 'You wanted to learn how to handle the next project better, but came back with a score. What is the problem, according to Stone and Heen?',
           options: [
             'A blind spot: you can’t see how your work comes across',
-            'An identity trigger: the giver felt his own role was at stake',
-            'Switchtracking: the giver changed the topic to his own complaint',
-            'A mismatch: you wanted coaching and he gave an evaluation',
+            'An identity trigger: the giver felt their own role was at stake',
+            'Switchtracking: the giver changed the topic to their own complaint',
+            'A mismatch: you wanted coaching and they gave an evaluation',
           ],
-          answer: 'A mismatch: you wanted coaching and he gave an evaluation',
+          answer: 'A mismatch: you wanted coaching and they gave an evaluation',
           why: 'You wanted coaching and got an evaluation; naming the kind up front prevents it.',
         },
         {
@@ -1454,14 +1916,65 @@ export default {
           answer: 'Try it, try part of it, or decline it with thanks',
           why: 'Understanding comes first; after that, the choice is yours.',
         },
+        {
+          kind: 'all',
+          q: 'A colleague calls your analysis “too theoretical”. What helps against the truth trigger? Select all that apply.',
+          options: [
+            'Ask what the colleague saw that made it come across so',
+            'Refute the label at once with your preparation',
+            'Ask how the colleague would have seen it done differently',
+            'Ask others whether they also find it theoretical',
+            'Ask what you do that gets in your own way',
+          ],
+          answers: [
+            'Ask what the colleague saw that made it come across so',
+            'Ask how the colleague would have seen it done differently',
+            'Ask what you do that gets in your own way',
+          ],
+          why: 'You want to know where the label comes from, where it should go and what your blind spot is. Refuting it at once or polling others leaves the observation beneath it untouched.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each kind of feedback to what it says.',
+          pairs: [
+            [
+              'Appreciation',
+              '“I see you, thank you”',
+            ],
+            [
+              'Coaching',
+              '“Here is how you can do it better”',
+            ],
+            [
+              'Evaluation',
+              '“Here is where you stand”',
+            ],
+          ],
+          why: 'Appreciation shows you are seen, coaching points to a better way and evaluation says where you stand.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'After an evaluation talk you want to know what you can concretely improve. What is the best next step?',
+          options: [
+            'Ask on another day for the coaching part: what would you do differently next time?',
+            'Ask straight away whether the grade can go up if you take on the points',
+            'Go over the evaluation again to see where you were right',
+            'Wait for the next evaluation and see whether it is better',
+          ],
+          answer: 'Ask on another day for the coaching part: what would you do differently next time?',
+          close: 'Ask straight away whether the grade can go up if you take on the points',
+          why: 'An evaluation drowns out the coaching, so ask for the tips on another day. Discussing the grade or waiting leaves your question unanswered.',
+        },
       ],
       situation: {
         scene: 'At a grid operator, the head of planning says in your evaluation: “Your analysis was good, but you were hard to reach and your updates came irregularly.” You know you worked evenings for this project.',
         ask: 'How do you respond in the moment?',
         model: '“Thanks for being straight with me.” Then I’d try to understand: “Can you give me an example of when you couldn’t reach me? And what rhythm would have worked for you?” I wouldn’t bring up the evenings now. At the end: “So a fixed update every Friday and a reply within a day. I’ll do that in the next phase.”',
         rubric: [
-          'Thanks him and holds back the defence',
-          'Asks for examples and what he would want instead',
+          'Thanks them and holds back the defence',
+          'Asks for examples and what they would want instead',
           'Ends with a concrete change',
         ],
         pushback: {
@@ -1473,7 +1986,7 @@ export default {
           rubric: [
             'Keeps asking without pushing',
             'Acknowledges the feeling behind the remark',
-            'Commits to a concrete change he can check',
+            'Commits to a concrete change they can check',
           ],
         },
       },

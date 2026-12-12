@@ -1030,17 +1030,94 @@ export default {
           why: 'Onder vier ogen, snel, en met toestemming: zo wordt feedback naar boven hoorbaar.',
         },
       ],
-      teach: [
-        'SBI is een opbouw voor feedback van het Center for Creative Leadership: Situatie, Gedrag (Behaviour), Impact.\n\nSituatie: wanneer en waar. Gedrag: waarneembaar gedrag, dus wat een camera had opgenomen, zonder interpretatie. Impact: het effect op jou, het team of het resultaat.\n\nDaarna een vraag. “In de workshop van gisteren (S) zat je het grootste deel van het tweede uur op je telefoon (G). Twee operators zeiden daarna niks meer, omdat ze dachten dat het al besloten was (I). Wat speelde er?”',
-        'Gedrag, geen karakter. “Je onderbrak Ans twee keer” is feedback; “je bent dominant” is een etiket waar mensen zich tegen verdedigen. Koppel de impact aan iets waar hij om geeft: zijn doel, zijn team, het project dat hij sponsort.\n\nEén punt per gesprek; drie tegelijk en het wordt een beoordelingsgesprek (performance review). Veel trainers raden de feedbacksandwich af, kritiek tussen twee complimenten: mensen zetten zich bij elk compliment schrap en missen de boodschap.',
-        'Timing. Zo snel als het kan, onder vier ogen, als jullie allebei rustig zijn: binnen een dag of twee. Niet vlak voordat hij moet presenteren.\n\nPositieve feedback werkt op dezelfde manier en mag vaker. Een concreet compliment, zoals “dat je opende met de storingscijfers maakte dat de ploegen gingen luisteren”, bouwt het krediet op voor de lastiger boodschap. Een vaag compliment (“goed gedaan”) bouwt niks, want niemand weet wat hij moet herhalen.',
-        'Feedback naar boven is feedback aan iemand die hoger staat in rang of macht, zoals een senior klant. Vraag toestemming: “Mag ik iets delen wat me vanochtend opviel?” Maak het over het gezamenlijke doel, houd het klein, zeg “mij viel op”.\n\nVraag dan en luister. Gaat hij ertegenin, herhaal de feiten dan niet; vraag wat hij zag. Landt het, dan hoor je “Hm. Terecht.” Landt het niet, dan begint hij over iets anders: laat het dan voor vandaag rusten.',
-        'Zelf ontvangen. Zeg dank je, vraag om een voorbeeld, verdedig je niet ter plekke: “Heb je een voorbeeld, zodat ik weet wat ik moet veranderen?” Kom later terug met wat je ermee gedaan hebt.\n\nFeedforward, een term van Marshall Goldsmith, kijkt vooruit in plaats van terug: vraag om één of twee tips voor de volgende keer. Een scherpe vraag na elke workshop: “Wat moet ik de volgende sessie anders doen?” Die is eerlijker te beantwoorden dan “Hoe deed ik het?”',
+      parts: [
+        {
+          id: 'sbi',
+          title: 'Situatie, gedrag, impact',
+          teach: [
+            'SBI is een opbouw voor feedback van het Center for Creative Leadership: Situatie, Gedrag (Behaviour), Impact.\n\nSituatie: wanneer en waar. Gedrag: waarneembaar gedrag, dus wat een camera had opgenomen, zonder interpretatie. Impact: het effect op jou, het team of het resultaat.\n\nDaarna een vraag. “In de workshop van gisteren (S) zat je het grootste deel van het tweede uur op je telefoon (G). Twee operators zeiden daarna niks meer, omdat ze dachten dat het al besloten was (I). Wat speelde er?”',
+          ],
+          why: [
+            'Een waarneming kunnen beide kanten controleren, een oordeel niet. Wie een feit hoort, kan het moeilijk onwaar noemen, en wie het effect hoort, ziet waarom het ertoe doet. De vraag erna maakt er een gesprek van.',
+          ],
+          simpler: [
+            'Denk aan een bewakingscamera die opneemt wie waar langsloopt. Het beeld toont wat er gebeurde, zonder mening. Daarna zeg je alleen nog wat het gevolg was en vraag je wat de ander zelf zag.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'behaviour',
+          title: 'Gedrag, geen karakter',
+          teach: [
+            'Gedrag, geen karakter. “Je onderbrak Ans twee keer” is feedback; “je bent dominant” is een etiket waar mensen zich tegen verdedigen. Koppel de impact aan iets waar hij om geeft: zijn doel, zijn team, het project dat hij sponsort.\n\nEén punt per gesprek; drie tegelijk en het wordt een beoordelingsgesprek (performance review). Veel trainers raden de feedbacksandwich af, kritiek tussen twee complimenten: mensen zetten zich bij elk compliment schrap en missen de boodschap.',
+          ],
+          why: [
+            'Een etiket gaat over wie iemand is, en daar verdedigen mensen zich tegen. Gedrag gaat over wat iemand deed, en dat kan veranderen. Meer punten tegelijk voelen als een oordeel over de hele persoon.',
+          ],
+          simpler: [
+            'Denk aan een huisarts die zegt: “Uw bloeddruk is hoog”, en niet: “U bent een gestrest persoon.” Een gemeten feit kun je aanpakken. Een etiket roept verzet op.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'timing',
+          title: 'Het goede moment',
+          teach: [
+            'Timing. Zo snel als het kan, onder vier ogen, als jullie allebei rustig zijn: binnen een dag of twee. Niet vlak voordat hij moet presenteren.\n\nPositieve feedback werkt op dezelfde manier en mag vaker. Een concreet compliment, zoals “dat je opende met de storingscijfers maakte dat de ploegen gingen luisteren”, bouwt het krediet op voor de lastiger boodschap. Een vaag compliment (“goed gedaan”) bouwt niks, want niemand weet wat hij moet herhalen.',
+          ],
+          why: [
+            'Wat vers is, herinnert de ander nog, en twee rustige mensen kunnen luisteren. Vlak voor een optreden zit het hoofd vol met iets anders. Een concreet compliment zegt wat te herhalen, een vaag compliment laat dat open.',
+          ],
+          simpler: [
+            'Denk aan een vlek op een overhemd. Wie meteen dept, krijgt de vlek er makkelijk uit. Is de vlek ingedroogd, dan is het werk groter en de kans kleiner.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'up',
+          title: 'Feedback naar boven',
+          teach: [
+            'Feedback naar boven is feedback aan iemand die hoger staat in rang of macht, zoals een senior klant. Vraag toestemming: “Mag ik iets delen wat me vanochtend opviel?” Maak het over het gezamenlijke doel, houd het klein, zeg “mij viel op”.\n\nVraag dan en luister. Gaat hij ertegenin, herhaal de feiten dan niet; vraag wat hij zag. Landt het, dan hoor je “Hm. Terecht.” Landt het niet, dan begint hij over iets anders: laat het dan voor vandaag rusten.',
+          ],
+          why: [
+            'Wie hoger staat, wil de regie houden. Met toestemming kiest de ander zelf om te luisteren en voelt het niet als aanval. Beantwoord tegenspraak met een vraag: het beeld van de ander kan informatie bevatten die jij miste.',
+          ],
+          simpler: [
+            'Denk aan een museumgids die vraagt: “Mag ik u iets bijzonders laten zien?” Wie gevraagd is, kijkt open. Een gids die zonder te vragen gaat wijzen, wordt weggewuifd.',
+          ],
+          ask: [
+            'r2',
+            'r3',
+          ],
+        },
+        {
+          id: 'receive',
+          title: 'Zelf feedback ontvangen',
+          teach: [
+            'Zelf ontvangen. Zeg dank je, vraag om een voorbeeld, verdedig je niet ter plekke: “Heb je een voorbeeld, zodat ik weet wat ik moet veranderen?” Kom later terug met wat je ermee gedaan hebt.\n\nFeedforward, een term van Marshall Goldsmith, kijkt vooruit in plaats van terug: vraag om één of twee tips voor de volgende keer. Een scherpe vraag na elke workshop: “Wat moet ik de volgende sessie anders doen?” Die is eerlijker te beantwoorden dan “Hoe deed ik het?”',
+          ],
+          why: [
+            'Wie zich meteen verdedigt, hoort niet meer wat er gezegd wordt en leert de gever dat feedback geven geen zin heeft. Een voorbeeld maakt het concreet. Vooruitkijken is veiliger dan terugkijken.',
+          ],
+          simpler: [
+            'Denk aan een schrijver die van een lezer hoort dat een hoofdstuk traag leest. Wie direct uitlegt waarom het goed is, hoort niets nieuws. Wie vraagt waar het haperde, kan herschrijven.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De werksessie van vanochtend bij een voedingsmiddelenbedrijf. De operationeel directeur, 55 en je sponsor, beantwoordde elke vraag die jij aan zijn teamleiders stelde. Na de vierde keer zeiden de teamleiders niks meer. Jij hebt nodig dat zij eigenaar worden van de acties, en na de lunch heb je even met hem.\n\nStap 1, toestemming en zijn doel: “Mag ik iets delen wat me vanochtend opviel? Het gaat erover dat de teamleiders hier eigenaar van worden, en daar vroeg je me om.”\n\nStap 2, SBI. S: “Toen ik in de sessie de teamleiders vroeg naar de omstellingsdata (changeover data),” G: “beantwoordde jij de eerste vier vragen zelf.” I: “Daarna zeiden Peter en Sandra niks meer, en ik heb hun commitment op de acties nodig.”\n\nStap 3, vragen en stoppen met praten: “Hoe zag jij het?” Hij is het ermee eens, dus je biedt aan: “Zullen we het volgende keer zo doen dat zij eerst antwoorden en jij daarna aanvult?”',
+          },
+          ask: [
+            'r5',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De werksessie van vanochtend bij een voedingsmiddelenbedrijf. De operationeel directeur, 55 en je sponsor, beantwoordde elke vraag die jij aan zijn teamleiders stelde. Na de vierde keer zeiden de teamleiders niks meer. Jij hebt nodig dat zij eigenaar worden van de acties, en na de lunch heb je even met hem.\n\nStap 1, toestemming en zijn doel: “Mag ik iets delen wat me vanochtend opviel? Het gaat erover dat de teamleiders hier eigenaar van worden, en daar vroeg je me om.”\n\nStap 2, SBI. S: “Toen ik in de sessie de teamleiders vroeg naar de omstellingsdata (changeover data),” G: “beantwoordde jij de eerste vier vragen zelf.” I: “Daarna zeiden Peter en Sandra niks meer, en ik heb hun commitment op de acties nodig.”\n\nStap 3, vragen en stoppen met praten: “Hoe zag jij het?” Hij is het ermee eens, dus je biedt aan: “Zullen we het volgende keer zo doen dat zij eerst antwoorden en jij daarna aanvult?”',
-      },
       said: 'Wat je hoort in projecten: “Mag ik iets delen wat me vanochtend opviel? Het is klein, maar het doet ertoe voor de uitrol.”',
       recall: [
         {
@@ -1086,6 +1163,54 @@ export default {
           ],
           answer: 'Vragen wat hij zag, en naar zijn versie luisteren',
           why: 'De feiten opnieuw bevechten maakt er een wedstrijd van; zijn kijk kan je informatie geven die je miste.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke situatie aan de conclusie.',
+          pairs: [
+            [
+              'Vlak voordat de ander moet presenteren',
+              'Wachten tot jullie allebei rustig zijn',
+            ],
+            [
+              'Een dag of twee na het voorval, onder vier ogen',
+              'Een goed moment om het te bespreken',
+            ],
+            [
+              'Een vaag “goed gedaan”',
+              'Bouwt niets op, want niemand weet wat te herhalen',
+            ],
+            [
+              'Een concreet compliment over je opening',
+              'Bouwt krediet op voor een lastiger boodschap',
+            ],
+          ],
+          why: 'Feedback landt als beide kanten rustig zijn en het voorval vers is. Een compliment bouwt alleen op als het zegt wat de ander moet herhalen.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet in de goede volgorde hoe je feedback ontvangt.',
+          items: [
+            'Bedank de gever',
+            'Vraag om een voorbeeld',
+            'Kom later terug met wat je ermee gedaan hebt',
+          ],
+          why: 'Eerst bedanken houdt de verdediging buiten. Een voorbeeld maakt het concreet, en terugkomen laat zien dat vragen loont.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Je wilt na een workshop eerlijke feedback van een collega. Welke vraag is de beste?',
+          options: [
+            'Wat moet ik de volgende sessie anders doen?',
+            'Hoe vond je de workshop gaan?',
+            'Wat ging er volgens jou goed en wat minder goed?',
+            'Vond je het een goede sessie?',
+          ],
+          answer: 'Wat moet ik de volgende sessie anders doen?',
+          close: 'Wat ging er volgens jou goed en wat minder goed?',
+          why: 'Een tip voor de volgende keer is concreet en veilig te geven. Naar een oordeel vragen of naar goed en slecht nodigt uit tot beleefd antwoorden.',
         },
       ],
       situation: {
@@ -1151,17 +1276,95 @@ export default {
           why: 'Het voelt aardig, maar hij maakt dezelfde fout opnieuw, misschien waar de klant bij is.',
         },
       ],
-      teach: [
-        'Radical Candor is een model van Kim Scott, oud-manager bij Google en Apple, uit haar gelijknamige boek (2017). Het heeft twee assen: persoonlijk betrokken zijn (care personally: je laat zien dat de persoon je iets kan schelen) en direct uitdagen (challenge directly: je zegt wat niet werkt).\n\nAllebei hoog is Radical Candor: “Ik wil dat je donderdag goed overkomt, en je samenvattingsslide verstopt het belangrijkste resultaat.” Haar punt: betrokkenheid en uitdagen zijn geen tegenpolen; je hebt ze allebei tegelijk nodig.',
-        'De andere drie vakken. Botte agressie (obnoxious aggression): uitdagen zonder betrokkenheid, het brute “dit is waardeloos”. Ruïneuze empathie (ruinous empathy): betrokken zonder uit te dagen, zodat iemand nooit hoort wat hem tegenhoudt. Manipulatieve onoprechtheid (manipulative insincerity): geen van beide, zoals iemand in zijn gezicht prijzen en achter zijn rug bekritiseren.\n\nScott zegt dat de meeste mensen falen door ruïneuze empathie, niet door agressie. Junioren die aardig gevonden willen worden, en nieuwe teamcaptains, hebben er extra last van.',
-        'Haar volgorde: eerst om kritiek vragen, dan lof geven, dan kritiek geven. Eerst vragen laat zien dat je het kunt hebben: “Wat is één ding dat ik kan doen waardoor samenwerken met mij makkelijker wordt?” Verdraag dan de stilte. Beloon het antwoord, ook als het steekt.\n\nLof moet net zo concreet zijn als kritiek, met de SBI-opbouw uit de feedbackles. Kritiek geef je onder vier ogen, lof meestal in het openbaar, al houden sommige mensen daar niet van: vraag het.',
-        'Grenzen. Radical Candor is een praktijkmodel (practitioner framework): gebouwd op ervaring, met weinig wetenschappelijk getoetst onderzoek erachter. Scott zegt zelf dat het wordt misbruikt als vrijbrief om hard te zijn: mensen onthouden “radical” en vergeten “care”.\n\nCultuur telt ook. Op Nederlandse werkvloeren is directheid gewoon, dus het risico is dat je afglijdt naar botte agressie; bij sommige internationale collega’s komen dezelfde woorden veel harder aan. Tegenspreken naar boven staat in de module Onderhandelen (Het oneens zijn met iemand die hoger staat).',
-        'Zinnen naast elkaar. Ruïneuze empathie: “Geeft niks, maak je geen zorgen.” Radical Candor: “Ik zeg het omdat ik wil dat dit bij de plantmanager landt: de slide heeft drie getallen en geen daarvan is het resultaat.”\n\nTypische valkuil: elke harde opmerking “eerlijk” noemen. De toets is niet hoe direct jij was, maar of de ander het kon horen en ermee aan de slag kon. Een scherpe vraag voordat je iets zegt: weet hij dat ik aan zijn kant sta?',
+      parts: [
+        {
+          id: 'axes',
+          title: 'Twee assen',
+          teach: [
+            'Radical Candor is een model van Kim Scott, oud-manager bij Google en Apple, uit haar gelijknamige boek (2017). Het heeft twee assen: persoonlijk betrokken zijn (care personally: je laat zien dat de persoon je iets kan schelen) en direct uitdagen (challenge directly: je zegt wat niet werkt).\n\nAllebei hoog is Radical Candor: “Ik wil dat je donderdag goed overkomt, en je samenvattingsslide verstopt het belangrijkste resultaat.” Haar punt: betrokkenheid en uitdagen zijn geen tegenpolen; je hebt ze allebei tegelijk nodig.',
+          ],
+          why: [
+            'Wie alleen uitdaagt, wordt niet gehoord, want de ander voelt zich aangevallen. Wie alleen betrokken is, zegt niets wat steekt. Pas samen kan de ander luisteren én iets veranderen.',
+          ],
+          simpler: [
+            'Denk aan een fysiotherapeut die écht om je herstel geeft en ook zegt dat je oefening verkeerd gaat. Alleen vriendelijk helpt je niet, alleen streng schrikt je af. Samen werkt het.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'quadrants',
+          title: 'De vier vakken',
+          teach: [
+            'De andere drie vakken. Botte agressie (obnoxious aggression): uitdagen zonder betrokkenheid, het brute “dit is waardeloos”. Ruïneuze empathie (ruinous empathy): betrokken zonder uit te dagen, zodat iemand nooit hoort wat hem tegenhoudt. Manipulatieve onoprechtheid (manipulative insincerity): geen van beide, zoals iemand in zijn gezicht prijzen en achter zijn rug bekritiseren.\n\nScott zegt dat de meeste mensen falen door ruïneuze empathie, niet door agressie. Junioren die aardig gevonden willen worden, en nieuwe teamcaptains, hebben er extra last van.',
+          ],
+          why: [
+            'Wie bang is voor de relatie, kiest de beleefde weg en verzwijgt wat niet werkt. Daarom is ruïneuze empathie de vaakste fout: het voelt aardig, en de ander hoort nooit wat tegenhoudt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die je nieuwe jas bekijkt. Zegt die “mooi!” terwijl de mouwen te kort zijn, dan is dat vriendelijk maar nutteloos. Zegt iemand “lelijk” zonder uitleg, dan doet het pijn. Vriendelijk én eerlijk helpt.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'order',
+          title: 'Eerst kritiek vragen',
+          teach: [
+            'Haar volgorde: eerst om kritiek vragen, dan lof geven, dan kritiek geven. Eerst vragen laat zien dat je het kunt hebben: “Wat is één ding dat ik kan doen waardoor samenwerken met mij makkelijker wordt?” Verdraag dan de stilte. Beloon het antwoord, ook als het steekt.\n\nLof moet net zo concreet zijn als kritiek, met dezelfde opbouw als bij feedback: situatie, gedrag, impact. Kritiek geef je onder vier ogen, lof meestal in het openbaar, al houden sommige mensen daar niet van: vraag het.',
+          ],
+          why: [
+            'Wie zelf kritiek vraagt en aanhoort, laat zien dat het niet gevaarlijk is. Daardoor durft de ander later ook kritiek te horen. Lof werkt alleen als de ander weet wat te herhalen, dus houd hem net zo concreet als kritiek.',
+          ],
+          simpler: [
+            'Denk aan een klimgids die begint met: “Wat moet ik anders doen om je te helpen?” Wie dat hoort, vertrouwt de gids bij de volgende aanwijzing. De gids toont dat kritiek beide kanten op kan.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'limits',
+          title: 'Grenzen van het model',
+          teach: [
+            'Grenzen. Radical Candor is een praktijkmodel (practitioner framework): gebouwd op ervaring, met weinig wetenschappelijk getoetst onderzoek erachter. Scott zegt zelf dat het wordt misbruikt als vrijbrief om hard te zijn: mensen onthouden “radical” en vergeten “care”.\n\nCultuur telt ook. Op Nederlandse werkvloeren is directheid gewoon, dus het risico is dat je afglijdt naar botte agressie; bij sommige internationale collega’s komen dezelfde woorden veel harder aan. Tegenspreken naar boven vraagt extra tact: houd het bij het gezamenlijke doel.',
+          ],
+          why: [
+            'Een model uit ervaring vat samen wat bij een ervaren coach werkte, niet wat uit toetsing in veel teams kwam. Cultuur verandert wat direct betekent: dezelfde zin kan als openheid of als aanval aankomen.',
+          ],
+          simpler: [
+            'Denk aan een dieetboek van een ervaren coach. Het kan goed werken voor veel mensen, maar het is niet getoetst in grote onderzoeken, en wie het te letterlijk neemt, schiet door. Zo gaat het met Radical Candor.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'sentences',
+          title: 'Zinnen naast elkaar',
+          teach: [
+            'Zinnen naast elkaar. Ruïneuze empathie: “Geeft niks, maak je geen zorgen.” Radical Candor: “Ik zeg het omdat ik wil dat dit bij de plantmanager landt: de slide heeft drie getallen en geen daarvan is het resultaat.”\n\nTypische valkuil: elke harde opmerking “eerlijk” noemen. De toets is niet hoe direct jij was, maar of de ander het kon horen en ermee aan de slag kon. Een scherpe vraag voordat je iets zegt: weet hij dat ik aan zijn kant sta?',
+          ],
+          why: [
+            'Of kritiek werkt, beslist de ontvanger: kan die het horen en ermee aan de slag? Hard klinken en gelijk hebben is dus geen maat. Laten merken dat je aan de kant van de ander staat, maakt het hoorbaar.',
+          ],
+          simpler: [
+            'Denk aan een routebeschrijving. “Je bent verdwaald” helpt niemand; “bij de kerk had je linksaf gemoeten” helpt wel. Het gaat erom of de ander er iets mee kan, niet hoe streng je klinkt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nWat je doet: eerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport leest voordat het de deur uitgaat. Jullie spreken af een maand elkaars rapporten na te lezen.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nWat je doet: eerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport leest voordat het de deur uitgaat. Jullie spreken af een maand elkaars rapporten na te lezen.',
-      },
       said: 'Wat je hoort in projecten: “Waarom heeft niemand me dit drie maanden geleden verteld?”',
       recall: [
         {
@@ -1207,6 +1410,70 @@ export default {
           ],
           answer: 'Het rust op ervaring, niet op onderzoek, en wordt misbruikt als vrijbrief om hard te zijn',
           why: 'Scott baseerde het op ervaring, en waarschuwt zelf tegen de lezing “radical zonder care”.',
+        },
+        {
+          kind: 'all',
+          q: 'Wat past bij hoe Kim Scott lof en kritiek geeft? Kies alle juiste antwoorden.',
+          options: [
+            'Kritiek geef je voor de hele groep, zodat iedereen ervan leert',
+            'Kritiek geef je onder vier ogen',
+            'Lof moet net zo concreet zijn als kritiek',
+            'Lof houd je algemeen, zodat niemand zich buitengesloten voelt',
+          ],
+          answers: [
+            'Kritiek geef je onder vier ogen',
+            'Lof moet net zo concreet zijn als kritiek',
+          ],
+          why: 'Kritiek hoort bij een gesprek onder vier ogen. Lof werkt als de ander precies hoort wat goed was; algemene lof laat hem niets herhalen.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk vak van het model aan wat erin ontbreekt.',
+          pairs: [
+            [
+              'Botte agressie',
+              'Persoonlijke betrokkenheid',
+            ],
+            [
+              'Ruïneuze empathie',
+              'Direct uitdagen',
+            ],
+            [
+              'Manipulatieve onoprechtheid',
+              'Betrokkenheid én uitdagen',
+            ],
+            [
+              'Radical Candor',
+              'Niets: allebei zijn er',
+            ],
+          ],
+          why: 'Botte agressie daagt uit zonder betrokkenheid, ruïneuze empathie is betrokken zonder uit te dagen, en manipulatieve onoprechtheid heeft geen van beide.',
+        },
+        {
+          q: 'Wat is de toets of je Radical Candor gaf?',
+          options: [
+            'Of de ander het kon horen en ermee aan de slag kon',
+            'Hoe direct je de fout noemde',
+            'Of je de ander eerst had geprezen',
+            'Of de rest van het team het eerlijk vond',
+          ],
+          answer: 'Of de ander het kon horen en ermee aan de slag kon',
+          why: 'Direct zijn is geen doel op zich. Het gaat erom of de kritiek aankomt en bruikbaar is, en daarvoor moet de ander merken dat je aan zijn kant staat.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een collega levert een rapport met een duidelijke rekenfout op de samenvattingspagina. Wat is de beste manier om het te zeggen?',
+          options: [
+            'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
+            'De fout stilletjes verbeteren, zodat de collega zich niet druk hoeft te maken',
+            'Zeggen dat het rapport slordig is en dat het zo niet kan',
+            'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
+          ],
+          answer: 'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
+          close: 'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
+          why: 'Betrokkenheid en een concrete aanwijzing samen zijn Radical Candor. Alleen de fout noemen mist de betrokkenheid, zwijgen mist de uitdaging, en “slordig” is een etiket.',
         },
       ],
       situation: {
@@ -1272,19 +1539,96 @@ export default {
           why: 'Mensen bereiden argumenten voor en improviseren dan de start, en die zet de toon voor alles erna.',
         },
       ],
-      teach: [
-        'Elk moeilijk gesprek is drie gesprekken tegelijk (Stone, Patton en Heen, Difficult Conversations, 1999).\n\nHet gesprek over wat er gebeurde: de feiten, wie gelijk heeft. Het gevoelsgesprek: boosheid, schaamte, gekwetstheid. Het identiteitsgesprek: wat zegt dit over mij? Ben ik competent? Word ik serieus genomen?\n\nOnder druk praat het identiteitsgesprek het hardst, zeker als je de jongste in de kamer bent. Je merkt het aan jezelf als de drang om gelijk te krijgen.',
-        'Bereid het op papier voor; een kwartier is meestal genoeg.\n\nWat zag je? Wat is waarschijnlijk zijn verhaal? Wat voel je? Wat was jouw bijdrage: wat deed jij, of liet je liggen, waardoor dit mede ontstond? Het boek ruilt schuld in voor bijdrage, want schuld kijkt terug en bijdrage helpt je het op te lossen.\n\nWat wil je aan het eind: één concrete afspraak? Schrijf dan de eerste twee zinnen op en zeg ze hardop; bij de opening gaan de meeste gesprekken mis.',
-        'Open direct, met het “derde verhaal”: hoe een neutrale buitenstaander het verschil tussen jullie zou beschrijven. “Ik wil het hebben over de stilstanddata. We kijken er verschillend naar, en ik wil snappen hoe jij het ziet.”\n\nGeen lange aanloop; mensen voelen het aankomen en verkrampen. Over smalltalk verschillen de meningen: op een Nederlandse werkvloer is één zin genoeg, in sommige culturen is het overslaan onbeleefd. Open nooit per mail; de toon gaat verloren en standpunten verharden op papier.',
-        'Blijf bij feiten en gevoelens. Scheid wat er gebeurde van wat jij ervan maakte. Benoem emoties als ze zichtbaar zijn: “Je klinkt gefrustreerd.”\n\nDan bedoeling tegenover impact: jouw impact ken jij, zijn bedoeling kent alleen hij. Beschuldig dus niet, maar vraag. “Ik denk niet dat je het zo bedoelde, maar het maakte het voor mij lastiger om mensen aan het praten te krijgen. Wat bedoelde je ermee?”',
-        'Sluit af met een afspraak: wie doet wat wanneer, en hoe je het checkt. Zeg het hardop.\n\n“Dus jij stuurt het stilstandlogboek donderdag, en ik haal de vergelijking tussen de ploegen eruit. Kijken we er maandag samen naar?” Bevestig het dezelfde dag in twee zinnen.\n\nTypische valkuil: een goed gesprek, een warm gevoel, geen afspraak, en volgende week hetzelfde probleem. Een scherpe slotvraag: “Wat doen we vanaf morgen allebei anders?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie gesprekken in één',
+          teach: [
+            'Elk moeilijk gesprek is drie gesprekken tegelijk (Stone, Patton en Heen, Difficult Conversations, 1999).\n\nHet gesprek over wat er gebeurde: de feiten, wie gelijk heeft. Het gevoelsgesprek: boosheid, schaamte, gekwetstheid. Het identiteitsgesprek: wat zegt dit over mij? Ben ik competent? Word ik serieus genomen?\n\nOnder druk praat het identiteitsgesprek het hardst, zeker als je de jongste in de kamer bent. Je merkt het aan jezelf als de drang om gelijk te krijgen.',
+          ],
+          why: [
+            'Onder het gesprek over de feiten lopen er twee andere. Het gevoel is er ook als je het niet zegt, en de vraag “ben ik wel goed?” zet mensen aan het verdedigen in plaats van het luisteren.',
+          ],
+          simpler: [
+            'Denk aan een ruzie over de afwas. Het gaat over wie wat deed, over gekwetstheid en over de vraag of je als huisgenoot wel serieus wordt genomen. De afwas is het kleinste deel.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'prepare',
+          title: 'Voorbereiden op papier',
+          teach: [
+            'Bereid het op papier voor; een kwartier is meestal genoeg.\n\nWat zag je? Wat is waarschijnlijk zijn verhaal? Wat voel je? Wat was jouw bijdrage: wat deed jij, of liet je liggen, waardoor dit mede ontstond? Het boek ruilt schuld in voor bijdrage, want schuld kijkt terug en bijdrage helpt je het op te lossen.\n\nWat wil je aan het eind: één concrete afspraak? Schrijf dan de eerste twee zinnen op en zeg ze hardop; bij de opening gaan de meeste gesprekken mis.',
+          ],
+          why: [
+            'Schuld kijkt terug en maakt van de ander een tegenstander. Bijdrage vraagt wat jullie allebei deden of lieten liggen, en dat kun je samen oplossen. Opgeschreven zinnen vallen niet uit elkaar als de spanning stijgt.',
+          ],
+          simpler: [
+            'Denk aan een speech op een bruiloft. Wie de openingszinnen opschrijft en hardop zegt, begint rustig. Wie het ter plekke bedenkt, struikelt vaak bij de start.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'open',
+          title: 'Openen met het derde verhaal',
+          teach: [
+            'Open direct, met het “derde verhaal”: hoe een neutrale buitenstaander het verschil tussen jullie zou beschrijven. “Ik wil het hebben over de stilstanddata. We kijken er verschillend naar, en ik wil snappen hoe jij het ziet.”\n\nGeen lange aanloop; mensen voelen het aankomen en verkrampen. Over smalltalk verschillen de meningen: op een Nederlandse werkvloer is één zin genoeg, in sommige culturen is het overslaan onbeleefd. Open nooit per mail; de toon gaat verloren en standpunten verharden op papier.',
+          ],
+          why: [
+            'De eerste woorden zetten de toon. Een opening die schuld geeft, brengt de ander in verdediging voordat die iets heeft gehoord. Een neutraal beeld van het verschil laat jullie samen kijken in plaats van tegen elkaar.',
+          ],
+          simpler: [
+            'Denk aan een landmeter die een erfgrens opmeet. De landmeter zegt niet wie gelijk heeft, maar toont wat de kaart aanwijst. Zo praten beide buren over dezelfde grond.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'impact',
+          title: 'Impact tegenover bedoeling',
+          teach: [
+            'Blijf bij feiten en gevoelens. Scheid wat er gebeurde van wat jij ervan maakte. Benoem emoties als ze zichtbaar zijn: “Je klinkt gefrustreerd.”\n\nDan bedoeling tegenover impact: jouw impact ken jij, zijn bedoeling kent alleen hij. Beschuldig dus niet, maar vraag. “Ik denk niet dat je het zo bedoelde, maar het maakte het voor mij lastiger om mensen aan het praten te krijgen. Wat bedoelde je ermee?”',
+          ],
+          why: [
+            'Je kent alleen je eigen ervaring. De bedoeling van de ander kun je niet zien, dus als je die aanneemt, beschuldig je. Vragen laat de ander uitleggen, en een benoemde emotie kan minder scherp worden.',
+          ],
+          simpler: [
+            'Denk aan iemand die op je voet staat. Jij weet hoeveel het pijn doet, de ander weet niet of het per ongeluk was. Zeg dus wat je voelt en vraag wat de ander bedoelde.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'agree',
+          title: 'Afsluiten met een afspraak',
+          teach: [
+            'Sluit af met een afspraak: wie doet wat wanneer, en hoe je het checkt. Zeg het hardop.\n\n“Dus jij stuurt het stilstandlogboek donderdag, en ik haal de vergelijking tussen de ploegen eruit. Kijken we er maandag samen naar?” Bevestig het dezelfde dag in twee zinnen.\n\nTypische valkuil: een goed gesprek, een warm gevoel, geen afspraak, en volgende week hetzelfde probleem. Een scherpe slotvraag: “Wat doen we vanaf morgen allebei anders?”',
+          ],
+          why: [
+            'Zonder afspraak neemt ieder een eigen versie mee van wat besloten is. Wie wat wanneer hardop zeggen maakt het controleerbaar, en een bericht dezelfde dag legt de versie vast voordat die verschuift.',
+          ],
+          simpler: [
+            'Denk aan een verhuisdag waarbij iedereen roept: “ik kom wel helpen”. Zonder afspraak over wie wat draagt, blijft de bus aan het eind vol met spullen die niemand pakte. Een afspraak zegt wie, wat en wanneer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Week 3 bij een verpakkingsbedrijf. Henk, teamleider van in de vijftig, zei waar jij bij stond tegen zijn ploeg: “Deze consultant denkt na twee weken onze lijn te kennen.”\n\nJe analyse moet vrijdag af en je hebt zijn lijndata nog steeds nodig. Je voelde je hoofd rood worden en zei niks.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Plan vandaag of morgen twintig minuten alleen met hem. Bereid voor: de feiten (wat hij zei, data niet ontvangen), zijn waarschijnlijke verhaal (een buitenstaander die over zijn lijn oordeelt, zijn ploeg die de schuld krijgt), je gevoel (schaamte, irritatie) en je identiteitsval (willen bewijzen dat je het kunt). Doel: data uiterlijk woensdag en Henk die de analyse vóór vrijdag checkt.\n\nOpening: “Henk, ik wil het hebben over je opmerking van maandag en over de data, want ik heb je hulp nodig om dit goed te krijgen.” Dan: “Toen je dat zei waar de ploeg bij was, werd het voor mij lastiger om mensen aan het praten te krijgen. Wat zit erachter?”\n\nLuister. Sluit af met de afspraak.',
+          },
+          ask: [
+            'r3',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Week 3 bij een verpakkingsbedrijf. Henk, teamleider van in de vijftig, zei waar jij bij stond tegen zijn ploeg: “Deze consultant denkt na twee weken onze lijn te kennen.”\n\nJe analyse moet vrijdag af en je hebt zijn lijndata nog steeds nodig. Je voelde je hoofd rood worden en zei niks.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Plan vandaag of morgen twintig minuten alleen met hem. Bereid voor: de feiten (wat hij zei, data niet ontvangen), zijn waarschijnlijke verhaal (een buitenstaander die over zijn lijn oordeelt, zijn ploeg die de schuld krijgt), je gevoel (schaamte, irritatie) en je identiteitsval (willen bewijzen dat je het kunt). Doel: data uiterlijk woensdag en Henk die de analyse vóór vrijdag checkt.\n\nOpening: “Henk, ik wil het hebben over je opmerking van maandag en over de data, want ik heb je hulp nodig om dit goed te krijgen.” Dan: “Toen je dat zei waar de ploeg bij was, werd het voor mij lastiger om mensen aan het praten te krijgen. Wat zit erachter?”\n\nLuister. Sluit af met de afspraak.',
-      },
       said: 'Wat je hoort in projecten: “Ik wil het even over maandag hebben. Volgens mij zien we het niet hetzelfde, en ik wil horen hoe jij ernaar kijkt.”',
       recall: [
         {
@@ -1330,6 +1674,47 @@ export default {
           ],
           answer: 'Met een concrete afspraak die je hardop zegt: wie doet wat wanneer',
           why: 'Zonder uitgesproken afspraak gaan jullie allebei weg met een andere versie van wat er besloten is.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke zinnen gaan over je eigen bijdrage en niet over schuld? Kies alle juiste antwoorden.',
+          options: [
+            'Jij draagt de schuld dat de data te laat kwam',
+            'Ik heb niet gezegd wanneer ik de data nodig had',
+            'Door jouw opmerking liep het project vertraging op',
+            'Ik reageerde pas in het gesprek toen het al fout liep',
+            'Het is jouw schuld dat dit misging',
+          ],
+          answers: [
+            'Ik heb niet gezegd wanneer ik de data nodig had',
+            'Ik reageerde pas in het gesprek toen het al fout liep',
+          ],
+          why: 'Bijdrage gaat over wat je zelf deed of liet liggen. Zinnen over wat de ander deed of zou moeten doen zijn schuld, en brengen de ander in de verdediging.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de afsluiting van het gesprek in de goede volgorde.',
+          items: [
+            'Zeg hardop wie wat wanneer doet',
+            'Spreek af hoe je het controleert',
+            'Bevestig het dezelfde dag in twee zinnen',
+          ],
+          why: 'Eerst de afspraak, dan de controle en dan de bevestiging: zo ligt vast wat jullie allebei hebben gehoord.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Een planner antwoordt op je vraag met een zucht en kortaf: “Dit weer.” Wat is de beste reactie?',
+          options: [
+            '“Je klinkt gefrustreerd. Wat speelt er?”',
+            '“Ik snap dat het druk is, maar ik heb de data echt nodig.”',
+            'Doen alsof je de zucht niet hoorde en doorvragen',
+            'Zeggen dat je zo’n zucht niet pikt',
+          ],
+          answer: '“Je klinkt gefrustreerd. Wat speelt er?”',
+          close: '“Ik snap dat het druk is, maar ik heb de data echt nodig.”',
+          why: 'Een zichtbare emotie benoem je, zodat de ander zich gehoord voelt. Meteen je eigen punt maken laat de frustratie liggen, en doen alsof je niets hoorde ook.',
         },
       ],
       situation: {
@@ -1395,19 +1780,96 @@ export default {
           why: 'Etiketten zijn vaag. Eerst begrijpen; wat je ermee doet, beslis je daarna.',
         },
       ],
-      teach: [
-        'Douglas Stone en Sheila Heen, twee van de auteurs van Difficult Conversations, schreven Thanks for the Feedback (2014) over de kant van de ontvanger. Hun stelling: de ontvanger, niet de gever, bepaalt of feedback tot verandering leidt.\n\nZe noemen drie triggers die het blokkeren. De waarheidstrigger (truth trigger): “dat klopt niet”. De relatietrigger (relationship trigger): “wie ben jij om mij dat te vertellen?” De identiteitstrigger (identity trigger): “dit betekent dat ik slecht ben in mijn werk”. Elk ervan laat je discussiëren in plaats van leren.',
-        'Tegen de waarheidstrigger: eerst begrijpen, dan oordelen. Feedback komt vaak als vaag etiket: “chaotisch”, “nog niet senior genoeg”. Vraag waar het vandaan komt (wat zag je?) en waar het naartoe gaat (wat zou jij in plaats daarvan doen?). Vaak klopt het etiket niet en de data eronder wel.\n\nZoek je blinde vlek (blind spot): wat anderen aan je zien en jij niet, zoals je gezicht als je het ergens niet mee eens bent. Vraag: “Wat doe ik waarmee ik mezelf in de weg zit?”',
-        'Tegen de relatietrigger: let op spoorwisselen (switchtracking). Hij zegt “je rapport was te laat”; jij antwoordt “jij stuurt de data nooit op tijd”. Misschien is allebei waar, maar nu zijn er twee onderwerpen en wordt geen van beide opgelost. Benoem het: “Laten we jouw punt over het rapport afmaken, daarna wil ik het over de data hebben.”\n\nTegen de identiteitstrigger: zie jezelf als iemand die nog leert, niet als een af product. Een oordeel over één overleg is geen oordeel over jou.',
-        'Drie soorten feedback: waardering (appreciation: “ik zie je, dank je”), coaching (“zo kun je het beter doen”) en beoordeling (evaluation: “hier sta je”). Stone en Heen zien dat mensen vaak om het ene vragen en het andere krijgen: je wilde coaching en kreeg een cijfer. Die mismatch veroorzaakt veel van de pijn.\n\nVraag het expliciet: “Is dit coaching of een beoordeling?” Een beoordeling overstemt coaching meestal, dus vraag na een beoordelingsgesprek op een andere dag om het coachingsdeel.',
-        'Je hoeft niet alle feedback over te nemen. Als je het begrepen hebt, beslis je: proberen, een deel proberen, of het met dank afwijzen. “Ik snap waarom je het voorstelt; ik blijf openen met de data, omdat de operators daarop reageren.”\n\nTypische valkuil: om feedback vragen en je dan verdedigen, waardoor mensen leren dat het geen zin heeft. Feedback verzamelen aan het eind van een project staat in de module Afsluiten (Je eigen reflectie). Een scherpe vraag: wat in deze feedback zou kunnen kloppen?',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie triggers',
+          teach: [
+            'Douglas Stone en Sheila Heen, twee van de auteurs van Difficult Conversations, schreven Thanks for the Feedback (2014) over de kant van de ontvanger. Hun stelling: de ontvanger, niet de gever, bepaalt of feedback tot verandering leidt.\n\nZe noemen drie triggers die het blokkeren. De waarheidstrigger (truth trigger): “dat klopt niet”. De relatietrigger (relationship trigger): “wie ben jij om mij dat te vertellen?” De identiteitstrigger (identity trigger): “dit betekent dat ik slecht ben in mijn werk”. Elk ervan laat je discussiëren in plaats van leren.',
+          ],
+          why: [
+            'Mensen beschermen wat ze geloven over zichzelf en over de ander. Feedback die daartegen botst, roept een afweer op die sneller is dan nadenken: “onwaar”, “wie ben jij” of “ik ben slecht”. Daardoor discussieer je in plaats van te leren.',
+          ],
+          simpler: [
+            'Denk aan een slagboom bij een parkeerterrein. Bij “dat klopt niet”, “wie ben jij” of “dan ben ik slecht” gaat de slagboom dicht en komt de boodschap er niet in. Pas als de slagboom open is, kan feedback binnen.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'truth',
+          title: 'De waarheidstrigger',
+          teach: [
+            'Tegen de waarheidstrigger: eerst begrijpen, dan oordelen. Feedback komt vaak als vaag etiket: “chaotisch”, “nog niet senior genoeg”. Vraag waar het vandaan komt (wat zag je?) en waar het naartoe gaat (wat zou jij in plaats daarvan doen?). Vaak klopt het etiket niet en de data eronder wel.\n\nZoek je blinde vlek (blind spot): wat anderen aan je zien en jij niet, zoals je gezicht als je het ergens niet mee eens bent. Vraag: “Wat doe ik waarmee ik mezelf in de weg zit?”',
+          ],
+          why: [
+            'Een etiket is een conclusie zonder de waarneming eronder. Vraag wat de ander zag, dan kun je die waarneming toetsen. Je blinde vlek zie je zelf niet.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die afgaat terwijl je alleen een boterham roostert. Het alarm klopt niet, maar wijst wel ergens naar: te veel hitte bij het aanrecht. Vraag wat de melder zag, voordat je de knop indrukt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'switch',
+          title: 'Spoorwisselen en identiteit',
+          teach: [
+            'Tegen de relatietrigger: let op spoorwisselen (switchtracking). Hij zegt “je rapport was te laat”; jij antwoordt “jij stuurt de data nooit op tijd”. Misschien is allebei waar, maar nu zijn er twee onderwerpen en wordt geen van beide opgelost. Benoem het: “Laten we jouw punt over het rapport afmaken, daarna wil ik het over de data hebben.”\n\nTegen de identiteitstrigger: zie jezelf als iemand die nog leert, niet als een af product. Een oordeel over één overleg is geen oordeel over jou.',
+          ],
+          why: [
+            'Een klacht terugspelen verschuift de aandacht van het punt naar de afzender, en dan wordt geen van beide opgelost. Elk punt apart afmaken houdt het gesprek bij het onderwerp. Een oordeel over één overleg zegt niets over wie je bent.',
+          ],
+          simpler: [
+            'Denk aan pingpongen. Op “je rapport was laat” slaat de ander terug met “jouw data ook”. Daarna gaat de bal heen en weer en het oorspronkelijke punt wordt nooit afgemaakt. Maak elk punt af voordat je het volgende speelt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'kinds',
+          title: 'Waardering, coaching, beoordeling',
+          teach: [
+            'Drie soorten feedback: waardering (appreciation: “ik zie je, dank je”), coaching (“zo kun je het beter doen”) en beoordeling (evaluation: “hier sta je”). Stone en Heen zien dat mensen vaak om het ene vragen en het andere krijgen: je wilde coaching en kreeg een cijfer. Die mismatch veroorzaakt veel van de pijn.\n\nVraag het expliciet: “Is dit coaching of een beoordeling?” Een beoordeling overstemt coaching meestal, dus vraag na een beoordelingsgesprek op een andere dag om het coachingsdeel.',
+          ],
+          why: [
+            'Waardering, coaching en beoordeling dienen elk iets anders: gezien worden, leren, en weten waar je staat. Krijg je het ene terwijl je om het andere vroeg, dan blijft je vraag onbeantwoord. Een beoordeling overstemt een tip.',
+          ],
+          simpler: [
+            'Denk aan een zwemmer die de slag wil verbeteren en van de trainer alleen een eindtijd hoort. Een tijd zegt hoe je ervoor staat, niet hoe het beter kan. Vraag vooraf welk soort antwoord je wilt.',
+          ],
+          ask: [
+            'r2',
+            'r5',
+          ],
+        },
+        {
+          id: 'decide',
+          title: 'Begrijpen, dan kiezen',
+          teach: [
+            'Je hoeft niet alle feedback over te nemen. Als je het begrepen hebt, beslis je: proberen, een deel proberen, of het met dank afwijzen. “Ik snap waarom je het voorstelt; ik blijf openen met de data, omdat de operators daarop reageren.”\n\nTypische valkuil: om feedback vragen en je dan verdedigen, waardoor mensen leren dat het geen zin heeft. Een scherpe vraag: wat in deze feedback zou kunnen kloppen?',
+          ],
+          why: [
+            'Begrijpen komt vóór kiezen: pas als je weet wat de ander zag, kun je beoordelen of het klopt. Wie zich verdedigt na een vraag om feedback, leert de ander dat vragen geen zin heeft.',
+          ],
+          simpler: [
+            'Denk aan een architect die commentaar op een schets krijgt. De architect hoort alles aan, neemt over wat klopt en laat de rest met een bedankje liggen. Begrijpen gaat vooraf aan kiezen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Na de stuurgroep bij een zuivelfabriek zegt je engagement manager, de senior consultant die de klantrelatie leidt: “Je bent nog niet senior genoeg voor de directie. Je zwakt alles af.” Je wordt warm: je hebt je goed voorbereid, en hij onderbrak je twee keer, waardoor je onzeker overkwam.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Benoem de triggers bij jezelf: identiteit (“ik ben niet goed genoeg”), relatie (“hij onderbrak mij”) en waarheid (“ik had me goed voorbereid”). Begrijp dan voordat je oordeelt: “Wat zag je waardoor het niet senior overkwam? Hoe had senior eruitgezien?” Zegt hij “je zei zes keer ‘misschien’”, dan is dat data.\n\nBewaar je eigen punt voor later om spoorwisselen te voorkomen: “Ik wil het ook over de onderbrekingen hebben, maar eerst jouw punt.” Vraag of dit coaching of een beoordeling was. Beslis dan wat je probeert: geen voorbehoud meer bij de feiten.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Na de stuurgroep bij een zuivelfabriek zegt je engagement manager, de senior consultant die de klantrelatie leidt: “Je bent nog niet senior genoeg voor de directie. Je zwakt alles af.” Je wordt warm: je hebt je goed voorbereid, en hij onderbrak je twee keer, waardoor je onzeker overkwam.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Benoem de triggers bij jezelf: identiteit (“ik ben niet goed genoeg”), relatie (“hij onderbrak mij”) en waarheid (“ik had me goed voorbereid”). Begrijp dan voordat je oordeelt: “Wat zag je waardoor het niet senior overkwam? Hoe had senior eruitgezien?” Zegt hij “je zei zes keer ‘misschien’”, dan is dat data.\n\nBewaar je eigen punt voor later om spoorwisselen te voorkomen: “Ik wil het ook over de onderbrekingen hebben, maar eerst jouw punt.” Vraag of dit coaching of een beoordeling was. Beslis dan wat je probeert: geen voorbehoud meer bij de feiten.',
-      },
       said: 'Wat je hoort in projecten: “Dank je. Heb je een voorbeeld, zodat ik weet wat ik moet veranderen?”',
       recall: [
         {
@@ -1453,6 +1915,57 @@ export default {
           ],
           answer: 'Proberen, een deel proberen, of het met dank afwijzen',
           why: 'Begrijpen komt eerst; daarna is de keuze aan jou.',
+        },
+        {
+          kind: 'all',
+          q: 'Een collega noemt je analyse “te theoretisch”. Wat helpt tegen de waarheidstrigger? Kies alle juiste antwoorden.',
+          options: [
+            'Vragen wat de collega zag waardoor het zo overkwam',
+            'Het etiket meteen weerleggen met je voorbereiding',
+            'Vragen hoe het er volgens de collega anders uit had gezien',
+            'Aan anderen vragen of die het ook theoretisch vinden',
+            'Vragen wat je doet waarmee je jezelf in de weg zit',
+          ],
+          answers: [
+            'Vragen wat de collega zag waardoor het zo overkwam',
+            'Vragen hoe het er volgens de collega anders uit had gezien',
+            'Vragen wat je doet waarmee je jezelf in de weg zit',
+          ],
+          why: 'Je wilt weten waar het etiket vandaan komt en waar het heen moet, en wat je blinde vlek is. Meteen weerleggen of rondvragen laat de waarneming eronder liggen.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke soort feedback aan wat ze zegt.',
+          pairs: [
+            [
+              'Waardering',
+              '“Ik zie je, dank je”',
+            ],
+            [
+              'Coaching',
+              '“Zo kun je het beter doen”',
+            ],
+            [
+              'Beoordeling',
+              '“Hier sta je”',
+            ],
+          ],
+          why: 'Waardering laat zien dat je gezien wordt, coaching wijst een betere weg en beoordeling zegt waar je staat.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Na een beoordelingsgesprek wil je weten wat je concreet kunt verbeteren. Wat is de beste volgende stap?',
+          options: [
+            'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
+            'Direct vragen of het cijfer omhoog kan als je de punten oppakt',
+            'De beoordeling nog eens doornemen om te zien waar je gelijk had',
+            'Wachten tot de volgende beoordeling en dan kijken of het beter is',
+          ],
+          answer: 'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
+          close: 'Direct vragen of het cijfer omhoog kan als je de punten oppakt',
+          why: 'Een beoordeling overstemt de coaching, dus vraag op een andere dag om de tips. Het cijfer bespreken of afwachten laat je vraag onbeantwoord.',
         },
       ],
       situation: {

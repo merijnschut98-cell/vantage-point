@@ -2790,6 +2790,34 @@
       "blocker",
       "politics",
       "sponsor"
+    ],
+    "pm.lead.feedback": [
+      "sbi",
+      "behaviour",
+      "timing",
+      "up",
+      "receive"
+    ],
+    "pm.lead.candor": [
+      "axes",
+      "quadrants",
+      "order",
+      "limits",
+      "sentences"
+    ],
+    "pm.lead.difficult": [
+      "three",
+      "prepare",
+      "open",
+      "impact",
+      "agree"
+    ],
+    "pm.lead.triggers": [
+      "three",
+      "truth",
+      "switch",
+      "kinds",
+      "decide"
     ]
   }
 }
