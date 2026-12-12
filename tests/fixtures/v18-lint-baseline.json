@@ -119,11 +119,11 @@
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 44,
-    "absolute": 18,
+    "offtopic": 43,
+    "absolute": 17,
     "definition": 13,
     "shortstem": 30,
-    "echo": 6,
+    "echo": 4,
     "length": 1
   },
   "pm.devops": {

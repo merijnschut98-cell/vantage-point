@@ -1842,17 +1842,93 @@ export default {
           why: 'It says who needs it, what they want and why. The last option has a “so that”, but “better and faster” is no reason anyone can check.',
         },
       ],
-      teach: [
-        'A user story is a short description of something a user wants, in their own words. The common template comes from the British company Connextra, around 2001: “As a [role] I want [something], so that [value].”\n\nFor example: “As an operator on line 3 I want to pick a cause in two taps when the line stops, so that the shift leader knows where the time went.” The “so that” is the most important part: it says why.',
-        'A story is not a specification. Ron Jeffries, one of the creators of Extreme Programming (an early agile method), described the three Cs in 2001.\n\nCard: the story fits on a card, as a reminder. Conversation: the details come from a conversation between users and builders. Confirmation: agreements on how you check that it works. So the card is a promise of a conversation, not a contract.',
-        'Those checking agreements are called acceptance criteria: concrete, testable conditions the story must meet to be accepted.\n\nFor the downtime story: “The pick list shows at most 8 causes.” “Picking works with work gloves on.” “The choice appears in the shift leader’s overview within 1 minute.” Without such criteria nobody knows when the story is done, and the argument only starts at delivery.',
-        'An epic is a big story that is too large for one sprint, such as “As a plant manager I want to see OEE (Overall Equipment Effectiveness: availability × performance × quality) per line.” You later cut an epic into smaller stories.\n\nStories and epics are kinds of Product Backlog items: the items on the ordered list of work. The Scrum Guide prescribes no format; user stories are a popular choice, not an obligation.',
-        'Typical mistakes: technical tasks dressed up as stories (“As a developer I want a database”); stories without a “so that”; and roles like “the user”, when an operator wants something very different from a planner.\n\nWhat experts argue about: some find the template schoolmasterly and just write a clear sentence with criteria. Fine, as long as who, what and why are in it. Ask of every story: “Who notices when this is done, and how?”',
+      parts: [
+        {
+          id: 'template',
+          title: 'The template',
+          teach: [
+            'A user story is a short description of something a user wants, in their own words. The common template is usually credited to the British company Connextra, around 2001: “As a [role] I want [something], so that [value].”\n\nFor example: “As an operator on line 3 I want to pick a cause in two taps when the line stops, so that the shift leader knows where the time went.” The “so that” is the most important part: it says why.',
+          ],
+          why: [
+            'A description from the user’s side says who needs something and why. Then the team can choose the solution itself, instead of building a prescribed technique.',
+          ],
+          simpler: [
+            'Think of a guest phoning reception: “I need a quiet room, because I have to present early tomorrow.” Reception now knows why and can find the best room. “Give me that room” says nothing about the purpose.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'threecs',
+          title: 'The three Cs',
+          teach: [
+            'A story is not a specification. Ron Jeffries, one of the creators of Extreme Programming (an early agile method), described the three Cs in 2001.\n\nCard: the story fits on a card, as a reminder. Conversation: the details come from a conversation between users and builders. Confirmation: agreements on how you check that it works. So the card is a promise of a conversation, not a contract.',
+          ],
+          why: [
+            'A card is too small for all the details, and that is the point: the details come from the conversation, where questions and misunderstandings are settled on the spot. The agreement on checking shows later whether it is right.',
+          ],
+          simpler: [
+            'Think of the label on a moving box: “kitchen”. It says where the box belongs, not what is inside. What exactly is inside you ask the person who packed it, at the moment you unpack it.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'criteria',
+          title: 'Acceptance criteria',
+          teach: [
+            'Those checking agreements are called acceptance criteria: concrete, testable conditions the story must meet to be accepted.\n\nFor the downtime story: “The pick list shows at most 8 causes.” “Picking works with work gloves on.” “The choice appears in the shift leader’s overview within 1 minute.” Without such criteria nobody knows when the story is done, and the argument only starts at delivery.',
+          ],
+          why: [
+            'Without a check agreed up front nobody knows when a story is done, and the discussion only starts at delivery. A testable condition turns an opinion into a check.',
+          ],
+          simpler: [
+            'Think of a driving test. The examiner checks things that are known in advance, such as stopping at a red light and using the mirrors. You know beforehand what passing means, so there is no quarrel afterwards.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'epic',
+          title: 'Epics and backlog items',
+          teach: [
+            'An epic is a big story that is too large for one sprint, such as “As a plant manager I want to see OEE (Overall Equipment Effectiveness: availability × performance × quality) per line.” You later cut an epic into smaller stories.\n\nStories and epics are kinds of Product Backlog items: the items on the ordered list of work. The Scrum Guide prescribes no format; user stories are a popular choice, not an obligation.',
+          ],
+          why: [
+            'A big idea does not fit in one sprint and cannot be estimated or delivered. Cutting it creates pieces the team can pick up, while the big idea keeps the overview.',
+          ],
+          simpler: [
+            'Think of writing a book. The book is the big idea and does not fit in a day. You write chapter by chapter, and each chapter you can plan and finish.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes and an example',
+          teach: [
+            'Typical mistakes: technical tasks dressed up as stories (“As a developer I want a database”); stories without a “so that”; and roles like “the user”, when an operator wants something very different from a planner.\n\nWhat experts argue about: some find the template schoolmasterly and just write a clear sentence with criteria. Fine, as long as who, what and why are in it. Ask of every story: “Who notices when this is done, and how?”',
+          ],
+          why: [
+            'A task like “build a database” says nothing about who needs it. A role like “the user” hides that an operator and a planner want something quite different, so the story really touches nobody.',
+          ],
+          simpler: [
+            'Think of buying a present for the whole family without asking what they want. “For the family members” sounds sensible, but nobody is happy with it. You have to know who gets it and why.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A planner at a steel-door manufacturer delivers a 30-page requirements document for a new planning screen. You help the Product Owner turn it into stories.\n\nFrom page 4: “The system must show the load on all machines.” Who needs that, and what for? After a 10-minute conversation with the planner it becomes: “As a planner I want to see the load on each welding robot for the next 5 working days, so that I can put rush orders on a robot with room.”\n\nAcceptance criteria: load in hours per day; red above 90% of available time; refreshes every 15 minutes. From the 30 pages come about 25 stories, and 6 pages turn out to deliver nothing to anyone.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A planner at a steel-door manufacturer delivers a 30-page requirements document for a new planning screen. You help the Product Owner turn it into stories.\n\nFrom page 4: “The system must show the load on all machines.” Who needs that, and what for? After a 10-minute conversation with the planner it becomes: “As a planner I want to see the load on each welding robot for the next 5 working days, so that I can put rush orders on a robot with room.”\n\nAcceptance criteria: load in hours per day; red above 90% of available time; refreshes every 15 minutes. From the 30 pages come about 25 stories, and 6 pages turn out to deliver nothing to anyone.',
-      },
       said: 'What you hear in teams: “That story is too vague. What exactly does the planner mean by ‘overview’?”',
       recall: [
         {
@@ -1898,6 +1974,35 @@ export default {
           ],
           answer: 'A story too big for one sprint, cut up later',
           why: 'Epics keep the overview at headline level; the smaller stories are what the team actually picks up.',
+        },
+        {
+          kind: 'all',
+          q: 'Which examples are typical mistakes in user stories? Select all that apply.',
+          options: [
+            'A technical task in the guise of a story: “As a developer I want a database”',
+            'A story with a role, a wish and a reason',
+            'A story without “so that”',
+            'Acceptance criteria agreed in advance',
+            'The role “the user” for operators and planners together',
+          ],
+          answers: [
+            'A technical task in the guise of a story: “As a developer I want a database”',
+            'A story without “so that”',
+            'The role “the user” for operators and planners together',
+          ],
+          why: 'Typical mistakes: technical tasks in a story disguise, stories without a reason and a role that is too general. A complete story with criteria is good.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the parts of a user story in the order of the template.',
+          items: [
+            'As a [role]',
+            'I want [something]',
+            'so that [value]',
+          ],
+          why: 'The template starts with who needs it, then says what they want and ends with the reason.',
         },
       ],
       situation: {
@@ -1948,9 +2053,9 @@ export default {
       title: 'Refinement: getting the backlog ready',
       pre: [
         {
-          q: 'A story is so big the team thinks it will take three sprints. What do you do in refinement?',
+          q: 'A story is so big the team thinks it will take four sprints. What do you do in refinement?',
           options: [
-            'Leave it as is and give the team three sprints for it',
+            'Leave it and give the team four sprints for it',
             'Give it to the most experienced developer to finish alone',
             'Split it into a database part, a logic part and a screen part',
             'Cut it into smaller stories that each work on their own',
@@ -1959,17 +2064,93 @@ export default {
           why: 'By the Scrum Guide an item is ready for selection when the team can get it done within one sprint. So you cut big stories, but so that each piece works for the user: a database part alone gives nobody anything.',
         },
       ],
-      teach: [
-        'Refinement is the ongoing work of refining the Product Backlog: cutting items into smaller, more precise pieces, adding details and acceptance criteria, and sizing them. It is not a separate Scrum event; most teams plan a fixed slot for it, often an hour or two a week.\n\nThe Developers who will do the work do the sizing. The Product Owner explains what is needed and why.',
-        'A well-known checklist for a good story is INVEST, from Bill Wake in 2003. Independent: as separate as possible from other stories. Negotiable: details are open to discussion. Valuable: gives the user something. Estimable: the team can size it. Small: fits easily in a sprint. Testable: you can check that it works.\n\nIf a story fails on a letter, you know what to do in refinement.',
-        'The hardest part is story splitting: cutting a big story into smaller ones that each still deliver something working. Don’t cut horizontally into layers (database, logic, screen), because then no piece gives the user anything.\n\nCut vertically, like slices of cake: by step in the work process, by rule, by line or by product type. The simplest variant first, then the exceptions.',
-        'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
-        'For you as a Lean consultant: refinement resembles work preparation in maintenance. A job that goes to the floor without parts and drawings gets stuck; so does a story without criteria.\n\nTypical mistakes: refinement as a long meeting with the whole team about items for six months from now; or no refinement at all, so Sprint Planning takes hours. Ask: “Are the top items on the backlog ready for the next two sprints?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What refinement is',
+          teach: [
+            'Refinement is the ongoing work of refining the Product Backlog: cutting items into smaller, more precise pieces, adding details and acceptance criteria, and sizing them. It is not a separate Scrum event; most teams plan a fixed slot for it, often an hour or two a week.\n\nThe Developers who will do the work do the sizing. The Product Owner explains what is needed and why.',
+          ],
+          why: [
+            'An item that is too vague or too big holds up Sprint Planning. By refining the list continuously there is always ready work to choose from. The Developers size it, because they know what the work involves.',
+          ],
+          simpler: [
+            'Think of a hair salon where the appointment book is arranged in advance: who comes when and for which treatment. Without a clear book the staff stand finding out on the spot what everyone wants, and customers wait.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'invest',
+          title: 'INVEST',
+          teach: [
+            'A well-known checklist for a good story is INVEST, from Bill Wake in 2003. Independent: as separate as possible from other stories. Negotiable: details are open to discussion. Valuable: gives the user something. Estimable: the team can size it. Small: fits easily in a sprint. Testable: you can check that it works.\n\nIf a story fails on a letter, you know what to do in refinement.',
+          ],
+          why: [
+            'Each letter names a property that lets a story move smoothly through a sprint. If a story scores badly on a letter, that letter points straight to the repair.',
+          ],
+          simpler: [
+            'Think of the checklist for a guest room: clean bedding, a towel, a lamp by the bed. If something is missing, you know at once what still has to happen before the guest arrives.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'splitting',
+          title: 'Story splitting',
+          teach: [
+            'The hardest part is story splitting: cutting a big story into smaller ones that each still deliver something working. Don’t cut horizontally into layers (database, logic, screen), because then no piece gives the user anything.\n\nCut vertically, like slices of cake: by step in the work process, by rule, by line or by product type. The simplest variant first, then the exceptions.',
+          ],
+          why: [
+            'Cutting a story into layers only delivers something to the user at the end, so feedback stays away. A slice through all the layers already works and shows whether the approach is right, even if it is small.',
+          ],
+          simpler: [
+            'Think of a lasagne. Eating only the top layer is not a meal, but a corner through all the layers already tastes of the whole thing. In the same way each piece of a story must work through all the layers.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'ready',
+          title: 'Definition of Ready and ordering',
+          teach: [
+            'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
+          ],
+          why: [
+            'A checklist up front stops a story getting stuck halfway, but a strict checklist becomes an obstacle itself. What delivers a lot or removes a lot of uncertainty goes to the front, because that is where most can be learned.',
+          ],
+          simpler: [
+            'Think of the entrance to a theme park: a ticket is enough to get in. If the entrance also demands all sorts of extra proof, a queue forms that can no longer be cleared.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Pitfalls and an example',
+          teach: [
+            'For you as a Lean consultant: refinement resembles work preparation in maintenance. A job that goes to the floor without parts and drawings gets stuck; so does a story without criteria.\n\nTypical mistakes: refinement as a long meeting with the whole team about items for six months from now; or no refinement at all, so Sprint Planning takes hours. Ask: “Are the top items on the backlog ready for the next two sprints?”',
+          ],
+          why: [
+            'A job without parts and drawing gets stuck on the floor, and so does a story without criteria. Meeting too long about distant items wastes time, because what will be built in half a year changes in the meantime.',
+          ],
+          simpler: [
+            'Think of planning holidays. The booking for next week needs details, the trip later this year does not yet. Whoever sorts out everything for later now wastes effort, because prices and plans will still change.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a window-frame manufacturer the backlog says: “As a planner I want the system to spread all orders over the saws automatically, so that I don’t spend an hour a day puzzling.” The team estimates 3 sprints.\n\nIn refinement you cut vertically. Story 1: spread over 1 saw, standard profiles only. Story 2: over all 3 saws. Story 3: rush orders go first. Story 4: account for changeover time (the time to set a machine up for another profile).\n\nStory 1 fits in one sprint, and after 2 weeks the planner can already use it on one machine. The team learns straight away whether the spreading rules are right.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a window-frame manufacturer the backlog says: “As a planner I want the system to spread all orders over the saws automatically, so that I don’t spend an hour a day puzzling.” The team estimates 3 sprints.\n\nIn refinement you cut vertically. Story 1: spread over 1 saw, standard profiles only. Story 2: over all 3 saws. Story 3: rush orders go first. Story 4: account for changeover time (the time to set a machine up for another profile).\n\nStory 1 fits in one sprint, and after 2 weeks the planner can already use it on one machine. The team learns straight away whether the spreading rules are right.',
-      },
       said: 'What engineers say: “Cut it to one machine and standard profiles first. The exceptions come after.”',
       recall: [
         {
@@ -2015,6 +2196,35 @@ export default {
           ],
           answer: 'The Developers who will do the work',
           why: 'They know best what the work involves. The Product Owner can help by explaining trade-offs.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about refinement are true? Select all that apply.',
+          options: [
+            'Refinement is the sixth event of Scrum',
+            'Refinement happens continuously and is not a separate event',
+            'The Developers size the items',
+            'The Definition of Ready is mandatory under the Scrum Guide',
+            'Without refinement Sprint Planning can take hours',
+          ],
+          answers: [
+            'Refinement happens continuously and is not a separate event',
+            'The Developers size the items',
+            'Without refinement Sprint Planning can take hours',
+          ],
+          why: 'Refinement is ongoing work and not an event; the Developers size. Without refinement Sprint Planning takes a lot of time. The Definition of Ready is not in the Guide.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps of story splitting in the right order.',
+          items: [
+            'Cut a big story vertically, per step, rule, line or type',
+            'Take the simplest variant as the first story',
+            'Then pick up the exceptions as separate stories',
+          ],
+          why: 'You cut vertically so each piece delivers something working, start with the simplest variant and then pick up the exceptions.',
         },
       ],
       situation: {
@@ -2080,27 +2290,103 @@ export default {
           why: 'Story points are relative: work, complexity and uncertainty together, compared with other stories. A 5 is roughly twice as big as a 2 or 3. They are deliberately not hours.',
         },
       ],
-      teach: [
-        'People are bad at absolute estimates (“how many hours?”) but reasonable at comparing (“is this bigger or smaller than that?”). Relative estimation uses that: you compare new work with work you know.\n\nStory points are a number for the relative size of a story: how much work, how complex and how uncertain together. A story of 8 is about four times as big as one of 2. Points are per team; team A’s 5 is not team B’s 5.',
-        'Teams usually pick from a modified Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20, 40, 100. The gaps grow with the numbers, because with big work you can be less precise too. Hesitating between 8 and 13 means: it is big and uncertain, maybe cut it.\n\nPoints come from Extreme Programming: “ideal days” were renamed, because stakeholders didn’t understand why an ideal day took about three real days. Ron Jeffries wrote in 2019, half joking, that he may have invented them and is sorry now.',
-        'Planning poker is a way of estimating together, described by James Grenning in 2002. Everyone has cards with the sequence. The Product Owner reads out a story, everyone picks a card silently, and all turn them over at once.\n\nIf they are far apart, say 3 and 13, the highest and lowest explain why. That conversation is the value: one person sees a risk the other misses. Then another round.',
-        'Velocity is the number of points a team finishes per sprint, by the Definition of Done. Over several sprints it gives a range for how much work fits in the coming sprints.\n\nUse the spread, not one average. A team that does 18 to 30 points should not be planned at 30. Velocity only works when the points come from the same team and the way of estimating stays stable.',
-        'For you as a Lean consultant: velocity looks like output per shift, but it is not a productivity measure. As soon as a manager makes it a target, teams estimate more generously and velocity rises without more being done.\n\nWhat experts argue about: some prefer simply counting items, because that forecasts as well as points when items are small and roughly similar in size. Ask: “What do we use these points for, and who looks at them?”',
+      parts: [
+        {
+          id: 'relative',
+          title: 'Relative estimating',
+          teach: [
+            'People are bad at absolute estimates (“how many hours?”) but reasonable at comparing (“is this bigger or smaller than that?”). Relative estimation uses that: you compare new work with work you know.\n\nStory points are a number for the relative size of a story: how much work, how complex and how uncertain together. A story of 8 is about four times as big as one of 2. Points are per team; team A’s 5 is not team B’s 5.',
+          ],
+          why: [
+            'Comparing comes more naturally to us than absolute estimating, because you have an anchor. So points belong to the team that made them: a 5 only means something compared with that team’s other stories.',
+          ],
+          simpler: [
+            'Think of buying coats. You do not measure every coat, you say this coat is bigger than that coat. Comparing is quick and mostly right. But size M at a brand is not size M at another brand.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fibonacci',
+          title: 'The Fibonacci sequence',
+          teach: [
+            'Teams usually pick from a modified Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20, 40, 100. The gaps grow with the numbers, because with big work you can be less precise too. Hesitating between 8 and 13 means: it is big and uncertain, maybe cut it.\n\nPoints come from Extreme Programming: “ideal days” were renamed, because stakeholders didn’t understand why an ideal day took about three real days. Ron Jeffries wrote in 2019, half joking, that he may have invented them and is sorry now.',
+          ],
+          why: [
+            'A sequence with growing gaps prevents false precision: for big work the difference between 14 and 15 cannot be estimated. Doubt between two numbers points to work that is big and uncertain.',
+          ],
+          simpler: [
+            'Think of how you name a distance: “a few minutes’ walk”, “an hour’s cycle”, “a day’s drive”. The further away, the coarser the steps. Being more exact would only give false certainty.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'poker',
+          title: 'Planning poker',
+          teach: [
+            'Planning poker is a way of estimating together, described by James Grenning in 2002. Everyone has cards with the sequence. The Product Owner reads out a story, everyone picks a card silently, and all turn them over at once.\n\nIf they are far apart, say 3 and 13, the highest and lowest explain why. That conversation is the value: one person sees a risk the other misses. Then another round.',
+          ],
+          why: [
+            'If everyone picks silently and reveals at once, nobody copies the others. A big difference shows that one person knows or sees something the other misses, and that conversation is what makes estimating worthwhile.',
+          ],
+          simpler: [
+            'Think of a jury at a talent show holding up scores at the same moment. Nobody can echo another. If a score is far off, those jury members explain what they heard.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'velocity',
+          title: 'Velocity as a range',
+          teach: [
+            'Velocity is the number of points a team finishes per sprint, by the Definition of Done. Over several sprints it gives a range for how much work fits in the coming sprints.\n\nUse the spread, not one average. A team that does 18 to 30 points should not be planned at 30. Velocity only works when the points come from the same team and the way of estimating stays stable.',
+          ],
+          why: [
+            'Velocity is a measurement from this team’s past. As long as the work and the way of estimating stay the same, it says what fits in the coming sprints. An average hides the spread.',
+          ],
+          simpler: [
+            'Think of a courier who delivers parcels every day: plenty on a busy day, few on a quiet day. Whoever promises everything will be delivered tomorrow, based on the best day, often falls short.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'target',
+          title: 'Not a productivity measure',
+          teach: [
+            'For you as a Lean consultant: velocity looks like output per shift, but it is not a productivity measure. As soon as a manager makes it a target, teams estimate more generously and velocity rises without more being done.\n\nWhat experts argue about: some prefer simply counting items, because that forecasts as well as points when items are small and roughly similar in size. Ask: “What do we use these points for, and who looks at them?”',
+          ],
+          why: [
+            'As soon as velocity becomes a target, the measure beats the work: estimating gets looser and the number rises without more being done. Counting items works just as well if they are small and about the same size.',
+          ],
+          simpler: [
+            'Think of a step counter. Whoever is given a target number of steps starts shaking the counter instead of walking. The counter rises, the health does not.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team at a tow-bar manufacturer is building a customer portal. Velocity over the last 6 two-week sprints: 21, 25, 18, 30, 24, 22 points. Total 140, average 140 / 6 = 23.3 points per sprint.\n\nFor the first version 120 points remain on the backlog. The sales director asks: “When will it be done?”\n\nA single number (120 / 23.3 = 5.1, so 6 sprints because you need whole sprints) suggests a certainty that isn’t there.',
+            ask: 'Work out a range using the fastest and slowest sprint. How many sprints, and how many weeks, will it be?',
+            reveal: 'Fastest sprint, 30 points: 120 / 30 = 4 sprints. Slowest, 18 points: 120 / 18 = 6.7, so 7 sprints. Range: 4 to 7 sprints, or 8 to 14 weeks. Most likely 6 sprints, 12 weeks. Add: this only holds if the backlog doesn’t grow, and backlogs almost always grow. Agree to update the range after every sprint.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team at a tow-bar manufacturer is building a customer portal. Velocity over the last 6 two-week sprints: 21, 25, 18, 30, 24, 22 points. Total 140, average 140 / 6 = 23.3 points per sprint.\n\nFor the first version 120 points remain on the backlog. The sales director asks: “When will it be done?”\n\nA single number (120 / 23.3 = 5.1, so 6 sprints because you need whole sprints) suggests a certainty that isn’t there.',
-        ask: 'Work out a range using the fastest and slowest sprint. How many sprints, and how many weeks, will it be?',
-        reveal: 'Fastest sprint, 30 points: 120 / 30 = 4 sprints. Slowest, 18 points: 120 / 18 = 6.7, so 7 sprints. Range: 4 to 7 sprints, or 8 to 14 weeks. Most likely 6 sprints, 12 weeks. Add: this only holds if the backlog doesn’t grow, and backlogs almost always grow. Agree to update the range after every sprint.',
-      },
       said: 'What you hear from managers: “Team B does 40 points a sprint and team A only 25. What is team A doing wrong?”',
       recall: [
         {
-          q: 'Velocity over 6 sprints: 21, 25, 18, 30, 24, 22 points. What is the average velocity, in points per sprint?',
-          number: 23.3,
+          q: 'Velocity over 4 sprints: 12, 15, 9, 16 points. What is the average velocity, in points per sprint?',
+          number: 13,
           tolerance: 0.1,
           unit: 'points per sprint',
-          why: '21 + 25 + 18 + 30 + 24 + 22 = 140; 140 / 6 = 23.3.',
+          why: '12 + 15 + 9 + 16 = 52; 52 / 4 = 13 points per sprint.',
         },
         {
           q: 'Which number comes after 8 in the common modified Fibonacci sequence?',
@@ -2134,6 +2420,39 @@ export default {
           ],
           answer: 'Points are calibrated per team: one team’s 5 is not another’s',
           why: 'Each team calibrates its points on its own work. Comparing mostly leads to more generous estimates.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each situation to what is going on.',
+          pairs: [
+            [
+              'Velocity rises, but nothing more is done',
+              'A target on the measure makes teams estimate looser',
+            ],
+            [
+              'A manager compares the points of two teams',
+              'Points are calibrated per team and say little about other teams',
+            ],
+            [
+              'A team simply counts the finished items',
+              'That predicts just as well when the items are small and about the same size',
+            ],
+          ],
+          why: 'Velocity as a target becomes steering on the number. Points are calibrated per team, and counting items works just as well for small, equal items.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps of planning poker in the right order.',
+          items: [
+            'The Product Owner reads out a story',
+            'Everyone picks a card silently',
+            'Everyone turns their card over at once',
+            'The highest and the lowest explain why',
+            'Another round',
+          ],
+          why: 'Pick silently and then reveal at once, so nobody follows the others. With a big difference comes an explanation and a new round.',
         },
       ],
       situation: {
@@ -2189,38 +2508,115 @@ export default {
       title: 'Forecasting without false certainty',
       pre: [
         {
-          q: 'At the start of a project a team estimates 6 months. How accurate is such an early estimate according to the well-known cone of uncertainty model?',
+          q: 'A team estimates 6 months at the start of a project. After three months with working pieces the team knows far more. According to the cone of uncertainty, what happens to the range of that estimate?',
           options: [
-            'Within a week either way, if the team is experienced',
-            'Plus or minus 10%, the usual margin in planning',
-            'Anywhere from a quarter to four times the estimate',
-            'Exact, as long as the scope does not change',
+            'It stays the same, because the first estimate is fixed',
+            'It gets wider, because the work turns out bigger than thought',
+            'It gets narrower, because uncertainty has been removed',
+            'It disappears, because the team is now certain',
           ],
-          answer: 'Anywhere from a quarter to four times the estimate',
-          why: 'McConnell, building on Boehm, gives a range of 0.25 to 4 times at the initial concept. It narrows as you learn more.',
+          answer: 'It gets narrower, because uncertainty has been removed',
+          why: 'The cone narrows when you remove uncertainty, for example with working pieces. Letting time pass alone does not help.',
         },
       ],
-      teach: [
-        'The cone of uncertainty is a model from Barry Boehm in 1981, later worked out by Steve McConnell: the earlier in a project, the wider the range of an estimate. At the initial idea the work can come in anywhere between 0.25 and 4 times the estimate; those numbers are largely expert judgement, not hard measurement.\n\nThe cone only narrows if you really remove uncertainty, for example by delivering working pieces. Letting time pass on its own doesn’t help.',
-        'A probabilistic forecast gives not a date but a probability: “85% chance it is done before 1 March.” That is more honest than one date, and the sponsor can choose how much certainty he wants.\n\nThe basis is historical data, often the throughput: the number of items the team finishes per week. If the team does 4 to 8 items a week and 60 are open, that is 60 / 8 = 7.5 to 60 / 4 = 15 weeks.',
-        'A Monte Carlo simulation makes that more precise. The computer draws weeks at random from the real history thousands of times, for example 5, 7, 4, 6, and adds up until the 60 items are done. That produces thousands of possible end dates.\n\nFrom them you read: done after so many weeks in 50% of runs, after so many in 85%. Daniel Vacanti and Troy Magennis made this popular in agile teams. It only works if the way of working stays roughly the same.',
-        'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
-        'For you: this ties in with what you know about estimating with ranges. The difference is that here you use the team’s own data instead of a feeling.\n\nQuestions that make you credible in a steering committee: “What data is this date based on?” “With what percentage of certainty?” “What happens to the date if the backlog grows by 20%?” “When do we update the forecast?”',
+      parts: [
+        {
+          id: 'cone',
+          title: 'The cone of uncertainty',
+          teach: [
+            'The cone of uncertainty is a model from Barry Boehm in 1981, later worked out by Steve McConnell: the earlier in a project, the wider the range of an estimate. At the initial idea the work can come in anywhere between 0.25 and 4 times the estimate; those numbers are largely expert judgement, not hard measurement.\n\nThe cone only narrows if you really remove uncertainty, for example by delivering working pieces. Letting time pass on its own doesn’t help.',
+          ],
+          why: [
+            'At the start you know the least: many choices and risks are still open. Every choice and every working piece removes uncertainty, and only then does the estimate become more accurate.',
+          ],
+          simpler: [
+            'Think of a photo that gets sharper as you turn the lens. At the start everything is vague, later you see the details. Waiting does not help: only turning the lens makes the picture sharper.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'probability',
+          title: 'A probability instead of a date',
+          teach: [
+            'A probabilistic forecast gives not a date but a probability: “85% chance it is done before 1 March.” That is more honest than one date, and the sponsor can choose how much certainty he wants.\n\nThe basis is historical data, often the throughput: the number of items the team finishes per week. If the team does 4 to 8 items a week and 60 are open, that is 60 / 8 = 7.5 to 60 / 4 = 15 weeks.',
+          ],
+          why: [
+            'One date pretends the future is fixed. A probability next to it lets the sponsor choose the risk that fits, and it rests on what the team really did: the throughput of earlier weeks.',
+          ],
+          simpler: [
+            'Think of a railway company that says: most trips are on time, an occasional trip is delayed. Whoever must catch a plane takes an earlier train than whoever goes to a birthday party.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'montecarlo',
+          title: 'Monte Carlo',
+          teach: [
+            'A Monte Carlo simulation makes that more precise. The computer draws weeks at random from the real history thousands of times, for example 5, 7, 4, 6, and adds up until the 60 items are done. That produces thousands of possible end dates.\n\nFrom them you read: done after so many weeks in 50% of runs, after so many in 85%. Daniel Vacanti and Troy Magennis made this popular in agile teams. It only works if the way of working stays roughly the same.',
+          ],
+          why: [
+            'A single average hides that weeks differ. By drawing weeks from the real history thousands of times you see all combinations of good and bad weeks, and can read how often the work is done after a given time.',
+          ],
+          simpler: [
+            'Think of throwing dice. If you want to know how often you reach a certain total, you throw very often and count. The results together form a picture of what is likely.',
+          ],
+          film: true,
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'goodhart',
+          title: 'NoEstimates and Goodhart',
+          teach: [
+            'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
+          ],
+          why: [
+            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people steer on the number instead of on the work.',
+          ],
+          simpler: [
+            'Think of pupils who only study for the grade. If the grade is the goal, they memorise the test instead of understanding the subject. The grade rises, the understanding does not.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'steering',
+          title: 'Forecasting credibly',
+          teach: [
+            'For you: this ties in with what you know about estimating with ranges. The difference is that here you use the team’s own data instead of a feeling.\n\nQuestions that make you credible in a steering committee: “What data is this date based on?” “With what percentage of certainty?” “What happens to the date if the backlog grows by 20%?” “When do we update the forecast?”',
+          ],
+          why: [
+            'A date without a source raises questions you cannot answer. With the team’s own data and a percentage of certainty, the steering committee knows how firm the date is and can see what happens if the list grows.',
+          ],
+          simpler: [
+            'Think of the dentist, where the assistant says: usually you will be seen soon, but with an emergency it takes longer. That is more honest than naming a time without any reservation.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team at a packaging-film manufacturer is replacing the old labelling system. The steering committee wants a go-live date. Still open: 48 items, all small, a few days of work each on average.\n\nThroughput over the last 10 weeks, in items finished per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Total 50, average 5 per week.\n\nA Monte Carlo simulation with 10,000 runs gives: about 3 in 4 runs done within 10 weeks, 98% within 11 weeks, practically all within 12 weeks.',
+            ask: 'Which date do you advise the steering committee, and what do you say with it? First check whether the simulation result matches a quick sum of your own.',
+            reveal: 'Quick sum: 48 / 5 = 9.6, so about 10 weeks at an average week; that matches the simulation, where most runs finish in week 10. With the slowest week, 3 items: 48 / 3 = 16 weeks, but every week that slow is unlikely. Within 10 weeks is only about 75%, so for 85% certainty advise 11 weeks as the commitment. Ten weeks of history is little, so the real spread is probably wider. Add: this holds for 48 items; if the list grows, the date moves. We update the forecast every week, so you see a shift early.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team at a packaging-film manufacturer is replacing the old labelling system. The steering committee wants a go-live date. Still open: 48 items, all small, a few days of work each on average.\n\nThroughput over the last 10 weeks, in items finished per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Total 50, average 5 per week.\n\nA Monte Carlo simulation with 10,000 runs gives: about 3 in 4 runs done within 10 weeks, 98% within 11 weeks, practically all within 12 weeks.',
-        ask: 'Which date do you advise the steering committee, and what do you say with it? First check whether the simulation result matches a quick sum of your own.',
-        reveal: 'Quick sum: 48 / 5 = 9.6, so about 10 weeks at an average week; that matches the simulation, where most runs finish in week 10. With the slowest week, 3 items: 48 / 3 = 16 weeks, but every week that slow is unlikely. Within 10 weeks is only about 75%, so for 85% certainty advise 11 weeks as the commitment. Ten weeks of history is little, so the real spread is probably wider. Add: this holds for 48 items; if the list grows, the date moves. We update the forecast every week, so you see a shift early.',
-      },
       said: 'What you hear in steering committees: “I don’t want probabilities, I want a date.”',
       recall: [
         {
-          q: 'A team estimates 6 months at the initial idea. By the cone of uncertainty, what is the upper end of the range, in months?',
-          number: 24,
+          q: 'A team estimates 5 months at the initial idea. By the cone of uncertainty, what is the upper end of the range, in months?',
+          number: 20,
           tolerance: 0.5,
           unit: 'months',
-          why: '4 × 6 = 24 months. The lower end is 0.25 × 6 = 1.5 months: a factor of 16 between low and high.',
+          why: '4 × 5 = 20 months. The lower end is 0.25 × 5 = 1.25 months: a factor of 16 between low and high.',
         },
         {
           q: 'What is a probabilistic forecast?',
@@ -2231,7 +2627,7 @@ export default {
             'The Product Owner’s best guess, adjusted for holidays',
           ],
           answer: 'A forecast with a chance attached, such as 85% by 1 March',
-          why: 'The sponsor sees the uncertainty and chooses how much certainty he needs.',
+          why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
           q: 'What does Goodhart’s law say?',
@@ -2254,6 +2650,48 @@ export default {
           ],
           answer: 'Random weeks drawn from the team’s own history',
           why: 'The simulation draws thousands of times from the team’s own throughput and adds up until the work is done.',
+        },
+        {
+          kind: 'all',
+          q: 'A steering committee wants a date from your team. Which questions make you credible? Select all that apply.',
+          options: [
+            'What data is this date based on?',
+            'With what percentage of certainty is this date given?',
+            'Can we not simply set the date a bit higher to be safe?',
+            'When do we update the forecast?',
+            'Which team member estimates slowest?',
+          ],
+          answers: [
+            'What data is this date based on?',
+            'With what percentage of certainty is this date given?',
+            'When do we update the forecast?',
+          ],
+          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or steering on people gives false certainty.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'Cone of uncertainty',
+              'The earlier in a project, the wider the range of an estimate',
+            ],
+            [
+              'Probabilistic forecast',
+              'A probability instead of one date',
+            ],
+            [
+              'Monte Carlo simulation',
+              'Random weeks from the team’s own history, added up until the work is done',
+            ],
+            [
+              'NoEstimates',
+              'Cut work small and forecast with the count of items',
+            ],
+          ],
+          why: 'Each term has its own core: the cone narrows with learning, a probability is more honest than a date, the simulation draws from the team’s own history and NoEstimates counts items.',
         },
       ],
       situation: {

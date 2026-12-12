@@ -1842,17 +1842,93 @@ export default {
           why: 'Het zegt wie het nodig heeft, wat die wil en waarom. De laatste optie heeft wel een “zodat”, maar “beter en sneller” is geen reden die iemand kan controleren.',
         },
       ],
-      teach: [
-        'Een user story is een korte beschrijving van iets wat een gebruiker wil, in zijn eigen woorden. Het gangbare sjabloon komt van het Britse bedrijf Connextra, rond 2001: “Als [rol] wil ik [iets], zodat [waarde].”\n\nBijvoorbeeld: “Als operator van lijn 3 wil ik bij een stilstand met twee tikken een oorzaak kiezen, zodat de ploegleider weet waar de tijd heen ging.” Het “zodat” is het belangrijkste deel: het zegt waarom.',
-        'Een story is geen specificatie. Ron Jeffries, een van de bedenkers van Extreme Programming (een vroege agile methode), beschreef in 2001 de drie C’s.\n\nCard: de story past op een kaartje, als geheugensteun. Conversation: de details komen uit een gesprek tussen gebruikers en bouwers. Confirmation: afspraken hoe je controleert dat het werkt. Het kaartje is dus een belofte van een gesprek, geen contract.',
-        'Die controle-afspraken heten acceptatiecriteria: concrete, toetsbare voorwaarden waaraan de story moet voldoen om geaccepteerd te worden.\n\nVoor de stilstand-story: “De keuzelijst toont hooguit 8 oorzaken.” “Kiezen kan met werkhandschoenen aan.” “De keuze staat binnen 1 minuut in het overzicht van de ploegleider.” Zonder zulke criteria weet niemand wanneer de story af is, en begint de discussie pas bij de oplevering.',
-        'Een epic is een grote story die te groot is voor één sprint, zoals “Als plantmanager wil ik OEE (Overall Equipment Effectiveness: beschikbaarheid × prestatie × kwaliteit) per lijn zien.” Een epic knip je later in kleinere stories.\n\nStories en epics zijn soorten Product Backlog-items: de items op de geordende lijst met werk. De Scrum Guide schrijft geen vorm voor; user stories zijn een populaire keuze, geen verplichting.',
-        'Typische fouten: technische taken in story-jasje (“Als ontwikkelaar wil ik een database”); stories zonder “zodat”; en rollen als “de gebruiker”, terwijl een operator iets heel anders wil dan een planner.\n\nWaar experts over discussiëren: sommigen vinden het sjabloon schoolmeesterachtig en schrijven gewoon een duidelijke zin met criteria. Prima, zolang wie, wat en waarom erin staan. Vraag bij elke story: “Wie merkt het als dit af is, en waaraan?”',
+      parts: [
+        {
+          id: 'template',
+          title: 'Het sjabloon',
+          teach: [
+            'Een user story is een korte beschrijving van iets wat een gebruiker wil, in de woorden van die gebruiker. Het gangbare sjabloon wordt meestal toegeschreven aan het Britse bedrijf Connextra, rond 2001: “Als [rol] wil ik [iets], zodat [waarde].”\n\nBijvoorbeeld: “Als operator van lijn 3 wil ik bij een stilstand met twee tikken een oorzaak kiezen, zodat de ploegleider weet waar de tijd heen ging.” Het “zodat” is het belangrijkste deel: het zegt waarom.',
+          ],
+          why: [
+            'Een beschrijving vanuit de gebruiker zegt wie iets nodig heeft en waarom. Dan kan het team zelf de oplossing kiezen, in plaats van een voorgeschreven techniek te bouwen.',
+          ],
+          simpler: [
+            'Denk aan een gast die de receptie belt: “Ik heb een rustige kamer nodig, want ik moet morgen vroeg presenteren.” De receptie weet nu waarom en kan de beste kamer zoeken. “Geef me die kamer” zegt niets over het doel.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'threecs',
+          title: 'De drie C’s',
+          teach: [
+            'Een story is geen specificatie. Ron Jeffries, een van de bedenkers van Extreme Programming (een vroege agile methode), beschreef in 2001 de drie C’s.\n\nCard: de story past op een kaartje, als geheugensteun. Conversation: de details komen uit een gesprek tussen gebruikers en bouwers. Confirmation: afspraken hoe je controleert dat het werkt. Het kaartje is dus een belofte van een gesprek, geen contract.',
+          ],
+          why: [
+            'Een kaartje is te klein voor alle details, en dat is de bedoeling: de details komen uit het gesprek, waar vragen en misverstanden direct opgelost worden. De afspraak over controleren laat later zien of het klopt.',
+          ],
+          simpler: [
+            'Denk aan het label op een verhuisdoos: “keuken”. Het zegt waar de doos hoort, niet wat erin zit. Wat precies erin zit, vraag je aan wie de doos inpakte, op het moment van uitpakken.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'criteria',
+          title: 'Acceptatiecriteria',
+          teach: [
+            'Die controle-afspraken heten acceptatiecriteria: concrete, toetsbare voorwaarden waaraan de story moet voldoen om geaccepteerd te worden.\n\nVoor de stilstand-story: “De keuzelijst toont hooguit 8 oorzaken.” “Kiezen kan met werkhandschoenen aan.” “De keuze staat binnen 1 minuut in het overzicht van de ploegleider.” Zonder zulke criteria weet niemand wanneer de story af is, en begint de discussie pas bij de oplevering.',
+          ],
+          why: [
+            'Zonder vooraf afgesproken controle weet niemand wanneer een story af is, en begint de discussie pas bij de oplevering. Een toetsbare voorwaarde maakt van een mening een controle.',
+          ],
+          simpler: [
+            'Denk aan een rijexamen. De examinator controleert dingen die van tevoren bekend zijn, zoals stoppen bij rood en de spiegels gebruiken. Je weet vooraf wat geslaagd betekent, dus achteraf is er geen ruzie.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'epic',
+          title: 'Epics en backlog-items',
+          teach: [
+            'Een epic is een grote story die te groot is voor één sprint, zoals “Als plantmanager wil ik OEE (Overall Equipment Effectiveness: beschikbaarheid × prestatie × kwaliteit) per lijn zien.” Een epic knip je later in kleinere stories.\n\nStories en epics zijn soorten Product Backlog-items: de items op de geordende lijst met werk. De Scrum Guide schrijft geen vorm voor; user stories zijn een populaire keuze, geen verplichting.',
+          ],
+          why: [
+            'Een groot idee past niet in één sprint en laat zich niet schatten of opleveren. Door het te knippen ontstaan stukken die het team kan oppakken, terwijl het grote idee het overzicht houdt.',
+          ],
+          simpler: [
+            'Denk aan het schrijven van een boek. Het boek is het grote idee en past niet in een dag. Je schrijft hoofdstuk voor hoofdstuk, en elk hoofdstuk kun je plannen en afmaken.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Fouten en een voorbeeld',
+          teach: [
+            'Typische fouten: technische taken in story-jasje (“Als ontwikkelaar wil ik een database”); stories zonder “zodat”; en rollen als “de gebruiker”, terwijl een operator iets heel anders wil dan een planner.\n\nWaar experts over discussiëren: sommigen vinden het sjabloon schoolmeesterachtig en schrijven gewoon een duidelijke zin met criteria. Prima, zolang wie, wat en waarom erin staan. Vraag bij elke story: “Wie merkt het als dit af is, en waaraan?”',
+          ],
+          why: [
+            'Een taak als “bouw een database” zegt niets over wie er iets aan heeft. Een rol als “de gebruiker” verbergt dat een operator en een planner iets heel anders willen, dus de story raakt niemand echt.',
+          ],
+          simpler: [
+            'Denk aan een cadeau kopen voor het hele gezin zonder te vragen wat ze willen. “Voor de gezinsleden” klinkt degelijk, maar niemand is er blij mee. Je moet weten wie het krijgt en waarom.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een planner bij een fabrikant van stalen deuren levert een document van 30 pagina’s aan met eisen voor een nieuw planningsscherm. Jij helpt de Product Owner er stories van te maken.\n\nUit pagina 4: “Het systeem moet de bezetting van alle machines tonen.” Wie heeft dat nodig, en waarvoor? Na een gesprek van 10 minuten met de planner wordt het: “Als planner wil ik per lasrobot de bezetting voor de komende 5 werkdagen zien, zodat ik spoedorders op een robot met ruimte kan zetten.”\n\nAcceptatiecriteria: bezetting in uren per dag; rood boven de 90% van de beschikbare tijd; ververst elke 15 minuten. Van de 30 pagina’s blijven zo’n 25 stories over, en 6 pagina’s blijken niemand iets op te leveren.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een planner bij een fabrikant van stalen deuren levert een document van 30 pagina’s aan met eisen voor een nieuw planningsscherm. Jij helpt de Product Owner er stories van te maken.\n\nUit pagina 4: “Het systeem moet de bezetting van alle machines tonen.” Wie heeft dat nodig, en waarvoor? Na een gesprek van 10 minuten met de planner wordt het: “Als planner wil ik per lasrobot de bezetting voor de komende 5 werkdagen zien, zodat ik spoedorders op een robot met ruimte kan zetten.”\n\nAcceptatiecriteria: bezetting in uren per dag; rood boven de 90% van de beschikbare tijd; ververst elke 15 minuten. Van de 30 pagina’s blijven zo’n 25 stories over, en 6 pagina’s blijken niemand iets op te leveren.',
-      },
       said: 'Wat je hoort in teams: “Die story is te vaag. Wat bedoelt de planner nou precies met ‘overzicht’?”',
       recall: [
         {
@@ -1898,6 +1974,35 @@ export default {
           ],
           answer: 'Een story te groot voor één sprint, die je later knipt',
           why: 'Epics houden het overzicht op hoofdlijnen; de kleinere stories zijn wat het team echt oppakt.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke voorbeelden zijn typische fouten in user stories? Vink alle juiste aan.',
+          options: [
+            'Een technische taak in het jasje van een story: “Als ontwikkelaar wil ik een database”',
+            'Een story met een rol, een wens en een waarom',
+            'Een story zonder “zodat”',
+            'Acceptatiecriteria die vooraf zijn afgesproken',
+            'De rol “de gebruiker” voor operators en planners samen',
+          ],
+          answers: [
+            'Een technische taak in het jasje van een story: “Als ontwikkelaar wil ik een database”',
+            'Een story zonder “zodat”',
+            'De rol “de gebruiker” voor operators en planners samen',
+          ],
+          why: 'Typische fouten: technische taken in story-jasje, stories zonder waarom en een rol die te algemeen is. Een volledige story met criteria is juist goed.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Zet de delen van een user story in de volgorde van het sjabloon.',
+          items: [
+            'Als [rol]',
+            'wil ik [iets]',
+            'zodat [waarde]',
+          ],
+          why: 'Het sjabloon begint bij wie het nodig heeft, zegt dan wat die wil en eindigt met het waarom.',
         },
       ],
       situation: {
@@ -1948,9 +2053,9 @@ export default {
       title: 'Refinement: de backlog klaar maken',
       pre: [
         {
-          q: 'Een story is zo groot dat het team denkt er drie sprints over te doen. Wat doe je in refinement?',
+          q: 'Een story is zo groot dat het team er vier sprints over zou doen. Wat doe je in refinement?',
           options: [
-            'Laten staan en het team er drie sprints voor geven',
+            'Laten staan en het team er vier sprints voor geven',
             'Aan de meest ervaren ontwikkelaar geven om alleen af te maken',
             'Opdelen in een databasedeel, een logicadeel en een schermdeel',
             'Knippen in kleinere stories die elk op zichzelf werken',
@@ -1959,17 +2064,93 @@ export default {
           why: 'Volgens de Scrum Guide is een item klaar voor selectie als het team het binnen één sprint af kan krijgen. Dus knip je grote stories, maar zo dat elk stuk werkt voor de gebruiker: alleen een databasedeel levert niemand iets op.',
         },
       ],
-      teach: [
-        'Refinement is het doorlopend verfijnen van de Product Backlog: items in kleinere, preciezere stukken knippen, details en acceptatiecriteria toevoegen, en de grootte inschatten. Het is geen apart Scrum-event; de meeste teams plannen er een vast moment voor, vaak een of twee uur per week.\n\nDe Developers die het werk gaan doen, schatten de grootte. De Product Owner legt uit wat er nodig is en waarom.',
-        'Een bekende checklist voor een goede story is INVEST, van Bill Wake uit 2003. Independent: zo los mogelijk van andere stories. Negotiable: details zijn bespreekbaar. Valuable: levert de gebruiker iets op. Estimable: het team kan de grootte inschatten. Small: past ruim in een sprint. Testable: je kunt controleren of hij werkt.\n\nScoort een story slecht op een letter, dan weet je wat je in refinement moet doen.',
-        'Het lastigste is story splitsen: een grote story knippen in kleinere die elk nog steeds iets werkends opleveren. Niet horizontaal knippen in lagen (database, logica, scherm), want dan levert geen stuk iets op voor de gebruiker.\n\nWel verticaal, als plakjes van een taart: per stap in het werkproces, per regel, per lijn of per soort product. Eerst de eenvoudigste variant, dan de uitzonderingen.',
-        'Veel teams gebruiken een Definition of Ready: een checklist wanneer een story klaar is om in een sprint te gaan, zoals “acceptatiecriteria bekend, afhankelijkheden geregeld”. Hij staat níet in de Scrum Guide. Pas op dat hij geen nieuwe poort wordt waar alles voor blijft wachten.\n\nOrdenen is het bepalen van de volgorde van de backlog. De Product Owner doet dat op waarde, risico en afhankelijkheden: vaak eerst wat veel oplevert of veel onzekerheid wegneemt.',
-        'Voor jou als Lean-consultant: refinement lijkt op werkvoorbereiding (work preparation) in onderhoud. Een klus die zonder onderdelen en tekening de vloer op gaat, loopt vast; een story zonder criteria ook.\n\nTypische fouten: refinement als lange vergadering met het hele team over items voor over een half jaar; of helemaal geen refinement, zodat de Sprint Planning uren duurt. Vraag: “Zijn de bovenste items op de backlog klaar voor de komende twee sprints?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat refinement is',
+          teach: [
+            'Refinement is het doorlopend verfijnen van de Product Backlog: items in kleinere, preciezere stukken knippen, details en acceptatiecriteria toevoegen, en de grootte inschatten. Het is geen apart Scrum-event; de meeste teams plannen er een vast moment voor, vaak een of twee uur per week.\n\nDe Developers die het werk gaan doen, schatten de grootte. De Product Owner legt uit wat er nodig is en waarom.',
+          ],
+          why: [
+            'Een item dat te vaag of te groot is, houdt de Sprint Planning op. Door de lijst doorlopend te verfijnen ligt er altijd klaar werk om te kiezen. De Developers schatten, want zij weten wat het werk inhoudt.',
+          ],
+          simpler: [
+            'Denk aan een kapsalon waar de agenda vooraf is ingedeeld: wie komt wanneer en voor welke behandeling. Zonder duidelijke agenda staat het team ter plekke uit te zoeken wat iedereen wil, en wachten klanten.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'invest',
+          title: 'INVEST',
+          teach: [
+            'Een bekende checklist voor een goede story is INVEST, van Bill Wake uit 2003. Independent: zo los mogelijk van andere stories. Negotiable: details zijn bespreekbaar. Valuable: levert de gebruiker iets op. Estimable: het team kan de grootte inschatten. Small: past ruim in een sprint. Testable: je kunt controleren of hij werkt.\n\nScoort een story slecht op een letter, dan weet je wat je in refinement moet doen.',
+          ],
+          why: [
+            'Elke letter noemt een eigenschap waardoor een story soepel door een sprint komt. Scoort een story slecht op een letter, dan wijst die letter direct de reparatie aan.',
+          ],
+          simpler: [
+            'Denk aan de checklist voor een logeerkamer: schoon beddengoed, een handdoek, een lamp naast het bed. Ontbreekt er iets, dan weet je meteen wat nog moet gebeuren voordat de gast komt.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'splitting',
+          title: 'Story splitsen',
+          teach: [
+            'Het lastigste is story splitsen: een grote story knippen in kleinere die elk nog steeds iets werkends opleveren. Niet horizontaal knippen in lagen (database, logica, scherm), want dan levert geen stuk iets op voor de gebruiker.\n\nWel verticaal, als plakjes van een taart: per stap in het werkproces, per regel, per lijn of per soort product. Eerst de eenvoudigste variant, dan de uitzonderingen.',
+          ],
+          why: [
+            'Een story in lagen knippen levert pas aan het eind iets op voor de gebruiker, dus feedback blijft uit. Een plakje door alle lagen werkt al en laat zien of de aanpak klopt, ook al is het klein.',
+          ],
+          simpler: [
+            'Denk aan een lasagne. Alleen de bovenste laag eten is geen maaltijd, maar een hoekje door alle lagen heen smaakt al naar het geheel. Zo moet elk stuk van een story door alle lagen heen werken.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'ready',
+          title: 'Definition of Ready en ordenen',
+          teach: [
+            'Veel teams gebruiken een Definition of Ready: een checklist wanneer een story klaar is om in een sprint te gaan, zoals “acceptatiecriteria bekend, afhankelijkheden geregeld”. Die staat níet in de Scrum Guide. Pas op dat het geen nieuwe poort wordt waar alles voor blijft wachten.\n\nOrdenen is het bepalen van de volgorde van de backlog. De Product Owner doet dat op waarde, risico en afhankelijkheden: vaak eerst wat veel oplevert of veel onzekerheid wegneemt.',
+          ],
+          why: [
+            'Een checklist vooraf voorkomt dat een story halverwege vastloopt, maar een strenge checklist wordt zelf een obstakel. Wat veel oplevert of veel onzekerheid wegneemt komt vooraan, want daar valt het meeste te leren.',
+          ],
+          simpler: [
+            'Denk aan de ingang van een pretpark: een kaartje is genoeg om binnen te komen. Eist de ingang ook nog allerlei extra bewijzen, dan staat er een rij die niet meer weg te krijgen is.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Valkuilen en een voorbeeld',
+          teach: [
+            'Voor jou als Lean-consultant: refinement lijkt op werkvoorbereiding (work preparation) in onderhoud. Een klus die zonder onderdelen en tekening de vloer op gaat, loopt vast; een story zonder criteria ook.\n\nTypische fouten: refinement als lange vergadering met het hele team over items voor over een half jaar; of helemaal geen refinement, zodat de Sprint Planning uren duurt. Vraag: “Zijn de bovenste items op de backlog klaar voor de komende twee sprints?”',
+          ],
+          why: [
+            'Een klus zonder onderdelen en tekening loopt vast op de vloer, een story zonder criteria ook. Te lang vergaderen over verre items verspilt tijd, want wat over een half jaar gebouwd wordt, verandert intussen.',
+          ],
+          simpler: [
+            'Denk aan het plannen van vakanties. De boeking voor volgende week heeft details nodig, de reis van later dit jaar nog niet. Wie nu alles van later uitzoekt, verspilt moeite, want prijzen en plannen veranderen nog.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een fabrikant van kozijnen staat op de backlog: “Als planner wil ik dat het systeem alle orders automatisch over de zaagmachines verdeelt, zodat ik geen uur per dag puzzel.” Het team schat dat op 3 sprints.\n\nIn refinement knip je verticaal. Story 1: verdelen over 1 zaagmachine, alleen standaardprofielen. Story 2: over alle 3 zaagmachines. Story 3: spoedorders gaan voor. Story 4: rekening houden met omsteltijd (de tijd om een machine om te bouwen naar een ander profiel).\n\nStory 1 past in één sprint, en de planner kan er na 2 weken al op één machine mee werken. Het team leert direct of de verdeelregels kloppen.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een fabrikant van kozijnen staat op de backlog: “Als planner wil ik dat het systeem alle orders automatisch over de zaagmachines verdeelt, zodat ik geen uur per dag puzzel.” Het team schat dat op 3 sprints.\n\nIn refinement knip je verticaal. Story 1: verdelen over 1 zaagmachine, alleen standaardprofielen. Story 2: over alle 3 zaagmachines. Story 3: spoedorders gaan voor. Story 4: rekening houden met omsteltijd (de tijd om een machine om te bouwen naar een ander profiel).\n\nStory 1 past in één sprint, en de planner kan er na 2 weken al op één machine mee werken. Het team leert direct of de verdeelregels kloppen.',
-      },
       said: 'Wat engineers zeggen: “Knip hem eerst op één machine en alleen standaardprofielen. Die uitzonderingen komen daarna.”',
       recall: [
         {
@@ -2015,6 +2196,35 @@ export default {
           ],
           answer: 'De Developers die het werk gaan doen',
           why: 'Zij weten het best wat het werk inhoudt. De Product Owner kan helpen door afwegingen uit te leggen.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke uitspraken over refinement kloppen? Vink alle juiste aan.',
+          options: [
+            'Refinement is het zesde event van Scrum',
+            'Refinement gebeurt doorlopend en is geen apart event',
+            'De Developers schatten de grootte van items',
+            'De Definition of Ready is verplicht volgens de Scrum Guide',
+            'Zonder refinement kan de Sprint Planning uren duren',
+          ],
+          answers: [
+            'Refinement gebeurt doorlopend en is geen apart event',
+            'De Developers schatten de grootte van items',
+            'Zonder refinement kan de Sprint Planning uren duren',
+          ],
+          why: 'Refinement is doorlopend werk en geen event; de Developers schatten. Zonder refinement kost de Sprint Planning veel tijd. De Definition of Ready staat niet in de Guide.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Zet de stappen van een story splitsen in de goede volgorde.',
+          items: [
+            'Een grote story verticaal knippen, per stap, regel, lijn of soort',
+            'De eenvoudigste variant als eerste story nemen',
+            'Daarna de uitzonderingen als aparte stories oppakken',
+          ],
+          why: 'Je knipt verticaal zodat elk stuk iets werkends oplevert, begint met de eenvoudigste variant en pakt dan de uitzonderingen.',
         },
       ],
       situation: {
@@ -2080,27 +2290,103 @@ export default {
           why: 'Story points zijn relatief: werk, complexiteit en onzekerheid samen, vergeleken met andere stories. Een 5 is ongeveer twee keer zo groot als een 2 of 3. Het zijn bewust geen uren.',
         },
       ],
-      teach: [
-        'Mensen zijn slecht in absoluut schatten (“hoeveel uur?”), maar redelijk in vergelijken (“is dit groter of kleiner dan dat?”). Relatief schatten gebruikt dat: je vergelijkt nieuw werk met werk dat je kent.\n\nStory points zijn een getal voor de relatieve grootte van een story: hoeveel werk, hoe complex en hoe onzeker samen. Een story van 8 is ongeveer vier keer zo groot als een van 2. Punten zijn per team; de 5 van team A is niet de 5 van team B.',
-        'Teams kiezen meestal uit een aangepaste Fibonacci-reeks: 1, 2, 3, 5, 8, 13, 20, 40, 100. De gaten worden groter naarmate de getallen groeien, omdat je bij groot werk ook minder precies kunt zijn. Twijfel tussen 8 en 13 betekent: het is groot en onzeker, knip hem misschien.\n\nPunten komen uit Extreme Programming: “ideale dagen” werden hernoemd, omdat opdrachtgevers niet snapten waarom een ideale dag zo’n drie echte dagen kostte. Ron Jeffries schreef in 2019, half als grap, dat hij ze misschien heeft bedacht en dat het hem nu spijt.',
-        'Planning poker is een manier om samen te schatten, beschreven door James Grenning in 2002. Ieder heeft kaarten met de reeks. De Product Owner leest een story voor, iedereen kiest stil een kaart, en dan draait iedereen tegelijk zijn kaart om.\n\nLiggen ze ver uiteen, zeg 3 en 13, dan leggen de hoogste en laagste uit waarom. Juist dat gesprek is de waarde: de een ziet een risico dat de ander mist. Daarna nog een ronde.',
-        'Velocity is het aantal punten dat een team per sprint afmaakt, volgens de Definition of Done. Over meerdere sprints geeft dat een bandbreedte (range) voor hoe veel werk er in de komende sprints past.\n\nGebruik de spreiding, niet één gemiddelde. Een team dat 18 tot 30 punten haalt, plan je niet op 30. Velocity werkt alleen als de punten van hetzelfde team komen en de manier van schatten stabiel blijft.',
-        'Voor jou als Lean-consultant: velocity lijkt op output per ploeg, maar het is geen productiviteitsmaat. Zodra een manager er een doel van maakt, gaan teams ruimer schatten en stijgt velocity zonder dat er meer af is.\n\nWaar experts over discussiëren: sommigen tellen liever gewoon items, omdat dat net zo goed voorspelt als punten wanneer de items klein en ongeveer even groot zijn. Vraag: “Waarvoor gebruiken we deze punten, en wie kijkt ernaar?”',
+      parts: [
+        {
+          id: 'relative',
+          title: 'Relatief schatten',
+          teach: [
+            'Mensen zijn slecht in absoluut schatten (“hoeveel uur?”), maar redelijk in vergelijken (“is dit groter of kleiner dan dat?”). Relatief schatten gebruikt dat: je vergelijkt nieuw werk met werk dat je kent.\n\nStory points zijn een getal voor de relatieve grootte van een story: hoeveel werk, hoe complex en hoe onzeker samen. Een story van 8 is ongeveer vier keer zo groot als een van 2. Punten zijn per team; de 5 van team A is niet de 5 van team B.',
+          ],
+          why: [
+            'Vergelijken lukt ons beter dan absoluut schatten, want je hebt een ankerpunt. Punten hangen daarom aan het team dat ze maakte: een 5 betekent alleen iets ten opzichte van de andere stories van dat team.',
+          ],
+          simpler: [
+            'Denk aan jassen kopen. Je meet niet elke jas na, maar zegt dat deze groter is dan die. Vergelijken gaat snel en klopt meestal. Maar maat M bij het ene merk is niet maat M bij het andere.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fibonacci',
+          title: 'De Fibonacci-reeks',
+          teach: [
+            'Teams kiezen meestal uit een aangepaste Fibonacci-reeks: 1, 2, 3, 5, 8, 13, 20, 40, 100. De gaten worden groter naarmate de getallen groeien, omdat je bij groot werk ook minder precies kunt zijn. Twijfel tussen 8 en 13 betekent: het is groot en onzeker, knip hem misschien.\n\nPunten komen uit Extreme Programming: “ideale dagen” werden hernoemd, omdat opdrachtgevers niet snapten waarom een ideale dag zo’n drie echte dagen kostte. Ron Jeffries schreef in 2019, half als grap, dat hij ze misschien heeft bedacht en dat het hem nu spijt.',
+          ],
+          why: [
+            'Een reeks met groeiende gaten voorkomt schijnnauwkeurigheid: bij groot werk is het verschil tussen 14 en 15 niet te schatten. Twijfel tussen twee getallen wijst op werk dat groot en onzeker is.',
+          ],
+          simpler: [
+            'Denk aan hoe je een afstand noemt: “een paar minuten lopen”, “een uurtje fietsen”, “een dag rijden”. Hoe verder weg, hoe grover de stappen. Nauwkeuriger doen zou alleen schijnzekerheid geven.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'poker',
+          title: 'Planning poker',
+          teach: [
+            'Planning poker is een manier om samen te schatten, beschreven door James Grenning in 2002. Ieder heeft kaarten met de reeks. De Product Owner leest een story voor, iedereen kiest stil een kaart, en dan draait iedereen tegelijk de eigen kaart om.\n\nLiggen ze ver uiteen, zeg 3 en 13, dan leggen de hoogste en laagste uit waarom. Juist dat gesprek is de waarde: de een ziet een risico dat de ander mist. Daarna nog een ronde.',
+          ],
+          why: [
+            'Als iedereen stil kiest en tegelijk onthult, kopieert niemand de ander. Een groot verschil laat zien dat de een iets weet of ziet wat de ander mist, en dat gesprek maakt het schatten waardevol.',
+          ],
+          simpler: [
+            'Denk aan een jury bij een talentenshow die tegelijk scores omhoog houdt. Niemand kan de ander napraten. Loopt een score ver uiteen, dan leggen die juryleden uit wat ze hoorden.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'velocity',
+          title: 'Velocity als bandbreedte',
+          teach: [
+            'Velocity is het aantal punten dat een team per sprint afmaakt, volgens de Definition of Done. Over meerdere sprints geeft dat een bandbreedte (range) voor hoe veel werk er in de komende sprints past.\n\nGebruik de spreiding, niet één gemiddelde. Een team dat 18 tot 30 punten haalt, plan je niet op 30. Velocity werkt alleen als de punten van hetzelfde team komen en de manier van schatten stabiel blijft.',
+          ],
+          why: [
+            'Velocity is een meting uit het verleden van dit team. Zolang het werk en de manier van schatten gelijk blijven, zegt het wat er in de komende sprints past. Een gemiddelde verbergt de spreiding.',
+          ],
+          simpler: [
+            'Denk aan een bezorger die dagelijks pakketten afgeeft: de ene dag veel, de andere weinig. Wie belooft dat alles morgen is afgeleverd op basis van de beste dag, schiet vaak tekort.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'target',
+          title: 'Geen productiviteitsmaat',
+          teach: [
+            'Voor jou als Lean-consultant: velocity lijkt op output per ploeg, maar het is geen productiviteitsmaat. Zodra een manager er een doel van maakt, gaan teams ruimer schatten en stijgt velocity zonder dat er meer af is.\n\nWaar experts over discussiëren: sommigen tellen liever gewoon items, omdat dat net zo goed voorspelt als punten wanneer de items klein en ongeveer even groot zijn. Vraag: “Waarvoor gebruiken we deze punten, en wie kijkt ernaar?”',
+          ],
+          why: [
+            'Zodra velocity een doel wordt, wint de maat het van het werk: schatten wordt ruimer en het getal stijgt zonder dat er meer af is. Items tellen werkt even goed als ze klein en ongeveer even groot zijn.',
+          ],
+          simpler: [
+            'Denk aan een stappenteller. Wie een doel krijgt van een aantal stappen, gaat met de teller schudden in plaats van wandelen. De teller stijgt, de gezondheid niet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een team bij een fabrikant van trekhaken bouwt een klantenportaal. Velocity in de laatste 6 sprints van 2 weken: 21, 25, 18, 30, 24, 22 punten. Samen 140, gemiddeld 140 / 6 = 23,3 punten per sprint.\n\nVoor de eerste versie staan nog 120 punten op de backlog. De sales-directeur vraagt: “Wanneer is het klaar?”\n\nEen enkel getal (120 / 23,3 = 5,1, dus 6 sprints omdat je hele sprints nodig hebt) suggereert een zekerheid die er niet is.',
+            ask: 'Reken een bandbreedte uit met de snelste en de traagste sprint. Hoeveel sprints, en hoeveel weken, wordt het?',
+            reveal: 'Snelste sprint, 30 punten: 120 / 30 = 4 sprints. Traagste, 18 punten: 120 / 18 = 6,7, dus 7 sprints. Bandbreedte: 4 tot 7 sprints, oftewel 8 tot 14 weken. Waarschijnlijk 6 sprints, 12 weken. Zeg erbij: dit geldt alleen als de backlog niet groeit, en backlogs groeien bijna altijd. Spreek af om de bandbreedte na elke sprint bij te werken.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een team bij een fabrikant van trekhaken bouwt een klantenportaal. Velocity in de laatste 6 sprints van 2 weken: 21, 25, 18, 30, 24, 22 punten. Samen 140, gemiddeld 140 / 6 = 23,3 punten per sprint.\n\nVoor de eerste versie staan nog 120 punten op de backlog. De sales-directeur vraagt: “Wanneer is het klaar?”\n\nEen enkel getal (120 / 23,3 = 5,1, dus 6 sprints omdat je hele sprints nodig hebt) suggereert een zekerheid die er niet is.',
-        ask: 'Reken een bandbreedte uit met de snelste en de traagste sprint. Hoeveel sprints, en hoeveel weken, wordt het?',
-        reveal: 'Snelste sprint, 30 punten: 120 / 30 = 4 sprints. Traagste, 18 punten: 120 / 18 = 6,7, dus 7 sprints. Bandbreedte: 4 tot 7 sprints, oftewel 8 tot 14 weken. Waarschijnlijk 6 sprints, 12 weken. Zeg erbij: dit geldt alleen als de backlog niet groeit, en backlogs groeien bijna altijd. Spreek af om de bandbreedte na elke sprint bij te werken.',
-      },
       said: 'Wat je hoort van managers: “Team B haalt 40 punten per sprint en team A maar 25. Wat doet team A fout?”',
       recall: [
         {
-          q: 'Velocity in 6 sprints: 21, 25, 18, 30, 24, 22 punten. Wat is de gemiddelde velocity, in punten per sprint?',
-          number: 23.3,
+          q: 'Velocity in 4 sprints: 12, 15, 9, 16 punten. Wat is de gemiddelde velocity, in punten per sprint?',
+          number: 13,
           tolerance: 0.1,
           unit: 'punten per sprint',
-          why: '21 + 25 + 18 + 30 + 24 + 22 = 140; 140 / 6 = 23,3.',
+          why: '12 + 15 + 9 + 16 = 52; 52 / 4 = 13 punten per sprint.',
         },
         {
           q: 'Welk getal komt in de gangbare aangepaste Fibonacci-reeks na 8?',
@@ -2134,6 +2420,39 @@ export default {
           ],
           answer: 'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
           why: 'Elk team ijkt zijn punten op eigen werk. Vergelijken leidt vooral tot ruimer schatten.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke situatie aan wat er aan de hand is.',
+          pairs: [
+            [
+              'De velocity stijgt, maar er is niet meer af',
+              'Een doel op de maat zet teams aan tot ruimer schatten',
+            ],
+            [
+              'Een manager vergelijkt de punten van twee teams',
+              'Punten zijn per team geijkt en zeggen weinig over andere teams',
+            ],
+            [
+              'Een team telt gewoon de afgemaakte items',
+              'Dat voorspelt even goed als de items klein en ongeveer even groot zijn',
+            ],
+          ],
+          why: 'Velocity als doel wordt een sturing op het getal. Punten zijn per team geijkt, en tellen van items werkt bij kleine, gelijke items even goed.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Zet de stappen van planning poker in de goede volgorde.',
+          items: [
+            'De Product Owner leest een story voor',
+            'Iedereen kiest stil een kaart',
+            'Iedereen draait tegelijk de kaart om',
+            'De hoogste en de laagste leggen uit waarom',
+            'Nog een ronde',
+          ],
+          why: 'Eerst stil kiezen en dan tegelijk omdraaien, zodat niemand de ander volgt. Bij een groot verschil volgt uitleg en een nieuwe ronde.',
         },
       ],
       situation: {
@@ -2189,38 +2508,115 @@ export default {
       title: 'Voorspellen zonder schijnzekerheid',
       pre: [
         {
-          q: 'Aan het begin van een project schat een team 6 maanden. Hoe nauwkeurig is zo’n vroege schatting volgens het bekende model van de onzekerheidskegel?',
+          q: 'Een team schat aan het begin van een project 6 maanden. Na drie maanden met werkende stukken weet het team veel meer. Wat gebeurt er volgens de onzekerheidskegel met de bandbreedte van die schatting?',
           options: [
-            'Binnen een week ernaast, als het team ervaren is',
-            'Plus of min 10%, de gebruikelijke marge in planning',
-            'Ergens tussen een kwart en vier keer de schatting',
-            'Precies, zolang de scope niet verandert',
+            'Ze blijft gelijk, want de eerste schatting ligt vast',
+            'Ze wordt breder, want het werk blijkt groter dan gedacht',
+            'Ze wordt smaller, want er is onzekerheid weggenomen',
+            'Ze verdwijnt, want het team weet het nu zeker',
           ],
-          answer: 'Ergens tussen een kwart en vier keer de schatting',
-          why: 'McConnell, op basis van Boehm, geeft bij het eerste idee een bandbreedte van 0,25 tot 4 keer. Die smalt naarmate je meer weet.',
+          answer: 'Ze wordt smaller, want er is onzekerheid weggenomen',
+          why: 'De kegel smalt als je onzekerheid wegneemt, bijvoorbeeld door werkende stukken. Tijd laten verstrijken alleen helpt niet.',
         },
       ],
-      teach: [
-        'De onzekerheidskegel is een model van Barry Boehm uit 1981, later uitgewerkt door Steve McConnell: hoe vroeger in een project, hoe breder de bandbreedte van een schatting. Bij het eerste idee kan het werk ergens tussen 0,25 en 4 keer de schatting uitkomen; die getallen zijn grotendeels ervaringsoordeel, geen harde meting.\n\nDe kegel smalt alleen als je echt onzekerheid wegneemt, bijvoorbeeld door werkende stukken op te leveren. Tijd laten verstrijken alleen helpt niet.',
-        'Een probabilistische voorspelling geeft geen datum, maar een kans: “85% kans dat het voor 1 maart af is.” Dat is eerlijker dan één datum, en de opdrachtgever kan zelf kiezen hoeveel zekerheid hij wil.\n\nDe basis is historische data, vaak de throughput: het aantal items dat het team per week afmaakt. Haalt het team 4 tot 8 items per week en staan er 60 open, dan is dat 60 / 8 = 7,5 tot 60 / 4 = 15 weken.',
-        'Een Monte Carlo-simulatie maakt dat preciezer. De computer trekt duizenden keren willekeurig weken uit de echte historie, bijvoorbeeld 5, 7, 4, 6, en telt op tot de 60 items af zijn. Zo ontstaan duizenden mogelijke einddata.\n\nDaaruit lees je af: in 50% van de runs klaar na zoveel weken, in 85% na zoveel. Daniel Vacanti en Troy Magennis maakten dit populair in agile teams. Het werkt alleen als de manier van werken ongeveer gelijk blijft.',
-        'NoEstimates is een beweging die rond 2012 op gang kwam: stop met tijd steken in schatten van elk item, knip werk klein en voorspel met het aantal items. Critici zeggen dat je voor investeringsbeslissingen wel een grootte moet weten.\n\nEen terugkerend probleem is de wet van Goodhart: zodra een maat een doel wordt, is het geen goede maat meer. Maak je velocity of het aantal punten een doel, dan gaan mensen de maat bedienen in plaats van het werk.',
-        'Voor jou: dit sluit aan op wat je over schatten met bandbreedtes weet. Het verschil is dat je hier de data van het team zelf gebruikt in plaats van een gevoel.\n\nVragen die je geloofwaardig maken in een stuurgroep: “Op welke data is deze datum gebaseerd?” “Met hoeveel procent zekerheid?” “Wat gebeurt er met de datum als de backlog met 20% groeit?” “Wanneer werken we de voorspelling bij?”',
+      parts: [
+        {
+          id: 'cone',
+          title: 'De onzekerheidskegel',
+          teach: [
+            'De onzekerheidskegel is een model van Barry Boehm uit 1981, later uitgewerkt door Steve McConnell: hoe vroeger in een project, hoe breder de bandbreedte van een schatting. Bij het eerste idee kan het werk ergens tussen 0,25 en 4 keer de schatting uitkomen; die getallen zijn grotendeels ervaringsoordeel, geen harde meting.\n\nDe kegel smalt alleen als je echt onzekerheid wegneemt, bijvoorbeeld door werkende stukken op te leveren. Tijd laten verstrijken alleen helpt niet.',
+          ],
+          why: [
+            'In het begin weet je het minst: veel keuzes en risico’s liggen nog open. Elke keuze en elk werkend stuk haalt onzekerheid weg, en pas dan wordt de schatting nauwkeuriger.',
+          ],
+          simpler: [
+            'Denk aan een foto die scherper wordt terwijl je de lens bijdraait. In het begin is alles vaag, later zie je de details. Wachten helpt niet: alleen draaien aan de lens maakt het beeld scherper.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'probability',
+          title: 'Een kans, geen datum',
+          teach: [
+            'Een probabilistische voorspelling geeft geen datum, maar een kans: “85% kans dat het voor 1 maart af is.” Dat is eerlijker dan één datum, en de opdrachtgever kan zelf kiezen hoeveel zekerheid hij wil.\n\nDe basis is historische data, vaak de throughput: het aantal items dat het team per week afmaakt. Haalt het team 4 tot 8 items per week en staan er 60 open, dan is dat 60 / 8 = 7,5 tot 60 / 4 = 15 weken.',
+          ],
+          why: [
+            'Eén datum doet alsof de toekomst vaststaat. Een kans erbij laat de opdrachtgever zelf het risico kiezen dat past, en rust op wat het team werkelijk deed: de throughput van eerdere weken.',
+          ],
+          simpler: [
+            'Denk aan een treinbedrijf dat zegt: de meeste ritten zijn op tijd, een enkele rit heeft vertraging. Wie een vliegtuig moet halen, neemt een eerdere trein dan wie naar een verjaardag gaat.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'montecarlo',
+          title: 'Monte Carlo',
+          teach: [
+            'Een Monte Carlo-simulatie maakt dat preciezer. De computer trekt duizenden keren willekeurig weken uit de echte historie, bijvoorbeeld 5, 7, 4, 6, en telt op tot de 60 items af zijn. Zo ontstaan duizenden mogelijke einddata.\n\nDaaruit lees je af: in 50% van de runs klaar na zoveel weken, in 85% na zoveel. Daniel Vacanti en Troy Magennis maakten dit populair in agile teams. Het werkt alleen als de manier van werken ongeveer gelijk blijft.',
+          ],
+          why: [
+            'Eén gemiddelde verbergt dat weken verschillen. Door duizenden keren weken uit de echte historie te trekken zie je alle combinaties van goede en slechte weken, en kun je aflezen hoe vaak het werk na een bepaalde tijd af is.',
+          ],
+          simpler: [
+            'Denk aan dobbelstenen gooien. Wil je weten hoe vaak je een bepaald totaal haalt, dan gooi je heel vaak en tel je. De uitslagen vormen samen een beeld van wat waarschijnlijk is.',
+          ],
+          film: true,
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'goodhart',
+          title: 'NoEstimates en Goodhart',
+          teach: [
+            'NoEstimates is een beweging die rond 2012 op gang kwam: stop met tijd steken in schatten van elk item, knip werk klein en voorspel met het aantal items. Critici zeggen dat je voor investeringsbeslissingen wel een grootte moet weten.\n\nEen terugkerend probleem is de wet van Goodhart: zodra een maat een doel wordt, is het geen goede maat meer. Maak je velocity of het aantal punten een doel, dan gaan mensen de maat bedienen in plaats van het werk.',
+          ],
+          why: [
+            'Schatten kost tijd en is vaak ruwer dan de telling van afgemaakte items. Maar een maat die een doel wordt, verandert gedrag: mensen sturen op het getal in plaats van op het werk.',
+          ],
+          simpler: [
+            'Denk aan leerlingen die alleen voor het cijfer leren. Is het cijfer het doel, dan leren ze de toets uit het hoofd in plaats van de stof te begrijpen. Het cijfer stijgt, het begrip niet.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'steering',
+          title: 'Geloofwaardig voorspellen',
+          teach: [
+            'Voor jou: dit sluit aan op wat je over schatten met bandbreedtes weet. Het verschil is dat je hier de data van het team zelf gebruikt in plaats van een gevoel.\n\nVragen die je geloofwaardig maken in een stuurgroep: “Op welke data is deze datum gebaseerd?” “Met hoeveel procent zekerheid?” “Wat gebeurt er met de datum als de backlog met 20% groeit?” “Wanneer werken we de voorspelling bij?”',
+          ],
+          why: [
+            'Een datum zonder bron roept vragen op die je niet kunt beantwoorden. Met de eigen data van het team en een zekerheidspercentage weet de stuurgroep hoe stevig de datum is en wat een groeiende lijst doet.',
+          ],
+          simpler: [
+            'Denk aan de tandarts, waar de assistente zegt: meestal bent u snel aan de beurt, maar bij een spoedgeval duurt het langer. Dat is eerlijker dan een tijd noemen zonder voorbehoud.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een team bij een fabrikant van verpakkingsfolie vervangt het oude labelsysteem. De stuurgroep wil een livegangdatum. Nog open: 48 items, allemaal klein, gemiddeld een paar dagen werk.\n\nThroughput van de laatste 10 weken, in afgemaakte items per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Samen 50, gemiddeld 5 per week.\n\nEen Monte Carlo-simulatie met 10.000 runs geeft: ongeveer 3 op de 4 runs klaar binnen 10 weken, 98% binnen 11 weken, vrijwel alle binnen 12 weken.',
+            ask: 'Welke datum adviseer je de stuurgroep, en wat zeg je erbij? Controleer eerst of de uitkomst van de simulatie klopt met een snelle eigen som.',
+            reveal: 'Snelle som: 48 / 5 = 9,6, dus rond 10 weken bij een gemiddelde week; dat past bij de simulatie, waarin de meeste runs in week 10 klaar zijn. Met de traagste week, 3 items: 48 / 3 = 16 weken, maar alle weken zo traag is onwaarschijnlijk. Binnen 10 weken is maar zo’n 75%, dus voor 85% zekerheid adviseer je 11 weken als toezegging. Tien weken historie is weinig, dus de echte spreiding is waarschijnlijk groter. Zeg erbij: dit geldt voor 48 items; groeit de lijst, dan schuift de datum. We werken de voorspelling elke week bij, zodat jullie een verschuiving vroeg zien.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een team bij een fabrikant van verpakkingsfolie vervangt het oude labelsysteem. De stuurgroep wil een livegangdatum. Nog open: 48 items, allemaal klein, gemiddeld een paar dagen werk.\n\nThroughput van de laatste 10 weken, in afgemaakte items per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Samen 50, gemiddeld 5 per week.\n\nEen Monte Carlo-simulatie met 10.000 runs geeft: ongeveer 3 op de 4 runs klaar binnen 10 weken, 98% binnen 11 weken, vrijwel alle binnen 12 weken.',
-        ask: 'Welke datum adviseer je de stuurgroep, en wat zeg je erbij? Controleer eerst of de uitkomst van de simulatie klopt met een snelle eigen som.',
-        reveal: 'Snelle som: 48 / 5 = 9,6, dus rond 10 weken bij een gemiddelde week; dat past bij de simulatie, waarin de meeste runs in week 10 klaar zijn. Met de traagste week, 3 items: 48 / 3 = 16 weken, maar alle weken zo traag is onwaarschijnlijk. Binnen 10 weken is maar zo’n 75%, dus voor 85% zekerheid adviseer je 11 weken als toezegging. Tien weken historie is weinig, dus de echte spreiding is waarschijnlijk groter. Zeg erbij: dit geldt voor 48 items; groeit de lijst, dan schuift de datum. We werken de voorspelling elke week bij, zodat jullie een verschuiving vroeg zien.',
-      },
       said: 'Wat je hoort in stuurgroepen: “Ik wil geen kansen, ik wil een datum.”',
       recall: [
         {
-          q: 'Een team schat bij het eerste idee 6 maanden. Wat is volgens de onzekerheidskegel de bovengrens van de bandbreedte, in maanden?',
-          number: 24,
+          q: 'Een team schat bij het eerste idee 5 maanden. Wat is volgens de onzekerheidskegel de bovengrens van de bandbreedte, in maanden?',
+          number: 20,
           tolerance: 0.5,
           unit: 'maanden',
-          why: '4 × 6 = 24 maanden. De ondergrens is 0,25 × 6 = 1,5 maand: een factor 16 tussen laag en hoog.',
+          why: '4 × 5 = 20 maanden. De ondergrens is 0,25 × 5 = 1,25 maand: een factor 16 tussen laag en hoog.',
         },
         {
           q: 'Wat is een probabilistische voorspelling?',
@@ -2231,7 +2627,7 @@ export default {
             'De beste gok van de Product Owner, gecorrigeerd voor vakanties',
           ],
           answer: 'Een voorspelling met een kans erbij, zoals 85% vóór 1 maart',
-          why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid hij nodig heeft.',
+          why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid nodig is.',
         },
         {
           q: 'Wat zegt de wet van Goodhart?',
@@ -2254,6 +2650,48 @@ export default {
           ],
           answer: 'Willekeurig getrokken weken uit de eigen historie van het team',
           why: 'De simulatie trekt duizenden keren uit de eigen throughput en telt op tot het werk af is.',
+        },
+        {
+          kind: 'all',
+          q: 'Een stuurgroep wil een datum van je team. Welke vragen maken je geloofwaardig? Vink alle juiste aan.',
+          options: [
+            'Op welke data is deze datum gebaseerd?',
+            'Met hoeveel procent zekerheid is deze datum gegeven?',
+            'Kunnen we de datum niet gewoon wat hoger zetten voor de zekerheid?',
+            'Wanneer werken we de voorspelling bij?',
+            'Welk teamlid schat het langzaamst in?',
+          ],
+          answers: [
+            'Op welke data is deze datum gebaseerd?',
+            'Met hoeveel procent zekerheid is deze datum gegeven?',
+            'Wanneer werken we de voorspelling bij?',
+          ],
+          why: 'Geloofwaardig is vragen naar de bron, de zekerheid en het bijwerken. Een datum opkrikken zonder data of op personen sturen geeft schijnzekerheid.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'Onzekerheidskegel',
+              'Hoe vroeger in een project, hoe breder de bandbreedte van een schatting',
+            ],
+            [
+              'Probabilistische voorspelling',
+              'Een kans in plaats van één datum',
+            ],
+            [
+              'Monte Carlo-simulatie',
+              'Willekeurige weken uit de eigen historie, opgeteld tot het werk af is',
+            ],
+            [
+              'NoEstimates',
+              'Werk klein knippen en voorspellen met het aantal items',
+            ],
+          ],
+          why: 'Elk begrip heeft een eigen kern: de kegel smalt met leren, een kans eerlijker dan een datum, de simulatie trekt uit de eigen historie en NoEstimates telt items.',
         },
       ],
       situation: {
