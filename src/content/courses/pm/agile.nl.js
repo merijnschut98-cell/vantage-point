@@ -29,7 +29,7 @@ export default {
             'Een plan vooraf klopt alleen als de eisen kloppen. Gebruikers weten pas wat ze willen als ze iets zien, dus fouten komen laat boven water. Dan is veranderen duur.',
           ],
           simpler: [
-            'Denk aan het breien van een trui naar het patroon, zonder ooit te passen. Pas bij de laatste steek trek je de trui aan en blijken de mouwen veel te lang. Dan moet bijna alles weer uit de draad.',
+            'Denk aan het breien van een trui naar het patroon, zonder ooit te passen. Pas als de trui af is, trek je die aan en blijken de mouwen veel te lang. Dan moet bijna alles weer uit de draad.',
           ],
           ask: [
             'r2',
@@ -507,7 +507,7 @@ export default {
           id: 'waste',
           title: 'Verspilling in software',
           teach: [
-            'In hun boek uit 2006 vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
+            'In hun boek uit 2003 vertaalden Mary en Tom Poppendieck de zeven verspillingen naar software. Voorraad wordt half werk: code die geschreven is maar nog niet getest of in gebruik. Het verliest waarde, net als voorraad die veroudert.\n\nOverproductie wordt extra functies die niemand vraagt. Wachten blijft wachten. Transport wordt overdrachten tussen mensen, waarbij kennis weglekt. Verder: taakwisselingen, opnieuw leren wat iemand al wist, en fouten.',
           ],
           why: [
             'Wat is gemaakt maar nog niet gebruikt, levert niets op en veroudert. Dat geldt voor onderdelen in een magazijn en net zo voor code die op testen wacht, terwijl de eisen veranderen.',
@@ -625,26 +625,26 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke Lean-verspilling aan de vorm in software.',
+          q: 'Koppel elke softwareverspilling aan hoe ze eruitziet.',
           pairs: [
-            [
-              'Voorraad',
-              'Half werk: geschreven maar nog niet in gebruik',
-            ],
-            [
-              'Overproductie',
-              'Extra functies die niemand vraagt',
-            ],
-            [
-              'Transport',
-              'Overdrachten tussen mensen, waarbij kennis weglekt',
-            ],
             [
               'Wachten',
               'Werk dat in de rij staat voor de volgende stap',
             ],
+            [
+              'Taakwisseling',
+              'Springen tussen klussen, zodat tijd opgaat aan weer inkomen',
+            ],
+            [
+              'Opnieuw leren',
+              'Opnieuw uitzoeken wat iemand al wist',
+            ],
+            [
+              'Fouten',
+              'Werk dat opnieuw gedaan moet worden',
+            ],
           ],
-          why: 'De Poppendiecks vertalen de verspillingen van de fabriek naar software: voorraad wordt half werk, overproductie extra functies, transport overdrachten en wachten blijft wachten.',
+          why: 'Wachten, taakwisseling, opnieuw leren en fouten zijn verspillingen in softwarewerk: een rij voor de volgende stap, springen tussen klussen, opnieuw uitzoeken wat bekend was, en werk overdoen.',
         },
       ],
       situation: {
@@ -859,19 +859,19 @@ export default {
       practice: [
         {
           kind: 'all',
-          q: 'Een directeur wil “alles agile”. Welke situaties wijzen op agile theater? Vink alle juiste aan.',
+          q: 'Een fabriek bekijkt vijf klussen. Welke wijzen op een vast plan in plaats van agile? Vink alle juiste aan.',
           options: [
-            'De sprints duren twee weken',
-            'De review is een slidepresentatie in plaats van werkende software',
-            'Gebruikers krijgen om de paar weken iets om te proberen',
-            'Retrospectives leveren telkens dezelfde punten op zonder verandering',
-            'De product owner beslist over de volgorde van het werk',
+            'Hetzelfde type besturing wordt in 12 kasten vervangen, de ene na de andere',
+            'Niemand weet nog wat de ploegleiders op het nieuwe scherm willen zien',
+            'De cameratechniek voor de inspectie is nieuw voor het team',
+            'Wat nodig is en hoe je het bouwt, is allebei bekend',
+            'Gebruikers weten pas wat ze willen als ze iets zien',
           ],
           answers: [
-            'De review is een slidepresentatie in plaats van werkende software',
-            'Retrospectives leveren telkens dezelfde punten op zonder verandering',
+            'Hetzelfde type besturing wordt in 12 kasten vervangen, de ene na de andere',
+            'Wat nodig is en hoe je het bouwt, is allebei bekend',
           ],
-          why: 'Theater is de vorm zonder inhoud: een review zonder werkende software en retrospectives zonder gevolgen. Korte sprints, vroeg iets laten proberen en een product owner die beslist zijn juist echte agile.',
+          why: 'Als zowel het wat als het hoe bekend is, is een vast plan sneller en duidelijker. Een onbekend wat, een onbekend hoe of gebruikers die het pas weten als ze iets zien, zijn waar korte feedbacklussen lonen.',
         },
       ],
       situation: {
@@ -1071,22 +1071,26 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke verantwoordelijkheid aan wat die doet.',
+          q: 'Koppel elke verantwoordelijkheid aan wat haar bijzonder maakt.',
           pairs: [
             [
               'Product Owner',
-              'Bewaakt de waarde van het product: wat eerst komt en waarom',
+              'Eén persoon, geen commissie',
             ],
             [
               'Scrum Master',
-              'Helpt team en organisatie Scrum goed te gebruiken en ruimt obstakels op',
+              'Helpt team en organisatie, en is niet de baas van het team',
             ],
             [
               'Developers',
-              'Maken het werk: bouwen, testen en analyseren',
+              'Niet alleen programmeurs: ook testers en analisten horen erbij',
+            ],
+            [
+              'Verantwoordelijkheid',
+              'Waarvoor je zorgt, geen rang of functietitel',
             ],
           ],
-          why: 'De Product Owner bewaakt de waarde, de Scrum Master het proces en de Developers maken het werk. Elke verantwoordelijkheid heeft haar eigen focus.',
+          why: 'De Product Owner is één persoon, de Scrum Master helpt in plaats van te commanderen, Developers worden bepaald door het werk en niet door een functietitel, en een verantwoordelijkheid is iets waarvoor je zorgt.',
         },
       ],
       situation: {
@@ -1386,10 +1390,10 @@ export default {
           options: [
             'Als de code is geschreven en de Developer er tevreden over is',
             'Als de Product Owner de functie persoonlijk heeft goedgekeurd',
-            'Als het voldoet aan de Definition of Done die het team heeft afgesproken',
+            'Als het voldoet aan de Definition of Done van het team',
             'Als de sprint voorbij is, in welke staat het ook is',
           ],
-          answer: 'Als het voldoet aan de Definition of Done die het team heeft afgesproken',
+          answer: 'Als het voldoet aan de Definition of Done van het team',
           why: 'Af is wat voldoet aan de gedeelde Definition of Done. Alleen zulk werk mag worden opgeleverd.',
         },
       ],
@@ -1672,7 +1676,7 @@ export default {
             'Elk onderdeel van Scrum sluit een stuk van de feedbacklus: plannen, bouwen, laten zien, terugkijken. Haal je een onderdeel weg, dan ontbreekt precies die vorm van leren, ook al noem je het nog Scrum.',
           ],
           simpler: [
-            'Denk aan een brug waar een stuk ontbreekt. Bijna de hele brug staat er nog, maar je kunt er niet overheen. Zo is Scrum zonder onderdelen geen Scrum meer, want het deel dat leert ontbreekt.',
+            'Denk aan een brug met een gat in het wegdek. Bijna de hele brug staat er nog, maar je kunt er niet overheen. Zo is Scrum zonder onderdelen geen Scrum meer, want het deel dat leert ontbreekt.',
           ],
           ask: [
             'r4',
@@ -1682,7 +1686,7 @@ export default {
           id: 'scan',
           title: 'Een team scannen',
           teach: [
-            'Waar experts over discussiëren: sommige ervaren coaches vinden dat teams na een paar jaar de Guide moeten ontgroeien; anderen zien dat “ontgroeien” vaak terugvallen betekent. Wat Scrum ten opzichte van andere aanpakken oplevert, is lastig te meten; veel van wat je hoort is ervaring, geen bewijs.\n\nVragen die werken: “Wanneer heeft een retrospective voor het laatst iets veranderd?” “Kan de Product Owner zelf beslissen?” “Hoeveel werk uit de vorige sprint was echt af?”',
+            'Waar experts over discussiëren: sommige ervaren coaches vinden dat teams na een paar jaar de Guide moeten ontgroeien; anderen zien dat “ontgroeien” vaak terugvallen betekent. Er is weinig hard onderzoek naar wat Scrum oplevert ten opzichte van andere aanpakken; veel van wat je hoort is ervaring, geen bewijs.\n\nVragen die werken: “Wanneer heeft een retrospective voor het laatst iets veranderd?” “Kan de Product Owner zelf beslissen?” “Hoeveel werk uit de vorige sprint was echt af?”',
           ],
           why: [
             'Wie een team scant, wil weten of de feedbacklus echt draait. Vragen over wat de retrospective veranderde, wie beslist en wat echt af was, leggen dat snel bloot.',
@@ -1902,7 +1906,7 @@ export default {
             'Een groot idee past niet in één sprint en laat zich niet schatten of opleveren. Door het te knippen ontstaan stukken die het team kan oppakken, terwijl het grote idee het overzicht houdt.',
           ],
           simpler: [
-            'Denk aan het schrijven van een boek. Het boek is het grote idee en past niet in een dag. Je schrijft hoofdstuk voor hoofdstuk, en elk hoofdstuk kun je plannen en afmaken.',
+            'Denk aan het schrijven van een boek. Het boek is het grote idee en schrijf je niet zomaar even. Je schrijft hoofdstuk voor hoofdstuk, en elk hoofdstuk kun je plannen en afmaken.',
           ],
           ask: [
             'r3',
@@ -2317,7 +2321,7 @@ export default {
             'Een reeks met groeiende gaten voorkomt schijnnauwkeurigheid: bij groot werk is het verschil tussen 14 en 15 niet te schatten. Twijfel tussen twee getallen wijst op werk dat groot en onzeker is.',
           ],
           simpler: [
-            'Denk aan hoe je een afstand noemt: “een paar minuten lopen”, “een uurtje fietsen”, “een dag rijden”. Hoe verder weg, hoe grover de stappen. Nauwkeuriger doen zou alleen schijnzekerheid geven.',
+            'Denk aan hoe je een afstand noemt: “een stukje lopen”, “een flink eind fietsen”, “een lange rit”. Hoe verder weg, hoe grover de stappen. Nauwkeuriger doen zou alleen schijnzekerheid geven.',
           ],
           ask: [
             'r1',
@@ -2411,10 +2415,10 @@ export default {
           why: 'Het verschil wijst op een risico of misverstand. Dat gesprek is de echte waarde van samen schatten.',
         },
         {
-          q: 'Waarom kun je de velocity van twee teams niet vergelijken?',
+          q: 'Waarom kun je de story points van twee teams niet vergelijken?',
           options: [
             'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
-            'Velocity is vertrouwelijk en alleen voor het team zelf bedoeld',
+            'Story points zijn vertrouwelijk en alleen voor het team zelf bedoeld',
             'Het ene team werkt langere uren, dus de vergelijking is oneerlijk',
             'Dat kan wel, zolang beide teams even lange sprints hebben',
           ],
@@ -2430,8 +2434,8 @@ export default {
               'Een doel op de maat zet teams aan tot ruimer schatten',
             ],
             [
-              'Een manager vergelijkt de punten van twee teams',
-              'Punten zijn per team geijkt en zeggen weinig over andere teams',
+              'Een team plant op zijn beste sprint van 30 punten, terwijl de sprints van 18 tot 30 liepen',
+              'Gebruik de spreiding van de velocity, geen enkel getal',
             ],
             [
               'Een team telt gewoon de afgemaakte items',
@@ -2546,7 +2550,7 @@ export default {
             'Eén datum doet alsof de toekomst vaststaat. Een kans erbij laat de opdrachtgever zelf het risico kiezen dat past, en rust op wat het team werkelijk deed: de throughput van eerdere weken.',
           ],
           simpler: [
-            'Denk aan een treinbedrijf dat zegt: de meeste ritten zijn op tijd, een enkele rit heeft vertraging. Wie een vliegtuig moet halen, neemt een eerdere trein dan wie naar een verjaardag gaat.',
+            'Denk aan een treinbedrijf dat zegt: de meeste ritten zijn op tijd, sommige ritten hebben vertraging. Wie een vliegtuig moet halen, neemt een eerdere trein dan wie naar een verjaardag gaat.',
           ],
           ask: [
             'r1',
@@ -2818,7 +2822,7 @@ export default {
             'Een kaart die stilstaat is een symptoom van een knelpunt in het systeem, niet van een luie medewerker. Door het rood te markeren kan het team de oorzaak aanpakken, zoals een leverancier die te laat is.',
           ],
           simpler: [
-            'Denk aan een file op de snelweg die bij een afgesloten rijstrook begint. Auto’s staan stil, niet door de bestuurders, maar door de plek waar het stokt. Zie je waar de rij begint, dan weet je waar je moet zijn.',
+            'Denk aan een file op de snelweg die bij een afgesloten rijstrook begint. Auto’s staan stil, niet door de bestuurders, maar door de plek waar het stokt. Loop je de rij af tot helemaal voorin, dan zie je waar de rijstrook dicht is.',
           ],
           ask: [
             'r3',
@@ -3008,9 +3012,8 @@ export default {
             'Onderhanden werk is aandacht en geld die vastzit zonder dat iemand er iets van ontvangt. Een maximum dwingt af dat er iets afkomt voordat er iets nieuws begint.',
           ],
           simpler: [
-            'Denk aan je browser met heel veel tabbladen open. Elk tabblad is deels gelezen en vraagt aandacht, en geen tabblad lees je goed uit. Spreek je af dat je er hooguit weinig open houdt, dan lees je ze af.',
+            'Denk aan je browser met heel veel tabbladen open. Elk tabblad is deels gelezen en vraagt aandacht, en geen tabblad lees je goed uit. Sluit je alles behalve wat je nu leest, dan lees je die tabbladen helemaal uit.',
           ],
-          film: true,
           ask: [
             'r1',
           ],
@@ -3043,6 +3046,7 @@ export default {
           simpler: [
             'Denk aan een pitcrew bij een autorace. Moet een band worden gewisseld, dan staat iedereen om de auto: de een tilt, de ander draait de moeren, en de wagen is snel weer weg. Niemand begint aan iets anders.',
           ],
+          film: true,
           ask: [
             'r2',
           ],
@@ -3219,15 +3223,15 @@ export default {
       title: 'Cycle time, throughput en de wet van Little',
       pre: [
         {
-          q: 'Een IT-team heeft gemiddeld 15 items onderhanden en maakt er gemiddeld 5 per week af. Hoe lang duurt een item dan gemiddeld van begin tot klaar?',
+          q: 'Een team heeft veel items tegelijk onderhanden en maakt er weinig per week af. Wat verwacht je van de tijd die een item nodig heeft van begin tot klaar?',
           options: [
-            '2 weken',
-            '3 weken',
-            '15 weken',
-            '75 weken',
+            'Lang, omdat items achter elkaar in de rij staan',
+            'Kort, omdat er zoveel dingen tegelijk worden gedaan',
+            'Hetzelfde als bij een team met weinig onderhanden',
+            'Er is geen verband tussen onderhanden werk en tijd',
           ],
-          answer: '3 weken',
-          why: 'Gemiddelde doorlooptijd = gemiddeld onderhanden werk / gemiddelde uitstroom = 15 / 5 = 3 weken. Dat is de wet van Little.',
+          answer: 'Lang, omdat items achter elkaar in de rij staan',
+          why: 'Hoe meer werk er onderhanden is ten opzichte van wat er per week uitgaat, hoe langer elk item in het systeem blijft. Dat is de wet van Little.',
         },
       ],
       parts: [
@@ -3241,7 +3245,7 @@ export default {
             'WIP en throughput tellen items, work item age en cycle time meten tijd. Begin en klaar zijn de grenzen die het team in de Definition of Workflow afspreekt, de gedeelde afspraak over het bord.',
           ],
           simpler: [
-            'Denk aan een zwembad. Hoeveel mensen er nu in het water zijn, hoeveel er per uur vertrekken, hoe lang iemand al zwemt en hoe lang een bezoek duurde: dat zijn aparte dingen, en je kunt ze alle meten.',
+            'Denk aan een zwembad. Hoeveel mensen er nu in het water zijn, hoeveel er per uur vertrekken, hoe lang iemand al zwemt en hoe lang een bezoek duurde: dat zijn aparte dingen, en je kunt ze allemaal meten.',
           ],
           ask: [
             'r2',
@@ -3364,20 +3368,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke uitspraken over de wet van Little kloppen? Vink alle juiste aan.',
+          q: 'Welke gewoonten geven een misleidend beeld van hoe snel werk stroomt? Vink alle juiste aan.',
           options: [
-            'De wet geldt voor gemiddelden over een periode',
-            'De wet voorspelt hoe lang één specifiek item duurt',
-            'Het systeem moet stabiel zijn voor de wet klopt',
-            'De wet is bedoeld voor teams die sprints draaien',
-            'Bij gelijke throughput daalt de cycle time als de WIP daalt',
+            'Het gemiddelde als enige cijfer rapporteren',
+            'Afspreken waar de klok begint en eindigt',
+            'In het ene rapport de tijd per station cycle time noemen, in het andere het hele item',
+            'Ook naar de spreiding van cycle times kijken',
+            'Lead time en cycle time als hetzelfde behandelen',
           ],
           answers: [
-            'De wet geldt voor gemiddelden over een periode',
-            'Het systeem moet stabiel zijn voor de wet klopt',
-            'Bij gelijke throughput daalt de cycle time als de WIP daalt',
+            'Het gemiddelde als enige cijfer rapporteren',
+            'In het ene rapport de tijd per station cycle time noemen, in het andere het hele item',
+            'Lead time en cycle time als hetzelfde behandelen',
           ],
-          why: 'De wet verbindt gemiddelden in een stabiel systeem; minder WIP geeft bij gelijke throughput een kortere cycle time. Ze zegt niets over één item en is niet aan sprints gebonden.',
+          why: 'Een gemiddelde verbergt de paar items die maanden duren, en definities door elkaar halen vergelijkt cijfers die niet vergelijkbaar zijn. Afspreken waar de klok begint en eindigt en naar de spreiding kijken is het medicijn.',
         },
       ],
       practice: [
@@ -3482,10 +3486,8 @@ export default {
           simpler: [
             'Denk aan een bibliotheek die zegt: meestal ligt je gereserveerde boek snel klaar, en in bijna alle gevallen binnen de tijd die bij de balie hangt. Je weet wat je kunt verwachten én hoe zeker dat is.',
           ],
-          film: true,
           ask: [
             'r1',
-            'c0',
           ],
         },
         {
@@ -3500,8 +3502,10 @@ export default {
           simpler: [
             'Denk aan een fruitschaal waar je elke dag kijkt naar het fruit dat het langst ligt. Zie je dat een peer bijna te rijp is, dan eet je die vandaag en gooi je niets weg. Wachten tot het bedorven is, helpt niemand.',
           ],
+          film: true,
           ask: [
             'r3',
+            'c0',
           ],
         },
         {
@@ -3530,7 +3534,7 @@ export default {
             'Bij weinig ruimte vangt niets de schommelingen op: een rij die even groeit, krimpt niet meer. Daarom loopt de wachttijd niet recht omhoog maar steeds sneller.',
           ],
           simpler: [
-            'Denk aan een snelweg. Rijden er weinig auto’s, dan merk je niets van een remmende bestuurder. Zit de weg bijna vol, dan veroorzaakt een plotselinge rem een file die nog lang blijft hangen.',
+            'Denk aan een helpdesk waar alle medewerkers bijna altijd in gesprek zijn. Een lang gesprek is genoeg om de wachtrij te laten groeien, en met zo weinig speelruimte duurt het lang voordat die weer slinkt. Met wat rustige minuten ertussen is de rij snel weg.',
           ],
           ask: [
             'r0',

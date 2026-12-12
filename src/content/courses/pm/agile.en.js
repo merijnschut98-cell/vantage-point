@@ -29,7 +29,7 @@ export default {
             'A plan made up front is only right if the requirements are right. Users only know what they want when they see something, so mistakes surface late. Then changing is expensive.',
           ],
           simpler: [
-            'Think of knitting a sweater from the pattern without ever trying it on. Only at the last stitch do you put it on and find the sleeves far too long. Now almost everything has to be unravelled.',
+            'Think of knitting a sweater from the pattern without ever trying it on. Only when the sweater is finished do you put it on and find the sleeves far too long. Now almost everything has to be unravelled.',
           ],
           ask: [
             'r2',
@@ -507,7 +507,7 @@ export default {
           id: 'waste',
           title: 'Waste in software',
           teach: [
-            'In their 2006 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
+            'In their 2003 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
           ],
           why: [
             'What has been made but not yet used earns nothing and ages. That holds for parts in a warehouse and just as much for code waiting to be tested while the requirements change.',
@@ -625,26 +625,26 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each Lean waste to its form in software.',
+          q: 'Match each software waste to what it looks like.',
           pairs: [
-            [
-              'Inventory',
-              'Partially done work: written but not yet in use',
-            ],
-            [
-              'Overproduction',
-              'Extra features nobody asked for',
-            ],
-            [
-              'Transport',
-              'Handoffs between people, where knowledge leaks away',
-            ],
             [
               'Waiting',
               'Work standing in the queue for the next step',
             ],
+            [
+              'Task switching',
+              'Jumping between jobs, so time goes into getting back in',
+            ],
+            [
+              'Relearning',
+              'Working out again what someone already knew',
+            ],
+            [
+              'Defects',
+              'Work that has to be redone',
+            ],
           ],
-          why: 'The Poppendiecks translate the wastes of the factory to software: inventory becomes partially done work, overproduction extra features, transport handoffs, and waiting stays waiting.',
+          why: 'Waiting, task switching, relearning and defects are wastes in software work: a queue for the next step, jumping between jobs, working out again what was known, and redoing work.',
         },
       ],
       situation: {
@@ -859,19 +859,19 @@ export default {
       practice: [
         {
           kind: 'all',
-          q: 'A managing director wants “everything agile”. Which situations point to agile theatre? Select all that apply.',
+          q: 'A plant looks at five jobs. Which of them point to a sequential plan rather than agile? Select all that apply.',
           options: [
-            'The sprints last two weeks',
-            'The review is a slide presentation instead of working software',
-            'Users get something to try after a few weeks',
-            'Retrospectives produce the same points again and again without change',
-            'The product owner decides the order of the work',
+            'The same controller model is replaced in 12 cabinets, one after the other',
+            'Nobody knows yet what the shift leaders want to see on the new screen',
+            'The camera technology for the inspection is new to the team',
+            'Both what is needed and how to build it are known',
+            'Users find out what they want when they see something',
           ],
           answers: [
-            'The review is a slide presentation instead of working software',
-            'Retrospectives produce the same points again and again without change',
+            'The same controller model is replaced in 12 cabinets, one after the other',
+            'Both what is needed and how to build it are known',
           ],
-          why: 'Theatre is the form without the substance: a review without working software and retrospectives without consequences. Short sprints, letting users try early and a product owner who decides are real agile.',
+          why: 'When both the what and the how are known, a sequential plan is faster and clearer. An unknown what, an unknown how or users who find out when they see something are where short feedback loops pay off.',
         },
       ],
       situation: {
@@ -1071,22 +1071,26 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each accountability to what it does.',
+          q: 'Match each accountability to what sets it apart.',
           pairs: [
             [
               'Product Owner',
-              'Guards the value of the product: what comes first and why',
+              'One person, not a committee',
             ],
             [
               'Scrum Master',
-              'Helps team and organisation use Scrum well and clears obstacles',
+              'Helps team and organisation, and is not the team’s boss',
             ],
             [
               'Developers',
-              'Do the work: building, testing and analysing',
+              'Not only programmers: testers and analysts count too',
+            ],
+            [
+              'Accountability',
+              'What you take care of, not a rank or job title',
             ],
           ],
-          why: 'The Product Owner guards the value, the Scrum Master the process and the Developers do the work. Each accountability has its own focus.',
+          why: 'The Product Owner is one person, the Scrum Master helps rather than commands, Developers are defined by the work and not by a job title, and an accountability is something you take care of.',
         },
       ],
       situation: {
@@ -1672,7 +1676,7 @@ export default {
             'Each part of Scrum closes a piece of the feedback loop: planning, building, showing, looking back. Remove a part and exactly that form of learning is missing, even if you still call it Scrum.',
           ],
           simpler: [
-            'Think of a bridge with a section missing. Nearly the whole bridge is still there, but you cannot cross it. In the same way Scrum without parts is no longer Scrum, because the part that learns is missing.',
+            'Think of a bridge with a gap in the road deck. Nearly the whole bridge is still there, but you cannot cross it. In the same way Scrum without parts is no longer Scrum, because the part that learns is missing.',
           ],
           ask: [
             'r4',
@@ -1682,7 +1686,7 @@ export default {
           id: 'scan',
           title: 'Scanning a team',
           teach: [
-            'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. What Scrum delivers compared with other approaches is hard to measure; much of what you hear is experience, not proof.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
+            'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. There is little hard research on what Scrum delivers compared with other approaches; much of what you hear is experience, not proof.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
           ],
           why: [
             'Whoever scans a team wants to know whether the feedback loop really turns. Questions about what the retrospective changed, who decides and what was really done expose that quickly.',
@@ -1902,7 +1906,7 @@ export default {
             'A big idea does not fit in one sprint and cannot be estimated or delivered. Cutting it creates pieces the team can pick up, while the big idea keeps the overview.',
           ],
           simpler: [
-            'Think of writing a book. The book is the big idea and does not fit in a day. You write chapter by chapter, and each chapter you can plan and finish.',
+            'Think of writing a book. The book is the big idea and cannot just be written in a rush. You write chapter by chapter, and each chapter you can plan and finish.',
           ],
           ask: [
             'r3',
@@ -2317,7 +2321,7 @@ export default {
             'A sequence with growing gaps prevents false precision: for big work the difference between 14 and 15 cannot be estimated. Doubt between two numbers points to work that is big and uncertain.',
           ],
           simpler: [
-            'Think of how you name a distance: “a few minutes’ walk”, “an hour’s cycle”, “a day’s drive”. The further away, the coarser the steps. Being more exact would only give false certainty.',
+            'Think of how you name a distance: “a short walk”, “a good bike ride”, “a long drive”. The further away, the coarser the steps. Being more exact would only give false certainty.',
           ],
           ask: [
             'r1',
@@ -2411,10 +2415,10 @@ export default {
           why: 'The gap points to a risk or a misunderstanding. That conversation is the real value of estimating together.',
         },
         {
-          q: 'Why can’t you compare the velocity of two teams?',
+          q: 'Why can’t you compare the story points of two teams?',
           options: [
             'Points are calibrated per team: one team’s 5 is not another’s',
-            'Velocity is confidential and may only be seen by the team itself',
+            'Story points are confidential and may only be seen by the team itself',
             'One team works longer hours, so the comparison is unfair',
             'You can, as long as both teams have sprints of equal length',
           ],
@@ -2430,15 +2434,15 @@ export default {
               'A target on the measure makes teams estimate looser',
             ],
             [
-              'A manager compares the points of two teams',
-              'Points are calibrated per team and say little about other teams',
+              'A team plans on its best sprint of 30 points, although sprints ran from 18 to 30',
+              'Use the spread of velocity, not a single number',
             ],
             [
               'A team simply counts the finished items',
               'That predicts just as well when the items are small and about the same size',
             ],
           ],
-          why: 'Velocity as a target becomes steering on the number. Points are calibrated per team, and counting items works just as well for small, equal items.',
+          why: 'Velocity as a target becomes steering on the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
         },
       ],
       practice: [
@@ -2546,7 +2550,7 @@ export default {
             'One date pretends the future is fixed. A probability next to it lets the sponsor choose the risk that fits, and it rests on what the team really did: the throughput of earlier weeks.',
           ],
           simpler: [
-            'Think of a railway company that says: most trips are on time, an occasional trip is delayed. Whoever must catch a plane takes an earlier train than whoever goes to a birthday party.',
+            'Think of a railway company that says: most trips are on time, some trips are delayed. Whoever must catch a plane takes an earlier train than whoever goes to a birthday party.',
           ],
           ask: [
             'r1',
@@ -2818,7 +2822,7 @@ export default {
             'A card that stands still is a symptom of a bottleneck in the system, not of a lazy colleague. Marking it red lets the team tackle the cause, such as a late supplier.',
           ],
           simpler: [
-            'Think of a traffic jam on the motorway that starts at a closed lane. Cars stand still, not because of the drivers, but because of the place where it jams. See where the queue begins and you know where to go.',
+            'Think of a traffic jam on the motorway that starts at a closed lane. Cars stand still, not because of the drivers, but because of the place where it jams. Follow the queue to its front and you see where the lane is closed.',
           ],
           ask: [
             'r3',
@@ -3008,9 +3012,8 @@ export default {
             'Work in progress is attention and money tied up without anyone getting anything from it. A maximum forces something to get done before something new begins.',
           ],
           simpler: [
-            'Think of your browser with very many tabs open. Each tab is partly read and demands attention, and you finish none of them properly. If you agree to keep only few open, you read them through.',
+            'Think of your browser with very many tabs open. Each tab is partly read and demands attention, and you finish none of them properly. Close everything except what you are reading now, and you read those tabs through.',
           ],
-          film: true,
           ask: [
             'r1',
           ],
@@ -3043,6 +3046,7 @@ export default {
           simpler: [
             'Think of a pit crew at a car race. If a tyre has to be changed, everyone stands around the car: someone lifts, another turns the nuts, and the car is soon off again. Nobody starts on something else.',
           ],
+          film: true,
           ask: [
             'r2',
           ],
@@ -3219,15 +3223,15 @@ export default {
       title: 'Cycle time, throughput and Little’s law',
       pre: [
         {
-          q: 'An IT team has on average 15 items in progress and finishes on average 5 a week. How long does an item take on average from start to done?',
+          q: 'A team has many items in progress at once and finishes few a week. What do you expect for the time an item takes from start to done?',
           options: [
-            '2 weeks',
-            '3 weeks',
-            '15 weeks',
-            '75 weeks',
+            'Long, because items wait in line behind each other',
+            'Short, because so many things are being worked on at once',
+            'The same as for a team with little in progress',
+            'There is no link between work in progress and time',
           ],
-          answer: '3 weeks',
-          why: 'Average time in the system = average work in progress / average output = 15 / 5 = 3 weeks. That is Little’s law.',
+          answer: 'Long, because items wait in line behind each other',
+          why: 'The more work is in progress compared with what leaves per week, the longer each item stays in the system. That is Little’s law.',
         },
       ],
       parts: [
@@ -3364,20 +3368,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which statements about Little’s law are true? Select all that apply.',
+          q: 'Which habits give a misleading picture of how fast work flows? Select all that apply.',
           options: [
-            'The law holds for averages over a period',
-            'The law predicts how long one specific item takes',
-            'The system must be stable for the law to hold',
-            'The law is meant for teams that run sprints',
-            'At equal throughput the cycle time drops when the WIP drops',
+            'Reporting just the average cycle time',
+            'Agreeing where the clock starts and stops',
+            'Calling the time per station cycle time in one report and the whole item in another',
+            'Looking at the spread of cycle times as well',
+            'Treating lead time and cycle time as the same thing',
           ],
           answers: [
-            'The law holds for averages over a period',
-            'The system must be stable for the law to hold',
-            'At equal throughput the cycle time drops when the WIP drops',
+            'Reporting just the average cycle time',
+            'Calling the time per station cycle time in one report and the whole item in another',
+            'Treating lead time and cycle time as the same thing',
           ],
-          why: 'The law links averages in a stable system; less WIP gives a shorter cycle time at equal throughput. It says nothing about one item and is not tied to sprints.',
+          why: 'An average hides the few items that take months, and mixing definitions compares figures that cannot be compared. Agreeing where the clock starts and stops and looking at the spread are the cure.',
         },
       ],
       practice: [
@@ -3482,10 +3486,8 @@ export default {
           simpler: [
             'Think of a library that says: usually your reserved book is ready soon, and in nearly all cases within the time posted at the desk. You know what to expect and how sure that is.',
           ],
-          film: true,
           ask: [
             'r1',
-            'c0',
           ],
         },
         {
@@ -3500,8 +3502,10 @@ export default {
           simpler: [
             'Think of a fruit bowl where you look every day at the fruit that has been lying longest. If you see a pear is nearly too ripe, you eat it today and throw nothing away. Waiting until it is spoiled helps nobody.',
           ],
+          film: true,
           ask: [
             'r3',
+            'c0',
           ],
         },
         {
@@ -3530,7 +3534,7 @@ export default {
             'With little room nothing absorbs the swings: a queue that grows for a moment does not shrink again. So the waiting time does not rise in a straight line but faster and faster.',
           ],
           simpler: [
-            'Think of a motorway. If few cars drive on it, you hardly notice a braking driver. If the road is nearly full, a sudden brake causes a jam that lingers for a long time.',
+            'Think of a helpline where every agent is almost always on a call. A long call is enough for the waiting line to grow, and with so little spare time it takes long to shrink again. With some quiet minutes in between, the line is gone quickly.',
           ],
           ask: [
             'r0',
