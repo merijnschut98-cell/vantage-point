@@ -1894,25 +1894,101 @@ export default {
           why: 'A phased start limits the damage of a bad go-live and lets you fix the plan before the bigger plants follow.',
         },
       ],
-      teach: [
-        'An ERP is the business system for orders, purchasing, stock and costs, such as SAP. An MES is the system on the floor that runs orders per line and records what is made, used and scrapped.\n\nIntroducing one runs in phases. SAP’s method, SAP Activate, calls the core phases prepare, explore, realize, deploy and run: get ready, compare the standard with your process, build and test, switch over, and keep it running. Every vendor uses other names; the order is the same.',
-        'Go-live is the day the new system becomes the official one: from then on new orders, stock movements and confirmations go only into the new system. The old one, the legacy system, is no longer used for new work.\n\nEverything in the project points at that day. That is why the date is chosen carefully.',
-        'There are two ways to go live. Big bang: all sites and departments switch on the same day. The advantage: one switchover, and no temporary links between old and new. The drawback: everything is at risk at once.\n\nA phased rollout goes per site, per line or per module. It often starts with a pilot: one site or line that goes first, so you learn before the rest follows.',
-        'In factories, an MES is often rolled out per line or per plant. An ERP covers finance and stock for a whole company or site, so it usually switches a whole site at once.\n\nPhased costs extra: temporary interfaces between old and new systems, and a longer project. That is the price of a smaller risk per step.',
-        'Timing matters as much as the approach. In 1999 the American chocolate maker Hershey went live with a new ERP just as the Halloween orders were coming in, and according to CIO magazine could not deliver about 100 million dollars of orders that season.\n\nThe lesson: never go live in your peak season. A sharp question: “What is our quietest month, and is go-live planned there?”',
+      parts: [
+        {
+          id: 'phases',
+          title: 'ERP, MES and the phases',
+          teach: [
+            'An ERP is the business system for orders, purchasing, stock and costs, such as SAP. An MES is the system on the floor that runs orders per line and records what is made, used and scrapped.\n\nIntroducing one runs in phases. SAP’s method, SAP Activate, calls the core phases prepare, explore, realize, deploy and run: get ready, compare the standard with your process, build and test, switch over, and keep it running. Every vendor uses other names; the order is the same.',
+          ],
+          why: [
+            'An ERP and an MES do different work and affect different people, but every implementation follows the same order from preparing to running. The names differ per vendor, the order does not.',
+          ],
+          simpler: [
+            'Think of laying out the vegetable garden. You prepare the soil, lay the beds next to the plan of your garden, sow and plant, let the harvest begin and keep the garden going afterwards. What the beds are called does not matter; the order stays the same.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'golive',
+          title: 'The go-live day',
+          teach: [
+            'Go-live is the day the new system becomes the official one: from then on new orders, stock movements and confirmations go only into the new system. The old one, the legacy system, is no longer used for new work.\n\nEverything in the project points at that day. That is why the date is chosen carefully.',
+          ],
+          why: [
+            'As long as the old and the new system both accept new orders, nobody knows which stock is right. That is why there is a day on which the old system stops for new work.',
+          ],
+          simpler: [
+            'Think of the new bank card. From the day on the letter, the old card no longer works for payments. If the old card and the new card kept working together, nobody would know which balance is right.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'bang',
+          title: 'Big bang or phased',
+          teach: [
+            'There are two ways to go live. Big bang: all sites and departments switch on the same day. The advantage: one switchover, and no temporary links between old and new. The drawback: everything is at risk at once.\n\nA phased rollout goes per site, per line or per module. It often starts with a pilot: one site or line that goes first, so you learn before the rest follows.',
+          ],
+          why: [
+            'With a big bang there is one changeover and so one moment of risk, but for everything at once. A phased implementation spreads the risk, but keeps old and new side by side for longer.',
+          ],
+          simpler: [
+            'Think of replacing the computers at school. All classrooms over the weekend is quick, but if something fails, the whole school has no lessons. Classroom by classroom takes longer and needs temporary links, but you learn from the classrooms that are already done.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'mes',
+          title: 'MES per line, ERP per site',
+          teach: [
+            'In factories, an MES is often rolled out per line or per plant. An ERP covers finance and stock for a whole company or site, so it usually switches a whole site at once.\n\nPhased costs extra: temporary interfaces between old and new systems, and a longer project. That is the price of a smaller risk per step.',
+          ],
+          why: [
+            'An MES controls a line and can switch line by line. An ERP ties together the finance and stock of the whole site, so it often goes at once. Phasing costs extra: temporary links and a longer project.',
+          ],
+          simpler: [
+            'Think of the traffic lights in the town. You replace the installation junction by junction, like an MES per line. The central control for the whole town centre switches all at once, like an ERP for the site.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A dairy group is introducing a new MES at three plants. Plant A makes 20% of the volume, B 35% and C 45%. December is the peak, with the Christmas desserts.\n\nOption 1, big bang: all three plants switch over in one weekend in October. If it goes wrong, 100% of production is at risk, two months before the peak.\nOption 2, phased: A as the pilot in March, B in June, C in September. A temporary interface keeps B and C linked to the old system for a few months; the partner quotes €40,000 for it, and the project runs six months longer.\n\nThe group chooses option 2. If the pilot goes wrong, 20% of the volume is at risk instead of 100%, and the lessons from A make B and C smoother. C, the biggest, goes live in September, with three months to settle before December.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'timing',
+          title: 'Timing: not in peak season',
+          teach: [
+            'Timing matters as much as the approach. In 1999 the American chocolate maker Hershey went live with a new ERP just as the Halloween orders were coming in, and according to CIO magazine could not deliver about 100 million dollars of orders that season.\n\nThe lesson: never go live in your peak season. A sharp question: “What is our quietest month, and is go-live planned there?”',
+          ],
+          why: [
+            'In peak season there is no room to fix problems, and every missed order costs revenue you do not win back. A quiet month gives time to stabilise.',
+          ],
+          simpler: [
+            'Think of the ice-cream parlour. In January you can calmly try out the new till. If you swap the till on a hot Saturday in July, the queue stretches outside and every mistake costs customers.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A dairy group is introducing a new MES at three plants. Plant A makes 20% of the volume, B 35% and C 45%. December is the peak, with the Christmas desserts.\n\nOption 1, big bang: all three plants switch over in one weekend in October. If it goes wrong, 100% of production is at risk, two months before the peak.\nOption 2, phased: A as the pilot in March, B in June, C in September. A temporary interface keeps B and C linked to the old system for a few months; the partner quotes €40,000 for it, and the project runs six months longer.\n\nThe group chooses option 2. If the pilot goes wrong, 20% of the volume is at risk instead of 100%, and the lessons from A make B and C smoother. C, the biggest, goes live in September, with three months to settle before December.',
-      },
       said: 'What you hear from a plant manager: “Just switch it all on in one go. Then the pain is over in a week.”',
       recall: [
         {
-          q: 'Plants A, B and C make 20%, 35% and 45% of the volume. A goes live first as a pilot. What percentage of the volume is at risk at that go-live?',
+          q: 'A dairy group with five equally large plants introduces a new MES in phases. The first plant goes live as the pilot. What percentage of the volume is at stake at that go-live?',
           number: 20,
           tolerance: 0.5,
           unit: '%',
-          why: 'Only plant A switches over, so 20% of the volume is at risk instead of 100% in a big bang.',
+          why: 'One of the five plants switches over, so 20% of the volume is at stake instead of 100% with a big bang.',
         },
         {
           q: 'What does go-live mean?',
@@ -1946,6 +2022,46 @@ export default {
           ],
           answer: 'Never go live in your peak season',
           why: 'Hershey went live as the Halloween orders came in and could not deliver about 100 million dollars of orders that season.',
+        },
+        {
+          kind: 'match',
+          q: 'A dairy group prepares an implementation. Match each description to the term.',
+          pairs: [
+            [
+              'The business system for orders, purchasing, stock and costs',
+              'ERP',
+            ],
+            [
+              'The system on the floor that controls and records orders per line',
+              'MES',
+            ],
+            [
+              'Preparing',
+              'Prepare',
+            ],
+            [
+              'Building and testing',
+              'Realize',
+            ],
+          ],
+          why: 'An ERP is the business system for orders, purchasing, stock and costs; an MES controls orders per line on the floor. In SAP Activate, prepare is preparing and realize is building and testing.',
+        },
+        {
+          kind: 'all',
+          q: 'A dairy plant is thinking about a big bang. Which statements belong to a big bang? Select all that apply.',
+          options: [
+            'The sites and departments switch on the same day',
+            'One site goes first and the rest learn from it',
+            'There are no temporary links between old and new',
+            'The project takes longer because of temporary links',
+            'The whole company is at stake at the same time',
+          ],
+          answers: [
+            'The sites and departments switch on the same day',
+            'There are no temporary links between old and new',
+            'The whole company is at stake at the same time',
+          ],
+          why: 'With a big bang everything switches on one day. That gives one changeover without temporary links, but everything is at stake at the same time. A pilot and a longer project with temporary links belong to phased.',
         },
       ],
       situation: {
@@ -2011,17 +2127,94 @@ export default {
           why: 'Each rejected article may have stock or open orders. The cause is usually in the data, and the business has to fix it before the real migration.',
         },
       ],
-      teach: [
-        'Data migration is moving data from the old system into the new one. There are two kinds. Master data is the fixed information that many orders use: articles, bills of materials, routings, customers, suppliers. Open items are what is in progress on the day of go-live: open orders, stock, unpaid invoices.\n\nHistory, such as orders from past years, is usually not migrated. It stays readable in the old system or in an archive.',
-        'Before you move data, you clean it. Data cleansing means removing duplicates, articles nobody has used for years, wrong units and empty fields. Rubbish in the old system becomes rubbish in the new one.\n\nCleaning is work for the business, the people who own the data, such as purchasing for suppliers and engineering for bills of materials. IT can show what is wrong, but cannot know which of two near-identical articles is the real one.',
-        'The migration itself runs in three steps: extract the data from the old system, transform it into the new structure, and load it into the new system.\n\nYou rehearse that several times in a mock migration: a trial run into a test environment. Each trial is cleaner and faster than the last. The last trial is timed exactly, because that time goes into the go-live weekend plan.',
-        'After every load comes reconciliation: comparing the numbers in the old and new systems and explaining every difference. How many articles went out, how many came in, how many were rejected and why? Does the stock value in euros match? Do the quantities per warehouse match?\n\nThe business signs off on the result, not IT. A finance controller signs for the stock value, a planner for the open orders.',
-        'What often goes wrong: the migration starts late, and the cleaning only starts at the third trial, a few weeks before go-live. Then there is no time left, and dirty data goes live “to be fixed later”.\n\nA sharp question at every project meeting: “How many records failed in the last mock migration, and who owns fixing them?”',
+      parts: [
+        {
+          id: 'data',
+          title: 'Master data and open items',
+          teach: [
+            'Data migration is moving data from the old system into the new one. There are two kinds. Master data is the fixed information that many orders use: articles, bills of materials, routings, customers, suppliers. Open items are what is in progress on the day of go-live: open orders, stock, unpaid invoices.\n\nHistory, such as orders from past years, is usually not migrated. It stays readable in the old system or in an archive.',
+          ],
+          why: [
+            'Master data are the fixed data every order leans on, open items are what is still running on go-live day. The history can stay in the old system, because it no longer changes.',
+          ],
+          simpler: [
+            'Think of the new calendar app. You take the contacts along and the appointments of the coming weeks. The appointments of years ago stay in the old app or in the archive.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'cleanse',
+          title: 'Cleanse first, by the business',
+          teach: [
+            'Before you move data, you clean it. Data cleansing means removing duplicates, articles nobody has used for years, wrong units and empty fields. Rubbish in the old system becomes rubbish in the new one.\n\nCleaning is work for the business, the people who own the data, such as purchasing for suppliers and engineering for bills of materials. IT can show what is wrong, but cannot know which of two near-identical articles is the real one.',
+          ],
+          why: [
+            'What is messy in the old system becomes messy in the new one. Only people who know the work can see which of two almost identical items is the real one, so the business has to cleanse.',
+          ],
+          simpler: [
+            'Think of the wardrobe before a move. Only you know which jumper you still wear and which almost identical jumper can go. Somebody else can count empty hangers, but cannot choose.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'etl',
+          title: 'Extract, transform, load, practise',
+          teach: [
+            'The migration itself runs in three steps: extract the data from the old system, transform it into the new structure, and load it into the new system.\n\nYou rehearse that several times in a mock migration: a trial run into a test environment. Each trial is cleaner and faster than the last. The last trial is timed exactly, because that time goes into the go-live weekend plan.',
+          ],
+          why: [
+            'Each trial migration shows what goes wrong before it really counts. The final trial is timed, so that the duration in the go-live weekend plan is right.',
+          ],
+          simpler: [
+            'Think of moving the photos from the old to the new computer. You fetch the folder, convert the files to the new format and place them. With a trial folder you see what goes wrong and how long it takes.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'sign',
+          title: 'Reconciliation and sign-off',
+          teach: [
+            'After every load comes reconciliation: comparing the numbers in the old and new systems and explaining every difference. How many articles went out, how many came in, how many were rejected and why? Does the stock value in euros match? Do the quantities per warehouse match?\n\nThe business signs off on the result, not IT. A finance controller signs for the stock value, a planner for the open orders.',
+          ],
+          why: [
+            'Only the numbers of old and new side by side prove that the data arrived correctly. The business signs, because only the business knows whether the stock value and the open orders are right.',
+          ],
+          simpler: [
+            'Think of the inventory list when handing over a holiday cottage. You count together what is in the cupboard and compare it with the list; every difference gets an explanation. The owner signs for the list.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A metal parts maker is moving to a new ERP. This is the second mock migration.\n\nCleaning: the old system has 12,480 articles. 2,530 have not been used for five years and go to the archive. So 9,950 should be migrated.\nLoad: 9,871 arrive. 9,950 − 9,871 = 79 rejected. The cause: 52 have no unit of measure, 27 have a drawing number that already exists.\nStock value: the old system says €4,212,000, the new one €4,198,500. The difference is €13,500, 0.32%. It turns out to be exactly the stock of the 79 rejected articles.\n\nAction: engineering fixes the 27 duplicates, purchasing fills in the 52 units, each with a date before the third mock migration. The target for that trial: 0 rejected and a stock difference of €0, signed off by the controller.',
+          },
+          ask: [
+            'r3',
+            'r0',
+          ],
+        },
+        {
+          id: 'late',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: the migration starts late, and the cleaning only starts at the third trial, a few weeks before go-live. Then there is no time left, and dirty data goes live “to be fixed later”.\n\nA sharp question at every project meeting: “How many records failed in the last mock migration, and who owns fixing them?”',
+          ],
+          why: [
+            'Cleansing takes time because people must judge every line. If it starts late, there is no time left at the trial before go-live and dirty data goes live.',
+          ],
+          simpler: [
+            'Think of exam week. Anyone who starts studying only the evening before has no time left for the hard material. That is how dirty data goes live: the cleansing started too late.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A metal parts maker is moving to a new ERP. This is the second mock migration.\n\nCleaning: the old system has 12,480 articles. 2,530 have not been used for five years and go to the archive. So 9,950 should be migrated.\nLoad: 9,871 arrive. 9,950 − 9,871 = 79 rejected. The cause: 52 have no unit of measure, 27 have a drawing number that already exists.\nStock value: the old system says €4,212,000, the new one €4,198,500. The difference is €13,500, 0.32%. It turns out to be exactly the stock of the 79 rejected articles.\n\nAction: engineering fixes the 27 duplicates, purchasing fills in the 52 units, each with a date before the third mock migration. The target for that trial: 0 rejected and a stock difference of €0, signed off by the controller.',
-      },
       said: 'What you hear from a project lead: “We’ll migrate everything and clean it up in the new system. That’s much easier.”',
       recall: [
         {
@@ -2063,6 +2256,45 @@ export default {
           ],
           answer: 'Compare the numbers in old and new and explain every difference',
           why: 'Counts, quantities and values per warehouse, signed off by the business: that is your proof the data arrived correctly.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the steps of a data migration in the right order.',
+          items: [
+            'Extract the data from the old system',
+            'Transform the data to the new structure',
+            'Load the data into the new system',
+            'Compare the numbers in old and new',
+          ],
+          why: 'First you extract the data from the old system, then you transform it to the new structure and load it. After each load you compare old and new in the reconciliation.',
+        },
+        {
+          kind: 'all',
+          q: 'A maker of metal parts moves data to a new ERP. Which data do you take along? Select all that apply.',
+          options: [
+            'The orders of years ago, for the history',
+            'The items that are still in use',
+            'The bills of materials and routings of the products',
+            'Items that nobody has used for years',
+            'The open customer orders on the day of go-live',
+          ],
+          answers: [
+            'The items that are still in use',
+            'The bills of materials and routings of the products',
+            'The open customer orders on the day of go-live',
+          ],
+          why: 'You take master data along, such as items, bills of materials and routings, and the open items on go-live day. History stays in the old system or in an archive, and items that nobody has used for years belong in the archive.',
+        },
+        {
+          q: 'The business starts cleansing the data only at the third trial migration, a few weeks before go-live. What usually happens?',
+          options: [
+            'The vendor cleanses the data automatically during loading',
+            'There is no time left and dirty data goes live to be fixed later',
+            'The trial migration succeeds anyway, because loading repairs the errors',
+            'The business can calmly finish it in the week before go-live',
+          ],
+          answer: 'There is no time left and dirty data goes live to be fixed later',
+          why: 'Cleansing takes weeks, and at the third trial that turns out too late. Then dirty data goes live “to be fixed later”, and that rarely happens. Loading does not repair errors.',
         },
       ],
       situation: {
@@ -2128,27 +2360,91 @@ export default {
           why: 'Going back takes time, and work done in the new system after that point would have to be redone. So you fix the last safe moment to decide in advance.',
         },
       ],
-      teach: [
-        'The cutover is the planned switch from the old system to the new one: stop the old, move the last data, start the new. It usually happens over a weekend or a planned shutdown.\n\nThe cutover plan is the hour-by-hour script for it: every task with an owner, a start time, a duration and a check. Often 200 to 400 lines. Nothing in it is improvised.',
-        'It starts with a freeze: from a fixed moment, for example Friday 18:00, nobody enters anything new in the old system. Last orders, last goods movements, then a final stock count.\n\nIf production carries on during the weekend, it is recorded on paper and entered into the new system afterwards. Weeks before, there is also a freeze on settings, so nobody changes the configuration at the last moment.',
-        'At fixed points there is a go/no-go: the decision to go ahead or stop, against criteria agreed in advance. For example: the reconciliation of stock and open orders is within tolerance, the key interfaces work, there are no open blocking defects, the key users are ready.\n\nA named person decides, usually the sponsor or plant manager. Not the partner, who has an interest in going ahead.',
-        'The rollback point, also called the point of no return, is the last moment you can go back to the old system without losing work. Before it, a rollback plan is ready. After it, problems are fixed in the new system, because going back would cost more.\n\nPlace it so that a restore would still be finished well before the first shift. Rehearse the whole weekend once in a dress rehearsal: a full trial of the cutover, with a stopwatch.',
-        'In a factory the clock is set by Monday morning: the first shift needs orders, labels and the scales at 06:00. Work back from that time.\n\nWhat often goes wrong: no dress rehearsal, so the data load takes 14 hours instead of 9, and the go/no-go turns into “we’re too far in to stop now”. A sharp question: “If the go/no-go on Saturday says no, what do the lines do on Monday?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'Cutover, plan and freeze',
+          teach: [
+            'The cutover is the planned switch from the old system to the new one: stop the old, move the last data, start the new. It usually happens over a weekend or a planned shutdown.\n\nThe cutover plan is the hour-by-hour script for it: every task with an owner, a start time, a duration and a check. Often 200 to 400 lines. Nothing in it is improvised.',
+            'It starts with a freeze: from a fixed moment, for example Friday 18:00, nobody enters anything new in the old system. Last orders, last goods movements, then a final stock count.\n\nIf production carries on during the weekend, it is recorded on paper and entered into the new system afterwards. Weeks before, there is also a freeze on settings, so nobody changes the configuration at the last moment.',
+          ],
+          why: [
+            'A weekend has few hours, and a task in the wrong order costs many. So every task, with owner, start time, duration and check, stands in a script.',
+            'During counting and moving the data must not change. The freeze keeps the old system still, so that the total stays right.',
+          ],
+          simpler: [
+            'Think of the feed station along the cycling race. Each helper has a task and a place in advance, and the rider must not stand still. None of it is invented on the spot.',
+            'Think of the yearly stocktake in the DIY store. While counting goes on, nothing leaves the shelves. Otherwise the total no longer matches as soon as you finish.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gono',
+          title: 'The go/no-go',
+          teach: [
+            'At fixed points there is a go/no-go: the decision to go ahead or stop, against criteria agreed in advance. For example: the reconciliation of stock and open orders is within tolerance, the key interfaces work, there are no open blocking defects, the key users are ready.\n\nA named person decides, usually the sponsor or plant manager. Not the partner, who has an interest in going ahead.',
+          ],
+          why: [
+            'A decision against criteria agreed in advance cannot be swayed by the mood on the night itself. Whoever has an interest in going on advises but does not decide.',
+          ],
+          simpler: [
+            'Think of the referee at the match that is on the edge because of rain. The rules for calling it off are fixed in advance, and the referee decides, not the teams. That keeps the decision fair.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'ponr',
+          title: 'The point of no return',
+          teach: [
+            'The rollback point, also called the point of no return, is the last moment you can go back to the old system without losing work. Before it, a rollback plan is ready. After it, problems are fixed in the new system, because going back would cost more.\n\nPlace it so that a restore would still be finished well before the first shift. Rehearse the whole weekend once in a dress rehearsal: a full trial of the cutover, with a stopwatch.',
+          ],
+          why: [
+            'Restoring takes hours and new work is lost then. From the point where that can no longer be done in time, repairing forward is cheaper than going back.',
+          ],
+          simpler: [
+            'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and steer on.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'clock',
+          title: 'The Monday morning clock',
+          teach: [
+            'In a factory the clock is set by Monday morning: the first shift needs orders, labels and the scales at 06:00. Work back from that time.\n\nWhat often goes wrong: no dress rehearsal, so the data load takes 14 hours instead of 9, and the go/no-go turns into “we’re too far in to stop now”. A sharp question: “If the go/no-go on Saturday says no, what do the lines do on Monday?”',
+          ],
+          why: [
+            'In the factory the clock of the first shift decides what is possible. Counting back from Monday 06:00 shows how much time restoring may take.',
+          ],
+          simpler: [
+            'Think of the school bus that leaves at a fixed time. You count back from departure: dressing, breakfast, bag. Whoever has never practised it only notices on the morning itself that it takes longer.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nSaturday 11:30: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
+            ask: 'What do you advise at go/no-go 1, and what has to be true by Sunday 08:00?',
+            reveal: 'Go, with a condition. The checkweigher interface is only needed from Monday 06:00, so there is a window until Sunday 08:00 to fix it. By then it must work, or a manual workaround must be tested: operators enter weights by hand, checked by a second person. If neither is true at 08:00, it is no-go: the old system is restored by about 18:00 on Sunday, well before Monday’s first shift. The decision, with the reason, goes in the cutover log.',
+          },
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nSaturday 11:30: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
-        ask: 'What do you advise at go/no-go 1, and what has to be true by Sunday 08:00?',
-        reveal: 'Go, with a condition. The checkweigher interface is only needed from Monday 06:00, so there is a window until Sunday 08:00 to fix it. By then it must work, or a manual workaround must be tested: operators enter weights by hand, checked by a second person. If neither is true at 08:00, it is no-go: the old system is restored by about 18:00 on Sunday, well before Monday’s first shift. The decision, with the reason, goes in the cutover log.',
-      },
       said: 'What you hear at 02:00 on a cutover night: “We’re too far in to stop now. Let’s just push through.”',
       recall: [
         {
-          q: 'In the dress rehearsal, the data load took 7.5 hours. The cutover plan adds 20% margin. How many hours are planned?',
+          q: 'In the dress rehearsal, loading the data took 6 hours. The cutover plan adds 50% margin to that. How many hours does it plan?',
           number: 9,
           tolerance: 0.05,
           unit: 'hours',
-          why: '7.5 × 1.2 = 9 hours.',
+          why: '6 × 1.5 = 9 hours.',
         },
         {
           q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
@@ -2182,6 +2478,46 @@ export default {
           ],
           answer: 'You fix it forward in the new system; restoring would cost more',
           why: 'After it, problems are fixed forward in the new system, because going back would cost more than fixing.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each term of the cutover weekend to what it means.',
+          pairs: [
+            [
+              'Cutover',
+              'The planned changeover from old to new',
+            ],
+            [
+              'Cutover plan',
+              'The script for the weekend, hour by hour',
+            ],
+            [
+              'Freeze',
+              'From then on nothing new goes into the old system',
+            ],
+            [
+              'Dress rehearsal',
+              'A complete, timed trial of the weekend',
+            ],
+          ],
+          why: 'The cutover is the changeover, the plan is the script for it. The freeze keeps the old system still, and the dress rehearsal practises the whole weekend with a stopwatch.',
+        },
+        {
+          kind: 'all',
+          q: 'On Saturday the go/no-go of a snack manufacturer is planned. Which items belong in the criteria or in the discussion? Select all that apply.',
+          options: [
+            'The reconciliation of stock and open orders is within tolerance',
+            'The weekend has begun, so we are too far in to stop now',
+            'The key interfaces work',
+            'There are no open blocking findings left',
+            'The partner would like to carry on',
+          ],
+          answers: [
+            'The reconciliation of stock and open orders is within tolerance',
+            'The key interfaces work',
+            'There are no open blocking findings left',
+          ],
+          why: 'A go/no-go tests criteria agreed in advance: reconciliation within tolerance, the key interfaces and no open blocking findings. “We are too far in” and the partner’s wish are not criteria.',
         },
       ],
       situation: {
@@ -2251,27 +2587,91 @@ export default {
           why: 'Fewer tickets can also mean people have found workarounds. The business numbers show whether the work really runs.',
         },
       ],
-      teach: [
-        'The lesson on handing over to the line (pm.land.handover) describes hypercare: extra support right after go-live, often two to six weeks, with an end date, before normal support takes over. This lesson is about what the IT side does in those weeks.\n\nThree things: a war room, floor support, and a daily rhythm of sorting problems.',
-        'The war room is one room, or one channel, where key users, the partner’s consultants and your own IT sit together, so a problem goes from report to fix without emails. Floor support means people who know the system stand at the lines and in the warehouse during the first shifts, night shift included.\n\nEvery problem becomes a ticket: a logged report with a description, a priority and an owner. Priority 1: a line stops or you cannot ship. Priority 2: there is a workaround.',
-        'Every morning the war room reviews the open priority-1 and priority-2 tickets. But also watch the business numbers: orders shipped on time, production confirmed within the shift, messages stuck between the MES and the ERP, invoices sent.\n\nTickets usually peak in the first week and then fall. A dip in performance in the first weeks is common; plan for it, for example with extra stock built up before go-live and fewer orders scheduled in week 1.',
-        'End hypercare on exit criteria, not on a calendar date. For example: no open priority-1 tickets for two weeks, the interface queue empty every day, and the first month-end close, closing the books at the end of the month, done in the new system.\n\nThen the system goes to application management: the team, internal or at the partner, that maintains it from then on, with agreed response times.',
-        'What often goes wrong: hypercare stops on the planned date while the first month-end close is still coming, or the partner’s best consultants leave after week two. And workarounds quietly become permanent; log each one as a ticket.\n\nLink this to the contract: a final payment after hypercare keeps the partner on site. A sharp question: “Which business number tells us we are stable, not just the ticket count?”',
+      parts: [
+        {
+          id: 'team',
+          title: 'Hypercare, war room and tickets',
+          teach: [
+            'Hypercare is the extra support right after go-live: often two to six weeks, with an end date, before normal support takes over. This lesson is about what the IT side does in those weeks.\n\nThree things: a war room, floor support, and a daily rhythm of sorting problems.',
+            'The war room is one room, or one channel, where key users, the partner’s consultants and your own IT sit together, so a problem goes from report to fix without emails. Floor support means people who know the system stand at the lines and in the warehouse during the first shifts, night shift included.\n\nEvery problem becomes a ticket: a logged report with a description, a priority and an owner. Priority 1: a line stops or you cannot ship. Priority 2: there is a workaround.',
+          ],
+          why: [
+            'The first weeks after go-live bring the problems no test found. So extra support comes with an end date, so that no gap opens between the project and normal support.',
+            'When key users, partner and IT sit in one room, a problem does not have to travel through mails and queues. A ticket records what is going on and who takes it, so nothing gets lost.',
+          ],
+          simpler: [
+            'Think of the weeks after a new swimming pool opens. The builders stay in the building a little longer, until the lifeguards know everything. After that the pool runs on its normal staffing.',
+            'Think of the control room of the music festival. Everybody who can fix something sits together, and every report gets a slip with a name and a priority. That way nothing waits in a mailbox.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'The daily rhythm',
+          teach: [
+            'Every morning the war room reviews the open priority-1 and priority-2 tickets. But also watch the business numbers: orders shipped on time, production confirmed within the shift, messages stuck between the MES and the ERP, invoices sent.\n\nTickets usually peak in the first week and then fall. A dip in performance in the first weeks is common; plan for it, for example with extra stock built up before go-live and fewer orders scheduled in week 1.',
+          ],
+          why: [
+            'Tickets count only what people report. The business numbers show whether orders, production and invoices really flow, even if nobody complains.',
+          ],
+          simpler: [
+            'Think of the nurse at the patient’s bed. The nurse watches not only the alarm bell, but also the monitor with heart rate and oxygen. A silent bell does not mean everything is fine.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Stopping on exit criteria',
+          teach: [
+            'End hypercare on exit criteria, not on a calendar date. For example: no open priority-1 tickets for two weeks, the interface queue empty every day, and the first month-end close, closing the books at the end of the month, done in the new system.\n\nThen the system goes to application management: the team, internal or at the partner, that maintains it from then on, with agreed response times.',
+          ],
+          why: [
+            'A date says nothing about the state of the system. Criteria such as quiet weeks and a completed month-end close prove that the whole chain works, and only then can application management take over.',
+          ],
+          simpler: [
+            'Think of the handover of a new-build house. The resident signs only when the list of defects is dealt with and the heating has survived a cold night. A date on the calendar is no proof.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator has gone live with a new system for its field technicians’ work orders. Hypercare was planned for four weeks; the partner’s team of six leaves on Friday.\n\nNew tickets per week: 180, 110, 70, 45. No open priority-1 ticket since day 9. So far it looks good.\nBut: 300 completed work orders are stuck in the queue to the finance system, so their costs are not booked. One type of job, meter replacements, is still done on paper because the app’s form does not fit. And the first month-end close is next week.',
+            ask: 'Do you end hypercare on Friday? What do you propose?',
+            reveal: 'No. The ticket count is falling, but the business numbers are not stable: the stuck queue means costs not booked, the paper workaround is a hidden ticket, and the month-end close has not been done yet. Propose two more weeks with a smaller partner team, two people instead of six, and clear exit criteria: the queue empty every day for five days, the first month-end close done, and the meter form fixed or the workaround formally accepted. Then hand over to application management.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: hypercare stops on the planned date while the first month-end close is still coming, or the partner’s best consultants leave after week two. And workarounds quietly become permanent; log each one as a ticket.\n\nLink this to the contract: a final payment after hypercare keeps the partner on site. A sharp question: “Which business number tells us we are stable, not just the ticket count?”',
+          ],
+          why: [
+            'The partner is finished with the contract on the planned date, not with the work. Without a final payment and recorded workarounds, both the team and the view of what is not yet done disappear.',
+          ],
+          simpler: [
+            'Think of the builders of the playground who leave on the agreed day while the swing is still loose. Only a list of what is not yet finished, and a payment that waits, keeps them there.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator has gone live with a new system for its field technicians’ work orders. Hypercare was planned for four weeks; the partner’s team of six leaves on Friday.\n\nNew tickets per week: 180, 110, 70, 45. No open priority-1 ticket since day 9. So far it looks good.\nBut: 300 completed work orders are stuck in the queue to the finance system, so their costs are not booked. One type of job, meter replacements, is still done on paper because the app’s form does not fit. And the first month-end close is next week.',
-        ask: 'Do you end hypercare on Friday? What do you propose?',
-        reveal: 'No. The ticket count is falling, but the business numbers are not stable: the stuck queue means costs not booked, the paper workaround is a hidden ticket, and the month-end close has not been done yet. Propose two more weeks with a smaller partner team, two people instead of six, and clear exit criteria: the queue empty every day for five days, the first month-end close done, and the meter form fixed or the workaround formally accepted. Then hand over to application management.',
-      },
       said: 'What you hear from a partner in week 3: “The ticket count is way down. We’re wrapping up hypercare on Friday as planned.”',
       recall: [
         {
-          q: 'New tickets fall from 180 in week 1 to 45 in week 4. By what percentage have they fallen?',
+          q: 'New tickets fall from 200 in week 1 to 50 in week 4. By what percentage have they fallen?',
           number: 75,
           tolerance: 0.5,
           unit: '%',
-          why: '(180 − 45) / 180 = 135 / 180 = 0.75, so 75%.',
+          why: '(200 − 50) / 200 = 150 / 200 = 0.75, so 75%.',
         },
         {
           q: 'After go-live a problem from the night shift goes through emails and waiting for the partner before it is fixed. What do you set up in hypercare to shorten that?',
@@ -2305,6 +2705,46 @@ export default {
           ],
           answer: 'Because workarounds otherwise quietly become permanent',
           why: 'A workaround is a problem that has not been fixed. Unlogged, nobody fixes it.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each hypercare term to what it is.',
+          pairs: [
+            [
+              'War room',
+              'Key users, partner and IT together in one room or channel',
+            ],
+            [
+              'Floor support',
+              'People who know the system, at the lines and in the warehouse',
+            ],
+            [
+              'Ticket',
+              'A recorded report with a description, a priority and an owner',
+            ],
+            [
+              'Priority 1',
+              'A line has stopped or you cannot ship',
+            ],
+          ],
+          why: 'The war room keeps the lines short, floor support stands at the lines themselves and a ticket records a problem with an owner. Priority 1 is the worst: a line that has stopped or cannot ship.',
+        },
+        {
+          kind: 'all',
+          q: 'A grid operator looks at its business numbers during hypercare. Which numbers tell whether the new system is stable? Select all that apply.',
+          options: [
+            'The number of tickets that came in during week 1',
+            'Orders that were shipped on time',
+            'Messages stuck between MES and ERP',
+            'The number of the partner’s consultants on the floor',
+            'Invoices that were sent',
+          ],
+          answers: [
+            'Orders that were shipped on time',
+            'Messages stuck between MES and ERP',
+            'Invoices that were sent',
+          ],
+          why: 'Besides the tickets you look at the business numbers: orders shipped on time, production confirmed within the shift, messages stuck between MES and ERP and invoices sent.',
         },
       ],
       situation: {

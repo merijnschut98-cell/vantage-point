@@ -3354,6 +3354,32 @@
       "exit",
       "gdpr",
       "watch"
+    ],
+    "pm.itproject.rollout": [
+      "phases",
+      "golive",
+      "bang",
+      "mes",
+      "timing"
+    ],
+    "pm.itproject.migration": [
+      "data",
+      "cleanse",
+      "etl",
+      "sign",
+      "late"
+    ],
+    "pm.itproject.cutover": [
+      "plan",
+      "gono",
+      "ponr",
+      "clock"
+    ],
+    "pm.itproject.hypercare": [
+      "team",
+      "rhythm",
+      "exit",
+      "pitfalls"
     ]
   }
 }

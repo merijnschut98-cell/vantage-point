@@ -1894,25 +1894,101 @@ export default {
           why: 'Een gefaseerde start beperkt de schade van een slechte go-live en laat je het plan verbeteren voordat de grotere fabrieken volgen.',
         },
       ],
-      teach: [
-        'Een ERP is het bedrijfssysteem voor orders, inkoop, voorraad en kosten, zoals SAP. Een MES is het systeem op de vloer dat de orders per lijn aanstuurt en registreert wat er gemaakt, verbruikt en afgekeurd wordt.\n\nInvoeren gaat in fases. De methode van SAP, SAP Activate, noemt de kernfases prepare, explore, realize, deploy en run: voorbereiden, de standaard naast je proces leggen, bouwen en testen, omschakelen, en draaiend houden. Elke leverancier gebruikt andere namen; de volgorde is dezelfde.',
-        'De go-live is de dag dat het nieuwe systeem het officiële wordt: vanaf dan gaan nieuwe orders, voorraadmutaties en terugmeldingen alleen nog in het nieuwe systeem. Het oude, het legacysysteem, wordt niet meer gebruikt voor nieuw werk.\n\nAlles in het project wijst naar die dag. Daarom kies je de datum zorgvuldig.',
-        'Er zijn twee manieren om live te gaan. Big bang: alle vestigingen en afdelingen schakelen op dezelfde dag om. Het voordeel: één omschakeling, en geen tijdelijke koppelingen tussen oud en nieuw. Het nadeel: alles staat tegelijk op het spel.\n\nEen gefaseerde invoering gaat per vestiging, per lijn of per module. Vaak begint die met een pilot: één vestiging of lijn die voorgaat, zodat je leert voordat de rest volgt.',
-        'In fabrieken wordt een MES vaak per lijn of per fabriek ingevoerd. Een ERP omvat financiën en voorraad voor een heel bedrijf of een hele vestiging, dus dat schakelt meestal een hele vestiging tegelijk om.\n\nGefaseerd kost extra: tijdelijke koppelingen tussen oude en nieuwe systemen, en een langer project. Dat is de prijs van een kleiner risico per stap.',
-        'De timing telt net zo zwaar als de aanpak. In 1999 ging de Amerikaanse chocolademaker Hershey live met een nieuw ERP precies toen de bestellingen voor Halloween binnenkwamen, en kon volgens het blad CIO dat seizoen voor zo’n 100 miljoen dollar aan orders niet leveren.\n\nDe les: ga nooit live in je piekseizoen. Een scherpe vraag: “Wat is onze rustigste maand, en staat de go-live daar gepland?”',
+      parts: [
+        {
+          id: 'phases',
+          title: 'ERP, MES en de fases',
+          teach: [
+            'Een ERP is het bedrijfssysteem voor orders, inkoop, voorraad en kosten, zoals SAP. Een MES is het systeem op de vloer dat de orders per lijn aanstuurt en registreert wat er gemaakt, verbruikt en afgekeurd wordt.\n\nInvoeren gaat in fases. De methode van SAP, SAP Activate, noemt de kernfases prepare, explore, realize, deploy en run: voorbereiden, de standaard naast je proces leggen, bouwen en testen, omschakelen, en draaiend houden. Elke leverancier gebruikt andere namen; de volgorde is dezelfde.',
+          ],
+          why: [
+            'Een ERP en een MES doen ander werk en raken andere mensen, maar elke invoering volgt dezelfde volgorde van voorbereiden tot draaien. De namen verschillen per leverancier, de volgorde niet.',
+          ],
+          simpler: [
+            'Denk aan het aanleggen van de moestuin. Je bereidt de grond voor, legt de bedden naast de plattegrond van je tuin, zaait en plant, laat de oogst beginnen en houdt de tuin daarna draaiend. Hoe de bedden heten, maakt niet uit; de volgorde blijft gelijk.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'golive',
+          title: 'De go-live-dag',
+          teach: [
+            'De go-live is de dag dat het nieuwe systeem het officiële wordt: vanaf dan gaan nieuwe orders, voorraadmutaties en terugmeldingen alleen nog in het nieuwe systeem. Het oude, het legacysysteem, wordt niet meer gebruikt voor nieuw werk.\n\nAlles in het project wijst naar die dag. Daarom kies je de datum zorgvuldig.',
+          ],
+          why: [
+            'Zolang het oude en het nieuwe systeem nieuwe orders aannemen, weet niemand welke voorraad klopt. Daarom is er een dag waarop het oude systeem stopt voor nieuw werk.',
+          ],
+          simpler: [
+            'Denk aan de nieuwe bankpas. Vanaf de dag op de brief werkt de oude pas niet meer voor betalingen. Bleven de oude pas en de nieuwe pas samen werken, dan weet niemand meer welk saldo klopt.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'bang',
+          title: 'Big bang of gefaseerd',
+          teach: [
+            'Er zijn twee manieren om live te gaan. Big bang: alle vestigingen en afdelingen schakelen op dezelfde dag om. Het voordeel: één omschakeling, en geen tijdelijke koppelingen tussen oud en nieuw. Het nadeel: alles staat tegelijk op het spel.\n\nEen gefaseerde invoering gaat per vestiging, per lijn of per module. Vaak begint die met een pilot: één vestiging of lijn die voorgaat, zodat je leert voordat de rest volgt.',
+          ],
+          why: [
+            'Bij een big bang is er één omschakeling en dus één moment van risico, maar dan voor alles tegelijk. Een gefaseerde invoering spreidt het risico, maar houdt oud en nieuw langer naast elkaar.',
+          ],
+          simpler: [
+            'Denk aan het vervangen van de computers op school. Alle lokalen in het weekend is snel, maar valt iets uit, dan heeft de hele school geen les. Lokaal voor lokaal duurt langer en vraagt tijdelijke koppelingen, maar je leert van de lokalen die al klaar zijn.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'mes',
+          title: 'MES per lijn, ERP per vestiging',
+          teach: [
+            'In fabrieken wordt een MES vaak per lijn of per fabriek ingevoerd. Een ERP omvat financiën en voorraad voor een heel bedrijf of een hele vestiging, dus dat schakelt meestal een hele vestiging tegelijk om.\n\nGefaseerd kost extra: tijdelijke koppelingen tussen oude en nieuwe systemen, en een langer project. Dat is de prijs van een kleiner risico per stap.',
+          ],
+          why: [
+            'Een MES stuurt een lijn aan en kan lijn voor lijn over. Een ERP bindt financiën en voorraad van de hele vestiging, dus die gaat vaak in één keer. Gefaseerd kost extra: tijdelijke koppelingen en een langer project.',
+          ],
+          simpler: [
+            'Denk aan de stoplichten in de stad. De installatie vervang je kruispunt voor kruispunt, net als een MES per lijn. De centrale besturing voor het hele stadscentrum gaat ineens om, net als een ERP voor de vestiging.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een zuivelgroep voert een nieuw MES in bij drie fabrieken. Fabriek A maakt 20% van het volume, B 35% en C 45%. December is de piek, met de kerstdesserts.\n\nOptie 1, big bang: alle drie de fabrieken schakelen in één weekend in oktober om. Gaat het mis, dan staat 100% van de productie op het spel, twee maanden voor de piek.\nOptie 2, gefaseerd: A als pilot in maart, B in juni, C in september. Een tijdelijke koppeling houdt B en C een paar maanden verbonden met het oude systeem; de partner offreert daar € 40.000 voor, en het project duurt zes maanden langer.\n\nDe groep kiest optie 2. Gaat de pilot mis, dan staat 20% van het volume op het spel in plaats van 100%, en de lessen uit A maken B en C soepeler. C, de grootste, gaat in september live, met drie maanden om te stabiliseren voor december.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'timing',
+          title: 'De timing: niet in het piekseizoen',
+          teach: [
+            'De timing telt net zo zwaar als de aanpak. In 1999 ging de Amerikaanse chocolademaker Hershey live met een nieuw ERP precies toen de bestellingen voor Halloween binnenkwamen, en kon volgens het blad CIO dat seizoen voor zo’n 100 miljoen dollar aan orders niet leveren.\n\nDe les: ga nooit live in je piekseizoen. Een scherpe vraag: “Wat is onze rustigste maand, en staat de go-live daar gepland?”',
+          ],
+          why: [
+            'In het piekseizoen is er geen ruimte om problemen op te lossen, en elke gemiste order kost omzet die je niet meer inhaalt. Een rustige maand geeft tijd om te stabiliseren.',
+          ],
+          simpler: [
+            'Denk aan de ijssalon. In januari kun je rustig de nieuwe kassa uitproberen. Wissel je de kassa op een hete zaterdag in juli, dan staat de rij tot buiten en kost elke fout klanten.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een zuivelgroep voert een nieuw MES in bij drie fabrieken. Fabriek A maakt 20% van het volume, B 35% en C 45%. December is de piek, met de kerstdesserts.\n\nOptie 1, big bang: alle drie de fabrieken schakelen in één weekend in oktober om. Gaat het mis, dan staat 100% van de productie op het spel, twee maanden voor de piek.\nOptie 2, gefaseerd: A als pilot in maart, B in juni, C in september. Een tijdelijke koppeling houdt B en C een paar maanden verbonden met het oude systeem; de partner offreert daar € 40.000 voor, en het project duurt zes maanden langer.\n\nDe groep kiest optie 2. Gaat de pilot mis, dan staat 20% van het volume op het spel in plaats van 100%, en de lessen uit A maken B en C soepeler. C, de grootste, gaat in september live, met drie maanden om te stabiliseren voor december.',
-      },
       said: 'Wat je hoort van een plantmanager: “Zet het gewoon in één keer allemaal aan. Dan is de pijn in een week voorbij.”',
       recall: [
         {
-          q: 'Fabrieken A, B en C maken 20%, 35% en 45% van het volume. A gaat als pilot eerst live. Welk percentage van het volume staat bij die go-live op het spel?',
+          q: 'Een zuivelgroep met vijf even grote fabrieken voert een nieuw MES gefaseerd in. De eerste fabriek gaat als pilot live. Welk percentage van het volume staat bij die go-live op het spel?',
           number: 20,
           tolerance: 0.5,
           unit: '%',
-          why: 'Alleen fabriek A schakelt om, dus 20% van het volume staat op het spel in plaats van 100% bij een big bang.',
+          why: 'Eén van de vijf fabrieken schakelt om, dus 20% van het volume staat op het spel in plaats van 100% bij een big bang.',
         },
         {
           q: 'Wat betekent go-live?',
@@ -1946,6 +2022,46 @@ export default {
           ],
           answer: 'Ga nooit live in je piekseizoen',
           why: 'Hershey ging live toen de Halloweenbestellingen binnenkwamen en kon dat seizoen voor zo’n 100 miljoen dollar aan orders niet leveren.',
+        },
+        {
+          kind: 'match',
+          q: 'Een zuivelgroep bereidt een invoering voor. Koppel elke omschrijving aan het begrip.',
+          pairs: [
+            [
+              'Het bedrijfssysteem voor orders, inkoop, voorraad en kosten',
+              'ERP',
+            ],
+            [
+              'Het systeem op de vloer dat orders per lijn aanstuurt en registreert',
+              'MES',
+            ],
+            [
+              'Voorbereiden',
+              'Prepare',
+            ],
+            [
+              'Bouwen en testen',
+              'Realize',
+            ],
+          ],
+          why: 'Een ERP is het bedrijfssysteem voor orders, inkoop, voorraad en kosten; een MES stuurt de orders per lijn aan op de vloer. Bij SAP Activate is prepare het voorbereiden en realize het bouwen en testen.',
+        },
+        {
+          kind: 'all',
+          q: 'Een zuivelfabriek denkt na over een big bang. Welke uitspraken horen bij een big bang? Kies alle juiste antwoorden.',
+          options: [
+            'De vestigingen en afdelingen schakelen op dezelfde dag om',
+            'Eén vestiging gaat voor en de rest leert ervan',
+            'Er zijn geen tijdelijke koppelingen tussen oud en nieuw',
+            'Het project duurt langer door tijdelijke koppelingen',
+            'Het hele bedrijf staat tegelijk op het spel',
+          ],
+          answers: [
+            'De vestigingen en afdelingen schakelen op dezelfde dag om',
+            'Er zijn geen tijdelijke koppelingen tussen oud en nieuw',
+            'Het hele bedrijf staat tegelijk op het spel',
+          ],
+          why: 'Bij een big bang schakelt alles op één dag om. Dat geeft één omschakeling zonder tijdelijke koppelingen, maar alles staat tegelijk op het spel. Een pilot en een langer project met tijdelijke koppelingen horen bij gefaseerd.',
         },
       ],
       situation: {
@@ -2011,17 +2127,94 @@ export default {
           why: 'Elk geweigerd artikel kan voorraad of open orders hebben. De oorzaak zit meestal in de data, en de business moet die oplossen voor de echte migratie.',
         },
       ],
-      teach: [
-        'Datamigratie is het verhuizen van data uit het oude systeem naar het nieuwe. Er zijn twee soorten. Stamdata zijn de vaste gegevens die veel orders gebruiken: artikelen, stuklijsten, routings, klanten, leveranciers. Open posten zijn wat op de dag van de go-live onderweg is: open orders, voorraad, onbetaalde facturen.\n\nHistorie, zoals orders van vorige jaren, wordt meestal niet gemigreerd. Die blijft leesbaar in het oude systeem of in een archief.',
-        'Voordat je data verhuist, ruim je op. Data opschonen betekent dubbelingen weghalen, artikelen die al jaren niemand gebruikt, verkeerde eenheden en lege velden. Rommel in het oude systeem wordt rommel in het nieuwe.\n\nOpschonen is werk voor de business, de mensen die eigenaar zijn van de data, zoals inkoop voor leveranciers en engineering voor stuklijsten. IT kan laten zien wat er mis is, maar kan niet weten welke van twee bijna gelijke artikelen het echte is.',
-        'De migratie zelf gaat in drie stappen: de data uit het oude systeem halen (extract), omzetten naar de nieuwe structuur (transform), en in het nieuwe systeem laden (load).\n\nDat oefen je meerdere keren in een proefmigratie: een proefrun naar een testomgeving. Elke proef is schoner en sneller dan de vorige. De laatste proef wordt precies getimed, want die tijd gaat in het draaiboek van het go-liveweekend.',
-        'Na elke lading volgt de afstemming (reconciliation): de getallen in het oude en het nieuwe systeem vergelijken en elk verschil verklaren. Hoeveel artikelen gingen eruit, hoeveel kwamen erin, hoeveel zijn geweigerd en waarom? Klopt de voorraadwaarde in euro’s? Kloppen de aantallen per magazijn?\n\nDe business tekent voor het resultaat, niet IT. Een controller tekent voor de voorraadwaarde, een planner voor de open orders.',
-        'Wat vaak misgaat: de migratie begint laat, en het opschonen begint pas bij de derde proef, een paar weken voor de go-live. Dan is er geen tijd meer, en gaat vuile data live “om later op te lossen”.\n\nEen scherpe vraag bij elk projectoverleg: “Hoeveel records zijn er bij de laatste proefmigratie mislukt, en wie is eigenaar van het oplossen?”',
+      parts: [
+        {
+          id: 'data',
+          title: 'Stamdata en open posten',
+          teach: [
+            'Datamigratie is het verhuizen van data uit het oude systeem naar het nieuwe. Er zijn twee soorten. Stamdata zijn de vaste gegevens die veel orders gebruiken: artikelen, stuklijsten, routings, klanten, leveranciers. Open posten zijn wat op de dag van de go-live onderweg is: open orders, voorraad, onbetaalde facturen.\n\nHistorie, zoals orders van vorige jaren, wordt meestal niet gemigreerd. Die blijft leesbaar in het oude systeem of in een archief.',
+          ],
+          why: [
+            'Stamdata zijn de vaste gegevens waar elke order op leunt, open posten zijn wat op de go-live-dag nog loopt. De historie kan in het oude systeem blijven, want die verandert niet meer.',
+          ],
+          simpler: [
+            'Denk aan de nieuwe agenda-app. Je neemt de contactpersonen mee en de afspraken van de komende weken. De afspraken van jaren geleden blijven in de oude app of in het archief.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'cleanse',
+          title: 'Eerst opschonen, door de business',
+          teach: [
+            'Voordat je data verhuist, ruim je op. Data opschonen betekent dubbelingen weghalen, artikelen die al jaren niemand gebruikt, verkeerde eenheden en lege velden. Rommel in het oude systeem wordt rommel in het nieuwe.\n\nOpschonen is werk voor de business, de mensen die eigenaar zijn van de data, zoals inkoop voor leveranciers en engineering voor stuklijsten. IT kan laten zien wat er mis is, maar kan niet weten welke van twee bijna gelijke artikelen het echte is.',
+          ],
+          why: [
+            'Wat in het oude systeem rommelig is, wordt in het nieuwe rommelig. Alleen wie het werk kent, ziet welke van twee bijna gelijke artikelen het echte is, dus de business moet opschonen.',
+          ],
+          simpler: [
+            'Denk aan de kledingkast voor de verhuizing. Alleen jijzelf weet welke trui je nog draagt en welke bijna dezelfde trui weg kan. Een ander kan wel lege hangers tellen, maar niet kiezen.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'etl',
+          title: 'Halen, omzetten, laden, oefenen',
+          teach: [
+            'De migratie zelf gaat in drie stappen: de data uit het oude systeem halen (extract), omzetten naar de nieuwe structuur (transform), en in het nieuwe systeem laden (load).\n\nDat oefen je meerdere keren in een proefmigratie: een proefrun naar een testomgeving. Elke proef is schoner en sneller dan de vorige. De laatste proef wordt precies getimed, want die tijd gaat in het draaiboek van het go-liveweekend.',
+          ],
+          why: [
+            'Elke proefmigratie laat zien wat er misgaat voordat het echt telt. De laatste proef is getimed, zodat de duur in het draaiboek van het go-liveweekend klopt.',
+          ],
+          simpler: [
+            'Denk aan het overzetten van de foto’s van de oude naar de nieuwe computer. Je haalt de map op, zet de bestanden om naar het nieuwe formaat en plaatst ze. Met een proefmap zie je wat misgaat en hoe lang het duurt.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'sign',
+          title: 'Afstemming en akkoord',
+          teach: [
+            'Na elke lading volgt de afstemming (reconciliation): de getallen in het oude en het nieuwe systeem vergelijken en elk verschil verklaren. Hoeveel artikelen gingen eruit, hoeveel kwamen erin, hoeveel zijn geweigerd en waarom? Klopt de voorraadwaarde in euro’s? Kloppen de aantallen per magazijn?\n\nDe business tekent voor het resultaat, niet IT. Een controller tekent voor de voorraadwaarde, een planner voor de open orders.',
+          ],
+          why: [
+            'Alleen de getallen in oud en nieuw naast elkaar bewijzen dat de data goed is aangekomen. De business tekent, omdat alleen die weet of de voorraadwaarde en de open orders kloppen.',
+          ],
+          simpler: [
+            'Denk aan de inventarislijst bij het overdragen van een vakantiehuisje. Je telt samen wat er in de kast ligt en vergelijkt dat met de lijst; elk verschil krijgt een verklaring. De eigenaar tekent voor de lijst.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een maker van metalen onderdelen gaat over op een nieuw ERP. Dit is de tweede proefmigratie.\n\nOpschonen: het oude systeem heeft 12.480 artikelen. 2.530 zijn vijf jaar niet gebruikt en gaan naar het archief. Er moeten er dus 9.950 mee.\nLaden: er komen er 9.871 aan. 9.950 − 9.871 = 79 geweigerd. De oorzaak: 52 hebben geen eenheid, 27 hebben een tekeningnummer dat al bestaat.\nVoorraadwaarde: het oude systeem zegt € 4.212.000, het nieuwe € 4.198.500. Het verschil is € 13.500, 0,32%. Dat blijkt precies de voorraad van de 79 geweigerde artikelen te zijn.\n\nActie: engineering lost de 27 dubbelingen op, inkoop vult de 52 eenheden in, elk met een datum voor de derde proefmigratie. Het doel voor die proef: 0 geweigerd en een voorraadverschil van € 0, getekend door de controller.',
+          },
+          ask: [
+            'r3',
+            'r0',
+          ],
+        },
+        {
+          id: 'late',
+          title: 'Wat vaak misgaat',
+          teach: [
+            'Wat vaak misgaat: de migratie begint laat, en het opschonen begint pas bij de derde proef, een paar weken voor de go-live. Dan is er geen tijd meer, en gaat vuile data live “om later op te lossen”.\n\nEen scherpe vraag bij elk projectoverleg: “Hoeveel records zijn er bij de laatste proefmigratie mislukt, en wie is eigenaar van het oplossen?”',
+          ],
+          why: [
+            'Opschonen kost tijd omdat mensen elke regel moeten beoordelen. Begint het laat, dan is er bij de proef voor de go-live geen tijd meer en gaat vuile data live.',
+          ],
+          simpler: [
+            'Denk aan de tentamenweek. Wie pas de avond ervoor begint met leren, heeft geen tijd meer voor de lastige stof. Zo gaat vuile data live: het opschonen begon te laat.',
+          ],
+          ask: [
+            'r6',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een maker van metalen onderdelen gaat over op een nieuw ERP. Dit is de tweede proefmigratie.\n\nOpschonen: het oude systeem heeft 12.480 artikelen. 2.530 zijn vijf jaar niet gebruikt en gaan naar het archief. Er moeten er dus 9.950 mee.\nLaden: er komen er 9.871 aan. 9.950 − 9.871 = 79 geweigerd. De oorzaak: 52 hebben geen eenheid, 27 hebben een tekeningnummer dat al bestaat.\nVoorraadwaarde: het oude systeem zegt € 4.212.000, het nieuwe € 4.198.500. Het verschil is € 13.500, 0,32%. Dat blijkt precies de voorraad van de 79 geweigerde artikelen te zijn.\n\nActie: engineering lost de 27 dubbelingen op, inkoop vult de 52 eenheden in, elk met een datum voor de derde proefmigratie. Het doel voor die proef: 0 geweigerd en een voorraadverschil van € 0, getekend door de controller.',
-      },
       said: 'Wat je hoort van een projectleider: “We migreren gewoon alles en ruimen het in het nieuwe systeem op. Dat is veel makkelijker.”',
       recall: [
         {
@@ -2063,6 +2256,45 @@ export default {
           ],
           answer: 'De getallen in oud en nieuw vergelijken en elk verschil verklaren',
           why: 'Aantallen, hoeveelheden en waarden per magazijn, getekend door de business: dat is je bewijs dat de data goed is aangekomen.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet de stappen van een datamigratie in de goede volgorde.',
+          items: [
+            'De data uit het oude systeem halen',
+            'De data omzetten naar de nieuwe structuur',
+            'De data in het nieuwe systeem laden',
+            'De getallen in oud en nieuw vergelijken',
+          ],
+          why: 'Eerst haal je de data uit het oude systeem (extract), dan zet je ze om naar de nieuwe structuur (transform) en laad je ze (load). Na elke lading vergelijk je oud en nieuw in de afstemming.',
+        },
+        {
+          kind: 'all',
+          q: 'Een maker van metalen onderdelen verhuist data naar een nieuw ERP. Welke gegevens neem je mee? Kies alle juiste antwoorden.',
+          options: [
+            'De orders van jaren geleden, voor de historie',
+            'De artikelen die nog in gebruik zijn',
+            'De stuklijsten en routings van de producten',
+            'Artikelen die al jaren niemand heeft gebruikt',
+            'De open klantorders op de dag van de go-live',
+          ],
+          answers: [
+            'De artikelen die nog in gebruik zijn',
+            'De stuklijsten en routings van de producten',
+            'De open klantorders op de dag van de go-live',
+          ],
+          why: 'Je neemt stamdata mee, zoals artikelen, stuklijsten en routings, en de open posten op de dag van de go-live. Historie blijft in het oude systeem of in een archief, en artikelen die al jaren niemand gebruikt, horen in het archief.',
+        },
+        {
+          q: 'De business begint het opschonen van de data pas bij de derde proefmigratie, enkele weken voor de go-live. Wat gebeurt er meestal?',
+          options: [
+            'De leverancier schoont de data automatisch op tijdens het laden',
+            'Er is geen tijd meer en vuile data gaat live om later op te lossen',
+            'De proefmigratie slaagt toch, omdat het laden de fouten herstelt',
+            'De business kan het in de week voor de go-live rustig afronden',
+          ],
+          answer: 'Er is geen tijd meer en vuile data gaat live om later op te lossen',
+          why: 'Opschonen kost weken, en dat blijkt bij de derde proef te laat. Dan gaat vuile data live “om later op te lossen”, en dat lukt zelden. Laden herstelt geen fouten.',
         },
       ],
       situation: {
@@ -2128,27 +2360,91 @@ export default {
           why: 'Teruggaan kost tijd, en werk dat na dat moment in het nieuwe systeem is gedaan, moet over. Dus leg je het laatste veilige beslismoment vooraf vast.',
         },
       ],
-      teach: [
-        'De cutover is de geplande omschakeling van het oude naar het nieuwe systeem: het oude stoppen, de laatste data verhuizen, het nieuwe starten. Meestal gebeurt dat in een weekend of een geplande stop.\n\nHet cutoverdraaiboek is het script daarvoor, uur voor uur: elke taak met een eigenaar, een starttijd, een duur en een controle. Vaak 200 tot 400 regels. Niets daarin wordt geïmproviseerd.',
-        'Het begint met een freeze: vanaf een vast moment, bijvoorbeeld vrijdag 18:00, voert niemand nog iets nieuws in het oude systeem in. Laatste orders, laatste goederenbewegingen, dan een laatste voorraadtelling.\n\nGaat de productie in het weekend door, dan wordt die op papier vastgelegd en daarna in het nieuwe systeem ingevoerd. Weken eerder is er ook een freeze op instellingen, zodat niemand op het laatste moment de configuratie verandert.',
-        'Op vaste punten is er een go/no-go: het besluit om door te gaan of te stoppen, tegen criteria die vooraf zijn afgesproken. Bijvoorbeeld: de afstemming van voorraad en open orders valt binnen de tolerantie, de belangrijkste koppelingen werken, er zijn geen open blokkerende bevindingen, de key users zijn klaar.\n\nEen benoemd persoon beslist, meestal de sponsor of de plantmanager. Niet de partner, die er belang bij heeft om door te gaan.',
-        'Het point of no return is het laatste moment waarop je terug kunt naar het oude systeem zonder werk te verliezen. Daarvoor ligt er een terugdraaiplan klaar. Daarna los je problemen op in het nieuwe systeem, omdat teruggaan meer zou kosten.\n\nLeg het zo dat terugzetten ruim voor de eerste ploeg klaar zou zijn. Oefen het hele weekend één keer in een generale repetitie: een volledige proef van de cutover, met een stopwatch.',
-        'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug.\n\nWat vaak misgaat: geen generale repetitie, dus het laden van de data duurt 14 uur in plaats van 9, en de go/no-go wordt “we zijn te ver om nog te stoppen”. Een scherpe vraag: “Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
+      parts: [
+        {
+          id: 'plan',
+          title: 'Cutover, draaiboek en freeze',
+          teach: [
+            'De cutover is de geplande omschakeling van het oude naar het nieuwe systeem: het oude stoppen, de laatste data verhuizen, het nieuwe starten. Meestal gebeurt dat in een weekend of een geplande stop.\n\nHet cutoverdraaiboek is het script daarvoor, uur voor uur: elke taak met een eigenaar, een starttijd, een duur en een controle. Vaak 200 tot 400 regels. Niets daarin wordt geïmproviseerd.',
+            'Het begint met een freeze: vanaf een vast moment, bijvoorbeeld vrijdag 18:00, voert niemand nog iets nieuws in het oude systeem in. Laatste orders, laatste goederenbewegingen, dan een laatste voorraadtelling.\n\nGaat de productie in het weekend door, dan wordt die op papier vastgelegd en daarna in het nieuwe systeem ingevoerd. Weken eerder is er ook een freeze op instellingen, zodat niemand op het laatste moment de configuratie verandert.',
+          ],
+          why: [
+            'Een weekend heeft weinig uren, en een taak in de verkeerde volgorde kost er veel. Daarom staat elke taak met eigenaar, starttijd, duur en controle in een script.',
+            'Tijdens het tellen en verhuizen mag de data niet veranderen. De freeze houdt het oude systeem stil, zodat het totaal blijft kloppen.',
+          ],
+          simpler: [
+            'Denk aan de bevoorradingspost langs de wielerwedstrijd. Iedere helper heeft vooraf een taak en een plek, en de renner mag niet stilstaan. Niets daarvan wordt ter plekke bedacht.',
+            'Denk aan de jaarlijkse voorraadtelling in de bouwmarkt. Terwijl er geteld wordt, verlaat niets de schappen. Anders klopt het totaal niet meer zodra je klaar bent.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'gono',
+          title: 'De go/no-go',
+          teach: [
+            'Op vaste punten is er een go/no-go: het besluit om door te gaan of te stoppen, tegen criteria die vooraf zijn afgesproken. Bijvoorbeeld: de afstemming van voorraad en open orders valt binnen de tolerantie, de belangrijkste koppelingen werken, er zijn geen open blokkerende bevindingen, de key users zijn klaar.\n\nEen benoemd persoon beslist, meestal de sponsor of de plantmanager. Niet de partner, die er belang bij heeft om door te gaan.',
+          ],
+          why: [
+            'Een besluit tegen vooraf afgesproken criteria laat zich niet meer beïnvloeden door de sfeer op de avond zelf. Wie er belang bij heeft om door te gaan, adviseert maar beslist niet.',
+          ],
+          simpler: [
+            'Denk aan de scheidsrechter bij de wedstrijd die door regen op de rand staat. De regels voor afgelasting liggen vooraf vast, en de scheidsrechter beslist, niet de ploegen. Zo blijft het besluit eerlijk.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'ponr',
+          title: 'Het point of no return',
+          teach: [
+            'Het point of no return is het laatste moment waarop je terug kunt naar het oude systeem zonder werk te verliezen. Daarvoor ligt er een terugdraaiplan klaar. Daarna los je problemen op in het nieuwe systeem, omdat teruggaan meer zou kosten.\n\nLeg het zo dat terugzetten ruim voor de eerste ploeg klaar zou zijn. Oefen het hele weekend één keer in een generale repetitie: een volledige proef van de cutover, met een stopwatch.',
+          ],
+          why: [
+            'Terugzetten kost uren en nieuw werk gaat dan verloren. Vanaf het punt waarop dat niet meer op tijd lukt, is vooruit repareren goedkoper dan teruggaan.',
+          ],
+          simpler: [
+            'Denk aan het kanovaren op de rivier. Boven de stroomversnelling kun je nog tegen de stroom terug roeien, maar na de bocht niet meer. Dan maak je het beste van de stroom en stuur je door.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'clock',
+          title: 'De klok van maandagochtend',
+          teach: [
+            'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug.\n\nWat vaak misgaat: geen generale repetitie, dus het laden van de data duurt 14 uur in plaats van 9, en de go/no-go wordt “we zijn te ver om nog te stoppen”. Een scherpe vraag: “Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
+          ],
+          why: [
+            'In de fabriek bepaalt de klok van de eerste ploeg wat kan. Rekenen vanaf maandag 06:00 laat zien hoeveel tijd het terugzetten mag kosten.',
+          ],
+          simpler: [
+            'Denk aan de schoolbus die op een vaste tijd vertrekt. Je rekent terug vanaf het vertrek: aankleden, ontbijt, tas. Wie het nooit heeft geoefend, merkt pas op de ochtend zelf dat het langer duurt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een snackfabrikant schakelt in één weekend over op een nieuw ERP en MES. Het cutoverdraaiboek, getimed in de generale repetitie:\n\nVrijdag 18:00 freeze in het oude systeem. 18:00–21:00 laatste voorraadtelling. 21:00–06:00 migratie van open orders en voorraad (7,5 uur in de generale repetitie, plus 20% marge: 9 uur). Zaterdag 06:00–12:00 afstemming. Zaterdag 12:00 go/no-go 1. Zaterdag 12:00–20:00 koppelingen aan, testorders, testetiketten. Zaterdag 20:00 tot zondag 08:00 spelen key users de belangrijkste scenario’s na en lost het team bevindingen op. Zondag 08:00 go/no-go 2, tevens het point of no return: het oude systeem terugzetten kost 10 uur. Maandag 06:00 eerste ploeg op het nieuwe systeem.\n\nZaterdag 11:30: het voorraadverschil is 0,2%, binnen de afgesproken tolerantie van 0,5%. Maar de koppeling met de controleweegschalen werkt niet.',
+            ask: 'Wat adviseer je bij go/no-go 1, en wat moet er zondag om 08:00 kloppen?',
+            reveal: 'Go, met een voorwaarde. De koppeling met de controleweegschalen is pas vanaf maandag 06:00 nodig, dus er is tot zondag 08:00 tijd om hem te repareren. Dan moet hij werken, of moet een handmatige omweg getest zijn: operators voeren gewichten met de hand in, gecontroleerd door een tweede persoon. Klopt geen van beide om 08:00, dan is het no-go: het oude systeem staat zondag rond 18:00 weer, ruim voor de eerste ploeg op maandag. Het besluit gaat met de reden in het cutoverlogboek.',
+          },
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een snackfabrikant schakelt in één weekend over op een nieuw ERP en MES. Het cutoverdraaiboek, getimed in de generale repetitie:\n\nVrijdag 18:00 freeze in het oude systeem. 18:00–21:00 laatste voorraadtelling. 21:00–06:00 migratie van open orders en voorraad (7,5 uur in de generale repetitie, plus 20% marge: 9 uur). Zaterdag 06:00–12:00 afstemming. Zaterdag 12:00 go/no-go 1. Zaterdag 12:00–20:00 koppelingen aan, testorders, testetiketten. Zaterdag 20:00 tot zondag 08:00 spelen key users de belangrijkste scenario’s na en lost het team bevindingen op. Zondag 08:00 go/no-go 2, tevens het point of no return: het oude systeem terugzetten kost 10 uur. Maandag 06:00 eerste ploeg op het nieuwe systeem.\n\nZaterdag 11:30: het voorraadverschil is 0,2%, binnen de afgesproken tolerantie van 0,5%. Maar de koppeling met de controleweegschalen werkt niet.',
-        ask: 'Wat adviseer je bij go/no-go 1, en wat moet er zondag om 08:00 kloppen?',
-        reveal: 'Go, met een voorwaarde. De koppeling met de controleweegschalen is pas vanaf maandag 06:00 nodig, dus er is tot zondag 08:00 tijd om hem te repareren. Dan moet hij werken, of moet een handmatige omweg getest zijn: operators voeren gewichten met de hand in, gecontroleerd door een tweede persoon. Klopt geen van beide om 08:00, dan is het no-go: het oude systeem staat zondag rond 18:00 weer, ruim voor de eerste ploeg op maandag. Het besluit gaat met de reden in het cutoverlogboek.',
-      },
       said: 'Wat je om 02:00 in een cutovernacht hoort: “We zijn te ver om nog te stoppen. Gewoon doordrukken.”',
       recall: [
         {
-          q: 'In de generale repetitie duurde het laden van de data 7,5 uur. Het cutoverdraaiboek telt er 20% marge bij op. Hoeveel uur wordt er gepland?',
+          q: 'In de generale repetitie duurde het laden van de data 6 uur. Het cutoverdraaiboek telt er 50% marge bij op. Hoeveel uur wordt er gepland?',
           number: 9,
           tolerance: 0.05,
           unit: 'uur',
-          why: '7,5 × 1,2 = 9 uur.',
+          why: '6 × 1,5 = 9 uur.',
         },
         {
           q: 'Vrijdag 18:00 begint de freeze uit het cutoverdraaiboek. Wat betekent dat voor de planners en het magazijn?',
@@ -2182,6 +2478,46 @@ export default {
           ],
           answer: 'Je lost het vooruit op in het nieuwe systeem; terugzetten zou meer kosten',
           why: 'Daarna los je problemen vooruit op in het nieuwe systeem, omdat teruggaan meer zou kosten dan repareren.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip uit het cutoverweekend aan wat het betekent.',
+          pairs: [
+            [
+              'Cutover',
+              'De geplande omschakeling van oud naar nieuw',
+            ],
+            [
+              'Cutoverdraaiboek',
+              'Het script voor het weekend, uur voor uur',
+            ],
+            [
+              'Freeze',
+              'Vanaf dan gaat er niets nieuws in het oude systeem',
+            ],
+            [
+              'Generale repetitie',
+              'Een volledige, getimede proef van het weekend',
+            ],
+          ],
+          why: 'De cutover is de omschakeling, het draaiboek is het script daarvoor. De freeze houdt het oude systeem stil, en de generale repetitie oefent het hele weekend met een stopwatch.',
+        },
+        {
+          kind: 'all',
+          q: 'Zaterdag staat de go/no-go bij een snackfabrikant gepland. Welke zaken horen in de criteria of in het gesprek? Kies alle juiste antwoorden.',
+          options: [
+            'De afstemming van voorraad en open orders valt binnen de tolerantie',
+            'Het weekend is al begonnen, dus we zijn te ver om nog te stoppen',
+            'De belangrijkste koppelingen werken',
+            'Er zijn geen open blokkerende bevindingen meer',
+            'De partner wil graag doorgaan',
+          ],
+          answers: [
+            'De afstemming van voorraad en open orders valt binnen de tolerantie',
+            'De belangrijkste koppelingen werken',
+            'Er zijn geen open blokkerende bevindingen meer',
+          ],
+          why: 'Een go/no-go toetst vooraf afgesproken criteria: de afstemming binnen de tolerantie, de belangrijkste koppelingen en geen open blokkerende bevindingen. “We zijn te ver” en de wens van de partner zijn geen criteria.',
         },
       ],
       situation: {
@@ -2251,27 +2587,91 @@ export default {
           why: 'Minder tickets kan ook betekenen dat mensen omwegen hebben gevonden. De bedrijfscijfers laten zien of het werk echt loopt.',
         },
       ],
-      teach: [
-        'De les over overdragen aan de lijn (pm.land.handover) beschrijft hypercare: extra ondersteuning direct na de go-live, vaak twee tot zes weken, met een einddatum, voordat de gewone ondersteuning het overneemt. Deze les gaat over wat de IT-kant in die weken doet.\n\nDrie dingen: een war room, vloerondersteuning, en een dagelijks ritme om problemen te sorteren.',
-        'De war room is één ruimte, of één kanaal, waar key users, de consultants van de partner en je eigen IT samen zitten, zodat een probleem zonder mails van melding naar oplossing gaat. Vloerondersteuning betekent dat mensen die het systeem kennen de eerste ploegen bij de lijnen en in het magazijn staan, de nachtploeg ook.\n\nElk probleem wordt een ticket: een vastgelegde melding met een beschrijving, een prioriteit en een eigenaar. Prioriteit 1: een lijn staat stil of je kunt niet verzenden. Prioriteit 2: er is een omweg.',
-        'Elke ochtend loopt de war room de open tickets met prioriteit 1 en 2 door. Maar kijk ook naar de bedrijfscijfers: orders op tijd verzonden, productie binnen de ploeg teruggemeld, berichten die vastzitten tussen MES en ERP, facturen verstuurd.\n\nTickets pieken meestal in de eerste week en dalen dan. Een dip in de prestaties in de eerste weken komt vaak voor; plan erop, bijvoorbeeld met extra voorraad die je voor de go-live opbouwt en minder orders in week 1.',
-        'Stop de hypercare op exitcriteria, niet op een kalenderdatum. Bijvoorbeeld: twee weken geen open tickets met prioriteit 1, de wachtrij van de koppeling elke dag leeg, en de eerste maandafsluiting, het afsluiten van de boeken aan het eind van de maand, gedaan in het nieuwe systeem.\n\nDan gaat het systeem naar applicatiebeheer: het team, intern of bij de partner, dat het vanaf dan onderhoudt, met afgesproken reactietijden.',
-        'Wat vaak misgaat: de hypercare stopt op de geplande datum terwijl de eerste maandafsluiting nog moet komen, of de beste consultants van de partner vertrekken na week twee. En omwegen worden ongemerkt blijvend; leg elke omweg vast als ticket.\n\nKoppel dit aan het contract: een laatste betaling na de hypercare houdt de partner op de vloer. Een scherpe vraag: “Welk bedrijfscijfer zegt ons dat we stabiel zijn, niet alleen het aantal tickets?”',
+      parts: [
+        {
+          id: 'team',
+          title: 'Hypercare, war room en tickets',
+          teach: [
+            'Hypercare is de extra ondersteuning direct na de go-live: vaak twee tot zes weken, met een einddatum, voordat de gewone ondersteuning het overneemt. Deze les gaat over wat de IT-kant in die weken doet.\n\nDrie dingen: een war room, vloerondersteuning, en een dagelijks ritme om problemen te sorteren.',
+            'De war room is één ruimte, of één kanaal, waar key users, de consultants van de partner en je eigen IT samen zitten, zodat een probleem zonder mails van melding naar oplossing gaat. Vloerondersteuning betekent dat mensen die het systeem kennen de eerste ploegen bij de lijnen en in het magazijn staan, de nachtploeg ook.\n\nElk probleem wordt een ticket: een vastgelegde melding met een beschrijving, een prioriteit en een eigenaar. Prioriteit 1: een lijn staat stil of je kunt niet verzenden. Prioriteit 2: er is een omweg.',
+          ],
+          why: [
+            'De eerste weken na de go-live brengen de problemen die geen test vond. Daarom komt er extra ondersteuning met een einddatum, zodat er geen gat valt tussen project en gewone ondersteuning.',
+            'Als key users, partner en IT in één ruimte zitten, hoeft een probleem niet langs mails en wachtrijen. Een ticket legt vast wat er speelt en wie het oppakt, zodat niets verloren gaat.',
+          ],
+          simpler: [
+            'Denk aan de weken na de opening van een nieuw zwembad. De bouwers blijven nog even in het gebouw, tot de badmeesters alles kennen. Daarna draait het zwembad op de gewone bezetting.',
+            'Denk aan de meldkamer van het muziekfestival. Iedereen die iets kan oplossen zit bij elkaar, en elke melding krijgt een briefje met naam en prioriteit. Zo ligt niets te wachten in een mailbox.',
+          ],
+          ask: [
+            'r1',
+            'r4',
+          ],
+        },
+        {
+          id: 'rhythm',
+          title: 'Het dagelijks ritme',
+          teach: [
+            'Elke ochtend loopt de war room de open tickets met prioriteit 1 en 2 door. Maar kijk ook naar de bedrijfscijfers: orders op tijd verzonden, productie binnen de ploeg teruggemeld, berichten die vastzitten tussen MES en ERP, facturen verstuurd.\n\nTickets pieken meestal in de eerste week en dalen dan. Een dip in de prestaties in de eerste weken komt vaak voor; plan erop, bijvoorbeeld met extra voorraad die je voor de go-live opbouwt en minder orders in week 1.',
+          ],
+          why: [
+            'Tickets tellen alleen wat mensen melden. De bedrijfscijfers laten zien of orders, productie en facturen echt doorlopen, ook als niemand klaagt.',
+          ],
+          simpler: [
+            'Denk aan de verpleegkundige bij de patiënt. Die let niet alleen op de alarmbel, maar ook op de monitor met hartslag en zuurstof. Een stille bel betekent niet dat alles goed gaat.',
+          ],
+          ask: [
+            'r0',
+            'r5',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Stoppen op exitcriteria',
+          teach: [
+            'Stop de hypercare op exitcriteria, niet op een kalenderdatum. Bijvoorbeeld: twee weken geen open tickets met prioriteit 1, de wachtrij van de koppeling elke dag leeg, en de eerste maandafsluiting, het afsluiten van de boeken aan het eind van de maand, gedaan in het nieuwe systeem.\n\nDan gaat het systeem naar applicatiebeheer: het team, intern of bij de partner, dat het vanaf dan onderhoudt, met afgesproken reactietijden.',
+          ],
+          why: [
+            'Een datum zegt niets over de toestand van het systeem. Criteria zoals twee rustige weken en een gedane maandafsluiting bewijzen dat de hele keten werkt, en pas dan kan het beheer het overnemen.',
+          ],
+          simpler: [
+            'Denk aan de oplevering van een nieuwbouwwoning. De bewoner tekent pas als de lijst met gebreken is afgewerkt en de verwarming een koude nacht heeft doorstaan. Een datum op de kalender is geen bewijs.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder is live gegaan met een nieuw systeem voor de werkorders van zijn monteurs. De hypercare was gepland op vier weken; het team van zes van de partner vertrekt vrijdag.\n\nNieuwe tickets per week: 180, 110, 70, 45. Sinds dag 9 geen open ticket met prioriteit 1. Tot nu toe ziet het er goed uit.\nMaar: 300 afgemelde werkorders zitten vast in de wachtrij naar het financiële systeem, dus hun kosten worden niet geboekt. Eén soort klus, meterwisselingen, gaat nog op papier omdat het formulier in de app niet past. En de eerste maandafsluiting is volgende week.',
+            ask: 'Stop je de hypercare op vrijdag? Wat stel je voor?',
+            reveal: 'Nee. Het aantal tickets daalt, maar de bedrijfscijfers zijn niet stabiel: de vastgelopen wachtrij betekent kosten die niet geboekt zijn, de papieren omweg is een verborgen ticket, en de maandafsluiting is nog niet gedaan. Stel twee weken verlenging voor met een kleiner partnerteam, twee mensen in plaats van zes, en duidelijke exitcriteria: de wachtrij vijf dagen lang elke dag leeg, de eerste maandafsluiting gedaan, en het meterformulier gerepareerd of de omweg formeel geaccepteerd. Draag dan over aan applicatiebeheer.',
+          },
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Wat vaak misgaat',
+          teach: [
+            'Wat vaak misgaat: de hypercare stopt op de geplande datum terwijl de eerste maandafsluiting nog moet komen, of de beste consultants van de partner vertrekken na week twee. En omwegen worden ongemerkt blijvend; leg elke omweg vast als ticket.\n\nKoppel dit aan het contract: een laatste betaling na de hypercare houdt de partner op de vloer. Een scherpe vraag: “Welk bedrijfscijfer zegt ons dat we stabiel zijn, niet alleen het aantal tickets?”',
+          ],
+          why: [
+            'De partner is op de geplande datum klaar met het contract, niet met het werk. Zonder slotbetaling en vastgelegde omwegen verdwijnt zowel het team als het zicht op wat nog niet af is.',
+          ],
+          simpler: [
+            'Denk aan de bouwers van de speeltuin die op de afgesproken dag vertrekken terwijl de schommel nog los zit. Alleen een lijst met wat nog niet af is, en een betaling die wacht, houdt ze erbij.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder is live gegaan met een nieuw systeem voor de werkorders van zijn monteurs. De hypercare was gepland op vier weken; het team van zes van de partner vertrekt vrijdag.\n\nNieuwe tickets per week: 180, 110, 70, 45. Sinds dag 9 geen open ticket met prioriteit 1. Tot nu toe ziet het er goed uit.\nMaar: 300 afgemelde werkorders zitten vast in de wachtrij naar het financiële systeem, dus hun kosten worden niet geboekt. Eén soort klus, meterwisselingen, gaat nog op papier omdat het formulier in de app niet past. En de eerste maandafsluiting is volgende week.',
-        ask: 'Stop je de hypercare op vrijdag? Wat stel je voor?',
-        reveal: 'Nee. Het aantal tickets daalt, maar de bedrijfscijfers zijn niet stabiel: de vastgelopen wachtrij betekent kosten die niet geboekt zijn, de papieren omweg is een verborgen ticket, en de maandafsluiting is nog niet gedaan. Stel twee weken verlenging voor met een kleiner partnerteam, twee mensen in plaats van zes, en duidelijke exitcriteria: de wachtrij vijf dagen lang elke dag leeg, de eerste maandafsluiting gedaan, en het meterformulier gerepareerd of de omweg formeel geaccepteerd. Draag dan over aan applicatiebeheer.',
-      },
       said: 'Wat je in week 3 hoort van een partner: “Het aantal tickets is flink gedaald. We ronden de hypercare vrijdag af, zoals gepland.”',
       recall: [
         {
-          q: 'Nieuwe tickets dalen van 180 in week 1 naar 45 in week 4. Met hoeveel procent zijn ze gedaald?',
+          q: 'Nieuwe tickets dalen van 200 in week 1 naar 50 in week 4. Met hoeveel procent zijn ze gedaald?',
           number: 75,
           tolerance: 0.5,
           unit: '%',
-          why: '(180 − 45) / 180 = 135 / 180 = 0,75, dus 75%.',
+          why: '(200 − 50) / 200 = 150 / 200 = 0,75, dus 75%.',
         },
         {
           q: 'Na de go-live loopt een probleem van de nachtploeg via mails en wachten op de partner naar een oplossing. Wat richt je in de hypercare in om dat te verkorten?',
@@ -2305,6 +2705,46 @@ export default {
           ],
           answer: 'Omdat omwegen anders ongemerkt blijvend worden',
           why: 'Een omweg is een probleem dat niet is opgelost. Niet vastgelegd, lost niemand het op.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip uit de hypercare aan wat het is.',
+          pairs: [
+            [
+              'War room',
+              'Key users, partner en IT samen in één ruimte of kanaal',
+            ],
+            [
+              'Vloerondersteuning',
+              'Mensen die het systeem kennen, bij de lijnen en in het magazijn',
+            ],
+            [
+              'Ticket',
+              'Een vastgelegde melding met beschrijving, prioriteit en eigenaar',
+            ],
+            [
+              'Prioriteit 1',
+              'Een lijn staat stil of je kunt niet verzenden',
+            ],
+          ],
+          why: 'De war room houdt de lijnen kort, vloerondersteuning staat bij de lijnen zelf en een ticket legt een probleem vast met een eigenaar. Prioriteit 1 is het ergste: een lijn die stilstaat of niet kan verzenden.',
+        },
+        {
+          kind: 'all',
+          q: 'Een netbeheerder kijkt in de hypercare naar zijn bedrijfscijfers. Welke cijfers zeggen of het nieuwe systeem stabiel is? Kies alle juiste antwoorden.',
+          options: [
+            'Het aantal tickets dat in week 1 is binnengekomen',
+            'Orders die op tijd zijn verzonden',
+            'Berichten die vastzitten tussen MES en ERP',
+            'Het aantal consultants van de partner op de vloer',
+            'Facturen die zijn verstuurd',
+          ],
+          answers: [
+            'Orders die op tijd zijn verzonden',
+            'Berichten die vastzitten tussen MES en ERP',
+            'Facturen die zijn verstuurd',
+          ],
+          why: 'Naast de tickets kijk je naar de bedrijfscijfers: orders op tijd verzonden, productie binnen de ploeg teruggemeld, berichten die vastzitten tussen MES en ERP en facturen die zijn verstuurd.',
         },
       ],
       situation: {
