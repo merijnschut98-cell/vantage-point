@@ -2305,7 +2305,7 @@ export default {
           id: 'criteria',
           title: 'Criteria voor besluiten',
           teach: [
-            'ISO 55001 vraagt om criteria voor besluiten over risico, levensduurkosten en prestaties. Die criteria bouw je met gereedschappen als kritikaliteit, FMECA, RCM, Weibull, reservedelen en levensduurkosten.\n\nEen buurnorm, IEC 60300-1, gaat over bedrijfszekerheid (dependability), in de klassieke definitie: betrouwbaarheid, onderhoudbaarheid (hoe makkelijk je repareert) en ondersteunbaarheid (reservedelen, gereedschap, mensen) samen, beheerd vanaf het ontwerp. De kern: betrouwbaarheid erin ontwerpen is goedkoper dan hem er later in onderhouden.',
+            'ISO 55001 vraagt om criteria voor besluiten over risico, levensduurkosten en prestaties. Die criteria bouw je met gereedschappen als kritikaliteit, FMECA, RCM, Weibull, reservedelen en levensduurkosten.\n\nEen buurnorm, IEC 60300-1, gaat over het beheren van bedrijfszekerheid (dependability): betrouwbaarheid, onderhoudbaarheid (hoe makkelijk je repareert) en ondersteunbaarheid (reservedelen, gereedschap, mensen) samen, beheerd vanaf het ontwerp. De kern: betrouwbaarheid erin ontwerpen is goedkoper dan hem er later in onderhouden.',
           ],
           why: [
             'Besluiten worden vergelijkbaar als ze dezelfde maatstaven gebruiken. Betrouwbaarheid vroeg in het ontwerp kost minder dan later repareren, omdat het ontwerp de kosten vastlegt.',
@@ -2369,7 +2369,7 @@ export default {
           why: 'Het SAMP is de brug in de line of sight, van de doelen van de organisatie naar de plannen per assetklasse.',
         },
         {
-          q: 'Welke drie dingen combineert bedrijfszekerheid in de klassieke definitie van IEC 60300?',
+          q: 'Welke drie dingen combineert bedrijfszekerheid volgens de norm IEC 60300 in de praktijk?',
           options: [
             'Kosten, kwaliteit en levertijd voor de klant',
             'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
@@ -2470,7 +2470,7 @@ export default {
         },
         {
           term: 'Bedrijfszekerheid',
-          def: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid samen, in de klassieke definitie van IEC 60300.',
+          def: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid samen, zoals IEC 60300 ze behandelt.',
         },
         {
           term: 'NTA 8120',
@@ -2578,21 +2578,26 @@ export default {
       said: 'Wat engineers zeggen: “MTBF tweehonderd jaar? Prima, voor het park. Vertel me hoeveel er komende winter uitvallen.”',
       recall: [
         {
-          q: 'Een site heeft 500 identieke afsluiters. In één jaar vielen er 4 uit. Wat is de faalkans?',
-          options: ['0,8% per jaar', '8% per jaar', '0,08% per jaar', '125% per jaar'],
-          answer: '0,8% per jaar',
-          why: 'De faalkans is storingen gedeeld door unitjaren: 4 ÷ 500 = 0,008 per jaar, dus 0,8% per jaar. De MTBF is 125 jaar.',
+          q: 'Een site heeft 500 identieke afsluiters en telt de storingen in één jaar. Hoe kom je aan de faalkans?',
+          options: [
+            'Deel de storingen door de leeftijd van de oudste afsluiter',
+            'Deel het aantal afsluiters door het aantal reparaties',
+            'Deel de storingen door de unitjaren die de afsluiters draaiden',
+            'Deel de unitjaren door de kosten van de storingen',
+          ],
+          answer: 'Deel de storingen door de unitjaren die de afsluiters draaiden',
+          why: 'De faalkans is storingen gedeeld door de unitjaren die de afsluiters samen draaiden. De leeftijd van één afsluiter zegt niets over de draaitijd van het park.',
         },
         {
           q: 'Een motor valt willekeurig uit met een MTBF van 10 jaar. Welke uitspraak over één jaar draaien klopt het best?',
           options: [
-            'Ongeveer 1 op 10 motoren draait het jaar zonder storing',
-            'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
-            'Ongeveer de helft draait het jaar zonder storing, want 10 jaar is de mediane levensduur',
-            'Ongeveer 99 op 100 draaien het jaar zonder storing, want 10 jaar is lang',
+            'De meeste motoren komen het jaar door; een derde haalt 10 jaar',
+            'Bijna geen motor komt het eerste jaar door zonder storing',
+            'De helft haalt 10 jaar, want dat is de mediane levensduur',
+            'Een motor draait ongeveer 10 jaar en valt dan voorgoed uit',
           ],
-          answer: 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
-          why: 'Voor een korte tijd is R ongeveer 1 − t ÷ MTBF = 1 − 1 ÷ 10, dus ongeveer 90% draait het jaar zonder storing. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
+          answer: 'De meeste motoren komen het jaar door; een derde haalt 10 jaar',
+          why: 'Bij willekeurige uitval is een korte tijd een klein risico, ongeveer 1 op 10 per jaar. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
         },
         {
           q: 'De uitval is willekeurig (constante faalkans). Welk deel van de units draait nog op een leeftijd gelijk aan de MTBF?',
@@ -2601,21 +2606,26 @@ export default {
           why: 'R(MTBF) = e^(−1) = 0,368. De 63% is het deel dat dan is uitgevallen.',
         },
         {
-          q: 'Twee onderdelen in serie vallen willekeurig uit, met 0,02 en 0,03 storingen per jaar. Wat is de faalkans van het paar?',
-          options: ['0,05 storingen per jaar', '0,025 storingen per jaar', '0,0006 storingen per jaar', '0,03 storingen per jaar'],
-          answer: '0,05 storingen per jaar',
-          why: 'In serie stopt elke storing het paar, dus constante faalkansen tellen op: 0,02 + 0,03 = 0,05 per jaar, een MTBF van 20 jaar.',
+          q: 'Twee onderdelen in serie vallen willekeurig uit. Hoe combineer je ze tot één faalkans?',
+          options: [
+            'Neem het gemiddelde van de twee faalkansen',
+            'Vermenigvuldig de twee faalkansen',
+            'Neem de laagste van de twee faalkansen',
+            'Tel de twee faalkansen bij elkaar op',
+          ],
+          answer: 'Tel de twee faalkansen bij elkaar op',
+          why: 'In serie stopt elke storing het paar, dus de storingen van beide onderdelen tellen mee en de constante faalkansen tellen op. Middelen of de laagste nemen verbergt het zwakke onderdeel.',
         },
         {
-          q: 'Wat betekent R(1 jaar) = 0,95 voor een park van 200 identieke units?',
+          q: 'R(1 jaar) = 0,95 voor een soort unit. Wat betekent dat voor een groot park ervan?',
           options: [
-            'Naar verwachting vallen er 95 units uit',
-            'Ongeveer 190 units draaien het jaar zonder storing',
-            'Een unit gaat gemiddeld 0,95 jaar mee',
-            'Na een jaar is 5% van de storingen opgelost',
+            'Na een jaar is naar verwachting ongeveer 5% van het park uitgevallen',
+            'Een unit gaat gemiddeld ongeveer 0,95 jaar mee en slijt dan',
+            'Na een jaar is naar verwachting ongeveer 95% van het park uitgevallen',
+            'Na een jaar is 5% van de storingsoorzaken opgelost',
           ],
-          answer: 'Ongeveer 190 units draaien het jaar zonder storing',
-          why: 'R is de kans dat een unit na een jaar nog werkt. Van 200 units is 95% ongeveer 190.',
+          answer: 'Na een jaar is naar verwachting ongeveer 5% van het park uitgevallen',
+          why: 'R is de kans dat een unit na een jaar nog werkt. Dus draait ongeveer 95% van een groot park het jaar zonder storing en valt de andere 5% uit.',
         },
         {
           q: 'Een fabrikant noemt een MTBF van 100 jaar voor een kabelsoort. Wat zegt dat getal?',
@@ -2787,10 +2797,15 @@ export default {
       said: 'Wat engineers zeggen: “De reparatie duurde een uur. De andere vier waren de wandeling naar het magazijn en het zoeken naar de sleutel.”',
       recall: [
         {
-          q: 'Een machine heeft een MTBF van 400 uur, en elke storing legt de machine in totaal 8 uur stil, van storing tot weer draaien. Wat is de operationele beschikbaarheid?',
-          options: ['95%', '98%', '99,8%', '92%'],
-          answer: '98%',
-          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0,9804, dus ongeveer 98%.',
+          q: 'Welke twee dingen bepalen de operationele beschikbaarheid van een machine?',
+          options: [
+            'De aanschafprijs van de machine en hoe oud die is',
+            'Het aantal bedieners van de machine en hun ploegen',
+            'De tijd tussen inspecties en hoe lang elke inspectie duurt',
+            'De tijd tussen storingen en de duur van elke hele stop',
+          ],
+          answer: 'De tijd tussen storingen en de duur van elke hele stop',
+          why: 'Beschikbaarheid is MTBF ÷ (MTBF + MTTR): de draaitijd tussen storingen afgezet tegen de hele stop van elke storing. Prijs, leeftijd en ploegenrooster komen er niet in voor.',
         },
         {
           q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van de stilstand van de pers?',
@@ -2815,10 +2830,15 @@ export default {
           why: 'Inherente beschikbaarheid telt alleen de actieve reparatie; operationele beschikbaarheid telt de hele stop, met elke soort wachten erbij.',
         },
         {
-          q: 'Een asset draait het hele jaar door, 8.760 uur. De beschikbaarheid is 99%. Hoe lang ligt de asset ongeveer stil per jaar?',
-          options: ['Ongeveer 9 uur in een jaar', 'Ongeveer 1 uur per week', 'Ongeveer 1 uur per dag', 'Ongeveer 88 uur per jaar'],
-          answer: 'Ongeveer 88 uur per jaar',
-          why: '1% van 8.760 uur is 87,6 uur, meer dan drie en een halve dag.',
+          q: 'Twee assets halen allebei 99% beschikbaarheid over het jaar. De ene stond één keer lang stil, de andere vaak kort. Wat klopt?',
+          options: [
+            'De asset met veel korte stops is de betrouwbaardere',
+            'De percentages verschillen, omdat de stops niet hetzelfde zijn',
+            'Beide verloren ongeveer evenveel tijd, maar de problemen verschillen',
+            'De asset met één lange stop is minder beschikbaar',
+          ],
+          answer: 'Beide verloren ongeveer evenveel tijd, maar de problemen verschillen',
+          why: 'Hetzelfde percentage betekent evenveel verloren uren. Eén lange stop en veel korte zijn verschillende problemen: korte stops verstoren kwaliteit en opstarten.',
         },
         {
           q: 'Waarom zijn reservedelen en reactietijd net zo goed hefbomen als de MTBF?',
@@ -2934,7 +2954,7 @@ export default {
           id: 'lead',
           title: 'Levertijd als hefboom',
           teach: [
-            'Levertijd, van bestellen tot het deel op locatie is, is de grote hefboom. Een nieuwe reductor kan 16 weken duren; een revisiebedrijf bouwt er misschien een op in twee weken; een zusterfabriek leent er een uit in twee dagen.\n\nKortere levertijd betekent minder stilstand en kan het deel op de plank overbodig maken. Netbeheerders delen daarom distributietransformatoren en mobiele units tussen regio’s; na 2021 liepen de levertijden voor nieuwe transformatoren in veel landen sterk op.',
+            'Levertijd, van bestellen tot het deel op locatie is, is de grote hefboom. Een nieuwe reductor kan 16 weken duren; een revisiebedrijf bouwt er misschien een op in twee weken; een zusterfabriek leent er een uit in twee dagen.\n\nKortere levertijd betekent minder stilstand en kan het deel op de plank overbodig maken. Reserves delen of lenen, zoals een mobiele unit die meerdere regio’s kan bedienen, verkort daarom de levertijd; de laatste jaren zijn de levertijden voor nieuwe transformatoren in veel landen opgelopen.',
           ],
           why: ['Het deel op de plank dekt de wachttijd tot een nieuw deel er is. Wordt die wachttijd korter, dan is er minder om af te dekken.'],
           simpler: [

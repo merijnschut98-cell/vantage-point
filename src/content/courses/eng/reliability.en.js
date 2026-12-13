@@ -2296,7 +2296,7 @@ export default {
           id: 'criteria',
           title: 'Criteria for decisions',
           teach: [
-            'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are built with tools such as criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability, in its classic definition: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
+            'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are built with tools such as criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability management: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
           ],
           why: [
             'Decisions become comparable when they use the same yardsticks. Reliability early in the design costs less than repairing later, because the design fixes the costs.',
@@ -2360,7 +2360,7 @@ export default {
           why: 'The SAMP is the bridge in the line of sight, from the organisation’s objectives to the plans per asset class.',
         },
         {
-          q: 'Which three things does dependability combine in the classic definition of IEC 60300?',
+          q: 'Which three things does dependability combine, as IEC 60300 treats it?',
           options: [
             'Cost, quality and delivery time for the customer',
             'Reliability, maintainability and supportability',
@@ -2461,7 +2461,7 @@ export default {
         },
         {
           term: 'Dependability',
-          def: 'Reliability, maintainability and supportability together, in the classic definition of IEC 60300.',
+          def: 'Reliability, maintainability and supportability together, as IEC 60300 treats them.',
         },
         {
           term: 'NTA 8120',
@@ -2569,21 +2569,26 @@ export default {
       said: 'What engineers say: “MTBF two hundred years? Sure, for the fleet. Tell me how many will fail next winter.”',
       recall: [
         {
-          q: 'A site has 500 identical valves. In one year 4 failed. What is the failure rate?',
-          options: ['0.8% a year', '8% a year', '0.08% a year', '125% a year'],
-          answer: '0.8% a year',
-          why: 'The failure rate is failures divided by unit-years: 4 ÷ 500 = 0.008 a year, so 0.8% a year. The MTBF is 125 years.',
+          q: 'A site has 500 identical valves and counts the failures in one year. How do you get the failure rate?',
+          options: [
+            'Divide the failures by the age of the oldest valve',
+            'Divide the number of valves by the number of repairs',
+            'Divide the failures by the unit-years the valves ran',
+            'Divide the unit-years by the cost of the failures',
+          ],
+          answer: 'Divide the failures by the unit-years the valves ran',
+          why: 'The failure rate is failures divided by the unit-years the valves ran together. The age of one valve says nothing about the running time of the fleet.',
         },
         {
           q: 'A motor fails at random with an MTBF of 10 years. Which statement about one year of running fits best?',
           options: [
-            'About 1 in 10 motors runs the year without failing',
-            'About 9 in 10 motors run the year without failing',
-            'About half run the year without failing, as 10 years is the median life',
-            'About 99 in 100 run the year without failing, as 10 years is long',
+            'Most motors get through the year; a third last 10 years',
+            'Hardly any motor gets through the first year without failing',
+            'Half of the motors last 10 years, as that is the median life',
+            'A motor runs for about 10 years and then fails for good',
           ],
-          answer: 'About 9 in 10 motors run the year without failing',
-          why: 'For a short time R is about 1 − t ÷ MTBF = 1 − 1 ÷ 10, so about 90% run the year without failing. MTBF is not a median life: at t = MTBF only about 37% are still running.',
+          answer: 'Most motors get through the year; a third last 10 years',
+          why: 'With random failures a short time is a small risk, about 1 in 10 for a year. MTBF is not a median life: at t = MTBF only about 37% are still running.',
         },
         {
           q: 'Failures are random (constant failure rate). What share of the units is still running at an age equal to the MTBF?',
@@ -2592,21 +2597,26 @@ export default {
           why: 'R(MTBF) = e^(−1) = 0.368. The 63% is the share that has failed by then.',
         },
         {
-          q: 'Two parts in series fail at random, at 0.02 and 0.03 failures a year. What is the failure rate of the pair?',
-          options: ['0.05 failures a year', '0.025 failures a year', '0.0006 failures a year', '0.03 failures a year'],
-          answer: '0.05 failures a year',
-          why: 'In series any failure stops the pair, so constant failure rates add up: 0.02 + 0.03 = 0.05 a year, an MTBF of 20 years.',
+          q: 'Two parts in series fail at random. How do you combine them into one failure rate?',
+          options: [
+            'Average the two failure rates',
+            'Multiply the two failure rates',
+            'Take the lower of the two rates',
+            'Add the two failure rates together',
+          ],
+          answer: 'Add the two failure rates together',
+          why: 'In series any failure stops the pair, so the failures of both parts count and the constant failure rates add up. Averaging or taking the lower rate hides the weak part.',
         },
         {
-          q: 'What does R(1 year) = 0.95 mean for a fleet of 200 identical units?',
+          q: 'R(1 year) = 0.95 for a type of unit. What does that mean for a big fleet of them?',
           options: [
-            '95 units are expected to fail',
-            'About 190 units are expected to run the year without failing',
-            'A unit lasts 0.95 years on average',
-            'After a year 5% of the failures have been solved',
+            'After a year about 5% of the fleet is expected to have failed',
+            'A unit lasts about 0.95 years on average, then wears out',
+            'After a year about 95% of the fleet is expected to have failed',
+            'After a year 5% of the failure causes have been solved',
           ],
-          answer: 'About 190 units are expected to run the year without failing',
-          why: 'R is the chance that a unit still works after a year. Of 200 units, 95% is about 190.',
+          answer: 'After a year about 5% of the fleet is expected to have failed',
+          why: 'R is the chance that a unit still works after a year. So about 95% of a big fleet runs the year without failing and the other 5% fails.',
         },
         {
           q: 'A maker quotes an MTBF of 100 years for a type of cable. What does that figure say?',
@@ -2774,10 +2784,15 @@ export default {
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'A machine has an MTBF of 400 hours, and each failure stops the machine for 8 hours in all, from failure to running again. What is the operational availability?',
-          options: ['95%', '98%', '99.8%', '92%'],
-          answer: '98%',
-          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0.9804, so about 98%.',
+          q: 'Which two things set the operational availability of a machine?',
+          options: [
+            'The purchase price of the machine and how old it is',
+            'The number of operators of the machine and their shifts',
+            'The interval between inspections and how long each one takes',
+            'The time between failures and the length of each whole stop',
+          ],
+          answer: 'The time between failures and the length of each whole stop',
+          why: 'Availability is MTBF ÷ (MTBF + MTTR): the running time between failures set against the whole stop of each failure. Price, age and shift pattern do not appear in it.',
         },
         {
           q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
@@ -2802,10 +2817,15 @@ export default {
           why: 'Inherent availability counts only the active repair; operational availability counts the whole stop, with every kind of waiting.',
         },
         {
-          q: 'An asset runs all year, 8,760 hours. Its availability is 99%. About how long is it down per year?',
-          options: ['About 9 hours a year', 'About 1 hour a week', 'About 1 hour a day', 'About 88 hours a year'],
-          answer: 'About 88 hours a year',
-          why: '1% of 8,760 hours is 87.6 hours, more than three and a half days.',
+          q: 'Two assets both reach 99% availability over the year. One stopped once for a long time, the other many times for a short time. What is true?',
+          options: [
+            'The asset with many short stops is the more reliable one',
+            'The percentages differ, as the stops are not the same',
+            'Both lost about the same time, yet the problems differ',
+            'The asset with one long stop is the less available one',
+          ],
+          answer: 'Both lost about the same time, yet the problems differ',
+          why: 'The same percentage means the same hours lost. One long stop and many short ones are different problems: short stops upset quality and start-ups.',
         },
         {
           q: 'Why are spares and response time reliability levers just like MTBF?',
@@ -2921,7 +2941,7 @@ export default {
           id: 'lead',
           title: 'Lead time as a lever',
           teach: [
-            'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Grid operators pool distribution transformers and mobile units across regions for this reason; after 2021, lead times for new transformers stretched sharply in many countries.',
+            'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Sharing or lending spares, such as a mobile unit that can serve several regions, cuts the lead time for this reason; in recent years lead times for new transformers have stretched in many countries.',
           ],
           why: ['The shelf spare covers the wait until a new part arrives. If that wait gets shorter, there is less to cover.'],
           simpler: [
