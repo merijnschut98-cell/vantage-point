@@ -85,6 +85,12 @@
     "eng.improve.data#r0": "3 / 0.005 = 600 rule-of-three sum (good parts needed to claim a rate under 0.5%), now: how the number of good parts needed changes with the rate you want to claim (the lower the rate, the more parts)",
     "eng.improve.doe#r0": "16 runs = 2^4 sum for 4 factors, now: what happens to the number of runs of a full factorial when a factor is added (it doubles)",
     "eng.improve.doe#r1": "40 N main effect sum ((240 + 260) / 2 - (200 + 220) / 2), now: how a main effect is found (the average at the high level minus the average at the low level)",
-    "eng.improve.8d#r0": "12,000 x 2% x 15% = 36 bad parts sum (a visual sort catching 85%), now: what share of the bad parts still gets through a visual sort (a small share, often 10-20%)"
+    "eng.improve.8d#r0": "12,000 x 2% x 15% = 36 bad parts sum (a visual sort catching 85%), now: what share of the bad parts still gets through a visual sort (a small share, often 10-20%)",
+    "eng.cost.costprice#r0": "3 x 70 / 150 = 1.40 setup cost per part sum, now: how the setup cost per part changes when a batch is ten times smaller (the same setup over fewer parts, so ten times as much per part)",
+    "eng.cost.costprice#r1": "12 / 0.96 = 12.50 cost per good part sum, now: what a good part costs when 4% is scrapped late (a little over the cost per started part, as the good parts carry the lost ones)",
+    "eng.cost.hourrate#r1": "400,000 / 10 = 40,000 straight-line depreciation sum, now: how the residual value changes the yearly depreciation (a higher residual value leaves less to write off each year)",
+    "eng.cost.hourrate#r2": "5% x 200,000 = 10,000 imputed interest sum, now: why imputed interest is taken on half the purchase price (the tied-up capital shrinks with depreciation, so on average about half is tied up)",
+    "eng.cost.shouldcost#r0": "0.85 x 40 = 34 minutes learning-curve sum (unit 200 on an 85% curve), now: what the 85% of a learning curve tells you (each doubling of cumulative volume cuts the time per unit to 85%)",
+    "eng.cost.shouldcost#r1": "40 x 0.85 x 0.85 = 28.9 minutes two-doubling sum (unit 400), now: how the curve compounds over a further doubling (the percentage applies again to the time of the previous doubling, not to the first unit)"
   }
 }

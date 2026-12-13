@@ -4187,6 +4187,34 @@
       "routines",
       "measure",
       "practice"
+    ],
+    "eng.cost.costprice": [
+      "lines",
+      "setup",
+      "scrap",
+      "overhead",
+      "practice"
+    ],
+    "eng.cost.hourrate": [
+      "rate",
+      "hours",
+      "fixed",
+      "interest",
+      "practice"
+    ],
+    "eng.cost.abc": [
+      "keys",
+      "steps",
+      "tdabc",
+      "capacity",
+      "practice"
+    ],
+    "eng.cost.shouldcost": [
+      "estimate",
+      "breakdown",
+      "index",
+      "learning",
+      "practice"
     ]
   }
 }
