@@ -15,43 +15,134 @@ export default {
           why: 'Een uur heeft 3.600 seconden; 3.600 / 45 = 80 producten.',
         },
       ],
-      teach: [
-        'Een assemblagelijn (assembly line) is een rij stations: werkplekken waar één vast deel van het werk gebeurt, zoals een afdichting plaatsen of vier schroeven aandraaien. Het product gaat van station naar station en is aan het eind af.\n\nLoop je langs een lijn, volg dan één product van begin tot eind. Tel de stations, en vraag bij elk: wat komt hier bij, en doet een mens dat of een machine?',
-        'De cyclustijd van een station is de tijd die het nodig heeft voor één product, van beginnen tot klaar zijn voor het volgende. Meet hem met een stopwatch over tien producten en neem de waarde die je meestal ziet.\n\nHet station met de langste cyclustijd is de bottleneck: de hele lijn kan niet sneller dan dat station. Een lijn met stations van 30, 40 en 35 seconden maakt elke 40 seconden een product.',
-        'Takt is de andere kant: de tijd die je per product hebt om de klantvraag te halen. 480 minuten werktijd voor 960 producten geeft 28.800 / 960 = 30 seconden. Elke cyclustijd moet op of onder de takt blijven, anders loopt de lijn achter.\n\nTransport schuift het product door: met de hand, over een rollenbaan, op een transportband (een bewegende band of ketting), of op pallets: platte dragers die over de band rijden en het product vasthouden.',
-        'Stations zijn handmatig (een mens met handgereedschap), halfautomatisch (een mens legt in, een machine zoals een pers of schroefunit doet het werk) of volautomatisch (een robot of machine doet alles).\n\nAutomatische stations herken je aan afscherming (guarding): hekken, of lichtschermen die de machine stoppen als iemand erdoor reikt. En aan een signaalzuil: de lampenpaal die meestal groen laat zien bij draaien, geel bij wachten en rood bij een storing.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Je loopt langs een lijn die waterpompen monteert. Ga ervan uit dat de klant 420 pompen per dienst nodig heeft, en dat een dienst na de pauzes 7 uur werktijd heeft.\n\nTakt: 7 × 3.600 = 25.200 seconden / 420 = 60 seconden per pomp. Je klokt de vier stations: huis 50 seconden (handmatig), waaier 55 seconden (halfautomatische pers), deksel 65 seconden (handmatig, 6 schroeven), test 45 seconden (automatisch).\n\nHet dekselstation is met 65 seconden de bottleneck, en zit boven de takt. De lijn maakt 25.200 / 65 = 387 pompen per dienst, 33 te weinig. Daar kijk je dus als eerste.',
+      parts: [
+        {
+        id: 'follow',
+        title: 'Volg één product',
+        teach: [
+          'Een assemblagelijn (assembly line) is een rij stations: werkplekken waar één vast deel van het werk gebeurt, zoals een afdichting plaatsen of vier schroeven aandraaien. Het product gaat van station naar station en is aan het eind af.\n\nLoop je langs een lijn, volg dan één product van begin tot eind. Tel de stations, en vraag bij elk: wat komt hier bij, en doet een mens dat of een machine?',
+        ],
+        why: [
+          'Het werk is in vaste stappen verdeeld, zodat veel producten tegelijk in bewerking staan, elk op een eigen station. Wie één product volgt, ziet elke stap die iets toevoegt en wie of wat die uitvoert.',
+        ],
+        simpler: [
+          'Denk aan de estafetteloop. Elke loper legt het eigen stuk van de baan af en geeft de stok door. De stok bereikt de finish pas als elk stuk gelopen is. Op de lijn werkt het net zo: elk station doet het eigen deel van het werk.',
+        ],
+        film: true,
+        ask: ['r4'],
       },
+        {
+        id: 'slowest',
+        title: 'Het langzaamste station',
+        teach: [
+          'De cyclustijd van een station is de tijd die het nodig heeft voor één product, van beginnen tot klaar zijn voor het volgende. Meet hem met een stopwatch over tien producten en neem de waarde die je meestal ziet.\n\nHet station met de langste cyclustijd is de bottleneck: de hele lijn kan niet sneller dan dat station. Een lijn met stations van 30, 40 en 35 seconden maakt elke 40 seconden een product.',
+        ],
+        why: [
+          'Een product kan een station pas verlaten als het werk daar klaar is, dus het langzaamste station bepaalt het tempo voor alle andere. Een stopwatch over meerdere producten geeft de gewone tijd, geen uitschieter.',
+        ],
+        simpler: [
+          'Denk aan het water in de tuinslang. Zit de slang ergens in de knoop, dan bepaalt dat nauwe punt hoeveel water eruit komt, hoe ver de kraan ook openstaat. Op de lijn is het langzaamste station dat nauwe punt: alles erachter wacht.',
+        ],
+        ask: ['r1', 'r2'],
+      },
+        {
+        id: 'takt',
+        title: 'Takt en transport',
+        teach: [
+          'Takt is de andere kant: de tijd die je per product hebt om de klantvraag te halen. 480 minuten werktijd voor 960 producten geeft 28.800 / 960 = 30 seconden. Elke cyclustijd moet op of onder de takt blijven, anders loopt de lijn achter.\n\nTransport schuift het product door: met de hand, over een rollenbaan, op een transportband (een bewegende band of ketting), of op pallets: platte dragers die over de band rijden en het product vasthouden.',
+        ],
+        why: [
+          'De takt volgt uit wat de klant vraagt en niet uit de lijn, dus dat is het tempo dat de lijn moet halen. Een station dat trager werkt, levert producten later dan de klant nodig heeft.',
+        ],
+        simpler: [
+          'Denk aan de dienstregeling op het perron. De treinen vertrekken in het tempo dat de reizigers vragen, niet in het tempo dat de machinist uitkomt. Duurt het instappen langer dan dat tempo, dan groeit de menigte op het perron.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'kinds',
+        title: 'Handmatig of automatisch',
+        teach: [
+          'Stations zijn handmatig (een mens met handgereedschap), halfautomatisch (een mens legt in, een machine zoals een pers of schroefunit doet het werk) of volautomatisch (een robot of machine doet alles).\n\nAutomatische stations herken je aan afscherming (guarding): hekken, of lichtschermen die de machine stoppen als iemand erdoor reikt. En aan een signaalzuil: de lampenpaal die meestal groen laat zien bij draaien, geel bij wachten en rood bij een storing.',
+        ],
+        why: [
+          'Hoeveel een mens doet, bepaalt wat je op de vloer ziet. Hekken, lichtschermen en signaalzuilen laten zien waar een machine alleen werkt, zodat je het soort station van een afstand herkent.',
+        ],
+        simpler: [
+          'Denk aan het gazon. Duwmaaiers vragen dat iemand de hele tijd zelf duwt. Bij zitmaaiers stuurt iemand terwijl de motor het werk doet. Maairobots knippen het gras terwijl niemand buiten staat. Stations vallen in dezelfde soorten uiteen.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Je loopt langs een lijn die waterpompen monteert. Ga ervan uit dat de klant 420 pompen per dienst nodig heeft, en dat een dienst na de pauzes 7 uur werktijd heeft.\n\nTakt: 7 × 3.600 = 25.200 seconden / 420 = 60 seconden per pomp. Je klokt de vier stations: huis 50 seconden (handmatig), waaier 55 seconden (halfautomatische pers), deksel 65 seconden (handmatig, 6 schroeven), test 45 seconden (automatisch).\n\nHet dekselstation is met 65 seconden de bottleneck, en zit boven de takt. De lijn maakt 25.200 / 65 = 387 pompen per dienst, 33 te weinig. Daar kijk je dus als eerste.',
+        },
+        ask: ['r3', 'c0', 'c1'],
+      },
+      ],
       said: 'Wat operators zeggen: “Het dekselstation trekt het niet, elke ochtend staan de pallets ervoor opgestapeld.” Producten die zich voor een station ophopen, zijn het eerste teken van een bottleneck.',
       recall: [
         {
-          q: 'Een dienst heeft 450 minuten werktijd en de klant wil 900 producten per dienst. Wat is de takt, in seconden?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 's',
-          why: '450 × 60 = 27.000 seconden; 27.000 / 900 = 30 seconden per product.',
+          q: 'Elk product moet de lijn elke 60 seconden verlaten om de vraag van de klant te halen (de takt). Het langzaamste station heeft 65 seconden nodig. Wat gebeurt er over een dienst?',
+          options: [
+            'Niets, 65 seconden zit dicht genoeg bij de takt',
+            'De snellere stations halen het verschil in',
+            'De lijn maakt minder producten dan de klant nodig heeft',
+            'De takt loopt vanzelf op naar 65 seconden',
+          ],
+          answer: 'De lijn maakt minder producten dan de klant nodig heeft',
+          why: 'De takt volgt uit de klant en de cyclustijd uit het station. Het langzaamste station zit boven de takt, dus de lijn raakt met elk product iets verder achter.',
         },
         {
           q: 'Een lijn heeft stations met cyclustijden van 38, 52, 45 en 40 seconden. Welk station bepaalt de output van de lijn?',
-          options: ['Het station van 38 seconden', 'Het station van 52 seconden', 'Het station van 45 seconden', 'Altijd het laatste station'],
+          options: ['Het station van 38 seconden', 'Het station van 52 seconden', 'Het station van 45 seconden', 'Het laatste station van de lijn'],
           answer: 'Het station van 52 seconden',
           why: 'Het langzaamste station is de bottleneck; de lijn maakt hooguit elke 52 seconden een product.',
         },
         {
-          q: 'Het langzaamste station van een lijn doet 40 seconden per product. Hoeveel producten per uur kan de lijn maximaal maken?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'producten',
-          why: '3.600 / 40 = 90 producten per uur.',
+          q: 'Operators maken het station van 38 seconden sneller, op een lijn waarvan het langzaamste station 52 seconden nodig heeft. Wat gebeurt er met de output van de lijn?',
+          options: [
+            'Nauwelijks iets: het station van 52 seconden bepaalt nog steeds het tempo',
+            'Ze stijgt met de tijd die dat station wint',
+            'Ze stijgt, omdat de hele lijn nu sneller is',
+            'Ze daalt, omdat de stations uit de pas lopen',
+          ],
+          answer: 'Nauwelijks iets: het station van 52 seconden bepaalt nog steeds het tempo',
+          why: 'Het langzaamste station bepaalt de output. Sneller werken op een ander station laat producten alleen langer wachten voor het station van 52 seconden.',
         },
         {
           q: 'Een operator legt een onderdeel in en drukt op twee knoppen, daarna doet een pers het werk. Wat voor station is dit?',
           options: ['Handmatig', 'Halfautomatisch', 'Volautomatisch', 'Een buffer'],
           answer: 'Halfautomatisch',
           why: 'Een mens legt in en start, een machine doet het werk.',
+        },
+        {
+          q: 'Je loopt voor het eerst langs een assemblagelijn. Wat is een verstandige manier om te beginnen?',
+          options: [
+            'De operators van de dienst tellen',
+            'De outputcijfers van de lijn van vorig jaar opvragen',
+            'Het teststation aan het eind opnemen',
+            'Eén product volgen van begin tot eind, station na station',
+          ],
+          answer: 'Eén product volgen van begin tot eind, station na station',
+          why: 'Als je één product volgt, zie je elke stap, wie of wat die uitvoert en waar het product wacht. Outputcijfers en aantallen mensen zeggen weinig over de stroom zelf.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet deze stations op volgorde, van de minste naar de meeste automatisering.',
+          kind: 'order',
+          items: ['Een mens doet het werk met handgereedschap', 'Een mens legt in, een machine doet het werk', 'Een robot of machine doet alles'],
+          why: 'Een handmatig station is een mens met handgereedschap, een halfautomatisch station voegt een machine toe die het werk doet nadat de mens heeft ingelegd, en een volautomatisch station heeft geen mens nodig.',
+        },
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Cyclustijd', 'De tijd die een station nodig heeft voor één product'],
+            ['Takt', 'De tijd per product om de vraag te halen'],
+            ['Bottleneck', 'Het langzaamste station, dat de output bepaalt'],
+            ['Signaalzuil', 'De lampenpaal die draaien, wachten of storing toont'],
+          ],
+          why: 'Cyclustijd hoort bij het station, takt bij de klant. Het langzaamste station is de bottleneck, en de signaalzuil laat in één oogopslag de toestand van een machine zien.',
         },
       ],
       situation: {
@@ -66,12 +157,30 @@ export default {
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden uit wat station, cyclustijd, takt en bottleneck betekenen op een assemblagelijn.',
       terms: [
-        { term: 'Station', def: 'Een werkplek op een lijn waar één vast deel van het werk gebeurt.' },
-        { term: 'Cyclustijd', def: 'De tijd die een station nodig heeft voor één product, van beginnen tot klaar zijn voor het volgende.' },
-        { term: 'Takt', def: 'De tijd die je per product hebt om de klantvraag te halen, bijvoorbeeld 60 seconden als er 60 per uur nodig zijn.' },
-        { term: 'Bottleneck', def: 'Het langzaamste station, dat de output van de hele lijn bepaalt.' },
-        { term: 'Transportband', def: 'Een bewegende band of ketting die producten of pallets van station naar station brengt.' },
-        { term: 'Signaalzuil', def: 'De lampenpaal op een machine, meestal groen draait, geel wacht, rood storing; de kleuren kunnen per fabriek verschillen.' },
+        {
+          term: 'Station',
+          def: 'Een werkplek op een lijn waar één vast deel van het werk gebeurt.',
+        },
+        {
+          term: 'Cyclustijd',
+          def: 'De tijd die een station nodig heeft voor één product, van beginnen tot klaar zijn voor het volgende.',
+        },
+        {
+          term: 'Takt',
+          def: 'De tijd die je per product hebt om de klantvraag te halen, bijvoorbeeld 60 seconden als er 60 per uur nodig zijn.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'Het langzaamste station, dat de output van de hele lijn bepaalt.',
+        },
+        {
+          term: 'Transportband',
+          def: 'Een bewegende band of ketting die producten of pallets van station naar station brengt.',
+        },
+        {
+          term: 'Signaalzuil',
+          def: 'De lampenpaal op een machine, meestal groen draait, geel wacht, rood storing; de kleuren kunnen per fabriek verschillen.',
+        },
       ],
     },
     {
@@ -83,22 +192,82 @@ export default {
       pre: [
         {
           q: 'Een lijn heeft vijf stations (werkplekken die elk één vast deel van het werk doen) die zonder buffers aan elkaar gekoppeld zijn, dus er is geen plek voor wachtende producten ertussen. Eén station loopt 2 minuten vast. Wat gebeurt er met de andere vier?',
-          options: ['Die draaien op volle snelheid door', 'Alleen het station ervoor stopt', 'Alleen het station erna stopt', 'Binnen een cyclus of twee staan ze allemaal stil'],
+          options: [
+            'Die draaien op volle snelheid door',
+            'Het station ervoor stopt, de rest draait door',
+            'Het station erna stopt, de rest draait door',
+            'Binnen een cyclus of twee staan ze allemaal stil',
+          ],
           answer: 'Binnen een cyclus of twee staan ze allemaal stil',
           why: 'Zonder buffers kunnen de stations ervoor hun product niet kwijt (blocked) en krijgen de stations erna niks meer te doen (starved), vrijwel meteen. Een cyclus is de tijd die één station per product nodig heeft.',
         },
       ],
-      teach: [
-        'Een lijn is een rij stations, werkplekken die elk één vast deel van het werk doen, waar een product op volgorde langs gaat.\n\nIn een getakte lijn beweegt alles op een vast ritme, de takt: de tijd die je per product hebt, bijvoorbeeld 60 seconden als de klant er 60 per uur nodig heeft. Een transportband, een bewegende band of ketting, schuift het product door, en elk station moet op tijd klaar zijn. Zo werkt autoassemblage.',
-        'In een vrije, niet-getakte lijn geeft elk station zijn product door als het klaar is, meestal op pallets (platte dragers waar het product op ligt) over een band die doorloopt, met kleine wachtrijen ertussen.\n\nEen cel is een compacte groep machines, vaak in een U-vorm, met één tot een paar operators die met het werk meelopen. Cellen passen bij kleinere aantallen en veel varianten (versies van het product); getakte lijnen bij hoge, stabiele volumes.',
-        'Een buffer is een kleine wachtrij van producten tussen twee stations. Valt een station stil, dan vangt de buffer ervoor op wat er nog aankomt, en houdt de buffer erna het volgende station aan de gang.\n\nReken een buffer op de stop die je wilt overbruggen: een stop van 3 minuten bij een cyclus van 30 seconden (elke 30 seconden een product) vraagt plek voor 180 / 30 = 6 stuks. Buffers kosten ruimte en voorraad, en ze verstoppen problemen. Leg ze dus bewust neer.',
-        'Waar inspecteer je? Direct na de stap die het risico geeft, zodat je snel leert; vóór een dure of onomkeerbare stap, zoals lakken of een behuizing dichtlassen; en vóór de bottleneck, het langzaamste station dat de output van de hele lijn bepaalt, zodat die nooit tijd verspilt aan een fout product.\n\nEen eindtest vangt ook fouten, maar laat: als al het werk er al in zit.',
-        'Een star gekoppelde lijn heeft stations zonder buffers ertussen. Op de vloer zie je dan één signaalzuil (de paal met gekleurde lampen op een machine) rood worden en de rest geel: wachten.\n\nVraag: “wat gebeurt hier als het station ernaast stilvalt?” Is het antwoord “dan staat alles stil”, dan vermenigvuldigen de beschikbaarheden (het deel van de tijd dat een station kan draaien) zich: acht stations van 95% geven zo’n 66% voor de lijn. Productie wil grote buffers voor output; verbeteraars willen kleine, zodat problemen zichtbaar worden.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een as soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
+      parts: [
+        {
+        id: 'types',
+        title: 'Getakt, vrij en cellen',
+        teach: [
+          'Een lijn is een rij stations, werkplekken die elk één vast deel van het werk doen, waar een product op volgorde langs gaat.\n\nIn een getakte lijn beweegt alles op een vast ritme, de takt: de tijd die je per product hebt, bijvoorbeeld 60 seconden als de klant er 60 per uur nodig heeft. Een transportband, een bewegende band of ketting, schuift het product door, en elk station moet op tijd klaar zijn. Zo werkt autoassemblage.',
+          'In een vrije, niet-getakte lijn geeft elk station zijn product door als het klaar is, meestal op pallets (platte dragers waar het product op ligt) over een band die doorloopt, met kleine wachtrijen ertussen.\n\nEen cel is een compacte groep machines, vaak in een U-vorm, met één tot een paar operators die met het werk meelopen. Cellen passen bij kleinere aantallen en veel varianten (versies van het product); getakte lijnen bij hoge, stabiele volumes.',
+        ],
+        why: [
+          'Als elk product op de takt verder gaat, blijft de stroom gelijkmatig en volgt de output direct het ritme. De prijs is dat elk station het werk elke keer op tijd af moet hebben.',
+          'Zonder vast ritme kan elk station de tijd nemen die het werk vraagt, en kleine wachtrijen vangen de verschillen op. Een cel houdt het werk dicht bij elkaar, zodat operators met het product kunnen meelopen.',
+        ],
+        simpler: [
+          'Denk aan de roltrap. Iedereen stapt in hetzelfde ritme op en gaat even snel omhoog, dus treuzelen op de trede kan niet. Getakte lijnen voeren producten op dezelfde manier verder, en elk station moet het werk af hebben voordat het product voorbij is.',
+          'Denk aan de pottenbakkerij. Elke pottenbakker werkt in het eigen tempo en onafgewerkte potten wachten op de plank tussen draaischijf, glazuurtafel en oven. De cel lijkt meer op de pottenbakker die door het kleine atelier loopt en alle stappen zelf doet.',
+        ],
+        ask: ['r3'],
       },
+        {
+        id: 'buffer',
+        title: 'Buffers',
+        teach: [
+          'Een buffer is een kleine wachtrij van producten tussen twee stations. Valt een station stil, dan vangt de buffer ervoor op wat er nog aankomt, en houdt de buffer erna het volgende station aan de gang.\n\nReken een buffer op de stop die je wilt overbruggen: een stop van 3 minuten bij een cyclus van 30 seconden (elke 30 seconden een product) vraagt plek voor 180 / 30 = 6 stuks. Buffers kosten ruimte en voorraad, en ze verstoppen problemen. Leg ze dus bewust neer.',
+        ],
+        why: [
+          'Een buffer is een voorraad wachtende producten. Staat een station stil, dan kan het volgende alleen doorwerken tot die voorraad op is, dus de grootte volgt uit de stopduur en het tempo erna.',
+        ],
+        simpler: [
+          'Denk aan de watertoren. Valt de pomp uit, dan krijgt het dorp nog water zolang er water in de toren zit. Grotere torens dekken langere uitval, maar ze nemen grond in beslag en het water ligt er werkloos te wachten.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'inspect',
+        title: 'Waar inspecteer je',
+        teach: [
+          'Waar inspecteer je? Direct na de stap die het risico geeft, zodat je snel leert; vóór een dure of onomkeerbare stap, zoals lakken of een behuizing dichtlassen; en vóór de bottleneck, het langzaamste station dat de output van de hele lijn bepaalt, zodat die nooit tijd verspilt aan een fout product.\n\nEen eindtest vangt ook fouten, maar laat: als al het werk er al in zit.',
+        ],
+        why: [
+          'Een fout product wordt duurder met elke stap die er waarde aan toevoegt of het dichtmaakt, dus vroeg stoppen is goedkoop. Direct na de risicovolle stap controleren laat ook snel zien welke stap misging.',
+        ],
+        simpler: [
+          'Denk aan het nalezen van de brief voordat de envelop dichtgaat. Zodra de envelop in de brievenbus ligt, laten tikfouten zich niet meer herstellen. De controle hoort vlak vóór de stap die niet terug te draaien is.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'hard',
+        title: 'Star gekoppelde lijnen',
+        teach: [
+          'Een star gekoppelde lijn heeft stations zonder buffers ertussen. Op de vloer zie je dan één signaalzuil (de paal met gekleurde lampen op een machine) rood worden en de rest geel: wachten.\n\nVraag: “wat gebeurt hier als het station ernaast stilvalt?” Is het antwoord “dan staat alles stil”, dan vermenigvuldigen de beschikbaarheden (het deel van de tijd dat een station kan draaien) zich: acht stations van 95% geven zo’n 66% voor de lijn. Productie wil grote buffers voor output; verbeteraars willen kleine, zodat problemen zichtbaar worden.',
+        ],
+        why: [
+          'Zonder buffers hangt elk station op elk moment van de buren af, dus een stop verspreidt zich meteen langs de lijn. De beschikbaarheden vermenigvuldigen dan, daarom blijft de lijn ver onder elk afzonderlijk station.',
+        ],
+        simpler: [
+          'Denk aan de kerstverlichting die in serie is geschakeld. Valt het lampje uit, dan is de hele slinger donker. Lijnen zonder buffers werken zo: de stations vormen de lampjes en elke stop zet de andere ook uit.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een as soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
+        },
+        film: true,
+        ask: ['r4', 'c0', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Hij is star gekoppeld, er zit geen buffer in. Elk hikje bij de pers legt de hele lijn plat.” Star gekoppeld betekent: geen plek voor producten tussen de stations.',
       recall: [
         {
@@ -110,21 +279,67 @@ export default {
         },
         {
           q: 'Wat is het grootste nadeel van grote buffers tussen stations?',
-          options: ['Stations gaan er langzamer door draaien', 'Ze geven meer voorraad en wachttijd, en verstoppen problemen', 'Ze maken de lijn getakt', 'Ze maken inspectie onmogelijk'],
+          options: [
+            'Stations gaan er langzamer door draaien',
+            'Ze geven meer voorraad en wachttijd, en verstoppen problemen',
+            'Ze maken de lijn getakt',
+            'Ze maken inspectie onmogelijk',
+          ],
           answer: 'Ze geven meer voorraad en wachttijd, en verstoppen problemen',
           why: 'Een buffer vangt stops op, maar producten wachten langer (meer doorlooptijd, de tijd van begin tot eind) en stops vallen minder op.',
         },
         {
           q: 'Waar op een lijn levert een inspectiestap het meeste op?',
-          options: ['Alleen aan het eind van de lijn', 'Aan het begin, vóór elke bewerking', 'Vóór een dure of onomkeerbare stap', 'Waar nog vloerruimte vrij is'],
+          options: [
+            'Aan het eind van de lijn, als het werk klaar is',
+            'Aan het begin van de lijn, vóór het eerste station',
+            'Vóór een dure of onomkeerbare stap',
+            'Waar nog vloerruimte vrij is',
+          ],
           answer: 'Vóór een dure of onomkeerbare stap',
           why: 'Je houdt foute producten tegen voordat je er meer waarde in stopt of ze voorgoed dichtmaakt.',
         },
         {
           q: 'Wat bepaalt het ritme in een getakte lijn (een lijn die op één vast ritme loopt)?',
-          options: ['De transportband, die op takt loopt', 'Het eigen tempo van elke operator', 'De langzaamste leverancier', 'De eindtest'],
+          options: ['De transportband, die op takt loopt', 'Het tempo van de operators', 'De langzaamste leverancier', 'De eindtest'],
           answer: 'De transportband, die op takt loopt',
           why: 'In een getakte lijn loopt de band op een vaste snelheid of schuift hij door op takt (de tijd per product), en elk station moet bijblijven.',
+        },
+        {
+          q: 'Acht stations die elk 95% van de tijd draaien, zijn zonder enige buffer aan elkaar gekoppeld. Hoe doet de lijn als geheel het?',
+          options: [
+            'Ongeveer 95%, want de stations zijn aan elkaar gelijk',
+            'Beter dan 95%, want de stations helpen elkaar',
+            'Duidelijk minder dan 95%, want elke stop legt de lijn stil',
+            'Dat hangt af van het langzaamste station',
+          ],
+          answer: 'Duidelijk minder dan 95%, want elke stop legt de lijn stil',
+          why: 'Bij een star gekoppelde lijn legt één stop alles stil, dus de beschikbaarheden vermenigvuldigen en de lijn komt duidelijk lager uit, rond twee derde.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk lijntype aan de beschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Getakte lijn', 'Alles gaat samen verder op de takt'],
+            ['Vrije lijn', 'Elk station geeft door als het klaar is'],
+            ['Cel', 'Compacte groep machines waar operators met het werk meelopen'],
+            ['Star gekoppelde lijn', 'Stations zonder buffers, dus één stop legt alles stil'],
+          ],
+          why: 'Een getakte lijn beweegt als geheel, een vrije lijn laat elk station zijn eigen tempo en heeft wachtrijen ertussen. Een cel houdt het werk compact, en zonder buffers werkt één stop door op alle stations.',
+        },
+        {
+          q: 'Welke signalen op de vloer wijzen op een star gekoppelde lijn? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Producten die in lange rijen tussen de stations staan',
+            'Eén signaalzuil op rood terwijl de andere op geel gaan',
+            'Stations die doordraaien terwijl een buurman stilstaat',
+            'De buurstations die kort na een stop ook stilvallen',
+          ],
+          answers: ['Eén signaalzuil op rood terwijl de andere op geel gaan', 'De buurstations die kort na een stop ook stilvallen'],
+          why: 'Zonder buffers loopt één rood station meteen over in gele zuilen, want de buren wachten. Lange rijen en doordraaiende buren horen bij lijnen mét buffers.',
         },
       ],
       situation: {
@@ -139,10 +354,22 @@ export default {
       },
       sayIt: 'Leg een projectmanager in 60 seconden uit waarom een paar goed geplaatste buffers de output van een lijn kunnen verhogen.',
       terms: [
-        { term: 'Getakte lijn', def: 'Een lijn die op één vast ritme loopt; elk station moet binnen de takt klaar zijn.' },
-        { term: 'Cel', def: 'Een compacte groep machines, vaak in een U, met een paar operators die met het werk meelopen.' },
-        { term: 'Buffer', def: 'Een kleine wachtrij van producten tussen stations, zodat één stop de rest niet meteen stillegt.' },
-        { term: 'Star gekoppeld', def: 'Stations zonder buffers ertussen, zodat één stop alles stillegt.' },
+        {
+          term: 'Getakte lijn',
+          def: 'Een lijn die op één vast ritme loopt; elk station moet binnen de takt klaar zijn.',
+        },
+        {
+          term: 'Cel',
+          def: 'Een compacte groep machines, vaak in een U, met een paar operators die met het werk meelopen.',
+        },
+        {
+          term: 'Buffer',
+          def: 'Een kleine wachtrij van producten tussen stations, zodat één stop de rest niet meteen stillegt.',
+        },
+        {
+          term: 'Star gekoppeld',
+          def: 'Stations zonder buffers ertussen, zodat één stop alles stillegt.',
+        },
       ],
     },
     {
@@ -154,23 +381,86 @@ export default {
       pre: [
         {
           q: 'Twee stations zijn verbonden door een buffer met plek voor 10 producten. Beide doen precies 30 seconden per product. Na een stop van het tweede station is de buffer vol. Wat gebeurt er daarna met de buffer?',
-          options: ['Die loopt binnen een minuut vanzelf weer leeg', 'Die blijft vol, want het eerste station is niet sneller dan het tweede', 'Die loopt over', 'Het tweede station versnelt om hem leeg te maken'],
+          options: [
+            'Die loopt binnen een minuut vanzelf weer leeg',
+            'Die blijft vol, want het eerste station is niet sneller dan het tweede',
+            'De buffer loopt over op de vloer',
+            'Het tweede station versnelt om hem leeg te maken',
+          ],
           answer: 'Die blijft vol, want het eerste station is niet sneller dan het tweede',
           why: 'Een buffer loopt alleen vol of leeg als de ene kant sneller draait dan de andere. Bij gelijke snelheid houdt hij het niveau dat de laatste stop achterliet.',
         },
       ],
-      teach: [
-        'Twee woorden beschrijven elke stop op een lijn. Een station is blocked als het een product af heeft maar het niet kwijt kan, omdat de plek erna vol is. Het is starved als het klaar is om te werken maar er niks aankomt.\n\nValt station 3 stil, dan raken station 1 en 2 al snel blocked en station 4 starved. Een buffer ontkoppelt (decouples) twee stations: elk kan even doorwerken als de ander stilstaat.',
-        'De grootte volgt uit de stop die je wilt overbruggen: stopduur gedeeld door de cyclustijd van het station dat doorwerkt. Een stop van 4 minuten bij een cyclus van 30 seconden vraagt 240 / 30 = 8 plekken.\n\nReken niet op de langste storing. Gebruikelijk is een stopduur waar de meeste stops onder blijven, zeg 80 tot 90% ervan, uit de machinedata. Een storing van twee uur vraagt om een reparatie, niet om een buffer van 240 stuks.',
-        'Een buffer werkt alleen als hij weer vol kan lopen. Na een stop moet het station ervoor sneller draaien dan het station erna, anders herstelt de buffer nooit. Dat verschil in output is de overcapaciteit.\n\nVoorbeeld: stroomopwaarts op 25 seconden maakt 144 per uur, stroomafwaarts op 30 seconden 120 per uur. De buffer loopt vol met 24 per uur, dus 12 plekken kosten een half uur. Een tweede stop binnen dat half uur wordt niet helemaal opgevangen.',
-        'Bescherm eerst de bottleneck. Elke minuut dat die stilstaat, is verloren voor de hele lijn. Houd de buffer ervoor dus vol (tegen starved) en de buffer erna bijna leeg (tegen blocked). Een stop van de bottleneck zelf is verloren, wat je ook aan buffers hebt.\n\nDe eerste plekken van een buffer leveren het meest op; elke extra plek geeft minder output maar evenveel vloerruimte en onderhanden werk (WIP, de producten die in de lijn zitten).',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn voor tandwielkasten heeft een pers, station B, op 30 seconden per product, met korte stops: de meeste duren minder dan 3 minuten en ze komen ongeveer elke 20 minuten. Station C erna is de bottleneck, een lektester op 36 seconden.\n\nStap 1, grootte: om C door een stop van 3 minuten van B heen te helpen, moet de buffer 180 / 36 = 5 producten bevatten, en vol zijn als B stopt.',
-        ask: 'Hoe lang duurt het voordat die buffer na een stop weer vol is, en is dat snel genoeg?',
-        reveal: 'B maakt 3.600 / 30 = 120 per uur, C 3.600 / 36 = 100 per uur. De buffer loopt vol met 20 per uur, dus 5 plekken kosten 5 / 20 = 0,25 uur: 15 minuten.\n\nEen stop elke 20 minuten laat zo’n 17 minuten draaien tussen de stops, dus de buffer is net op tijd weer vol, met zo’n 2 minuten over. Komen de stops elke 10 minuten, dan helpt een grotere buffer weinig, want die raakt nooit vol: pak dan de stops bij B aan.',
+      parts: [
+        {
+        id: 'blocked',
+        title: 'Blocked en starved',
+        teach: [
+          'Twee woorden beschrijven elke stop op een lijn. Een station is blocked als het een product af heeft maar het niet kwijt kan, omdat de plek erna vol is. Het is starved als het klaar is om te werken maar er niks aankomt.\n\nValt station 3 stil, dan raken station 1 en 2 al snel blocked en station 4 starved. Een buffer ontkoppelt (decouples) twee stations: elk kan even doorwerken als de ander stilstaat.',
+        ],
+        why: [
+          'Een station dat het product niet kwijt kan, moet stoppen, en een station dat niets krijgt heeft niets te doen. Een buffer ertussen laat elk station even doorwerken als het andere stilvalt.',
+        ],
+        simpler: [
+          'Denk aan de vaatwasser met rekken aan elke kant. Is het rek voor schone vaat vol, dan stopt het wassen, omdat er geen plek meer is. Komen er geen vuile borden aan, dan wacht de machine gewoon. Buffers zorgen voor extra ruimte die deze problemen uitstelt.',
+        ],
+        film: true,
+        ask: ['r4'],
       },
+        {
+        id: 'size',
+        title: 'Hoe groot een buffer',
+        teach: [
+          'De grootte volgt uit de stop die je wilt overbruggen: stopduur gedeeld door de cyclustijd van het station dat doorwerkt. Een stop van 4 minuten bij een cyclus van 30 seconden vraagt 240 / 30 = 8 plekken.\n\nReken niet op de langste storing. Gebruikelijk is een stopduur waar de meeste stops onder blijven, zeg 80 tot 90% ervan, uit de machinedata. Een storing van twee uur vraagt om een reparatie, niet om een buffer van 240 stuks.',
+        ],
+        why: [
+          'Het volgende station werkt alleen door zolang de buffer producten bevat, per cyclus één. De benodigde plekken volgen dus uit de stopduur gedeeld door de cyclustijd van het station dat doorwerkt.',
+        ],
+        simpler: [
+          'Denk aan de powerbank voor je telefoon. Hoe lang de telefoon doorloopt als het stopcontact wegvalt, hangt af van wat de powerbank bevat en hoe snel de telefoon verbruikt. Langere uitval vraagt om grotere powerbanks.',
+        ],
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'refill',
+        title: 'Een buffer vullen',
+        teach: [
+          'Een buffer werkt alleen als hij weer vol kan lopen. Na een stop moet het station ervoor sneller draaien dan het station erna, anders herstelt de buffer nooit. Dat verschil in output is de overcapaciteit.\n\nVoorbeeld: stroomopwaarts op 25 seconden maakt 144 per uur, stroomafwaarts op 30 seconden 120 per uur. De buffer loopt vol met 24 per uur, dus 12 plekken kosten een half uur. Een tweede stop binnen dat half uur wordt niet helemaal opgevangen.',
+        ],
+        why: [
+          'Een buffer wint alleen producten als het station ervoor meer maakt dan het station erna afneemt. Het verschil tussen die twee snelheden is de snelheid waarmee de buffer weer vol loopt.',
+        ],
+        simpler: [
+          'Denk aan het bad dat vol loopt terwijl de afvoer lekt. Stroomt de kraan maar iets harder dan de afvoer laat weglopen, dan stijgt het water heel langzaam. Zo herstellen buffers na stilstand met het verschil tussen aanvoer en afvoer.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'protect',
+        title: 'Bescherm de bottleneck',
+        teach: [
+          'Bescherm eerst de bottleneck. Elke minuut dat die stilstaat, is verloren voor de hele lijn. Houd de buffer ervoor dus vol (tegen starved) en de buffer erna bijna leeg (tegen blocked). Een stop van de bottleneck zelf is verloren, wat je ook aan buffers hebt.\n\nDe eerste plekken van een buffer leveren het meest op; elke extra plek geeft minder output maar evenveel vloerruimte en onderhanden werk (WIP, de producten die in de lijn zitten).',
+        ],
+        why: [
+          'Tijd die de bottleneck verliest, is verloren voor de hele lijn, dus de bottleneck mag nooit wachten op een product of op ruimte. De eerste plekken van een buffer halen het meeste wachten weg; latere plekken voegen vooral voorraad toe.',
+        ],
+        simpler: [
+          'Denk aan de smalle poort bij de ingang van het stadion. Valt de rij voor de poort leeg, dan staat de poort stil, en elk stilstaand moment is verloren voor de menigte. Volle rijen ervoor en vrije ruimte erachter houden de poort bezig.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'gearbox',
+        title: 'De tandwielkastlijn',
+        example: {
+          kind: 'faded',
+          text: 'Een lijn voor tandwielkasten heeft een pers, station B, op 30 seconden per product, met korte stops: de meeste duren minder dan 3 minuten en ze komen ongeveer elke 20 minuten. Station C erna is de bottleneck, een lektester op 36 seconden.\n\nStap 1, grootte: om C door een stop van 3 minuten van B heen te helpen, moet de buffer 180 / 36 = 5 producten bevatten, en vol zijn als B stopt.',
+          ask: 'Hoe lang duurt het voordat die buffer na een stop weer vol is, en is dat snel genoeg?',
+          reveal: 'B maakt 3.600 / 30 = 120 per uur, C 3.600 / 36 = 100 per uur. De buffer loopt vol met 20 per uur, dus 5 plekken kosten 5 / 20 = 0,25 uur: 15 minuten.\n\nEen stop elke 20 minuten laat zo’n 17 minuten draaien tussen de stops, dus de buffer is net op tijd weer vol, met zo’n 2 minuten over. Komen de stops elke 10 minuten, dan helpt een grotere buffer weinig, want die raakt nooit vol: pak dan de stops bij B aan.',
+        },
+        ask: ['r5', 'c0', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “De buffer is er wel, maar hij loopt nooit meer vol voor de volgende stop.” Dan heeft het station ervoor te weinig overcapaciteit.',
       recall: [
         {
@@ -181,23 +471,79 @@ export default {
           why: '4 minuten = 240 seconden; 240 / 40 = 6 plekken.',
         },
         {
-          q: 'Vóór een buffer worden 150 producten per uur gemaakt, erna 120 per uur. Hoeveel minuten duurt het om een buffer van 10 plekken weer te vullen?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'min',
-          why: 'Hij loopt vol met 150 − 120 = 30 per uur; 10 / 30 = 1/3 uur = 20 minuten.',
+          q: 'Het station vóór een buffer is maar iets sneller dan het station erna. Wat betekent dat voor de buffer na een lange stop?',
+          options: [
+            'Hij loopt meteen vol, want een klein verschil is al genoeg',
+            'Hij loopt niet vol, want de stations moeten even snel zijn',
+            'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt',
+            'Hoe groter de buffer, hoe sneller hij vol loopt',
+          ],
+          answer: 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt',
+          why: 'Een buffer loopt vol met het verschil tussen de twee snelheden. Een klein verschil geeft een trage hervulling, dus een tweede stop kort na de eerste vindt de buffer maar half vol.',
         },
         {
-          q: 'Bij welke stand van de buffers is de bottleneck het best beschermd?',
+          q: 'Een lijn heeft één bottleneck. Bij welke stand van de buffers ervoor en erna is die het best beschermd?',
           options: ['Vol ervoor en bijna leeg erna', 'Leeg ervoor en vol erna', 'Allebei vol', 'Allebei leeg'],
           answer: 'Vol ervoor en bijna leeg erna',
           why: 'Een volle buffer ervoor voorkomt starved; ruimte erna voorkomt blocked.',
         },
         {
-          q: 'Eén station heeft storingen van zo’n 2 uur. Wat doe je?',
-          options: ['Een buffer neerzetten voor 2 uur aan producten', 'De storingen aanpakken, want een buffer kan die niet zinnig opvangen', 'De hele lijn langzamer zetten', 'Alle buffers weghalen'],
+          q: 'Eén station valt telkens zo’n 2 uur stil. Wat doe je?',
+          options: [
+            'Een buffer neerzetten voor 2 uur aan producten',
+            'De storingen aanpakken, want een buffer kan die niet zinnig opvangen',
+            'De hele lijn langzamer zetten',
+            'De buffers uit de lijn halen',
+          ],
           answer: 'De storingen aanpakken, want een buffer kan die niet zinnig opvangen',
           why: 'Buffers zijn voor korte, vaak voorkomende stops. Lange storingen vragen om reparatie en onderhoud, niet om uren voorraad.',
+        },
+        {
+          q: 'Station 3 valt stil. Station 2 heeft een product af maar kan het niet kwijt, en station 4 staat klaar om te werken maar krijgt niets. Hoe heten ze?',
+          options: ['Station 2 is starved en station 4 is blocked', 'Allebei starved', 'Allebei blocked', 'Station 2 is blocked en station 4 is starved'],
+          answer: 'Station 2 is blocked en station 4 is starved',
+          why: 'Een station dat zijn product niet kwijt kan is blocked; een station dat klaarstaat maar niets krijgt is starved.',
+        },
+        {
+          q: 'In een simulatie stijgt de output duidelijk als een buffer groeit van 2 naar 6 plekken, en nauwelijks van 6 naar 12 plekken. Wat suggereert dat?',
+          options: [
+            'De simulatie klopt niet, want de plekken horen evenveel te leveren',
+            'De eerste plekken doen het meeste werk, dus extra plekken geven vooral voorraad en vloerruimte',
+            'De buffer loopt na 6 plekken niet meer vol',
+            'De lijn heeft geen bottleneck meer',
+          ],
+          answer: 'De eerste plekken doen het meeste werk, dus extra plekken geven vooral voorraad en vloerruimte',
+          why: 'De eerste plekken leveren het meeste. Elke extra plek geeft minder output, maar kost dezelfde vloerruimte en hetzelfde onderhanden werk.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Blocked', 'Een station heeft een product af maar kan het niet kwijt'],
+            ['Starved', 'Een station staat klaar maar er komt niets aan'],
+            ['Overcapaciteit', 'Hoeveel sneller een station kan dan het station erna'],
+            ['Onderhanden werk', 'De producten in de lijn, in stations en buffers'],
+          ],
+          why: 'Blocked en starved zijn de twee soorten wachten, overcapaciteit vult een buffer weer, en onderhanden werk is alles wat in de lijn zit.',
+        },
+        {
+          q: 'Welke uitspraken over een buffer tussen twee stations kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Hij haalt de oorzaak van de stops weg',
+            'Hij laat een station even doorwerken als het andere stilvalt',
+            'Hij maakt een storing van twee uur onschadelijk',
+            'Hij loopt vol als het station ervoor sneller draait dan het station erna',
+            'De eerste plekken leveren de meeste extra output',
+          ],
+          answers: [
+            'Hij laat een station even doorwerken als het andere stilvalt',
+            'Hij loopt vol als het station ervoor sneller draait dan het station erna',
+            'De eerste plekken leveren de meeste extra output',
+          ],
+          why: 'Een buffer ontkoppelt stations voor even en loopt vol op overcapaciteit, en de eerste plekken leveren het meest. Hij haalt de oorzaak van stops niet weg en dekt geen lange storingen.',
         },
       ],
       situation: {
@@ -212,20 +558,28 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom een grotere buffer niet helpt als het station ervoor niet sneller is.',
       terms: [
-        { term: 'Blocked', def: 'Een station dat een product af heeft maar het niet kwijt kan, omdat de plek erna vol is.' },
-        { term: 'Starved', def: 'Een station dat klaar is om te werken maar geen product krijgt van ervoor.' },
-        { term: 'Overcapaciteit', def: 'Hoeveel sneller een station kan dan het station erna; daarmee loopt een buffer na een stop weer vol.' },
-        { term: 'Onderhanden werk', def: 'Alle producten die in de lijn zitten, in stations en buffers (WIP).' },
+        {
+          term: 'Blocked',
+          def: 'Een station dat een product af heeft maar het niet kwijt kan, omdat de plek erna vol is.',
+        },
+        {
+          term: 'Starved',
+          def: 'Een station dat klaar is om te werken maar geen product krijgt van ervoor.',
+        },
+        {
+          term: 'Overcapaciteit',
+          def: 'Hoeveel sneller een station kan dan het station erna; daarmee loopt een buffer na een stop weer vol.',
+        },
+        {
+          term: 'Onderhanden werk',
+          def: 'Alle producten die in de lijn zitten, in stations en buffers (WIP).',
+        },
       ],
     },
     {
       id: 'eng.lines.simulation',
       gist: 'Onderhanden werk is output maal doorlooptijd (wet van Little); simuleer een gekoppelde lijn bij dure beslissingen en valideer het model eerst.',
       figure: 'eng.lines.buffer',
-      pictures: [
-        { id: 'eng.lines.simulation.little', after: 2, alt: "De wet van Little als snelle check op het voorbeeld: onderhanden werk is output maal doorlooptijd, 40 gedeeld door 112 is 0,36 uur, dicht bij de geplande 20 minuten." },
-        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Tabel: het model stopt precies 3 minuten per 2 uur, echte stops duren 30 seconden tot 20 minuten en komen in clusters." },
-      ],
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {
@@ -235,45 +589,178 @@ export default {
           why: 'Doorlooptijd = producten in de lijn / output = 60 / 120 = 0,5 uur.',
         },
       ],
-      teach: [
-        'Een spreadsheet met gemiddelde cyclustijden en beschikbaarheden geeft de capaciteit van een lijn als niks elkaar beïnvloedt. Echte lijnen beïnvloeden elkaar wel: een stop hier laat daar een station droogvallen, twee stops overlappen, één robot bedient twee stations. Gemiddelden beloven dan meer dan de lijn maakt.\n\nDiscrete-eventsimulatie speelt elk product, elke stop en elke reparatie af als gebeurtenis in de tijd, met de echte spreiding. Pakketten als Plant Simulation, FlexSim of Arena draaien maanden productie in minuten.',
-        'Simuleer als de beslissing duur is en de lijn gekoppeld: een nieuwe lijn, buffers over veel stations, gemengde varianten, robots of AGV’s (zelfrijdende karren) die stations delen. Voor één machine of een gelijkmatige stroom volstaat een spreadsheet.\n\nHet model is zo goed als de stopdata: MTBF, de gemiddelde tijd tussen storingen, en MTTR, de gemiddelde reparatietijd, per station en met spreiding. Vraag waar ze vandaan komen: machinedata van een vergelijkbare lijn, of een gok van de leverancier.',
-        'Vertrouw het model pas als het het heden nabootst (validatie). Draai het op een afgelopen maand van een vergelijkbare lijn en vergelijk met wat die lijn echt maakte; zit het er ver naast, dan kloppen de stopdata of de logica niet.\n\nDe wet van Little is de snelle check: onderhanden werk = output × doorlooptijd. Een lijn die 100 per uur maakt met 50 producten erin, heeft een doorlooptijd van een half uur. Na de eerste paar plekken geven grotere buffers vaak iets meer output en veel meer doorlooptijd.',
-        'Een nieuwe lijn start niet op zijn doel. De opstartfase (ramp-up), weken tot maanden van eerste product tot volle output, plan je als een curve met weekdoelen voor output en OEE (het deel van de ideale output dat je echt haalt). De simulatie geeft het eindpunt; de opstartcurve zegt wanneer het geld binnenkomt.\n\nGeloofwaardige vragen: “Welke stopdata hebben jullie gebruikt? Is het model gevalideerd? Waar vlakt de output af bij meer bufferplekken? Bij welk scenario gaat de lijn onderuit?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een integrator laat een simulatie zien van een nieuwe lijn met zeven stations: 112 producten per uur tegen een doel van 105. In het model stopt elk station precies 3 minuten per 2 uur. De buffers hebben elk 4 plekken, en er zitten zo’n 40 producten in de lijn.\n\nStap 1, de wet van Little: 40 / 112 = 0,36 uur, zo’n 21 minuten in de lijn. Dat ligt dicht bij de geplande 20 minuten, dus de logica lijkt in orde.',
-        ask: 'Wat check je hierna voordat je de 112 gelooft?',
-        reveal: 'De stops. Echte stops duren niet precies 3 minuten per 2 uur: sommige duren 30 seconden, andere 20 minuten, en ze komen in clusters. Vaste stops laten buffers veel beter lijken dan ze zijn.\n\nVraag om stopverdelingen uit machinedata van een vergelijkbare lijn, een nieuwe run, en een validatie van het model op een bestaande lijn. Zakt de output dan onder de 105, bespreek dan buffers of het slechtste station vóór de bestelling, niet tijdens de opstart.',
+      parts: [
+        {
+        id: 'averages',
+        title: 'Waarom gemiddelden misleiden',
+        teach: [
+          'Een spreadsheet met gemiddelde cyclustijden en beschikbaarheden geeft de capaciteit van een lijn als niks elkaar beïnvloedt. Echte lijnen beïnvloeden elkaar wel: een stop hier laat daar een station droogvallen, twee stops overlappen, één robot bedient twee stations. Gemiddelden beloven dan meer dan de lijn maakt.\n\nDiscrete-eventsimulatie speelt elk product, elke stop en elke reparatie af als gebeurtenis in de tijd, met de echte spreiding. Pakketten als Plant Simulation, FlexSim of Arena draaien maanden productie in minuten.',
+        ],
+        why: [
+          'Een stop op het ene station laat de buren droogvallen of verstoppen, en stops op verschillende stations kunnen overlappen. Gemiddelden strijken dat glad; een model dat elke gebeurtenis afspeelt laat zien wat een spreadsheet niet kan.',
+        ],
+        simpler: [
+          'Denk aan de rij bij de skilift. Valt iemand bij de ingang, dan moet iedereen erachter wachten, en de gemiddelde snelheid over de dag verbergt dat. Alleen door elke skiër te volgen zie je waar de rij vastloopt.',
+        ],
+        ask: ['r4'],
       },
+        {
+        id: 'when',
+        title: 'Wanneer simuleer je',
+        teach: [
+          'Simuleer als de beslissing duur is en de lijn gekoppeld: een nieuwe lijn, buffers over veel stations, gemengde varianten, robots of AGV’s (zelfrijdende karren) die stations delen. Voor één machine of een gelijkmatige stroom volstaat een spreadsheet.\n\nHet model is zo goed als de stopdata: MTBF, de gemiddelde tijd tussen storingen, en MTTR, de gemiddelde reparatietijd, per station en met spreiding. Vraag waar ze vandaan komen: machinedata van een vergelijkbare lijn, of een gok van de leverancier.',
+        ],
+        why: [
+          'Een simulatie kost tijd en data, dus ze loont alleen waar stations elkaar beïnvloeden en de beslissing duur is. De uitkomst is zo goed als de stopdata die erin gaan, met hun spreiding.',
+        ],
+        simpler: [
+          'Denk aan het weermodel. Het loont voor de storm die over veel streken trekt, maar niemand draait het om te beslissen of de was buiten droog wordt. De moeite hoort daar waar veel dingen op elkaar werken.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'validate',
+        title: 'Valideren en controleren',
+        teach: [
+          'Vertrouw het model pas als het het heden nabootst (validatie). Draai het op een afgelopen maand van een vergelijkbare lijn en vergelijk met wat die lijn echt maakte; zit het er ver naast, dan kloppen de stopdata of de logica niet.\n\nDe wet van Little is de snelle check: onderhanden werk = output × doorlooptijd. Een lijn die 100 per uur maakt met 50 producten erin, heeft een doorlooptijd van een half uur. Na de eerste paar plekken geven grotere buffers vaak iets meer output en veel meer doorlooptijd.',
+        ],
+        why: [
+          'Een model dat een bekend verleden niet kan nabootsen, geeft geen reden om de voorspelling te vertrouwen. De wet van Little geldt voor elke stabiele lijn, dus de wet geeft een snelle check of de cijfers bij elkaar passen.',
+        ],
+        simpler: [
+          'Denk aan de navigatie-app die de route van gisteren juist moet tonen. Pas als die klopt met wat er gebeurde, geloof je het advies voor morgen. De wet van Little is de snelle som die routes ontmaskert die niet kunnen kloppen.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.simulation.little',
+            alt: 'De wet van Little als snelle check op het voorbeeld: 40 producten erin en 112 per uur eruit zijn zo’n 21 minuten in de lijn, dicht bij de geplande 20.',
+          },
+        ],
+        ask: ['r3', 'r0'],
+      },
+        {
+        id: 'ramp',
+        title: 'Opstarten',
+        teach: [
+          'Een nieuwe lijn start niet op zijn doel. De opstartfase (ramp-up), weken tot maanden van eerste product tot volle output, plan je als een curve met weekdoelen voor output en OEE (het deel van de ideale output dat je echt haalt). De simulatie geeft het eindpunt; de opstartcurve zegt wanneer het geld binnenkomt.\n\nGeloofwaardige vragen: “Welke stopdata hebben jullie gebruikt? Is het model gevalideerd? Waar vlakt de output af bij meer bufferplekken? Bij welk scenario gaat de lijn onderuit?”',
+        ],
+        why: [
+          'Een nieuwe lijn moet worden afgesteld, gerepareerd en aangeleerd voordat ze op ontwerpsnelheid draait, dus de output klimt over weken tot maanden. Een curve met weekdoelen laat zien wanneer het geld binnenkomt.',
+        ],
+        simpler: [
+          'Denk aan het orkest dat de nieuwe symfonie instudeert. De vroege repetities klinken ruw en het concert bereikt pas na weken oefenen het beste niveau. Ook nieuwe lijnen hebben tijd nodig voordat ze op volle sterkte spelen.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'check',
+        title: 'Het model van de integrator',
+        pictures: [
+          {
+            id: 'eng.lines.simulation.stops',
+            alt: 'Tabel: het model stopt precies 3 minuten per 2 uur, echte stops duren 30 seconden tot 20 minuten en komen in clusters.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een integrator laat een simulatie zien van een nieuwe lijn met zeven stations: 112 producten per uur tegen een doel van 105. In het model stopt elk station precies 3 minuten per 2 uur. De buffers hebben elk 4 plekken, en er zitten zo’n 40 producten in de lijn.\n\nStap 1, de wet van Little: met 40 producten erin en 112 per uur eruit zit een product zo’n 21 minuten in de lijn. Dat ligt dicht bij de geplande 20 minuten, dus de logica lijkt in orde.',
+          ask: 'Wat check je hierna voordat je de 112 gelooft?',
+          reveal: 'De stops. Echte stops duren niet precies 3 minuten per 2 uur: sommige duren 30 seconden, andere 20 minuten, en ze komen in clusters. Vaste stops laten buffers veel beter lijken dan ze zijn.\n\nVraag om stopverdelingen uit machinedata van een vergelijkbare lijn, een nieuwe run, en een validatie van het model op een bestaande lijn. Zakt de output dan onder de 105, bespreek dan buffers of het slechtste station vóór de bestelling, niet tijdens de opstart.',
+        },
+        ask: ['r5', 'c0', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Garbage in, garbage out: met gemiddelde stoptijden ziet elke simulatie er geweldig uit.” Ze bedoelen: de stopdata bepalen de uitkomst.',
       recall: [
         {
-          q: 'Een lijn maakt 90 producten per uur en bevat er gemiddeld 45. Wat is de doorlooptijd, in minuten?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'min',
-          why: 'Doorlooptijd = onderhanden werk / output = 45 / 90 = 0,5 uur = 30 minuten.',
+          q: 'Een team verdubbelt de buffers van een stabiele lijn. De output stijgt nauwelijks, maar het aantal producten in de lijn verdubbelt ongeveer. Wat zegt de wet van Little over de tijd die een product in de lijn zit?',
+          options: [
+            'Die blijft gelijk, want de output veranderde niet',
+            'Die verdubbelt ongeveer, want de producten in de lijn gedeeld door de output werd groter',
+            'Die halveert, want de producten hebben meer ruimte',
+            'Dat is niet te zeggen zonder simulatie',
+          ],
+          answer: 'Die verdubbelt ongeveer, want de producten in de lijn gedeeld door de output werd groter',
+          why: 'Doorlooptijd is het aantal producten in de lijn gedeeld door de output. Bij dezelfde output en twee keer zoveel producten erin verdubbelt de tijd in de lijn ongeveer.',
         },
         {
-          q: 'Een lijn maakt 120 producten per uur en de doelstelling voor de doorlooptijd is 20 minuten. Hoeveel producten mag de lijn gemiddeld bevatten?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'producten',
-          why: 'Onderhanden werk = output × doorlooptijd = 120 × 20/60 = 40 producten.',
+          q: 'Een nieuwe lijn krijgt tijdens de opstart weekdoelen voor output en voor OEE. Wat laat OEE in dat plan zien?',
+          options: [
+            'Het deel van de ideale output dat de lijn echt haalt',
+            'Het aantal stops per uur',
+            'De tijd die een station per product nodig heeft',
+            'De kosten van het gemaakte product',
+          ],
+          answer: 'Het deel van de ideale output dat de lijn echt haalt',
+          why: 'OEE is het deel van de ideale output dat echt wordt gehaald. Weekdoelen ervoor laten zien of de lijn naar de ontwerpsnelheid toe klimt.',
         },
         {
-          q: 'Wanneer loont een discrete-eventsimulatie het meest?',
-          options: ['Voor één losse machine', 'Voor een gekoppelde lijn met buffers, gedeelde robots en varianten', 'Om de takt uit de klantvraag te berekenen', 'Voor één handmatige werkbank'],
-          answer: 'Voor een gekoppelde lijn met buffers, gedeelde robots en varianten',
+          q: 'Welk van deze plannen is een discrete-eventsimulatie waard voordat de order de deur uit gaat?',
+          options: [
+            'Eén losse machine met een gelijkmatige stroom onderdelen',
+            'Een nieuwe gekoppelde lijn met gedeelde robots, buffers en gemengde varianten',
+            'De cyclustijd van één handmatige werkbank',
+            'Een taktberekening uit de klantvraag',
+          ],
+          answer: 'Een nieuwe gekoppelde lijn met gedeelde robots, buffers en gemengde varianten',
           why: 'Simulatie loont waar stops en stations elkaar beïnvloeden, en dat laten gemiddelden niet zien.',
         },
         {
-          q: 'Wat is de eerste test van een simulatiemodel?',
-          options: ['Het bootst de echte output van een lijn over een afgelopen periode na', 'Het draait snel', 'Het laat een 3D-animatie zien', 'Het haalt de doeloutput'],
-          answer: 'Het bootst de echte output van een lijn over een afgelopen periode na',
+          q: 'Voordat je op een simulatiemodel van een nieuwe lijn vertrouwt, welke eerste test moet het halen?',
+          options: [
+            'Het bootst de echte output van een vergelijkbare lijn over een afgelopen periode na',
+            'Het draait de hele lijn snel op een gewone laptop',
+            'Het toont de lijn als animatie in drie dimensies',
+            'Het haalt de doeloutput in de eerste run',
+          ],
+          answer: 'Het bootst de echte output van een vergelijkbare lijn over een afgelopen periode na',
           why: 'Een model dat niet kan nabootsen wat er gebeurd is, kun je niet vertrouwen voor wat er gaat gebeuren.',
+        },
+        {
+          q: 'Een spreadsheet met gemiddelde cyclustijden en beschikbaarheden zegt dat een gekoppelde lijn 100 per uur maakt. Waarom maakt de echte lijn vaak minder?',
+          options: [
+            'Spreadsheets ronden cyclustijden naar boven af',
+            'Operators gaan langzamer werken zodra er een model is',
+            'Beschikbaarheden kun je niet in een spreadsheet zetten',
+            'Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen en overlappen',
+          ],
+          answer: 'Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen en overlappen',
+          why: 'Echte stops laten naburige stations droogvallen of verstoppen en kunnen overlappen. Gemiddelden strijken dat glad, dus ze beloven meer dan de lijn maakt.',
+        },
+        {
+          q: 'Een model krijgt stopdata per station. Welk station stopt vaak maar is snel weer aan het werk?',
+          options: [
+            'Lange tijd tussen storingen en lange reparatietijd',
+            'Lange tijd tussen storingen en korte reparatietijd',
+            'Korte tijd tussen storingen en korte reparatietijd',
+            'Korte tijd tussen storingen en lange reparatietijd',
+          ],
+          answer: 'Korte tijd tussen storingen en korte reparatietijd',
+          why: 'Vaak betekent een korte MTBF, de tijd tussen storingen. Snel hersteld betekent een korte MTTR, de reparatietijd.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om een simulatie te vertrouwen op volgorde.',
+          kind: 'order',
+          items: [
+            'Stopdata per station verzamelen, met hun spreiding',
+            'Het model draaien op een afgelopen maand van een vergelijkbare lijn',
+            'De output vergelijken met wat die lijn echt maakte',
+            'Het model gebruiken om buffers en scenario’s te testen',
+          ],
+          why: 'Eerst de data, dan het model draaien op een bekend verleden en vergelijken met wat er echt gebeurde. Alleen een model dat die toets haalt, gebruik je om te voorspellen.',
+        },
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Discrete-eventsimulatie', 'Een model dat elk product, elke stop en reparatie afspeelt'],
+            ['MTBF', 'De gemiddelde draaitijd tussen twee stops'],
+            ['MTTR', 'De gemiddelde duur van een stop'],
+            ['Wet van Little', 'Onderhanden werk is output maal doorlooptijd'],
+          ],
+          why: 'Een simulatie speelt gebeurtenissen af, MTBF en MTTR beschrijven de stops die ze nodig heeft, en de wet van Little is de snelle check op het resultaat.',
         },
       ],
       situation: {
@@ -288,17 +775,29 @@ export default {
       },
       sayIt: 'Leg een operationeel directeur in 60 seconden uit wat een lijnsimulatie wel en niet kan vertellen.',
       terms: [
-        { term: 'Discrete-eventsimulatie', def: 'Een computermodel dat elk product, elke stop en elke reparatie als gebeurtenis in de tijd afspeelt, om de output van een lijn te voorspellen.' },
-        { term: 'MTBF', def: 'Mean time between failures: de gemiddelde draaitijd tussen twee stops.' },
-        { term: 'MTTR', def: 'Mean time to repair: de gemiddelde duur van een stop.' },
-        { term: 'Wet van Little', def: 'Onderhanden werk = output × doorlooptijd; geldt voor elke stabiele lijn of wachtrij.' },
+        {
+          term: 'Discrete-eventsimulatie',
+          def: 'Een computermodel dat elk product, elke stop en elke reparatie als gebeurtenis in de tijd afspeelt, om de output van een lijn te voorspellen.',
+        },
+        {
+          term: 'MTBF',
+          def: 'Mean time between failures: de gemiddelde draaitijd tussen twee stops.',
+        },
+        {
+          term: 'MTTR',
+          def: 'Mean time to repair: de gemiddelde duur van een stop.',
+        },
+        {
+          term: 'Wet van Little',
+          def: 'Onderhanden werk = output × doorlooptijd; geldt voor elke stabiele lijn of wachtrij.',
+        },
       ],
     },
     {
       id: 'eng.lines.robotbasics',
       gist: 'Een robotarm heeft meestal zes assen; het gereedschap op de pols bepaalt de klus, en elke ingeleerde positie is een positie van de TCP.',
-      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robotbasics',
       title: 'Wat een robot is: assen, grijper en teach pendant',
       pre: [
         {
@@ -308,16 +807,6 @@ export default {
           why: 'Elk draaiend gewricht is een as; met zes assen komt de arm bij een punt onder bijna elke hoek.',
         },
       ],
-      teach: [
-        'Een industriële robot is een arm op een vaste voet, vastgeschroefd aan de vloer. Zijn gewrichten draaien elk, aangedreven door een elektrische servomotor (een motor die naar een exacte positie rijdt en die vasthoudt), en elk gewricht heet een as. De meeste robots op een lijn hebben er zes: de voet draait, schouder en elleboog tillen, en drie polsassen draaien en kantelen de hand.\n\nErnaast staat de besturing (controller): een kast met de computer en de aandrijvingen die de arm bewegen.',
-        'De robot doet niks nuttigs tot er gereedschap op zijn pols zit. Voor hanteren is dat een grijper: twee of drie vingers die om het product sluiten, meestal op perslucht, of zuignappen die een plat product met vacuüm vasthouden. Voor lassen is het een lastoorts, voor lijmen een lijmpistool.\n\nDezelfde robot kan vandaag een machine beladen en morgen lassen: het gereedschap bepaalt de klus.',
-        'Een robotprogramma is een lijst posities van één punt: het tool centre point, de TCP, de werkende punt van het gereedschap. Bij een grijper is dat het punt tussen de vingers, bij een lastoorts het puntje van de draad.\n\nRaakt het gereedschap verbogen bij een botsing, dan verschuift de echte punt en zit elke positie evenveel naast. Daarom controleert een insteller (setter) de TCP na een crash.',
-        'Posities leer je in met de teach pendant: een zware tablet aan een kabel met toetsen of een joystick, een noodstop en achterop een vrijgaveknop. De robot beweegt alleen zolang je die knop in de middelste stand houdt; laat je los of knijp je hard, dan stopt hij.\n\nIn de gewone handbediening, op gereduceerde snelheid, beweegt het gereedschap hooguit 250 mm per seconde. In automatisch bedrijf, met niemand in de cel, draait de robot op volle snelheid.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnorm voor robots, ISO 10218-1.\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
-      },
       said: 'Wat instellers zeggen: “Pak de pendant en corrigeer punt 20 even, sinds de crash zit de TCP er een paar millimeter naast.” Corrigeren (touch up) betekent een ingeleerde positie bijstellen.',
       recall: [
         {
@@ -329,7 +818,12 @@ export default {
         },
         {
           q: 'Wat is het tool centre point (TCP)?',
-          options: ['De werkende punt van het gereedschap, het punt dat het programma positioneert', 'Het midden van de robotvoet', 'De besturingskast', 'De noodstop op de pendant'],
+          options: [
+            'De werkende punt van het gereedschap, het punt dat het programma positioneert',
+            'Het midden van de robotvoet',
+            'De besturingskast',
+            'De noodstop op de pendant',
+          ],
           answer: 'De werkende punt van het gereedschap, het punt dat het programma positioneert',
           why: 'Elke ingeleerde positie is een positie van de TCP.',
         },
@@ -358,18 +852,43 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit wat assen, een grijper, de TCP en de teach pendant zijn.',
       terms: [
-        { term: 'As', def: 'Eén draaiend gewricht van een robot; de meeste industriële robots hebben er zes.' },
-        { term: 'Grijper', def: 'De hand op de robotpols die het product vasthoudt: vingers of zuignappen.' },
-        { term: 'TCP', def: 'Tool centre point: de werkende punt van het gereedschap, waarvan de posities samen het robotprogramma vormen.' },
-        { term: 'Teach pendant', def: 'De handtablet aan een kabel waarmee je de robot beweegt en posities inleert.' },
-        { term: 'Vrijgaveknop', def: 'Een knop met drie standen op de pendant; de robot beweegt alleen als je hem in het midden houdt.' },
+        {
+          term: 'As',
+          def: 'Eén draaiend gewricht van een robot; de meeste industriële robots hebben er zes.',
+        },
+        {
+          term: 'Grijper',
+          def: 'De hand op de robotpols die het product vasthoudt: vingers of zuignappen.',
+        },
+        {
+          term: 'TCP',
+          def: 'Tool centre point: de werkende punt van het gereedschap, waarvan de posities samen het robotprogramma vormen.',
+        },
+        {
+          term: 'Teach pendant',
+          def: 'De handtablet aan een kabel waarmee je de robot beweegt en posities inleert.',
+        },
+        {
+          term: 'Vrijgaveknop',
+          def: 'Een knop met drie standen op de pendant; de robot beweegt alleen als je hem in het midden houdt.',
+        },
       ],
+      teach: [
+        'Een industriële robot is een arm op een vaste voet, vastgeschroefd aan de vloer. Zijn gewrichten draaien elk, aangedreven door een elektrische servomotor (een motor die naar een exacte positie rijdt en die vasthoudt), en elk gewricht heet een as. De meeste robots op een lijn hebben er zes: de voet draait, schouder en elleboog tillen, en drie polsassen draaien en kantelen de hand.\n\nErnaast staat de besturing (controller): een kast met de computer en de aandrijvingen die de arm bewegen.',
+        'De robot doet niks nuttigs tot er gereedschap op zijn pols zit. Voor hanteren is dat een grijper: twee of drie vingers die om het product sluiten, meestal op perslucht, of zuignappen die een plat product met vacuüm vasthouden. Voor lassen is het een lastoorts, voor lijmen een lijmpistool.\n\nDezelfde robot kan vandaag een machine beladen en morgen lassen: het gereedschap bepaalt de klus.',
+        'Een robotprogramma is een lijst posities van één punt: het tool centre point, de TCP, de werkende punt van het gereedschap. Bij een grijper is dat het punt tussen de vingers, bij een lastoorts het puntje van de draad.\n\nRaakt het gereedschap verbogen bij een botsing, dan verschuift de echte punt en zit elke positie evenveel naast. Daarom controleert een insteller (setter) de TCP na een crash.',
+        'Posities leer je in met de teach pendant: een zware tablet aan een kabel met toetsen of een joystick, een noodstop en achterop een vrijgaveknop. De robot beweegt alleen zolang je die knop in de middelste stand houdt; laat je los of knijp je hard, dan stopt hij.\n\nIn de gewone handbediening, op gereduceerde snelheid, beweegt het gereedschap hooguit 250 mm per seconde. In automatisch bedrijf, met niemand in de cel, draait de robot op volle snelheid.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnorm voor robots, ISO 10218-1.\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
+      },
     },
     {
       id: 'eng.lines.robots',
       gist: 'Payload is grijper plus product, de echte cyclus is langer dan de bewegingstijd in de datasheet, en ook een cobot vraagt een risicobeoordeling.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robots',
       title: 'Robots: types, bereik en veiligheid',
       pre: [
         {
@@ -379,17 +898,6 @@ export default {
           why: 'De payload is inclusief grijper; een last waarvan het gewicht verder van de pols zit, verlaagt wat de robot kan dragen.',
         },
       ],
-      teach: [
-        'Een knikarmrobot heeft zes assen: zes gewrichten die elk draaien, zoals een mensenarm met schouder, elleboog en pols. Hij komt bij bijna elk punt onder elke hoek binnen zijn bereik, meestal 0,7 tot 3 meter, en tilt van een paar kilo tot meer dan een ton.\n\nTypische klussen: lassen, palletiseren (dozen op een pallet stapelen) en machinebelading: een machine vullen en leeghalen.',
-        'Een SCARA-robot heeft vier assen en beweegt heel snel in een horizontaal vlak, als een arm die boven een tafel zwaait, met één op-en-neer beweging aan het eind: kleine onderdelen oppakken en neerzetten, of schroeven. Een deltarobot hangt boven een band aan drie dunne armen en pakt lichte producten, zoals koekjes, razendsnel.\n\nEen cobot, een collaboratieve robot, is gemaakt om naast mensen te werken: hij begrenst kracht en snelheid en stopt bij aanraking. De meeste tillen 3 tot 20 kg, een paar zo’n 30 kg.',
-        'Payload is alles wat aan de flens hangt, de ronde montageplaat aan het eind van de pols: de grijper, ook wel end-of-arm tooling, plus het product. Dat getal geldt voor gewicht dicht bij de flens. Het payloaddiagram in de datasheet (het technische blad van de fabrikant) laat zien hoe het toegestane gewicht daalt als de last verder naar buiten zit.\n\nEen grijper van 4 kg op een robot van 10 kg laat hooguit 6 kg over voor het product, en minder als het uit het midden hangt.',
-        'Snelheden in de datasheet zijn topwaarden. Een echte cyclus heeft ook optrekken en afremmen, een langzame laatste nadering om precies te plaatsen, meestal 0,2 tot 0,5 seconde voor elke keer dat de grijper opent of sluit, en wachten op de machine of de band.\n\nOp de vloer hoor je het: een snelle zwiep, een pauze tijdens het plaatsen, de klik van de grijper. Zegt een engineer dat de robot “op de deur wacht”, dan bepaalt de machine het tempo, niet de robot.',
-        'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
-      },
       said: 'Wat engineers zeggen: “Op papier kan die robot het, maar met die grijper zit je op de rand van de payloadcurve.” De payloadcurve laat zien hoeveel gewicht mag op elke afstand van de pols.',
       recall: [
         {
@@ -407,13 +915,23 @@ export default {
         },
         {
           q: 'Er wordt een cobot (een robot die gemaakt is om naast mensen te werken) ingezet. Wat is dan nog steeds nodig?',
-          options: ['Niks, cobots zijn per definitie veilig', 'Een volledig hek eromheen', 'Een risicobeoordeling van de hele toepassing', 'Een tweede operator die meekijkt'],
+          options: [
+            'Niks, cobots zijn per definitie veilig',
+            'Een volledig hek eromheen',
+            'Een risicobeoordeling van de hele toepassing',
+            'Een tweede operator die meekijkt',
+          ],
           answer: 'Een risicobeoordeling van de hele toepassing',
           why: 'Veiligheid hangt af van het gereedschap, het product, de snelheden en de taak, niet alleen van de robot.',
         },
         {
           q: 'Waarom is een echte robotcyclus meestal langer dan de bewegingstijd in de datasheet?',
-          options: ['Robots worden langzamer met de jaren', 'Grijperacties, precies plaatsen en wachten kosten tijd', 'De datasheet rekent met een zwaarder product', 'Robots draaien maar op halve snelheid'],
+          options: [
+            'Robots worden langzamer met de jaren',
+            'Grijperacties, precies plaatsen en wachten kosten tijd',
+            'De datasheet rekent met een zwaarder product',
+            'Robots draaien maar op halve snelheid',
+          ],
           answer: 'Grijperacties, precies plaatsen en wachten kosten tijd',
           why: 'Bewegen is maar een deel van de cyclus; grijperacties, langzaam plaatsen en wachten vullen de rest.',
         },
@@ -430,40 +948,62 @@ export default {
       },
       sayIt: 'Leg een fabrieksmanager in 60 seconden het verschil uit tussen een industriële robot en een cobot, en wanneer welke past.',
       terms: [
-        { term: 'Payload', def: 'Het gewicht dat een robot aan zijn pols mag dragen, inclusief de grijper.' },
-        { term: 'Flens', def: 'De ronde montageplaat aan het eind van de robotpols, waar de grijper op vastgeschroefd zit.' },
-        { term: 'End-of-arm tooling', def: 'De grijper of het gereedschap op de flens van de robot.' },
-        { term: 'SCARA-robot', def: 'Een robot met vier assen die heel snel in een horizontaal vlak beweegt, voor oppakken, neerzetten en schroeven.' },
-        { term: 'Cobot', def: 'Een robot die gemaakt is om naast mensen te werken, met grenzen aan kracht en snelheid.' },
-        { term: 'Laserscanner', def: 'Een lasersensor die de robot afremt of stopt als iemand een zone op de vloer in loopt.' },
+        {
+          term: 'Payload',
+          def: 'Het gewicht dat een robot aan zijn pols mag dragen, inclusief de grijper.',
+        },
+        {
+          term: 'Flens',
+          def: 'De ronde montageplaat aan het eind van de robotpols, waar de grijper op vastgeschroefd zit.',
+        },
+        {
+          term: 'End-of-arm tooling',
+          def: 'De grijper of het gereedschap op de flens van de robot.',
+        },
+        {
+          term: 'SCARA-robot',
+          def: 'Een robot met vier assen die heel snel in een horizontaal vlak beweegt, voor oppakken, neerzetten en schroeven.',
+        },
+        {
+          term: 'Cobot',
+          def: 'Een robot die gemaakt is om naast mensen te werken, met grenzen aan kracht en snelheid.',
+        },
+        {
+          term: 'Laserscanner',
+          def: 'Een lasersensor die de robot afremt of stopt als iemand een zone op de vloer in loopt.',
+        },
       ],
+      teach: [
+        'Een knikarmrobot heeft zes assen: zes gewrichten die elk draaien, zoals een mensenarm met schouder, elleboog en pols. Hij komt bij bijna elk punt onder elke hoek binnen zijn bereik, meestal 0,7 tot 3 meter, en tilt van een paar kilo tot meer dan een ton.\n\nTypische klussen: lassen, palletiseren (dozen op een pallet stapelen) en machinebelading: een machine vullen en leeghalen.',
+        'Een SCARA-robot heeft vier assen en beweegt heel snel in een horizontaal vlak, als een arm die boven een tafel zwaait, met één op-en-neer beweging aan het eind: kleine onderdelen oppakken en neerzetten, of schroeven. Een deltarobot hangt boven een band aan drie dunne armen en pakt lichte producten, zoals koekjes, razendsnel.\n\nEen cobot, een collaboratieve robot, is gemaakt om naast mensen te werken: hij begrenst kracht en snelheid en stopt bij aanraking. De meeste tillen 3 tot 20 kg, een paar zo’n 30 kg.',
+        'Payload is alles wat aan de flens hangt, de ronde montageplaat aan het eind van de pols: de grijper, ook wel end-of-arm tooling, plus het product. Dat getal geldt voor gewicht dicht bij de flens. Het payloaddiagram in de datasheet (het technische blad van de fabrikant) laat zien hoe het toegestane gewicht daalt als de last verder naar buiten zit.\n\nEen grijper van 4 kg op een robot van 10 kg laat hooguit 6 kg over voor het product, en minder als het uit het midden hangt.',
+        'Snelheden in de datasheet zijn topwaarden. Een echte cyclus heeft ook optrekken en afremmen, een langzame laatste nadering om precies te plaatsen, meestal 0,2 tot 0,5 seconde voor elke keer dat de grijper opent of sluit, en wachten op de machine of de band.\n\nOp de vloer hoor je het: een snelle zwiep, een pauze tijdens het plaatsen, de klik van de grijper. Zegt een engineer dat de robot “op de deur wacht”, dan bepaalt de machine het tempo, niet de robot.',
+        'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
+      },
     },
     {
       id: 'eng.lines.robotcell',
       gist: 'De machine bepaalt meestal het tempo van een robotcel, en de veiligheidsafstand van een lichtscherm hangt af van de gemeten stoptijd.',
-      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robotcell',
       title: 'Een robotcel ontwerpen: cyclus, aanvoer en veiligheidsafstand',
       pre: [
         {
           q: 'Een lichtscherm stopt een robot als een hand de stralen onderbreekt. Waarom kun je het niet vlak bij het gevaarlijke punt hangen?',
-          options: ['De robot heeft tijd nodig om te stoppen, en de hand beweegt intussen door', 'Lichtschermen werken niet dicht bij metaal', 'Het hek zou dan hoger moeten', 'Lichtschermen zijn bij robots niet toegestaan'],
+          options: [
+            'De robot heeft tijd nodig om te stoppen, en de hand beweegt intussen door',
+            'Lichtschermen werken niet dicht bij metaal',
+            'Het hek zou dan hoger moeten',
+            'Lichtschermen zijn bij robots niet toegestaan',
+          ],
           answer: 'De robot heeft tijd nodig om te stoppen, en de hand beweegt intussen door',
           why: 'De afstand moet zo groot zijn dat de robot stilstaat voordat de hand er is.',
         },
       ],
-      teach: [
-        'Een cel ontwerp je rond zijn cyclus. Zet elke beweging op een rij: pakken, verplaatsen, neerzetten, grijper open en dicht, wachten op de machinedeur. Meestal bepaalt de machine het tempo, niet de robot. De vraag is dus hoe lang de machine stilstaat terwijl de robot wisselt.\n\nEen dubbele grijper, twee grijpers op één pols, haalt het klare product eruit en zet het nieuwe erin in één bezoek. Dat kan de stilstand van de machine flink verkorten.',
-        'De aanvoer van onderdelen is vaak lastiger dan de robot. De robot moet elk onderdeel op een bekende plek vinden: in trays of laden, op een band met een stopper, of uit een trilpot die kleine onderdelen in één stand schudt. Losse onderdelen in een bak vragen een camera, en die kost tijd en geld.\n\nDe grijper ontwerp je per product: vingervorm, grijpkracht, een sensor die bevestigt dat hij het product vasthoudt. Vraag hoeveel vingersets het assortiment nodig heeft.',
-        'Afscherming vraagt een veiligheidsafstand. Wie door een lichtscherm reikt, beweegt door terwijl het systeem reageert en de robot remt. ISO 13855 geeft het minimum: S = K × T + C.\n\nT is de totale stoptijd in seconden, van straal onderbroken tot robot stil, gemeten. K is de naderingssnelheid van een hand: 2.000 mm per seconde. C is een toeslag voor vingers die erdoor reiken: 8 × (d − 14) mm, met d de resolutie: het kleinste voorwerp dat het scherm altijd ziet (deze C geldt tot 40 mm).',
-        'Komt S boven de 500 mm uit, reken dan opnieuw met K = 1.600 mm per seconde, maar nooit onder de 500 mm. Een scherm van 14 mm heeft C = 0; een scherm van 30 mm telt 128 mm op.\n\nDe stoptijd groeit met snelheid en payload, dus meet hem op de echte robot met de echte grijper. Robotbesturingen hebben ook veilige zones (safety-rated zones): grenzen voor waar de arm mag komen, bewaakt door gecertificeerde veiligheidssoftware, zodat de cel kleiner kan.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een robot belaadt en ontlaadt een draaibank met een cyclus van 40 seconden. Met een enkele grijper opent de robot de deur, haalt het klare product eruit, zet het op de afvoer, pakt een ruw stuk en legt het in. De draaibank staat elke keer 20 seconden stil: samen 60 seconden, dus de cel maakt 3.600 / 60 = 60 stuks per uur.\n\nMet een dubbele grijper komt de robot aan met een ruw stuk in de hand, wisselt in één bezoek, en staat de draaibank 8 seconden stil.',
-        ask: 'Wat is de nieuwe cyclus, en de output per uur?',
-        reveal: '40 + 8 = 48 seconden per stuk, dus 3.600 / 48 = 75 stuks per uur: 25% meer uit dezelfde draaibank.\n\nDe robot doet de afvoer en het volgende ruwe stuk nu terwijl de draaibank draait, dus check of die bewegingen in de 40 seconden passen. Check daarna de payload: twee grijpers plus een product aan de flens wegen meer dan één grijper.',
-      },
       said: 'Wat engineers zeggen: “De robot wacht op de deur, dus een snellere robot levert niks op. Zet er een dubbele grijper op.” Een dubbele grijper wisselt de producten in één bezoek.',
       recall: [
         {
@@ -482,7 +1022,12 @@ export default {
         },
         {
           q: 'Waarom moet je de stoptijd T op de echte cel meten?',
-          options: ['Hij groeit met de snelheid en payload van de robot, inclusief grijper', 'Datasheetwaarden zijn altijd 50% te kort', 'De norm verbiedt datasheetwaarden', 'Lichtschermen worden met de jaren trager'],
+          options: [
+            'Hij groeit met de snelheid en payload van de robot, inclusief grijper',
+            'Datasheetwaarden zijn altijd 50% te kort',
+            'De norm verbiedt datasheetwaarden',
+            'Lichtschermen worden met de jaren trager',
+          ],
           answer: 'Hij groeit met de snelheid en payload van de robot, inclusief grijper',
           why: 'Een zwaardere, snellere arm heeft langer nodig om te remmen, dus de echte opstelling bepaalt T.',
         },
@@ -505,42 +1050,58 @@ export default {
       },
       sayIt: 'Leg een fabrieksmanager in 60 seconden uit waarom de robot vaak niet het tempo van een robotcel bepaalt.',
       terms: [
-        { term: 'Dubbele grijper', def: 'Twee grijpers op één pols, zodat de robot in één bezoek het klare product eruit haalt en een nieuw erin legt.' },
-        { term: 'Trilpot', def: 'Een pot die kleine onderdelen langs een spiraalbaan omhoog schudt, zodat ze er in één stand uitkomen.' },
-        { term: 'Lichtscherm', def: 'Een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt.' },
-        { term: 'Veiligheidsafstand', def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C.' },
-        { term: 'Stoptijd', def: 'De tijd van het aanspreken van een beveiliging tot de robot stilstaat.' },
+        {
+          term: 'Dubbele grijper',
+          def: 'Twee grijpers op één pols, zodat de robot in één bezoek het klare product eruit haalt en een nieuw erin legt.',
+        },
+        {
+          term: 'Trilpot',
+          def: 'Een pot die kleine onderdelen langs een spiraalbaan omhoog schudt, zodat ze er in één stand uitkomen.',
+        },
+        {
+          term: 'Lichtscherm',
+          def: 'Een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt.',
+        },
+        {
+          term: 'Veiligheidsafstand',
+          def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C.',
+        },
+        {
+          term: 'Stoptijd',
+          def: 'De tijd van het aanspreken van een beveiliging tot de robot stilstaat.',
+        },
       ],
+      teach: [
+        'Een cel ontwerp je rond zijn cyclus. Zet elke beweging op een rij: pakken, verplaatsen, neerzetten, grijper open en dicht, wachten op de machinedeur. Meestal bepaalt de machine het tempo, niet de robot. De vraag is dus hoe lang de machine stilstaat terwijl de robot wisselt.\n\nEen dubbele grijper, twee grijpers op één pols, haalt het klare product eruit en zet het nieuwe erin in één bezoek. Dat kan de stilstand van de machine flink verkorten.',
+        'De aanvoer van onderdelen is vaak lastiger dan de robot. De robot moet elk onderdeel op een bekende plek vinden: in trays of laden, op een band met een stopper, of uit een trilpot die kleine onderdelen in één stand schudt. Losse onderdelen in een bak vragen een camera, en die kost tijd en geld.\n\nDe grijper ontwerp je per product: vingervorm, grijpkracht, een sensor die bevestigt dat hij het product vasthoudt. Vraag hoeveel vingersets het assortiment nodig heeft.',
+        'Afscherming vraagt een veiligheidsafstand. Wie door een lichtscherm reikt, beweegt door terwijl het systeem reageert en de robot remt. ISO 13855 geeft het minimum: S = K × T + C.\n\nT is de totale stoptijd in seconden, van straal onderbroken tot robot stil, gemeten. K is de naderingssnelheid van een hand: 2.000 mm per seconde. C is een toeslag voor vingers die erdoor reiken: 8 × (d − 14) mm, met d de resolutie: het kleinste voorwerp dat het scherm altijd ziet (deze C geldt tot 40 mm).',
+        'Komt S boven de 500 mm uit, reken dan opnieuw met K = 1.600 mm per seconde, maar nooit onder de 500 mm. Een scherm van 14 mm heeft C = 0; een scherm van 30 mm telt 128 mm op.\n\nDe stoptijd groeit met snelheid en payload, dus meet hem op de echte robot met de echte grijper. Robotbesturingen hebben ook veilige zones (safety-rated zones): grenzen voor waar de arm mag komen, bewaakt door gecertificeerde veiligheidssoftware, zodat de cel kleiner kan.',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een robot belaadt en ontlaadt een draaibank met een cyclus van 40 seconden. Met een enkele grijper opent de robot de deur, haalt het klare product eruit, zet het op de afvoer, pakt een ruw stuk en legt het in. De draaibank staat elke keer 20 seconden stil: samen 60 seconden, dus de cel maakt 3.600 / 60 = 60 stuks per uur.\n\nMet een dubbele grijper komt de robot aan met een ruw stuk in de hand, wisselt in één bezoek, en staat de draaibank 8 seconden stil.',
+        ask: 'Wat is de nieuwe cyclus, en de output per uur?',
+        reveal: '40 + 8 = 48 seconden per stuk, dus 3.600 / 48 = 75 stuks per uur: 25% meer uit dezelfde draaibank.\n\nDe robot doet de afvoer en het volgende ruwe stuk nu terwijl de draaibank draait, dus check of die bewegingen in de 40 seconden passen. Check daarna de payload: twee grijpers plus een product aan de flens wegen meer dan één grijper.',
+      },
     },
     {
       id: 'eng.lines.vision',
       gist: 'Geloof een bin-picking-demo pas met pakpercentage en cyclus op je eigen onderdelen, en reken de cyclus van een cobot op de toegestane snelheid.',
       figure: 'eng.lines.robotcell',
-      pictures: [
-        { id: 'eng.lines.vision.modes', after: 2, alt: "De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing." },
-        { id: 'eng.lines.vision.takt', after: 'example', alt: "De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14." },
-      ],
       title: 'Vision, offline programmeren en wanneer een cobot past',
       pre: [
         {
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
-          options: ['De kracht en druk die hij bij een botsing op een mens mag uitoefenen', 'De lengte van zijn kabel', 'De snelheid van de band', 'De grootte van de teach pendant'],
+          options: [
+            'De kracht en druk die hij bij een botsing op een mens mag uitoefenen',
+            'De lengte van zijn kabel',
+            'De snelheid van de band',
+            'De grootte van de teach pendant',
+          ],
           answer: 'De kracht en druk die hij bij een botsing op een mens mag uitoefenen',
           why: 'Contact mag alleen onder grenzen per lichaamsdeel blijven, en dat betekent meestal langzaam bewegen.',
         },
       ],
-      teach: [
-        'Met vision kan een robot onderdelen hanteren die niet op een vaste plek liggen. Een 2D-camera boven een band vindt platte producten en vertelt de robot waar hij moet pakken, ook terwijl de band loopt. 3D-vision kijkt in een bak met losse onderdelen en pakt er een: bin picking.\n\nBin picking klinkt als het einde van alle aanvoerproblemen, maar onderdelen haken in elkaar, liggen in hoeken of verstoppen zich. Vraag naar het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste.',
-        'Offline programmeren betekent het robotprogramma schrijven en testen in een 3D-model van de cel op een pc, met software als ABB RobotStudio of FANUC ROBOGUIDE, terwijl de echte cel doorproduceert. Je checkt bereik, botsingen en cyclustijd voordat er iets gebouwd is.\n\nDe echte cel wijkt altijd iets af van het model, dus de insteller corrigeert ter plekke nog een paar sleutelpunten. Goed gedaan scheelt het veel stilstand bij een nieuw product.',
-        'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, nu opgenomen in ISO 10218-2:2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
-        'Een cobot past bij lichte onderdelen, gematigde snelheid, vaak wisselende producten en werk naast een mens: schroeven, lijmen, een machine beladen in één of twee ploegen. Hij past minder bij een korte takt, zware lasten of scherp gereedschap; dan is een industriële robot met hek of scanner vaak goedkoper per stuk.\n\nGeloofwaardige vragen: “Welke collaboratieve modus gebruiken jullie? Welke snelheid stond de risicobeoordeling toe? Wat is de cyclus op die snelheid?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een inpakstation moet elke 14 seconden een doos af hebben (takt). Een integrator stelt een cobot zonder afscherming voor. Op volle snelheid duurt de beweging 6 seconden, en de rest van de cyclus (pakken, neerzetten, etiket scannen) 4 seconden.\n\nGa ervan uit dat de risicobeoordeling kracht- en vermogensbegrenzing hier alleen op halve snelheid toestaat, omdat er mensen binnen bereik langslopen.\n\nStap 1: op halve snelheid duurt de beweging 12 seconden, dus de cyclus is 12 + 4 = 16 seconden.',
-        ask: 'Haalt hij de takt, en wat stel je voor?',
-        reveal: 'Nee: 16 seconden tegen een takt van 14.\n\nTwee opties. Snelheids- en afstandsbewaking: een scanner laat de robot op volle snelheid draaien, een cyclus van 10 seconden, zolang er niemand in de buurt is, en remt hem alleen af als iemand dichtbij komt. Of een industriële robot achter een hek, als er zelden iemand hoeft te komen. Vraag hoe vaak er echt iemand de zone in loopt; dat bepaalt wat goedkoper is.',
-      },
       said: 'Wat engineers zeggen: “Een cobot is een robot met een snelheidsbegrenzer. Heb je de takt nodig, scan de zone of zet er een hek om.”',
       recall: [
         {
@@ -558,13 +1119,23 @@ export default {
         },
         {
           q: 'Wat vraag je voordat je een demo van bin picking gelooft?',
-          options: ['Het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste in de bak', 'Het merk van de camera', 'Het aantal assen van de robot', 'Of er een teach pendant bij zit'],
+          options: [
+            'Het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste in de bak',
+            'Het merk van de camera',
+            'Het aantal assen van de robot',
+            'Of er een teach pendant bij zit',
+          ],
           answer: 'Het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste in de bak',
           why: 'Demo’s gebruiken makkelijke onderdelen; verhaakte stukken en de laatste in de hoeken bepalen het echte resultaat.',
         },
         {
           q: 'Wat bespaart offline programmeren vooral?',
-          options: ['Het grootste deel van de tijd dat de echte cel stilstaat voor programmeren', 'Al het correctiewerk ter plekke', 'De risicobeoordeling', 'Het grijperontwerp'],
+          options: [
+            'Het grootste deel van de tijd dat de echte cel stilstaat voor programmeren',
+            'Al het correctiewerk ter plekke',
+            'De risicobeoordeling',
+            'Het grijperontwerp',
+          ],
           answer: 'Het grootste deel van de tijd dat de echte cel stilstaat voor programmeren',
           why: 'Het programma wordt op een pc gebouwd en getest terwijl de cel produceert; alleen het corrigeren blijft over.',
         },
@@ -581,12 +1152,51 @@ export default {
       },
       sayIt: 'Leg een operationeel manager in 60 seconden uit wanneer een cobot de goede keuze is en wanneer niet.',
       terms: [
-        { term: 'Vision', def: 'Camera’s met software die onderdelen vinden, controleren of meten, zodat een robot ook met onderdelen op wisselende plekken kan werken.' },
-        { term: 'Bin picking', def: 'Een robot die losse, willekeurig liggende onderdelen uit een bak pakt, geleid door 3D-vision.' },
-        { term: 'Offline programmeren', def: 'Een robotprogramma schrijven en testen in een 3D-model op een pc, terwijl de echte cel doorproduceert.' },
-        { term: 'Snelheids- en afstandsbewaking', def: 'Een collaboratieve modus waarin een scanner de robot afremt of stopt als een mens dichterbij komt.' },
-        { term: 'Kracht- en vermogensbegrenzing', def: 'Een collaboratieve modus waarin contact mag, maar kracht en druk onder grenzen per lichaamsdeel blijven (ISO/TS 15066).' },
+        {
+          term: 'Vision',
+          def: 'Camera’s met software die onderdelen vinden, controleren of meten, zodat een robot ook met onderdelen op wisselende plekken kan werken.',
+        },
+        {
+          term: 'Bin picking',
+          def: 'Een robot die losse, willekeurig liggende onderdelen uit een bak pakt, geleid door 3D-vision.',
+        },
+        {
+          term: 'Offline programmeren',
+          def: 'Een robotprogramma schrijven en testen in een 3D-model op een pc, terwijl de echte cel doorproduceert.',
+        },
+        {
+          term: 'Snelheids- en afstandsbewaking',
+          def: 'Een collaboratieve modus waarin een scanner de robot afremt of stopt als een mens dichterbij komt.',
+        },
+        {
+          term: 'Kracht- en vermogensbegrenzing',
+          def: 'Een collaboratieve modus waarin contact mag, maar kracht en druk onder grenzen per lichaamsdeel blijven (ISO/TS 15066).',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.vision.modes',
+          after: 2,
+          alt: 'De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing.',
+        },
+        {
+          id: 'eng.lines.vision.takt',
+          after: 'example',
+          alt: 'De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14.',
+        },
+      ],
+      teach: [
+        'Met vision kan een robot onderdelen hanteren die niet op een vaste plek liggen. Een 2D-camera boven een band vindt platte producten en vertelt de robot waar hij moet pakken, ook terwijl de band loopt. 3D-vision kijkt in een bak met losse onderdelen en pakt er een: bin picking.\n\nBin picking klinkt als het einde van alle aanvoerproblemen, maar onderdelen haken in elkaar, liggen in hoeken of verstoppen zich. Vraag naar het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste.',
+        'Offline programmeren betekent het robotprogramma schrijven en testen in een 3D-model van de cel op een pc, met software als ABB RobotStudio of FANUC ROBOGUIDE, terwijl de echte cel doorproduceert. Je checkt bereik, botsingen en cyclustijd voordat er iets gebouwd is.\n\nDe echte cel wijkt altijd iets af van het model, dus de insteller corrigeert ter plekke nog een paar sleutelpunten. Goed gedaan scheelt het veel stilstand bij een nieuw product.',
+        'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, nu opgenomen in ISO 10218-2:2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
+        'Een cobot past bij lichte onderdelen, gematigde snelheid, vaak wisselende producten en werk naast een mens: schroeven, lijmen, een machine beladen in één of twee ploegen. Hij past minder bij een korte takt, zware lasten of scherp gereedschap; dan is een industriële robot met hek of scanner vaak goedkoper per stuk.\n\nGeloofwaardige vragen: “Welke collaboratieve modus gebruiken jullie? Welke snelheid stond de risicobeoordeling toe? Wat is de cyclus op die snelheid?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een inpakstation moet elke 14 seconden een doos af hebben (takt). Een integrator stelt een cobot zonder afscherming voor. Op volle snelheid duurt de beweging 6 seconden, en de rest van de cyclus (pakken, neerzetten, etiket scannen) 4 seconden.\n\nGa ervan uit dat de risicobeoordeling kracht- en vermogensbegrenzing hier alleen op halve snelheid toestaat, omdat er mensen binnen bereik langslopen.\n\nStap 1: op halve snelheid duurt de beweging 12 seconden, dus de cyclus is 12 + 4 = 16 seconden.',
+        ask: 'Haalt hij de takt, en wat stel je voor?',
+        reveal: 'Nee: 16 seconden tegen een takt van 14.\n\nTwee opties. Snelheids- en afstandsbewaking: een scanner laat de robot op volle snelheid draaien, een cyclus van 10 seconden, zolang er niemand in de buurt is, en remt hem alleen af als iemand dichtbij komt. Of een industriële robot achter een hek, als er zelden iemand hoeft te komen. Vraag hoe vaak er echt iemand de zone in loopt; dat bepaalt wat goedkoper is.',
+      },
     },
     {
       id: 'eng.lines.errors',
@@ -597,21 +1207,16 @@ export default {
       pre: [
         {
           q: 'Een ervaren operator monteert bij één op de paar duizend producten de verkeerde beugel. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Het kan hem niks schelen', 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar', 'Hij heeft elke week training nodig', 'De lijn loopt te langzaam'],
+          options: [
+            'Het kan hem niks schelen',
+            'Twee beugels lijken bijna hetzelfde en liggen naast elkaar',
+            'Hij heeft elke week training nodig',
+            'De lijn loopt te langzaam',
+          ],
           answer: 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar',
           why: 'De meeste vergissingen komen uit de situatie: onderdelen die op elkaar lijken, onderbrekingen, onduidelijke signalen. Niet uit onverschilligheid.',
         },
       ],
-      teach: [
-        'Iedereen vergist zich: je vergeet een stap na een onderbreking, pakt het onderdeel dat er bijna hetzelfde uitziet, leest een getal verkeerd, monteert iets ondersteboven. Op een lijn die een handeling honderden keren per dag herhaalt, levert zelfs een heel kleine kans per product elke week foute producten op, geteld in ppm (parts per million, per miljoen stuks).\n\nDe vraag is dus niet “wie heeft het gedaan?” maar “hoe kon het gebeuren?”. Mensen de schuld geven zorgt dat ze fouten verstoppen; het proces aanpassen haalt ze weg.',
-        'Shigeo Shingo, de Japanse engineer die met Toyota aan zijn productiesysteem werkte, maakte onderscheid tussen de vergissing en het defect. Een vergissing is de menselijke handeling: de verkeerde beugel pakken. Een defect is het foute product dat eruit komt. Vergissingen gebeuren; defecten hoeven niet, als je de vergissing vangt voordat het product doorgaat.\n\nZijn antwoord was poka-yoke, Japans voor het vermijden van onbedoelde fouten: simpele middelen die een vergissing onmogelijk maken of meteen vangen.',
-        'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Een stop zet het proces stil: de pers gaat niet dicht, de pallet gaat niet door.\n\nEen stop is sterker, want een waarschuwing mis je in een lawaaiige hal of negeer je na het honderdste vals alarm. Gebruik een waarschuwing alleen waar een stop niet kan of de gevolgen klein zijn.',
-        'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een lijn bouwt twee versies van een kachel: één met een beugel van 6 mm, één met een beugel van 8 mm. De beugels lijken op elkaar en liggen in bakken naast elkaar. Ongeveer 1 op de 5.000 kachels krijgt de verkeerde: 1.000.000 / 5.000 = 200 ppm.\n\nOptie 1, een waarschuwing: een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer.\n\nOptie 2, pick-to-light met een stop: het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging, en houdt de pallet anders tegen. Optie 2 pakt de oorzaak aan: de verwarring tussen twee onderdelen die op elkaar lijken.',
-      },
       said: 'Wat engineers zeggen: “Niet opnieuw trainen, poka-yoke het. Als het fout kán gaan, gaat het vroeg of laat fout.”',
       recall: [
         {
@@ -623,13 +1228,23 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een vergissing en een defect?',
-          options: ['Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt', 'Ze betekenen hetzelfde', 'Een defect komt altijd door een machine', 'Een vergissing vindt alleen de klant'],
+          options: [
+            'Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt',
+            'Ze betekenen hetzelfde',
+            'Een defect komt altijd door een machine',
+            'Een vergissing vindt alleen de klant',
+          ],
           answer: 'Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt',
           why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt.',
         },
         {
           q: 'Welke van deze is de sterkste poka-yoke?',
-          options: ['Een bord boven de bak', 'Een zoemer als het verkeerde onderdeel wordt gepakt', 'Een pers die pas dichtgaat als het onderdeel goed ligt', 'Een opmerking in de werkinstructie'],
+          options: [
+            'Een bord boven de bak',
+            'Een zoemer als het verkeerde onderdeel wordt gepakt',
+            'Een pers die pas dichtgaat als het onderdeel goed ligt',
+            'Een opmerking in de werkinstructie',
+          ],
           answer: 'Een pers die pas dichtgaat als het onderdeel goed ligt',
           why: 'Die zet het proces stil; de andere waarschuwen of informeren alleen.',
         },
@@ -652,12 +1267,37 @@ export default {
       },
       sayIt: 'Leg een teamleider in 60 seconden het verschil uit tussen een vergissing en een defect, en wat poka-yoke doet.',
       terms: [
-        { term: 'Vergissing', def: 'De menselijke handeling die misgaat, zoals het verkeerde onderdeel pakken.' },
-        { term: 'Defect', def: 'Een fout product: het gevolg van een vergissing die niet is gevangen.' },
-        { term: 'Poka-yoke', def: 'Foutvrij maken: een vergissing onmogelijk maken, of hem meteen vangen en stoppen.' },
-        { term: 'Pick-to-light', def: 'Een lampje bij de goede bak laat zien welk onderdeel je pakt; een sensor checkt of de hand daar was.' },
-        { term: 'ppm', def: 'Parts per million: hoeveel producten op een miljoen fout zijn.' },
+        {
+          term: 'Vergissing',
+          def: 'De menselijke handeling die misgaat, zoals het verkeerde onderdeel pakken.',
+        },
+        {
+          term: 'Defect',
+          def: 'Een fout product: het gevolg van een vergissing die niet is gevangen.',
+        },
+        {
+          term: 'Poka-yoke',
+          def: 'Foutvrij maken: een vergissing onmogelijk maken, of hem meteen vangen en stoppen.',
+        },
+        {
+          term: 'Pick-to-light',
+          def: 'Een lampje bij de goede bak laat zien welk onderdeel je pakt; een sensor checkt of de hand daar was.',
+        },
+        {
+          term: 'ppm',
+          def: 'Parts per million: hoeveel producten op een miljoen fout zijn.',
+        },
       ],
+      teach: [
+        'Iedereen vergist zich: je vergeet een stap na een onderbreking, pakt het onderdeel dat er bijna hetzelfde uitziet, leest een getal verkeerd, monteert iets ondersteboven. Op een lijn die een handeling honderden keren per dag herhaalt, levert zelfs een heel kleine kans per product elke week foute producten op, geteld in ppm (parts per million, per miljoen stuks).\n\nDe vraag is dus niet “wie heeft het gedaan?” maar “hoe kon het gebeuren?”. Mensen de schuld geven zorgt dat ze fouten verstoppen; het proces aanpassen haalt ze weg.',
+        'Shigeo Shingo, de Japanse engineer die met Toyota aan zijn productiesysteem werkte, maakte onderscheid tussen de vergissing en het defect. Een vergissing is de menselijke handeling: de verkeerde beugel pakken. Een defect is het foute product dat eruit komt. Vergissingen gebeuren; defecten hoeven niet, als je de vergissing vangt voordat het product doorgaat.\n\nZijn antwoord was poka-yoke, Japans voor het vermijden van onbedoelde fouten: simpele middelen die een vergissing onmogelijk maken of meteen vangen.',
+        'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Een stop zet het proces stil: de pers gaat niet dicht, de pallet gaat niet door.\n\nEen stop is sterker, want een waarschuwing mis je in een lawaaiige hal of negeer je na het honderdste vals alarm. Gebruik een waarschuwing alleen waar een stop niet kan of de gevolgen klein zijn.',
+        'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een lijn bouwt twee versies van een kachel: één met een beugel van 6 mm, één met een beugel van 8 mm. De beugels lijken op elkaar en liggen in bakken naast elkaar. Ongeveer 1 op de 5.000 kachels krijgt de verkeerde: 1.000.000 / 5.000 = 200 ppm.\n\nOptie 1, een waarschuwing: een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer.\n\nOptie 2, pick-to-light met een stop: het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging, en houdt de pallet anders tegen. Optie 2 pakt de oorzaak aan: de verwarring tussen twee onderdelen die op elkaar lijken.',
+      },
     },
     {
       id: 'eng.lines.pokayoke',
@@ -673,17 +1313,6 @@ export default {
           why: 'Visuele inspectie mist een flink deel van de fouten, vooral zeldzame fouten in eentonig werk.',
         },
       ],
-      teach: [
-        'Foutvrij maken, in het Japans poka-yoke, kent twee niveaus. Voorkomen maakt de fout onmogelijk: een mal (een houder die het onderdeel op zijn plek zet) met een pen, zodat het er maar op één manier in past, of een connector (stekker) die maar op één manier in de bus gaat. Detecteren ziet de fout meteen en stopt het proces: een sensor ziet dat de clip ontbreekt en blokkeert de volgende stap.\n\nVoorkomen gaat boven detecteren; detecteren boven controleren aan het eind.',
-        'Veelgebruikte sensoren: een inductieve sensor ziet metaal op een paar millimeter zonder het aan te raken; een foto-elektrische sensor stuurt een lichtstraal en merkt het als iets die onderbreekt; een visioncamera controleert aanwezigheid, positie, kleur of een etiket.\n\nEen momentgestuurde schroefmachine controleert elke schroef: het aanhaalmoment (de draaikracht) en de hoek die hij draaide. Ze sturen allemaal een signaal naar de PLC, de kleine industriële computer die de machine aanstuurt.',
-        'De interlock maakt het af: een regel in de PLC die de volgende stap pas toelaat als alle checks OK zijn. De pers gaat pas omlaag als beide productsensoren het bevestigen; de pallet gaat pas door als alle zes schroeven OK zijn.\n\nZonder interlock is een sensor gewoon een lampje dat mensen leren negeren.',
-        'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen meestal 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
-        'Let op valse afkeur: goede producten die een check afkeurt. Een camera die 3% goede producten afkeurt, maakt operators boos, en al snel vindt iemand de overbruggingssleutel.\n\nEngineers discussiëren over hoe streng je een check afstelt: te ruim laat fouten door, te streng geeft valse afkeur. Vraag hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft; dan weet je of hij echt werkt.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nGa naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
-      },
       said: 'Wat engineers zeggen: “Zet er geen controleur bij, interlock het. Geen acht keer OK, dan gaat hij niet door.” Interlocken betekent: de machine laat het product pas los als de check OK is.',
       recall: [
         {
@@ -695,7 +1324,12 @@ export default {
         },
         {
           q: 'Welke van deze is voorkomen en niet detecteren?',
-          options: ['Een mal die het onderdeel alleen in de goede stand accepteert', 'Een camera die producten zonder etiket afkeurt', 'Een controleur aan het eind van de lijn', 'Een schroefmachine die alarm geeft bij een te laag moment'],
+          options: [
+            'Een mal die het onderdeel alleen in de goede stand accepteert',
+            'Een camera die producten zonder etiket afkeurt',
+            'Een controleur aan het eind van de lijn',
+            'Een schroefmachine die alarm geeft bij een te laag moment',
+          ],
           answer: 'Een mal die het onderdeel alleen in de goede stand accepteert',
           why: 'De fout kan helemaal niet gemaakt worden; de andere drie zien de fout pas als hij al gemaakt is.',
         },
@@ -724,43 +1358,61 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsmanager in 60 seconden uit waarom een sensor met interlock beter is dan een extra controleur.',
       terms: [
-        { term: 'Mal', def: 'Een houder die het onderdeel op zijn plek zet en vastklemt, zodat het er maar op één manier in kan.' },
-        { term: 'Inductieve sensor', def: 'Een sensor die metaal op een paar millimeter ziet zonder het aan te raken.' },
-        { term: 'Foto-elektrische sensor', def: 'Een sensor die een lichtstraal uitzendt en schakelt als iets die straal onderbreekt of terugkaatst.' },
-        { term: 'PLC', def: 'Programmable logic controller: de kleine industriële computer die de volgorde van een machine aanstuurt.' },
-        { term: 'Interlock', def: 'Een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn.' },
-        { term: 'Valse afkeur', def: 'Een goed product dat door een check wordt afgekeurd.' },
+        {
+          term: 'Mal',
+          def: 'Een houder die het onderdeel op zijn plek zet en vastklemt, zodat het er maar op één manier in kan.',
+        },
+        {
+          term: 'Inductieve sensor',
+          def: 'Een sensor die metaal op een paar millimeter ziet zonder het aan te raken.',
+        },
+        {
+          term: 'Foto-elektrische sensor',
+          def: 'Een sensor die een lichtstraal uitzendt en schakelt als iets die straal onderbreekt of terugkaatst.',
+        },
+        {
+          term: 'PLC',
+          def: 'Programmable logic controller: de kleine industriële computer die de volgorde van een machine aanstuurt.',
+        },
+        {
+          term: 'Interlock',
+          def: 'Een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn.',
+        },
+        {
+          term: 'Valse afkeur',
+          def: 'Een goed product dat door een check wordt afgekeurd.',
+        },
       ],
+      teach: [
+        'Foutvrij maken, in het Japans poka-yoke, kent twee niveaus. Voorkomen maakt de fout onmogelijk: een mal (een houder die het onderdeel op zijn plek zet) met een pen, zodat het er maar op één manier in past, of een connector (stekker) die maar op één manier in de bus gaat. Detecteren ziet de fout meteen en stopt het proces: een sensor ziet dat de clip ontbreekt en blokkeert de volgende stap.\n\nVoorkomen gaat boven detecteren; detecteren boven controleren aan het eind.',
+        'Veelgebruikte sensoren: een inductieve sensor ziet metaal op een paar millimeter zonder het aan te raken; een foto-elektrische sensor stuurt een lichtstraal en merkt het als iets die onderbreekt; een visioncamera controleert aanwezigheid, positie, kleur of een etiket.\n\nEen momentgestuurde schroefmachine controleert elke schroef: het aanhaalmoment (de draaikracht) en de hoek die hij draaide. Ze sturen allemaal een signaal naar de PLC, de kleine industriële computer die de machine aanstuurt.',
+        'De interlock maakt het af: een regel in de PLC die de volgende stap pas toelaat als alle checks OK zijn. De pers gaat pas omlaag als beide productsensoren het bevestigen; de pallet gaat pas door als alle zes schroeven OK zijn.\n\nZonder interlock is een sensor gewoon een lampje dat mensen leren negeren.',
+        'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen meestal 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
+        'Let op valse afkeur: goede producten die een check afkeurt. Een camera die 3% goede producten afkeurt, maakt operators boos, en al snel vindt iemand de overbruggingssleutel.\n\nEngineers discussiëren over hoe streng je een check afstelt: te ruim laat fouten door, te streng geeft valse afkeur. Vraag hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft; dan weet je of hij echt werkt.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nGa naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
+      },
     },
     {
       id: 'eng.lines.sensors',
       gist: 'Kies een sensor naar wat een goed en fout product fysiek onderscheidt, en valideer hem met referentiedelen voor elke faalwijze, ook het grensgeval.',
       figure: 'eng.lines.pokayoke',
-      pictures: [
-        { id: 'eng.lines.sensors.table', after: 1, alt: "Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken." },
-        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in." },
-      ],
       title: 'Sensoren kiezen en valideren voor foutvrij maken',
       pre: [
         {
           q: 'Een sensor moet controleren of er een kunststof clip op een stalen beugel zit. Welke sensor is de verkeerde keuze?',
-          options: ['Een inductieve sensor', 'Een camera', 'Een foto-elektrische sensor die de achtergrond negeert', 'Een kleine mechanische taster die de clip aanraakt'],
+          options: [
+            'Een inductieve sensor',
+            'Een camera',
+            'Een foto-elektrische sensor die de achtergrond negeert',
+            'Een kleine mechanische taster die de clip aanraakt',
+          ],
           answer: 'Een inductieve sensor',
           why: 'Een inductieve sensor ziet alleen metaal: hij ziet de stalen beugel en is blind voor de kunststof clip.',
         },
       ],
-      teach: [
-        'Begin bij het defect, niet bij de catalogus: wat is er fysiek anders aan een goed en een fout product? Metaal wel of niet, kunststof wel of niet, een hoogte, een kleur, een kracht.\n\nEen inductieve sensor ziet alleen metaal, binnen een paar millimeter; zijn opgegeven bereik geldt voor staal en zakt naar ruwweg een derde tot de helft bij aluminium, messing of koper. Een capacitieve sensor ziet ook kunststof, hout of vloeistof, zelfs door een kunststof wand, maar reageert ook op vocht en vuil.',
-        'Een foto-elektrische sensor werkt met licht. Een eenwegsysteem (through-beam), zender en ontvanger tegenover elkaar, is meestal het betrouwbaarst. Een reflectietaster (diffuse sensor) ziet licht dat het product zelf terugkaatst; met achtergrondonderdrukking negeert hij alles voorbij een ingestelde afstand, zodat een glimmende beugel achter de clip hem niet voor de gek houdt.\n\nEen camera checkt aanwezigheid, positie, kleur en codes in één beeld, maar vraagt stabiel licht en een product op een vaste plek. De verlichting bepaalt meer dan de camera.',
-        'Bij persen en schroeven registreert kracht-wegbewaking de kracht over de slag en vergelijkt de curve met vensters die zijn ingesteld op goede producten. Een ontbrekend lager, een verkeerd onderdeel of een gescheurd huis geven elk een andere curve. Schroeven gebruikt aanhaalmoment en hoek op dezelfde manier.\n\nDe pers en de schroefmachine beoordelen dan de verbinding zelf, niet alleen of er een onderdeel zit.',
-        'Een sensor is pas bewezen als hij gevalideerd is. Maak referentiedelen: goede, en één fout deel per faalwijze (failure mode: elke manier waarop het deel fout kan zijn), ook het grensgeval, zoals een clip die half is ingedrukt. Laat elk referentiedeel vaak langskomen, in verschillende standen en met de lijn in bedrijf, en leg vast dat elk fout deel wordt afgekeurd en elk goed deel goedgekeurd.\n\nPas dan gaat de check in het control plan, de lijst met controles per processtap.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Er moet een kunststof clip op een stalen beugel zitten. Het team zet een inductieve sensor op de plek van de clip. In de proef meldt hij bij elk product “aanwezig”, ook bij producten zonder clip.\n\nStap 1, waarom: de inductieve sensor ziet alleen metaal. De kunststof clip ziet hij helemaal niet; hij ziet de stalen beugel erachter, en die zit er altijd.',
-        ask: 'Welke sensor kies je, en hoe bewijs je dat hij werkt?',
-        reveal: 'Kies een sensor die de clip zelf ziet: een reflectietaster met achtergrondonderdrukking, ingesteld net vóór de beugel, of een camera als de clip ook onder de goede hoek moet zitten.\n\nValideer daarna met referentiedelen: 5 goede, 5 zonder clip en 5 met een half ingedrukte clip, elk een paar keer. Keur de check pas goed als alle 10 foute delen elke keer worden afgekeurd en de 5 goede doorgaan.',
-      },
       said: 'Wat engineers zeggen: “Die sensor controleert de clip niet, hij controleert de beugel.” Een sensor die altijd OK zegt, is de gevaarlijkste soort.',
       recall: [
         {
@@ -784,7 +1436,12 @@ export default {
         },
         {
           q: 'Met welke set referentiedelen valideer je een clipcheck goed?',
-          options: ['Alleen goede delen', 'Goede delen, delen zonder clip en delen met een half ingedrukte clip', 'Eén fout deel, één keer', 'De eerste 100 productiedelen'],
+          options: [
+            'Alleen goede delen',
+            'Goede delen, delen zonder clip en delen met een half ingedrukte clip',
+            'Eén fout deel, één keer',
+            'De eerste 100 productiedelen',
+          ],
           answer: 'Goede delen, delen zonder clip en delen met een half ingedrukte clip',
           why: 'Je moet bewijzen dat elke faalwijze, ook het grensgeval, wordt afgekeurd, en dat goede delen doorgaan.',
         },
@@ -801,20 +1458,52 @@ export default {
       },
       sayIt: 'Leg een kwaliteitsengineer in 60 seconden uit hoe je een sensor kiest voor een foutvrij-check en hoe je bewijst dat hij werkt.',
       terms: [
-        { term: 'Capacitieve sensor', def: 'Een sensor die bijna elk materiaal ziet, ook kunststof of vloeistof, doordat het een elektrisch veld verandert.' },
-        { term: 'Achtergrondonderdrukking', def: 'Een instelling van een reflectietaster die alles voorbij een ingestelde afstand negeert.' },
-        { term: 'Kracht-wegbewaking', def: 'De kracht over de slag van een pers registreren en de curve toetsen aan vensters van goede producten.' },
-        { term: 'Referentiedeel', def: 'Een bekend goed of bekend fout deel waarmee je bewijst dat een check goed goed- en afkeurt.' },
+        {
+          term: 'Capacitieve sensor',
+          def: 'Een sensor die bijna elk materiaal ziet, ook kunststof of vloeistof, doordat het een elektrisch veld verandert.',
+        },
+        {
+          term: 'Achtergrondonderdrukking',
+          def: 'Een instelling van een reflectietaster die alles voorbij een ingestelde afstand negeert.',
+        },
+        {
+          term: 'Kracht-wegbewaking',
+          def: 'De kracht over de slag van een pers registreren en de curve toetsen aan vensters van goede producten.',
+        },
+        {
+          term: 'Referentiedeel',
+          def: 'Een bekend goed of bekend fout deel waarmee je bewijst dat een check goed goed- en afkeurt.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.sensors.table',
+          after: 1,
+          alt: 'Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken.',
+        },
+        {
+          id: 'eng.lines.sensors.validate',
+          after: 'example',
+          alt: 'Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in.',
+        },
+      ],
+      teach: [
+        'Begin bij het defect, niet bij de catalogus: wat is er fysiek anders aan een goed en een fout product? Metaal wel of niet, kunststof wel of niet, een hoogte, een kleur, een kracht.\n\nEen inductieve sensor ziet alleen metaal, binnen een paar millimeter; zijn opgegeven bereik geldt voor staal en zakt naar ruwweg een derde tot de helft bij aluminium, messing of koper. Een capacitieve sensor ziet ook kunststof, hout of vloeistof, zelfs door een kunststof wand, maar reageert ook op vocht en vuil.',
+        'Een foto-elektrische sensor werkt met licht. Een eenwegsysteem (through-beam), zender en ontvanger tegenover elkaar, is meestal het betrouwbaarst. Een reflectietaster (diffuse sensor) ziet licht dat het product zelf terugkaatst; met achtergrondonderdrukking negeert hij alles voorbij een ingestelde afstand, zodat een glimmende beugel achter de clip hem niet voor de gek houdt.\n\nEen camera checkt aanwezigheid, positie, kleur en codes in één beeld, maar vraagt stabiel licht en een product op een vaste plek. De verlichting bepaalt meer dan de camera.',
+        'Bij persen en schroeven registreert kracht-wegbewaking de kracht over de slag en vergelijkt de curve met vensters die zijn ingesteld op goede producten. Een ontbrekend lager, een verkeerd onderdeel of een gescheurd huis geven elk een andere curve. Schroeven gebruikt aanhaalmoment en hoek op dezelfde manier.\n\nDe pers en de schroefmachine beoordelen dan de verbinding zelf, niet alleen of er een onderdeel zit.',
+        'Een sensor is pas bewezen als hij gevalideerd is. Maak referentiedelen: goede, en één fout deel per faalwijze (failure mode: elke manier waarop het deel fout kan zijn), ook het grensgeval, zoals een clip die half is ingedrukt. Laat elk referentiedeel vaak langskomen, in verschillende standen en met de lijn in bedrijf, en leg vast dat elk fout deel wordt afgekeurd en elk goed deel goedgekeurd.\n\nPas dan gaat de check in het control plan, de lijst met controles per processtap.',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Er moet een kunststof clip op een stalen beugel zitten. Het team zet een inductieve sensor op de plek van de clip. In de proef meldt hij bij elk product “aanwezig”, ook bij producten zonder clip.\n\nStap 1, waarom: de inductieve sensor ziet alleen metaal. De kunststof clip ziet hij helemaal niet; hij ziet de stalen beugel erachter, en die zit er altijd.',
+        ask: 'Welke sensor kies je, en hoe bewijs je dat hij werkt?',
+        reveal: 'Kies een sensor die de clip zelf ziet: een reflectietaster met achtergrondonderdrukking, ingesteld net vóór de beugel, of een camera als de clip ook onder de goede hoek moet zitten.\n\nValideer daarna met referentiedelen: 5 goede, 5 zonder clip en 5 met een half ingedrukte clip, elk een paar keer. Keur de check pas goed als alle 10 foute delen elke keer worden afgekeurd en de 5 goede doorgaan.',
+      },
     },
     {
       id: 'eng.lines.detection',
       gist: 'Escapes zijn gemaakte fouten maal het deel dat gemist wordt; een red rabbit bewijst elke dienst dat een check nog werkt.',
       figure: 'eng.lines.pokayoke',
-      pictures: [
-        { id: 'eng.lines.detection.order', after: 1, alt: "De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren." },
-        { id: 'eng.lines.detection.reaction', after: 3, alt: "Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren." },
-      ],
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
@@ -824,18 +1513,6 @@ export default {
           why: '0,1% glipt erdoor: 1.000 × 0,001 = 1 ppm.',
         },
       ],
-      teach: [
-        'Een fabriek heeft tientallen mogelijke vergissingen en geld voor een paar poka-yokes. De PFMEA, de procesgerichte faalwijze- en effectenanalyse, bepaalt waar. Elke faalwijze, een manier waarop de stap mis kan gaan, krijgt een score van 1 tot 10 voor ernst, optreden en detectie. Sinds het AIAG-VDA-handboek van 2019 vervangt een tabel voor actieprioriteit (hoog, middel, laag) het oude product van de drie, het RPN (risk priority number).\n\nErnst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
-        'Detectie scoor je omgekeerd: 10 betekent dat niks het vindt; lage getallen betekenen een bewezen automatische check die het product tegenhoudt. Een visuele controle door mensen scoort hoog; een gevalideerde sensor met interlock scoort laag. Voorkomen, dat de oorzaak weghaalt, verlaagt juist de score voor optreden.\n\nDe volgorde van voorkeur: maak de vergissing onmogelijk; detecteer hem op het station en stop; detecteer hem later; pas als laatste: met het oog keuren.',
-        'Meet het resultaat in escapes: fouten die de klant bereiken, in ppm. Escapes = gemaakte fouten × deel dat gemist wordt. 1.000 ppm gemaakt en 99,9% gevangen geeft 1 ppm eruit; met 85% gevangen door het oog is het 150 ppm.\n\nEen check telt alleen zolang hij werkt. Een red rabbit is een bekend fout referentiedeel, vaak rood gespoten, dat aan het begin van elke dienst door de check gaat. Keurt de check hem goed, dan is de check stuk.',
-        'Dan begint het reactieplan: stoppen, de check repareren en opnieuw verifiëren, en alles blokkeren (containment) wat sinds de laatste goede check is gemaakt, want niks daarvan is echt gecontroleerd. IATF 16949, de kwaliteitsnorm voor automotive, eist zo’n plan voor foutvrij-voorzieningen.\n\nVragen voor een kwaliteitsengineer: “Welke faalwijzen hebben een poka-yoke? Wanneer zijn ze voor het laatst geverifieerd, met welk resultaat? Hoe vaak worden ze overbrugd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een inpersstation controleert met kracht-wegbewaking of een lager helemaal op zijn plek zit. Aan het begin van elke dienst van 8 uur gaat er een red rabbit door, een deel zonder lager. De lijn maakt 60 delen per uur.\n\nBij de check van 14:00 keurt het station de red rabbit goed. De check van 06:00 was in orde.\n\nStap 1: elk deel sinds 06:00 is verdacht: 8 uur × 60 = 480 delen.',
-        ask: 'Wat doe je met die delen, en met de check?',
-        reveal: 'Zet de 480 delen in quarantaine, ook wat al in het magazijn staat of onderweg is naar de klant, en controleer ze op een andere manier, bijvoorbeeld door de inpersdiepte te meten. Repareer de bewaking, laat de red rabbit opnieuw langskomen en geef het station pas vrij als die wordt afgekeurd. Zoek daarna uit waarom hij faalde.\n\nVraag bij een veiligheidskritisch kenmerk of één keer per dienst vaak genoeg is: het interval van de check is ook de omvang van elke terugroepactie.',
-      },
       said: 'Wat kwaliteitsengineers zeggen: “Is de red rabbit vanochtend gelopen?” Weet niemand het, dan controleert de poka-yoke misschien helemaal niks.',
       recall: [
         {
@@ -860,7 +1537,12 @@ export default {
         },
         {
           q: 'Wat is een red rabbit?',
-          options: ['Een bekend fout deel waarmee je bewijst dat een check nog afkeurt', 'Een robot die te snel draait', 'Een deel uit de opstartfase', 'Een fout die de klant vond'],
+          options: [
+            'Een bekend fout deel waarmee je bewijst dat een check nog afkeurt',
+            'Een robot die te snel draait',
+            'Een deel uit de opstartfase',
+            'Een fout die de klant vond',
+          ],
           answer: 'Een bekend fout deel waarmee je bewijst dat een check nog afkeurt',
           why: 'Hij gaat elke dienst door de check; keurt die hem goed, dan is de check stuk.',
         },
@@ -877,21 +1559,56 @@ export default {
       },
       sayIt: 'Leg een fabrieksmanager in 60 seconden uit waarom een poka-yoke elke dienst geverifieerd moet worden, en wat er gebeurt als hij faalt.',
       terms: [
-        { term: 'PFMEA', def: 'Procesgerichte faalwijze- en effectenanalyse: per processtap scoren wat er mis kan gaan, om te bepalen waar je ingrijpt.' },
-        { term: 'Actieprioriteit', def: 'De AIAG-VDA-tabel die ernst, optreden en detectie omzet in een hoge, middelste of lage prioriteit.' },
-        { term: 'Escape', def: 'Een fout die langs elke check glipt en bij de klant terechtkomt.' },
-        { term: 'Red rabbit', def: 'Een bekend fout deel, vaak rood gespoten, dat elke dienst door een check gaat om te bewijzen dat die nog afkeurt.' },
-        { term: 'Reactieplan', def: 'Wat je doet als een check faalt: stoppen, repareren, verifiëren en alles blokkeren sinds de laatste goede check.' },
+        {
+          term: 'PFMEA',
+          def: 'Procesgerichte faalwijze- en effectenanalyse: per processtap scoren wat er mis kan gaan, om te bepalen waar je ingrijpt.',
+        },
+        {
+          term: 'Actieprioriteit',
+          def: 'De AIAG-VDA-tabel die ernst, optreden en detectie omzet in een hoge, middelste of lage prioriteit.',
+        },
+        {
+          term: 'Escape',
+          def: 'Een fout die langs elke check glipt en bij de klant terechtkomt.',
+        },
+        {
+          term: 'Red rabbit',
+          def: 'Een bekend fout deel, vaak rood gespoten, dat elke dienst door een check gaat om te bewijzen dat die nog afkeurt.',
+        },
+        {
+          term: 'Reactieplan',
+          def: 'Wat je doet als een check faalt: stoppen, repareren, verifiëren en alles blokkeren sinds de laatste goede check.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.detection.order',
+          after: 1,
+          alt: 'De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren.',
+        },
+        {
+          id: 'eng.lines.detection.reaction',
+          after: 3,
+          alt: 'Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren.',
+        },
+      ],
+      teach: [
+        'Een fabriek heeft tientallen mogelijke vergissingen en geld voor een paar poka-yokes. De PFMEA, de procesgerichte faalwijze- en effectenanalyse, bepaalt waar. Elke faalwijze, een manier waarop de stap mis kan gaan, krijgt een score van 1 tot 10 voor ernst, optreden en detectie. Sinds het AIAG-VDA-handboek van 2019 vervangt een tabel voor actieprioriteit (hoog, middel, laag) het oude product van de drie, het RPN (risk priority number).\n\nErnst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
+        'Detectie scoor je omgekeerd: 10 betekent dat niks het vindt; lage getallen betekenen een bewezen automatische check die het product tegenhoudt. Een visuele controle door mensen scoort hoog; een gevalideerde sensor met interlock scoort laag. Voorkomen, dat de oorzaak weghaalt, verlaagt juist de score voor optreden.\n\nDe volgorde van voorkeur: maak de vergissing onmogelijk; detecteer hem op het station en stop; detecteer hem later; pas als laatste: met het oog keuren.',
+        'Meet het resultaat in escapes: fouten die de klant bereiken, in ppm. Escapes = gemaakte fouten × deel dat gemist wordt. 1.000 ppm gemaakt en 99,9% gevangen geeft 1 ppm eruit; met 85% gevangen door het oog is het 150 ppm.\n\nEen check telt alleen zolang hij werkt. Een red rabbit is een bekend fout referentiedeel, vaak rood gespoten, dat aan het begin van elke dienst door de check gaat. Keurt de check hem goed, dan is de check stuk.',
+        'Dan begint het reactieplan: stoppen, de check repareren en opnieuw verifiëren, en alles blokkeren (containment) wat sinds de laatste goede check is gemaakt, want niks daarvan is echt gecontroleerd. IATF 16949, de kwaliteitsnorm voor automotive, eist zo’n plan voor foutvrij-voorzieningen.\n\nVragen voor een kwaliteitsengineer: “Welke faalwijzen hebben een poka-yoke? Wanneer zijn ze voor het laatst geverifieerd, met welk resultaat? Hoe vaak worden ze overbrugd?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een inpersstation controleert met kracht-wegbewaking of een lager helemaal op zijn plek zit. Aan het begin van elke dienst van 8 uur gaat er een red rabbit door, een deel zonder lager. De lijn maakt 60 delen per uur.\n\nBij de check van 14:00 keurt het station de red rabbit goed. De check van 06:00 was in orde.\n\nStap 1: elk deel sinds 06:00 is verdacht: 8 uur × 60 = 480 delen.',
+        ask: 'Wat doe je met die delen, en met de check?',
+        reveal: 'Zet de 480 delen in quarantaine, ook wat al in het magazijn staat of onderweg is naar de klant, en controleer ze op een andere manier, bijvoorbeeld door de inpersdiepte te meten. Repareer de bewaking, laat de red rabbit opnieuw langskomen en geef het station pas vrij als die wordt afgekeurd. Zoek daarna uit waarom hij faalde.\n\nVraag bij een veiligheidskritisch kenmerk of één keer per dienst vaak genoeg is: het interval van de check is ook de omvang van elke terugroepactie.',
+      },
     },
     {
       id: 'eng.lines.variants',
       gist: 'Omstellen loopt van het laatste goede product tot het eerste goede product op volle snelheid; grotere series kosten minder omsteltijd maar meer voorraad.',
       figure: 'eng.lines.mixed',
-      pictures: [
-        { id: 'eng.lines.variants.ways', after: 1, alt: "In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten." },
-        { id: 'eng.lines.variants.batches', after: 'example', alt: "Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over." },
-      ],
       title: 'Meerdere producten op één lijn: varianten en wat ze kosten',
       pre: [
         {
@@ -901,16 +1618,6 @@ export default {
           why: 'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt.',
         },
       ],
-      teach: [
-        'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt: een andere kleur, een grotere motor, een andere stekker voor Engeland. Klanten willen die keuze.\n\nAlle varianten op één lijn bouwen scheelt vloerruimte en investering tegenover een lijn per variant. Een mixed-model lijn gaat een stap verder: die bouwt de varianten in een gemengde volgorde, product voor product.',
-        'Er zijn twee manieren om varianten te draaien. In series (batches): een tijd lang één variant, dan omschakelen naar de volgende. Of gemengd, zonder omschakelen, en dat kan alleen als de stations per variant geen andere onderdelen of instellingen nodig hebben.\n\nOmstellen is het wisselen tussen twee varianten: van het laatste goede product van de ene tot het eerste goede product van de volgende op volle snelheid. Onderdelen, gereedschap en instellingen wisselen valt er allemaal onder, en ondertussen maakt de lijn niks.',
-        'De seriegrootte is het aantal producten van één variant tussen twee keer omstellen. Grote series kosten minder omsteltijd, maar ze bouwen voorraad op, en een klant die een andere variant wil, wacht langer.\n\nDe module eng.flow gaat dieper op die afweging in; hier is genoeg om te weten dat elke keer omstellen output kost.',
-        'Varianten kosten meer dan omsteltijd. Meer verschillende onderdelen aan de lijn, meer kans dat er een verkeerde in gaat, meer werkinstructies, en stations met per variant ander werk, die je daardoor lastiger balanceert.\n\nVraag op een gemba walk drie dingen: hoeveel varianten lopen hier, hoe vaak stellen jullie om, en wat verandert er bij omstellen? Schermen met de volgende variant en bakken met kleurcodes vertellen je dat de lijn met veel varianten leeft.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten: 4 × 20 = 80 minuten zonder output. De lijn maakt 420 − 80 = 340 machines in plaats van 420, een verlies van 80 / 420 = 19%.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
-      },
       said: 'Wat operators zeggen: “Zes keer omgebouwd vandaag, daar gaat onze output.” Ombouwen is vloertaal voor omstellen naar een andere variant.',
       recall: [
         {
@@ -922,13 +1629,23 @@ export default {
         },
         {
           q: 'Waar begint en eindigt omstellen?',
-          options: ['Van de lijn stilzetten tot weer op start drukken', 'Alleen de tijd om gereedschap te wisselen', 'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid', 'Van het vrijgeven van de order tot de verzending'],
+          options: [
+            'Van de lijn stilzetten tot weer op start drukken',
+            'Alleen de tijd om gereedschap te wisselen',
+            'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid',
+            'Van het vrijgeven van de order tot de verzending',
+          ],
           answer: 'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid',
           why: 'Proefproducten en bijstellen na het wisselen horen ook bij omstellen.',
         },
         {
           q: 'Wat gebeurt er als een lijn grotere series maakt?',
-          options: ['Meer keer omstellen per week', 'Minder tijd kwijt aan omstellen, maar meer voorraad', 'Minder voorraad en minder keer omstellen', 'Elke variant is sneller leverbaar'],
+          options: [
+            'Meer keer omstellen per week',
+            'Minder tijd kwijt aan omstellen, maar meer voorraad',
+            'Minder voorraad en minder keer omstellen',
+            'Elke variant is sneller leverbaar',
+          ],
           answer: 'Minder tijd kwijt aan omstellen, maar meer voorraad',
           why: 'Minder wissels kosten minder tijd, maar elke variant wordt verder vooruit gebouwd.',
         },
@@ -952,36 +1669,65 @@ export default {
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden uit wat varianten een assemblagelijn kosten.',
       terms: [
-        { term: 'Variant', def: 'Een versie van hetzelfde product die in een paar onderdelen of stappen verschilt.' },
-        { term: 'Mixed-model lijn', def: 'Een lijn die meerdere varianten van een product in een gemengde volgorde bouwt.' },
-        { term: 'Omstellen', def: 'Wisselen naar een andere variant, van het laatste goede product van de ene tot het eerste goede van de volgende.' },
-        { term: 'Seriegrootte', def: 'Het aantal producten van één variant tussen twee keer omstellen.' },
+        {
+          term: 'Variant',
+          def: 'Een versie van hetzelfde product die in een paar onderdelen of stappen verschilt.',
+        },
+        {
+          term: 'Mixed-model lijn',
+          def: 'Een lijn die meerdere varianten van een product in een gemengde volgorde bouwt.',
+        },
+        {
+          term: 'Omstellen',
+          def: 'Wisselen naar een andere variant, van het laatste goede product van de ene tot het eerste goede van de volgende.',
+        },
+        {
+          term: 'Seriegrootte',
+          def: 'Het aantal producten van één variant tussen twee keer omstellen.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.variants.ways',
+          after: 1,
+          alt: 'In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten.',
+        },
+        {
+          id: 'eng.lines.variants.batches',
+          after: 'example',
+          alt: 'Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over.',
+        },
+      ],
+      teach: [
+        'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt: een andere kleur, een grotere motor, een andere stekker voor Engeland. Klanten willen die keuze.\n\nAlle varianten op één lijn bouwen scheelt vloerruimte en investering tegenover een lijn per variant. Een mixed-model lijn gaat een stap verder: die bouwt de varianten in een gemengde volgorde, product voor product.',
+        'Er zijn twee manieren om varianten te draaien. In series (batches): een tijd lang één variant, dan omschakelen naar de volgende. Of gemengd, zonder omschakelen, en dat kan alleen als de stations per variant geen andere onderdelen of instellingen nodig hebben.\n\nOmstellen is het wisselen tussen twee varianten: van het laatste goede product van de ene tot het eerste goede product van de volgende op volle snelheid. Onderdelen, gereedschap en instellingen wisselen valt er allemaal onder, en ondertussen maakt de lijn niks.',
+        'De seriegrootte is het aantal producten van één variant tussen twee keer omstellen. Grote series kosten minder omsteltijd, maar ze bouwen voorraad op, en een klant die een andere variant wil, wacht langer.\n\nDe module eng.flow gaat dieper op die afweging in; hier is genoeg om te weten dat elke keer omstellen output kost.',
+        'Varianten kosten meer dan omsteltijd. Meer verschillende onderdelen aan de lijn, meer kans dat er een verkeerde in gaat, meer werkinstructies, en stations met per variant ander werk, die je daardoor lastiger balanceert.\n\nVraag op een gemba walk drie dingen: hoeveel varianten lopen hier, hoe vaak stellen jullie om, en wat verandert er bij omstellen? Schermen met de volgende variant en bakken met kleurcodes vertellen je dat de lijn met veel varianten leeft.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten: 4 × 20 = 80 minuten zonder output. De lijn maakt 420 − 80 = 340 machines in plaats van 420, een verlies van 80 / 420 = 19%.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
+      },
     },
     {
       id: 'eng.lines.linechange',
       gist: 'Omstellen op een geautomatiseerde lijn heeft een softwarehelft, het recept, en een hardwarehelft, de formaatdelen; SMED haalt extern werk uit de stilstand.',
-      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.linechange',
       title: 'Omstellen op een geautomatiseerde lijn: recepten, formaatdelen en SMED',
       pre: [
         {
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
-          options: ['De nieuwe variant kiezen op het scherm', 'De vloer schoonmaken', 'Bijstellen en proefproducten draaien tot het eerste goede product', 'Nieuwe etiketten printen'],
+          options: [
+            'De nieuwe variant kiezen op het scherm',
+            'De vloer schoonmaken',
+            'Bijstellen en proefproducten draaien tot het eerste goede product',
+            'Nieuwe etiketten printen',
+          ],
           answer: 'Bijstellen en proefproducten draaien tot het eerste goede product',
           why: 'Proberen en bijstellen is vaak zo’n helft van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
       ],
-      teach: [
-        'Omstellen op een geautomatiseerde lijn heeft een softwarehelft en een hardwarehelft. De softwarehelft is het recept: een opgeslagen set instellingen per variant in de PLC, de besturingscomputer van de machine. Snelheden, posities, robotprogramma’s en camerachecks zitten er allemaal in.\n\nDe operator kiest de variant en de machine laadt het recept. Een verkeerd recept is een klassieke fout, dus goede lijnen koppelen het recept aan de order, bijvoorbeeld door de barcode van de order te scannen.',
-        'De hardwarehelft zijn de formaatdelen. Een formaatdeel is een onderdeel dat per variant verschilt, zoals grijpervingers, geleiders, nesten in een mal of de sterwielen (star wheels) van een bottellijn. Elk deel wordt losgeschroefd, gewisseld en bijgesteld.\n\nGoede formaatdelen zijn per variant genummerd of met een kleur gemerkt, zitten op vaste paspennen (locating pins) zodat ze zonder bijstellen goed zitten, gebruiken snelspanners in plaats van bouten, en staan klaar op een kar naast de lijn.',
-        'SMED, single-minute exchange of die, is de methode om omstellen onder de 10 minuten te krijgen (Shingo). Splits eerst intern werk, dat alleen kan als de lijn stilstaat, van extern werk, dat kan terwijl hij nog draait: de kar met formaatdelen halen, gereedschap klaarleggen, het materiaal voor de volgende order checken.\n\nHaal het externe werk uit de stilstand, maak intern werk waar het kan extern, en stroomlijn de rest. De module eng.flow leert de methode zelf.',
-        'Automatisering kan formaatdelen helemaal overbodig maken. Een servo-as (servo axis), een as met een motor die naar een positie uit het recept rijdt, zet zelf een geleiderbreedte of een grijperslag.\n\nDat kost vooraf meer en loont als er vaak omgesteld wordt. Omstellen is dan een recept laden plus een check op het eerste product: een paar minuten in plaats van een uur.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Omstellen op een verpakkingslijn duurt 50 minuten. Je filmt het en splitst het op: 15 minuten zoeken naar formaatdelen en gereedschap, 20 minuten 6 formaatdelen met bouten wisselen, en 15 minuten bijstellen en proefdozen draaien.\n\nStap 1: zoeken naar delen is extern werk. Zet de delen vóór de stop op een kar: 50 − 15 = 35 minuten.\n\nStap 2: paspennen en snelspanners brengen het wisselen terug van 20 naar 10 minuten, en omdat de delen nu in één keer goed zitten, zakt het bijstellen van 15 naar 5. Omstellen duurt nu 10 + 5 = 15 minuten.\n\nBij 2 keer omstellen per dienst wint de lijn 2 × 35 = 70 minuten draaitijd per dienst.',
-      },
       said: 'Wat instellers zeggen: “Recept erin, formaatdelen erin, eerste doos goed, we draaien.” Zo hoort omstellen te gaan.',
       recall: [
         {
@@ -999,13 +1745,23 @@ export default {
         },
         {
           q: 'Welke van deze is extern werk?',
-          options: ['Een grijper losschroeven', 'Een geleider bijstellen op de stilstaande lijn', 'Proefproducten draaien', 'De kar met formaatdelen vóór de stop naar de lijn brengen'],
+          options: [
+            'Een grijper losschroeven',
+            'Een geleider bijstellen op de stilstaande lijn',
+            'Proefproducten draaien',
+            'De kar met formaatdelen vóór de stop naar de lijn brengen',
+          ],
           answer: 'De kar met formaatdelen vóór de stop naar de lijn brengen',
           why: 'Dat kan terwijl de lijn nog de vorige variant draait.',
         },
         {
           q: 'Waarom zet je formaatdelen op vaste paspennen?',
-          options: ['Ze zijn goedkoper', 'Ze zitten in één keer goed, dus minder bijstellen', 'Dan is het recept niet meer nodig', 'Dan draait de lijn sneller'],
+          options: [
+            'Ze zijn goedkoper',
+            'Ze zitten in één keer goed, dus minder bijstellen',
+            'Dan is het recept niet meer nodig',
+            'Dan draait de lijn sneller',
+          ],
           answer: 'Ze zitten in één keer goed, dus minder bijstellen',
           why: 'Bijstellen is vaak het grootste deel van het omstellen; paspennen halen er het meeste van weg.',
         },
@@ -1022,40 +1778,57 @@ export default {
       },
       sayIt: 'Leg een operator in 60 seconden uit wat SMED betekent op een geautomatiseerde lijn.',
       terms: [
-        { term: 'Recept', def: 'Een opgeslagen set machine-instellingen per variant, die de PLC laadt bij omstellen.' },
-        { term: 'Formaatdeel', def: 'Een machineonderdeel dat per variant verschilt en bij omstellen gewisseld wordt.' },
-        { term: 'SMED', def: 'Single-minute exchange of die: een methode om omstellen onder de 10 minuten te krijgen.' },
-        { term: 'Intern werk', def: 'Omstelwerk dat alleen kan als de lijn stilstaat.' },
-        { term: 'Extern werk', def: 'Omstelwerk dat kan terwijl de lijn nog draait.' },
+        {
+          term: 'Recept',
+          def: 'Een opgeslagen set machine-instellingen per variant, die de PLC laadt bij omstellen.',
+        },
+        {
+          term: 'Formaatdeel',
+          def: 'Een machineonderdeel dat per variant verschilt en bij omstellen gewisseld wordt.',
+        },
+        {
+          term: 'SMED',
+          def: 'Single-minute exchange of die: een methode om omstellen onder de 10 minuten te krijgen.',
+        },
+        {
+          term: 'Intern werk',
+          def: 'Omstelwerk dat alleen kan als de lijn stilstaat.',
+        },
+        {
+          term: 'Extern werk',
+          def: 'Omstelwerk dat kan terwijl de lijn nog draait.',
+        },
       ],
+      teach: [
+        'Omstellen op een geautomatiseerde lijn heeft een softwarehelft en een hardwarehelft. De softwarehelft is het recept: een opgeslagen set instellingen per variant in de PLC, de besturingscomputer van de machine. Snelheden, posities, robotprogramma’s en camerachecks zitten er allemaal in.\n\nDe operator kiest de variant en de machine laadt het recept. Een verkeerd recept is een klassieke fout, dus goede lijnen koppelen het recept aan de order, bijvoorbeeld door de barcode van de order te scannen.',
+        'De hardwarehelft zijn de formaatdelen. Een formaatdeel is een onderdeel dat per variant verschilt, zoals grijpervingers, geleiders, nesten in een mal of de sterwielen (star wheels) van een bottellijn. Elk deel wordt losgeschroefd, gewisseld en bijgesteld.\n\nGoede formaatdelen zijn per variant genummerd of met een kleur gemerkt, zitten op vaste paspennen (locating pins) zodat ze zonder bijstellen goed zitten, gebruiken snelspanners in plaats van bouten, en staan klaar op een kar naast de lijn.',
+        'SMED, single-minute exchange of die, is de methode om omstellen onder de 10 minuten te krijgen (Shingo). Splits eerst intern werk, dat alleen kan als de lijn stilstaat, van extern werk, dat kan terwijl hij nog draait: de kar met formaatdelen halen, gereedschap klaarleggen, het materiaal voor de volgende order checken.\n\nHaal het externe werk uit de stilstand, maak intern werk waar het kan extern, en stroomlijn de rest. De module eng.flow leert de methode zelf.',
+        'Automatisering kan formaatdelen helemaal overbodig maken. Een servo-as (servo axis), een as met een motor die naar een positie uit het recept rijdt, zet zelf een geleiderbreedte of een grijperslag.\n\nDat kost vooraf meer en loont als er vaak omgesteld wordt. Omstellen is dan een recept laden plus een check op het eerste product: een paar minuten in plaats van een uur.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Omstellen op een verpakkingslijn duurt 50 minuten. Je filmt het en splitst het op: 15 minuten zoeken naar formaatdelen en gereedschap, 20 minuten 6 formaatdelen met bouten wisselen, en 15 minuten bijstellen en proefdozen draaien.\n\nStap 1: zoeken naar delen is extern werk. Zet de delen vóór de stop op een kar: 50 − 15 = 35 minuten.\n\nStap 2: paspennen en snelspanners brengen het wisselen terug van 20 naar 10 minuten, en omdat de delen nu in één keer goed zitten, zakt het bijstellen van 15 naar 5. Omstellen duurt nu 10 + 5 = 15 minuten.\n\nBij 2 keer omstellen per dienst wint de lijn 2 × 35 = 70 minuten draaitijd per dienst.',
+      },
     },
     {
       id: 'eng.lines.mixed',
       gist: 'Een mixed-model lijn balanceer je op het gewogen gemiddelde, maar de zwaarste variant en de volgorde bepalen of het station echt bijblijft.',
-      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.mixed',
       title: 'Mixed-model lijnen',
       pre: [
         {
           q: 'Een station heeft een takt (de tijd per product) van 60 seconden. Model A kost daar 50 seconden, model B 70 seconden. De helft is A, de helft B. Kan het station het bijhouden?',
-          options: ['Nee, B is altijd te langzaam', 'Ja, zolang er nooit twee B’s achter elkaar komen', 'Ja, in elke volgorde', 'Alleen als B op een andere lijn wordt gebouwd'],
+          options: [
+            'Nee, B is altijd te langzaam',
+            'Ja, zolang er nooit twee B’s achter elkaar komen',
+            'Ja, in elke volgorde',
+            'Alleen als B op een andere lijn wordt gebouwd',
+          ],
           answer: 'Ja, zolang er nooit twee B’s achter elkaar komen',
           why: 'Gemiddeld is het 60 seconden, maar twee B’s achter elkaar zetten de operator 20 seconden achter, zonder A ertussen om dat terug te winnen.',
         },
       ],
-      teach: [
-        'Een mixed-model lijn bouwt meerdere varianten, versies van het product zoals een warmtepomp met of zonder extra module, op één lijn in een gemengde volgorde.\n\nElke variant heeft per station een andere werkinhoud: de seconden werk die dat station aan dat product heeft. De lijn draait op één takt, dus sommige cycli lopen uit en andere houden tijd over.',
-        'Balanceren is het werk zo over de stations verdelen dat elk ongeveer evenveel heeft, net onder de takt. Op een gemengde lijn balanceer je op het gewogen gemiddelde, waarin elke variant meetelt naar zijn aandeel in de mix. Dat is niet genoeg: kijk per station ook naar de zwaarste variant.\n\nZit die ver boven de takt, dan schuift de operator op een getakte lijn het stuk lijn van het volgende station in. Een oplossing: variantwerk naar een voormontage, een zijstation dat een module bouwt die in één keer erin gaat.',
-        'Reken per cyclus. Een variant die 40 seconden boven de takt zit, zet de operator 40 seconden achter; een die 20 seconden onder de takt zit, geeft er 20 terug. Twee zware achter elkaar zetten je 80 seconden achter, en dan heb je vier lichte nodig om bij te komen.\n\nDaarom telt de volgorde net zo zwaar als de mix. Een vliegende kracht, een extra operator die bijspringt waar een zware cyclus uitloopt, vangt de pieken op.',
-        'Een volgorderegel spreidt zware varianten: “nooit twee B’s achter elkaar” of “hooguit 1 op 3 met optie X”. De planner maakt de volgorde met die regels, zodat de lijn elk uur een voorspelbare mix ziet.\n\nHier botsen engineers en planners: planning wil dezelfde varianten achter elkaar bouwen, voor materiaal of testen, de lijn wil ze gespreid. Een veranderde klantmix kan een mooi gebalanceerde lijn veranderen in een lijn die altijd achterloopt.',
-        'Meer varianten betekent ook meer onderdelen aan de lijn. Met tien varianten van één onderdeel is er geen plek voor tien bakken, dus werken lijnen met kits (een bak met precies de onderdelen voor één product) of met aanvoer in volgorde (sequenced supply): onderdelen komen in dezelfde volgorde als de producten op de lijn.\n\nOp de vloer zie je bij elk station een scherm met de volgende variant. De scherpe vraag: “gebalanceerd bij welke mix?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn voor warmtepompen (een warmtepomp verwarmt een huis met warmte uit de buitenlucht) heeft een takt van 120 seconden. Op station 5 kost variant S 100 seconden, M 120 en L 160. De mix is 50% S, 30% M en 20% L.\n\nHet gewogen gemiddelde is 0,5 × 100 + 0,3 × 120 + 0,2 × 160 = 118 seconden, dus op papier past het. In de praktijk roept de operator een paar keer per dienst om hulp, meestal als planning de L’s in groepjes vrijgeeft.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Het gemiddelde past, maar L zit 40 seconden boven de takt. Twee L’s achter elkaar zetten de operator 80 seconden achter, en één S haalt dat niet in: die geeft maar 20 terug.\n\nEerst een volgorderegel: na elke L minstens twee S’en, die samen 40 seconden terugwinnen. Vraag daarna aan planning waarom ze L in groepjes vrijgeven; misschien zit er een materiaal- of testreden achter. Op langere termijn: haal een deel van het L-werk naar een voormontage, zodat L dichter bij de takt komt.',
-      },
       said: 'Wat engineers zeggen: “Gemiddeld klopt de balans prima. Het zijn die L’s achter elkaar die ons de kop kosten.” Achter elkaar betekent: twee zware varianten direct na elkaar.',
       recall: [
         {
@@ -1067,19 +1840,34 @@ export default {
         },
         {
           q: 'Waarom is balanceren van een mixed-model lijn op alleen het gewogen gemiddelde niet genoeg?',
-          options: ['Het gemiddelde verandert elke dag', 'Het gemiddelde vergeet de operator', 'Een zware variant kan op een station nog steeds boven de takt zitten', 'Het gemiddelde is altijd te hoog'],
+          options: [
+            'Het gemiddelde verandert elke dag',
+            'Het gemiddelde vergeet de operator',
+            'Een zware variant kan op een station nog steeds boven de takt zitten',
+            'Het gemiddelde is altijd te hoog',
+          ],
           answer: 'Een zware variant kan op een station nog steeds boven de takt zitten',
           why: 'De operator moet elke cyclus afhandelen zoals hij komt, niet het gemiddelde.',
         },
         {
           q: 'Wat beschermt een volgorderegel als “hooguit 1 op 3 met optie X”?',
-          options: ['Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen', 'Hij vermindert het aantal varianten', 'Hij maakt de takt korter', 'Hij maakt balanceren overbodig'],
+          options: [
+            'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
+            'Hij vermindert het aantal varianten',
+            'Hij maakt de takt korter',
+            'Hij maakt balanceren overbodig',
+          ],
           answer: 'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
           why: 'Lichte cycli na een zware geven de operator tijd om bij te komen.',
         },
         {
           q: 'Een lijn bouwt tien varianten van één onderdeel. Hoe worden die onderdelen meestal aangevoerd?',
-          options: ['Alle tien in grote bakken aan de lijn', 'Op aanvraag uit een centraal magazijn', 'De operator loopt zelf naar het magazijn', 'In kits of in dezelfde volgorde als de producten'],
+          options: [
+            'Alle tien in grote bakken aan de lijn',
+            'Op aanvraag uit een centraal magazijn',
+            'De operator loopt zelf naar het magazijn',
+            'In kits of in dezelfde volgorde als de producten',
+          ],
           answer: 'In kits of in dezelfde volgorde als de producten',
           why: 'Er is geen plek voor alle varianten aan de lijn, dus de aanvoer volgt de bouwvolgorde.',
         },
@@ -1096,18 +1884,46 @@ export default {
       },
       sayIt: 'Leg een planner in 60 seconden uit waarom de volgorde van varianten ertoe doet op een mixed-model lijn.',
       terms: [
-        { term: 'Werkinhoud', def: 'De seconden werk die een station heeft aan één product van een bepaalde variant.' },
-        { term: 'Voormontage', def: 'Een zijstation dat een module bouwt, die daarna in één keer op de hoofdlijn wordt gemonteerd.' },
-        { term: 'Vliegende kracht', def: 'Een extra operator die bijspringt waar een cyclus uitloopt.' },
-        { term: 'Volgorderegel', def: 'Een regel die zware varianten over de bouwvolgorde spreidt.' },
-        { term: 'Aanvoer in volgorde', def: 'Onderdelen die in dezelfde volgorde aankomen als de producten op de lijn.' },
+        {
+          term: 'Werkinhoud',
+          def: 'De seconden werk die een station heeft aan één product van een bepaalde variant.',
+        },
+        {
+          term: 'Voormontage',
+          def: 'Een zijstation dat een module bouwt, die daarna in één keer op de hoofdlijn wordt gemonteerd.',
+        },
+        {
+          term: 'Vliegende kracht',
+          def: 'Een extra operator die bijspringt waar een cyclus uitloopt.',
+        },
+        {
+          term: 'Volgorderegel',
+          def: 'Een regel die zware varianten over de bouwvolgorde spreidt.',
+        },
+        {
+          term: 'Aanvoer in volgorde',
+          def: 'Onderdelen die in dezelfde volgorde aankomen als de producten op de lijn.',
+        },
       ],
+      teach: [
+        'Een mixed-model lijn bouwt meerdere varianten, versies van het product zoals een warmtepomp met of zonder extra module, op één lijn in een gemengde volgorde.\n\nElke variant heeft per station een andere werkinhoud: de seconden werk die dat station aan dat product heeft. De lijn draait op één takt, dus sommige cycli lopen uit en andere houden tijd over.',
+        'Balanceren is het werk zo over de stations verdelen dat elk ongeveer evenveel heeft, net onder de takt. Op een gemengde lijn balanceer je op het gewogen gemiddelde, waarin elke variant meetelt naar zijn aandeel in de mix. Dat is niet genoeg: kijk per station ook naar de zwaarste variant.\n\nZit die ver boven de takt, dan schuift de operator op een getakte lijn het stuk lijn van het volgende station in. Een oplossing: variantwerk naar een voormontage, een zijstation dat een module bouwt die in één keer erin gaat.',
+        'Reken per cyclus. Een variant die 40 seconden boven de takt zit, zet de operator 40 seconden achter; een die 20 seconden onder de takt zit, geeft er 20 terug. Twee zware achter elkaar zetten je 80 seconden achter, en dan heb je vier lichte nodig om bij te komen.\n\nDaarom telt de volgorde net zo zwaar als de mix. Een vliegende kracht, een extra operator die bijspringt waar een zware cyclus uitloopt, vangt de pieken op.',
+        'Een volgorderegel spreidt zware varianten: “nooit twee B’s achter elkaar” of “hooguit 1 op 3 met optie X”. De planner maakt de volgorde met die regels, zodat de lijn elk uur een voorspelbare mix ziet.\n\nHier botsen engineers en planners: planning wil dezelfde varianten achter elkaar bouwen, voor materiaal of testen, de lijn wil ze gespreid. Een veranderde klantmix kan een mooi gebalanceerde lijn veranderen in een lijn die altijd achterloopt.',
+        'Meer varianten betekent ook meer onderdelen aan de lijn. Met tien varianten van één onderdeel is er geen plek voor tien bakken, dus werken lijnen met kits (een bak met precies de onderdelen voor één product) of met aanvoer in volgorde (sequenced supply): onderdelen komen in dezelfde volgorde als de producten op de lijn.\n\nOp de vloer zie je bij elk station een scherm met de volgende variant. De scherpe vraag: “gebalanceerd bij welke mix?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een lijn voor warmtepompen (een warmtepomp verwarmt een huis met warmte uit de buitenlucht) heeft een takt van 120 seconden. Op station 5 kost variant S 100 seconden, M 120 en L 160. De mix is 50% S, 30% M en 20% L.\n\nHet gewogen gemiddelde is 0,5 × 100 + 0,3 × 120 + 0,2 × 160 = 118 seconden, dus op papier past het. In de praktijk roept de operator een paar keer per dienst om hulp, meestal als planning de L’s in groepjes vrijgeeft.',
+        ask: 'Wat zou jij nu doen?',
+        reveal: 'Het gemiddelde past, maar L zit 40 seconden boven de takt. Twee L’s achter elkaar zetten de operator 80 seconden achter, en één S haalt dat niet in: die geeft maar 20 terug.\n\nEerst een volgorderegel: na elke L minstens twee S’en, die samen 40 seconden terugwinnen. Vraag daarna aan planning waarom ze L in groepjes vrijgeven; misschien zit er een materiaal- of testreden achter. Op langere termijn: haal een deel van het L-werk naar een voormontage, zodat L dichter bij de takt komt.',
+      },
     },
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka egaliseert mix en volume in een klein herhalend patroon, maar werkt alleen als wisselen weinig of geen omsteltijd kost.',
-      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.sequencing',
       title: 'Volgorde en heijunka: het werk op een lijn egaliseren',
       pre: [
         {
@@ -1117,18 +1933,6 @@ export default {
           why: 'Een klein, herhalend patroon spreidt beide varianten gelijkmatig over de dag.',
         },
       ],
-      teach: [
-        'Heijunka is egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon, in plaats van in grote blokken per variant. Het hoort bij het fundament van het Toyota Production System.\n\nDe winst: stations krijgen een rustige mix van zwaar en licht werk, voormontage en leveranciers zien een gelijkmatige vraag, en de voorraad van elke eindvariant blijft klein. De prijs: veel meer wissels tussen varianten, dus heijunka werkt alleen als wisselen weinig of geen omsteltijd kost.',
-        'Het patroon maken is rekenwerk. Een dagvraag van 240 A, 120 B en 60 C is een verhouding van 4 : 2 : 1, een patroon van 7 producten zoals A B A C A B A, 60 keer per dag herhaald.\n\nEen heijunka box is een bord met een vakje per tijdsblok; kanbankaarten in de vakjes, die elk een kleine portie werk vrijgeven, leggen het patroon vast. Op een lijn met een volgordesysteem maakt software de volgorde uit het patroon plus stationsregels zoals “nooit twee zware achter elkaar”.',
-        'Ligt de volgorde vast, dan kunnen leveranciers erin leveren. Dat vraagt een bevroren volgorde: het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert, vaak een aantal uren dat met de leveranciers is afgesproken. Een spoedorder die in dat venster wordt geduwd, breekt de aanvoer in volgorde en geeft ontbrekende onderdelen.\n\nEgaliseren heeft grenzen. Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij, groeperen fabrieken varianten in kleine blokken in plaats van elk product te mengen.',
-        'Flexibele automatisering is automatisering die elke variant aankan zonder om te stellen: servo-assen die het recept volgen, grijpers die op alle varianten passen, camera’s die het onderdeel zelf vinden. Het kost vooraf meer, en het maakt een volledig gemengde volgorde mogelijk.\n\nVragen die een operations manager serieus neemt: “Kan elk station elke variant in elke volgorde bouwen, en wat kost dat?”, “Hoe lang is de bevroren volgorde, en hoe vaak wordt hij gebroken?” en “Is het weekplan geëgaliseerd, of in blokken gebouwd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn last frames voor e-bikes in één dienst van 420 minuten. Dagvraag: 180 van A, 120 van B en 60 van C, samen 360, dus de takt is 25.200 / 360 = 70 seconden. Op het lasstation kost A 60 seconden, B 70 en C 100. Het gewogen gemiddelde is precies 70 seconden. Nu bouwt planning ’s ochtends A, dan B, en aan het eind van de dag alle C-frames, en de lasser maakt elke dag overuren.\n\nStap 1: de verhouding is 180 : 120 : 60 = 3 : 2 : 1, een patroon van 6 frames.',
-        ask: 'Welk patroon stel je voor, en waarom houden de overuren daarmee op?',
-        reveal: 'Patroon A B A C A B, 60 keer herhaald. Elke ronde bevat 3 × 60 + 2 × 70 + 100 = 420 seconden laswerk, precies 6 × 70, dus elke ronde eindigt in balans. C loopt 30 seconden uit, en de drie A-frames vóór de volgende C winnen er elk 10 terug.\n\nIn een blok van 60 C-frames raakt de lasser 60 × 30 = 1.800 seconden, 30 minuten, achter: de dagelijkse overuren. Het patroon werkt alleen als wisselen tussen A, B en C geen omsteltijd kost, dus check dat eerst.',
-      },
       said: 'Wat planners zeggen: “We bevriezen de volgorde vier uur vooruit; daarna komt niemand er meer aan.” Bevriezen betekent: de volgorde verandert niet meer, zodat leveranciers erin kunnen leveren.',
       recall: [
         {
@@ -1170,17 +1974,41 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit wat heijunka is en wat ervoor nodig is om het te laten werken.',
       terms: [
-        { term: 'Heijunka', def: 'Egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon.' },
-        { term: 'Heijunka box', def: 'Een bord met een vakje per tijdsblok, waarin kanbankaarten het werk in het geëgaliseerde patroon vrijgeven.' },
-        { term: 'Bevroren volgorde', def: 'Het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert.' },
-        { term: 'Flexibele automatisering', def: 'Automatisering die elke variant aankan zonder om te stellen.' },
+        {
+          term: 'Heijunka',
+          def: 'Egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon.',
+        },
+        {
+          term: 'Heijunka box',
+          def: 'Een bord met een vakje per tijdsblok, waarin kanbankaarten het werk in het geëgaliseerde patroon vrijgeven.',
+        },
+        {
+          term: 'Bevroren volgorde',
+          def: 'Het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert.',
+        },
+        {
+          term: 'Flexibele automatisering',
+          def: 'Automatisering die elke variant aankan zonder om te stellen.',
+        },
       ],
+      teach: [
+        'Heijunka is egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon, in plaats van in grote blokken per variant. Het hoort bij het fundament van het Toyota Production System.\n\nDe winst: stations krijgen een rustige mix van zwaar en licht werk, voormontage en leveranciers zien een gelijkmatige vraag, en de voorraad van elke eindvariant blijft klein. De prijs: veel meer wissels tussen varianten, dus heijunka werkt alleen als wisselen weinig of geen omsteltijd kost.',
+        'Het patroon maken is rekenwerk. Een dagvraag van 240 A, 120 B en 60 C is een verhouding van 4 : 2 : 1, een patroon van 7 producten zoals A B A C A B A, 60 keer per dag herhaald.\n\nEen heijunka box is een bord met een vakje per tijdsblok; kanbankaarten in de vakjes, die elk een kleine portie werk vrijgeven, leggen het patroon vast. Op een lijn met een volgordesysteem maakt software de volgorde uit het patroon plus stationsregels zoals “nooit twee zware achter elkaar”.',
+        'Ligt de volgorde vast, dan kunnen leveranciers erin leveren. Dat vraagt een bevroren volgorde: het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert, vaak een aantal uren dat met de leveranciers is afgesproken. Een spoedorder die in dat venster wordt geduwd, breekt de aanvoer in volgorde en geeft ontbrekende onderdelen.\n\nEgaliseren heeft grenzen. Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij, groeperen fabrieken varianten in kleine blokken in plaats van elk product te mengen.',
+        'Flexibele automatisering is automatisering die elke variant aankan zonder om te stellen: servo-assen die het recept volgen, grijpers die op alle varianten passen, camera’s die het onderdeel zelf vinden. Het kost vooraf meer, en het maakt een volledig gemengde volgorde mogelijk.\n\nVragen die een operations manager serieus neemt: “Kan elk station elke variant in elke volgorde bouwen, en wat kost dat?”, “Hoe lang is de bevroren volgorde, en hoe vaak wordt hij gebroken?” en “Is het weekplan geëgaliseerd, of in blokken gebouwd?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een lijn last frames voor e-bikes in één dienst van 420 minuten. Dagvraag: 180 van A, 120 van B en 60 van C, samen 360, dus de takt is 25.200 / 360 = 70 seconden. Op het lasstation kost A 60 seconden, B 70 en C 100. Het gewogen gemiddelde is precies 70 seconden. Nu bouwt planning ’s ochtends A, dan B, en aan het eind van de dag alle C-frames, en de lasser maakt elke dag overuren.\n\nStap 1: de verhouding is 180 : 120 : 60 = 3 : 2 : 1, een patroon van 6 frames.',
+        ask: 'Welk patroon stel je voor, en waarom houden de overuren daarmee op?',
+        reveal: 'Patroon A B A C A B, 60 keer herhaald. Elke ronde bevat 3 × 60 + 2 × 70 + 100 = 420 seconden laswerk, precies 6 × 70, dus elke ronde eindigt in balans. C loopt 30 seconden uit, en de drie A-frames vóór de volgende C winnen er elk 10 terug.\n\nIn een blok van 60 C-frames raakt de lasser 60 × 30 = 1.800 seconden, 30 minuten, achter: de dagelijkse overuren. Het patroon werkt alleen als wisselen tussen A, B en C geen omsteltijd kost, dus check dat eerst.',
+      },
     },
     {
       id: 'eng.lines.plc',
       gist: 'Een sensor ziet, de PLC beslist en een actuator doet; staat een machine stil, vraag dan op welke ingang de PLC wachtte.',
-      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
+      film: 'eng.lines.plc',
       title: 'PLC, sensoren en actuatoren: hoe een machine denkt',
       pre: [
         {
@@ -1190,16 +2018,6 @@ export default {
           why: 'Een actuator laat iets bewegen; de andere zien of melden iets.',
         },
       ],
-      teach: [
-        'Elke geautomatiseerde machine heeft drie delen. Een sensor ziet iets: ligt er een onderdeel, is de deur dicht, is de druk bereikt? De PLC, de programmable logic controller, is de kleine industriële computer in de besturingskast die beslist wat er daarna gebeurt. Een actuator doet iets: een pneumatische cilinder (lucht duwt een zuiger naar buiten), een motor, een ventiel, een grijper.\n\nEen machine werkt dus als een mens: ogen, een brein en handen.',
-        'Elke sensor zit op een ingang van de PLC, elke actuator op een uitgang: samen de I/O. De meeste ingangen zijn gewoon aan of uit, meestal op 24 volt: onderdeel aanwezig, ja of nee. Sommige zijn analoog en geven een waarde door, zoals een druk of een temperatuur.\n\nAls een machine stilvalt, is de vraag bijna altijd: op welke ingang wachtte de PLC, en kwam die?',
-        'De PLC werkt in een scancyclus: alle ingangen lezen, het programma van boven naar beneden doorlopen, alle uitgangen schrijven, en opnieuw. Eén scan duurt meestal een paar tot enkele tientallen milliseconden, snel genoeg voor de meeste machines.\n\nHet programma is vaak geschreven als ladderdiagram, dat eruitziet als een elektrisch schema met sporten, of als gestructureerde tekst (structured text). De norm IEC 61131-3 legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken, al heeft elk merk zijn eigen software.',
-        'De operator praat met de machine via de HMI, de human-machine interface: het touchscreen met de status, de alarmen en de recepten.\n\nHet programma loopt in stappen: wachten op onderdeel, klemmen, checken, persen, loslaten. Komt de voorwaarde voor de volgende stap nooit, dan wacht de machine. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen. Een interlock, een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn, werkt net zo.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een persstation valt stil en de signaalzuil wordt geel. Op de HMI staat: “Stap 3: wacht op klem dicht”.\n\nLees het zoals de PLC. In stap 2 zette hij de uitgang “klem sluiten” aan; die opent een luchtventiel, zodat een cilinder de klem dichtduwt. Stap 3 wacht op de ingang “klem dicht”, een kleine sensor op de cilinder. Met een scancyclus van 10 milliseconden heeft de PLC die ingang 100 keer per seconde gecheckt; hij is niet traag, hij wacht.\n\nKijk dus naar de klem. Is hij dicht? Dan zit het probleem in de sensor: verschoven, vuil of een kapotte kabel. Staat hij open? Dan zit het in de lucht of het ventiel.',
-      },
       said: 'Wat monteurs zeggen: “Hij hangt in stap 3, hij krijgt klem-dicht niet binnen.” Ze lezen het stapnummer op de HMI voordat ze iets aanraken.',
       recall: [
         {
@@ -1240,22 +2058,46 @@ export default {
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden uit hoe sensoren, een PLC en actuatoren op een machine samenwerken.',
       terms: [
-        { term: 'Sensor', def: 'Een component die iets waarneemt, zoals een onderdeel, een positie of een druk, en dat aan de PLC meldt.' },
-        { term: 'Actuator', def: 'Een component die iets laat bewegen of gebeuren, zoals een cilinder, motor of ventiel.' },
-        { term: 'I/O', def: 'Ingangen en uitgangen: de draden van sensoren naar de PLC en van de PLC naar actuatoren.' },
-        { term: 'Scancyclus', def: 'Eén ronde van de PLC: ingangen lezen, programma doorlopen, uitgangen schrijven.' },
-        { term: 'HMI', def: 'Human-machine interface: het scherm waarop de operator statussen en alarmen ziet en recepten kiest.' },
-        { term: 'Ladderdiagram', def: 'Een PLC-programmeertaal die eruitziet als een elektrisch schema met sporten.' },
+        {
+          term: 'Sensor',
+          def: 'Een component die iets waarneemt, zoals een onderdeel, een positie of een druk, en dat aan de PLC meldt.',
+        },
+        {
+          term: 'Actuator',
+          def: 'Een component die iets laat bewegen of gebeuren, zoals een cilinder, motor of ventiel.',
+        },
+        {
+          term: 'I/O',
+          def: 'Ingangen en uitgangen: de draden van sensoren naar de PLC en van de PLC naar actuatoren.',
+        },
+        {
+          term: 'Scancyclus',
+          def: 'Eén ronde van de PLC: ingangen lezen, programma doorlopen, uitgangen schrijven.',
+        },
+        {
+          term: 'HMI',
+          def: 'Human-machine interface: het scherm waarop de operator statussen en alarmen ziet en recepten kiest.',
+        },
+        {
+          term: 'Ladderdiagram',
+          def: 'Een PLC-programmeertaal die eruitziet als een elektrisch schema met sporten.',
+        },
       ],
+      teach: [
+        'Elke geautomatiseerde machine heeft drie delen. Een sensor ziet iets: ligt er een onderdeel, is de deur dicht, is de druk bereikt? De PLC, de programmable logic controller, is de kleine industriële computer in de besturingskast die beslist wat er daarna gebeurt. Een actuator doet iets: een pneumatische cilinder (lucht duwt een zuiger naar buiten), een motor, een ventiel, een grijper.\n\nEen machine werkt dus als een mens: ogen, een brein en handen.',
+        'Elke sensor zit op een ingang van de PLC, elke actuator op een uitgang: samen de I/O. De meeste ingangen zijn gewoon aan of uit, meestal op 24 volt: onderdeel aanwezig, ja of nee. Sommige zijn analoog en geven een waarde door, zoals een druk of een temperatuur.\n\nAls een machine stilvalt, is de vraag bijna altijd: op welke ingang wachtte de PLC, en kwam die?',
+        'De PLC werkt in een scancyclus: alle ingangen lezen, het programma van boven naar beneden doorlopen, alle uitgangen schrijven, en opnieuw. Eén scan duurt meestal een paar tot enkele tientallen milliseconden, snel genoeg voor de meeste machines.\n\nHet programma is vaak geschreven als ladderdiagram, dat eruitziet als een elektrisch schema met sporten, of als gestructureerde tekst (structured text). De norm IEC 61131-3 legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken, al heeft elk merk zijn eigen software.',
+        'De operator praat met de machine via de HMI, de human-machine interface: het touchscreen met de status, de alarmen en de recepten.\n\nHet programma loopt in stappen: wachten op onderdeel, klemmen, checken, persen, loslaten. Komt de voorwaarde voor de volgende stap nooit, dan wacht de machine. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen. Een interlock, een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn, werkt net zo.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een persstation valt stil en de signaalzuil wordt geel. Op de HMI staat: “Stap 3: wacht op klem dicht”.\n\nLees het zoals de PLC. In stap 2 zette hij de uitgang “klem sluiten” aan; die opent een luchtventiel, zodat een cilinder de klem dichtduwt. Stap 3 wacht op de ingang “klem dicht”, een kleine sensor op de cilinder. Met een scancyclus van 10 milliseconden heeft de PLC die ingang 100 keer per seconde gecheckt; hij is niet traag, hij wacht.\n\nKijk dus naar de klem. Is hij dicht? Dan zit het probleem in de sensor: verschoven, vuil of een kapotte kabel. Staat hij open? Dan zit het in de lucht of het ventiel.',
+      },
     },
     {
       id: 'eng.lines.safety',
       gist: 'Een noodstop is een extra maatregel en vervangt nooit de afscherming; de risicobeoordeling bepaalt het vereiste performance level.',
       figure: 'eng.lines.plc',
-      pictures: [
-        { id: 'eng.lines.safety.order', after: 0, alt: "De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren." },
-        { id: 'eng.lines.safety.level', after: 2, alt: "Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen." },
-      ],
       title: 'Machineveiligheid: noodstop, afscherming en de regels',
       pre: [
         {
@@ -1265,16 +2107,6 @@ export default {
           why: 'Een noodstop loslaten of resetten mag de machine nooit vanzelf laten starten.',
         },
       ],
-      teach: [
-        'Machineveiligheid begint met een risicobeoordeling (risk assessment): wie kan gewond raken, hoe, hoe erg en hoe vaak? Daarna de volgorde van maatregelen: het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren.\n\nAfscherming (guarding) is vaste hekken, deuren met een interlock (hier een veiligheidsschakelaar die de gevaarlijke beweging stopt als de deur opengaat) en lichtschermen, rijen lichtstralen die de machine stoppen als een hand ze onderbreekt.',
-        'De noodstop is de rode knop op een gele achtergrond. Hij stopt de machine, door de energie meteen weg te nemen of door eerst af te remmen en dan de energie weg te nemen (stopcategorie 0 of 1 in EN 60204-1), hij blijft ingedrukt staan, en resetten mag niets laten starten.\n\nHet is een extra maatregel voor als het misgaat. Hij vervangt nooit de afscherming: een machine die alleen veilig is als iemand op tijd bij de knop komt, is niet veilig.',
-        'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
-        'In de EU heeft een machine een CE-markering nodig: de maker verklaart dat hij aan de veiligheidsregels voldoet, onderbouwd met een risicobeoordeling en een technisch dossier. Nu is dat de Machinerichtlijn 2006/42/EG. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 die; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nLet op: wie machines tot een lijn koppelt, of een machine ingrijpend wijzigt, kan juridisch de maker worden en moet dan zelf voor de CE-markering zorgen.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een operator opent de deur van een robotcel zo’n 10 keer per uur om klare onderdelen te pakken. De veiligheidsfunctie: “deur open, robot stopt”. Welk performance level is nodig?\n\nErnst: een robotarm kan ernstig, blijvend letsel geven, dus ernstig. Blootstelling: we gaan ervan uit dat 10 keer per uur als vaak telt; dat is onze lezing, geen getal uit de norm. Ontwijken: in deze zone beweegt de robot langzaam, dus wegkomen is mogelijk.\n\nIn de risicograaf van ISO 13849-1 geeft ernstig, vaak en ontwijken mogelijk PL d. Was de robot snel geweest, dus nauwelijks te ontwijken, dan werd het PL e. De deurschakelaar, het veiligheidsrelais en de stop van de robot moeten dat niveau samen halen.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Welk PL vroeg de risicobeoordeling, en wat hebben jullie gebouwd?” Vereist en gebouwd moeten kloppen.',
       recall: [
         {
@@ -1291,7 +2123,12 @@ export default {
         },
         {
           q: 'Waarom is een noodstop alleen nooit genoeg?',
-          options: ['Hij is te duur', 'Hij werkt alleen op robots', 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar', 'Hij heeft een PLC nodig'],
+          options: [
+            'Hij is te duur',
+            'Hij werkt alleen op robots',
+            'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar',
+            'Hij heeft een PLC nodig',
+          ],
           answer: 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar',
           why: 'Het is een extra maatregel voor als het misgaat, niet de bescherming zelf.',
         },
@@ -1314,18 +2151,55 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit wat een performance level is en waarom de Machineverordening van 2027 ertoe doet.',
       terms: [
-        { term: 'Noodstop', def: 'De rode knop op een gele achtergrond die een machine stopt en ingedrukt blijft tot hij bewust gereset wordt.' },
-        { term: 'Veiligheidsfunctie', def: 'Wat het veiligheidssysteem doet als een risico optreedt, zoals de robot stoppen als de deur opengaat.' },
-        { term: 'Performance level', def: 'De betrouwbaarheid van een veiligheidsfunctie volgens ISO 13849-1, van PL a (laagst) tot PL e (hoogst).' },
-        { term: 'CE-markering', def: 'De verklaring van de maker dat een machine aan de EU-veiligheidsregels voldoet.' },
-        { term: 'Machineverordening', def: 'EU-Verordening 2023/1230, die de Machinerichtlijn vervangt vanaf 20 januari 2027.' },
+        {
+          term: 'Noodstop',
+          def: 'De rode knop op een gele achtergrond die een machine stopt en ingedrukt blijft tot hij bewust gereset wordt.',
+        },
+        {
+          term: 'Veiligheidsfunctie',
+          def: 'Wat het veiligheidssysteem doet als een risico optreedt, zoals de robot stoppen als de deur opengaat.',
+        },
+        {
+          term: 'Performance level',
+          def: 'De betrouwbaarheid van een veiligheidsfunctie volgens ISO 13849-1, van PL a (laagst) tot PL e (hoogst).',
+        },
+        {
+          term: 'CE-markering',
+          def: 'De verklaring van de maker dat een machine aan de EU-veiligheidsregels voldoet.',
+        },
+        {
+          term: 'Machineverordening',
+          def: 'EU-Verordening 2023/1230, die de Machinerichtlijn vervangt vanaf 20 januari 2027.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.safety.order',
+          after: 0,
+          alt: 'De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren.',
+        },
+        {
+          id: 'eng.lines.safety.level',
+          after: 2,
+          alt: 'Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen.',
+        },
+      ],
+      teach: [
+        'Machineveiligheid begint met een risicobeoordeling (risk assessment): wie kan gewond raken, hoe, hoe erg en hoe vaak? Daarna de volgorde van maatregelen: het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren.\n\nAfscherming (guarding) is vaste hekken, deuren met een interlock (hier een veiligheidsschakelaar die de gevaarlijke beweging stopt als de deur opengaat) en lichtschermen, rijen lichtstralen die de machine stoppen als een hand ze onderbreekt.',
+        'De noodstop is de rode knop op een gele achtergrond. Hij stopt de machine, door de energie meteen weg te nemen of door eerst af te remmen en dan de energie weg te nemen (stopcategorie 0 of 1 in EN 60204-1), hij blijft ingedrukt staan, en resetten mag niets laten starten.\n\nHet is een extra maatregel voor als het misgaat. Hij vervangt nooit de afscherming: een machine die alleen veilig is als iemand op tijd bij de knop komt, is niet veilig.',
+        'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
+        'In de EU heeft een machine een CE-markering nodig: de maker verklaart dat hij aan de veiligheidsregels voldoet, onderbouwd met een risicobeoordeling en een technisch dossier. Nu is dat de Machinerichtlijn 2006/42/EG. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 die; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nLet op: wie machines tot een lijn koppelt, of een machine ingrijpend wijzigt, kan juridisch de maker worden en moet dan zelf voor de CE-markering zorgen.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een operator opent de deur van een robotcel zo’n 10 keer per uur om klare onderdelen te pakken. De veiligheidsfunctie: “deur open, robot stopt”. Welk performance level is nodig?\n\nErnst: een robotarm kan ernstig, blijvend letsel geven, dus ernstig. Blootstelling: we gaan ervan uit dat 10 keer per uur als vaak telt; dat is onze lezing, geen getal uit de norm. Ontwijken: in deze zone beweegt de robot langzaam, dus wegkomen is mogelijk.\n\nIn de risicograaf van ISO 13849-1 geeft ernstig, vaak en ontwijken mogelijk PL d. Was de robot snel geweest, dus nauwelijks te ontwijken, dan werd het PL e. De deurschakelaar, het veiligheidsrelais en de stop van de robot moeten dat niveau samen halen.',
+      },
     },
     {
       id: 'eng.lines.oee_auto',
       gist: 'Op geautomatiseerde lijnen zijn microstops het verborgen verlies; alleen PLC-data laat ze zien, en daaruit blijkt ook waar de verborgen bottleneck zit.',
-      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
+      film: 'eng.lines.oee_auto',
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
         {
@@ -1335,19 +2209,6 @@ export default {
           why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
         },
       ],
-      teach: [
-        'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak 10 tot 20% van de output.',
-        'Alleen machinedata laat microstops zien: tel stops per uur, niet alleen uren stilstand.\n\nDe PLC, de besturingscomputer van de machine, kan per station op elk moment de machinestatussen loggen: draaien, storing, starved (wacht op een onderdeel van stroomopwaarts, de stations ervoor) of blocked (kan zijn onderdeel niet kwijt stroomafwaarts, aan de stations erna). Is een station vaak starved, dan wacht het op iets ervoor; vaak blocked, op iets erna.',
-        'De verborgen bottleneck is het station dat het grootste deel van de tijd draait en zelden starved of blocked is. Dat is niet altijd het station met de langzaamste cyclus op papier: een snel station met veel microstops kan de lijn ophouden.\n\nZoek hem op in de statusdata, en zet daar de verbeterkracht en de bufferbescherming neer. Kijk na elke verbetering opnieuw, want de bottleneck verschuift.',
-        'In een star gekoppelde lijn, zonder buffers, vermenigvuldigen beschikbaarheden zich: vier machines van 90% geven 0,9 tot de macht 4, zo’n 66%, en vijf van 95% geven zo’n 77%. Buffers winnen daar een deel van terug.\n\nMeet de lijn-OEE bij de bottleneck of aan het eind van de lijn, tegen de ideale cyclus van de bottleneck: de snelste cyclus waarvoor hij gebouwd is.',
-        'Een robot is niet vanzelf sneller. Een robotstation met een cyclus van 36 seconden maakt er op papier 100 per uur. Bij 90% beschikbaarheid en 20 microstops per uur van elk 30 seconden (10 van de 60 minuten kwijt, dus hij draait 50/60 = 0,83 van de tijd) haalt hij echt 100 × 0,9 × 0,83 = 75 per uur, minder dan een mens die steeds 45 seconden per product doet en er 80 maakt.\n\nDe scherpe vraag: “hoeveel stops per uur, en hoe lang duurt elke stop?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een bottellijn heeft zes machines achter elkaar. Op het scherm van elke machine staat een beschikbaarheid boven 90%. De lijn-OEE is 58%. Het team wil de vuller vervangen, de machine die de flessen vult, die op papier de langzaamste is.\n\nDe volgorde is vuller, sluiter (zet de doppen erop), etiketteerder. PLC-data van een week: vuller draait 71%, blocked 22%; sluiter draait 68%, blocked 25%; etiketteerder draait 74%, storing 23%, starved 2%, blocked 1%. De etiketteerder logt zo’n 40 stops per uur, de meeste korter dan een minuut.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'De etiketteerder is de echte bottleneck: hij draait het grootste deel van de tijd, wacht bijna nooit, en de sluiter en vuller ervoor zijn zo’n kwart van de tijd blocked. Een nieuwe vuller zou alleen vaker blocked zijn, dus levert niks op.\n\nDe etiketteerder verliest bijna een kwart van zijn tijd aan 40 microstops per uur, dus focus daar: log een week de stopredenen, los de top twee op, en kijk of een grotere buffer vóór de etiketteerder helpt. Kijk daarna opnieuw naar de statusdata, want de bottleneck kan verschuiven.',
-      },
       said: 'Wat engineers zeggen: “Kijk naar de statussen, niet naar de snelheden. De etiketteerder valt nooit droog, dat is je beperking.” Nooit droogvallen betekent: hij wacht nooit op flessen; de beperking is de machine die de lijn begrenst.',
       recall: [
         {
@@ -1359,19 +2220,34 @@ export default {
         },
         {
           q: 'Een station op een geautomatiseerde lijn is het grootste deel van de tijd “blocked”. Wat betekent dat?',
-          options: ['Het is kapot', 'Het kan zijn onderdelen niet kwijt stroomafwaarts', 'Het wacht op onderdelen van stroomopwaarts', 'Het wordt omgesteld naar een ander product'],
+          options: [
+            'Het is kapot',
+            'Het kan zijn onderdelen niet kwijt stroomafwaarts',
+            'Het wacht op onderdelen van stroomopwaarts',
+            'Het wordt omgesteld naar een ander product',
+          ],
           answer: 'Het kan zijn onderdelen niet kwijt stroomafwaarts',
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
         {
           q: 'Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
-          options: ['De hoogste draaitijd, zelden starved of blocked', 'De meeste tijd starved', 'De laagste snelheid in de datasheet', 'Het meeste geplande onderhoud'],
+          options: [
+            'De hoogste draaitijd, zelden starved of blocked',
+            'De meeste tijd starved',
+            'De laagste snelheid in de datasheet',
+            'Het meeste geplande onderhoud',
+          ],
           answer: 'De hoogste draaitijd, zelden starved of blocked',
           why: 'De bottleneck is altijd aan het werk; de rest wacht op hem.',
         },
         {
           q: 'Waarom worden microstops vaak gemist?',
-          options: ['Ze gebeuren alleen ’s nachts', 'Ze worden als omstellen geteld', 'Ze zijn kort, worden snel gereset en zelden geregistreerd', 'Ze hebben geen invloed op de output'],
+          options: [
+            'Ze gebeuren alleen ’s nachts',
+            'Ze worden als omstellen geteld',
+            'Ze zijn kort, worden snel gereset en zelden geregistreerd',
+            'Ze hebben geen invloed op de output',
+          ],
           answer: 'Ze zijn kort, worden snel gereset en zelden geregistreerd',
           why: 'Wie stops met de hand opschrijft, ziet lange storingen, geen vastlopers van 30 seconden.',
         },
@@ -1388,41 +2264,55 @@ export default {
       },
       sayIt: 'Leg een financieel directeur in 60 seconden uit waarom de langzaamste machine op papier niet altijd is wat een geautomatiseerde lijn begrenst.',
       terms: [
-        { term: 'OEE', def: 'Overall equipment effectiveness: beschikbaarheid × prestatie × kwaliteit, het deel van de ideale output dat je echt haalt.' },
-        { term: 'Microstop', def: 'Een korte stop van seconden tot een paar minuten, meestal niet opgeschreven.' },
-        { term: 'Machinestatussen', def: 'PLC-data die over de tijd laat zien of een station draait, in storing staat, starved of blocked is.' },
-        { term: 'Verborgen bottleneck', def: 'Het station dat de lijn echt begrenst: draait het meest, wacht zelden, vaak niet het langzaamste op papier.' },
+        {
+          term: 'OEE',
+          def: 'Overall equipment effectiveness: beschikbaarheid × prestatie × kwaliteit, het deel van de ideale output dat je echt haalt.',
+        },
+        {
+          term: 'Microstop',
+          def: 'Een korte stop van seconden tot een paar minuten, meestal niet opgeschreven.',
+        },
+        {
+          term: 'Machinestatussen',
+          def: 'PLC-data die over de tijd laat zien of een station draait, in storing staat, starved of blocked is.',
+        },
+        {
+          term: 'Verborgen bottleneck',
+          def: 'Het station dat de lijn echt begrenst: draait het meest, wacht zelden, vaak niet het langzaamste op papier.',
+        },
       ],
+      teach: [
+        'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak 10 tot 20% van de output.',
+        'Alleen machinedata laat microstops zien: tel stops per uur, niet alleen uren stilstand.\n\nDe PLC, de besturingscomputer van de machine, kan per station op elk moment de machinestatussen loggen: draaien, storing, starved (wacht op een onderdeel van stroomopwaarts, de stations ervoor) of blocked (kan zijn onderdeel niet kwijt stroomafwaarts, aan de stations erna). Is een station vaak starved, dan wacht het op iets ervoor; vaak blocked, op iets erna.',
+        'De verborgen bottleneck is het station dat het grootste deel van de tijd draait en zelden starved of blocked is. Dat is niet altijd het station met de langzaamste cyclus op papier: een snel station met veel microstops kan de lijn ophouden.\n\nZoek hem op in de statusdata, en zet daar de verbeterkracht en de bufferbescherming neer. Kijk na elke verbetering opnieuw, want de bottleneck verschuift.',
+        'In een star gekoppelde lijn, zonder buffers, vermenigvuldigen beschikbaarheden zich: vier machines van 90% geven 0,9 tot de macht 4, zo’n 66%, en vijf van 95% geven zo’n 77%. Buffers winnen daar een deel van terug.\n\nMeet de lijn-OEE bij de bottleneck of aan het eind van de lijn, tegen de ideale cyclus van de bottleneck: de snelste cyclus waarvoor hij gebouwd is.',
+        'Een robot is niet vanzelf sneller. Een robotstation met een cyclus van 36 seconden maakt er op papier 100 per uur. Bij 90% beschikbaarheid en 20 microstops per uur van elk 30 seconden (10 van de 60 minuten kwijt, dus hij draait 50/60 = 0,83 van de tijd) haalt hij echt 100 × 0,9 × 0,83 = 75 per uur, minder dan een mens die steeds 45 seconden per product doet en er 80 maakt.\n\nDe scherpe vraag: “hoeveel stops per uur, en hoe lang duurt elke stop?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een bottellijn heeft zes machines achter elkaar. Op het scherm van elke machine staat een beschikbaarheid boven 90%. De lijn-OEE is 58%. Het team wil de vuller vervangen, de machine die de flessen vult, die op papier de langzaamste is.\n\nDe volgorde is vuller, sluiter (zet de doppen erop), etiketteerder. PLC-data van een week: vuller draait 71%, blocked 22%; sluiter draait 68%, blocked 25%; etiketteerder draait 74%, storing 23%, starved 2%, blocked 1%. De etiketteerder logt zo’n 40 stops per uur, de meeste korter dan een minuut.',
+        ask: 'Wat zou jij nu doen?',
+        reveal: 'De etiketteerder is de echte bottleneck: hij draait het grootste deel van de tijd, wacht bijna nooit, en de sluiter en vuller ervoor zijn zo’n kwart van de tijd blocked. Een nieuwe vuller zou alleen vaker blocked zijn, dus levert niks op.\n\nDe etiketteerder verliest bijna een kwart van zijn tijd aan 40 microstops per uur, dus focus daar: log een week de stopredenen, los de top twee op, en kijk of een grotere buffer vóór de etiketteerder helpt. Kijk daarna opnieuw naar de statusdata, want de bottleneck kan verschuiven.',
+      },
     },
     {
       id: 'eng.lines.stoppages',
       gist: 'Leg first-out alarmen vast en zet stops in een pareto, op aantal en op verloren minuten; geef elke topstop een eigenaar.',
       figure: 'eng.lines.plc',
-      pictures: [
-        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen." },
-        { id: 'eng.lines.stoppages.routine', after: 3, alt: "Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken." },
-      ],
       title: 'Microstops en storingsdata: van alarmlog naar actie',
       pre: [
         {
           q: 'Een machine logt 2.000 alarmen in een week. Waar begin je?',
-          options: ['Bij het nieuwste alarm', 'Bij het alarm dat het vaakst komt', 'Bij de alarmen gesorteerd op verloren tijd, en op aantal', 'Bij allemaal tegelijk'],
+          options: [
+            'Bij het nieuwste alarm',
+            'Bij het alarm dat het vaakst komt',
+            'Bij de alarmen gesorteerd op verloren tijd, en op aantal',
+            'Bij allemaal tegelijk',
+          ],
           answer: 'Bij de alarmen gesorteerd op verloren tijd, en op aantal',
           why: 'Verloren tijd laat zien waar de meeste output heen gaat; het aantal laat de vele korte stops zien.',
         },
       ],
-      teach: [
-        'Elke stop laat een spoor achter in de PLC: de alarmlog, een lijst met tijd, alarmcode, tekst en duur. Ruwe logs misleiden, want één vastloper kan vijf alarmen achter elkaar geven.\n\nHet first-out alarm is het eerste alarm in zo’n keten, meestal de oorzaak; de rest volgt eruit. Vraag of de machine first-out vastlegt. Zo niet, dan jagen mensen op symptomen, zoals “deur open”, terwijl de echte oorzaak een vastgelopen toevoer was.',
-        'Zet de stops in een pareto-diagram: staven van groot naar klein. Maak hem twee keer. Op aantal zie je de microstops (stops van seconden tot een paar minuten): veel, kort en vaak genegeerd. Op verloren minuten zie je de lange storingen.\n\nMeestal pakken een paar oorzaken het grootste deel van het verlies. Gebruik per machine een korte, vaste lijst stopredenen, geen vrije tekst, anders loopt het diagram vol met “overig”.',
-        'Een MES, een manufacturing execution system (zie eng.industry40), haalt statussen en alarmen op uit elke PLC en voegt de order, de variant, de dienst en de reden van de operator toe. Het laat de lijn-OEE live zien.\n\nEen bekende valkuil: bij elke stop van 20 seconden om een reden vragen. Operators kiezen dan het eerste item uit de lijst om door te kunnen, en de data is waardeloos. Gangbaar: korte stops automatisch indelen op de alarmcode, en mensen alleen naar de lange vragen.',
-        'Data helpt pas als iemand ermee aan de slag gaat. Een kort dagelijks overleg aan de lijn bekijkt de topstops van gisteren, geeft elke stop een eigenaar en checkt het pareto-diagram opnieuw na een verbetering.\n\nVragen die geloofwaardig klinken: “Leggen jullie first-out alarmen vast? Waar ligt de grens tussen een microstop en een storing? Wie kijkt elke ochtend naar de top drie, en wat is er vorige maand veranderd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'De alarmlog van een assemblagelijn over één week van 10 diensten toont drie topalarmen. “Onderdeel niet aanwezig in nest”: 1.200 keer, elk 20 seconden. “Servostoring”: 6 keer, elk 25 minuten. “Deur geopend”: 300 keer, elk 30 seconden.\n\nStap 1, verloren tijd: onderdeel niet aanwezig 1.200 × 20 = 24.000 seconden, 400 minuten; servostoring 6 × 25 = 150 minuten; deur geopend 300 × 30 = 9.000 seconden, 150 minuten.',
-        ask: 'Welke pak je als eerste aan, en hoe?',
-        reveal: '“Onderdeel niet aanwezig” staat bovenaan op aantal én op minuten: 120 microstops per dienst. Waarschijnlijk een toevoerprobleem, dus check eerst de first-out data: is het het eerste alarm, of het gevolg van een vastgelopen toevoer? Kijk dan naar de toevoer, bijvoorbeeld met een slow-motion video.\n\nVraag waarom de deur 300 keer opengaat: waarschijnlijk om diezelfde onderdelen los te halen, dus dat verdwijnt misschien met de eerste oplossing. De servostoring is zeldzaam maar lang; die gaat als aparte zaak naar onderhoud.',
-      },
       said: 'Wat engineers zeggen: “Vertrouw niet op het topalarm, vertrouw op de first-out.” Het eerste alarm in een keten is meestal de oorzaak.',
       recall: [
         {
@@ -1434,19 +2324,34 @@ export default {
         },
         {
           q: 'Wat is een first-out alarm?',
-          options: ['Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt', 'Het eerste alarm in een keten, meestal de oorzaak'],
+          options: [
+            'Het alarm dat het vaakst voorkomt',
+            'Het oudste alarm in de log',
+            'Het alarm dat een operator als eerste bevestigt',
+            'Het eerste alarm in een keten, meestal de oorzaak',
+          ],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
           why: 'De alarmen erna volgen eruit.',
         },
         {
           q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
-          options: ['Aantal toont de vele korte stops, minuten tonen waar de meeste tijd heen gaat', 'Aantal klopt nooit', 'Minuten bevatten ook kwaliteitsverlies', 'Het MES vraagt erom'],
+          options: [
+            'Aantal toont de vele korte stops, minuten tonen waar de meeste tijd heen gaat',
+            'Aantal klopt nooit',
+            'Minuten bevatten ook kwaliteitsverlies',
+            'Het MES vraagt erom',
+          ],
           answer: 'Aantal toont de vele korte stops, minuten tonen waar de meeste tijd heen gaat',
           why: 'Microstops en storingen vragen een andere aanpak, en elk komt in een ander diagram naar voren.',
         },
         {
           q: 'Wat gebeurt er als operators bij elke korte stop een reden moeten invoeren?',
-          options: ['De OEE stijgt', 'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar', 'De PLC wordt trager', 'De stops verdwijnen'],
+          options: [
+            'De OEE stijgt',
+            'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar',
+            'De PLC wordt trager',
+            'De stops verdwijnen',
+          ],
           answer: 'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar',
           why: 'Korte stops kun je beter automatisch indelen op de alarmcode.',
         },
@@ -1463,11 +2368,47 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit hoe je van alarmdata naar minder microstops komt.',
       terms: [
-        { term: 'Alarmlog', def: 'De lijst van elk alarm dat een machine gaf, met tijd, code, tekst en duur.' },
-        { term: 'First-out alarm', def: 'Het eerste alarm in een keten van alarmen, meestal de echte oorzaak.' },
-        { term: 'Pareto-diagram', def: 'Een staafdiagram van groot naar klein, om te zien welke paar oorzaken het meeste verlies geven.' },
-        { term: 'MES', def: 'Manufacturing execution system: software die machinedata verzamelt en koppelt aan orders, diensten en redenen.' },
+        {
+          term: 'Alarmlog',
+          def: 'De lijst van elk alarm dat een machine gaf, met tijd, code, tekst en duur.',
+        },
+        {
+          term: 'First-out alarm',
+          def: 'Het eerste alarm in een keten van alarmen, meestal de echte oorzaak.',
+        },
+        {
+          term: 'Pareto-diagram',
+          def: 'Een staafdiagram van groot naar klein, om te zien welke paar oorzaken het meeste verlies geven.',
+        },
+        {
+          term: 'MES',
+          def: 'Manufacturing execution system: software die machinedata verzamelt en koppelt aan orders, diensten en redenen.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.stoppages.pareto',
+          after: 1,
+          alt: 'Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen.',
+        },
+        {
+          id: 'eng.lines.stoppages.routine',
+          after: 3,
+          alt: 'Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken.',
+        },
+      ],
+      teach: [
+        'Elke stop laat een spoor achter in de PLC: de alarmlog, een lijst met tijd, alarmcode, tekst en duur. Ruwe logs misleiden, want één vastloper kan vijf alarmen achter elkaar geven.\n\nHet first-out alarm is het eerste alarm in zo’n keten, meestal de oorzaak; de rest volgt eruit. Vraag of de machine first-out vastlegt. Zo niet, dan jagen mensen op symptomen, zoals “deur open”, terwijl de echte oorzaak een vastgelopen toevoer was.',
+        'Zet de stops in een pareto-diagram: staven van groot naar klein. Maak hem twee keer. Op aantal zie je de microstops (stops van seconden tot een paar minuten): veel, kort en vaak genegeerd. Op verloren minuten zie je de lange storingen.\n\nMeestal pakken een paar oorzaken het grootste deel van het verlies. Gebruik per machine een korte, vaste lijst stopredenen, geen vrije tekst, anders loopt het diagram vol met “overig”.',
+        'Een MES, een manufacturing execution system (zie eng.industry40), haalt statussen en alarmen op uit elke PLC en voegt de order, de variant, de dienst en de reden van de operator toe. Het laat de lijn-OEE live zien.\n\nEen bekende valkuil: bij elke stop van 20 seconden om een reden vragen. Operators kiezen dan het eerste item uit de lijst om door te kunnen, en de data is waardeloos. Gangbaar: korte stops automatisch indelen op de alarmcode, en mensen alleen naar de lange vragen.',
+        'Data helpt pas als iemand ermee aan de slag gaat. Een kort dagelijks overleg aan de lijn bekijkt de topstops van gisteren, geeft elke stop een eigenaar en checkt het pareto-diagram opnieuw na een verbetering.\n\nVragen die geloofwaardig klinken: “Leggen jullie first-out alarmen vast? Waar ligt de grens tussen een microstop en een storing? Wie kijkt elke ochtend naar de top drie, en wat is er vorige maand veranderd?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'De alarmlog van een assemblagelijn over één week van 10 diensten toont drie topalarmen. “Onderdeel niet aanwezig in nest”: 1.200 keer, elk 20 seconden. “Servostoring”: 6 keer, elk 25 minuten. “Deur geopend”: 300 keer, elk 30 seconden.\n\nStap 1, verloren tijd: onderdeel niet aanwezig 1.200 × 20 = 24.000 seconden, 400 minuten; servostoring 6 × 25 = 150 minuten; deur geopend 300 × 30 = 9.000 seconden, 150 minuten.',
+        ask: 'Welke pak je als eerste aan, en hoe?',
+        reveal: '“Onderdeel niet aanwezig” staat bovenaan op aantal én op minuten: 120 microstops per dienst. Waarschijnlijk een toevoerprobleem, dus check eerst de first-out data: is het het eerste alarm, of het gevolg van een vastgelopen toevoer? Kijk dan naar de toevoer, bijvoorbeeld met een slow-motion video.\n\nVraag waarom de deur 300 keer opengaat: waarschijnlijk om diezelfde onderdelen los te halen, dus dat verdwijnt misschien met de eerste oplossing. De servostoring is zeldzaam maar lang; die gaat als aparte zaak naar onderhoud.',
+      },
     },
     {
       id: 'eng.lines.autobasics',
@@ -1477,21 +2418,16 @@ export default {
       pre: [
         {
           q: 'Welke taak is de beste eerste kandidaat voor een robot?',
-          options: ['Losse prototypes in elkaar zetten', 'Kabelbomen op gevoel controleren voor 40 varianten', 'Dezelfde doos van 12 kg 400 keer per dienst op een pallet tillen', 'Retourproducten repareren'],
+          options: [
+            'Losse prototypes in elkaar zetten',
+            'Kabelbomen op gevoel controleren voor 40 varianten',
+            'Dezelfde doos van 12 kg 400 keer per dienst op een pallet tillen',
+            'Retourproducten repareren',
+          ],
           answer: 'Dezelfde doos van 12 kg 400 keer per dienst op een pallet tillen',
           why: 'Het is repeterend, zwaar, hoog in volume en altijd hetzelfde product.',
         },
       ],
-      teach: [
-        'Automatisering betekent dat een machine werk doet dat een mens deed, van een pers met automatische toevoer tot een complete robotcel. Of het zinvol is, hangt af van vier vragen: hoeveel arbeid vervangt het, hoeveel producten, hoeveel variatie, en wat doet het voor de kwaliteit?\n\nStel ze in die volgorde op elke gemba walk waar iemand zegt “dit moeten we automatiseren”.',
-        'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
-        'Dan volume en variatie. Het jaarvolume is het aantal producten per jaar: automatisering houdt van veel gelijke producten. Variatie maakt het lastig: veel varianten, onderdelen die in wisselende posities aankomen, en slappe onderdelen zoals kabels, schuim of stof.\n\nDe vuistregel: hoog volume en weinig variatie, automatiseren; laag volume en veel variatie, laat het aan mensen en help ze met goede mallen en instructies.',
-        'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Aan het eind van een lijn stapelt een operator dozen van 12 kg op pallets. Ga uit van 2 diensten, één operator per dienst à € 55.000 per jaar, 400 dozen per dienst, 220 werkdagen per jaar en één doosmaat.\n\nArbeid: 2 × € 55.000 = € 110.000 per jaar. Volume: 400 × 2 × 220 = 176.000 dozen per jaar, allemaal gelijk. Variatie: geen. Ergonomie: 400 × 12 = 4.800 kg tillen per operator per dienst.\n\nAlle vier de vragen wijzen dezelfde kant op: een klassieke klus voor een palletiseerrobot. Vergelijk een station dat 30 kabelbomen per dag bouwt in 40 varianten: laag volume, veel variatie en slappe onderdelen. Laat dat aan mensen.',
-      },
       said: 'Wat engineers zeggen: “Die stapelplek is een schoolvoorbeeld voor een palletiseerder.” Palletiseren, dozen op pallets stapelen, is een van de meest gebruikte eerste robotklussen.',
       recall: [
         {
@@ -1516,7 +2452,12 @@ export default {
         },
         {
           q: 'Wat doet een integrator?',
-          options: ['Hij maakt de robotarm', 'Hij draait de cel in de nachtdienst', 'Hij ontwerpt, bouwt en programmeert de complete cel', 'Hij financiert de investering'],
+          options: [
+            'Hij maakt de robotarm',
+            'Hij draait de cel in de nachtdienst',
+            'Hij ontwerpt, bouwt en programmeert de complete cel',
+            'Hij financiert de investering',
+          ],
           answer: 'Hij ontwerpt, bouwt en programmeert de complete cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
@@ -1525,19 +2466,37 @@ export default {
         scene: 'De eigenaar van een meubelmaker komt net terug van een beurs. “Ik zag een robot die tafelbladen schuurt. Zo een moeten wij ook,” zegt hij op de werkvloer.',
         ask: 'Wat vraag je hem?',
         model: 'Welke taak zou hij overnemen, en hoeveel mensen heeft die taak nu per dienst nodig? Hoeveel tafelbladen per jaar, en hoe verschillend zijn ze in maat, houtsoort en afwerking? Is het volume hoog en lijken de bladen op elkaar, dan is het de moeite waard om verder te kijken; is elke order anders, dan helpt een betere mal misschien meer. Wie zou hem bouwen en onderhouden?',
-        rubric: [
-          'Vraagt naar de arbeid die de robot zou vervangen',
-          'Vraagt naar jaarvolume en variatie',
-          'Vraagt wie de cel bouwt en onderhoudt',
-        ],
+        rubric: ['Vraagt naar de arbeid die de robot zou vervangen', 'Vraagt naar jaarvolume en variatie', 'Vraagt wie de cel bouwt en onderhoudt'],
       },
       sayIt: 'Leg een ondernemer in 60 seconden uit welke vier vragen bepalen of een taak het automatiseren waard is.',
       terms: [
-        { term: 'Automatisering', def: 'Een machine die werk doet dat eerst een mens deed.' },
-        { term: 'Loonkosten', def: 'Wat een medewerker het bedrijf kost: loon plus werkgeverslasten.' },
-        { term: 'Jaarvolume', def: 'Het aantal producten dat per jaar gemaakt wordt.' },
-        { term: 'Integrator', def: 'Het bedrijf dat de complete geautomatiseerde cel ontwerpt, bouwt en programmeert.' },
+        {
+          term: 'Automatisering',
+          def: 'Een machine die werk doet dat eerst een mens deed.',
+        },
+        {
+          term: 'Loonkosten',
+          def: 'Wat een medewerker het bedrijf kost: loon plus werkgeverslasten.',
+        },
+        {
+          term: 'Jaarvolume',
+          def: 'Het aantal producten dat per jaar gemaakt wordt.',
+        },
+        {
+          term: 'Integrator',
+          def: 'Het bedrijf dat de complete geautomatiseerde cel ontwerpt, bouwt en programmeert.',
+        },
       ],
+      teach: [
+        'Automatisering betekent dat een machine werk doet dat een mens deed, van een pers met automatische toevoer tot een complete robotcel. Of het zinvol is, hangt af van vier vragen: hoeveel arbeid vervangt het, hoeveel producten, hoeveel variatie, en wat doet het voor de kwaliteit?\n\nStel ze in die volgorde op elke gemba walk waar iemand zegt “dit moeten we automatiseren”.',
+        'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
+        'Dan volume en variatie. Het jaarvolume is het aantal producten per jaar: automatisering houdt van veel gelijke producten. Variatie maakt het lastig: veel varianten, onderdelen die in wisselende posities aankomen, en slappe onderdelen zoals kabels, schuim of stof.\n\nDe vuistregel: hoog volume en weinig variatie, automatiseren; laag volume en veel variatie, laat het aan mensen en help ze met goede mallen en instructies.',
+        'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Aan het eind van een lijn stapelt een operator dozen van 12 kg op pallets. Ga uit van 2 diensten, één operator per dienst à € 55.000 per jaar, 400 dozen per dienst, 220 werkdagen per jaar en één doosmaat.\n\nArbeid: 2 × € 55.000 = € 110.000 per jaar. Volume: 400 × 2 × 220 = 176.000 dozen per jaar, allemaal gelijk. Variatie: geen. Ergonomie: 400 × 12 = 4.800 kg tillen per operator per dienst.\n\nAlle vier de vragen wijzen dezelfde kant op: een klassieke klus voor een palletiseerrobot. Vergelijk een station dat 30 kabelbomen per dag bouwt in 40 varianten: laag volume, veel variatie en slappe onderdelen. Laat dat aan mensen.',
+      },
     },
     {
       id: 'eng.lines.payback',
@@ -1552,15 +2511,6 @@ export default {
           why: '€ 200.000 / € 50.000 per jaar = 4 jaar.',
         },
       ],
-      teach: [
-        'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
-        'De netto besparing is wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten. Arbeidsbesparing = operators per dienst × diensten × kosten per operator. Lopende kosten zijn wat de cel zelf elk jaar kost: onderhoud, energie, reserveonderdelen en tijd van een monteur.\n\nVergeet je de lopende kosten, dan ziet de terugverdientijd er beter uit dan hij is.',
-        'Diensten tellen het zwaarst. Dezelfde cel bespaart bij één dienst één operator, bij drie diensten drie, voor bijna dezelfde capex. Daarom verdient automatisering zich veel sneller terug in fabrieken die in twee of drie ploegen draaien.\n\nEen besparing telt alleen als er echt geld niet meer uitgaat: iemand vertrekt, een vacature blijft open, of uitzendkrachten of overuren stoppen. “Het maakt een halve operator vrij” bespaart niks tot een van die dingen gebeurt (zie eng.cost).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een cel die een pers belaadt, kost alles bij elkaar € 280.000. Hij vervangt één operator per dienst à € 55.000 per jaar. De lopende kosten zijn € 12.000 per jaar.\n\nBij 2 diensten: 2 × € 55.000 − € 12.000 = € 98.000 per jaar; € 280.000 / € 98.000 = 2,9 jaar. Net binnen de grens van 2 tot 3 jaar.\n\nBij 3 diensten: 3 × € 55.000 − € 12.000 = € 153.000; terugverdientijd 1,8 jaar.\n\nBij 1 dienst: € 55.000 − € 12.000 = € 43.000; terugverdientijd 6,5 jaar. Dezelfde machine is een goede of een slechte investering, afhankelijk van de diensten waarin hij draait.',
-      },
       said: 'Wat controllers zeggen: “Laat me de terugverdientijd zien op de diensten die we echt draaien.” Controllers zijn de financiële mensen die investeringsvoorstellen checken.',
       recall: [
         {
@@ -1585,7 +2535,12 @@ export default {
         },
         {
           q: 'Wanneer wordt “het maakt een halve operator vrij” een echte besparing?',
-          options: ['Altijd', 'Als de robot nieuw is', 'Als de terugverdientijd onder 2 jaar ligt', 'Als iemand vertrekt, een vacature open blijft of overuren stoppen'],
+          options: [
+            'Altijd',
+            'Als de robot nieuw is',
+            'Als de terugverdientijd onder 2 jaar ligt',
+            'Als iemand vertrekt, een vacature open blijft of overuren stoppen',
+          ],
           answer: 'Als iemand vertrekt, een vacature open blijft of overuren stoppen',
           why: 'Pas dan gaat er echt geld niet meer uit.',
         },
@@ -1602,11 +2557,32 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom dezelfde robotcel zich in 2 jaar of in 6 jaar kan terugverdienen.',
       terms: [
-        { term: 'Terugverdientijd', def: 'De investering gedeeld door de jaarlijkse netto besparing, in jaren.' },
-        { term: 'Capex', def: 'Capital expenditure: geld dat je één keer uitgeeft aan apparatuur, zoals een robotcel.' },
-        { term: 'Netto besparing', def: 'Wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten.' },
-        { term: 'Lopende kosten', def: 'Wat de apparatuur zelf elk jaar kost: onderhoud, energie, reserveonderdelen, ondersteuning.' },
+        {
+          term: 'Terugverdientijd',
+          def: 'De investering gedeeld door de jaarlijkse netto besparing, in jaren.',
+        },
+        {
+          term: 'Capex',
+          def: 'Capital expenditure: geld dat je één keer uitgeeft aan apparatuur, zoals een robotcel.',
+        },
+        {
+          term: 'Netto besparing',
+          def: 'Wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten.',
+        },
+        {
+          term: 'Lopende kosten',
+          def: 'Wat de apparatuur zelf elk jaar kost: onderhoud, energie, reserveonderdelen, ondersteuning.',
+        },
       ],
+      teach: [
+        'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
+        'De netto besparing is wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten. Arbeidsbesparing = operators per dienst × diensten × kosten per operator. Lopende kosten zijn wat de cel zelf elk jaar kost: onderhoud, energie, reserveonderdelen en tijd van een monteur.\n\nVergeet je de lopende kosten, dan ziet de terugverdientijd er beter uit dan hij is.',
+        'Diensten tellen het zwaarst. Dezelfde cel bespaart bij één dienst één operator, bij drie diensten drie, voor bijna dezelfde capex. Daarom verdient automatisering zich veel sneller terug in fabrieken die in twee of drie ploegen draaien.\n\nEen besparing telt alleen als er echt geld niet meer uitgaat: iemand vertrekt, een vacature blijft open, of uitzendkrachten of overuren stoppen. “Het maakt een halve operator vrij” bespaart niks tot een van die dingen gebeurt (zie eng.cost).',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'Een cel die een pers belaadt, kost alles bij elkaar € 280.000. Hij vervangt één operator per dienst à € 55.000 per jaar. De lopende kosten zijn € 12.000 per jaar.\n\nBij 2 diensten: 2 × € 55.000 − € 12.000 = € 98.000 per jaar; € 280.000 / € 98.000 = 2,9 jaar. Net binnen de grens van 2 tot 3 jaar.\n\nBij 3 diensten: 3 × € 55.000 − € 12.000 = € 153.000; terugverdientijd 1,8 jaar.\n\nBij 1 dienst: € 55.000 − € 12.000 = € 43.000; terugverdientijd 6,5 jaar. Dezelfde machine is een goede of een slechte investering, afhankelijk van de diensten waarin hij draait.',
+      },
     },
     {
       id: 'eng.lines.business',
@@ -1621,19 +2597,6 @@ export default {
           why: 'Grijpers, afscherming, integratie, engineering en programmeren kosten meestal meer dan de robot.',
         },
       ],
-      teach: [
-        'Terugverdientijd = investering / jaarlijkse netto besparing. Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe besparing is vooral arbeid. Een operator kost in Nederland zo’n € 50.000 tot € 60.000 per jaar, loon plus werkgeverslasten, dus één operator per dienst vervangen in twee diensten scheelt zo’n € 110.000. Trek daar onderhoud, energie en ondersteuning voor de cel van af.',
-        'De robot is vaak maar een kwart tot een derde van de kosten van de cel. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
-        'Flexibiliteit is het verborgen risico. Heeft het product nog 2 jaar te gaan en is de terugverdientijd 3 jaar, dan moet de cel herbruikbaar zijn, anders klopt de case niet.\n\nVeel varianten, onzekere volumes of vaak ontwerpwijzigingen maken automatiseren lastiger. Vraag wat er met de cel gebeurt als het product stopt, en wat het kost om hem om te bouwen voor het volgende.',
-        'Wanneer niet automatiseren: als het proces instabiel is, met veel afkeur (producten die weg moeten), want dan automatiseer je de problemen; als het volume laag is en er veel varianten zijn; als de taak beoordeling of voorzichtig hanteren vraagt; of als een simpelere oplossing, zoals een mal of een betere layout, het meeste al oplost.\n\nEen robot zonder toezicht kan niet op een probleem reageren zoals een operator dat doet.',
-        'Automatisering levert ook meer op dan kosten: betere ergonomie (geen zwaar tilwerk), stabielere kwaliteit en minder afhankelijkheid van schaars personeel. Zet het in de case, maar zeg wat harde euro’s zijn, besparingen die je terugziet in de cijfers, en wat niet.\n\nEngineers en finance discussiëren over de aannames. Scherpe vragen: “wat zit er in de offerte?”, “met welke output per uur heb je gerekend, en is dat na microstops?” en “wie lost het op in de nachtdienst?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel die een CNC-machine (een computergestuurde machine die metaal verspaant) moet beladen, kost alles bij elkaar € 300.000. Hij vervangt één operator per dienst in twee diensten, à € 55.000 per operator per jaar. Onderhoud en ondersteuning kosten € 10.000 per jaar.\n\nHet onderdeel dat hij inlegt, hoort bij een klantprogramma (het contract van de klant voor dit onderdeel) dat over 2 jaar stopt. De machine is nu instabiel: 6% afkeur en vaak gereedschapsbreuk, dus het snijgereedschap breekt af.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Besparing: 2 × € 55.000 − € 10.000 = € 100.000 per jaar, dus de terugverdientijd is 3 jaar, langer dan de 2 jaar die het programma nog loopt. Vraag of de cel hergebruikt kan worden voor het volgende onderdeel; dat verandert de case.\n\nMaak daarna eerst het proces stabiel: een robot die een machine met 6% afkeur en gereedschapsbreuk belaadt, staat steeds stil, zonder iemand die reageert. Breng afkeur en breuk omlaag en reken de case daarna opnieuw, met een realistische opstartfase, vaak 3 tot 6 maanden.',
-      },
       said: 'Wat engineers zeggen: “Ga geen puinhoop automatiseren. Eerst het proces stabiel, dan praten we over robots.” Stabiel betekent: het maakt voorspelbaar goede producten, zonder veel afkeur of storingen.',
       recall: [
         {
@@ -1651,13 +2614,23 @@ export default {
         },
         {
           q: 'Waarom leveren nieuwe geautomatiseerde cellen in de eerste maanden meestal niet de volle besparing?',
-          options: ['Robots moeten langzaam worden ingereden', 'De opstartfase duurt maanden, en de operators zijn nog nodig', 'Energieprijzen stijgen', 'De terugverdientijd is verkeerd berekend'],
+          options: [
+            'Robots moeten langzaam worden ingereden',
+            'De opstartfase duurt maanden, en de operators zijn nog nodig',
+            'Energieprijzen stijgen',
+            'De terugverdientijd is verkeerd berekend',
+          ],
           answer: 'De opstartfase duurt maanden, en de operators zijn nog nodig',
           why: 'Een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen.',
         },
         {
           q: 'Het product heeft nog minder jaren te gaan dan de terugverdientijd van de cel. Welke vraag doet er dan het meest toe?',
-          options: ['Kan de cel hergebruikt worden voor het volgende product?', 'Is de robot het nieuwste model?', 'Kan de lijn sneller?', 'Kunnen we de robot leasen?'],
+          options: [
+            'Kan de cel hergebruikt worden voor het volgende product?',
+            'Is de robot het nieuwste model?',
+            'Kan de lijn sneller?',
+            'Kunnen we de robot leasen?',
+          ],
           answer: 'Kan de cel hergebruikt worden voor het volgende product?',
           why: 'Hergebruik verlengt de periode waarin de investering zich terugverdient.',
         },
@@ -1674,9 +2647,28 @@ export default {
       },
       sayIt: 'Leg een directeur in 60 seconden uit wat er in een goede businesscase voor automatisering hoort.',
       terms: [
-        { term: 'Opstartfase', def: 'De maanden die een nieuwe lijn of cel nodig heeft om zijn doeloutput te halen (ramp-up).' },
-        { term: 'Afkeur', def: 'Producten die fout gemaakt zijn en weggegooid of omgesmolten moeten worden.' },
+        {
+          term: 'Opstartfase',
+          def: 'De maanden die een nieuwe lijn of cel nodig heeft om zijn doeloutput te halen (ramp-up).',
+        },
+        {
+          term: 'Afkeur',
+          def: 'Producten die fout gemaakt zijn en weggegooid of omgesmolten moeten worden.',
+        },
       ],
+      teach: [
+        'Terugverdientijd = investering / jaarlijkse netto besparing. Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe besparing is vooral arbeid. Een operator kost in Nederland zo’n € 50.000 tot € 60.000 per jaar, loon plus werkgeverslasten, dus één operator per dienst vervangen in twee diensten scheelt zo’n € 110.000. Trek daar onderhoud, energie en ondersteuning voor de cel van af.',
+        'De robot is vaak maar een kwart tot een derde van de kosten van de cel. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
+        'Flexibiliteit is het verborgen risico. Heeft het product nog 2 jaar te gaan en is de terugverdientijd 3 jaar, dan moet de cel herbruikbaar zijn, anders klopt de case niet.\n\nVeel varianten, onzekere volumes of vaak ontwerpwijzigingen maken automatiseren lastiger. Vraag wat er met de cel gebeurt als het product stopt, en wat het kost om hem om te bouwen voor het volgende.',
+        'Wanneer niet automatiseren: als het proces instabiel is, met veel afkeur (producten die weg moeten), want dan automatiseer je de problemen; als het volume laag is en er veel varianten zijn; als de taak beoordeling of voorzichtig hanteren vraagt; of als een simpelere oplossing, zoals een mal of een betere layout, het meeste al oplost.\n\nEen robot zonder toezicht kan niet op een probleem reageren zoals een operator dat doet.',
+        'Automatisering levert ook meer op dan kosten: betere ergonomie (geen zwaar tilwerk), stabielere kwaliteit en minder afhankelijkheid van schaars personeel. Zet het in de case, maar zeg wat harde euro’s zijn, besparingen die je terugziet in de cijfers, en wat niet.\n\nEngineers en finance discussiëren over de aannames. Scherpe vragen: “wat zit er in de offerte?”, “met welke output per uur heb je gerekend, en is dat na microstops?” en “wie lost het op in de nachtdienst?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een cel die een CNC-machine (een computergestuurde machine die metaal verspaant) moet beladen, kost alles bij elkaar € 300.000. Hij vervangt één operator per dienst in twee diensten, à € 55.000 per operator per jaar. Onderhoud en ondersteuning kosten € 10.000 per jaar.\n\nHet onderdeel dat hij inlegt, hoort bij een klantprogramma (het contract van de klant voor dit onderdeel) dat over 2 jaar stopt. De machine is nu instabiel: 6% afkeur en vaak gereedschapsbreuk, dus het snijgereedschap breekt af.',
+        ask: 'Wat zou jij nu doen?',
+        reveal: 'Besparing: 2 × € 55.000 − € 10.000 = € 100.000 per jaar, dus de terugverdientijd is 3 jaar, langer dan de 2 jaar die het programma nog loopt. Vraag of de cel hergebruikt kan worden voor het volgende onderdeel; dat verandert de case.\n\nMaak daarna eerst het proces stabiel: een robot die een machine met 6% afkeur en gereedschapsbreuk belaadt, staat steeds stil, zonder iemand die reageert. Breng afkeur en breuk omlaag en reken de case daarna opnieuw, met een realistische opstartfase, vaak 3 tot 6 maanden.',
+      },
     },
     {
       id: 'eng.lines.risk',
@@ -1686,23 +2678,16 @@ export default {
       pre: [
         {
           q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
-          options: ['Omdat hij in drie diensten draait', 'Omdat het product na 2 jaar stopt en de cel niet herbruikbaar is', 'Omdat de NPV positief is', 'Omdat de robot een cobot is'],
+          options: [
+            'Omdat hij in drie diensten draait',
+            'Omdat het product na 2 jaar stopt en de cel niet herbruikbaar is',
+            'Omdat de NPV positief is',
+            'Omdat de robot een cobot is',
+          ],
           answer: 'Omdat het product na 2 jaar stopt en de cel niet herbruikbaar is',
           why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt.',
         },
       ],
-      teach: [
-        'De terugverdientijd negeert wat er na het terugverdienen gebeurt en wanneer het geld binnenkomt. De NPV, net present value (netto contante waarde), doet dat wel. Die rekent het geld van elk jaar terug naar vandaag met de disconteringsvoet, het geëiste rendement (vaak 6 tot 12%), en trekt de investering eraf. Een euro in jaar n is vandaag 1 / (1 + r) tot de macht n waard.\n\nNPV boven nul: het project verdient meer dan geëist. De methode zelf staat in eng.cost; hier passen we hem toe op automatisering.',
-        'Twee getallen maken of breken een automatiseringscase. Het opstartverlies: in de eerste maanden maakt de cel minder dan gepland, terwijl de mensen die hij vervangt nog nodig zijn, dus jaar 1 bespaart vaak veel minder. Neem het mee, bijvoorbeeld als de halve besparing.\n\nDe restwaarde: wat de cel aan het eind nog waard is. Een standaardrobot kun je hergebruiken of verkopen; productspecifieke grijpers en mallen zijn vaak niks meer waard.',
-        'Waarom automatiseringsprojecten in de praktijk mislukken: het proces was niet stabiel; de onderdelen varieerden meer dan gedacht; de cyclustijd kwam uit een datasheet in plaats van een test; niemand in huis kan de programma’s onderhouden of aanpassen; of de scope bleef groeien.\n\nFlexibiliteit heeft waarde: een cel die het volgende product aankan, verlengt de jaren van besparing, vaak meer dan welke andere aanname ook.',
-        'Een gevoeligheidsanalyse verandert één aanname tegelijk en laat zien wat er met de NPV gebeurt: besparing 30% lager, opstartfase 6 maanden langer, productleven 2 jaar korter. Zo zie je op welke aanname de case echt rust.\n\nVragen die een directeur serieus neemt: “Wat is de NPV als het product 2 jaar eerder stopt? Met welke opstartfase heb je gerekend? Wat kunnen we hergebruiken, en wie onderhoudt het ’s nachts?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel kost € 300.000. Het plan bespaart netto € 100.000 per jaar, maar in jaar 1 halveert de opstartfase dat tot € 50.000. Het product loopt 4 jaar; de grijpers en de mal hebben geen restwaarde. De disconteringsvoet is 8%, dus de factoren voor jaar 1 tot 4 zijn 0,926, 0,857, 0,794 en 0,735.\n\nStap 1: jaar 1 is vandaag € 50.000 × 0,926 = € 46.300 waard. De eenvoudige terugverdientijd is 3,5 jaar: € 250.000 terug na 3 jaar, de laatste € 50.000 in de eerste helft van jaar 4.',
-        ask: 'Wat is de NPV, en wat zou de beslissing veranderen?',
-        reveal: 'Jaar 2 tot 4: € 85.700 + € 79.400 + € 73.500 = € 238.600. Plus € 46.300 is € 284.900, min € 300.000: een NPV van −€ 15.100 met deze afgeronde factoren (−€ 15.084 met de exacte), dus zo’n −€ 15.000. De case valt om, terwijl 3,5 jaar terugverdientijd acceptabel klonk.\n\nKan de cel nog 2 jaar mee voor het volgende product (factoren 0,681 en 0,630), dan komt er zo’n € 68.100 + € 63.000 = € 131.100 bij: een NPV van zo’n +€ 116.000. Hergebruik beslist de case, dus ontwerp erop en vraag de integrator wat het kost.',
-      },
       said: 'Wat financieel directeuren zeggen: “Terugverdientijd is een snelheid, geen waarde. Laat me de NPV zien met een realistische opstartfase.”',
       recall: [
         {
@@ -1727,7 +2712,12 @@ export default {
         },
         {
           q: 'Wat laat een gevoeligheidsanalyse zien?',
-          options: ['De exacte NPV', 'Hoe de NPV verandert als één belangrijke aanname verandert', 'Het draagvermogen van de robot', 'De goedkoopste integrator'],
+          options: [
+            'De exacte NPV',
+            'Hoe de NPV verandert als één belangrijke aanname verandert',
+            'Het draagvermogen van de robot',
+            'De goedkoopste integrator',
+          ],
           answer: 'Hoe de NPV verandert als één belangrijke aanname verandert',
           why: 'Zo zie je op welke aanname de case echt rust.',
         },
@@ -1744,12 +2734,39 @@ export default {
       },
       sayIt: 'Leg een financieel directeur in 60 seconden uit waarom een automatiseringscase een NPV met opstartfase en hergebruik nodig heeft, niet alleen een terugverdientijd.',
       terms: [
-        { term: 'NPV', def: 'Net present value (netto contante waarde): al het toekomstige geld teruggerekend naar vandaag, min de investering.' },
-        { term: 'Disconteringsvoet', def: 'Het jaarlijkse rendement dat het bedrijf eist, waarmee je toekomstig geld naar vandaag terugrekent.' },
-        { term: 'Opstartverlies', def: 'De besparing die je misloopt terwijl een nieuwe cel in de eerste maanden onder plan draait.' },
-        { term: 'Restwaarde', def: 'Wat apparatuur aan het eind van het project nog waard is.' },
-        { term: 'Gevoeligheidsanalyse', def: 'Eén aanname tegelijk veranderen om te zien hoeveel de uitkomst verschuift.' },
+        {
+          term: 'NPV',
+          def: 'Net present value (netto contante waarde): al het toekomstige geld teruggerekend naar vandaag, min de investering.',
+        },
+        {
+          term: 'Disconteringsvoet',
+          def: 'Het jaarlijkse rendement dat het bedrijf eist, waarmee je toekomstig geld naar vandaag terugrekent.',
+        },
+        {
+          term: 'Opstartverlies',
+          def: 'De besparing die je misloopt terwijl een nieuwe cel in de eerste maanden onder plan draait.',
+        },
+        {
+          term: 'Restwaarde',
+          def: 'Wat apparatuur aan het eind van het project nog waard is.',
+        },
+        {
+          term: 'Gevoeligheidsanalyse',
+          def: 'Eén aanname tegelijk veranderen om te zien hoeveel de uitkomst verschuift.',
+        },
       ],
+      teach: [
+        'De terugverdientijd negeert wat er na het terugverdienen gebeurt en wanneer het geld binnenkomt. De NPV, net present value (netto contante waarde), doet dat wel. Die rekent het geld van elk jaar terug naar vandaag met de disconteringsvoet, het geëiste rendement (vaak 6 tot 12%), en trekt de investering eraf. Een euro in jaar n is vandaag 1 / (1 + r) tot de macht n waard.\n\nNPV boven nul: het project verdient meer dan geëist. De methode zelf staat in eng.cost; hier passen we hem toe op automatisering.',
+        'Twee getallen maken of breken een automatiseringscase. Het opstartverlies: in de eerste maanden maakt de cel minder dan gepland, terwijl de mensen die hij vervangt nog nodig zijn, dus jaar 1 bespaart vaak veel minder. Neem het mee, bijvoorbeeld als de halve besparing.\n\nDe restwaarde: wat de cel aan het eind nog waard is. Een standaardrobot kun je hergebruiken of verkopen; productspecifieke grijpers en mallen zijn vaak niks meer waard.',
+        'Waarom automatiseringsprojecten in de praktijk mislukken: het proces was niet stabiel; de onderdelen varieerden meer dan gedacht; de cyclustijd kwam uit een datasheet in plaats van een test; niemand in huis kan de programma’s onderhouden of aanpassen; of de scope bleef groeien.\n\nFlexibiliteit heeft waarde: een cel die het volgende product aankan, verlengt de jaren van besparing, vaak meer dan welke andere aanname ook.',
+        'Een gevoeligheidsanalyse verandert één aanname tegelijk en laat zien wat er met de NPV gebeurt: besparing 30% lager, opstartfase 6 maanden langer, productleven 2 jaar korter. Zo zie je op welke aanname de case echt rust.\n\nVragen die een directeur serieus neemt: “Wat is de NPV als het product 2 jaar eerder stopt? Met welke opstartfase heb je gerekend? Wat kunnen we hergebruiken, en wie onderhoudt het ’s nachts?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'Een cel kost € 300.000. Het plan bespaart netto € 100.000 per jaar, maar in jaar 1 halveert de opstartfase dat tot € 50.000. Het product loopt 4 jaar; de grijpers en de mal hebben geen restwaarde. De disconteringsvoet is 8%, dus de factoren voor jaar 1 tot 4 zijn 0,926, 0,857, 0,794 en 0,735.\n\nStap 1: jaar 1 is vandaag € 50.000 × 0,926 = € 46.300 waard. De eenvoudige terugverdientijd is 3,5 jaar: € 250.000 terug na 3 jaar, de laatste € 50.000 in de eerste helft van jaar 4.',
+        ask: 'Wat is de NPV, en wat zou de beslissing veranderen?',
+        reveal: 'Jaar 2 tot 4: € 85.700 + € 79.400 + € 73.500 = € 238.600. Plus € 46.300 is € 284.900, min € 300.000: een NPV van −€ 15.100 met deze afgeronde factoren (−€ 15.084 met de exacte), dus zo’n −€ 15.000. De case valt om, terwijl 3,5 jaar terugverdientijd acceptabel klonk.\n\nKan de cel nog 2 jaar mee voor het volgende product (factoren 0,681 en 0,630), dan komt er zo’n € 68.100 + € 63.000 = € 131.100 bij: een NPV van zo’n +€ 116.000. Hergebruik beslist de case, dus ontwerp erop en vraag de integrator wat het kost.',
+      },
     },
   ],
 };

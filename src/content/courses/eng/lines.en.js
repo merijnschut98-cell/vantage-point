@@ -15,43 +15,134 @@ export default {
           why: 'An hour has 3,600 seconds; 3,600 / 45 = 80 products.',
         },
       ],
-      teach: [
-        'An assembly line is a row of stations: workplaces where one fixed part of the work is done, such as fitting a seal or fastening four screws. The product travels from station to station and is complete at the end.\n\nWhen you walk a line, follow one product from start to finish. Count the stations, and at each one ask: what is added here, and is it done by a person or by a machine?',
-        'The cycle time of a station is the time it needs for one product, from starting one to being ready for the next. Measure it with a stopwatch over ten products and take the typical value.\n\nThe station with the longest cycle time is the bottleneck: the whole line can go no faster than that station. A line with stations of 30, 40 and 35 seconds makes one product every 40 seconds.',
-        'Takt is the other side: the time available per product to meet customer demand. 480 minutes of working time for 960 products gives 28,800 / 960 = 30 seconds. Every cycle time must stay at or below takt, or the line falls behind.\n\nTransport moves the product on: by hand, over a roller track, on a conveyor (a moving belt or chain), or on pallets: flat carriers that ride on the conveyor and hold the product in place.',
-        'Stations are manual (a person with hand tools), semi-automatic (a person loads, a machine such as a press or a screwing unit does the work) or fully automatic (a robot or machine does everything).\n\nYou recognise automatic stations by their guarding: fences, or light curtains that stop the machine when someone reaches in. And by a stack light: the lamp column that usually shows green for running, yellow for waiting and red for a fault.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'You walk a line that assembles water pumps. Assume the customer needs 420 pumps per shift, and a shift has 7 hours of working time after breaks.\n\nTakt: 7 × 3,600 = 25,200 seconds / 420 = 60 seconds per pump. You time the four stations: housing 50 seconds (manual), impeller 55 seconds (semi-automatic press), cover 65 seconds (manual, 6 screws), test 45 seconds (automatic).\n\nThe cover station, at 65 seconds, is the bottleneck and it is above takt. The line makes 25,200 / 65 = 387 pumps per shift, 33 short. That is the station to look at first.',
+      parts: [
+        {
+        id: 'follow',
+        title: 'Follow one product',
+        teach: [
+          'An assembly line is a row of stations: workplaces where one fixed part of the work is done, such as fitting a seal or fastening four screws. The product travels from station to station and is complete at the end.\n\nWhen you walk a line, follow one product from start to finish. Count the stations, and at each one ask: what is added here, and is it done by a person or by a machine?',
+        ],
+        why: [
+          'Work is cut into fixed steps so that many products are in progress at once, each at its own station. Following one product shows every step that adds something, and who or what does it.',
+        ],
+        simpler: [
+          'Think of a relay race. Each runner covers a fixed stretch of the track and hands the baton on, and the baton only reaches the finish when every stretch has been run. On a line it works the same way: each station does its own stretch of the work.',
+        ],
+        film: true,
+        ask: ['r4'],
       },
+        {
+        id: 'slowest',
+        title: 'The slowest station',
+        teach: [
+          'The cycle time of a station is the time it needs for one product, from starting one to being ready for the next. Measure it with a stopwatch over ten products and take the typical value.\n\nThe station with the longest cycle time is the bottleneck: the whole line can go no faster than that station. A line with stations of 30, 40 and 35 seconds makes one product every 40 seconds.',
+        ],
+        why: [
+          'A product can only leave a station when the work there is done, so the slowest station sets the pace for all the others. A stopwatch over several products gives the usual time, not a lucky one.',
+        ],
+        simpler: [
+          'Think of the water in a garden hose. If the hose is kinked somewhere, that narrow spot decides how much water comes out, however far the tap is open. On a line the slowest station is that narrow spot: everything behind it waits.',
+        ],
+        ask: ['r1', 'r2'],
+      },
+        {
+        id: 'takt',
+        title: 'Takt and transport',
+        teach: [
+          'Takt is the other side: the time available per product to meet customer demand. 480 minutes of working time for 960 products gives 28,800 / 960 = 30 seconds. Every cycle time must stay at or below takt, or the line falls behind.\n\nTransport moves the product on: by hand, over a roller track, on a conveyor (a moving belt or chain), or on pallets: flat carriers that ride on the conveyor and hold the product in place.',
+        ],
+        why: [
+          'The takt comes from what the customer asks for, not from the line, so it is the pace the line has to meet. A station that works slower than that pace delivers products later than the customer needs them.',
+        ],
+        simpler: [
+          'Think of the timetable on a railway platform. Trains leave at the pace the passengers ask for, not at the pace that suits the driver. When loading takes longer than that pace, the crowd on the platform keeps growing.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'kinds',
+        title: 'Manual or automatic',
+        teach: [
+          'Stations are manual (a person with hand tools), semi-automatic (a person loads, a machine such as a press or a screwing unit does the work) or fully automatic (a robot or machine does everything).\n\nYou recognise automatic stations by their guarding: fences, or light curtains that stop the machine when someone reaches in. And by a stack light: the lamp column that usually shows green for running, yellow for waiting and red for a fault.',
+        ],
+        why: [
+          'How much a person does decides what you see on the floor. Fences, light curtains and stack lights show where a machine works alone, so you can tell the kind of station from a distance.',
+        ],
+        simpler: [
+          'Think of mowing a lawn. A push mower needs a person pushing all the time. A ride-on mower needs a person to steer while the engine does the work. A robot mower cuts the grass while nobody stands outside. Stations come in these same kinds.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'You walk a line that assembles water pumps. Assume the customer needs 420 pumps per shift, and a shift has 7 hours of working time after breaks.\n\nTakt: 7 × 3,600 = 25,200 seconds / 420 = 60 seconds per pump. You time the four stations: housing 50 seconds (manual), impeller 55 seconds (semi-automatic press), cover 65 seconds (manual, 6 screws), test 45 seconds (automatic).\n\nThe cover station, at 65 seconds, is the bottleneck and it is above takt. The line makes 25,200 / 65 = 387 pumps per shift, 33 short. That is the station to look at first.',
+        },
+        ask: ['r3', 'c0', 'c1'],
+      },
+      ],
       said: 'What operators say: “The cover station can’t keep up, the pallets pile up in front of it every morning.” Products piling up in front of a station are the first sign of a bottleneck.',
       recall: [
         {
-          q: 'A shift has 450 minutes of working time and the customer needs 900 products per shift. What is the takt, in seconds?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 's',
-          why: '450 × 60 = 27,000 seconds; 27,000 / 900 = 30 seconds per product.',
+          q: 'A product must leave the line every 60 seconds to meet the customer’s demand (the takt). The slowest station needs 65 seconds. What happens over a shift?',
+          options: [
+            'Nothing, 65 seconds is close enough to the takt',
+            'The faster stations catch up the difference',
+            'The line makes fewer products than the customer needs',
+            'The takt rises to 65 seconds by itself',
+          ],
+          answer: 'The line makes fewer products than the customer needs',
+          why: 'The takt is set by the customer and the cycle time by the station. The slowest station is above takt, so the line falls a little further behind with every product.',
         },
         {
           q: 'A line has stations with cycle times of 38, 52, 45 and 40 seconds. Which station sets the output of the line?',
-          options: ['The 38-second station', 'The 52-second station', 'The 45-second station', 'Always the last station'],
+          options: ['The 38-second station', 'The 52-second station', 'The 45-second station', 'The last station on the line'],
           answer: 'The 52-second station',
           why: 'The slowest station is the bottleneck; the line can make no more than one product every 52 seconds.',
         },
         {
-          q: 'The slowest station of a line takes 40 seconds per product. How many products per hour can the line make at most?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'products',
-          why: '3,600 / 40 = 90 products per hour.',
+          q: 'Operators speed up the 38-second station of a line whose slowest station takes 52 seconds. What happens to the output of the line?',
+          options: [
+            'Hardly anything: the 52-second station still sets the pace',
+            'It rises by the time saved at that station',
+            'It rises, because the whole line is quicker now',
+            'It falls, because the stations get out of step',
+          ],
+          answer: 'Hardly anything: the 52-second station still sets the pace',
+          why: 'The slowest station sets the output. Quicker work at another station only makes products wait in front of the 52-second station.',
         },
         {
           q: 'An operator places a part and presses two buttons, and then a press does the work. What kind of station is this?',
           options: ['Manual', 'Semi-automatic', 'Fully automatic', 'A buffer'],
           answer: 'Semi-automatic',
           why: 'A person loads and starts it, a machine does the work.',
+        },
+        {
+          q: 'You walk along an assembly line for the first time. What is a sensible way to start?',
+          options: [
+            'Count the operators on the shift',
+            'Ask for last year’s output figures',
+            'Time the test station at the end',
+            'Follow one product from start to finish, station by station',
+          ],
+          answer: 'Follow one product from start to finish, station by station',
+          why: 'Following one product shows every step, who or what does it, and where the product waits. Output figures and head counts say little about the flow itself.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these stations in order, from the least to the most automation.',
+          kind: 'order',
+          items: ['A person with hand tools does the work', 'A person loads, a machine does the work', 'A robot or machine does everything'],
+          why: 'A manual station is a person with hand tools, a semi-automatic station adds a machine that does the work after the person loads it, and a fully automatic station needs no person.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Cycle time', 'The time a station needs for one product'],
+            ['Takt', 'The time available per product to meet demand'],
+            ['Bottleneck', 'The slowest station, which sets the output'],
+            ['Stack light', 'The lamp column that shows running, waiting or fault'],
+          ],
+          why: 'Cycle time belongs to the station, takt to the customer. The slowest station is the bottleneck, and the stack light tells you the state of a machine at a glance.',
         },
       ],
       situation: {
@@ -66,12 +157,30 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds what station, cycle time, takt and bottleneck mean on an assembly line.',
       terms: [
-        { term: 'Station', def: 'A workplace on a line where one fixed part of the work is done.' },
-        { term: 'Cycle time', def: 'The time a station needs for one product, from starting one to being ready for the next.' },
-        { term: 'Takt', def: 'The time available per product to meet customer demand, such as 60 seconds when 60 an hour are needed.' },
-        { term: 'Bottleneck', def: 'The slowest station, which sets the output of the whole line.' },
-        { term: 'Conveyor', def: 'A moving belt or chain that carries products or pallets from station to station.' },
-        { term: 'Stack light', def: 'The lamp column on a machine, usually green running, yellow waiting, red fault; colours can differ per plant.' },
+        {
+          term: 'Station',
+          def: 'A workplace on a line where one fixed part of the work is done.',
+        },
+        {
+          term: 'Cycle time',
+          def: 'The time a station needs for one product, from starting one to being ready for the next.',
+        },
+        {
+          term: 'Takt',
+          def: 'The time available per product to meet customer demand, such as 60 seconds when 60 an hour are needed.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'The slowest station, which sets the output of the whole line.',
+        },
+        {
+          term: 'Conveyor',
+          def: 'A moving belt or chain that carries products or pallets from station to station.',
+        },
+        {
+          term: 'Stack light',
+          def: 'The lamp column on a machine, usually green running, yellow waiting, red fault; colours can differ per plant.',
+        },
       ],
     },
     {
@@ -83,22 +192,82 @@ export default {
       pre: [
         {
           q: 'A line has five stations (workplaces that each do one fixed part of the work) linked without buffers, so there is no room for waiting products between them. One station jams for 2 minutes. What happens to the other four?',
-          options: ['They keep running at full speed', 'Only the station before it stops', 'Only the station after it stops', 'They all stop within a cycle or two'],
+          options: [
+            'They keep running at full speed',
+            'Only the station before it stops',
+            'Only the station after it stops',
+            'They all stop within a cycle or two',
+          ],
           answer: 'They all stop within a cycle or two',
           why: 'Without buffers, the stations before it cannot pass their product on (blocked) and the stations after it get nothing to work on (starved), almost at once. A cycle is the time one station takes per product.',
         },
       ],
-      teach: [
-        'A line is a row of stations, workplaces that each do one fixed part of the work, which a product passes in order.\n\nIn a paced line everything moves at a fixed rhythm, the takt: the time available per product, for example 60 seconds when the customer needs 60 an hour. A conveyor, a moving belt or chain, carries the product on, and every station must finish in time. Car assembly works this way.',
-        'In an unpaced line each station passes its product on when it is done, usually on pallets (flat carriers the product rides on) over a conveyor that keeps running, with small queues in between.\n\nA cell is a compact group of machines, often in a U shape, run by one to a few operators who walk with the work. Cells suit lower volumes and many variants (versions of the product); paced lines suit high, steady volumes.',
-        'A buffer is a small queue of products between two stations. When a station stops, the buffer in front of it takes in what keeps coming, and the buffer after it keeps the next station fed.\n\nSize a buffer on the stop you want to ride through: a 3-minute stop at a cycle of 30 seconds (one product every 30 seconds) needs room for 180 / 30 = 6 products. Buffers cost floor space and stock, and they hide problems, so place them on purpose.',
-        'Where to inspect: right after the step that creates the risk, so you learn fast; before an expensive or irreversible step, such as painting or welding a housing shut; and before the bottleneck, the slowest station that sets the output of the whole line, so it never wastes time on a bad part.\n\nAn end-of-line test catches defects too, but late, when all the work is already in.',
-        'A hard-linked line has stations joined without buffers. On the floor you see one stack light (the coloured lamp column on a machine) go red and the others turn yellow: waiting.\n\nAsk: “what happens here when the station next to it stops?” If the answer is “everything stops”, availabilities (the share of time each station can run) multiply: eight stations at 95% give about 66% for the line. Production wants big buffers for output; improvement people want small ones to expose problems.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'An unpaced assembly line has four stations, each taking about 40 seconds per product. Station 3 is a press-fit unit: a small press that pushes a bearing (a metal ring that lets a shaft turn smoothly) tightly into a housing.\n\nIt jams several times per shift, about 4 minutes each time. There is room for 1 product between stations. When station 3 jams, stations 1 and 2 stop within a minute or two and station 4 stands idle. The team wants to make stations 1 and 2 faster.\n\nThat does nothing: they are blocked, they cannot pass their product on to station 3.\n\nFirst, buffers around station 3: a 4-minute stop at 40 seconds is 240 / 40 = 6 products, so room for about 6 before and 6 after keeps the others running through a typical jam. Second, attack the jams themselves, because buffers absorb stops, they do not remove them. And check whether station 3 is also the slowest, because then it needs protection most.',
+      parts: [
+        {
+        id: 'types',
+        title: 'Paced, unpaced and cells',
+        teach: [
+          'A line is a row of stations, workplaces that each do one fixed part of the work, which a product passes in order.\n\nIn a paced line everything moves at a fixed rhythm, the takt: the time available per product, for example 60 seconds when the customer needs 60 an hour. A conveyor, a moving belt or chain, carries the product on, and every station must finish in time. Car assembly works this way.',
+          'In an unpaced line each station passes its product on when it is done, usually on pallets (flat carriers the product rides on) over a conveyor that keeps running, with small queues in between.\n\nA cell is a compact group of machines, often in a U shape, run by one to a few operators who walk with the work. Cells suit lower volumes and many variants (versions of the product); paced lines suit high, steady volumes.',
+        ],
+        why: [
+          'Moving every product on at the takt keeps the flow steady, so the output follows the rhythm directly. The price is that each station has to finish its work in time, every time.',
+          'Without a fixed rhythm each station can take the time its work needs, and small queues soak up the differences. A cell keeps the work close together, so operators can walk with the product.',
+        ],
+        simpler: [
+          'Think of an escalator. Everyone steps on at the same rhythm and rides at the same speed, so nobody can linger on a step. A paced line moves products on in the same way, and each station must finish its work before the product has passed.',
+          'Think of a pottery studio. Each potter works at their own speed, and unfinished pots wait on a shelf between the wheel, the glazing table and the kiln. A cell is more like a potter who walks round a small studio and does every step in turn.',
+        ],
+        ask: ['r3'],
       },
+        {
+        id: 'buffer',
+        title: 'Buffers',
+        teach: [
+          'A buffer is a small queue of products between two stations. When a station stops, the buffer in front of it takes in what keeps coming, and the buffer after it keeps the next station fed.\n\nSize a buffer on the stop you want to ride through: a 3-minute stop at a cycle of 30 seconds (one product every 30 seconds) needs room for 180 / 30 = 6 products. Buffers cost floor space and stock, and they hide problems, so place them on purpose.',
+        ],
+        why: [
+          'A buffer is a stock of waiting products. While a station is stopped, the next one can run only until that stock is gone, so the size follows from the stop length and the pace after it.',
+        ],
+        simpler: [
+          'Think of a water tower. When the pump stops, the town still gets water for as long as the tower holds some. A bigger tower covers a longer stop, but it takes up ground and the water sits there waiting.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'inspect',
+        title: 'Where to inspect',
+        teach: [
+          'Where to inspect: right after the step that creates the risk, so you learn fast; before an expensive or irreversible step, such as painting or welding a housing shut; and before the bottleneck, the slowest station that sets the output of the whole line, so it never wastes time on a bad part.\n\nAn end-of-line test catches defects too, but late, when all the work is already in.',
+        ],
+        why: [
+          'A bad product gets more expensive with every step that adds value or closes it up, so stopping it early is cheap. Checking right after the risky step also shows quickly which step went wrong.',
+        ],
+        simpler: [
+          'Think of proofreading a letter before the envelope is sealed. When the envelope sits in the postbox, a typing mistake can no longer be fixed. The check belongs just before the step that cannot be undone.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'hard',
+        title: 'Hard-linked lines',
+        teach: [
+          'A hard-linked line has stations joined without buffers. On the floor you see one stack light (the coloured lamp column on a machine) go red and the others turn yellow: waiting.\n\nAsk: “what happens here when the station next to it stops?” If the answer is “everything stops”, availabilities (the share of time each station can run) multiply: eight stations at 95% give about 66% for the line. Production wants big buffers for output; improvement people want small ones to expose problems.',
+        ],
+        why: [
+          'Without buffers every station depends on its neighbours at every moment, so a stop spreads along the line at once. The availabilities then multiply, which is why the line ends up well below any single station.',
+        ],
+        simpler: [
+          'Think of fairy lights wired in series. When a bulb dies, the whole string goes dark. A line without buffers behaves the same way: each station is a bulb, and every stop switches the others off as well.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'An unpaced assembly line has four stations, each taking about 40 seconds per product. Station 3 is a press-fit unit: a small press that pushes a bearing (a metal ring that lets a shaft turn smoothly) tightly into a housing.\n\nIt jams several times per shift, about 4 minutes each time. There is room for 1 product between stations. When station 3 jams, stations 1 and 2 stop within a minute or two and station 4 stands idle. The team wants to make stations 1 and 2 faster.\n\nThat does nothing: they are blocked, they cannot pass their product on to station 3.\n\nFirst, buffers around station 3: a 4-minute stop at 40 seconds is 240 / 40 = 6 products, so room for about 6 before and 6 after keeps the others running through a typical jam. Second, attack the jams themselves, because buffers absorb stops, they do not remove them. And check whether station 3 is also the slowest, because then it needs protection most.',
+        },
+        film: true,
+        ask: ['r4', 'c0', 'c1'],
+      },
+      ],
       said: 'What engineers say: “It’s hard-linked, there’s no buffer. Every hiccup at the press stops the whole line.” Hard-linked means no room for products between the stations.',
       recall: [
         {
@@ -110,21 +279,67 @@ export default {
         },
         {
           q: 'What is the main downside of large buffers between stations?',
-          options: ['They make stations run slower', 'They add stock and waiting time, and hide problems', 'They make the line paced', 'They prevent inspection'],
+          options: [
+            'They make stations run slower',
+            'They add stock and waiting time, and hide problems',
+            'They make the line paced',
+            'They prevent inspection',
+          ],
           answer: 'They add stock and waiting time, and hide problems',
           why: 'A buffer absorbs stops, but products wait longer (more lead time, the time from start to finish) and stops become less visible.',
         },
         {
           q: 'Where on a line is an inspection step most valuable?',
-          options: ['Only at the end of the line', 'At the start, before any work', 'Before an expensive or irreversible step', 'Wherever there is free floor space'],
+          options: [
+            'At the end of the line, when the work is done',
+            'At the start of the line, before the first station',
+            'Before an expensive or irreversible step',
+            'Wherever there is free floor space',
+          ],
           answer: 'Before an expensive or irreversible step',
           why: 'You stop bad products before you add more value or close them up for good.',
         },
         {
           q: 'In a paced line (a line that moves at one fixed rhythm), what sets the rhythm?',
-          options: ['The conveyor, moving at takt', 'Each operator’s own pace', 'The slowest supplier', 'The end-of-line test'],
+          options: ['The conveyor, moving at takt', 'The pace of the operators', 'The slowest supplier', 'The end-of-line test'],
           answer: 'The conveyor, moving at takt',
           why: 'In a paced line the conveyor moves at a fixed speed or steps on at takt (the time available per product), and every station has to keep up.',
+        },
+        {
+          q: 'Eight stations that each run 95% of the time are linked without any buffer. How does the line as a whole do?',
+          options: [
+            'About 95%, because the stations are alike',
+            'Better than 95%, because the stations help each other',
+            'Clearly less than 95%, because every stop stops the line',
+            'It depends on the slowest station',
+          ],
+          answer: 'Clearly less than 95%, because every stop stops the line',
+          why: 'In a hard-linked line one stop stops everything, so the availabilities multiply and the line ends up clearly lower, around two thirds.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each type of line to its description.',
+          kind: 'match',
+          pairs: [
+            ['Paced line', 'Everything moves on together at the takt'],
+            ['Unpaced line', 'Each station passes the product on when it is done'],
+            ['Cell', 'A compact group of machines where operators walk with the work'],
+            ['Hard-linked line', 'Stations without buffers, so one stop stops all'],
+          ],
+          why: 'A paced line moves as a whole, an unpaced line lets each station keep its own pace with queues in between. A cell keeps the work compact, and without buffers one stop reaches every station.',
+        },
+        {
+          q: 'Which signs on the floor point to a hard-linked line? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Products waiting in long queues between the stations',
+            'One stack light red while the others turn yellow',
+            'Stations that keep running while their neighbour stands still',
+            'Neighbouring stations that stop soon after a stop',
+          ],
+          answers: ['One stack light red while the others turn yellow', 'Neighbouring stations that stop soon after a stop'],
+          why: 'Without buffers one red station soon turns the stack lights next to it yellow, because the neighbours must wait. Long queues and running neighbours belong to lines that do have buffers.',
         },
       ],
       situation: {
@@ -139,10 +354,22 @@ export default {
       },
       sayIt: 'Explain to a project manager in 60 seconds why a few well-placed buffers can raise the output of a line.',
       terms: [
-        { term: 'Paced line', def: 'A line that moves at one fixed rhythm; every station must finish within the takt.' },
-        { term: 'Cell', def: 'A compact group of machines, often U-shaped, run by a few operators who walk with the work.' },
-        { term: 'Buffer', def: 'A small queue of products between stations, so one stop does not stop the others at once.' },
-        { term: 'Hard-linked', def: 'Stations joined without buffers, so one stop stops them all.' },
+        {
+          term: 'Paced line',
+          def: 'A line that moves at one fixed rhythm; every station must finish within the takt.',
+        },
+        {
+          term: 'Cell',
+          def: 'A compact group of machines, often U-shaped, run by a few operators who walk with the work.',
+        },
+        {
+          term: 'Buffer',
+          def: 'A small queue of products between stations, so one stop does not stop the others at once.',
+        },
+        {
+          term: 'Hard-linked',
+          def: 'Stations joined without buffers, so one stop stops them all.',
+        },
       ],
     },
     {
@@ -154,23 +381,86 @@ export default {
       pre: [
         {
           q: 'Two stations are joined by a buffer with room for 10 products. Both take exactly 30 seconds per product. After a stop of the second station the buffer is full. What happens to the buffer next?',
-          options: ['It empties again by itself within a minute', 'It stays full, because the first station is no faster than the second', 'It overflows', 'The second station speeds up to empty it'],
+          options: [
+            'It empties again by itself within a minute',
+            'It stays full, because the first station is no faster than the second',
+            'The buffer overflows onto the floor',
+            'The second station speeds up to empty it',
+          ],
           answer: 'It stays full, because the first station is no faster than the second',
           why: 'A buffer only fills or empties when one side runs faster than the other. With equal speeds it keeps the level the last stop left behind.',
         },
       ],
-      teach: [
-        'Two words describe every stop on a line. A station is blocked when it has finished a product but cannot pass it on, because the place after it is full. It is starved when it is ready to work but nothing arrives.\n\nWhen station 3 stops, stations 1 and 2 soon become blocked and station 4 starved. A buffer decouples two stations: each can keep working for a while when the other stops.',
-        'The size follows from the stop you want to ride through: stop length divided by the cycle time of the station that keeps working. A 4-minute stop at a 30-second cycle needs 240 / 30 = 8 places.\n\nDo not size on the longest breakdown. A common choice is a stop length that most stops stay under, say 80 to 90% of them, taken from the machine data. A two-hour breakdown needs a repair, not a buffer of 240 products.',
-        'A buffer only works if it can refill. After a stop, the station before it must run faster than the station after it, or the buffer never recovers. That difference in output rate is the spare capacity.\n\nExample: upstream at 25 seconds makes 144 an hour, downstream at 30 seconds 120 an hour. The buffer fills at 24 an hour, so 12 places take half an hour. A second stop within that half hour is not fully covered.',
-        'Protect the bottleneck first. Every minute it stands still is lost for the whole line, so keep the buffer in front of it full (against starving) and the buffer after it nearly empty (against blocking). A stop at the bottleneck itself is lost whatever the buffers.\n\nThe first places of a buffer give the most; each extra place adds less output but the same floor space and WIP (work in progress, the products inside the line).',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A gearbox line has a press, station B, at 30 seconds per product, with short stops: most last under 3 minutes and they come about every 20 minutes. Station C after it is the bottleneck, a leak tester at 36 seconds.\n\nStep 1, size: to keep C fed through a 3-minute stop of B, the buffer must hold 180 / 36 = 5 products, and it must be full when B stops.',
-        ask: 'How long does that buffer take to refill after a stop, and is that fast enough?',
-        reveal: 'B makes 3,600 / 30 = 120 an hour, C 3,600 / 36 = 100 an hour. The buffer refills at 20 an hour, so 5 places take 5 / 20 = 0.25 hour: 15 minutes.\n\nA stop every 20 minutes leaves about 17 minutes of running between stops, so the buffer is refilled just in time, with about 2 minutes to spare. If stops start coming every 10 minutes, a bigger buffer does not help much, because it never gets full: then reduce the stops at B.',
+      parts: [
+        {
+        id: 'blocked',
+        title: 'Blocked and starved',
+        teach: [
+          'Two words describe every stop on a line. A station is blocked when it has finished a product but cannot pass it on, because the place after it is full. It is starved when it is ready to work but nothing arrives.\n\nWhen station 3 stops, stations 1 and 2 soon become blocked and station 4 starved. A buffer decouples two stations: each can keep working for a while when the other stops.',
+        ],
+        why: [
+          'A station that cannot pass its product on must stop, and a station that gets nothing has nothing to do. A buffer between them lets each keep working for a while when the other stops.',
+        ],
+        simpler: [
+          'Think of a dishwasher with a rack at each end. When the rack for clean dishes is full, the washing stops, because nowhere is left to put them. When no dirty plates arrive, it simply waits. A buffer is the extra room that delays those problems.',
+        ],
+        film: true,
+        ask: ['r4'],
       },
+        {
+        id: 'size',
+        title: 'How big a buffer',
+        teach: [
+          'The size follows from the stop you want to ride through: stop length divided by the cycle time of the station that keeps working. A 4-minute stop at a 30-second cycle needs 240 / 30 = 8 places.\n\nDo not size on the longest breakdown. A common choice is a stop length that most stops stay under, say 80 to 90% of them, taken from the machine data. A two-hour breakdown needs a repair, not a buffer of 240 products.',
+        ],
+        why: [
+          'The next station keeps running only as long as the buffer holds products, one per cycle. So the places needed are the length of the stop divided by the cycle time of the station that keeps working.',
+        ],
+        simpler: [
+          'Think of a power bank for your phone. How long the phone keeps running when the socket is gone depends on how much the bank holds and how fast the phone draws from it. A longer outage needs a bigger power bank.',
+        ],
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'refill',
+        title: 'Refilling a buffer',
+        teach: [
+          'A buffer only works if it can refill. After a stop, the station before it must run faster than the station after it, or the buffer never recovers. That difference in output rate is the spare capacity.\n\nExample: upstream at 25 seconds makes 144 an hour, downstream at 30 seconds 120 an hour. The buffer fills at 24 an hour, so 12 places take half an hour. A second stop within that half hour is not fully covered.',
+        ],
+        why: [
+          'A buffer only gains products when the station before it makes more than the station after it takes. The gap between those two rates is the speed at which the buffer refills.',
+        ],
+        simpler: [
+          'Think of a bath filling while the drain leaks. If the tap pours in only slightly more than the drain lets out, the water level climbs very slowly. A buffer after a stop recovers at the difference between inflow and outflow.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'protect',
+        title: 'Protect the bottleneck',
+        teach: [
+          'Protect the bottleneck first. Every minute it stands still is lost for the whole line, so keep the buffer in front of it full (against starving) and the buffer after it nearly empty (against blocking). A stop at the bottleneck itself is lost whatever the buffers.\n\nThe first places of a buffer give the most; each extra place adds less output but the same floor space and WIP (work in progress, the products inside the line).',
+        ],
+        why: [
+          'Time lost at the bottleneck is lost for the whole line, so it must never wait for a product or for room. The first places of a buffer remove most of the waiting; later places add mostly stock.',
+        ],
+        simpler: [
+          'Think of the narrow gate at a stadium entrance. If the queue before the gate runs dry, the gate stands idle, and every idle moment is lost for the crowd. A full queue before the gate and free space behind it keep the gate busy.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'gearbox',
+        title: 'The gearbox line',
+        example: {
+          kind: 'faded',
+          text: 'A gearbox line has a press, station B, at 30 seconds per product, with short stops: most last under 3 minutes and they come about every 20 minutes. Station C after it is the bottleneck, a leak tester at 36 seconds.\n\nStep 1, size: to keep C fed through a 3-minute stop of B, the buffer must hold 180 / 36 = 5 products, and it must be full when B stops.',
+          ask: 'How long does that buffer take to refill after a stop, and is that fast enough?',
+          reveal: 'B makes 3,600 / 30 = 120 an hour, C 3,600 / 36 = 100 an hour. The buffer refills at 20 an hour, so 5 places take 5 / 20 = 0.25 hour: 15 minutes.\n\nA stop every 20 minutes leaves about 17 minutes of running between stops, so the buffer is refilled just in time, with about 2 minutes to spare. If stops start coming every 10 minutes, a bigger buffer does not help much, because it never gets full: then reduce the stops at B.',
+        },
+        ask: ['r5', 'c0', 'c1'],
+      },
+      ],
       said: 'What engineers say: “The buffer is there, but it never fills up again before the next stop.” That means the station in front of it has too little spare capacity.',
       recall: [
         {
@@ -181,23 +471,79 @@ export default {
           why: '4 minutes = 240 seconds; 240 / 40 = 6 places.',
         },
         {
-          q: 'Upstream of a buffer makes 150 products an hour, downstream 120 an hour. How many minutes does it take to refill a buffer of 10 places?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'min',
-          why: 'It fills at 150 − 120 = 30 an hour; 10 / 30 = 1/3 hour = 20 minutes.',
+          q: 'The station before a buffer is only slightly faster than the station after it. What does that mean for the buffer after a long stop?',
+          options: [
+            'It refills at once, because any difference is enough',
+            'It never refills, because the stations must be equally fast',
+            'It refills only slowly, so a second stop soon after is not fully covered',
+            'The bigger the buffer, the faster it refills',
+          ],
+          answer: 'It refills only slowly, so a second stop soon after is not fully covered',
+          why: 'A buffer refills at the difference between the two rates. A small difference means a slow refill, so a second stop soon after the first finds the buffer only partly full.',
         },
         {
-          q: 'Which buffer state best protects the bottleneck?',
+          q: 'A line has one bottleneck. Which state of the buffers before and after it protects it best?',
           options: ['Full in front of it and nearly empty after it', 'Empty in front of it and full after it', 'Both full', 'Both empty'],
           answer: 'Full in front of it and nearly empty after it',
           why: 'A full buffer in front keeps it from starving; room after it keeps it from being blocked.',
         },
         {
           q: 'One station has breakdowns of about 2 hours. What do you do?',
-          options: ['Add a buffer that holds 2 hours of products', 'Attack the breakdowns, because a buffer cannot sensibly cover them', 'Slow the whole line down', 'Remove all buffers'],
+          options: [
+            'Add a buffer that holds 2 hours of products',
+            'Attack the breakdowns, because a buffer cannot sensibly cover them',
+            'Slow the whole line down',
+            'Take the buffers out of the line',
+          ],
           answer: 'Attack the breakdowns, because a buffer cannot sensibly cover them',
           why: 'Buffers are for short, frequent stops. Long breakdowns need repair and maintenance, not hours of stock.',
+        },
+        {
+          q: 'Station 3 stops. Station 2 has finished a product but cannot pass it on, and station 4 is ready to work but gets nothing. What are they called?',
+          options: ['Station 2 is starved and station 4 is blocked', 'Both are starved', 'Both are blocked', 'Station 2 is blocked and station 4 is starved'],
+          answer: 'Station 2 is blocked and station 4 is starved',
+          why: 'A station that cannot pass its product on is blocked; a station that is ready but gets nothing is starved.',
+        },
+        {
+          q: 'In a simulation, output rises clearly when a buffer grows from 2 to 6 places and hardly at all from 6 to 12 places. What does that suggest?',
+          options: [
+            'The simulation must be wrong, because places should add equal amounts',
+            'The first places do most of the work, so extra places mainly add stock and floor space',
+            'The buffer has stopped refilling after 6 places',
+            'The line has lost its bottleneck',
+          ],
+          answer: 'The first places do most of the work, so extra places mainly add stock and floor space',
+          why: 'The first places give the most. Each extra place adds less output but the same floor space and work in progress.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Blocked', 'A station has finished a product but cannot pass it on'],
+            ['Starved', 'A station is ready to work but nothing arrives'],
+            ['Spare capacity', 'How much faster a station can run than the one after it'],
+            ['WIP', 'The products inside the line, in stations and buffers'],
+          ],
+          why: 'Blocked and starved describe the two kinds of waiting, spare capacity is what refills a buffer, and WIP is everything that is inside the line.',
+        },
+        {
+          q: 'Which statements about a buffer between two stations are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It removes the cause of the stops',
+            'It lets one station keep working for a while when the other stops',
+            'It makes a breakdown of two hours harmless',
+            'It refills when the station before it runs faster than the one after it',
+            'The first places give the most extra output',
+          ],
+          answers: [
+            'It lets one station keep working for a while when the other stops',
+            'It refills when the station before it runs faster than the one after it',
+            'The first places give the most extra output',
+          ],
+          why: 'A buffer decouples stations for a while and refills on spare capacity, and the first places pay off most. It neither removes the cause of stops nor covers long breakdowns.',
         },
       ],
       situation: {
@@ -212,20 +558,28 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why a bigger buffer does not help unless the station in front of it is faster.',
       terms: [
-        { term: 'Blocked', def: 'A station that has finished a product but cannot pass it on, because the place after it is full.' },
-        { term: 'Starved', def: 'A station that is ready to work but gets no product from before it.' },
-        { term: 'Spare capacity', def: 'How much faster a station can run than the one after it; what refills a buffer after a stop.' },
-        { term: 'WIP', def: 'Work in progress: all products that are inside the line, in stations and buffers.' },
+        {
+          term: 'Blocked',
+          def: 'A station that has finished a product but cannot pass it on, because the place after it is full.',
+        },
+        {
+          term: 'Starved',
+          def: 'A station that is ready to work but gets no product from before it.',
+        },
+        {
+          term: 'Spare capacity',
+          def: 'How much faster a station can run than the one after it; what refills a buffer after a stop.',
+        },
+        {
+          term: 'WIP',
+          def: 'Work in progress: all products that are inside the line, in stations and buffers.',
+        },
       ],
     },
     {
       id: 'eng.lines.simulation',
       gist: 'Work in progress equals output times lead time (Little\'s law); simulate a coupled line for costly decisions and validate the model first.',
       figure: 'eng.lines.buffer',
-      pictures: [
-        { id: 'eng.lines.simulation.little', after: 2, alt: "Little’s law as the quick check on the example: WIP is throughput times lead time, 40 over 112 is 0.36 hour, close to the planned 20 minutes." },
-        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Table: the model stops exactly 3 minutes every 2 hours, real stops last 30 seconds to 20 minutes and they cluster." },
-      ],
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
@@ -235,45 +589,178 @@ export default {
           why: 'Lead time = products inside / output = 60 / 120 = 0.5 hour.',
         },
       ],
-      teach: [
-        'A spreadsheet with average cycle times and availabilities gives the capacity of a line if nothing interacts. Real lines interact: a stop here starves a station there, two stops overlap, one robot serves two stations. Averages then promise more than the line makes.\n\nDiscrete-event simulation models every product, stop and repair as an event in time, with its real spread. Tools such as Plant Simulation, FlexSim or Arena run months of production in minutes and show output, buffer levels and blocking per station.',
-        'Simulate when the decision is expensive and the line is coupled: a new line, buffer sizes over many stations, mixed variants, robots or AGVs (driverless carts) shared between stations. For one machine or a steady flow, a spreadsheet is enough.\n\nThe model is only as good as its stop data: MTBF, the mean time between failures, and MTTR, the mean time to repair, per station and with their spread. Ask where they come from: machine data from a similar line, or a supplier’s guess.',
-        'Trust the model only after it reproduces today. Run it on a past month of a similar line and compare its output with what that line really made; if it is far off, the stop data or the logic is wrong.\n\nLittle’s law is the quick sanity check: WIP = throughput × lead time. A line that makes 100 per hour with 50 products inside has a lead time of half an hour. Past the first few places, bigger buffers often raise output a little and lead time a lot.',
-        'A new line does not start at its target. Ramp-up, the weeks to months from first part to full output, is planned as a curve with weekly targets for output and OEE (the share of the ideal output really made). The simulation gives the end point; the ramp-up curve says when the money comes in.\n\nCredible questions: “Which stop data did you use? Did you validate the model? Where does output flatten as you add buffer places? Which scenario breaks the line?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'An integrator presents a simulation of a new seven-station line: 112 products per hour against a target of 105. In the model each station stops for exactly 3 minutes every 2 hours. The buffers hold 4 products each, and the line holds about 40 products in total.\n\nStep 1, Little’s law: 40 / 112 = 0.36 hour, about 21 minutes in the line. That is close to the planned 20 minutes, so the logic looks sane.',
-        ask: 'What do you check next before you trust the 112?',
-        reveal: 'The stops. Real stops are not exactly 3 minutes every 2 hours: some last 30 seconds, some 20 minutes, and they cluster. Fixed stops make buffers look far more effective than they are.\n\nAsk for stop distributions from machine data of a similar line, a rerun, and a validation of the model against an existing line. If output then drops below 105, discuss buffers or the worst station before the order is placed, not during ramp-up.',
+      parts: [
+        {
+        id: 'averages',
+        title: 'Why averages mislead',
+        teach: [
+          'A spreadsheet with average cycle times and availabilities gives the capacity of a line if nothing interacts. Real lines interact: a stop here starves a station there, two stops overlap, one robot serves two stations. Averages then promise more than the line makes.\n\nDiscrete-event simulation models every product, stop and repair as an event in time, with its real spread. Tools such as Plant Simulation, FlexSim or Arena run months of production in minutes and show output, buffer levels and blocking per station.',
+        ],
+        why: [
+          'Stops at one station starve or block its neighbours, and stops at different stations can overlap in time. Averages smooth all of that away, so a model that plays each event shows what a spreadsheet cannot.',
+        ],
+        simpler: [
+          'Think of the queue at a ski lift. When a skier falls at the entrance, everyone behind has to wait, and the average speed over the day hides that. Only watching each person shows where the queue stalls.',
+        ],
+        ask: ['r4'],
       },
+        {
+        id: 'when',
+        title: 'When to simulate',
+        teach: [
+          'Simulate when the decision is expensive and the line is coupled: a new line, buffer sizes over many stations, mixed variants, robots or AGVs (driverless carts) shared between stations. For one machine or a steady flow, a spreadsheet is enough.\n\nThe model is only as good as its stop data: MTBF, the mean time between failures, and MTTR, the mean time to repair, per station and with their spread. Ask where they come from: machine data from a similar line, or a supplier’s guess.',
+        ],
+        why: [
+          'A simulation costs time and data, so it pays only where stations influence each other and the decision is expensive. The result is only as good as the stop data that goes in, with their spread.',
+        ],
+        simpler: [
+          'Think of a weather model. It is worth running for a storm that crosses many regions, but nobody runs it to decide whether the washing outside will dry. The effort belongs where many things act on each other.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'validate',
+        title: 'Validate and sanity check',
+        teach: [
+          'Trust the model only after it reproduces today. Run it on a past month of a similar line and compare its output with what that line really made; if it is far off, the stop data or the logic is wrong.\n\nLittle’s law is the quick sanity check: WIP = throughput × lead time. A line that makes 100 per hour with 50 products inside has a lead time of half an hour. Past the first few places, bigger buffers often raise output a little and lead time a lot.',
+        ],
+        why: [
+          'A model that cannot reproduce a known past gives no reason to trust its prediction. Little’s law holds for any stable line, so it is a quick check that the numbers fit together.',
+        ],
+        simpler: [
+          'Think of a navigation app that must show the route you drove yesterday correctly. Only when it matches what happened do you believe its advice for tomorrow. Little’s law is the quick sum that spots a route that cannot be right.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.simulation.little',
+            alt: 'Little’s law as the quick check on the example: 40 products inside and 112 per hour mean about 21 minutes in the line, close to the planned 20.',
+          },
+        ],
+        ask: ['r3', 'r0'],
+      },
+        {
+        id: 'ramp',
+        title: 'Ramp-up',
+        teach: [
+          'A new line does not start at its target. Ramp-up, the weeks to months from first part to full output, is planned as a curve with weekly targets for output and OEE (the share of the ideal output really made). The simulation gives the end point; the ramp-up curve says when the money comes in.\n\nCredible questions: “Which stop data did you use? Did you validate the model? Where does output flatten as you add buffer places? Which scenario breaks the line?”',
+        ],
+        why: [
+          'A new line has to be tuned, repaired and learned before it runs at its design speed, so output climbs over weeks to months. A curve with weekly targets shows when the money comes in.',
+        ],
+        simpler: [
+          'Think of an orchestra learning a new symphony. The early rehearsals sound rough, and the concert only reaches its best after weeks of practice. A new line also needs time before it plays at full strength.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'check',
+        title: 'The integrator’s model',
+        pictures: [
+          {
+            id: 'eng.lines.simulation.stops',
+            alt: 'Table: the model stops exactly 3 minutes every 2 hours, real stops last 30 seconds to 20 minutes and they cluster.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'An integrator presents a simulation of a new seven-station line: 112 products per hour against a target of 105. In the model each station stops for exactly 3 minutes every 2 hours. The buffers hold 4 products each, and the line holds about 40 products in total.\n\nStep 1, Little’s law: with 40 products inside and 112 leaving per hour, a product spends about 21 minutes in the line. That is close to the planned 20 minutes, so the logic looks sane.',
+          ask: 'What do you check next before you trust the 112?',
+          reveal: 'The stops. Real stops are not exactly 3 minutes every 2 hours: some last 30 seconds, some 20 minutes, and they cluster. Fixed stops make buffers look far more effective than they are.\n\nAsk for stop distributions from machine data of a similar line, a rerun, and a validation of the model against an existing line. If output then drops below 105, discuss buffers or the worst station before the order is placed, not during ramp-up.',
+        },
+        ask: ['r5', 'c0', 'c1'],
+      },
+      ],
       said: 'What engineers say: “Garbage in, garbage out: with average stop times every simulation looks great.” They mean the stop data decide the answer.',
       recall: [
         {
-          q: 'A line makes 90 products per hour and holds 45 products on average. What is the lead time, in minutes?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'min',
-          why: 'Lead time = WIP / throughput = 45 / 90 = 0.5 hour = 30 minutes.',
+          q: 'A team doubles the buffers of a stable line. Output hardly rises, but the number of products inside the line roughly doubles. What does Little’s law say about the time a product spends in the line?',
+          options: [
+            'It stays the same, because the output did not change',
+            'It roughly doubles, because the products inside divided by the output went up',
+            'It halves, because the products have more room',
+            'It cannot be told without a simulation',
+          ],
+          answer: 'It roughly doubles, because the products inside divided by the output went up',
+          why: 'Lead time is the products inside divided by the output. With the same output and twice the products inside, the time in the line roughly doubles.',
         },
         {
-          q: 'A line makes 120 products per hour and the target lead time is 20 minutes. How many products may the line hold on average?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'products',
-          why: 'WIP = throughput × lead time = 120 × 20/60 = 40 products.',
+          q: 'A new line is planned with weekly targets for output and for OEE during its ramp-up. What does OEE show in that plan?',
+          options: [
+            'The share of the ideal output that the line really makes',
+            'The number of stops per hour',
+            'The time a station needs per product',
+            'The cost of a product made',
+          ],
+          answer: 'The share of the ideal output that the line really makes',
+          why: 'OEE is the share of the ideal output really made. Weekly targets for it show whether the line is climbing towards its design speed.',
         },
         {
-          q: 'When is a discrete-event simulation most worth it?',
-          options: ['For one stand-alone machine', 'For a coupled line with buffers, shared robots and variants', 'To work out takt from customer demand', 'For a single manual workbench'],
-          answer: 'For a coupled line with buffers, shared robots and variants',
-          why: 'Simulation pays off where stops and stations interact, which averages cannot show.',
+          q: 'Which of these plans is worth a discrete-event simulation before the order goes out?',
+          options: [
+            'One stand-alone machine with a steady flow of parts',
+            'A new coupled line with shared robots, buffers and mixed variants',
+            'The cycle time of one manual workbench',
+            'A takt sum from the customer’s demand',
+          ],
+          answer: 'A new coupled line with shared robots, buffers and mixed variants',
+          why: 'Simulation pays off where stops and stations influence each other, which averages cannot show.',
         },
         {
-          q: 'What is the first test of a simulation model?',
-          options: ['It reproduces the real output of a line over a past period', 'It runs fast', 'It shows a 3D animation', 'It reaches the target output'],
-          answer: 'It reproduces the real output of a line over a past period',
+          q: 'Before you rely on a simulation model of a new line, what is the first test it has to pass?',
+          options: [
+            'It reproduces the real output of a similar line over a past period',
+            'It runs the whole line quickly on an ordinary laptop',
+            'It shows the line as an animation in three dimensions',
+            'It reaches the target output in its first run',
+          ],
+          answer: 'It reproduces the real output of a similar line over a past period',
           why: 'A model that cannot reproduce what happened cannot be trusted to predict what will.',
+        },
+        {
+          q: 'A spreadsheet with average cycle times and availabilities says a coupled line makes 100 an hour. Why does the real line often make less?',
+          options: [
+            'Spreadsheets round cycle times up',
+            'Operators slow down once a model exists',
+            'Availabilities cannot be put in a spreadsheet',
+            'Averages hide how stops starve and block neighbours and overlap in time',
+          ],
+          answer: 'Averages hide how stops starve and block neighbours and overlap in time',
+          why: 'Real stops starve and block neighbouring stations and can overlap. Averages smooth that away, so they promise more than the line makes.',
+        },
+        {
+          q: 'A model gets stop data per station. Which station stops often but is fixed quickly?',
+          options: [
+            'Long time between failures and long repair time',
+            'Long time between failures and short repair time',
+            'Short time between failures and short repair time',
+            'Short time between failures and long repair time',
+          ],
+          answer: 'Short time between failures and short repair time',
+          why: 'Often means a short MTBF, the time between failures. Quickly fixed means a short MTTR, the repair time.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of building trust in a simulation in order.',
+          kind: 'order',
+          items: [
+            'Collect stop data per station, with their spread',
+            'Run the model on a past month of a similar line',
+            'Compare its output with what that line really made',
+            'Use the model to test buffers and scenarios',
+          ],
+          why: 'The data come first, then the model is run on a known past and compared with what really happened. Only a model that passes that check is used to predict.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Discrete-event simulation', 'A model that plays every product, stop and repair as an event'],
+            ['MTBF', 'The average running time between two stops'],
+            ['MTTR', 'The average length of a stop'],
+            ['Little’s law', 'WIP equals throughput times lead time'],
+          ],
+          why: 'A simulation plays events, MTBF and MTTR describe the stops it needs, and Little’s law is the quick check on the result.',
         },
       ],
       situation: {
@@ -288,17 +775,29 @@ export default {
       },
       sayIt: 'Explain to an operations director in 60 seconds what a line simulation can and cannot tell him.',
       terms: [
-        { term: 'Discrete-event simulation', def: 'A computer model that plays every product, stop and repair as an event in time, to predict a line’s output.' },
-        { term: 'MTBF', def: 'Mean time between failures: the average running time between two stops.' },
-        { term: 'MTTR', def: 'Mean time to repair: the average length of a stop.' },
-        { term: 'Little’s law', def: 'WIP = throughput × lead time; true for any stable line or queue.' },
+        {
+          term: 'Discrete-event simulation',
+          def: 'A computer model that plays every product, stop and repair as an event in time, to predict a line’s output.',
+        },
+        {
+          term: 'MTBF',
+          def: 'Mean time between failures: the average running time between two stops.',
+        },
+        {
+          term: 'MTTR',
+          def: 'Mean time to repair: the average length of a stop.',
+        },
+        {
+          term: 'Little’s law',
+          def: 'WIP = throughput × lead time; true for any stable line or queue.',
+        },
       ],
     },
     {
       id: 'eng.lines.robotbasics',
       gist: 'A robot arm usually has six axes; the tool on the wrist decides the job, and every taught position is a position of the TCP.',
-      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robotbasics',
       title: 'What a robot is: axes, gripper and teach pendant',
       pre: [
         {
@@ -308,16 +807,6 @@ export default {
           why: 'Each turning joint is an axis; six axes let the arm reach a point from almost any angle.',
         },
       ],
-      teach: [
-        'An industrial robot is an arm on a fixed base, bolted to the floor. Its joints each turn, driven by an electric servo motor (a motor that moves to an exact position and holds it), and each joint is called an axis. Most robots on a line have six: the base turns, the shoulder and elbow lift, and three wrist axes turn and tilt the hand.\n\nNext to it stands the controller: a cabinet with the computer and the drives that move the arm.',
-        'The robot does nothing useful until a tool is mounted on its wrist. For handling that is a gripper: two or three fingers that close on the part, usually driven by compressed air, or suction cups that hold a flat part by vacuum. For welding it is a welding torch; for gluing, a glue nozzle.\n\nThe same robot can load a machine today and weld tomorrow: the tool makes the job.',
-        'A robot program is a list of positions of one point: the tool centre point, or TCP, the working tip of the tool. For a gripper that is the point between the fingers; for a welding torch, the tip of the wire.\n\nIf the tool gets bent in a collision, the real tip moves and every position is off by the same amount. That is why a setter checks the TCP after a crash.',
-        'Positions are taught with the teach pendant: a heavy tablet on a cable with keys or a joystick, an emergency stop and an enabling switch on the back. The robot only moves while that switch is held in its middle position; let go or squeeze hard, and it stops.\n\nIn the usual manual mode, at reduced speed, the tool moves at most 250 mm per second. In automatic mode, with nobody inside the cell, the robot runs at full speed.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standard ISO 10218-1.\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
-      },
       said: 'What setters say: “Grab the pendant and touch up point 20, the TCP is a few millimetres off since the crash.” Touching up means correcting a taught position.',
       recall: [
         {
@@ -329,7 +818,12 @@ export default {
         },
         {
           q: 'What is the tool centre point (TCP)?',
-          options: ['The working tip of the tool, the point the program positions', 'The middle of the robot base', 'The controller cabinet', 'The emergency stop on the pendant'],
+          options: [
+            'The working tip of the tool, the point the program positions',
+            'The middle of the robot base',
+            'The controller cabinet',
+            'The emergency stop on the pendant',
+          ],
           answer: 'The working tip of the tool, the point the program positions',
           why: 'Every taught position is a position of the TCP.',
         },
@@ -358,18 +852,43 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds what axes, a gripper, the TCP and the teach pendant are.',
       terms: [
-        { term: 'Axis', def: 'One turning joint of a robot; most industrial robots have six.' },
-        { term: 'Gripper', def: 'The hand on the robot’s wrist that holds the part: fingers or suction cups.' },
-        { term: 'Tool centre point', def: 'The working tip of the tool, whose positions make up the robot program (TCP).' },
-        { term: 'Teach pendant', def: 'The handheld tablet on a cable used to move the robot and teach positions.' },
-        { term: 'Enabling switch', def: 'A three-position switch on the pendant; the robot only moves while it is held in the middle.' },
+        {
+          term: 'Axis',
+          def: 'One turning joint of a robot; most industrial robots have six.',
+        },
+        {
+          term: 'Gripper',
+          def: 'The hand on the robot’s wrist that holds the part: fingers or suction cups.',
+        },
+        {
+          term: 'Tool centre point',
+          def: 'The working tip of the tool, whose positions make up the robot program (TCP).',
+        },
+        {
+          term: 'Teach pendant',
+          def: 'The handheld tablet on a cable used to move the robot and teach positions.',
+        },
+        {
+          term: 'Enabling switch',
+          def: 'A three-position switch on the pendant; the robot only moves while it is held in the middle.',
+        },
       ],
+      teach: [
+        'An industrial robot is an arm on a fixed base, bolted to the floor. Its joints each turn, driven by an electric servo motor (a motor that moves to an exact position and holds it), and each joint is called an axis. Most robots on a line have six: the base turns, the shoulder and elbow lift, and three wrist axes turn and tilt the hand.\n\nNext to it stands the controller: a cabinet with the computer and the drives that move the arm.',
+        'The robot does nothing useful until a tool is mounted on its wrist. For handling that is a gripper: two or three fingers that close on the part, usually driven by compressed air, or suction cups that hold a flat part by vacuum. For welding it is a welding torch; for gluing, a glue nozzle.\n\nThe same robot can load a machine today and weld tomorrow: the tool makes the job.',
+        'A robot program is a list of positions of one point: the tool centre point, or TCP, the working tip of the tool. For a gripper that is the point between the fingers; for a welding torch, the tip of the wire.\n\nIf the tool gets bent in a collision, the real tip moves and every position is off by the same amount. That is why a setter checks the TCP after a crash.',
+        'Positions are taught with the teach pendant: a heavy tablet on a cable with keys or a joystick, an emergency stop and an enabling switch on the back. The robot only moves while that switch is held in its middle position; let go or squeeze hard, and it stops.\n\nIn the usual manual mode, at reduced speed, the tool moves at most 250 mm per second. In automatic mode, with nobody inside the cell, the robot runs at full speed.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standard ISO 10218-1.\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
+      },
     },
     {
       id: 'eng.lines.robots',
       gist: 'Payload is gripper plus product, the real cycle is longer than the movement time in the datasheet, and even a cobot needs a risk assessment.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robots',
       title: 'Robots: types, reach and safety',
       pre: [
         {
@@ -379,17 +898,6 @@ export default {
           why: 'Payload includes the gripper; a load whose weight sits further from the wrist lowers what the robot can carry.',
         },
       ],
-      teach: [
-        'An articulated robot has six axes: six joints that each turn, like a human arm with shoulder, elbow and wrist. It reaches almost any point at any angle within its range, typically 0.7 to 3 metres, and carries from a few kilos to over a tonne.\n\nTypical jobs: welding, palletising (stacking boxes on a pallet) and machine tending, which means loading and unloading a machine.',
-        'A SCARA robot has four axes and moves very fast in a horizontal plane, like an arm swinging over a table, with one up-and-down motion at the end: picking and placing or screwing small parts. A delta robot hangs above a conveyor on three thin arms and picks light products, such as biscuits, very fast.\n\nA cobot, a collaborative robot, is built to work next to people: it limits force and speed and stops on contact. Most carry 3 to 20 kg, a few about 30 kg.',
-        'Payload is everything hanging on the flange, the round mounting plate at the end of the wrist: the gripper, also called end-of-arm tooling, plus the part. The rating assumes the weight sits close to the flange. The payload diagram in the datasheet (the maker’s technical spec sheet) shows how the allowed weight drops as the load sits further out.\n\nA 4 kg gripper on a 10 kg robot leaves at most 6 kg for the part, and less if the part hangs off-centre.',
-        'Datasheet speeds are peak values. A real cycle adds speeding up and slowing down, a slow last approach to place accurately, typically 0.2 to 0.5 seconds each time the gripper opens or closes, and waiting for the machine or conveyor.\n\nOn the floor you hear it: a fast swoosh, a pause while it places, the click of the gripper. When engineers say the robot is “waiting on the door”, the machine, not the robot, sets the pace.',
-        'Industrial robots work behind guarding: fences with interlocked doors (opening one stops the robot), light curtains (beams that stop it when broken) or area scanners (a laser that slows or stops it when someone walks into a zone). Every cell needs a risk assessment, a written check of how it could hurt someone, and CE marking: the European declaration that it meets the safety rules.\n\n“Collaborative” describes the application, not the robot: a cobot holding a knife is not safe. Standards: ISO 10218-1 (robots) and -2 (cells).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A team wants a robot to take 6 kg castings (metal parts made by pouring liquid metal into a mould) out of a machine. The integrator, the company that would build the whole cell, proposes a 10 kg robot.\n\nThe gripper with fingers and sensors weighs 4 kg, and because of the casting’s shape its weight sits 150 mm from the flange. The target cycle is 12 seconds; the datasheet says the motion takes 4 seconds.\n\nCheck the weight first. Gripper plus part is 10 kg: 100% of the rating, with the load off-centre, so the robot will have to slow down or be overloaded. Ask for the payload diagram, and consider a 20 kg class robot or a lighter gripper.\n\nThen build the real cycle: 4 seconds of motion plus two gripper actions, the approach, slow placing and waiting for the machine door, often 7 to 9 seconds in all. Check that against the 12 seconds, and against the machine cycle the robot really has to keep up with.',
-      },
       said: 'What engineers say: “The robot can do it on paper, but with that gripper you’re at the edge of the payload curve.” The payload curve shows how much weight is allowed at each distance from the wrist.',
       recall: [
         {
@@ -407,13 +915,23 @@ export default {
         },
         {
           q: 'A cobot (a robot built to work next to people) is used in an application. What is still required?',
-          options: ['Nothing, cobots are safe by design', 'A full fence around it', 'A risk assessment of the whole application', 'A second operator watching it'],
+          options: [
+            'Nothing, cobots are safe by design',
+            'A full fence around it',
+            'A risk assessment of the whole application',
+            'A second operator watching it',
+          ],
           answer: 'A risk assessment of the whole application',
           why: 'Safety depends on the tool, the part, the speeds and the task, not just on the robot.',
         },
         {
           q: 'Why is a real robot cycle usually longer than the motion time in the datasheet?',
-          options: ['Robots slow down with age', 'Gripper actions, accurate placing and waiting add time', 'The datasheet uses a heavier part', 'Robots only run at half speed'],
+          options: [
+            'Robots slow down with age',
+            'Gripper actions, accurate placing and waiting add time',
+            'The datasheet uses a heavier part',
+            'Robots only run at half speed',
+          ],
           answer: 'Gripper actions, accurate placing and waiting add time',
           why: 'Motion is only part of the cycle; gripper actions, slow placing and waiting fill the rest.',
         },
@@ -430,40 +948,62 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds the difference between an industrial robot and a cobot, and when each fits.',
       terms: [
-        { term: 'Payload', def: 'The weight a robot may carry at its wrist, including the gripper.' },
-        { term: 'Flange', def: 'The round mounting plate at the end of the robot’s wrist, where the gripper is bolted on.' },
-        { term: 'End-of-arm tooling', def: 'The gripper or tool on the robot’s flange.' },
-        { term: 'SCARA robot', def: 'A four-axis robot that moves very fast in a horizontal plane, for pick-and-place and screwing.' },
-        { term: 'Cobot', def: 'A robot built to work near people, with limits on force and speed.' },
-        { term: 'Area scanner', def: 'A laser sensor that slows or stops the robot when someone enters a zone on the floor.' },
+        {
+          term: 'Payload',
+          def: 'The weight a robot may carry at its wrist, including the gripper.',
+        },
+        {
+          term: 'Flange',
+          def: 'The round mounting plate at the end of the robot’s wrist, where the gripper is bolted on.',
+        },
+        {
+          term: 'End-of-arm tooling',
+          def: 'The gripper or tool on the robot’s flange.',
+        },
+        {
+          term: 'SCARA robot',
+          def: 'A four-axis robot that moves very fast in a horizontal plane, for pick-and-place and screwing.',
+        },
+        {
+          term: 'Cobot',
+          def: 'A robot built to work near people, with limits on force and speed.',
+        },
+        {
+          term: 'Area scanner',
+          def: 'A laser sensor that slows or stops the robot when someone enters a zone on the floor.',
+        },
       ],
+      teach: [
+        'An articulated robot has six axes: six joints that each turn, like a human arm with shoulder, elbow and wrist. It reaches almost any point at any angle within its range, typically 0.7 to 3 metres, and carries from a few kilos to over a tonne.\n\nTypical jobs: welding, palletising (stacking boxes on a pallet) and machine tending, which means loading and unloading a machine.',
+        'A SCARA robot has four axes and moves very fast in a horizontal plane, like an arm swinging over a table, with one up-and-down motion at the end: picking and placing or screwing small parts. A delta robot hangs above a conveyor on three thin arms and picks light products, such as biscuits, very fast.\n\nA cobot, a collaborative robot, is built to work next to people: it limits force and speed and stops on contact. Most carry 3 to 20 kg, a few about 30 kg.',
+        'Payload is everything hanging on the flange, the round mounting plate at the end of the wrist: the gripper, also called end-of-arm tooling, plus the part. The rating assumes the weight sits close to the flange. The payload diagram in the datasheet (the maker’s technical spec sheet) shows how the allowed weight drops as the load sits further out.\n\nA 4 kg gripper on a 10 kg robot leaves at most 6 kg for the part, and less if the part hangs off-centre.',
+        'Datasheet speeds are peak values. A real cycle adds speeding up and slowing down, a slow last approach to place accurately, typically 0.2 to 0.5 seconds each time the gripper opens or closes, and waiting for the machine or conveyor.\n\nOn the floor you hear it: a fast swoosh, a pause while it places, the click of the gripper. When engineers say the robot is “waiting on the door”, the machine, not the robot, sets the pace.',
+        'Industrial robots work behind guarding: fences with interlocked doors (opening one stops the robot), light curtains (beams that stop it when broken) or area scanners (a laser that slows or stops it when someone walks into a zone). Every cell needs a risk assessment, a written check of how it could hurt someone, and CE marking: the European declaration that it meets the safety rules.\n\n“Collaborative” describes the application, not the robot: a cobot holding a knife is not safe. Standards: ISO 10218-1 (robots) and -2 (cells).',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A team wants a robot to take 6 kg castings (metal parts made by pouring liquid metal into a mould) out of a machine. The integrator, the company that would build the whole cell, proposes a 10 kg robot.\n\nThe gripper with fingers and sensors weighs 4 kg, and because of the casting’s shape its weight sits 150 mm from the flange. The target cycle is 12 seconds; the datasheet says the motion takes 4 seconds.\n\nCheck the weight first. Gripper plus part is 10 kg: 100% of the rating, with the load off-centre, so the robot will have to slow down or be overloaded. Ask for the payload diagram, and consider a 20 kg class robot or a lighter gripper.\n\nThen build the real cycle: 4 seconds of motion plus two gripper actions, the approach, slow placing and waiting for the machine door, often 7 to 9 seconds in all. Check that against the 12 seconds, and against the machine cycle the robot really has to keep up with.',
+      },
     },
     {
       id: 'eng.lines.robotcell',
       gist: 'The machine usually sets the pace of a robot cell, and the safety distance of a light curtain depends on the measured stopping time.',
-      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
+      film: 'eng.lines.robotcell',
       title: 'Designing a robot cell: cycle, feeding and safety distance',
       pre: [
         {
           q: 'A light curtain stops a robot when a hand breaks its beams. Why can it not be mounted right next to the danger point?',
-          options: ['The robot needs time to stop, and the hand keeps moving meanwhile', 'Light curtains do not work close to metal', 'The fence would have to be higher', 'Light curtains are not allowed near robots'],
+          options: [
+            'The robot needs time to stop, and the hand keeps moving meanwhile',
+            'Light curtains do not work close to metal',
+            'The fence would have to be higher',
+            'Light curtains are not allowed near robots',
+          ],
           answer: 'The robot needs time to stop, and the hand keeps moving meanwhile',
           why: 'The distance must be large enough that the robot stands still before the hand arrives.',
         },
       ],
-      teach: [
-        'A cell is designed around its cycle. List every move: pick, travel, place, gripper open and close, waiting for the machine door. Usually the machine, not the robot, sets the pace, so the question is how long the machine stands idle while the robot swaps parts.\n\nA double gripper, two grippers on one wrist, takes the finished part out and puts the new one in during a single visit. That can cut the machine’s idle time sharply.',
-        'Part feeding is often harder than the robot. The robot must find each part in a known position: in trays or drawers, on a conveyor with a stop, or from a vibratory bowl feeder that shakes small parts into one orientation. Loose parts in a box need a camera, which costs time and money.\n\nThe gripper is designed per part: finger shape, grip force, a sensor that confirms the part is held. Ask how many finger sets the range needs.',
-        'Guarding needs a safety distance: a hand reaching through a light curtain keeps moving while the robot brakes. ISO 13855 gives the minimum: S = K × T + C.\n\nT is the total stopping time in seconds, from beam broken to robot standing still, measured. K is the approach speed of a hand: 2,000 mm per second. C adds a margin for fingers reaching through: 8 × (d − 14) mm, with d the resolution, the smallest object the curtain always sees (this C holds up to 40 mm).',
-        'If S comes out above 500 mm, calculate again with K = 1,600 mm per second, but never below 500 mm. A 14 mm curtain has C = 0; a 30 mm curtain adds 128 mm.\n\nThe stopping time grows with speed and payload, so measure it on the real robot with its real gripper. Robot controllers also offer safety-rated zones, limits on where the arm may go that are checked by certified safety software, which allows a smaller cell.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A robot loads and unloads a lathe whose cycle is 40 seconds. With a single gripper the robot opens the door, takes the finished part out, puts it on the outfeed, picks a raw part and loads it. The lathe stands idle for 20 seconds each time: 60 seconds in all, so the cell makes 3,600 / 60 = 60 parts per hour.\n\nWith a double gripper the robot arrives holding a raw part, swaps in one visit, and the lathe stands idle for 8 seconds.',
-        ask: 'What is the new cycle, and the output per hour?',
-        reveal: '40 + 8 = 48 seconds per part, so 3,600 / 48 = 75 parts per hour: 25% more from the same lathe.\n\nThe robot now does the outfeed and the next pick while the lathe cuts, so check that those moves fit in the 40 seconds. Then check the payload: two grippers plus a part on the flange weigh more than one gripper.',
-      },
       said: 'What engineers say: “The robot is waiting on the door, so a faster robot buys you nothing. Put a double gripper on it.” A double gripper swaps the parts in one visit.',
       recall: [
         {
@@ -482,7 +1022,12 @@ export default {
         },
         {
           q: 'Why should the stopping time T be measured on the real cell?',
-          options: ['It grows with the robot’s speed and payload, including the gripper', 'Datasheet values are always 50% too short', 'The standard forbids datasheet values', 'Light curtains slow down with age'],
+          options: [
+            'It grows with the robot’s speed and payload, including the gripper',
+            'Datasheet values are always 50% too short',
+            'The standard forbids datasheet values',
+            'Light curtains slow down with age',
+          ],
           answer: 'It grows with the robot’s speed and payload, including the gripper',
           why: 'A heavier, faster arm needs longer to brake, so the real set-up decides T.',
         },
@@ -505,42 +1050,58 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why the robot is often not what sets the pace of a robot cell.',
       terms: [
-        { term: 'Double gripper', def: 'Two grippers on one wrist, so the robot can take out the finished part and load a new one in one visit.' },
-        { term: 'Vibratory bowl feeder', def: 'A bowl that shakes small parts up a spiral track so they come out in one orientation.' },
-        { term: 'Light curtain', def: 'A row of light beams that stops the machine when a hand or body breaks them.' },
-        { term: 'Safety distance', def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.' },
-        { term: 'Stopping time', def: 'The time from a protective device being triggered to the robot standing still.' },
+        {
+          term: 'Double gripper',
+          def: 'Two grippers on one wrist, so the robot can take out the finished part and load a new one in one visit.',
+        },
+        {
+          term: 'Vibratory bowl feeder',
+          def: 'A bowl that shakes small parts up a spiral track so they come out in one orientation.',
+        },
+        {
+          term: 'Light curtain',
+          def: 'A row of light beams that stops the machine when a hand or body breaks them.',
+        },
+        {
+          term: 'Safety distance',
+          def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.',
+        },
+        {
+          term: 'Stopping time',
+          def: 'The time from a protective device being triggered to the robot standing still.',
+        },
       ],
+      teach: [
+        'A cell is designed around its cycle. List every move: pick, travel, place, gripper open and close, waiting for the machine door. Usually the machine, not the robot, sets the pace, so the question is how long the machine stands idle while the robot swaps parts.\n\nA double gripper, two grippers on one wrist, takes the finished part out and puts the new one in during a single visit. That can cut the machine’s idle time sharply.',
+        'Part feeding is often harder than the robot. The robot must find each part in a known position: in trays or drawers, on a conveyor with a stop, or from a vibratory bowl feeder that shakes small parts into one orientation. Loose parts in a box need a camera, which costs time and money.\n\nThe gripper is designed per part: finger shape, grip force, a sensor that confirms the part is held. Ask how many finger sets the range needs.',
+        'Guarding needs a safety distance: a hand reaching through a light curtain keeps moving while the robot brakes. ISO 13855 gives the minimum: S = K × T + C.\n\nT is the total stopping time in seconds, from beam broken to robot standing still, measured. K is the approach speed of a hand: 2,000 mm per second. C adds a margin for fingers reaching through: 8 × (d − 14) mm, with d the resolution, the smallest object the curtain always sees (this C holds up to 40 mm).',
+        'If S comes out above 500 mm, calculate again with K = 1,600 mm per second, but never below 500 mm. A 14 mm curtain has C = 0; a 30 mm curtain adds 128 mm.\n\nThe stopping time grows with speed and payload, so measure it on the real robot with its real gripper. Robot controllers also offer safety-rated zones, limits on where the arm may go that are checked by certified safety software, which allows a smaller cell.',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A robot loads and unloads a lathe whose cycle is 40 seconds. With a single gripper the robot opens the door, takes the finished part out, puts it on the outfeed, picks a raw part and loads it. The lathe stands idle for 20 seconds each time: 60 seconds in all, so the cell makes 3,600 / 60 = 60 parts per hour.\n\nWith a double gripper the robot arrives holding a raw part, swaps in one visit, and the lathe stands idle for 8 seconds.',
+        ask: 'What is the new cycle, and the output per hour?',
+        reveal: '40 + 8 = 48 seconds per part, so 3,600 / 48 = 75 parts per hour: 25% more from the same lathe.\n\nThe robot now does the outfeed and the next pick while the lathe cuts, so check that those moves fit in the 40 seconds. Then check the payload: two grippers plus a part on the flange weigh more than one gripper.',
+      },
     },
     {
       id: 'eng.lines.vision',
       gist: 'Believe a bin-picking demo only with pick rate and cycle on your own parts, and work out a cobot\'s cycle at its permitted speed.',
       figure: 'eng.lines.robotcell',
-      pictures: [
-        { id: 'eng.lines.vision.modes', after: 2, alt: "The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting." },
-        { id: 'eng.lines.vision.takt', after: 'example', alt: "The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14." },
-      ],
       title: 'Vision, offline programming and when a cobot fits',
       pre: [
         {
           q: 'A cobot works next to people without a fence. What usually limits its speed?',
-          options: ['The force and pressure it may exert on a person in a collision', 'The length of its cable', 'The speed of the conveyor', 'The size of the teach pendant'],
+          options: [
+            'The force and pressure it may exert on a person in a collision',
+            'The length of its cable',
+            'The speed of the conveyor',
+            'The size of the teach pendant',
+          ],
           answer: 'The force and pressure it may exert on a person in a collision',
           why: 'Contact is allowed only below limits per body region, and that usually means moving slowly.',
         },
       ],
-      teach: [
-        'Vision lets a robot handle parts that are not in a fixed position. A 2D camera above a conveyor finds flat parts and tells the robot where to pick, even while the belt moves. 3D vision looks into a box of loose parts and picks one: bin picking.\n\nBin picking sounds like the end of all feeding problems, but parts tangle, lie in corners or hide under others. Ask for the pick success rate and cycle measured on your own parts, including the last ones.',
-        'Offline programming means writing and testing the robot program in a 3D model of the cell on a PC, with software such as ABB RobotStudio or FANUC ROBOGUIDE, while the real cell keeps producing. It checks reach, collisions and cycle time before anything is built.\n\nThe real cell never matches the model exactly, so the setter still touches up key points on site. Done well, it cuts the time the cell stands still for a new product a lot.',
-        'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, now taken into ISO 10218-2:2025.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
-        'A cobot fits light parts, moderate speed, frequent product changes and work beside a person: screwing, gluing, tending a machine on one or two shifts. It fits less when takt is short, loads are heavy or the tool is sharp; then an industrial robot with a fence or a scanner is often cheaper per part.\n\nCredible questions: “Which collaborative mode do you use? What speed did the risk assessment allow? What is the cycle at that speed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A packing station needs one box every 14 seconds (takt). An integrator proposes a cobot without guarding. At full speed the motion takes 6 seconds, and the rest of the cycle (gripping, placing, scanning the label) 4 seconds.\n\nAssume the risk assessment allows power and force limiting only at half speed here, because people pass within reach.\n\nStep 1: at half speed the motion takes 12 seconds, so the cycle is 12 + 4 = 16 seconds.',
-        ask: 'Does it meet takt, and what would you propose?',
-        reveal: 'No: 16 seconds against a takt of 14.\n\nTwo options. Speed and separation monitoring: a scanner lets the robot run at full speed, a 10-second cycle, while nobody is near, and slows it only when someone comes close. Or an industrial robot behind a fence, if people rarely need to be there. Ask how often people actually enter the zone; that decides which is cheaper.',
-      },
       said: 'What engineers say: “A cobot is a robot with a speed limit. If you need the takt, scan the zone or fence it.”',
       recall: [
         {
@@ -558,7 +1119,12 @@ export default {
         },
         {
           q: 'What should you ask before believing a bin-picking demo?',
-          options: ['The pick success rate and cycle on your own parts, including the last ones in the box', 'The camera brand', 'The number of robot axes', 'Whether it has a teach pendant'],
+          options: [
+            'The pick success rate and cycle on your own parts, including the last ones in the box',
+            'The camera brand',
+            'The number of robot axes',
+            'Whether it has a teach pendant',
+          ],
           answer: 'The pick success rate and cycle on your own parts, including the last ones in the box',
           why: 'Demos use friendly parts; tangled parts and the last ones in the corners decide the real result.',
         },
@@ -581,12 +1147,51 @@ export default {
       },
       sayIt: 'Explain to an operations manager in 60 seconds when a cobot is the right choice and when it is not.',
       terms: [
-        { term: 'Vision', def: 'Cameras plus software that find, check or measure parts, so a robot can work with parts that are not in a fixed position.' },
-        { term: 'Bin picking', def: 'A robot picking loose, randomly lying parts from a box, guided by 3D vision.' },
-        { term: 'Offline programming', def: 'Writing and testing a robot program in a 3D model on a PC while the real cell keeps producing.' },
-        { term: 'Speed and separation monitoring', def: 'A collaborative mode where a scanner slows or stops the robot as a person comes closer.' },
-        { term: 'Power and force limiting', def: 'A collaborative mode where contact is allowed but force and pressure stay below limits per body region (ISO/TS 15066).' },
+        {
+          term: 'Vision',
+          def: 'Cameras plus software that find, check or measure parts, so a robot can work with parts that are not in a fixed position.',
+        },
+        {
+          term: 'Bin picking',
+          def: 'A robot picking loose, randomly lying parts from a box, guided by 3D vision.',
+        },
+        {
+          term: 'Offline programming',
+          def: 'Writing and testing a robot program in a 3D model on a PC while the real cell keeps producing.',
+        },
+        {
+          term: 'Speed and separation monitoring',
+          def: 'A collaborative mode where a scanner slows or stops the robot as a person comes closer.',
+        },
+        {
+          term: 'Power and force limiting',
+          def: 'A collaborative mode where contact is allowed but force and pressure stay below limits per body region (ISO/TS 15066).',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.vision.modes',
+          after: 2,
+          alt: 'The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting.',
+        },
+        {
+          id: 'eng.lines.vision.takt',
+          after: 'example',
+          alt: 'The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14.',
+        },
+      ],
+      teach: [
+        'Vision lets a robot handle parts that are not in a fixed position. A 2D camera above a conveyor finds flat parts and tells the robot where to pick, even while the belt moves. 3D vision looks into a box of loose parts and picks one: bin picking.\n\nBin picking sounds like the end of all feeding problems, but parts tangle, lie in corners or hide under others. Ask for the pick success rate and cycle measured on your own parts, including the last ones.',
+        'Offline programming means writing and testing the robot program in a 3D model of the cell on a PC, with software such as ABB RobotStudio or FANUC ROBOGUIDE, while the real cell keeps producing. It checks reach, collisions and cycle time before anything is built.\n\nThe real cell never matches the model exactly, so the setter still touches up key points on site. Done well, it cuts the time the cell stands still for a new product a lot.',
+        'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, now taken into ISO 10218-2:2025.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
+        'A cobot fits light parts, moderate speed, frequent product changes and work beside a person: screwing, gluing, tending a machine on one or two shifts. It fits less when takt is short, loads are heavy or the tool is sharp; then an industrial robot with a fence or a scanner is often cheaper per part.\n\nCredible questions: “Which collaborative mode do you use? What speed did the risk assessment allow? What is the cycle at that speed?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A packing station needs one box every 14 seconds (takt). An integrator proposes a cobot without guarding. At full speed the motion takes 6 seconds, and the rest of the cycle (gripping, placing, scanning the label) 4 seconds.\n\nAssume the risk assessment allows power and force limiting only at half speed here, because people pass within reach.\n\nStep 1: at half speed the motion takes 12 seconds, so the cycle is 12 + 4 = 16 seconds.',
+        ask: 'Does it meet takt, and what would you propose?',
+        reveal: 'No: 16 seconds against a takt of 14.\n\nTwo options. Speed and separation monitoring: a scanner lets the robot run at full speed, a 10-second cycle, while nobody is near, and slows it only when someone comes close. Or an industrial robot behind a fence, if people rarely need to be there. Ask how often people actually enter the zone; that decides which is cheaper.',
+      },
     },
     {
       id: 'eng.lines.errors',
@@ -602,16 +1207,6 @@ export default {
           why: 'Most mistakes come from the situation: lookalike parts, interruptions, unclear signals, not from carelessness.',
         },
       ],
-      teach: [
-        'Everyone makes mistakes: you forget a step after an interruption, grab the part that looks almost the same, misread a number, fit a part upside down. On a line that repeats a task hundreds of times a day, even a tiny chance per product turns into faulty products every week, counted in ppm (parts per million).\n\nSo the question is not “who did it?” but “why could it happen?”. Blaming people makes them hide mistakes; fixing the process removes them.',
-        'Shigeo Shingo, the Japanese engineer who worked with Toyota on its production system, separated the mistake from the defect. A mistake is the human action: picking the wrong bracket. A defect is the faulty product that results. Mistakes will happen; defects need not, if the mistake is caught before the product moves on.\n\nHis answer was poka-yoke, Japanese for avoiding inadvertent errors: simple devices that make a mistake impossible or catch it at once.',
-        'Poka-yoke works at two strengths. A warning signals the mistake with a light or a buzzer, and the operator must react. A stop halts the process: the press does not close, the pallet does not move on.\n\nA stop is stronger, because a warning can be missed in a noisy hall or ignored after the hundredth false alarm. Use a warning only where a stop is impossible or the consequence is small.',
-        'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A line builds two versions of a heater: one with a 6 mm bracket, one with an 8 mm bracket. The brackets look alike and lie in bins next to each other. About 1 in 5,000 heaters gets the wrong one: 1,000,000 / 5,000 = 200 ppm (parts per million).\n\nOption 1, a warning: a sign above the bins. Better than nothing, but people stop reading signs.\n\nOption 2, pick-to-light with a stop: the system knows which version comes next, lights the right bin, checks that the hand went in there, and holds the pallet if not. Option 2 attacks the cause, the mix-up between two lookalike parts.',
-      },
       said: 'What engineers say: “Don’t retrain, poka-yoke it. If it can go wrong, sooner or later it will.”',
       recall: [
         {
@@ -623,13 +1218,23 @@ export default {
         },
         {
           q: 'What is the difference between a mistake and a defect?',
-          options: ['A mistake is the human action; a defect is the faulty product that results', 'They mean the same', 'A defect is always caused by a machine', 'A mistake is only found by the customer'],
+          options: [
+            'A mistake is the human action; a defect is the faulty product that results',
+            'They mean the same',
+            'A defect is always caused by a machine',
+            'A mistake is only found by the customer',
+          ],
           answer: 'A mistake is the human action; a defect is the faulty product that results',
           why: 'Shingo’s point: catch the mistake before it becomes a defect.',
         },
         {
           q: 'Which of these is the strongest poka-yoke?',
-          options: ['A sign above the bin', 'A buzzer when the wrong part is picked', 'A press that will not close until the part sits right', 'A note in the work instruction'],
+          options: [
+            'A sign above the bin',
+            'A buzzer when the wrong part is picked',
+            'A press that will not close until the part sits right',
+            'A note in the work instruction',
+          ],
           answer: 'A press that will not close until the part sits right',
           why: 'It stops the process; the others only warn or inform.',
         },
@@ -652,12 +1257,37 @@ export default {
       },
       sayIt: 'Explain to a supervisor in 60 seconds the difference between a mistake and a defect, and what poka-yoke does.',
       terms: [
-        { term: 'Mistake', def: 'The human action that goes wrong, such as picking the wrong part.' },
-        { term: 'Defect', def: 'A faulty product, the result of a mistake that was not caught.' },
-        { term: 'Poka-yoke', def: 'Error-proofing: making a mistake impossible, or catching it at once and stopping.' },
-        { term: 'Pick-to-light', def: 'A lamp at the right bin shows which part to take; a sensor checks the hand went there.' },
-        { term: 'ppm', def: 'Parts per million: how many products in a million are faulty.' },
+        {
+          term: 'Mistake',
+          def: 'The human action that goes wrong, such as picking the wrong part.',
+        },
+        {
+          term: 'Defect',
+          def: 'A faulty product, the result of a mistake that was not caught.',
+        },
+        {
+          term: 'Poka-yoke',
+          def: 'Error-proofing: making a mistake impossible, or catching it at once and stopping.',
+        },
+        {
+          term: 'Pick-to-light',
+          def: 'A lamp at the right bin shows which part to take; a sensor checks the hand went there.',
+        },
+        {
+          term: 'ppm',
+          def: 'Parts per million: how many products in a million are faulty.',
+        },
       ],
+      teach: [
+        'Everyone makes mistakes: you forget a step after an interruption, grab the part that looks almost the same, misread a number, fit a part upside down. On a line that repeats a task hundreds of times a day, even a tiny chance per product turns into faulty products every week, counted in ppm (parts per million).\n\nSo the question is not “who did it?” but “why could it happen?”. Blaming people makes them hide mistakes; fixing the process removes them.',
+        'Shigeo Shingo, the Japanese engineer who worked with Toyota on its production system, separated the mistake from the defect. A mistake is the human action: picking the wrong bracket. A defect is the faulty product that results. Mistakes will happen; defects need not, if the mistake is caught before the product moves on.\n\nHis answer was poka-yoke, Japanese for avoiding inadvertent errors: simple devices that make a mistake impossible or catch it at once.',
+        'Poka-yoke works at two strengths. A warning signals the mistake with a light or a buzzer, and the operator must react. A stop halts the process: the press does not close, the pallet does not move on.\n\nA stop is stronger, because a warning can be missed in a noisy hall or ignored after the hundredth false alarm. Use a warning only where a stop is impossible or the consequence is small.',
+        'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A line builds two versions of a heater: one with a 6 mm bracket, one with an 8 mm bracket. The brackets look alike and lie in bins next to each other. About 1 in 5,000 heaters gets the wrong one: 1,000,000 / 5,000 = 200 ppm (parts per million).\n\nOption 1, a warning: a sign above the bins. Better than nothing, but people stop reading signs.\n\nOption 2, pick-to-light with a stop: the system knows which version comes next, lights the right bin, checks that the hand went in there, and holds the pallet if not. Option 2 attacks the cause, the mix-up between two lookalike parts.',
+      },
     },
     {
       id: 'eng.lines.pokayoke',
@@ -673,17 +1303,6 @@ export default {
           why: 'Visual inspection misses a real share of defects, especially rare ones in repetitive work.',
         },
       ],
-      teach: [
-        'Error-proofing, in Japanese poka-yoke, has two levels. Prevention makes the error impossible: a fixture (a holder that positions the part) with a pin, so the part only fits one way round, or a connector (plug) that only goes in one way. Detection notices the error at once and stops the process: a sensor sees the clip is missing and blocks the next step.\n\nPrevention beats detection; detection beats inspection at the end.',
-        'Common sensors: an inductive sensor detects metal within a few millimetres without touching it; a photoelectric sensor sends a light beam and notices when something breaks it; a vision camera checks presence, position, colour or a label.\n\nA torque-controlled screwdriver checks each screw: the torque (the twisting force) and the angle it turned. Each sends a signal to the PLC, the programmable logic controller: the small industrial computer that runs the machine.',
-        'The interlock makes it work: a rule in the PLC that only allows the next step when all checks are OK. The press does not move until both part sensors confirm; the pallet is not released until all six screws are OK.\n\nWithout an interlock, a sensor is just a lamp that people learn to ignore.',
-        'Why not just inspect? People checking by eye typically catch 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
-        'Watch false rejects: good parts that a check turns down. A camera that rejects 3% good parts makes operators angry, and soon someone finds the bypass key.\n\nEngineers argue about how tight to set a check: too loose lets defects through, too tight gives false rejects. Ask how often each check is bypassed and how often it gives false alarms; that tells you whether it really works.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nGo to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
-      },
       said: 'What engineers say: “Don’t add an inspector, interlock it. No eight OKs, no release.” Interlock it means: the machine will not let the part go until the check is OK.',
       recall: [
         {
@@ -695,7 +1314,12 @@ export default {
         },
         {
           q: 'Which of these is prevention rather than detection?',
-          options: ['A fixture that only accepts the part in the correct orientation', 'A camera that rejects parts with a missing label', 'An inspector at the end of the line', 'A screwdriver that alarms when the torque is too low'],
+          options: [
+            'A fixture that only accepts the part in the correct orientation',
+            'A camera that rejects parts with a missing label',
+            'An inspector at the end of the line',
+            'A screwdriver that alarms when the torque is too low',
+          ],
           answer: 'A fixture that only accepts the part in the correct orientation',
           why: 'The error cannot be made at all; the other three detect it after it happened.',
         },
@@ -724,22 +1348,47 @@ export default {
       },
       sayIt: 'Explain to a quality manager in 60 seconds why an interlocked sensor beats an extra inspector.',
       terms: [
-        { term: 'Fixture', def: 'A holder that positions and clamps the part, so it can only go in one way.' },
-        { term: 'Inductive sensor', def: 'A sensor that detects metal at a few millimetres without touching it.' },
-        { term: 'Photoelectric sensor', def: 'A sensor that sends a light beam and switches when something breaks or reflects it.' },
-        { term: 'PLC', def: 'Programmable logic controller: the small industrial computer that runs a machine’s sequence.' },
-        { term: 'Interlock', def: 'A rule in the PLC that blocks the next step until all checks are OK.' },
-        { term: 'False reject', def: 'A good part turned down by a check.' },
+        {
+          term: 'Fixture',
+          def: 'A holder that positions and clamps the part, so it can only go in one way.',
+        },
+        {
+          term: 'Inductive sensor',
+          def: 'A sensor that detects metal at a few millimetres without touching it.',
+        },
+        {
+          term: 'Photoelectric sensor',
+          def: 'A sensor that sends a light beam and switches when something breaks or reflects it.',
+        },
+        {
+          term: 'PLC',
+          def: 'Programmable logic controller: the small industrial computer that runs a machine’s sequence.',
+        },
+        {
+          term: 'Interlock',
+          def: 'A rule in the PLC that blocks the next step until all checks are OK.',
+        },
+        {
+          term: 'False reject',
+          def: 'A good part turned down by a check.',
+        },
       ],
+      teach: [
+        'Error-proofing, in Japanese poka-yoke, has two levels. Prevention makes the error impossible: a fixture (a holder that positions the part) with a pin, so the part only fits one way round, or a connector (plug) that only goes in one way. Detection notices the error at once and stops the process: a sensor sees the clip is missing and blocks the next step.\n\nPrevention beats detection; detection beats inspection at the end.',
+        'Common sensors: an inductive sensor detects metal within a few millimetres without touching it; a photoelectric sensor sends a light beam and notices when something breaks it; a vision camera checks presence, position, colour or a label.\n\nA torque-controlled screwdriver checks each screw: the torque (the twisting force) and the angle it turned. Each sends a signal to the PLC, the programmable logic controller: the small industrial computer that runs the machine.',
+        'The interlock makes it work: a rule in the PLC that only allows the next step when all checks are OK. The press does not move until both part sensors confirm; the pallet is not released until all six screws are OK.\n\nWithout an interlock, a sensor is just a lamp that people learn to ignore.',
+        'Why not just inspect? People checking by eye typically catch 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
+        'Watch false rejects: good parts that a check turns down. A camera that rejects 3% good parts makes operators angry, and soon someone finds the bypass key.\n\nEngineers argue about how tight to set a check: too loose lets defects through, too tight gives false rejects. Ask how often each check is bypassed and how often it gives false alarms; that tells you whether it really works.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nGo to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
+      },
     },
     {
       id: 'eng.lines.sensors',
       gist: 'Choose a sensor by what physically separates good from bad, and validate it with reference parts for every failure mode, including the borderline.',
       figure: 'eng.lines.pokayoke',
-      pictures: [
-        { id: 'eng.lines.sensors.table', after: 1, alt: "Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features." },
-        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan." },
-      ],
       title: 'Choosing and validating sensors for error-proofing',
       pre: [
         {
@@ -749,18 +1398,6 @@ export default {
           why: 'An inductive sensor sees only metal: it sees the steel bracket and is blind to the plastic clip.',
         },
       ],
-      teach: [
-        'Start from the defect, not from the catalogue: what is physically different between a good and a bad product? Metal present or not, plastic present or not, a height, a colour, a force.\n\nAn inductive sensor sees only metal, within a few millimetres; its rated range is for steel and drops to roughly a third to a half for aluminium, brass or copper. A capacitive sensor also sees plastic, wood or liquid, even through a plastic wall, but it reacts to moisture and dirt too.',
-        'A photoelectric sensor works with light. Through-beam, with sender and receiver facing each other, is usually the most reliable. A diffuse sensor sees light reflected by the part itself; with background suppression it ignores anything beyond a set distance, so a shiny bracket behind the clip does not fool it.\n\nA camera checks presence, position, colour and codes in one picture, but needs steady lighting and a part in a known place. Lighting decides more than the camera.',
-        'For pressing and screwing, force-displacement monitoring records the force over the stroke and compares the curve with windows set from good parts. A missing bearing, a wrong part or a cracked housing each give a different curve. Screwing uses torque and angle the same way.\n\nThe press and the screwdriver then judge the joint itself, not just whether a part is there.',
-        'A sensor is not proven until it is validated. Build reference parts: good ones, and one bad part for each failure mode (each way the part can be wrong), including the borderline case, such as a clip half pushed in. Run each one many times, in different positions and with the line running, and record that every bad part is rejected and every good one accepted.\n\nOnly then does the check go into the control plan, the list of checks per process step.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A plastic clip must be present on a steel bracket. The team fits an inductive sensor aimed at the clip position. In the trial it reports “present” on every part, including parts without a clip.\n\nStep 1, why: the inductive sensor sees metal only. It does not see the plastic clip at all; it sees the steel bracket behind it, which is always there.',
-        ask: 'Which sensor would you choose, and how do you prove it works?',
-        reveal: 'Choose a sensor that sees the clip itself: a diffuse photoelectric sensor with background suppression set just in front of the bracket, or a camera if the clip must also sit at the right angle.\n\nThen validate with reference parts: 5 good, 5 without a clip and 5 with the clip half seated, each run several times. Accept the check only when all 10 bad parts are rejected every time and the 5 good ones pass.',
-      },
       said: 'What engineers say: “That sensor isn’t checking the clip, it’s checking the bracket.” A sensor that always says OK is the most dangerous kind.',
       recall: [
         {
@@ -784,7 +1421,12 @@ export default {
         },
         {
           q: 'Which set of reference parts validates a clip check properly?',
-          options: ['Only good parts', 'Good parts, parts without a clip and parts with a half-seated clip', 'One bad part, run once', 'The first 100 production parts'],
+          options: [
+            'Only good parts',
+            'Good parts, parts without a clip and parts with a half-seated clip',
+            'One bad part, run once',
+            'The first 100 production parts',
+          ],
           answer: 'Good parts, parts without a clip and parts with a half-seated clip',
           why: 'You must prove that every failure mode, including the borderline one, is rejected, and that good parts pass.',
         },
@@ -801,20 +1443,52 @@ export default {
       },
       sayIt: 'Explain to a quality engineer in 60 seconds how you choose a sensor for an error-proofing check and how you prove it works.',
       terms: [
-        { term: 'Capacitive sensor', def: 'A sensor that detects almost any material, also plastic or liquid, by its effect on an electric field.' },
-        { term: 'Background suppression', def: 'A setting of a diffuse light sensor that ignores everything beyond a set distance.' },
-        { term: 'Force-displacement monitoring', def: 'Recording the force over the stroke of a press and checking the curve against windows from good parts.' },
-        { term: 'Reference part', def: 'A known good or known bad part used to prove that a check accepts and rejects correctly.' },
+        {
+          term: 'Capacitive sensor',
+          def: 'A sensor that detects almost any material, also plastic or liquid, by its effect on an electric field.',
+        },
+        {
+          term: 'Background suppression',
+          def: 'A setting of a diffuse light sensor that ignores everything beyond a set distance.',
+        },
+        {
+          term: 'Force-displacement monitoring',
+          def: 'Recording the force over the stroke of a press and checking the curve against windows from good parts.',
+        },
+        {
+          term: 'Reference part',
+          def: 'A known good or known bad part used to prove that a check accepts and rejects correctly.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.sensors.table',
+          after: 1,
+          alt: 'Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features.',
+        },
+        {
+          id: 'eng.lines.sensors.validate',
+          after: 'example',
+          alt: 'Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan.',
+        },
+      ],
+      teach: [
+        'Start from the defect, not from the catalogue: what is physically different between a good and a bad product? Metal present or not, plastic present or not, a height, a colour, a force.\n\nAn inductive sensor sees only metal, within a few millimetres; its rated range is for steel and drops to roughly a third to a half for aluminium, brass or copper. A capacitive sensor also sees plastic, wood or liquid, even through a plastic wall, but it reacts to moisture and dirt too.',
+        'A photoelectric sensor works with light. Through-beam, with sender and receiver facing each other, is usually the most reliable. A diffuse sensor sees light reflected by the part itself; with background suppression it ignores anything beyond a set distance, so a shiny bracket behind the clip does not fool it.\n\nA camera checks presence, position, colour and codes in one picture, but needs steady lighting and a part in a known place. Lighting decides more than the camera.',
+        'For pressing and screwing, force-displacement monitoring records the force over the stroke and compares the curve with windows set from good parts. A missing bearing, a wrong part or a cracked housing each give a different curve. Screwing uses torque and angle the same way.\n\nThe press and the screwdriver then judge the joint itself, not just whether a part is there.',
+        'A sensor is not proven until it is validated. Build reference parts: good ones, and one bad part for each failure mode (each way the part can be wrong), including the borderline case, such as a clip half pushed in. Run each one many times, in different positions and with the line running, and record that every bad part is rejected and every good one accepted.\n\nOnly then does the check go into the control plan, the list of checks per process step.',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A plastic clip must be present on a steel bracket. The team fits an inductive sensor aimed at the clip position. In the trial it reports “present” on every part, including parts without a clip.\n\nStep 1, why: the inductive sensor sees metal only. It does not see the plastic clip at all; it sees the steel bracket behind it, which is always there.',
+        ask: 'Which sensor would you choose, and how do you prove it works?',
+        reveal: 'Choose a sensor that sees the clip itself: a diffuse photoelectric sensor with background suppression set just in front of the bracket, or a camera if the clip must also sit at the right angle.\n\nThen validate with reference parts: 5 good, 5 without a clip and 5 with the clip half seated, each run several times. Accept the check only when all 10 bad parts are rejected every time and the 5 good ones pass.',
+      },
     },
     {
       id: 'eng.lines.detection',
       gist: 'Escapes are defects made times the share that is missed; a red rabbit proves every shift that a check still works.',
       figure: 'eng.lines.pokayoke',
-      pictures: [
-        { id: 'eng.lines.detection.order', after: 1, alt: "The order of preference: make it impossible, detect at the station and stop, detect later, inspect last." },
-        { id: 'eng.lines.detection.reaction', after: 3, alt: "The reaction plan: stop, repair and verify the check again, contain everything since the last good check." },
-      ],
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {
@@ -824,18 +1498,6 @@ export default {
           why: '0.1% is missed: 1,000 × 0.001 = 1 ppm.',
         },
       ],
-      teach: [
-        'A plant has dozens of possible mistakes and money for a few poka-yokes. The PFMEA, the process failure mode and effects analysis, decides where. Each failure mode, a way the step can go wrong, is scored 1 to 10 for severity, occurrence and detection. Since the AIAG-VDA handbook of 2019, an action priority table (high, medium, low) replaces the old product of the three, the RPN (risk priority number).\n\nSeverity comes first: a safety or legal failure needs prevention or automatic detection, however rare it is.',
-        'Detection is scored backwards: 10 means nothing will find it; low numbers mean a proven automatic check that stops the product. A visual check by people scores high; a validated sensor with an interlock scores low. Prevention, which removes the cause, lowers the occurrence score instead.\n\nThe order of preference: make the mistake impossible; detect it at the station and stop; detect it later; inspect last.',
-        'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
-        'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A press-fit station checks with force-displacement monitoring that a bearing is fully seated. A red rabbit, a part with a missing bearing, is run at the start of each 8-hour shift. The line makes 60 parts per hour.\n\nAt the 14:00 check the station accepts the red rabbit. The 06:00 check was fine.\n\nStep 1: every part since 06:00 is suspect: 8 hours × 60 = 480 parts.',
-        ask: 'What do you do with those parts, and with the check?',
-        reveal: 'Quarantine the 480 parts, including any in the warehouse or on the way to the customer, and check them another way, for example by measuring the press-in depth. Repair the monitoring, run the red rabbit again and release the station only when it is rejected. Then find out why it failed.\n\nFor a safety-critical feature, ask whether once per shift is often enough: the check interval is also the size of every recall.',
-      },
       said: 'What quality engineers say: “Did the red rabbit run this morning?” If nobody knows, the poka-yoke may not be checking anything.',
       recall: [
         {
@@ -860,7 +1522,12 @@ export default {
         },
         {
           q: 'What is a red rabbit?',
-          options: ['A known bad part used to prove a check still rejects', 'A robot that runs too fast', 'A part made during ramp-up', 'A defect found by the customer'],
+          options: [
+            'A known bad part used to prove a check still rejects',
+            'A robot that runs too fast',
+            'A part made during ramp-up',
+            'A defect found by the customer',
+          ],
           answer: 'A known bad part used to prove a check still rejects',
           why: 'It is run through the check every shift; if it passes, the check has failed.',
         },
@@ -877,21 +1544,56 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a poka-yoke must be verified every shift, and what happens when it fails.',
       terms: [
-        { term: 'PFMEA', def: 'Process failure mode and effects analysis: scoring what can go wrong in each process step, to decide where to act.' },
-        { term: 'Action priority', def: 'The AIAG-VDA table that turns severity, occurrence and detection into high, medium or low priority.' },
-        { term: 'Escape', def: 'A defect that slips past every check and reaches the customer.' },
-        { term: 'Red rabbit', def: 'A known bad part, often painted red, run through a check each shift to prove it still rejects.' },
-        { term: 'Reaction plan', def: 'What to do when a check fails: stop, repair, verify, and contain everything since the last good check.' },
+        {
+          term: 'PFMEA',
+          def: 'Process failure mode and effects analysis: scoring what can go wrong in each process step, to decide where to act.',
+        },
+        {
+          term: 'Action priority',
+          def: 'The AIAG-VDA table that turns severity, occurrence and detection into high, medium or low priority.',
+        },
+        {
+          term: 'Escape',
+          def: 'A defect that slips past every check and reaches the customer.',
+        },
+        {
+          term: 'Red rabbit',
+          def: 'A known bad part, often painted red, run through a check each shift to prove it still rejects.',
+        },
+        {
+          term: 'Reaction plan',
+          def: 'What to do when a check fails: stop, repair, verify, and contain everything since the last good check.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.detection.order',
+          after: 1,
+          alt: 'The order of preference: make it impossible, detect at the station and stop, detect later, inspect last.',
+        },
+        {
+          id: 'eng.lines.detection.reaction',
+          after: 3,
+          alt: 'The reaction plan: stop, repair and verify the check again, contain everything since the last good check.',
+        },
+      ],
+      teach: [
+        'A plant has dozens of possible mistakes and money for a few poka-yokes. The PFMEA, the process failure mode and effects analysis, decides where. Each failure mode, a way the step can go wrong, is scored 1 to 10 for severity, occurrence and detection. Since the AIAG-VDA handbook of 2019, an action priority table (high, medium, low) replaces the old product of the three, the RPN (risk priority number).\n\nSeverity comes first: a safety or legal failure needs prevention or automatic detection, however rare it is.',
+        'Detection is scored backwards: 10 means nothing will find it; low numbers mean a proven automatic check that stops the product. A visual check by people scores high; a validated sensor with an interlock scores low. Prevention, which removes the cause, lowers the occurrence score instead.\n\nThe order of preference: make the mistake impossible; detect it at the station and stop; detect it later; inspect last.',
+        'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
+        'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A press-fit station checks with force-displacement monitoring that a bearing is fully seated. A red rabbit, a part with a missing bearing, is run at the start of each 8-hour shift. The line makes 60 parts per hour.\n\nAt the 14:00 check the station accepts the red rabbit. The 06:00 check was fine.\n\nStep 1: every part since 06:00 is suspect: 8 hours × 60 = 480 parts.',
+        ask: 'What do you do with those parts, and with the check?',
+        reveal: 'Quarantine the 480 parts, including any in the warehouse or on the way to the customer, and check them another way, for example by measuring the press-in depth. Repair the monitoring, run the red rabbit again and release the station only when it is rejected. Then find out why it failed.\n\nFor a safety-critical feature, ask whether once per shift is often enough: the check interval is also the size of every recall.',
+      },
     },
     {
       id: 'eng.lines.variants',
       gist: 'Changeover runs from the last good product to the first good product at full speed; larger batches cost less changeover time but more stock.',
       figure: 'eng.lines.mixed',
-      pictures: [
-        { id: 'eng.lines.variants.ways', after: 1, alt: "In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it." },
-        { id: 'eng.lines.variants.batches', after: 'example', alt: "Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380." },
-      ],
       title: 'Several products on one line: variants and what they cost',
       pre: [
         {
@@ -901,16 +1603,6 @@ export default {
           why: 'A variant is a version of the same product that differs in a few parts or steps.',
         },
       ],
-      teach: [
-        'A variant is a version of the same product that differs in a few parts or steps: another colour, a bigger motor, a different plug for the UK. Customers want that choice.\n\nBuilding all variants on one line saves floor space and investment compared with a line per variant. A mixed-model line goes one step further: it builds the variants in a mixed order, product by product.',
-        'There are two ways to run variants. In batches: a run of one variant, then a switch to the next. Or mixed, with no switch at all, which only works when the stations need no new parts or settings per variant.\n\nA changeover is the switch between two variants: from the last good product of one to the first good product of the next at full speed. Swapping parts, tools and settings all fall inside it, and the line makes nothing meanwhile.',
-        'The batch size is the number of products of one variant made between two changeovers. Big batches lose less time to changeovers, but they build up stock, and a customer who wants another variant waits longer.\n\nThe module eng.flow covers that trade-off in depth; here it is enough to know that every changeover costs output.',
-        'Variants cost more than changeovers. More different parts at the line, more chances to fit the wrong one, more work instructions, and stations whose work differs per variant, so they are harder to balance.\n\nOn a gemba walk, ask three things: how many variants run here, how often do you switch, and what changes at a switch? Screens showing the next variant and colour-coded bins tell you the line lives with many variants.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes: 4 × 20 = 80 minutes without output. The line makes 420 − 80 = 340 machines instead of 420, a loss of 80 / 420 = 19%.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
-      },
       said: 'What operators say: “Six changeovers today, there goes our output.” A changeover, in this sense, is any switch to another variant.',
       recall: [
         {
@@ -922,13 +1614,23 @@ export default {
         },
         {
           q: 'Where does a changeover start and end?',
-          options: ['From stopping the line to pressing start again', 'Only the time to swap the tools', 'From the last good product of one variant to the first good product of the next at full speed', 'From the order release to the shipment'],
+          options: [
+            'From stopping the line to pressing start again',
+            'Only the time to swap the tools',
+            'From the last good product of one variant to the first good product of the next at full speed',
+            'From the order release to the shipment',
+          ],
           answer: 'From the last good product of one variant to the first good product of the next at full speed',
           why: 'Trial products and adjusting after the swap are part of the changeover too.',
         },
         {
           q: 'What happens when a line makes bigger batches?',
-          options: ['More changeovers per week', 'Less time lost to changeovers, but more stock', 'Less stock and fewer changeovers', 'Every variant is available sooner'],
+          options: [
+            'More changeovers per week',
+            'Less time lost to changeovers, but more stock',
+            'Less stock and fewer changeovers',
+            'Every variant is available sooner',
+          ],
           answer: 'Less time lost to changeovers, but more stock',
           why: 'Fewer switches cost less time, but each variant is built further ahead of demand.',
         },
@@ -952,36 +1654,65 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds what variants cost an assembly line.',
       terms: [
-        { term: 'Variant', def: 'A version of the same product that differs in a few parts or steps.' },
-        { term: 'Mixed-model line', def: 'A line that builds several variants of a product in a mixed order.' },
-        { term: 'Changeover', def: 'The switch to another variant, from the last good product of one to the first good product of the next.' },
-        { term: 'Batch size', def: 'The number of products of one variant made between two changeovers.' },
+        {
+          term: 'Variant',
+          def: 'A version of the same product that differs in a few parts or steps.',
+        },
+        {
+          term: 'Mixed-model line',
+          def: 'A line that builds several variants of a product in a mixed order.',
+        },
+        {
+          term: 'Changeover',
+          def: 'The switch to another variant, from the last good product of one to the first good product of the next.',
+        },
+        {
+          term: 'Batch size',
+          def: 'The number of products of one variant made between two changeovers.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.variants.ways',
+          after: 1,
+          alt: 'In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it.',
+        },
+        {
+          id: 'eng.lines.variants.batches',
+          after: 'example',
+          alt: 'Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380.',
+        },
+      ],
+      teach: [
+        'A variant is a version of the same product that differs in a few parts or steps: another colour, a bigger motor, a different plug for the UK. Customers want that choice.\n\nBuilding all variants on one line saves floor space and investment compared with a line per variant. A mixed-model line goes one step further: it builds the variants in a mixed order, product by product.',
+        'There are two ways to run variants. In batches: a run of one variant, then a switch to the next. Or mixed, with no switch at all, which only works when the stations need no new parts or settings per variant.\n\nA changeover is the switch between two variants: from the last good product of one to the first good product of the next at full speed. Swapping parts, tools and settings all fall inside it, and the line makes nothing meanwhile.',
+        'The batch size is the number of products of one variant made between two changeovers. Big batches lose less time to changeovers, but they build up stock, and a customer who wants another variant waits longer.\n\nThe module eng.flow covers that trade-off in depth; here it is enough to know that every changeover costs output.',
+        'Variants cost more than changeovers. More different parts at the line, more chances to fit the wrong one, more work instructions, and stations whose work differs per variant, so they are harder to balance.\n\nOn a gemba walk, ask three things: how many variants run here, how often do you switch, and what changes at a switch? Screens showing the next variant and colour-coded bins tell you the line lives with many variants.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes: 4 × 20 = 80 minutes without output. The line makes 420 − 80 = 340 machines instead of 420, a loss of 80 / 420 = 19%.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
+      },
     },
     {
       id: 'eng.lines.linechange',
       gist: 'Automated changeover has a software half, the recipe, and a hardware half, the format parts; SMED moves external work out of the stop.',
-      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.linechange',
       title: 'Changeover on an automated line: recipes, change parts and SMED',
       pre: [
         {
           q: 'On an automated line, which part of a changeover often takes the longest?',
-          options: ['Selecting the new variant on the screen', 'Cleaning the floor', 'Adjusting and running trial products until the first good one', 'Printing new labels'],
+          options: [
+            'Selecting the new variant on the screen',
+            'Cleaning the floor',
+            'Adjusting and running trial products until the first good one',
+            'Printing new labels',
+          ],
           answer: 'Adjusting and running trial products until the first good one',
           why: 'Trial and tweak is often about half of a changeover, because the settings are not right first time.',
         },
       ],
-      teach: [
-        'A changeover on an automated line has a software half and a hardware half. The software half is the recipe: a stored set of settings per variant in the PLC, the machine’s control computer. Speeds, positions, robot programs and camera checks all sit in it.\n\nThe operator picks the variant and the machine loads it. A wrong recipe is a classic error, so good lines tie the recipe to the order, for example by scanning the order barcode.',
-        'The hardware half is the change parts: parts that differ per variant, such as gripper fingers, guide rails, nests in a fixture or the star wheels of a bottling line. Each one is unbolted, swapped and adjusted.\n\nGood change parts are numbered or colour-coded per variant, sit on fixed locating pins so they are right without adjusting, use quick-release clamps instead of bolts, and wait on a cart next to the line.',
-        'SMED, single-minute exchange of die, is the method to shorten changeovers to under 10 minutes (Shingo). First separate internal work, which can only be done with the line stopped, from external work, which can be done while it still runs: fetching the change parts cart, presetting, checking the next order’s material.\n\nMove the external work out of the stop, turn internal work into external where you can, then streamline what is left. The module eng.flow teaches the method itself.',
-        'Automation can remove change parts altogether. A servo axis, a motor-driven axis that moves to a position stored in the recipe, sets a guide width or a gripper stroke by itself.\n\nThat costs more up front and pays off when changeovers are frequent. Then a changeover becomes loading a recipe plus a first-product check, a few minutes instead of an hour.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 20 minutes swapping 6 change parts held by bolts, and 15 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 20 to 10 minutes, and because the parts now sit right first time, adjusting drops from 15 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
-      },
       said: 'What setters say: “Recipe loaded, change parts in, first box good, we’re running.” That is a changeover done right.',
       recall: [
         {
@@ -999,7 +1730,12 @@ export default {
         },
         {
           q: 'Which of these is external work?',
-          options: ['Unbolting a gripper', 'Adjusting a guide rail on the stopped line', 'Running trial products', 'Bringing the change parts cart to the line before the stop'],
+          options: [
+            'Unbolting a gripper',
+            'Adjusting a guide rail on the stopped line',
+            'Running trial products',
+            'Bringing the change parts cart to the line before the stop',
+          ],
           answer: 'Bringing the change parts cart to the line before the stop',
           why: 'It can be done while the line still runs the previous variant.',
         },
@@ -1022,18 +1758,43 @@ export default {
       },
       sayIt: 'Explain to an operator in 60 seconds what SMED means on an automated line.',
       terms: [
-        { term: 'Recipe', def: 'A stored set of machine settings per variant, loaded by the PLC at a changeover.' },
-        { term: 'Change part', def: 'A machine part that differs per variant and is swapped at a changeover.' },
-        { term: 'SMED', def: 'Single-minute exchange of die: a method to bring changeovers under 10 minutes.' },
-        { term: 'Internal work', def: 'Changeover work that can only be done with the line stopped.' },
-        { term: 'External work', def: 'Changeover work that can be done while the line still runs.' },
+        {
+          term: 'Recipe',
+          def: 'A stored set of machine settings per variant, loaded by the PLC at a changeover.',
+        },
+        {
+          term: 'Change part',
+          def: 'A machine part that differs per variant and is swapped at a changeover.',
+        },
+        {
+          term: 'SMED',
+          def: 'Single-minute exchange of die: a method to bring changeovers under 10 minutes.',
+        },
+        {
+          term: 'Internal work',
+          def: 'Changeover work that can only be done with the line stopped.',
+        },
+        {
+          term: 'External work',
+          def: 'Changeover work that can be done while the line still runs.',
+        },
       ],
+      teach: [
+        'A changeover on an automated line has a software half and a hardware half. The software half is the recipe: a stored set of settings per variant in the PLC, the machine’s control computer. Speeds, positions, robot programs and camera checks all sit in it.\n\nThe operator picks the variant and the machine loads it. A wrong recipe is a classic error, so good lines tie the recipe to the order, for example by scanning the order barcode.',
+        'The hardware half is the change parts: parts that differ per variant, such as gripper fingers, guide rails, nests in a fixture or the star wheels of a bottling line. Each one is unbolted, swapped and adjusted.\n\nGood change parts are numbered or colour-coded per variant, sit on fixed locating pins so they are right without adjusting, use quick-release clamps instead of bolts, and wait on a cart next to the line.',
+        'SMED, single-minute exchange of die, is the method to shorten changeovers to under 10 minutes (Shingo). First separate internal work, which can only be done with the line stopped, from external work, which can be done while it still runs: fetching the change parts cart, presetting, checking the next order’s material.\n\nMove the external work out of the stop, turn internal work into external where you can, then streamline what is left. The module eng.flow teaches the method itself.',
+        'Automation can remove change parts altogether. A servo axis, a motor-driven axis that moves to a position stored in the recipe, sets a guide width or a gripper stroke by itself.\n\nThat costs more up front and pays off when changeovers are frequent. Then a changeover becomes loading a recipe plus a first-product check, a few minutes instead of an hour.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 20 minutes swapping 6 change parts held by bolts, and 15 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 20 to 10 minutes, and because the parts now sit right first time, adjusting drops from 15 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
+      },
     },
     {
       id: 'eng.lines.mixed',
       gist: 'You balance a mixed-model line on the weighted average, but the heaviest variant and the sequence decide whether a station really keeps up.',
-      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.mixed',
       title: 'Mixed-model lines',
       pre: [
         {
@@ -1043,19 +1804,6 @@ export default {
           why: 'On average it is 60 seconds, but two Bs in a row put the operator 20 seconds behind, and no A comes in between to win it back.',
         },
       ],
-      teach: [
-        'A mixed-model line builds several variants, versions of the product such as a heat pump with or without an extra module, on one line in a mixed order.\n\nEach variant has a different work content per station: the seconds of work that station does on that product. The line runs on one takt, so some cycles run over and some under.',
-        'Balancing means dividing the work over the stations so each has about the same amount, just under takt. On a mixed line you balance on the weighted average, where each variant counts by its share of the mix. That is not enough: check the longest variant at each station too.\n\nIf it is far over takt, the operator on a paced line drifts into the next station’s stretch of line. One fix: move variant work to a sub-assembly, a side station that builds a module to fit in one go.',
-        'Do the sums per cycle. A variant 40 seconds over takt puts the operator 40 seconds behind; one 20 seconds under gives 20 back. Two heavy ones in a row put you 80 seconds behind and need four light ones to recover.\n\nThat is why the order matters as much as the mix. A floater, an extra operator who jumps in wherever a heavy cycle runs over, absorbs the peaks.',
-        'Sequencing rules spread heavy variants: “never two Bs in a row” or “at most 1 in 3 with option X”. The planner builds the order with these rules, so the line sees a predictable mix every hour.\n\nEngineers and planners argue here: planning wants to batch variants, building the same ones together, for material or testing reasons, the line wants them spread. A changed customer mix can turn a well-balanced line into one that is always behind.',
-        'More variants also means more parts at the line. With ten variants of one component there is no room for ten boxes, so lines use kits (a tray with exactly the parts for one product) or sequenced supply: parts arrive in the same order as the products on the line.\n\nOn the floor you see a screen at each station showing the next variant. The sharp question: “balanced at which mix?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A heat pump line (a heat pump heats a house with warmth taken from outside air) has a takt of 120 seconds. At station 5, variant S takes 100 seconds, M 120 and L 160. The mix is 50% S, 30% M and 20% L.\n\nThe weighted average is 0.5 × 100 + 0.3 × 120 + 0.2 × 160 = 118 seconds, so on paper the station fits. In practice the operator calls for help several times per shift, usually when planning releases L units in batches.',
-        ask: 'What would you do next?',
-        reveal: 'The average fits, but L is 40 seconds over takt. Two Ls in a row put the operator 80 seconds behind, which one S cannot recover: it gives back only 20.\n\nFirst, a sequencing rule: every L is followed by at least two S units, which win back 40 seconds. Then ask planning why they release L in batches; maybe a material or test reason. Longer term, move part of the L-only work to a sub-assembly, so L comes closer to takt.',
-      },
       said: 'What engineers say: “The balance is fine on average. It’s the back-to-back L’s that kill us.” Back-to-back means two heavy variants directly after each other.',
       recall: [
         {
@@ -1067,19 +1815,34 @@ export default {
         },
         {
           q: 'Why is balancing a mixed-model line on the weighted average alone not enough?',
-          options: ['The average changes every day', 'The average ignores the operator', 'A heavy variant can still exceed takt at a station', 'The average is always too high'],
+          options: [
+            'The average changes every day',
+            'The average ignores the operator',
+            'A heavy variant can still exceed takt at a station',
+            'The average is always too high',
+          ],
           answer: 'A heavy variant can still exceed takt at a station',
           why: 'The operator has to handle each cycle as it comes, not the average.',
         },
         {
           q: 'What does a sequencing rule like “at most 1 in 3 with option X” protect?',
-          options: ['It spreads heavy work so stations can recover between heavy cycles', 'It reduces the number of variants', 'It makes the takt shorter', 'It removes the need for balancing'],
+          options: [
+            'It spreads heavy work so stations can recover between heavy cycles',
+            'It reduces the number of variants',
+            'It makes the takt shorter',
+            'It removes the need for balancing',
+          ],
           answer: 'It spreads heavy work so stations can recover between heavy cycles',
           why: 'Light cycles after a heavy one give the operator time to catch up.',
         },
         {
           q: 'A line builds ten variants of one component. How are those parts usually supplied to the line?',
-          options: ['All ten in big boxes at the line', 'From a central store on request', 'By the operator walking to the warehouse', 'In kits or in the same order as the products'],
+          options: [
+            'All ten in big boxes at the line',
+            'From a central store on request',
+            'By the operator walking to the warehouse',
+            'In kits or in the same order as the products',
+          ],
           answer: 'In kits or in the same order as the products',
           why: 'There is no room for all variants at the line, so supply follows the build order.',
         },
@@ -1096,18 +1859,46 @@ export default {
       },
       sayIt: 'Explain to a planner in 60 seconds why the order of variants matters on a mixed-model line.',
       terms: [
-        { term: 'Work content', def: 'The seconds of work a station does on one product of a given variant.' },
-        { term: 'Sub-assembly', def: 'A side station that builds a module, which is then fitted on the main line in one go.' },
-        { term: 'Floater', def: 'An extra operator who helps wherever a cycle runs over.' },
-        { term: 'Sequencing rule', def: 'A rule that spreads heavy variants through the build order.' },
-        { term: 'Sequenced supply', def: 'Parts delivered in the same order as the products on the line.' },
+        {
+          term: 'Work content',
+          def: 'The seconds of work a station does on one product of a given variant.',
+        },
+        {
+          term: 'Sub-assembly',
+          def: 'A side station that builds a module, which is then fitted on the main line in one go.',
+        },
+        {
+          term: 'Floater',
+          def: 'An extra operator who helps wherever a cycle runs over.',
+        },
+        {
+          term: 'Sequencing rule',
+          def: 'A rule that spreads heavy variants through the build order.',
+        },
+        {
+          term: 'Sequenced supply',
+          def: 'Parts delivered in the same order as the products on the line.',
+        },
       ],
+      teach: [
+        'A mixed-model line builds several variants, versions of the product such as a heat pump with or without an extra module, on one line in a mixed order.\n\nEach variant has a different work content per station: the seconds of work that station does on that product. The line runs on one takt, so some cycles run over and some under.',
+        'Balancing means dividing the work over the stations so each has about the same amount, just under takt. On a mixed line you balance on the weighted average, where each variant counts by its share of the mix. That is not enough: check the longest variant at each station too.\n\nIf it is far over takt, the operator on a paced line drifts into the next station’s stretch of line. One fix: move variant work to a sub-assembly, a side station that builds a module to fit in one go.',
+        'Do the sums per cycle. A variant 40 seconds over takt puts the operator 40 seconds behind; one 20 seconds under gives 20 back. Two heavy ones in a row put you 80 seconds behind and need four light ones to recover.\n\nThat is why the order matters as much as the mix. A floater, an extra operator who jumps in wherever a heavy cycle runs over, absorbs the peaks.',
+        'Sequencing rules spread heavy variants: “never two Bs in a row” or “at most 1 in 3 with option X”. The planner builds the order with these rules, so the line sees a predictable mix every hour.\n\nEngineers and planners argue here: planning wants to batch variants, building the same ones together, for material or testing reasons, the line wants them spread. A changed customer mix can turn a well-balanced line into one that is always behind.',
+        'More variants also means more parts at the line. With ten variants of one component there is no room for ten boxes, so lines use kits (a tray with exactly the parts for one product) or sequenced supply: parts arrive in the same order as the products on the line.\n\nOn the floor you see a screen at each station showing the next variant. The sharp question: “balanced at which mix?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A heat pump line (a heat pump heats a house with warmth taken from outside air) has a takt of 120 seconds. At station 5, variant S takes 100 seconds, M 120 and L 160. The mix is 50% S, 30% M and 20% L.\n\nThe weighted average is 0.5 × 100 + 0.3 × 120 + 0.2 × 160 = 118 seconds, so on paper the station fits. In practice the operator calls for help several times per shift, usually when planning releases L units in batches.',
+        ask: 'What would you do next?',
+        reveal: 'The average fits, but L is 40 seconds over takt. Two Ls in a row put the operator 80 seconds behind, which one S cannot recover: it gives back only 20.\n\nFirst, a sequencing rule: every L is followed by at least two S units, which win back 40 seconds. Then ask planning why they release L in batches; maybe a material or test reason. Longer term, move part of the L-only work to a sub-assembly, so L comes closer to takt.',
+      },
     },
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka levels mix and volume in a small repeating pattern, but only works if switching costs little or no changeover time.',
-      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
+      film: 'eng.lines.sequencing',
       title: 'Sequencing and heijunka: levelling the work on a line',
       pre: [
         {
@@ -1117,18 +1908,6 @@ export default {
           why: 'A small repeating pattern spreads both variants evenly over the day.',
         },
       ],
-      teach: [
-        'Heijunka is levelling: building the mix and volume evenly over the day in a small repeating pattern, instead of in big blocks per variant. It is part of the foundation of the Toyota Production System.\n\nThe gains: stations see a steady mix of heavy and light work, sub-assembly and suppliers see steady demand, and the stock of each finished variant stays small. The price: many more switches between variants, so heijunka only works when a switch costs little or no changeover time.',
-        'The pattern is arithmetic: daily demand of 240 A, 120 B and 60 C is a ratio of 4 : 2 : 1, so 7 products such as A B A C A B A, repeated 60 times.\n\nA heijunka box is a board with a slot per time interval; kanban cards in the slots, each releasing one small batch of work, set the pattern. With a sequencing system, software builds the order from the pattern plus station rules such as “never two heavy ones in a row”.',
-        'Once the order is fixed, suppliers can deliver in it. That needs a frozen sequence: the last stretch before the line in which the build order no longer changes, often a number of hours set with the suppliers. A rush order pushed into that window breaks sequenced supply and causes missing parts.\n\nLevelling has limits. Where a switch really costs time, such as a colour change in a paint shop, plants group variants into small blocks instead of mixing every product.',
-        'Flexible automation is automation that handles every variant without a changeover: servo axes set from the recipe, grippers that fit all variants, cameras that find the part. It costs more up front and is what makes a fully mixed sequence possible.\n\nQuestions an operations manager respects: “Can every station build any variant in any order, and at what cost?”, “How long is the frozen sequence, and how often is it broken?” and “Is the weekly plan levelled, or built in blocks?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A line welds e-bike frames in one shift of 420 minutes. Daily demand: 180 of A, 120 of B and 60 of C, 360 in total, so the takt is 25,200 / 360 = 70 seconds. At the welding station A takes 60 seconds, B 70 and C 100. The weighted average is exactly 70 seconds. Today planning builds A in the morning, then B, then all the C frames at the end of the day, and the welder works overtime every day.\n\nStep 1: the ratio is 180 : 120 : 60 = 3 : 2 : 1, a pattern of 6 frames.',
-        ask: 'Which pattern would you propose, and why does it end the overtime?',
-        reveal: 'Pattern A B A C A B, repeated 60 times. Each round holds 3 × 60 + 2 × 70 + 100 = 420 seconds of welding, exactly 6 × 70, so every round ends level. C runs 30 seconds over, and the three A frames before the next C win back 10 seconds each.\n\nIn a block of 60 C frames, the welder falls 60 × 30 = 1,800 seconds, 30 minutes, behind: the daily overtime. The pattern only works if switching between A, B and C needs no changeover, so check that first.',
-      },
       said: 'What planners say: “We freeze the sequence four hours out; after that, nobody touches it.” Freezing means the order can no longer change, so suppliers can deliver in it.',
       recall: [
         {
@@ -1170,17 +1949,41 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds what heijunka is and what it takes to make it work.',
       terms: [
-        { term: 'Heijunka', def: 'Levelling: building the mix and volume evenly over the day in a small repeating pattern.' },
-        { term: 'Heijunka box', def: 'A board with a slot per time interval, in which kanban cards release work in the levelled pattern.' },
-        { term: 'Frozen sequence', def: 'The last stretch before the line in which the build order no longer changes.' },
-        { term: 'Flexible automation', def: 'Automation that handles every variant without a changeover.' },
+        {
+          term: 'Heijunka',
+          def: 'Levelling: building the mix and volume evenly over the day in a small repeating pattern.',
+        },
+        {
+          term: 'Heijunka box',
+          def: 'A board with a slot per time interval, in which kanban cards release work in the levelled pattern.',
+        },
+        {
+          term: 'Frozen sequence',
+          def: 'The last stretch before the line in which the build order no longer changes.',
+        },
+        {
+          term: 'Flexible automation',
+          def: 'Automation that handles every variant without a changeover.',
+        },
       ],
+      teach: [
+        'Heijunka is levelling: building the mix and volume evenly over the day in a small repeating pattern, instead of in big blocks per variant. It is part of the foundation of the Toyota Production System.\n\nThe gains: stations see a steady mix of heavy and light work, sub-assembly and suppliers see steady demand, and the stock of each finished variant stays small. The price: many more switches between variants, so heijunka only works when a switch costs little or no changeover time.',
+        'The pattern is arithmetic: daily demand of 240 A, 120 B and 60 C is a ratio of 4 : 2 : 1, so 7 products such as A B A C A B A, repeated 60 times.\n\nA heijunka box is a board with a slot per time interval; kanban cards in the slots, each releasing one small batch of work, set the pattern. With a sequencing system, software builds the order from the pattern plus station rules such as “never two heavy ones in a row”.',
+        'Once the order is fixed, suppliers can deliver in it. That needs a frozen sequence: the last stretch before the line in which the build order no longer changes, often a number of hours set with the suppliers. A rush order pushed into that window breaks sequenced supply and causes missing parts.\n\nLevelling has limits. Where a switch really costs time, such as a colour change in a paint shop, plants group variants into small blocks instead of mixing every product.',
+        'Flexible automation is automation that handles every variant without a changeover: servo axes set from the recipe, grippers that fit all variants, cameras that find the part. It costs more up front and is what makes a fully mixed sequence possible.\n\nQuestions an operations manager respects: “Can every station build any variant in any order, and at what cost?”, “How long is the frozen sequence, and how often is it broken?” and “Is the weekly plan levelled, or built in blocks?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A line welds e-bike frames in one shift of 420 minutes. Daily demand: 180 of A, 120 of B and 60 of C, 360 in total, so the takt is 25,200 / 360 = 70 seconds. At the welding station A takes 60 seconds, B 70 and C 100. The weighted average is exactly 70 seconds. Today planning builds A in the morning, then B, then all the C frames at the end of the day, and the welder works overtime every day.\n\nStep 1: the ratio is 180 : 120 : 60 = 3 : 2 : 1, a pattern of 6 frames.',
+        ask: 'Which pattern would you propose, and why does it end the overtime?',
+        reveal: 'Pattern A B A C A B, repeated 60 times. Each round holds 3 × 60 + 2 × 70 + 100 = 420 seconds of welding, exactly 6 × 70, so every round ends level. C runs 30 seconds over, and the three A frames before the next C win back 10 seconds each.\n\nIn a block of 60 C frames, the welder falls 60 × 30 = 1,800 seconds, 30 minutes, behind: the daily overtime. The pattern only works if switching between A, B and C needs no changeover, so check that first.',
+      },
     },
     {
       id: 'eng.lines.plc',
       gist: 'A sensor sees, the PLC decides and an actuator acts; when a machine stands still, ask which input the PLC was waiting for.',
-      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
+      film: 'eng.lines.plc',
       title: 'PLC, sensors and actuators: how a machine thinks',
       pre: [
         {
@@ -1190,16 +1993,6 @@ export default {
           why: 'An actuator makes something move; the others detect or report something.',
         },
       ],
-      teach: [
-        'Every automated machine has three parts. A sensor sees something: is a part there, is the door closed, has the pressure been reached? The PLC, the programmable logic controller, is the small industrial computer in the control cabinet that decides what happens next. An actuator acts: a pneumatic cylinder (air pushes a piston out), a motor, a valve, a gripper.\n\nSo a machine works like a person: eyes, a brain and hands.',
-        'Each sensor is wired to an input of the PLC, each actuator to an output: together the I/O. Most inputs are simply on or off, usually at 24 volts: part present, yes or no. Some are analogue and carry a value, such as a pressure or a temperature.\n\nWhen a machine stops, the question is almost always: which input did the PLC wait for, and did it come?',
-        'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
-        'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A press station stops and the stack light turns yellow. The HMI says: “Step 3: waiting for clamp closed”.\n\nRead it like the PLC. In step 2 it switched on the output “close clamp”, which opens an air valve so a cylinder pushes the clamp. Step 3 waits for the input “clamp closed”, a small sensor on the cylinder. With a scan cycle of 10 milliseconds, the PLC has checked that input 100 times per second; it is not slow, it is waiting.\n\nSo look at the clamp. Is it closed? Then the sensor is the problem: shifted, dirty or a broken cable. Is it open? Then the air or the valve is the problem.',
-      },
       said: 'What technicians say: “It’s hanging in step 3, it never gets clamp closed.” They read the step number on the HMI before they touch anything.',
       recall: [
         {
@@ -1240,41 +2033,60 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds how sensors, a PLC and actuators work together on a machine.',
       terms: [
-        { term: 'Sensor', def: 'A device that detects something, such as a part, a position or a pressure, and reports it to the PLC.' },
-        { term: 'Actuator', def: 'A device that makes something move or happen, such as a cylinder, motor or valve.' },
-        { term: 'I/O', def: 'Inputs and outputs: the wires from sensors into the PLC and from the PLC to actuators.' },
-        { term: 'Scan cycle', def: 'One round of the PLC: read inputs, run the program, write outputs.' },
-        { term: 'HMI', def: 'Human-machine interface: the screen where the operator sees states and alarms and chooses recipes.' },
-        { term: 'Ladder diagram', def: 'A PLC programming language that looks like an electrical drawing with rungs.' },
+        {
+          term: 'Sensor',
+          def: 'A device that detects something, such as a part, a position or a pressure, and reports it to the PLC.',
+        },
+        {
+          term: 'Actuator',
+          def: 'A device that makes something move or happen, such as a cylinder, motor or valve.',
+        },
+        {
+          term: 'I/O',
+          def: 'Inputs and outputs: the wires from sensors into the PLC and from the PLC to actuators.',
+        },
+        {
+          term: 'Scan cycle',
+          def: 'One round of the PLC: read inputs, run the program, write outputs.',
+        },
+        {
+          term: 'HMI',
+          def: 'Human-machine interface: the screen where the operator sees states and alarms and chooses recipes.',
+        },
+        {
+          term: 'Ladder diagram',
+          def: 'A PLC programming language that looks like an electrical drawing with rungs.',
+        },
       ],
+      teach: [
+        'Every automated machine has three parts. A sensor sees something: is a part there, is the door closed, has the pressure been reached? The PLC, the programmable logic controller, is the small industrial computer in the control cabinet that decides what happens next. An actuator acts: a pneumatic cylinder (air pushes a piston out), a motor, a valve, a gripper.\n\nSo a machine works like a person: eyes, a brain and hands.',
+        'Each sensor is wired to an input of the PLC, each actuator to an output: together the I/O. Most inputs are simply on or off, usually at 24 volts: part present, yes or no. Some are analogue and carry a value, such as a pressure or a temperature.\n\nWhen a machine stops, the question is almost always: which input did the PLC wait for, and did it come?',
+        'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
+        'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A press station stops and the stack light turns yellow. The HMI says: “Step 3: waiting for clamp closed”.\n\nRead it like the PLC. In step 2 it switched on the output “close clamp”, which opens an air valve so a cylinder pushes the clamp. Step 3 waits for the input “clamp closed”, a small sensor on the cylinder. With a scan cycle of 10 milliseconds, the PLC has checked that input 100 times per second; it is not slow, it is waiting.\n\nSo look at the clamp. Is it closed? Then the sensor is the problem: shifted, dirty or a broken cable. Is it open? Then the air or the valve is the problem.',
+      },
     },
     {
       id: 'eng.lines.safety',
       gist: 'An emergency stop is an extra measure and never replaces guarding; the risk assessment sets the required performance level.',
       figure: 'eng.lines.plc',
-      pictures: [
-        { id: 'eng.lines.safety.order', after: 0, alt: "The order of measures: design the hazard away, guard it, warn and instruct." },
-        { id: 'eng.lines.safety.level', after: 2, alt: "Three questions set the performance level: severity, exposure and getting away." },
-      ],
       title: 'Machine safety: emergency stop, guarding and the rules',
       pre: [
         {
           q: 'An operator presses an emergency stop and then pulls the button out again. What should the machine do?',
-          options: ['Restart where it stopped', 'Restart after 10 seconds', 'Stay stopped until someone deliberately resets and starts it', 'Run on at low speed'],
+          options: [
+            'Restart where it stopped',
+            'Restart after 10 seconds',
+            'Stay stopped until someone deliberately resets and starts it',
+            'Run on at low speed',
+          ],
           answer: 'Stay stopped until someone deliberately resets and starts it',
           why: 'Releasing or resetting an emergency stop must never restart the machine by itself.',
         },
       ],
-      teach: [
-        'Machine safety starts with a risk assessment: who can get hurt, how, how badly and how often? Then the order of measures: design the hazard away, then guard it, then warn and instruct.\n\nGuarding is fixed fences, doors with an interlock (here a safety switch that stops the dangerous motion when the door opens) and light curtains, rows of light beams that stop the machine when a hand breaks them.',
-        'The emergency stop is the red button on a yellow background. It stops the machine, by cutting power at once or by braking first and then cutting power (stop category 0 or 1 in EN 60204-1), it stays pressed in, and resetting it must not restart anything.\n\nIt is an extra measure for when something goes wrong. It never replaces guarding: a machine that is only safe if someone reaches the button in time is not safe.',
-        'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
-        'In the EU a machine needs CE marking: the maker declares it meets the safety rules, backed by a risk assessment and a technical file. Today that is the Machinery Directive 2006/42/EC. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces it; machines placed on the market before then under the Directive may stay in use.\n\nWatch out: whoever links machines into a line, or substantially modifies one, can become the maker in law and then owes the CE marking.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
-      },
       said: 'What safety engineers say: “Which PL did the risk assessment ask for, and what did you build?” Required and built must match.',
       recall: [
         {
@@ -1314,18 +2126,55 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds what a performance level is and why the 2027 Machinery Regulation matters.',
       terms: [
-        { term: 'Emergency stop', def: 'The red button on a yellow background that stops a machine and stays pressed in until it is deliberately reset.' },
-        { term: 'Safety function', def: 'What the safety system does when a risk occurs, such as stopping the robot when the door opens.' },
-        { term: 'Performance level', def: 'The reliability of a safety function under ISO 13849-1, from PL a (lowest) to PL e (highest).' },
-        { term: 'CE marking', def: 'The maker’s declaration that a machine meets the EU safety rules.' },
-        { term: 'Machinery Regulation', def: 'EU Regulation 2023/1230, which replaces the Machinery Directive from 20 January 2027.' },
+        {
+          term: 'Emergency stop',
+          def: 'The red button on a yellow background that stops a machine and stays pressed in until it is deliberately reset.',
+        },
+        {
+          term: 'Safety function',
+          def: 'What the safety system does when a risk occurs, such as stopping the robot when the door opens.',
+        },
+        {
+          term: 'Performance level',
+          def: 'The reliability of a safety function under ISO 13849-1, from PL a (lowest) to PL e (highest).',
+        },
+        {
+          term: 'CE marking',
+          def: 'The maker’s declaration that a machine meets the EU safety rules.',
+        },
+        {
+          term: 'Machinery Regulation',
+          def: 'EU Regulation 2023/1230, which replaces the Machinery Directive from 20 January 2027.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.safety.order',
+          after: 0,
+          alt: 'The order of measures: design the hazard away, guard it, warn and instruct.',
+        },
+        {
+          id: 'eng.lines.safety.level',
+          after: 2,
+          alt: 'Three questions set the performance level: severity, exposure and getting away.',
+        },
+      ],
+      teach: [
+        'Machine safety starts with a risk assessment: who can get hurt, how, how badly and how often? Then the order of measures: design the hazard away, then guard it, then warn and instruct.\n\nGuarding is fixed fences, doors with an interlock (here a safety switch that stops the dangerous motion when the door opens) and light curtains, rows of light beams that stop the machine when a hand breaks them.',
+        'The emergency stop is the red button on a yellow background. It stops the machine, by cutting power at once or by braking first and then cutting power (stop category 0 or 1 in EN 60204-1), it stays pressed in, and resetting it must not restart anything.\n\nIt is an extra measure for when something goes wrong. It never replaces guarding: a machine that is only safe if someone reaches the button in time is not safe.',
+        'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
+        'In the EU a machine needs CE marking: the maker declares it meets the safety rules, backed by a risk assessment and a technical file. Today that is the Machinery Directive 2006/42/EC. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces it; machines placed on the market before then under the Directive may stay in use.\n\nWatch out: whoever links machines into a line, or substantially modifies one, can become the maker in law and then owes the CE marking.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
+      },
     },
     {
       id: 'eng.lines.oee_auto',
       gist: 'On automated lines microstops are the hidden loss; only PLC data shows them, and it also shows where the hidden bottleneck is.',
-      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
+      film: 'eng.lines.oee_auto',
       title: 'OEE on automated lines',
       pre: [
         {
@@ -1335,19 +2184,6 @@ export default {
           why: 'Short jams are reset quickly and rarely written down, but they add up to a large share of lost time.',
         },
       ],
-      teach: [
-        'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost 10 to 20% of output.',
-        'Only machine data shows micro-stops: count stops per hour, not just hours of downtime.\n\nThe PLC, the machine’s control computer, can log machine states for each station at every moment: running, faulted (stopped by a fault), starved (waiting for a part from upstream, the stations before it) or blocked (it cannot pass its part downstream, to the stations after it). A station that is often starved waits on something upstream; often blocked, on something downstream.',
-        'The hidden bottleneck is the station that is running the largest share of time and is rarely starved or blocked. It is not always the one with the slowest cycle on paper: a fast station with many micro-stops can hold up the line.\n\nFind it in the state data, then put the improvement effort and buffer protection there. And look again after each fix, because the bottleneck moves.',
-        'In a hard-linked line, without buffers, availabilities multiply: four machines at 90% give 0.9 to the power 4, about 66%, and five at 95% give about 77%. Buffers win part of that back.\n\nMeasure line OEE at the bottleneck or at the end of the line, against the ideal cycle of the bottleneck: the fastest cycle it is built to run.',
-        'A robot is not automatically faster. A robot station with a 36-second cycle makes 100 an hour on paper. At 90% availability and 20 micro-stops an hour of 30 seconds each (10 of every 60 minutes lost, so it runs 50/60 = 0.83 of the time), it really makes 100 × 0.9 × 0.83 = 75 an hour, fewer than a person working steadily at 45 seconds per product, who makes 80.\n\nThe sharp question: “how many stops per hour, and how long is each?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A bottling line has six machines in a row. Each machine’s screen shows availability above 90%. Line OEE is 58%. The team plans to replace the filler, the machine that fills the bottles, which is the slowest on paper.\n\nThe order is filler, capper (puts the caps on), labeller. PLC data for a week show: filler running 71%, blocked 22%; capper running 68%, blocked 25%; labeller running 74%, faulted 23%, starved 2%, blocked 1%. The labeller logs about 40 stops an hour, most under a minute.',
-        ask: 'What would you do next?',
-        reveal: 'The labeller is the real bottleneck: it has the highest running share, almost never waits, and the capper and filler before it are blocked about a quarter of the time. A new filler would only be blocked more, so it adds nothing.\n\nThe labeller loses almost a quarter of its time to 40 micro-stops an hour, so focus there: log the stop reasons for a week, fix the top two, and check whether a bigger buffer before the labeller helps. Then look at the state data again, because the bottleneck may move.',
-      },
       said: 'What engineers say: “Look at the states, not the speeds. The labeller never starves, that’s your constraint.” Never starves means it never waits for bottles; the constraint is the machine that limits the line.',
       recall: [
         {
@@ -1359,7 +2195,12 @@ export default {
         },
         {
           q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
-          options: ['It is broken', 'It cannot pass its parts downstream', 'It is waiting for parts from upstream', 'It is being changed over to another product'],
+          options: [
+            'It is broken',
+            'It cannot pass its parts downstream',
+            'It is waiting for parts from upstream',
+            'It is being changed over to another product',
+          ],
           answer: 'It cannot pass its parts downstream',
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
@@ -1371,7 +2212,12 @@ export default {
         },
         {
           q: 'Why are micro-stops often missed?',
-          options: ['They only happen at night', 'They are counted as changeovers', 'They are short, reset quickly and rarely logged', 'They do not affect output'],
+          options: [
+            'They only happen at night',
+            'They are counted as changeovers',
+            'They are short, reset quickly and rarely logged',
+            'They do not affect output',
+          ],
           answer: 'They are short, reset quickly and rarely logged',
           why: 'Writing stops down by hand captures long breakdowns, not 30-second jams.',
         },
@@ -1388,41 +2234,55 @@ export default {
       },
       sayIt: 'Explain to a finance director in 60 seconds why the slowest machine on paper is not always what limits an automated line.',
       terms: [
-        { term: 'OEE', def: 'Overall equipment effectiveness: availability × performance × quality, the share of the ideal output really made.' },
-        { term: 'Micro-stop', def: 'A short stop of seconds to a few minutes, usually not written down.' },
-        { term: 'Machine states', def: 'PLC data showing, over time, whether a station is running, faulted, starved or blocked.' },
-        { term: 'Hidden bottleneck', def: 'The station that really limits the line: running most, rarely waiting, often not the slowest on paper.' },
+        {
+          term: 'OEE',
+          def: 'Overall equipment effectiveness: availability × performance × quality, the share of the ideal output really made.',
+        },
+        {
+          term: 'Micro-stop',
+          def: 'A short stop of seconds to a few minutes, usually not written down.',
+        },
+        {
+          term: 'Machine states',
+          def: 'PLC data showing, over time, whether a station is running, faulted, starved or blocked.',
+        },
+        {
+          term: 'Hidden bottleneck',
+          def: 'The station that really limits the line: running most, rarely waiting, often not the slowest on paper.',
+        },
       ],
+      teach: [
+        'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost 10 to 20% of output.',
+        'Only machine data shows micro-stops: count stops per hour, not just hours of downtime.\n\nThe PLC, the machine’s control computer, can log machine states for each station at every moment: running, faulted (stopped by a fault), starved (waiting for a part from upstream, the stations before it) or blocked (it cannot pass its part downstream, to the stations after it). A station that is often starved waits on something upstream; often blocked, on something downstream.',
+        'The hidden bottleneck is the station that is running the largest share of time and is rarely starved or blocked. It is not always the one with the slowest cycle on paper: a fast station with many micro-stops can hold up the line.\n\nFind it in the state data, then put the improvement effort and buffer protection there. And look again after each fix, because the bottleneck moves.',
+        'In a hard-linked line, without buffers, availabilities multiply: four machines at 90% give 0.9 to the power 4, about 66%, and five at 95% give about 77%. Buffers win part of that back.\n\nMeasure line OEE at the bottleneck or at the end of the line, against the ideal cycle of the bottleneck: the fastest cycle it is built to run.',
+        'A robot is not automatically faster. A robot station with a 36-second cycle makes 100 an hour on paper. At 90% availability and 20 micro-stops an hour of 30 seconds each (10 of every 60 minutes lost, so it runs 50/60 = 0.83 of the time), it really makes 100 × 0.9 × 0.83 = 75 an hour, fewer than a person working steadily at 45 seconds per product, who makes 80.\n\nThe sharp question: “how many stops per hour, and how long is each?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A bottling line has six machines in a row. Each machine’s screen shows availability above 90%. Line OEE is 58%. The team plans to replace the filler, the machine that fills the bottles, which is the slowest on paper.\n\nThe order is filler, capper (puts the caps on), labeller. PLC data for a week show: filler running 71%, blocked 22%; capper running 68%, blocked 25%; labeller running 74%, faulted 23%, starved 2%, blocked 1%. The labeller logs about 40 stops an hour, most under a minute.',
+        ask: 'What would you do next?',
+        reveal: 'The labeller is the real bottleneck: it has the highest running share, almost never waits, and the capper and filler before it are blocked about a quarter of the time. A new filler would only be blocked more, so it adds nothing.\n\nThe labeller loses almost a quarter of its time to 40 micro-stops an hour, so focus there: log the stop reasons for a week, fix the top two, and check whether a bigger buffer before the labeller helps. Then look at the state data again, because the bottleneck may move.',
+      },
     },
     {
       id: 'eng.lines.stoppages',
       gist: 'Record first-out alarms and put stops in a Pareto, by count and by minutes lost; give every top stop an owner.',
       figure: 'eng.lines.plc',
-      pictures: [
-        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns." },
-        { id: 'eng.lines.stoppages.routine', after: 3, alt: "The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again." },
-      ],
       title: 'Micro-stops and fault data: from alarm log to action',
       pre: [
         {
           q: 'A machine logs 2,000 alarms in a week. Where do you start?',
-          options: ['With the newest alarm', 'With the alarm that fires most often', 'With the alarms sorted by lost time, and by count', 'With all of them at once'],
+          options: [
+            'With the newest alarm',
+            'With the alarm that fires most often',
+            'With the alarms sorted by lost time, and by count',
+            'With all of them at once',
+          ],
           answer: 'With the alarms sorted by lost time, and by count',
           why: 'Lost time shows where most output goes; count shows the frequent short stops.',
         },
       ],
-      teach: [
-        'Every stop leaves a trace in the PLC: the alarm log, a list with the time, an alarm code, a text and the duration. Raw logs mislead, because one jam can fire five alarms in a row.\n\nThe first-out alarm is the first alarm in such a chain, usually the cause; the rest follow from it. Ask whether the machine records first-out. If not, people chase symptoms, such as “door open”, when the real cause was a feeder jam.',
-        'Sort the stops in a Pareto chart: bars from largest to smallest. Make it twice. By count, it shows micro-stops (stops of seconds to a few minutes): many, short and often ignored. By lost minutes, it shows the long breakdowns.\n\nA few causes usually take most of the loss. Use a short, fixed list of stop reasons per machine, not free text, or the chart fills up with “other”.',
-        'An MES, a manufacturing execution system (see eng.industry40), collects states and alarms from every PLC and adds the order, the variant, the shift and the reason the operator gives. It shows line OEE live.\n\nA common trap: asking a reason for every 20-second stop. Operators then pick the first item in the list to get going, and the data is worthless. Common practice: classify short stops automatically from the alarm code, and ask people only about the long ones.',
-        'Data only helps when someone acts on it. A short daily meeting at the line looks at yesterday’s top stops, gives each one an owner, and checks the Pareto again after a fix.\n\nQuestions that sound credible: “Do you log first-out alarms? Where is the cut-off between a micro-stop and a breakdown? Who looks at the top three each morning, and what changed last month?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'An assembly line’s alarm log for one week of 10 shifts shows three top alarms. “Part not present in nest”: 1,200 times, 20 seconds each. “Servo fault”: 6 times, 25 minutes each. “Door opened”: 300 times, 30 seconds each.\n\nStep 1, lost time: part not present 1,200 × 20 = 24,000 seconds, 400 minutes; servo fault 6 × 25 = 150 minutes; door opened 300 × 30 = 9,000 seconds, 150 minutes.',
-        ask: 'Which do you attack first, and how?',
-        reveal: '“Part not present” is the top by count and by minutes: 120 micro-stops per shift. It is probably a feeder problem, so first check the first-out data: is it the first alarm, or a result of a feeder jam? Then watch the feeder, for example with a slow-motion video.\n\nAsk why the door is opened 300 times: likely to clear those same parts, so it may disappear with the first fix. The servo fault is rare but long; it goes to maintenance as a separate case.',
-      },
       said: 'What engineers say: “Don’t trust the top alarm, trust the first-out.” The first alarm in a chain is usually the cause.',
       recall: [
         {
@@ -1434,13 +2294,23 @@ export default {
         },
         {
           q: 'What is a first-out alarm?',
-          options: ['The alarm with the most counts', 'The oldest alarm in the log', 'The alarm an operator confirms first', 'The first alarm in a chain, usually the cause'],
+          options: [
+            'The alarm with the most counts',
+            'The oldest alarm in the log',
+            'The alarm an operator confirms first',
+            'The first alarm in a chain, usually the cause',
+          ],
           answer: 'The first alarm in a chain, usually the cause',
           why: 'The alarms after it follow from it.',
         },
         {
           q: 'Why make a Pareto of stops both by count and by lost minutes?',
-          options: ['Count shows the frequent short stops, minutes shows where most time goes', 'Count is always wrong', 'Minutes include quality losses', 'The MES requires both'],
+          options: [
+            'Count shows the frequent short stops, minutes shows where most time goes',
+            'Count is always wrong',
+            'Minutes include quality losses',
+            'The MES requires both',
+          ],
           answer: 'Count shows the frequent short stops, minutes shows where most time goes',
           why: 'Micro-stops and breakdowns need different fixes, and each shows in a different chart.',
         },
@@ -1463,11 +2333,47 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds how you turn alarm data into fewer micro-stops.',
       terms: [
-        { term: 'Alarm log', def: 'The list of every alarm a machine raised, with time, code, text and duration.' },
-        { term: 'First-out alarm', def: 'The first alarm in a chain of alarms, usually the real cause.' },
-        { term: 'Pareto chart', def: 'A bar chart sorted from largest to smallest, to show which few causes take most of the loss.' },
-        { term: 'MES', def: 'Manufacturing execution system: software that collects machine data and links it to orders, shifts and reasons.' },
+        {
+          term: 'Alarm log',
+          def: 'The list of every alarm a machine raised, with time, code, text and duration.',
+        },
+        {
+          term: 'First-out alarm',
+          def: 'The first alarm in a chain of alarms, usually the real cause.',
+        },
+        {
+          term: 'Pareto chart',
+          def: 'A bar chart sorted from largest to smallest, to show which few causes take most of the loss.',
+        },
+        {
+          term: 'MES',
+          def: 'Manufacturing execution system: software that collects machine data and links it to orders, shifts and reasons.',
+        },
       ],
+      pictures: [
+        {
+          id: 'eng.lines.stoppages.pareto',
+          after: 1,
+          alt: 'The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns.',
+        },
+        {
+          id: 'eng.lines.stoppages.routine',
+          after: 3,
+          alt: 'The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again.',
+        },
+      ],
+      teach: [
+        'Every stop leaves a trace in the PLC: the alarm log, a list with the time, an alarm code, a text and the duration. Raw logs mislead, because one jam can fire five alarms in a row.\n\nThe first-out alarm is the first alarm in such a chain, usually the cause; the rest follow from it. Ask whether the machine records first-out. If not, people chase symptoms, such as “door open”, when the real cause was a feeder jam.',
+        'Sort the stops in a Pareto chart: bars from largest to smallest. Make it twice. By count, it shows micro-stops (stops of seconds to a few minutes): many, short and often ignored. By lost minutes, it shows the long breakdowns.\n\nA few causes usually take most of the loss. Use a short, fixed list of stop reasons per machine, not free text, or the chart fills up with “other”.',
+        'An MES, a manufacturing execution system (see eng.industry40), collects states and alarms from every PLC and adds the order, the variant, the shift and the reason the operator gives. It shows line OEE live.\n\nA common trap: asking a reason for every 20-second stop. Operators then pick the first item in the list to get going, and the data is worthless. Common practice: classify short stops automatically from the alarm code, and ask people only about the long ones.',
+        'Data only helps when someone acts on it. A short daily meeting at the line looks at yesterday’s top stops, gives each one an owner, and checks the Pareto again after a fix.\n\nQuestions that sound credible: “Do you log first-out alarms? Where is the cut-off between a micro-stop and a breakdown? Who looks at the top three each morning, and what changed last month?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'An assembly line’s alarm log for one week of 10 shifts shows three top alarms. “Part not present in nest”: 1,200 times, 20 seconds each. “Servo fault”: 6 times, 25 minutes each. “Door opened”: 300 times, 30 seconds each.\n\nStep 1, lost time: part not present 1,200 × 20 = 24,000 seconds, 400 minutes; servo fault 6 × 25 = 150 minutes; door opened 300 × 30 = 9,000 seconds, 150 minutes.',
+        ask: 'Which do you attack first, and how?',
+        reveal: '“Part not present” is the top by count and by minutes: 120 micro-stops per shift. It is probably a feeder problem, so first check the first-out data: is it the first alarm, or a result of a feeder jam? Then watch the feeder, for example with a slow-motion video.\n\nAsk why the door is opened 300 times: likely to clear those same parts, so it may disappear with the first fix. The servo fault is rare but long; it goes to maintenance as a separate case.',
+      },
     },
     {
       id: 'eng.lines.autobasics',
@@ -1477,21 +2383,16 @@ export default {
       pre: [
         {
           q: 'Which task is the best first candidate for a robot?',
-          options: ['Assembling one-off prototypes', 'Checking cable harnesses by feel for 40 variants', 'Lifting the same 12 kg box onto a pallet 400 times per shift', 'Repairing returned products'],
+          options: [
+            'Assembling one-off prototypes',
+            'Checking cable harnesses by feel for 40 variants',
+            'Lifting the same 12 kg box onto a pallet 400 times per shift',
+            'Repairing returned products',
+          ],
           answer: 'Lifting the same 12 kg box onto a pallet 400 times per shift',
           why: 'It is repetitive, heavy, high in volume and always the same product.',
         },
       ],
-      teach: [
-        'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell. Whether it makes sense comes down to four questions: how much labour does it replace, how many products, how much variation, and what does it do for quality?\n\nAsk them in that order on any gemba walk where someone says “we should automate this”.',
-        'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
-        'Then volume and variation. Annual volume is the number of products per year: automation likes many identical products. Variation makes it hard: many variants, parts that arrive in different positions, and soft parts such as cables, foam or fabric.\n\nThe rule of thumb: high volume and little variation, automate; low volume and a lot of variation, leave it to people and help them with good fixtures and instructions.',
-        'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'At the end of a line, an operator stacks boxes of 12 kg on pallets. Assume 2 shifts, one operator per shift at €55,000 a year, 400 boxes per shift, 220 working days a year and one box size.\n\nLabour: 2 × €55,000 = €110,000 a year. Volume: 400 × 2 × 220 = 176,000 boxes a year, all the same. Variation: none. Ergonomics: 400 × 12 = 4,800 kg lifted per operator per shift.\n\nAll four questions point the same way: a classic job for a palletising robot. Compare a station that builds 30 cable harnesses a day in 40 variants: low volume, high variation and soft parts. Leave that to people.',
-      },
       said: 'What engineers say: “That stacking job is a textbook palletiser.” Palletising, stacking boxes on pallets, is one of the most common first robot jobs.',
       recall: [
         {
@@ -1525,19 +2426,37 @@ export default {
         scene: 'The owner of a furniture maker has just been to a trade fair. “I saw a robot sanding table tops. We need one of those,” he tells you on the shop floor.',
         ask: 'What do you ask him?',
         model: 'Which task would it take over, and how many people does that task need per shift today? How many table tops a year, and how different are they in size, wood and finish? If the volume is high and the tops are similar, it is worth a closer look; if every order is different, a better fixture may help more. Who would build and maintain it?',
-        rubric: [
-          'Asks about the labour the robot would replace',
-          'Asks about annual volume and variation',
-          'Asks who would build and maintain the cell',
-        ],
+        rubric: ['Asks about the labour the robot would replace', 'Asks about annual volume and variation', 'Asks who would build and maintain the cell'],
       },
       sayIt: 'Explain to a business owner in 60 seconds which four questions decide whether a task is worth automating.',
       terms: [
-        { term: 'Automation', def: 'A machine doing work that a person did before.' },
-        { term: 'Labour cost', def: 'What a worker costs the company: wage plus the employer’s costs.' },
-        { term: 'Annual volume', def: 'The number of products made per year.' },
-        { term: 'Integrator', def: 'The company that designs, builds and programs the complete automated cell.' },
+        {
+          term: 'Automation',
+          def: 'A machine doing work that a person did before.',
+        },
+        {
+          term: 'Labour cost',
+          def: 'What a worker costs the company: wage plus the employer’s costs.',
+        },
+        {
+          term: 'Annual volume',
+          def: 'The number of products made per year.',
+        },
+        {
+          term: 'Integrator',
+          def: 'The company that designs, builds and programs the complete automated cell.',
+        },
       ],
+      teach: [
+        'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell. Whether it makes sense comes down to four questions: how much labour does it replace, how many products, how much variation, and what does it do for quality?\n\nAsk them in that order on any gemba walk where someone says “we should automate this”.',
+        'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
+        'Then volume and variation. Annual volume is the number of products per year: automation likes many identical products. Variation makes it hard: many variants, parts that arrive in different positions, and soft parts such as cables, foam or fabric.\n\nThe rule of thumb: high volume and little variation, automate; low volume and a lot of variation, leave it to people and help them with good fixtures and instructions.',
+        'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'At the end of a line, an operator stacks boxes of 12 kg on pallets. Assume 2 shifts, one operator per shift at €55,000 a year, 400 boxes per shift, 220 working days a year and one box size.\n\nLabour: 2 × €55,000 = €110,000 a year. Volume: 400 × 2 × 220 = 176,000 boxes a year, all the same. Variation: none. Ergonomics: 400 × 12 = 4,800 kg lifted per operator per shift.\n\nAll four questions point the same way: a classic job for a palletising robot. Compare a station that builds 30 cable harnesses a day in 40 variants: low volume, high variation and soft parts. Leave that to people.',
+      },
     },
     {
       id: 'eng.lines.payback',
@@ -1552,15 +2471,6 @@ export default {
           why: '€200,000 / €50,000 per year = 4 years.',
         },
       ],
-      teach: [
-        'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
-        'The net saving is what stops going out each year, minus the new running costs. Labour saving = operators per shift × shifts × cost per operator. Running costs are what the cell itself costs each year: maintenance, energy, spare parts and a technician’s time.\n\nForget the running costs and the payback looks better than it is.',
-        'Shifts matter most. The same cell on one shift saves one operator, on three shifts three, for almost the same capex. That is why automation pays back much faster in plants that run two or three shifts.\n\nA saving only counts if money really stops going out: someone leaves, a vacancy stays unfilled, or temporary staff or overtime stop. “It frees half an operator” saves nothing until one of those happens (see eng.cost).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside the 2-to-3-year hurdle, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
-      },
       said: 'What controllers say: “Show me the payback on the shifts we actually run.” Controllers are the finance people who check investment cases.',
       recall: [
         {
@@ -1602,11 +2512,32 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why the same robot cell can pay back in 2 years or in 6.',
       terms: [
-        { term: 'Payback time', def: 'Investment divided by the yearly net saving, in years.' },
-        { term: 'Capex', def: 'Capital expenditure: money spent once on equipment, such as a robot cell.' },
-        { term: 'Net saving', def: 'What stops going out each year, minus the new running costs.' },
-        { term: 'Running costs', def: 'What the equipment itself costs each year: maintenance, energy, spare parts, support.' },
+        {
+          term: 'Payback time',
+          def: 'Investment divided by the yearly net saving, in years.',
+        },
+        {
+          term: 'Capex',
+          def: 'Capital expenditure: money spent once on equipment, such as a robot cell.',
+        },
+        {
+          term: 'Net saving',
+          def: 'What stops going out each year, minus the new running costs.',
+        },
+        {
+          term: 'Running costs',
+          def: 'What the equipment itself costs each year: maintenance, energy, spare parts, support.',
+        },
       ],
+      teach: [
+        'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
+        'The net saving is what stops going out each year, minus the new running costs. Labour saving = operators per shift × shifts × cost per operator. Running costs are what the cell itself costs each year: maintenance, energy, spare parts and a technician’s time.\n\nForget the running costs and the payback looks better than it is.',
+        'Shifts matter most. The same cell on one shift saves one operator, on three shifts three, for almost the same capex. That is why automation pays back much faster in plants that run two or three shifts.\n\nA saving only counts if money really stops going out: someone leaves, a vacancy stays unfilled, or temporary staff or overtime stop. “It frees half an operator” saves nothing until one of those happens (see eng.cost).',
+      ],
+      example: {
+        kind: 'worked',
+        text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside the 2-to-3-year hurdle, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
+      },
     },
     {
       id: 'eng.lines.business',
@@ -1621,19 +2552,6 @@ export default {
           why: 'Grippers, guarding, integration, engineering and programming usually cost more than the robot.',
         },
       ],
-      teach: [
-        'Payback time = investment / yearly net savings. Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe savings are mostly labour. An operator in the Netherlands costs roughly €50,000 to €60,000 a year, wage plus employer costs, so replacing one operator per shift on two shifts saves around €110,000. Subtract maintenance, energy and support for the cell.',
-        'The robot is often only a quarter to a third of the cell cost. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs 3 to 6 months to reach its target output, and during that time the people it replaces are still needed.',
-        'Flexibility is the hidden risk. If the product has 2 years of life left and payback is 3 years, the cell must be reusable or the case fails.\n\nMany variants, uncertain volumes or frequent design changes make automation harder. Ask what happens to the cell when the product ends, and what it costs to adapt it to the next one.',
-        'When not to automate: when the process is unstable, with lots of scrap (parts that must be thrown away), because you automate the problems; when volume is low and there are many variants; when the task needs judgement or delicate handling; or when a simpler fix, such as a fixture or a better layout, solves most of it.\n\nAn unattended robot cannot react to a problem the way an operator does.',
-        'Automation also brings benefits beyond cost: better ergonomics (no heavy lifting), steadier quality and less dependence on scarce staff. Put them in the case, but say which are hard money, savings that show up in the accounts, and which are not.\n\nEngineers and finance argue about the assumptions. Sharp questions: “what does the quote include?”, “what output per hour did you assume, and is that after micro-stops?” and “who fixes it on the night shift?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A cell for loading a CNC machine (a computer-controlled machine that cuts metal) costs €300,000 all-in. It replaces one operator per shift on two shifts, at €55,000 per operator per year. Maintenance and support cost €10,000 a year.\n\nThe part it loads is for a customer programme (the customer’s contract for this part) that ends in 2 years. The machine is unstable today: 6% scrap and frequent tool breakage, meaning the cutting tool snaps.',
-        ask: 'What would you do next?',
-        reveal: 'Savings: 2 × €55,000 − €10,000 = €100,000 a year, so payback is 3 years, longer than the programme’s remaining 2 years. Ask whether the cell can be reused for the next part, which changes the case.\n\nThen stabilise the process first: a robot loading a machine with 6% scrap and tool breakage will stop all the time, with nobody there to react. Bring scrap and breakage down, then revisit the case with a realistic ramp-up, often 3 to 6 months.',
-      },
       said: 'What engineers say: “Don’t automate a mess. Get the process stable first, then we talk robots.” Stable means it makes good parts in a predictable way, without frequent scrap or breakdowns.',
       recall: [
         {
@@ -1651,7 +2569,12 @@ export default {
         },
         {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: ['Robots need to be run in slowly', 'Ramp-up takes months, and the operators are still needed', 'Energy prices rise', 'Payback is calculated wrongly'],
+          options: [
+            'Robots need to be run in slowly',
+            'Ramp-up takes months, and the operators are still needed',
+            'Energy prices rise',
+            'Payback is calculated wrongly',
+          ],
           answer: 'Ramp-up takes months, and the operators are still needed',
           why: 'A new cell often needs 3 to 6 months to reach its target output.',
         },
@@ -1674,9 +2597,28 @@ export default {
       },
       sayIt: 'Explain to a managing director in 60 seconds what a sound automation business case contains.',
       terms: [
-        { term: 'Ramp-up', def: 'The months a new line or cell needs to reach its target output.' },
-        { term: 'Scrap', def: 'Parts that are made wrong and must be thrown away or melted down.' },
+        {
+          term: 'Ramp-up',
+          def: 'The months a new line or cell needs to reach its target output.',
+        },
+        {
+          term: 'Scrap',
+          def: 'Parts that are made wrong and must be thrown away or melted down.',
+        },
       ],
+      teach: [
+        'Payback time = investment / yearly net savings. Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe savings are mostly labour. An operator in the Netherlands costs roughly €50,000 to €60,000 a year, wage plus employer costs, so replacing one operator per shift on two shifts saves around €110,000. Subtract maintenance, energy and support for the cell.',
+        'The robot is often only a quarter to a third of the cell cost. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs 3 to 6 months to reach its target output, and during that time the people it replaces are still needed.',
+        'Flexibility is the hidden risk. If the product has 2 years of life left and payback is 3 years, the cell must be reusable or the case fails.\n\nMany variants, uncertain volumes or frequent design changes make automation harder. Ask what happens to the cell when the product ends, and what it costs to adapt it to the next one.',
+        'When not to automate: when the process is unstable, with lots of scrap (parts that must be thrown away), because you automate the problems; when volume is low and there are many variants; when the task needs judgement or delicate handling; or when a simpler fix, such as a fixture or a better layout, solves most of it.\n\nAn unattended robot cannot react to a problem the way an operator does.',
+        'Automation also brings benefits beyond cost: better ergonomics (no heavy lifting), steadier quality and less dependence on scarce staff. Put them in the case, but say which are hard money, savings that show up in the accounts, and which are not.\n\nEngineers and finance argue about the assumptions. Sharp questions: “what does the quote include?”, “what output per hour did you assume, and is that after micro-stops?” and “who fixes it on the night shift?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A cell for loading a CNC machine (a computer-controlled machine that cuts metal) costs €300,000 all-in. It replaces one operator per shift on two shifts, at €55,000 per operator per year. Maintenance and support cost €10,000 a year.\n\nThe part it loads is for a customer programme (the customer’s contract for this part) that ends in 2 years. The machine is unstable today: 6% scrap and frequent tool breakage, meaning the cutting tool snaps.',
+        ask: 'What would you do next?',
+        reveal: 'Savings: 2 × €55,000 − €10,000 = €100,000 a year, so payback is 3 years, longer than the programme’s remaining 2 years. Ask whether the cell can be reused for the next part, which changes the case.\n\nThen stabilise the process first: a robot loading a machine with 6% scrap and tool breakage will stop all the time, with nobody there to react. Bring scrap and breakage down, then revisit the case with a realistic ramp-up, often 3 to 6 months.',
+      },
     },
     {
       id: 'eng.lines.risk',
@@ -1686,23 +2628,16 @@ export default {
       pre: [
         {
           q: 'Why can a cell with a 3-year payback still be a bad investment?',
-          options: ['Because it runs on three shifts', 'Because the product ends after 2 years and the cell cannot be reused', 'Because its NPV is positive', 'Because the robot is a cobot'],
+          options: [
+            'Because it runs on three shifts',
+            'Because the product ends after 2 years and the cell cannot be reused',
+            'Because its NPV is positive',
+            'Because the robot is a cobot',
+          ],
           answer: 'Because the product ends after 2 years and the cell cannot be reused',
           why: 'Payback says nothing about whether the savings last long enough.',
         },
       ],
-      teach: [
-        'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment. A euro in year n is worth 1 / (1 + r) to the power n today.\n\nNPV above zero: the project earns more than required. The module eng.cost covers the method; here we apply it to automation.',
-        'Two numbers make or break an automation case. The ramp-up loss: in the first months the cell makes less than planned while the people it replaces are still needed, so year 1 often saves far less. Put it in, for example at half the saving.\n\nThe residual value: what the cell is worth at the end. A standard robot can be reused or sold; product-specific grippers and fixtures are often worth nothing.',
-        'Why automation projects fail, in practice: the process was not stable; the parts varied more than assumed; the cycle time came from a datasheet instead of a test; nobody in-house can maintain or change the programs; or the scope kept growing.\n\nFlexibility has value: a cell that can take the next product extends the years of saving, often more than any other assumption.',
-        'A sensitivity analysis changes one assumption at a time and shows what happens to the NPV: saving 30% lower, ramp-up 6 months longer, product life 2 years shorter. It shows which assumption the case really rests on.\n\nQuestions a director respects: “What is the NPV if the product stops 2 years early? What ramp-up did you assume? What can we reuse, and who maintains it at night?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A cell costs €300,000. The plan saves €100,000 net a year, but in year 1 ramp-up halves that to €50,000. The product runs 4 years; the grippers and fixture have no residual value. The discount rate is 8%, so the factors for years 1 to 4 are 0.926, 0.857, 0.794 and 0.735.\n\nStep 1: year 1 is worth €50,000 × 0.926 = €46,300 today. Simple payback is 3.5 years: €250,000 back after 3 years, the last €50,000 in the first half of year 4.',
-        ask: 'What is the NPV, and what would change the decision?',
-        reveal: 'Years 2 to 4: €85,700 + €79,400 + €73,500 = €238,600. Plus €46,300 gives €284,900, minus €300,000: an NPV of −€15,100 with these rounded factors (−€15,084 with exact ones), so about −€15,000. The case fails, although a 3.5-year payback sounded acceptable.\n\nIf the cell can be reused for the next product for 2 more years (factors 0.681 and 0.630), that adds about €68,100 + €63,000 = €131,100: an NPV of about +€116,000. Reuse decides the case, so design for it and ask the integrator what it costs.',
-      },
       said: 'What finance directors say: “Payback is a speed, not a value. Show me the NPV with a realistic ramp-up.”',
       recall: [
         {
@@ -1744,12 +2679,39 @@ export default {
       },
       sayIt: 'Explain to a finance director in 60 seconds why an automation case needs an NPV with ramp-up and reuse, not only a payback time.',
       terms: [
-        { term: 'NPV', def: 'Net present value: all future cash discounted to today, minus the investment.' },
-        { term: 'Discount rate', def: 'The yearly return the company requires, used to value future cash today.' },
-        { term: 'Ramp-up loss', def: 'The saving missed while a new cell runs below plan in its first months.' },
-        { term: 'Residual value', def: 'What equipment is still worth at the end of the project.' },
-        { term: 'Sensitivity analysis', def: 'Changing one assumption at a time to see how much the result moves.' },
+        {
+          term: 'NPV',
+          def: 'Net present value: all future cash discounted to today, minus the investment.',
+        },
+        {
+          term: 'Discount rate',
+          def: 'The yearly return the company requires, used to value future cash today.',
+        },
+        {
+          term: 'Ramp-up loss',
+          def: 'The saving missed while a new cell runs below plan in its first months.',
+        },
+        {
+          term: 'Residual value',
+          def: 'What equipment is still worth at the end of the project.',
+        },
+        {
+          term: 'Sensitivity analysis',
+          def: 'Changing one assumption at a time to see how much the result moves.',
+        },
       ],
+      teach: [
+        'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment. A euro in year n is worth 1 / (1 + r) to the power n today.\n\nNPV above zero: the project earns more than required. The module eng.cost covers the method; here we apply it to automation.',
+        'Two numbers make or break an automation case. The ramp-up loss: in the first months the cell makes less than planned while the people it replaces are still needed, so year 1 often saves far less. Put it in, for example at half the saving.\n\nThe residual value: what the cell is worth at the end. A standard robot can be reused or sold; product-specific grippers and fixtures are often worth nothing.',
+        'Why automation projects fail, in practice: the process was not stable; the parts varied more than assumed; the cycle time came from a datasheet instead of a test; nobody in-house can maintain or change the programs; or the scope kept growing.\n\nFlexibility has value: a cell that can take the next product extends the years of saving, often more than any other assumption.',
+        'A sensitivity analysis changes one assumption at a time and shows what happens to the NPV: saving 30% lower, ramp-up 6 months longer, product life 2 years shorter. It shows which assumption the case really rests on.\n\nQuestions a director respects: “What is the NPV if the product stops 2 years early? What ramp-up did you assume? What can we reuse, and who maintains it at night?”',
+      ],
+      example: {
+        kind: 'faded',
+        text: 'A cell costs €300,000. The plan saves €100,000 net a year, but in year 1 ramp-up halves that to €50,000. The product runs 4 years; the grippers and fixture have no residual value. The discount rate is 8%, so the factors for years 1 to 4 are 0.926, 0.857, 0.794 and 0.735.\n\nStep 1: year 1 is worth €50,000 × 0.926 = €46,300 today. Simple payback is 3.5 years: €250,000 back after 3 years, the last €50,000 in the first half of year 4.',
+        ask: 'What is the NPV, and what would change the decision?',
+        reveal: 'Years 2 to 4: €85,700 + €79,400 + €73,500 = €238,600. Plus €46,300 gives €284,900, minus €300,000: an NPV of −€15,100 with these rounded factors (−€15,084 with exact ones), so about −€15,000. The case fails, although a 3.5-year payback sounded acceptable.\n\nIf the cell can be reused for the next product for 2 more years (factors 0.681 and 0.630), that adds about €68,100 + €63,000 = €131,100: an NPV of about +€116,000. Reuse decides the case, so design for it and ask the integrator what it costs.',
+      },
     },
   ],
 };

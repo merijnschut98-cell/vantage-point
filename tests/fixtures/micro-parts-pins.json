@@ -4086,6 +4086,32 @@
       "ladder",
       "repair",
       "example"
+    ],
+    "eng.lines.linebasics": [
+      "follow",
+      "slowest",
+      "takt",
+      "kinds"
+    ],
+    "eng.lines.layout": [
+      "types",
+      "buffer",
+      "inspect",
+      "hard"
+    ],
+    "eng.lines.buffers": [
+      "blocked",
+      "size",
+      "refill",
+      "protect",
+      "gearbox"
+    ],
+    "eng.lines.simulation": [
+      "averages",
+      "when",
+      "validate",
+      "ramp",
+      "check"
     ]
   }
 }

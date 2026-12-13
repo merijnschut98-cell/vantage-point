@@ -10,7 +10,7 @@ const PICTURES = {
     kind: 'flow',
     steps: [
       { label: L('WIP = throughput × lead time', 'onderhanden werk = output × doorlooptijd') },
-      { label: L('40 / 112 = 0.36 hour', '40 / 112 = 0,36 uur') },
+      { label: L('about 21 minutes in the line', 'zo’n 21 minuten in de lijn') },
       { label: L('close to the planned 20 minutes', 'dicht bij de geplande 20 minuten') },
     ],
   },
