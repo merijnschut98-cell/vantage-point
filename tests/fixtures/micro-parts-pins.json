@@ -4291,6 +4291,125 @@
       "measure",
       "software",
       "thinking"
+    ],
+    "eng.reliability.mechanisms": [
+      "three",
+      "load",
+      "fatigue",
+      "wear",
+      "case"
+    ],
+    "eng.reliability.weibull": [
+      "data",
+      "eta",
+      "shape",
+      "trust",
+      "case"
+    ],
+    "eng.reliability.rca": [
+      "triggers",
+      "evidence",
+      "read",
+      "levels",
+      "case"
+    ],
+    "eng.reliability.lifedata": [
+      "plot",
+      "blife",
+      "interval",
+      "system",
+      "case"
+    ],
+    "eng.reliability.criticality": [
+      "ranking",
+      "matrix",
+      "process",
+      "act",
+      "case"
+    ],
+    "eng.reliability.fmeca": [
+      "what",
+      "columns",
+      "scoring",
+      "depth",
+      "case"
+    ],
+    "eng.reliability.redundancy": [
+      "series",
+      "parallel",
+      "standby",
+      "common",
+      "case"
+    ],
+    "eng.reliability.riskbased": [
+      "money",
+      "health",
+      "rule",
+      "limits",
+      "case"
+    ],
+    "eng.reliability.functions": [
+      "functions",
+      "standard",
+      "failure",
+      "context",
+      "case"
+    ],
+    "eng.reliability.rcm": [
+      "seven",
+      "start",
+      "hidden",
+      "task",
+      "interval",
+      "case"
+    ],
+    "eng.reliability.program": [
+      "cycle",
+      "roles",
+      "wins",
+      "lube",
+      "measure",
+      "case"
+    ],
+    "eng.reliability.assetmgmt": [
+      "basics",
+      "sight",
+      "criteria",
+      "grid",
+      "traps",
+      "case"
+    ],
+    "eng.reliability.mtbf": [
+      "reliab",
+      "rate",
+      "notlife",
+      "const",
+      "traps",
+      "case"
+    ],
+    "eng.reliability.availability": [
+      "split",
+      "wait",
+      "lever",
+      "cost",
+      "report",
+      "case"
+    ],
+    "eng.reliability.spares": [
+      "groups",
+      "basis",
+      "lead",
+      "shelf",
+      "dead",
+      "case"
+    ],
+    "eng.reliability.lcc": [
+      "total",
+      "discount",
+      "annual",
+      "replace",
+      "downtime",
+      "case"
     ]
   }
 }

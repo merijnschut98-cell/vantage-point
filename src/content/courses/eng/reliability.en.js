@@ -9,49 +9,163 @@ export default {
       pre: [
         {
           q: 'A pump shaft broke after two years of normal running. The fracture surface shows a smooth band with curved lines, like ripples on a beach, and a small rough zone at one edge. What happened?',
-          options: ['One sudden overload, such as a jam in the pump housing', 'A crack grew with each turn, then snapped', 'Rust slowly ate the shaft away from the outside in', 'The material of the shaft was chosen too soft'],
+          options: [
+            'One sudden overload, such as a jam in the pump housing',
+            'A crack grew with each turn, then snapped',
+            'Rust slowly ate the shaft away from the outside in',
+            'The material of the shaft was chosen too soft',
+          ],
           answer: 'A crack grew with each turn, then snapped',
           why: 'That is fatigue: a crack that grows with each load cycle leaves curved lines on the smooth part; the small rough zone is where the last bit of steel tore in one go.',
         },
       ],
-      teach: [
-        'Three words get mixed up. The failure mode is what you see fail: “the bearing seizes”. The failure mechanism is the physical process behind it: fatigue, wear, corrosion, overload or ageing. The root cause is why that process started: too little grease, a misaligned shaft.\n\nReliability engineers want all three, because the right task depends on the mechanism. You can measure a crack or wear growing; you cannot measure a sudden overload coming.',
-        'A useful picture: a part fails when the load on it is higher than its strength. An overload is one load far above normal, such as a jam, a short circuit or lightning. It can strike at any age, so it looks random.\n\nIn degradation, the strength drops over time through fatigue, wear, corrosion or ageing, until a normal load is enough. Degradation usually gives a warning and depends on age, which is why condition monitoring and planned replacement can work there.',
-        'Fatigue is cracking from repeated loading. A crack starts at a stress raiser: a sharp corner, a keyway (the slot that locks a wheel to a shaft) or a scratch, and grows with every cycle. A shaft at 1,500 rpm sees 2.16 million cycles a day.\n\nRolling bearings fail by fatigue too, below the surface: flakes break out (spalling). Life falls with the cube of the load for ball bearings, the power 10/3 for roller bearings (ISO 281): double the load and a ball bearing lasts one-eighth as long.',
-        'Wear is material removed by rubbing: by hard particles in the oil, or metal on metal when the lubricant film breaks down. Corrosion is chemical attack, such as rust, and runs faster with moisture, salt and chemicals; pitting can hide under paint.\n\nBoth progress gradually and can be measured: wall thickness, oil particles, clearances. That makes them good candidates for an inspection or condition task, as long as someone acts on the reading.',
-        'Electrical equipment fails mostly through insulation ageing: the paper in a transformer or the plastic of a cable slowly loses strength under heat, moisture and electrical stress. For transformer paper the ageing rate roughly doubles for every 6 °C the hot spot runs above 98 °C (IEC 60076-7, the loading guide).\n\nMany grid operators find that cable joints and terminations cause more faults than the cable itself. The question to ask after any failure: “What was the mechanism, and why was the load higher than the strength this time?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three words',
+          teach: [
+            'Three words get mixed up. The failure mode is what you see fail: “the bearing seizes”. The failure mechanism is the physical process behind it: fatigue, wear, corrosion, overload or ageing. The root cause is why that process started: too little grease, a misaligned shaft.\n\nThe right maintenance task depends on the mechanism. A growing crack or wear can be measured; a sudden overload cannot be seen coming.',
+          ],
+          why: [
+            'The visible failure is only the end point of a process that began earlier. If you know only the failure mode, you do not know whether a warning existed, and you choose the task by guesswork.',
+          ],
+          simpler: [
+            'Think of a dripping tap. The dripping is what you see. The hardened rubber ring is the process behind it, and limescale water running through the pipes for years is why it started. Only when you keep those layers apart do you know whether a new ring is enough.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'load',
+          title: 'Load against strength',
+          teach: [
+            'A useful picture: a part fails when the load on it is higher than its strength. An overload is one load far above normal, such as a jam, a short circuit or lightning. It can strike at any age, so it looks random.\n\nWith degradation the strength falls over time through fatigue, wear, corrosion or ageing, until a normal load is enough. Degradation usually gives a warning and depends on age, which is why condition monitoring and planned replacement can work there.',
+          ],
+          why: [
+            'A part breaks only when the load reaches its strength. That can happen through a spike in the load, or because the strength slowly drains away. Only that second process can be followed in time.',
+          ],
+          simpler: [
+            'Think of the rope of a swing. A huge jerk can snap the rope at any moment, however new it is. But a rope that has hung in the weather for years frays and weakens, and you can see it coming if you look.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Fatigue and bearings',
+          teach: [
+            'Fatigue is cracking from repeated loading. A crack starts at a stress raiser: a sharp corner, a keyway (the slot that locks a wheel to a shaft) or a scratch, and grows with every cycle. A shaft at 1,500 rpm sees more than two million cycles a day.\n\nRolling bearings also fail below the surface through fatigue: flakes break out (spalling). Life falls much faster than the load rises (ISO 281, a cube law): at double the load a ball bearing reaches only an eighth of its life.',
+          ],
+          why: [
+            'Stress concentrates at a sharp spot, and with every cycle the steel gives way a tiny bit there. That bit of crack keeps growing until the remaining steel can no longer carry the load.',
+          ],
+          simpler: [
+            'Bend a paper clip gently and it springs back. Keep bending it back and forth and the kink warms up and it snaps at that point, though you never pulled hard. That is how a crack grows at a sharp spot.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wear',
+          title: 'Wear, corrosion and insulation',
+          teach: [
+            'Wear is material removed by rubbing: by hard particles in the oil, or metal on metal when the lubricant film breaks down. Corrosion is chemical attack, such as rust, and runs faster with moisture, salt and chemicals; pitting can hide under paint.\n\nBoth are gradual and measurable: wall thickness, particles in the oil, clearances. That makes them good candidates for an inspection or condition task, as long as someone acts on the measurement.',
+            'Electrical equipment fails mostly through insulation ageing: the paper in a transformer or the plastic of a cable slowly loses strength under heat, moisture and electrical stress. For ordinary transformer paper the ageing rate roughly doubles for every 6 °C the hottest spot rises above 98 °C (IEC 60076-7, the loading guide).\n\nGrid operators often see more faults in joints (connections between cable lengths) and terminations than in the cable itself. After every failure ask: “What was the mechanism, and why was the load higher than the strength?”',
+          ],
+          why: [
+            'Friction and chemical attack take away a little material at a time. That loss builds up step by step, so you can measure it before the part fails.',
+            'Heat speeds up the chemical breakdown of the paper. Brittle paper holds an electrical load less well, until an ordinary load is enough for a breakdown.',
+          ],
+          simpler: [
+            'Think of the soles of walking boots. Every walk wears off a thin layer and you see the tread slowly flatten. Road salt eats at the leather too. By looking now and then you know when it is time for new ones.',
+            'A newspaper left in the sun on a windowsill turns yellow and brittle, and faster on a warm spot. At some point it tears at the lightest touch. That is how insulation paper loses strength, and heat speeds it up.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'Cutting bearings open',
+          example: {
+            kind: 'worked',
+            text: 'A chemical plant had six pump-bearing failures in a year. The reliability engineer cut the old bearings open instead of throwing them away.\n\nFour showed spalling in a band on one side of the outer ring: fatigue from extra load caused by misalignment, where the motor and pump shafts do not line up. A laser check on the other pumps found offsets that raised the bearing load by about 25%; for ball bearings that costs nearly half the life.\n\nTwo showed brown, smeared raceways: the lubricant film had broken down from too little grease. Two mechanisms, two fixes: laser alignment after every motor change, and a greasing round with the right amount per bearing. The year after, one bearing failed.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A chemical plant had six pump-bearing failures in a year. The reliability engineer cut the old bearings open instead of throwing them away.\n\nFour showed spalling in a band on one side of the outer ring: fatigue under extra load from misalignment, the motor and pump shafts not in line. A laser check on the other pumps found offsets that raised the bearing load by about 25%; for these ball bearings life goes with the cube of the load, so (1 ÷ 1.25)³ = 0.51, about half the normal life.\n\nTwo showed brown, smeared tracks: the lubricant film had broken down, from too little grease. Two mechanisms, two fixes: laser alignment after every motor change, and a greasing route with the right quantity per bearing. The next year there was one failure.',
-      },
       said: 'What engineers say: “Don’t tell me the bearing failed. Tell me how: spalling, smearing or rust?”',
       recall: [
         {
-          q: 'Ball-bearing life falls with the cube of the load. Misalignment raises the load on a bearing by 50%. What percentage of its original life is left?',
-          number: 29.6,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Divide the old load by the new load, raise that to the third power and turn it into a percentage.',
-          why: '(1 ÷ 1.5)³ = 0.667³ = 0.296, so about 29.6% of the original life.',
+          q: 'Misalignment puts 50% more load on a ball bearing than planned. What happens to its life?',
+          options: [
+            'In proportion: 50% more load, 50% less life',
+            'Hardly anything, as long as the lubrication is fine',
+            'It gets shorter, but just when the bearing runs hot',
+            'Much more than the load: life follows the cube of the load',
+          ],
+          answer: 'Much more than the load: life follows the cube of the load',
+          why: 'Ball-bearing life falls with the cube of the load. A small extra load therefore costs a large part of the life, which is why misalignment is so expensive.',
         },
         {
           q: 'Which mechanism can strike at any age, without a gradual warning you could measure?',
-          options: ['Fatigue cracking of a shaft at a sharp corner', 'Abrasive wear of a chute liner by the product', 'Overload from a sudden jam that stalls the machine', 'Corrosion of a tank wall in a humid room'],
+          options: [
+            'Fatigue cracking of a shaft at a sharp corner',
+            'Abrasive wear of a chute liner by the product',
+            'Overload from a sudden jam that stalls the machine',
+            'Corrosion of a tank wall in a damp room',
+          ],
           answer: 'Overload from a sudden jam that stalls the machine',
           why: 'An overload is one load above the part’s strength; it does not build up over time, so it looks random. The others weaken the part step by step.',
         },
         {
           q: 'A transformer runs for a long time with its hot spot 12 °C above 98 °C. What follows for the paper insulation?',
-          options: ['The paper insulation ages as fast as at 98 °C, as the oil temperature decides', 'It ages about four times as fast: the rate doubles every 6 °C', 'It ages about twice as fast: the rate doubles once per 12 °C', 'It ages about twelve times as fast: one step for every degree'],
+          options: [
+            'The paper insulation ages as fast as at 98 °C, as the oil temperature decides',
+            'It ages about four times as fast: the rate doubles every 6 °C',
+            'It ages about twice as fast: the rate doubles every 12 °C',
+            'It ages about twelve times as fast: the rate doubles every degree',
+          ],
           answer: 'It ages about four times as fast: the rate doubles every 6 °C',
           why: 'Paper ageing roughly doubles for every 6 °C above 98 °C. Twelve degrees are two steps of 6 °C, so the rate doubles twice: about four times faster.',
         },
         {
           q: 'Why does the failure mechanism matter when you choose a maintenance task?',
-          options: ['It tells you if failure warns and depends on age', 'It shows which person caused the failure in the first place', 'It decides whether the failure falls under warranty', 'It decides how fast the failure has to be repaired'],
+          options: [
+            'It tells you if failure warns and depends on age',
+            'It shows which person caused the failure in the first place',
+            'It decides whether the failure falls under warranty',
+            'It decides how fast the failure must be repaired',
+          ],
           answer: 'It tells you if failure warns and depends on age',
           why: 'Degradation can be measured and often depends on age; an overload cannot be seen coming. That decides between inspection, planned replacement and redesign.',
+        },
+        {
+          q: 'A technician reports: “The bearing is broken, new bearing in.” What is the best follow-up question?',
+          kind: 'best',
+          options: [
+            'What damage do you see on the bearing, and what started that process?',
+            'How many bearings of this type do we still have in stock?',
+            'Would a more expensive brand of bearing fit this pump better?',
+            'How fast can the pump be running again?',
+          ],
+          answer: 'What damage do you see on the bearing, and what started that process?',
+          close: 'How many bearings of this type do we still have in stock?',
+          why: 'The damage pattern shows the mechanism and with it the cause. Fast replacement or a dearer bearing fights only the symptom, and the failure comes back.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each example to the right word.',
+          kind: 'match',
+          pairs: [
+            ['The bearing seizes', 'Failure mode'],
+            ['The lubricant film breaks and metal wears metal', 'Failure mechanism'],
+            ['Nobody checks the greasing round', 'Root cause'],
+          ],
+          why: 'The failure mode is what you see fail, the mechanism is the physical process behind it, and the root cause is why that process started.',
+        },
+        {
+          q: 'Which of these mechanisms usually give a warning you can measure? Select all that apply.',
+          kind: 'all',
+          options: ['Wear of a gear tooth', 'A lightning strike on an overhead line', 'Corrosion of a pipe', 'A sudden jam in a machine'],
+          answers: ['Wear of a gear tooth', 'Corrosion of a pipe'],
+          why: 'Wear and corrosion take away material step by step, and you can measure that with wall thickness or particles in the oil. A lightning strike and a jam are single overloads that announce nothing.',
         },
       ],
       situation: {
@@ -66,65 +180,190 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds the difference between a failure mode, a failure mechanism and a root cause.',
       terms: [
-        { term: 'Failure mode', def: 'The specific event that causes a functional failure, such as a bearing seizing for lack of grease.' },
-        { term: 'Failure mechanism', def: 'The physical process behind a failure: fatigue, wear, corrosion, overload or ageing.' },
-        { term: 'Overload', def: 'A single load above the part’s strength, such as a jam or a short circuit; it can strike at any age.' },
-        { term: 'Fatigue', def: 'Cracking from repeated loading, even well below the load that would break the part at once: a crack grows a little with each cycle until the part breaks.' },
-        { term: 'Corrosion', def: 'Chemical attack on a material, such as rust; faster with moisture, salt and chemicals.' },
-        { term: 'Insulation ageing', def: 'The slow loss of strength of electrical insulation under heat, moisture and electrical stress.' },
+        {
+          term: 'Failure mode',
+          def: 'The specific event that causes a functional failure, such as a bearing seizing for lack of grease.',
+        },
+        {
+          term: 'Failure mechanism',
+          def: 'The physical process behind a failure: fatigue, wear, corrosion, overload or ageing.',
+        },
+        {
+          term: 'Overload',
+          def: 'A single load above the part’s strength, such as a jam or a short circuit; it can strike at any age.',
+        },
+        {
+          term: 'Fatigue',
+          def: 'Cracking from repeated loading, even well below the load that would break the part at once: a crack grows a little with each cycle until the part breaks.',
+        },
+        {
+          term: 'Corrosion',
+          def: 'Chemical attack on a material, such as rust; faster with moisture, salt and chemicals.',
+        },
+        {
+          term: 'Insulation ageing',
+          def: 'The slow loss of strength of electrical insulation under heat, moisture and electrical stress.',
+        },
       ],
     },
     {
       id: 'eng.reliability.weibull',
       gist: 'A Weibull fit describes with eta and beta how a part fails; a beta below 1, around 1 or above 1 calls for different strategies.',
-      figure: 'eng.reliability.weibull',
       title: 'Failure data and Weibull in words',
       pre: [
         {
           q: 'Failure data on a batch of pump seals (the rings that stop liquid leaking out along the shaft) gives a Weibull shape (beta) of 0.7. Beta below 1 means young seals fail more often than old ones. The maintenance lead wants to replace all seals every 6 months to cut failures. What happens?',
-          options: ['Failures drop, because new seals are more reliable than old ones', 'Failures likely rise, because new seals are in their riskiest phase', 'The same number of failures, because a beta below 1 means the failures are pure chance', 'Failures drop, but not before the interval is shorter than 3 months'],
+          options: [
+            'Failures drop, because new seals are more reliable than old ones',
+            'Failures likely rise, because new seals are in their riskiest phase',
+            'The same number of failures, because a beta below 1 means the failures are pure chance',
+            'Failures drop, but not before the interval is shorter than 3 months',
+          ],
           answer: 'Failures likely rise, because new seals are in their riskiest phase',
           why: 'Beta below 1 means the failure rate, the chance that a seal still running fails in the next month, falls with age. Every replacement puts a seal back into its early-failure phase.',
         },
       ],
-      teach: [
-        'Reliability work starts from time-to-failure data: for one failure mode, the specific way a part breaks, how long did each unit run before it failed? Also record every suspension: a unit removed for another reason, or still running, without having failed. Leaving them out makes life look shorter than it is.\n\nA Weibull fit, a curve named after the Swedish engineer Waloddi Weibull, then turns that list into two numbers that describe how the part dies.',
-        'The characteristic life, eta, is an age: by then 63.2% of the units have failed, whatever the pattern. Eta of 12 months on a pump seal means nearly two in three seals are gone within a year.\n\nThe shape parameter, beta (β, also called the shape factor), tells you how the failure rate changes with age. The failure rate is the chance that a unit still running fails in the next month or hour. Below 1, around 1 or above 1: each asks for a different strategy.',
-        'Beta below 1: infant mortality, early failures. The failure rate falls with age. Causes: fitting errors, poor commissioning (the first start-up and checks), manufacturing defects and damage from maintenance itself. The fix is better fitting, alignment (shafts lined up), lubrication and start-up checks; replacing on a fixed interval makes it worse.\n\nBeta around 1: random failure. An old part is as likely to fail as a new one, so a fixed interval buys nothing. Options: condition monitoring (tracking vibration or oil to see failure coming), redesign, or run to failure.',
-        'Beta above 1: wear-out. Failures cluster around an age, so scheduled replacement can work, but only if the cluster is tight. Wear and fatigue (cracking from repeated loading) often show beta of about 2 to 4 (a practitioners’ rule of thumb; rolling-bearing fatigue is often nearer 1.5).\n\nThe classic airline study by Nowlan and Heap (United Airlines data, published 1978) found clear age-related patterns in only about 11% of the components studied. Don’t copy that number to your plant; take the lesson: wear-out is rarer than people assume.',
-        'What you meet in practice: a fit on four failures, or one fit on every failure of a gearbox. With fewer than roughly 5 to 10 failures per mode, beta is very uncertain, and analysts argue about how much data is enough.\n\nMixing modes is worse: early bearing failures plus late gear wear can blur into a beta near 1 that describes neither. The question that exposes a weak analysis: “How many failures is this fitted on, per failure mode, and did you include the units that didn’t fail?”',
+      parts: [
+        {
+          id: 'data',
+          title: 'Life data',
+          teach: [
+            'Reliability work starts with time-to-failure data: how long did each unit run before it failed, per failure mode, the specific way a part breaks? Also record every suspension: a unit that was removed for another reason or is still running, without failing. Leave those out and the life looks shorter than it is.\n\nA Weibull fit, a curve named after the Swedish engineer Waloddi Weibull, turns that list into two numbers that describe how the part dies.',
+          ],
+          why: [
+            'A unit that is still running has already shown that it lasts at least that long. If it is left out, only the early failures remain and the life comes out too low.',
+          ],
+          simpler: [
+            'Imagine a running race where you want the average finishing time. Count only those who have crossed the line and the time looks shorter than it is, because the slow runners are missing. Someone still on the course tells you something too: they take at least that long.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'eta',
+          title: 'Eta and beta',
+          teach: [
+            'The characteristic life, eta, is an age: at that age 63.2% of the units have failed, whatever the pattern. An eta of 12 months on a pump seal means nearly two in three seals are gone within a year.\n\nThe shape parameter, beta (β, also called the shape factor), says how the failure rate changes with age. The failure rate is the chance that a unit that is still running fails in the next month or hour. Below 1, around 1 or above 1: each asks for a different strategy.',
+          ],
+          why: [
+            'Every pattern of failure has a scale in time and a shape. Eta fixes the scale, and that this age goes with 63.2% follows from the mathematics of the distribution itself. Beta fixes the shape.',
+          ],
+          simpler: [
+            'Think of popcorn in the microwave. You can ask after how long most of it has popped, and how the popping runs: a burst of early poppers, a steady crackle, or a wave around a certain moment. How long it takes is the scale; the pattern of the popping is the shape.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'shape',
+          title: 'Early, random or wear-out',
+          teach: [
+            'Beta below 1: early failures, also called infant mortality. The failure rate falls with age. Causes: assembly errors, poor commissioning (the first start-up and checks), manufacturing faults and damage from maintenance itself. Fix: better assembly, alignment (shafts in one line), lubrication and start-up; replacing at a fixed interval makes it worse.\n\nBeta around 1: random failure. An old part is as likely to fail as a new one, so a fixed interval buys nothing. Options: condition monitoring (follow vibration or oil to see failure coming), redesign, or run to failure.',
+            'Beta above 1: wear-out. Failures cluster around an age, so scheduled replacement can work, but only if the cluster is tight. Wear and fatigue (cracks from repeated loading) often give a beta of about 2 to 4 (a rule of thumb; fatigue of ball bearings is often closer to 1.5).\n\nThe classic aviation study by Nowlan and Heap (United Airlines data, 1978) found pronounced wear-out in only about 6% of the parts. Do not copy that number; the lesson is that wear-out is rarer than people think.',
+          ],
+          why: [
+            'With early failures the fault sits at the start, in assembly or start-up, and replacing everything puts every part back into that risky phase. With random failures age does not change the chance, so a fixed interval does not help.',
+            'Wear lowers the strength with time, so parts fail around an age and you can replace at that age. Many parts show no such gradual decline, and then age points to nothing.',
+          ],
+          simpler: [
+            'Think of seedlings in a garden. The weak ones die early, and those that survive stand for years. Digging everything up after a week and replacing it puts the new plants in the same dangerous start. A plant that a storm blows over goes at any age.',
+            'Bananas in a fruit bowl turn brown around a certain age. You can plan on that, because ripening is gradual. But not everything works that way: an apple can get a bruise on any day, and age explains nothing.',
+          ],
+          ask: ['r1', 'c0', 'c1'],
+        },
+        {
+          id: 'trust',
+          title: 'How much data is enough',
+          teach: [
+            'What you meet in practice: a fit on four failures, or one fit on all failures of a gearbox. Below roughly 5 to 10 failures per failure mode, beta is very uncertain, and analysts disagree about how much data is enough.\n\nMixing failure modes is worse: early bearing failures plus late gear wear can come out as a beta around 1 that describes neither. The question that exposes a weak analysis: “On how many failures was this fitted, per failure mode, and are the units that did not fail included?”',
+          ],
+          why: [
+            'With few points a curve fits almost anywhere, so its shape says little. Two patterns mixed together also average out into a shape that looks like neither.',
+          ],
+          simpler: [
+            'Toss a coin only briefly and see heads more often, and you still know nothing about the coin; the real picture comes after many tosses. Throw different coins into a pile and the average describes none of them.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'The gearboxes',
+          example: {
+            kind: 'worked',
+            text: 'A distribution centre has 40 identical gear reducers on its conveyors (gearboxes that turn the high speed of the motor into the low speed of the belt). In three years 14 failed. A first Weibull fit on all 14 failures gave beta = 1.1, with the conclusion: “Random failures, so run them to failure.”\n\nThe reliability engineer reads the work orders and finds two kinds of failure: bearing failures, mostly within four months of an overhaul (a complete refurbishment), and gear-tooth wear on reducers older than six years. The 26 reducers that never failed had been left out.\n\nThe engineer splits the data per failure mode and adds the 26 as suspensions. The bearing failures now give a beta below 1, early failures, so the engineer looks at the overhaul itself: alignment, bearing fitting, lubricant and the start-up check. The tooth wear gives a beta above 1, wear-out, so oil analysis (testing the oil for metal particles) or planned replacement around the age where wear starts. One fit on mixed failure modes had hidden two solvable problems.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A distribution centre runs 40 identical conveyor gearboxes (boxes of gears that turn fast motor speed into slow belt speed). Over three years 14 failed. A first Weibull fit on all 14 failures gave beta = 1.1, and the conclusion: “Random failures, so run them to failure.”\n\nThe reliability engineer reads the work orders and finds two kinds of failure: bearing failures, mostly within four months of a rebuild (a full overhaul), and gear-tooth wear on units older than six years. The 26 gearboxes that never failed had been left out.\n\nShe splits the data per failure mode and adds the 26 as suspensions. The bearing failures now give a beta below 1, infant mortality, so she looks at the rebuild itself: alignment, bearing fitting, lubricant and the start-up check. The gear wear gives a beta above 1, wear-out, so oil analysis (testing the oil for metal particles) or planned replacement around the age where wear starts. One fit on mixed modes had hidden two fixable problems.',
-      },
       said: 'What engineers say: “Beta’s 0.8 on those seals. Change them more often and you just buy more early failures.”',
       recall: [
         {
-          q: 'A Weibull fit gives a characteristic life (eta) of 20,000 running hours. What percentage of units has failed by 20,000 hours, whatever the shape?',
+          q: 'A Weibull fit gives a characteristic life (eta) of 20,000 running hours. What percentage of the units has failed at 20,000 hours, whatever the shape?',
           number: 63.2,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Eta is the age at which a fixed share has failed, whatever beta: work out 1 minus 1/e.',
-          why: 'By definition, eta is the age at which 63.2% of the population has failed, for any beta: 1 − e to the power −1 = 0.632.',
+          hint: 'Eta is the age at which a fixed share of the units has failed, whatever beta is. The text names that share.',
+          why: 'By definition eta is the age at which 63.2% of the units have failed, at any beta.',
         },
         {
           q: 'A failure mode has beta = 3.5. What does that tell you?',
-          options: ['Failures are random, so fixed replacement intervals won’t help here', 'Most failures happen in the first weeks after the part is installed', 'Wear-out: failures cluster around an age, so planned replacement can work', 'The data set is too small to say anything useful about the pattern'],
+          options: [
+            'The failures are random, so fixed replacement intervals do not help here',
+            'Most failures come in the first weeks after the part is fitted',
+            'Wear-out: failures cluster around an age, so planned replacement can work',
+            'The dataset is too small to say anything sensible about the pattern',
+          ],
           answer: 'Wear-out: failures cluster around an age, so planned replacement can work',
-          why: 'A beta well above 1 means a rising failure rate with a fairly tight age cluster.',
+          why: 'A beta well above 1 means a rising failure rate with a fairly narrow age cluster.',
         },
         {
-          q: 'A fit on all compressor failures gives beta near 1, but the data mixes valve, seal and motor failures. What do you do?',
-          options: ['Accept it: the compressor simply fails at random', 'Fit a more complex distribution to the mixed data', 'Collect five more years of data before doing anything', 'Split the data per failure mode, fit each'],
-          answer: 'Split the data per failure mode, fit each',
-          why: 'Mixed failure modes blur into a misleading beta; each mode has its own pattern and its own task.',
+          q: 'A fit on all compressor failures gives beta around 1, but the data mix valve, seal and motor failures. What do you do?',
+          options: [
+            'Accept it: the compressor simply fails at random',
+            'Fit a more complex distribution to the mixed data',
+            'First collect five more years of data before doing anything',
+            'Split per failure mode and fit each one separately',
+          ],
+          answer: 'Split per failure mode and fit each one separately',
+          why: 'Mixed failure modes together give a misleading beta; each mode has its own pattern and its own task.',
         },
         {
           q: 'Why do you include suspensions (units that were removed or are still running without having failed) in the analysis?',
-          options: ['Without them the life estimate comes out too short', 'They lower the eta of the part', 'Otherwise the number of units in the CMMS does not match the analysis', 'They show which units are about to fail next'],
-          answer: 'Without them the life estimate comes out too short',
-          why: 'Ignoring units that survived counts only the failures, which biases the life estimate down.',
+          options: [
+            'Without suspensions the life comes out too short',
+            'They lower the eta of the part',
+            'Otherwise the number of units in the maintenance software does not match the analysis',
+            'They show which units will fail soon',
+          ],
+          answer: 'Without suspensions the life comes out too short',
+          why: 'If you ignore the units that survived, you count only failures and underestimate the life.',
+        },
+        {
+          q: 'After splitting failure data per failure mode, six and eight failures remain. What is a fair conclusion?',
+          options: [
+            'The betas are indicative; say how little data stands behind them',
+            'The betas are now accurate enough to base a fixed interval on',
+            'Splitting was a mistake: mixed data is more reliable',
+            'Without a hundred failures per failure mode a fit has no value',
+          ],
+          answer: 'The betas are indicative; say how little data stands behind them',
+          why: 'Splitting removes the mixing effect, but with so few failures the uncertainty stays large. A fair analyst reports beta with that caveat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these patterns in order from the lowest beta to the highest.',
+          kind: 'order',
+          items: ['Early failures', 'Random failures', 'Wear-out'],
+          why: 'Below 1 the failure rate falls with age (early failures), around 1 it stays level (random failures), and above 1 it rises (wear-out).',
+        },
+        {
+          q: 'Match each value of beta to the approach that suits it best.',
+          kind: 'match',
+          pairs: [
+            ['Beta of 0.7', 'Better assembly and start-up'],
+            ['Beta of 1.0', 'Condition monitoring or run on'],
+            ['Beta of 3.0', 'Planned replacement can work'],
+          ],
+          why: 'Below 1 the problem sits at the start, around 1 age does not help, and above 1 failures cluster around an age.',
         },
       ],
       situation: {
@@ -139,12 +378,30 @@ export default {
       },
       sayIt: 'Explain to a maintenance manager in 60 seconds what beta below, around and above 1 means for how you maintain a part.',
       terms: [
-        { term: 'Failure rate', def: 'The chance that a unit still running fails in the next hour or month; it can fall, stay flat or rise with age.' },
-        { term: 'Suspension', def: 'A unit that was removed for another reason or is still running without failing; it still counts as data.' },
-        { term: 'Characteristic life', def: 'Eta in a Weibull fit: the age by which 63.2% of the units have failed.' },
-        { term: 'Shape parameter', def: 'Beta in a Weibull fit: below 1 the failure rate falls with age, around 1 it stays flat, above 1 it rises.' },
-        { term: 'Infant mortality', def: 'Early failures caused by defects, installation or maintenance errors, with a falling failure rate (beta below 1).' },
-        { term: 'Wear-out', def: 'Failures that cluster around an age, with a rising failure rate (beta above 1); only here can fixed replacement help.' },
+        {
+          term: 'Failure rate',
+          def: 'The chance that a unit still running fails in the next hour or month; it can fall, stay flat or rise with age.',
+        },
+        {
+          term: 'Suspension',
+          def: 'A unit that was removed for another reason or is still running without failing; it still counts as data.',
+        },
+        {
+          term: 'Characteristic life',
+          def: 'Eta in a Weibull fit: the age by which 63.2% of the units have failed.',
+        },
+        {
+          term: 'Shape parameter',
+          def: 'Beta in a Weibull fit: below 1 the failure rate falls with age, around 1 it stays flat, above 1 it rises.',
+        },
+        {
+          term: 'Infant mortality',
+          def: 'Early failures caused by defects, installation or maintenance errors, with a falling failure rate (beta below 1).',
+        },
+        {
+          term: 'Wear-out',
+          def: 'Failures that cluster around an age, with a rising failure rate (beta above 1); only here can fixed replacement help.',
+        },
       ],
     },
     {
@@ -154,51 +411,162 @@ export default {
       pre: [
         {
           q: 'A gearbox bearing failed for the third time this year. Each time the technicians replaced the bearing and closed the work order as “bearing failed”. What is missing?',
-          options: ['A bigger bearing of a stronger, more costly type', 'A faster repair of the bearing at the next failure', 'A new supplier for the complete gearbox', 'An analysis of why the bearing keeps failing'],
+          options: [
+            'A bigger bearing of a stronger, more costly type',
+            'A faster repair of the bearing at the next failure',
+            'A new supplier for the complete gearbox',
+            'An analysis of why the bearing keeps failing',
+          ],
           answer: 'An analysis of why the bearing keeps failing',
           why: 'Replacing the part fixes the symptom. A repeat failure means the cause is still there, and only an analysis of why it fails will stop the fourth one.',
         },
       ],
-      teach: [
-        'Root cause failure analysis (RCFA) is a structured search for why an asset failed, aimed at stopping it happening again. Set triggers so you know when to do one: any safety event, any failure costing more than an agreed amount (say €10,000), any bottleneck stop over four hours, any repeat failure.\n\nWithout triggers, a site analyses everything shallowly or nothing at all. The module Engineering problem solving teaches the 5 whys and the fishbone; this lesson applies them to broken hardware.',
-        'Preserve the evidence: the failed part is your best witness. Before it reaches the scrap bin, photograph it in place, keep all the pieces, mark which way round they sat, take an oil sample and save the trend data and the control-system log.\n\nCleaning a fracture surface or throwing away the old bearing destroys the story. Many sites keep a quarantine bin in the workshop where failed parts wait, tagged, until the analysis is done.',
-        'Read the part. Fatigue leaves beach marks: curved lines on a smooth zone, and a rough final break. A single overload leaves a rough, grainy or twisted surface all over. Wear leaves polished or scored tracks; corrosion leaves pits and rust.\n\nBearings tell more. A spalling track off to one side points to misalignment. Fluting, a washboard pattern of grooves, points to electric current passing through the bearing, which is common on motors fed by a frequency inverter.',
-        'The PROACT method of Robert Latino names three levels of root. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not a person to blame.',
-        'Close the loop: every action gets an owner and a date, and after six to twelve months you check whether the failure came back.\n\nTypical failures: an RCFA form filled in after every breakdown as paperwork; analyses that stop at “operator error”; actions that only say “retrain”. Practitioners argue about numbers, but most agree that a few deep analyses beat many shallow ones. The sharp question: “Which latent root did we fix, and on how many similar assets?”',
+      parts: [
+        {
+          id: 'triggers',
+          title: 'When to analyse',
+          teach: [
+            'Root cause failure analysis (RCFA) is a structured search for why an asset failed, aimed at stopping it happening again. Set triggers so you know when to do one: any safety event, any failure costing more than an agreed amount (say €10,000), any stop of the bottleneck (the slowest step of the line) over four hours, any repeat failure.\n\nWithout triggers, a site analyses everything shallowly or nothing at all. Tools: the 5 whys (keep asking “why?” until you reach the cause) and the fishbone diagram (causes grouped by category).',
+          ],
+          why: [
+            'An analysis costs time and attention, and both are limited. Triggers agreed in advance point the effort at the failures where learning pays most, instead of at whatever happens to catch the eye.',
+          ],
+          simpler: [
+            'Think of checking expense claims. Nobody reviews every receipt. You agree that everything above a set amount, and any suspicious repeat, gets checked. That sends attention to where it matters and not to whatever happens to stand out.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'evidence',
+          title: 'Keeping the evidence',
+          teach: [
+            'Preserve the evidence: the failed part is your best witness. Before it reaches the scrap bin, photograph it in place, keep all the pieces, mark which way round they sat, take an oil sample and save the trend data and the control-system log.\n\nCleaning a fracture surface or throwing away the old bearing destroys the story. Many sites keep a quarantine bin in the workshop where failed parts wait, tagged, until the analysis is done.',
+          ],
+          why: [
+            'The fracture surface and its surroundings show how the part failed, but only while they stay untouched. Cleaning or discarding wipes those traces out, and what is left is hearsay.',
+          ],
+          simpler: [
+            'If a vase falls and you sweep up the pieces at once, you can no longer see how it broke. Leave everything where it lies and take photos, and the pieces tell the story themselves.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'read',
+          title: 'Reading the part',
+          teach: [
+            'Read the part. Fatigue leaves beach marks: curved lines on a smooth surface, and a rough final fracture. A single overload gives a rough, grainy or twisted surface over the whole fracture. Wear gives polished or grooved tracks; corrosion gives pits and rust.\n\nBearings tell more. A spalling track shifted to one side points to misalignment. Fluting, a washboard pattern of tiny grooves, points to electric current through the bearing, often on motors fed by a variable-speed drive.',
+          ],
+          why: [
+            'Each mechanism damages the metal in its own way. A crack that grows slowly polishes the surface, while a sudden break leaves a rough one. That is why you can read the surface to see what happened.',
+          ],
+          simpler: [
+            'On a beach, footprints show whether someone ran or strolled, and whether they carried something heavy. In the same way the fracture surface of a part tells what happened to it, once you know what to look for.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'levels',
+          title: 'Physical, human, latent',
+          teach: [
+            'The PROACT method of Robert Latino distinguishes three levels. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not someone to blame.',
+            'Close the loop: every action gets an owner and a date, and after six to twelve months you check whether the failure came back.\n\nTypical mistakes: an RCFA form after every failure, as paperwork; analyses that stop at “operator error”; actions that only say “retrain”. Teams differ on how many analyses to run, but most prefer a few deep ones to many shallow ones. The sharp question: “Which latent root have we fixed, and on how many similar assets?”',
+          ],
+          why: [
+            'Behind every action sits a system that made it possible or likely. Only when that system changes does the cause disappear for all similar assets and not just for this part.',
+            'An action without an owner and a date stays on the shelf, because nobody feels responsible. Only a check afterwards shows whether the cause is really gone or just out of sight.',
+          ],
+          simpler: [
+            'A houseplant hangs limp. Physical: the soil is bone dry. Human: nobody watered it. System: there is no schedule and no reminder, so the plant droops again at the next holiday. Watering alone does not fix it for good.',
+            'After a roof repair you wait for the next storm to see whether it still leaks. Without that check you only know that work was done, not that the problem is gone. That is why every agreement gets a name and a date.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The extruder gearbox',
+          example: {
+            kind: 'faded',
+            text: 'At a plastics plant, the bearing on the input shaft of the extruder gearbox (the box that turns the high motor speed into the low screw speed) has failed three times in ten months. Each failure stopped the extruder for 14 hours, at €1,500 of margin an hour: €63,000 in all.\n\nThe last bearing shows spalling in a band on one side of the outer ring. The motor was replaced by a contractor eleven months ago; the work order says “coupling refitted”, with no alignment report. The site has no laser alignment tool; contractors align shafts with a straightedge.',
+            ask: 'What are the physical, human and latent roots, and what do you do?',
+            reveal: 'Physical root: fatigue spalling from the extra load of misalignment. Human root: the coupling was fitted without precision alignment. Latent root: no alignment standard, no tool and no acceptance check for contractors.\n\nActions: laser-align the gearbox now and record the values; write an alignment standard with a tolerance, and make the alignment report a condition for closing a motor or coupling job; buy or rent a laser tool. Then check the other drives that the same contractor fitted, and look again in twelve months.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plastics plant’s extruder gearbox (the box that turns fast motor speed into slow screw speed) has lost its input-shaft bearing three times in ten months. Each failure stopped the extruder for 14 hours, at €1,500 of margin per hour.\n\nThe last bearing shows spalling in a band on one side of the outer ring. The motor was replaced eleven months ago by a contractor; the work order says “coupling refitted”, with no alignment record. The site has no laser alignment tool; contractors line shafts up with a straightedge.',
-        ask: 'What are the physical, human and latent roots, what have the failures cost so far, and what do you do?',
-        reveal: 'Physical root: fatigue spalling from the extra load of misalignment. Human root: the coupling was fitted without precision alignment. Latent root: no alignment standard, tool or acceptance check for contractors. Cost so far: 3 × 14 hours × €1,500 = €63,000 of lost margin.\n\nActions: laser-align the gearbox now and record the values; write an alignment standard with a tolerance, and make the alignment report a condition for closing any motor or coupling job; buy or rent a laser tool. Then check the other drives the same contractor fitted, and look again in twelve months.',
-      },
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the second failure of that pump this year, and nobody was hurt. By the trigger rules, what applies?',
-          options: ['An RCFA is due: a repeat failure is a trigger by itself', 'No RCFA: it costs less than €10,000', 'No RCFA: it did not stop a bottleneck for more than four hours', 'Wait for a third failure: the trigger needs three in a year'],
-          answer: 'An RCFA is due: a repeat failure is a trigger by itself',
-          why: 'The triggers are a safety event, a cost above the agreed amount, a bottleneck stop over four hours, or any repeat failure. Cost and stop time stay below the limits here, but a repeat failure triggers an RCFA by itself.',
+          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the second failure of that pump this year and nobody was hurt. What do the trigger rules say?',
+          options: [
+            'An RCFA is needed: a repeat failure is a trigger in itself',
+            'No RCFA: it costs less than €10,000',
+            'No RCFA: it did not stop a bottleneck for more than four hours',
+            'Wait for a third failure: the trigger asks for three in a year',
+          ],
+          answer: 'An RCFA is needed: a repeat failure is a trigger in itself',
+          why: 'The triggers are a safety event, cost above the agreed amount, a bottleneck stop of more than four hours, or any repeat failure. Cost and downtime stay under the line here, but a repeat failure is a trigger for an RCFA in itself.',
         },
         {
-          q: 'In PROACT terms, what kind of root is “the coupling was fitted without alignment”?',
-          options: ['A physical root: the mechanism itself', 'A human root: a decision or an action someone took', 'A latent root: the system behind it', 'No root, just a symptom'],
-          answer: 'A human root: a decision or an action someone took',
-          why: 'Fitting without alignment is an action someone took. The physical root is the fatigue it caused; the latent root is whatever let it happen, such as no standard or tool.',
+          q: 'A fitter fits a new seal but skips flushing the line first, and debris scores the seal. What kind of root is the skipped flush in PROACT terms?',
+          options: [
+            'A physical root: the failure mechanism itself',
+            'A human root: a decision or action by someone',
+            'A latent root: the system behind it that allowed it',
+            'Not a root but a symptom',
+          ],
+          answer: 'A human root: a decision or action by someone',
+          why: 'Skipping a step is an action by someone. The physical root is the scored seal; the latent root is what let it happen, such as no checklist or no time to flush.',
         },
         {
-          q: 'A motor fed by a frequency inverter has a bearing whose track shows a washboard pattern of fine grooves (fluting). What does that point to?',
-          options: ['Far too much grease packed into the bearing', 'Normal running-in of a new bearing', 'Electric current through the bearing', 'Water that got into the bearing’s lubricant'],
+          q: 'A motor on a variable-speed drive has a bearing whose raceway shows a washboard pattern of fine grooves (fluting). What does that point to?',
+          options: [
+            'Far too much grease pumped into the bearing',
+            'Normal running-in of a new bearing',
+            'Electric current through the bearing',
+            'Water that has got into the lubricant of the bearing',
+          ],
           answer: 'Electric current through the bearing',
-          why: 'Fluting comes from current discharging through the bearing; inverters make it more common. The fix is insulated bearings or a shaft grounding ring, not a new bearing alone.',
+          why: 'Fluting comes from current discharging through the bearing; variable-speed drives make that more likely. The fix is insulated bearings or a grounding ring on the shaft, not just a new bearing.',
         },
         {
-          q: 'Last year a plant did 48 root cause analyses. 30 of them ended with “operator error” as the root and “retrain” as the action. What percentage is that?',
-          number: 62.5,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the analyses that stopped at operator error by all analyses, then multiply by 100.',
-          why: '30 ÷ 48 = 0.625, so 62.5%: a sign that most analyses stopped before the latent root.',
+          q: 'Last year most analyses stopped at “operator error”, with “retrain” as the action. What does that say about those analyses?',
+          options: [
+            'They were thorough, because the operator is usually the final cause',
+            'They simply needed to be repeated more often',
+            'They mainly needed more evidence from the operator',
+            'They stopped before the latent root, so the system stayed as it was',
+          ],
+          answer: 'They stopped before the latent root, so the system stayed as it was',
+          why: 'A human root is a decision to understand. If the analysis stops there and only trains, the system that allowed the error stays and the failure comes back.',
+        },
+        {
+          q: 'After a failure the broken bearing still lies in the scrap bin next to the machine. The analysis starts tomorrow. What do you do now?',
+          options: [
+            'Clean the bearing so the fracture surface is easier to see',
+            'Keep it tagged and photographed, and secure the machine log',
+            'Throw the bearing away and fit a new one',
+            'Reading the work order is enough, as the bearing says little',
+          ],
+          answer: 'Keep it tagged and photographed, and secure the machine log',
+          why: 'The part is your best witness. Cleaning or discarding wipes the story out, so you keep it, record it and add the data.',
+        },
+        {
+          q: 'Put the steps of a root cause analysis in the order you do them.',
+          kind: 'order',
+          items: ['Preserve the evidence', 'Read the part', 'Name the physical, human and latent roots', 'Agree actions with an owner and a date'],
+          why: 'First you keep the evidence, then you read what the part tells you, then you name the three levels of cause, and finally every action gets an owner and a date.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each situation to the level of root.',
+          kind: 'match',
+          pairs: [
+            ['The lubricant film broke and metal wore metal', 'Physical root'],
+            ['The fitter topped up the grease by feel', 'Human root'],
+            ['There is no tool, and nobody checks the greasing round', 'Latent root'],
+          ],
+          why: 'The physical root is the mechanism, the human root is the action or decision, and the latent root is the system that made them possible.',
         },
       ],
       situation: {
@@ -213,11 +581,26 @@ export default {
       },
       sayIt: 'Explain to a maintenance supervisor in 60 seconds why “operator error” is not a root cause, using physical, human and latent roots.',
       terms: [
-        { term: 'Root cause failure analysis', def: 'A structured search for why an asset failed, aimed at stopping it happening again. Short: RCFA.' },
-        { term: 'Beach marks', def: 'Curved lines on the smooth part of a fatigue fracture, spreading from where the crack started; each marks a stage in its growth.' },
-        { term: 'Physical root', def: 'The physical mechanism of a failure, such as a fatigue crack at a keyway.' },
-        { term: 'Human root', def: 'The decision or action that set the failure going, such as fitting a coupling without aligning it.' },
-        { term: 'Latent root', def: 'The system behind a human root, such as a missing standard, tool or check, that lets the failure repeat elsewhere.' },
+        {
+          term: 'Root cause failure analysis',
+          def: 'A structured search for why an asset failed, aimed at stopping it happening again. Short: RCFA.',
+        },
+        {
+          term: 'Beach marks',
+          def: 'Curved lines on the smooth part of a fatigue fracture, spreading from where the crack started; each marks a stage in its growth.',
+        },
+        {
+          term: 'Physical root',
+          def: 'The physical mechanism of a failure, such as a fatigue crack at a keyway.',
+        },
+        {
+          term: 'Human root',
+          def: 'The decision or action that set the failure going, such as fitting a coupling without aligning it.',
+        },
+        {
+          term: 'Latent root',
+          def: 'The system behind a human root, such as a missing standard, tool or check, that lets the failure repeat elsewhere.',
+        },
       ],
     },
     {
@@ -227,51 +610,157 @@ export default {
       pre: [
         {
           q: 'A Weibull fit on six seal failures gives a shape (beta) of 2.4. How sure can you be that the seals wear out, with a failure rate that rises with age?',
-          options: ['Very sure, since 2.4 is already well above 1', 'Not very: with six failures, beta’s range is wide', 'No idea: six failures tell you nothing', 'Fully sure, if the fit’s R² comes out above 0.95'],
+          options: [
+            'Very sure, since 2.4 is already well above 1',
+            'Not very: with six failures, beta’s range is wide',
+            'No idea: six failures tell you nothing',
+            'Fully sure, if the fit’s R² comes out above 0.95',
+          ],
           answer: 'Not very: with six failures, beta’s range is wide',
           why: 'Six failures give a rough estimate. The confidence interval on beta can easily reach down towards 1, where failures are random, so wear-out is likely but not proven.',
         },
       ],
-      teach: [
-        'A Weibull plot starts with the failure ages sorted from short to long. Each failure gets a median rank, the best estimate of the share of units failed by that age. Bernard’s approximation: (i − 0.3) ÷ (n + 0.4), where i is the order number and n the sample size. With five failures, the first gets 0.7 ÷ 5.4 = 13%.\n\nOn Weibull paper the axes are scaled so a Weibull is a straight line. The slope is beta; the age where the line crosses 63.2% is eta.',
-        'Suspensions, units still running or removed without failing, change the ranks: they push the ranks of later failures down. Hand methods adjust the ranks (Johnson’s method); most software uses maximum likelihood estimation (MLE), which finds the beta and eta that make the observed data most likely.\n\nAbernethy’s New Weibull Handbook prefers rank regression for small samples and MLE when there are many suspensions. Analysts argue about it; ask which method was used.',
-        'For decisions, a B-life is often more useful than eta. The B10 life is the age by which 10% of units have failed: t = eta × (−ln 0.9)^(1/beta), and −ln 0.9 = 0.105. With eta 20,000 hours and beta 2: 20,000 × 0.105^0.5 ≈ 6,490 hours.\n\nBearing makers quote L10 life the same way. Use a B-life to set a replacement age or a warranty, not eta: by eta, almost two in three units have already gone.',
-        'Every fit has uncertainty, shown as a confidence interval: the range the true value probably lies in. With five failures, a fitted beta of 2 could plausibly be anywhere from about 1 to 4. Report beta with its interval.\n\nCurved plots warn you. Points bending at the start can mean a failure-free period at the beginning, handled with a three-parameter Weibull, or mixed failure modes. A dog-leg, two straight lines with a kink, means two modes. Fix the data before reaching for a fancier model.',
-        'Weibull describes the life of one part that is replaced by a new one. A whole machine that is repaired again and again is a repairable system: then look at whether the time between failures shrinks or grows over calendar time.\n\nA Crow-AMSAA plot draws cumulative failures against cumulative time on log-log axes: a slope below 1 means improving, above 1 getting worse. It answers “is our reliability programme working?”. The sharp question: “Is this a part life or a system trend, and what is the interval on beta?”',
+      parts: [
+        {
+          id: 'plot',
+          title: 'The Weibull plot',
+          teach: [
+            'A Weibull plot starts with the failure ages, sorted from short to long. Each failure gets a median rank: the best estimate of the share of units that had failed at that age. Software works it out; the first of five failures gets about 13%.\n\nOn Weibull paper the axes are scaled so that a Weibull is a straight line. The slope is beta; the age where the line crosses 63.2% is eta.',
+            'Suspensions, units that are still running or were removed without failing, change the ranks: they push the ranks of later failures down. Hand methods adjust the ranks (Johnson’s method); most software uses maximum likelihood (MLE), which looks for the beta and eta that make the observed data most probable.\n\nWith small samples analysts often choose rank regression, with lots of data MLE, a common rule of thumb. They argue about it; ask which method was used.',
+          ],
+          why: [
+            'A straight line is the easiest shape to judge. By scaling the axes the Weibull relation becomes such a line, and then you read the two numbers straight off the slope and a fixed crossing point.',
+            'A unit without a failure shows that life is at least that long, but not how long. The ranks and the fit allow for that, so the survivors do not drop out of the picture.',
+          ],
+          simpler: [
+            'Think of a drawing grid that is stretched on purpose so that a curved line comes out straight. You see the slope at a glance and read off where the line passes a fixed mark. That is how Weibull paper works for failures.',
+            'A tomato grower wants to know how long plants need to ripen. Plants that are still green belong in the data anyway: they show that ripening takes longer than their age so far. Software looks for the values under which everything you saw is most probable.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'blife',
+          title: 'The B life',
+          teach: [
+            'For decisions a B life is often more useful than eta. The B10 life is the age by which 10% of units have failed. With eta 20,000 hours and beta 2 it comes to about 6,500 hours, roughly a third of eta.\n\nBearing makers quote the L10 life in the same way. Use a B life for a replacement age or a warranty, not eta: at eta nearly two in three units are already gone.',
+          ],
+          why: [
+            'A warranty or replacement age has to protect the first failures, and those sit far before the average age. A percentile like B10 looks at that early part of the distribution.',
+          ],
+          simpler: [
+            'A watch maker offering a guarantee wants to know when the early complaints come, not when most of the watches have broken. The maker therefore looks at the early end of the life and sets the guarantee period there.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'interval',
+          title: 'Uncertainty and kinks',
+          teach: [
+            'Every fit has uncertainty, expressed as a confidence interval: the range in which the true value probably lies. With five failures a fitted beta of 2 may just as well lie somewhere between about 1 and 4. Report beta with its interval.\n\nCurved plots are a warning. Points that bend away at the start can point to a failure-free early period, with a three-parameter Weibull, or to mixed failure modes. A kink, two straight lines, means two failure modes. Fix the data before you reach for a more complicated model.',
+          ],
+          why: [
+            'With little data, every sample gives a slightly different picture. An interval shows how far the true value can reasonably differ. A kink means two groups, each with its own shape, are mixed together.',
+          ],
+          simpler: [
+            'An opinion poll among a small group gives a result with a large margin of error: the true result can lie far from it. That is why a margin goes with it. If the poll mixes very different groups, the average describes none of them.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'system',
+          title: 'Part or system',
+          teach: [
+            'Weibull describes the life of a single part that is replaced by a new one. A whole machine that is repaired again and again is a repairable system: then check whether the time between failures gets shorter or longer.\n\nA Crow-AMSAA plot draws cumulative failures against cumulative time on log-log axes: a slope below 1 means improving, above 1 getting worse. It answers “is our reliability programme working?”. The sharp question: “Is this a part life or a system trend, and what is the interval on beta?”',
+          ],
+          why: [
+            'A replaced part starts afresh, so its life tells all. A repairable system carries on, so the question is whether failures come more often or less often as time passes.',
+          ],
+          simpler: [
+            'With a central-heating boiler that keeps being repaired, you do not ask how long a component lasts. You ask whether the boiler needs an engineer more and more often or less and less often. That is a trend of the whole appliance.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The seals',
+          example: {
+            kind: 'faded',
+            text: 'Eight identical pumps at a water treatment works. The mechanical seals failed at 2,100, 3,400, 4,000, 5,200 and 6,300 running hours; three pumps are still on their first seal at 6,500 hours (suspensions).\n\nAn MLE fit gives beta of about 2.3 and eta of about 6,900 hours, with a 90% confidence interval on beta of roughly 1.2 to 4.1. The maintenance manager wants to replace every seal at 6,000 hours, “just under eta”.',
+            ask: 'Where is the B10 life roughly, how many seals fail before 6,000 hours, and is planned replacement justified?',
+            reveal: 'The B10 is around 2,600 hours: by then one seal in ten is already gone. At 6,000 hours about half of the seals have failed, so the planned swap comes too late for most. Replacing at 6,000 hours prevents little.\n\nThe interval on beta reaches down to 1.2, so wear-out is probable but not proven. Before deciding, split the failures per failure mode, check whether early failures came after an overhaul, and compare the cost of a planned swap with a leak check that catches a seal that starts to weep.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Eight identical pumps at a water treatment plant. The mechanical seals failed at 2,100, 3,400, 4,000, 5,200 and 6,300 running hours; three pumps are still running on their first seal at 6,500 hours (suspensions).\n\nAn MLE fit gives beta = 2.3 and eta = 6,900 hours, with a 90% confidence interval on beta of about 1.2 to 4.1. The maintenance lead wants to replace every seal at 6,000 hours, “just under eta”.',
-        ask: 'What is the B10 life, how many seals would fail before 6,000 hours, and is planned replacement justified?',
-        reveal: 'B10 = 6,900 × 0.105^(1/2.3) ≈ 2,600 hours: one seal in ten is gone by then. The chance of failing before 6,000 hours is 1 − e^(−(6,000 ÷ 6,900)^2.3) ≈ 52%, so half the seals would fail before the planned swap. Replacing at 6,000 hours prevents little.\n\nThe interval on beta reaches down to 1.2, so wear-out is likely but not proven. Before deciding, split the failures by mode, check whether early ones followed a rebuild, and compare the cost of a planned swap with a leak check that catches a seal starting to weep.',
-      },
       said: 'What engineers say: “Beta 2.3 on five failures? Show me the interval before you show me a replacement interval.”',
       recall: [
         {
-          q: 'The failure ages are sorted, given median ranks and plotted on Weibull paper as a straight line. What do you read off that line?',
-          options: ['Eta from the slope, beta from the age at 63.2%', 'Beta from the slope, eta from the age at 63.2%', 'Beta from the slope, the B10 life from the age at 63.2%', 'Beta from the first failure age, eta from the last'],
+          q: 'The failure ages are sorted, given median ranks and plotted as a straight line on Weibull paper. What do you read from that line?',
+          options: [
+            'Eta from the slope, beta from the age at 63.2%',
+            'Beta from the slope, eta from the age at 63.2%',
+            'Beta from the slope, the B10 life from the age at 63.2%',
+            'Beta from the first failure age, eta from the last',
+          ],
           answer: 'Beta from the slope, eta from the age at 63.2%',
-          why: 'On Weibull paper the slope of the line is beta, and the age where the line crosses 63.2% is eta. B10 is read at 10%.',
+          why: 'On Weibull paper the slope of the line is beta, and the age where the line crosses 63.2% is eta. You read B10 at 10%.',
         },
         {
-          q: 'A part has eta = 10,000 hours and beta = 1 (random failure). What is its B10 life, in hours?',
-          number: 1054,
-          tolerance: 10,
-          unit: 'hours',
-          hint: 'With beta 1 the exponent is 1: multiply eta by minus the natural logarithm of 0.9.',
-          why: '10,000 × (−ln 0.9) = 10,000 × 0.1054 ≈ 1,054 hours.',
+          q: 'A manufacturer sets the warranty on a pump. Why does a B10 life suit that better than eta?',
+          options: [
+            'Eta is too uncertain to use when data are few',
+            'At eta most units are gone already; B10 shows the first failures',
+            'A B life need not be fitted and is therefore cheaper',
+            'B10 usually falls later than eta and makes the warranty look better',
+          ],
+          answer: 'At eta most units are gone already; B10 shows the first failures',
+          why: 'A warranty has to cover the first failures. At eta most of the units have already failed, while B10 gives the age at which the first ones go.',
         },
         {
-          q: 'A Crow-AMSAA plot of a compressor fleet’s failures has a slope of 1.4. What does that tell you?',
-          options: ['Failures come ever faster: the fleet’s reliability is getting worse', 'One part in the compressors is slowly wearing out', 'The reliability programme is clearly working well by now', 'There are too few failures in the data to say anything yet'],
-          answer: 'Failures come ever faster: the fleet’s reliability is getting worse',
-          why: 'A slope above 1 means the failure intensity grows with time; below 1 it falls. It describes the whole repairable system, not one part’s life.',
+          q: 'A Crow-AMSAA plot of the failures of a compressor fleet has a slope of 1.4. What does that tell you?',
+          options: [
+            'Failures come faster and faster: the fleet is less reliable',
+            'One component in the compressors is wearing slowly',
+            'The reliability programme is clearly working by now',
+            'There are too few failures in the data to say anything yet',
+          ],
+          answer: 'Failures come faster and faster: the fleet is less reliable',
+          why: 'A slope above 1 means the failure intensity increases with time; below 1 it decreases. It describes the whole repairable system, not the life of one part.',
         },
         {
           q: 'A Weibull plot shows two straight lines with a clear kink between them. What do you do?',
-          options: ['Fit a three-parameter Weibull to the points', 'Accept the average slope as the beta', 'Collect another year of data before a fit', 'Split the data: two failure modes are mixed'],
+          options: [
+            'Fit a three-parameter Weibull to the points',
+            'Take the average slope as beta',
+            'First collect another year of data before fitting',
+            'Split the data: two failure modes are mixed',
+          ],
           answer: 'Split the data: two failure modes are mixed',
-          why: 'A dog-leg means two populations or two modes, each with its own beta; one fit through both describes neither.',
+          why: 'A kink means two populations or two failure modes, each with its own beta; one fit through both describes neither.',
+        },
+        {
+          q: 'Put the steps of a Weibull analysis on seals in the right order.',
+          kind: 'order',
+          items: [
+            'Collect failure ages and suspensions per failure mode',
+            'Fit beta and eta',
+            'Look at the confidence interval',
+            'Pick a B life for the decision',
+          ],
+          why: 'You start with good data per failure mode, fit the two numbers, see how uncertain they are, and only then use a B life for the decision.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Median rank', 'The estimated share of units that had failed at that age'],
+            ['Suspension', 'A unit still running or removed without a failure'],
+            ['Confidence interval', 'The range in which the true beta probably lies'],
+            ['Crow-AMSAA plot', 'The trend of failures of a repairable system'],
+          ],
+          why: 'Each term has its own step: the rank estimates the share failed, a suspension counts as data without a failure, the interval shows uncertainty and the Crow-AMSAA plot follows the trend of a system.',
         },
       ],
       situation: {
@@ -286,11 +775,26 @@ export default {
       },
       sayIt: 'Explain to a finance manager in 60 seconds why a Weibull result needs its confidence interval and its suspensions before it can drive a budget.',
       terms: [
-        { term: 'Median rank', def: 'The estimated share of units failed by the age of the i-th failure; Bernard: (i − 0.3) ÷ (n + 0.4).' },
-        { term: 'B10 life', def: 'The age by which 10% of units are expected to have failed.' },
-        { term: 'Confidence interval', def: 'The range within which the true value probably lies, given how much data you have.' },
-        { term: 'Repairable system', def: 'An asset that is repaired again and again rather than replaced, such as a whole compressor.' },
-        { term: 'Crow-AMSAA plot', def: 'Cumulative failures against cumulative time on log-log axes; a slope below 1 means improving, above 1 getting worse.' },
+        {
+          term: 'Median rank',
+          def: 'The estimated share of units failed by the age of the i-th failure; Bernard: (i − 0.3) ÷ (n + 0.4).',
+        },
+        {
+          term: 'B10 life',
+          def: 'The age by which 10% of units are expected to have failed.',
+        },
+        {
+          term: 'Confidence interval',
+          def: 'The range within which the true value probably lies, given how much data you have.',
+        },
+        {
+          term: 'Repairable system',
+          def: 'An asset that is repaired again and again rather than replaced, such as a whole compressor.',
+        },
+        {
+          term: 'Crow-AMSAA plot',
+          def: 'Cumulative failures against cumulative time on log-log axes; a slope below 1 means improving, above 1 getting worse.',
+        },
       ],
     },
     // Topic: FMEA and criticality
@@ -301,49 +805,164 @@ export default {
       pre: [
         {
           q: 'Which asset is most likely to rank as the most critical in a criticality analysis (a ranking of machines by how much their failure would hurt)?',
-          options: ['The machine with the most breakdowns in the past year', 'The oldest machine on the whole site, built in 1987', 'The most expensive machine on site to buy new', 'The bottleneck with no backup and no buffer behind it'],
+          options: [
+            'The machine with the most breakdowns in the past year',
+            'The oldest machine on the whole site, built in 1987',
+            'The most expensive machine on site to buy new',
+            'The bottleneck with no backup and no buffer behind it',
+          ],
           answer: 'The bottleneck with no backup and no buffer behind it',
           why: 'Criticality is about the consequence of failure. The bottleneck is the slowest step that sets the output of the line; with no backup and no buffer (stock that keeps the next step going), its failure stops the whole site.',
         },
       ],
-      teach: [
-        'A criticality analysis ranks assets by what happens when they fail, combined with how likely failure is. Criticality is that combination: how much the failure of this machine matters. Scored consequences are usually safety, environment, production, quality and cost.\n\nThe purpose is focus. The ranking decides which assets get RCM, condition monitoring, critical spares and the fastest response. A useful ranking puts a small share in the top class, often called A; 10 to 20% is a common rule of thumb.',
-        'Most sites use a risk matrix: a grid with consequence on one axis and likelihood on the other. Score the consequence per category from 1 to 5, the likelihood from 1 to 5, and multiply: consequence 5 and likelihood 2 give 10 out of 25.\n\nMany sites take the highest category score as the consequence rather than the sum, so three mild impacts never outrank one serious safety risk. Practices vary, and risk specialists argue about multiplying scores at all; ask how the site does it.',
-        'Production consequence depends on the process, not the machine. Ask three things. Is there redundancy: a backup or parallel unit that takes over? Is there a buffer, stock between two steps that keeps the next step running, and how long does it last? Is it the bottleneck, the slowest step that sets the output of the whole line?\n\nA mixer with four hours of buffer behind it is less critical than a filler with none. A ranking done from the asset list, without a process view, gets this wrong.',
-        'Redundancy is rarely complete. A common cause, such as one power feed or one cooling circuit for both units, can take out the backup at the same moment. And a standby that nobody tests may not start.\n\nTypical failures of the analysis: everyone scores their own machine as critical, a committee guesses scores without data, and the ranking is never updated after the line changes. Calibrate with an anchor asset: one machine everyone agrees is A and one clearly C, scored first, so the rest are judged against them.',
-        'The question that exposes a weak ranking: “If this failed tonight, what exactly happens, and how long until it hurts?” Then ask who owns the ranking and when it was last updated.\n\nA ranking only counts if it changes what people do. Class A assets get a spare check, a monitoring route and a response target; class C assets may run to failure. If A and C get the same preventive maintenance, the ranking was paperwork.',
+      parts: [
+        {
+          id: 'ranking',
+          title: 'What criticality is',
+          teach: [
+            'A criticality analysis ranks assets by what happens when they fail, combined with how likely failure is. Criticality is that combination: how much the failure of this machine matters. Scored consequences are usually safety, environment, production, quality and cost.\n\nThe purpose is focus. The ranking decides which assets get a detailed maintenance analysis, condition monitoring (measuring wear while the asset runs), critical spares and the fastest response. A useful ranking puts a small share in the top class, often called A; 10 to 20% is a common rule of thumb.',
+          ],
+          why: [
+            'Without a ranking every machine gets the same care, which spreads time and money too thin. Combining consequence and likelihood puts the few machines whose failure really hurts at the top.',
+          ],
+          simpler: [
+            'In the emergency department not everybody sees a doctor at once. The patient who could suffer the worst outcome goes ahead, even if someone else has waited longer. That sends scarce attention where it matters. A ranking of machines does the same.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'matrix',
+          title: 'The risk matrix',
+          teach: [
+            'Most sites use a risk matrix: a grid with consequence on one axis and likelihood on the other. Score the consequence per category from 1 to 5, the likelihood from 1 to 5, and multiply: consequence 5 and likelihood 2 give 10 out of 25.\n\nMany sites take the highest category score as the consequence, not the sum, so that three light effects never outrank one serious safety risk. Practice varies, and risk specialists debate whether you may multiply scores at all; ask how the site does it.',
+          ],
+          why: [
+            'Consequence and likelihood each say something different about risk, and multiplying puts them on one scale. Taking the highest score as the consequence stops many small effects from drowning out one big one.',
+          ],
+          simpler: [
+            'Think of the colour code of a weather warning. A shower is almost certain but harmless; a severe storm is rare but dangerous. The colour combines how likely and how bad, so you do not look at chance or damage alone.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'process',
+          title: 'The production consequence',
+          teach: [
+            'Production consequence depends on the process, not the machine. Ask three things. Is there redundancy: a backup or parallel unit that takes over? Is there a buffer, stock between two steps that keeps the next step running, and how long does it last? Is it the bottleneck, the slowest step that sets the output of the whole line?\n\nA mixer with four hours of buffer behind it is less critical than a filler with none. A ranking done from the asset list, without a process view, gets this wrong.',
+            'Redundancy is rarely complete. A common cause, such as one power feed or one cooling circuit for both units, can take out the backup at the same moment. And a standby that nobody tests may not start.\n\nTypical failures of the analysis: everyone scores their own machine as critical, a committee guesses scores without data, and the ranking is never updated after the line changes. Calibrate with an anchor asset: one machine everyone agrees is A and one clearly C, scored first, so the rest are judged against them.',
+          ],
+          why: [
+            'Whether a failure hits the output depends on what stands around it. A backup, stock after the step or a slower step absorbs the loss; without those safety nets the failure passes straight through.',
+            'A backup only helps if it can fail independently of the main unit, and shared parts and testing decide that. An anchor asset gives everyone the same reference point, so scores become comparable.',
+          ],
+          simpler: [
+            'A rain barrel behind the tap keeps the sprinkler going when the tap is shut for a moment. A spare connection can take over. Without either, the water stops the instant the tap stalls. What stands around it decides how bad an outage is.',
+            'Lamps plugged into the same power strip look like each other’s backup. When the strip fails they go out together. And a spare lamp you never switch on may not light when you need it.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'act',
+          title: 'Using the ranking',
+          teach: [
+            'The question that exposes a weak ranking: “If this failed tonight, what exactly happens, and how long until it hurts?” Then ask who owns the ranking and when it was last updated.\n\nA ranking only counts when it changes what people do. A assets get a spares check, a measurement round and a response time; C assets may run to failure. If A and C get the same preventive maintenance, the ranking was paperwork.',
+          ],
+          why: [
+            'A ranking that changes nothing costs time and delivers nothing. Only when the order decides who gets spares, measurements and fast help does it reach the maintenance work.',
+          ],
+          simpler: [
+            'Flu jabs go only to people for whom flu is dangerous. If everyone got the same care, the distinction would be pointless. A ranking should divide care the same way: the top gets extra, the bottom gets nothing special.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'case',
+          title: 'The soft-drink plant',
+          example: {
+            kind: 'worked',
+            text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nThe filler stays A: it is the bottleneck with no backup and stops the site. The parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nThe filler stays A: it is the bottleneck with no backup and stops the site. The two parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
-      },
       said: 'What engineers say: “If everything’s critical, nothing is. Which three machines stop the site?”',
       recall: [
         {
-          q: 'The filler loses €4,000 of margin per hour when it stops. It fails 3 times a year and each repair takes 6 hours. What is the expected downtime cost per year?',
+          q: 'The filler costs €4,000 of margin per hour when it stands still. Because of failures it stands still 18 hours a year on average. What is the expected downtime cost per year?',
           number: 72000,
           tolerance: 1000,
           unit: '€',
-          hint: 'Multiply the failures per year by the repair hours and by the margin lost per hour.',
-          why: '3 failures × 6 hours × €4,000 = €72,000 per year.',
+          hint: 'Multiply the hours of downtime per year by the lost margin per hour.',
+          why: '18 hours × €4,000 = €72,000 per year.',
         },
         {
-          q: 'Why do many sites take the highest consequence score rather than the sum across categories?',
-          options: ['So the scores are done faster, with less discussion', 'So mild impacts cannot outrank one serious safety risk', 'Because the risk matrix requires it', 'So that production scores count for more than safety ones'],
-          answer: 'So mild impacts cannot outrank one serious safety risk',
-          why: 'Summing lets many small scores beat one severe one; taking the maximum keeps the worst outcome in charge.',
+          q: 'Why do many sites take the highest consequence score and not the sum over the categories?',
+          options: [
+            'So the scores are finished sooner and cause less discussion',
+            'So light effects do not outrank one serious safety risk',
+            'Because the risk matrix prescribes it',
+            'So production scores weigh more than safety scores',
+          ],
+          answer: 'So light effects do not outrank one serious safety risk',
+          why: 'Adding lets many small scores beat one serious one; the maximum keeps the worst outcome in charge.',
         },
         {
-          q: 'Two identical machines run in parallel and one can carry full output. What happens to their production criticality?',
-          options: ['It doubles, because there are now two machines', 'It stays the same as for a single machine', 'It drops: one failure won’t stop output', 'It cannot be scored with a normal risk matrix'],
-          answer: 'It drops: one failure won’t stop output',
-          why: 'Redundancy lowers the consequence of a single failure, though a common cause can still take out both.',
+          q: 'Two identical machines run in parallel and one can carry the full output. What happens to their production criticality?',
+          options: [
+            'It doubles, as there are now two machines',
+            'It stays equal to that of one machine',
+            'It falls: one failure stops nothing',
+            'It cannot be scored with an ordinary risk matrix',
+          ],
+          answer: 'It falls: one failure stops nothing',
+          why: 'Redundancy lowers the consequence of one failure, although a common cause can hit them both.',
         },
         {
-          q: 'A workshop rates 60% of all assets as class A. What is the main problem?',
-          options: ['It no longer shows where to focus', 'There are too few class C assets for run-to-failure', 'The likelihood and consequence scores are too low', 'The site needs more maintenance staff'],
+          q: 'A workshop puts 75% of all assets in class A. What is the biggest problem?',
+          options: [
+            'It no longer shows where to focus',
+            'There are too few C assets for run-to-failure',
+            'The likelihood and consequence scores are too low',
+            'The site needs more technicians',
+          ],
           answer: 'It no longer shows where to focus',
-          why: 'A ranking only works if it separates; with 60% on top it cannot steer effort.',
+          why: 'A ranking works only if it separates things; with 75% at the top it steers nothing.',
+        },
+        {
+          q: 'What changes for class A assets when the ranking is really used? Select all that apply.',
+          kind: 'all',
+          options: [
+            'They run to failure',
+            'They get a check on spare parts',
+            'They get a fixed measurement round',
+            'They get a fast response time when they fail',
+          ],
+          answers: ['They get a check on spare parts', 'They get a fixed measurement round', 'They get a fast response time when they fail'],
+          why: 'A assets get a spares check, a measurement round and a response time. Running to failure belongs to C assets.',
+        },
+        {
+          q: 'A ranking calls a compressor “critical”, with no explanation. Which question shows whether that is right?',
+          options: [
+            'How old is the compressor, and when was it bought?',
+            'What happens if it fails tonight, and how long until it hurts?',
+            'How much does a new compressor of this type cost?',
+            'Which department asked for the compressor?',
+          ],
+          answer: 'What happens if it fails tonight, and how long until it hurts?',
+          why: 'Criticality is about the consequence of failure. The question about tonight forces an answer about backup, buffer and bottleneck, instead of age or price.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Redundancy', 'A backup or parallel unit that takes over'],
+            ['Buffer', 'Stock between two steps that keeps the next one running'],
+            ['Bottleneck', 'The slowest step, which sets the output of the line'],
+            ['Anchor asset', 'A machine everyone agrees on, scored first'],
+          ],
+          why: 'Each term protects against a different part of the production consequence, and the anchor asset gives the scores a shared reference point.',
         },
       ],
       situation: {
@@ -358,12 +977,30 @@ export default {
       },
       sayIt: 'Explain to a maintenance team in 60 seconds why a criticality ranking with 60% class A is useless.',
       terms: [
-        { term: 'Criticality', def: 'How much the failure of an asset matters: consequence combined with likelihood.' },
-        { term: 'Risk matrix', def: 'Grid that scores consequence against likelihood, usually 1 to 5 each, to rank risks.' },
-        { term: 'Redundancy', def: 'A backup or parallel unit that takes over when one fails, lowering the consequence.' },
-        { term: 'Buffer', def: 'A small stock of parts between two steps, so one step can keep going when the other stops.' },
-        { term: 'Bottleneck', def: 'The slowest step, which sets the output of the whole line. Also called the constraint.' },
-        { term: 'Anchor asset', def: 'An asset everyone agrees on, scored first, so the other scores are calibrated against it.' },
+        {
+          term: 'Criticality',
+          def: 'How much the failure of an asset matters: consequence combined with likelihood.',
+        },
+        {
+          term: 'Risk matrix',
+          def: 'Grid that scores consequence against likelihood, usually 1 to 5 each, to rank risks.',
+        },
+        {
+          term: 'Redundancy',
+          def: 'A backup or parallel unit that takes over when one fails, lowering the consequence.',
+        },
+        {
+          term: 'Buffer',
+          def: 'A small stock of parts between two steps, so one step can keep going when the other stops.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'The slowest step, which sets the output of the whole line. Also called the constraint.',
+        },
+        {
+          term: 'Anchor asset',
+          def: 'An asset everyone agrees on, scored first, so the other scores are calibrated against it.',
+        },
       ],
     },
     {
@@ -373,49 +1010,171 @@ export default {
       pre: [
         {
           q: 'In an equipment FMEA, a table of how each part of a machine can fail and what happens then, the team writes “motor fails” as the only line for a conveyor drive. What is wrong with it?',
-          options: ['Nothing: the failure mode is there and the cause comes later', 'Motors belong in a process FMEA, not in an equipment FMEA', 'It names no part, mechanism or cause, so no task follows', 'It should get its scores before it is written down'],
+          options: [
+            'Nothing: the failure mode is there and the cause comes later',
+            'Motors belong in a process FMEA, not in an equipment FMEA',
+            'It names no part, mechanism or cause, so no task follows',
+            'It should get its scores before it is written down',
+          ],
           answer: 'It names no part, mechanism or cause, so no task follows',
           why: '“Motor fails” could be a bearing, a winding, a terminal box or a fan. Each has its own cause and its own task, so the line must be split until a task can follow from it.',
         },
       ],
-      teach: [
-        'An equipment FMEA (failure mode and effects analysis) breaks an asset into its parts or functions and lists, for each, the failure modes, their effects, their causes and the current controls. An FMECA adds a criticality rating per failure mode, so the team sees which modes matter most.\n\nIEC 60812 (2018) is the international standard for FMEA and FMECA. An equipment FMEA is the core of RCM. The module Quality basics teaches the process and design FMEA used before a product launch.',
-        'The columns: item or function, failure mode, failure effect, failure cause, how it is detected and the current task. Write the failure effect as a story an operator recognises: “line stops within two minutes, alarm on the screen, 40 bottles on the floor.”\n\nSplit the effect into local (what happens at the part) and end effect (what happens to the line, safety and environment). The effect sets the consequence; the failure cause sets the likelihood and points to the task.',
-        'Scoring varies. Many plants score severity, occurrence and detection from 1 to 10 and multiply them into an RPN, the risk priority number. The automotive AIAG-VDA handbook (2019) replaced the RPN with Action Priority, which weighs severity first.\n\nFor equipment, many sites score the consequence and likelihood on their own criticality matrix instead, so the FMECA and the asset ranking speak the same language. Whatever the method, check that a high-severity mode never hides behind a low total.',
-        'Choose the right level of detail. Too coarse, “machine fails”, gives no task; too fine, every bolt, gives 2,000 lines that nobody reads. A common rule: go down to the maintainable item, the level at which you would plan a task or stock a spare part.\n\nA centrifugal pump typically ends up with a few dozen failure modes. Use the failure history, the technicians’ experience and the maker’s data; a template from another site is a starting point, not an answer.',
-        'Typical failures: the FMEA is written once for commissioning and filed; it is copied for a different operating context; nobody from maintenance or operations was in the room; causes say “wear” without saying what wears and why.\n\nA living FMECA is updated after every significant failure that was not in it. The sharp question: “Which line in this FMECA led to which task in the maintenance plan, and which of last year’s failures are not in it?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'FMEA and FMECA',
+          teach: [
+            'An equipment FMEA (failure mode and effects analysis) breaks an asset into parts or functions and lists, for each part, the failure modes, their effects, causes and current controls. An FMECA adds a criticality score per failure mode, so the team sees which failure modes weigh most.\n\nIEC 60812 (2018) is the international standard for FMEA and FMECA. An equipment FMEA is the core of RCM (reliability-centred maintenance). A process or design FMEA looks at a product or method before launch; this lesson is about installations that already run.',
+          ],
+          why: [
+            'A table makes you look at how each part can fail, instead of talking about the machine in general. The criticality score sorts that list by what weighs most.',
+          ],
+          simpler: [
+            'Before a camping trip you go through each item and ask what could go wrong: the tent leaks, the stove will not light. For each you note what it means and how you would notice. Then you see which items could really spoil the trip.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'columns',
+          title: 'The columns',
+          teach: [
+            'The columns: item or function, failure mode, failure effect, failure cause, how you detect it and the current task. Write the failure effect as a story an operator recognises: “line stops within two minutes, alarm on the screen, 40 bottles on the floor.”\n\nSplit the effect into local (what happens at the part) and end effect (what happens to the line, safety and environment). The effect sets the consequence; the failure cause sets the likelihood and points to the task.',
+          ],
+          why: [
+            'Each column answers a different question: what fails, what do you notice, why, and what do you do about it. An effect written as a recognisable story makes it clear to operators and managers at once how bad it is.',
+          ],
+          simpler: [
+            'Someone reporting a leak does not say “pipe defective” but: water is coming out of the wall near the bathroom and the ceiling below is getting wet. A story like that shows at once how serious it is and where to look.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'scoring',
+          title: 'Scoring',
+          teach: [
+            'Scoring varies. Many plants score severity, occurrence and detection from 1 to 10 and multiply them into an RPN, the risk priority number. The AIAG-VDA automotive handbook (2019) replaced the RPN with Action Priority, which looks at severity first.\n\nFor installations many sites prefer to score consequence and likelihood on their own criticality matrix, so the FMECA and the asset ranking speak the same language. Whatever the method, check that a high-severity mode never hides behind a low total.',
+          ],
+          why: [
+            'A score takes the argument out of what feels important. Multiplying can hide a severe but rare failure mode behind a low product, which is why newer methods look at severity first.',
+          ],
+          simpler: [
+            'The yearly average temperature sounds safe, but a night of hard frost can kill the whole blossom. That is why you look at the worst moment separately and not only at the total.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'depth',
+          title: 'Level of detail and upkeep',
+          teach: [
+            'Pick the right level of detail. Too coarse, “machine defective”, gives no task; too fine, every bolt, gives 2,000 lines nobody reads. Go down to the maintainable item, where you would plan a task or stock a spare.\n\nA centrifugal pump usually ends up with a few dozen failure modes. Not every one needs a task: a cheap, safe failure may run on, if recorded. Use the failure history, the technicians’ experience and the maker’s data; a template from another site is a start, not an answer.',
+            'Typical failures: the FMEA is written once before commissioning and then shelved; it is copied for a different operating context; nobody from maintenance or production was in the room; the cause says “wear” without saying what wears and why.\n\nA living FMECA is updated after every significant failure that was not in it. The sharp question: “Which line in this FMECA led to which task in the maintenance plan, and which of last year’s failures are not in it?”',
+          ],
+          why: [
+            'You plan a task on a part you can replace or check. Look coarser and there is no task; look finer and the list drowns in lines that change nothing.',
+            'Installations and use change, and unexpected failures show what the model missed. An FMECA that is never updated describes a machine that no longer exists.',
+          ],
+          simpler: [
+            'On a world map you cannot find the station, and on a map showing every stone you cannot see the route. Pick the scale on which you can still decide where to turn.',
+            'An old phone book still lists people who have moved and misses all the new ones. Only if you add each new number does it stay usable.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The vacuum pump',
+          example: {
+            kind: 'worked',
+            text: 'A packaging line uses a rotary vane vacuum pump to hold film in place. The team writes three FMECA lines and scores each on the site’s 1-to-5 matrix, consequence × likelihood.\n\nVanes wear: the vacuum drops slowly, the line slows; consequence 3, likelihood 4 (about every 18 months): score 12. Task: read the vacuum monthly, change vanes at the agreed limit.\n\nExhaust filter clogs: the pump overheats and fails within hours; consequence 4, likelihood 5: score 20. Task: a €150 pressure gauge across the filter and a weekly check.\n\nMotor bearing seizes: sudden stop; consequence 5, likelihood 2: score 10. Task: add to the vibration round.\n\nThe filter gets the first action; it had no task at all.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging line uses a rotary vane vacuum pump to hold film. The team writes three FMECA lines and scores each on the site’s 1-to-5 matrix, consequence × likelihood.\n\nVanes wear: vacuum drops slowly, the line slows down; consequence 3, likelihood 4 (about every 18 months): score 12. Task: monthly vacuum reading, change vanes at the agreed limit.\n\nExhaust filter clogs: the pump overheats and trips within hours; consequence 4, likelihood 5: score 20. Task: a €150 pressure gauge across the filter and a weekly check.\n\nMotor bearing seizes: sudden stop; consequence 5, likelihood 2: score 10. Task: on the vibration route.\n\nThe filter gets the first action; it had no task at all before.',
-      },
       said: 'What engineers say: “If the cause column just says ‘wear’, we haven’t finished. Wear of what, from what?”',
       recall: [
         {
-          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the mode is easy to catch. The team adds a sensor that catches one failure mode early. What happens to that line?',
-          options: ['The RPN falls, because the severity score falls with it', 'The RPN falls through the detection score; severity stays', 'The RPN stays, as a sensor changes the cause, not the score', 'The RPN rises, since the sensor adds one more part that can fail'],
-          answer: 'The RPN falls through the detection score; severity stays',
-          why: 'A sensor makes the mode easier to detect, so the detection score drops and the RPN with it. What the failure does when it happens, the severity, does not change.',
+          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the failure mode is easy to catch. The team fits a sensor that catches one failure mode early. What happens to that line?',
+          options: [
+            'The RPN falls, because the severity score of the failure mode falls too',
+            'The RPN falls through the detection score; severity stays the same',
+            'The RPN stays the same, because a sensor changes the cause, not the score',
+            'The RPN rises, because the sensor adds a part that can fail',
+          ],
+          answer: 'The RPN falls through the detection score; severity stays the same',
+          why: 'A sensor makes the failure mode easier to detect, so the detection score falls and the RPN with it. What the failure does when it happens, the severity, does not change.',
         },
         {
           q: 'What does an FMECA add to an FMEA?',
-          options: ['A criticality rating for each failure mode', 'A cost estimate per repair of the asset', 'A list of all spare parts for the asset', 'A weekly schedule for the maintenance team'],
-          answer: 'A criticality rating for each failure mode',
-          why: 'The C stands for criticality: each mode is rated so the team can rank them and spend effort where it matters.',
+          options: [
+            'A criticality score for each failure mode',
+            'A cost estimate per repair of the asset',
+            'A list of all the spare parts of the asset',
+            'A weekly schedule for the technicians',
+          ],
+          answer: 'A criticality score for each failure mode',
+          why: 'The C stands for criticality: each failure mode gets a score, so the team can rank them and put effort where it counts.',
         },
         {
-          q: 'How far down should an equipment FMEA break an asset into parts?',
-          options: ['To the individual bolt, washer and seal on the asset', 'To the machine as a whole, to keep it short', 'To the parts that failed last year', 'To where you would plan a task or stock a part'],
-          answer: 'To where you would plan a task or stock a part',
-          why: 'That level, the maintainable item, is where a failure mode can be linked to a task or a spare; finer is noise, coarser gives no task.',
+          q: 'How far down should an equipment FMEA break an asset?',
+          options: [
+            'To the single bolt, ring and seal on the asset',
+            'To the machine as a whole, to keep it short',
+            'To the parts that failed last year',
+            'To where you plan a task or stock a spare',
+          ],
+          answer: 'To where you plan a task or stock a spare',
+          why: 'At that level, the maintainable item, you can tie a failure mode to a task or a spare part; finer is noise, coarser gives no task.',
         },
         {
-          q: 'A pump FMECA lists 32 failure modes, and 8 of them have a task in the maintenance plan. What percentage of the modes has a task?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the modes that have a task by all the modes listed, then multiply by 100.',
-          why: '8 ÷ 32 = 0.25, so 25%. That is not wrong in itself: some modes rightly run to failure, but each should be a decision.',
+          q: 'A pump FMECA lists 32 failure modes, and only a small share of them has a task in the maintenance plan. What is a good reaction?',
+          options: [
+            'Write a preventive task for the whole list, then nothing is unmanaged',
+            'Choose per failure mode and record it: some may run to failure',
+            'Delete the empty lines, as lines without a task do not belong in an FMECA',
+            'Wait for failures and add tasks afterwards',
+          ],
+          answer: 'Choose per failure mode and record it: some may run to failure',
+          why: 'Not every failure mode deserves a task, since some are cheap and safe enough to run. But the difference should be a deliberate, recorded choice.',
+        },
+        {
+          q: 'Match each FMECA column to what it holds.',
+          kind: 'match',
+          pairs: [
+            ['Failure mode', 'How the part fails'],
+            ['Failure effect', 'What happens to the line, safety and environment'],
+            ['Failure cause', 'Why it happens, which points to the task'],
+          ],
+          why: 'The failure mode describes what fails, the effect sets the consequence, and the cause sets the likelihood and points to the task.',
+        },
+        {
+          q: 'Why do many sites score an equipment FMECA on their own criticality matrix?',
+          options: [
+            'So the FMECA and the asset ranking speak the same language',
+            'Because IEC 60812 prescribes that matrix',
+            'Because a matrix is more accurate than an RPN',
+            'So the scores come out equal on the machines',
+          ],
+          answer: 'So the FMECA and the asset ranking speak the same language',
+          why: 'With the same scores you can lay FMECA lines next to the asset ranking. The standard leaves the method open.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which of these are common mistakes with an FMEA? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The FMEA is updated after a significant failure',
+            'The FMEA was copied for a different operating context',
+            'Nobody from maintenance or production was in the room',
+            'The cause says “wear” without saying what wears',
+            'The lines go down to the maintainable item',
+          ],
+          answers: [
+            'The FMEA was copied for a different operating context',
+            'Nobody from maintenance or production was in the room',
+            'The cause says “wear” without saying what wears',
+          ],
+          why: 'Copying for another context, leaving out people from the floor and a vague cause are typical mistakes. Updating after a failure and going down to the maintainable item are good practice.',
         },
       ],
       situation: {
@@ -430,12 +1189,30 @@ export default {
       },
       sayIt: 'Explain to an asset manager in 60 seconds what an equipment FMECA is and how it connects to the maintenance plan.',
       terms: [
-        { term: 'Equipment FMEA', def: 'A table per asset of each part’s failure modes, effects, causes and current controls.' },
-        { term: 'FMECA', def: 'An FMEA with a criticality rating per failure mode, so the modes can be ranked.' },
-        { term: 'Failure effect', def: 'What happens when a failure mode occurs, at the part itself and for the line, safety and environment.' },
-        { term: 'Failure cause', def: 'Why a failure mode occurs, such as too little grease or a misaligned shaft; it points to the task.' },
-        { term: 'Maintainable item', def: 'The level of an asset at which you would plan a task or stock a spare part.' },
-        { term: 'IEC 60812', def: 'The international standard for FMEA and FMECA (2018 edition).' },
+        {
+          term: 'Equipment FMEA',
+          def: 'A table per asset of each part’s failure modes, effects, causes and current controls.',
+        },
+        {
+          term: 'FMECA',
+          def: 'An FMEA with a criticality rating per failure mode, so the modes can be ranked.',
+        },
+        {
+          term: 'Failure effect',
+          def: 'What happens when a failure mode occurs, at the part itself and for the line, safety and environment.',
+        },
+        {
+          term: 'Failure cause',
+          def: 'Why a failure mode occurs, such as too little grease or a misaligned shaft; it points to the task.',
+        },
+        {
+          term: 'Maintainable item',
+          def: 'The level of an asset at which you would plan a task or stock a spare part.',
+        },
+        {
+          term: 'IEC 60812',
+          def: 'The international standard for FMEA and FMECA (2018 edition).',
+        },
       ],
     },
     {
@@ -450,46 +1227,163 @@ export default {
           why: 'Both are down at the same time only 5% × 5% = 0.25% of the time, so at least one runs 99.75% of the time, if nothing knocks out both at once. The 90.25% is the chance that both run.',
         },
       ],
-      teach: [
-        'Engineers draw a system as a reliability block diagram: boxes in series where every part is needed, side by side where one can take over. In a series system the availabilities multiply: three machines in a line, each 95% available, give 0.95³ = 85.7%.\n\nThat is why long lines without buffers lose so much time; the module Capacity and flow shows how buffers decouple them. Every extra box in series makes the whole less available than its weakest part.',
-        'Parallel redundancy: two units where one is enough, written 1-out-of-2. The system is down only when both are down: availability = 1 − (1 − A)². Two pumps at 95% give 1 − 0.05² = 99.75%. More general is k-out-of-n: three of four rectifiers needed, for example.\n\nGrid operators design to N-1: the grid keeps supplying when any single component fails. In Dutch networks it applies mainly to the higher voltage levels; the module Grid planning and the transition covers where.',
-        'A standby unit sits idle and must start on demand, so its failure is hidden until it is needed. If it fails at random and you test it every T, its average unavailability is about T ÷ (2 × MTBF). A standby with an MTBF of 10 years, tested every 6 months: 0.5 ÷ 20 = 2.5%.\n\nThat is the same relation behind the failure-finding interval in the RCM lesson. Testing more often lowers it, but every test wears the equipment and can leave a valve or setting wrong.',
-        'A common-cause failure is one event that takes out both units: a shared power feed, one cooling circuit, the same technician making the same mistake on both pumps on the same day, a flood in the pump pit.\n\nThe beta factor model says a share beta of a unit’s failures hit all redundant units at once. IEC 61508-6 gives values from about 1% to 10%. Even 5% matters: two pumps at 95% then reach about 99.5%, not 99.75%, because common causes roughly double the downtime.',
-        'In practice: stagger the maintenance of redundant units over different days and different people, give them separate power feeds and cable routes, and test the standby the way it will be called, by automatic start on a pressure drop, not by a manual start button.\n\nA standby that only ever starts by hand proves little. The sharp question: “What single event takes out both, and when did we last prove that the standby starts on its own?”',
+      parts: [
+        {
+          id: 'series',
+          title: 'In series',
+          teach: [
+            'Engineers draw a system as a reliability block diagram: blocks in series where every part is needed, side by side where one can take over. In a series system the availabilities multiply: three machines in a row, each 95% available, together manage only about 86%.\n\nThat is why long lines without buffers lose so much time: a buffer (stock between two steps) decouples them. Every extra block in series makes the whole less available than its weakest part.',
+          ],
+          why: [
+            'In series each part has its own chance of standing still, and one stopped part stops everything. All the downtime counts, which is why the whole always sits below the weakest part.',
+          ],
+          simpler: [
+            'A string of fairy lights with the bulbs in a row goes dark completely as soon as something in the row fails. The more bulbs, the greater the chance that the string fails somewhere. The string is therefore less dependable than its weakest bulb.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'parallel',
+          title: 'Parallel and N-1',
+          teach: [
+            'Parallel redundancy: units of which fewer than all are needed, such as two pumps of which one is enough (1-out-of-2). The system stands still only when all of them do. Two pumps of 95% are together 99.75% available, because they are both down at the same time only 5% of 5% of the time. More general is k-out-of-n: for example three of four rectifiers needed.\n\nGrid operators design to N-1: the grid keeps supplying if any one component fails. In Dutch grids that applies mainly at the higher voltage levels.',
+          ],
+          why: [
+            'With parallel units all of them must be down at once to stop the system. That chance is much smaller than the chance that one unit is down, so availability rises considerably.',
+          ],
+          simpler: [
+            'If the lift is out of order you take the stairs. Only when lift and stairs are blocked at the same moment can you not get up. That chance is far smaller than the chance of the lift alone being broken. An alternative route makes the whole far more dependable.',
+          ],
+          ask: ['r3', 'r4', 'c0'],
+        },
+        {
+          id: 'standby',
+          title: 'The standby unit',
+          teach: [
+            'A standby unit stands idle and must start when needed, so its failure stays hidden until that moment. If it fails at random, it sits defective for half of the test interval on average without anyone knowing. A standby with an MTBF (mean time between failures) of 10 years, tested every six months, is then unavailable about 2.5% of the time.\n\nTesting more often lowers that in proportion, but every test stresses the installation and can leave a valve or setting wrong.',
+          ],
+          why: [
+            'A standby stands idle, so if it breaks nobody notices until it has to start. The longer between two tests, the longer a defective standby stays unnoticed.',
+          ],
+          simpler: [
+            'A smoke alarm in the hallway does nothing for months, until the day it is needed. You only know the battery is flat if you test it. The longer you wait to test, the longer it can sit dead without anyone knowing.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'common',
+          title: 'Shared causes',
+          teach: [
+            'A common-cause failure is one event that takes out both units: a shared power supply, one cooling circuit, the same technician making the same mistake on both pumps on the same day, a flooded pump pit.\n\nThe beta factor model says a share beta of a unit’s failures hit all redundant units at once. Even 5% counts: two pumps of 95% then manage about 99.5% instead of 99.75%, because common causes roughly double the downtime.',
+            'In practice: spread the maintenance of redundant units over different days and different people, give them separate supplies and cable routes, and test the standby the way it must work later, with an automatic start on pressure drop, not with a start button.\n\nA standby that only ever starts by hand proves little. The sharp question: “Which single event takes them both out, and when did we last prove that the standby starts by itself?”',
+          ],
+          why: [
+            'Redundancy counts on independent failures. A shared cause breaks that assumption, because one event brings down all the units at once. That share of the failures then acts as one block and keeps the availability low.',
+            'A standby that was never tested under real conditions is an assumption. Spreading maintenance and supplies removes shared causes, and a real test proves that the standby starts by itself.',
+          ],
+          simpler: [
+            'If you carry all your eggs in the same basket, you lose them together when it drops, however strong each egg is. Spread them over several baskets and carry those in different ways, and a single fall does not take everything.',
+            'In an evacuation drill you really walk out of the exit, instead of just checking that the sign hangs on the wall. That is how you find out whether the route works as intended, and not only whether it exists on paper.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'Two pumps on one MCC',
+          example: {
+            kind: 'faded',
+            text: 'The cooling-water system of a chemical plant has two pumps, each 98% available; one is enough. Both are fed from one motor control centre (MCC: the cabinet with the motor starters), which is 99.5% available.\n\nThe site’s safety report claims 99.96% availability for the cooling, based on the two pumps alone. Last year both pumps were serviced by the same contractor on the same Saturday.',
+            ask: 'What is the real availability, what drives it mainly, and what would you change?',
+            reveal: 'The pumps alone do reach 99.96%. With the MCC in series ahead of them the cooling drops to about 99.46%. The unavailability is about 0.54%, more than thirteen times the 0.04% in the report, and almost all of it is that one MCC.\n\nChanges: feed the second pump from a separate MCC or a separate busbar section; test the automatic start of the standby pump; service the two pumps on different days, with a check after each job. Then look for other shared parts, such as one suction line or one cooling-tower basin.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A chemical plant’s cooling-water system has two pumps, each available 98% of the time; one is enough. Both are fed from one motor control centre (MCC: the cabinet with the motor starters), which is available 99.5% of the time.\n\nThe site’s safety report claims 99.96% availability for cooling, from the two pumps alone. Last year both pumps were serviced by the same contractor on the same Saturday.',
-        ask: 'What is the real availability, what dominates it, and what would you change?',
-        reveal: 'Pumps in parallel: 1 − 0.02² = 99.96%. In series with the MCC: 0.9996 × 0.995 ≈ 99.46%. The unavailability is about 0.54%, more than thirteen times the 0.04% in the report, and almost all of it is the single MCC.\n\nChanges: feed the second pump from a separate MCC or busbar section; test the automatic start of the standby pump; service the two pumps on different days with a check after each. Then look for other shared items, such as one suction line or one cooling tower basin.',
-      },
       said: 'What engineers say: “Two pumps on one MCC isn’t redundancy, it’s one failure waiting to look like two.”',
       recall: [
         {
-          q: 'A filling line has four stations in series, each available 97% of the time, with no buffers between them. What is the availability of the line, in %?',
-          number: 88.5,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'In series every station is needed, so multiply the four availabilities.',
-          why: '0.97 × 0.97 × 0.97 × 0.97 = 0.885, so about 88.5%.',
+          q: 'A filling line has four stations in a row, with no buffers between them. How does the availability of the line compare with that of the worst station?',
+          options: [
+            'Equal: the line is only as good as its weakest station',
+            'Lower: the downtime of all the stations adds up',
+            'Higher: four stations cover for each other',
+            'Equal to the average of the four stations',
+          ],
+          answer: 'Lower: the downtime of all the stations adds up',
+          why: 'In series every stopped station stops the line, so all the downtime counts and the line sits below the worst station.',
         },
         {
-          q: 'A standby generator is tested once a year. Its test interval is cut to once every six months, and nothing else changes. What happens to its average unavailability?',
-          options: ['It halves: unavailability goes with the test interval', 'It stays the same: the test interval does not matter, the MTBF decides', 'It falls to a quarter: it goes with the interval squared', 'It drops to zero, since failures are then found in time'],
+          q: 'An emergency generator is tested once a year. The test interval goes to once every six months and nothing else changes. What happens to its average unavailability?',
+          options: [
+            'It halves: unavailability goes with the test interval',
+            'It stays the same: the test interval does not matter, the MTBF decides',
+            'It falls to a quarter: it goes with the interval squared',
+            'It falls to zero, because failures are then found in time',
+          ],
           answer: 'It halves: unavailability goes with the test interval',
-          why: 'Average unavailability is about the test interval ÷ (2 × MTBF), so halving the interval halves it. Testing more often lowers it, but each test wears the equipment and can leave a setting wrong.',
+          why: 'The average unavailability goes with the test interval, so an interval half as long halves it. Testing more often lowers it, but every test wears the installation and can leave a setting wrong.',
         },
         {
-          q: 'Two pumps are in parallel, so that one can always run. Which of these is the biggest threat to that pair?',
-          options: ['Pumps from two different makers in the pair', 'Running the two pumps in turn, week by week', 'One shared power feed supplying both of the pumps', 'Separate power feeds and cable routes for both pumps'],
-          answer: 'One shared power feed supplying both of the pumps',
-          why: 'A shared feed is a common cause: one fault stops both. Different makers and alternating duty actually reduce common causes.',
+          q: 'Two pumps are in parallel, so one can always run. Which of these is the biggest threat to that pair?',
+          options: [
+            'Pumps from two different makers in the pair',
+            'Running the two pumps in turns, week by week',
+            'One shared power supply feeding both pumps at once',
+            'Separate supplies and cable routes for both pumps',
+          ],
+          answer: 'One shared power supply feeding both pumps at once',
+          why: 'A shared supply is a common cause: one failure stops them both. Different makers and running in turns reduce common causes.',
         },
         {
           q: 'A grid operator says its high-voltage grid meets the N-1 criterion. What does that criterion ask of the grid?',
-          options: ['That at most one fault a year occurs', 'That supply continues when one component fails', 'That one in N customers may lose supply', 'That a failed cable is repaired within an hour'],
-          answer: 'That supply continues when one component fails',
-          why: 'N-1 means the grid can lose any one component, a cable, a transformer, and still supply everyone.',
+          options: [
+            'That one failure a year is the most allowed',
+            'That supply continues if one component fails',
+            'That one in N customers may lose power',
+            'That a cable is repaired within an hour after a fault',
+          ],
+          answer: 'That supply continues if one component fails',
+          why: 'N-1 means the grid can lose any one component, a cable or a transformer, and still supply everybody.',
+        },
+        {
+          q: 'An installation has four rectifiers, of which three are needed for the full load. What kind of set-up is that?',
+          options: [
+            'A 3-out-of-4 set-up: one rectifier may fail',
+            'A series system: the four must work together',
+            'A 1-out-of-2 set-up with an extra spare',
+            'A set-up with no redundancy, as three are needed',
+          ],
+          answer: 'A 3-out-of-4 set-up: one rectifier may fail',
+          why: 'With k-out-of-n there are n units and k are needed. With three of four, one may fail, so there is redundancy.',
+        },
+        {
+          q: 'Two pumps take power from the same cabinet and are serviced on the same day by the same technician. Which question exposes the shared causes most sharply?',
+          options: [
+            'How old are the pumps?',
+            'Which single event takes them both out?',
+            'What does an extra pump cost?',
+            'How many hours a year do the pumps run?',
+          ],
+          answer: 'Which single event takes them both out?',
+          why: 'The question about the single event goes straight to shared parts and shared mistakes. Age, price and running hours say nothing about what the units have in common.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these set-ups in order from least to most available, if every machine is 95% available.',
+          kind: 'order',
+          items: ['Three machines in a row', 'One machine', 'Two machines in parallel, one of which is enough'],
+          why: 'In series the downtime adds up, so three machines together manage about 86%. One machine manages 95%, and in parallel with a standby it reaches 99.75%.',
+        },
+        {
+          q: 'Match each measure to the problem it reduces.',
+          kind: 'match',
+          pairs: [
+            ['Separate supplies and cable routes', 'One event that takes out both units'],
+            ['Maintenance on different days', 'The same mistake on both units'],
+            ['A test with an automatic start', 'A standby that turns out not to start'],
+          ],
+          why: 'Separate supplies remove shared causes, spread maintenance avoids identical mistakes, and a real test shows whether the standby works.',
         },
       ],
       situation: {
@@ -504,12 +1398,30 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why two pumps do not make a cooling system 99.9% available if they share one power feed.',
       terms: [
-        { term: 'Reliability block diagram', def: 'A drawing of a system as boxes in series, where every part is needed, and in parallel, where one can take over.' },
-        { term: 'Series system', def: 'A system in which every part is needed; the availabilities multiply.' },
-        { term: 'Parallel redundancy', def: 'Two or more units where fewer are enough, so the system is down only when too many are down at once.' },
-        { term: 'N-1', def: 'The grid keeps supplying when any single component fails.' },
-        { term: 'Common-cause failure', def: 'One event that takes out several redundant units at once, such as a shared power feed.' },
-        { term: 'Beta factor', def: 'The share of a unit’s failures assumed to hit all redundant units at once, often 1 to 10%.' },
+        {
+          term: 'Reliability block diagram',
+          def: 'A drawing of a system as boxes in series, where every part is needed, and in parallel, where one can take over.',
+        },
+        {
+          term: 'Series system',
+          def: 'A system in which every part is needed; the availabilities multiply.',
+        },
+        {
+          term: 'Parallel redundancy',
+          def: 'Two or more units where fewer are enough, so the system is down only when too many are down at once.',
+        },
+        {
+          term: 'N-1',
+          def: 'The grid keeps supplying when any single component fails.',
+        },
+        {
+          term: 'Common-cause failure',
+          def: 'One event that takes out several redundant units at once, such as a shared power feed.',
+        },
+        {
+          term: 'Beta factor',
+          def: 'The share of a unit’s failures assumed to hit all redundant units at once, often 1 to 10%.',
+        },
       ],
     },
     {
@@ -519,51 +1431,168 @@ export default {
       pre: [
         {
           q: 'Asset A has a 1% chance a year of failing, with a €2 million consequence. Asset B has a 20% chance a year, with a €50,000 consequence. Which carries more risk, in euros per year?',
-          options: ['A, at about €20,000 a year', 'B, at about €10,000 a year', 'The same: chance and consequence cancel out', 'You cannot compare money with chance'],
+          options: [
+            'A, at about €20,000 a year',
+            'B, at about €10,000 a year',
+            'The same: chance and consequence cancel out',
+            'You cannot compare money with chance',
+          ],
           answer: 'A, at about €20,000 a year',
           why: 'Risk per year = chance per year × consequence: A is 0.01 × €2,000,000 = €20,000; B is 0.20 × €50,000 = €10,000. The rare big failure carries twice the risk.',
         },
       ],
-      teach: [
-        'Monetised risk turns criticality into money: the probability of failure per year times the consequence in euros gives a risk in euros per year. It lets you compare a rare, large failure with a frequent, small one, and compare the risk you remove with what the intervention costs.\n\nConsequences include safety, environment and customers, not only repair cost. Putting euros on those needs a value framework, agreed values per consequence, such as a price per customer minute lost. That is where the debate starts.',
-        'The probability side often comes from a health index: a score of an asset’s condition built from its age, inspections, test results and failure history, used to estimate its probability of failure. For a transformer, the oil test for dissolved gases is a typical input.\n\nIn Great Britain the distribution operators use one common method set by the regulator Ofgem, CNAIM (Common Network Asset Indices Methodology), to compute health and monetised risk per asset. The module Grid operations and assets shows the Dutch practice.',
-        'The decision rule: intervene when the risk you remove each year is larger than the yearly cost of the intervention. Spread the price over the life as an equivalent annual cost, like a mortgage payment.\n\nExample: a cable section costs €300,000 to replace and lasts 40 years; at 4% that is 5.05% of the price, about €15,200 a year. The consequence of failure stays the same, but the replacement cuts the risk from €40,000 to €5,000 a year. Removing €35,000 for €15,200 a year: do it.',
-        'Some risks are not traded for money. A safety risk above the company’s tolerance must come down whatever the business case. The UK principle ALARP, as low as reasonably practicable, asks you to keep reducing a risk until the cost is grossly out of proportion to the gain.\n\nRisk in euros and the site’s risk matrix should point the same way. Test them on anchor cases everyone knows; if the model ranks a known bad actor low, the model is wrong.',
-        'Pitfalls: false precision, such as a probability of 0.37% from a health index built on guesses; consequence values nobody signed off; and a model that simply says “replace everything old”.\n\nUse it to rank options and to argue the budget in capex rounds (the module Programmes and governance covers the portfolio side), not as a machine that decides. The sharp question: “Which numbers here are measured, which are estimates, and does the ranking change if the estimates are off by a factor of two?”',
+      parts: [
+        {
+          id: 'money',
+          title: 'Risk in euros',
+          teach: [
+            'Monetised risk turns criticality into money: the probability of failure per year times the consequence in euros gives a risk in euros per year. That lets you compare a rare big failure with a frequent small one, and the risk you remove with what the intervention costs.\n\nConsequences also include safety, environment and customers, not just repair costs. To put euros on those you need a value framework: agreed amounts per consequence, such as a price per lost customer minute. That is where the argument starts.',
+          ],
+          why: [
+            'Probability and consequence are different units, so you can compare them only by putting both into the same currency. Probability times consequence gives, per year, what an asset costs on average in unresolved failures.',
+          ],
+          simpler: [
+            'A fire insurance costs something every year and pays off when probability times damage is high enough. A rare big fire and a frequent small leak land on the same scale this way. You can then compare them with each other and with the premium.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'health',
+          title: 'Probability from condition',
+          teach: [
+            'The probability side often comes from a health index: a score of an asset’s condition built from its age, inspections, test results and failure history, used to estimate its probability of failure. For a transformer the oil test for dissolved gases is a typical source.\n\nIn Great Britain the distribution network operators use one shared method, approved by the regulator Ofgem: CNAIM (Common Network Asset Indices Methodology), to work out each asset’s condition and its risk in euros, there in pounds.',
+          ],
+          why: [
+            'An asset that has aged badly or has poor test results fails more often. A score that bundles those signals lets the probability of failure move with the condition, instead of with age alone.',
+          ],
+          simpler: [
+            'At a health check a doctor weighs your age, your blood test and earlier complaints into a risk score. Nobody knows exactly who will fall ill, but the score shows for whom the chance is bigger. A health index does that for machines.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'rule',
+          title: 'The decision rule',
+          teach: [
+            'The decision rule: act if the risk you remove per year is larger than the yearly cost of the intervention. Spread the price over the life as an equivalent annual cost, like a mortgage payment.\n\nExample: replacing a cable section costs €300,000 and lasts 40 years; at 4% a year that comes to about €15,000 a year. The consequence of failure stays the same, but replacement lowers the risk from €40,000 to €5,000 a year. Removing €35,000 for €15,000 a year: do it.',
+          ],
+          why: [
+            'An intervention pays off if it removes more risk per year than it costs per year. That is why you convert the price to an amount per year, so both sit on the same time scale.',
+          ],
+          simpler: [
+            'Roof insulation costs a lot now but saves heating costs every year. To know whether it pays, you convert the purchase into an amount per year and set that beside the yearly saving. That way you compare like with like.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'limits',
+          title: 'Limits and traps',
+          teach: [
+            'Some risks you do not trade for money. A safety risk above the company’s tolerance must come down whatever the business case. The British principle ALARP, as low as reasonably practicable, asks you to keep lowering a risk until the cost is grossly disproportionate to the gain.\n\nRisk in euros and the site’s risk matrix should point the same way. Test them on anchor cases everyone knows; if the model ranks a known bad actor low, the model is wrong.',
+            'Traps: false precision, such as a probability of 0.37% from a health index full of guesswork; consequence amounts nobody signed for; and a model that simply says “replace everything that is old”.\n\nUse it to rank options and to argue for budget in capex rounds, the decisions on big investments, not as a machine that decides. The sharp question: “Which numbers here are measured, which are estimated, and does the ranking change if the estimates are out by a factor of two?”',
+          ],
+          why: [
+            'A sum of money cannot weigh everything: a safety risk above the limit must come down even if the sum says otherwise. ALARP puts the bar at what is reasonably practicable, not at zero risk.',
+            'A model calculates only as well as its input. Estimated numbers that look precise create false certainty, so say which numbers are measured and what happens if they are twice too high or too low.',
+          ],
+          simpler: [
+            'A hard-hat rule on a building site does not depend on a calculation of whether the chance of a fall justifies the cost of the helmet. Some risks take priority, and a calculation must not wipe out that limit.',
+            'A wine taster who claims the vintage to the day sounds more certain than the taste can support. A health index does the same when it quotes a probability to a hundredth of a percent while its input is mostly estimated.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Two cable sections',
+          example: {
+            kind: 'faded',
+            text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, expected about 1.2 failures a year, each €25,000 (€15,000 repair plus €10,000 for lost customer minutes at the agreed value). Section Y: similar age, about 0.2 failures a year, €60,000 per failure because a hospital hangs off it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut failures by about 90%. Converted to annual costs that is about €25,000 for X and €22,700 for Y.',
+            ask: 'Which section goes first on risk in euros, and what do you check before signing?',
+            reveal: 'The risk now is about €30,000 a year for X and €12,000 for Y. Replacing X removes about €27,000 a year, for annual costs of about €25,000: it nearly pays for itself. For Y it is about €10,800 against €22,700: it does not pay. X first.\n\nCheck: are the failures of X in joints, which are much cheaper to replace? Is the automatic switchover of Y really tested, or is it a hidden failure? And does X still come first if the value per customer minute halves?',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, about 1.2 faults a year expected, each costing €25,000 (€15,000 repair plus €10,000 for customer minutes lost at the agreed value). Section Y: similar age, about 0.2 faults a year, €60,000 per fault because a hospital hangs on it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut faults by about 90%. At 4% over 40 years, the equivalent annual cost is 5.05% of the price.',
-        ask: 'Which section goes first on risk in euros, and what would you check before signing?',
-        reveal: 'Risk now: X 1.2 × €25,000 = €30,000 a year; Y 0.2 × €60,000 = €12,000 a year. Removed: X about €27,000, Y about €10,800. Yearly cost: X 500,000 × 0.0505 ≈ €25,300; Y 450,000 × 0.0505 ≈ €22,700. X roughly pays for itself; Y does not. X first.\n\nCheck: are X’s faults in joints, which could be replaced far more cheaply? Is Y’s automatic switch-over actually tested, or a hidden failure? And does X stay first if the customer-minute value halves?',
-      },
       said: 'What engineers say: “Don’t show me the health index colour. Show me the euros per year it removes, and which number in there is a guess.”',
       recall: [
         {
-          q: 'A transformer has a 0.5% chance a year of a major failure, with a consequence valued at €4 million. What is its monetised risk, in € per year?',
-          number: 20000,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Turn the yearly chance into a fraction and multiply it by the consequence in euros.',
-          why: '0.005 × €4,000,000 = €20,000 a year.',
+          q: 'Which two numbers do you multiply for the risk in euros per year of an asset?',
+          options: [
+            'The yearly probability of failure and the consequence in euros',
+            'The age of the asset and the price of a new one',
+            'The number of failures and the cost of the intervention',
+            'The annual cost of the intervention and the life',
+          ],
+          answer: 'The yearly probability of failure and the consequence in euros',
+          why: 'Risk in euros per year is the probability of failure per year times the consequence in euros. That makes a rare big failure comparable with a frequent small one.',
         },
         {
-          q: 'An intervention on a cable section is considered. By the decision rule of monetised risk, which two numbers are compared?',
-          options: ['The risk before the intervention against the price of the intervention', 'The risk removed each year against the yearly cost of the intervention', 'The risk that remains afterwards against the repair cost of one failure', 'The consequence of one failure against the equivalent annual cost'],
-          answer: 'The risk removed each year against the yearly cost of the intervention',
-          why: 'Intervene when the risk removed each year is larger than the yearly cost of the intervention, with the price spread over the life as an equivalent annual cost.',
+          q: 'An intervention on a cable section is being considered. Which two numbers do you compare under the decision rule of risk in euros?',
+          options: [
+            'The risk before the intervention with the price of the intervention',
+            'The risk removed per year with the annual cost of the intervention',
+            'The remaining risk with the repair cost of one failure',
+            'The consequence of one failure with the equivalent annual cost',
+          ],
+          answer: 'The risk removed per year with the annual cost of the intervention',
+          why: 'Act if the risk removed per year is larger than the annual cost of the intervention, with the price spread over the life as an equivalent annual cost.',
         },
         {
-          q: 'A safety risk on a plant is higher than the company wants. What does the ALARP principle ask the company to do?',
-          options: ['Accept a risk that stays below €1 million a year in value', 'Reduce a risk to zero, whatever it costs', 'Leave safety risks to the normal business case like any other', 'Reduce a risk until the cost is grossly out of proportion to the gain'],
-          answer: 'Reduce a risk until the cost is grossly out of proportion to the gain',
-          why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at a plain business case.',
+          q: 'A safety risk on an installation is higher than the company wants. What does the ALARP principle ask the company to do?',
+          options: [
+            'Accept a risk as long as it stays below €1 million a year',
+            'Bring the risk down to zero, even at very high cost',
+            'Leave safety risks to the ordinary business case of the plant',
+            'Lower the risk until the cost is grossly disproportionate to the gain',
+          ],
+          answer: 'Lower the risk until the cost is grossly disproportionate to the gain',
+          why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at an ordinary business case.',
         },
         {
-          q: 'A transformer gets a health index from oil tests and age. In the risk model, what does that score mainly feed?',
-          options: ['The consequence in euros of a failure', 'The number of customers on the asset', 'The probability that the asset fails', 'The cost of the intervention'],
+          q: 'A transformer gets a health index based on oil tests and age. What does that score mainly feed in the risk model?',
+          options: [
+            'The consequence in euros of a failure',
+            'The number of customers on the asset',
+            'The probability that the asset fails',
+            'The cost of the intervention',
+          ],
           answer: 'The probability that the asset fails',
-          why: 'The health index scores condition, which drives the probability of failure; the consequence comes from what the asset supplies and where.',
+          why: 'The health index scores the condition, and that drives the probability of failure; the consequence comes from what the asset feeds and where.',
+        },
+        {
+          q: 'Put the steps of a decision on risk in euros in the right order.',
+          kind: 'order',
+          items: [
+            'Estimate the risk per year before the intervention',
+            'Estimate the risk per year after the intervention',
+            'Convert the price to an annual cost',
+            'Compare the risk removed with the annual cost',
+          ],
+          why: 'First you know how much risk there is now and how much stays, then you convert the price to an amount per year, and only then you compare what you remove with what it costs.',
+        },
+        {
+          q: 'An analyst reports a risk of €18,437 a year, derived from a health index full of estimates. What is the most honest way to put that?',
+          options: [
+            'The risk is €18,437 a year, so plan the budget on that figure',
+            'It is more than €18,000 a year, so plan for that at least',
+            'About €18,000, an estimate; test the ranking against a factor-two error',
+            'The risk cannot be expressed in euros, so use the matrix instead',
+          ],
+          answer: 'About €18,000, an estimate; test the ranking against a factor-two error',
+          why: 'A figure to the euro suggests precision the input does not have. Call it an estimate and test whether the order changes if the estimates are out by a factor of two.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'A condition score used to estimate the probability of failure'],
+            ['Value framework', 'Agreed euro amounts per consequence, such as a customer minute'],
+            ['ALARP', 'Lower the risk until the cost is grossly disproportionate to the gain'],
+            ['Consequence of failure', 'What a failure does to safety, environment, customers and money'],
+          ],
+          why: 'Each term is part of the sum: the score for the probability, the amounts for the consequence, and ALARP as the limit for safety risks.',
         },
       ],
       situation: {
@@ -578,11 +1607,26 @@ export default {
       },
       sayIt: 'Explain to a capex committee in 60 seconds how risk in euros per year helps choose between replacement requests, and where it can fool you.',
       terms: [
-        { term: 'Monetised risk', def: 'Probability of failure per year times the consequence in euros: risk in euros per year.' },
-        { term: 'Value framework', def: 'Agreed euro values for consequences such as safety, environment and customer minutes, so risks can be compared.' },
-        { term: 'Health index', def: 'A score of an asset’s condition from age, inspections, tests and history, used to estimate its probability of failure.' },
-        { term: 'Consequence of failure', def: 'What a failure does to safety, environment, customers and money; one half of risk, next to the probability.' },
-        { term: 'ALARP', def: 'As low as reasonably practicable: reduce a risk until the cost is grossly out of proportion to the gain.' },
+        {
+          term: 'Monetised risk',
+          def: 'Probability of failure per year times the consequence in euros: risk in euros per year.',
+        },
+        {
+          term: 'Value framework',
+          def: 'Agreed euro values for consequences such as safety, environment and customer minutes, so risks can be compared.',
+        },
+        {
+          term: 'Health index',
+          def: 'A score of an asset’s condition from age, inspections, tests and history, used to estimate its probability of failure.',
+        },
+        {
+          term: 'Consequence of failure',
+          def: 'What a failure does to safety, environment, customers and money; one half of risk, next to the probability.',
+        },
+        {
+          term: 'ALARP',
+          def: 'As low as reasonably practicable: reduce a risk until the cost is grossly out of proportion to the gain.',
+        },
       ],
     },
     // Topic: RCM and asset strategy
@@ -593,49 +1637,154 @@ export default {
       pre: [
         {
           q: 'Which of these is a properly written function for a plant’s compressed-air system?',
-          options: ['Make enough compressed air for the whole plant, always', 'Run reliably, without any breakdowns or unplanned stops', 'Supply at least 6.5 bar at each machine, up to 900 m³/h', 'Be a modern, energy-efficient and well-maintained system'],
+          options: [
+            'Make enough compressed air for the whole plant, always',
+            'Run reliably, without any breakdowns or unplanned stops',
+            'Supply at least 6.5 bar at each machine, up to 900 m³/h',
+            'Be a modern, energy-efficient and well-maintained system',
+          ],
           answer: 'Supply at least 6.5 bar at each machine, up to 900 m³/h',
           why: 'A function says what the asset must do, for whom, and to what standard. Only with the number can you tell whether it is working.',
         },
       ],
-      teach: [
-        'Reliability work starts with what the asset must do for its users, not with the asset. A function is a verb, an object and a standard: “supply compressed air at 6.5 to 7 bar, up to 900 m³/h (cubic metres per hour), to the packaging hall.”\n\nThe primary function is the main reason the asset exists. Without a number you cannot tell whether it works; with one, everybody can.',
-        'Secondary functions are everything else users expect. Contain: no leaks. Protect: a relief valve that opens, a trip that stops the motor. Control, safety, legal limits on noise or emissions, efficiency.\n\nMany failures with big consequences are failures of secondary functions: a leaking seal on a chemical pump, a relief valve that will not open. A good analysis lists them all, because each can have its own failure modes and its own task.',
-        'The performance standard is the level the users need, not what the machine can do. What it can do is its initial capability. A pump that can deliver 150 m³/h where the process needs 120 has a margin; maintenance keeps capability above the standard as the pump wears.\n\nIf capability is below the standard from day one, no maintenance can fix it. That is a design or capacity problem, and calling it a maintenance problem wastes money.',
-        'A functional failure means the asset no longer meets the standard, even if it still runs. A pump that runs but delivers 90 of the 120 m³/h has failed. Agree with the users what counts as failed; operations decides, not maintenance alone.\n\nThe operating context changes everything: the same pump alone or with a standby, running around the clock or one shift, on clean water or slurry. That is why copying a maintenance plan from another site so often fails.',
-        'In practice, teams find standards hard and write “as required”. Ask the operators: what flow, pressure or quality do you need, and what happens below it?\n\nThe next lesson, on RCM, starts from these functions and failures to find the failure modes and choose tasks. The sharp question here: “At what number do we call this asset failed, and who agreed that?”',
+      parts: [
+        {
+          id: 'functions',
+          title: 'Primary and secondary functions',
+          teach: [
+            'Reliability work starts with what the asset must do for its users, not with the asset. A function is a verb, an object and a standard: “supply compressed air at 6.5 to 7 bar, up to 900 m³/h (cubic metres per hour), to the packaging hall.”\n\nThe primary function is the main reason the asset exists. Without a number you cannot tell whether it works; with one, everybody can.',
+            'Secondary functions are everything else users expect. Contain: no leaks. Protect: a relief valve that opens, a trip that stops the motor. Control, safety, legal limits on noise or emissions, efficiency.\n\nMany failures with big consequences are failures of secondary functions: a leaking seal on a chemical pump, a relief valve that will not open. A good analysis lists them all, because each can have its own failure modes and its own task.',
+          ],
+          why: [
+            'Maintenance can only aim at something it can measure. A number turns “works” from an opinion into a check, so the failure shows the moment the asset drops below it.',
+            'A failure also hits what the asset contains and protects, not only what it produces. So every secondary function belongs on the list, with its own failure modes and its own task.',
+          ],
+          simpler: [
+            'If you order “something nice” at the pizzeria, nobody can say whether the order is right. Name the kind, the size and the time, and anyone can check whether it worked. A function with a number works the same way.',
+            'An umbrella exists to keep you dry. You also expect the seams not to leak and the frame not to bend in the wind. Those extra expectations are the secondary functions, and an umbrella that misses them counts as broken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'standard',
+          title: 'The performance standard',
+          teach: [
+            'The performance standard is the level the users need, not what the machine can do. What it can do is its initial capability. A pump that can deliver 150 m³/h where the process needs 120 has a margin; maintenance keeps capability above the standard as the pump wears.\n\nIf capability is below the standard from day one, no maintenance can fix it. That is a design or capacity problem, and calling it a maintenance problem wastes money.',
+          ],
+          why: [
+            'Maintenance can absorb wear, but it cannot make up for too small a capacity. So first find out whether the machine could ever meet the standard.',
+          ],
+          simpler: [
+            'A jumper that was knitted too short is not fixed by washing or ironing. You have to start again with a bigger size. What counts is the length the wearer needs, not the wool that happened to be at home.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'failure',
+          title: 'The functional failure',
+          teach: [
+            'A functional failure means the asset no longer meets the standard, even if it still runs. A pump that runs but delivers 90 of the 120 m³/h has failed. Agree with the users what counts as failed; operations decides, not maintenance alone.',
+          ],
+          why: [
+            'Failing is measured against the users’ standard, not against whether the machine runs. Whoever decides when the standard is no longer met decides what counts as a failure, and that is the users.',
+          ],
+          simpler: [
+            'A torch that still lights but shines so weakly that you cannot see the path no longer does its job. What counts as too weak is decided by whoever walks with it, not by whoever buys the batteries.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'context',
+          title: 'Context and practice',
+          teach: [
+            'The operating context changes everything: the same pump alone or with a standby, running around the clock or one shift, on clean water or slurry. That is why copying a maintenance plan from another site so often fails.',
+            'In practice, teams find standards hard and write “as required”. Ask the operators: what flow, pressure or quality do you need, and what happens below it?\n\nFrom the functions and functional failures you then look for the failure modes and choose tasks. The sharp question here: “At what number do we call this asset failed, and who agreed that?”',
+          ],
+          why: [
+            'Wear and consequences depend on how and where the asset runs. A plan that fits one situation can hold the wrong tasks for another.',
+            'Operators know what happens below the limit. Ask for a number and for the consequence beneath it, and you get a standard you can test.',
+          ],
+          simpler: [
+            'The same raincoat is fine for a walk through town and too thin for a night on the moor. What the surroundings ask decides whether the coat is good enough. So never copy gear without checking what it was meant for.',
+            'Asking for “enough boxes” before a house move gets you the wrong number. Ask how many books are in the room and what happens when the boxes run out, and you get a number someone can work with.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The compressed-air plant',
+          example: {
+            kind: 'worked',
+            text: 'A food plant’s machines need at least 6.5 bar to run. The compressor delivers 7.5 bar at its outlet; the dryer, filters and pipes lose 0.6 bar on the way. So the furthest machine sees 6.9 bar: a margin of 0.4 bar.\n\nThe team writes the primary function: “Supply at least 6.5 bar at the furthest machine, up to 900 m³/h.” When a filter clogs and adds 0.5 bar of loss, the machine sees only 6.4 bar: a functional failure, though the compressor runs fine. So filter clogging becomes a failure mode, with a pressure gauge across the filter as its check.\n\nSecondary functions: contain (leaks), deliver dry air (a dew point agreed with quality), protect (relief valve).',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant’s machines need at least 6.5 bar to run. The compressor delivers 7.5 bar at its outlet; the dryer, filters and pipes lose 0.6 bar on the way. So the furthest machine sees 7.5 − 0.6 = 6.9 bar: a margin of 0.4 bar.\n\nThe team writes the primary function: “Supply at least 6.5 bar at the furthest machine, up to 900 m³/h.” When a filter clogs and adds 0.5 bar of loss, the machine sees 7.5 − 0.6 − 0.5 = 6.4 bar: a functional failure, though the compressor runs fine. So filter clogging becomes a failure mode, with a pressure gauge across the filter as its check.\n\nSecondary functions: contain (leaks), deliver dry air (a dew point agreed with quality), protect (relief valve).',
-      },
       said: 'What engineers say: “The compressor’s fine, it’s running. — Yes, but the machines need six and a half bar and they’re getting six. That’s a failure.”',
       recall: [
         {
           q: 'A new pump can at best deliver 100 m³/h, while the process needs 120 m³/h. What kind of problem is that?',
-          options: ['A maintenance problem: inspect the pump more often', 'A maintenance problem: a better lubrication routine', 'A design or capacity problem: a larger pump is needed', 'An operations problem: run the pump longer per shift'],
+          options: [
+            'A maintenance problem: inspect the pump more often',
+            'A design or capacity problem: a larger pump is needed',
+            'A maintenance problem: a better lubrication routine',
+            'An operations problem: run the pump longer per shift',
+          ],
           answer: 'A design or capacity problem: a larger pump is needed',
-          why: 'If capability is below the performance standard from day one, no maintenance can fix it. Maintenance only keeps capability above the standard as the pump wears; this is a design or capacity problem.',
+          why: 'If capability is below the performance standard from day one, no maintenance can fix it. Maintenance only keeps capability above the standard as the pump wears.',
         },
         {
-          q: 'A pump still runs but delivers 90 m³/h, where the users need 120 m³/h. What is this?',
-          options: ['No failure, because the pump is still running', 'A functional failure: it misses the users’ standard', 'A hidden failure that no operator has noticed yet', 'A failure of a secondary function, not of the primary function'],
-          answer: 'A functional failure: it misses the users’ standard',
+          q: 'A pump still runs but delivers 70 m³/h, where the users need 100 m³/h. What is this?',
+          options: [
+            'No failure, because the pump is still running',
+            'A hidden failure that no operator has noticed yet',
+            'A failure of a secondary function, not of the primary function',
+            'A functional failure: the pump misses the users’ standard',
+          ],
+          answer: 'A functional failure: the pump misses the users’ standard',
           why: 'Failure is defined against the users’ standard, not against “running”. Partial loss of function counts.',
         },
         {
           q: 'Which of these is a secondary function of a pump that moves acid?',
-          options: ['Keep the acid in, without leaks', 'Pump 40 m³/h of acid to the reactor', 'Run around the clock in three shifts', 'Have a standby pump that takes over'],
+          options: [
+            'Pump 40 m³/h of acid to the reactor',
+            'Keep the acid in, without leaks',
+            'Run around the clock in three shifts',
+            'Have a standby pump that takes over',
+          ],
           answer: 'Keep the acid in, without leaks',
           why: 'Containing the liquid is a secondary function; moving 40 m³/h to the reactor is the primary one. Losing containment can matter more than losing flow.',
         },
         {
-          q: 'A compressor delivers 7.4 bar at its outlet. The dryer loses 0.3 bar, the filters 0.4 bar and the pipes 0.3 bar. What pressure reaches the machine, in bar?',
-          number: 6.4,
-          tolerance: 0.05,
-          unit: 'bar',
-          hint: 'Start from the outlet pressure and subtract each loss on the way.',
-          why: '7.4 − 0.3 − 0.4 − 0.3 = 6.4 bar, below a 6.5 bar standard: a functional failure.',
+          q: 'Which of these belong to the operating context of a pump? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The purchase price of the pump',
+            'Running alone or with a standby pump',
+            'Running around the clock or in one shift',
+            'Running on clean water or on slurry',
+          ],
+          answers: ['Running alone or with a standby pump', 'Running around the clock or in one shift', 'Running on clean water or on slurry'],
+          why: 'The context is the circumstance the pump works in: standby or not, running hours and medium. The purchase price does not change what a failure means.',
+        },
+        {
+          q: 'A compressed-air plant still delivers pressure and flow nicely. Which failure does a team miss that looks only at the primary function?',
+          options: ['A compressor that stops during the night shift', 'A pressure drop across the pipes to the far hall', 'Noise above the legal limit in the compressor room', 'A filter that slowly clogs and adds pressure loss'],
+          answer: 'Noise above the legal limit in the compressor room',
+          why: 'Staying within the legal limit on noise is a secondary function. The plant can deliver pressure and flow nicely and still fail on it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Primary function', 'The main reason the asset exists'],
+            ['Secondary function', 'What users also expect, such as containing'],
+            ['Performance standard', 'The level the users need'],
+            ['Initial capability', 'What a new asset can deliver'],
+          ],
+          why: 'The standard comes from the users, the capability from the machine; the functions say what both apply to.',
         },
       ],
       situation: {
@@ -650,12 +1799,30 @@ export default {
       },
       sayIt: 'Explain to a maintenance team in 60 seconds why a function needs a number, and what a functional failure is.',
       terms: [
-        { term: 'Primary function', def: 'The main reason an asset exists, written as a verb, an object and a standard.' },
-        { term: 'Secondary function', def: 'Anything else users expect of the asset, such as containing, protecting, controlling or meeting legal limits.' },
-        { term: 'Performance standard', def: 'The level of performance the users need, such as a flow or pressure, against which failure is judged.' },
-        { term: 'Initial capability', def: 'What a new asset can deliver; it must be above the performance standard for maintenance to keep it working.' },
-        { term: 'Functional failure', def: 'The asset no longer meets the performance standard its users need, even if it still runs.' },
-        { term: 'Operating context', def: 'The circumstances an asset works in, such as duty or standby, running hours and medium; it changes consequences and tasks.' },
+        {
+          term: 'Primary function',
+          def: 'The main reason an asset exists, written as a verb, an object and a standard.',
+        },
+        {
+          term: 'Secondary function',
+          def: 'Anything else users expect of the asset, such as containing, protecting, controlling or meeting legal limits.',
+        },
+        {
+          term: 'Performance standard',
+          def: 'The level of performance the users need, such as a flow or pressure, against which failure is judged.',
+        },
+        {
+          term: 'Initial capability',
+          def: 'What a new asset can deliver; it must be above the performance standard for maintenance to keep it working.',
+        },
+        {
+          term: 'Functional failure',
+          def: 'The asset no longer meets the performance standard its users need, even if it still runs.',
+        },
+        {
+          term: 'Operating context',
+          def: 'The circumstances an asset works in, such as duty or standby, running hours and medium; it changes consequences and tasks.',
+        },
       ],
     },
     {
@@ -665,27 +1832,113 @@ export default {
       pre: [
         {
           q: 'An RCM analysis (reliability-centred maintenance: a step-by-step method to decide what maintenance an asset needs) of a pump starts with which question?',
-          options: ['Which parts of this pump fail most often?', 'What does the maker’s OEM manual recommend?', 'What must this pump do, and to what standard?', 'Which tasks are in the current PM plan for it?'],
+          options: [
+            'Which parts of this pump fail most often?',
+            'What does the maker’s OEM manual recommend?',
+            'What must this pump do, and to what standard?',
+            'Which tasks are in the current PM plan for it?',
+          ],
           answer: 'What must this pump do, and to what standard?',
           why: 'RCM starts from the function and its performance standard, because a failure is defined as not meeting it. The OEM manual (from the original equipment maker) and the PM plan (preventive maintenance) come later.',
         },
       ],
-      teach: [
-        'Reliability-centred maintenance (RCM) is a method to decide which maintenance each asset really needs. It grew out of airline maintenance planning in the 1960s and 70s; the standard SAE JA1011 (1999) sets out what may be called RCM.\n\nIt asks seven questions per asset: what are its functions and standards; how can it fail to deliver them; what causes each failure; what happens then; why does that matter; what task can predict or prevent it; and what if no good task exists?',
-        'Start from the function, with a number. “Pump 120 m³/h (cubic metres per hour) at 4 bar into tank T2” is a function; “pump water” is not. A pump that still runs but gives 90 m³/h has a functional failure: it misses the standard its users need.\n\nEach failure mode must be specific: “bearing seizes from lack of grease”, not “pump fails”. A failure mode that vague cannot be linked to a task.',
-        'Consequences drive the choice. First look for a hidden failure: one nobody notices in normal running until the protection is needed, such as a standby pump that will not start or a relief valve (it opens to release overpressure) stuck shut.\n\nThen come safety and environment, then operational consequences (lost output) and non-operational ones (repair cost only). A hidden failure needs a failure-finding task: test the device on an interval to find out whether it still works.',
-        'A task must be technically possible and worth doing. A condition-based task, such as vibration or oil analysis, needs a P-F interval: the time between the first detectable warning (P, potential failure) and the failure itself (F). A common rule of thumb is to inspect at half the P-F interval.\n\nScheduled replacement only works with a clear wear-out age. If nothing works: run to failure, or redesign; in classic RCM (Moubray) redesign is compulsory when safety is at stake.',
-        'For the test interval, Moubray gives a formula for one protective device that fails at random: interval = 2 × MTBF (mean time between failures) × tolerated unavailability, the share of time the plant accepts it would not work. It is an approximation, disputed for systems with backups.\n\nThe question that exposes a weak preventive maintenance (PM) plan: “Which failure mode does this task address?” Many plans are copies of the maker’s (OEM) manuals. Full RCM takes real workshop time, so most sites apply it only to critical assets.',
+      parts: [
+        {
+          id: 'seven',
+          title: 'Seven questions per asset',
+          teach: [
+            'Reliability-centred maintenance (RCM) is a method to decide which maintenance each asset really needs. It grew out of airline maintenance planning in the 1960s and 70s; the standard SAE JA1011 (1999) sets out what may be called RCM.\n\nIt asks seven questions per asset: what are its functions and standards; how can it fail to deliver them; what causes each failure; what happens then; why does that matter; what task can predict or prevent it; and what if no good task exists?',
+          ],
+          why: [
+            'The questions run from what the asset must do to what you do about it, in a fixed order. So you choose a task only once you know what fails and what it costs.',
+          ],
+          simpler: [
+            'Before each flight a pilot runs through the same questions: what must the aircraft do, what could fail, why, what happens then and what do I do about it. Only when those answers exist does the pilot pick a measure.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'start',
+          title: 'Start from the function',
+          teach: [
+            'Start from the function, with a number. “Pump 120 m³/h (cubic metres per hour) at 4 bar into tank T2” is a function; “pump water” is not. A pump that still runs but gives 90 m³/h has a functional failure: it misses the standard its users need.\n\nEach failure mode must be specific: “bearing seizes from lack of grease”, not “pump fails”. A failure mode that vague cannot be linked to a task.',
+          ],
+          why: [
+            'A task fits a cause, not a general feeling that something is broken. Only when you know what exactly fails and why can you choose a task that stops it.',
+          ],
+          simpler: [
+            'A route planner that says “somewhere to the right” does not help. “At the roundabout with the fountain, turn right” does. In the same way, a precise failure mode gives you something to pick a task for, and a vague report does not.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hidden',
+          title: 'Consequences and hidden failures',
+          teach: [
+            'Consequences drive the choice. First look for a hidden failure: one nobody notices in normal running until the protection is needed, such as a standby pump that will not start or a relief valve (it opens to release overpressure) stuck shut.\n\nThen come safety and environment, then operational consequences (lost output) and non-operational ones (repair cost only). A hidden failure needs a failure-finding task: test the device on an interval to find out whether it still works.',
+          ],
+          why: [
+            'A protective device does its work only when something goes wrong. Until then it looks the same whether it works or not, so only trying it out on a schedule can tell the difference.',
+          ],
+          simpler: [
+            'A fire extinguisher hangs on the wall for years without anyone noticing that its pressure is leaking away. Only when there is a fire does it show. So you walk a round and check that the needle is still in the green.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'task',
+          title: 'Choosing and running to failure',
+          teach: [
+            'A task must be technically possible and worth doing. A condition-based task, such as vibration or oil analysis, needs a P-F interval: the time between the first detectable warning (P, potential failure) and the failure itself (F). A common rule of thumb is to inspect at half the P-F interval.',
+            'Scheduled replacement only works with a clear wear-out age. If nothing works: run to failure, or redesign; in classic RCM (Moubray) redesign is compulsory when safety is at stake.',
+          ],
+          why: [
+            'A warning only helps if you have time to react. Measure often enough within the P-F interval and you see the signal before the failure arrives.',
+            'A task that prevents nothing or costs too much is not a good task. Without a good task you choose by consequence: run to failure when it only costs money, redesign when it becomes dangerous.',
+          ],
+          simpler: [
+            'A candle sputters before the flame goes out. If you look regularly, you see the sputtering in time to put a new candle ready. Look too rarely, and you only notice when it is dark.',
+            'You do not replace a disposable lighter at a set moment; you use it until it is empty and then take a new lighter, because empty is not dangerous. If empty were dangerous, you would have to arrange things differently.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'interval',
+          title: 'The test interval',
+          teach: [
+            'For the test interval, Moubray gives a formula for one protective device that fails at random: interval = 2 × MTBF (mean time between failures) × tolerated unavailability, the share of time the plant accepts it would not work. It is an approximation, disputed for systems with backups.',
+            'The question that exposes a weak preventive maintenance (PM) plan: “Which failure mode does this task address?” Many plans are copies of the maker’s (OEM) manuals. Full RCM takes real workshop time, so most sites apply it only to critical assets.',
+          ],
+          why: [
+            'The rarer the protective device fails and the more unavailability you accept, the longer you can wait between tests. The formula puts those two side by side.',
+            'A task without a failure mode is a habit, not maintenance. Every task must stop something, and full RCM pays off mostly where the consequences are large.',
+          ],
+          simpler: [
+            'A painting hangs on a hook. The more rarely the hook comes loose and the more risk you are willing to take, the less often you need to check that it still holds.',
+            'In a diary full of fixed chores, you ask of each chore what it prevents. Chores that prevent nothing, you strike, so that time remains for the chores that do.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The cooling-water system',
+          example: {
+            kind: 'worked',
+            text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability; the formula gives about 0.3 years, so a test every three to four months. Then they ask the same question of every protective device in the system.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability: interval = 2 × 15 × 0.01 = 0.3 years, about every three to four months. Then they ask the same question of every protective device in the system.',
-      },
       said: 'What engineers say: “That’s a hidden failure. You find out the standby doesn’t start on the day you need it.”',
       recall: [
         {
           q: 'Which of these is a properly stated failure mode?',
-          options: ['Pump fails during the night shift', 'Pump has a problem with its bearings again', 'Pump maintenance is overdue by two months', 'Bearing seizes from too little grease'],
+          options: [
+            'Pump fails during the night shift',
+            'Pump has a problem with its bearings again',
+            'Pump maintenance is overdue by two months',
+            'Bearing seizes from too little grease',
+          ],
           answer: 'Bearing seizes from too little grease',
           why: 'A failure mode names what fails and why, so you can pick a task that addresses it.',
         },
@@ -699,23 +1952,61 @@ export default {
         },
         {
           q: 'A pressure relief valve has never been called on to open. What kind of task fits it in RCM?',
-          options: ['A failure-finding test on an interval', 'Run it to failure, then replace it with a new one', 'A monthly visual inspection by a technician', 'Vibration monitoring on a monthly route'],
+          options: [
+            'A failure-finding test on an interval',
+            'Run it to failure, then replace it with a new one',
+            'A monthly visual inspection by a technician',
+            'Vibration monitoring on a monthly route',
+          ],
           answer: 'A failure-finding test on an interval',
           why: 'Its failure is hidden; only a test shows whether it will work on demand.',
         },
         {
-          q: 'A standby pump has an MTBF (mean time between failures) of 10 years. The plant tolerates 2% unavailability: the pump may be unable to start 2% of the time. Using interval = 2 × MTBF × tolerated unavailability, how often should you test it, in months?',
-          number: 4.8,
-          tolerance: 0.3,
-          unit: 'months',
-          hint: 'Multiply 2 by the MTBF in years and by the unavailability as a fraction, then convert years to months.',
-          why: '2 × 10 years × 0.02 = 0.4 years, and 0.4 × 12 = 4.8 months.',
+          q: 'A standby pump has an MTBF of 10 years and the plant tolerates 2% unavailability. What happens to the test interval if the plant tolerates 4% unavailability?',
+          options: [
+            'The interval stays the same: the MTBF is unchanged',
+            'The interval becomes twice as short',
+            'The interval becomes twice as long',
+            'The interval becomes ten times as long',
+          ],
+          answer: 'The interval becomes twice as long',
+          why: 'The interval follows from 2 × MTBF × unavailability, so it grows in proportion: twice the unavailability gives twice the interval.',
         },
         {
           q: 'A failure has only a repair-cost consequence, and no condition-based or time-based task is worth it. What does RCM say?',
-          options: ['Redesign the asset', 'Run to failure', 'Inspect weekly anyway, to be safe', 'Plan a yearly replacement of the part'],
-          answer: 'Run to failure',
+          options: [
+            'Replace the asset at once with a dearer type',
+            'Run it to failure and fix it when it breaks',
+            'Inspect weekly anyway, to be safe',
+            'Plan a yearly replacement of the part',
+          ],
+          answer: 'Run it to failure and fix it when it breaks',
           why: 'When no task is worth doing and the consequence is only cost, running to failure is a valid choice.',
+        },
+        {
+          q: 'Which of these are one of the seven questions of RCM? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Who bought the asset?',
+            'How can the asset fail to deliver its function?',
+            'What happens when that failure occurs?',
+            'What task can predict or prevent it?',
+          ],
+          answers: ['How can the asset fail to deliver its function?', 'What happens when that failure occurs?', 'What task can predict or prevent it?'],
+          why: 'RCM asks about function, failure mode, cause, effect, consequence, task and what if there is no task. Who bought the asset is not part of it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each task to the situation it is meant for.',
+          kind: 'match',
+          pairs: [
+            ['Failure-finding test', 'A standby pump that never has to run'],
+            ['Vibration measurement', 'Bearing damage visible weeks ahead'],
+            ['Scheduled replacement', 'A part with a clear wear-out age'],
+            ['Redesign', 'A safety risk no task is worth'],
+          ],
+          why: 'Each task suits a different situation: hidden, predictable, wear-out or dangerous.',
         },
       ],
       situation: {
@@ -730,11 +2021,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds what a hidden failure is and why a visual inspection does not cover it.',
       terms: [
-        { term: 'Hidden failure', def: 'A failure nobody notices in normal operation, typically of a protective or standby device.' },
-        { term: 'Failure-finding task', def: 'A scheduled test of a protective or standby device to find out whether it still works.' },
-        { term: 'P-F interval', def: 'Time between the first detectable sign of failure (P) and the failure itself (F).' },
-        { term: 'Tolerated unavailability', def: 'The share of time the plant accepts that a protective device would not work if called on.' },
-        { term: 'Run to failure', def: 'Deliberately letting an asset fail and then repairing it, when no task is worth doing and failure costs only repair.' },
+        {
+          term: 'Hidden failure',
+          def: 'A failure nobody notices in normal operation, typically of a protective or standby device.',
+        },
+        {
+          term: 'Failure-finding task',
+          def: 'A scheduled test of a protective or standby device to find out whether it still works.',
+        },
+        {
+          term: 'P-F interval',
+          def: 'Time between the first detectable sign of failure (P) and the failure itself (F).',
+        },
+        {
+          term: 'Tolerated unavailability',
+          def: 'The share of time the plant accepts that a protective device would not work if called on.',
+        },
+        {
+          term: 'Run to failure',
+          def: 'Deliberately letting an asset fail and then repairing it, when no task is worth doing and failure costs only repair.',
+        },
       ],
     },
     {
@@ -744,53 +2050,164 @@ export default {
       pre: [
         {
           q: 'A plant wants to start a reliability programme: a lasting effort to make machines fail less. What usually stalls it first?',
-          options: ['The lack of a predictive maintenance software platform', 'Too few sensors fitted on the critical machines', 'Poor failure data and breakdowns eating all the time', 'A shortage of budget for new machines'],
+          options: [
+            'The lack of a predictive maintenance software platform',
+            'Too few sensors fitted on the critical machines',
+            'Poor failure data and breakdowns eating all the time',
+            'A shortage of budget for new machines',
+          ],
           answer: 'Poor failure data and breakdowns eating all the time',
           why: 'Most programmes die in the reactive trap: no time to prevent, because everyone is busy fixing.',
         },
       ],
-      teach: [
-        'A reliability programme is a loop: capture failure data, analyse the worst assets, change the maintenance strategy or the design, and measure the effect.\n\nThe data usually starts in the work orders in the CMMS, the maintenance software: asset, failure mode, cause, downtime. On most sites the codes say “broken” and “repaired”. Fix the failure coding first, and keep the code list short enough, a dozen or two, that technicians actually use it. The module Maintenance covers TPM, planning and maintenance KPIs.',
-        'Roles matter. A reliability engineer analyses and changes strategy; a planner prepares jobs (parts, tools, permits) so technicians spend their time on the work; supervisors run the schedule; operators do basic care and report early signs.\n\nIf the reliability engineer is pulled into every breakdown, the programme dies. Wrench time, the share of a shift spent on actual hands-on work, is often only 25 to 35% in reactive plants: a rule of thumb from planning handbooks such as Palmer’s.',
-        'Quick wins build support. First, a bad actor list: a bad actor is one of the few assets causing the most downtime or cost, so list the ten worst.\n\nSecond, every repeat failure: the same asset with the same failure mode, three times or more in a year. Each one is worth a root-cause analysis, a structured search for the real cause, such as asking “why” five times. Repeats are cheap to find in the data and tell you where the last fix failed.',
-        'Third, lubrication. Wrong grease, too much or too little: SKF, the bearing maker, attributes roughly a third of premature bearing failures to poor lubrication.\n\nFourth, PM optimisation: delete preventive maintenance tasks that address no failure mode, and move the hours to tasks that do. Aim to show money within three months. Sceptics on the floor have seen programmes come and go; a solved bad actor convinces them more than a slide.',
-        'Measure both kinds of result. A leading indicator shows the work is changing before results do: PM compliance (scheduled preventive tasks done on time), the share of planned work, backlog (work waiting) in weeks. A lagging indicator shows the outcome: MTBF (mean time between failures), downtime, cost.\n\nReactive sites often plan under half their work; strong sites plan most of it (a rough benchmark). The question that exposes a stalling programme: “Who has protected time for this every week, and what did the last three repeat failures teach us?”',
+      parts: [
+        {
+          id: 'cycle',
+          title: 'The loop and the data',
+          teach: [
+            'A reliability programme is a loop: capture failure data, analyse the worst assets, change the maintenance strategy or the design, and measure the effect.\n\nThe data usually starts in the work orders in the CMMS, the maintenance software: asset, failure mode, cause, downtime. On most sites the codes say “broken” and “repaired”. Fix the failure coding first, and keep the code list short enough, a dozen or two, that technicians actually use it.',
+          ],
+          why: [
+            'Without usable data you do not know which assets are worst, and without measuring you do not know whether a change worked. Only then does the loop close.',
+          ],
+          simpler: [
+            'Someone learning a difficult piece of music records themselves, listens for where it stumbles, changes the fingering and records again to hear whether it sounds better. Such a loop only works if the recording really exists.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'roles',
+          title: 'Roles and wrench time',
+          teach: [
+            'Roles matter. A reliability engineer analyses and changes strategy; a planner prepares jobs (parts, tools, permits) so technicians spend their time on the work; supervisors run the schedule; operators do basic care and report early signs.\n\nIf the reliability engineer is pulled into every breakdown, the programme dies. Wrench time, the share of a shift spent on actual hands-on work, is often only 25 to 35% in reactive plants: a rule of thumb from planning handbooks.',
+          ],
+          why: [
+            'Whoever analyses needs time to do so, and whoever repairs should not have to hunt for parts. Keeping the roles apart protects the work the programme needs.',
+          ],
+          simpler: [
+            'In a choir everyone sings, but if the conductor keeps stepping in whenever a singer misses the note, there is no time left to conduct. Roles only work when each person stays with their own task.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wins',
+          title: 'Bad actors and repeat failures',
+          teach: [
+            'Quick wins build support. First, a bad actor list: a bad actor is one of the few assets causing the most downtime or cost, so list the ten worst.\n\nSecond, every repeat failure: the same asset with the same failure mode, three times or more in a year. Each one is worth a root-cause analysis, a structured search for the real cause, such as asking “why” five times. Repeats are cheap to find in the data and tell you where the last fix failed.',
+          ],
+          why: ['A small share of the assets causes most of the loss, so the first gain is there. A repeat means the cause was not yet removed.'],
+          simpler: [
+            'A scaffolding hire firm receives complaints. If you tackle the types that draw the most complaints, most of them disappear quickly. And if the same complaint returns, the earlier fix was not the real one.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lube',
+          title: 'Lubrication and PM optimisation',
+          teach: [
+            'Third, lubrication. Wrong grease, too much or too little: SKF, the bearing maker, attributes roughly a third of premature bearing failures to poor lubrication.\n\nFourth, PM optimisation: delete preventive maintenance tasks that address no failure mode, and move the hours to tasks that do. Aim to show money within three months. Sceptics on the floor have seen programmes come and go; a solved bad actor convinces them more than a slide.',
+          ],
+          why: [
+            'A bearing needs the right lubricant in the right amount, or it wears fast. Tasks that prevent nothing take time away from tasks that do.',
+          ],
+          simpler: [
+            'A gate hinge that runs dry starts to squeak and wears quickly; too much grease collects grit. The right lubricant in the right amount prevents a lot of damage; too much does as much harm as too little.',
+          ],
+          ask: ['r3', 'r6'],
+        },
+        {
+          id: 'measure',
+          title: 'Leading and lagging',
+          teach: [
+            'Measure both kinds of result. A leading indicator shows the work is changing before results do: PM compliance (scheduled preventive tasks done on time), the share of planned work, backlog (work waiting) in weeks. A lagging indicator shows the outcome: MTBF (mean time between failures), downtime, cost.\n\nReactive sites often plan under half their work; strong sites plan most of it (a rough benchmark). The question that exposes a stalling programme: “Who has protected time for this every week, and what did the last three repeat failures teach us?”',
+          ],
+          why: ['Outcomes such as downtime move only months after a change. Measures of the work itself show earlier whether the programme is on course.'],
+          simpler: [
+            'Someone trying to lose weight sees more walks and healthier meals long before the scale goes down. Looking only at the scale, they conclude too early that it is not working.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'The packaging client',
+          example: {
+            kind: 'faded',
+            text: 'A packaging client had 2,000 work orders last year; 70% were breakdowns. In 60% of the work orders the failure-code field says “other”.\n\nThe single reliability engineer spends most days on the floor helping with breakdowns. The plant manager has just seen a demo of an AI predictive maintenance platform, software that predicts failures from sensor data, and wants to buy it to “get ahead of failures”.',
+            ask: 'What would you do next?',
+            reveal: 'Slow the purchase down without killing the ambition. The platform needs good data and people with time to act on its alerts, and the site has neither yet. Start with the downtime log, which is usually better than the work-order codes: build a top-10 bad-actor list and run a proper root-cause analysis on the top three.\n\nCut the failure-code list to a dozen codes that technicians helped choose. Protect two or three days a week of the reliability engineer’s time and track the share of planned work. Once that runs, pilot condition monitoring on two or three class A assets, where a warning actually changes what people do.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging client had 2,000 work orders last year; 70% were breakdowns. In 60% of the work orders the failure-code field says “other”.\n\nThe single reliability engineer spends most days on the floor helping with breakdowns. The plant manager has just seen a demo of an AI predictive maintenance platform, software that predicts failures from sensor data, and wants to buy it to “get ahead of failures”.',
-        ask: 'What would you do next?',
-        reveal: 'Slow the purchase down without killing the ambition. The platform needs good data and people with time to act on its alerts, and the site has neither yet. Start with the downtime log, which is usually better than the work-order codes: build a top-10 bad-actor list and run a proper root-cause analysis on the top three.\n\nCut the failure-code list to a dozen codes that technicians helped choose. Protect two or three days a week of the reliability engineer’s time and track the share of planned work. Once that runs, pilot condition monitoring on two or three class A assets, where a warning actually changes what people do.',
-      },
       said: 'What engineers say: “We’re too busy fixing things to stop them breaking. That’s exactly why we start with the bad-actor list.”',
       recall: [
         {
-          q: 'A technician works an 8-hour shift with 30% wrench time (the share of the shift spent on hands-on work). How many hours a day does he spend on actual hands-on maintenance?',
+          q: 'A technician works an 8-hour shift with 30% wrench time (the share of the shift spent on actual hands-on work). How many hours of the shift go to hands-on work?',
           number: 2.4,
           tolerance: 0.1,
           unit: 'hours',
-          hint: 'Multiply the shift length by the wrench-time share as a fraction.',
-          why: '8 × 0.30 = 2.4 hours; the rest goes to waiting, walking, finding parts and permits.',
+          hint: 'Multiply the length of the shift by the wrench-time share as a fraction.',
+          why: '8 × 0.30 = 2.4 hours; the rest goes on waiting, walking, finding parts and permits.',
         },
         {
-          q: 'Most failure codes in the CMMS (the maintenance software) say “other”. What is the best first step?',
-          options: ['Wait until the data improves before analysing anything', 'Rank bad actors from the downtime log; simplify the codes', 'Buy a predictive platform that cleans up the data for you', 'Retrain the technicians on the existing code list'],
-          answer: 'Rank bad actors from the downtime log; simplify the codes',
-          why: 'Start with the data you have that is good enough, and fix the coding so future data is usable.',
+          q: 'Technicians pick the first code in a failure-code list of ninety lines, so the data says little. What is the best first fix?',
+          options: [
+            'Wait until the data are better before analysing anything',
+            'Cut the list to a dozen or two codes the technicians help choose',
+            'Buy a predictive platform that cleans the data for you',
+            'Retrain the technicians on the existing code list',
+          ],
+          answer: 'Cut the list to a dozen or two codes the technicians help choose',
+          why: 'A short list that technicians helped choose gets used, so future data become usable.',
         },
         {
           q: 'Which of these is a leading indicator for a reliability programme?',
-          options: ['Downtime hours on the line last quarter', 'MTBF of the bottleneck machine this year', 'Maintenance cost per year for the site', 'Share of the work that was planned'],
-          answer: 'Share of the work that was planned',
-          why: 'Planned work changes before the outcomes do, so it shows early whether the programme is taking hold.',
+          options: [
+            'Downtime hours on the line last quarter',
+            'MTBF of the bottleneck machine this year',
+            'Maintenance cost per year for the site',
+            'Share of planned work in the schedule',
+          ],
+          answer: 'Share of planned work in the schedule',
+          why: 'Planned work changes before the outcomes do, so you see early whether the programme is taking hold.',
         },
         {
           q: 'A PM task cannot be linked to any failure mode. What should happen to it?',
-          options: ['Keep it in the plan, since an extra check does no harm', 'Delete it, or replace it with a task that has one', 'Double how often it is done, to be on the safe side', 'Hand it to the operators to do from now on'],
+          options: [
+            'Leave it in the plan: an extra check does no harm',
+            'Delete it, or replace it with a task that has one',
+            'Run that task twice as often, just to be safe',
+            'Hand that task over to the operators from now on',
+          ],
           answer: 'Delete it, or replace it with a task that has one',
-          why: 'Tasks that prevent nothing cost time and can introduce failures; that time is better used elsewhere.',
+          why: 'Tasks that prevent nothing cost time and can cause failures themselves; use that time elsewhere.',
+        },
+        {
+          q: 'When is a failure a repeat failure that calls for a root-cause analysis?',
+          options: [
+            'Same asset and mode, three times or more in a year',
+            'A failure with the longest downtime of the year',
+            'A failure a technician could not fix on their own',
+            'A failure in the first month after an overhaul',
+          ],
+          answer: 'Same asset and mode, three times or more in a year',
+          why: 'A repeat on the same asset and failure mode shows that the last fix did not remove the cause.',
+        },
+        {
+          q: 'Put the steps of a reliability programme’s loop in order.',
+          kind: 'order',
+          items: ['Capture failure data', 'Analyse the worst assets', 'Change the strategy or the design', 'Measure the effect'],
+          why: 'The data come first, then the analysis, then the change, and the measurement closes the loop.',
+        },
+        {
+          q: 'Which of these are quick wins for a programme that is just starting? Select all that apply.',
+          kind: 'all',
+          options: ['A bad-actor list of the ten worst assets', 'Adding extra preventive tasks to be safe', 'Root-cause analysis on repeat failures', 'Fixing the lubrication: the right grease in the right amount'],
+          answers: ['A bad-actor list of the ten worst assets', 'Root-cause analysis on repeat failures', 'Fixing the lubrication: the right grease in the right amount'],
+          why: 'The quick wins are the bad-actor list, the repeat failures, lubrication and deleting tasks that prevent nothing. Adding tasks goes the other way.',
         },
       ],
+      practice: [],
       situation: {
         scene: 'You’re at a steering committee at a manufacturing client. The maintenance manager reports 95% PM compliance, but breakdown hours have not dropped in a year. The sponsor asks you what is going on.',
         ask: 'What do you ask?',
@@ -803,12 +2220,30 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a reliability programme starts with a bad-actor list, not a software platform.',
       terms: [
-        { term: 'Bad actor', def: 'One of the few assets that cause the most downtime or maintenance cost.' },
-        { term: 'Wrench time', def: 'Share of a technician’s shift spent on actual hands-on work.' },
-        { term: 'PM compliance', def: 'Share of scheduled preventive maintenance tasks completed on time.' },
-        { term: 'Repeat failure', def: 'The same failure mode on the same asset happening again, a signal that the root cause was not fixed.' },
-        { term: 'Leading indicator', def: 'A measure that moves before the results do and shows the work is changing, such as the share of planned work.' },
-        { term: 'Lagging indicator', def: 'A measure of the outcome, such as downtime, MTBF or maintenance cost; it moves only after the work has changed.' },
+        {
+          term: 'Bad actor',
+          def: 'One of the few assets that cause the most downtime or maintenance cost.',
+        },
+        {
+          term: 'Wrench time',
+          def: 'Share of a technician’s shift spent on actual hands-on work.',
+        },
+        {
+          term: 'PM compliance',
+          def: 'Share of scheduled preventive maintenance tasks completed on time.',
+        },
+        {
+          term: 'Repeat failure',
+          def: 'The same failure mode on the same asset happening again, a signal that the root cause was not fixed.',
+        },
+        {
+          term: 'Leading indicator',
+          def: 'A measure that moves before the results do and shows the work is changing, such as the share of planned work.',
+        },
+        {
+          term: 'Lagging indicator',
+          def: 'A measure of the outcome, such as downtime, MTBF or maintenance cost; it moves only after the work has changed.',
+        },
       ],
     },
     {
@@ -818,57 +2253,188 @@ export default {
       pre: [
         {
           q: 'A company gets certified to ISO 55001. What does the certificate show?',
-          options: ['That the assets of the company are in good condition', 'That it has a system to get value from assets', 'That its maintenance follows the makers’ manuals', 'That it has a CMMS in which the assets are listed'],
+          options: [
+            'That the assets of the company are in good condition',
+            'That it has a system to get value from assets',
+            'That its maintenance follows the makers’ manuals',
+            'That it has a CMMS in which the assets are listed',
+          ],
           answer: 'That it has a system to get value from assets',
           why: 'ISO 55001 sets requirements for the management system: objectives, plans, decision criteria, competence and review. It says nothing directly about the condition of any one asset.',
         },
       ],
-      teach: [
-        'Asset management is what an organisation does to get value from its assets over their whole life: planning, buying, running, maintaining and disposing, balancing cost, risk and performance. It is wider than maintenance.\n\nISO 55000 gives the vocabulary, overview and principles; ISO 55001 the requirements for the management system that a company can be certified to; ISO 55002 the guidance. ISO 55000 and 55001 were revised in 2024; the first editions date from 2014.',
-        'The core idea is line of sight: an unbroken chain from the company’s objectives, such as supply security, output or emissions, to asset management objectives, to plans per asset class, down to the work orders.\n\nThe document that makes the translation is the SAMP, the strategic asset management plan; below it sit asset management plans per class, such as pumps or MV cables. If a task cannot be traced to an objective, or an objective has no plan, the line is broken.',
-        'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are the tools of this module: criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability, in its classic definition: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
-        'Grid operators are the textbook case: many assets, long lives, a regulator watching. Dutch operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, and several, such as Stedin and Enexis, also hold ISO 55001 certificates; the module Grid operations and assets shows how.\n\nFewer manufacturers are certified, but the logic is the same: capex decisions and maintenance strategy belong in one system, judged by the same criteria.',
-        'Pitfalls: certification as the goal, with binders of procedures while decisions still go to whoever shouts loudest; an asset register too incomplete to support any decision; finance, operations and maintenance each optimising their own budget.\n\nThe module Maintenance covers maintenance KPIs; here the test is the decision. The sharp question: “Show me one recent replacement decision: which objective, which risk and which life-cycle comparison drove it?”',
+      parts: [
+        {
+          id: 'basics',
+          title: 'What asset management is',
+          teach: [
+            'Asset management is what an organisation does to get value from its assets over their whole life: planning, buying, running, maintaining and disposing, balancing cost, risk and performance. It is wider than maintenance.\n\nISO 55000 gives the vocabulary, overview and principles; ISO 55001 the requirements for the management system that a company can be certified to; ISO 55002 the guidance. ISO 55000 and 55001 were revised in 2024; the first editions date from 2014.',
+          ],
+          why: [
+            'An asset costs and delivers across its whole life, not only in maintenance. Whoever sees the whole life can weigh cost, risk and performance against each other.',
+          ],
+          simpler: [
+            'A tree in a city park needs more than pruning. It is planted, cared for and some day felled. Good management looks at that whole life, not only at this year’s pruning round.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sight',
+          title: 'Line of sight',
+          teach: [
+            'The core idea is line of sight: an unbroken chain from the company’s objectives, such as supply security, output or emissions, to asset management objectives, to plans per asset class, down to the work orders.\n\nThe document that makes the translation is the SAMP, the strategic asset management plan; below it sit asset management plans per class, such as pumps or medium-voltage cables. If a task cannot be traced to an objective, or an objective has no plan, the line is broken.',
+          ],
+          why: [
+            'Every task must be traceable to an objective of the organisation. Where that chain breaks, work gets done without a reason or a goal is chased without a plan.',
+          ],
+          simpler: [
+            'On a walking route, every junction has a signpost pointing to the next signpost until you reach the destination. If a signpost is missing, you lose your way. Every work order should likewise point to a goal.',
+          ],
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria for decisions',
+          teach: [
+            'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are built with tools such as criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability management: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
+          ],
+          why: [
+            'Decisions become comparable when they use the same yardsticks. Reliability early in the design costs less than repairing later, because the design fixes the costs.',
+          ],
+          simpler: [
+            'A balance scale with fixed weights lets you compare parcels fairly. In the same way, fixed yardsticks for risk, cost and performance make decisions comparable, and you do better to fix them before the parcel is chosen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'grid',
+          title: 'Grid operators',
+          teach: [
+            'Grid operators are the textbook case: many assets, long lives, a regulator watching. Dutch operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, and several, such as Stedin and Enexis, also hold ISO 55001 certificates.\n\nFewer manufacturers are certified, but the logic is the same: capex decisions (big investments) and maintenance strategy belong in one system, judged by the same criteria.',
+          ],
+          why: [
+            'Many assets with long lives and a regulator force a fixed system. A factory follows the same logic: investment and maintenance are decided together.',
+          ],
+          simpler: [
+            'A water authority looks after dykes over long distances that stand for generations, under the eye of others. A fixed system then pays off, a system in which every decision about maintenance or raising follows the same line.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'traps',
+          title: 'Pitfalls',
+          teach: [
+            'Pitfalls: certification as the goal, with binders of procedures while decisions still go to whoever shouts loudest; an asset register too incomplete to support any decision; finance, operations and maintenance each optimising their own budget.\n\nThe sharp question: “Show me one recent replacement decision: which objective, which risk and which life-cycle comparison drove it?”',
+          ],
+          why: [
+            'A system only counts when it changes decisions. Paper and a separate budget per department leave the organisation as a whole with nothing.',
+          ],
+          simpler: [
+            'Someone who gets a driving licence by learning only the theory by heart holds a paper but cannot yet parallel park. A certificate without different decisions is the same: the proof exists, the skill does not.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The packaging group',
+          example: {
+            kind: 'faded',
+            text: 'A packaging group with four plants wants an ISO 55001 certificate within 12 months, “to show the bank”. Each plant manager decides on capex alone; maintenance budgets have been cut 10% a year for three years, and breakdowns are rising.\n\nIn two plants about 30% of the assets are missing from the asset register. There is no common criticality method; each plant ranks differently.',
+            ask: 'What do you advise the group board?',
+            reveal: 'A certificate in 12 months is possible on paper, but it would not change a single decision. Start with the substance: group objectives turned into a SAMP; one criticality method for all plants; complete asset registers for the critical assets first; one decision rule for replacements, based on risk in euros and life-cycle cost.\n\nPilot it in one plant, then roll out. Also test the budget cuts: what is the cost of unreliability now, compared with three years ago? Certification comes last, as a check that the system works.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging group with four plants wants an ISO 55001 certificate within 12 months, “to show the bank”. Each plant manager decides his own capex; maintenance budgets have been cut 10% a year for three years, and breakdowns are rising.\n\nIn two plants about 30% of the assets are missing from the asset register. There is no common criticality method; each plant ranks differently.',
-        ask: 'What do you advise the group board?',
-        reveal: 'A certificate in 12 months is possible on paper, but it would not change a single decision. Start with the substance: group objectives turned into a SAMP; one criticality method for all plants; complete asset registers for the critical assets first; one decision rule for replacements, based on risk in euros and life-cycle cost.\n\nPilot it in one plant, then roll out. Also test the budget cuts: what is the cost of unreliability now, compared with three years ago? Certification comes last, as a check that the system works.',
-      },
       said: 'What engineers say: “We passed the audit. The binders are beautiful. Nobody has opened them since.”',
       recall: [
         {
-          q: 'You see a SAMP sitting above the asset management plans for pumps and MV cables. What is that document for in the line of sight?',
-          options: ['It lists the spare parts for the asset classes', 'It works out the life cycle cost of replacements', 'It turns company objectives into plans per asset class', 'It is the list of the assets with their status'],
-          answer: 'It turns company objectives into plans per asset class',
-          why: 'The SAMP is the bridge in the line of sight, from organisational objectives to the plans per asset class.',
+          q: 'You see a SAMP sitting above the asset management plans for pumps and medium-voltage cables. What is that document for in the line of sight?',
+          options: [
+            'It lists the spares for the asset classes',
+            'It calculates the life-cycle costs of replacements',
+            'It is the list of assets with their status',
+            'It translates company objectives into plans per asset class',
+          ],
+          answer: 'It translates company objectives into plans per asset class',
+          why: 'The SAMP is the bridge in the line of sight, from the organisation’s objectives to the plans per asset class.',
         },
         {
-          q: 'Which three things does dependability combine, in the classic definition of IEC 60300?',
-          options: ['Cost, quality and delivery time', 'Safety, availability and cost', 'Availability, performance and quality, as in OEE', 'Reliability, maintainability and supportability'],
+          q: 'Which three things does dependability combine, as IEC 60300 treats it?',
+          options: [
+            'Cost, quality and delivery time for the customer',
+            'Reliability, maintainability and supportability',
+            'Safety, availability and cost',
+            'Availability, performance and quality of output',
+          ],
           answer: 'Reliability, maintainability and supportability',
-          why: 'Dependability is how often it fails, how easily it is repaired and whether spares, tools and people are there to repair it.',
+          why: 'Dependability is how often it fails, how easy it is to repair, and whether spares, tools and people are there to repair it.',
         },
         {
-          q: 'An audit samples 1,200 preventive tasks. 840 can be traced to a failure mode of a class A or B asset. What percentage has a clear line of sight?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the tasks that can be traced by all the tasks sampled, then multiply by 100.',
-          why: '840 ÷ 1,200 = 0.70, so 70%. The other 30% are candidates for review.',
+          q: 'An audit finds that a third of the work orders in its sample cannot be traced to any objective. What is the best response?',
+          kind: 'best',
+          options: [
+            'Write a new procedure that explains why the work exists',
+            'Review that work: drop it or link each order to an objective',
+            'Leave the work until the next ISO audit',
+            'Make the sample smaller so the result looks better',
+          ],
+          answer: 'Review that work: drop it or link each order to an objective',
+          close: 'Write a new procedure that explains why the work exists',
+          why: 'Work that cannot be traced to an objective breaks the line of sight. A review removes work that serves nothing or gives it a goal; a procedure about it leaves the work itself unchanged.',
         },
         {
-          q: 'A packaging group cut its maintenance budget by 10% a year for three years, while breakdowns are rising. Before deciding on the next budget, what is the best thing to check?',
-          options: ['What the unreliability costs now, compared with three years ago', 'Which plant has the lowest maintenance cost per asset', 'Whether the plant managers stayed within their cut budgets', 'Whether the cuts will show up in the next ISO 55001 audit'],
-          answer: 'What the unreliability costs now, compared with three years ago',
-          why: 'A budget is judged on the cost of unreliability, not on maintenance cost alone. Comparing it with three years ago shows whether the cuts saved money or only moved the cost to breakdowns.',
+          q: 'Finance, operations and maintenance each optimise their own budget. What does that mean for the organisation?',
+          options: [
+            'The whole organisation loses, as local optimising misses its objectives',
+            'The budget is better controlled, so the decisions are better too',
+            'Costs fall, because the budgets are then tighter and watched',
+            'Nothing, as long as the departments stay within their own budgets',
+          ],
+          answer: 'The whole organisation loses, as local optimising misses its objectives',
+          why: 'A department that optimises its own budget can push costs onto another. The decision has to serve the whole.',
+        },
+        {
+          q: 'Which standard holds the requirements for an asset management system that a company can be certified to?',
+          options: ['ISO 55000', 'ISO 55001', 'ISO 55002', 'NTA 8120'],
+          answer: 'ISO 55001',
+          why: 'ISO 55001 sets the requirements and is the standard for certification. ISO 55000 gives vocabulary and principles, ISO 55002 the guidance.',
+        },
+        {
+          q: 'Why are grid operators the textbook case of asset management, even for other organisations such as manufacturers?',
+          options: [
+            'They have few assets with short lives',
+            'They are the sole organisations that get an ISO 55001 certificate',
+            'They have many assets with long lives and a regulator watching',
+            'Their maintenance has nothing to do with company objectives',
+          ],
+          answer: 'They have many assets with long lives and a regulator watching',
+          why: 'Many assets, long lives and oversight call for a fixed decision system. Manufacturers can certify too.',
+        },
+        {
+          q: 'Put the chain of the line of sight in order, from top to bottom.',
+          kind: 'order',
+          items: ['Company objectives', 'Asset management objectives', 'Plans per asset class', 'Work orders'],
+          why: 'The line runs from the company’s objectives through the asset management objectives and the plans per class to the work orders.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['SAMP', 'Translates company objectives into asset management objectives and plans'],
+            ['ISO 55001', 'The standard with the requirements for an asset management system'],
+            ['Line of sight', 'The chain from company objectives down to work orders'],
+            ['NTA 8120', 'Dutch standard for asset management of energy grids'],
+          ],
+          why: 'Each term plays a different role: plan, requirement, coherence and a national standard for grids.',
         },
       ],
       situation: {
         scene: 'You’re at a grid operator. The board wants an ISO 55001 audit next year. The asset team proposes rewriting all 140 procedures first.',
         ask: 'What do you suggest?',
-        model: 'Before we rewrite procedures, can we take one asset class, say MV cables, and show the line of sight end to end: which company objective, which risk criteria, which plan, which work orders, and one recent decision with its reasoning? Where that chain breaks is where the real work is. The auditor will want to see decisions following criteria, not more paper.',
+        model: 'Before we rewrite procedures, can we take one asset class, say medium-voltage cables, and show the line of sight end to end: which company objective, which risk criteria, which plan, which work orders, and one recent decision with its reasoning? Where that chain breaks is where the real work is. The auditor will want to see decisions following criteria, not more paper.',
         rubric: [
           'Proposes tracing one asset class end to end',
           'Focuses on decisions and criteria rather than documents',
@@ -877,12 +2443,30 @@ export default {
       },
       sayIt: 'Explain to a board member in 60 seconds what ISO 55001 asks for and why a certificate alone proves little.',
       terms: [
-        { term: 'Asset management', def: 'What an organisation does to get value from its assets over their whole life, balancing cost, risk and performance.' },
-        { term: 'ISO 55001', def: 'The standard with the requirements for an asset management system; companies can be certified to it (revised 2024).' },
-        { term: 'Line of sight', def: 'The unbroken chain from company objectives to asset plans and down to individual work orders.' },
-        { term: 'SAMP', def: 'Strategic asset management plan: turns company objectives into asset management objectives and plans.' },
-        { term: 'Dependability', def: 'Reliability, maintainability and supportability together, in the classic definition of IEC 60300.' },
-        { term: 'NTA 8120', def: 'The Dutch asset-management standard for electricity and gas grids.' },
+        {
+          term: 'Asset management',
+          def: 'What an organisation does to get value from its assets over their whole life, balancing cost, risk and performance.',
+        },
+        {
+          term: 'ISO 55001',
+          def: 'The standard with the requirements for an asset management system; companies can be certified to it (revised 2024).',
+        },
+        {
+          term: 'Line of sight',
+          def: 'The unbroken chain from company objectives to asset plans and down to individual work orders.',
+        },
+        {
+          term: 'SAMP',
+          def: 'Strategic asset management plan: turns company objectives into asset management objectives and plans.',
+        },
+        {
+          term: 'Dependability',
+          def: 'Reliability, maintainability and supportability together, as IEC 60300 treats them.',
+        },
+        {
+          term: 'NTA 8120',
+          def: 'The Dutch asset-management standard for electricity and gas grids.',
+        },
       ],
     },
     // Topic: Reliability data and decisions
@@ -893,49 +2477,177 @@ export default {
       pre: [
         {
           q: 'A grid operator has 2,000 distribution transformers and about 10 fail each year. That gives an MTBF of 200 years per transformer. Does a transformer last 200 years?',
-          options: ['Yes, that is the average life of one transformer', 'Yes, as long as the units are properly maintained', 'No: it means that half of them have failed by 100 years', 'No: it shows how often failures occur now, not a life'],
+          options: [
+            'Yes, that is the average life of one transformer',
+            'Yes, as long as the units are properly maintained',
+            'No: it means that half of them have failed by 100 years',
+            'No: it shows how often failures occur now, not a life',
+          ],
           answer: 'No: it shows how often failures occur now, not a life',
           why: 'The MTBF comes from the random failures in today’s fleet. Wear-out at 40 to 60 years is not in those numbers at all.',
         },
       ],
-      teach: [
-        'Reliability as a number is the chance that an asset still works after a given time under stated conditions, written R(t). R(1 year) = 0.95 means 95 out of 100 units are expected to run a year without failing.\n\nThe module Maintenance computes MTBF and MTTR from a machine’s stop list. This lesson looks at what those numbers mean for a whole fleet, and what they do not mean.',
-        'From fleet data you get a failure rate: failures divided by the time all units ran together. 2,000 transformers for one year are 2,000 unit-years; 10 failures give 10 ÷ 2,000 = 0.005 per unit-year, 0.5% a year.\n\nMTBF (mean time between failures) is one divided by that rate: 200 years. For parts that are thrown away rather than repaired, such as a bearing or a fuse, engineers say MTTF, mean time to failure.',
-        'MTBF is not a life. The 200 years describes the random failures of today’s fleet, mostly young and middle-aged; wear-out at 40 to 60 years is not in it.\n\nThe same goes for a data sheet: a hard disk with “1.2 million hours MTBF” will not run for 137 years. It means that, within its rated life, roughly 8,760 ÷ 1,200,000 = 0.73% of disks fail per year of running.',
-        'If failures are random, you have a constant failure rate (Weibull beta around 1), and R(t) = e^(−t ÷ MTBF). At t = MTBF, R = e^(−1) = 36.8%: only about a third of units survive to the MTBF.\n\nFor short times R ≈ 1 − t ÷ MTBF. A pump with an MTBF of 5 years has about an 82% chance of a year without failure: e^(−0.2) = 0.819. With a constant rate, failure rates of parts in series simply add up.',
-        'Pitfalls: an MTBF from three failures, which is barely more than a guess; mixing calendar hours and running hours; and averaging MTBFs instead of adding failure rates.\n\nThe sharp question for any MTBF: “In which hours, from how many failures, and over which ages?” A supplier’s figure from a handbook prediction can be far from what your site sees.',
+      parts: [
+        {
+          id: 'reliab',
+          title: 'Reliability as a number',
+          teach: [
+            'Reliability as a number is the chance that an asset still works after a given time under stated conditions, written R(t). R(1 year) = 0.95 means 95 out of 100 units are expected to run a year without failing.\n\nFor one machine you read MTBF and MTTR (mean time to repair) from the stop list. Here the question is what those numbers mean for a whole fleet, and what they do not mean.',
+          ],
+          why: [
+            'A chance per unit can be turned into a number of units in a fleet. That makes a number about time into an expectation for the whole fleet.',
+          ],
+          simpler: [
+            'Of a box of batteries kept in a drawer, most still work after a year. That share is the chance that a battery still works after a year, and with it you can predict how many in a big box are still good.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rate',
+          title: 'Failure rate and MTBF',
+          teach: [
+            'From fleet data you get a failure rate: failures divided by the time all units ran together. 2,000 transformers for one year are 2,000 unit-years; 10 failures give 0.005 per unit-year, 0.5% a year.\n\nMTBF (mean time between failures) is one divided by that rate: 200 years. For parts that are thrown away rather than repaired, such as a bearing or a fuse, engineers say MTTF, mean time to failure.',
+          ],
+          why: [
+            'A fleet runs far more hours than one unit, so you add up the hours of all units. One divided by the failure rate gives the average time between failures.',
+          ],
+          simpler: [
+            'In a city, add up all the hours that all traffic lights were burning and divide the number of breakdowns by it. That tells you how often per hour a light fails, and turning that number round gives the average time between failures.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'notlife',
+          title: 'MTBF is not a life',
+          teach: [
+            'MTBF is not a life. The 200 years describes the random failures of today’s fleet, mostly young and middle-aged; wear-out at 40 to 60 years is not in it.\n\nThe same goes for a data sheet: a hard disk with “1.2 million hours MTBF” will not run for 137 years. It means that, within its rated life, roughly 0.7% of disks fail per year of running.',
+          ],
+          why: [
+            'The MTBF comes from how often the fleet fails now and says nothing about when a single unit wears out. Wear-out comes later and is not in it yet.',
+          ],
+          simpler: [
+            'That in a large forest a branch breaks off somewhere about every week says nothing about how long a branch stays on. It says how often it happens in the whole forest.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'const',
+          title: 'Constant failure rate',
+          teach: [
+            'If failures are random, you have a constant failure rate (Weibull beta around 1), and R(t) = e^(−t ÷ MTBF). At t = MTBF, R is about 37%: only about a third of units survive to the MTBF.\n\nFor short times R is about 1 − t ÷ MTBF. A pump with an MTBF of 5 years has about an 82% chance of a year without failure. With a constant rate, failure rates of parts in series simply add up.',
+          ],
+          why: ['With random failure every moment is equally risky, so units also fail early. That is why only a minority reach the MTBF.'],
+          simpler: [
+            'If you throw a die until a given number comes up, the average number of throws is a fair expectation. Yet many players are still not done at that point.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'traps',
+          title: 'Pitfalls',
+          teach: [
+            'Pitfalls: an MTBF from three failures, which is barely more than a guess; mixing calendar hours and running hours; and averaging MTBFs instead of adding failure rates.\n\nThe sharp question for any MTBF: “In which hours, from how many failures, and over which ages?” A supplier’s figure from a handbook prediction can be far from what your site sees.',
+          ],
+          why: [
+            'A figure is only as good as the hours and failures behind it. With few failures or the wrong hours, the average says little about the fleet.',
+          ],
+          simpler: [
+            'A ride in an amusement park is open only in the season. Count breakdowns per calendar hour instead of per running hour and the ride looks more reliable than it is. And a ride with little history says little.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'The conveyor drives',
+          example: {
+            kind: 'worked',
+            text: 'A distribution centre has 120 identical conveyor drives, each running 6,000 hours a year. In two years there were 18 drive failures.\n\nThat is 1,440,000 unit-hours and so a failure rate of about 0.0000125 per hour. MTBF is 80,000 running hours, about 13 years of running.\n\nExpected failures per year across the fleet: 9. Chance that one drive runs a year without failing, if failures are random: about 93%.\n\nSo the stores plan for about nine drive failures a year, not “MTBF 13 years, so nothing will fail”.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A distribution centre has 120 identical conveyor drives, each running 6,000 hours a year. In two years there were 18 drive failures.\n\nUnit-hours: 120 × 2 × 6,000 = 1,440,000. Failure rate: 18 ÷ 1,440,000 = 0.0000125 per hour. MTBF = 1 ÷ 0.0000125 = 80,000 running hours, about 13 years of running.\n\nExpected failures per year across the fleet: 120 × 6,000 ÷ 80,000 = 9. Chance that one drive runs a year without failing, if failures are random: e^(−6,000 ÷ 80,000) = e^(−0.075) = 92.8%.\n\nSo the stores plan for about nine drive failures a year, not “MTBF 13 years, so nothing will fail”.',
-      },
       said: 'What engineers say: “MTBF two hundred years? Sure, for the fleet. Tell me how many will fail next winter.”',
       recall: [
         {
-          q: 'A site has 500 identical valves. In one year 4 of them failed. What is the failure rate, in % per year?',
-          number: 0.8,
-          tolerance: 0.05,
-          unit: '% per year',
-          hint: 'Divide the failures by the unit-years, then multiply by 100.',
-          why: '4 ÷ 500 unit-years = 0.008 per year, so 0.8% a year (MTBF 125 years).',
+          q: 'A site has 500 identical valves and counts the failures in one year. How do you get the failure rate?',
+          options: [
+            'Divide the failures by the age of the oldest valve',
+            'Divide the number of valves by the number of repairs',
+            'Divide the failures by the unit-years the valves ran',
+            'Divide the unit-years by the cost of the failures',
+          ],
+          answer: 'Divide the failures by the unit-years the valves ran',
+          why: 'The failure rate is failures divided by the unit-years the valves ran together. The age of one valve says nothing about the running time of the fleet.',
         },
         {
-          q: 'A motor fails at random with an MTBF of 10 years. Which statement about a single year of running is closest?',
-          options: ['About 1 in 10 motors runs the year without failing', 'About 9 in 10 motors run the year without failing', 'About half the motors run the year without failing, as 10 years is the median life', 'About 99 in 100 motors run the year without failing, as 10 years is a long life'],
-          answer: 'About 9 in 10 motors run the year without failing',
-          why: 'For a short time R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, so about 90% run the year without failing. MTBF is not a median life: at t = MTBF only about 37% are still running.',
+          q: 'A motor fails at random with an MTBF of 10 years. Which statement about one year of running fits best?',
+          options: [
+            'Most motors get through the year; a third last 10 years',
+            'Hardly any motor gets through the first year without failing',
+            'Half of the motors last 10 years, as that is the median life',
+            'A motor runs for about 10 years and then fails for good',
+          ],
+          answer: 'Most motors get through the year; a third last 10 years',
+          why: 'With random failures a short time is a small risk, about 1 in 10 for a year. MTBF is not a median life: at t = MTBF only about 37% are still running.',
         },
         {
-          q: 'Failures are random (constant failure rate). What share of units is still running at an age equal to the MTBF?',
-          options: ['About 37%', 'About 50%', 'About 63%', 'About 90%'],
+          q: 'Failures are random (constant failure rate). What share of the units is still running at an age equal to the MTBF?',
+          options: ['About 63%', 'About 90%', 'About 37%', 'About 50%'],
           answer: 'About 37%',
           why: 'R(MTBF) = e^(−1) = 0.368. The 63% is the share that has failed by then.',
         },
         {
-          q: 'Two parts in series fail at random, at 0.02 and 0.03 failures per year. What is the failure rate of the pair?',
-          options: ['0.025 failures per year', '0.0006 failures per year', '0.05 failures per year', '0.03 failures per year'],
-          answer: '0.05 failures per year',
-          why: 'In series either failure stops the pair, so constant failure rates add: 0.02 + 0.03 = 0.05 a year, an MTBF of 20 years.',
+          q: 'Two parts in series fail at random. How do you combine them into one failure rate?',
+          options: [
+            'Average the two failure rates',
+            'Multiply the two failure rates',
+            'Take the lower of the two rates',
+            'Add the two failure rates together',
+          ],
+          answer: 'Add the two failure rates together',
+          why: 'In series any failure stops the pair, so the failures of both parts count and the constant failure rates add up. Averaging or taking the lower rate hides the weak part.',
+        },
+        {
+          q: 'R(1 year) = 0.95 for a type of unit. What does that mean for a big fleet of them?',
+          options: [
+            'After a year about 5% of the fleet is expected to have failed',
+            'A unit lasts about 0.95 years on average, then wears out',
+            'After a year about 95% of the fleet is expected to have failed',
+            'After a year 5% of the failure causes have been solved',
+          ],
+          answer: 'After a year about 5% of the fleet is expected to have failed',
+          why: 'R is the chance that a unit still works after a year. So about 95% of a big fleet runs the year without failing and the other 5% fails.',
+        },
+        {
+          q: 'A maker quotes an MTBF of 100 years for a type of cable. What does that figure say?',
+          options: [
+            'A cable lasts about 100 years',
+            'Half of the cables have failed after 100 years',
+            'After 100 years a cable is written off',
+            'In the fleet about one in 100 cables fails per year',
+          ],
+          answer: 'In the fleet about one in 100 cables fails per year',
+          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps to get an MTBF from fleet data in order.',
+          kind: 'order',
+          items: ['Add up the unit-years of the fleet', 'Divide the failures by the unit-years', 'Divide one by that failure rate'],
+          why: 'First the shared running time, then the failure rate, and the MTBF is the inverse of it.',
+        },
+        {
+          q: 'Which of these are pitfalls with an MTBF? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Using a figure from a long series of failures',
+            'Using an MTBF from three failures',
+            'Mixing calendar hours and running hours',
+            'Averaging MTBFs instead of adding failure rates',
+          ],
+          answers: ['Using an MTBF from three failures', 'Mixing calendar hours and running hours', 'Averaging MTBFs instead of adding failure rates'],
+          why: 'Few failures, the wrong hours and averaged MTBFs give a figure that means nothing. A long series of failures is the good basis.',
         },
       ],
       situation: {
@@ -950,11 +2662,26 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds why an MTBF of 50,000 hours does not mean a part lasts 50,000 hours.',
       terms: [
-        { term: 'Reliability', def: 'The chance that an asset still works after a given time under stated conditions, written R(t).' },
-        { term: 'Unit-years', def: 'The total time all units in a fleet ran together, such as 2,000 units for one year.' },
-        { term: 'MTBF', def: 'Mean time between failures: running time divided by number of failures.' },
-        { term: 'MTTF', def: 'Mean time to failure: the MTBF of parts that are thrown away rather than repaired.' },
-        { term: 'Constant failure rate', def: 'A failure rate that does not change with age, as with random failures; then R(t) = e^(−t ÷ MTBF).' },
+        {
+          term: 'Reliability',
+          def: 'The chance that an asset still works after a given time under stated conditions, written R(t).',
+        },
+        {
+          term: 'Unit-years',
+          def: 'The total time all units in a fleet ran together, such as 2,000 units for one year.',
+        },
+        {
+          term: 'MTBF',
+          def: 'Mean time between failures: running time divided by number of failures.',
+        },
+        {
+          term: 'MTTF',
+          def: 'Mean time to failure: the MTBF of parts that are thrown away rather than repaired.',
+        },
+        {
+          term: 'Constant failure rate',
+          def: 'A failure rate that does not change with age, as with random failures; then R(t) = e^(−t ÷ MTBF).',
+        },
       ],
     },
     {
@@ -964,49 +2691,172 @@ export default {
       pre: [
         {
           q: 'A pump fails about every 2,000 running hours. The repair itself takes 4 hours, but waiting for the technician and the parts adds 20 hours per failure. Which change raises its availability most?',
-          options: ['Keeping the parts on site and a technician on call', 'A faster repair method that saves one hour', 'A new pump with a 10% longer time between failures', 'An extra inspection round past the pump'],
+          options: [
+            'Keeping the parts on site and a technician on call',
+            'A faster repair method that saves one hour',
+            'A new pump with a 10% longer time between failures',
+            'An extra inspection round past the pump',
+          ],
           answer: 'Keeping the parts on site and a technician on call',
           why: 'Twenty of the 24 hours lost per failure are waiting. Cutting the wait to a few hours saves far more than an hour off the repair or 10% more time between failures.',
         },
       ],
-      teach: [
-        'Availability is MTBF ÷ (MTBF + MTTR): the share of time the asset can run. The module Maintenance computes it from the stop list.\n\nTextbooks split it in two. Inherent availability counts only the active repair time, the hands-on work of fixing it: what the design and the repair skills allow. Operational availability counts the whole stop, from failure to running again, which is what an MTTR from a stop list gives you.',
-        'The difference is the waiting: noticing the failure, finding a technician, getting a permit and the logistic delay of waiting for parts. Example: MTBF 2,000 hours, active repair 4 hours: inherent availability 2,000 ÷ 2,004 = 99.80%.\n\nAdd 20 hours of waiting and the whole stop is 24 hours: operational availability 2,000 ÷ 2,024 = 98.81%. At 8,000 running hours a year that is 4 failures: 96 hours lost instead of 16.',
-        'In many plants waiting is the biggest share of downtime, not the repair. That makes spares and response time reliability levers, just like MTBF: a part on the shelf next to the line, a kit ready for the job, a technician on call for the bottleneck.\n\nThe next lessons in this topic work out which spares to stock and how to compare repair and replacement over the life.',
-        'Downtime cost per year = failures per year × hours down per failure × cost per hour. The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line; elsewhere it is mostly overtime to catch up.\n\nExample: 4 failures × 24 hours × €1,200 = €115,200 a year. Cut the waiting to 4 hours and the stop drops to 8 hours: €38,400, a saving of €76,800 a year.',
-        'Availability alone can mislead. 99% sounds high, but on an asset that runs all year it is 87.6 hours down. The same 99% from one long stop or fifty short ones hurts differently: short, frequent stops upset quality and start-ups.\n\nGrid operators split outage minutes the same way: in 2025 unplanned outages left a Dutch customer without power for about 23 minutes, from about 0.32 interruptions of about 74 minutes each (Netbeheer Nederland); planned work added about 27 minutes. Report how often and how long, not just the percentage.',
+      parts: [
+        {
+          id: 'split',
+          title: 'Two kinds of availability',
+          teach: [
+            'Availability is MTBF ÷ (MTBF + MTTR): the share of time the asset can run.\n\nTextbooks split it in two. Inherent availability counts only the active repair time, the hands-on work of fixing it: what the design and the repair skills allow. Operational availability counts the whole stop, from failure to running again, which is what an MTTR from a stop list gives you.',
+          ],
+          why: ['Counting only the hands-on work shows what the design allows. Counting the whole stop shows what the plant really experiences.'],
+          simpler: [
+            'A visit to the dentist is short in itself. But your absence from work also counts the waiting, the forms and finding a free chair. Only the treatment is inherent; the whole absence is operational.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wait',
+          title: 'Where the time goes',
+          teach: [
+            'The difference is the waiting: noticing the failure, finding a technician, getting a permit and the logistic delay of waiting for parts. Example: with an MTBF of 2,000 hours and 4 hours of active repair, inherent availability is 99.80%.\n\nAdd 20 hours of waiting and the whole stop is 24 hours: operational availability falls to 98.81%. At 8,000 running hours a year that is 4 failures: 96 hours lost instead of 16.',
+          ],
+          why: [
+            'Waiting counts as heavily as repairing, because the machine is down in both cases. With a lot of waiting per failure, the lost time adds up fast.',
+          ],
+          simpler: [
+            'Filling in a passport application takes little time, but waiting for an appointment, the photo and the delivery takes days. The waiting is most of the time until you hold the document.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'lever',
+          title: 'Spares and response time',
+          teach: [
+            'In many plants waiting is the biggest share of downtime, not the repair. That makes spares and response time reliability levers, just like MTBF: a part on the shelf next to the line, a kit ready for the job, a technician on call for the bottleneck.\n\nHow much of such a part to hold is its own trade-off between cost and risk.',
+          ],
+          why: [
+            'Downtime per failure depends on the repair and on the waiting. Whoever cuts the waiting wins as much time as whoever makes the failure rarer.',
+          ],
+          simpler: [
+            'Someone with a spare key in a key box by the gate stands outside far shorter than someone who has to call a locksmith. Close and ready beats faster fixing.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cost',
+          title: 'What downtime costs',
+          teach: [
+            'Downtime cost per year = failures per year × hours down per failure × cost per hour. The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line; elsewhere it is mostly overtime to catch up.\n\nWith 4 failures of 24 hours at €1,200 an hour, that is €115,200 a year. If the waiting is cut so that the stop falls to 8 hours, it is €38,400: a saving of €76,800 a year.',
+          ],
+          why: ['Downtime only costs real money when the output cannot be made up. Where it can, the cost lies in the catching up.'],
+          simpler: [
+            'A hairdresser who is closed for an hour only misses the customers who do not come back. A customer who comes the next day is simply helped later and costs a little extra effort at most.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'report',
+          title: 'Percentage and pattern',
+          teach: [
+            'Availability alone can mislead. 99% sounds high, but for an asset that runs all year it is 87.6 hours down. The same 99% from one long stop or fifty short ones hurts differently: short, frequent stops upset quality and start-ups.',
+            'Grid operators split outage minutes the same way: in 2024 a Dutch customer was without power for about 24 minutes because of unplanned interruptions, from about 0.34 interruptions of about 70 minutes each (Netbeheer Nederland). Always report how often and how long, not only the percentage.',
+          ],
+          why: [
+            'A percentage hides how the downtime is spread. Many short stops and few long ones give the same figure but a different problem.',
+            'Outage time is frequency times duration. Those are different levers, so you report them separately.',
+          ],
+          simpler: [
+            'A train that is on time on most journeys can still be out for a whole day. A traveller notices the difference between being a little late every time and having nothing for a day.',
+            'A weather station reports not only the year’s rainfall but also how many showers there were and how long they lasted. A heavy downpour is a different problem from many light showers.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'case',
+          title: 'The bottleneck filler',
+          example: {
+            kind: 'worked',
+            text: 'A bottleneck filler runs 6,000 hours a year and fails 6 times: MTBF 1,000 hours. Each repair takes 1.5 hours of hands-on work, but the parts come from a central store 2 km away and the technician is often on another line: on average 3.5 hours of waiting. Lost margin: €2,000 per hour.\n\nInherent availability is 99.85%, operational 99.50%. Downtime is 6 stops of 5 hours: 30 hours, or €60,000 a year.\n\nThe team puts a €5,000 kit of critical spares at the line and gives the filler first call on the technician. Waiting falls to 1 hour: 6 stops of 2.5 hours, 15 hours, €30,000 a year. Saving €30,000 a year for a €5,000 kit.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A bottleneck filler runs 6,000 hours a year and fails 6 times: MTBF 1,000 hours. Each repair takes 1.5 hours of hands-on work, but the parts come from a central store 2 km away and the technician is often on another line: on average 3.5 hours of waiting. Lost margin: €2,000 per hour.\n\nInherent availability: 1,000 ÷ 1,001.5 = 99.85%. Operational: 1,000 ÷ 1,005 = 99.50%. Downtime: 6 × 5 hours = 30 hours, × €2,000 = €60,000 a year.\n\nThe team puts a €5,000 kit of critical spares at the line and gives the filler first call on the technician. Waiting falls to 1 hour: 6 × 2.5 = 15 hours, €30,000 a year. Saving €30,000 a year for a €5,000 kit.',
-      },
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'A machine has an MTBF of 400 hours, and each failure stops it for 8 hours in total, from failure to running again. What is its operational availability, in %?',
-          number: 98.04,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Divide the MTBF by the MTBF plus the whole stop per failure.',
-          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0.9804, so 98.04%.',
+          q: 'Which two things set the operational availability of a machine?',
+          options: [
+            'The purchase price of the machine and how old it is',
+            'The number of operators of the machine and their shifts',
+            'The interval between inspections and how long each one takes',
+            'The time between failures and the length of each whole stop',
+          ],
+          answer: 'The time between failures and the length of each whole stop',
+          why: 'Availability is MTBF ÷ (MTBF + MTTR): the running time between failures set against the whole stop of each failure. Price, age and shift pattern do not appear in it.',
         },
         {
-          q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of its downtime?',
-          options: ['At the full margin per hour, as on a bottleneck', 'At zero, since downtime on that press costs nothing', 'Mostly as overtime to catch up, not as lost margin', 'At the technician’s hourly rate for the repair'],
+          q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
+          options: [
+            'Mostly as overtime to catch up, not as lost margin',
+            'At the full margin per hour, as on a bottleneck',
+            'At zero, because downtime of that press costs nothing',
+            'At the technician’s hourly rate for the repair',
+          ],
           answer: 'Mostly as overtime to catch up, not as lost margin',
-          why: 'The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line. Elsewhere it is mostly overtime to catch up.',
+          why: 'The cost per hour is lost margin only where output is really lost. Elsewhere it is mostly overtime to catch up.',
         },
         {
           q: 'What does operational availability count that inherent availability leaves out?',
-          options: ['The planned stops for preventive maintenance', 'Waiting for people, permits and parts', 'The hands-on repair time of the technician', 'The time the machine is running normally'],
+          options: [
+            'The planned stops for preventive maintenance',
+            'The time the technician is actually working on it',
+            'Waiting for people, permits and parts',
+            'The time the machine is simply running',
+          ],
           answer: 'Waiting for people, permits and parts',
-          why: 'Inherent availability counts only active repair; operational availability counts the whole stop, including every kind of waiting.',
+          why: 'Inherent availability counts only the active repair; operational availability counts the whole stop, with every kind of waiting.',
         },
         {
-          q: 'An asset runs all year round, 8,760 hours. Its availability is 99%. Roughly how long is it down per year?',
-          options: ['About 88 hours a year', 'About 9 hours in a year', 'About 1 hour a week', 'About 1 hour a day'],
-          answer: 'About 88 hours a year',
-          why: '1% of 8,760 hours is 87.6 hours, more than three and a half days.',
+          q: 'Two assets both reach 99% availability over the year. One stopped once for a long time, the other many times for a short time. What is true?',
+          options: [
+            'The asset with many short stops is the more reliable one',
+            'The percentages differ, as the stops are not the same',
+            'Both lost about the same time, yet the problems differ',
+            'The asset with one long stop is the less available one',
+          ],
+          answer: 'Both lost about the same time, yet the problems differ',
+          why: 'The same percentage means the same hours lost. One long stop and many short ones are different problems: short stops upset quality and start-ups.',
+        },
+        {
+          q: 'Why are spares and response time reliability levers just like MTBF?',
+          options: [
+            'They raise the asset’s own MTBF',
+            'They shorten the downtime per failure',
+            'They shorten the active repair time of the hands-on work',
+            'They lower the number of failures per year',
+          ],
+          answer: 'They shorten the downtime per failure',
+          why: 'Lost time is failures times downtime per failure. Cutting the waiting shrinks the second factor, just as a higher MTBF shrinks the first.',
+        },
+        {
+          q: 'What do you report besides the availability percentage? Select all that apply.',
+          kind: 'all',
+          options: ['The asset’s purchase price', 'How often the asset stopped', 'How long a stop lasted', 'The number of customers served'],
+          answers: ['How often the asset stopped', 'How long a stop lasted'],
+          why: 'A percentage hides how often and how long the stops were. The purchase price and the number of customers say nothing about downtime.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it measures.',
+          kind: 'match',
+          pairs: [
+            ['Inherent availability', 'Counts only the active repair time'],
+            ['Operational availability', 'Counts the whole stop, waiting included'],
+            ['Active repair time', 'The hands-on work of fixing the failure'],
+            ['Logistic delay', 'Waiting until parts are at the job'],
+          ],
+          why: 'Inherent and operational differ exactly in the waiting; active repair and logistic delay are two of its parts.',
         },
       ],
       situation: {
@@ -1021,11 +2871,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why waiting time, not repair time, often decides availability.',
       terms: [
-        { term: 'Availability', def: 'MTBF / (MTBF + MTTR): the share of time the asset can run. The availability in OEE also counts changeovers, so it is usually lower.' },
-        { term: 'Active repair time', def: 'The hands-on time spent fixing a failure, without any waiting.' },
-        { term: 'Inherent availability', def: 'Availability counting only active repair time: what the design and repair skills allow.' },
-        { term: 'Operational availability', def: 'Availability counting the whole stop, including waiting for people, permits and parts.' },
-        { term: 'Logistic delay', def: 'Time lost waiting for spare parts or tools to arrive at the job.' },
+        {
+          term: 'Availability',
+          def: 'MTBF / (MTBF + MTTR): the share of time the asset can run. The availability in OEE also counts changeovers, so it is usually lower.',
+        },
+        {
+          term: 'Active repair time',
+          def: 'The hands-on time spent fixing a failure, without any waiting.',
+        },
+        {
+          term: 'Inherent availability',
+          def: 'Availability counting only active repair time: what the design and repair skills allow.',
+        },
+        {
+          term: 'Operational availability',
+          def: 'Availability counting the whole stop, including waiting for people, permits and parts.',
+        },
+        {
+          term: 'Logistic delay',
+          def: 'Time lost waiting for spare parts or tools to arrive at the job.',
+        },
       ],
     },
     {
@@ -1035,51 +2900,170 @@ export default {
       pre: [
         {
           q: 'An €80,000 spare gearbox has sat on the shelf for six years without being used. Finance calls it waste. Is it?',
-          options: ['Yes: six years without use proves the plant does not need it', 'Yes, unless the OEM’s manual says it must be kept in stock', 'It depends on the downtime it prevents versus its holding cost', 'No: critical spares are not waste, whatever they cost to hold'],
+          options: [
+            'Yes: six years without use proves the plant does not need it',
+            'Yes, unless the OEM’s manual says it must be kept in stock',
+            'It depends on the downtime it prevents versus its holding cost',
+            'No: critical spares are not waste, whatever they cost to hold',
+          ],
           answer: 'It depends on the downtime it prevents versus its holding cost',
           why: 'A spare like this is insurance. Judge it on the downtime it saves while you wait for a new one (the lead time), compared with the yearly cost of keeping it (the holding cost), not on how often it is used.',
         },
       ],
-      teach: [
-        'Spares fall into three groups. Consumables, such as filters and belts, are used regularly and run on a reorder point: when stock drops to that level, you order again. Repairables, such as motors and pumps, go out to a workshop for overhaul and come back.\n\nAn insurance spare, also called a critical spare, is rarely used, expensive and slow to get, and it protects a critical asset. Judge it on the risk it covers, not on how often it moves.',
-        'The basic test: stock the part if the expected cost of not having it is higher than the cost of holding it.\n\nHolding cost is the yearly cost of keeping it: capital tied up, space, insurance, ageing and obsolescence (the part becoming useless). For spares it is often put at 15 to 25% of the part value per year, a rule of thumb. Expected shortage cost is the chance of failure per year times the downtime cost during the lead time.',
-        'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Grid operators pool distribution transformers and mobile units across regions for this reason; after 2021, lead times for new transformers stretched to a year or more in many countries.',
-        'A spare on the shelf must work on the day. Motor and gearbox shafts in storage need turning now and then to protect the bearings; rubber seals age; electronics can need firmware or batteries.\n\nThe question that exposes a weak spares policy: “When did we last check that this spare fits and works, and does the CMMS show where it is?” The CMMS is the maintenance software that holds assets, work orders and stock.',
-        'Common waste sits elsewhere: dead stock. Spares for machines scrapped years ago, the same part stocked under three part numbers, and min/max levels a technician set once and nobody reviewed. Min/max means: reorder when stock hits the minimum, up to the maximum.\n\nA spares review cuts this dead stock first, before touching the insurance spares. Finance and maintenance may argue about the gearbox; nobody argues for parts of a machine that left in 2015.',
+      parts: [
+        {
+          id: 'groups',
+          title: 'Three kinds of spares',
+          teach: [
+            'Spares fall into three groups. Consumables, such as filters and belts, are used regularly and run on a reorder point: when stock drops to that level, you order again. Repairables, such as motors and pumps, go out to a workshop for overhaul and come back.\n\nAn insurance spare, also called a critical spare, is rarely used, expensive and slow to get, and it protects a critical asset. Judge it on the risk it covers, not on how often it moves.',
+          ],
+          why: [
+            'Each group has its own logic: use drives the ordering, repairables go back and forth, and an insurance spare is judged on risk. So you pick the right rule per part.',
+          ],
+          simpler: [
+            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. Plasters you steer on use, the defibrillator on risk.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'basis',
+          title: 'The basic test',
+          teach: [
+            'The basic test: stock the part if the expected cost of not having it is higher than the cost of holding it.\n\nHolding cost is the yearly cost of keeping it: capital tied up, space, insurance, ageing and obsolescence (the part becoming useless). For spares it is often put at 15 to 25% of the part value per year, a rule of thumb. Expected shortage cost is the chance of failure per year times the downtime cost during the lead time.',
+          ],
+          why: ['A part on the shelf costs money every year, and not having it costs money with some chance. The test sets those two against each other.'],
+          simpler: [
+            'A spare pair of glasses in a drawer costs next to nothing, but saves days without sight if the pair breaks. You keep it when being unable to see costs more than the space in the drawer.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'lead',
+          title: 'Lead time as a lever',
+          teach: [
+            'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Sharing or lending spares, such as a mobile unit that can serve several regions, cuts the lead time for this reason; in recent years lead times for new transformers have stretched in many countries.',
+          ],
+          why: ['The shelf spare covers the wait until a new part arrives. If that wait gets shorter, there is less to cover.'],
+          simpler: [
+            'If you need flowers for tomorrow, you need not keep any when the florist delivers the same day. The shorter the lead time, the less you have to hold yourself.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shelf',
+          title: 'Working on the day',
+          teach: [
+            'A spare on the shelf must work on the day. Motor and gearbox shafts in storage need turning now and then to protect the bearings; rubber seals age; electronics can need firmware or batteries.\n\nThe question that exposes a weak spares policy: “When did we last check that this spare fits and works, and does the CMMS show where it is?” The CMMS is the maintenance software that holds assets, work orders and stock.',
+          ],
+          why: ['A part that lies for years changes: bearings, rubber and batteries age. Only by testing it do you know it still works on the day.'],
+          simpler: [
+            'A drill that has lain in the shed for years has a flat battery and stiff seals. Anyone who does not test it now and then finds out only when it is needed.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'dead',
+          title: 'Dead stock',
+          teach: [
+            'Common waste sits elsewhere: dead stock. Spares for machines scrapped years ago, the same part stocked under three part numbers, and min/max levels a technician set once and nobody reviewed. Min/max means: reorder when stock hits the minimum, up to the maximum.\n\nA spares review cuts this dead stock first, before touching the insurance spares. Finance and maintenance may argue about the gearbox; nobody argues for parts of a machine that left in 2015.',
+          ],
+          why: [
+            'Dead stock costs money and protects nothing, so cutting it is uncontroversial. It frees space and capital before you make the hard choices.',
+          ],
+          simpler: [
+            'In an attic stand things for appliances long gone, and many things are duplicated. Clearing out starts there, not with the costly emergency supplies.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The spare gearbox',
+          example: {
+            kind: 'faded',
+            text: 'A plastics plant keeps an €80,000 spare gearbox for its main extruder (the machine that melts and pushes plastic through a die). The extruder runs 24/7 and loses €1,500 of margin per hour when it stops. A new gearbox takes 14 weeks to deliver.\n\nBased on the plant’s history, the gearbox fails about once in 20 years. Holding cost is 20% per year. The finance controller wants to sell the spare to free up working capital, the cash tied up in stock.',
+            ask: 'What would you do next?',
+            reveal: 'Do the numbers first. Holding cost is 20% of €80,000: €16,000 per year. Without the spare, a failure means 14 weeks of downtime, over 2,300 hours, at €1,500 an hour about €3.5 million.\n\nAt a 5% yearly chance (once in 20 years), the expected shortage cost is about €176,000 per year, eleven times the holding cost. Keep it.\n\nThen test the alternatives that could change the answer: can a repair shop rebuild the gearbox in two weeks, can a sister site share one spare, can the OEM guarantee a shorter lead time? And check that the spare is still in good condition.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plastics plant keeps an €80,000 spare gearbox for its main extruder (the machine that melts and pushes plastic through a die). The extruder runs 24/7 and loses €1,500 of margin per hour when it stops. A new gearbox takes 14 weeks to deliver.\n\nBased on the plant’s history, the gearbox fails about once in 20 years. Holding cost is 20% per year. The finance controller wants to sell the spare to free up working capital, the cash tied up in stock.',
-        ask: 'What would you do next?',
-        reveal: 'Do the numbers first. Holding cost: 20% of €80,000 = €16,000 per year. Without the spare, a failure means 14 weeks × 168 hours = 2,352 hours of downtime × €1,500 = about €3.5 million.\n\nAt a 5% yearly chance (once in 20 years), the expected shortage cost is about €176,000 per year, eleven times the holding cost. Keep it.\n\nThen test the alternatives that could change the answer: can a repair shop rebuild the gearbox in two weeks, can a sister site share one spare, can the OEM guarantee a shorter lead time? And check that the spare is still in good condition.',
-      },
       said: 'What engineers say: “That gearbox is insurance. You don’t judge insurance by how often you claim.”',
       recall: [
         {
-          q: 'A €40,000 spare protects a machine with a 2% yearly chance of failure. Without the spare you lose 800 hours of production at €500 of margin per hour. What is the expected cost per year of not stocking it?',
-          number: 8000,
-          tolerance: 200,
-          unit: '€',
-          hint: 'Work out what one failure costs without the spare, then multiply by the yearly chance.',
-          why: '800 × €500 = €400,000 per failure × 2% = €8,000 per year, about the same as a 20% holding cost (€8,000), so other factors decide.',
+          q: 'How do you work out the expected shortage cost per year when a critical spare is missing?',
+          options: [
+            'The purchase price of the part times the chance of failure',
+            'The yearly holding cost divided by the lead time',
+            'The chance of failure per year times the downtime cost during the lead time',
+            'The downtime cost per hour times the number of hours in a year',
+          ],
+          answer: 'The chance of failure per year times the downtime cost during the lead time',
+          why: 'A shortage only costs money when a failure comes and the part is missing. So you weigh the downtime cost during the lead time by the chance of failure per year.',
         },
         {
-          q: 'As a rule of thumb, what does it cost per year to hold a spare?',
+          q: 'As a rule of thumb, what does it cost per year to hold a spare part?',
           options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
           answer: 'About 15 to 25% of its value',
           why: 'Capital, space, insurance, ageing and obsolescence add up to roughly 15 to 25% a year.',
         },
         {
-          q: 'Which change most often removes the need for an expensive insurance spare, such as a spare gearbox?',
-          options: ['Raising its reorder point so a new one is ordered sooner', 'Shorter lead time, via a repair shop or a shared pool', 'Moving it to a different warehouse closer to the machine', 'Adding a yearly inspection of the spare to the PM plan'],
-          answer: 'Shorter lead time, via a repair shop or a shared pool',
-          why: 'Shorter lead time cuts the downtime a failure causes, which is what the spare insures.',
+          q: 'Which change most often makes an expensive insurance spare, such as a spare gearbox, unnecessary?',
+          options: [
+            'Raising the reorder point so a new one is ordered sooner',
+            'Shorter lead time, through a repair shop or a pool',
+            'Moving it to another store closer to the machine',
+            'Putting a yearly inspection of the spare in the PM plan',
+          ],
+          answer: 'Shorter lead time, through a repair shop or a pool',
+          why: 'Shorter lead time lowers the downtime after a failure, and that downtime is exactly what the spare insures.',
         },
         {
-          q: 'A spare motor has sat in the store for four years. What should regular store maintenance include?',
-          options: ['Turning the shaft now and then to protect the bearings', 'Nothing: sealed motors do not age while they sit in storage', 'Keeping the motor outdoors so it can breathe', 'Replacing the bearings yearly, even without use'],
+          q: 'A spare motor has been in the store for four years. What belongs in its care in storage?',
+          options: [
+            'Turning the shaft now and then to protect the bearings',
+            'Nothing: sealed motors do not age while they are stored',
+            'Keeping the motor outdoors so it can breathe',
+            'Replacing the bearings once a year, even without use',
+          ],
           answer: 'Turning the shaft now and then to protect the bearings',
-          why: 'Standing still, especially with vibration nearby, can damage bearings; turning the shaft spreads the grease and moves the load to a fresh spot.',
+          why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot.',
+        },
+        {
+          q: 'Motors and pumps that go to a workshop for overhaul and come back: which group of spares do they belong to?',
+          options: ['Consumables', 'Repairables', 'Insurance spares', 'Dead stock'],
+          answer: 'Repairables',
+          why: 'Repairables go to a workshop and come back. Consumables are used up; insurance spares are held against risk.',
+        },
+        {
+          q: 'Which of these belong to dead stock? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A critical spare that has lain unused for years',
+            'Spares for a machine scrapped years ago',
+            'The same part under three part numbers',
+            'A filter that is reordered at its reorder point',
+          ],
+          answers: ['Spares for a machine scrapped years ago', 'The same part under three part numbers'],
+          why: 'Dead stock is stock with no purpose or no one watching. A critical spare that was never used can be money well kept, and a reorder point is normal stock control.',
+        },
+        {
+          q: 'A consumable such as a filter runs down. When do you order again?',
+          options: ['When the last filter is used up', 'On the first of the month', 'When stock reaches the reorder point', 'When a technician asks for it'],
+          answer: 'When stock reaches the reorder point',
+          why: 'The reorder point is chosen so that the new part arrives before the shelf is empty.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Insurance spare', 'Rarely used, expensive, protects a critical asset'],
+            ['Holding cost', 'What keeping it costs per year: capital, space, ageing'],
+            ['Lead time', 'From ordering until the part is on site'],
+            ['Min/max', 'Reorder at the minimum, up to the maximum'],
+          ],
+          why: 'Each term is part of the trade-off between holding stock and the risk of a shortage.',
         },
       ],
       situation: {
@@ -1094,12 +3078,30 @@ export default {
       },
       sayIt: 'Explain to a finance controller in 60 seconds why an €80,000 part that has never been used can be the best money on the shelf.',
       terms: [
-        { term: 'Insurance spare', def: 'A rarely used, expensive spare held to cover the risk of long downtime on a critical asset.' },
-        { term: 'Holding cost', def: 'What a part in stock costs per year: tied-up money, space, insurance and obsolescence.' },
-        { term: 'Lead time', def: 'The time from placing an order to having the parts; longer lead times need more stock.' },
-        { term: 'Reorder point', def: 'The stock level at which you order again, set so new parts arrive before the shelf is empty.' },
-        { term: 'Min/max', def: 'Stock levels that trigger a reorder at the minimum, up to the maximum.' },
-        { term: 'Dead stock', def: 'Parts that will never be used: for scrapped machines, duplicates under other numbers, or far too many.' },
+        {
+          term: 'Insurance spare',
+          def: 'A rarely used, expensive spare held to cover the risk of long downtime on a critical asset.',
+        },
+        {
+          term: 'Holding cost',
+          def: 'What a part in stock costs per year: tied-up money, space, insurance and obsolescence.',
+        },
+        {
+          term: 'Lead time',
+          def: 'The time from placing an order to having the parts; longer lead times need more stock.',
+        },
+        {
+          term: 'Reorder point',
+          def: 'The stock level at which you order again, set so new parts arrive before the shelf is empty.',
+        },
+        {
+          term: 'Min/max',
+          def: 'Stock levels that trigger a reorder at the minimum, up to the maximum.',
+        },
+        {
+          term: 'Dead stock',
+          def: 'Parts that will never be used: for scrapped machines, duplicates under other numbers, or far too many.',
+        },
       ],
     },
     {
@@ -1114,46 +3116,172 @@ export default {
           why: 'For pumps, fans and compressors that run a lot, energy usually dwarfs the purchase price (a rule of thumb from pump industry guides; check per case).',
         },
       ],
-      teach: [
-        'Life-cycle cost (LCC) adds up everything an asset costs over its life: purchase, installation, energy, operation, maintenance, downtime and disposal. The purchase price is only the visible part.\n\nFor pumps, fans and compressors running most of the year, energy is often the biggest cost and the purchase price can be 10% or less. That is a rule of thumb, backed by pump-industry guides such as the Europump and Hydraulic Institute guide on pump life-cycle costs (2001).',
-        'Compare options over the same time horizon, and bring future costs back to today with a discount rate: the yearly return the company expects on its money. At 8% a year, €1 spent ten years from now has a present value of about €0.46, because 1 ÷ 1.08 to the power 10 = 0.46.\n\nWithout discounting, future costs weigh too heavily: options that are cheap now but costly later look worse than they are, and high-investment options look better.',
-        'Equivalent annual cost turns each option’s total into one yearly figure, like a mortgage payment. That helps when lives differ: a pump that lasts 10 years against one that lasts 15.\n\nWhich rate to use is a classic argument. Finance often uses the company’s cost of capital (what it pays for its money), commonly around 6 to 10%; regulated grid operators work with a rate set by the regulator. A higher rate favours cheap-now options. Ask which rate was used and how the answer moves at two points higher.',
-        'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
-        'Downtime cost often decides the case and is the most disputed number. Lost margin only counts if the lost output cannot be made up, typically on a bottleneck. Elsewhere the real cost may be overtime.\n\nThe question that exposes a weak case: “Where does this cost per hour come from, and do we actually lose the sale?” Then check how much the answer moves if the energy price or the failure rate changes.',
+      parts: [
+        {
+          id: 'total',
+          title: 'All costs over the life',
+          teach: [
+            'Life-cycle cost (LCC) adds up everything an asset costs over its life: purchase, installation, energy, operation, maintenance, downtime and disposal. The purchase price is only the visible part.\n\nFor pumps, fans and compressors running most of the year, energy is often the biggest cost and the purchase price can be 10% or less. That is a rule of thumb, backed by pump-industry guides such as the Europump and Hydraulic Institute guide on pump life-cycle costs (2001).',
+          ],
+          why: ['The purchase price is a one-off, but energy and maintenance run on every year. Over a long life that second part often weighs more.'],
+          simpler: [
+            'A cheap coffee machine costs little to buy, but the beans, the descaling and a broken jug come on top. After years, the purchase is only a small part of the total.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'discount',
+          title: 'Bringing costs back to today',
+          teach: [
+            'Compare options over the same time horizon, and bring future costs back to today with a discount rate: the yearly return the company expects on its money. At 8% a year, €1 spent ten years from now has a present value of about €0.46.\n\nWithout discounting, future costs weigh too heavily: options that are cheap now but costly later look worse than they are, and high-investment options look better.',
+          ],
+          why: [
+            'Money you hold now can earn a return. So a later cost is worth less today, and you compare options fairly only when you bring them back to the same day.',
+          ],
+          simpler: [
+            'If someone promises you money you will only get after a long time, you would rather take a slightly smaller amount now: you put it on a savings account and it grows. That is why a later cost is worth less today.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'annual',
+          title: 'Annual cost and the rate',
+          teach: [
+            'Equivalent annual cost turns each option’s total into one yearly figure, like a mortgage payment. That helps when lives differ: a pump that lasts 10 years against one that lasts 15.\n\nWhich rate to use is a classic argument. Finance often uses the company’s cost of capital (what it pays for its money), commonly around 6 to 10%; regulated grid operators work with a rate set by the regulator. A higher rate favours cheap-now options. Ask which rate was used and how the answer moves at two points higher.',
+          ],
+          why: [
+            'An option with a long life costs more in total but also lasts longer. Spreading the total over the years lets you compare what it costs per year.',
+          ],
+          simpler: [
+            'If you compare a short-lived and a long-lived vacuum cleaner, you divide the total of each by the years it lasts. Only then do you see what each costs per year.',
+          ],
+          ask: ['r6', 'c0'],
+        },
+        {
+          id: 'replace',
+          title: 'Repair or replace',
+          teach: [
+            'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
+          ],
+          why: [
+            'What is already spent does not come back, whichever you choose. Only what the options cost differently from now on can steer the decision.',
+          ],
+          simpler: [
+            'Someone who has already put a lot of money into repairing an old washing machine looks only at what keeping it and buying a new machine cost from now on. The past does not come back, whichever you choose.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'downtime',
+          title: 'The cost of downtime',
+          teach: [
+            'Downtime cost often decides the case and is the most disputed number. Lost margin only counts if the lost output cannot be made up, typically on a bottleneck. Elsewhere the real cost may be overtime.\n\nThe question that exposes a weak case: “Where does this cost per hour come from, and do we actually lose the sale?” Then check how much the answer moves if the energy price or the failure rate changes.',
+          ],
+          why: ['An hourly figure for downtime is an assumption about lost sales. Test it, because a small change in it can turn the whole decision.'],
+          simpler: [
+            'If an auction starts an hour late, everything is still sold, only later: the cost is in overtime. If the auction is cancelled with no catch-up day, the turnover is gone.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'The old compressor',
+          example: {
+            kind: 'faded',
+            text: 'A 20-year-old 90 kW fixed-speed air compressor needs an airend overhaul (the airend is the pair of screws that compresses the air): quote €18,000. It uses about 500,000 kWh a year at €0.20 per kWh. A new variable-speed (VSD) compressor, whose motor slows down when less air is needed, costs €65,000; the vendor claims 25% energy savings.\n\nMaintenance on the old unit is €8,000 a year and rising; on the new one about €3,000. The maintenance manager wants to repair: “€18k is a lot less than €65k.”',
+            ask: 'What would you do next?',
+            reveal: 'Compare the future costs, not the two prices. Energy costs about €100,000 a year, so 25% saves €25,000 a year. Maintenance saving: about €5,000 a year. The extra investment is €47,000, so a simple payback time of about 1.6 years.\n\nThat looks strong, but test the claim. VSD savings depend on how much the air demand varies; on a near-constant full load they are small. Log the actual demand for two weeks before deciding.\n\nAlso check leaks first: leaks often waste 20 to 30% of compressed air (a rule of thumb from the US Department of Energy’s compressed-air guidance), and fixing them shrinks the load for either option.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 20-year-old 90 kW fixed-speed air compressor needs an airend overhaul (the airend is the pair of screws that compresses the air): quote €18,000. It uses about 500,000 kWh a year at €0.20 per kWh. A new variable-speed (VSD) compressor, whose motor slows down when less air is needed, costs €65,000; the vendor claims 25% energy savings.\n\nMaintenance on the old unit is €8,000 a year and rising; on the new one about €3,000. The maintenance manager wants to repair: “€18k is a lot less than €65k.”',
-        ask: 'What would you do next?',
-        reveal: 'Compare the future costs, not the two prices. Energy: 500,000 kWh × €0.20 = €100,000 a year, so 25% saves €25,000 a year. Maintenance saving: about €5,000 a year. Extra investment: €65,000 − €18,000 = €47,000, so a simple payback time of about 1.6 years (47,000 ÷ 30,000).\n\nThat looks strong, but test the claim. VSD savings depend on how much the air demand varies; on a near-constant full load they are small. Log the actual demand for two weeks before deciding.\n\nAlso check leaks first: leaks often waste 20 to 30% of compressed air (a rule of thumb from the US Department of Energy’s compressed-air guidance), and fixing them shrinks the load for either option.',
-      },
       said: 'What engineers say: “Don’t tell me the repair is cheaper. Tell me what the next ten years cost both ways.”',
       recall: [
         {
-          q: 'At an 8% yearly discount rate, what is €100,000 spent ten years from now worth today?',
-          number: 46300,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Divide the amount by 1.08 raised to the power of the number of years.',
-          why: '€100,000 ÷ 1.08 to the power 10 = €100,000 ÷ 2.159 ≈ €46,300.',
+          q: 'A cost ten years from now is discounted at 8% a year. How does its value today compare with the amount itself?',
+          options: [
+            'It is worth less than half today',
+            'It is worth just as much today',
+            'It is worth more today, because prices rise',
+            'It is worth about 80% today',
+          ],
+          answer: 'It is worth less than half today',
+          why: 'A later cost counts for less today: at 8% a year, €1 in ten years is worth about €0.46, so less than half.',
         },
         {
-          q: 'A machine had a €120,000 overhaul last year. Now it needs another €30,000 repair. How does last year’s €120,000 count in the decision?',
-          options: ['It argues for repairing, to protect the investment', 'It should be spread over the remaining life', 'It does not count: it is a sunk cost', 'It argues for replacing, since the machine is costly'],
+          q: 'A machine had an overhaul of €120,000 last year. Now another repair of €30,000 is needed. How does last year’s €120,000 count in the decision?',
+          options: [
+            'It argues for repairing, to protect the investment',
+            'You must spread it over the remaining life',
+            'It does not count: it is a sunk cost',
+            'It argues for replacing, because the machine is expensive',
+          ],
           answer: 'It does not count: it is a sunk cost',
-          why: 'Only future costs differ between the options; past spending is the same whichever you choose.',
+          why: 'Only future costs differ between the options; what you already spent is the same whichever you choose.',
         },
         {
-          q: 'A machine that is not the bottleneck has plenty of spare capacity. What is the realistic cost of an hour of its downtime?',
-          options: ['The full margin of the output it would have made', 'Zero: a stop without lost sales costs nothing', 'The machine’s purchase price divided by its hours of life', 'Mostly the cost of catching up later, such as overtime'],
-          answer: 'Mostly the cost of catching up later, such as overtime',
-          why: 'If output can be made up, no sale is lost; the cost is the effort of catching up.',
+          q: 'A repair-or-replace case values downtime at €3,000 an hour for a machine on a line with spare capacity. Which question do you ask first?',
+          options: [
+            'What did the machine cost when it was bought, and how old is it?',
+            'Which supplier builds the new machine, and what is its price?',
+            'How many hours a year does the machine run on this line?',
+            'Where does this cost per hour come from, and do we actually lose the sale?',
+          ],
+          answer: 'Where does this cost per hour come from, and do we actually lose the sale?',
+          why: 'An hourly downtime figure is an assumption about lost sales. With spare capacity the output can often be made up, so the cost may only be overtime.',
         },
         {
-          q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need above all to be fair?',
-          options: ['The same horizon and all cost types for each option', 'The lowest purchase price as the starting point for all', 'Only the costs that the maintenance budget pays for', 'The costs that the supplier quotes in its offer'],
-          answer: 'The same horizon and all cost types for each option',
-          why: 'Different horizons or missing cost types tilt the comparison before you start.',
+          q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
+          options: [
+            'The same period and all the costs for each option',
+            'The lowest purchase price as the starting point for all options',
+            'Only the costs the maintenance budget itself pays',
+            'The costs the supplier names in the quote',
+          ],
+          answer: 'The same period and all the costs for each option',
+          why: 'Different periods or missing cost types tip the comparison before you start.',
+        },
+        {
+          q: 'Which of these belong to the life-cycle cost of an asset? Select all that apply.',
+          kind: 'all',
+          options: ['The sales profit on what the asset makes', 'Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
+          answers: ['Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
+          why: 'Life-cycle cost counts purchase, installation, energy, operation, maintenance, downtime and disposal. Sales profit is income, not cost.',
+        },
+        {
+          q: 'A company replaces when the repair costs more than 50% of new. What is that?',
+          options: [
+            'A rule laid down by the regulator',
+            'A crude rule of thumb, not an analysis of future costs',
+            'An accurate calculation of life-cycle cost',
+            'A rule that makes sunk cost decisive',
+          ],
+          answer: 'A crude rule of thumb, not an analysis of future costs',
+          why: 'Such a percentage looks at today’s prices, not at what the options cost over the coming years. It is a starting point, not a decision.',
+        },
+        {
+          q: 'Why do you work out equivalent annual cost when you decide on repair or replacement?',
+          options: [
+            'To take the purchase price out of the comparison',
+            'To take the energy out of the comparison',
+            'To compare options with different lives',
+            'To avoid having to choose a discount rate',
+          ],
+          answer: 'To compare options with different lives',
+          why: 'A yearly figure per option makes a pump with a short life and one with a long life comparable.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Life-cycle cost', 'All the costs of an asset over its life'],
+            ['Discount rate', 'The percentage used to bring future money back to today'],
+            ['Present value', 'What a future cost is worth today'],
+            ['Equivalent annual cost', 'Life-cycle cost turned into a yearly figure'],
+          ],
+          why: 'The discount rate brings costs back, the present value is the result, and annual cost makes options with different lives comparable.',
         },
       ],
       situation: {
@@ -1168,11 +3296,26 @@ export default {
       },
       sayIt: 'Explain to a maintenance manager in 60 seconds why “the repair is cheaper than new” is the wrong comparison.',
       terms: [
-        { term: 'Life-cycle cost', def: 'All costs of an asset over its life: purchase, energy, operation, maintenance, downtime and disposal. Short: LCC.' },
-        { term: 'Discount rate', def: 'The yearly rate used to bring future cash back to today; usually the company’s required rate of return.' },
-        { term: 'Present value', def: 'What a future cost is worth today after discounting at a chosen rate.' },
-        { term: 'Equivalent annual cost', def: 'An option’s life-cycle cost spread into one yearly figure, so options with different lives compare.' },
-        { term: 'Sunk cost', def: 'Money already spent that no decision can bring back; it does not count in future decisions.' },
+        {
+          term: 'Life-cycle cost',
+          def: 'All costs of an asset over its life: purchase, energy, operation, maintenance, downtime and disposal. Short: LCC.',
+        },
+        {
+          term: 'Discount rate',
+          def: 'The yearly rate used to bring future cash back to today; usually the company’s required rate of return.',
+        },
+        {
+          term: 'Present value',
+          def: 'What a future cost is worth today after discounting at a chosen rate.',
+        },
+        {
+          term: 'Equivalent annual cost',
+          def: 'An option’s life-cycle cost spread into one yearly figure, so options with different lives compare.',
+        },
+        {
+          term: 'Sunk cost',
+          def: 'Money already spent that no decision can bring back; it does not count in future decisions.',
+        },
       ],
     },
   ],
