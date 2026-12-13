@@ -63,6 +63,12 @@
     "eng.joining.inspection#r0": "5,040 euro per day sum (12 robots x 3 shifts x 140), now: why destructive testing gets expensive (the tested part is destroyed and cannot be sold)",
     "eng.moulding.cycle#r1": "4x cooling-time factor sum (square rule from 2 to 4 mm), now: which part of a product sets the cooling time (the thickest section, such as a solid boss)",
     "eng.moulding.defects#r0": "400 x 0.5 = 200 t needed minus 160 t = 40 t clamp shortfall sum, now: what too little clamp force for the projected area does (flash on the parting line)",
-    "eng.moulding.process#r0": "96% of a 100 cm3 shot filled on speed = 96 cm3 sum, now: what holding pressure does after switchover (it packs in the last few percent and takes up the shrinkage)"
+    "eng.moulding.process#r0": "96% of a 100 cm3 shot filled on speed = 96 cm3 sum, now: what holding pressure does after switchover (it packs in the last few percent and takes up the shrinkage)",
+    "eng.quality.tolerance#r1": "24.98 lower limit sum (25 - 0.02), now: which of four values is the lower limit of 25 +0.05/-0.02 (24.98; 25.05 is the upper limit)",
+    "eng.quality.variation#r0": "mean/sigma calculation, now: what sigma tells you about a process",
+    "eng.quality.variation#r1": "sigma-band calculation, now: share of parts within 3 sigma (99.7%)",
+    "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)",
+    "eng.quality.spc#r0": "control-limit calculation with A2, now: what happens to the control limits when the process spread grows (they are ±3σ of its own data and move apart)",
+    "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands"
   }
 }
