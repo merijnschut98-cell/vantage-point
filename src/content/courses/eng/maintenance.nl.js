@@ -639,15 +639,69 @@ export default {
           why: 'Autonoom onderhoud legt de basiszorg bij de mensen die de machine elke dag bedienen.',
         },
       ],
+      parts: [
+        {
+          id: 'idea',
+          title: 'Wat TPM is',
+          teach: [
+            'TPM (Total Productive Maintenance) komt uit Japan, uit de jaren zeventig (Seiichi Nakajima, Japan Institute of Plant Maintenance). Het doel: nul storingen, nul defecten, nul ongevallen, door zorg voor de machines van iedereen te maken en niet alleen van onderhoud.\n\nJe meet de voortgang met OEE (overall equipment effectiveness): beschikbaarheid × performance × kwaliteit, grofweg het deel van de geplande tijd dat goed product op volle snelheid maakt. 85% is het bekende wereldklassegetal, en eerlijk meten komt vaak veel lager uit.',
+          ],
+          why: ['Storingen, defecten en ongevallen beginnen bij de machine, dus de mensen die er elke dag werken zien de eerste signalen. Zorg tot ieders taak maken verlegt de inspanning naar waar problemen ontstaan.'],
+          simpler: ['Denk aan een gedeelde keuken. Als iemand anders de hele keuken moet schoonhouden, stapelt de afwas zich op. Ruimt iedereen het eigen bord op, dan blijft de keuken met veel minder moeite netjes.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'pillars',
+          title: 'Operators en CILT',
+          teach: [
+            'De meeste fabrieken werken met acht pijlers, waaronder autonoom onderhoud, gepland onderhoud, gericht verbeteren, kwaliteitsonderhoud en training.\n\nAutonoom onderhoud (AM): operators zijn eigenaar van de basiszorg. Ze maken schoon, inspecteren, smeren en draaien aan (CILT), en ze zien afwijkingen en hangen er een label aan. Schoonmaken is inspecteren: op een schone machine zie je het olielek, de losse bout, de scheur.',
+          ],
+          why: ['Een operator is de hele dag bij de machine en merkt wat verandert, terwijl een monteur af en toe langskomt. Schoonmaken, inspecteren, smeren en aandraaien zijn eenvoudig genoeg om over te dragen, en schoonmaken dwingt tot goed kijken.'],
+          simpler: ['Denk aan een bestuurder die voor een lange reis de banden, de lichten en het ruitensproeiwater nakijkt. De garage ziet de auto alleen bij de beurt. De bestuurder merkt het losse of lekkende onderdeel dus op tijd.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'clean',
+          title: 'De eerste schoonmaak en labels',
+          teach: [
+            'Het begint met een eerste grote schoonmaak: het team maakt de machine van boven tot onder schoon, en elke afwijking krijgt een label (tag), een gekleurd kaartje dat zegt wat er mis is en wie het oplost.\n\nGepland onderhoud is de andere helft: nu het routinewerk bij operators ligt, besteden monteurs hun tijd aan vakwerk: conditiemonitoring, de oorzaak van terugkerende storingen, de MTBF omhoog krijgen. Een gangbare verdeling: operators doen 5 tot 10 minuten controles per ploeg; monteurs lossen op wat ze vinden.',
+          ],
+          why: ['Vuil verbergt lekken, scheuren en losse delen, dus een grondige schoonmaak brengt veel kleine fouten tegelijk aan het licht. Een label maakt van elke fout een klus met een eigenaar. Zonder routinewerk houden monteurs tijd over voor moeilijker problemen.'],
+          simpler: ['Denk aan het verschuiven van een bank in de woonkamer. Erachter vind je kwijtgeraakte munten, stof en een barst in de plint. Zet je elke vondst met een naam op een lijst, dan wordt de rommel een reeks klussen die echt gedaan worden.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'De mensenkant',
+          teach: [
+            'De mensenkant beslist. Operators horen “extra werk, niet mijn taak”. Monteurs zijn bang hun rol te verliezen, of vertrouwen operators niet met “hun” machine.\n\nHet werkt als monteurs de operators trainen, controles visueel zijn (merkstrepen over bout en moer geverfd, min/max op oliepeilglazen, groene zones op meters) en labels snel worden opgelost. Als labels maanden blijven hangen, sterft AM.',
+          ],
+          why: ['Operators vrezen extra werk en monteurs vrezen hun rol of hun machine kwijt te raken, dus de verandering houdt alleen als beide kanten winnen. Visuele checks maken het werk snel, en snel opgeloste labels laten operators zien dat melden loont.'],
+          simpler: ['Denk aan een ideeënbus op het werk. Verdwijnen de briefjes en gebeurt er niets, dan stopt iedereen met schrijven. Worden de briefjes snel beantwoord, dan blijven mensen ze schrijven.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'steps',
+          title: 'Uitrollen in stappen',
+          teach: [
+            'AM wordt meestal in zeven stappen uitgerold, van de eerste schoonmaak tot operators die hun eigen standaarden beheren. Veel fabrieken blijven hangen bij stap 2 of 3, na het schoonmaken, als de bronnen van vuil en lekken echt opgelost moeten worden.\n\nExperts discussiëren of TPM een programma is of gewoon goede gewoontes; een programma met spandoeken en geen opgeloste labels mislukt hoe dan ook. Een scherpe vraag: hoeveel labels zijn er vorig kwartaal gehangen, en welk deel is gesloten?',
+          ],
+          why: ['Bronnen van vuil en lekken oplossen vraagt techniek en geld, niet alleen doeken, dus de uitrol vertraagt direct na de schoonmaak. Een stappenroute houdt de inspanning gaande tot de gewoonte van het team zelf is.'],
+          simpler: ['Denk aan pianoles. Je begint met toonladders, dan komen eenvoudige liedjes, en pas na veel weken een concertstuk. Overslaan werkt niet, en vroeg stoppen laat je met niets achter.'],
+          example: {
+            kind: 'worked',
+            text: 'Pilot op één spuitgietmachine (een machine die gesmolten kunststof in een matrijs spuit). De eerste schoonmaak kost één ploeg en het team hangt 37 labels: 12 olielekken, 9 losse bouten, 6 ontbrekende afschermingen, 10 overig. Operators lossen er in de eerste week 21 zelf op; 16 gaan naar onderhoud, met de afspraak ze binnen 4 weken te sluiten.\n\nEen dagelijkse CILT-checklist van 8 punten kost 7 minuten bij de start van de ploeg. Na drie maanden zakken de storingen van 9 naar 4 per maand, en het bijvullen van hydraulische olie van 60 naar 15 liter per maand.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Als de operators hem elke dag schoonmaken, zien ze het lek in week één. Wij vinden het pas als de pomp drooggelopen is.”',
       recall: [
         {
-          q: 'De storingen zakken van 9 naar 4 per maand, en elke storing kostte gemiddeld 2,5 uur. Hoeveel uur stilstand bespaar je per maand?',
-          number: 12.5,
-          tolerance: 0.1,
-          unit: 'uur',
-          hint: 'Bepaal hoeveel storingen er minder zijn en vermenigvuldig met de uren die elke storing kostte.',
-          why: '(9 − 4) = 5 storingen minder × 2,5 uur = 12,5 uur per maand.',
+          q: 'Een TPM-pilot verlaagde het aantal storingen op een spuitgietmachine. Hoe schat je de bespaarde stilstand per maand?',
+          options: ['De gesloten labels maal de uren van de eerste schoonmaak', 'Het aantal getrainde operators maal de minuten CILT', 'Minder storingen maal de gemiddelde uren per storing', 'De daling van de OEE maal de uren in een maand'],
+          answer: 'Minder storingen maal de gemiddelde uren per storing',
+          why: 'Stilstand is het aantal storingen maal de duur van elke storing, dus de besparing is de afname van het aantal storingen maal de gemiddelde uren per storing.',
         },
         {
           q: 'Waar staat CILT voor?',
@@ -657,7 +711,7 @@ export default {
         },
         {
           q: 'Waarom zegt TPM “schoonmaken is inspecteren”?',
-          options: ['Schone machines scoren beter bij klantaudits', 'Vuil is de hoofdoorzaak van alle machinestoringen', 'Schoonmaken bespaart de monteurs veel uren', 'Je ziet lekken, scheuren en losse delen'],
+          options: ['Schone machines scoren beter bij klantaudits', 'Vuil veroorzaakt de meeste machinestoringen', 'Schoonmaken bespaart de monteurs veel uren', 'Je ziet lekken, scheuren en losse delen'],
           answer: 'Je ziet lekken, scheuren en losse delen',
           why: 'Met aandacht schoonmaken brengt afwijkingen vroeg aan het licht.',
         },
@@ -666,6 +720,27 @@ export default {
           options: ['Labels die maanden open blijven staan', 'Te veel operators die meedoen', 'Checklists die te kort zijn', 'Te veel visuele hulpmiddelen aan de lijn'],
           answer: 'Labels die maanden open blijven staan',
           why: 'Operators stoppen met melden als er niets gebeurt met wat ze melden.',
+        },
+        {
+          q: 'Waar streeft TPM naar? Selecteer alles wat past.',
+          kind: 'all',
+          options: ['Nul storingen', 'Nul overuren', 'Nul defecten', 'Nul reserveonderdelen', 'Nul ongevallen'],
+          answers: ['Nul storingen', 'Nul defecten', 'Nul ongevallen'],
+          why: 'TPM streeft naar nul storingen, nul defecten en nul ongevallen. Overuren en reserveonderdelen zijn geen eigen doel.',
+        },
+        {
+          q: 'Waar blijven veel fabrieken hangen bij de uitrol van autonoom onderhoud in stappen?',
+          options: ['Direct aan het begin, als het team moet schoonmaken', 'In het midden, als de checklists geprint moeten worden', 'Tegen het eind, als operators hun eigen standaarden schrijven', 'Na het schoonmaken, als de bronnen van het vuil opgelost moeten worden'],
+          answer: 'Na het schoonmaken, als de bronnen van het vuil opgelost moeten worden',
+          why: 'Na het schoonmaken moeten de bronnen van vuil en lekken echt opgelost worden, en dat vraagt techniek en geld, niet alleen doeken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet het begin van autonoom onderhoud op volgorde.',
+          kind: 'order',
+          items: ['Het team maakt de machine van boven naar beneden schoon', 'Elke afwijking krijgt een label', 'De eigenaar op het label lost het op en het label wordt gesloten'],
+          why: 'De eerste schoonmaak laat de afwijkingen zien, elke krijgt een label dat zegt wat er mis is en wie het oplost, en het label wordt gesloten als de oplossing klaar is.',
         },
       ],
       situation: {
@@ -697,17 +772,6 @@ export default {
           def: 'Een kaartje aan een afwijking, zodat die wordt opgelost en gevolgd.',
         },
       ],
-      teach: [
-        'TPM (Total Productive Maintenance) komt uit Japan, uit de jaren zeventig (Seiichi Nakajima, Japan Institute of Plant Maintenance). Het doel: nul storingen, nul defecten, nul ongevallen, door zorg voor de machines van iedereen te maken en niet alleen van onderhoud.\n\nJe meet de voortgang met OEE (overall equipment effectiveness): beschikbaarheid × performance × kwaliteit. De module Capaciteit en flow werkt die uit met de zes grote verliezen (six big losses); 85% is het bekende wereldklassegetal, en eerlijk meten komt vaak veel lager uit.',
-        'De meeste fabrieken werken met acht pijlers, waaronder autonoom onderhoud, gepland onderhoud, gericht verbeteren, kwaliteitsonderhoud en training.\n\nAutonoom onderhoud (AM): operators zijn eigenaar van de basiszorg. Ze maken schoon, inspecteren, smeren en draaien aan (CILT), en ze zien afwijkingen en hangen er een label aan. Schoonmaken is inspecteren: op een schone machine zie je het olielek, de losse bout, de scheur.',
-        'Het begint met een eerste grote schoonmaak: het team maakt de machine van boven tot onder schoon, en elke afwijking krijgt een label (tag), een gekleurd kaartje dat zegt wat er mis is en wie het oplost.\n\nGepland onderhoud is de andere helft: nu het routinewerk bij operators ligt, besteden monteurs hun tijd aan vakwerk: conditiemonitoring, de oorzaak van terugkerende storingen, de MTBF omhoog krijgen. Een gangbare verdeling: operators doen 5 tot 10 minuten controles per ploeg; monteurs lossen op wat ze vinden.',
-        'De mensenkant beslist. Operators horen “extra werk, niet mijn taak”. Monteurs zijn bang hun rol te verliezen, of vertrouwen operators niet met “hun” machine.\n\nHet werkt als monteurs de operators trainen, controles visueel zijn (merkstrepen over bout en moer geverfd, min/max op oliepeilglazen, groene zones op meters) en labels snel worden opgelost. Als labels maanden blijven hangen, sterft AM.',
-        'AM wordt meestal in zeven stappen uitgerold, van de eerste schoonmaak tot operators die hun eigen standaarden beheren. Veel fabrieken blijven hangen bij stap 2 of 3, na het schoonmaken, als de bronnen van vuil en lekken echt opgelost moeten worden.\n\nExperts discussiëren of TPM een programma is of gewoon goede gewoontes; een programma met spandoeken en geen opgeloste labels mislukt hoe dan ook. Een scherpe vraag: hoeveel labels zijn er vorig kwartaal gehangen, en welk deel is gesloten?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Pilot op één spuitgietmachine (een machine die gesmolten kunststof in een matrijs spuit). De eerste schoonmaak kost één ploeg en het team hangt 37 labels: 12 olielekken, 9 losse bouten, 6 ontbrekende afschermingen, 10 overig. Operators lossen er in de eerste week 21 zelf op; 16 gaan naar onderhoud, met de afspraak ze binnen 4 weken te sluiten.\n\nEen dagelijkse CILT-checklist van 8 punten kost 7 minuten bij de start van de ploeg. Na drie maanden zakken de storingen van 9 naar 4 per maand, en het bijvullen van hydraulische olie van 60 naar 15 liter per maand.',
-      },
     },
     {
       id: 'eng.maintenance.cilt',
@@ -716,28 +780,80 @@ export default {
       pre: [
         {
           q: 'Welke regel uit een CILT-standaard kan een operator uitvoeren zonder iemand iets te vragen?',
-          options: ['Tandwielkast regelmatig controleren en eventuele problemen melden', 'Olie tandwielkast tussen min en max, dagelijks, 1 minuut', 'Zorgen dat de tandwielkast altijd genoeg en schone olie heeft', 'Tandwielkast: inspecteren volgens de handleiding'],
+          options: ['Tandwielkast regelmatig controleren en eventuele problemen melden', 'Olie tandwielkast tussen min en max, dagelijks, 1 minuut', 'Zorgen dat de tandwielkast voldoende en schone olie heeft', 'Tandwielkast: inspecteren volgens de handleiding'],
           answer: 'Olie tandwielkast tussen min en max, dagelijks, 1 minuut',
           why: 'Er staat wat goed is, hoe vaak en hoe lang. Bij de andere moet de operator raden.',
+        },
+      ],
+      parts: [
+        {
+          id: 'standard',
+          title: 'Wat een CILT-standaard zegt',
+          teach: [
+            'Een CILT-standaard is het blad van één pagina bij de machine dat “zorg er goed voor” omzet in concrete controles. Per punt: wat je controleert, waar (een foto met een nummer), de methode en het gereedschap, hoe goed eruitziet, hoe vaak, hoe lang, en wie.\n\nOperators schrijven hem samen met de monteurs die de machine kennen. Een standaard die op kantoor is geschreven en op de afscherming geplakt, wordt zelden gelezen.',
+          ],
+          why: ['Een vage opdracht als “zorg ervoor” laat iedereen zelf bepalen wat dat betekent. Een blad dat de controle, de plek, de methode en de grens noemt, maakt het resultaat voor iedereen gelijk.'],
+          simpler: ['Denk aan een receptkaart in de keukenkastdeur, met hoeveelheden, stappen en een foto van het gerecht. Iedereen maakt het gerecht op dezelfde manier, in plaats van te raden bij een vaag “maak een lekkere stoofpot”.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'visual',
+          title: 'Zie het in een oogopslag',
+          teach: [
+            'Maak afwijkend zichtbaar vanaf een meter of twee, in seconden. Een merkstreep (match mark) is een verfstreep over moer en bout: lopen de streepjes niet meer door, dan is de moer gedraaid. Een peilglas, het kijkglaasje op een tandwielkast of tank, krijgt een min- en maxstreep. Meters krijgen een groene zone.\n\nZo’n visuele controle laat ook een nieuwe operator de ronde op dag één lopen.',
+          ],
+          why: ['Een check die gereedschap of een getraind oog vraagt, wordt overgeslagen. Een streep, markering of gekleurde zone maakt normaal zichtbaar in een oogopslag, dus iedereen ziet wanneer er iets is veranderd.'],
+          simpler: ['Denk aan een aquariumthermometer met een groene band. Je leest geen getal af. Je ziet in een oogopslag dat de naald de band verlaten heeft en het water te warm of te koud is.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'lube',
+          title: 'Het juiste vet, de juiste hoeveelheid',
+          teach: [
+            'Smeren vraagt het juiste smeermiddel, de juiste hoeveelheid, op het juiste moment en de juiste plek. Te veel vet is net zo slecht als te weinig: een overvol lager loopt warm en drukt zijn afdichtingen eruit. Twee vetten die niet samengaan mengen kan ze allebei bederven.\n\nElk smeerpunt krijgt daarom een kleurlabel voor zijn smeermiddel en een hoeveelheid in slagen van het vetpistool. Weeg wat één slag geeft; pistolen verschillen.',
+          ],
+          why: ['Vet houdt metalen oppervlakken uit elkaar, maar te veel geeft wrijving en warmte in het lager en duwt de afdichtingen eruit. Een ander vet kan reageren met het oude. Dus soort en hoeveelheid tellen even zwaar als het doen zelf.'],
+          simpler: ['Denk aan het water geven van een plant. Te weinig en de plant droogt uit. Te veel en de wortels rotten terwijl het water over de rand van de pot loopt. De juiste hoeveelheid uit de juiste gieter houdt de plant gezond.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'round',
+          title: 'Een korte ronde met eenpuntsles',
+          teach: [
+            'Leer elke controle aan met een one-point lesson (eenpuntsles): één blad over één onderwerp, vooral foto’s, in 5 tot 10 minuten bij de machine uitgelegd. “Zo lees je de verstoppingsindicator van het hydraulisch filter” is één les.\n\nHoud het totaal klein. Verdeel week- en maandpunten over de ploegen en tel ze bij de dagelijkse op; veel fabrieken mikken op zo’n 10 minuten per ploeg. Een langere ronde wordt overgeslagen als de lijn achterloopt.',
+          ],
+          why: ['Een les met een foto, geoefend aan de machine, beklijft veel beter dan een document dat je overhandigt. Een korte ronde overleeft een drukke ploeg, een lange wordt geschrapt als de lijn achterloopt.'],
+          simpler: ['Denk aan de veiligheidskaart in het zakje van een vliegtuigstoel: plaatjes, een onderwerp, een minuut lezen. Zo’n kaart wordt gebruikt, terwijl een dik handboek in de la blijft liggen.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'whipping',
+          title: 'Afvinken zonder te kijken',
+          teach: [
+            'De typische fout is blind afvinken (pencil whipping): de checklist aftekenen zonder te kijken. Je ziet het als elk vakje maandenlang OK zegt terwijl monteurs lekken blijven vinden.\n\nEen andere is punten die moeilijk bereikbaar zijn: achter een afscherming, onder de machine. Operators slaan ze over, en terecht; de oplossing is een verlengde smeerleiding of een inspectievenster, niet meer druk. Een scherpe vraag: laat me de laatste afwijking zien die deze checklist vond.',
+          ],
+          why: ['Een vakje afvinken is makkelijker dan controleren, en op papier is het verschil pas te zien als er een lek opduikt dat de lijst goed noemde. Slecht bereikbare punten maken overslaan begrijpelijk, dus de oplossing is toegang, niet druk.'],
+          simpler: ['Denk aan het tekenen van een schoolagenda zonder te lezen. De handtekening ziet er elke dag goed uit, maar niemand leert iets. Een punt achter een afscherming wordt overgeslagen, en bereikbaar maken helpt meer dan berispen.'],
+          example: {
+            kind: 'worked',
+            text: 'CILT-standaard voor een spuitgietmachine, drie ploegen, vijf dagen: 15 ploegen per week. Dagelijkse punten: 8 controles, 7 minuten per ploeg. Weekpunten: 4 controles van samen 20 minuten, één keer per week.\n\nVerdeeld over de week: 20 / 15 = 1,3 minuut per ploeg. Totaal: 7 + 1,3 = 8,3 minuten per ploeg, onder de 10 minuten.\n\nVet: het lager van de sluiteenheid heeft 6 gram per maand nodig. Het team weegt tien slagen van het pistool: 15 gram, dus 1,5 gram per slag. 6 / 1,5 = 4 slagen per maand, op het kleurlabel bij de smeernippel geschreven.',
+          },
+          ask: ['r3'],
         },
       ],
       said: 'Wat operators zeggen: “Voor de merkstrepen moest ik op elke bout een sleutel zetten. Nu zie ik een losse in het voorbijlopen.”',
       recall: [
         {
-          q: 'De dagelijkse CILT-punten kosten 6 minuten per ploeg. Een weekronde van 25 minuten wordt verdeeld over de 15 ploegen van de week. Hoeveel minuten CILT is dat gemiddeld per ploeg?',
-          number: 7.67,
-          tolerance: 0.1,
-          unit: 'minuten',
-          hint: 'Verdeel eerst de weekronde over de ploegen en tel dan de dagelijkse minuten erbij op.',
-          why: '25 / 15 = 1,67 minuut; 6 + 1,67 = 7,67 minuten per ploeg.',
+          q: 'De dagelijkse CILT-punten kosten 6 minuten per ploeg, en een wekelijkse ronde 25 minuten. Hoe houd je de tijd per ploeg laag?',
+          options: ['De wekelijkse ronde maandagochtend in een keer doen', 'De dagelijkse punten laten vallen als de wekelijkse ronde klaar is', 'De wekelijkse punten verdelen over de ploegen van de week', 'Operators per ploeg laten kiezen wat ze controleren'],
+          answer: 'De wekelijkse punten verdelen over de ploegen van de week',
+          why: 'Als je de wekelijkse punten verdeelt, komt er per ploeg maar een beetje bij, zodat de ronde dicht bij de richtlijn van zo’n 10 minuten blijft. Een lange ronde wordt overgeslagen als de lijn achterloopt.',
         },
         {
-          q: 'Een lager heeft 8 gram vet per maand nodig. Je hebt gewogen: één slag van het vetpistool geeft 2 gram. Hoeveel slagen per maand?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'slagen',
-          hint: 'Deel de grammen die het lager nodig heeft door de grammen die één slag geeft.',
-          why: '8 / 2 = 4 slagen per maand.',
+          q: 'Vetpistolen verschillen van pistool tot pistool. Hoe leg je de juiste hoeveelheid voor een lager vast?',
+          options: ['Als een gevoel: tot er vet uit de afdichting komt', 'Als slagen, nadat je gewogen hebt wat een slag van dat pistool geeft', 'Als het volume van de smeernippel op het lager', 'Als hetzelfde aantal slagen voor elk pistool'],
+          answer: 'Als slagen, nadat je gewogen hebt wat een slag van dat pistool geeft',
+          why: 'Te veel vet is even slecht als te weinig, en pistolen verschillen, dus weeg je wat een slag geeft en schrijf je de hoeveelheid in slagen op.',
         },
         {
           q: 'Waar dient een merkstreep over moer en bout voor?',
@@ -750,6 +866,26 @@ export default {
           options: ['Er wordt afgevinkt zonder te kijken', 'De checklist heeft veel te weinig punten', 'De olie op de lijn is van slechte kwaliteit', 'De monteurs melden lekken veel te vaak'],
           answer: 'Er wordt afgevinkt zonder te kijken',
           why: 'Dat is blind afvinken. Vraag waarom: een te lange ronde, slecht bereikbare punten, of niets dat gebeurt met wat operators melden.',
+        },
+        {
+          q: 'Wat hoort op een regel van een CILT-standaard? Selecteer alles wat past.',
+          kind: 'all',
+          options: ['De prijs van het onderdeel', 'Hoe een goede uitkomst eruitziet', 'Hoe vaak en hoe lang', 'De naam van de leverancier'],
+          answers: ['Hoe een goede uitkomst eruitziet', 'Hoe vaak en hoe lang'],
+          why: 'Een CILT-regel noemt wat je controleert en waar, de methode, hoe een goede uitkomst eruitziet, hoe vaak, hoe lang en wie. Prijs en leverancier horen bij inkoop.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk visueel hulpmiddel aan wat je er in een oogopslag mee ziet.',
+          kind: 'match',
+          pairs: [
+            ['Merkstreep', 'De moer is gedraaid'],
+            ['Min- en maxmarkering op een kijkglas', 'Het oliepeil klopt'],
+            ['Groene zone op een meter', 'De waarde is normaal'],
+            ['Kleurlabel op een smeerpunt', 'Welk smeermiddel erin moet'],
+          ],
+          why: 'Elk hulpmiddel maakt van een controle een blik: de streep breekt als de moer draait, de olie staat tussen de markeringen, de naald staat in het groen en de kleur noemt het vet.',
         },
       ],
       situation: {
@@ -781,17 +917,6 @@ export default {
           def: 'Een checklist aftekenen zonder de controles te doen.',
         },
       ],
-      teach: [
-        'Een CILT-standaard is het blad van één pagina bij de machine dat “zorg er goed voor” omzet in concrete controles. Per punt: wat je controleert, waar (een foto met een nummer), de methode en het gereedschap, hoe goed eruitziet, hoe vaak, hoe lang, en wie.\n\nOperators schrijven hem samen met de monteurs die de machine kennen. Een standaard die op kantoor is geschreven en op de afscherming geplakt, wordt zelden gelezen.',
-        'Maak afwijkend zichtbaar vanaf een meter of twee, in seconden. Een merkstreep (match mark) is een verfstreep over moer en bout: lopen de streepjes niet meer door, dan is de moer gedraaid. Een peilglas, het kijkglaasje op een tandwielkast of tank, krijgt een min- en maxstreep. Meters krijgen een groene zone.\n\nZo’n visuele controle laat ook een nieuwe operator de ronde op dag één lopen.',
-        'Smeren vraagt het juiste smeermiddel, de juiste hoeveelheid, op het juiste moment en de juiste plek. Te veel vet is net zo slecht als te weinig: een overvol lager loopt warm en drukt zijn afdichtingen eruit. Twee vetten die niet samengaan mengen kan ze allebei bederven.\n\nElk smeerpunt krijgt daarom een kleurlabel voor zijn smeermiddel en een hoeveelheid in slagen van het vetpistool. Weeg wat één slag geeft; pistolen verschillen.',
-        'Leer elke controle aan met een one-point lesson (eenpuntsles): één blad over één onderwerp, vooral foto’s, in 5 tot 10 minuten bij de machine uitgelegd. “Zo lees je de verstoppingsindicator van het hydraulisch filter” is één les.\n\nHoud het totaal klein. Verdeel week- en maandpunten over de ploegen en tel ze bij de dagelijkse op; veel fabrieken mikken op zo’n 10 minuten per ploeg. Een langere ronde wordt overgeslagen als de lijn achterloopt.',
-        'De typische fout is blind afvinken (pencil whipping): de checklist aftekenen zonder te kijken. Je ziet het als elk vakje maandenlang OK zegt terwijl monteurs lekken blijven vinden.\n\nEen andere is punten die moeilijk bereikbaar zijn: achter een afscherming, onder de machine. Operators slaan ze over, en terecht; de oplossing is een verlengde smeerleiding of een inspectievenster, niet meer druk. Een scherpe vraag: laat me de laatste afwijking zien die deze checklist vond.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'CILT-standaard voor een spuitgietmachine, drie ploegen, vijf dagen: 15 ploegen per week. Dagelijkse punten: 8 controles, 7 minuten per ploeg. Weekpunten: 4 controles van samen 20 minuten, één keer per week.\n\nVerdeeld over de week: 20 / 15 = 1,3 minuut per ploeg. Totaal: 7 + 1,3 = 8,3 minuten per ploeg, onder de 10 minuten.\n\nVet: het lager van de sluiteenheid heeft 6 gram per maand nodig. Het team weegt tien slagen van het pistool: 15 gram, dus 1,5 gram per slag. 6 / 1,5 = 4 slagen per maand, op het kleurlabel bij de smeernippel geschreven.',
-      },
     },
     {
       id: 'eng.maintenance.amsteps',
@@ -805,35 +930,114 @@ export default {
           why: 'De algemene inspectie leert hydrauliek, pneumatiek, elektra en aandrijvingen op operatorniveau, zodat hun controles echte problemen vinden.',
         },
       ],
+      parts: [
+        {
+          id: 'steps',
+          title: 'De zeven stappen',
+          teach: [
+            'JIPM, het Japan Institute of Plant Maintenance, beschrijft autonoom onderhoud in zeven stappen; de namen verschillen wat per bron. 1 Eerste schoonmaak. 2 Maatregelen tegen vervuilingsbronnen en slecht bereikbare plekken. 3 Eerste schoonmaak- en smeerstandaarden. 4 Algemene inspectie: operators leren de systemen van de machine. 5 Autonome inspectie. 6 Standaardisatie. 7 Autonoom beheer.\n\nSommige trainers voegen een stap 0 toe: eerst de functies en veiligheidsrisico’s van de machine begrijpen.',
+          ],
+          why: ['Een grote verandering houdt beter in kleine, geordende stappen. Elke stap bouwt voort op de vorige: schoonmaken laat de fouten zien, dan worden de bronnen opgelost, dan komen de standaarden, dan wordt de inspectievaardigheid opgebouwd.'],
+          simpler: ['Denk aan het beklimmen van een ladder. Je komt niet bij de hoogste sport zonder op de sporten eronder te staan, en elke sport draagt je pas als de sport eronder houdt.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'sources',
+          title: 'Stap 2: de bronnen aanpakken',
+          teach: [
+            'Bij stap 2 lopen velen vast. Een vervuilingsbron (source of contamination) is waar het vuil vandaan komt: lekkende afdichtingen, wegvliegende spanen, gemorst product. Een moeilijk bereikbare plek (hard-to-access area) is lastig schoon te maken, te controleren of te smeren.\n\nDe maatstaf is schoonmaaktijd per ploeg. Afschermingen, afdichtingen, spaanschermen en verlengde smeerleidingen moeten die flink omlaag brengen. Duurt schoonmaken nog even lang als in stap 1, dan zijn de bronnen er nog.',
+          ],
+          why: ['Schoonmaken bestrijdt het symptoom. Blijft er vuil komen uit een lekkende afdichting, dan is de machine de volgende ploeg weer vies. Alleen de bron oplossen, of een lastige plek bereikbaar maken, maakt schoonmaken korter.'],
+          simpler: ['Denk aan het dweilen van een vloer onder een druppelende kraan. Je kunt elke dag dweilen en de plas komt terug. Pas als de kraan gemaakt is, wordt het dweilen korter.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'audit',
+          title: 'De stapaudit',
+          teach: [
+            'Een team gaat pas naar de volgende stap na een stapaudit: een controle tegen vastgelegde criteria door de leidinggevende, daarna een manager of het TPM-bureau. Typische criteria: labels gesloten, schoonmaaktijd omlaag, de standaard in gebruik, operators die hun controles kunnen uitleggen.\n\nDe audit stopt voortgang op de kalender. Hij laat het management ook zien wat het team tegenhoudt.',
+          ],
+          why: ['Zonder schriftelijke criteria volgt de voortgang de kalender en kan een team doorgaan met onaf werk. Een audit door iemand buiten het team maakt van elke stap een resultaat dat je kunt controleren.'],
+          simpler: ['Denk aan een rijexamen. Je krijgt je rijbewijs niet omdat er maanden voorbij zijn, maar omdat een examinator je rijden afzet tegen een lijst.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'tags',
+          title: 'Labels als stroom',
+          teach: [
+            'Volg labels als een stroom. Het sluitpercentage (tag closure rate) is het deel van de labels uit een periode dat nu gesloten is. Kijk ook naar de leeftijd van het oudste open label, en splits naar wie moet handelen: operators of onderhoud; veel fabrieken gebruiken voor elk een andere labelkleur.\n\nSorteer gesloten labels op soort. Veel olieleklabels wijzen op stap 2-werk: los de bron op, niet elke week het lek.',
+          ],
+          why: ['Een label is een belofte om iets op te lossen. Hoeveel er gesloten zijn, en hoe oud het oudste open label is, laat zien of beloftes worden nagekomen. Sorteren op soort toont de oorzaken die achter veel labels terugkeren.'],
+          simpler: ['Denk aan een takenlijst op een prikbord. Het aantal doorgestreepte punten laat de voortgang zien, maar het oudste punt dat nog open staat laat zien wat wordt ontweken.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'model',
+          title: 'Breed of diep',
+          teach: [
+            'Experts discussiëren over breed of diep. Breed: stap 1 op elke machine in één klap. Diep: één modelmachine, een pilot waar het team eerst stap 1 tot 3 goed doorloopt, waarna je kopieert wat werkte. Programma’s in JIPM-stijl kiezen de modelmachine.\n\nEnkele maanden per stap is gewoon. De bekende fout is een grote schoonmaak in de hele fabriek, en dan niets. Een scherpe vraag: op welke stap staat elke lijn, wie heeft geaudit, en wat hield de laatste afgekeurde audit tegen?',
+          ],
+          why: ['Een blitz op alle machines smeert het team uit, en het harde werk van bronnen oplossen komt nooit af. Met een modelmachine doet een team elke stap goed en zie je wat werkt voordat het gekopieerd wordt.'],
+          simpler: ['Denk aan leren dansen. Je kunt van elke stijl een beetje proberen, of een wals oefenen tot het vloeit en wat je leerde daarna gebruiken voor de andere dansen.'],
+          example: {
+            kind: 'faded',
+            text: 'Modelmachine, einde van stap 2. Drie ploegen, vijf dagen: 15 ploegen per week. Schoonmaken kostte na stap 1 45 minuten per ploeg; na kappen, nieuwe afdichtingen en een spaanscherm 18 minuten. In drie maanden hing het team 60 labels en sloot er 42; het oudste open label is 11 weken oud. De auditcriteria voor stap 3 zeggen: minstens 85% van de labels gesloten en geen label ouder dan 6 weken.',
+            ask: 'Wat is het sluitpercentage, hoeveel schoonmaakuren per week heeft stap 2 opgeleverd, en haalt het team de audit?',
+            reveal: 'Sluitpercentage: 42 / 60 = 70%. Schoonmaak bespaard: (45 − 18) × 15 = 405 minuten, 6,75 uur per week.\n\nHet schoonmaakresultaat is sterk, maar het team haalt de audit niet: 70% is onder 85%, en een label van 11 weken breekt de regel van 6 weken. Het auditrapport noemt de open onderhoudslabels en wie ze moet oplossen; het team blijft op stap 2 tot ze dicht zijn.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat een TPM-coördinator zegt: “In stap 1 maakten ze prachtig schoon. Toen kwamen de lekken terug, want niemand had de afdichtingen vervangen.”',
       recall: [
         {
-          q: 'Dit kwartaal hing een team 80 labels en sloot er 68. Wat is het sluitpercentage, in %?',
-          number: 85,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Gesloten labels gedeeld door gehangen labels, als percentage.',
-          why: '68 / 80 = 85%.',
+          q: 'Het sluitingspercentage van labels ziet er goed uit op 90%, maar het oudste open label is 14 weken oud. Wat laat dat zien?',
+          options: ['Het labelsysteem is stuk en moet vervangen worden', 'Operators sluiten labels te snel om te kunnen controleren', 'Het percentage verbergt oude labels, dus ook de leeftijd van het oudste open label verdient een blik', 'Het percentage moet per ploeg opnieuw berekend worden'],
+          answer: 'Het percentage verbergt oude labels, dus ook de leeftijd van het oudste open label verdient een blik',
+          why: 'Een percentage telt hoeveel labels gesloten zijn, niet hoe lang de open labels wachten. De leeftijd van het oudste open label laat zien welke beloftes worden ontweken.',
         },
         {
-          q: 'Na stap 2 kost schoonmaken 12 minuten per ploeg in plaats van 30. De machine draait 15 ploegen per week. Hoeveel uur schoonmaak bespaar je per week?',
-          number: 4.5,
-          tolerance: 0.1,
-          unit: 'uur',
-          hint: 'Bepaal de minuten winst per ploeg, vermenigvuldig met de ploegen en reken minuten om naar uren.',
-          why: '(30 − 12) × 15 = 270 minuten = 4,5 uur per week.',
+          q: 'Na stap 2 kost het schoonmaken veel minder tijd per ploeg dan in stap 1. Wat laat dat zien?',
+          options: ['De operators maken minder zorgvuldig schoon', 'De bronnen van vuil en lekken zijn aangepakt', 'De machine draait minder ploegen', 'De stapaudit is overgeslagen'],
+          answer: 'De bronnen van vuil en lekken zijn aangepakt',
+          why: 'Als schoonmaken nog even lang duurde als in stap 1, waren de bronnen er nog. Een grote daling betekent dat afschermingen, afdichtingen en spaanschermen hun werk doen.',
         },
         {
-          q: 'Waar gaat stap 2 van autonoom onderhoud over?',
+          q: 'Een AM-team is klaar met de eerste schoonmaak en plant nu stap 2 van autonoom onderhoud. Waar gaat stap 2 over?',
           options: ['Vuilbronnen wegnemen en lastige plekken bereikbaar maken', 'De machine voor het eerst van boven tot onder schoonmaken', 'Operators leren hoe de hydrauliek en aandrijvingen van de machine werken', 'De eerste schoonmaak- en smeerstandaarden opschrijven'],
           answer: 'Vuilbronnen wegnemen en lastige plekken bereikbaar maken',
           why: 'Stap 1 maakt schoon, stap 2 zorgt dat het vuil niet terugkomt en dat schoonmaken en controleren makkelijker wordt, stap 3 schrijft de standaarden.',
         },
         {
-          q: 'Wanneer gaat een AM-team door naar de volgende stap?',
-          options: ['Als de geplande maanden voor de stap om zijn', 'Als de plantmanager de volgende stap aankondigt', 'Als elke operator van het team de training één keer heeft gedaan', 'Als het een stapaudit haalt op vastgelegde criteria'],
+          q: 'Een plantmanager vraagt wanneer een AM-team door mag naar de volgende stap van het programma. Wat is het antwoord?',
+          options: ['Als de geplande maanden voor de stap om zijn', 'Als de plantmanager de volgende stap aankondigt', 'Als de operators van het team de training een keer hebben gedaan', 'Als het een stapaudit haalt op vastgelegde criteria'],
           answer: 'Als het een stapaudit haalt op vastgelegde criteria',
           why: 'De audit vervangt voortgang op de kalender door voortgang op resultaat.',
+        },
+        {
+          q: 'Zet deze stappen van autonoom onderhoud op volgorde, vanaf stap 4.',
+          kind: 'order',
+          items: ['Algemene inspectie', 'Autonome inspectie', 'Standaardisatie', 'Autonoom beheer'],
+          why: 'Na de algemene inspectie, waar operators de systemen leren kennen, volgen autonome inspectie, standaardisatie en ten slotte autonoom beheer.',
+        },
+        {
+          q: 'Een fabriek maakte in een maand alle 30 machines schoon en daarna gebeurde er niets meer. Welk patroon is dit?',
+          options: ['Eerst diep, dan breed', 'Eerst breed, dan diep', 'Een modelmachine die gekopieerd werd', 'Een stapaudit die te streng was'],
+          answer: 'Eerst breed, dan diep',
+          why: 'Een fabrieksbrede schoonmaak zonder modelmachine en zonder stappen erachter is de gebruikelijke mislukking: eerst breed in plaats van diep.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Bron van vervuiling', 'Waar het vuil vandaan komt'],
+            ['Moeilijk bereikbare plek', 'Een plek die lastig te reinigen, te controleren of te smeren is'],
+            ['Stapaudit', 'Een controle tegen schriftelijke criteria voor de volgende stap'],
+            ['Sluitingspercentage van labels', 'Het deel van de gehangen labels dat nu gesloten is'],
+          ],
+          why: 'Stap 2 pakt de bronnen van vuil en de moeilijke plekken aan, een stapaudit is de poort naar elke stap, en het sluitingspercentage telt hoeveel labels gesloten zijn.',
         },
       ],
       situation: {
@@ -865,19 +1069,6 @@ export default {
           def: 'Eén pilotmachine die de eerste AM-stappen goed doorloopt, zodat de rest van de fabriek kan kopiëren wat werkte.',
         },
       ],
-      teach: [
-        'JIPM, het Japan Institute of Plant Maintenance, beschrijft autonoom onderhoud in zeven stappen; de namen verschillen wat per bron. 1 Eerste schoonmaak. 2 Maatregelen tegen vervuilingsbronnen en slecht bereikbare plekken. 3 Eerste schoonmaak- en smeerstandaarden. 4 Algemene inspectie: operators leren de systemen van de machine. 5 Autonome inspectie. 6 Standaardisatie. 7 Autonoom beheer.\n\nSommige trainers voegen een stap 0 toe: eerst de functies en veiligheidsrisico’s van de machine begrijpen.',
-        'Bij stap 2 lopen velen vast. Een vervuilingsbron (source of contamination) is waar het vuil vandaan komt: lekkende afdichtingen, wegvliegende spanen, gemorst product. Een moeilijk bereikbare plek (hard-to-access area) is lastig schoon te maken, te controleren of te smeren.\n\nDe maatstaf is schoonmaaktijd per ploeg. Afschermingen, afdichtingen, spaanschermen en verlengde smeerleidingen moeten die flink omlaag brengen. Duurt schoonmaken nog even lang als in stap 1, dan zijn de bronnen er nog.',
-        'Een team gaat pas naar de volgende stap na een stapaudit: een controle tegen vastgelegde criteria door de leidinggevende, daarna een manager of het TPM-bureau. Typische criteria: labels gesloten, schoonmaaktijd omlaag, de standaard in gebruik, operators die hun controles kunnen uitleggen.\n\nDe audit stopt voortgang op de kalender. Hij laat het management ook zien wat het team tegenhoudt.',
-        'Volg labels als een stroom. Het sluitpercentage (tag closure rate) is het deel van de labels uit een periode dat nu gesloten is. Kijk ook naar de leeftijd van het oudste open label, en splits naar wie moet handelen: operators of onderhoud; veel fabrieken gebruiken voor elk een andere labelkleur.\n\nSorteer gesloten labels op soort. Veel olieleklabels wijzen op stap 2-werk: los de bron op, niet elke week het lek.',
-        'Experts discussiëren over breed of diep. Breed: stap 1 op elke machine in één klap. Diep: één modelmachine, een pilot waar het team eerst stap 1 tot 3 goed doorloopt, waarna je kopieert wat werkte. Programma’s in JIPM-stijl kiezen de modelmachine.\n\nEnkele maanden per stap is gewoon. De bekende fout is een grote schoonmaak in de hele fabriek, en dan niets. Een scherpe vraag: op welke stap staat elke lijn, wie heeft geaudit, en wat hield de laatste afgekeurde audit tegen?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Modelmachine, einde van stap 2. Drie ploegen, vijf dagen: 15 ploegen per week. Schoonmaken kostte na stap 1 45 minuten per ploeg; na kappen, nieuwe afdichtingen en een spaanscherm 18 minuten. In drie maanden hing het team 60 labels en sloot er 42; het oudste open label is 11 weken oud. De auditcriteria voor stap 3 zeggen: minstens 85% van de labels gesloten en geen label ouder dan 6 weken.',
-        ask: 'Wat is het sluitpercentage, hoeveel schoonmaakuren per week heeft stap 2 opgeleverd, en haalt het team de audit?',
-        reveal: 'Sluitpercentage: 42 / 60 = 70%. Schoonmaak bespaard: (45 − 18) × 15 = 405 minuten, 6,75 uur per week.\n\nHet schoonmaakresultaat is sterk, maar het team haalt de audit niet: 70% is onder 85%, en een label van 11 weken breekt de regel van 6 weken. Het auditrapport noemt de open onderhoudslabels en wie ze moet oplossen; het team blijft op stap 2 tot ze dicht zijn.',
-      },
     },
     {
       id: 'eng.maintenance.pillars',
@@ -886,28 +1077,82 @@ export default {
       pre: [
         {
           q: 'Welk verlies pakt de pijler kwaliteitsonderhoud (quality maintenance) van TPM aan?',
-          options: ['Defecten door de machineconditie', 'Klachten door een slecht ontwerp van de verpakking', 'Fouten in de papieren van de kwaliteitsafdeling', 'Storingen door een gebrek aan smering'],
+          options: ['Defecten door de machineconditie', 'Verliezen door een slecht ontwerp van de verpakking', 'Fouten in de papieren van de kwaliteitsafdeling', 'Storingen door een gebrek aan smering'],
           answer: 'Defecten door de machineconditie',
           why: 'Kwaliteitsonderhoud legt de machinecondities vast en bewaakt ze, zodat defecten niet kunnen ontstaan.',
+        },
+      ],
+      parts: [
+        {
+          id: 'pillars',
+          title: 'Acht pijlers',
+          teach: [
+            'JIPM noemt acht pijlers: autonoom onderhoud, gericht verbeteren, gepland onderhoud, kwaliteitsonderhoud, opleiding en training, early equipment management, office-TPM en veiligheid, gezondheid en milieu. 5S, een opgeruimde en geordende werkplek, wordt vaak als fundament getekend.\n\nNakajima’s boeken in de jaren tachtig brachten TPM buiten Japan. Nippondenso, een toeleverancier van Toyota, wordt vaak genoemd als eerste fabriek die in 1971 de Japanse PM-prijs voor TPM won; JIPM reikt nog steeds TPM-awards uit.',
+          ],
+          why: ['Elke pijler dekt een andere kant van het machineleven, van dagelijkse zorg tot ontwerp en training. Een nette werkplek eronder maakt problemen zichtbaar, zodat elke pijler iets stevigs heeft om op te bouwen.'],
+          simpler: ['Denk aan een tafel. Het blad ligt alleen recht als alle poten er zijn en op een vlakke vloer staan, dus de poten en de vloer eronder tellen zwaarder dan het blad.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'losses',
+          title: 'Begin bij verliezen',
+          teach: [
+            'TPM begint bij verliezen, niet bij gereedschappen. Op machineniveau zijn dat de zes grote verliezen; dat zijn de verliezen die de OEE telt. JIPM breidde de lijst later uit tot 16 grote verliezen: 8 machineverliezen, 5 verliezen in mensuren en 3 in middelen (energie, gereedschap en materiaalrendement).\n\nEen verliesboom (loss tree) splitst het totale verlies uit naar lijn, machine en soort verlies, zodat elke pijler een verlies krijgt met uren of euro’s erop.',
+          ],
+          why: ['Gereedschappen laten alleen zien wat mensen deden. Een verlies in uren of euro’s laat zien wat de machine niet opleverde, zodat de inzet naar het grootste gat gaat en voortgang later te controleren is.'],
+          simpler: ['Denk aan een emmer met gaten. Voordat je meer water erin giet, kijk je waar het eruit loopt en hoe snel. Zo stop je het grootste gat dicht en niet een onbelangrijk spleetje.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'improve',
+          title: 'Drie pijlers aan het werk',
+          teach: [
+            'Gericht verbeteren (focused improvement) betekent kleine teams die één specifiek verlies aanpakken met oorzaakanalyse, zoals een omstelling of een terugkerende vastloper. Kwaliteitsonderhoud zoekt de machinecondities achter defecten (een versleten geleiding, een verlopende temperatuur) en zet ze op een controle.\n\nEarly equipment management brengt lessen van de huidige machines naar nieuwe: makkelijk schoon te maken, te inspecteren en om te stellen, voordat de inkooporder getekend is.',
+          ],
+          why: ['Een klein team met een duidelijk verlies kan doorgraven tot de echte oorzaak in plaats van symptomen te bestrijden. De condities achter defecten aanpakken en schoonmaakgemak in nieuwe machines ontwerpen voorkomt dat hetzelfde verlies terugkomt.'],
+          simpler: ['Denk aan een vergrootglas in de zon. Uitgespreid verwarmt het licht het papier alleen, maar gebundeld op een klein plekje brandt het er doorheen.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'programme',
+          title: 'Plan en modellijn',
+          teach: [
+            'Een programma heeft een masterplan voor een aantal jaren nodig, een pijlereigenaar per pijler (meestal een manager), een modellijn waar alle pijlers eerst samen werken, en een stuurgroep die maandelijks de verliezen bespreekt. Reken op jaren, niet maanden, tot een awardniveau.\n\nWorld Class Manufacturing, in de jaren 2000 bij Fiat ontwikkeld met Hajime Yamashina, groeide uit TPM en koppelt elk verlies aan kosten; dat heet daar cost deployment.',
+          ],
+          why: ['Pijlers draaien op veranderde gewoonten, niet op een aankoop, en gewoonten veranderen langzaam. Een masterplan, een eigenaar per pijler en een modellijn geven richting, terwijl een maandelijkse bespreking de verliezen in beeld houdt.'],
+          simpler: ['Denk aan toewerken naar een hardloopwedstrijd over lange afstand. De afstand groeit over vele maanden, met elke week rust en een check van de voortgang, en de volle afstand loop je niet in de openingsweek.'],
+          ask: ['r5', 'c1'],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Typische mislukkingen',
+          teach: [
+            'Experts discussiëren of TPM een eigen programma moet zijn of onderdeel van één leansysteem. Hoe dan ook keren dezelfde fouten terug: alle acht pijlers tegelijk gestart, pijlerteams met vergaderingen maar zonder verliesdoel, en AM zonder onderhoud erachter.\n\nEen scherpe vraag: welk verlies, in uren of euro’s, pakt elke pijler dit jaar aan, en hoeveel is het al gedaald?',
+          ],
+          why: ['Alles tegelijk starten smeert de aandacht uit, en zonder verliesdoel kan niemand zien of een vergadering iets veranderde. Zonder onderhoud erachter vinden operators fouten die niemand oplost, zodat de inzet wegzakt.'],
+          simpler: ['Denk aan een puzzeldoos die je helemaal uitstort, waarna je aan elk deel van het plaatje tegelijk begint. Zonder het plaatje op het deksel om naar te kijken krijg je veel losse hoopjes en geen afgemaakte hoek.'],
+          example: {
+            kind: 'faded',
+            text: 'De bottleneckvuller van een zuivelfabriek heeft 6.000 geplande uren per jaar. De verliesboom van vorig jaar toont: storingen 420 uur, omstellen 510 uur, microstops en langzaam draaien 600 uur, en kwaliteitsverlies (afkeur en herbewerking) 150 uur.',
+            ask: 'Welk deel van de geplande tijd gaat in totaal verloren, en welke pijler trekt elk verlies?',
+            reveal: 'Totaal: 420 + 510 + 600 + 150 = 1.680 uur, 1.680 / 6.000 = 28% van de geplande tijd.\n\nMicrostops en langzaam draaien (600 u): gericht verbeteren, met AM voor de vastlopers door vuil en slijtage. Omstellen (510 u): gericht verbeteren met een team voor snel omstellen (SMED, een methode om omstellen te verkorten). Storingen (420 u): gepland onderhoud met AM. Kwaliteit (150 u): kwaliteitsonderhoud. Elk verlies krijgt dan een eigenaar.',
+          },
+          ask: ['r3', 'r6'],
         },
       ],
       said: 'Wat een plantmanager zegt: “We hadden acht pijlerborden en niemand kon me vertellen welk verlies omlaag was gegaan.”',
       recall: [
         {
-          q: 'Een lijn heeft 5.000 geplande uren per jaar. De verliezen: storingen 300 uur, omstellen 450 uur, microstops 250 uur, kwaliteit 100 uur. Welk deel van de geplande tijd gaat verloren, in %?',
-          number: 22,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Tel de vier verliezen op en deel door de geplande uren.',
-          why: '300 + 450 + 250 + 100 = 1.100 uur; 1.100 / 5.000 = 22%.',
+          q: 'Een pijlerteam vraagt om een verliesboom van de lijn. Wat geeft de boom de pijler om op te richten?',
+          options: ['Een lijst met vergaderingen die de pijler moet houden', 'Een trainingscursus voor het pijlerteam', 'Een verlies met uren of euro’s erop om op te richten', 'Een budget voor de nieuwe apparatuur van de pijler'],
+          answer: 'Een verlies met uren of euro’s erop om op te richten',
+          why: 'Een verliesboom splitst het totale verlies uit naar lijn, machine en soort verlies. Zo krijgt een pijler een verlies met uren of euro’s erop om op te richten.',
         },
         {
-          q: 'Storingen op een bottleneck kosten 300 uur per jaar. De pijler gepland onderhoud wil ze halveren. Elk bottleneckuur is €800 marge waard. Wat is het doel per jaar waard, in euro’s?',
-          number: 120000,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Halveer de storingsuren en vermenigvuldig met de marge per bottleneckuur.',
-          why: '300 / 2 = 150 uur × €800 = €120.000 per jaar.',
+          q: 'JIPM breidde de zes grote verliezen later uit tot 16 grote verliezen. Wat dekken de extra verliezen?',
+          options: ['Verliezen in de verkoopprognose en het orderboek', 'Mensuren en middelen zoals energie, gereedschap en materiaalrendement', 'Verliezen van de garantie en de restwaarde van de machine', 'Verliezen door papierwerk op de kwaliteitsafdeling'],
+          answer: 'Mensuren en middelen zoals energie, gereedschap en materiaalrendement',
+          why: 'De 16 grote verliezen voegen verliezen van mensuren en van middelen toe aan de machineverliezen.',
         },
         {
           q: 'Welke pijler zorgt dat nieuwe machines makkelijk schoon te maken, te inspecteren en om te stellen zijn?',
@@ -916,10 +1161,47 @@ export default {
           why: 'Die brengt lessen van de huidige machines naar het ontwerp en de inkoop van nieuwe.',
         },
         {
-          q: 'Wat is de scherpste toets of een TPM-programma werkt?',
-          options: ['Hoeveel pijlervergaderingen er dit jaar zijn geweest', 'Elke pijler heeft een verliesdoel in uren of euro’s', 'Hoeveel operators de TPM-training inmiddels hebben gevolgd', 'Of alle acht pijlerborden elke week bijgewerkt worden'],
+          q: 'Een directie wil een toets of het TPM-programma echt werkt. Welke toets is de scherpste?',
+          options: ['Hoeveel pijlervergaderingen er dit jaar zijn geweest', 'Elke pijler heeft een verliesdoel in uren of euro’s', 'Hoeveel operators de TPM-training inmiddels hebben gevolgd', 'Of de pijlerborden netjes bijgewerkt aan de wand hangen'],
           answer: 'Elke pijler heeft een verliesdoel in uren of euro’s',
           why: 'TPM gaat over verliezen verkleinen; activiteiten tellen zegt niets over resultaat.',
+        },
+        {
+          q: 'Op een TPM-poster staat 5S onder de acht pijlers getekend. Wat geeft 5S aan de pijlers?',
+          options: ['Een lijst van de zes grote verliezen voor de pijlers', 'Een scoresysteem voor de pijlers bij award-audits', 'Een opgeruimde, geordende werkplek als basis', 'Een trainingsbudget voor de TPM-pijlers'],
+          answer: 'Een opgeruimde, geordende werkplek als basis',
+          why: '5S is de opgeruimde, geordende werkplek die vaak onder de pijlers wordt getekend als fundament.',
+        },
+        {
+          q: 'Een plantmanager plant een TPM-programma en wil een modellijn. Waar dient die lijn voor?',
+          options: ['Het is de lijn met de laagste verliezen, bewaard als showstuk', 'Het is de lijn waar de pijlerborden worden bewaard', 'Het is de lijn die de andere lijnen auditeert', 'De pijlers werken er eerst samen, zodat de fabriek ziet wat werkt'],
+          answer: 'De pijlers werken er eerst samen, zodat de fabriek ziet wat werkt',
+          why: 'Op een modellijn werken de pijlers samen op een klein deel van de fabriek, en de fabriek kopieert wat bewezen werkt.',
+        },
+        {
+          q: 'Operators in een AM-team vinden fouten en hangen labels, maar onderhoud maakt geen tijd om ze op te lossen. Wat is het waarschijnlijke gevolg?',
+          options: ['Operators gaan de fouten zelf repareren', 'De labels worden sneller gesloten dan eerst', 'Labels stapelen zich op, vertrouwen daalt en de inzet verdwijnt', 'Kwaliteitsonderhoud neemt de labels over'],
+          answer: 'Labels stapelen zich op, vertrouwen daalt en de inzet verdwijnt',
+          why: 'Autonoom onderhoud zonder onderhoud erachter laat gevonden fouten onopgelost, en het team verliest het geloof erin.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke pijler aan wat die doet.',
+          kind: 'match',
+          pairs: [
+            ['Gericht verbeteren', 'Een klein team pakt een specifiek verlies aan'],
+            ['Kwaliteitsonderhoud', 'Controleert de machinecondities achter defecten'],
+            ['Early equipment management', 'Brengt lessen van huidige machines in nieuwe'],
+          ],
+          why: 'Gericht verbeteren pakt een verlies aan, kwaliteitsonderhoud bewaakt de condities die defecten voorkomen, en early equipment management ontwerpt schoonmaak- en inspectiemakkelijkheid in nieuwe machines.',
+        },
+        {
+          q: 'Een plantmanager zet een TPM-programma op. Welke dingen horen bij de opzet?',
+          kind: 'all',
+          options: ['Een masterplan voor meerdere jaren', 'Een pijlereigenaar per pijler', 'Acht pijlers die in dezelfde maand tegelijk starten', 'Een modellijn waar de pijlers eerst samen werken', 'Pijlerteams zonder verliesdoel'],
+          answers: ['Een masterplan voor meerdere jaren', 'Een pijlereigenaar per pijler', 'Een modellijn waar de pijlers eerst samen werken'],
+          why: 'Een programma heeft een meerjarenplan, een eigenaar per pijler en een modellijn nodig. Alles tegelijk starten en pijlers zonder verliesdoel zijn de gebruikelijke mislukkingen.',
         },
       ],
       situation: {
@@ -951,19 +1233,6 @@ export default {
           def: 'Een uitsplitsing van alle verliezen naar lijn, machine en soort verlies, zodat elke verbeteractie een doel heeft.',
         },
       ],
-      teach: [
-        'JIPM noemt acht pijlers: autonoom onderhoud, gericht verbeteren, gepland onderhoud, kwaliteitsonderhoud, opleiding en training, early equipment management, office-TPM en veiligheid, gezondheid en milieu. 5S, een opgeruimde en geordende werkplek, wordt vaak als fundament getekend.\n\nNakajima’s boeken in de jaren tachtig brachten TPM buiten Japan. Nippondenso, een toeleverancier van Toyota, wordt vaak genoemd als eerste fabriek die in 1971 de Japanse PM-prijs voor TPM won; JIPM reikt nog steeds TPM-awards uit.',
-        'TPM begint bij verliezen, niet bij gereedschappen. Op machineniveau zijn dat de zes grote verliezen; de module Capaciteit en flow behandelt die met de OEE. JIPM breidde de lijst later uit tot 16 grote verliezen: 8 machineverliezen, 5 verliezen in mensuren en 3 in middelen (energie, gereedschap en materiaalrendement).\n\nEen verliesboom (loss tree) splitst het totale verlies uit naar lijn, machine en soort verlies, zodat elke pijler een verlies krijgt met uren of euro’s erop.',
-        'Gericht verbeteren (focused improvement) betekent kleine teams die één specifiek verlies aanpakken met oorzaakanalyse, zoals een omstelling of een terugkerende vastloper. Kwaliteitsonderhoud zoekt de machinecondities achter defecten (een versleten geleiding, een verlopende temperatuur) en zet ze op een controle.\n\nEarly equipment management brengt lessen van de huidige machines naar nieuwe: makkelijk schoon te maken, te inspecteren en om te stellen, voordat de inkooporder getekend is.',
-        'Een programma heeft een masterplan voor een aantal jaren nodig, een pijlereigenaar per pijler (meestal een manager), een modellijn waar alle pijlers eerst samen werken, en een stuurgroep die maandelijks de verliezen bespreekt. Reken op jaren, niet maanden, tot een awardniveau.\n\nWorld Class Manufacturing, in de jaren 2000 bij Fiat ontwikkeld met Hajime Yamashina, groeide uit TPM en koppelt elk verlies aan kosten; dat heet daar cost deployment.',
-        'Experts discussiëren of TPM een eigen programma moet zijn of onderdeel van één leansysteem. Hoe dan ook keren dezelfde fouten terug: alle acht pijlers tegelijk gestart, pijlerteams met vergaderingen maar zonder verliesdoel, en AM zonder onderhoud erachter.\n\nEen scherpe vraag: welk verlies, in uren of euro’s, pakt elke pijler dit jaar aan, en hoeveel is het al gedaald?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'De bottleneckvuller van een zuivelfabriek heeft 6.000 geplande uren per jaar. De verliesboom van vorig jaar toont: storingen 420 uur, omstellen 510 uur, microstops en langzaam draaien 600 uur, en kwaliteitsverlies (afkeur en herbewerking) 150 uur.',
-        ask: 'Welk deel van de geplande tijd gaat in totaal verloren, en welke pijler trekt elk verlies?',
-        reveal: 'Totaal: 420 + 510 + 600 + 150 = 1.680 uur, 1.680 / 6.000 = 28% van de geplande tijd.\n\nMicrostops en langzaam draaien (600 u): gericht verbeteren, met AM voor de vastlopers door vuil en slijtage. Omstellen (510 u): gericht verbeteren met een team voor snel omstellen (SMED, zie Capaciteit en flow). Storingen (420 u): gepland onderhoud met AM. Kwaliteit (150 u): kwaliteitsonderhoud. Elke pijlereigenaar krijgt een doel in uren.',
-      },
     },
     // Topic: Werkvoorbereiding, planning en reservedelen
     {

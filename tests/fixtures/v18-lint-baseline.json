@@ -19,9 +19,9 @@
   },
   "eng.maintenance": {
     "offtopic": 22,
-    "absolute": 22,
-    "shortstem": 8,
-    "definition": 6
+    "absolute": 17,
+    "definition": 3,
+    "shortstem": 4
   },
   "eng.drawings": {},
   "eng.safety": {

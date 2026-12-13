@@ -631,15 +631,69 @@ export default {
           why: 'Autonomous maintenance gives basic care to the people who run the machine every day.',
         },
       ],
+      parts: [
+        {
+          id: 'idea',
+          title: 'What TPM is',
+          teach: [
+            'TPM (Total Productive Maintenance) came from Japan in the 1970s (Seiichi Nakajima, Japan Institute of Plant Maintenance). The goal: zero breakdowns, zero defects, zero accidents, by making equipment care everyone’s job and not only maintenance’s.\n\nProgress is measured with OEE (overall equipment effectiveness): availability × performance × quality, roughly the share of planned time that makes good product at full speed. 85% is the famous world-class figure, and honest measurement often lands far lower.',
+          ],
+          why: ['Breakdowns, defects and accidents all start at the machine, so the people who work at it every day see the first signs. Making care everyone’s job moves the effort to where problems begin.'],
+          simpler: ['Think of a shared kitchen. If somebody else has to keep the whole kitchen clean, the dishes pile up. When everybody clears their own plate, the kitchen stays in order with far less effort.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'pillars',
+          title: 'Operators and CILT',
+          teach: [
+            'Most plants use eight pillars, including autonomous maintenance, planned maintenance, focused improvement, quality maintenance and training.\n\nAutonomous maintenance (AM): operators own basic care. They clean, inspect, lubricate and tighten (CILT), and spot and tag abnormalities. Cleaning is inspection: on a clean machine you see the oil leak, the loose bolt, the crack.',
+          ],
+          why: ['An operator is at the machine all day and notices what changes, while a technician only visits now and then. Cleaning, inspecting, lubricating and tightening are simple enough to hand over, and cleaning forces a close look at every surface.'],
+          simpler: ['Think of a driver who checks the tyres, the lights and the washer water before a long trip. The garage sees the car only at the service. The driver notices the loose or leaking part in time.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'clean',
+          title: 'The initial clean and tags',
+          teach: [
+            'It starts with an initial clean: the team cleans the machine top to bottom, and every abnormality gets a tag, a coloured label that says what is wrong and who fixes it.\n\nPlanned maintenance is the other half: with routine work moved to operators, technicians spend time on skilled work: condition monitoring, root cause of repeat failures, improving MTBF. A typical split: operators do 5 to 10 minutes of checks per shift; technicians fix what they find.',
+          ],
+          why: ['Dirt hides leaks, cracks and loose parts, so a thorough clean reveals many small faults together. A tag turns each into a job with an owner. With routine work gone from their day, technicians keep time for harder problems.'],
+          simpler: ['Think of moving a sofa in the living room. Behind it you find lost coins, dust and a crack in the skirting board. Writing each find on a list with a name next to it turns the mess into jobs that get done.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'The people side',
+          teach: [
+            'The people side decides it. Operators hear “extra work, not my job”. Technicians fear losing their role, or don’t trust operators with their machine.\n\nIt works when technicians train operators, checks are visual (match marks painted across bolt and nut, min/max marks on oil glasses, green zones on gauges), and tags are fixed fast. When tags hang for months, AM dies.',
+          ],
+          why: ['Operators fear extra work and technicians fear losing their role or their machine, so the change only holds when both sides gain. Visual checks make the work quick, and fast fixes of the tags show operators that reporting pays.'],
+          simpler: ['Think of a suggestion box at work. When the notes disappear and nothing happens, people stop writing them. When the notes are answered quickly, people keep writing.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'steps',
+          title: 'Rolling it out in steps',
+          teach: [
+            'AM is usually rolled out in seven steps, from initial clean to operators managing their own standards. Many plants stall at step 2 or 3, after the cleaning, when the sources of dirt and leaks must actually be fixed.\n\nExperts argue whether TPM is a programme or just good habits; a programme with banners and no fixed tags fails either way. A sharp question: how many tags were hung last quarter, and what share is closed?',
+          ],
+          why: ['Fixing the sources of dirt and leaks needs engineering and money, not just cloths, so the rollout slows right after the clean. A route in steps keeps the effort going until the habit belongs to the team.'],
+          simpler: ['Think of piano lessons. You begin with scales, then simple songs, and only after many weeks a concert piece. Skipping ahead does not work, and stopping early leaves you with nothing.'],
+          example: {
+            kind: 'worked',
+            text: 'Pilot on one injection moulding machine (a machine that shoots molten plastic into a mould). The initial clean takes one shift and the team hangs 37 tags: 12 oil leaks, 9 loose bolts, 6 missing guards, 10 other. Operators fix 21 themselves in the first week; 16 go to maintenance, with a promise to close them within 4 weeks.\n\nA daily CILT checklist of 8 points takes 7 minutes at shift start. After three months, breakdowns drop from 9 to 4 a month, and hydraulic oil top-ups fall from 60 litres to 15 litres a month.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'What engineers say: “If the operators clean it every day, they see the leak in week one. We find it when the pump runs dry.”',
       recall: [
         {
-          q: 'Breakdowns drop from 9 to 4 a month, and each breakdown took 2.5 hours on average. How many hours of downtime are saved per month?',
-          number: 12.5,
-          tolerance: 0.1,
-          unit: 'hours',
-          hint: 'Find how many fewer breakdowns there are, then multiply by the hours each one cost.',
-          why: '(9 − 4) = 5 fewer breakdowns × 2.5 hours = 12.5 hours a month.',
+          q: 'A TPM pilot cut the breakdowns on a moulding machine. How do you estimate the downtime saved per month?',
+          options: ['The tags closed times the hours of the initial clean', 'The number of operators trained times the minutes of CILT', 'Fewer breakdowns times the average hours each one took', 'The drop in OEE times the hours in a month'],
+          answer: 'Fewer breakdowns times the average hours each one took',
+          why: 'Downtime is the number of breakdowns times how long each lasted, so the saving is the drop in breakdowns times the average hours per breakdown.',
         },
         {
           q: 'What does CILT stand for?',
@@ -649,7 +703,7 @@ export default {
         },
         {
           q: 'Why does TPM say “cleaning is inspection”?',
-          options: ['Clean machines score better in customer audits', 'Dirt is the main cause of all machine failures', 'Cleaning saves maintenance technicians hours', 'You see leaks, cracks and loose parts'],
+          options: ['Clean machines score better in customer audits', 'Dirt causes most machine failures', 'Cleaning saves maintenance technicians hours', 'You see leaks, cracks and loose parts'],
           answer: 'You see leaks, cracks and loose parts',
           why: 'Cleaning with attention brings abnormalities to light early.',
         },
@@ -658,6 +712,27 @@ export default {
           options: ['Tags that stay open for months', 'Too many operators taking part', 'Checklists that are too short', 'Too many visual controls at the line'],
           answer: 'Tags that stay open for months',
           why: 'Operators stop reporting when nothing happens with what they report.',
+        },
+        {
+          q: 'What does TPM aim for? Select all that apply.',
+          kind: 'all',
+          options: ['Zero breakdowns', 'Zero overtime', 'Zero defects', 'Zero spare parts', 'Zero accidents'],
+          answers: ['Zero breakdowns', 'Zero defects', 'Zero accidents'],
+          why: 'TPM aims for zero breakdowns, zero defects and zero accidents. Overtime and spare parts are not goals of their own.',
+        },
+        {
+          q: 'Where do many plants stall when they roll out autonomous maintenance in steps?',
+          options: ['Right at the start, when the team is asked to clean', 'In the middle, when the checklists have to be printed', 'Near the end, when operators write their own standards', 'After the clean, when the sources of the dirt must be fixed'],
+          answer: 'After the clean, when the sources of the dirt must be fixed',
+          why: 'After the cleaning, the sources of dirt and leaks must really be fixed, which takes engineering and money, not just cloths.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the start of autonomous maintenance in order.',
+          kind: 'order',
+          items: ['The team cleans the machine top to bottom', 'Every abnormality gets a tag', 'The owner named on the tag fixes it and the tag is closed'],
+          why: 'The initial clean shows the abnormalities, each gets a tag that says what is wrong and who fixes it, and the tag is closed when the fix is done.',
         },
       ],
       situation: {
@@ -686,17 +761,6 @@ export default {
           def: 'A label hung on an abnormality so it gets fixed and tracked.',
         },
       ],
-      teach: [
-        'TPM (Total Productive Maintenance) came from Japan in the 1970s (Seiichi Nakajima, Japan Institute of Plant Maintenance). The goal: zero breakdowns, zero defects, zero accidents, by making equipment care everyone’s job and not only maintenance’s.\n\nProgress is measured with OEE (overall equipment effectiveness): availability × performance × quality. The module Capacity and flow works it out with the six big losses; 85% is the famous world-class figure, and honest measurement often lands far lower.',
-        'Most plants use eight pillars, including autonomous maintenance, planned maintenance, focused improvement, quality maintenance and training.\n\nAutonomous maintenance (AM): operators own basic care. They clean, inspect, lubricate and tighten (CILT), and spot and tag abnormalities. Cleaning is inspection: on a clean machine you see the oil leak, the loose bolt, the crack.',
-        'It starts with an initial clean: the team cleans the machine top to bottom, and every abnormality gets a tag, a coloured label that says what is wrong and who fixes it.\n\nPlanned maintenance is the other half: with routine work moved to operators, technicians spend time on skilled work: condition monitoring, root cause of repeat failures, improving MTBF. A typical split: operators do 5 to 10 minutes of checks per shift; technicians fix what they find.',
-        'The people side decides it. Operators hear “extra work, not my job”. Technicians fear losing their role, or don’t trust operators with their machine.\n\nIt works when technicians train operators, checks are visual (match marks painted across bolt and nut, min/max marks on oil glasses, green zones on gauges), and tags are fixed fast. When tags hang for months, AM dies.',
-        'AM is usually rolled out in seven steps, from initial clean to operators managing their own standards. Many plants stall at step 2 or 3, after the cleaning, when the sources of dirt and leaks must actually be fixed.\n\nExperts argue whether TPM is a programme or just good habits; a programme with banners and no fixed tags fails either way. A sharp question: how many tags were hung last quarter, and what share is closed?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Pilot on one injection moulding machine (a machine that shoots molten plastic into a mould). The initial clean takes one shift and the team hangs 37 tags: 12 oil leaks, 9 loose bolts, 6 missing guards, 10 other. Operators fix 21 themselves in the first week; 16 go to maintenance, with a promise to close them within 4 weeks.\n\nA daily CILT checklist of 8 points takes 7 minutes at shift start. After three months, breakdowns drop from 9 to 4 a month, and hydraulic oil top-ups fall from 60 litres to 15 litres a month.',
-      },
     },
     {
       id: 'eng.maintenance.cilt',
@@ -705,28 +769,80 @@ export default {
       pre: [
         {
           q: 'Which line from a CILT standard can an operator carry out without asking anyone?',
-          options: ['Check the gearbox regularly and report any problems you find', 'Gearbox oil between the min and max marks, daily, 1 minute', 'Make sure the gearbox has enough clean oil in it at all times', 'Gearbox: inspect according to the machine manual'],
+          options: ['Check the gearbox regularly and report any problems you find', 'Gearbox oil between the min and max marks, daily, 1 minute', 'Make sure the gearbox has enough clean oil in it', 'Gearbox: inspect according to the machine manual'],
           answer: 'Gearbox oil between the min and max marks, daily, 1 minute',
           why: 'It says what good looks like, how often and how long. The others leave the operator guessing.',
+        },
+      ],
+      parts: [
+        {
+          id: 'standard',
+          title: 'What a CILT standard says',
+          teach: [
+            'A CILT standard is the one-page sheet at the machine that turns “take care of it” into concrete checks. Per point: what to check, where (a photo with a number), the method and tool, what good looks like, how often, how long, and who.\n\nOperators write it with the technicians who know the machine. A standard written in the office and stuck on the guard is rarely read.',
+          ],
+          why: ['A vague instruction like “take care of it” leaves each person to decide what it means. A sheet that names the check, the place, the method and the limit makes the result the same for everyone.'],
+          simpler: ['Think of a recipe card inside the cupboard door, with amounts, steps and a picture of the finished dish. Anyone can make the dish the same way, instead of guessing from a vague “make a nice stew”.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'visual',
+          title: 'See it in a second',
+          teach: [
+            'Make abnormal visible from a metre or two, in seconds. A match mark is a paint line across nut and bolt: if the lines no longer meet, the nut has turned. A sight glass, the little window on a gearbox or tank, gets min and max marks. Gauges get a green zone.\n\nThis kind of visual control also lets a new operator do the round on day one.',
+          ],
+          why: ['A check that needs a tool or a trained eye gets skipped. A line, a mark or a coloured zone turns normal into something you can see in a second, so anyone can tell when something has changed.'],
+          simpler: ['Think of an aquarium thermometer with a green band. You do not read a number. You see at a glance that the needle has left the band and the water is too warm or too cold.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'lube',
+          title: 'The right grease, the right amount',
+          teach: [
+            'Lubrication needs the right lubricant, in the right amount, at the right time and place. Too much grease is as bad as too little: an over-filled bearing runs hot and pushes out its seals. Mixing two incompatible greases can ruin both.\n\nSo each grease point gets a colour tag for its lubricant and an amount in strokes of the grease gun. Weigh what one stroke gives; guns differ.',
+          ],
+          why: ['Grease keeps metal surfaces apart, but too much causes friction and heat in the bearing and pushes out its seals. A different grease can react with the old one, so type and amount matter.'],
+          simpler: ['Think of watering a plant. Too little and it dries out. Too much and the roots rot while the water runs over the edge of the pot. The right amount from the right can keeps the plant healthy.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'round',
+          title: 'A short round with one-point lessons',
+          teach: [
+            'Teach each check with a one-point lesson: one sheet on one topic, mostly photos, taught in 5 to 10 minutes at the machine. “How to read the hydraulic filter indicator” is one lesson.\n\nKeep the total small. Spread weekly and monthly points over the shifts and add them to the daily ones; many plants aim for about 10 minutes per shift. A longer round gets skipped when the line is behind.',
+          ],
+          why: ['A lesson with a picture, practised at the machine, sticks far better than a document handed over. A short round survives a busy shift, while a long one is dropped when the line falls behind.'],
+          simpler: ['Think of the safety card in an aeroplane seat pocket: pictures, a single topic, a minute to read. A card like that gets used, while a thick manual stays in the drawer.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'whipping',
+          title: 'Ticking without looking',
+          teach: [
+            'The typical failure is pencil whipping: ticking the checklist without looking. You see it when every box says OK for months while technicians keep finding leaks.\n\nAnother is points that are hard to reach: behind a guard, under the machine. Operators skip them, and they should; the fix is a longer grease line or an inspection window, not more pressure. A sharp question: show me the last abnormality this checklist found.',
+          ],
+          why: ['Ticking a box is easier than checking, and nothing on paper shows the difference until a leak turns up that the list called fine. Points that are hard to reach make skipping reasonable, so the fix is access, not pressure.'],
+          simpler: ['Think of signing a school diary without reading it. The signature looks fine every day, yet nobody learns anything. A point behind a guard gets skipped, and making it reachable helps more than scolding.'],
+          example: {
+            kind: 'worked',
+            text: 'CILT standard for an injection moulding machine, three shifts, five days: 15 shifts a week. Daily points: 8 checks, 7 minutes per shift. Weekly points: 4 checks taking 20 minutes in total, done once a week.\n\nSpread over the week: 20 / 15 = 1.3 minutes per shift. Total: 7 + 1.3 = 8.3 minutes per shift, under the 10-minute aim.\n\nGrease: the clamp unit’s bearing needs 6 grams a month. The team weighs ten strokes of the gun: 15 grams, so 1.5 grams per stroke. 6 / 1.5 = 4 strokes a month, written on the colour tag at the nipple.',
+          },
+          ask: ['r3'],
         },
       ],
       said: 'What operators say: “Before the match marks I had to put a spanner on every bolt. Now I see a loose one walking past.”',
       recall: [
         {
-          q: 'The daily CILT points take 6 minutes per shift. A weekly round of 25 minutes is spread over the 15 shifts of the week. How many minutes of CILT is that per shift on average?',
-          number: 7.67,
-          tolerance: 0.1,
-          unit: 'minutes',
-          hint: 'Spread the weekly round over the shifts first, then add the daily minutes.',
-          why: '25 / 15 = 1.67 minutes; 6 + 1.67 = 7.67 minutes per shift.',
+          q: 'Daily CILT points take 6 minutes per shift, and a weekly round takes 25 minutes. How do you keep the time per shift low?',
+          options: ['Do the weekly round on Monday morning in one go', 'Drop the daily points once the weekly round is done', 'Spread the weekly points over the shifts of the week', 'Let the operators decide per shift what to check'],
+          answer: 'Spread the weekly points over the shifts of the week',
+          why: 'Spreading the weekly points adds only a little to each shift, which keeps the round near the aim of about 10 minutes. A long round gets skipped when the line is behind.',
         },
         {
-          q: 'A bearing needs 8 grams of grease a month. You weighed it: one stroke of the grease gun gives 2 grams. How many strokes a month?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'strokes',
-          hint: 'Divide the grams the bearing needs by the grams one stroke delivers.',
-          why: '8 / 2 = 4 strokes a month.',
+          q: 'Grease guns differ from gun to gun. How do you write down the right amount for a bearing?',
+          options: ['As a feeling: until grease pushes out of the seal', 'As strokes, after weighing what one stroke of that gun gives', 'As the volume of the nipple on the bearing', 'As the same number of strokes for any gun'],
+          answer: 'As strokes, after weighing what one stroke of that gun gives',
+          why: 'Too much grease is as bad as too little, and guns differ, so you weigh what one stroke gives and write the amount in strokes.',
         },
         {
           q: 'What is a match mark across a nut and bolt for?',
@@ -739,6 +855,26 @@ export default {
           options: ['Checks are being ticked without looking', 'The checklist has far too few points on it', 'The oil used on the line is of poor quality', 'The technicians are reporting leaks too often'],
           answer: 'Checks are being ticked without looking',
           why: 'That is pencil whipping. Ask why: a round that is too long, hard-to-reach points, or nothing happening with what operators report.',
+        },
+        {
+          q: 'What belongs on one line of a CILT standard? Select all that apply.',
+          kind: 'all',
+          options: ['The price of the part', 'What good looks like', 'How often and how long', 'The name of the supplier'],
+          answers: ['What good looks like', 'How often and how long'],
+          why: 'A CILT line names what to check and where, the method, what good looks like, how often, how long and who. Price and supplier belong to purchasing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each visual control to what it lets you see at a glance.',
+          kind: 'match',
+          pairs: [
+            ['Match mark', 'The nut has turned'],
+            ['Min and max marks on a sight glass', 'The oil level is right'],
+            ['Green zone on a gauge', 'The reading is normal'],
+            ['Colour tag on a grease point', 'Which lubricant goes in'],
+          ],
+          why: 'Each control turns a check into a glance: the line breaks when the nut turns, the oil sits between the marks, the needle sits in the green and the colour names the grease.',
         },
       ],
       situation: {
@@ -767,17 +903,6 @@ export default {
         },
         { term: 'Pencil whipping', def: 'Ticking a checklist without doing the checks.' },
       ],
-      teach: [
-        'A CILT standard is the one-page sheet at the machine that turns “take care of it” into concrete checks. Per point: what to check, where (a photo with a number), the method and tool, what good looks like, how often, how long, and who.\n\nOperators write it with the technicians who know the machine. A standard written in the office and stuck on the guard is rarely read.',
-        'Make abnormal visible from a metre or two, in seconds. A match mark is a paint line across nut and bolt: if the lines no longer meet, the nut has turned. A sight glass, the little window on a gearbox or tank, gets min and max marks. Gauges get a green zone.\n\nThis kind of visual control also lets a new operator do the round on day one.',
-        'Lubrication needs the right lubricant, in the right amount, at the right time and place. Too much grease is as bad as too little: an over-filled bearing runs hot and pushes out its seals. Mixing two incompatible greases can ruin both.\n\nSo each grease point gets a colour tag for its lubricant and an amount in strokes of the grease gun. Weigh what one stroke gives; guns differ.',
-        'Teach each check with a one-point lesson: one sheet on one topic, mostly photos, taught in 5 to 10 minutes at the machine. “How to read the hydraulic filter indicator” is one lesson.\n\nKeep the total small. Spread weekly and monthly points over the shifts and add them to the daily ones; many plants aim for about 10 minutes per shift. A longer round gets skipped when the line is behind.',
-        'The typical failure is pencil whipping: ticking the checklist without looking. You see it when every box says OK for months while technicians keep finding leaks.\n\nAnother is points that are hard to reach: behind a guard, under the machine. Operators skip them, and they should; the fix is a longer grease line or an inspection window, not more pressure. A sharp question: show me the last abnormality this checklist found.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'CILT standard for an injection moulding machine, three shifts, five days: 15 shifts a week. Daily points: 8 checks, 7 minutes per shift. Weekly points: 4 checks taking 20 minutes in total, done once a week.\n\nSpread over the week: 20 / 15 = 1.3 minutes per shift. Total: 7 + 1.3 = 8.3 minutes per shift, under the 10-minute aim.\n\nGrease: the clamp unit’s bearing needs 6 grams a month. The team weighs ten strokes of the gun: 15 grams, so 1.5 grams per stroke. 6 / 1.5 = 4 strokes a month, written on the colour tag at the nipple.',
-      },
     },
     {
       id: 'eng.maintenance.amsteps',
@@ -791,35 +916,114 @@ export default {
           why: 'General inspection teaches hydraulics, pneumatics, electrics and drives at operator level, so their checks find real problems.',
         },
       ],
+      parts: [
+        {
+          id: 'steps',
+          title: 'The seven steps',
+          teach: [
+            'JIPM, the Japan Institute of Plant Maintenance, describes autonomous maintenance in seven steps; names vary a little by source. 1 Initial cleaning. 2 Countermeasures for sources of contamination and hard-to-access areas. 3 Initial cleaning and lubrication standards. 4 General inspection: operators learn the machine’s systems. 5 Autonomous inspection. 6 Standardisation. 7 Autonomous management.\n\nSome trainers add a step 0: understanding the machine’s functions and safety risks first.',
+          ],
+          why: ['A big change holds better in small, ordered steps. Each step builds on the one before: cleaning shows the faults, then the sources get fixed, then standards are set, then the skill to inspect is built.'],
+          simpler: ['Think of climbing a ladder. You cannot reach the top rung without standing on the rungs below, and each rung only carries you once the rung under it holds.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'sources',
+          title: 'Step 2: fix the sources',
+          teach: [
+            'Step 2 is where many stall. A source of contamination is where the dirt comes from: leaking seals, flying chips, spilled product. A hard-to-access area is a spot that is difficult to clean, check or grease.\n\nThe yardstick is cleaning time per shift. Guards, seals, chip shields and extended grease lines should cut it sharply. If cleaning still takes as long as in step 1, the sources are still there.',
+          ],
+          why: ['Cleaning treats the symptom. If dirt keeps coming from a leaking seal, the machine is dirty again by the next shift. Only fixing the source, or making a hard spot reachable, makes cleaning shorter.'],
+          simpler: ['Think of mopping a floor under a dripping tap. You can mop every day and the puddle returns. Only mending the tap makes the mopping shorter.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'audit',
+          title: 'The step audit',
+          teach: [
+            'A team moves to the next step only after a step audit: a check against written criteria by the supervisor, then a manager or the TPM office. Typical criteria: tags closed, cleaning time down, the standard in use, operators able to explain their checks.\n\nThe audit stops progress by calendar. It also shows management what is blocking the team.',
+          ],
+          why: ['Without written criteria, progress follows the calendar and a team can move on with work undone. An audit by someone outside the team turns each step into a result that can be checked.'],
+          simpler: ['Think of a driving test. You do not get the licence because months have passed, but because an examiner checks your driving against a list.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'tags',
+          title: 'Tags as a flow',
+          teach: [
+            'Track tags as a flow. The tag closure rate is the share of tags hung in a period that is now closed. Also watch the age of the oldest open tag, and split by who must act: operators or maintenance; many plants use a different tag colour for each.\n\nSort closed tags by type. Many oil-leak tags point to step 2 work: fix the source, not the leak every week.',
+          ],
+          why: ['A tag is a promise to fix something. How many are closed, and how old the oldest open one is, show whether promises are kept. Sorting by type shows the causes that repeat behind many tags.'],
+          simpler: ['Think of a to-do list on a noticeboard. The number of items crossed off shows progress, but the oldest item still open shows what is being avoided.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'model',
+          title: 'Wide or deep',
+          teach: [
+            'Experts argue about wide or deep. Wide: step 1 on every machine in a blitz. Deep: one model machine, a pilot where the team goes through steps 1 to 3 properly first, then copies what worked. JIPM-style programmes favour the model machine.\n\nSeveral months per step is common. The usual failure is a plant-wide clean, then nothing. A sharp question: which step is each line on, who audited it, and what blocked the last failed audit?',
+          ],
+          why: ['A blitz on all machines spreads the team thin, and the hard work of fixing sources never gets finished. A model machine lets a team do every step properly and shows what works before it is copied.'],
+          simpler: ['Think of learning to dance. You can try a little of every style, or practise a waltz until it flows and then use what you learned for the other dances.'],
+          example: {
+            kind: 'faded',
+            text: 'Model machine, end of step 2. Three shifts, five days: 15 shifts a week. Cleaning took 45 minutes per shift after step 1; after covers, new seals and a chip shield it takes 18 minutes. In three months the team hung 60 tags and closed 42; the oldest open tag is 11 weeks old. The step 3 audit criteria say at least 85% of tags closed and none older than 6 weeks.',
+            ask: 'What is the tag closure rate, how many cleaning hours a week has step 2 freed, and does the team pass the audit?',
+            reveal: 'Closure rate: 42 / 60 = 70%. Cleaning saved: (45 − 18) × 15 = 405 minutes, 6.75 hours a week.\n\nThe cleaning result is strong, but the team does not pass: 70% is under 85%, and an 11-week-old tag breaks the 6-week rule. The audit report names the open maintenance tags and who owns them; the team stays on step 2 until they close.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'What a TPM coordinator says: “They cleaned beautifully in step 1. Then the leaks came back, because nobody fixed the seals.”',
       recall: [
         {
-          q: 'This quarter a team hung 80 tags and closed 68 of them. What is the tag closure rate, in %?',
-          number: 85,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Closed tags divided by tags hung, as a percentage.',
-          why: '68 / 80 = 85%.',
+          q: 'The tag closure rate looks fine at 90%, but the oldest open tag is 14 weeks old. What does that show?',
+          options: ['The tag system is broken and should be replaced', 'Operators close tags too fast to be checked', 'The rate hides old tags, so the age of the oldest open tag needs a look too', 'The rate has to be recalculated per shift'],
+          answer: 'The rate hides old tags, so the age of the oldest open tag needs a look too',
+          why: 'A rate counts how many tags are closed, not how long the open ones wait. The age of the oldest open tag shows which promises are being avoided.',
         },
         {
-          q: 'After step 2, cleaning takes 12 minutes per shift instead of 30. The machine runs 15 shifts a week. How many hours of cleaning are saved per week?',
-          number: 4.5,
-          tolerance: 0.1,
-          unit: 'hours',
-          hint: 'Find the minutes saved per shift, multiply by the shifts, then turn minutes into hours.',
-          why: '(30 − 12) × 15 = 270 minutes = 4.5 hours a week.',
+          q: 'After step 2, cleaning takes much less time per shift than in step 1. What does that show?',
+          options: ['The operators now clean less carefully', 'The sources of dirt and leaks have been dealt with', 'The machine runs fewer shifts', 'The step audit was skipped'],
+          answer: 'The sources of dirt and leaks have been dealt with',
+          why: 'If cleaning still took as long as in step 1, the sources would still be there. A big drop means guards, seals and shields are doing their job.',
         },
         {
-          q: 'What is step 2 of autonomous maintenance about?',
+          q: 'An AM team has just finished the initial clean and now plans step 2 of autonomous maintenance. What is step 2 about?',
           options: ['Removing sources of dirt and making hard spots reachable', 'Cleaning the machine from top to bottom for the first time', 'Teaching operators how the machine’s hydraulics and drives work', 'Writing the first cleaning and lubrication standards'],
           answer: 'Removing sources of dirt and making hard spots reachable',
           why: 'Step 1 cleans, step 2 stops the dirt coming back and makes cleaning and checking easier, step 3 writes the standards.',
         },
         {
-          q: 'When does an AM team move on to the next step?',
-          options: ['When the planned months for the step are over', 'When the plant manager announces the next step', 'When every operator on the team has done the training once', 'When it passes a step audit against written criteria'],
+          q: 'A plant manager asks when an AM team may move on to the next step of the programme. What is the answer?',
+          options: ['When the planned months for the step are over', 'When the plant manager announces the next step', 'When the operators on the team have done the training once', 'When it passes a step audit against written criteria'],
           answer: 'When it passes a step audit against written criteria',
           why: 'The audit replaces progress by calendar with progress by result.',
+        },
+        {
+          q: 'Put these autonomous maintenance steps in order, from step 4 on.',
+          kind: 'order',
+          items: ['General inspection', 'Autonomous inspection', 'Standardisation', 'Autonomous management'],
+          why: 'After general inspection, where operators learn the systems, come autonomous inspection, standardisation and finally autonomous management.',
+        },
+        {
+          q: 'A plant cleaned all 30 machines in one month and then nothing more happened. Which pattern is this?',
+          options: ['Going deep before going wide', 'Going wide before going deep', 'A model machine that was copied', 'A step audit that was too strict'],
+          answer: 'Going wide before going deep',
+          why: 'A plant-wide clean with no model machine and no steps behind it is the usual failure: going wide before going deep.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Source of contamination', 'Where the dirt comes from'],
+            ['Hard-to-access area', 'A spot that is difficult to clean, check or grease'],
+            ['Step audit', 'A check against written criteria before the next step'],
+            ['Tag closure rate', 'The share of tags hung that is now closed'],
+          ],
+          why: 'Step 2 attacks the sources of dirt and the hard spots, a step audit gates each step, and the closure rate counts how many tags are closed.',
         },
       ],
       situation: {
@@ -851,19 +1055,6 @@ export default {
           def: 'One pilot machine taken properly through the first AM steps, so the rest of the plant can copy what worked.',
         },
       ],
-      teach: [
-        'JIPM, the Japan Institute of Plant Maintenance, describes autonomous maintenance in seven steps; names vary a little by source. 1 Initial cleaning. 2 Countermeasures for sources of contamination and hard-to-access areas. 3 Initial cleaning and lubrication standards. 4 General inspection: operators learn the machine’s systems. 5 Autonomous inspection. 6 Standardisation. 7 Autonomous management.\n\nSome trainers add a step 0: understanding the machine’s functions and safety risks first.',
-        'Step 2 is where many stall. A source of contamination is where the dirt comes from: leaking seals, flying chips, spilled product. A hard-to-access area is a spot that is difficult to clean, check or grease.\n\nThe yardstick is cleaning time per shift. Guards, seals, chip shields and extended grease lines should cut it sharply. If cleaning still takes as long as in step 1, the sources are still there.',
-        'A team moves to the next step only after a step audit: a check against written criteria by the supervisor, then a manager or the TPM office. Typical criteria: tags closed, cleaning time down, the standard in use, operators able to explain their checks.\n\nThe audit stops progress by calendar. It also shows management what is blocking the team.',
-        'Track tags as a flow. The tag closure rate is the share of tags hung in a period that is now closed. Also watch the age of the oldest open tag, and split by who must act: operators or maintenance; many plants use a different tag colour for each.\n\nSort closed tags by type. Many oil-leak tags point to step 2 work: fix the source, not the leak every week.',
-        'Experts argue about wide or deep. Wide: step 1 on every machine in a blitz. Deep: one model machine, a pilot where the team goes through steps 1 to 3 properly first, then copies what worked. JIPM-style programmes favour the model machine.\n\nSeveral months per step is common. The usual failure is a plant-wide clean, then nothing. A sharp question: which step is each line on, who audited it, and what blocked the last failed audit?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Model machine, end of step 2. Three shifts, five days: 15 shifts a week. Cleaning took 45 minutes per shift after step 1; after covers, new seals and a chip shield it takes 18 minutes. In three months the team hung 60 tags and closed 42; the oldest open tag is 11 weeks old. The step 3 audit criteria say at least 85% of tags closed and none older than 6 weeks.',
-        ask: 'What is the tag closure rate, how many cleaning hours a week has step 2 freed, and does the team pass the audit?',
-        reveal: 'Closure rate: 42 / 60 = 70%. Cleaning saved: (45 − 18) × 15 = 405 minutes, 6.75 hours a week.\n\nThe cleaning result is strong, but the team does not pass: 70% is under 85%, and an 11-week-old tag breaks the 6-week rule. The audit report names the open maintenance tags and who owns them; the team stays on step 2 until they close.',
-      },
     },
     {
       id: 'eng.maintenance.pillars',
@@ -872,28 +1063,82 @@ export default {
       pre: [
         {
           q: 'Which loss does the quality maintenance pillar of TPM attack?',
-          options: ['Defects caused by machine condition', 'Complaints caused by poor packaging design', 'Errors in the quality department’s paperwork', 'Breakdowns caused by a lack of lubrication'],
+          options: ['Defects caused by machine condition', 'Quality losses caused by poor packaging design', 'Errors in the quality department’s paperwork', 'Breakdowns caused by a lack of lubrication'],
           answer: 'Defects caused by machine condition',
           why: 'Quality maintenance sets and keeps the machine conditions under which defects cannot occur.',
+        },
+      ],
+      parts: [
+        {
+          id: 'pillars',
+          title: 'Eight pillars',
+          teach: [
+            'JIPM lists eight pillars: autonomous maintenance, focused improvement, planned maintenance, quality maintenance, education and training, early equipment management, office TPM and safety, health and environment. 5S, a tidy and ordered workplace, is often drawn as the foundation.\n\nNakajima’s books in the 1980s spread TPM outside Japan. Nippondenso, a Toyota supplier, is often named as the first plant to win the Japanese PM Prize for TPM, in 1971; JIPM still runs TPM awards.',
+          ],
+          why: ['Each pillar covers a different side of the machine’s life, from daily care to design and training. A tidy workplace beneath them makes problems visible, so every pillar has something solid to build on.'],
+          simpler: ['Think of a table. The tabletop only stays level when all the legs are there and stand on a flat floor, so the legs and the floor under them matter more than the top.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'losses',
+          title: 'Start from losses',
+          teach: [
+            'TPM starts from losses, not from tools. At machine level these are the six big losses; they are the losses that OEE counts. JIPM later widened the list to 16 major losses: 8 equipment losses, 5 losses of people’s time and 3 of resources (energy, tooling and material yield).\n\nA loss tree breaks the total loss down by line, machine and loss type, so each pillar gets a loss with hours or euros on it.',
+          ],
+          why: ['Tools only show what people did. A loss counted in hours or euros shows what the machine failed to deliver, so effort goes to the biggest gap and progress can be checked later.'],
+          simpler: ['Think of a bucket with holes. Before pouring in more water, you look at where it runs out and how fast. That way you plug the biggest hole and not some tiny crack.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'improve',
+          title: 'Three pillars at work',
+          teach: [
+            'Focused improvement means small teams attacking one specific loss with root cause tools, such as a changeover or a repeat jam. Quality maintenance finds the machine conditions behind defects (a worn guide, a drifting temperature) and puts them on a check.\n\nEarly equipment management feeds lessons from today’s machines into new ones: easy to clean, easy to inspect, easy to change over, before the purchase order is signed.',
+          ],
+          why: ['A small team with a clear loss can dig down to the real cause instead of treating symptoms. Fixing the conditions behind defects, and designing ease of cleaning into new machines, stops the same loss from coming back.'],
+          simpler: ['Think of a magnifying glass in the sun. Spread out, the light only warms the paper, but focused on a small spot it burns through.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'programme',
+          title: 'Plan and model line',
+          teach: [
+            'A programme needs a master plan for several years, a pillar owner per pillar (usually a manager), a model line where all pillars work together first, and a steering group that reviews losses monthly. Expect years, not months, to an award level.\n\nWorld Class Manufacturing, developed in the 2000s at Fiat with Hajime Yamashina, grew from TPM and links every loss to cost; it calls that cost deployment.',
+          ],
+          why: ['Pillars rely on changed habits, not on a purchase, and habits change slowly. A master plan, an owner per pillar and a model line give the programme direction, while a monthly review keeps the losses in sight.'],
+          simpler: ['Think of building up to a long-distance run. The distance grows over many months, with a rest and a check on progress each week, and the full distance is never run in the opening week.'],
+          ask: ['r5', 'c1'],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Typical failures',
+          teach: [
+            'Experts argue whether TPM should run as its own programme or as part of one lean system. Either way the failure modes repeat: all eight pillars launched at once, pillar teams with meetings but no loss target, and AM without maintenance support behind it.\n\nA sharp question: which loss, in hours or euros, is each pillar attacking this year, and how much has it moved?',
+          ],
+          why: ['Starting everything at once spreads attention thin, and without a loss target nobody can tell whether a meeting changed anything. Without maintenance behind them, operators find faults that nobody fixes, so the effort fades.'],
+          simpler: ['Think of tipping out a jigsaw box and starting on every part of the picture at the same time. Without the picture on the lid to aim at, you end up with many loose heaps and no finished corner.'],
+          example: {
+            kind: 'faded',
+            text: 'The bottleneck filler of a dairy plant has 6,000 planned hours a year. The loss tree for last year shows: breakdowns 420 hours, changeovers 510 hours, small stops and slow running 600 hours, and quality losses (scrap and rework) 150 hours.',
+            ask: 'What share of planned time is lost in total, and which pillar should lead on each loss?',
+            reveal: 'Total: 420 + 510 + 600 + 150 = 1,680 hours, 1,680 / 6,000 = 28% of planned time.\n\nSmall stops and slow running (600 h): focused improvement, with AM for the jams that dirt and wear cause. Changeovers (510 h): focused improvement with a quick-changeover team (SMED, a method to shorten changeovers). Breakdowns (420 h): planned maintenance with AM. Quality (150 h): quality maintenance. Each loss then gets an owner.',
+          },
+          ask: ['r3', 'r6'],
         },
       ],
       said: 'What a plant manager says: “We had eight pillar boards and nobody could tell me which loss had gone down.”',
       recall: [
         {
-          q: 'A line has 5,000 planned hours a year. The losses are: breakdowns 300 hours, changeovers 450 hours, small stops 250 hours, quality 100 hours. What share of planned time is lost, in %?',
-          number: 22,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Add the four losses, then divide by the planned hours.',
-          why: '300 + 450 + 250 + 100 = 1,100 hours; 1,100 / 5,000 = 22%.',
+          q: 'A pillar team asks for a loss tree of its line. What does the tree give the pillar to aim at?',
+          options: ['A list of meetings the pillar must hold', 'A training course for the pillar team', 'A loss with hours or euros on it to aim at', 'A budget for the pillar’s new equipment'],
+          answer: 'A loss with hours or euros on it to aim at',
+          why: 'A loss tree breaks the total loss down by line, machine and loss type. That gives a pillar a loss with hours or euros on it, so it has something to aim at.',
         },
         {
-          q: 'Breakdowns on a bottleneck cost 300 hours a year. The planned maintenance pillar aims to halve them. Each bottleneck hour is worth €800 of margin. What is the target worth per year, in euros?',
-          number: 120000,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Halve the breakdown hours, then multiply by the margin per bottleneck hour.',
-          why: '300 / 2 = 150 hours × €800 = €120,000 a year.',
+          q: 'JIPM later widened the six big losses to 16 major losses. What do the extra losses cover?',
+          options: ['Losses in the sales forecast and the order book', 'People’s time and resources such as energy, tooling and material yield', 'Losses of the machine’s warranty and resale value', 'Losses of paperwork in the quality department'],
+          answer: 'People’s time and resources such as energy, tooling and material yield',
+          why: 'The 16 major losses add losses of people’s time and of resources to the equipment losses.',
         },
         {
           q: 'Which pillar makes sure new machines are easy to clean, inspect and change over?',
@@ -902,10 +1147,47 @@ export default {
           why: 'It feeds lessons from current machines into the design and purchase of new ones.',
         },
         {
-          q: 'What is the sharpest check of whether a TPM programme works?',
-          options: ['How many pillar meetings were held this year', 'Each pillar has a loss target in hours or euros', 'How many operators have taken the TPM training course', 'Whether all eight pillar boards are kept up to date weekly'],
+          q: 'A board wants a check of whether the TPM programme really works. Which check is the sharpest?',
+          options: ['How many pillar meetings were held this year', 'Each pillar has a loss target in hours or euros', 'How many operators have taken the TPM training course', 'Whether the pillar boards are kept up to date on the wall'],
           answer: 'Each pillar has a loss target in hours or euros',
           why: 'TPM is about reducing losses; activity counts say nothing about results.',
+        },
+        {
+          q: 'On a TPM poster 5S is drawn beneath the eight pillars. What does 5S give the pillars?',
+          options: ['A list of the six big losses for the pillars', 'A scoring system for the pillars at award audits', 'A tidy, ordered workplace as their base', 'A training budget for the TPM pillars'],
+          answer: 'A tidy, ordered workplace as their base',
+          why: '5S is the tidy, ordered workplace that is often drawn under the pillars as their foundation.',
+        },
+        {
+          q: 'A plant manager plans a TPM programme and wants a model line. What is that line for?',
+          options: ['It is the line with the lowest losses, kept as a showpiece', 'It is the line where the pillar boards are stored', 'It is the line that audits the other lines', 'The pillars work together there first, so the plant sees what works'],
+          answer: 'The pillars work together there first, so the plant sees what works',
+          why: 'A model line lets the pillars work together on a small part of the plant, and the plant copies what proved to work.',
+        },
+        {
+          q: 'Operators in an AM team find faults and hang tags, but maintenance gives no time to fix them. What is the likely result?',
+          options: ['Operators start fixing the faults on their own', 'The tags are closed faster than before', 'Tags pile up, trust drops and the effort fades', 'Quality maintenance takes over the tags'],
+          answer: 'Tags pile up, trust drops and the effort fades',
+          why: 'Autonomous maintenance without maintenance support behind it leaves the faults it finds unfixed, and the team stops believing in it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each pillar to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Focused improvement', 'A small team attacks a specific loss'],
+            ['Quality maintenance', 'Checks the machine conditions behind defects'],
+            ['Early equipment management', 'Builds lessons from current machines into new ones'],
+          ],
+          why: 'Focused improvement goes after one loss, quality maintenance keeps the conditions that prevent defects, and early equipment management designs ease of cleaning and inspection into new machines.',
+        },
+        {
+          q: 'A plant manager sets up a TPM programme. Which of these belong in the set-up?',
+          kind: 'all',
+          options: ['A master plan for several years', 'A pillar owner per pillar', 'Eight pillars launched together in the same month', 'A model line where the pillars work together first', 'Pillar teams without a loss target'],
+          answers: ['A master plan for several years', 'A pillar owner per pillar', 'A model line where the pillars work together first'],
+          why: 'A programme needs a multi-year plan, an owner for each pillar and a model line. Launching everything at once and pillars without a loss target are the usual failure modes.',
         },
       ],
       situation: {
@@ -937,19 +1219,6 @@ export default {
           def: 'A breakdown of total losses by line, machine and loss type, so each improvement effort has a target.',
         },
       ],
-      teach: [
-        'JIPM lists eight pillars: autonomous maintenance, focused improvement, planned maintenance, quality maintenance, education and training, early equipment management, office TPM and safety, health and environment. 5S, a tidy and ordered workplace, is often drawn as the foundation.\n\nNakajima’s books in the 1980s spread TPM outside Japan. Nippondenso, a Toyota supplier, is often named as the first plant to win the Japanese PM Prize for TPM, in 1971; JIPM still runs TPM awards.',
-        'TPM starts from losses, not from tools. At machine level these are the six big losses; the module Capacity and flow covers them with OEE. JIPM later widened the list to 16 major losses: 8 equipment losses, 5 losses of people’s time and 3 of resources (energy, tooling and material yield).\n\nA loss tree breaks the total loss down by line, machine and loss type, so each pillar gets a loss with hours or euros on it.',
-        'Focused improvement means small teams attacking one specific loss with root cause tools, such as a changeover or a repeat jam. Quality maintenance finds the machine conditions behind defects (a worn guide, a drifting temperature) and puts them on a check.\n\nEarly equipment management feeds lessons from today’s machines into new ones: easy to clean, easy to inspect, easy to change over, before the purchase order is signed.',
-        'A programme needs a master plan for several years, a pillar owner per pillar (usually a manager), a model line where all pillars work together first, and a steering group that reviews losses monthly. Expect years, not months, to an award level.\n\nWorld Class Manufacturing, developed in the 2000s at Fiat with Hajime Yamashina, grew from TPM and links every loss to cost; it calls that cost deployment.',
-        'Experts argue whether TPM should run as its own programme or as part of one lean system. Either way the failure modes repeat: all eight pillars launched at once, pillar teams with meetings but no loss target, and AM without maintenance support behind it.\n\nA sharp question: which loss, in hours or euros, is each pillar attacking this year, and how much has it moved?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'The bottleneck filler of a dairy plant has 6,000 planned hours a year. The loss tree for last year shows: breakdowns 420 hours, changeovers 510 hours, small stops and slow running 600 hours, and quality losses (scrap and rework) 150 hours.',
-        ask: 'What share of planned time is lost in total, and which pillar should lead on each loss?',
-        reveal: 'Total: 420 + 510 + 600 + 150 = 1,680 hours, 1,680 / 6,000 = 28% of planned time.\n\nSmall stops and slow running (600 h): focused improvement, with AM for the jams that dirt and wear cause. Changeovers (510 h): focused improvement with a quick-changeover team (SMED, see Capacity and flow). Breakdowns (420 h): planned maintenance with AM. Quality (150 h): quality maintenance. Each pillar owner gets a target in hours.',
-      },
     },
     // Topic: Planning, scheduling and spare parts
     {

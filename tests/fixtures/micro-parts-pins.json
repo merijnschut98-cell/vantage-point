@@ -3544,6 +3544,34 @@
       "pmo",
       "statutory",
       "example"
+    ],
+    "eng.maintenance.tpm": [
+      "idea",
+      "pillars",
+      "clean",
+      "people",
+      "steps"
+    ],
+    "eng.maintenance.cilt": [
+      "standard",
+      "visual",
+      "lube",
+      "round",
+      "whipping"
+    ],
+    "eng.maintenance.amsteps": [
+      "steps",
+      "sources",
+      "audit",
+      "tags",
+      "model"
+    ],
+    "eng.maintenance.pillars": [
+      "pillars",
+      "losses",
+      "improve",
+      "programme",
+      "pitfalls"
     ]
   }
 }
