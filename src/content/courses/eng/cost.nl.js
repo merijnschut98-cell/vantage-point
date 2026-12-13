@@ -208,7 +208,7 @@ export default {
         },
         {
           term: "Activity-based costing",
-          def: "Overhead verdelen naar wat hem veroorzaakt, zoals omstellingen, orders of inspecties.",
+          def: "Overhead verdelen naar wat die veroorzaakt, zoals omstellingen, orders of inspecties.",
         },
         {
           term: "Uitval",
@@ -434,7 +434,7 @@ export default {
         },
         {
           term: "Restwaarde",
-          def: "Wat de machine naar verwachting aan het eind van zijn levensduur nog waard is.",
+          def: "Wat de machine naar verwachting aan het eind van de levensduur nog waard is.",
         },
         {
           term: "Calculatorische rente",
@@ -442,13 +442,13 @@ export default {
         },
         {
           term: "Aanloop",
-          def: "De eerste maanden van een nieuwe machine of lijn, waarin hij trager loopt en vaker stilstaat dan gepland.",
+          def: "De eerste maanden van een nieuwe machine of lijn, waarin die trager loopt en vaker stilstaat dan gepland.",
         },
       ],
     },
     {
       id: "eng.cost.abc",
-      gist: "ABC verdeelt overhead naar wat hem veroorzaakt, per kostendrijver; time-driven ABC deelt door de praktische capaciteit, zodat onbenutte capaciteit zichtbaar blijft.",
+      gist: "ABC verdeelt overhead naar wat die veroorzaakt, per kostendrijver; time-driven ABC deelt door de praktische capaciteit, zodat onbenutte capaciteit zichtbaar blijft.",
       title: "Overhead naar activiteit: ABC en time-driven ABC",
       pre: [
         {
@@ -490,7 +490,7 @@ export default {
             "Activiteiten kosten per gebeurtenis verschillende bedragen. Met een eigen pool en drijver per activiteit komt elke kost terecht bij de producten die de gebeurtenissen veroorzaken.",
           ],
           simpler: [
-            "Denk aan de wasserij die per stuk rekent in plaats van per kilo. Overhemden kosten weinig en dekbedden meer, dus elk soort werk heeft zijn eigen prijs per gebeurtenis. Zwaar werk zit niet meer verstopt in het gemiddelde.",
+            "Denk aan de wasserij die per stuk rekent in plaats van per kilo. Overhemden kosten weinig en dekbedden meer, dus elk soort werk heeft de eigen prijs per gebeurtenis. Zwaar werk zit niet meer verstopt in het gemiddelde.",
           ],
           ask: [
             "r0",
@@ -523,7 +523,7 @@ export default {
             "Niemand werkt alle betaalde minuten, want pauzes, training en overleg horen erbij. Met praktische capaciteit krijg je een eerlijke prijs per werkminuut en blijven de overgebleven minuten zichtbaar.",
           ],
           simpler: [
-            "Denk aan de boekenplank. Je kunt de plank niet tot de rand vullen, dus de bruikbare ruimte is kleiner dan de plank lang is. De open ruimte verstop je niet tussen de boeken; je ziet haar gewoon als ruimte.",
+            "Denk aan de boekenplank. Je kunt de plank niet tot de rand vullen, dus de bruikbare ruimte is kleiner dan de plank lang is. De open ruimte verstop je niet tussen de boeken; je ziet die gewoon als ruimte.",
           ],
           ask: [
             "r2",
@@ -574,7 +574,7 @@ export default {
             "De jaarkosten en de praktische capaciteit die ze heeft, in minuten",
           ],
           answer: "De jaarkosten en de praktische capaciteit die ze heeft, in minuten",
-          why: "Time-driven ABC deelt de kosten van de afdeling door haar praktische capaciteit in minuten. Een order kost dan de minuten die de order duurt maal dat tarief.",
+          why: "Time-driven ABC deelt de kosten van de afdeling door de praktische capaciteit in minuten. Een order kost dan de minuten die de order duurt maal dat tarief.",
         },
         {
           q: "Waarom deelt time-driven ABC de kosten van een afdeling door de praktische capaciteit, en niet door de uren die mensen zeggen bezig te zijn?",
@@ -640,7 +640,7 @@ export default {
       terms: [
         {
           term: "Kostenpool",
-          def: "De overhead van één activiteit, zoals omstellen of inkoop, verzameld om via zijn drijver te verdelen.",
+          def: "De overhead van één activiteit, zoals omstellen of inkoop, verzameld om via de drijver te verdelen.",
         },
         {
           term: "Kostendrijver",
@@ -652,7 +652,7 @@ export default {
         },
         {
           term: "Capaciteitskostentarief",
-          def: "De kosten van een afdeling gedeeld door haar praktische capaciteit, meestal per minuut.",
+          def: "De kosten van een afdeling gedeeld door de praktische capaciteit, meestal per minuut.",
         },
         {
           term: "Praktische capaciteit",
@@ -904,11 +904,11 @@ export default {
           q: "De fabriek heeft capaciteit over. Een klant biedt een eenmalige order aan tegen een prijs onder de integrale kostprijs, maar boven het materiaal en de andere variabele kosten. Wat doet de order financieel?",
           options: [
             "Die kost geld, want de prijs ligt onder de kostprijs",
-            "Geen effect op de winst; hij houdt de machines bezig",
+            "Geen effect op de winst; de order houdt de machines bezig",
             "Die verhoogt de kostprijs van de andere producten",
-            "Die levert winst op, tenzij hij beter werk wegduwt",
+            "Die levert winst op, tenzij de order beter werk wegduwt",
           ],
-          answer: "Die levert winst op, tenzij hij beter werk wegduwt",
+          answer: "Die levert winst op, tenzij de order beter werk wegduwt",
           why: "Met vrije capaciteit zijn de vaste kosten er toch al; elke prijs boven de variabele kosten levert winst op, zolang de order geen beter werk wegduwt en andere prijzen niet omlaag trekt.",
         },
       ],
@@ -923,7 +923,7 @@ export default {
             "Vaste kosten moet je betalen, hoeveel je ook maakt, terwijl variabele kosten pas ontstaan als een stuk wordt gemaakt. Wat een stuk toevoegt is dus de prijs min alleen de kosten die het veroorzaakt.",
           ],
           simpler: [
-            "Denk aan het limonadekraampje op de kermis. De citroenen en bekers gaan op met elk glas, terwijl de huur van de standplaats moet worden betaald, wat je ook verkoopt. Elk glas levert zijn prijs min de citroenen en beker die erin zaten.",
+            "Denk aan het limonadekraampje op de kermis. De citroenen en bekers gaan op met elk glas, terwijl de huur van de standplaats moet worden betaald, wat je ook verkoopt. Elk glas levert de prijs min de citroenen en beker die erin zaten.",
           ],
           ask: [
             "r0",
@@ -969,7 +969,7 @@ export default {
             "Break-evenvolume is de vaste kosten gedeeld door de dekkingsbijdrage per stuk.\n\nHet laat zien hoeveel je moet verkopen voordat een lijn of product iets oplevert, en hoe gevoelig de winst is voor volume. Engineers komen dit tegen in investeringscases en als verkoop vraagt: “Hoe laag kunnen we gaan?”",
           ],
           why: [
-            "Elk verkocht stuk dekt via zijn dekkingsbijdrage een plak van de vaste kosten. Break-even is het punt waar de gedekte plakken samen de hele vaste kosten vormen.",
+            "Elk verkocht stuk dekt via de eigen dekkingsbijdrage een plak van de vaste kosten. Break-even is het punt waar de gedekte plakken samen de hele vaste kosten vormen.",
           ],
           simpler: [
             "Denk aan de koffiemachine die je voor het kantoor koopt. De prijs betaal je vooraf, en elke verkochte kop levert wat marge op. Het aantal koppen tot de machine zichzelf heeft terugverdiend, is het break-evenvolume.",
@@ -1085,7 +1085,7 @@ export default {
       situation: {
         scene: "Je zit bij een voedingsklant. De financieel manager wil een productlijn schrappen omdat die op integrale kostprijs “€0,05 per verpakking verlies maakt”.",
         ask: "Wat vraag je voordat de lijn wordt geschrapt?",
-        model: "Wat is de dekkingsbijdrage van deze lijn: prijs min de echt variabele kosten? Welke van de vaste kosten in de kostprijs verdwijnen echt als we stoppen, en welke schuiven gewoon door naar de andere producten? Gebruikt de lijn een bottleneck die betere producten zouden kunnen gebruiken? Heeft hij een positieve dekkingsbijdrage en gebruikt hij vrije capaciteit, dan wordt de fabriek minder winstgevend als je hem schrapt.",
+        model: "Wat is de dekkingsbijdrage van deze lijn: prijs min de echt variabele kosten? Welke van de vaste kosten in de kostprijs verdwijnen echt als we stoppen, en welke schuiven gewoon door naar de andere producten? Gebruikt de lijn een bottleneck die betere producten zouden kunnen gebruiken? Heeft de lijn een positieve dekkingsbijdrage en gebruikt de lijn vrije capaciteit, dan wordt de fabriek minder winstgevend als je de lijn schrapt.",
         rubric: [
           "Vraagt naar de dekkingsbijdrage, niet naar het resultaat op integrale kostprijs",
           "Vraagt welke vaste kosten echt verdwijnen als de lijn stopt",
@@ -1354,7 +1354,7 @@ export default {
       title: "Van kostprijs naar offerte: ondergrens en target costing",
       pre: [
         {
-          q: "Een klant zou veel meer voor een onderdeel betalen dan het jou kost, omdat het zijn lijn veel geld bespaart. Welk vertrekpunt voor een prijs is dat?",
+          q: "Een klant zou veel meer voor een onderdeel betalen dan het jou kost, omdat het de lijn van de klant veel geld bespaart. Welk vertrekpunt voor een prijs is dat?",
           options: [
             "Kostprijs-plus: de kostprijs met een opslag erbovenop",
             "Markt: wat klanten voor vergelijkbare onderdelen betalen",
@@ -2140,7 +2140,7 @@ export default {
           ],
         },
       ],
-      said: "Wat engineers zeggen: “Hij verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
+      said: "Wat engineers zeggen: “Het verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
       recall: [
         {
           q: "Een project kost €150.000 en bespaart elk jaar €50.000 aan kasgeld. Wat is de eenvoudige terugverdientijd, in jaren?",
@@ -2285,7 +2285,7 @@ export default {
             "De NCW (netto contante waarde) brengt toekomstig kasgeld terug naar vandaag tegen het vereiste rendement. Bij gelijke jaarlijkse besparingen vermenigvuldig je de besparing met de annuïteitsfactor (annuity factor): de som van de disconteringsfactoren over de levensduur. Bij 8% is die 3,993 voor 5 jaar en 5,747 voor 8 jaar.\n\nBij ongelijke kasstromen disconteer je elk jaar apart: een aanloopjaar op de helft, een restwaarde aan het eind. Een spreadsheet doet het met NHW(), maar check dat de investering in jaar nul niet ook wordt gedisconteerd.",
           ],
           why: [
-            "Gelijke jaarlijkse besparingen kun je in één stap optellen met een factor uit een tabel. Ongelijke stromen moet je jaar voor jaar disconteren, omdat elk jaar zijn eigen wachttijd heeft.",
+            "Gelijke jaarlijkse besparingen kun je in één stap optellen met een factor uit een tabel. Ongelijke stromen moet je jaar voor jaar disconteren, omdat elk jaar de eigen wachttijd heeft.",
           ],
           simpler: [
             "Denk aan de loterijprijs die in jaarlijkse termijnen wordt uitgekeerd. Elke prijs die over vele jaren wordt betaald is vandaag minder waard dan hetzelfde bedrag dat direct wordt uitgekeerd, en met de tabel of rekenmachine zet je de reeks om in het bedrag van vandaag.",
@@ -2442,7 +2442,7 @@ export default {
       situation: {
         scene: "Je zit bij een zuivelfabriek. De case van engineering voor een nieuwe vullijn toont een IRR van 24% en een NCW van €1,1 miljoen. De controller ziet dat de kasstromen €90.000 per jaar aan “rente over de investering” bevatten, en dat de volle besparing in maand één begint.",
         ask: "Wat stel je het engineeringteam voor?",
-        model: "Haal de rente uit de kasstromen: de discontovoet rekent al voor het geld, dus nu telt hij dubbel, en dat maakt de case slechter dan hij is. Tel daarna een realistische aanloop mee, bijvoorbeeld de halve besparing in jaar één, check de restwaarde en de belasting met de controller, en gebruik het percentage van financiën. Reken NCW en IRR opnieuw uit met die wijzigingen, en laat open zien wat er veranderde en waarom.",
+        model: "Haal de rente uit de kasstromen: de discontovoet rekent al voor het geld, dus nu telt de rente dubbel, en dat maakt de case slechter dan die is. Tel daarna een realistische aanloop mee, bijvoorbeeld de halve besparing in jaar één, check de restwaarde en de belasting met de controller, en gebruik het percentage van financiën. Reken NCW en IRR opnieuw uit met die wijzigingen, en laat open zien wat er veranderde en waarom.",
         rubric: [
           "Ziet de dubbel getelde rente en legt uit waarom",
           "Telt een aanloop mee en checkt restwaarde en belasting met de controller",
@@ -2453,7 +2453,7 @@ export default {
       terms: [
         {
           term: "Annuïteitsfactor",
-          def: "De som van de jaarlijkse disconteringsfactoren over een levensduur; maal een gelijke jaarlijkse besparing geeft hij de contante waarde.",
+          def: "De som van de jaarlijkse disconteringsfactoren over een levensduur; maal een gelijke jaarlijkse besparing geeft die de contante waarde.",
         },
         {
           term: "Drempelrendement",
@@ -2477,13 +2477,13 @@ export default {
         {
           q: "De laatste vijf capexcases van engineering leverden gemiddeld 65% van de beloofde besparing. Er komt een nieuwe case binnen. Wat doet een verstandige controller?",
           options: [
-            "Goedkeuren zoals hij is; de vorige cases zeggen niets over deze",
-            "Afwijzen tot engineering zijn trackrecord bewijst",
-            "Hem ook toetsen op zo’n 65% van de beloofde besparing",
+            "Goedkeuren zoals de case is; de vorige cases zeggen niets over deze",
+            "Afwijzen tot engineering het trackrecord bewijst",
+            "De case ook toetsen op zo’n 65% van de beloofde besparing",
             "35% bij de investering optellen in plaats van besparingen te korten",
           ],
-          answer: "Hem ook toetsen op zo’n 65% van de beloofde besparing",
-          why: "Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is hij robuust.",
+          answer: "De case ook toetsen op zo’n 65% van de beloofde besparing",
+          why: "Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is de case robuust.",
         },
       ],
       parts: [
@@ -2524,7 +2524,7 @@ export default {
           id: "bias",
           title: "Optimisme-bias en trackrecords",
           teach: [
-            "Optimisme-bias (optimism bias) is de neiging baten te hoog en kosten en tijd te laag te schatten. Kahneman en Lovallo (1993) zagen de oorzaak in het binnenperspectief (inside view): redeneren vanuit je eigen plan. Bent Flyvbjerg pleitte voor reference class forecasting: vergelijk met hoe vergelijkbare projecten echt uitpakten.\n\nVoor een fabriek is de referentieklasse haar eigen eerdere cases. Daarvoor is een investeringsevaluatie (post-investment review) nodig: 12 maanden na de start, zijn de besparingen er gekomen? In projectwerk heet dezelfde check een batenreview.",
+            "Optimisme-bias (optimism bias) is de neiging baten te hoog en kosten en tijd te laag te schatten. Kahneman en Lovallo (1993) zagen de oorzaak in het binnenperspectief (inside view): redeneren vanuit je eigen plan. Bent Flyvbjerg pleitte voor reference class forecasting: vergelijk met hoe vergelijkbare projecten echt uitpakten.\n\nVoor een fabriek zijn de eigen eerdere cases de referentieklasse. Daarvoor is een investeringsevaluatie (post-investment review) nodig: 12 maanden na de start, zijn de besparingen er gekomen? In projectwerk heet dezelfde check een batenreview.",
           ],
           why: [
             "Mensen plannen van binnenuit en zien het beste pad. Vergelijken met hoe vergelijkbare eerdere cases afliepen, en achteraf nacontroleren, corrigeert dat optimisme.",
@@ -2673,7 +2673,7 @@ export default {
       ],
       situation: {
         scene: "Je ondersteunt een plantmanager die volgende week een case van €2,4 miljoen voor een lakstraat aan de groepsdirectie presenteert. De slide toont één NCW en een terugverdientijd van 2,1 jaar. Vorig jaar wees de directie een case van deze fabriek af nadat de besparingen ter discussie stonden.",
-        ask: "Wat help je haar voorbereiden?",
+        ask: "Wat help je de plantmanager voorbereiden?",
         model: "Eén pagina met het basisscenario, een laag scenario met minder volume, besparing op 70% en een half jaar vertraging, en de break-evenbesparing, zodat de directie ziet hoeveel ruimte er is. Dan het trackrecord: hoe deden de laatste cases van de fabriek het, en wat leerden we van de afgewezen case? En een voorstel voor een nacalculatie 12 maanden na de start, met de controller als eigenaar. Is het lage scenario krap, overweeg dan een gefaseerde start die eerst informatie koopt.",
         rubric: [
           "Bereidt basis, laag en break-even voor in plaats van één getal",
@@ -2715,59 +2715,138 @@ export default {
       title: "Wat voorraad kost",
       pre: [
         {
-          q: "Een fabriek verlaagt haar voorraad gereed product met €400.000. Is dat €400.000 besparing in de winst van dit jaar?",
+          q: "Een fabriek heeft grondstof, onderhanden werk en gereed product op voorraad. Waar komt die voorraad in de boekhouding terug?",
           options: [
-            "Ja: €400.000 extra winst, meteen",
-            "Nee: het maakt één keer geld vrij, geen kostenverlaging",
-            "Ja, maar pas over de komende jaren in de winst",
-            "Deels: 25% ervan telt jaarlijks als harde winst",
+            "Als kosten in de winst-en-verliesrekening, in het jaar van inkoop",
+            "Op de balans, als bezitting van het bedrijf",
+            "Op de balans, als schuld aan de leveranciers",
+            "Nergens, totdat de goederen aan klanten zijn verkocht",
           ],
-          answer: "Nee: het maakt één keer geld vrij, geen kostenverlaging",
-          why: "Voorraad is een bezitting op de balans. Afbouwen maakt er één keer kasgeld van; alleen de lagere voorraadkosten tellen later in de winst, en alleen de delen die echt verdwijnen.",
+          answer: "Op de balans, als bezitting van het bedrijf",
+          why: "Voorraad is gekocht en betaald, en wordt dan aangehouden. Het blijft op de balans staan als bezitting tot het wordt gebruikt of verkocht.",
         },
       ],
-      teach: [
-        "Voorraad is geld op de plank: grondstof, onderhanden werk (work in progress: producten die gestart maar nog niet af zijn) en gereed product. Het staat op de balans als bezitting, dus verlagen geeft geen lagere kosten: het maakt geld vrij.\n\nWerkkapitaal (working capital) is het geld dat vastzit in het draaien van het bedrijf: voorraad, plus wat klanten nog moeten betalen, min wat je leveranciers nog moet betalen. Controllers en banken houden het scherp in de gaten.",
-        "Voorraadkosten (holding cost) zijn wat een stuk op voorraad per jaar kost: vastgezet geld, ruimte, handling, verzekering, schade en incourantheid (obsolescence), voorraad die onverkoopbaar wordt omdat een model of tekening verandert. Vaak genoemd: 20 tot 30% van de voorraadwaarde per jaar, maar vraag de controller om jullie eigen getal (net als in De juiste seriegrootte, in de module Capaciteit en flow).\n\nHet grootste deel zijn meestal de vermogenskosten (cost of capital): het percentage van het bedrijf, zoals 8%, over het geld dat vastzit.",
-        "Voorraad verlagen heeft twee effecten, en controllers houden ze uit elkaar (zie Harde en zachte besparingen in de module Landen). Een eenmalige vrijval van kasgeld: de daling van de voorraadwaarde, één keer. En een jaarlijkse besparing op voorraadkosten, maar alleen op de delen die echt uit de boeken gaan: de vermogenskosten, een gehuurd overloopmagazijn dat je opzegt, minder afboekingen.\n\nVloerruimte die je toch al bezit, bespaart niks tenzij je hem voor iets anders gebruikt.",
-        "Voorraaddagen (days of inventory) zeggen hoe lang de voorraad mee zou gaan: voorraadwaarde / kostprijs van de omzet (cost of goods sold) per dag. €2,0 miljoen voorraad bij €40.000 kostprijs van de omzet per dag is 50 dagen.\n\nVoorraad en doorlooptijd hangen samen via de wet van Little (zie de module Capaciteit en flow): minder onderhanden werk betekent een kortere doorlooptijd bij dezelfde output. Daarom verlagen Lean-projecten eerst de voorraad, en volgt het geld.",
-        "Wat je ziet: voorraaddoelen in dagen, een eindejaarsactie om te leveren en niet te kopen, en een lijst langzaamlopers (slow movers) waar niemand iets mee doet. Valkuilen: de volle 25% voorraadkosten als harde besparing tellen; vergeten dat incourante voorraad moet worden afgeboekt, en dat bij integrale kostprijsberekening een grote voorraaddaling de winst één keer drukt (zie Value stream costing).\n\nDeskundigen verschillen over het percentage voorraadkosten; gepubliceerde cijfers lopen ver uiteen. Scherpe vraag: “Welk deel van onze voorraadkosten zou echt uit de P&L verdwijnen als de voorraad halveerde?”",
+      parts: [
+        {
+          id: "stock",
+          title: "Voorraad is geld op de plank",
+          teach: [
+            "Voorraad is geld op de plank: grondstof, onderhanden werk (work in progress: producten die gestart maar nog niet af zijn) en gereed product. Het staat op de balans als bezitting, dus verlagen geeft geen lagere kosten: het maakt geld vrij.\n\nWerkkapitaal (working capital) is het geld dat vastzit in het draaien van het bedrijf: voorraad, plus wat klanten nog moeten betalen, min wat je leveranciers nog moet betalen. Controllers en banken houden het scherp in de gaten.",
+          ],
+          why: [
+            "Voorraad is een bezitting op de balans, gekocht en al betaald. Verlagen zet het terug in kasgeld in plaats van een kostenpost te verlagen.",
+          ],
+          simpler: [
+            "Denk aan de vriezer vol eten. Het eten in de laden is geld dat al is uitgegeven. Als je het opeet, wordt het eten niet goedkoper, maar komt het vastgezette geld weer vrij.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "holding",
+          title: "Wat voorraad per jaar kost",
+          teach: [
+            "Voorraadkosten (holding cost) zijn wat een stuk op voorraad per jaar kost: vastgezet geld, ruimte, handling, verzekering, schade en incourantheid (obsolescence), voorraad die onverkoopbaar wordt omdat een model of tekening verandert. Cijfers van 20 tot 30% van de voorraadwaarde per jaar worden vaak genoemd, maar vraag de controller om jullie eigen getal.\n\nHet grootste deel zijn meestal de vermogenskosten (cost of capital): het percentage van het bedrijf, zoals 8%, over het geld dat vastzit.",
+          ],
+          why: [
+            "Voorraad aanhouden kost elk jaar geld: vastgezet geld, ruimte, handling, schade en incourantheid. De vermogenskosten zijn meestal het grootste deel, omdat het vastgezette geld rendement had kunnen opleveren.",
+          ],
+          simpler: [
+            "Denk aan het huren van de opslagbox voor oude meubels. Je betaalt huur, de bank kan beschadigd raken of uit de mode raken, en het geld dat je eraan uitgaf levert niks op. Dingen bewaren kost jaarlijks geld.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "effects",
+          title: "Eenmalig geld en jaarlijkse besparing",
+          teach: [
+            "Voorraad verlagen heeft twee effecten, en controllers houden ze uit elkaar. Een eenmalige vrijval van kasgeld: de daling van de voorraadwaarde, één keer. En een jaarlijkse besparing op voorraadkosten, maar alleen op de delen die echt uit de boeken gaan, de harde besparingen: de vermogenskosten, een gehuurd overloopmagazijn dat je opzegt, minder afboekingen.\n\nVloerruimte die je toch al bezit, bespaart niks tenzij je die voor iets anders gebruikt; zulke zachte besparingen betalen pas als de capaciteit wordt gebruikt of geschrapt.",
+          ],
+          why: [
+            "Een voorraadverlaging zet een bezitting eenmalig om in kasgeld, en bespaart jaarlijks alleen de voorraadkosten die echt stoppen. Lege ruimte die je bezit kost hetzelfde tot je die gebruikt.",
+          ],
+          simpler: [
+            "Denk aan het verkopen van de oude piano. Je krijgt eenmalig geld in handen, en je betaalt niet meer voor het jaarlijkse stemmen. De lege hoek van de kamer is geen geld, tot je die verhuurt.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "days",
+          title: "Voorraaddagen en doorlooptijd",
+          teach: [
+            "Voorraaddagen (days of inventory) zeggen hoe lang de voorraad mee zou gaan: voorraadwaarde / kostprijs van de omzet (cost of goods sold) per dag. €2,0 miljoen voorraad bij €40.000 kostprijs van de omzet per dag is 50 dagen.\n\nVoorraad en doorlooptijd hangen samen via de wet van Little: het onderhanden werk is gelijk aan de output per dag maal de doorlooptijd. Minder onderhanden werk betekent dus een kortere doorlooptijd bij dezelfde output. Daarom verlagen Lean-projecten eerst de voorraad, en volgt het geld.",
+          ],
+          why: [
+            "Voorraaddagen leggen voorraad naast het verkooptempo, dus dezelfde voorraad kan weinig of veel dagen betekenen. Minder onderhanden werk verkort ook de doorlooptijd bij dezelfde output.",
+          ],
+          simpler: [
+            "Denk aan de stapel brandhout voor de winter. Hoeveel dagen die meegaat hangt af van de grootte van de stapel en van hoeveel je per dag stookt. Meer stoken of minder hout verkort de tijd.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: voorraaddoelen",
+          teach: [
+            "Wat je ziet: voorraaddoelen in dagen, een eindejaarsactie om te leveren en niet te kopen, en een lijst langzaamlopers (slow movers) waar niemand iets mee doet. Valkuilen: de volle 25% voorraadkosten als harde besparing tellen; vergeten dat incourante voorraad moet worden afgeboekt, en dat bij integrale kostprijsberekening, waar overhead in de voorraadwaarde zit, een grote voorraaddaling de winst eenmalig drukt.\n\nDeskundigen verschillen over het percentage voorraadkosten; gepubliceerde cijfers lopen ver uiteen. Scherpe vraag: “Welk deel van onze voorraadkosten zou echt uit de P&L verdwijnen als de voorraad halveerde?”",
+          ],
+          why: [
+            "Doelen in dagen nodigen uit om voorraad aan het jaareinde weg te duwen, en een volledig percentage als bespaard tellen overdrijft de winst. Vragen welke kosten uit de P&L verdwijnen houdt de claim eerlijk.",
+          ],
+          simpler: [
+            "Denk aan het opruimen van de zolder. De planken worden leeg en de stapel ongewenste spullen blijft op de lijst staan, terwijl de vrijgekomen ruimte nergens voor wordt gebruikt. Echte winst vraagt dat je weet waar de ruimte voor dient.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een fabriek van pomphuizen heeft €3,0 miljoen voorraad: grondstof €0,8 miljoen, onderhanden werk €1,4 miljoen, gereed product €0,8 miljoen. De kostprijs van de omzet is €18,25 miljoen per jaar, €50.000 per dag, dus 60 voorraaddagen.\n\nEen Lean-project halveert het onderhanden werk: €0,7 miljoen minder. Dat is een eenmalige vrijval van €700.000 kasgeld, en de voorraaddagen zakken naar 46.\n\nDe projectslide zegt “€175.000 per jaar bespaard” (25% voorraadkosten over €700.000). De controller telt alleen de vermogenskosten, 8% van €700.000, zo’n €56.000 per jaar, als jaarlijkse besparing. De vloerruimte is eigendom en staat nu leeg, dus die bespaart nog niks.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een fabriek van pomphuizen heeft €3,0 miljoen voorraad: grondstof €0,8 miljoen, onderhanden werk €1,4 miljoen, gereed product €0,8 miljoen. De kostprijs van de omzet is €18,25 miljoen per jaar, €50.000 per dag, dus 60 voorraaddagen.\n\nEen Lean-project halveert het onderhanden werk: €0,7 miljoen minder. Dat is een eenmalige vrijval van €700.000 kasgeld, en de voorraaddagen zakken naar 46 (2,3 miljoen / 50.000).\n\nDe projectslide zegt “€175.000 per jaar bespaard” (25% voorraadkosten over €700.000). De controller telt de vermogenskosten, 8% × €700.000 = €56.000 per jaar, als jaarlijkse besparing. De vloerruimte is eigendom en staat nu leeg, dus die bespaart nog niks.",
-      },
       said: "Wat een controller zegt: “Zevenhonderdduizend kasgeld, één keer. Zesenvijftigduizend per jaar. Zet geen honderdvijfenzeventig op de slide.”",
       recall: [
         {
-          q: "De voorraad daalt van €1,2 miljoen naar €0,9 miljoen. Hoeveel kasgeld komt daarmee één keer vrij, in euro?",
-          number: 300000,
-          tolerance: 10,
-          unit: "€",
-          hint: "Het geld komt één keer vrij: het verschil tussen de oude en de nieuwe voorraadwaarde.",
-          why: "€1.200.000 − €900.000 = €300.000, één keer vrij.",
+          q: "De voorraad daalt van €1,2 miljoen naar €0,9 miljoen. Wat beschrijft het effect het best?",
+          options: [
+            "€300.000 minder kosten in de winst-en-verliesrekening, vanaf nu",
+            "Een besparing van €300.000 in de winst, in de komende jaren",
+            "Het kasgeld daalt met €300.000, want de voorraad was een bezitting",
+            "€300.000 kasgeld komt eenmalig vrij, doordat voorraad weer geld wordt",
+          ],
+          answer: "€300.000 kasgeld komt eenmalig vrij, doordat voorraad weer geld wordt",
+          why: "De daling van €300.000 in voorraadwaarde wordt eenmalig kasgeld. Het is geen lagere kostenpost, en het herhaalt zich niet in latere jaren.",
         },
         {
-          q: "De kostprijs van de omzet blijft €7,3 miljoen per jaar en de voorraad daalt van €1,0 miljoen naar €0,8 miljoen. Wat gebeurt er met de voorraaddagen?",
+          q: "De kostprijs van de omzet verdubbelt naar €14,6 miljoen per jaar, terwijl de voorraad €1,0 miljoen blijft. Wat gebeurt er met de voorraaddagen?",
           options: [
-            "Die dalen, omdat dezelfde dagelijkse kostprijs van de omzet een kleinere voorraad dekt",
-            "Die stijgen, omdat een kleinere voorraad vaker omslaat dan eerst",
-            "Die blijven gelijk, omdat de kostprijs van de omzet niet is veranderd",
-            "Die stijgen, omdat het aanhouden van de kleinere voorraad per stuk meer kost",
+            "Ze halveren, omdat dezelfde voorraad dubbel zo snel opgaat",
+            "Ze verdubbelen, omdat de verkoop met de voorraad meegroeit",
+            "Ze blijven gelijk, omdat de voorraad niet is veranderd",
+            "Ze dalen naar nul, omdat het geheel is verkocht",
           ],
-          answer: "Die dalen, omdat dezelfde dagelijkse kostprijs van de omzet een kleinere voorraad dekt",
-          why: "Voorraaddagen = voorraad / kostprijs van de omzet per dag. Bij €20.000 per dag is €1,0 miljoen 50 dagen en €0,8 miljoen 40 dagen. Dezelfde omzet, minder voorraad, minder dagen.",
+          answer: "Ze halveren, omdat dezelfde voorraad dubbel zo snel opgaat",
+          why: "Voorraaddagen = voorraad gedeeld door kostprijs van de omzet per dag. Een dubbele dagelijkse kostprijs bij dezelfde voorraad halveert de dagen, van zo’n 50 naar zo’n 25.",
         },
         {
-          q: "Een Lean-project verlaagt de voorraad met €500.000. Welke omschrijving klopt?",
+          q: "Welke hiervan hoort bij de voorraadkosten van een stuk op voorraad?",
           options: [
-            "Een jaarlijkse besparing van €500.000 in de P&L",
-            "Een jaarlijkse besparing van 25% van €500.000, helemaal hard",
-            "Eenmalig vrij kasgeld, plus een kleinere jaarlijkse besparing",
-            "Helemaal geen financieel effect, want voorraad is geen kostenpost",
+            "De inkoopprijs die aan de leverancier voor het stuk is betaald",
+            "Incourantheid, als een modelwijziging het stuk onverkoopbaar maakt",
+            "De lonen van de operators die het stuk maken",
+            "De winstmarge op de verkoop van het stuk",
           ],
-          answer: "Eenmalig vrij kasgeld, plus een kleinere jaarlijkse besparing",
-          why: "De voorraadwaarde wordt één keer kasgeld; daarna bespaart alleen het deel van de voorraadkosten dat echt uit de boeken gaat elk jaar geld.",
+          answer: "Incourantheid, als een modelwijziging het stuk onverkoopbaar maakt",
+          why: "Voorraadkosten zijn wat het aanhouden van het stuk per jaar kost: vastgezet geld, ruimte, handling, schade en incourantheid. Inkoopprijs, lonen en marge zijn geen kosten van aanhouden.",
         },
         {
           q: "De voorraad halveert. Welke post van de voorraadkosten wordt het meest direct een harde besparing?",
@@ -2779,6 +2858,43 @@ export default {
           ],
           answer: "De huur van een overloopmagazijn dat je opzegt",
           why: "Huur die je niet meer betaalt is geld dat niet meer uitgaat. Eigen vloerruimte en vrijgekomen personeelstijd zijn capaciteit tot je ze gebruikt of schrapt.",
+        },
+        {
+          q: "Welke van deze zijn valkuilen bij voorraadverlaging? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Het volle percentage voorraadkosten als harde besparing tellen",
+            "Het eenmalige kasgeld en de jaarlijkse besparing uit elkaar houden",
+            "Lege vloerruimte die je bezit als besparing tellen",
+            "Voorraaddoelen stellen in voorraaddagen",
+            "Vergeten dat incourante voorraad moet worden afgeboekt",
+            "Vragen welke voorraadkosten uit de P&L zouden verdwijnen",
+          ],
+          answers: [
+            "Het volle percentage voorraadkosten als harde besparing tellen",
+            "Lege vloerruimte die je bezit als besparing tellen",
+            "Vergeten dat incourante voorraad moet worden afgeboekt",
+          ],
+          why: "Een volledig percentage als harde besparing, lege eigen ruimte en vergeten afboekingen overdrijven de winst. Kasgeld en besparing uit elkaar houden en vragen wat uit de P&L verdwijnt zijn de goede gewoontes.",
+        },
+        {
+          q: "Koppel elke term aan de betekenis.",
+          kind: "match",
+          pairs: [
+            [
+              "Werkkapitaal",
+              "Voorraad plus wat klanten nog moeten betalen, min wat je leveranciers moet betalen",
+            ],
+            [
+              "Voorraadkosten",
+              "Wat een stuk op voorraad per jaar kost",
+            ],
+            [
+              "Voorraaddagen",
+              "Voorraadwaarde gedeeld door de kostprijs van de omzet per dag",
+            ],
+          ],
+          why: "Werkkapitaal is geld dat vastzit in het draaien van het bedrijf, voorraadkosten zijn de jaarprijs van het aanhouden van voorraad, en voorraaddagen is hoe lang de voorraad meegaat.",
         },
       ],
       situation: {
@@ -2825,56 +2941,136 @@ export default {
       title: "Verspilling in euro’s",
       pre: [
         {
-          q: "Een stuk wordt afgekeurd bij een stap die niet de bottleneck is; er is capaciteit over om een nieuw te maken. Welke kosten zijn de juiste prijs voor het afgekeurde stuk?",
+          q: "Een pareto van uitval in stuks laat goedkope bouten bovenaan zien. Wat kan een pareto van dezelfde uitval in euro’s laten zien?",
           options: [
-            "De variabele kosten die er al in zitten",
-            "De integrale kostprijs, inclusief overhead",
-            "De verkoopprijs van het stuk, want die betaalt de klant",
-            "Niks, want de fabriek had capaciteit over",
+            "Dezelfde rangorde, want euro’s en stuks komen overeen",
+            "Een heel andere top: enkele dure onderdelen kunnen het zwaarst wegen",
+            "Niets nieuws, want een pareto werkt op aantallen",
+            "Dat de bouten het zwaarst wegen, omdat ze het vaakst uitvallen",
           ],
-          answer: "De variabele kosten die er al in zitten",
-          why: "Het materiaal, de energie en het uitbestede werk erin zijn weg. De vaste kosten en overhead betaal je toch, en de vrije capaciteit maakt het vervangende stuk.",
+          answer: "Een heel andere top: enkele dure onderdelen kunnen het zwaarst wegen",
+          why: "Euro’s wegen elk stuk naar wat het kost, dus enkele dure onderdelen kunnen boven veel goedkope uitkomen.",
         },
       ],
-      teach: [
-        "Kwaliteitskosten (cost of quality) zijn wat kwaliteit in totaal kost. De klassieke indeling, van Armand Feigenbaum en Joseph Juran: preventie (training, foutvrij maken) en keuringskosten (inspectie en testen), de kosten van goede kwaliteit; interne faalkosten (internal failure: uitval, herbewerking, sorteren voor verzending) en externe faalkosten (external failure: retouren, claims, garantie, extra vracht), samen de faalkosten (cost of poor quality).\n\nDe American Society for Quality zegt dat kwaliteitskosten bij sommige bedrijven 15 tot 20% van de omzet halen; veel fabrieken zitten veel lager, maar weinig meten ze volledig.",
-        "Prijs uitval tegen de kosten die echt verloren zijn. Bij een stap met vrije capaciteit zijn dat de variabele kosten die er al in zitten: materiaal, energie, uitbesteed werk. De vaste kosten betaal je toch.\n\nUitval bij de laatste stap draagt alles wat er al in zat, zoals in de kostprijsles. Op de bottleneck kost uitval ook de throughput van het stuk dat in die tijd gemaakt had kunnen worden (zie Wat een uur op de bottleneck waard is, in de module Capaciteit en flow).",
-        "Herbewerking (rework) is een deel van het werk opnieuw doen om een stuk te repareren. Het kost het extra materiaal plus de tijd, maar tijd is alleen geld als hij overwerk, uitzendkrachten of een extra ploeg veroorzaakt.\n\nOverwerk wordt betaald met een overwerktoeslag (overtime premium), een extra percentage op het uurloon dat in de cao staat; vraag het HR of de controller. Gebeurt de herbewerking in normale uren door mensen die anders zouden wachten, dan maakt stoppen capaciteit vrij, geen geld.",
-        "Loop de Lean-verspillingen door met dezelfde vraag: gaat er geld uit, of alleen tijd? Geldverspilling: materiaaluitval, energie, overwerk, spoedvracht, claims, magazijnhuur. Capaciteitsverspilling: wachten, lopen, zoeken, extra handling, het meeste interne transport.\n\nAllebei telt, maar op een besparingsslide horen ze op verschillende regels (zie Harde en zachte besparingen in de module Landen). Een pareto van verspilling in euro’s ziet er vaak heel anders uit dan een in stuks.",
-        "Wat je ziet: een uitvalrapport in stuks, een faalkostencijfer van “uitval × kostprijs”, en een overwerkbudget dat niemand aan herbewerking koppelt. Valkuilen: alle uitval tegen integrale kostprijs prijzen, zodat de besparing nooit in de boeken te vinden is; de bottleneck vergeten, zodat het grootste verlies gemist wordt.\n\nDeskundigen verschillen over of integrale kosten de “echte” kosten van verspilling tonen; controllers willen voor besparingen meestal variabele kosten. Scherpe vraag: “Welke factuur wordt kleiner als deze verspilling stopt?”",
+      parts: [
+        {
+          id: "quality",
+          title: "Kwaliteitskosten: de klassieke indeling",
+          teach: [
+            "Kwaliteitskosten (cost of quality) zijn wat kwaliteit in totaal kost. De klassieke indeling, verbonden aan Feigenbaum en Juran: preventie (training, foutvrij maken) en keuringskosten (inspectie en testen), de kosten van goede kwaliteit; interne faalkosten (internal failure: uitval, herbewerking, sorteren voor verzending) en externe faalkosten (external failure: retouren, claims, garantie, extra vracht), samen de faalkosten (cost of poor quality).\n\nCijfers die vaak aan de American Society for Quality worden toegeschreven, noemen 15 tot 20% van de omzet bij sommige bedrijven; veel fabrieken zitten lager, maar weinig meten het volledig.",
+          ],
+          why: [
+            "Kwaliteit kost aan twee kanten: wat je uitgeeft om fouten te voorkomen en te controleren, en wat fouten kosten als ze gebeuren. Het totaal zien laat zien waar een beetje uitgeven veel bespaart.",
+          ],
+          simpler: [
+            "Denk aan de zorg voor je gebit. Poetsen en controles kosten jaarlijks wat, en voorkomen de grote rekeningen voor vullingen en spoedbezoeken. Kwaliteit kost vooraf en achteraf geld: wat je betaalt om problemen te voorkomen, en wat je betaalt als ze zich voordoen.",
+          ],
+          ask: [
+            "r2",
+            "r5",
+          ],
+        },
+        {
+          id: "scrap",
+          title: "Uitval prijzen op wat verloren gaat",
+          teach: [
+            "Prijs uitval tegen de kosten die echt verloren zijn. Bij een stap met vrije capaciteit zijn dat de variabele kosten die er al in zitten: materiaal, energie, uitbesteed werk. De vaste kosten betaal je toch.\n\nUitval aan het eind van het proces draagt alles wat er al in zat, doordat de kostprijs stap voor stap opbouwt. Op de bottleneck kost uitval ook de throughput van het stuk dat in die tijd gemaakt had kunnen worden: die stap bepaalt de output, dus elke minuut die daar verloren gaat, is output kwijt.",
+          ],
+          why: [
+            "Een afgekeurd stuk verliest wat er echt aan is uitgegeven, de variabele kosten die er al in zitten. Vaste kosten worden toch betaald, dus ze meetellen overdrijft het geldverlies.",
+          ],
+          simpler: [
+            "Denk aan het drukken van uitnodigingen met tikfouten. Het papier en de inkt zijn verloren, maar de huur van de drukker moet toch betaald worden. Komen de fouten aan het eind van het proces, dan ben je ook al het eerdere werk kwijt.",
+          ],
+          ask: [
+            "r0",
+            "r6",
+          ],
+        },
+        {
+          id: "rework",
+          title: "Herbewerking: geld of capaciteit",
+          teach: [
+            "Herbewerking (rework) is een deel van het werk opnieuw doen om een stuk te repareren. Het kost het extra materiaal plus de tijd, maar tijd is alleen geld als die overwerk, uitzendkrachten of een extra ploeg veroorzaakt.\n\nOverwerk wordt betaald met een overwerktoeslag (overtime premium), een extra percentage op het uurloon dat in de cao staat; vraag het HR of de controller. Gebeurt de herbewerking in normale uren door mensen die anders zouden wachten, dan maakt stoppen capaciteit vrij, geen geld.",
+          ],
+          why: [
+            "Herbewerkingstijd is alleen geld als die overwerk, uitzendkrachten of een extra ploeg veroorzaakt. Anders maakt stoppen capaciteit vrij, geen geld.",
+          ],
+          simpler: [
+            "Denk aan het opnieuw schuren van de tafel na de mislukte vernislaag. De extra vernis is echt geld, maar je eigen uren zijn alleen geld als je anders hulp had ingehuurd of door had moeten werken.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "cashwaste",
+          title: "Geld- en capaciteitsverspilling",
+          teach: [
+            "Loop de Lean-verspillingen door met dezelfde vraag: gaat er geld uit, of alleen tijd? Geldverspilling: materiaaluitval, energie, overwerk, spoedvracht, claims, magazijnhuur. Capaciteitsverspilling: wachten, lopen, zoeken, extra handling, het meeste interne transport.\n\nAllebei telt, maar op een besparingsslide horen ze op verschillende regels: geldverspilling als harde besparing, capaciteitsverspilling als zachte besparing die pas betaalt als de vrijgekomen tijd wordt gebruikt. Een pareto van verspilling in euro’s ziet er vaak heel anders uit dan een in stuks.",
+          ],
+          why: [
+            "Sommige verspilling laat geld uitgaan, andere verspilling verspilt alleen tijd. Op een besparingsslide horen ze op andere regels, want alleen geldverspilling verandert een rekening.",
+          ],
+          simpler: [
+            "Denk aan het licht laten branden en teruglopen voor je sleutels. Het licht zie je terug op de energierekening, terwijl het extra lopen alleen tijd kost. Elk is verspilling, maar alleen het licht verandert de rekening.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: uitvalrapporten",
+          teach: [
+            "Wat je ziet: een uitvalrapport in stuks, een faalkostencijfer van “uitval × kostprijs”, en een overwerkbudget dat niemand aan herbewerking koppelt. Valkuilen: alle uitval tegen integrale kostprijs prijzen, zodat de besparing nooit in de boeken te vinden is; de bottleneck vergeten, zodat het grootste verlies gemist wordt.\n\nDeskundigen verschillen over of integrale kosten de “echte” kosten van verspilling tonen; controllers willen voor besparingen meestal variabele kosten. Scherpe vraag: “Welke factuur wordt kleiner als deze verspilling stopt?”",
+          ],
+          why: [
+            "Een faalkostencijfer van uitval maal kostprijs is niet in de boeken terug te vinden. Vragen welke factuur kleiner wordt wijst naar de besparingen die echt bestaan.",
+          ],
+          simpler: [
+            "Denk aan de stapel facturen op je bureau. Je wilt weten welke factuur kleiner wordt als je iets verandert, niet hoe groot de hele stapel eruitziet.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een aluminiumgieterij die onder druk giet (die casting: gesmolten aluminium in een stalen matrijs geperst) keurt bij de röntgencontrole 4% van 250.000 gietstukken per jaar af: 10.000 stuks. De integrale kostprijs is €12. De variabele kosten vóór de röntgen: aluminium €4,00 na de vergoeding voor het omsmelten van de uitval, energie €1,50, matrijsslijtage en lossingsmiddel €1,00, dus €6,50. De gietcel heeft capaciteit over.\n\nDe projectslide zegt dat uitval zo’n €120.000 per jaar kost, alle 10.000 tegen de kostprijs van €12. Het geldverlies is zo’n €65.000, de 10.000 gietstukken tegen €6,50: dat is het getal dat de controller in de boeken kan vinden.\n\nWas de cel de bottleneck, dan kostte elk afgekeurd gietstuk ook de gemiste throughput, en lag het bedrag hoger.",
+          },
+          ask: [
+            "r3",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een aluminiumgieterij die onder druk giet (die casting: gesmolten aluminium in een stalen matrijs geperst) keurt bij de röntgencontrole 4% van 250.000 gietstukken per jaar af: 10.000 stuks. De integrale kostprijs is €12. De variabele kosten vóór de röntgen: aluminium €4,00 na de vergoeding voor het omsmelten van de uitval, energie €1,50, matrijsslijtage en lossingsmiddel €1,00, dus €6,50. De gietcel heeft capaciteit over.\n\nDe projectslide zegt dat uitval 10.000 × €12 = €120.000 per jaar kost. Het geldverlies is 10.000 × €6,50 = €65.000: dat is het getal dat de controller in de boeken kan vinden.\n\nWas de cel de bottleneck, dan kostte elk afgekeurd gietstuk ook zijn gemiste throughput, en lag het bedrag hoger.",
-      },
       said: "Wat engineers zeggen: “Uitval tegen kostprijs is een mooi groot getal. Uitval tegen variabele kosten is het getal dat financiën tekent.”",
       recall: [
         {
-          q: "Een fabriek keurt 2.000 stuks per jaar af bij een stap met vrije capaciteit. In elk afgekeurd stuk zat €8,50 aan variabele kosten. Wat kost deze uitval per jaar aan geld, in euro?",
-          number: 17000,
-          tolerance: 5,
-          unit: "€/jaar",
-          hint: "Alleen de variabele kosten die al in elk afgekeurd stuk zaten tellen hier.",
-          why: "2.000 × €8,50 = €17.000 per jaar.",
+          q: "Een fabriek keurt 2.000 stuks per jaar af bij een stap met vrije capaciteit, en in elk afgekeurd stuk zat €8,50 aan variabele kosten. Hoe vind je wat deze uitval per jaar aan geld kost?",
+          options: [
+            "2.000 maal de integrale kostprijs, inclusief vaste kosten en overhead",
+            "2.000 maal de verkoopprijs die de klant betaald zou hebben",
+            "2.000 maal de €8,50 aan variabele kosten die erin zaten",
+            "2.000 maal €8,50 plus het aandeel vaste kosten per stuk",
+          ],
+          answer: "2.000 maal de €8,50 aan variabele kosten die erin zaten",
+          why: "Bij een stap met vrije capaciteit gaan alleen de variabele kosten echt verloren, hier €8,50 per stuk, dus zo’n €17.000 per jaar. De integrale kostprijs bevat vaste kosten die toch betaald worden.",
         },
         {
           q: "Herwerk kost 6 uur per week, helemaal in overwerk, tegen een loon van €38 per uur. De engineer rekent het door tegen €38 per uur. Wat klopt er niet?",
           options: [
             "Niets: lonen worden toch betaald, dus het herwerk kost niets extra",
             "Het moet tegen de volledige kostprijs van de stuks, niet per uur",
-            "Overwerkuren hebben een toeslag, dus elk uur kost meer dan €38",
             "Het moet onder €38 liggen, omdat herwerk eenvoudiger werk is",
+            "Overwerkuren hebben een toeslag, dus elk uur kost meer dan €38",
           ],
           answer: "Overwerkuren hebben een toeslag, dus elk uur kost meer dan €38",
-          why: "Omdat het herwerk in overwerk gebeurt, kost elk uur het loon plus de toeslag: bij 50% toeslag wordt €38 dus €57 per uur. Rekenen tegen €38 onderschat de kosten.",
+          why: "Omdat het herwerk in overwerk gebeurt, kost elk uur het loon plus de toeslag: bij 50% toeslag wordt €38 zo’n €57 per uur. Rekenen tegen €38 onderschat de kosten.",
         },
         {
           q: "Welke hiervan zijn externe faalkosten?",
           options: [
+            "Een garantieclaim van een klant voor lekkende pompen",
             "Een verdachte partij sorteren vóór verzending",
             "Lassen herstellen die de eigen test niet doorstonden",
             "Operators trainen om een fout eerder te zien",
-            "Een garantieclaim van een klant voor lekkende pompen",
           ],
           answer: "Een garantieclaim van een klant voor lekkende pompen",
           why: "Externe faalkosten ontstaan na levering: claims, retouren, garantie. Sorteren en herstellen zijn interne faalkosten; training is preventie.",
@@ -2882,17 +3078,65 @@ export default {
         {
           q: "Herbewerking gebeurt in normale uren door operators die anders op materiaal zouden wachten. Welke geldbesparing levert stoppen met de herbewerking op?",
           options: [
+            "Direct geen: het maakt capaciteit vrij, geen geld",
             "De uren maal het volle uurtarief van de lijn",
             "De uren maal het loon van de operators, per week",
-            "Direct geen: het maakt capaciteit vrij, geen geld",
             "Het halve loon, want de tijd is deels productief",
           ],
           answer: "Direct geen: het maakt capaciteit vrij, geen geld",
           why: "Het loon wordt hoe dan ook betaald. Het wordt geld als de vrije tijd overwerk of uitzendkrachten vervangt, of extra verkochte output maakt.",
         },
+        {
+          q: "Welke van deze zijn geldverspillingen, waarbij echt geld uitgaat? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Wachten op materiaal",
+            "Spoedvracht om een leverdatum te halen",
+            "Lopen tussen werkplekken",
+            "Overwerk om bij te komen",
+            "Afgekeurd materiaal",
+            "Zoeken naar gereedschap",
+          ],
+          answers: [
+            "Spoedvracht om een leverdatum te halen",
+            "Overwerk om bij te komen",
+            "Afgekeurd materiaal",
+          ],
+          why: "Spoedvracht, overwerk en afgekeurd materiaal laten geld uitgaan. Wachten, lopen en zoeken verspillen vooral tijd, en dat is capaciteit tot die wordt gebruikt of geschrapt.",
+        },
+        {
+          q: "Koppel elke kwaliteitskostenpost aan een voorbeeld.",
+          kind: "match",
+          pairs: [
+            [
+              "Preventie",
+              "Training en foutvrij maken",
+            ],
+            [
+              "Keuring",
+              "Inspectie en testen",
+            ],
+            [
+              "Interne faalkosten",
+              "Uitval, herbewerking en sorteren voor verzending",
+            ],
+          ],
+          why: "Preventie en keuring zijn de kosten van goede kwaliteit; interne faalkosten ontstaan vóór verzending en horen bij de faalkosten.",
+        },
+        {
+          q: "Het afgekeurde stuk komt van de bottleneck. Wat kost deze uitval behalve de variabele kosten die er al in zaten?",
+          options: [
+            "De integrale kostprijs van het stuk, inclusief vaste kosten",
+            "Niets meer, want de bottleneck heeft capaciteit over",
+            "De throughput van het stuk dat in plaats daarvan gemaakt had kunnen worden",
+            "Het loon van de operators, want dat wordt opnieuw betaald",
+          ],
+          answer: "De throughput van het stuk dat in plaats daarvan gemaakt had kunnen worden",
+          why: "De bottleneck bepaalt de output, dus elke minuut aan een afgekeurd stuk is een minuut niet voor een goed stuk. Die gemiste throughput komt bovenop de variabele kosten.",
+        },
       ],
       situation: {
-        scene: "Je zit bij een fabriek van aluminium velgen. Het rapport van de kwaliteitsmanager zegt dat uitval vorig jaar €1,1 miljoen kostte, geprijsd tegen integrale kostprijs. Je Lean-project wil dat halveren, en de plantmanager heeft de groep al “€550.000” beloofd. De controller zegt dat ze dat geld niet in de boeken kan vinden.",
+        scene: "Je zit bij een fabriek van aluminium velgen. Het rapport van de kwaliteitsmanager zegt dat uitval vorig jaar €1,1 miljoen kostte, geprijsd tegen integrale kostprijs. Je Lean-project wil dat halveren, en de plantmanager heeft de groep al “€550.000” beloofd. De controller zegt dat dat geld niet in de boeken te vinden is.",
         ask: "Wat doe je?",
         model: "Prijs de uitval opnieuw, samen met de controller: de variabele kosten tot de stap waar een velg wordt afgekeurd, plus de gemiste throughput waar uitval de bottleneck raakt, plus het overwerk dat ze echt veroorzaakt. Dat geeft het geldbedrag, waarschijnlijk ruim onder €1,1 miljoen. Zet daarna het projectdoel in dat geld, en vertel het de plantmanager vroeg, met de reden, voordat de groep een getal hoort dat niet standhoudt.",
         rubric: [
@@ -2935,72 +3179,188 @@ export default {
       title: "Waardestroomkosten en de absorptieval",
       pre: [
         {
-          q: "Een fabriek verlaagt dit jaar flink haar voorraad terwijl de verkoop gelijk blijft. Bij integrale kostprijsberekening (absorption costing), waarbij vaste overhead in de voorraadwaarde zit, wat gebeurt er meestal met de gerapporteerde winst van dit jaar?",
+          q: "Een fabriek werkt met standaardkostprijzen: elk product heeft een standaardkostprijs. Wat verklaart het verschil tussen die standaard en de kosten die werkelijk zijn gemaakt?",
           options: [
-            "Die stijgt, want de voorraadkosten dalen meteen",
-            "Die blijft gelijk, want de verkoop veranderde niet",
-            "Die zakt: overhead uit de voorraad raakt de P&L",
-            "Die stijgt met de volle waarde van de voorraaddaling",
+            "Afwijkingen, uitgesplitst in prijs-, verbruiks- en volume-effecten",
+            "De overhead die per maand opnieuw wordt vastgesteld",
+            "De box score van de waardestroom, week voor week",
+            "De afschrijving van de machines in de kostprijs",
           ],
-          answer: "Die zakt: overhead uit de voorraad raakt de P&L",
-          why: "Vaste overhead uit eerdere perioden zat in de voorraadwaarde. Die voorraad afbouwen schuift hem naar de kostprijs van de omzet van dit jaar, dus de winst zakt één keer.",
+          answer: "Afwijkingen, uitgesplitst in prijs-, verbruiks- en volume-effecten",
+          why: "Een standaard is een geplande kost per eenheid. Afwijkingen laten zien waar de werkelijke kosten ervan verschillen, bijvoorbeeld in prijs, materiaalgebruik of volume.",
         },
       ],
-      teach: [
-        "De meeste fabrieken werken met standaardkostprijzen (standard costing): elk product heeft een standaardkostprijs (standaard materiaal, standaarduren × tarief, overhead), en afwijkingen verklaren het verschil met de werkelijke kosten. Voor de jaarrekening gaat vaste productieoverhead in de voorraadwaarde, op basis van de normale bezetting: IFRS eist het (IAS 2), en de meeste fabrieken onder de Nederlandse regels (RJ 220) doen hetzelfde. Dat is overheadabsorptie (overhead absorption).\n\nBrian Maskell en Bruce Baggaley (Practical Lean Accounting) vinden dat dit de verkeerde dingen beloont: grote series, hoge bezetting en voorraad.",
-        "Waarom? Maak meer dan je verkoopt, en een deel van de overhead van dit jaar staat in voorraad op de balans: de winst ziet er beter uit. Verlaag de voorraad, en overhead uit eerdere perioden stroomt de P&L van dit jaar in: de winst zakt één keer, terwijl het kasgeld verbetert.\n\nDe klassieke kostprijscalculatie toont het verschil tussen werkelijke en normale bezetting als bezettingsresultaat (volume variance): (werkelijk − normaal productievolume) × vaste kosten per stuk. Maak je minder dan normaal, dan is het negatief.",
-        "Value stream costing behandelt een waardestroom, alle stappen voor een productfamilie van order tot verzending, als één kostenplaats. De kosten worden per week of maand verzameld: mensen, machines, materiaal, ruimte en de ondersteuners die erin werken, met zo min mogelijk toerekening.\n\nGemiddelde kosten per eenheid = kosten van de waardestroom / verzonden eenheden. Verzend meer met dezelfde kosten en ze dalen. Dat beloont flow, geen voorraad.",
-        "De box score van Maskell toont een waardestroom elke week op één pagina: operationele maten (leverbetrouwbaarheid, doorlooptijd van dock tot dock, first-time-through), capaciteit (productieve, niet-productieve en beschikbare tijd) en financiële maten (omzet, materiaalkosten, conversiekosten, winst van de waardestroom).\n\nVrijgekomen capaciteit staat er als “beschikbaar”, met een plan ervoor, zodat een Lean-winst zichtbaar is zonder te doen alsof het al geld is.",
-        "Value stream costing werkt het best als mensen en machines grotendeels één waardestroom bedienen; een gedeelde harderijoven vraagt een simpele sleutel. Controllers hebben standaardkostprijzen nog nodig om voorraad te waarderen, dus veel fabrieken draaien allebei.\n\nDeskundigen verschillen: time-driven ABC van Kaplan en value stream costing van Maskell beantwoorden verschillende vragen, productkosten tegenover flow. Scherpe vraag: “Als we de voorraad dit jaar halveren, wat doet dat met de gerapporteerde winst, en heeft iemand de directie ingelicht?”",
+      parts: [
+        {
+          id: "abs",
+          title: "Standaardkosten en overheadabsorptie",
+          teach: [
+            "De meeste fabrieken werken met standaardkostprijzen (standard costing): elk product heeft een standaardkostprijs (standaard materiaal, standaarduren × tarief, overhead), en afwijkingen verklaren het verschil met de werkelijke kosten. Voor de jaarrekening gaat vaste productieoverhead in de voorraadwaarde, op basis van de normale bezetting: IFRS eist het (IAS 2), en de meeste fabrieken onder de Nederlandse regels (RJ 220) doen hetzelfde. Dat is overheadabsorptie (overhead absorption).\n\nBrian Maskell en Bruce Baggaley (Practical Lean Accounting) vinden dat dit de verkeerde dingen beloont: grote series, hoge bezetting en voorraad.",
+          ],
+          why: [
+            "Vaste overhead gaat in de voorraadwaarde, dus overhead van de periode staat met de goederen op de plank tot ze verkocht zijn. De winst hangt dan af van hoeveel je produceert, niet alleen van hoeveel je verkoopt.",
+          ],
+          simpler: [
+            "Denk aan de voorraadkast met potten zelfgemaakte jam. Het gas om de jam te maken wordt in de prijs van elke pot gerekend, dus potten op de plank nemen stukjes van de gasrekening mee. Hoe meer potten je maakt, hoe meer van die rekening op de plank verdwijnt.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "why",
+          title: "Waarom winst de voorraad volgt",
+          teach: [
+            "Waarom? Maak meer dan je verkoopt, en een deel van de overhead van dit jaar staat in voorraad op de balans: de winst ziet er beter uit. Verlaag de voorraad, en overhead uit eerdere perioden stroomt de P&L van dit jaar in: de winst zakt één keer, terwijl het kasgeld verbetert.\n\nDe klassieke kostprijscalculatie toont het verschil tussen werkelijke en normale bezetting als bezettingsresultaat (volume variance): het verschil tussen werkelijk en normaal productievolume, maal de vaste kosten per stuk. Maak je minder dan normaal, dan is het negatief.",
+          ],
+          why: [
+            "Overhead die voorraad meedraagt komt eruit als de voorraad wordt verkocht, dus gerapporteerde winst volgt voorraadveranderingen. Daardoor ziet voorraad afbouwen er slecht uit, terwijl het kasgeld verbetert.",
+          ],
+          simpler: [
+            "Denk aan het opruimen van de speelgoedcollectie. Zolang het speelgoed in dozen zit, verdwijnt het geld erachter in de boeken. Verkoop je het, dan komt dat geld ineens tevoorschijn, terwijl je niks nieuws hebt uitgegeven.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "vsc",
+          title: "Value stream costing",
+          teach: [
+            "Value stream costing behandelt een waardestroom, alle stappen voor een productfamilie van order tot verzending, als één kostenplaats. De kosten worden per week of maand verzameld: mensen, machines, materiaal, ruimte en de ondersteuners die erin werken, met zo min mogelijk toerekening.\n\nGemiddelde kosten per eenheid = kosten van de waardestroom / verzonden eenheden. Verzend meer met dezelfde kosten en ze dalen. Dat beloont flow, geen voorraad.",
+          ],
+          why: [
+            "De eigen kosten van de waardestroom delen door de verzonden eenheden vraagt weinig toerekening, en het daalt als er meer wordt verzonden tegen dezelfde kosten. Dat beloont flow in plaats van voorraad.",
+          ],
+          simpler: [
+            "Denk aan het budget voor de theaterproductie. Alles voor die voorstelling staat op hetzelfde blad: de acteurs, het podium, de lampen. De kosten per verkocht kaartje dalen als er meer mensen komen, bij dezelfde kosten.",
+          ],
+          ask: [
+            "r1",
+            "r4",
+          ],
+        },
+        {
+          id: "box",
+          title: "De box score",
+          teach: [
+            "De box score van Maskell toont een waardestroom elke week op één pagina: operationele maten (leverbetrouwbaarheid, doorlooptijd van dock tot dock, first-time-through), capaciteit (productieve, niet-productieve en beschikbare tijd) en financiële maten (omzet, materiaalkosten, conversiekosten, winst van de waardestroom).\n\nVrijgekomen capaciteit staat er als “beschikbaar”, met een plan ervoor, zodat een Lean-winst zichtbaar is zonder te doen alsof het al geld is.",
+          ],
+          why: [
+            "Een pagina met flow, capaciteit en geld laat een team elke week een Lean-winst zien zonder te doen alsof de vrijgekomen capaciteit al geld is.",
+          ],
+          simpler: [
+            "Denk aan het instrumentenpaneel van de cockpit. Snelheid, brandstof en hoogte staan naast elkaar, dus de piloot leest de hele vlucht in korte tijd af. Zo’n box score doet dat voor de waardestroom.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: de directie inlichten",
+          teach: [
+            "Value stream costing werkt het best als mensen en machines grotendeels één waardestroom bedienen; een gedeelde harderijoven vraagt een simpele sleutel. Controllers hebben standaardkostprijzen nog nodig om voorraad te waarderen, dus veel fabrieken draaien allebei.\n\nDeskundigen verschillen: time-driven ABC van Kaplan en value stream costing van Maskell beantwoorden verschillende vragen, productkosten tegenover flow. Scherpe vraag: “Als we de voorraad dit jaar halveren, wat doet dat met de gerapporteerde winst, en heeft iemand de directie ingelicht?”",
+          ],
+          why: [
+            "Controllers hebben standaardkosten nodig om voorraad te waarderen, dus beide beelden lopen naast elkaar. De directie vroeg waarschuwen voorkomt een verrassing als de gerapporteerde winst na een goed Lean-project zakt.",
+          ],
+          simpler: [
+            "Denk aan het waarderen van de wijnkelder. De flessen in het rek nemen stukjes van het onderhoud van de kelder mee in hun waarde, dus flessen verkopen schuift dat onderhoud naar de boeken van dit jaar. Waarschuw de eigenaar voordat de cijfers zakken.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een fabriek van afsluiters heeft €2,4 miljoen vaste productieoverhead per jaar en een normaal volume van 120.000 afsluiters, dus elke afsluiter neemt €20 overhead mee in de voorraadwaarde. Dit jaar verlaagt een Lean-project het gereed product en onderhanden werk met het equivalent van 15.000 afsluiters: de fabriek maakt er 105.000 en verkoopt er 120.000. Het kasgeld verbetert met de vrijgekomen voorraad, maar de plantmanager is verbaasd dat de gerapporteerde winst daalde.",
+            ask: "Hoeveel overhead raakt de P&L van dit jaar bovenop wat er is uitgegeven, en wat zou een waardestroomblik laten zien?",
+            reveal: "De kostprijs van de omzet draagt €2,4 miljoen overhead, de 120.000 afsluiters tegen €20. Daarvan is €300.000 oude overhead die uit voorraad kwam; de eigen €2,4 miljoen van dit jaar ging in maar 105.000 afsluiters, €2,1 miljoen, en de overgebleven €300.000 komt ten laste als negatief bezettingsresultaat.\n\nDe P&L draagt dus €2,7 miljoen overhead tegenover €2,4 miljoen uitgegeven: €300.000 meer, precies de oude overhead die de voorraad meenam. In het rapport van de controller staat het als de regel bezettingsresultaat; de twee zijn hier gelijk omdat de verkoop gelijk is aan het normale volume. De uitgaven stegen niet; de boekhouding schoof oude overhead naar dit jaar. Een waardestroom-P&L rekent de werkelijke kosten van dit jaar, dus die laat het echte beeld zien: dezelfde kosten, dezelfde verkoop, minder voorraad. Waarschuw de directie voordat de cijfers uitkomen, niet erna.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een fabriek van afsluiters heeft €2,4 miljoen vaste productieoverhead per jaar en een normaal volume van 120.000 afsluiters, dus elke afsluiter neemt €20 overhead mee in de voorraadwaarde. Dit jaar verlaagt een Lean-project het gereed product en onderhanden werk met het equivalent van 15.000 afsluiters: de fabriek maakt er 105.000 en verkoopt er 120.000. Het kasgeld verbetert met de vrijgekomen voorraad, maar de plantmanager is verbaasd dat de gerapporteerde winst daalde.",
-        ask: "Hoeveel overhead raakt de P&L van dit jaar bovenop wat er is uitgegeven, en wat zou een waardestroomblik laten zien?",
-        reveal: "De verkopen tegen standaardkostprijs dragen de gewone 120.000 × €20 = €2,4 miljoen overhead; 15.000 × €20 = €300.000 daarvan kwam uit voorraad, overhead uit eerdere jaren. De eigen €2,4 miljoen van dit jaar ging in maar 105.000 afsluiters, €2,1 miljoen; de overgebleven €300.000 komt ten laste als negatief bezettingsresultaat: (105.000 − 120.000) × €20 = −€300.000.\n\nDe P&L draagt dus €2,7 miljoen overhead tegenover €2,4 miljoen uitgegeven: €300.000 meer, precies de oude overhead die de voorraad meenam. In het rapport van de controller staat het als de regel bezettingsresultaat; de twee zijn hier gelijk omdat de verkoop gelijk is aan het normale volume. De uitgaven stegen niet; de boekhouding schoof oude overhead naar dit jaar. Een waardestroom-P&L rekent de werkelijke kosten van dit jaar, dus die laat het echte beeld zien: dezelfde kosten, dezelfde verkoop, minder voorraad. Waarschuw de directie voordat de cijfers uitkomen, niet erna.",
-      },
       said: "Wat controllers zeggen: “Je voorraaddaling is echt geld. Ze haalt ook driehonderdduizend uit de winst van dit jaar. Laten we de directie nu inlichten.”",
       recall: [
         {
-          q: "De vaste productieoverhead is €1,5 miljoen per jaar bij een normaal volume van 50.000 stuks. Een Lean-project haalt dit jaar 4.000 stuks uit voorraad, dus de fabriek maakt er 4.000 minder dan ze verkoopt. Wat gebeurt er met de winst van dit jaar?",
+          q: "De vaste productieoverhead is €1,5 miljoen per jaar bij een normaal volume van 50.000 stuks. Dit jaar maakt de fabriek 4.000 stuks meer dan ze verkoopt. Wat gebeurt er bij integrale kostprijsberekening met de winst van dit jaar?",
           options: [
-            "Die stijgt, omdat minder voorraad lagere voorraadkosten en minder vastgelegd kapitaal betekent",
-            "Die daalt, omdat overhead die eerder in voorraad zat nu in de cijfers van dit jaar komt",
+            "Die stijgt, omdat een deel van de overhead van dit jaar in de extra voorraad wordt geparkeerd",
+            "Die daalt, omdat de extra voorraad meer opslag en handling vraagt",
             "Die blijft gelijk, omdat de vaste overhead gelijk is wat er ook wordt geproduceerd",
-            "Die stijgt, omdat het project de fabriek efficiënter heeft gemaakt in het maken van stuks",
+            "Die daalt, omdat de extra stuks aan het jaareinde worden afgeboekt",
           ],
-          answer: "Die daalt, omdat overhead die eerder in voorraad zat nu in de cijfers van dit jaar komt",
-          why: "Bij integrale kostprijs draagt elk stuk €30 overhead. Stuks uit voorraad zetten die overhead dit jaar in de kosten, ongeveer €120.000 extra, terwijl er op de werkvloer niets slechter werd.",
+          answer: "Die stijgt, omdat een deel van de overhead van dit jaar in de extra voorraad wordt geparkeerd",
+          why: "Elk stuk draagt zo’n €30 overhead mee in de voorraad, dus de 4.000 extra stuks parkeren zo’n €120.000 overhead van dit jaar op de balans. De winst ziet er beter uit, terwijl het kasgeld slechter wordt.",
         },
         {
-          q: "Een waardestroom kost €180.000 per week en verzendt 4.500 eenheden per week. Na een flowverbetering verzendt hij 5.000 eenheden met dezelfde kosten. Wat zijn de nieuwe gemiddelde kosten per eenheid, in euro?",
-          number: 36,
-          tolerance: 0.1,
-          unit: "€",
-          hint: "Gemiddelde kosten per eenheid zijn de weekkosten van de waardestroom gedeeld door de eenheden die hij verzendt.",
-          why: "€180.000 / 5.000 = €36 per eenheid; het was €40.",
-        },
-        {
-          q: "Een Lean-accountant bekijkt een fabriek die haar prestaties meet met standaardkostprijzen. Waarom heeft hij kritiek op overheadabsorptie in die standaardkostprijzen?",
+          q: "Een waardestroom verzendt per week meer eenheden met dezelfde kosten. Wat gebeurt er met de gemiddelde kosten per eenheid?",
           options: [
-            "Ze negeren materiaal, en dat is het grootste deel van de kosten",
-            "Ze belonen voorraad maken, die overhead parkeert",
-            "Ze laten overhead niet meer toe in de jaarrekening onder IFRS",
-            "Ze verlagen de gerapporteerde winst zodra er voorraad wordt opgebouwd",
+            "Ze blijven gelijk, omdat de kosten van de stroom niet veranderden",
+            "Ze stijgen, omdat meer verzenden meer mensen vraagt",
+            "Ze zijn niet te weten zonder een standaardkostprijs",
+            "Ze dalen, omdat dezelfde kosten over meer eenheden worden verdeeld",
           ],
-          answer: "Ze belonen voorraad maken, die overhead parkeert",
+          answer: "Ze dalen, omdat dezelfde kosten over meer eenheden worden verdeeld",
+          why: "Gemiddelde kosten per eenheid = kosten van de waardestroom gedeeld door verzonden eenheden. Bij dezelfde kosten betekent meer verzonden eenheden een lager gemiddelde, bijvoorbeeld €40 dat naar €36 daalt als 4.500 naar 5.000 eenheden per week gaat bij €180.000.",
+        },
+        {
+          q: "Een Lean-accountant bekijkt een fabriek die haar prestaties meet met standaardkostprijzen. Waarom heeft de accountant kritiek op overheadabsorptie in die standaardkostprijzen?",
+          options: [
+            "Ze negeert materiaal, en dat is het grootste deel van de kosten",
+            "Ze laat overhead niet meer toe in de jaarrekening onder IFRS",
+            "Ze beloont voorraad maken, die overhead parkeert",
+            "Ze verlaagt de gerapporteerde winst zodra er voorraad wordt opgebouwd",
+          ],
+          answer: "Ze beloont voorraad maken, die overhead parkeert",
           why: "Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.",
         },
         {
-          q: "Een Lean-team wil weten of zijn werk geld oplevert en vergelijkt een wekelijkse box score met het standaardkostprijsrapport. Wat laat de box score zien dat dat rapport niet laat zien?",
+          q: "Een Lean-team wil weten of het werk geld oplevert en vergelijkt een wekelijkse box score met het standaardkostprijsrapport. Wat laat de box score zien dat dat rapport niet laat zien?",
           options: [
-            "Operationele, capaciteits- en financiële maten op één pagina",
             "De standaardkostprijs van de afzonderlijke artikelnummers in het ERP",
+            "Operationele, capaciteits- en financiële maten op één pagina",
             "De afwijkingen van de machines tegenover hun jaarbudget",
             "Het overheadtarief voor het budget van volgend jaar",
           ],
           answer: "Operationele, capaciteits- en financiële maten op één pagina",
           why: "De box score zet flow, vrijgekomen capaciteit en geld naast elkaar voor de waardestroom, zodat Lean-winst elke week zichtbaar is.",
+        },
+        {
+          q: "Welke van deze dingen passen bij value stream costing? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Een standaardkostprijs per artikelnummer",
+            "Kosten per week verzameld voor de hele stroom",
+            "Overhead die in de voorraadwaarde wordt geabsorbeerd bij normaal volume",
+            "Zo min mogelijk toerekening",
+            "Gemiddelde kosten per verzonden eenheid",
+            "Een bezettingsresultaat tegenover de normale capaciteit",
+          ],
+          answers: [
+            "Kosten per week verzameld voor de hele stroom",
+            "Zo min mogelijk toerekening",
+            "Gemiddelde kosten per verzonden eenheid",
+          ],
+          why: "Value stream costing verzamelt de eigen kosten van de stroom per week, met weinig toerekening, en deelt door de verzonden eenheden. Standaardkosten, absorptie en bezettingsresultaten horen bij het andere beeld.",
+        },
+        {
+          q: "Koppel elke term aan de betekenis.",
+          kind: "match",
+          pairs: [
+            [
+              "Overheadabsorptie",
+              "Vaste overhead gaat in de voorraadwaarde",
+            ],
+            [
+              "Bezettingsresultaat",
+              "Het verschil tussen werkelijk en normaal productievolume, gewaardeerd",
+            ],
+            [
+              "Box score",
+              "Wekelijkse pagina met operationele, capaciteits- en financiële maten",
+            ],
+          ],
+          why: "Absorptie zet overhead in voorraad, het bezettingsresultaat meldt het verschil met normaal volume, en de box score is de weekpagina van de waardestroom.",
         },
       ],
       situation: {
@@ -3043,50 +3403,117 @@ export default {
       title: "Besparingen die de controller tekent",
       pre: [
         {
-          q: "De uitval per stuk daalde na je project, maar de totale uitvalkosten stegen omdat het volume 20% groeide. Heeft het project geld bespaard?",
+          q: "Je project bespaart operatortijd. Tegen welk uurtarief moet die besparing worden gewaardeerd?",
           options: [
-            "Nee: de totale uitvalkosten stegen, dus geen besparing",
-            "Pas als de uitvalkosten per stuk meer dan 20% daalden",
-            "Dat weet je pas als het budget van volgend jaar vastligt",
-            "Ja: lager uitvalpercentage maal werkelijk volume",
+            "Jouw eigen, betere schatting van wat een uur kost",
+            "Het tarief van de controller, met de toeslagen die de boekhouding gebruikt",
+            "Het gemiddelde uurloon dat andere fabrieken betalen",
+            "Het laagste uurloon dat in de fabriek wordt betaald",
           ],
-          answer: "Ja: lager uitvalpercentage maal werkelijk volume",
-          why: "Zonder project had uitval tegen het oude percentage op het hogere volume meer gekost. Het verschil in percentage, maal het werkelijke volume, is de besparing.",
+          answer: "Het tarief van de controller, met de toeslagen die de boekhouding gebruikt",
+          why: "De besparing moet in de eigen boekhouding van de controller te controleren zijn, dus ze wordt gewaardeerd tegen de tarieven die die boekhouding gebruikt.",
         },
       ],
-      teach: [
-        "De module Landen deelt besparingen in hard en zacht in; de module Afsluiten behandelt de nulmeting, het omrekenen naar een jaar en de nettobaat. Deze les voegt het deel van de kostprijsdeskundige toe: een operationele verandering vertalen naar de eigen rekeningen, tarieven en volumes van de controller, zodat ze kan tekenen.\n\nHet gereedschap is een besparingsbrug (savings bridge): KPI-verandering → fysieke verandering → kostenregel → tarief → euro’s. Elke schakel moet door een ander te controleren zijn.",
-        "Voorbeeld van een besparingsbrug: uitval van 4% naar 2,5% van 280.000 gietstukken → 4.200 gietstukken minder afgekeurd → aluminium, energie en matrijsslijtage → €6,10 variabele kosten per stuk → €25.620 per jaar.\n\nGebruik de tarieven van de controller, niet die van jezelf: haar standaardkostprijzen, haar splitsing tussen vast en variabel, haar uurloon met toeslagen. Ben je het niet eens met een tarief, zeg het dan, maar gebruik niet stilletjes een gunstiger.",
-        "Scheid je effect van prijs en volume. Werkelijke kosten bewegen om veel redenen: meer orders, een hogere energieprijs, een goedkoper staalcontract. Meet de besparing als (oud tarief − nieuw tarief) × werkelijk volume × huidige prijs.\n\nEen daling van de materiaalprijs is een prijsverschil (price variance) dat bij inkoop hoort; een volumestijging hoort bij verkoop. Ze claimen maakt het hele besparingsregister (savings register) verdacht: de lijst met besparingen van alle projecten die financiën bijhoudt.",
-        "Het sterkste bewijs is een budgetverlaging (budget take-down): de controller verlaagt het budget van volgend jaar voor die kostenregel, of het aantal fte, met de besparing, en de plantmanager tekent. Een besparing die niemand uit het budget wil halen, wordt niet geloofd.\n\nHou voorraad buiten de P&L-besparingen: vrijgekomen kasgeld hoort in het werkkapitaalrapport. En let op dubbeltelling (double counting): twee projecten die hetzelfde overwerk of dezelfde uitval claimen.",
-        "Wat je ziet: een besparingsregister met een status per regel, zoals idee, gevalideerd door financiën, in het budget, gerealiseerd, en elk kwartaal een check.\n\nDeskundigen verschillen over of besparingen tellen tegenover de werkelijke cijfers van vorig jaar of tegenover het budget; spreek het per bedrijf af en hou je eraan. Consultants houden van bruto getallen, controllers van netto (zie de module Afsluiten). Scherpe vraag: “Welke rekening, welk tarief, welk volume, en haal je het uit het budget van volgend jaar?”",
+      parts: [
+        {
+          id: "bridge",
+          title: "De besparingsbrug en de tarieven",
+          teach: [
+            "Besparingen zijn hard (geld verdwijnt uit de boeken) of zacht (vrijgekomen tijd), en een nulmeting en omrekenen naar een jaar maken er een jaarlijks nettogetal van. Deze les voegt het deel van de kostprijsdeskundige toe: een operationele verandering vertalen naar de eigen rekeningen, tarieven en volumes van de controller, zodat die kan tekenen.\n\nHet gereedschap is een besparingsbrug (savings bridge): KPI-verandering → fysieke verandering → kostenregel → tarief → euro’s. Elke schakel moet door een ander te controleren zijn.",
+            "Voorbeeld van een besparingsbrug: uitval van 4% naar 2,5% van 280.000 gietstukken → 4.200 gietstukken minder afgekeurd → aluminium, energie en matrijsslijtage → €6,10 variabele kosten per stuk → €25.620 per jaar.\n\nGebruik de tarieven van de controller, niet die van jezelf: de standaardkostprijzen, de splitsing tussen vast en variabel en het uurloon met toeslagen, zoals de controller ze gebruikt. Ben je het niet eens met een tarief, zeg het dan, maar gebruik niet stilletjes een gunstiger.",
+          ],
+          why: [
+            "Een besparing overtuigt pas als elke schakel van de KPI tot de euro’s door een ander te controleren is. De brug maakt de keten zichtbaar, dus niets hoeft op vertrouwen.",
+            "De boekhouding gebruikt de tarieven en splitsingen van de controller, dus een besparing in andere tarieven is er niet in terug te vinden. Een stilletjes gebruikt gunstiger tarief maakt de hele claim verdacht.",
+          ],
+          simpler: [
+            "Denk aan de estafette van lopers die het stokje doorgeven. Elke besparing telt pas als het stokje schoon langs alle lopers gaat, van de verandering op de werkvloer tot de euro’s in de boeken.",
+            "Denk aan het wisselen van geld in het buitenland. Je moet de koers van de bank van die dag gebruiken, niet de koers waar je op hoopte, anders klopt het overzicht niet.",
+          ],
+          ask: [
+            "r5",
+          ],
+        },
+        {
+          id: "price",
+          title: "Scheid je effect van prijs",
+          teach: [
+            "Scheid je effect van prijs en volume. Werkelijke kosten bewegen om veel redenen: meer orders, een hogere energieprijs, een goedkoper staalcontract. Meet de besparing als de verandering van het tarief maal het werkelijke volume maal de huidige prijs.\n\nEen daling van de materiaalprijs is een prijsverschil (price variance) dat bij inkoop hoort; een volumestijging hoort bij verkoop. Ze claimen maakt het hele besparingsregister (savings register) verdacht: de lijst met besparingen van alle projecten die financiën bijhoudt.",
+          ],
+          why: [
+            "Kosten bewegen om veel redenen, dus alleen het deel dat door je verandering komt telt. De tariefverandering waarderen tegen werkelijk volume en de prijs van nu laat prijs- en volume-effecten aan inkoop en verkoop.",
+          ],
+          simpler: [
+            "Denk aan de tuinder wiens waterrekening daalt omdat het regende, niet omdat de nieuwe kraan water bespaart. Alleen het deel dat je zelf veroorzaakte telt als jouw besparing.",
+          ],
+          ask: [
+            "r0",
+            "r2",
+          ],
+        },
+        {
+          id: "proof",
+          title: "Bewijs: de budgetverlaging",
+          teach: [
+            "Het sterkste bewijs is een budgetverlaging (budget take-down): de controller verlaagt het budget van volgend jaar voor die kostenregel, of het aantal fte, met de besparing, en de plantmanager tekent. Een besparing die niemand uit het budget wil halen, wordt niet geloofd.\n\nHou voorraad buiten de P&L-besparingen: vrijgekomen kasgeld hoort in het werkkapitaalrapport. En let op dubbeltelling (double counting): twee projecten die hetzelfde overwerk of dezelfde uitval claimen.",
+          ],
+          why: [
+            "Een besparing die uit het budget wordt gehaald komt terug in de cijfers waarop de fabriek wordt afgerekend. Voorraadkasgeld of gedeeld overwerk dubbel tellen blaast het totaal alleen op.",
+          ],
+          simpler: [
+            "Denk aan de student die zegt te gaan besparen op reiskosten. Het wordt pas geloofd als de maandelijkse reisvergoeding echt wordt verlaagd.",
+          ],
+          ask: [
+            "r1",
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: het besparingsregister",
+          teach: [
+            "Wat je ziet: een besparingsregister met een status per regel, zoals idee, gevalideerd door financiën, in het budget, gerealiseerd, en elk kwartaal een check.\n\nDeskundigen verschillen over of besparingen tellen tegenover de werkelijke cijfers van vorig jaar of tegenover het budget; spreek het per bedrijf af en hou je eraan. Consultants houden van bruto getallen, controllers van netto, na de kosten om de besparing te halen. Scherpe vraag: “Welke rekening, welk tarief, welk volume, en haal je het uit het budget van volgend jaar?”",
+          ],
+          why: [
+            "Een register met statussen laat zien hoe ver elke besparing van de boekhouding af staat. De nulmeting en het netto beeld vroeg afspreken voorkomt ruzie over wat telt.",
+          ],
+          simpler: [
+            "Denk aan het scorebord van de wedstrijd waarop elk punt is gemarkeerd als gescoord, gecontroleerd door de scheidsrechter of alleen geclaimd. Alleen gecontroleerde punten tellen in de einduitslag.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Terug bij de gieterij, een jaar later. De uitval zakte van 4% naar 2,5%. Intussen steeg het volume van 250.000 naar 280.000 gietstukken, en de aluminiumprijs daalde, zodat het aluminium per gietstuk zakte van €4,00 naar €3,60; energie en matrijsslijtage bleven €1,50 en €1,00. De plantmanager wil de daling van de totale uitvalkosten rapporteren; de inkoopmanager zegt dat een deel van elke daling het goedkopere aluminium is.",
+            ask: "Welke besparing kan de controller tekenen, en hoe verhoudt die zich tot de daling van de totale uitvalkosten?",
+            reveal: "Bij het werkelijke volume had het oude percentage 11.200 gietstukken afgekeurd; het nieuwe keurt er 7.000 af: 4.200 minder. Tegen de variabele kosten van nu, €6,10 per gietstuk (aluminium €3,60, energie €1,50, matrijsslijtage €1,00), is dat €25.620 per jaar.\n\nDe totale uitvalkosten daalden minder, van €65.000 naar €42.700, een daling van €22.300, omdat het volume groeide. Het goedkopere aluminium is het prijsverschil van inkoop; waarderen tegen de prijs van nu houdt het buiten jouw getal. De projectbesparing is dus €25.620. Zet de brug op één pagina en laat de controller elke schakel checken.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Terug bij de gieterij, een jaar later. De uitval zakte van 4% naar 2,5%. Intussen steeg het volume van 250.000 naar 280.000 gietstukken, en de aluminiumprijs daalde, zodat het aluminium per gietstuk zakte van €4,00 naar €3,60; energie en matrijsslijtage bleven €1,50 en €1,00. De plantmanager wil de daling van de totale uitvalkosten rapporteren; de inkoopmanager zegt dat een deel van elke daling zijn goedkopere aluminium is.",
-        ask: "Welke besparing kan de controller tekenen, en hoe verhoudt die zich tot de daling van de totale uitvalkosten?",
-        reveal: "Bij het werkelijke volume had het oude percentage 4% van 280.000 = 11.200 gietstukken afgekeurd; het nieuwe keurt er 7.000 af: 4.200 minder. Tegen de variabele kosten van nu, 3,60 + 1,50 + 1,00 = €6,10, is dat €25.620 per jaar.\n\nDe totale uitvalkosten daalden minder, van €65.000 naar €42.700, een daling van €22.300, omdat het volume groeide. Het goedkopere aluminium is het prijsverschil van inkoop; waarderen tegen de prijs van nu houdt het buiten jouw getal. De projectbesparing is dus €25.620. Zet de brug op één pagina en laat de controller elke schakel checken.",
-      },
       said: "Wat engineers zeggen: “Uitvalpercentage maal werkelijk volume maal de prijs van nu. Inkoop houdt de aluminiumprijs, verkoop houdt het volume, wij houden het percentage.”",
       recall: [
         {
-          q: "Het energieverbruik zakte van 0,80 naar 0,65 kWh per stuk. Het werkelijke volume is dit jaar 400.000 stuks en de contractprijs is €0,20 per kWh. Wat is de jaarlijkse energiebesparing, in euro?",
-          number: 12000,
-          tolerance: 5,
-          unit: "€/jaar",
-          hint: "Besparing per stuk in kWh, maal het werkelijke volume, maal de prijs die je nu betaalt.",
-          why: "0,15 kWh × 400.000 = 60.000 kWh; × €0,20 = €12.000 per jaar.",
+          q: "Het energieverbruik zakte van 0,80 naar 0,65 kWh per stuk. Het werkelijke volume is dit jaar 400.000 stuks en de contractprijs is €0,20 per kWh. Hoe waardeer je de jaarlijkse energiebesparing?",
+          options: [
+            "De bespaarde kWh per stuk, maal het volume van vorig jaar, maal de oude prijs",
+            "De totale energierekening van vorig jaar min die van dit jaar",
+            "De bespaarde kWh per stuk, maal het begrote volume, maal de goedkoopste prijs",
+            "De bespaarde kWh per stuk, maal het werkelijke volume, maal de prijs van nu",
+          ],
+          answer: "De bespaarde kWh per stuk, maal het werkelijke volume, maal de prijs van nu",
+          why: "De tariefverandering, 0,15 kWh per stuk, maal werkelijk volume en de prijs van nu geeft zo’n €12.000 per jaar. De rekening van vorig jaar bevat ook volume- en prijseffecten.",
         },
         {
           q: "Project A claimt €40.000 per jaar, inclusief €15.000 aan zaterdags overwerk dat stopte. Project B claimt €25.000, inclusief diezelfde €15.000. Hoe ga je met de claims om als je ze optelt?",
           options: [
+            "De gedeelde €15.000 één keer tellen, zodat het totaal onder de som van de claims blijft",
             "Beide claims volledig optellen, want de projecten deden hun eigen werk",
             "Project B laten vallen, want project A claimde het overwerk eerst",
             "De twee claims middelen, want niemand kan zeggen welk project het overwerk bespaarde",
-            "De gedeelde €15.000 één keer tellen, zodat het totaal onder de som van de claims blijft",
           ],
           answer: "De gedeelde €15.000 één keer tellen, zodat het totaal onder de som van de claims blijft",
-          why: "Een euro overwerk kun je maar één keer besparen. €40.000 + €25.000 − €15.000 = €50.000 gezamenlijk. Twee projecten die dezelfde kosten claimen, laten het totaal groter lijken dan het is.",
+          why: "Een euro overwerk kun je maar één keer besparen. De gedeelde €15.000 telt één keer, dus claims van €40.000 en €25.000 geven €50.000 gezamenlijk.",
         },
         {
           q: "Tijdens je uitvalproject daalt de materiaalprijs met 8%. Hoe behandel je dat in je besparing?",
@@ -3094,29 +3521,59 @@ export default {
             "Tel het bij je besparing op, want de totale kosten daalden",
             "Laat het weg: het is een prijsverschil van inkoop",
             "Trek het voor de zekerheid van je besparing af",
-            "Verdeel het half om half tussen je project en inkoop",
+            "Verdeel het tussen je project en inkoop",
           ],
           answer: "Laat het weg: het is een prijsverschil van inkoop",
-          why: "Je waardeert je verandering in percentage tegen de prijs van nu; de prijsbeweging zelf is het resultaat van inkoop.",
+          why: "Je waardeert je tariefverandering tegen de prijs van nu; de prijsbeweging zelf is het resultaat van inkoop.",
         },
         {
           q: "Een project claimt een besparing op de kosten van de fabriek. Wat overtuigt een controller het meest dat zo’n besparing echt is?",
           options: [
             "Een gedetailleerde slide, getekend door het projectteam en de consultant",
             "Een besparing berekend met de beste week als jaarbedrag",
-            "De plantmanager haalt hem uit het budget van volgend jaar",
+            "De plantmanager haalt de besparing uit het budget van volgend jaar",
             "Een benchmark die laat zien dat andere fabrieken hetzelfde haalden",
           ],
-          answer: "De plantmanager haalt hem uit het budget van volgend jaar",
+          answer: "De plantmanager haalt de besparing uit het budget van volgend jaar",
           why: "Een budgetverlaging zet de besparing in de cijfers waarop de fabriek wordt afgerekend; niks anders toont hetzelfde vertrouwen.",
+        },
+        {
+          q: "Welke van deze zijn fouten in een besparingsclaim? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "De besparing waarderen tegen de eigen tarieven van de controller",
+            "Een daling van de materiaalprijs als jouw besparing claimen",
+            "De plantmanager een budgetverlaging laten tekenen",
+            "Hetzelfde overwerk in twee projecten tellen",
+            "Vrijgekomen voorraadkasgeld als P&L-besparing boeken",
+            "De regels van het register per kwartaal controleren",
+          ],
+          answers: [
+            "Een daling van de materiaalprijs als jouw besparing claimen",
+            "Hetzelfde overwerk in twee projecten tellen",
+            "Vrijgekomen voorraadkasgeld als P&L-besparing boeken",
+          ],
+          why: "Een prijsdaling die van inkoop is, hetzelfde overwerk dubbel geteld en voorraadkasgeld als P&L-besparing blazen de claim op. De andere drie zijn goede gewoontes.",
+        },
+        {
+          q: "Zet de schakels van een besparingsbrug in volgorde, van de operationele verandering tot de besparing.",
+          kind: "order",
+          items: [
+            "De KPI verandert, zoals het uitvalpercentage",
+            "De fysieke verandering, zoals minder afgekeurde gietstukken",
+            "De kostenregel die beweegt, zoals aluminium",
+            "Het tarief van de controller voor die kostenregel",
+            "De besparing in euro’s per jaar",
+          ],
+          why: "De brug loopt van de KPI via de fysieke verandering, de kostenregel en het tarief naar euro’s, zodat elke schakel te controleren is.",
         },
       ],
       situation: {
-        scene: "Je zit drie maanden in een Lean-programma bij een fabriek van vrachtwagenassen. De stuurgroep wil een besparingscijfer voor de groep. De spreadsheet van je team zegt €1,4 miljoen; de controller zegt dat ze zo’n €600.000 kan tekenen en de rest niet vertrouwt.",
+        scene: "Je zit drie maanden in een Lean-programma bij een fabriek van vrachtwagenassen. De stuurgroep wil een besparingscijfer voor de groep. De spreadsheet van je team zegt €1,4 miljoen; de controller zegt dat zo’n €600.000 te tekenen is en de rest niet te vertrouwen.",
         ask: "Hoe kom je tot een getal dat beide kanten kunnen verdedigen?",
-        model: "Ga regel voor regel met de controller zitten. Per besparing een besparingsbrug: welke KPI, welke fysieke verandering, welke kostenregel, haar tarief en het werkelijke volume. Haal prijs- en volume-effecten eruit, dubbeltellingen en het voorraadgeld, dat naar het werkkapitaalrapport gaat. Wat hard overblijft, gaat als gevalideerd in het register; vrijgekomen capaciteit komt op een aparte regel met een plan. Vraag dan de plantmanager welke regels hij uit het budget van volgend jaar haalt.",
+        model: "Ga regel voor regel met de controller zitten. Per besparing een besparingsbrug: welke KPI, welke fysieke verandering, welke kostenregel, het tarief van de controller en het werkelijke volume. Haal prijs- en volume-effecten eruit, dubbeltellingen en het voorraadgeld, dat naar het werkkapitaalrapport gaat. Wat hard overblijft, gaat als gevalideerd in het register; vrijgekomen capaciteit komt op een aparte regel met een plan. Vraag dan de plantmanager welke regels de plantmanager uit het budget van volgend jaar haalt.",
         rubric: [
-          "Werkt regel voor regel met de controller, met haar tarieven en werkelijke volumes",
+          "Werkt regel voor regel met de controller, met de tarieven en werkelijke volumes van de controller",
           "Haalt prijs, volume, dubbeltellingen en voorraadgeld uit de P&L-besparingen",
           "Vraagt om een budgetverlaging op de gevalideerde regels",
         ],

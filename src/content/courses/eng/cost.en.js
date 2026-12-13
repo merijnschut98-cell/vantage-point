@@ -2673,7 +2673,7 @@ export default {
       ],
       situation: {
         scene: "You support a plant manager who will present a €2.4 million paint-line case to the group board next week. The slide shows one NPV and a 2.1-year payback. Last year the board rejected a case from this plant after its savings were questioned.",
-        ask: "What do you help her prepare?",
+        ask: "What do you help the plant manager prepare?",
         model: "One page with the base case, a low case with volume down, savings at 70% and six months’ delay, and the break-even saving, so the board sees how much room there is. Then the track record: how did the plant’s last cases do, and what did we learn from the rejected one? And a proposal for a review 12 months after start-up, owned by the controller. If the low case is thin, consider a staged start that buys information first.",
         rubric: [
           "Prepares base, low and break-even instead of one number",
@@ -2715,59 +2715,138 @@ export default {
       title: "What stock costs",
       pre: [
         {
-          q: "A plant cuts its finished-goods stock by €400,000. Is that a €400,000 saving in this year’s profit?",
+          q: "A plant holds raw material, work in progress and finished goods. Where does that stock show up in the accounts?",
           options: [
-            "Yes: €400,000 of extra profit, straight away",
-            "No: it frees cash once; it is not a cost cut",
-            "Yes, but in profit over the next few years",
-            "Partly: 25% of it counts as hard profit, yearly",
+            "As a cost in the profit and loss account, in the year it is bought",
+            "On the balance sheet, as an asset the company owns",
+            "On the balance sheet, as a debt to the suppliers",
+            "Nowhere, until the goods have been sold to customers",
           ],
-          answer: "No: it frees cash once; it is not a cost cut",
-          why: "Stock is an asset on the balance sheet. Selling it down turns it into cash once; only the holding cost that really goes shows in profit later. Under absorption costing it can even lower profit once (see Value stream costing).",
+          answer: "On the balance sheet, as an asset the company owns",
+          why: "Stock is bought and paid for, then held. It stays on the balance sheet as an asset until it is used or sold.",
         },
       ],
-      teach: [
-        "Stock is money on the shelf: raw material, work in progress (parts started but not finished) and finished goods. It sits on the balance sheet as an asset, so cutting it doesn’t show up as a lower cost: it frees cash.\n\nWorking capital is the money tied up in running the business: stock, plus what customers still owe, minus what you still owe suppliers. Controllers and banks watch it closely.",
-        "Holding cost is what a part in stock costs per year: tied-up money, space, handling, insurance, damage and obsolescence, stock that becomes unsellable because a model or drawing changes. Often quoted: 20 to 30% of the stock value per year, but ask the controller for your own figure (as in The right batch size, in the Capacity and flow module).\n\nThe biggest part is usually the cost of capital: the company’s rate, such as 8%, on the money tied up.",
-        "Cutting stock has two effects, and controllers keep them apart (see Hard and soft savings in the Land module). A one-off cash release: the drop in stock value, once. And a yearly saving on holding cost, but only on the parts that really leave the books: the cost of capital, a rented overflow warehouse given up, fewer write-offs.\n\nFloor space you own anyway saves nothing unless you use it for something else.",
-        "Days of inventory say how long the stock would last: stock value / cost of goods sold per day. €2.0 million of stock with €40,000 of cost of goods sold a day is 50 days.\n\nStock and lead time are linked by Little’s law (see the Capacity and flow module): less work in progress means a shorter lead time at the same output. That is why Lean projects cut stock first, and the money follows.",
-        "What you see: stock targets in days, a year-end push to ship and stop buying, and a list of slow movers nobody acts on. Failure modes: counting the full 25% holding cost as a hard saving; forgetting that obsolete stock must be written off, and that under absorption costing a big stock cut lowers profit once (see Value stream costing).\n\nExperts argue about holding-cost rates; published figures range widely. A sharp question: “Which part of our holding cost would actually leave the P&L if stock halved?”",
+      parts: [
+        {
+          id: "stock",
+          title: "Stock is money on the shelf",
+          teach: [
+            "Stock is money on the shelf: raw material, work in progress (parts started but not finished) and finished goods. It sits on the balance sheet as an asset, so cutting it doesn’t show up as a lower cost: it frees cash.\n\nWorking capital is the money tied up in running the business: stock, plus what customers still owe, minus what you still owe suppliers. Controllers and banks watch it closely.",
+          ],
+          why: [
+            "Stock is an asset on the balance sheet, bought and already paid for. Cutting it turns it back into cash instead of lowering a cost.",
+          ],
+          simpler: [
+            "Think of a freezer full of food. The food in the drawers is money already spent. Eating it down does not make food cheaper, but it frees the money that was tied up.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "holding",
+          title: "What holding stock costs per year",
+          teach: [
+            "Holding cost is what a part in stock costs per year: tied-up money, space, handling, insurance, damage and obsolescence, stock that becomes unsellable because a model or drawing changes. Figures of 20 to 30% of the stock value per year are often quoted, but ask the controller for your own figure.\n\nThe biggest part is usually the cost of capital: the company’s rate, such as 8%, on the money tied up.",
+          ],
+          why: [
+            "Holding stock costs money every year: tied-up money, space, handling, damage and obsolescence. The cost of capital is usually the biggest part, as the money tied up could have earned a return.",
+          ],
+          simpler: [
+            "Think of renting a storage unit for old furniture. You pay rent, the sofa may get damaged or go out of fashion, and the money you spent on it earns nothing. Keeping things has a yearly price.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "effects",
+          title: "One-off cash and yearly saving",
+          teach: [
+            "Cutting stock has two effects, and controllers keep them apart. A one-off cash release: the drop in stock value, once. And a yearly saving on holding cost, but only on the parts that really leave the books, the hard savings: the cost of capital, a rented overflow warehouse given up, fewer write-offs.\n\nFloor space you own anyway saves nothing unless you use it for something else; such soft savings only pay once the capacity is used or cut.",
+          ],
+          why: [
+            "A stock cut turns an asset into cash once, and saves yearly only the holding costs that really stop. Empty space you own still costs the same until you use it.",
+          ],
+          simpler: [
+            "Think of selling an old piano. You get a sum of money in your hand, and you stop paying for the yearly tuning. The empty corner of the room is not money, though, until you rent it out.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "days",
+          title: "Days of inventory and lead time",
+          teach: [
+            "Days of inventory say how long the stock would last: stock value / cost of goods sold per day. €2.0 million of stock with €40,000 of cost of goods sold a day is 50 days.\n\nStock and lead time are linked by Little’s law: the work in progress equals the output per day times the lead time. So less work in progress means a shorter lead time at the same output. That is why Lean projects cut stock first, and the money follows.",
+          ],
+          why: [
+            "Days of inventory relate stock to the speed of sales, so the same stock can mean few days or many. Less work in progress also shortens the lead time at the same output.",
+          ],
+          simpler: [
+            "Think of the pile of firewood for winter. How many days it lasts depends on the size of the pile and on how much you burn each day. More burning or less wood shortens the time.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: stock targets",
+          teach: [
+            "What you see: stock targets in days, a year-end push to ship and stop buying, and a list of slow movers nobody acts on. Failure modes: counting the full 25% holding cost as a hard saving; forgetting that obsolete stock must be written off, and that under absorption costing, where overhead sits in the stock value, a big stock cut lowers profit once.\n\nExperts argue about holding-cost rates; published figures range widely. A sharp question: “Which part of our holding cost would actually leave the P&L if stock halved?”",
+          ],
+          why: [
+            "Targets in days invite pushing stock out at year end, and counting a full percentage as saved overstates the gain. Asking which cost leaves the P&L keeps the claim honest.",
+          ],
+          simpler: [
+            "Think of clearing out an attic. The shelves get empty and the heap of unwanted things stays on the list, while the freed space is not used for anything. A real gain needs a plan for what the space is for.",
+          ],
+          example: {
+            kind: "worked",
+            text: "A pump-housing plant holds €3.0 million of stock: raw material €0.8 million, work in progress €1.4 million, finished goods €0.8 million. Cost of goods sold is €18.25 million a year, €50,000 a day, so 60 days of inventory.\n\nA Lean project halves work in progress: €0.7 million less. That is a one-off cash release of €700,000, and days of inventory fall to 46.\n\nThe project slide says “€175,000 a year saved” (25% holding cost on €700,000). The controller counts only the cost of capital, 8% of €700,000, about €56,000 a year, as the yearly saving. The floor space is owned and now stands empty, so it saves nothing yet.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A pump-housing plant holds €3.0 million of stock: raw material €0.8 million, work in progress €1.4 million, finished goods €0.8 million. Cost of goods sold is €18.25 million a year, €50,000 a day, so 60 days of inventory.\n\nA Lean project halves work in progress: €0.7 million less. That is a one-off cash release of €700,000, and days of inventory fall to 46 (2.3 million / 50,000).\n\nThe project slide says “€175,000 a year saved” (25% holding cost on €700,000). The controller counts the cost of capital, 8% × €700,000 = €56,000 a year, as the yearly saving. The floor space is owned and now stands empty, so it saves nothing yet.",
-      },
       said: "What a controller says: “Seven hundred thousand cash, once. Fifty-six thousand a year. Don’t put a hundred and seventy-five on the slide.”",
       recall: [
         {
-          q: "Stock falls from €1.2 million to €0.9 million. How much cash does that release, once, in euros?",
-          number: 300000,
-          tolerance: 10,
-          unit: "€",
-          hint: "Cash comes free once: the difference between the old and the new stock value.",
-          why: "€1,200,000 − €900,000 = €300,000, released once.",
+          q: "Stock falls from €1.2 million to €0.9 million. What best describes the effect?",
+          options: [
+            "€300,000 less cost in the profit and loss account, from now on",
+            "A saving of €300,000 in profit, in the coming years",
+            "Cash falls by €300,000, since the stock was an asset",
+            "€300,000 of cash comes free, once, as stock turns into money",
+          ],
+          answer: "€300,000 of cash comes free, once, as stock turns into money",
+          why: "The €300,000 drop in stock value is turned into cash once. It is not a lower cost, and it does not repeat in later years.",
         },
         {
-          q: "Cost of goods sold stays at €7.3 million a year, and stock falls from €1.0 million to €0.8 million. What happens to the days of inventory?",
+          q: "Cost of goods sold doubles to €14.6 million a year, while stock stays at €1.0 million. What happens to the days of inventory?",
           options: [
-            "They fall, as the same daily cost of sales now covers a smaller stock",
-            "They rise, as a smaller stock turns over more often than before",
-            "They stay the same, as the cost of goods sold has not changed",
-            "They rise, as holding the smaller stock costs more per part",
+            "They halve, as the same stock is used up twice as fast",
+            "They double, as sales grow along with the stock",
+            "They stay the same, as the stock has not changed",
+            "They fall to zero, since everything is sold",
           ],
-          answer: "They fall, as the same daily cost of sales now covers a smaller stock",
-          why: "Days of inventory = stock / cost of goods sold per day. At €20,000 a day, €1.0 million is 50 days and €0.8 million is 40 days. Same sales, less stock, fewer days.",
+          answer: "They halve, as the same stock is used up twice as fast",
+          why: "Days of inventory = stock divided by cost of goods sold per day. Twice the daily cost of sales on the same stock halves the days, from about 50 to about 25.",
         },
         {
-          q: "A Lean project cuts stock by €500,000. Which description fits?",
+          q: "Which of these is part of the holding cost of a part in stock?",
           options: [
-            "A yearly saving of €500,000 in the P&L",
-            "A yearly saving of 25% of €500,000, entirely hard",
-            "A one-off cash release, plus a smaller yearly saving",
-            "No financial effect, because stock is not a cost",
+            "The purchase price paid to the supplier for the part",
+            "Obsolescence, when a model change makes the part unsellable",
+            "The wages of the operators who make the part",
+            "The profit margin on selling the part",
           ],
-          answer: "A one-off cash release, plus a smaller yearly saving",
-          why: "The stock value turns into cash once; after that, only the holding cost that really leaves the books saves money each year.",
+          answer: "Obsolescence, when a model change makes the part unsellable",
+          why: "Holding cost is what keeping the part costs per year: tied-up money, space, handling, damage and obsolescence. The purchase price, wages and margin are not costs of keeping it.",
         },
         {
           q: "Stock halves. Which holding-cost item becomes a hard saving most directly?",
@@ -2779,6 +2858,43 @@ export default {
           ],
           answer: "The rent of an overflow warehouse that you give up",
           why: "Rent you stop paying is money no longer spent. Own floor space and freed staff time are capacity until you use or cut them.",
+        },
+        {
+          q: "Which of these are failure modes in stock reduction? Select all that apply.",
+          kind: "all",
+          options: [
+            "Counting the full holding-cost percentage as a hard saving",
+            "Keeping the one-off cash and the yearly saving apart",
+            "Counting empty floor space you own as a saving",
+            "Setting stock targets in days of inventory",
+            "Forgetting that obsolete stock must be written off",
+            "Asking which holding cost would leave the P&L",
+          ],
+          answers: [
+            "Counting the full holding-cost percentage as a hard saving",
+            "Counting empty floor space you own as a saving",
+            "Forgetting that obsolete stock must be written off",
+          ],
+          why: "A full percentage as hard saving, empty owned space and forgotten write-offs overstate the gain. Keeping cash and saving apart and asking what leaves the P&L are the right habits.",
+        },
+        {
+          q: "Match each term to its meaning.",
+          kind: "match",
+          pairs: [
+            [
+              "Working capital",
+              "Stock plus what customers owe, minus what you owe suppliers",
+            ],
+            [
+              "Holding cost",
+              "What a part in stock costs per year",
+            ],
+            [
+              "Days of inventory",
+              "Stock value divided by the cost of goods sold per day",
+            ],
+          ],
+          why: "Working capital is money tied up in running the business, holding cost is the yearly price of keeping stock, and days of inventory is how long the stock lasts.",
         },
       ],
       situation: {
@@ -2825,56 +2941,136 @@ export default {
       title: "Putting a price on waste",
       pre: [
         {
-          q: "A part is scrapped at a step that is not the bottleneck; there is spare capacity to make a new one. Which cost is the right price for the scrapped part?",
+          q: "A Pareto of scrap in pieces shows cheap bolts at the top. What can a Pareto of the same scrap in euros show?",
           options: [
-            "The variable cost already put into it",
-            "Its full cost price, overhead included",
-            "The selling price of the part, as the customer pays that",
-            "Nothing, since the plant had spare capacity",
+            "The same ranking, as euros and pieces agree",
+            "A very different top: a few expensive parts can matter most",
+            "Nothing new, as a Pareto works on counts",
+            "That the bolts matter most, as they are scrapped most often",
           ],
-          answer: "The variable cost already put into it",
-          why: "The material, energy and outside work in it are lost. The fixed costs and overhead are paid anyway, and the spare capacity makes the replacement.",
+          answer: "A very different top: a few expensive parts can matter most",
+          why: "Euros weigh each piece by what it costs, so a few expensive parts can outrank many cheap ones.",
         },
       ],
-      teach: [
-        "The cost of quality is what quality costs in total. The classic split, from Armand Feigenbaum and Joseph Juran: prevention (training, error-proofing) and appraisal (inspection and testing), the cost of good quality; internal failure (scrap, rework, sorting before shipping) and external failure (returns, claims, warranty, extra freight), the cost of poor quality.\n\nThe American Society for Quality says quality-related costs can reach 15 to 20% of sales revenue in some companies; many plants are far lower, but few measure them fully.",
-        "Price scrap at the cost that is really lost. On a step with spare capacity that is the variable cost already put in: material, energy, outside processing. The fixed costs are paid anyway.\n\nScrap at the last step carries everything added before it, as in the cost price lesson. On the bottleneck, scrap also costs the throughput of the part that could have been made in that time (see What an hour on the bottleneck is worth, in the Capacity and flow module).",
-        "Rework is doing part of the work again to fix a part. Its cost is the extra material plus the time, but time is only cash if it causes overtime, temps or an extra shift.\n\nOvertime is paid with an overtime premium, an extra percentage on the hourly wage set in the collective labour agreement; ask HR or the controller. If the rework is done in normal hours by people who would otherwise wait, stopping it frees capacity, not cash.",
-        "Go through the Lean wastes with the same question: does money go out, or only time? Cash wastes: material scrap, energy, overtime, express freight, claims, warehouse rent. Capacity wastes: waiting, walking, searching, extra handling, most transport inside the plant.\n\nBoth matter, but on a savings slide they belong on different lines (see Hard and soft savings in the Land module). A Pareto of waste in euros often looks very different from one in pieces.",
-        "What you see: a scrap report in pieces, a quality cost figure of “scrap × cost price”, and an overtime budget nobody links to rework. Failure modes: pricing all scrap at full cost price, so the saving can never be found in the accounts; forgetting the bottleneck, so the biggest loss is missed.\n\nExperts argue whether full cost shows the “true” cost of waste; controllers mostly prefer variable cost for savings. A sharp question: “Which invoice gets smaller when this waste stops?”",
+      parts: [
+        {
+          id: "quality",
+          title: "Cost of quality: the classic split",
+          teach: [
+            "The cost of quality is what quality costs in total. The classic split, associated with Armand Feigenbaum and Joseph Juran: prevention (training, error-proofing) and appraisal (inspection and testing), the cost of good quality; internal failure (scrap, rework, sorting before shipping) and external failure (returns, claims, warranty, extra freight), the cost of poor quality.\n\nFigures often attributed to the American Society for Quality say quality-related costs can reach 15 to 20% of sales revenue in some companies; many plants are far lower, but few measure them fully.",
+          ],
+          why: [
+            "Quality has costs on both sides: what you spend to prevent and check defects, and what defects cost once they happen. Seeing the total shows where spending a little saves a lot.",
+          ],
+          simpler: [
+            "Think of dental care. Brushing and check-ups cost a little every year, and they prevent the big bills for fillings and emergency visits. Quality costs money before problems and after them: what you pay to avoid problems, and what you pay when they happen.",
+          ],
+          ask: [
+            "r2",
+            "r5",
+          ],
+        },
+        {
+          id: "scrap",
+          title: "Pricing scrap at what is lost",
+          teach: [
+            "Price scrap at the cost that is really lost. On a step with spare capacity that is the variable cost already put in: material, energy, outside processing. The fixed costs are paid anyway.\n\nScrap at the end of the process carries everything added before it, as the cost price builds up step by step. On the bottleneck, scrap also costs the throughput of the part that could have been made in that time: that step sets the output, so each minute lost there is output lost.",
+          ],
+          why: [
+            "A scrapped part loses what was really spent on it, which is the variable cost already put in. Fixed costs are paid anyway, so counting them overstates the cash loss.",
+          ],
+          simpler: [
+            "Think of printing invitations with typos. The paper and ink are lost, but the printer’s rent is paid anyway. If the typos come at the end of the process, all the earlier work is lost as well.",
+          ],
+          ask: [
+            "r0",
+            "r6",
+          ],
+        },
+        {
+          id: "rework",
+          title: "Rework: cash or capacity",
+          teach: [
+            "Rework is doing part of the work again to fix a part. Its cost is the extra material plus the time, but time is only cash if it causes overtime, temps or an extra shift.\n\nOvertime is paid with an overtime premium, an extra percentage on the hourly wage set in the collective labour agreement; ask HR or the controller. If the rework is done in normal hours by people who would otherwise wait, stopping it frees capacity, not cash.",
+          ],
+          why: [
+            "Rework time is cash only when it causes overtime, temps or an extra shift. Otherwise stopping it frees capacity, not money.",
+          ],
+          simpler: [
+            "Think of sanding a table again after a bad varnish job. The extra varnish is real money, but your own hours are only money if you would otherwise hire help or work late.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "cashwaste",
+          title: "Cash wastes and capacity wastes",
+          teach: [
+            "Go through the Lean wastes with the same question: does money go out, or only time? Cash wastes: material scrap, energy, overtime, express freight, claims, warehouse rent. Capacity wastes: waiting, walking, searching, extra handling, most transport inside the plant.\n\nBoth matter, but on a savings slide they belong on different lines: cash wastes as hard savings, capacity wastes as soft savings that only pay once the freed time is used. A Pareto of waste in euros often looks very different from one in pieces.",
+          ],
+          why: [
+            "Some waste makes money go out, other waste only wastes time. On a savings slide they need different lines, as only cash waste changes a bill.",
+          ],
+          simpler: [
+            "Think of leaving the lights on and walking back for your keys. The lights show up on the power bill, while the extra walk costs only time. Each is waste, yet only the lights change a bill.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: scrap reports",
+          teach: [
+            "What you see: a scrap report in pieces, a quality cost figure of “scrap × cost price”, and an overtime budget nobody links to rework. Failure modes: pricing all scrap at full cost price, so the saving can never be found in the accounts; forgetting the bottleneck, so the biggest loss is missed.\n\nExperts argue whether full cost shows the “true” cost of waste; controllers mostly prefer variable cost for savings. A sharp question: “Which invoice gets smaller when this waste stops?”",
+          ],
+          why: [
+            "A quality cost figure built as scrap times cost price cannot be found in the accounts. Asking which invoice gets smaller points at the savings that really exist.",
+          ],
+          simpler: [
+            "Think of a stack of invoices on your desk. You want to know which invoice gets smaller when you change something, not how big the whole pile looks.",
+          ],
+          example: {
+            kind: "worked",
+            text: "An aluminium die-casting plant, which presses molten aluminium into a steel mould, scraps 4% of 250,000 castings a year at X-ray inspection: 10,000 castings. The full cost price is €12. The variable cost put in before the X-ray: aluminium €4.00 after the credit for remelting the scrap, energy €1.50, die wear and release agent €1.00, so €6.50. The casting cell has spare capacity.\n\nThe project slide says scrap costs about €120,000 a year, all 10,000 at the €12 cost price. The cash loss is about €65,000, the 10,000 castings at €6.50: that is the number the controller can find in the accounts.\n\nIf the cell were the bottleneck, each scrapped casting would also cost its lost throughput, and the figure would be higher.",
+          },
+          ask: [
+            "r3",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "An aluminium die-casting plant, which presses molten aluminium into a steel mould, scraps 4% of 250,000 castings a year at X-ray inspection: 10,000 castings. The full cost price is €12. The variable cost put in before the X-ray: aluminium €4.00 after the credit for remelting the scrap, energy €1.50, die wear and release agent €1.00, so €6.50. The casting cell has spare capacity.\n\nThe project slide says scrap costs 10,000 × €12 = €120,000 a year. The cash loss is 10,000 × €6.50 = €65,000: that is the number the controller can find in the accounts.\n\nIf the cell were the bottleneck, each scrapped casting would also cost its lost throughput, and the figure would be higher.",
-      },
       said: "What engineers say: “Scrap at cost price is a nice big number. Scrap at variable cost is the one finance will sign.”",
       recall: [
         {
-          q: "A plant scraps 2,000 parts a year at a step with spare capacity. Each scrapped part had €8.50 of variable cost put in. What is the cash cost of this scrap per year, in euros?",
-          number: 17000,
-          tolerance: 5,
-          unit: "€/year",
-          hint: "Only the variable cost already put into each scrapped part counts here.",
-          why: "2,000 × €8.50 = €17,000 a year.",
+          q: "A plant scraps 2,000 parts a year at a step with spare capacity, and each scrapped part carried €8.50 of variable cost. How do you find the cash cost of this scrap per year?",
+          options: [
+            "2,000 times the full cost price, with fixed costs and overhead included",
+            "2,000 times the selling price the customer would have paid",
+            "2,000 times the €8.50 of variable cost the part carried",
+            "2,000 times €8.50 of variable cost plus a share of fixed costs",
+          ],
+          answer: "2,000 times the €8.50 of variable cost the part carried",
+          why: "At a step with spare capacity only the variable cost put in is really lost, here €8.50 a part, so about €17,000 a year. The full cost price includes fixed costs that are paid anyway.",
         },
         {
           q: "Rework takes 6 hours a week, all on overtime, at a wage of €38 an hour. The engineer prices it at €38 an hour. What is wrong?",
           options: [
             "Nothing: wages are paid anyway, so the rework costs nothing extra",
             "It should be priced at the full cost price of the parts, not per hour",
-            "Overtime hours carry a premium, so each hour costs more than €38",
             "It should be priced below €38, as rework is simpler work",
+            "Overtime hours carry a premium, so each hour costs more than €38",
           ],
           answer: "Overtime hours carry a premium, so each hour costs more than €38",
-          why: "Because the rework runs on overtime, each hour costs the wage plus the premium: with a 50% premium, €38 becomes €57 an hour. Pricing it at €38 understates the cost.",
+          why: "Because the rework runs on overtime, each hour costs the wage plus the premium: with a 50% premium, €38 becomes about €57 an hour. Pricing it at €38 understates the cost.",
         },
         {
           q: "Which of these is an external failure cost?",
           options: [
+            "A warranty claim from a customer for leaking pumps",
             "Sorting a suspect batch before shipment",
             "Rework on welds that failed the in-house test",
             "Training operators to spot a defect earlier",
-            "A warranty claim from a customer for leaking pumps",
           ],
           answer: "A warranty claim from a customer for leaking pumps",
           why: "External failure is found after delivery: claims, returns, warranty. Sorting and rework are internal failure; training is prevention.",
@@ -2882,17 +3078,65 @@ export default {
         {
           q: "Rework is done in normal hours by operators who would otherwise wait for material. What cash saving does stopping the rework bring?",
           options: [
+            "None directly: it frees capacity, not cash",
             "The hours times the full hourly rate of the line",
             "The hours times the operators’ wage, per week",
-            "None directly: it frees capacity, not cash",
             "Half of the wage, as the time is partly productive",
           ],
           answer: "None directly: it frees capacity, not cash",
           why: "The wage is paid either way. It becomes money when the freed time replaces overtime or temps, or makes extra sold output.",
         },
+        {
+          q: "Which of these are cash wastes, where money really goes out? Select all that apply.",
+          kind: "all",
+          options: [
+            "Waiting for material",
+            "Express freight to meet a delivery date",
+            "Walking between stations",
+            "Overtime to catch up",
+            "Scrapped material",
+            "Searching for tools",
+          ],
+          answers: [
+            "Express freight to meet a delivery date",
+            "Overtime to catch up",
+            "Scrapped material",
+          ],
+          why: "Express freight, overtime and scrapped material make money go out. Waiting, walking and searching mostly waste time, which is capacity until it is used or cut.",
+        },
+        {
+          q: "Match each cost of quality to an example.",
+          kind: "match",
+          pairs: [
+            [
+              "Prevention",
+              "Training and error-proofing",
+            ],
+            [
+              "Appraisal",
+              "Inspection and testing",
+            ],
+            [
+              "Internal failure",
+              "Scrap, rework and sorting before shipping",
+            ],
+          ],
+          why: "Prevention and appraisal are the cost of good quality; internal failure is found before shipping and is part of the cost of poor quality.",
+        },
+        {
+          q: "The scrapped part comes from the bottleneck. What does this scrap cost besides the variable cost already put in?",
+          options: [
+            "The full cost price of the part, fixed costs included",
+            "Nothing more, since the bottleneck has spare capacity",
+            "The throughput of the part that could have been made instead",
+            "The wage of the operators, as it is paid again",
+          ],
+          answer: "The throughput of the part that could have been made instead",
+          why: "The bottleneck sets the output, so each minute spent on a scrapped part is a minute not used for a good one. That lost throughput comes on top of the variable cost.",
+        },
       ],
       situation: {
-        scene: "You’re at a plant that makes aluminium wheels. The quality manager’s report says scrap cost €1.1 million last year, priced at full cost price. Your Lean project aims to halve it, and the plant manager has already promised the group “€550,000”. The controller says she can’t find that money in the accounts.",
+        scene: "You’re at a plant that makes aluminium wheels. The quality manager’s report says scrap cost €1.1 million last year, priced at full cost price. Your Lean project aims to halve it, and the plant manager has already promised the group “€550,000”. The controller says that money can’t be found in the accounts.",
         ask: "What do you do?",
         model: "Reprice the scrap with the controller: the variable cost put in up to the step where a wheel is rejected, plus the lost throughput where scrap hits the bottleneck, plus the overtime it really causes. That gives the cash figure, probably well below €1.1 million. Then restate the project target in that money, and tell the plant manager early, with the reason, before the group hears a number that won’t hold.",
         rubric: [
@@ -2935,57 +3179,136 @@ export default {
       title: "Value stream costing and the absorption trap",
       pre: [
         {
-          q: "A plant cuts its stock sharply this year while sales stay the same. Under absorption costing, where fixed overhead is included in the stock value, what usually happens to reported profit this year?",
+          q: "A plant uses standard costing: every product has a standard cost price. What explains the gap between that standard and the costs that were actually incurred?",
           options: [
-            "It rises, because holding costs fall right away",
-            "It stays the same, since sales did not change",
-            "It dips: overhead parked in stock hits the P&L",
-            "It rises by the full value of the stock cut",
+            "Variances, split into price, usage and volume effects",
+            "The overhead, which is reset monthly",
+            "The box score of the value stream, week by week",
+            "The depreciation of the machines in the cost price",
           ],
-          answer: "It dips: overhead parked in stock hits the P&L",
-          why: "Fixed overhead from earlier periods was valued into the stock. Selling that stock down moves it into this year’s cost of sales, so profit dips once.",
+          answer: "Variances, split into price, usage and volume effects",
+          why: "A standard is a planned cost per unit. Variances report where actual costs differ from it, for example in price, use of material or volume.",
         },
       ],
-      teach: [
-        "Most plants run standard costing: each product has a standard cost price (standard material, standard hours × rate, overhead), and variances explain the gap with actual costs. For the annual accounts, fixed production overhead goes into the stock value, based on normal capacity: IFRS requires it (IAS 2), and most Dutch plants reporting under Dutch rules (RJ 220) do the same. That is overhead absorption.\n\nBrian Maskell and Bruce Baggaley (Practical Lean Accounting) argue that this rewards the wrong things: big batches, high utilisation and stock.",
-        "Why? Make more than you sell, and part of this year’s overhead sits in stock on the balance sheet: profit looks better. Cut stock, and overhead from earlier periods flows into this year’s P&L: profit dips once, although cash improves.\n\nClassic cost accounting shows the gap between actual and normal volume as a volume variance: (actual − normal production volume) × fixed cost per unit. Produce below normal volume and it is unfavourable.",
-        "Value stream costing treats a value stream, all steps for a product family from order to shipping, as one cost centre. Its costs are collected per week or month: people, machines, material, space and the support people working in it, with as few allocations as possible.\n\nAverage cost per unit = value stream costs / units shipped. Ship more with the same costs and it falls. That rewards flow, not stock.",
-        "Maskell’s box score shows a value stream on one page each week: operational measures (on-time delivery, dock-to-dock lead time, first-time-through), capacity (productive, non-productive and available time) and financial ones (revenue, material cost, conversion cost, value stream profit).\n\nFreed capacity shows as “available”, with a plan for it, so a Lean gain is visible without pretending it is already cash.",
-        "Value stream costing works best when people and machines mostly serve one value stream; a shared heat-treatment oven needs a simple key. Controllers still need standard costs to value stock, so many plants run both.\n\nExperts argue: Kaplan’s time-driven ABC and Maskell’s value stream costing answer different questions, product cost versus flow. A sharp question: “If we halve stock this year, what does that do to reported profit, and has anyone told the board?”",
+      parts: [
+        {
+          id: "abs",
+          title: "Standard costs and overhead absorption",
+          teach: [
+            "Most plants run standard costing: each product has a standard cost price (standard material, standard hours × rate, overhead), and variances explain the gap with actual costs. For the annual accounts, fixed production overhead goes into the stock value, based on normal capacity: IFRS requires it (IAS 2), and most Dutch plants reporting under Dutch rules (RJ 220) do the same. That is overhead absorption.\n\nBrian Maskell and Bruce Baggaley (Practical Lean Accounting) argue that this rewards the wrong things: big batches, high utilisation and stock.",
+          ],
+          why: [
+            "Fixed overhead is put into the stock value, so overhead of the period sits on the shelf with the goods until they are sold. Profit then depends on how much you produce, not only on how much you sell.",
+          ],
+          simpler: [
+            "Think of a pantry with jars of homemade jam. The gas for making the jam is counted into the price of each jar, so jars on the shelf carry some of the gas bill with them. The more jars you make, the more of that bill hides on the shelf.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "why",
+          title: "Why profit follows stock",
+          teach: [
+            "Why? Make more than you sell, and part of this year’s overhead sits in stock on the balance sheet: profit looks better. Cut stock, and overhead from earlier periods flows into this year’s P&L: profit dips once, although cash improves.\n\nClassic cost accounting shows the gap between actual and normal volume as a volume variance: the difference between actual and normal production volume, times the fixed cost per unit. Produce below normal volume and it is unfavourable.",
+          ],
+          why: [
+            "Overhead that stock carries comes back out when the stock is sold, so reported profit follows stock changes. That makes cutting stock look bad even though cash improves.",
+          ],
+          simpler: [
+            "Think of clearing out a toy collection. While the toys sit in boxes, the money behind them hides in the books. When you sell them off, that money suddenly shows up, even though you spent nothing new.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "vsc",
+          title: "Value stream costing",
+          teach: [
+            "Value stream costing treats a value stream, all steps for a product family from order to shipping, as one cost centre. Its costs are collected per week or month: people, machines, material, space and the support people working in it, with as few allocations as possible.\n\nAverage cost per unit = value stream costs / units shipped. Ship more with the same costs and it falls. That rewards flow, not stock.",
+          ],
+          why: [
+            "Dividing the stream’s own costs by the units shipped needs few allocations, and it falls when more ships at the same cost. That rewards flow instead of stock.",
+          ],
+          simpler: [
+            "Think of the budget for a theatre production. Everything for that show sits on the same sheet: the cast, the stage, the lights. The cost per ticket sold falls when more people come, with the same costs.",
+          ],
+          ask: [
+            "r1",
+            "r4",
+          ],
+        },
+        {
+          id: "box",
+          title: "The box score",
+          teach: [
+            "Maskell’s box score shows a value stream on one page each week: operational measures (on-time delivery, dock-to-dock lead time, first-time-through), capacity (productive, non-productive and available time) and financial ones (revenue, material cost, conversion cost, value stream profit).\n\nFreed capacity shows as “available”, with a plan for it, so a Lean gain is visible without pretending it is already cash.",
+          ],
+          why: [
+            "A page with flow, capacity and money lets a team see a Lean gain each week without pretending the freed capacity is already cash.",
+          ],
+          simpler: [
+            "Think of the instrument panel of a cockpit. Speed, fuel and altitude sit side by side, so the pilot reads the whole flight in short time. A box score does that for a value stream.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: telling the board",
+          teach: [
+            "Value stream costing works best when people and machines mostly serve one value stream; a shared heat-treatment oven needs a simple key. Controllers still need standard costs to value stock, so many plants run both.\n\nExperts argue: Kaplan’s time-driven ABC and Maskell’s value stream costing answer different questions, product cost versus flow. A sharp question: “If we halve stock this year, what does that do to reported profit, and has anyone told the board?”",
+          ],
+          why: [
+            "Controllers need standard costs to value stock, so both views run side by side. Warning the board early avoids a surprise when reported profit dips after a good Lean project.",
+          ],
+          simpler: [
+            "Think of valuing a wine cellar. The bottles on the rack carry part of the cellar’s upkeep in their value, so selling bottles shifts that upkeep into this year’s books. Warn the owner before the accounts show a dip.",
+          ],
+          example: {
+            kind: "faded",
+            text: "A valve plant has €2.4 million of fixed production overhead a year and a normal volume of 120,000 valves, so each valve absorbs €20 of overhead into the stock value. This year a Lean project cuts finished goods and work in progress by the equivalent of 15,000 valves: the plant makes 105,000 and sells 120,000. Cash improves by the stock released, but the plant manager is surprised that reported profit fell.",
+            ask: "How much overhead hits this year’s P&L beyond what was spent, and what would a value stream view show?",
+            reveal: "Cost of sales carries €2.4 million of overhead, the 120,000 valves at €20. Of that, €300,000 is old overhead that came out of stock; this year’s own €2.4 million was absorbed into only 105,000 valves, €2.1 million, and the €300,000 left over is charged as an unfavourable volume variance.\n\nSo the P&L carries €2.7 million of overhead against €2.4 million spent: €300,000 more, exactly the old overhead the stock carried out. In the controller’s report it shows as the volume variance line; the two match here because sales equal normal volume. Spending did not rise; the accounts moved old overhead into this year. A value stream P&L charges this year’s actual costs, so it shows the real picture: same costs, same sales, less stock. Warn the board before the results come out, not after.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A valve plant has €2.4 million of fixed production overhead a year and a normal volume of 120,000 valves, so each valve absorbs €20 of overhead into the stock value. This year a Lean project cuts finished goods and work in progress by the equivalent of 15,000 valves: the plant makes 105,000 and sells 120,000. Cash improves by the stock released, but the plant manager is surprised that reported profit fell.",
-        ask: "How much overhead hits this year’s P&L beyond what was spent, and what would a value stream view show?",
-        reveal: "Sales at standard cost carry the usual 120,000 × €20 = €2.4 million of overhead; 15,000 × €20 = €300,000 of it came out of stock, overhead spent in earlier years. This year’s own €2.4 million went into only 105,000 valves, €2.1 million; the €300,000 left over is charged as an unfavourable volume variance: (105,000 − 120,000) × €20 = −€300,000.\n\nSo the P&L carries €2.7 million of overhead against €2.4 million spent: €300,000 more, exactly the old overhead the stock carried out. In the controller’s report it shows as the volume variance line; the two match here because sales equal normal volume. Spending did not rise; the accounts moved old overhead into this year. A value stream P&L charges this year’s actual costs, so it shows the real picture: same costs, same sales, less stock. Warn the board before the results come out, not after.",
-      },
       said: "What controllers say: “Your stock cut is real cash. It also takes three hundred thousand out of this year’s profit. Let’s tell the board now.”",
       recall: [
         {
-          q: "Fixed production overhead is €1.5 million a year at a normal volume of 50,000 units. A Lean project takes 4,000 units out of stock this year, so the plant produces 4,000 fewer than it sells. What happens to this year’s profit?",
+          q: "Fixed production overhead is €1.5 million a year at a normal volume of 50,000 units. This year the plant produces 4,000 units more than it sells. Under absorption costing, what happens to this year’s profit?",
           options: [
-            "It rises, as less stock means lower holding costs and less capital tied up",
-            "It drops, as overhead parked in stock earlier now reaches this year’s books",
-            "It stays the same, as the fixed overhead is the same whatever is produced",
-            "It rises, as the project made the plant more efficient at making parts",
+            "It rises, as part of this year’s overhead is parked in the extra stock",
+            "It drops, as the extra stock needs more storage and handling",
+            "It stays the same, as fixed overhead is the same whatever is produced",
+            "It drops, as the extra units are written off at year end",
           ],
-          answer: "It drops, as overhead parked in stock earlier now reaches this year’s books",
-          why: "Under absorption costing every unit carries €30 of overhead. Units from stock release that overhead into this year’s costs, about €120,000 more, although nothing got worse on the shop floor.",
+          answer: "It rises, as part of this year’s overhead is parked in the extra stock",
+          why: "Every unit carries about €30 of overhead into stock, so the 4,000 extra units park about €120,000 of this year’s overhead on the balance sheet. Profit looks better, although cash gets worse.",
         },
         {
-          q: "A value stream costs €180,000 a week and ships 4,500 units a week. After a flow improvement it ships 5,000 units with the same costs. What is the new average cost per unit, in euros?",
-          number: 36,
-          tolerance: 0.1,
-          unit: "€",
-          hint: "Average cost per unit is the value stream’s weekly costs divided by the units it ships.",
-          why: "€180,000 / 5,000 = €36 per unit; it was €40.",
+          q: "A value stream ships more units a week with the same costs. What happens to the average cost per unit?",
+          options: [
+            "It stays the same, as the costs of the stream did not change",
+            "It rises, as shipping more needs more people",
+            "It cannot be known without a standard cost price",
+            "It falls, as the same costs are spread over more units",
+          ],
+          answer: "It falls, as the same costs are spread over more units",
+          why: "Average cost per unit = value stream costs divided by units shipped. With the same costs, more units shipped means a lower average, for example €40 falling to €36 when 4,500 becomes 5,000 units a week at €180,000.",
         },
         {
-          q: "A Lean accountant looks at a plant that measures its performance with standard costs. Why does he criticise overhead absorption in those standard costs?",
+          q: "A Lean accountant looks at a plant that measures its performance with standard costs. Why does the accountant criticise overhead absorption in those standard costs?",
           options: [
             "It ignores material, which is most of the cost",
-            "It rewards building stock, which parks overhead",
             "It no longer allows overhead in the annual accounts under IFRS",
+            "It rewards building stock, which parks overhead",
             "It lowers the reported profit whenever stock is built",
           ],
           answer: "It rewards building stock, which parks overhead",
@@ -2994,13 +3317,50 @@ export default {
         {
           q: "A Lean team wants to know whether its work pays off and compares a weekly box score with the standard cost report. What does the box score show that the report does not?",
           options: [
-            "Operational, capacity and financial measures on one page",
             "The standard cost price of the individual part numbers in the ERP",
+            "Operational, capacity and financial measures on one page",
             "The variances of the machines against their yearly budget",
             "The overhead rate for next year’s budget",
           ],
           answer: "Operational, capacity and financial measures on one page",
           why: "The box score puts flow, freed capacity and money side by side for the value stream, so Lean gains are visible each week.",
+        },
+        {
+          q: "Which of these fit value stream costing? Select all that apply.",
+          kind: "all",
+          options: [
+            "A standard cost price per part number",
+            "Costs collected per week for the whole stream",
+            "Overhead absorbed into the stock value at normal volume",
+            "As few allocations as possible",
+            "Average cost per unit shipped",
+            "A volume variance against normal capacity",
+          ],
+          answers: [
+            "Costs collected per week for the whole stream",
+            "As few allocations as possible",
+            "Average cost per unit shipped",
+          ],
+          why: "Value stream costing collects the stream’s own costs per week, with few allocations, and divides by units shipped. Standard costs, absorption and volume variances belong to the other view.",
+        },
+        {
+          q: "Match each term to its meaning.",
+          kind: "match",
+          pairs: [
+            [
+              "Overhead absorption",
+              "Fixed overhead goes into the stock value",
+            ],
+            [
+              "Volume variance",
+              "The gap between actual and normal production volume, priced",
+            ],
+            [
+              "Box score",
+              "One weekly page with operational, capacity and financial measures",
+            ],
+          ],
+          why: "Absorption puts overhead into stock, the volume variance reports the gap with normal volume, and the box score is the weekly page of the value stream.",
         },
       ],
       situation: {
@@ -3043,50 +3403,117 @@ export default {
       title: "Savings a controller signs",
       pre: [
         {
-          q: "Scrap per part fell after your project, but total scrap cost rose because volume grew by 20%. Did the project save money?",
+          q: "Your project saves operator time. At which hourly rate should that saving be valued?",
           options: [
-            "No: total scrap cost went up, so there is no saving",
-            "Not until the scrap cost per part fell by more than 20%",
-            "That can’t be known until next year’s budget is set",
-            "Yes: lower scrap rate times actual volume",
+            "Your own, better estimate of what an hour costs",
+            "The controller’s rate, with the premiums the accounts use",
+            "The average hourly wage paid by other plants",
+            "The lowest hourly wage paid in the plant",
           ],
-          answer: "Yes: lower scrap rate times actual volume",
-          why: "Without the project, scrap at the old rate on the higher volume would have cost more. The difference in rate, times actual volume, is the saving.",
+          answer: "The controller’s rate, with the premiums the accounts use",
+          why: "The saving must be checkable in the controller’s own accounts, so it is valued at the rates those accounts use.",
         },
       ],
-      teach: [
-        "The Land module sorts savings into hard and soft; the Close module covers the baseline, annualising and net benefit. This lesson adds the cost engineer’s part: turning an operational change into the controller’s own accounts, rates and volumes, so she can sign it.\n\nThe tool is a savings bridge: KPI change → physical change → cost line → rate → euros. Every link must be checkable by someone else.",
-        "An example of a savings bridge: scrap from 4% to 2.5% of 280,000 castings → 4,200 fewer scrapped castings → aluminium, energy and die wear → €6.10 of variable cost each → €25,620 a year.\n\nUse the controller’s rates, not your own: her standard costs, her split between fixed and variable, her hourly wage with premiums. If you disagree with a rate, raise it, but don’t quietly use a better one.",
-        "Separate your effect from price and volume. Actual costs move for many reasons: more orders, a higher energy price, a cheaper steel contract. Measure the saving as (old rate − new rate) × actual volume × current price.\n\nA material price drop is a price variance that belongs to purchasing; a volume rise belongs to sales. Claiming them makes the whole savings register suspect: the list of all projects’ savings that finance keeps.",
-        "The strongest proof is a budget take-down: the controller lowers next year’s budget for that cost line, or the headcount, by the saving, and the plant manager signs. A saving that nobody will take out of the budget is not believed.\n\nKeep stock out of the P&L savings: a cash release goes into the working-capital report. And watch double counting: two projects claiming the same overtime or the same scrap.",
-        "What you see: a savings register with a status per line, such as idea, validated by finance, in the budget, realised, and a check every quarter.\n\nExperts argue whether savings count against last year’s actuals or against the budget; agree it per company and stick to it. Consultants like gross numbers, controllers net ones (see the Close module). A sharp question: “Which account, which rate, which volume, and will you take it out of next year’s budget?”",
+      parts: [
+        {
+          id: "bridge",
+          title: "The savings bridge and its rates",
+          teach: [
+            "Savings are hard (money leaves the books) or soft (freed time), and a baseline and annualising turn them into a yearly net figure. This lesson adds the cost engineer’s part: turning an operational change into the controller’s own accounts, rates and volumes, so the controller can sign it.\n\nThe tool is a savings bridge: KPI change → physical change → cost line → rate → euros. Every link must be checkable by someone else.",
+            "An example of a savings bridge: scrap from 4% to 2.5% of 280,000 castings → 4,200 fewer scrapped castings → aluminium, energy and die wear → €6.10 of variable cost each → €25,620 a year.\n\nUse the controller’s rates, not your own: the standard costs, the split between fixed and variable and the hourly wage with premiums, as the controller uses them. If you disagree with a rate, raise it, but don’t quietly use a better one.",
+          ],
+          why: [
+            "A saving only convinces when each link from the KPI to the euros can be checked by someone else. The bridge makes the chain visible, so nothing is taken on trust.",
+            "The accounts use the controller’s rates and splits, so a saving in other rates cannot be found in them. A better rate used quietly makes the whole claim doubtful.",
+          ],
+          simpler: [
+            "Think of a relay of runners handing over a baton. A saving only counts if the baton passes cleanly through every runner, from the change on the work floor to the euros in the books.",
+            "Think of exchanging money abroad. You must use the bank’s rate of the day, not the rate you hoped for, or the numbers will not match the statement.",
+          ],
+          ask: [
+            "r5",
+          ],
+        },
+        {
+          id: "price",
+          title: "Separate your effect from price",
+          teach: [
+            "Separate your effect from price and volume. Actual costs move for many reasons: more orders, a higher energy price, a cheaper steel contract. Measure the saving as the change in rate times actual volume times current price.\n\nA material price drop is a price variance that belongs to purchasing; a volume rise belongs to sales. Claiming them makes the whole savings register suspect: the list of all projects’ savings that finance keeps.",
+          ],
+          why: [
+            "Costs move for many reasons, so only the part caused by your change counts. Valuing the rate change at actual volume and today’s price leaves price and volume effects to purchasing and sales.",
+          ],
+          simpler: [
+            "Think of a market gardener whose water bill falls because it rained, not because the new tap saves water. Only the part you caused counts as your saving.",
+          ],
+          ask: [
+            "r0",
+            "r2",
+          ],
+        },
+        {
+          id: "proof",
+          title: "Proof: the budget take-down",
+          teach: [
+            "The strongest proof is a budget take-down: the controller lowers next year’s budget for that cost line, or the headcount, by the saving, and the plant manager signs. A saving that nobody will take out of the budget is not believed.\n\nKeep stock out of the P&L savings: a cash release goes into the working-capital report. And watch double counting: two projects claiming the same overtime or the same scrap.",
+          ],
+          why: [
+            "A saving that is taken out of the budget shows up in the numbers the plant is judged on. Counting stock cash or shared overtime twice only inflates the total.",
+          ],
+          simpler: [
+            "Think of a student who says they will save on commuting. The claim is believed when the monthly transport allowance is actually lowered.",
+          ],
+          ask: [
+            "r1",
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: the savings register",
+          teach: [
+            "What you see: a savings register with a status per line, such as idea, validated by finance, in the budget, realised, and a check every quarter.\n\nExperts argue whether savings count against last year’s actuals or against the budget; agree it per company and stick to it. Consultants like gross numbers, controllers net ones, after the cost of getting the saving. A sharp question: “Which account, which rate, which volume, and will you take it out of next year’s budget?”",
+          ],
+          why: [
+            "A register with statuses shows how far each saving is from the accounts. Agreeing the baseline and the net view early avoids arguments about what counts.",
+          ],
+          simpler: [
+            "Think of the scoreboard of a match where each point is marked as scored, checked by the referee or only claimed. Only checked points count in the final table.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Back at the die-casting plant a year later. Scrap fell from 4% to 2.5%. Meanwhile volume rose from 250,000 to 280,000 castings, and the aluminium price fell, so aluminium per casting dropped from €4.00 to €3.60; energy and die wear stayed at €1.50 and €1.00. The plant manager wants to report the drop in total scrap cost; the purchasing manager says part of any drop is the cheaper aluminium.",
+            ask: "What saving can the controller sign, and how does it compare with the drop in total scrap cost?",
+            reveal: "At actual volume the old rate would have scrapped 11,200 castings; the new rate scraps 7,000: 4,200 fewer. At today’s variable cost of €6.10 a casting (aluminium €3.60, energy €1.50, die wear €1.00), that is €25,620 a year.\n\nTotal scrap cost fell less, from €65,000 to €42,700, a drop of €22,300, because volume grew. The cheaper aluminium is purchasing’s price variance; valuing at today’s price leaves it out of your figure. So the project saving is €25,620. Put the bridge on one page and let the controller check each link.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Back at the die-casting plant a year later. Scrap fell from 4% to 2.5%. Meanwhile volume rose from 250,000 to 280,000 castings, and the aluminium price fell, so aluminium per casting dropped from €4.00 to €3.60; energy and die wear stayed at €1.50 and €1.00. The plant manager wants to report the drop in total scrap cost; the purchasing manager says part of any drop is his cheaper aluminium.",
-        ask: "What saving can the controller sign, and how does it compare with the drop in total scrap cost?",
-        reveal: "At actual volume the old rate would have scrapped 4% of 280,000 = 11,200 castings; the new rate scraps 7,000: 4,200 fewer. At today’s variable cost, 3.60 + 1.50 + 1.00 = €6.10, that is €25,620 a year.\n\nTotal scrap cost fell less, from €65,000 to €42,700, a drop of €22,300, because volume grew. The cheaper aluminium is purchasing’s price variance; valuing at today’s price leaves it out of your figure. So the project saving is €25,620. Put the bridge on one page and let the controller check each link.",
-      },
       said: "What engineers say: “Scrap rate times actual volume times today’s price. Purchasing keeps the aluminium price, sales keeps the volume, we keep the rate.”",
       recall: [
         {
-          q: "Energy use fell from 0.80 to 0.65 kWh per part. Actual volume this year is 400,000 parts and the contract price is €0.20 per kWh. What is the yearly energy saving, in euros?",
-          number: 12000,
-          tolerance: 5,
-          unit: "€/year",
-          hint: "Saving per part in kWh, times the actual volume, times the price you pay now.",
-          why: "0.15 kWh × 400,000 = 60,000 kWh; × €0.20 = €12,000 a year.",
+          q: "Energy use per part fell from 0.80 to 0.65 kWh. This year’s actual volume is 400,000 parts and the contract price is €0.20 per kWh. How do you value the yearly energy saving?",
+          options: [
+            "The kWh saved per part, times last year’s volume, times the old price",
+            "Last year’s total energy bill minus this year’s total energy bill",
+            "The kWh saved per part, times the budgeted volume, times the cheapest price",
+            "The kWh saved per part, times actual volume, times today’s price",
+          ],
+          answer: "The kWh saved per part, times actual volume, times today’s price",
+          why: "The change in rate, 0.15 kWh a part, times actual volume and today’s price gives about €12,000 a year. Last year’s bill also contains volume and price effects.",
         },
         {
           q: "Project A claims €40,000 a year, including €15,000 of Saturday overtime that stopped. Project B claims €25,000, including the same €15,000. How do you handle the claims when you add them up?",
           options: [
+            "Count the shared €15,000 once, so the total is below the claims added up",
             "Add both claims in full, as the projects did their own work",
             "Drop project B, as project A claimed the overtime first",
             "Average the two claims, as nobody can tell which project saved it",
-            "Count the shared €15,000 once, so the total is below the sum of the claims",
           ],
-          answer: "Count the shared €15,000 once, so the total is below the sum of the claims",
-          why: "A euro of overtime can only be saved once. €40,000 + €25,000 − €15,000 = €50,000 combined. Two projects claiming the same cost makes the total look bigger than it is.",
+          answer: "Count the shared €15,000 once, so the total is below the claims added up",
+          why: "A euro of overtime can only be saved once. The shared €15,000 counts once, so claims of €40,000 and €25,000 give €50,000 combined.",
         },
         {
           q: "During your scrap project the material price falls by 8%. How do you treat that in your saving?",
@@ -3094,7 +3521,7 @@ export default {
             "Add it to your saving, since total costs fell",
             "Leave it out: it is a price variance for purchasing",
             "Subtract it from your saving to be on the safe side",
-            "Split it 50/50 between your project and purchasing",
+            "Split it between your project and purchasing",
           ],
           answer: "Leave it out: it is a price variance for purchasing",
           why: "You value your rate change at today’s price; the price move itself is purchasing’s result.",
@@ -3110,13 +3537,43 @@ export default {
           answer: "The plant manager agrees to take it out of next year’s budget",
           why: "A budget take-down puts the saving into the numbers the plant is judged on; nothing else shows the same confidence.",
         },
+        {
+          q: "Which of these are mistakes in a savings claim? Select all that apply.",
+          kind: "all",
+          options: [
+            "Valuing the saving at the controller’s own rates",
+            "Claiming a material price drop as your saving",
+            "Letting the plant manager sign a budget take-down",
+            "Counting the same overtime in two projects",
+            "Booking a stock cash release as a P&L saving",
+            "Checking the register lines quarterly",
+          ],
+          answers: [
+            "Claiming a material price drop as your saving",
+            "Counting the same overtime in two projects",
+            "Booking a stock cash release as a P&L saving",
+          ],
+          why: "A price drop that purchasing owns, the same overtime counted twice and stock cash booked as P&L saving all inflate the claim. The other three are good habits.",
+        },
+        {
+          q: "Put the links of a savings bridge in order, from the operational change to the saving.",
+          kind: "order",
+          items: [
+            "The KPI changes, such as the scrap rate",
+            "The physical change, such as fewer scrapped castings",
+            "The cost line that moves, such as aluminium",
+            "The controller’s rate for that cost line",
+            "The saving in euros a year",
+          ],
+          why: "The bridge runs from the KPI to the physical change, the cost line and the rate, and ends in euros, so every link can be checked.",
+        },
       ],
       situation: {
-        scene: "You’re three months into a Lean programme at a plant that makes truck axles. The steering group wants a savings figure for the group. Your team’s spreadsheet says €1.4 million; the controller says she can sign about €600,000 and doesn’t trust the rest.",
+        scene: "You’re three months into a Lean programme at a plant that makes truck axles. The steering group wants a savings figure for the group. Your team’s spreadsheet says €1.4 million; the controller says about €600,000 can be signed off and the rest can’t be trusted.",
         ask: "How do you get to a figure both sides can defend?",
-        model: "Sit down with the controller line by line. For each saving, a savings bridge: which KPI, which physical change, which cost line, her rate and the actual volume. Take out price and volume effects, double counts and the stock cash, which goes to the working-capital report. What remains hard goes in the register as validated; freed capacity goes on a separate line with a plan. Then ask the plant manager which lines he will take out of next year’s budget.",
+        model: "Sit down with the controller line by line. For each saving, a savings bridge: which KPI, which physical change, which cost line, the controller’s rate and the actual volume. Take out price and volume effects, double counts and the stock cash, which goes to the working-capital report. What remains hard goes in the register as validated; freed capacity goes on a separate line with a plan. Then ask the plant manager which lines the plant manager will take out of next year’s budget.",
         rubric: [
-          "Works line by line with the controller, using her rates and actual volumes",
+          "Works line by line with the controller, using the controller’s rates and actual volumes",
           "Removes price, volume, double counts and stock cash from the P&L savings",
           "Asks for a budget take-down on the validated lines",
         ],

@@ -358,7 +358,7 @@ export default {
       id: "b33",
       topic: "lean",
       level: 1,
-      source: { lesson: "eng.cost.inventory", quote: "Voorraad en doorlooptijd hangen samen via de wet van Little (zie de module Capaciteit en flow): minder onderhanden werk betekent een kortere doorlooptijd bij dezelfde output." },
+      source: { lesson: "eng.cost.inventory", quote: "Minder onderhanden werk betekent dus een kortere doorlooptijd bij dezelfde output." },
       kind: "best",
       q: "Orders bij een bewerkingscel wachten drie weken, vooral omdat stuks voor elke machine in de rij staan. De leiding wil sneller leveren zonder extra machines of overwerk. Welke hefboom past het beste?",
       options: ["Het onderhanden werk verlagen, met kleinere series en een lager vrijgavetempo, zodat stuks minder wachten","De oudste orders voor in elke rij zetten, zodat de achterstallige orders als eerste worden bediend","Gereed-productvoorraad opbouwen, zodat klanten uit de schappen worden bediend in plaats van rechtstreeks door de cel","De veiligheidsvoorraad grondstof verhogen, zodat geen enkele machine zonder materiaal komt te staan"],

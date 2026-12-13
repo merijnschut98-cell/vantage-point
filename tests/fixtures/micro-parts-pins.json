@@ -4270,6 +4270,33 @@
       "bias",
       "delay",
       "practice"
+    ],
+    "eng.cost.inventory": [
+      "stock",
+      "holding",
+      "effects",
+      "days",
+      "practice"
+    ],
+    "eng.cost.waste": [
+      "quality",
+      "scrap",
+      "rework",
+      "cashwaste",
+      "practice"
+    ],
+    "eng.cost.vsc": [
+      "abs",
+      "why",
+      "vsc",
+      "box",
+      "practice"
+    ],
+    "eng.cost.savings": [
+      "bridge",
+      "price",
+      "proof",
+      "practice"
     ]
   }
 }
