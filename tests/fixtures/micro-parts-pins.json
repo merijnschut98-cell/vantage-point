@@ -3974,6 +3974,34 @@
       "business",
       "capex",
       "benchmarks"
+    ],
+    "eng.reliability.mechanisms": [
+      "three",
+      "load",
+      "fatigue",
+      "wear",
+      "case"
+    ],
+    "eng.reliability.weibull": [
+      "data",
+      "eta",
+      "shape",
+      "trust",
+      "case"
+    ],
+    "eng.reliability.rca": [
+      "triggers",
+      "evidence",
+      "read",
+      "levels",
+      "case"
+    ],
+    "eng.reliability.lifedata": [
+      "plot",
+      "blife",
+      "interval",
+      "system",
+      "case"
     ]
   }
 }

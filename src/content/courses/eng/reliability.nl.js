@@ -9,49 +9,163 @@ export default {
       pre: [
         {
           q: 'Een pompas brak na twee jaar normaal draaien. Het breukvlak toont een gladde strook met gebogen lijnen, als rimpels op een strand, en aan één rand een kleine ruwe zone. Wat is er gebeurd?',
-          options: ['Eén plotselinge overbelasting, zoals een blokkade in de pomp', 'Een scheur groeide door tot de as brak', 'Roest heeft de as in twee jaar langzaam van buitenaf weggevreten', 'Het materiaal van de as was te zacht gekozen'],
+          options: [
+            'Eén plotselinge overbelasting, zoals een blokkade in de pomp',
+            'Een scheur groeide door tot de as brak',
+            'Roest heeft de as in twee jaar langzaam van buitenaf weggevreten',
+            'Het materiaal van de as was te zacht gekozen',
+          ],
           answer: 'Een scheur groeide door tot de as brak',
           why: 'Dat is vermoeiing: een scheur die bij elke belastingswissel groeit, laat gebogen lijnen achter op het gladde deel; de kleine ruwe zone is waar het laatste stuk staal in één keer scheurde.',
         },
       ],
-      teach: [
-        'Drie woorden lopen vaak door elkaar. De faalwijze (failure mode) is wat je ziet falen: “het lager loopt vast”. Het faalmechanisme (failure mechanism) is het fysieke proces erachter: vermoeiing, slijtage, corrosie, overbelasting of veroudering. De grondoorzaak (root cause) is waarom dat proces begon: te weinig vet, een scheve as.\n\nReliability engineers willen alle drie weten, want de juiste taak hangt af van het mechanisme. Een groeiende scheur of slijtage kun je meten; een plotselinge overbelasting zie je niet aankomen.',
-        'Een handig beeld: een onderdeel faalt als de belasting hoger is dan de sterkte. Overbelasting (overload) is één belasting ver boven normaal, zoals een blokkade, een kortsluiting of blikseminslag. Die kan op elke leeftijd toeslaan en lijkt daardoor willekeurig.\n\nBij degradatie daalt de sterkte in de loop van de tijd door vermoeiing, slijtage, corrosie of veroudering, tot een normale belasting genoeg is. Degradatie geeft meestal een waarschuwing en hangt af van de leeftijd; daarom werken conditiebewaking en gepland vervangen daar.',
-        'Vermoeiing (fatigue) is scheurvorming door herhaalde belasting. Een scheur begint bij een spanningsconcentratie: een scherpe hoek, een spiebaan (de gleuf die een wiel op de as vastzet) of een kras, en groeit bij elke wisseling. Een as op 1.500 toeren krijgt 2,16 miljoen wisselingen per etmaal.\n\nOok wentellagers bezwijken onder het oppervlak door vermoeiing: er breken schilfers uit (spalling). De levensduur daalt met de derde macht van de belasting bij kogellagers, met de macht 10/3 bij rollagers (ISO 281): bij dubbele belasting haalt een kogellager nog maar een achtste daarvan.',
-        'Slijtage is materiaal dat wegslijt door wrijving: door harde deeltjes in de olie, of metaal op metaal als de smeerfilm breekt. Corrosie is chemische aantasting, zoals roest, en gaat sneller met vocht, zout en chemicaliën; putcorrosie (pitting) kan zich onder verf verstoppen.\n\nBeide gaan geleidelijk en zijn te meten: wanddikte, deeltjes in de olie, spelingen. Daarmee zijn ze goede kandidaten voor een inspectie- of conditietaak, zolang iemand iets doet met de meting.',
-        'Elektrische installaties falen vooral door isolatieveroudering (insulation ageing): het papier in een transformator of het kunststof van een kabel verliest langzaam sterkte door warmte, vocht en elektrische belasting. Bij transformatorpapier verdubbelt de verouderingssnelheid ruwweg per 6 °C dat het heetste punt boven 98 °C komt (IEC 60076-7, de belastingsgids).\n\nVeel netbeheerders zien dat moffen (joints, de verbindingen tussen twee kabelstukken) en eindsluitingen meer storingen geven dan de kabel zelf. De vraag na elke storing: “Wat was het mechanisme, en waarom was de belasting deze keer hoger dan de sterkte?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie woorden',
+          teach: [
+            'Drie woorden lopen vaak door elkaar. De faalwijze (failure mode) is wat je ziet falen: “het lager loopt vast”. Het faalmechanisme (failure mechanism) is het fysieke proces erachter: vermoeiing, slijtage, corrosie, overbelasting of veroudering. De grondoorzaak (root cause) is waarom dat proces begon: te weinig vet, een scheve as.\n\nDe juiste onderhoudstaak hangt af van het mechanisme. Een groeiende scheur of slijtage kun je meten; een plotselinge overbelasting zie je niet aankomen.',
+          ],
+          why: [
+            'Het zichtbare falen is alleen het eindpunt van een proces dat eerder begon. Wie alleen de faalwijze kent, weet niet of er een waarschuwing bestond en kiest de taak op de gok.',
+          ],
+          simpler: [
+            'Denk aan een druipende kraan. Dat druipen is wat je ziet. Dat de rubber ring is verhard, is het proces erachter, en dat het kalkwater al jaren door de leiding stroomt, is de reden dat het begon. Pas als je die lagen uit elkaar houdt, weet je of een nieuwe ring genoeg is.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'load',
+          title: 'Belasting tegen sterkte',
+          teach: [
+            'Een handig beeld: een onderdeel faalt als de belasting hoger is dan de sterkte. Overbelasting (overload) is één belasting ver boven normaal, zoals een blokkade, een kortsluiting of blikseminslag. Die kan op elke leeftijd toeslaan en lijkt daardoor willekeurig.\n\nBij degradatie daalt de sterkte in de loop van de tijd door vermoeiing, slijtage, corrosie of veroudering, tot een normale belasting genoeg is. Degradatie geeft meestal een waarschuwing en hangt af van de leeftijd; daarom werken conditiebewaking en gepland vervangen daar.',
+          ],
+          why: [
+            'Een onderdeel breekt pas als de belasting de sterkte haalt. Dat kan door een piek in de belasting, of doordat de sterkte langzaam wegzakt. Alleen dat tweede proces is op tijd te volgen.',
+          ],
+          simpler: [
+            'Denk aan het touw van een schommel. Een enorme ruk kan het touw op elk moment doen knappen, hoe nieuw het ook is. Maar een touw dat jarenlang in weer en wind heeft gehangen, rafelt en wordt zwakker, en dat zie je aankomen als je ernaar kijkt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fatigue',
+          title: 'Vermoeiing en lagers',
+          teach: [
+            'Vermoeiing (fatigue) is scheurvorming door herhaalde belasting. Een scheur begint bij een spanningsconcentratie: een scherpe hoek, een spiebaan (de gleuf die een wiel op de as vastzet) of een kras, en groeit bij elke wisseling. Een as op 1.500 toeren krijgt meer dan twee miljoen wisselingen per etmaal.\n\nOok wentellagers bezwijken onder het oppervlak door vermoeiing: er breken schilfers uit (spalling). De levensduur daalt veel sneller dan de belasting stijgt (ISO 281): bij dubbele belasting haalt een kogellager nog maar een achtste van de levensduur.',
+          ],
+          why: [
+            'Op een scherpe plek concentreert zich de spanning, en bij elke wisseling geeft het staal daar een klein beetje op. Dat stukje scheur groeit steeds, tot het overgebleven staal de belasting niet meer houdt.',
+          ],
+          simpler: [
+            'Buig een paperclip voorzichtig en hij veert terug. Blijf je hem heen en weer buigen, dan wordt de knik warm en breekt hij op dat punt, terwijl je nooit hard trok. Zo groeit een scheur op een scherpe plek.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wear',
+          title: 'Slijtage, corrosie en isolatie',
+          teach: [
+            'Slijtage is materiaal dat wegslijt door wrijving: door harde deeltjes in de olie, of metaal op metaal als de smeerfilm breekt. Corrosie is chemische aantasting, zoals roest, en gaat sneller met vocht, zout en chemicaliën; putcorrosie (pitting) kan zich onder verf verstoppen.\n\nBeide gaan geleidelijk en zijn te meten: wanddikte, deeltjes in de olie, spelingen. Daarmee zijn ze goede kandidaten voor een inspectie- of conditietaak, zolang iemand iets doet met de meting.',
+            'Elektrische installaties falen vooral door isolatieveroudering (insulation ageing): het papier in een transformator of het kunststof van een kabel verliest langzaam sterkte door warmte, vocht en elektrische belasting. Bij normaal transformatorpapier verdubbelt de verouderingssnelheid ruwweg per 6 °C dat het heetste punt boven 98 °C komt (IEC 60076-7, de belastingsgids).\n\nNetbeheerders zien vaak dat moffen (joints, de verbindingen tussen twee kabelstukken) en eindsluitingen meer storingen geven dan de kabel zelf. De vraag na elke storing: “Wat was het mechanisme, en waarom was de belasting deze keer hoger dan de sterkte?”',
+          ],
+          why: [
+            'Wrijving en chemische aantasting nemen steeds een klein beetje materiaal weg. Dat verlies stapelt zich op en gaat stap voor stap, dus je kunt het meten voordat het onderdeel faalt.',
+            'Warmte versnelt de chemische afbraak van het papier. Brozer papier houdt een elektrische belasting minder goed tegen, tot een gewone belasting genoeg is voor een doorslag.',
+          ],
+          simpler: [
+            'Denk aan de zolen van wandelschoenen. Elke wandeling slijt er een laagje af en je ziet het profiel langzaam vlakker worden. Strooizout vreet bovendien aan het leer. Door af en toe te kijken weet je wanneer het tijd wordt voor nieuwe.',
+            'Een krant die in de zon op de vensterbank ligt, wordt geel en bros, en op een warme plek gaat dat sneller. Op een gegeven moment scheurt het papier bij de lichtste aanraking. Zo verliest isolatiepapier sterkte, en hitte versnelt dat.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'Lagers openzagen',
+          example: {
+            kind: 'worked',
+            text: 'Een chemische fabriek had in een jaar zes uitgevallen pomplagers. De reliability engineer zaagde de oude lagers open in plaats van ze weg te gooien.\n\nVier toonden spalling in een baan aan één kant van de buitenring: vermoeiing door extra belasting door uitlijnfouten, waarbij de as van motor en pomp niet in één lijn liggen. Een lasermeting op de andere pompen vond afwijkingen die de lagerbelasting met zo’n 25% verhoogden; bij kogellagers kost dat ongeveer de helft van de levensduur.\n\nTwee toonden bruine, uitgesmeerde loopbanen: de smeerfilm was gebroken door te weinig vet. Twee mechanismen, twee oplossingen: laseruitlijnen na elke motorwissel, en een smeerronde met de juiste hoeveelheid per lager. Het jaar daarna viel er één lager uit.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een chemische fabriek had in een jaar zes uitgevallen pomplagers. De reliability engineer zaagde de oude lagers open in plaats van ze weg te gooien.\n\nVier toonden spalling in een baan aan één kant van de buitenring: vermoeiing door extra belasting door uitlijnfouten, waarbij de as van motor en pomp niet in één lijn liggen. Een lasermeting op de andere pompen vond afwijkingen die de lagerbelasting met zo’n 25% verhoogden; bij deze kogellagers gaat de levensduur met de derde macht van de belasting, dus (1 ÷ 1,25)³ = 0,51, ongeveer de helft van de normale levensduur.\n\nTwee toonden bruine, uitgesmeerde loopbanen: de smeerfilm was gebroken door te weinig vet. Twee mechanismen, twee oplossingen: laseruitlijnen na elke motorwissel, en een smeerronde met de juiste hoeveelheid per lager. Het jaar daarna viel er één lager uit.',
-      },
       said: 'Wat engineers zeggen: “Zeg niet dat het lager kapot is. Zeg hoe: spalling, uitsmeren of roest?”',
       recall: [
         {
-          q: 'De levensduur van een kogellager daalt met de derde macht van de belasting. Door een uitlijnfout stijgt de belasting op een lager met 50%. Welk percentage van de oorspronkelijke levensduur blijft over?',
-          number: 29.6,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Deel de oude belasting door de nieuwe, verhef dat tot de derde macht en maak er een percentage van.',
-          why: '(1 ÷ 1,5)³ = 0,667³ = 0,296, dus ongeveer 29,6% van de oorspronkelijke levensduur.',
+          q: 'Door een scheve as staat een kogellager 50% zwaarder belast dan gepland. Wat gebeurt er met de levensduur?',
+          options: [
+            'Evenredig: 50% meer belasting, 50% minder levensduur',
+            'Nauwelijks, zolang de smering in orde is',
+            'Korter, maar pas als het lager er warm van wordt',
+            'Veel sterker dan de belasting: de levensduur volgt de derde macht',
+          ],
+          answer: 'Veel sterker dan de belasting: de levensduur volgt de derde macht',
+          why: 'De levensduur van een kogellager daalt met de derde macht van de belasting. Een kleine extra belasting kost dus een groot deel van de levensduur, en dat maakt een uitlijnfout zo duur.',
         },
         {
           q: 'Welk mechanisme kan op elke leeftijd toeslaan, zonder geleidelijke waarschuwing die je kunt meten?',
-          options: ['Vermoeiingsscheur in een as bij een scherpe hoek', 'Slijtage van een stortgootbekleding door het product', 'Overbelasting door een plotselinge blokkade die de machine stillegt', 'Corrosie van een tankwand in een vochtige ruimte'],
+          options: [
+            'Vermoeiingsscheur in een as bij een scherpe hoek',
+            'Slijtage van een stortgootbekleding door het product',
+            'Overbelasting door een plotselinge blokkade die de machine stillegt',
+            'Corrosie van een tankwand in een vochtige ruimte',
+          ],
           answer: 'Overbelasting door een plotselinge blokkade die de machine stillegt',
           why: 'Overbelasting is één belasting boven de sterkte van het onderdeel; die bouwt niet op in de tijd en lijkt daardoor willekeurig. De andere verzwakken het onderdeel stap voor stap.',
         },
         {
           q: 'Een transformator draait lange tijd met zijn heetste punt 12 °C boven 98 °C. Wat betekent dat voor de papierisolatie?',
-          options: ['Ze veroudert ongeveer even snel als bij 98 °C; de olietemperatuur beslist', 'Ze veroudert ongeveer vier keer zo snel: de snelheid verdubbelt per 6 °C', 'Ze veroudert ongeveer twee keer zo snel: de snelheid verdubbelt per 12 °C', 'Ze veroudert ongeveer twaalf keer zo snel: één stap per graad'],
+          options: [
+            'Het papier veroudert even snel als bij 98 °C; de olietemperatuur beslist',
+            'Ze veroudert ongeveer vier keer zo snel: de snelheid verdubbelt per 6 °C',
+            'Ze veroudert ongeveer twee keer zo snel: de snelheid verdubbelt per 12 °C',
+            'Ze veroudert ongeveer twaalf keer zo snel: één stap per graad',
+          ],
           answer: 'Ze veroudert ongeveer vier keer zo snel: de snelheid verdubbelt per 6 °C',
           why: 'Papierveroudering verdubbelt ruwweg per 6 °C boven 98 °C. Twaalf graden zijn twee stappen van 6 °C, dus de snelheid verdubbelt twee keer: ongeveer vier keer sneller.',
         },
         {
           q: 'Waarom doet het faalmechanisme ertoe als je een onderhoudstaak kiest?',
-          options: ['Of falen waarschuwt en van de leeftijd afhangt', 'Het laat zien wie de storing in de eerste plaats veroorzaakte', 'Het bepaalt of de storing onder garantie valt', 'Het bepaalt hoe snel de storing gerepareerd moet worden'],
+          options: [
+            'Of falen waarschuwt en van de leeftijd afhangt',
+            'Het laat zien wie de storing in de eerste plaats veroorzaakte',
+            'Het bepaalt of de storing onder garantie valt',
+            'Het bepaalt hoe snel de storing gerepareerd moet worden',
+          ],
           answer: 'Of falen waarschuwt en van de leeftijd afhangt',
           why: 'Degradatie is te meten en hangt vaak af van leeftijd; overbelasting zie je niet aankomen. Dat bepaalt de keuze tussen inspecteren, gepland vervangen en herontwerpen.',
+        },
+        {
+          q: 'Een monteur meldt: “Het lager is kapot, nieuw lager erin.” Wat is de beste vervolgvraag?',
+          kind: 'best',
+          options: [
+            'Wat voor schade zie je op het lager, en wat zette dat proces in gang?',
+            'Hoeveel lagers van dit type hebben we nog op voorraad?',
+            'Past een duurder merk lager beter in deze pomp?',
+            'Hoe snel kan de pomp weer draaien?',
+          ],
+          answer: 'Wat voor schade zie je op het lager, en wat zette dat proces in gang?',
+          close: 'Hoeveel lagers van dit type hebben we nog op voorraad?',
+          why: 'Het schadebeeld laat het mechanisme zien en daarmee de oorzaak. Snel vervangen of een duurder lager bestrijdt alleen het symptoom, en de storing komt terug.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk voorbeeld aan het goede woord.',
+          kind: 'match',
+          pairs: [
+            ['Het lager loopt vast', 'Faalwijze'],
+            ['De smeerfilm breekt en metaal slijt metaal', 'Faalmechanisme'],
+            ['Niemand controleert de smeerronde', 'Grondoorzaak'],
+          ],
+          why: 'De faalwijze is wat je ziet falen, het mechanisme is het fysieke proces erachter en de grondoorzaak is waarom dat proces begon.',
+        },
+        {
+          q: 'Welke van deze mechanismen geven meestal een waarschuwing die je kunt meten? Selecteer alles wat past.',
+          kind: 'all',
+          options: ['Slijtage van een tandwiel', 'Blikseminslag op een bovenleiding', 'Corrosie van een leiding', 'Een plotselinge blokkade in een machine'],
+          answers: ['Slijtage van een tandwiel', 'Corrosie van een leiding'],
+          why: 'Slijtage en corrosie nemen stap voor stap materiaal weg, en dat meet je met wanddikte of deeltjes in de olie. Een bliksemslag en een blokkade zijn losse overbelastingen die niets aankondigen.',
         },
       ],
       situation: {
@@ -66,38 +180,119 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden het verschil uit tussen een faalwijze, een faalmechanisme en een grondoorzaak.',
       terms: [
-        { term: 'Faalwijze', def: 'De specifieke gebeurtenis die een functionele storing veroorzaakt, zoals een lager dat vastloopt door gebrek aan vet.' },
-        { term: 'Faalmechanisme', def: 'Het fysieke proces achter een storing: vermoeiing, slijtage, corrosie, overbelasting of veroudering.' },
-        { term: 'Overbelasting', def: 'Eén belasting boven de sterkte van het onderdeel, zoals een blokkade of kortsluiting; kan op elke leeftijd toeslaan.' },
-        { term: 'Vermoeiing', def: 'Scheurvorming door herhaalde belasting, ook ruim onder de belasting die het onderdeel in één keer zou breken: een scheur groeit bij elke wisseling een stukje tot het onderdeel breekt.' },
-        { term: 'Corrosie', def: 'Chemische aantasting van een materiaal, zoals roest; gaat sneller met vocht, zout en chemicaliën.' },
-        { term: 'Isolatieveroudering', def: 'Het langzame sterkteverlies van elektrische isolatie door warmte, vocht en elektrische belasting.' },
+        {
+          term: 'Faalwijze',
+          def: 'De specifieke gebeurtenis die een functionele storing veroorzaakt, zoals een lager dat vastloopt door gebrek aan vet.',
+        },
+        {
+          term: 'Faalmechanisme',
+          def: 'Het fysieke proces achter een storing: vermoeiing, slijtage, corrosie, overbelasting of veroudering.',
+        },
+        {
+          term: 'Overbelasting',
+          def: 'Eén belasting boven de sterkte van het onderdeel, zoals een blokkade of kortsluiting; kan op elke leeftijd toeslaan.',
+        },
+        {
+          term: 'Vermoeiing',
+          def: 'Scheurvorming door herhaalde belasting, ook ruim onder de belasting die het onderdeel in één keer zou breken: een scheur groeit bij elke wisseling een stukje tot het onderdeel breekt.',
+        },
+        {
+          term: 'Corrosie',
+          def: 'Chemische aantasting van een materiaal, zoals roest; gaat sneller met vocht, zout en chemicaliën.',
+        },
+        {
+          term: 'Isolatieveroudering',
+          def: 'Het langzame sterkteverlies van elektrische isolatie door warmte, vocht en elektrische belasting.',
+        },
       ],
     },
     {
       id: 'eng.reliability.weibull',
       gist: 'Een Weibull-fit beschrijft met èta en bèta hoe een onderdeel uitvalt; bèta onder 1, rond 1 of boven 1 vraagt elk een andere strategie.',
-      figure: 'eng.reliability.weibull',
       title: 'Storingsdata en Weibull in gewone taal',
       pre: [
         {
           q: 'De storingsdata van een partij pompafdichtingen (de ringen die voorkomen dat vloeistof langs de as naar buiten lekt) geven een Weibull-vorm (bèta) van 0,7. Bèta onder 1 betekent dat jonge afdichtingen vaker uitvallen dan oude. De chef van de technische dienst (TD, de onderhoudsafdeling) wil alle afdichtingen elke 6 maanden vervangen om storingen te verminderen. Wat gebeurt er?',
-          options: ['Minder storingen, want nieuwe afdichtingen zijn betrouwbaarder dan oude', 'Waarschijnlijk meer storingen, want nieuwe zitten in hun riskantste fase', 'Hetzelfde aantal storingen, want een bèta onder 1 betekent dat de uitval puur toeval is', 'Minder storingen, maar pas als het interval korter is dan 3 maanden'],
+          options: [
+            'Minder storingen, want nieuwe afdichtingen zijn betrouwbaarder dan oude',
+            'Waarschijnlijk meer storingen, want nieuwe zitten in hun riskantste fase',
+            'Hetzelfde aantal storingen, want een bèta onder 1 betekent dat de uitval puur toeval is',
+            'Minder storingen, maar pas als het interval korter is dan 3 maanden',
+          ],
           answer: 'Waarschijnlijk meer storingen, want nieuwe zitten in hun riskantste fase',
           why: 'Bèta onder 1 betekent dat de faalkans, de kans dat een afdichting die nog draait de komende maand uitvalt, daalt met de leeftijd. Elke vervanging zet een afdichting terug in de fase van vroege uitval.',
         },
       ],
-      teach: [
-        'Betrouwbaarheidswerk begint met levensduurdata (time-to-failure data): hoe lang draaide elke unit tot hij uitviel, per faalwijze, de specifieke manier waarop een onderdeel stukgaat? Noteer ook elke suspensie: een unit die om een andere reden is weggehaald of nog draait, zonder storing. Laat je die weg, dan lijkt de levensduur korter dan hij is.\n\nEen Weibull-fit, een curve vernoemd naar de Zweedse ingenieur Waloddi Weibull, maakt van die lijst twee getallen die beschrijven hoe het onderdeel sterft.',
-        'De karakteristieke levensduur, èta, is een leeftijd: op dat moment is 63,2% van de units uitgevallen, welk patroon ook. Èta van 12 maanden op een pompafdichting betekent dat bijna twee op de drie afdichtingen binnen een jaar weg zijn.\n\nDe vormparameter, bèta (β, ook vormfactor genoemd), zegt hoe de faalkans verandert met de leeftijd. De faalkans (failure rate) is de kans dat een unit die nog draait de komende maand of het komende uur uitvalt. Onder 1, rond 1 of boven 1: elk vraagt een andere strategie.',
-        'Bèta onder 1: vroege uitval, ook wel kindersterfte (infant mortality). De faalkans daalt met de leeftijd. Oorzaken: montagefouten, slechte inbedrijfname (de eerste opstart en controles), productiefouten en schade door onderhoud zelf. Oplossing: beter monteren, uitlijnen (assen in één lijn), smeren en opstarten; vervangen op een vast interval maakt het erger.\n\nBèta rond 1: willekeurige uitval. Een oud onderdeel valt net zo snel uit als een nieuw, dus een vast interval levert niets op. Opties: conditiebewaking (trillingen of olie volgen om uitval aan te zien komen), herontwerp, of doordraaien tot storing.',
-        'Bèta boven 1: slijtage. Storingen clusteren rond een leeftijd, dus gepland vervangen kan werken, maar alleen als het cluster smal is. Slijtage en vermoeiing (scheurtjes door herhaalde belasting) geven vaak een bèta van ongeveer 2 tot 4 (een vuistregel uit de praktijk; vermoeiing van kogellagers zit vaak dichter bij 1,5).\n\nDe klassieke luchtvaartstudie van Nowlan en Heap (United Airlines-data, 1978) vond maar bij zo’n 11% van de onderdelen een duidelijk leeftijdspatroon. Neem dat getal niet over voor jouw fabriek; neem de les mee: slijtage is zeldzamer dan mensen denken.',
-        'Wat je in de praktijk tegenkomt: een fit op vier storingen, of één fit op alle storingen van een tandwielkast. Onder grofweg 5 tot 10 storingen per faalwijze is bèta erg onzeker, en analisten zijn het niet eens over hoeveel data genoeg is.\n\nFaalwijzen mengen is erger: vroege lageruitval plus late tandwielslijtage kan uitkomen op een bèta rond 1 die geen van beide beschrijft. De vraag die een zwakke analyse blootlegt: “Op hoeveel storingen is dit gefit, per faalwijze, en zitten de units die niet uitvielen erin?”',
+      parts: [
+        {
+          id: 'data',
+          title: 'Levensduurdata',
+          teach: [
+            'Betrouwbaarheidswerk begint met levensduurdata (time-to-failure data): hoe lang draaide elke unit tot hij uitviel, per faalwijze, de specifieke manier waarop een onderdeel stukgaat? Noteer ook elke suspensie: een unit die om een andere reden is weggehaald of nog draait, zonder storing. Laat je die weg, dan lijkt de levensduur korter dan hij is.\n\nEen Weibull-fit, een curve vernoemd naar de Zweedse ingenieur Waloddi Weibull, maakt van die lijst twee getallen die beschrijven hoe het onderdeel sterft.',
+          ],
+          why: [
+            'Een unit die nog draait, heeft al laten zien dat hij ten minste zo lang meegaat. Telt hij niet mee, dan blijven alleen de vroege storingen over en komt de levensduur te laag uit.',
+          ],
+          simpler: [
+            'Denk aan een hardloopwedstrijd waarvan je de gemiddelde looptijd wilt weten. Tel je alleen wie al over de streep is, dan lijkt de tijd korter dan hij is, want de trage lopers ontbreken. Wie nog onderweg is, vertelt ook iets: die doet er minstens zo lang over.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'eta',
+          title: 'Èta en bèta',
+          teach: [
+            'De karakteristieke levensduur, èta, is een leeftijd: op dat moment is 63,2% van de units uitgevallen, welk patroon ook. Èta van 12 maanden op een pompafdichting betekent dat bijna twee op de drie afdichtingen binnen een jaar weg zijn.\n\nDe vormparameter, bèta (β, ook vormfactor genoemd), zegt hoe de faalkans verandert met de leeftijd. De faalkans (failure rate) is de kans dat een unit die nog draait de komende maand of het komende uur uitvalt. Onder 1, rond 1 of boven 1: elk vraagt een andere strategie.',
+          ],
+          why: [
+            'Elk patroon van uitval heeft een schaal in de tijd en een vorm. Èta legt de schaal vast, en dat die leeftijd bij 63,2% hoort, volgt uit de wiskunde van de verdeling zelf. Bèta legt de vorm vast.',
+          ],
+          simpler: [
+            'Neem popcorn in de magnetron. Je kunt vragen na hoeveel tijd het grootste deel is geknald, en hoe het knallen verloopt: eerst veel vroege knallers, een gelijkmatig geknal, of een golf rond een bepaald moment. Het eerste is de schaal, het tweede de vorm.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'shape',
+          title: 'Vroeg, willekeurig of slijtage',
+          teach: [
+            'Bèta onder 1: vroege uitval, ook wel kindersterfte (infant mortality). De faalkans daalt met de leeftijd. Oorzaken: montagefouten, slechte inbedrijfname (de eerste opstart en controles), productiefouten en schade door onderhoud zelf. Oplossing: beter monteren, uitlijnen (assen in één lijn), smeren en opstarten; vervangen op een vast interval maakt het erger.\n\nBèta rond 1: willekeurige uitval. Een oud onderdeel valt net zo snel uit als een nieuw, dus een vast interval levert niets op. Opties: conditiebewaking (trillingen of olie volgen om uitval aan te zien komen), herontwerp, of doordraaien tot storing.',
+            'Bèta boven 1: slijtage. Storingen clusteren rond een leeftijd, dus gepland vervangen kan werken, maar alleen als het cluster smal is. Slijtage en vermoeiing (scheurtjes door herhaalde belasting) geven vaak een bèta van ongeveer 2 tot 4 (een vuistregel uit de praktijk; vermoeiing van kogellagers zit vaak dichter bij 1,5).\n\nDe klassieke luchtvaartstudie van Nowlan en Heap (United Airlines-data, 1978) vond bij zo’n 11% van de onderdelen een duidelijk verband met leeftijd. Neem dat getal niet over voor jouw fabriek; neem de les mee: slijtage is zeldzamer dan mensen denken.',
+          ],
+          why: [
+            'Bij vroege uitval zit de fout in montage of opstart, en wie alles vervangt, zet elk onderdeel opnieuw in die risicovolle fase. Bij willekeurige uitval verandert leeftijd niets aan de kans, dus een vast interval helpt niet.',
+            'Slijtage laat de sterkte met de tijd zakken, daarom vallen onderdelen rond een leeftijd uit en kun je op die leeftijd vervangen. Veel onderdelen kennen die geleidelijke achteruitgang niet, en dan wijst de leeftijd niets aan.',
+          ],
+          simpler: [
+            'Denk aan zaailingen in de tuin. De zwakke gaan snel dood, en wie dat overleeft, blijft lang staan. Alles na een week weer uitgraven en vervangen zet de nieuwe in dezelfde gevaarlijke start. Een plant die bij een storm omwaait, doet dat op elke leeftijd.',
+            'Bananen in de fruitschaal worden rond een bepaalde leeftijd bruin. Daarop kun je plannen, want de rijping loopt geleidelijk. Maar niet alles werkt zo: een appel kan op elke dag een plek krijgen zonder dat leeftijd het verklaart.',
+          ],
+          ask: ['r1', 'c0', 'c1'],
+        },
+        {
+          id: 'trust',
+          title: 'Hoeveel data is genoeg',
+          teach: [
+            'Wat je in de praktijk tegenkomt: een fit op vier storingen, of één fit op alle storingen van een tandwielkast. Onder grofweg 5 tot 10 storingen per faalwijze is bèta erg onzeker, en analisten zijn het niet eens over hoeveel data genoeg is.\n\nFaalwijzen mengen is erger: vroege lageruitval plus late tandwielslijtage kan uitkomen op een bèta rond 1 die geen van beide beschrijft. De vraag die een zwakke analyse blootlegt: “Op hoeveel storingen is dit gefit, per faalwijze, en zitten de units die niet uitvielen erin?”',
+          ],
+          why: [
+            'Met weinig punten ligt een curve vrijwel overal doorheen, dus de vorm zegt weinig. Twee patronen door elkaar gemengd middelen elkaar bovendien uit tot een vorm die op geen van beide lijkt.',
+          ],
+          simpler: [
+            'Wie een munt maar kort opgooit en vaker kop ziet, weet nog niets over de munt; pas na veel worpen komt het echte beeld. Gooi je twee verschillende munten door elkaar, dan beschrijft het gemiddelde geen van beide.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'De reductoren',
+          example: {
+            kind: 'worked',
+            text: 'Een distributiecentrum heeft 40 identieke reductoren op de transportbanden (tandwielkasten die het hoge toerental van de motor omzetten in de lage snelheid van de band). In drie jaar vielen er 14 uit. Een eerste Weibull-fit op alle 14 storingen gaf bèta = 1,1, met als conclusie: “Willekeurige uitval, dus laten draaien tot ze stukgaan.”\n\nDe reliability engineer leest de werkorders en vindt twee soorten storingen: lageruitval, meestal binnen vier maanden na een revisie (een complete opknapbeurt), en tandslijtage bij reductoren ouder dan zes jaar. De 26 reductoren die nooit uitvielen, waren weggelaten.\n\nZe splitst de data per faalwijze en voegt de 26 toe als suspensies. De lageruitval geeft nu een bèta onder 1, vroege uitval, dus ze kijkt naar de revisie zelf: uitlijnen, lagers monteren, smeermiddel en de opstartcontrole. De tandslijtage geeft een bèta boven 1, slijtage, dus olieanalyse (de olie testen op metaaldeeltjes) of gepland vervangen rond de leeftijd waarop de slijtage begint. Eén fit op gemengde faalwijzen had twee oplosbare problemen verborgen.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een distributiecentrum heeft 40 identieke reductoren op de transportbanden (tandwielkasten die het hoge toerental van de motor omzetten in de lage snelheid van de band). In drie jaar vielen er 14 uit. Een eerste Weibull-fit op alle 14 storingen gaf bèta = 1,1, met als conclusie: “Willekeurige uitval, dus laten draaien tot ze stukgaan.”\n\nDe reliability engineer leest de werkorders en vindt twee soorten storingen: lageruitval, meestal binnen vier maanden na een revisie (een complete opknapbeurt), en tandslijtage bij reductoren ouder dan zes jaar. De 26 reductoren die nooit uitvielen, waren weggelaten.\n\nZe splitst de data per faalwijze en voegt de 26 toe als suspensies. De lageruitval geeft nu een bèta onder 1, vroege uitval, dus ze kijkt naar de revisie zelf: uitlijnen, lagers monteren, smeermiddel en de opstartcontrole. De tandslijtage geeft een bèta boven 1, slijtage, dus olieanalyse (de olie testen op metaaldeeltjes) of gepland vervangen rond de leeftijd waarop de slijtage begint. Eén fit op gemengde faalwijzen had twee oplosbare problemen verborgen.',
-      },
       said: 'Wat engineers zeggen: “Bèta is 0,8 op die afdichtingen. Vaker wisselen betekent gewoon meer vroege uitval.”',
       recall: [
         {
@@ -110,21 +305,65 @@ export default {
         },
         {
           q: 'Een faalwijze heeft bèta = 3,5. Wat zegt dat?',
-          options: ['De uitval is willekeurig, dus vaste vervangingsintervallen helpen hier niet', 'De meeste storingen komen in de eerste weken nadat het onderdeel is gemonteerd', 'Slijtage: storingen clusteren rond een leeftijd, dus gepland vervangen kan werken', 'De dataset is te klein om iets zinnigs over het patroon te zeggen'],
+          options: [
+            'De uitval is willekeurig, dus vaste vervangingsintervallen helpen hier niet',
+            'De meeste storingen komen in de eerste weken nadat het onderdeel is gemonteerd',
+            'Slijtage: storingen clusteren rond een leeftijd, dus gepland vervangen kan werken',
+            'De dataset is te klein om iets zinnigs over het patroon te zeggen',
+          ],
           answer: 'Slijtage: storingen clusteren rond een leeftijd, dus gepland vervangen kan werken',
           why: 'Een bèta ruim boven 1 betekent een stijgende faalkans met een vrij smal leeftijdscluster.',
         },
         {
           q: 'Een fit op alle compressorstoringen geeft bèta rond 1, maar de data mengen klep-, afdichtings- en motorstoringen. Wat doe je?',
-          options: ['Accepteren: de compressor valt gewoon willekeurig uit', 'Een complexere verdeling fitten op de gemengde data', 'Eerst nog vijf jaar data verzamelen voor je iets doet', 'Per faalwijze splitsen en apart fitten'],
+          options: [
+            'Accepteren: de compressor valt gewoon willekeurig uit',
+            'Een complexere verdeling fitten op de gemengde data',
+            'Eerst nog vijf jaar data verzamelen voor je iets doet',
+            'Per faalwijze splitsen en apart fitten',
+          ],
           answer: 'Per faalwijze splitsen en apart fitten',
           why: 'Gemengde faalwijzen geven samen een misleidende bèta; elke wijze heeft zijn eigen patroon en zijn eigen taak.',
         },
         {
           q: 'Waarom neem je suspensies (units die zijn weggehaald of nog draaien zonder dat ze uitvielen) mee in de analyse?',
-          options: ['Zonder suspensies komt de levensduur te kort uit', 'Ze verlagen de èta van het onderdeel', 'Anders klopt het aantal units in het CMMS niet met de analyse', 'Ze laten zien welke units binnenkort uitvallen'],
+          options: [
+            'Zonder suspensies komt de levensduur te kort uit',
+            'Ze verlagen de èta van het onderdeel',
+            'Anders klopt het aantal units in het CMMS niet met de analyse',
+            'Ze laten zien welke units binnenkort uitvallen',
+          ],
           answer: 'Zonder suspensies komt de levensduur te kort uit',
           why: 'Als je de units die het overleefden negeert, tel je alleen de storingen en schat je de levensduur te laag.',
+        },
+        {
+          q: 'Na het splitsen van storingsdata per faalwijze blijven er zes en acht storingen over. Wat is dan een eerlijke conclusie?',
+          options: [
+            'De bèta’s zijn indicatief; zeg erbij hoe weinig data erachter zit',
+            'De bèta’s zijn nu nauwkeurig genoeg om een vast interval op te baseren',
+            'Splitsen was een vergissing: gemengd is betrouwbaarder',
+            'Zonder honderd storingen per faalwijze heeft een fit geen waarde',
+          ],
+          answer: 'De bèta’s zijn indicatief; zeg erbij hoe weinig data erachter zit',
+          why: 'Splitsen haalt het mengeffect weg, maar met zo weinig storingen blijft de onzekerheid groot. Een eerlijke analist rapporteert bèta met die kanttekening.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de patronen in volgorde van vroeg naar laat in de levensduur van een onderdeel.',
+          kind: 'order',
+          items: ['Vroege uitval', 'Willekeurige uitval', 'Slijtage'],
+          why: 'Eerst vallen onderdelen uit door fouten bij montage of opstart, daarna volgt een lange periode van toevallige uitval, en aan het eind zorgt slijtage voor een stijgende faalkans.',
+        },
+        {
+          q: 'Koppel elke waarde van bèta aan de aanpak die het meest voor de hand ligt.',
+          kind: 'match',
+          pairs: [
+            ['Bèta van 0,7', 'Beter monteren en opstarten'],
+            ['Bèta van 1,0', 'Conditiebewaking of doordraaien'],
+            ['Bèta van 3,0', 'Gepland vervangen kan werken'],
+          ],
+          why: 'Onder 1 zit het probleem aan het begin, rond 1 helpt de leeftijd niet en boven 1 clusteren storingen rond een leeftijd.',
         },
       ],
       situation: {
@@ -139,12 +378,30 @@ export default {
       },
       sayIt: 'Leg een onderhoudsmanager in 60 seconden uit wat bèta onder, rond en boven 1 betekent voor hoe je een onderdeel onderhoudt.',
       terms: [
-        { term: 'Faalkans', def: 'De kans dat een unit die nog draait het komende uur of de komende maand uitvalt; die kan dalen, gelijk blijven of stijgen met de leeftijd.' },
-        { term: 'Suspensie', def: 'Een unit die om een andere reden is weggehaald of nog draait zonder storing; telt nog steeds mee als data.' },
-        { term: 'Karakteristieke levensduur', def: 'Èta in een Weibull-fit: de leeftijd waarop 63,2% van de units is uitgevallen.' },
-        { term: 'Vormparameter', def: 'Bèta in een Weibull-fit: onder 1 daalt de faalkans met de leeftijd, rond 1 blijft hij gelijk, boven 1 stijgt hij.' },
-        { term: 'Vroege uitval', def: 'Storingen kort na montage of onderhoud, door productiefouten, montage- of onderhoudsfouten, met een dalende faalkans (bèta onder 1); ook wel kindersterfte.' },
-        { term: 'Slijtage', def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen.' },
+        {
+          term: 'Faalkans',
+          def: 'De kans dat een unit die nog draait het komende uur of de komende maand uitvalt; die kan dalen, gelijk blijven of stijgen met de leeftijd.',
+        },
+        {
+          term: 'Suspensie',
+          def: 'Een unit die om een andere reden is weggehaald of nog draait zonder storing; telt nog steeds mee als data.',
+        },
+        {
+          term: 'Karakteristieke levensduur',
+          def: 'Èta in een Weibull-fit: de leeftijd waarop 63,2% van de units is uitgevallen.',
+        },
+        {
+          term: 'Vormparameter',
+          def: 'Bèta in een Weibull-fit: onder 1 daalt de faalkans met de leeftijd, rond 1 blijft hij gelijk, boven 1 stijgt hij.',
+        },
+        {
+          term: 'Vroege uitval',
+          def: 'Storingen kort na montage of onderhoud, door productiefouten, montage- of onderhoudsfouten, met een dalende faalkans (bèta onder 1); ook wel kindersterfte.',
+        },
+        {
+          term: 'Slijtage',
+          def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen.',
+        },
       ],
     },
     {
@@ -154,51 +411,167 @@ export default {
       pre: [
         {
           q: 'Een lager in een tandwielkast viel dit jaar voor de derde keer uit. Elke keer vervingen de monteurs het lager en sloten ze de werkorder af met “lager defect”. Wat ontbreekt er?',
-          options: ['Een groter lager van een sterker en duurder type', 'Een snellere reparatie van het lager bij de volgende storing', 'Een nieuwe leverancier voor de complete kast', 'Een analyse waarom het lager blijft uitvallen'],
+          options: [
+            'Een groter lager van een sterker en duurder type',
+            'Een snellere reparatie van het lager bij de volgende storing',
+            'Een nieuwe leverancier voor de complete kast',
+            'Een analyse waarom het lager blijft uitvallen',
+          ],
           answer: 'Een analyse waarom het lager blijft uitvallen',
           why: 'Het onderdeel vervangen lost het symptoom op. Een herhaalstoring betekent dat de oorzaak er nog is, en alleen een analyse van waarom het faalt, voorkomt de vierde.',
         },
       ],
-      teach: [
-        'Een grondoorzaakanalyse van een storing (root cause failure analysis, RCFA) is een gestructureerde zoektocht naar waarom een asset uitviel, met als doel dat het niet weer gebeurt. Spreek triggers af: elk veiligheidsvoorval, elke storing boven een afgesproken bedrag (zeg €10.000), elke bottleneckstop boven vier uur, elke herhaalstoring.\n\nZonder triggers analyseert een site alles oppervlakkig of niets. De module Technisch probleemoplossen leert 5 keer waarom en het visgraatdiagram; deze les past ze toe op kapotte hardware.',
-        'Bewaar het bewijs: het kapotte onderdeel is je beste getuige. Fotografeer het voordat het in de schrootbak belandt op zijn plek, bewaar alle stukken, markeer hoe ze zaten, neem een oliemonster en sla de trenddata en het log van de besturing op.\n\nEen breukvlak schoonmaken of het oude lager weggooien wist het verhaal uit. Veel sites hebben een quarantainebak in de werkplaats waar kapotte delen, met een label, wachten tot de analyse klaar is.',
-        'Lees het onderdeel. Vermoeiing laat rustlijnen (beach marks) achter: gebogen lijnen op een glad vlak, en een ruwe restbreuk. Eén overbelasting geeft een ruw, korrelig of getordeerd vlak over het hele breukvlak. Slijtage geeft gepolijste of gegroefde banen; corrosie putjes en roest.\n\nLagers vertellen meer. Een spallingbaan die naar één kant verschoven is, wijst op een uitlijnfout. Riffels (fluting), een wasbordpatroon van groefjes, wijzen op elektrische stroom door het lager, vaak bij motoren aan een frequentieregelaar.',
-        'De PROACT-methode van Robert Latino onderscheidt drie niveaus. De fysieke oorzaak (physical root) is het mechanisme, zoals een vermoeiingsscheur bij de spiebaan. De menselijke oorzaak (human root) is een beslissing of handeling, zoals een koppeling monteren zonder uit te lijnen. De latente oorzaak (latent root) is het systeem dat het toeliet: geen uitlijngereedschap, geen standaard, druk om snel op te starten.\n\nDe fysieke oorzaak oplossen vervangt een onderdeel. De latente oorzaak oplossen stopt de storing op elke vergelijkbare asset. Een menselijke oorzaak is een beslissing om te begrijpen, geen schuldige.',
-        'Sluit de kring: elke actie krijgt een eigenaar en een datum, en na zes tot twaalf maanden kijk je of de storing terugkwam.\n\nTypische fouten: een RCFA-formulier na elke storing, als papierwerk; analyses die stoppen bij “bedieningsfout”; acties die alleen “opnieuw trainen” zeggen. Over aantallen verschillen vakmensen van mening, maar de meesten vinden een paar diepe analyses beter dan veel oppervlakkige. De scherpe vraag: “Welke latente oorzaak hebben we opgelost, en op hoeveel vergelijkbare assets?”',
+      parts: [
+        {
+          id: 'triggers',
+          title: 'Wanneer analyseer je',
+          teach: [
+            'Een grondoorzaakanalyse van een storing (root cause failure analysis, RCFA) is een gestructureerde zoektocht naar waarom een asset uitviel, met als doel dat het niet weer gebeurt. Spreek triggers af: elk veiligheidsvoorval, elke storing boven een afgesproken bedrag (zeg €10.000), elke stop van de bottleneck (de traagste stap van de lijn) boven vier uur, elke herhaalstoring.\n\nZonder triggers analyseert een site alles oppervlakkig of niets. Hulpmiddelen zijn 5 keer waarom (steeds “waarom?” vragen tot je bij de oorzaak bent) en het visgraatdiagram (oorzaken per categorie op een rij).',
+          ],
+          why: [
+            'Een analyse kost tijd en aandacht, en die zijn beperkt. Vooraf afgesproken triggers richten de inzet op de storingen waar het leren het meeste oplevert, in plaats van op wat toevallig opvalt.',
+          ],
+          simpler: [
+            'Denk aan de controle van onkostendeclaraties. Niemand kijkt elke bon na. Je spreekt af dat alles boven een bepaald bedrag, en elke verdachte herhaling, wordt nagekeken. Zo gaat de aandacht naar waar het ertoe doet en niet naar wat het eerst opvalt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'evidence',
+          title: 'Het bewijs bewaren',
+          teach: [
+            'Bewaar het bewijs: het kapotte onderdeel is je beste getuige. Fotografeer het voordat het in de schrootbak belandt op zijn plek, bewaar alle stukken, markeer hoe ze zaten, neem een oliemonster en sla de trenddata en het log van de besturing op.\n\nEen breukvlak schoonmaken of het oude lager weggooien wist het verhaal uit. Veel sites hebben een quarantainebak in de werkplaats waar kapotte delen, met een label, wachten tot de analyse klaar is.',
+          ],
+          why: [
+            'Het breukvlak en de plek eromheen laten zien hoe het onderdeel faalde, maar alleen zolang ze onaangeraakt zijn. Schoonmaken of weggooien wist die sporen, en dan blijft alleen een verhaal van horen zeggen over.',
+          ],
+          simpler: [
+            'Valt een vaas en veeg je de scherven meteen op, dan kun je niet meer zien hoe de vaas brak. Laat je alles liggen en maak je foto’s, dan vertellen de scherven zelf het verhaal.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'read',
+          title: 'Het onderdeel lezen',
+          teach: [
+            'Lees het onderdeel. Vermoeiing laat rustlijnen (beach marks) achter: gebogen lijnen op een glad vlak, en een ruwe restbreuk. Eén overbelasting geeft een ruw, korrelig of getordeerd vlak over het hele breukvlak. Slijtage geeft gepolijste of gegroefde banen; corrosie putjes en roest.\n\nLagers vertellen meer. Een spallingbaan die naar één kant verschoven is, wijst op een uitlijnfout. Riffels (fluting), een wasbordpatroon van groefjes, wijzen op elektrische stroom door het lager, vaak bij motoren aan een frequentieregelaar.',
+          ],
+          why: [
+            'Elk mechanisme beschadigt het metaal op een eigen manier. Een scheur die langzaam groeit, polijst het vlak, terwijl een plotselinge breuk een ruw vlak achterlaat. Daardoor lees je aan het vlak af wat er gebeurde.',
+          ],
+          simpler: [
+            'Op het strand zie je aan voetsporen of iemand rende of rustig liep, en of die iets zwaars droeg. Zo vertelt het breukvlak van een onderdeel wat het onderdeel overkwam, zodra je weet waar je op moet letten.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'levels',
+          title: 'Fysiek, menselijk, latent',
+          teach: [
+            'De PROACT-methode van Robert Latino onderscheidt drie niveaus. De fysieke oorzaak (physical root) is het mechanisme, zoals een vermoeiingsscheur bij de spiebaan. De menselijke oorzaak (human root) is een beslissing of handeling, zoals een koppeling monteren zonder uit te lijnen. De latente oorzaak (latent root) is het systeem dat het toeliet: geen uitlijngereedschap, geen standaard, druk om snel op te starten.\n\nDe fysieke oorzaak oplossen vervangt een onderdeel. De latente oorzaak oplossen stopt de storing op elke vergelijkbare asset. Een menselijke oorzaak is een beslissing om te begrijpen, geen schuldige.',
+            'Sluit de kring: elke actie krijgt een eigenaar en een datum, en na zes tot twaalf maanden kijk je of de storing terugkwam.\n\nTypische fouten: een RCFA-formulier na elke storing, als papierwerk; analyses die stoppen bij “bedieningsfout”; acties die alleen “opnieuw trainen” zeggen. Over aantallen verschillen vakmensen van mening, maar de meesten vinden een paar diepe analyses beter dan veel oppervlakkige. De scherpe vraag: “Welke latente oorzaak hebben we opgelost, en op hoeveel vergelijkbare assets?”',
+          ],
+          why: [
+            'Achter elke handeling zit een systeem dat die handeling mogelijk of waarschijnlijk maakte. Pas als dat systeem verandert, verdwijnt de oorzaak voor alle vergelijkbare assets en niet alleen voor dit onderdeel.',
+            'Een actie zonder eigenaar en datum blijft liggen, want niemand voelt zich verantwoordelijk. Pas een controle achteraf laat zien of de oorzaak echt weg is of alleen even uit beeld.',
+          ],
+          simpler: [
+            'Een kamerplant hangt slap. Fysiek: de aarde is kurkdroog. Menselijk: niemand gaf water. Systeem: er hangt geen rooster en geen herinnering, dus de plant hangt bij de volgende vakantie weer slap. Alleen water geven lost het dan niet blijvend op.',
+            'Na een reparatie van het dak wacht je op de eerste storm om te zien of het nog lekt. Zonder die controle weet je alleen dat er gewerkt is, niet dat het probleem weg is. Daarom krijgt elke afspraak een naam en een datum.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De extrudertandwielkast',
+          example: {
+            kind: 'faded',
+            text: 'Bij een kunststoffabriek is het lager op de ingaande as van de extrudertandwielkast (de kast die het hoge motortoerental omzet in het lage toerental van de schroef) in tien maanden drie keer uitgevallen. Elke storing legde de extruder 14 uur stil, à €1.500 marge per uur: samen €63.000.\n\nHet laatste lager toont spalling in een baan aan één kant van de buitenring. De motor is elf maanden geleden door een aannemer vervangen; op de werkorder staat “koppeling teruggeplaatst”, zonder uitlijnrapport. De site heeft geen laseruitlijnapparaat; aannemers lijnen assen uit met een liniaal.',
+            ask: 'Wat zijn de fysieke, menselijke en latente oorzaak, en wat doe je?',
+            reveal: 'Fysieke oorzaak: vermoeiingsspalling door de extra belasting van een uitlijnfout. Menselijke oorzaak: de koppeling is gemonteerd zonder precisie-uitlijning. Latente oorzaak: geen uitlijnstandaard, geen gereedschap en geen acceptatiecontrole voor aannemers.\n\nActies: lijn de tandwielkast nu met een laser uit en leg de waarden vast; schrijf een uitlijnstandaard met een tolerantie, en maak het uitlijnrapport een voorwaarde om een motor- of koppelingsklus af te sluiten; koop of huur een laserapparaat. Controleer daarna de andere aandrijvingen die dezelfde aannemer monteerde, en kijk over twaalf maanden opnieuw.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een kunststoffabriek is het lager op de ingaande as van de extrudertandwielkast (de kast die het hoge motortoerental omzet in het lage toerental van de schroef) in tien maanden drie keer uitgevallen. Elke storing legde de extruder 14 uur stil, à €1.500 marge per uur.\n\nHet laatste lager toont spalling in een baan aan één kant van de buitenring. De motor is elf maanden geleden door een aannemer vervangen; op de werkorder staat “koppeling teruggeplaatst”, zonder uitlijnrapport. De site heeft geen laseruitlijnapparaat; aannemers lijnen assen uit met een liniaal.',
-        ask: 'Wat zijn de fysieke, menselijke en latente oorzaak, wat hebben de storingen tot nu toe gekost, en wat doe je?',
-        reveal: 'Fysieke oorzaak: vermoeiingsspalling door de extra belasting van een uitlijnfout. Menselijke oorzaak: de koppeling is gemonteerd zonder precisie-uitlijning. Latente oorzaak: geen uitlijnstandaard, geen gereedschap en geen acceptatiecontrole voor aannemers. Kosten tot nu toe: 3 × 14 uur × €1.500 = €63.000 gemiste marge.\n\nActies: lijn de tandwielkast nu met een laser uit en leg de waarden vast; schrijf een uitlijnstandaard met een tolerantie, en maak het uitlijnrapport een voorwaarde om een motor- of koppelingsklus af te sluiten; koop of huur een laserapparaat. Controleer daarna de andere aandrijvingen die dezelfde aannemer monteerde, en kijk over twaalf maanden opnieuw.',
-      },
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
           q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000; de kostentrigger van de site is €10.000. Het is de tweede storing van die pomp dit jaar en niemand raakte gewond. Wat geldt volgens de triggerregels?',
-          options: ['Een RCFA is nodig: een herhaalstoring is zelf al een trigger', 'Geen RCFA: het kost minder dan €10.000', 'Geen RCFA: het legde geen knelpunt langer dan vier uur stil', 'Wacht op een derde storing: de trigger vraagt er drie in een jaar'],
+          options: [
+            'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
+            'Geen RCFA: het kost minder dan €10.000',
+            'Geen RCFA: het legde geen knelpunt langer dan vier uur stil',
+            'Wacht op een derde storing: de trigger vraagt er drie in een jaar',
+          ],
           answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
           why: 'De triggers zijn een veiligheidsincident, kosten boven het afgesproken bedrag, een knelpuntstop van meer dan vier uur, of elke herhaalstoring. Kosten en stilstand blijven hier onder de grens, maar een herhaalstoring is zelf al een trigger voor een RCFA.',
         },
         {
           q: 'Wat voor oorzaak is “de koppeling is gemonteerd zonder uit te lijnen” in PROACT-termen?',
-          options: ['Een fysieke oorzaak: het faalmechanisme zelf', 'Een menselijke oorzaak: een beslissing of handeling van iemand', 'Een latente oorzaak: het systeem erachter dat het toeliet', 'Geen oorzaak maar een symptoom'],
+          options: [
+            'Een fysieke oorzaak: het faalmechanisme zelf',
+            'Een menselijke oorzaak: een beslissing of handeling van iemand',
+            'Een latente oorzaak: het systeem erachter dat het toeliet',
+            'Geen oorzaak maar een symptoom',
+          ],
           answer: 'Een menselijke oorzaak: een beslissing of handeling van iemand',
           why: 'Monteren zonder uitlijnen is een handeling van iemand. De fysieke oorzaak is de vermoeiing die het gaf; de latente oorzaak is wat het mogelijk maakte, zoals geen standaard of gereedschap.',
         },
         {
           q: 'Een motor aan een frequentieregelaar heeft een lager waarvan de loopbaan een wasbordpatroon van fijne groefjes toont (fluting). Waar wijst dat op?',
-          options: ['Veel te veel vet in het lager geperst', 'Normaal inlopen van een nieuw lager', 'Elektrische stroom door het lager', 'Water dat in het smeermiddel van het lager is gekomen'],
+          options: [
+            'Veel te veel vet in het lager geperst',
+            'Normaal inlopen van een nieuw lager',
+            'Elektrische stroom door het lager',
+            'Water dat in het smeermiddel van het lager is gekomen',
+          ],
           answer: 'Elektrische stroom door het lager',
           why: 'Fluting komt van stroom die door het lager ontlaadt; frequentieregelaars maken dat vaker. De oplossing is geïsoleerde lagers of een aardingsring op de as, niet alleen een nieuw lager.',
         },
         {
-          q: 'Vorig jaar deed een fabriek 48 grondoorzaakanalyses. Bij 30 daarvan was de oorzaak “bedieningsfout” en de actie “opnieuw trainen”. Welk percentage is dat?',
-          number: 62.5,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de analyses die bij bedieningsfout stopten door alle analyses en vermenigvuldig met 100.',
-          why: '30 ÷ 48 = 0,625, dus 62,5%: een teken dat de meeste analyses stopten vóór de latente oorzaak.',
+          q: 'Van de analyses van vorig jaar stopten de meeste bij “bedieningsfout”, met als actie “opnieuw trainen”. Wat zegt dat over die analyses?',
+          options: [
+            'Ze waren grondig, want een bedieningsfout is meestal de eindoorzaak',
+            'De analyses moesten vaker worden herhaald',
+            'Ze hadden vooral meer bewijs van de bediener nodig',
+            'Ze stopten vóór de latente oorzaak, dus het systeem bleef zoals het was',
+          ],
+          answer: 'Ze stopten vóór de latente oorzaak, dus het systeem bleef zoals het was',
+          why: 'Een menselijke oorzaak is een beslissing om te begrijpen. Stopt de analyse daar en wordt er alleen getraind, dan blijft het systeem dat de fout toeliet bestaan en komt de storing terug.',
+        },
+        {
+          q: 'Na een storing ligt het kapotte lager nog in de schrootbak naast de machine. De analyse begint morgen. Wat doe je nu?',
+          options: [
+            'Het lager schoonmaken, zodat het breukvlak beter te zien is',
+            'Het lager met label bewaren en fotograferen, plus het logboek van de machine veiligstellen',
+            'Het lager weggooien en een nieuw lager monteren',
+            'De werkorder lezen is genoeg, want het lager vertelt weinig',
+          ],
+          answer: 'Het lager met label bewaren en fotograferen, plus het logboek van de machine veiligstellen',
+          why: 'Het onderdeel is je beste getuige. Schoonmaken of weggooien wist het verhaal, dus je bewaart het, legt het vast en neemt de data erbij.',
+        },
+        {
+          q: 'Zet de stappen van een grondoorzaakanalyse in de volgorde waarin je ze doet.',
+          kind: 'order',
+          items: [
+            'Het bewijs bewaren',
+            'Het onderdeel lezen',
+            'De fysieke, menselijke en latente oorzaak benoemen',
+            'Acties met een eigenaar en een datum afspreken',
+          ],
+          why: 'Eerst bewaar je het bewijs, dan lees je wat het onderdeel vertelt, daarna benoem je de drie niveaus van oorzaak, en tot slot krijgt elke actie een eigenaar en een datum.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke situatie aan het niveau van oorzaak.',
+          kind: 'match',
+          pairs: [
+            ['De smeerfilm brak en metaal sleet metaal', 'Fysieke oorzaak'],
+            ['De monteur vulde het vet aan op gevoel', 'Menselijke oorzaak'],
+            ['Er is geen gereedschap en niemand controleert de smeerronde', 'Latente oorzaak'],
+          ],
+          why: 'De fysieke oorzaak is het mechanisme, de menselijke oorzaak is de handeling of beslissing, en de latente oorzaak is het systeem dat ze mogelijk maakte.',
         },
       ],
       situation: {
@@ -213,11 +586,26 @@ export default {
       },
       sayIt: 'Leg een onderhoudschef in 60 seconden uit waarom “bedieningsfout” geen grondoorzaak is, met de fysieke, menselijke en latente oorzaak.',
       terms: [
-        { term: 'Grondoorzaakanalyse van een storing', def: 'Een gestructureerde zoektocht naar waarom een asset uitviel, met als doel dat het niet weer gebeurt. Kort: RCFA.' },
-        { term: 'Rustlijnen', def: 'Gebogen lijnen op het gladde deel van een vermoeiingsbreuk, die uitwaaieren vanaf het startpunt van de scheur; elke lijn markeert een fase in de groei.' },
-        { term: 'Fysieke oorzaak', def: 'Het fysieke mechanisme van een storing, zoals een vermoeiingsscheur bij een spiebaan.' },
-        { term: 'Menselijke oorzaak', def: 'De beslissing of handeling die de storing in gang zette, zoals een koppeling monteren zonder uit te lijnen.' },
-        { term: 'Latente oorzaak', def: 'Het systeem achter een menselijke oorzaak, zoals een ontbrekende standaard, gereedschap of controle, waardoor de storing elders terugkomt.' },
+        {
+          term: 'Grondoorzaakanalyse van een storing',
+          def: 'Een gestructureerde zoektocht naar waarom een asset uitviel, met als doel dat het niet weer gebeurt. Kort: RCFA.',
+        },
+        {
+          term: 'Rustlijnen',
+          def: 'Gebogen lijnen op het gladde deel van een vermoeiingsbreuk, die uitwaaieren vanaf het startpunt van de scheur; elke lijn markeert een fase in de groei.',
+        },
+        {
+          term: 'Fysieke oorzaak',
+          def: 'Het fysieke mechanisme van een storing, zoals een vermoeiingsscheur bij een spiebaan.',
+        },
+        {
+          term: 'Menselijke oorzaak',
+          def: 'De beslissing of handeling die de storing in gang zette, zoals een koppeling monteren zonder uit te lijnen.',
+        },
+        {
+          term: 'Latente oorzaak',
+          def: 'Het systeem achter een menselijke oorzaak, zoals een ontbrekende standaard, gereedschap of controle, waardoor de storing elders terugkomt.',
+        },
       ],
     },
     {
@@ -227,51 +615,157 @@ export default {
       pre: [
         {
           q: 'Een Weibull-fit op zes afdichtingsstoringen geeft een vorm (bèta) van 2,4. Hoe zeker weet je dat de afdichtingen slijten, met een faalkans die stijgt met de leeftijd?',
-          options: ['Heel zeker, want 2,4 ligt al ruim boven 1', 'Niet erg: bij zes storingen is de marge op bèta groot', 'Geen idee: zes storingen zeggen niets', 'Volledig zeker, als de R² van de fit boven 0,95 uitkomt'],
+          options: [
+            'Heel zeker, want 2,4 ligt al ruim boven 1',
+            'Niet erg: bij zes storingen is de marge op bèta groot',
+            'Geen idee: zes storingen zeggen niets',
+            'Volledig zeker, als de R² van de fit boven 0,95 uitkomt',
+          ],
           answer: 'Niet erg: bij zes storingen is de marge op bèta groot',
           why: 'Zes storingen geven een ruwe schatting. Het betrouwbaarheidsinterval op bèta kan makkelijk tot in de buurt van 1 reiken, waar uitval willekeurig is; slijtage is dus waarschijnlijk, maar niet bewezen.',
         },
       ],
-      teach: [
-        'Een Weibull-plot begint met de faalleeftijden, gesorteerd van kort naar lang. Elke storing krijgt een mediaanrang (median rank): de beste schatting van het deel van de units dat op die leeftijd is uitgevallen. Benadering van Bernard: (i − 0,3) ÷ (n + 0,4), met i het volgnummer en n de steekproefgrootte. Bij vijf storingen krijgt de eerste 0,7 ÷ 5,4 = 13%.\n\nOp Weibull-papier zijn de assen zo geschaald dat een Weibull een rechte lijn is. De helling is bèta; de leeftijd waar de lijn 63,2% kruist, is èta.',
-        'Suspensies, units die nog draaien of zonder storing zijn weggehaald, veranderen de rangen: ze duwen de rangen van latere storingen omlaag. Handmethoden passen de rangen aan (methode van Johnson); de meeste software gebruikt maximum likelihood (MLE), die de bèta en èta zoekt waarbij de waargenomen data het meest waarschijnlijk zijn.\n\nHet New Weibull Handbook van Abernethy kiest rangregressie bij kleine steekproeven en MLE bij veel suspensies. Analisten discussiëren erover; vraag welke methode is gebruikt.',
-        'Voor besluiten is een B-levensduur vaak nuttiger dan èta. De B10-levensduur is de leeftijd waarop 10% van de units is uitgevallen: t = èta × (−ln 0,9)^(1/bèta), en −ln 0,9 = 0,105. Met èta 20.000 uur en bèta 2: 20.000 × 0,105^0,5 ≈ 6.490 uur.\n\nLagerfabrikanten geven de L10-levensduur op dezelfde manier. Gebruik een B-levensduur voor een vervangleeftijd of een garantie, niet èta: op èta zijn al bijna twee op de drie units weg.',
-        'Elke fit heeft onzekerheid, uitgedrukt in een betrouwbaarheidsinterval (confidence interval): het bereik waarin de echte waarde waarschijnlijk ligt. Bij vijf storingen kan een gefitte bèta van 2 net zo goed ergens tussen ongeveer 1 en 4 liggen. Rapporteer bèta met zijn interval.\n\nKromme plots zijn een waarschuwing. Punten die aan het begin afbuigen, kunnen wijzen op een storingsvrije beginperiode, met een Weibull met drie parameters (three-parameter Weibull), of op gemengde faalwijzen. Een knik, twee rechte lijnen, betekent twee faalwijzen. Repareer de data voordat je een ingewikkelder model pakt.',
-        'Weibull beschrijft de levensduur van één onderdeel dat door een nieuw wordt vervangen. Een hele machine die steeds weer gerepareerd wordt, is een repareerbaar systeem (repairable system): kijk dan of de tijd tussen storingen in kalendertijd korter of langer wordt.\n\nEen Crow-AMSAA-plot zet het cumulatieve aantal storingen tegen de cumulatieve tijd op log-log-assen: een helling onder 1 betekent verbetering, boven 1 verslechtering. Hij beantwoordt “werkt ons betrouwbaarheidsprogramma?”. De scherpe vraag: “Is dit een onderdeellevensduur of een systeemtrend, en wat is het interval op bèta?”',
+      parts: [
+        {
+          id: 'plot',
+          title: 'De Weibull-plot',
+          teach: [
+            'Een Weibull-plot begint met de faalleeftijden, gesorteerd van kort naar lang. Elke storing krijgt een mediaanrang (median rank): de beste schatting van het deel van de units dat op die leeftijd is uitgevallen. Software rekent dat uit; de eerste van vijf storingen krijgt ongeveer 13%.\n\nOp Weibull-papier zijn de assen zo geschaald dat een Weibull een rechte lijn is. De helling is bèta; de leeftijd waar de lijn 63,2% kruist, is èta.',
+            'Suspensies, units die nog draaien of zonder storing zijn weggehaald, veranderen de rangen: ze duwen de rangen van latere storingen omlaag. Handmethoden passen de rangen aan (methode van Johnson); de meeste software gebruikt maximum likelihood (MLE), die de bèta en èta zoekt waarbij de waargenomen data het meest waarschijnlijk zijn.\n\nBij kleine steekproeven kiezen analisten vaak rangregressie, bij veel data MLE (zo adviseert ook het New Weibull Handbook van Abernethy). Ze discussiëren erover; vraag welke methode is gebruikt.',
+          ],
+          why: [
+            'Een rechte lijn is het makkelijkst te beoordelen. Door de assen te schalen wordt het Weibull-verband zo’n lijn, en dan lees je de twee getallen direct af uit de helling en uit een vaste doorsnijding.',
+            'Een unit zonder storing laat zien dat de levensduur minstens zo lang is, maar niet hoe lang. De rangen en de fit houden daar rekening mee, zodat wie het overleeft niet uit beeld raakt.',
+          ],
+          simpler: [
+            'Denk aan een thermometer waarvan de schaal zo is gemaakt dat een stijgende temperatuur altijd een rechte lijn wordt. Dan zie je de helling in één oogopslag en lees je af waar de lijn een vaste stand passeert. Zo werkt Weibull-papier voor storingen.',
+            'Een tomatenkweker wil weten hoe lang planten nodig hebben om te rijpen. Planten die nog groen zijn, horen toch bij die gegevens: ze tonen dat rijpen langer duurt dan hun leeftijd tot nu toe. Software zoekt de waarden waarbij alles wat je zag het meest waarschijnlijk is.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'blife',
+          title: 'De B-levensduur',
+          teach: [
+            'Voor besluiten is een B-levensduur vaak nuttiger dan èta. De B10-levensduur is de leeftijd waarop 10% van de units is uitgevallen. Bij èta 20.000 uur en bèta 2 ligt hij rond 6.500 uur, ongeveer een derde van èta.\n\nLagerfabrikanten geven de L10-levensduur op dezelfde manier. Gebruik een B-levensduur voor een vervangleeftijd of een garantie, niet èta: op èta zijn al bijna twee op de drie units weg.',
+          ],
+          why: [
+            'Een garantie of vervangleeftijd moet de eerste uitvallers beschermen, en die zitten ver vóór de gemiddelde leeftijd. Een percentiel als B10 kijkt naar dat vroege deel van de verdeling.',
+          ],
+          simpler: [
+            'Een horlogefabrikant die garantie geeft, wil weten wanneer de eerste klachten komen, niet wanneer het grootste deel van de horloges stukgaat. De fabrikant kijkt dus naar het vroege uiteinde van de levensduur en kiest de garantietermijn daarop.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'interval',
+          title: 'Onzekerheid en knikken',
+          teach: [
+            'Elke fit heeft onzekerheid, uitgedrukt in een betrouwbaarheidsinterval (confidence interval): het bereik waarin de echte waarde waarschijnlijk ligt. Bij vijf storingen kan een gefitte bèta van 2 net zo goed ergens tussen ongeveer 1 en 4 liggen. Rapporteer bèta met zijn interval.\n\nKromme plots zijn een waarschuwing. Punten die aan het begin afbuigen, kunnen wijzen op een storingsvrije beginperiode, met een Weibull met drie parameters (three-parameter Weibull), of op gemengde faalwijzen. Een knik, twee rechte lijnen, betekent twee faalwijzen. Repareer de data voordat je een ingewikkelder model pakt.',
+          ],
+          why: [
+            'Met weinig data geeft elke steekproef een iets ander beeld. Een interval laat zien hoe ver de echte waarde redelijkerwijs kan afwijken. Een knik betekent dat twee groepen met elk een eigen vorm door elkaar zitten.',
+          ],
+          simpler: [
+            'Een opiniepeiling onder weinig mensen geeft één getal met een grote foutmarge: de echte uitkomst kan er ver naast liggen. Daarom hoort er een marge bij. Mengt de peiling twee heel verschillende groepen, dan beschrijft het gemiddelde geen van beide.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'system',
+          title: 'Onderdeel of systeem',
+          teach: [
+            'Weibull beschrijft de levensduur van één onderdeel dat door een nieuw wordt vervangen. Een hele machine die steeds weer gerepareerd wordt, is een repareerbaar systeem (repairable system): kijk dan of de tijd tussen storingen in kalendertijd korter of langer wordt.\n\nEen Crow-AMSAA-plot zet het cumulatieve aantal storingen tegen de cumulatieve tijd op log-log-assen: een helling onder 1 betekent verbetering, boven 1 verslechtering. Hij beantwoordt “werkt ons betrouwbaarheidsprogramma?”. De scherpe vraag: “Is dit een onderdeellevensduur of een systeemtrend, en wat is het interval op bèta?”',
+          ],
+          why: [
+            'Een vervangen onderdeel begint opnieuw, dus de levensduur vertelt alles. Een repareerbaar systeem blijft bestaan, dus de vraag is of de storingen met de tijd vaker of minder vaak komen.',
+          ],
+          simpler: [
+            'Bij een cv-ketel die telkens weer wordt gerepareerd, vraag je niet hoe lang één onderdeel meegaat. Je vraagt of de ketel steeds vaker of juist minder vaak een monteur nodig heeft. Dat is een trend van het hele apparaat.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De afdichtingen',
+          example: {
+            kind: 'faded',
+            text: 'Acht identieke pompen bij een waterzuivering. De mechanische afdichtingen faalden na 2.100, 3.400, 4.000, 5.200 en 6.300 draaiuren; drie pompen draaien op 6.500 uur nog op hun eerste afdichting (suspensies).\n\nEen MLE-fit geeft bèta ongeveer 2,3 en èta ongeveer 6.900 uur, met een 90%-betrouwbaarheidsinterval op bèta van ongeveer 1,2 tot 4,1. De onderhoudsleider wil elke afdichting op 6.000 uur vervangen, “net onder èta”.',
+            ask: 'Waar ligt de B10-levensduur ongeveer, hoeveel afdichtingen vallen vóór 6.000 uur uit, en is gepland vervangen gerechtvaardigd?',
+            reveal: 'De B10 ligt rond 2.600 uur: dan is één afdichting op de tien al weg. Op 6.000 uur is ongeveer de helft van de afdichtingen uitgevallen, dus de geplande wissel komt voor de meeste te laat. Vervangen op 6.000 uur voorkomt weinig.\n\nHet interval op bèta reikt tot 1,2, dus slijtage is waarschijnlijk maar niet bewezen. Splits vóór het besluit de storingen per faalwijze, kijk of vroege storingen na een revisie kwamen, en vergelijk de kosten van een geplande wissel met een lekcontrole die een afdichting vangt die begint te zweten.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Acht identieke pompen bij een waterzuivering. De mechanische afdichtingen faalden na 2.100, 3.400, 4.000, 5.200 en 6.300 draaiuren; drie pompen draaien op 6.500 uur nog op hun eerste afdichting (suspensies).\n\nEen MLE-fit geeft bèta = 2,3 en èta = 6.900 uur, met een 90%-betrouwbaarheidsinterval op bèta van ongeveer 1,2 tot 4,1. De onderhoudsleider wil elke afdichting op 6.000 uur vervangen, “net onder èta”.',
-        ask: 'Wat is de B10-levensduur, hoeveel afdichtingen vallen vóór 6.000 uur uit, en is gepland vervangen gerechtvaardigd?',
-        reveal: 'B10 = 6.900 × 0,105^(1/2,3) ≈ 2.600 uur: dan is één afdichting op de tien al weg. De kans op uitval vóór 6.000 uur is 1 − e^(−(6.000 ÷ 6.900)^2,3) ≈ 52%, dus de helft van de afdichtingen faalt vóór de geplande wissel. Vervangen op 6.000 uur voorkomt weinig.\n\nHet interval op bèta reikt tot 1,2, dus slijtage is waarschijnlijk maar niet bewezen. Splits vóór het besluit de storingen per faalwijze, kijk of vroege storingen na een revisie kwamen, en vergelijk de kosten van een geplande wissel met een lekcontrole die een afdichting vangt die begint te zweten.',
-      },
       said: 'Wat engineers zeggen: “Bèta 2,3 op vijf storingen? Laat me eerst het interval zien, dan pas een vervanginterval.”',
       recall: [
         {
           q: 'De faalleeftijden zijn gesorteerd, van mediaanrangen voorzien en als rechte lijn op Weibull-papier gezet. Wat lees je van die lijn af?',
-          options: ['Èta uit de helling, bèta uit de leeftijd bij 63,2%', 'Bèta uit de helling, èta uit de leeftijd bij 63,2%', 'Bèta uit de helling, de B10-levensduur uit de leeftijd bij 63,2%', 'Bèta uit de eerste faalleeftijd, èta uit de laatste'],
+          options: [
+            'Èta uit de helling, bèta uit de leeftijd bij 63,2%',
+            'Bèta uit de helling, èta uit de leeftijd bij 63,2%',
+            'Bèta uit de helling, de B10-levensduur uit de leeftijd bij 63,2%',
+            'Bèta uit de eerste faalleeftijd, èta uit de laatste',
+          ],
           answer: 'Bèta uit de helling, èta uit de leeftijd bij 63,2%',
           why: 'Op Weibull-papier is de helling van de lijn bèta, en de leeftijd waarop de lijn 63,2% kruist is èta. B10 lees je af bij 10%.',
         },
         {
-          q: 'Een onderdeel heeft èta = 10.000 uur en bèta = 1 (willekeurige uitval). Wat is de B10-levensduur, in uren?',
-          number: 1054,
-          tolerance: 10,
-          unit: 'uur',
-          hint: 'Bij bèta 1 is de exponent 1: vermenigvuldig èta met min de natuurlijke logaritme van 0,9.',
-          why: '10.000 × (−ln 0,9) = 10.000 × 0,1054 ≈ 1.054 uur.',
+          q: 'Een fabrikant stelt de garantie op een pomp vast. Waarom past een B10-levensduur daar beter dan èta?',
+          options: [
+            'Èta is bij weinig data te onzeker om iets mee te doen',
+            'Op èta zijn al bijna twee op de drie units weg; de B10 toont wanneer de eersten uitvallen',
+            'Een B-levensduur hoeft niet gefit te worden en is dus goedkoper',
+            'De B10 valt meestal later dan èta en maakt de garantie mooier',
+          ],
+          answer: 'Op èta zijn al bijna twee op de drie units weg; de B10 toont wanneer de eersten uitvallen',
+          why: 'Een garantie moet de eerste uitvallers dekken. Op èta is al het grootste deel van de units uitgevallen, terwijl de B10 de leeftijd geeft waarop de eersten uitvallen.',
         },
         {
           q: 'Een Crow-AMSAA-plot van de storingen van een compressorpark heeft een helling van 1,4. Wat zegt dat?',
-          options: ['Storingen komen steeds sneller: de betrouwbaarheid van het park daalt', 'Eén onderdeel in de compressoren slijt langzaam', 'Het betrouwbaarheidsprogramma werkt inmiddels duidelijk goed', 'Er zijn te weinig storingen in de data om nu iets te zeggen'],
+          options: [
+            'Storingen komen steeds sneller: de betrouwbaarheid van het park daalt',
+            'Eén onderdeel in de compressoren slijt langzaam',
+            'Het betrouwbaarheidsprogramma werkt inmiddels duidelijk goed',
+            'Er zijn te weinig storingen in de data om nu iets te zeggen',
+          ],
           answer: 'Storingen komen steeds sneller: de betrouwbaarheid van het park daalt',
           why: 'Een helling boven 1 betekent dat de storingsintensiteit met de tijd toeneemt; onder 1 neemt hij af. Hij beschrijft het hele repareerbare systeem, niet de levensduur van één onderdeel.',
         },
         {
           q: 'Een Weibull-plot toont twee rechte lijnen met een duidelijke knik ertussen. Wat doe je?',
-          options: ['Een Weibull met drie parameters fitten op de punten', 'De gemiddelde helling als bèta aannemen', 'Eerst nog een jaar data verzamelen vóór een fit', 'De data splitsen: er zijn twee faalwijzen gemengd'],
+          options: [
+            'Een Weibull met drie parameters fitten op de punten',
+            'De gemiddelde helling als bèta aannemen',
+            'Eerst nog een jaar data verzamelen vóór een fit',
+            'De data splitsen: er zijn twee faalwijzen gemengd',
+          ],
           answer: 'De data splitsen: er zijn twee faalwijzen gemengd',
           why: 'Een knik betekent twee populaties of twee faalwijzen, elk met een eigen bèta; één fit door allebei beschrijft geen van beide.',
+        },
+        {
+          q: 'Zet de stappen van een Weibull-analyse op afdichtingen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Faalleeftijden en suspensies per faalwijze verzamelen',
+            'Bèta en èta fitten',
+            'Het betrouwbaarheidsinterval bekijken',
+            'Een B-levensduur kiezen voor het besluit',
+          ],
+          why: 'Je begint met goede data per faalwijze, fit dan de twee getallen, kijkt hoe onzeker ze zijn en gebruikt pas dan een B-levensduur voor het besluit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Mediaanrang', 'Het geschatte deel van de units dat op die leeftijd is uitgevallen'],
+            ['Suspensie', 'Een unit die nog draait of zonder storing is weggehaald'],
+            ['Betrouwbaarheidsinterval', 'Het bereik waarin de echte bèta waarschijnlijk ligt'],
+            ['Crow-AMSAA-plot', 'De trend van storingen bij een repareerbaar systeem'],
+          ],
+          why: 'Elk begrip hoort bij een eigen stap: de rang schat het uitgevallen deel, een suspensie telt als data zonder storing, het interval toont de onzekerheid en de Crow-AMSAA-plot volgt de trend van een systeem.',
         },
       ],
       situation: {
@@ -286,11 +780,26 @@ export default {
       },
       sayIt: 'Leg een financieel manager in 60 seconden uit waarom een Weibull-uitkomst zijn betrouwbaarheidsinterval en zijn suspensies nodig heeft voordat hij een budget mag sturen.',
       terms: [
-        { term: 'Mediaanrang', def: 'Het geschatte deel van de units dat is uitgevallen op de leeftijd van de i-de storing; Bernard: (i − 0,3) ÷ (n + 0,4).' },
-        { term: 'B10-levensduur', def: 'De leeftijd waarop naar verwachting 10% van de units is uitgevallen.' },
-        { term: 'Betrouwbaarheidsinterval', def: 'Het bereik waarin de echte waarde waarschijnlijk ligt, gegeven hoeveel data je hebt.' },
-        { term: 'Repareerbaar systeem', def: 'Een asset die steeds weer gerepareerd wordt in plaats van vervangen, zoals een hele compressor.' },
-        { term: 'Crow-AMSAA-plot', def: 'Cumulatieve storingen tegen cumulatieve tijd op log-log-assen; een helling onder 1 betekent verbetering, boven 1 verslechtering.' },
+        {
+          term: 'Mediaanrang',
+          def: 'Het geschatte deel van de units dat is uitgevallen op de leeftijd van de i-de storing; Bernard: (i − 0,3) ÷ (n + 0,4).',
+        },
+        {
+          term: 'B10-levensduur',
+          def: 'De leeftijd waarop naar verwachting 10% van de units is uitgevallen.',
+        },
+        {
+          term: 'Betrouwbaarheidsinterval',
+          def: 'Het bereik waarin de echte waarde waarschijnlijk ligt, gegeven hoeveel data je hebt.',
+        },
+        {
+          term: 'Repareerbaar systeem',
+          def: 'Een asset die steeds weer gerepareerd wordt in plaats van vervangen, zoals een hele compressor.',
+        },
+        {
+          term: 'Crow-AMSAA-plot',
+          def: 'Cumulatieve storingen tegen cumulatieve tijd op log-log-assen; een helling onder 1 betekent verbetering, boven 1 verslechtering.',
+        },
       ],
     },
     // Topic: FMEA en kritikaliteit
@@ -301,7 +810,12 @@ export default {
       pre: [
         {
           q: 'Welke asset komt in een kritikaliteitsanalyse (een rangschikking van machines naar hoeveel pijn hun uitval doet) waarschijnlijk als meest kritiek uit de bus?',
-          options: ['De machine met de meeste storingen in het afgelopen jaar', 'De oudste machine op de hele site, gebouwd in 1987', 'De duurste machine op de site om nieuw te kopen', 'De bottleneck zonder reserve en zonder buffer erachter'],
+          options: [
+            'De machine met de meeste storingen in het afgelopen jaar',
+            'De oudste machine op de hele site, gebouwd in 1987',
+            'De duurste machine op de site om nieuw te kopen',
+            'De bottleneck zonder reserve en zonder buffer erachter',
+          ],
           answer: 'De bottleneck zonder reserve en zonder buffer erachter',
           why: 'Kritikaliteit gaat over het gevolg van een storing. De bottleneck is de traagste stap, die de output van de lijn bepaalt; zonder reserve en zonder buffer (voorraad die de volgende stap laat doorlopen) legt zijn uitval de hele site stil.',
         },
@@ -329,19 +843,34 @@ export default {
         },
         {
           q: 'Waarom nemen veel sites de hoogste gevolgscore en niet de som over de categorieën?',
-          options: ['Zodat de scores sneller klaar zijn en minder discussie geven', 'Zodat lichte effecten één zwaar veiligheidsrisico niet verslaan', 'Omdat de risicomatrix dat zo voorschrijft', 'Zodat productiescores zwaarder tellen dan de scores voor veiligheid'],
+          options: [
+            'Zodat de scores sneller klaar zijn en minder discussie geven',
+            'Zodat lichte effecten één zwaar veiligheidsrisico niet verslaan',
+            'Omdat de risicomatrix dat zo voorschrijft',
+            'Zodat productiescores zwaarder tellen dan de scores voor veiligheid',
+          ],
           answer: 'Zodat lichte effecten één zwaar veiligheidsrisico niet verslaan',
           why: 'Optellen laat veel kleine scores één zware verslaan; het maximum houdt de ergste uitkomst leidend.',
         },
         {
           q: 'Twee identieke machines draaien parallel en één kan de volle output aan. Wat gebeurt er met hun productiekritikaliteit?',
-          options: ['Die verdubbelt, want er zijn nu twee machines', 'Die blijft gelijk aan die van één machine', 'Die daalt: één storing stopt niets', 'Die is niet te scoren met een gewone risicomatrix'],
+          options: [
+            'Die verdubbelt, want er zijn nu twee machines',
+            'Die blijft gelijk aan die van één machine',
+            'Die daalt: één storing stopt niets',
+            'Die is niet te scoren met een gewone risicomatrix',
+          ],
           answer: 'Die daalt: één storing stopt niets',
           why: 'Redundantie verlaagt het gevolg van één storing, al kan een gemeenschappelijke oorzaak ze allebei raken.',
         },
         {
           q: 'Een workshop zet 60% van alle assets in klasse A. Wat is het grootste probleem?',
-          options: ['Hij laat niet meer zien waar je op richt', 'Er zijn te weinig C-assets voor run-to-failure', 'De kans- en gevolgscores zijn te laag', 'De site heeft meer monteurs nodig'],
+          options: [
+            'Hij laat niet meer zien waar je op richt',
+            'Er zijn te weinig C-assets voor run-to-failure',
+            'De kans- en gevolgscores zijn te laag',
+            'De site heeft meer monteurs nodig',
+          ],
           answer: 'Hij laat niet meer zien waar je op richt',
           why: 'Een ranking werkt alleen als hij onderscheid maakt; met 60% bovenaan stuurt hij niets.',
         },
@@ -358,12 +887,30 @@ export default {
       },
       sayIt: 'Leg een onderhoudsteam in 60 seconden uit waarom een kritikaliteitsranking met 60% in klasse A niets oplevert.',
       terms: [
-        { term: 'Kritikaliteit', def: 'Hoe zwaar de uitval van een asset weegt: gevolg gecombineerd met kans.' },
-        { term: 'Risicomatrix', def: 'Raster dat gevolg tegen kans zet, meestal elk van 1 tot 5, om risico’s te rangschikken.' },
-        { term: 'Redundantie', def: 'Een reserve- of parallelle unit die het overneemt als er één uitvalt, waardoor het gevolg kleiner wordt.' },
-        { term: 'Buffer', def: 'Een kleine voorraad tussen twee stappen, zodat de ene stap door kan als de andere stilstaat.' },
-        { term: 'Bottleneck', def: 'De langzaamste stap, die de output van de hele lijn bepaalt. Ook constraint of knelpunt.' },
-        { term: 'Ankerasset', def: 'Een asset waar iedereen het over eens is, als eerste gescoord, zodat de andere scores daartegen worden gekalibreerd.' },
+        {
+          term: 'Kritikaliteit',
+          def: 'Hoe zwaar de uitval van een asset weegt: gevolg gecombineerd met kans.',
+        },
+        {
+          term: 'Risicomatrix',
+          def: 'Raster dat gevolg tegen kans zet, meestal elk van 1 tot 5, om risico’s te rangschikken.',
+        },
+        {
+          term: 'Redundantie',
+          def: 'Een reserve- of parallelle unit die het overneemt als er één uitvalt, waardoor het gevolg kleiner wordt.',
+        },
+        {
+          term: 'Buffer',
+          def: 'Een kleine voorraad tussen twee stappen, zodat de ene stap door kan als de andere stilstaat.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'De langzaamste stap, die de output van de hele lijn bepaalt. Ook constraint of knelpunt.',
+        },
+        {
+          term: 'Ankerasset',
+          def: 'Een asset waar iedereen het over eens is, als eerste gescoord, zodat de andere scores daartegen worden gekalibreerd.',
+        },
       ],
     },
     {
@@ -373,7 +920,12 @@ export default {
       pre: [
         {
           q: 'In een machine-FMEA, een tabel van hoe elk deel van een machine kan falen en wat er dan gebeurt, schrijft het team voor een transportbandaandrijving als enige regel: “motor defect”. Wat is daar mis mee?',
-          options: ['Niets: de faalwijze staat erin en de oorzaak komt later', 'Motoren horen in een proces-FMEA, niet in een machine-FMEA', 'Er staat geen onderdeel, mechanisme of oorzaak, dus geen taak', 'Hij moet eerst gescoord worden voordat hij in de tabel mag staan'],
+          options: [
+            'Niets: de faalwijze staat erin en de oorzaak komt later',
+            'Motoren horen in een proces-FMEA, niet in een machine-FMEA',
+            'Er staat geen onderdeel, mechanisme of oorzaak, dus geen taak',
+            'Hij moet eerst gescoord worden voordat hij in de tabel mag staan',
+          ],
           answer: 'Er staat geen onderdeel, mechanisme of oorzaak, dus geen taak',
           why: '“Motor defect” kan een lager, een wikkeling, een aansluitkast of een ventilator zijn. Elk heeft een eigen oorzaak en een eigen taak, dus de regel moet worden opgesplitst tot er een taak uit volgt.',
         },
@@ -393,19 +945,34 @@ export default {
       recall: [
         {
           q: 'Een FMEA scoort ernst, kans op optreden en detectie, en een lage detectiescore betekent dat de faalwijze makkelijk te vangen is. Het team plaatst een sensor die één faalwijze vroeg vangt. Wat gebeurt er met die regel?',
-          options: ['De RPN daalt, omdat de ernstscore van de faalwijze mee daalt', 'De RPN daalt via de detectiescore; de ernst blijft gelijk', 'De RPN blijft gelijk, want een sensor verandert de oorzaak, niet de score', 'De RPN stijgt, omdat de sensor een extra onderdeel toevoegt dat kan falen'],
+          options: [
+            'De RPN daalt, omdat de ernstscore van de faalwijze mee daalt',
+            'De RPN daalt via de detectiescore; de ernst blijft gelijk',
+            'De RPN blijft gelijk, want een sensor verandert de oorzaak, niet de score',
+            'De RPN stijgt, omdat de sensor een extra onderdeel toevoegt dat kan falen',
+          ],
           answer: 'De RPN daalt via de detectiescore; de ernst blijft gelijk',
           why: 'Een sensor maakt de faalwijze makkelijker te detecteren, dus de detectiescore daalt en de RPN mee. Wat de storing doet als hij optreedt, de ernst, verandert niet.',
         },
         {
           q: 'Wat voegt een FMECA toe aan een FMEA?',
-          options: ['Een kritikaliteitsscore voor elke faalwijze', 'Een kostenraming per reparatie van de asset', 'Een lijst van alle reservedelen van de asset', 'Een weekplanning voor de monteurs'],
+          options: [
+            'Een kritikaliteitsscore voor elke faalwijze',
+            'Een kostenraming per reparatie van de asset',
+            'Een lijst van alle reservedelen van de asset',
+            'Een weekplanning voor de monteurs',
+          ],
           answer: 'Een kritikaliteitsscore voor elke faalwijze',
           why: 'De C staat voor criticality, kritikaliteit: elke faalwijze krijgt een score, zodat het team kan rangschikken en moeite steekt waar het telt.',
         },
         {
           q: 'Hoe ver moet een machine-FMEA een asset opdelen?',
-          options: ['Tot de afzonderlijke bout, ring en afdichting op de asset', 'Tot de machine als geheel, om het kort te houden', 'Tot de delen die vorig jaar uitvielen', 'Tot waar je een taak plant of een deel op voorraad legt'],
+          options: [
+            'Tot de afzonderlijke bout, ring en afdichting op de asset',
+            'Tot de machine als geheel, om het kort te houden',
+            'Tot de delen die vorig jaar uitvielen',
+            'Tot waar je een taak plant of een deel op voorraad legt',
+          ],
           answer: 'Tot waar je een taak plant of een deel op voorraad legt',
           why: 'Op dat niveau, de onderhoudbare eenheid, koppel je een faalwijze aan een taak of een reservedeel; fijner is ruis, grover geeft geen taak.',
         },
@@ -430,12 +997,30 @@ export default {
       },
       sayIt: 'Leg een assetmanager in 60 seconden uit wat een FMECA op een installatie is en hoe die aansluit op het onderhoudsplan.',
       terms: [
-        { term: 'Machine-FMEA', def: 'Een tabel per asset met van elk onderdeel de faalwijzen, effecten, oorzaken en huidige beheersmaatregelen.' },
-        { term: 'FMECA', def: 'Een FMEA met een kritikaliteitsscore per faalwijze, zodat de faalwijzen te rangschikken zijn.' },
-        { term: 'Faaleffect', def: 'Wat er gebeurt als een faalwijze optreedt, bij het onderdeel zelf en voor de lijn, veiligheid en milieu.' },
-        { term: 'Faaloorzaak', def: 'Waarom een faalwijze optreedt, zoals te weinig vet of een scheve as; die wijst naar de taak.' },
-        { term: 'Onderhoudbare eenheid', def: 'Het niveau van een asset waarop je een taak zou plannen of een reservedeel op voorraad zou leggen.' },
-        { term: 'IEC 60812', def: 'De internationale norm voor FMEA en FMECA (editie 2018).' },
+        {
+          term: 'Machine-FMEA',
+          def: 'Een tabel per asset met van elk onderdeel de faalwijzen, effecten, oorzaken en huidige beheersmaatregelen.',
+        },
+        {
+          term: 'FMECA',
+          def: 'Een FMEA met een kritikaliteitsscore per faalwijze, zodat de faalwijzen te rangschikken zijn.',
+        },
+        {
+          term: 'Faaleffect',
+          def: 'Wat er gebeurt als een faalwijze optreedt, bij het onderdeel zelf en voor de lijn, veiligheid en milieu.',
+        },
+        {
+          term: 'Faaloorzaak',
+          def: 'Waarom een faalwijze optreedt, zoals te weinig vet of een scheve as; die wijst naar de taak.',
+        },
+        {
+          term: 'Onderhoudbare eenheid',
+          def: 'Het niveau van een asset waarop je een taak zou plannen of een reservedeel op voorraad zou leggen.',
+        },
+        {
+          term: 'IEC 60812',
+          def: 'De internationale norm voor FMEA en FMECA (editie 2018).',
+        },
       ],
     },
     {
@@ -475,19 +1060,34 @@ export default {
         },
         {
           q: 'Een noodstroomaggregaat wordt eens per jaar getest. Het testinterval gaat naar eens per half jaar en verder verandert er niets. Wat gebeurt er met zijn gemiddelde onbeschikbaarheid?',
-          options: ['Ze halveert: de onbeschikbaarheid gaat mee met het testinterval', 'Ze blijft gelijk: het testinterval maakt niet uit, de MTBF beslist', 'Ze daalt naar een kwart: ze gaat mee met het interval in het kwadraat', 'Ze daalt naar nul, omdat storingen dan op tijd worden gevonden'],
+          options: [
+            'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
+            'Ze blijft gelijk: het testinterval maakt niet uit, de MTBF beslist',
+            'Ze daalt naar een kwart: ze gaat mee met het interval in het kwadraat',
+            'Ze daalt naar nul, omdat storingen dan op tijd worden gevonden',
+          ],
           answer: 'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
           why: 'De gemiddelde onbeschikbaarheid is ongeveer het testinterval ÷ (2 × MTBF), dus een half zo lang interval halveert haar. Vaker testen verlaagt haar, maar elke test slijt de installatie en kan een instelling verkeerd achterlaten.',
         },
         {
           q: 'Twee pompen staan parallel, zodat er altijd één kan draaien. Welke van deze is de grootste bedreiging voor dat paar?',
-          options: ['Pompen van twee verschillende fabrikanten in het paar', 'De twee pompen om de week om beurten laten draaien', 'Eén gedeelde voeding die beide pompen tegelijk van stroom voorziet', 'Aparte voedingen en kabelroutes voor beide pompen'],
+          options: [
+            'Pompen van twee verschillende fabrikanten in het paar',
+            'De twee pompen om de week om beurten laten draaien',
+            'Eén gedeelde voeding die beide pompen tegelijk van stroom voorziet',
+            'Aparte voedingen en kabelroutes voor beide pompen',
+          ],
           answer: 'Eén gedeelde voeding die beide pompen tegelijk van stroom voorziet',
           why: 'Een gedeelde voeding is een common cause: één storing stopt ze allebei. Verschillende fabrikanten en om beurten draaien verkleinen common causes juist.',
         },
         {
           q: 'Een netbeheerder zegt dat zijn hoogspanningsnet aan het N-1-criterium voldoet. Wat vraagt dat criterium van het net?',
-          options: ['Dat er maar één storing per jaar mag zijn', 'Dat de levering doorgaat als één component uitvalt', 'Dat één op de N klanten zonder stroom mag komen te zitten', 'Dat een kabel na een storing binnen een uur gerepareerd is'],
+          options: [
+            'Dat er maar één storing per jaar mag zijn',
+            'Dat de levering doorgaat als één component uitvalt',
+            'Dat één op de N klanten zonder stroom mag komen te zitten',
+            'Dat een kabel na een storing binnen een uur gerepareerd is',
+          ],
           answer: 'Dat de levering doorgaat als één component uitvalt',
           why: 'N-1 betekent dat het net één willekeurig component kan missen, een kabel of een trafo, en toch iedereen blijft leveren.',
         },
@@ -504,12 +1104,30 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom twee pompen een koelsysteem niet 99,9% beschikbaar maken als ze één voeding delen.',
       terms: [
-        { term: 'Betrouwbaarheidsblokschema', def: 'Een tekening van een systeem als blokken in serie, waar elk deel nodig is, en parallel, waar één het kan overnemen.' },
-        { term: 'Seriesysteem', def: 'Een systeem waarin elk deel nodig is; de beschikbaarheden vermenigvuldigen.' },
-        { term: 'Parallelle redundantie', def: 'Twee of meer units waarvan er minder genoeg zijn, zodat het systeem pas stilligt als er te veel tegelijk stilliggen.' },
-        { term: 'N-1', def: 'Het net blijft leveren als één willekeurig component uitvalt.' },
-        { term: 'Common-cause-storing', def: 'Eén gebeurtenis die meerdere redundante units tegelijk uitschakelt, zoals een gedeelde voeding.' },
-        { term: 'Bètafactor', def: 'Het deel van de storingen van een unit waarvan je aanneemt dat het alle redundante units tegelijk raakt, vaak 1 tot 10%.' },
+        {
+          term: 'Betrouwbaarheidsblokschema',
+          def: 'Een tekening van een systeem als blokken in serie, waar elk deel nodig is, en parallel, waar één het kan overnemen.',
+        },
+        {
+          term: 'Seriesysteem',
+          def: 'Een systeem waarin elk deel nodig is; de beschikbaarheden vermenigvuldigen.',
+        },
+        {
+          term: 'Parallelle redundantie',
+          def: 'Twee of meer units waarvan er minder genoeg zijn, zodat het systeem pas stilligt als er te veel tegelijk stilliggen.',
+        },
+        {
+          term: 'N-1',
+          def: 'Het net blijft leveren als één willekeurig component uitvalt.',
+        },
+        {
+          term: 'Common-cause-storing',
+          def: 'Eén gebeurtenis die meerdere redundante units tegelijk uitschakelt, zoals een gedeelde voeding.',
+        },
+        {
+          term: 'Bètafactor',
+          def: 'Het deel van de storingen van een unit waarvan je aanneemt dat het alle redundante units tegelijk raakt, vaak 1 tot 10%.',
+        },
       ],
     },
     {
@@ -519,7 +1137,12 @@ export default {
       pre: [
         {
           q: 'Asset A heeft 1% kans per jaar om uit te vallen, met een gevolg van €2 miljoen. Asset B heeft 20% kans per jaar, met een gevolg van €50.000. Welke draagt meer risico, in euro’s per jaar?',
-          options: ['A, met zo’n €20.000 per jaar', 'B, met zo’n €10.000 per jaar', 'Evenveel: kans en gevolg heffen elkaar op', 'Je kunt geld niet met kans vergelijken'],
+          options: [
+            'A, met zo’n €20.000 per jaar',
+            'B, met zo’n €10.000 per jaar',
+            'Evenveel: kans en gevolg heffen elkaar op',
+            'Je kunt geld niet met kans vergelijken',
+          ],
           answer: 'A, met zo’n €20.000 per jaar',
           why: 'Risico per jaar = kans per jaar × gevolg: A is 0,01 × €2.000.000 = €20.000; B is 0,20 × €50.000 = €10.000. De zeldzame grote storing draagt twee keer zoveel risico.',
         },
@@ -549,13 +1172,23 @@ export default {
         },
         {
           q: 'Een ingreep aan een kabelsectie wordt overwogen. Welke twee getallen vergelijk je volgens de beslisregel van risico in euro’s?',
-          options: ['Het risico vóór de ingreep met de prijs van de ingreep', 'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep', 'Het risico dat overblijft met de reparatiekosten van één storing', 'Het gevolg van één storing met de equivalente jaarkosten'],
+          options: [
+            'Het risico vóór de ingreep met de prijs van de ingreep',
+            'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep',
+            'Het risico dat overblijft met de reparatiekosten van één storing',
+            'Het gevolg van één storing met de equivalente jaarkosten',
+          ],
           answer: 'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep',
           why: 'Grijp in als het risico dat per jaar wegvalt groter is dan de jaarkosten van de ingreep, met de prijs over de levensduur gespreid als equivalente jaarkosten.',
         },
         {
           q: 'Een veiligheidsrisico op een installatie is hoger dan het bedrijf wil. Wat vraagt het ALARP-principe dat het bedrijf doet?',
-          options: ['Een risico accepteren dat onder €1 miljoen per jaar blijft', 'Een risico tot nul terugbrengen, wat het ook kost', 'Veiligheidsrisico’s aan de gewone business case overlaten', 'Een risico verlagen tot de kosten grof onevenredig zijn aan de winst'],
+          options: [
+            'Een risico accepteren dat onder €1 miljoen per jaar blijft',
+            'Een risico tot nul terugbrengen, wat het ook kost',
+            'Veiligheidsrisico’s aan de gewone business case overlaten',
+            'Een risico verlagen tot de kosten grof onevenredig zijn aan de winst',
+          ],
           answer: 'Een risico verlagen tot de kosten grof onevenredig zijn aan de winst',
           why: 'ALARP, as low as reasonably practicable, legt de lat bij grove onevenredigheid tussen kosten en winst, niet bij nul risico en niet bij een gewone business case.',
         },
@@ -578,11 +1211,26 @@ export default {
       },
       sayIt: 'Leg een capexcommissie in 60 seconden uit hoe risico in euro’s per jaar helpt kiezen tussen vervangingsaanvragen, en waar het je kan misleiden.',
       terms: [
-        { term: 'Risico in euro’s', def: 'Kans op falen per jaar maal het gevolg in euro’s: risico in euro’s per jaar.' },
-        { term: 'Waarderingskader', def: 'Afgesproken eurobedragen voor gevolgen zoals veiligheid, milieu en klantminuten, zodat risico’s vergelijkbaar worden.' },
-        { term: 'Health index', def: 'Een score van de conditie van een asset uit leeftijd, inspecties, tests en historie, waarmee je de kans op falen schat.' },
-        { term: 'Gevolg van falen', def: 'Wat een storing aanricht aan veiligheid, milieu, klanten en geld; de ene helft van risico, naast de kans.' },
-        { term: 'ALARP', def: 'As low as reasonably practicable: een risico verlagen tot de kosten grof onevenredig zijn aan de winst.' },
+        {
+          term: 'Risico in euro’s',
+          def: 'Kans op falen per jaar maal het gevolg in euro’s: risico in euro’s per jaar.',
+        },
+        {
+          term: 'Waarderingskader',
+          def: 'Afgesproken eurobedragen voor gevolgen zoals veiligheid, milieu en klantminuten, zodat risico’s vergelijkbaar worden.',
+        },
+        {
+          term: 'Health index',
+          def: 'Een score van de conditie van een asset uit leeftijd, inspecties, tests en historie, waarmee je de kans op falen schat.',
+        },
+        {
+          term: 'Gevolg van falen',
+          def: 'Wat een storing aanricht aan veiligheid, milieu, klanten en geld; de ene helft van risico, naast de kans.',
+        },
+        {
+          term: 'ALARP',
+          def: 'As low as reasonably practicable: een risico verlagen tot de kosten grof onevenredig zijn aan de winst.',
+        },
       ],
     },
     // Topic: RCM en assetstrategie
@@ -593,7 +1241,12 @@ export default {
       pre: [
         {
           q: 'Welke van deze is een goed geschreven functie voor de persluchtvoorziening van een fabriek?',
-          options: ['Altijd genoeg perslucht maken voor alle machines in de fabriek', 'Betrouwbaar draaien, zonder storingen of onverwachte stops', 'Minstens 6,5 bar leveren bij elke machine, tot 900 m³/h', 'Een modern, zuinig en goed onderhouden systeem zijn'],
+          options: [
+            'Altijd genoeg perslucht maken voor alle machines in de fabriek',
+            'Betrouwbaar draaien, zonder storingen of onverwachte stops',
+            'Minstens 6,5 bar leveren bij elke machine, tot 900 m³/h',
+            'Een modern, zuinig en goed onderhouden systeem zijn',
+          ],
           answer: 'Minstens 6,5 bar leveren bij elke machine, tot 900 m³/h',
           why: 'Een functie zegt wat de asset moet doen, voor wie, en volgens welke eis. Alleen met het getal kun je zien of hij werkt.',
         },
@@ -613,19 +1266,34 @@ export default {
       recall: [
         {
           q: 'Een nieuwe pomp kan op zijn best 100 m³/h leveren, terwijl het proces 120 m³/h nodig heeft. Wat voor probleem is dat?',
-          options: ['Een onderhoudsprobleem: de pomp vaker inspecteren', 'Een onderhoudsprobleem: een betere smeerroute', 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig', 'Een bedieningsprobleem: de pomp langer laten draaien per dienst'],
+          options: [
+            'Een onderhoudsprobleem: de pomp vaker inspecteren',
+            'Een onderhoudsprobleem: een betere smeerroute',
+            'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
+            'Een bedieningsprobleem: de pomp langer laten draaien per dienst',
+          ],
           answer: 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
           why: 'Ligt de capaciteit vanaf dag één onder de prestatie-eis, dan kan geen onderhoud dat oplossen. Onderhoud houdt de capaciteit alleen boven de eis terwijl de pomp slijt; dit is een ontwerp- of capaciteitsprobleem.',
         },
         {
           q: 'Een pomp draait nog, maar levert 90 m³/h waar de gebruikers 120 m³/h nodig hebben. Wat is dit?',
-          options: ['Geen storing, want de pomp draait nog gewoon', 'Een functionele storing: hij haalt de eis van de gebruikers niet', 'Een verborgen storing die nog geen operator zag', 'Een storing van een nevenfunctie, niet van de hoofdfunctie'],
+          options: [
+            'Geen storing, want de pomp draait nog gewoon',
+            'Een functionele storing: hij haalt de eis van de gebruikers niet',
+            'Een verborgen storing die nog geen operator zag',
+            'Een storing van een nevenfunctie, niet van de hoofdfunctie',
+          ],
           answer: 'Een functionele storing: hij haalt de eis van de gebruikers niet',
           why: 'Falen wordt gemeten tegen de eis van de gebruikers, niet tegen “hij draait”. Gedeeltelijk functieverlies telt mee.',
         },
         {
           q: 'Welke van deze is een nevenfunctie van een pomp die zuur verpompt?',
-          options: ['Geen zuur laten lekken', 'Zuur verpompen naar de reactor, 40 m³/h', 'Dag en nacht draaien in drie diensten', 'Een reservepomp hebben die de pomp overneemt'],
+          options: [
+            'Geen zuur laten lekken',
+            'Zuur verpompen naar de reactor, 40 m³/h',
+            'Dag en nacht draaien in drie diensten',
+            'Een reservepomp hebben die de pomp overneemt',
+          ],
           answer: 'Geen zuur laten lekken',
           why: 'De vloeistof insluiten is een nevenfunctie; 40 m³/h naar de reactor verpompen is de hoofdfunctie. Verlies van insluiting kan zwaarder wegen dan verlies van debiet.',
         },
@@ -650,12 +1318,30 @@ export default {
       },
       sayIt: 'Leg een onderhoudsteam in 60 seconden uit waarom een functie een getal nodig heeft, en wat een functionele storing is.',
       terms: [
-        { term: 'Hoofdfunctie', def: 'De belangrijkste reden dat een asset bestaat, geschreven als werkwoord, object en eis.' },
-        { term: 'Nevenfunctie', def: 'Alles wat gebruikers verder van de asset verwachten, zoals insluiten, beveiligen, regelen of wettelijke grenzen halen.' },
-        { term: 'Prestatie-eis', def: 'Het prestatieniveau dat de gebruikers nodig hebben, zoals een debiet of druk, waartegen falen wordt beoordeeld.' },
-        { term: 'Oorspronkelijke capaciteit', def: 'Wat een nieuwe asset kan leveren; dat moet boven de prestatie-eis liggen, wil onderhoud hem werkend houden.' },
-        { term: 'Functionele storing', def: 'De asset haalt de prestatie-eis van zijn gebruikers niet meer, ook als hij nog draait.' },
-        { term: 'Operationele context', def: 'De omstandigheden waarin een asset werkt, zoals in bedrijf of reserve, draaiuren en medium; die verandert gevolgen en taken.' },
+        {
+          term: 'Hoofdfunctie',
+          def: 'De belangrijkste reden dat een asset bestaat, geschreven als werkwoord, object en eis.',
+        },
+        {
+          term: 'Nevenfunctie',
+          def: 'Alles wat gebruikers verder van de asset verwachten, zoals insluiten, beveiligen, regelen of wettelijke grenzen halen.',
+        },
+        {
+          term: 'Prestatie-eis',
+          def: 'Het prestatieniveau dat de gebruikers nodig hebben, zoals een debiet of druk, waartegen falen wordt beoordeeld.',
+        },
+        {
+          term: 'Oorspronkelijke capaciteit',
+          def: 'Wat een nieuwe asset kan leveren; dat moet boven de prestatie-eis liggen, wil onderhoud hem werkend houden.',
+        },
+        {
+          term: 'Functionele storing',
+          def: 'De asset haalt de prestatie-eis van zijn gebruikers niet meer, ook als hij nog draait.',
+        },
+        {
+          term: 'Operationele context',
+          def: 'De omstandigheden waarin een asset werkt, zoals in bedrijf of reserve, draaiuren en medium; die verandert gevolgen en taken.',
+        },
       ],
     },
     {
@@ -665,7 +1351,12 @@ export default {
       pre: [
         {
           q: 'Met welke vraag begint een RCM-analyse (reliability-centred maintenance: een stapsgewijze methode om te bepalen welk onderhoud een asset nodig heeft) van een pomp?',
-          options: ['Welke onderdelen van deze pomp gaan het vaakst stuk?', 'Wat schrijft de handleiding van de OEM voor?', 'Wat moet deze pomp doen, en volgens welke norm?', 'Welke taken staan er nu voor hem in het PM-plan?'],
+          options: [
+            'Welke onderdelen van deze pomp gaan het vaakst stuk?',
+            'Wat schrijft de handleiding van de OEM voor?',
+            'Wat moet deze pomp doen, en volgens welke norm?',
+            'Welke taken staan er nu voor hem in het PM-plan?',
+          ],
           answer: 'Wat moet deze pomp doen, en volgens welke norm?',
           why: 'RCM begint bij de functie en de prestatie-eis, want falen betekent: niet meer aan die eis voldoen. De handleiding van de OEM (de oorspronkelijke fabrikant) en het PM-plan (preventief onderhoud) komen later.',
         },
@@ -685,7 +1376,12 @@ export default {
       recall: [
         {
           q: 'Welke van deze is een goed geformuleerde faalwijze?',
-          options: ['Pomp kapot tijdens de nachtdienst', 'Pomp heeft weer een probleem met de lagers', 'Onderhoud aan de pomp is twee maanden te laat', 'Lager loopt vast door te weinig vet'],
+          options: [
+            'Pomp kapot tijdens de nachtdienst',
+            'Pomp heeft weer een probleem met de lagers',
+            'Onderhoud aan de pomp is twee maanden te laat',
+            'Lager loopt vast door te weinig vet',
+          ],
           answer: 'Lager loopt vast door te weinig vet',
           why: 'Een faalwijze noemt wat faalt en waarom, zodat je een taak kunt kiezen die het aanpakt.',
         },
@@ -699,7 +1395,12 @@ export default {
         },
         {
           q: 'Een overdrukventiel heeft nog nooit hoeven openen. Welk soort taak past erbij in RCM?',
-          options: ['Een failure-finding-test op interval', 'Laten draaien tot hij faalt, dan vervangen', 'Een maandelijkse visuele inspectie door een monteur', 'Trillingsmeting in een maandelijkse ronde'],
+          options: [
+            'Een failure-finding-test op interval',
+            'Laten draaien tot hij faalt, dan vervangen',
+            'Een maandelijkse visuele inspectie door een monteur',
+            'Trillingsmeting in een maandelijkse ronde',
+          ],
           answer: 'Een failure-finding-test op interval',
           why: 'Zijn storing is verborgen; alleen een test laat zien of hij werkt als het moet.',
         },
@@ -713,7 +1414,12 @@ export default {
         },
         {
           q: 'Een storing heeft alleen reparatiekosten als gevolg, en geen conditie- of tijdgestuurde taak loont. Wat zegt RCM?',
-          options: ['Herontwerp de asset', 'Laten draaien tot hij faalt', 'Toch wekelijks inspecteren, voor de zekerheid', 'Het onderdeel jaarlijks vervangen'],
+          options: [
+            'Herontwerp de asset',
+            'Laten draaien tot hij faalt',
+            'Toch wekelijks inspecteren, voor de zekerheid',
+            'Het onderdeel jaarlijks vervangen',
+          ],
           answer: 'Laten draaien tot hij faalt',
           why: 'Als geen taak loont en het gevolg alleen kosten zijn, is laten draaien tot hij faalt (run to failure) een geldige keuze.',
         },
@@ -730,11 +1436,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit wat een verborgen storing is en waarom een visuele inspectie die niet afdekt.',
       terms: [
-        { term: 'Verborgen storing', def: 'Een storing die niemand merkt in normaal bedrijf, meestal van een beveiliging of reserve-unit.' },
-        { term: 'Failure-finding-taak', def: 'Een geplande test van een beveiliging of reserve-unit om te ontdekken of die nog werkt.' },
-        { term: 'P-F-interval', def: 'De tijd tussen het eerste meetbare teken van falen (P) en de storing zelf (F).' },
-        { term: 'Geaccepteerde onbeschikbaarheid', def: 'Het deel van de tijd dat de fabriek accepteert dat een beveiliging niet zou werken als die nodig is.' },
-        { term: 'Laten draaien tot storing', def: 'Een asset bewust laten falen en dan repareren, als geen taak loont en een storing alleen reparatiekosten geeft.' },
+        {
+          term: 'Verborgen storing',
+          def: 'Een storing die niemand merkt in normaal bedrijf, meestal van een beveiliging of reserve-unit.',
+        },
+        {
+          term: 'Failure-finding-taak',
+          def: 'Een geplande test van een beveiliging of reserve-unit om te ontdekken of die nog werkt.',
+        },
+        {
+          term: 'P-F-interval',
+          def: 'De tijd tussen het eerste meetbare teken van falen (P) en de storing zelf (F).',
+        },
+        {
+          term: 'Geaccepteerde onbeschikbaarheid',
+          def: 'Het deel van de tijd dat de fabriek accepteert dat een beveiliging niet zou werken als die nodig is.',
+        },
+        {
+          term: 'Laten draaien tot storing',
+          def: 'Een asset bewust laten falen en dan repareren, als geen taak loont en een storing alleen reparatiekosten geeft.',
+        },
       ],
     },
     {
@@ -744,7 +1465,12 @@ export default {
       pre: [
         {
           q: 'Een fabriek wil een betrouwbaarheidsprogramma starten: een blijvende inspanning om machines minder te laten uitvallen. Waar loopt het meestal als eerste op vast?',
-          options: ['Op het ontbreken van een softwareplatform voor predictive maintenance', 'Op te weinig sensoren op de kritieke machines', 'Op slechte storingsdata en storingen die alle tijd opslokken', 'Op een tekort aan budget voor nieuwe machines'],
+          options: [
+            'Op het ontbreken van een softwareplatform voor predictive maintenance',
+            'Op te weinig sensoren op de kritieke machines',
+            'Op slechte storingsdata en storingen die alle tijd opslokken',
+            'Op een tekort aan budget voor nieuwe machines',
+          ],
           answer: 'Op slechte storingsdata en storingen die alle tijd opslokken',
           why: 'De meeste programma’s sterven in de reactieve val: geen tijd om te voorkomen, want iedereen is aan het repareren.',
         },
@@ -774,19 +1500,34 @@ export default {
         },
         {
           q: 'De meeste storingscodes in het CMMS (de onderhoudssoftware) zijn “overig”. Wat is de beste eerste stap?',
-          options: ['Wachten tot de data beter zijn voordat je iets analyseert', 'Bad actors uit het stilstandlog halen; de codes vereenvoudigen', 'Een predictive-platform kopen dat de data voor je opschoont', 'De monteurs opnieuw trainen op de bestaande codelijst'],
+          options: [
+            'Wachten tot de data beter zijn voordat je iets analyseert',
+            'Bad actors uit het stilstandlog halen; de codes vereenvoudigen',
+            'Een predictive-platform kopen dat de data voor je opschoont',
+            'De monteurs opnieuw trainen op de bestaande codelijst',
+          ],
           answer: 'Bad actors uit het stilstandlog halen; de codes vereenvoudigen',
           why: 'Begin met de data die goed genoeg zijn, en repareer de codering zodat toekomstige data bruikbaar worden.',
         },
         {
           q: 'Welke van deze is een voorlopende indicator (leading indicator) voor een betrouwbaarheidsprogramma?',
-          options: ['Stilstanduren op de lijn vorig kwartaal', 'MTBF van de bottleneckmachine dit jaar', 'Onderhoudskosten per jaar voor de site', 'Aandeel gepland werk'],
+          options: [
+            'Stilstanduren op de lijn vorig kwartaal',
+            'MTBF van de bottleneckmachine dit jaar',
+            'Onderhoudskosten per jaar voor de site',
+            'Aandeel gepland werk',
+          ],
           answer: 'Aandeel gepland werk',
           why: 'Gepland werk verandert eerder dan de uitkomsten, dus je ziet vroeg of het programma aanslaat.',
         },
         {
           q: 'Een PM-taak is aan geen enkele faalwijze te koppelen. Wat moet ermee gebeuren?',
-          options: ['Laten staan in het plan: een extra controle kan geen kwaad', 'Schrappen, of vervangen door een taak die er wel een heeft', 'Hem twee keer zo vaak laten uitvoeren, gewoon voor de zekerheid', 'Hem vanaf nu bij de operators neerleggen'],
+          options: [
+            'Laten staan in het plan: een extra controle kan geen kwaad',
+            'Schrappen, of vervangen door een taak die er wel een heeft',
+            'Hem twee keer zo vaak laten uitvoeren, gewoon voor de zekerheid',
+            'Hem vanaf nu bij de operators neerleggen',
+          ],
           answer: 'Schrappen, of vervangen door een taak die er wel een heeft',
           why: 'Taken die niets voorkomen kosten tijd en kunnen zelf storingen veroorzaken; die tijd kun je beter elders inzetten.',
         },
@@ -803,12 +1544,30 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom een betrouwbaarheidsprogramma begint met een bad-actorlijst en niet met een softwareplatform.',
       terms: [
-        { term: 'Bad actor', def: 'Een van de weinige assets die de meeste stilstand of onderhoudskosten veroorzaken.' },
-        { term: 'Wrench time', def: 'Het deel van een dienst dat een monteur echt aan handwerk besteedt.' },
-        { term: 'PM-compliance', def: 'Het aandeel geplande preventieve onderhoudstaken dat op tijd is uitgevoerd.' },
-        { term: 'Herhaalstoring', def: 'Dezelfde faalwijze op dezelfde asset die terugkomt, een teken dat de grondoorzaak niet is opgelost.' },
-        { term: 'Voorlopende indicator', def: 'Een maat die beweegt voordat de resultaten dat doen en laat zien dat het werk verandert, zoals het aandeel gepland werk.' },
-        { term: 'Achterlopende indicator', def: 'Een maat voor de uitkomst, zoals stilstand, MTBF of onderhoudskosten; die beweegt pas nadat het werk is veranderd.' },
+        {
+          term: 'Bad actor',
+          def: 'Een van de weinige assets die de meeste stilstand of onderhoudskosten veroorzaken.',
+        },
+        {
+          term: 'Wrench time',
+          def: 'Het deel van een dienst dat een monteur echt aan handwerk besteedt.',
+        },
+        {
+          term: 'PM-compliance',
+          def: 'Het aandeel geplande preventieve onderhoudstaken dat op tijd is uitgevoerd.',
+        },
+        {
+          term: 'Herhaalstoring',
+          def: 'Dezelfde faalwijze op dezelfde asset die terugkomt, een teken dat de grondoorzaak niet is opgelost.',
+        },
+        {
+          term: 'Voorlopende indicator',
+          def: 'Een maat die beweegt voordat de resultaten dat doen en laat zien dat het werk verandert, zoals het aandeel gepland werk.',
+        },
+        {
+          term: 'Achterlopende indicator',
+          def: 'Een maat voor de uitkomst, zoals stilstand, MTBF of onderhoudskosten; die beweegt pas nadat het werk is veranderd.',
+        },
       ],
     },
     {
@@ -818,7 +1577,12 @@ export default {
       pre: [
         {
           q: 'Een bedrijf wordt gecertificeerd volgens ISO 55001. Wat laat het certificaat zien?',
-          options: ['Dat de assets van het bedrijf in goede staat zijn', 'Dat het assets als systeem stuurt op waarde', 'Dat het onderhoud de handleidingen van de bouwers volgt', 'Dat er een CMMS is waarin de assets staan'],
+          options: [
+            'Dat de assets van het bedrijf in goede staat zijn',
+            'Dat het assets als systeem stuurt op waarde',
+            'Dat het onderhoud de handleidingen van de bouwers volgt',
+            'Dat er een CMMS is waarin de assets staan',
+          ],
           answer: 'Dat het assets als systeem stuurt op waarde',
           why: 'ISO 55001 stelt eisen aan het managementsysteem: doelen, plannen, beslisregels, vakmanschap en evaluatie. Over de staat van één bepaalde asset zegt het niets direct.',
         },
@@ -840,13 +1604,23 @@ export default {
       recall: [
         {
           q: 'Je ziet een SAMP boven de assetmanagementplannen voor pompen en MS-kabels hangen. Waar dient dat document voor in de line of sight?',
-          options: ['Het noemt de reservedelen voor de assetklassen', 'Het rekent de levensduurkosten van vervangingen uit', 'Het vertaalt bedrijfsdoelen naar plannen per assetklasse', 'Het is de lijst van de assets met hun status'],
+          options: [
+            'Het noemt de reservedelen voor de assetklassen',
+            'Het rekent de levensduurkosten van vervangingen uit',
+            'Het vertaalt bedrijfsdoelen naar plannen per assetklasse',
+            'Het is de lijst van de assets met hun status',
+          ],
           answer: 'Het vertaalt bedrijfsdoelen naar plannen per assetklasse',
           why: 'Het SAMP is de brug in de line of sight, van de doelen van de organisatie naar de plannen per assetklasse.',
         },
         {
           q: 'Welke drie dingen combineert bedrijfszekerheid in de klassieke definitie van IEC 60300?',
-          options: ['Kosten, kwaliteit en levertijd voor de klant', 'Veiligheid, beschikbaarheid en kosten', 'Beschikbaarheid, prestatie en kwaliteit, zoals in de OEE', 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid'],
+          options: [
+            'Kosten, kwaliteit en levertijd voor de klant',
+            'Veiligheid, beschikbaarheid en kosten',
+            'Beschikbaarheid, prestatie en kwaliteit, zoals in de OEE',
+            'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
+          ],
           answer: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
           why: 'Bedrijfszekerheid is hoe vaak het faalt, hoe makkelijk het te repareren is, en of reservedelen, gereedschap en mensen er zijn om het te repareren.',
         },
@@ -860,7 +1634,12 @@ export default {
         },
         {
           q: 'Een verpakkingsgroep kortte drie jaar lang het onderhoudsbudget met 10% per jaar, terwijl de storingen toenemen. Wat controleer je het best voordat je het volgende budget vaststelt?',
-          options: ['Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden', 'Welke fabriek de laagste onderhoudskosten per asset heeft', 'Of de fabrieksdirecteuren binnen hun gekorte budgetten bleven', 'Of de kortingen in de volgende ISO 55001-audit zichtbaar worden'],
+          options: [
+            'Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden',
+            'Welke fabriek de laagste onderhoudskosten per asset heeft',
+            'Of de fabrieksdirecteuren binnen hun gekorte budgetten bleven',
+            'Of de kortingen in de volgende ISO 55001-audit zichtbaar worden',
+          ],
           answer: 'Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden',
           why: 'Een budget beoordeel je op de kosten van onbetrouwbaarheid, niet alleen op onderhoudskosten. De vergelijking met drie jaar geleden laat zien of de kortingen geld bespaarden of de kosten alleen naar storingen verschoven.',
         },
@@ -877,12 +1656,30 @@ export default {
       },
       sayIt: 'Leg een directielid in 60 seconden uit wat ISO 55001 vraagt en waarom een certificaat alleen weinig bewijst.',
       terms: [
-        { term: 'Assetmanagement', def: 'Wat een organisatie doet om waarde uit haar assets te halen over hun hele levensduur, met een afweging tussen kosten, risico en prestaties.' },
-        { term: 'ISO 55001', def: 'De norm met de eisen aan een assetmanagementsysteem; bedrijven kunnen erop gecertificeerd worden (herzien in 2024).' },
-        { term: 'Line of sight', def: 'De ononderbroken lijn van bedrijfsdoelen naar assetplannen en verder tot aan de afzonderlijke werkorders.' },
-        { term: 'SAMP', def: 'Strategic asset management plan (strategisch assetmanagementplan): vertaalt bedrijfsdoelen naar assetmanagementdoelen en plannen.' },
-        { term: 'Bedrijfszekerheid', def: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid samen, in de klassieke definitie van IEC 60300.' },
-        { term: 'NTA 8120', def: 'De Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten.' },
+        {
+          term: 'Assetmanagement',
+          def: 'Wat een organisatie doet om waarde uit haar assets te halen over hun hele levensduur, met een afweging tussen kosten, risico en prestaties.',
+        },
+        {
+          term: 'ISO 55001',
+          def: 'De norm met de eisen aan een assetmanagementsysteem; bedrijven kunnen erop gecertificeerd worden (herzien in 2024).',
+        },
+        {
+          term: 'Line of sight',
+          def: 'De ononderbroken lijn van bedrijfsdoelen naar assetplannen en verder tot aan de afzonderlijke werkorders.',
+        },
+        {
+          term: 'SAMP',
+          def: 'Strategic asset management plan (strategisch assetmanagementplan): vertaalt bedrijfsdoelen naar assetmanagementdoelen en plannen.',
+        },
+        {
+          term: 'Bedrijfszekerheid',
+          def: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid samen, in de klassieke definitie van IEC 60300.',
+        },
+        {
+          term: 'NTA 8120',
+          def: 'De Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten.',
+        },
       ],
     },
     // Topic: Betrouwbaarheidsdata en besluiten
@@ -893,7 +1690,12 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder heeft 2.000 distributietransformatoren en er vallen er zo’n 10 per jaar uit. Dat geeft een MTBF van 200 jaar per transformator. Gaat een transformator 200 jaar mee?',
-          options: ['Ja, dat is de gemiddelde levensduur van één trafo', 'Ja, zolang de units goed onderhouden worden', 'Nee: het betekent dat de helft na 100 jaar is uitgevallen', 'Nee: het zegt hoe vaak ze nu falen, geen levensduur'],
+          options: [
+            'Ja, dat is de gemiddelde levensduur van één trafo',
+            'Ja, zolang de units goed onderhouden worden',
+            'Nee: het betekent dat de helft na 100 jaar is uitgevallen',
+            'Nee: het zegt hoe vaak ze nu falen, geen levensduur',
+          ],
           answer: 'Nee: het zegt hoe vaak ze nu falen, geen levensduur',
           why: 'De MTBF komt uit de willekeurige storingen in het huidige park. Slijtage na 40 tot 60 jaar zit helemaal niet in die getallen.',
         },
@@ -921,7 +1723,12 @@ export default {
         },
         {
           q: 'Een motor valt willekeurig uit met een MTBF van 10 jaar. Welke uitspraak over één jaar draaien klopt het best?',
-          options: ['Ongeveer 1 op 10 motoren draait het jaar zonder storing', 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing', 'Ongeveer de helft draait het jaar zonder storing, want 10 jaar is de mediane levensduur', 'Ongeveer 99 op 100 draaien het jaar zonder storing, want 10 jaar is lang'],
+          options: [
+            'Ongeveer 1 op 10 motoren draait het jaar zonder storing',
+            'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
+            'Ongeveer de helft draait het jaar zonder storing, want 10 jaar is de mediane levensduur',
+            'Ongeveer 99 op 100 draaien het jaar zonder storing, want 10 jaar is lang',
+          ],
           answer: 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
           why: 'Voor een korte tijd is R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, dus ongeveer 90% draait het jaar zonder storing. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
         },
@@ -950,11 +1757,26 @@ export default {
       },
       sayIt: 'Leg een inkoper in 60 seconden uit waarom een MTBF van 50.000 uur niet betekent dat een onderdeel 50.000 uur meegaat.',
       terms: [
-        { term: 'Betrouwbaarheid', def: 'De kans dat een asset na een bepaalde tijd onder vastgelegde omstandigheden nog werkt, geschreven als R(t).' },
-        { term: 'Unitjaren', def: 'De totale tijd die alle units in een park samen draaiden, zoals 2.000 units gedurende één jaar.' },
-        { term: 'MTBF', def: 'Mean time between failures: draaitijd gedeeld door het aantal storingen.' },
-        { term: 'MTTF', def: 'Mean time to failure: de MTBF van onderdelen die je weggooit in plaats van repareert.' },
-        { term: 'Constante faalkans', def: 'Een faalkans die niet verandert met de leeftijd, zoals bij willekeurige uitval; dan R(t) = e^(−t ÷ MTBF).' },
+        {
+          term: 'Betrouwbaarheid',
+          def: 'De kans dat een asset na een bepaalde tijd onder vastgelegde omstandigheden nog werkt, geschreven als R(t).',
+        },
+        {
+          term: 'Unitjaren',
+          def: 'De totale tijd die alle units in een park samen draaiden, zoals 2.000 units gedurende één jaar.',
+        },
+        {
+          term: 'MTBF',
+          def: 'Mean time between failures: draaitijd gedeeld door het aantal storingen.',
+        },
+        {
+          term: 'MTTF',
+          def: 'Mean time to failure: de MTBF van onderdelen die je weggooit in plaats van repareert.',
+        },
+        {
+          term: 'Constante faalkans',
+          def: 'Een faalkans die niet verandert met de leeftijd, zoals bij willekeurige uitval; dan R(t) = e^(−t ÷ MTBF).',
+        },
       ],
     },
     {
@@ -964,7 +1786,12 @@ export default {
       pre: [
         {
           q: 'Een pomp valt ongeveer elke 2.000 draaiuren uit. De reparatie zelf duurt 4 uur, maar wachten op de monteur en de onderdelen kost er per storing 20 uur bij. Welke verandering verhoogt zijn beschikbaarheid het meest?',
-          options: ['Onderdelen ter plaatse en een oproepbare monteur', 'Een snellere reparatie die één uur scheelt', 'Een nieuwe pomp met 10% langere tijd tussen storingen', 'Een extra inspectieronde langs de pomp'],
+          options: [
+            'Onderdelen ter plaatse en een oproepbare monteur',
+            'Een snellere reparatie die één uur scheelt',
+            'Een nieuwe pomp met 10% langere tijd tussen storingen',
+            'Een extra inspectieronde langs de pomp',
+          ],
           answer: 'Onderdelen ter plaatse en een oproepbare monteur',
           why: 'Twintig van de 24 verloren uren per storing zijn wachten. Dat wachten terugbrengen tot een paar uur scheelt veel meer dan een uur van de reparatie of 10% meer tijd tussen storingen.',
         },
@@ -992,13 +1819,23 @@ export default {
         },
         {
           q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van zijn stilstand?',
-          options: ['Tegen de volle marge per uur, zoals op een bottleneck', 'Tegen nul, want stilstand van die pers kost niets', 'Vooral als overwerk om in te halen, niet als gemiste marge', 'Tegen het uurtarief van de monteur voor de reparatie'],
+          options: [
+            'Tegen de volle marge per uur, zoals op een bottleneck',
+            'Tegen nul, want stilstand van die pers kost niets',
+            'Vooral als overwerk om in te halen, niet als gemiste marge',
+            'Tegen het uurtarief van de monteur voor de reparatie',
+          ],
           answer: 'Vooral als overwerk om in te halen, niet als gemiste marge',
           why: 'De kosten per uur zijn alleen gemiste marge waar echt productie verloren gaat, op een bottleneck of een uitverkochte lijn. Elders is het vooral overwerk om in te halen.',
         },
         {
           q: 'Wat telt operationele beschikbaarheid mee dat inherente beschikbaarheid weglaat?',
-          options: ['De geplande stops voor preventief onderhoud', 'Wachten op mensen, vergunningen en onderdelen', 'De tijd dat de monteur echt aan het sleutelen is', 'De tijd dat de machine gewoon draait'],
+          options: [
+            'De geplande stops voor preventief onderhoud',
+            'Wachten op mensen, vergunningen en onderdelen',
+            'De tijd dat de monteur echt aan het sleutelen is',
+            'De tijd dat de machine gewoon draait',
+          ],
           answer: 'Wachten op mensen, vergunningen en onderdelen',
           why: 'Inherente beschikbaarheid telt alleen de actieve reparatie; operationele beschikbaarheid telt de hele stop, met elke soort wachten erbij.',
         },
@@ -1021,11 +1858,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom wachttijd, niet reparatietijd, vaak de beschikbaarheid bepaalt.',
       terms: [
-        { term: 'Beschikbaarheid', def: 'MTBF / (MTBF + MTTR): het deel van de tijd dat de asset kan draaien. De beschikbaarheid in de OEE telt ook omstellen mee, dus die is meestal lager.' },
-        { term: 'Actieve reparatietijd', def: 'De tijd die echt aan het verhelpen van een storing wordt besteed, zonder wachten.' },
-        { term: 'Inherente beschikbaarheid', def: 'Beschikbaarheid met alleen de actieve reparatietijd: wat het ontwerp en de vaardigheid van de monteurs toelaten.' },
-        { term: 'Operationele beschikbaarheid', def: 'Beschikbaarheid met de hele stop, inclusief wachten op mensen, vergunningen en onderdelen.' },
-        { term: 'Logistieke wachttijd', def: 'Tijd die verloren gaat met wachten tot reservedelen of gereedschap bij de klus zijn.' },
+        {
+          term: 'Beschikbaarheid',
+          def: 'MTBF / (MTBF + MTTR): het deel van de tijd dat de asset kan draaien. De beschikbaarheid in de OEE telt ook omstellen mee, dus die is meestal lager.',
+        },
+        {
+          term: 'Actieve reparatietijd',
+          def: 'De tijd die echt aan het verhelpen van een storing wordt besteed, zonder wachten.',
+        },
+        {
+          term: 'Inherente beschikbaarheid',
+          def: 'Beschikbaarheid met alleen de actieve reparatietijd: wat het ontwerp en de vaardigheid van de monteurs toelaten.',
+        },
+        {
+          term: 'Operationele beschikbaarheid',
+          def: 'Beschikbaarheid met de hele stop, inclusief wachten op mensen, vergunningen en onderdelen.',
+        },
+        {
+          term: 'Logistieke wachttijd',
+          def: 'Tijd die verloren gaat met wachten tot reservedelen of gereedschap bij de klus zijn.',
+        },
       ],
     },
     {
@@ -1035,7 +1887,12 @@ export default {
       pre: [
         {
           q: 'Een reservereductor van €80.000 ligt al zes jaar ongebruikt op de plank. Finance noemt het verspilling. Klopt dat?',
-          options: ['Ja: zes jaar zonder gebruik bewijst dat de fabriek hem niet nodig heeft', 'Ja, tenzij de handleiding van de OEM zegt dat hij op voorraad moet', 'Dat hangt af van de stilstand die het voorkomt tegenover de voorraadkosten', 'Nee: kritieke reservedelen zijn geen verspilling, wat ze ook kosten'],
+          options: [
+            'Ja: zes jaar zonder gebruik bewijst dat de fabriek hem niet nodig heeft',
+            'Ja, tenzij de handleiding van de OEM zegt dat hij op voorraad moet',
+            'Dat hangt af van de stilstand die het voorkomt tegenover de voorraadkosten',
+            'Nee: kritieke reservedelen zijn geen verspilling, wat ze ook kosten',
+          ],
           answer: 'Dat hangt af van de stilstand die het voorkomt tegenover de voorraadkosten',
           why: 'Zo’n reservedeel is een verzekering. Beoordeel het op de stilstand die het bespaart terwijl je op een nieuwe wacht (de levertijd), vergeleken met de jaarlijkse kosten om het aan te houden (de voorraadkosten), niet op hoe vaak het gebruikt wordt.',
         },
@@ -1071,13 +1928,23 @@ export default {
         },
         {
           q: 'Welke verandering maakt een duur verzekeringsdeel, zoals een reservereductor, het vaakst overbodig?',
-          options: ['Het bestelpunt verhogen zodat er eerder een nieuwe besteld wordt', 'Kortere levertijd, via een revisiebedrijf of een pool', 'Het naar een ander magazijn dichter bij de machine verplaatsen', 'Een jaarlijkse inspectie van het reservedeel in het PM-plan zetten'],
+          options: [
+            'Het bestelpunt verhogen zodat er eerder een nieuwe besteld wordt',
+            'Kortere levertijd, via een revisiebedrijf of een pool',
+            'Het naar een ander magazijn dichter bij de machine verplaatsen',
+            'Een jaarlijkse inspectie van het reservedeel in het PM-plan zetten',
+          ],
           answer: 'Kortere levertijd, via een revisiebedrijf of een pool',
           why: 'Kortere levertijd verkleint de stilstand na een storing, en die stilstand is precies wat het deel verzekert.',
         },
         {
           q: 'Een reservemotor ligt al vier jaar in het magazijn. Wat hoort er bij het onderhoud in opslag?',
-          options: ['Af en toe de as ronddraaien om de lagers te sparen', 'Niets: gesloten motoren verouderen niet zolang ze in opslag liggen', 'De motor buiten bewaren zodat hij kan ademen', 'De lagers jaarlijks vervangen, ook zonder gebruik'],
+          options: [
+            'Af en toe de as ronddraaien om de lagers te sparen',
+            'Niets: gesloten motoren verouderen niet zolang ze in opslag liggen',
+            'De motor buiten bewaren zodat hij kan ademen',
+            'De lagers jaarlijks vervangen, ook zonder gebruik',
+          ],
           answer: 'Af en toe de as ronddraaien om de lagers te sparen',
           why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
         },
@@ -1094,12 +1961,30 @@ export default {
       },
       sayIt: 'Leg een controller in 60 seconden uit waarom een deel van €80.000 dat nooit gebruikt is het beste geld op de plank kan zijn.',
       terms: [
-        { term: 'Verzekeringsdeel', def: 'Een zelden gebruikt, duur reservedeel dat je aanhoudt tegen het risico van lange stilstand op een kritieke asset.' },
-        { term: 'Voorraadkosten', def: 'Wat een stuk op voorraad per jaar kost: vastgezet geld, ruimte, verzekering en veroudering.' },
-        { term: 'Levertijd', def: 'De tijd van bestellen tot de onderdelen er zijn; een langere levertijd vraagt meer voorraad.' },
-        { term: 'Bestelpunt', def: 'Het voorraadniveau waarop je opnieuw bestelt, zo gekozen dat nieuwe delen binnen zijn voordat de plank leeg is.' },
-        { term: 'Min/max', def: 'Voorraadniveaus: bij het minimum bestel je bij, tot aan het maximum.' },
-        { term: 'Dode voorraad', def: 'Delen die nooit meer gebruikt worden: voor gesloopte machines, dubbelingen onder andere nummers, of veel te veel.' },
+        {
+          term: 'Verzekeringsdeel',
+          def: 'Een zelden gebruikt, duur reservedeel dat je aanhoudt tegen het risico van lange stilstand op een kritieke asset.',
+        },
+        {
+          term: 'Voorraadkosten',
+          def: 'Wat een stuk op voorraad per jaar kost: vastgezet geld, ruimte, verzekering en veroudering.',
+        },
+        {
+          term: 'Levertijd',
+          def: 'De tijd van bestellen tot de onderdelen er zijn; een langere levertijd vraagt meer voorraad.',
+        },
+        {
+          term: 'Bestelpunt',
+          def: 'Het voorraadniveau waarop je opnieuw bestelt, zo gekozen dat nieuwe delen binnen zijn voordat de plank leeg is.',
+        },
+        {
+          term: 'Min/max',
+          def: 'Voorraadniveaus: bij het minimum bestel je bij, tot aan het maximum.',
+        },
+        {
+          term: 'Dode voorraad',
+          def: 'Delen die nooit meer gebruikt worden: voor gesloopte machines, dubbelingen onder andere nummers, of veel te veel.',
+        },
       ],
     },
     {
@@ -1139,19 +2024,34 @@ export default {
         },
         {
           q: 'Een machine kreeg vorig jaar een revisie van €120.000. Nu is er weer een reparatie van €30.000 nodig. Hoe telt die €120.000 van vorig jaar mee in de beslissing?',
-          options: ['Pleit voor repareren, om de investering te beschermen', 'Moet je over de resterende levensduur uitsmeren', 'Telt niet mee: het is sunk cost', 'Pleit voor vervangen, want de machine is duur'],
+          options: [
+            'Pleit voor repareren, om de investering te beschermen',
+            'Moet je over de resterende levensduur uitsmeren',
+            'Telt niet mee: het is sunk cost',
+            'Pleit voor vervangen, want de machine is duur',
+          ],
           answer: 'Telt niet mee: het is sunk cost',
           why: 'Alleen toekomstige kosten verschillen tussen de opties; wat je al uitgaf, is bij elke keuze hetzelfde.',
         },
         {
           q: 'Een machine die geen bottleneck is, heeft ruim overcapaciteit. Wat zijn realistisch de kosten van een uur stilstand?',
-          options: ['De volle marge van de productie die hij had gemaakt', 'Nul: een stop zonder gemiste verkoop kost niets', 'De aanschafprijs gedeeld door zijn levensduur in uren', 'Vooral de kosten van later inhalen, zoals overuren'],
+          options: [
+            'De volle marge van de productie die hij had gemaakt',
+            'Nul: een stop zonder gemiste verkoop kost niets',
+            'De aanschafprijs gedeeld door zijn levensduur in uren',
+            'Vooral de kosten van later inhalen, zoals overuren',
+          ],
           answer: 'Vooral de kosten van later inhalen, zoals overuren',
           why: 'Als je de productie kunt inhalen, verlies je geen verkoop; de kosten zitten in het inhalen.',
         },
         {
           q: 'Je vergelijkt twee pompen op levensduurkosten (LCC) voor een investeringsvoorstel. Wat heeft die vergelijking vooral nodig om eerlijk te zijn?',
-          options: ['Dezelfde periode en alle kosten voor elke optie', 'De laagste aanschafprijs als vertrekpunt voor alle opties', 'Alleen de kosten die het onderhoudsbudget zelf betaalt', 'De kosten die de leverancier in zijn offerte noemt'],
+          options: [
+            'Dezelfde periode en alle kosten voor elke optie',
+            'De laagste aanschafprijs als vertrekpunt voor alle opties',
+            'Alleen de kosten die het onderhoudsbudget zelf betaalt',
+            'De kosten die de leverancier in zijn offerte noemt',
+          ],
           answer: 'Dezelfde periode en alle kosten voor elke optie',
           why: 'Verschillende periodes of ontbrekende kostensoorten kantelen de vergelijking al voordat je begint.',
         },
@@ -1168,11 +2068,26 @@ export default {
       },
       sayIt: 'Leg een onderhoudsmanager in 60 seconden uit waarom “repareren is goedkoper dan nieuw” de verkeerde vergelijking is.',
       terms: [
-        { term: 'Levensduurkosten', def: 'Alle kosten van een asset over zijn leven: aanschaf, energie, bediening, onderhoud, stilstand en afvoer. Kort: LCC.' },
-        { term: 'Discontovoet', def: 'Het jaarlijkse percentage waarmee je toekomstig geld terugrekent naar vandaag; meestal het vereiste rendement van het bedrijf.' },
-        { term: 'Contante waarde', def: 'Wat een toekomstige uitgave vandaag waard is na verdisconteren tegen een gekozen rente.' },
-        { term: 'Equivalente jaarkosten', def: 'De levensduurkosten van een optie omgerekend naar één jaarbedrag, zodat opties met een andere levensduur vergelijkbaar zijn.' },
-        { term: 'Verzonken kosten', def: 'Geld dat al is uitgegeven en dat geen besluit terugbrengt; het telt niet mee in toekomstige besluiten.' },
+        {
+          term: 'Levensduurkosten',
+          def: 'Alle kosten van een asset over zijn leven: aanschaf, energie, bediening, onderhoud, stilstand en afvoer. Kort: LCC.',
+        },
+        {
+          term: 'Discontovoet',
+          def: 'Het jaarlijkse percentage waarmee je toekomstig geld terugrekent naar vandaag; meestal het vereiste rendement van het bedrijf.',
+        },
+        {
+          term: 'Contante waarde',
+          def: 'Wat een toekomstige uitgave vandaag waard is na verdisconteren tegen een gekozen rente.',
+        },
+        {
+          term: 'Equivalente jaarkosten',
+          def: 'De levensduurkosten van een optie omgerekend naar één jaarbedrag, zodat opties met een andere levensduur vergelijkbaar zijn.',
+        },
+        {
+          term: 'Verzonken kosten',
+          def: 'Geld dat al is uitgegeven en dat geen besluit terugbrengt; het telt niet mee in toekomstige besluiten.',
+        },
       ],
     },
   ],
