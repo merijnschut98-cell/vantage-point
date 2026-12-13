@@ -209,7 +209,7 @@ export default {
       id: "b19",
       topic: "cloud",
       level: 4,
-      source: { lesson: "eng.itbasics.availability", quote: "Lees hem goed: vaak telt gepland onderhoud niet mee, wordt beschikbaarheid per maand gemeten, en is de vergoeding bij overschrijding meestal een korting op de maandprijs (servicecredits)." },
+      source: { lesson: "eng.itbasics.availability", quote: "Lees de SLA goed: vaak telt gepland onderhoud niet mee, wordt beschikbaarheid per maand gemeten, en is de vergoeding bij overschrijding meestal een korting op de maandprijs (servicecredits)." },
       kind: "mc",
       q: "Twee aanbieders beloven allebei 99,9% beschikbaarheid voor een cloud-MES. Aanbieder A meet dat per maand, aanbieder B per jaar. In één maand ligt het MES één aaneengesloten stuk van vijf uur plat. Wat betekent dat voor de beloften?",
       options: ["Aanbieder B heeft zijn belofte gemist, omdat vijf uur een lange periode is in verhouding tot een heel jaar","Beiden hebben hem gemist, want 99,9% laat ruimte voor minuten uitval, niet voor uren","Aanbieder A heeft zijn belofte voor die maand gemist; aanbieder B kan zijn jaarcijfer nog halen","Geen van beiden heeft hem gemist, want vijf uur valt binnen wat 99,9% toestaat"],

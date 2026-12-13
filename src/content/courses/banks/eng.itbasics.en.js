@@ -209,7 +209,7 @@ export default {
       id: "b19",
       topic: "cloud",
       level: 4,
-      source: { lesson: "eng.itbasics.availability", quote: "Read it carefully: planned maintenance often doesn’t count, availability is measured per month, and the compensation for a miss is usually a discount on the monthly fee (service credits)." },
+      source: { lesson: "eng.itbasics.availability", quote: "Read the SLA carefully: planned maintenance often doesn’t count, availability is measured per month, and the compensation for a miss is usually a discount on the monthly fee (service credits)." },
       kind: "mc",
       q: "Two providers both promise 99.9% availability for a cloud MES. Provider A measures it per month, provider B per year. One month the MES is down for a single stretch of five hours. What does that mean for the promises?",
       options: ["Provider B has missed its promise, because five hours is a long stretch compared with a whole year","Both have missed it, because 99.9% leaves room for minutes of outage, not for hours","Provider A has missed its promise for that month; provider B can still meet its yearly figure","Neither has missed it, because five hours is within what 99.9% allows"],

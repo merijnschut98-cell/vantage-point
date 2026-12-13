@@ -4317,6 +4317,33 @@
       "bandwidth",
       "spof",
       "measure"
+    ],
+    "eng.itbasics.server": [
+      "onprem",
+      "vm",
+      "cloud",
+      "life",
+      "limits"
+    ],
+    "eng.itbasics.saas": [
+      "models",
+      "saas",
+      "shared",
+      "latency",
+      "rhythm"
+    ],
+    "eng.itbasics.backup": [
+      "backup",
+      "rporto",
+      "cost",
+      "rule",
+      "limits"
+    ],
+    "eng.itbasics.availability": [
+      "sla",
+      "failover",
+      "fallback",
+      "chain"
     ]
   }
 }

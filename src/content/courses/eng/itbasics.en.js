@@ -901,7 +901,7 @@ export default {
       "title": "Servers, virtualisation and the cloud",
       "pre": [
         {
-          "q": "A plant runs MES, a historian and a print server. On how many physical computers does that usually run today?",
+          "q": "A plant runs an MES (the production system), a historian (the database for machine values) and a print server. On how many physical computers does that usually run today?",
           "options": [
             "Often on one or two servers, with each system as a virtual machine",
             "On three separate computers, one per system, each in its own cabinet",
@@ -912,17 +912,93 @@ export default {
           "why": "With virtualisation several “computers” run as software on one physical server. That has been the norm in server rooms since the 2000s."
         }
       ],
-      "teach": [
-        "A server is a computer that provides services to other computers: a database, a website, an MES. It usually sits not under a desk but in a server cabinet (rack), runs day and night and often has dual power supplies and disks.\n\nOn-premises, on-prem for short, means: the server is at the company itself, in its own server room or in the plant. The company buys, runs and replaces it itself.",
-        "A virtual machine (VM) is a computer in software: it has its own operating system and its own programs, but shares the real hardware with other VMs. The hypervisor is the software that arranges this, such as VMware ESXi or Microsoft Hyper-V.\n\nSo one powerful server might run ten VMs: MES, historian, print server, a test environment. That saves hardware, and a VM can be copied or moved to another server in minutes.",
-        "The cloud is computing power and storage you rent in a provider’s data centres, such as Microsoft Azure, Amazon Web Services (AWS) or Google Cloud. You pay per use or per month, and the provider takes care of building, power, cooling and hardware.\n\nFor a plant one thing differs from the office: if the internet connection drops, the line must keep going. Systems that drive the line directly therefore usually still sit on-prem.",
-        "Rule of thumb from practice: server hardware is replaced after about 5 years, because the warranty ends and parts get scarce. Software on the server, such as the operating system, has its own end date for support.\n\nFor OT it is harder: a server that runs a SCADA system can only be replaced once the supplier supports the new version. That is why plants have servers that are ten years old.",
-        "What experts discuss: everything to the cloud, or a deliberate mix. Most plants choose a mix: ERP, email and reporting in the cloud; MES, historian and SCADA close to the line.\n\nTypical failure: assuming that “virtual” automatically means duplicated. Ten VMs on one physical server all stop at once when that one server fails. Sharp question: “On how many physical servers does our MES run, and what happens if one fails?”"
+      "parts": [
+        {
+          "id": "onprem",
+          "title": "Servers and on-prem",
+          "teach": [
+            "A server is a computer that provides services to other computers: a database, a website, an MES (the system that records and directs production). A server usually sits not under a desk but in a server cabinet (rack), runs day and night and often has dual power supplies and disks.\n\nOn-premises, on-prem for short, means: the server is at the company itself, in its own server room or in the plant. The company buys, runs and replaces it itself."
+          ],
+          "why": [
+            "A server does the work for many users at once, so it must run day and night and is prepared for failure, with dual power supplies and disks. On-prem means the company arranges that itself."
+          ],
+          "simpler": [
+            "Think of a pumping station that supplies water to a whole district. It runs day and night, has spare pumps and stands on its own site. On-prem is such a station that the company runs itself."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vm",
+          "title": "Virtual machines and hypervisor",
+          "teach": [
+            "A virtual machine (VM) is a computer in software: it has its own operating system and its own programs, but shares the real hardware with other VMs. The hypervisor is the software that arranges this, such as VMware ESXi or Microsoft Hyper-V.\n\nSo one powerful server might run ten VMs: MES, historian, print server, a test environment. That saves hardware, and a VM can be copied or moved to another server in minutes."
+          ],
+          "why": [
+            "A hypervisor divides the processor, memory and disk of the physical server into portions. Each VM gets a portion of its own and does not notice that the hardware is shared."
+          ],
+          "simpler": [
+            "Think of a coworking office. The building and the coffee machine are shared, but every tenant has a locked workspace of their own. A VM is such a workspace inside a shared server."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "The cloud and the line",
+          "teach": [
+            "The cloud is computing power and storage you rent in a provider’s data centres, such as Microsoft Azure, Amazon Web Services (AWS) or Google Cloud. You pay per use or per month, and the provider takes care of building, power, cooling and hardware.\n\nFor a plant one thing differs from the office: if the internet connection drops, the line must keep going. Systems that drive the line directly therefore usually still sit on-prem."
+          ],
+          "why": [
+            "A cloud service sits in a distant data centre and can only be reached over the internet connection. If that drops, everything there is out of reach, even though the service itself still works."
+          ],
+          "simpler": [
+            "Think of a storage unit you rent by the month in another part of town. The building, the security and the power belong to the landlord. But to fetch something, the road to it has to be open."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "life",
+          "title": "How long a server lasts",
+          "teach": [
+            "Rule of thumb from practice: server hardware is replaced after about 5 years, because the warranty ends and parts get scarce. Software on the server, such as the operating system, has its own end date for support.\n\nFor OT it is harder: a server that runs a SCADA system (the system that monitors and operates the installation) can only be replaced once the supplier supports the new version. That is why plants have servers that are ten years old."
+          ],
+          "why": [
+            "Manufacturers supply parts and warranty for a limited time only. After that a faulty server gets harder to repair, while software has an end date of its own and sometimes holds up a replacement."
+          ],
+          "simpler": [
+            "Think of an old washing machine. After a while the warranty is over and parts become hard to find. You can still use the machine, but every repair becomes a gamble."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Virtual is not duplicated",
+          "teach": [
+            "What experts discuss: everything to the cloud, or a deliberate mix. Most plants choose a mix: ERP, email and reporting in the cloud; MES, historian and SCADA close to the line.\n\nTypical failure: assuming that “virtual” automatically means duplicated. Ten VMs on one physical server all stop at once when that one server fails. Sharp question: “On how many physical servers does our MES run, and what happens if one fails?”"
+          ],
+          "why": [
+            "All VMs on a server share the same hardware, so everything depends on it at once. Only a second physical server that can take over gives real spare capacity."
+          ],
+          "simpler": [
+            "Think of a power strip with many devices plugged into it. They are separate devices, but they hang on the same plug. If the power to that strip is lost, they all stop."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A plant has four old separate servers: MES, historian, a database for quality measurements and a print server for labels. All four are 7 years old.\n\nStep 1: virtualise: the four systems become VMs. Step 2: they go on two new physical servers, so that if one fails the VMs can run on the other. Step 3: MES and label printing stay on-prem, because the line must keep labelling during an internet outage. Step 4: reporting from the quality database can go to the cloud, because an hour’s delay there stops no line."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant has four old separate servers: MES, historian, a database for quality measurements and a print server for labels. All four are 7 years old.\n\nStep 1: virtualise: the four systems become VMs. Step 2: they go on two new physical servers, so that if one fails the VMs can run on the other. Step 3: MES and label printing stay on-prem, because the line must keep labelling during an internet outage. Step 4: reporting from the quality database can go to the cloud, because an hour’s delay there stops no line."
-      },
       "said": "What IT says: “The MES runs as a VM on the cluster in the server room; the reporting is in Azure.”",
       "recall": [
         {
@@ -965,6 +1041,48 @@ export default {
           ],
           "answer": "The line must keep going if the internet drops",
           "why": "An internet outage must not stop production. Reporting can wait."
+        },
+        {
+          "q": "Which statements about the lifetime of a server are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Hardware is often replaced after about five years, because the warranty ends",
+            "The operating system lasts as long as the hardware",
+            "A SCADA server often stays longer, because the supplier does not yet support the new version",
+            "Software has an end date for support of its own, apart from the hardware",
+            "Parts for old servers stay easy to get, so replacing after five years is pointless"
+          ],
+          "answers": [
+            "Hardware is often replaced after about five years, because the warranty ends",
+            "A SCADA server often stays longer, because the supplier does not yet support the new version",
+            "Software has an end date for support of its own, apart from the hardware"
+          ],
+          "why": "Hardware often goes after about five years because of the warranty and scarce parts. Software has an end date of its own, and a SCADA server waits for the supplier. So the operating system does not run in step with the hardware."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to what happens or is possible.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Ten VMs run on a server and that server fails",
+              "All ten stop"
+            ],
+            [
+              "Moving a VM to another server",
+              "Takes minutes"
+            ],
+            [
+              "You use the cloud",
+              "You pay per use or per month"
+            ],
+            [
+              "The company rents computing power from a provider",
+              "The provider takes care of building, power and cooling"
+            ]
+          ],
+          "why": "Virtual is not duplicated: a failed server stops all its VMs, even though moving is quick. In the cloud you pay per use and the provider arranges the building."
         }
       ],
       "situation": {
@@ -1007,7 +1125,7 @@ export default {
       "title": "IaaS, PaaS and SaaS",
       "pre": [
         {
-          "q": "Your company uses an MES as a SaaS service. Who installs the updates of the MES software?",
+          "q": "Your company uses an MES (the production system) as a SaaS service. Who installs the updates of the MES software?",
           "options": [
             "Your own IT department, on a planned weekend",
             "The operators on the line themselves",
@@ -1018,17 +1136,93 @@ export default {
           "why": "With SaaS the provider runs the whole software. You use it and manage your own data and users."
         }
       ],
-      "teach": [
-        "Cloud comes in three flavours, as the American NIST defined them in 2011. IaaS (infrastructure as a service): you rent virtual machines, storage and network; you install and run the operating system and the software yourself.\n\nPaaS (platform as a service): you rent a platform, such as a ready-made database or an environment to run your own programs. The provider handles the operating system and its updates; you run your own application and data.",
-        "SaaS (software as a service): you rent the complete software and use it through the browser, such as Microsoft 365, Salesforce or an MES as a service. The provider does everything: servers, updates, backups of its platform.\n\nCompare it with food: on-prem is cooking yourself, IaaS is renting a kitchen, PaaS is a meal kit, SaaS is eating out. The further towards SaaS, the less work, but also the less you decide yourself.",
-        "Shared responsibility is the principle that the provider and the customer each do part of the security and management. Microsoft and Amazon publish tables for it.\n\nWhat stays with you in all three: who may log in, what data you put in, and whether it is correct. A SaaS provider makes sure its service runs; it does not make sure a dismissed employee loses his account.",
-        "For a plant latency matters: the delay of a message there and back, in milliseconds (ms). Inside the plant network it is usually under 1 ms; to a cloud data centre often 10 to 50 ms, depending on distance and connection. For a report that makes no difference; for a machine that must react within a few milliseconds it does.\n\nThat is why you see edge: a small computer at the line that does the fast work locally and sends summaries to the cloud.",
-        "What experts discuss: SaaS saves management work, but you follow the provider’s update rhythm. A new version can change screens or interfaces at a moment that doesn’t suit you.\n\nTypical failure: choosing SaaS “because then IT doesn’t have to do anything”, and forgetting that interfaces, accounts and data quality are still work. Sharp question for a provider: “How often do you release a new version, and can we test it first?”"
+      "parts": [
+        {
+          "id": "models",
+          "title": "IaaS and PaaS",
+          "teach": [
+            "Cloud comes in three flavours, as the American NIST defined them in 2011. IaaS (infrastructure as a service): you rent virtual machines, storage and network; you install and run the operating system and the software yourself.\n\nPaaS (platform as a service): you rent a platform, such as a ready-made database or an environment to run your own programs. The provider handles the operating system and its updates; you run your own application and data."
+          ],
+          "why": [
+            "Each model moves the line between what the provider manages and what you manage. With IaaS your work starts at the operating system, with PaaS only at the application."
+          ],
+          "simpler": [
+            "Think of renting business premises. Rent a bare hall and you fit it out yourself. Rent a space with floor, lighting and furniture and you only bring your own things."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "saas",
+          "title": "SaaS: the provider does it all",
+          "teach": [
+            "SaaS (software as a service): you rent the complete software and use it through the browser, such as Microsoft 365, Salesforce or an MES as a service. The provider does everything: servers, updates, backups of its platform.\n\nCompare it with food: on-prem is cooking yourself, IaaS is renting a kitchen, PaaS is a meal kit, SaaS is eating out. The further towards SaaS, the less work, but also the less you decide yourself."
+          ],
+          "why": [
+            "With SaaS everything runs at the provider, so you do not have to install or update anything. The price is that the provider also decides what the software looks like and when it changes."
+          ],
+          "simpler": [
+            "Think of a subscription to a streaming service. You open the app and watch. The catalogue, the servers and the new features belong to the provider, and you only see changes when they are there."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "shared",
+          "title": "Shared responsibility",
+          "teach": [
+            "Shared responsibility is the principle that the provider and the customer each do part of the security and management. Microsoft and Amazon publish tables for it.\n\nWhat stays with you in all three: who may log in, what data you put in, and whether it is correct. A SaaS provider makes sure its service runs; it does not make sure a dismissed employee loses their account."
+          ],
+          "why": [
+            "A provider can secure its own platform, but does not know who joins or leaves your company. Who has access and what is stored is up to you, so that stays with you."
+          ],
+          "simpler": [
+            "Think of a safe-deposit box at a bank. The bank takes care of the building and the security, but you decide who gets your key and what goes inside."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "latency",
+          "title": "Latency and edge",
+          "teach": [
+            "For a plant latency matters: the delay of a message there and back, in milliseconds (ms). Inside the plant network it is usually under 1 ms; to a cloud data centre often 10 to 50 ms, depending on distance and connection. For a report that makes no difference; for a machine that must react within a few milliseconds it does.\n\nThat is why you see edge: a small computer at the line that does the fast work locally and sends summaries to the cloud."
+          ],
+          "why": [
+            "Every message to the cloud travels a long way and waits for an answer. That travel time is latency and does not go away with a faster computer, only by doing the fast work close to the machine."
+          ],
+          "simpler": [
+            "Think of an echo in a mountain valley. You shout and the echo only comes back after a moment. If you need a quick reaction you do not wait for it and sort it out where you stand."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "The provider’s update rhythm",
+          "teach": [
+            "What experts discuss: SaaS saves management work, but you follow the provider’s update rhythm. A new version can change screens or interfaces at a moment that doesn’t suit you.\n\nTypical failure: choosing SaaS “because then IT doesn’t have to do anything”, and forgetting that interfaces, accounts and data quality are still work. Sharp question for a provider: “How often do you release a new version, and can we test it first?”"
+          ],
+          "why": [
+            "The provider runs one version for all customers, so a new version arrives for everyone at the same time. That is why the provider picks the moment, even if it does not suit you."
+          ],
+          "simpler": [
+            "Think of the train timetable. The railways decide when there are engineering works and when trains run differently. If that does not suit you, you still have to live with it."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A plant chooses how to run a new quality system.\n\nOption 1, IaaS: a VM in Azure; the plant installs and patches Windows, the database and the software itself. Option 2, PaaS: the database as a service in Azure; the quality-system supplier installs its software on it; Windows updates are gone, application updates are not. Option 3, SaaS: the supplier runs everything, the plant logs in through the browser.\n\nIn all three the plant stays responsible for the accounts, the interface with the ERP (the business system) and the correctness of the measurements. It chooses SaaS, with a local paper fallback procedure for when the internet drops."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant chooses how to run a new quality system.\n\nOption 1, IaaS: a VM in Azure; the plant installs and patches Windows, the database and the software itself. Option 2, PaaS: the database as a service in Azure; the quality-system supplier installs its software on it; Windows updates are gone, application updates are not. Option 3, SaaS: the supplier runs everything, the plant logs in through the browser.\n\nIn all three the plant stays responsible for the accounts, the interface with the ERP and the correctness of the measurements. It chooses SaaS, with a local paper fallback procedure for when the internet drops."
-      },
       "said": "What IT says: “With SaaS we don’t have to patch, but accounts, interfaces and data are still ours.”",
       "recall": [
         {
@@ -1054,12 +1248,15 @@ export default {
           "why": "Access and data stay with the customer, in every model of shared responsibility."
         },
         {
-          "q": "An inspection app at the line asks a cloud service 4 questions, one after the other, for each product. Each question is one round trip of 30 ms, and the cloud needs 80 ms of computing per product on top. How long does one check take, in ms? The line makes one product every 500 ms.",
-          "number": 200,
-          "tolerance": 0.5,
-          "unit": "ms",
-          "hint": "Each question costs a full round trip, one after the other; add the computing time once.",
-          "why": "Check = 4 × 30 ms + 80 ms = 120 + 80 = 200 ms. That fits in the 500 ms per product, so the cloud can do this check. A machine that must react within 5 ms it cannot serve: that belongs on an edge computer or the PLC."
+          "q": "A machine must react to a reading within 5 ms. The cloud usually answers after 10 to 50 ms. What is the wisest approach?",
+          "options": [
+            "Take a faster internet line, then the cloud will manage 5 ms too",
+            "Send the reading to the cloud and make the machine wait for the answer",
+            "Do the reaction locally, on an edge computer at the machine, and send only summaries to the cloud",
+            "Choose a bigger cloud data centre, because computing power sets the reaction time"
+          ],
+          "answer": "Do the reaction locally, on an edge computer at the machine, and send only summaries to the cloud",
+          "why": "A round trip to the cloud easily costs 10 to 50 ms. For a reaction within a few milliseconds the work belongs on the spot, on an edge computer at the machine."
         },
         {
           "q": "What is a drawback of SaaS that is often forgotten?",
@@ -1071,6 +1268,47 @@ export default {
           ],
           "answer": "You follow the provider’s update rhythm, even when it suits you badly",
           "why": "The provider decides when a new version comes. Ask about the rhythm and about a test environment."
+        },
+        {
+          "q": "Which statements about SaaS are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "You use the software through the browser",
+            "You install the software yourself on the PCs",
+            "The provider takes care of the servers and the updates",
+            "You manage the operating system of the servers yourself",
+            "You buy the software outright and maintain it yourself from then on"
+          ],
+          "answers": [
+            "You use the software through the browser",
+            "The provider takes care of the servers and the updates"
+          ],
+          "why": "With SaaS you use the complete software in the browser and the provider does servers and updates. You install nothing and manage no operating system."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each model to what the provider manages for it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "On-premises",
+              "Nothing: the company does everything itself"
+            ],
+            [
+              "IaaS",
+              "Virtual machines, storage and network"
+            ],
+            [
+              "PaaS",
+              "The platform with the operating system"
+            ],
+            [
+              "SaaS",
+              "The complete software, the servers and the updates"
+            ]
+          ],
+          "why": "The further towards SaaS, the more the provider manages. With on-prem the company does everything itself."
         }
       ],
       "situation": {
@@ -1117,7 +1355,7 @@ export default {
       "title": "Backups, RPO and RTO",
       "pre": [
         {
-          "q": "The MES backup runs every night at 02:00. At 15:00 the server crashes and the disk can’t be saved. How many hours of production data have you lost?",
+          "q": "The backup of the MES (the production system) runs every night at 02:00. At 15:00 the server crashes and the disk can’t be saved. How many hours of production data have you lost?",
           "options": [
             "Nothing, a backup exists",
             "About 2 hours",
@@ -1128,19 +1366,95 @@ export default {
           "why": "Everything after the last backup at 02:00 is gone: from 02:00 to 15:00 is 13 hours."
         }
       ],
-      "teach": [
-        "A backup is a copy of data that you restore when the original is gone: through a broken disk, a mistake or ransomware. A backup that has never been restored is a hope, not a certainty.\n\nThat is why a backup needs a restore test: regularly restoring a backup for real onto a test environment and checking that the system works afterwards. Many companies only find out during a real crash that a backup was incomplete or unreadable.",
-        "RPO (recovery point objective) is how much data you may lose at most, expressed as time back from the failure. A nightly backup gives an RPO of up to 24 hours: if the system crashes just before the next backup, a whole day is gone.\n\nRTO (recovery time objective) is how long the system may be down at most before it does unacceptable damage. An RTO of 4 hours means: within 4 hours it must run again.",
-        "The two look in different directions. RPO looks back: how much work is gone. RTO looks forward: how long are we stopped. Both cost money: an RPO of 15 minutes needs far more frequent backups or a live copy; an RTO of 1 hour needs a standby system that is ready to go.\n\nThe target comes from the business, not from IT: what does an hour of lost data cost, and what does an hour of downtime cost?",
-        "A widely used rule of thumb is the 3-2-1 rule: 3 copies of your data, on 2 different kinds of storage, of which 1 is outside the building. Because ransomware also encrypts backups, many organisations add a copy that can’t be changed: an immutable backup, which even an administrator can’t delete or alter for a set time.\n\nFor OT there is one more thing: the PLC programs and machine settings belong in the backup too.",
-        "What experts discuss: how strict to set RPO and RTO per system. Not everything is equally critical: the MES that sends orders to the line is, the archive of old reports isn’t.\n\nTypical failure: one RPO and RTO for everything, never agreed with production. Sharp question for IT: “When did you last restore the MES from a backup, and how long did it take?” The answer is your real RTO."
+      "parts": [
+        {
+          "id": "backup",
+          "title": "Backup and restore test",
+          "teach": [
+            "A backup is a copy of data that you restore when the original is gone: through a broken disk, a mistake or ransomware. A backup that has never been restored is a hope, not a certainty.\n\nThat is why a backup needs a restore test: regularly restoring a backup for real onto a test environment and checking that the system works afterwards. Many companies only find out during a real crash that a backup was incomplete or unreadable."
+          ],
+          "why": [
+            "A copy that has never been restored may be unreadable or incomplete without anyone knowing. Only a real restore shows whether the system works afterwards."
+          ],
+          "simpler": [
+            "Think of a spare key in a drawer. As long as you have never tried it, you do not know whether the key fits the lock. Only by trying it do you know for sure."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "rporto",
+          "title": "RPO and RTO",
+          "teach": [
+            "RPO (recovery point objective) is how much data you may lose at most, expressed as time back from the failure. A nightly backup gives an RPO of up to 24 hours: if the system crashes just before the next backup, a whole day is gone.\n\nRTO (recovery time objective) is how long the system may be down at most before it does unacceptable damage. An RTO of 4 hours means: within 4 hours it must run again, counted from the failure and not from the alert."
+          ],
+          "why": [
+            "Data loss depends on the moment of the latest copy, so RPO looks back in time. Downtime depends on how fast everything runs again, so RTO looks forward."
+          ],
+          "simpler": [
+            "Think of a word processor that saves automatically at regular intervals. If the computer fails, you only lose what you typed since the save. How long it takes before you can type again is a separate question."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "What it costs",
+          "teach": [
+            "The two look in different directions. RPO looks back: how much work is gone. RTO looks forward: how long are we stopped. Both cost money: an RPO of 15 minutes needs far more frequent backups or a live copy; an RTO of 1 hour needs a standby system that is ready to go.\n\nThe target comes from the business, not from IT: what does an hour of lost data cost, and what does an hour of downtime cost?"
+          ],
+          "why": [
+            "A shorter RPO needs copying more often, a shorter RTO needs a standby system ready. Both cost money, and only the business knows what an hour of loss is worth."
+          ],
+          "simpler": [
+            "Think of an emergency generator at an event. A generator that takes over immediately costs more than a generator you can only start after a while. What it is worth depends on what a power cut costs at that event."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rule",
+          "title": "The 3-2-1 rule",
+          "teach": [
+            "A widely used rule of thumb is the 3-2-1 rule: 3 copies of your data, on 2 different kinds of storage, of which 1 is outside the building. Because ransomware also encrypts backups, many organisations add a copy that can’t be changed: an immutable backup, which even an administrator can’t delete or alter for a set time.\n\nFor OT there is one more thing: the PLC programs (the programs in the machine controller) and machine settings belong in the backup too."
+          ],
+          "why": [
+            "Each copy can vanish for a different reason: a broken disk, fire or ransomware. Different storage, a different place and a copy that cannot be changed let at least one copy survive."
+          ],
+          "simpler": [
+            "Think of family photos you keep on your phone, on a disk and with a relative. If the phone breaks or your home catches fire, a copy still exists."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Not everything equally critical",
+          "teach": [
+            "What experts discuss: how strict to set RPO and RTO per system. Not everything is equally critical: the MES that sends orders to the line is, the archive of old reports isn’t.\n\nTypical failure: one RPO and RTO for everything, never agreed with production. Sharp question for IT: “When did you last restore the MES from a backup, and how long did it take?” The answer is your real RTO."
+          ],
+          "why": [
+            "Systems differ in what a loss costs: an MES that sends orders to the line costs production at once, an archive does not. One standard for everything is therefore too strict for one system and too loose for another."
+          ],
+          "simpler": [
+            "Think of the security in a museum. The most famous paintings hang behind extra glass and an alarm, the ordinary posters in the corridor do not. The same security for everything is either too expensive or too loose."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A historian makes a backup every 6 hours: at 00:00, 06:00, 12:00 and 18:00. Restoring onto a spare server took 3 hours in the last test, and reconnecting it to the lines another hour.\n\nRPO in the worst case: a crash just before the next backup, so almost 6 hours of data gone.",
+            "ask": "What RTO do you actually achieve, and does it fit if production says: “After 2 hours without the historian we lose our quality records”?",
+            "reveal": "Actual recovery time: 3 + 1 = 4 hours. That is 2 hours more than production accepts.\n\nOptions: a second historian running live alongside (more expensive, RTO in minutes), or recording the quality measurements temporarily on paper or locally on the machine during an outage. The decision belongs to production and IT together, with the cost of each option on the table."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A historian makes a backup every 6 hours: at 00:00, 06:00, 12:00 and 18:00. Restoring onto a spare server took 3 hours in the last test, and reconnecting it to the lines another hour.\n\nRPO in the worst case: a crash just before the next backup, so almost 6 hours of data gone.",
-        "ask": "What RTO do you actually achieve, and does it fit if production says: “After 2 hours without the historian we lose our quality records”?",
-        "reveal": "Actual recovery time: 3 + 1 = 4 hours. That is 2 hours more than production accepts.\n\nOptions: a second historian running live alongside (more expensive, RTO in minutes), or recording the quality measurements temporarily on paper or locally on the machine during an outage. The decision belongs to production and IT together, with the cost of each option on the table."
-      },
       "said": "What IT says: “Our RPO for the MES is fifteen minutes, the RTO four hours. And last month we actually achieved that in a restore test.”",
       "recall": [
         {
@@ -1155,12 +1469,15 @@ export default {
           "why": "RPO looks back: how much work is gone. RTO looks forward: how long it is stopped."
         },
         {
-          "q": "The MES crashes at 02:00 at night. The on-call engineer only gets the alert at 03:30. Restoring the backup then takes 2.5 hours, and testing and releasing another 1 hour. How many hours is the MES down in total, counted from the crash?",
-          "number": 5,
-          "tolerance": 0.1,
-          "unit": "hours",
-          "hint": "The clock starts at the crash, not when IT starts working.",
-          "why": "Down = noticing + restoring + testing = 1.5 + 2.5 + 1 = 5 hours. With an RTO of 4 hours you miss the target, and the lost time sits in the noticing, not in the restore."
+          "q": "The MES crashes at 02:00. The on-call engineer only gets the alert at 03:30, restoring then takes 2.5 hours and testing an hour. From which moment does the recovery time (RTO) of this MES count?",
+          "options": [
+            "From the crash at 02:00: the time until someone notices counts too",
+            "From the alert at 03:30, because that is when IT knows",
+            "From the start of the restore, because that is when real recovery begins",
+            "From the testing, because that is when the system comes back"
+          ],
+          "answer": "From the crash at 02:00: the time until someone notices counts too",
+          "why": "The clock runs from the failure: the MES is down from 02:00, even if nobody knows. The lost time here is in noticing, not in restoring."
         },
         {
           "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",
@@ -1183,6 +1500,48 @@ export default {
           ],
           "answer": "When was a backup last restored, and how fast?",
           "why": "Only a restore test proves the backup works, and gives you the real recovery time."
+        },
+        {
+          "q": "Which statements about RPO and RTO per system are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "You reach an RPO of a quarter of an hour with a nightly backup",
+            "The MES needs stricter targets than an archive of old reports",
+            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
+            "A company-wide RPO and RTO keeps it simple and works well",
+            "You know the real recovery time after a restore test"
+          ],
+          "answers": [
+            "The MES needs stricter targets than an archive of old reports",
+            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
+            "You know the real recovery time after a restore test"
+          ],
+          "why": "The MES costs production at once and an archive does not, so the targets differ per system. The business sets the standard and a restore test gives the real recovery time. A nightly backup gives an RPO of a day."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each measure or situation to what it solves or means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Restore test",
+              "Shows that the backup really works"
+            ],
+            [
+              "Copy outside the building",
+              "Survives a fire in the server room"
+            ],
+            [
+              "Immutable backup",
+              "Survives ransomware that encrypts backups"
+            ],
+            [
+              "A backup every night",
+              "Up to a day of data can be lost"
+            ]
+          ],
+          "why": "Each measure covers a risk of its own. A copy that cannot be changed helps against ransomware that also encrypts backups."
         }
       ],
       "situation": {
@@ -1240,28 +1599,96 @@ export default {
           "why": "A year has 8,760 hours; 0.1% of that is 8.76 hours."
         }
       ],
-      "teach": [
-        "Availability is the share of time a system works, in percent. A year has 8,760 hours. 99% available means up to 87.6 hours of outage per year; 99.9% up to 8.76 hours; 99.99% up to about 53 minutes.\n\nEvery extra 9 costs a lot more: duplicate servers, a second data centre, people who get up at night. So the question is never “how high can it go”, but “what does an hour of outage cost us, and when does it fall?”",
-        "An SLA (service level agreement) is the agreement with a supplier on availability, response time and what happens if he misses them. Read it carefully: planned maintenance often doesn’t count, availability is measured per month, and the compensation for a miss is usually a discount on the monthly fee (service credits).\n\nThat discount rarely covers the real damage. A 99.9% SLA for an MES that drives the line doesn’t protect you from 8 hours of downtime on a busy day.",
-        "High availability is reached with duplicated systems. Failover is switching automatically to a standby system when the main system fails, within seconds to minutes.\n\nFor the floor it also matters what happens when everything fails anyway. Store-and-forward means a machine or edge computer keeps its data locally and sends it on as soon as the connection is back. That way a short outage loses no data.",
-        "A fallback procedure is the alternative agreed in advance for when a system fails: orders on paper, labels from a local printer, counts on a form that is entered later. It only works if people know it and it is practised now and then.\n\nThe best availability for the line often comes from the combination: a reasonably reliable system, local buffering and a fallback procedure everyone knows, not from the highest SLA.",
-        "What experts discuss: whether you measure availability as “the server is running” or as “the operator can do his work”. A server can run 100% while the interface with the ERP has been stuttering for hours.\n\nTypical failure: buying a high SLA while the network connection to the cloud is a single cable. In a chain the availabilities multiply: 99.9% × 99.5% is about 99.4%, lower than either link. Sharp question: “What is the availability of the whole chain, from the operator to the data centre?”"
+      "parts": [
+        {
+          "id": "sla",
+          "title": "Percentages, hours and the SLA",
+          "teach": [
+            "Availability is the share of time a system works, in percent. A year has 8,760 hours. 99% available means up to 87.6 hours of outage per year; 99.9% up to 8.76 hours; 99.99% up to about 53 minutes.\n\nEvery extra 9 costs a lot more: duplicate servers, a second data centre, people who get up at night. So the question is never “how high can it go”, but “what does an hour of outage cost us, and when does it fall?”",
+            "An SLA (service level agreement) is the agreement with a supplier on availability, response time and what happens if the supplier misses them. Read the SLA carefully: planned maintenance often doesn’t count, availability is measured per month, and the compensation for a miss is usually a discount on the monthly fee (service credits).\n\nThat discount rarely covers the real damage. A 99.9% SLA for an MES that drives the line doesn’t protect you from 8 hours of downtime on a busy day."
+          ],
+          "why": [
+            "Each extra nine makes the allowed hours of outage roughly ten times smaller. To keep that up you need more and more spare capacity, and spare capacity costs money.",
+            "An SLA records what the supplier promises and what it repays when things go wrong. The compensation is unrelated to your damage, so an SLA repays poor service but does not insure against downtime."
+          ],
+          "simpler": [
+            "Think of an elevator that almost always works. If you want it to keep running at weekends and in storms too, you need spare parts and engineers on call. Every extra demand costs more.",
+            "Think of a delivery service for wedding cakes that promises to be on time. If the cake is late you get your money back. But the wedding is spoiled by then and you get nothing for that."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "failover",
+          "title": "Failover and store-and-forward",
+          "teach": [
+            "High availability is reached with duplicated systems. Failover is switching automatically to a standby system when the main system fails, within seconds to minutes.\n\nFor the floor it also matters what happens when everything fails anyway. Store-and-forward means a machine or edge computer keeps its data locally and sends it on as soon as the connection is back. That way a short outage loses no data."
+          ],
+          "why": [
+            "With a second system running alongside, the work can move within seconds when the first one fails. Local storage catches data while the connection is gone and passes it on afterwards."
+          ],
+          "simpler": [
+            "Think of an airplane. The co-pilot is already there and takes over right away if the captain cannot go on. The black box keeps everything meanwhile until it can be read out later."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "fallback",
+          "title": "The fallback procedure",
+          "teach": [
+            "A fallback procedure is the alternative agreed in advance for when a system fails: orders on paper, labels from a local printer, counts on a form that is entered later. It only works if people know it and it is practised now and then.\n\nThe best availability for the line often comes from the combination: a reasonably reliable system, local buffering and a fallback procedure everyone knows, not from the highest SLA."
+          ],
+          "why": [
+            "A system that fails only stops the line if there is no other path. An alternative agreed in advance keeps the work going, but only works if people know it and have practised it."
+          ],
+          "simpler": [
+            "Think of an outdoor party with a plan for rain. A tent stands ready and everybody knows where the tables go. Without an agreement everybody gets muddled as soon as it starts to drizzle."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "chain",
+          "title": "The whole chain counts",
+          "teach": [
+            "What experts discuss: whether you measure availability as “the server is running” or as “the operator can work”. A server can run 100% while the interface with the ERP has been stuttering for hours.\n\nTypical failure: buying a high SLA while the network connection to the cloud is a single cable. In a chain the availabilities multiply: 99.9% × 99.5% is about 99.4%, lower than either link. Sharp question: “What is the availability of the whole chain, from the operator to the data centre?”"
+          ],
+          "why": [
+            "The whole only works when all links work at the same time. That is why the availability of the chain is below that of each link on its own."
+          ],
+          "simpler": [
+            "Think of an old-fashioned string of lights with all bulbs wired in a row. If a bulb fails, the whole row goes out. The more bulbs, the greater the chance that the row is broken somewhere."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The MES sends the orders to four lines. If it fails, the lines stop after fifteen minutes, because they get no new orders and labels. One hour of downtime on all four lines together costs €12,000 in lost contribution margin.\n\nOption A: one server, expected about 99.5% available: about 44 hours of outage per year.",
+            "ask": "Option B is a cluster with failover, about 99.95% available, so about 4 hours of outage per year, for €40,000 a year extra. What is that difference worth per year, and is it worth it?",
+            "reveal": "About 40 hours less outage per year. At €12,000 per hour that is roughly half a million euros per year, against €40,000 extra cost.\n\nOn paper well worth it. Two caveats: not every outage falls in production time, and a fallback procedure with local labels can already prevent part of the damage. Work out both before you decide."
+          },
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The MES sends the orders to four lines. If it fails, the lines stop after fifteen minutes, because they get no new orders and labels. One hour of downtime on all four lines together costs €12,000 in lost contribution margin.\n\nOption A: one server, expected about 99.5% available: 0.5% of 8,760 = 43.8 hours of outage per year.",
-        "ask": "Option B is a cluster with failover, about 99.95% available, for €40,000 a year extra. How many hours of outage does that save per year, what is that worth, and is it worth it?",
-        "reveal": "Option B: 0.05% of 8,760 = 4.4 hours. Difference: 43.8 − 4.4 = 39.4 hours per year. Value: 39.4 × €12,000 = about €473,000 per year, against €40,000 extra cost.\n\nOn paper well worth it. Two caveats: not every outage falls in production time, and a fallback procedure with local labels can already prevent part of the damage. Work out both before you decide."
-      },
       "said": "What IT says: “The SLA is 99.9% per month, excluding planned maintenance. That says nothing yet about your lines on Monday morning.”",
       "recall": [
         {
-          "q": "An operator needs both the cloud MES (99.9% available) and the plant’s single internet line (99.5% available) to work. The two fail independently. About how many hours a year can he not work? A year has 8,760 hours.",
-          "number": 52.5,
-          "tolerance": 0.5,
-          "unit": "hours",
-          "hint": "Multiply the two availabilities first, then turn what is missing to 100% into hours.",
-          "why": "Chain = 0.999 × 0.995 ≈ 0.994, so 99.4% available; outage ≈ 0.006 × 8,760 ≈ 52.5 hours, more than either link alone (8.8 and 43.8 hours)."
+          "q": "An operator needs the cloud MES (99.95% available) and the plant’s internet line (99.0% available) to work. They fail independently of each other. How available is that chain, roughly?",
+          "options": [
+            "About 99.95%: the best link sets the chain",
+            "A little lower than the worst link, so just under 99.0%",
+            "Equal to 99.0%: the worst link sets the chain",
+            "About 99.5%: the average of the two links in the chain"
+          ],
+          "answer": "A little lower than the worst link, so just under 99.0%",
+          "hint": "Both links must work: the chance of that is lower than either chance alone.",
+          "why": "You multiply the availabilities: 0.9995 × 0.99 is a little over 0.989. That is slightly below the worst link, because every link can stop the chain."
         },
         {
           "q": "A sensor sends readings to the server during a short network outage. What does store-and-forward do with those readings?",
@@ -1294,12 +1721,42 @@ export default {
             "Measure availability over the whole chain, not just the server"
           ],
           "answer": "Measure availability over the whole chain, not just the server",
-          "why": "For the line what counts is whether the operator can do his work. Network, interfaces and ERP belong in that measurement."
+          "why": "For the line what counts is whether the operator can work. Network, interfaces and ERP belong in that measurement."
+        },
+        {
+          "q": "Which things belong to a good fallback procedure? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Orders on paper when the MES goes down",
+            "Waiting until IT has fixed the failure",
+            "Printing labels on a local printer",
+            "Counts on a form that is entered later",
+            "Practising the procedure with the people who use it"
+          ],
+          "answers": [
+            "Orders on paper when the MES goes down",
+            "Printing labels on a local printer",
+            "Counts on a form that is entered later",
+            "Practising the procedure with the people who use it"
+          ],
+          "why": "A fallback procedure is an alternative agreed in advance, such as orders on paper, labels from a local printer or counts on a form, that people know and practise. Waiting is not an alternative."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put these availability levels in order, from the most to the least outage per year.",
+          "kind": "order",
+          "items": [
+            "99% available",
+            "99.9% available",
+            "99.99% available"
+          ],
+          "why": "99% gives up to about 88 hours of outage per year, 99.9% up to about 9 hours and 99.99% up to about 53 minutes."
         }
       ],
       "situation": {
         "scene": "At a dairy plant IT wants an expensive cluster with failover for the MES. The finance director finds it too expensive and asks you: “Is that really necessary?”",
-        "ask": "How do you help him decide?",
+        "ask": "How do you help the finance director decide?",
         "model": "Let’s work it out. What does an hour of line downtime cost when the MES fails, and how many hours of outage per year do we expect with and without the cluster? The difference times the cost per hour goes against the extra cost. We also look at what a fallback procedure with local labels already gives. Then you decide on numbers, not on IT’s or finance’s gut feeling.",
         "rubric": [
           "Asks the cost of an hour of downtime",

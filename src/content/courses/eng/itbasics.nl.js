@@ -901,7 +901,7 @@ export default {
       "title": "Servers, virtualisatie en de cloud",
       "pre": [
         {
-          "q": "Een fabriek draait MES, historian en een printserver. Op hoeveel fysieke computers draait dat vandaag meestal?",
+          "q": "Een fabriek draait een MES (het productiesysteem), een historian (de database voor machinewaarden) en een printserver. Op hoeveel fysieke computers draait dat vandaag meestal?",
           "options": [
             "Vaak op één of twee servers, met elk systeem als virtuele machine",
             "Op drie aparte computers, één per systeem, elk in een eigen kast",
@@ -912,39 +912,115 @@ export default {
           "why": "Met virtualisatie draaien meerdere “computers” als software op één fysieke server. Dat is sinds de jaren 2000 de norm in serverruimtes."
         }
       ],
-      "teach": [
-        "Een server is een computer die diensten levert aan andere computers: een database, een website, een MES. Hij staat meestal niet onder een bureau maar in een serverkast (rack), draait dag en nacht en heeft vaak dubbele voedingen en schijven.\n\nOn-premises, kortweg on-prem, betekent: de server staat bij het bedrijf zelf, in een eigen serverruimte of in de fabriek. Het bedrijf koopt, beheert en vervangt hem zelf.",
-        "Een virtuele machine (VM) is een computer in software: hij heeft een eigen besturingssysteem en eigen programma’s, maar deelt de echte hardware met andere VM’s. De hypervisor is de software die dat regelt, zoals VMware ESXi of Microsoft Hyper-V.\n\nZo draait één krachtige server bijvoorbeeld tien VM’s: MES, historian, printserver, een testomgeving. Dat bespaart hardware, en een VM kun je in minuten kopiëren of naar een andere server verplaatsen.",
-        "De cloud is rekenkracht en opslag die je huurt in de datacenters van een aanbieder, zoals Microsoft Azure, Amazon Web Services (AWS) of Google Cloud. Je betaalt per gebruik of per maand, en de aanbieder zorgt voor gebouw, stroom, koeling en hardware.\n\nVoor een fabriek is één ding anders dan op kantoor: als de internetverbinding wegvalt, moet de lijn door kunnen. Systemen die de lijn direct sturen, staan daarom meestal nog on-prem.",
-        "Vuistregel uit de praktijk: hardware van een server wordt na zo’n 5 jaar vervangen, omdat de garantie afloopt en onderdelen schaars worden. Software op de server, zoals het besturingssysteem, heeft een eigen einddatum voor ondersteuning.\n\nVoor OT ligt dat lastiger: een server die een SCADA-systeem draait, kan pas vervangen worden als de leverancier de nieuwe versie ondersteunt. Daardoor zie je in fabrieken servers van tien jaar oud.",
-        "Wat experts bespreken: alles naar de cloud, of bewust een mix. De meeste fabrieken kiezen een mix: ERP, e-mail en rapportage in de cloud; MES, historian en SCADA dicht bij de lijn.\n\nTypische fout: aannemen dat “virtueel” vanzelf betekent dat het dubbel uitgevoerd is. Tien VM’s op één fysieke server liggen allemaal tegelijk stil als die ene server uitvalt. Scherpe vraag: “Op hoeveel fysieke servers draait ons MES, en wat gebeurt er als er één uitvalt?”"
+      "parts": [
+        {
+          "id": "onprem",
+          "title": "Server en on-prem",
+          "teach": [
+            "Een server is een computer die diensten levert aan andere computers: een database, een website, een MES (het systeem dat de productie bijhoudt en aanstuurt). Een server staat meestal niet onder een bureau maar in een serverkast (rack), draait dag en nacht en heeft vaak dubbele voedingen en schijven.\n\nOn-premises, kortweg on-prem, betekent: de server staat bij het bedrijf zelf, in een eigen serverruimte of in de fabriek. Het bedrijf koopt, beheert en vervangt de server zelf."
+          ],
+          "why": [
+            "Een server doet het werk voor veel gebruikers tegelijk, dus moet dag en nacht draaien en is op uitval voorbereid, met dubbele voedingen en schijven. On-prem betekent dat het bedrijf dat zelf regelt."
+          ],
+          "simpler": [
+            "Denk aan een pompstation dat water levert aan een hele wijk. Het draait dag en nacht, heeft reservepompen en staat op een eigen terrein. On-prem is zo’n station dat het bedrijf zelf beheert."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vm",
+          "title": "Virtuele machines en hypervisor",
+          "teach": [
+            "Een virtuele machine (VM) is een computer in software: die heeft een eigen besturingssysteem en eigen programma’s, maar deelt de echte hardware met andere VM’s. De hypervisor is de software die dat regelt, zoals VMware ESXi of Microsoft Hyper-V.\n\nZo draait één krachtige server bijvoorbeeld tien VM’s: MES, historian, printserver, een testomgeving. Dat bespaart hardware, en een VM kun je in minuten kopiëren of naar een andere server verplaatsen."
+          ],
+          "why": [
+            "Een hypervisor verdeelt processor, geheugen en schijf van de fysieke server in porties. Elke VM krijgt een eigen portie en merkt niet dat de hardware gedeeld wordt."
+          ],
+          "simpler": [
+            "Denk aan een coworkingkantoor. Het gebouw en de koffiemachine worden gedeeld, maar elke huurder heeft een eigen afgesloten werkplek. Een VM is zo’n eigen werkplek binnen een gedeelde server."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "cloud",
+          "title": "De cloud en de lijn",
+          "teach": [
+            "De cloud is rekenkracht en opslag die je huurt in de datacenters van een aanbieder, zoals Microsoft Azure, Amazon Web Services (AWS) of Google Cloud. Je betaalt per gebruik of per maand, en de aanbieder zorgt voor gebouw, stroom, koeling en hardware.\n\nVoor een fabriek is één ding anders dan op kantoor: als de internetverbinding wegvalt, moet de lijn door kunnen. Systemen die de lijn direct sturen, staan daarom meestal nog on-prem."
+          ],
+          "why": [
+            "Een clouddienst staat in een datacenter ver weg en is alleen via de internetverbinding bereikbaar. Valt die weg, dan is alles daar onbereikbaar, ook al werkt de dienst zelf nog."
+          ],
+          "simpler": [
+            "Denk aan een opslagbox die je per maand huurt in een ander stadsdeel. Het gebouw, de beveiliging en de stroom zijn van de verhuurder. Maar wil je er iets uit halen, dan moet de weg ernaartoe vrij zijn."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "life",
+          "title": "Hoe lang een server meegaat",
+          "teach": [
+            "Vuistregel uit de praktijk: hardware van een server wordt na zo’n 5 jaar vervangen, omdat de garantie afloopt en onderdelen schaars worden. Software op de server, zoals het besturingssysteem, heeft een eigen einddatum voor ondersteuning.\n\nVoor OT ligt dat lastiger: een server die een SCADA-systeem (het systeem dat de installatie bewaakt en bedient) draait, kan pas vervangen worden als de leverancier de nieuwe versie ondersteunt. Daardoor zie je in fabrieken servers van tien jaar oud."
+          ],
+          "why": [
+            "Fabrikanten leveren onderdelen en garantie maar een beperkte tijd. Daarna is een defecte server steeds moeilijker te repareren, terwijl software een eigen einddatum heeft en een vervanging soms tegenhoudt."
+          ],
+          "simpler": [
+            "Denk aan een oude wasmachine. Na verloop van tijd is de garantie voorbij en worden onderdelen moeilijk te krijgen. Je kunt de machine nog gebruiken, maar elke reparatie wordt een gok."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Virtueel is niet dubbel",
+          "teach": [
+            "Wat experts bespreken: alles naar de cloud, of bewust een mix. De meeste fabrieken kiezen een mix: ERP, e-mail en rapportage in de cloud; MES, historian en SCADA dicht bij de lijn.\n\nTypische fout: aannemen dat “virtueel” vanzelf betekent dat het dubbel uitgevoerd is. Tien VM’s op één fysieke server liggen allemaal tegelijk stil als die ene server uitvalt. Scherpe vraag: “Op hoeveel fysieke servers draait ons MES, en wat gebeurt er als er één uitvalt?”"
+          ],
+          "why": [
+            "Alle VM’s op een server delen dezelfde hardware, dus daar hangt alles tegelijk van af. Pas een tweede fysieke server die kan overnemen geeft echt reserve."
+          ],
+          "simpler": [
+            "Denk aan een stekkerdoos met veel apparaten erin. Het zijn aparte apparaten, maar ze hangen aan dezelfde stekker. Valt de stroom van die doos weg, dan staan ze allemaal stil."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een fabriek heeft vier oude losse servers: MES, historian, een database voor de kwaliteitsmetingen en een printserver voor etiketten. Alle vier zijn 7 jaar oud.\n\nStap 1: virtualiseren: de vier systemen worden VM’s. Stap 2: ze komen op twee nieuwe fysieke servers, zodat bij uitval van de ene de VM’s op de andere kunnen draaien. Stap 3: MES en etiketprinter blijven on-prem, want de lijn moet bij een internetstoring door kunnen etiketteren. Stap 4: de rapportage uit de kwaliteitsdatabase kan naar de cloud, want een uur vertraging daarin stopt geen lijn."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een fabriek heeft vier oude losse servers: MES, historian, een database voor de kwaliteitsmetingen en een printserver voor etiketten. Alle vier zijn 7 jaar oud.\n\nStap 1: virtualiseren: de vier systemen worden VM’s. Stap 2: ze komen op twee nieuwe fysieke servers, zodat bij uitval van de ene de VM’s op de andere kunnen draaien. Stap 3: MES en etiketprinter blijven on-prem, want de lijn moet bij een internetstoring door kunnen etiketteren. Stap 4: de rapportage uit de kwaliteitsdatabase kan naar de cloud, want een uur vertraging daarin stopt geen lijn."
-      },
       "said": "Wat IT zegt: “Het MES draait als VM op het cluster in de serverruimte; de rapportage staat in Azure.”",
       "recall": [
         {
           "q": "Wat betekent on-premises?",
           "options": [
             "De software draait in een datacenter van een cloudaanbieder",
-            "De server staat bij het bedrijf zelf, dat hem ook beheert",
+            "De server staat bij het bedrijf zelf, dat de server ook beheert",
             "De software draait in de browser van de gebruiker, zonder eigen server",
             "De server wordt per maand gehuurd van een externe leverancier"
           ],
-          "answer": "De server staat bij het bedrijf zelf, dat hem ook beheert",
+          "answer": "De server staat bij het bedrijf zelf, dat de server ook beheert",
           "why": "On-prem: eigen ruimte, eigen hardware, eigen beheer. Huren in een datacenter van een aanbieder is cloud."
         },
         {
           "q": "Wat doet een hypervisor?",
           "options": [
-            "Hij bewaakt de temperatuur en de koeling in de serverruimte",
-            "Hij maakt ’s nachts een reservekopie van de servers",
-            "Hij beveiligt de verbinding tussen de fabriek en internet",
-            "Hij laat meerdere VM’s de hardware van één server delen"
+            "Bewaakt de temperatuur en de koeling in de serverruimte",
+            "Maakt ’s nachts een reservekopie van de servers",
+            "Beveiligt de verbinding tussen de fabriek en internet",
+            "Laat meerdere VM’s de hardware van één server delen"
           ],
-          "answer": "Hij laat meerdere VM’s de hardware van één server delen",
+          "answer": "Laat meerdere VM’s de hardware van één server delen",
           "why": "De hypervisor (zoals VMware ESXi of Hyper-V) verdeelt processor, geheugen en schijf over de VM’s."
         },
         {
@@ -965,6 +1041,48 @@ export default {
           ],
           "answer": "De lijn moet door kunnen als internet wegvalt",
           "why": "Een internetstoring mag de productie niet stilleggen. Rapportage kan wel wachten."
+        },
+        {
+          "q": "Welke uitspraken over de levensduur van een server kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
+            "Het besturingssysteem gaat even lang mee als de hardware",
+            "Een SCADA-server blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
+            "Software heeft een eigen einddatum voor ondersteuning, los van de hardware",
+            "Onderdelen van oude servers blijven makkelijk te krijgen, dus vervangen na vijf jaar is overbodig"
+          ],
+          "answers": [
+            "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
+            "Een SCADA-server blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
+            "Software heeft een eigen einddatum voor ondersteuning, los van de hardware"
+          ],
+          "why": "Hardware gaat vaak na zo’n vijf jaar weg door garantie en schaarse onderdelen. Software heeft een eigen einddatum, en een SCADA-server wacht op de leverancier. Het besturingssysteem loopt dus niet gelijk met de hardware."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan wat er gebeurt of kan.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Tien VM’s draaien op een server en die server valt uit",
+              "Alle tien liggen stil"
+            ],
+            [
+              "Een VM naar een andere server verplaatsen",
+              "Kan in minuten"
+            ],
+            [
+              "Je gebruikt de cloud",
+              "Je betaalt per gebruik of per maand"
+            ],
+            [
+              "Het bedrijf huurt rekenkracht bij een aanbieder",
+              "De aanbieder zorgt voor gebouw, stroom en koeling"
+            ]
+          ],
+          "why": "Virtueel is niet dubbel: een uitgevallen server legt al zijn VM’s stil, al is verplaatsen snel. In de cloud betaal je per gebruik en regelt de aanbieder het gebouw."
         }
       ],
       "situation": {
@@ -1007,7 +1125,7 @@ export default {
       "title": "IaaS, PaaS en SaaS",
       "pre": [
         {
-          "q": "Je bedrijf gebruikt een MES als SaaS-dienst. Wie installeert de updates van de MES-software?",
+          "q": "Je bedrijf gebruikt een MES (het productiesysteem) als SaaS-dienst. Wie installeert de updates van de MES-software?",
           "options": [
             "Je eigen IT-afdeling, in een gepland weekend",
             "De operators op de lijn zelf",
@@ -1015,20 +1133,96 @@ export default {
             "De aanbieder van de dienst"
           ],
           "answer": "De aanbieder van de dienst",
-          "why": "Bij SaaS beheert de aanbieder de hele software. Jij gebruikt hem en beheert je eigen gegevens en gebruikers."
+          "why": "Bij SaaS beheert de aanbieder de hele software. Jij gebruikt de software en beheert je eigen gegevens en gebruikers."
         }
       ],
-      "teach": [
-        "Cloud komt in drie smaken, zoals het Amerikaanse NIST ze in 2011 definieerde. IaaS (infrastructure as a service): je huurt virtuele machines, opslag en netwerk; zelf installeer en beheer je het besturingssysteem en de software.\n\nPaaS (platform as a service): je huurt een platform, zoals een kant-en-klare database of een omgeving om eigen programma’s te draaien. Het besturingssysteem en de updates daarvan regelt de aanbieder; jij beheert je eigen applicatie en data.",
-        "SaaS (software as a service): je huurt de complete software en gebruikt hem via de browser, zoals Microsoft 365, Salesforce of een MES als dienst. De aanbieder doet alles: servers, updates, back-ups van zijn platform.\n\nVergelijk het met eten: on-prem is zelf koken, IaaS is een keuken huren, PaaS is een maaltijdpakket, SaaS is uit eten gaan. Hoe verder naar SaaS, hoe minder werk, maar ook hoe minder je zelf bepaalt.",
-        "Gedeelde verantwoordelijkheid (shared responsibility) is het principe dat de aanbieder en de klant elk een deel van de beveiliging en het beheer doen. Microsoft en Amazon publiceren daar tabellen voor.\n\nWat bij alle drie bij jou blijft: wie er mag inloggen, welke gegevens je erin zet, en of die kloppen. Een SaaS-aanbieder zorgt dat zijn dienst draait; hij zorgt er niet voor dat een ontslagen medewerker zijn account kwijtraakt.",
-        "Voor een fabriek telt latentie: de vertraging van een bericht heen en terug, in milliseconden (ms). Binnen het fabrieksnetwerk is dat meestal minder dan 1 ms; naar een clouddatacenter vaak 10 tot 50 ms, afhankelijk van afstand en verbinding. Voor een rapport maakt dat niets uit; voor een machine die binnen een paar milliseconden moet reageren wel.\n\nDaarom zie je edge: een kleine computer bij de lijn die het snelle werk lokaal doet en samenvattingen naar de cloud stuurt.",
-        "Wat experts bespreken: SaaS bespaart beheer, maar je volgt het updateritme van de aanbieder. Een nieuwe versie kan schermen of koppelingen veranderen op een moment dat jou niet uitkomt.\n\nTypische fout: SaaS kiezen “omdat IT dan niets hoeft te doen”, en vergeten dat koppelingen, accounts en datakwaliteit nog steeds werk zijn. Scherpe vraag aan een aanbieder: “Hoe vaak brengen jullie een nieuwe versie uit, en kunnen wij die eerst testen?”"
+      "parts": [
+        {
+          "id": "models",
+          "title": "IaaS en PaaS",
+          "teach": [
+            "Cloud komt in drie smaken, zoals het Amerikaanse NIST ze in 2011 definieerde. IaaS (infrastructure as a service): je huurt virtuele machines, opslag en netwerk; zelf installeer en beheer je het besturingssysteem en de software.\n\nPaaS (platform as a service): je huurt een platform, zoals een kant-en-klare database of een omgeving om eigen programma’s te draaien. Het besturingssysteem en de updates daarvan regelt de aanbieder; jij beheert je eigen applicatie en data."
+          ],
+          "why": [
+            "Elk model verschuift de grens tussen wat de aanbieder beheert en wat jij beheert. Bij IaaS begint jouw werk bij het besturingssysteem, bij PaaS pas bij de applicatie."
+          ],
+          "simpler": [
+            "Denk aan het huren van een bedrijfsruimte. Huur je een kale hal, dan richt je alles zelf in. Huur je een ruimte met vloer, verlichting en meubels, dan neem je alleen je eigen spullen mee."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "saas",
+          "title": "SaaS: alles door de aanbieder",
+          "teach": [
+            "SaaS (software as a service): je huurt de complete software en gebruikt de software via de browser, zoals Microsoft 365, Salesforce of een MES als dienst. De aanbieder doet alles: servers, updates, back-ups van het eigen platform.\n\nVergelijk het met eten: on-prem is zelf koken, IaaS is een keuken huren, PaaS is een maaltijdpakket, SaaS is uit eten gaan. Hoe verder naar SaaS, hoe minder werk, maar ook hoe minder je zelf bepaalt."
+          ],
+          "why": [
+            "Bij SaaS draait alles bij de aanbieder, dus jij hoeft niets te installeren of bij te werken. De prijs is dat de aanbieder ook bepaalt hoe de software eruitziet en wanneer die verandert."
+          ],
+          "simpler": [
+            "Denk aan een abonnement op een streamingdienst. Je opent de app en kijkt. Het aanbod, de servers en de nieuwe functies zijn van de aanbieder, en je ziet veranderingen pas als ze er zijn."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "shared",
+          "title": "Gedeelde verantwoordelijkheid",
+          "teach": [
+            "Gedeelde verantwoordelijkheid (shared responsibility) is het principe dat de aanbieder en de klant elk een deel van de beveiliging en het beheer doen. Microsoft en Amazon publiceren daar tabellen voor.\n\nWat bij alle drie bij jou blijft: wie er mag inloggen, welke gegevens je erin zet, en of die kloppen. Een SaaS-aanbieder zorgt dat de dienst draait, maar niet dat een ontslagen medewerker het account kwijtraakt."
+          ],
+          "why": [
+            "Een aanbieder kan het eigen platform beveiligen, maar weet niet wie bij jou in dienst komt of vertrekt. Wie toegang heeft en wat erin staat, bepaal jij, dus dat blijft bij jou."
+          ],
+          "simpler": [
+            "Denk aan een kluis bij de bank. De bank zorgt voor het gebouw en de beveiliging, maar jij beslist wie je sleutel krijgt en wat erin ligt."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "latency",
+          "title": "Latentie en edge",
+          "teach": [
+            "Voor een fabriek telt latentie: de vertraging van een bericht heen en terug, in milliseconden (ms). Binnen het fabrieksnetwerk is dat meestal minder dan 1 ms; naar een clouddatacenter vaak 10 tot 50 ms, afhankelijk van afstand en verbinding. Voor een rapport maakt dat niets uit; voor een machine die binnen een paar milliseconden moet reageren wel.\n\nDaarom zie je edge: een kleine computer bij de lijn die het snelle werk lokaal doet en samenvattingen naar de cloud stuurt."
+          ],
+          "why": [
+            "Elk bericht naar de cloud reist een grote afstand en wacht op antwoord. Die reistijd heet latentie en verdwijnt niet met een snellere computer, alleen door het snelle werk dicht bij de machine te doen."
+          ],
+          "simpler": [
+            "Denk aan een echo in een bergdal. Roep je, dan komt de echo pas na een moment terug. Heb je maar een korte reactie nodig, dan wacht je daar niet op en los je het zelf op waar je staat."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "Het updateritme van de aanbieder",
+          "teach": [
+            "Wat experts bespreken: SaaS bespaart beheer, maar je volgt het updateritme van de aanbieder. Een nieuwe versie kan schermen of koppelingen veranderen op een moment dat jou niet uitkomt.\n\nTypische fout: SaaS kiezen “omdat IT dan niets hoeft te doen”, en vergeten dat koppelingen, accounts en datakwaliteit nog steeds werk zijn. Scherpe vraag aan een aanbieder: “Hoe vaak brengen jullie een nieuwe versie uit, en kunnen wij die eerst testen?”"
+          ],
+          "why": [
+            "De aanbieder beheert een versie voor alle klanten, dus een nieuwe versie komt voor iedereen tegelijk. Daardoor bepaalt de aanbieder het moment, ook als het jou niet uitkomt."
+          ],
+          "simpler": [
+            "Denk aan de dienstregeling van de trein. De spoorwegen bepalen wanneer er werkzaamheden zijn en wanneer treinen anders rijden. Past dat jou niet, dan moet je er toch mee leven."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een fabriek kiest hoe ze een nieuw kwaliteitssysteem draait.\n\nOptie 1, IaaS: een VM in Azure, de fabriek installeert en patcht Windows, de database en de software zelf. Optie 2, PaaS: de database als dienst in Azure, de leverancier van het kwaliteitssysteem installeert de eigen software erop; Windows-updates zijn weg, applicatie-updates niet. Optie 3, SaaS: de leverancier draait alles, de fabriek logt in via de browser.\n\nBij alle drie blijft de fabriek verantwoordelijk voor de accounts, de koppeling met het ERP (het bedrijfssysteem) en de juistheid van de metingen. Ze kiest SaaS, met een lokale terugvalprocedure op papier als internet wegvalt."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een fabriek kiest hoe ze een nieuw kwaliteitssysteem draait.\n\nOptie 1, IaaS: een VM in Azure, de fabriek installeert en patcht Windows, de database en de software zelf. Optie 2, PaaS: de database als dienst in Azure, de leverancier van het kwaliteitssysteem installeert zijn software erop; Windows-updates zijn weg, applicatie-updates niet. Optie 3, SaaS: de leverancier draait alles, de fabriek logt in via de browser.\n\nBij alle drie blijft de fabriek verantwoordelijk voor de accounts, de koppeling met het ERP en de juistheid van de metingen. Ze kiest SaaS, met een lokale terugvalprocedure op papier als internet wegvalt."
-      },
       "said": "Wat IT zegt: “Bij SaaS hoeven wij niet te patchen, maar accounts, koppelingen en data blijven gewoon van ons.”",
       "recall": [
         {
@@ -1054,12 +1248,15 @@ export default {
           "why": "Toegang en gegevens blijven bij de klant, in elk model van gedeelde verantwoordelijkheid."
         },
         {
-          "q": "Een inspectie-app bij de lijn stelt per product 4 vragen aan een clouddienst, na elkaar. Elke vraag is één keer heen en terug van 30 ms, en de cloud rekent daarnaast 80 ms per product. Hoe lang duurt één controle, in ms? De lijn maakt elke 500 ms een product.",
-          "number": 200,
-          "tolerance": 0.5,
-          "unit": "ms",
-          "hint": "Elke vraag kost een volle keer heen en terug, na elkaar; tel de rekentijd één keer op.",
-          "why": "Controle = 4 × 30 ms + 80 ms = 120 + 80 = 200 ms. Dat past in de 500 ms per product, dus deze controle kan in de cloud. Een machine die binnen 5 ms moet reageren, kan de cloud niet bedienen: dat hoort op een edge-computer of de PLC."
+          "q": "Een machine moet binnen 5 ms op een meting reageren. De cloud antwoordt meestal na 10 tot 50 ms. Wat is het verstandigst?",
+          "options": [
+            "Een snellere internetlijn nemen, dan haalt de cloud ook 5 ms",
+            "De meting naar de cloud sturen en de machine laten wachten op het antwoord",
+            "De reactie lokaal doen, op een edge-computer bij de machine, en alleen samenvattingen naar de cloud sturen",
+            "Een groter clouddatacenter kiezen, want rekenkracht bepaalt de reactietijd"
+          ],
+          "answer": "De reactie lokaal doen, op een edge-computer bij de machine, en alleen samenvattingen naar de cloud sturen",
+          "why": "Een heen-en-weer naar de cloud kost al gauw 10 tot 50 ms. Voor een reactie binnen enkele milliseconden hoort het werk lokaal, op een edge-computer bij de machine."
         },
         {
           "q": "Wat is een nadeel van SaaS dat vaak vergeten wordt?",
@@ -1071,12 +1268,53 @@ export default {
           ],
           "answer": "Je volgt het updateritme van de aanbieder, ook als het slecht uitkomt",
           "why": "De aanbieder bepaalt wanneer er een nieuwe versie komt. Vraag naar het ritme en naar een testomgeving."
+        },
+        {
+          "q": "Welke uitspraken over SaaS kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Je gebruikt de software via de browser",
+            "Je installeert de software zelf op de pc’s",
+            "De aanbieder zorgt voor de servers en de updates",
+            "Je beheert zelf het besturingssysteem van de servers",
+            "Je koopt de software eenmalig en onderhoudt die verder zelf"
+          ],
+          "answers": [
+            "Je gebruikt de software via de browser",
+            "De aanbieder zorgt voor de servers en de updates"
+          ],
+          "why": "Bij SaaS gebruik je de complete software in de browser en doet de aanbieder servers en updates. Jij installeert niets en beheert geen besturingssysteem."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk model aan wat de aanbieder ervoor beheert.",
+          "kind": "match",
+          "pairs": [
+            [
+              "On-premises",
+              "Niets: het bedrijf doet alles zelf"
+            ],
+            [
+              "IaaS",
+              "Virtuele machines, opslag en netwerk"
+            ],
+            [
+              "PaaS",
+              "Het platform met het besturingssysteem"
+            ],
+            [
+              "SaaS",
+              "De complete software, de servers en de updates"
+            ]
+          ],
+          "why": "Hoe verder naar SaaS, hoe meer de aanbieder beheert. Bij on-prem doet het bedrijf alles zelf."
         }
       ],
       "situation": {
         "scene": "Bij een verpakkingsbedrijf moet het projectteam kiezen tussen een MES op eigen servers en hetzelfde MES als SaaS. De inkoper wil SaaS “want dan hebben we geen gedoe meer”.",
         "ask": "Welke drie vragen stel je voordat het team kiest?",
-        "model": "Wat gebeurt er op de lijn als de internetverbinding een uur wegvalt: kan het MES lokaal door? Hoe vaak brengt de aanbieder een nieuwe versie uit, en kunnen wij die eerst testen voor hij live gaat? En wie doet bij SaaS nog steeds de accounts, de koppeling met het ERP en de datakwaliteit, en hoeveel uur per maand is dat? Dan vergelijken we eerlijk.",
+        "model": "Wat gebeurt er op de lijn als de internetverbinding een uur wegvalt: kan het MES lokaal door? Hoe vaak brengt de aanbieder een nieuwe versie uit, en kunnen wij die eerst testen voordat die live gaat? En wie doet bij SaaS nog steeds de accounts, de koppeling met het ERP en de datakwaliteit, en hoeveel uur per maand is dat? Dan vergelijken we eerlijk.",
         "rubric": [
           "Vraagt naar werken bij een internetstoring",
           "Vraagt naar updateritme en testen",
@@ -1113,11 +1351,11 @@ export default {
     },
     {
       "id": "eng.itbasics.backup",
-      "gist": "Een back-up telt pas als je hem hebt teruggezet; RPO is hoeveel data je mag verliezen, RTO hoe lang het systeem mag uitliggen.",
+      "gist": "Een back-up telt pas als je die hebt teruggezet; RPO is hoeveel data je mag verliezen, RTO hoe lang het systeem mag uitliggen.",
       "title": "Back-ups, RPO en RTO",
       "pre": [
         {
-          "q": "De back-up van het MES draait elke nacht om 02:00. Om 15:00 crasht de server en de schijf is niet te redden. Hoeveel uur aan productiedata ben je kwijt?",
+          "q": "De back-up van het MES (het productiesysteem) draait elke nacht om 02:00. Om 15:00 crasht de server en de schijf is niet te redden. Hoeveel uur aan productiedata ben je kwijt?",
           "options": [
             "Niets, er is toch een back-up",
             "Ongeveer 2 uur",
@@ -1128,19 +1366,95 @@ export default {
           "why": "Alles na de laatste back-up van 02:00 is weg: van 02:00 tot 15:00 is 13 uur."
         }
       ],
-      "teach": [
-        "Een back-up is een kopie van gegevens die je terugzet als het origineel weg is: door een kapotte schijf, een fout of ransomware. Een back-up die nooit is teruggezet, is een hoop, geen zekerheid.\n\nDaarom hoort bij een back-up een restoretest: regelmatig een back-up echt terugzetten op een testomgeving en kijken of het systeem daarna werkt. Veel bedrijven ontdekken pas bij een echte crash dat een back-up onvolledig of onleesbaar was.",
-        "RPO (recovery point objective) is hoeveel data je maximaal mag verliezen, uitgedrukt in tijd terug vanaf de storing. Een back-up elke nacht geeft een RPO van tot 24 uur: crasht het systeem vlak voor de volgende back-up, dan is een hele dag weg.\n\nRTO (recovery time objective) is hoe lang het systeem maximaal mag uitliggen voordat het onacceptabele schade geeft. Een RTO van 4 uur betekent: binnen 4 uur moet het weer draaien.",
-        "De twee kijken verschillende kanten op. RPO kijkt terug: hoeveel werk is weg. RTO kijkt vooruit: hoe lang staan we stil. Allebei kosten ze geld: een RPO van 15 minuten vraagt veel vaker back-ups of een live kopie; een RTO van 1 uur vraagt een reservesysteem dat klaarstaat.\n\nDe norm komt uit de business, niet uit IT: wat kost een uur verloren data, en wat kost een uur stilstand?",
-        "Een veelgebruikte vuistregel is de 3-2-1-regel: 3 kopieën van je data, op 2 verschillende soorten opslag, waarvan 1 buiten het gebouw. Omdat ransomware ook back-ups versleutelt, voegen veel organisaties een kopie toe die niet aan te passen is: een immutable back-up, die zelfs een beheerder een tijd lang niet kan wissen of wijzigen.\n\nVoor OT geldt nog iets: ook de PLC-programma’s en de instellingen van machines horen in de back-up.",
-        "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte RTO."
+      "parts": [
+        {
+          "id": "backup",
+          "title": "Back-up en restoretest",
+          "teach": [
+            "Een back-up is een kopie van gegevens die je terugzet als het origineel weg is: door een kapotte schijf, een fout of ransomware. Een back-up die nooit is teruggezet, is een hoop, geen zekerheid.\n\nDaarom hoort bij een back-up een restoretest: regelmatig een back-up echt terugzetten op een testomgeving en kijken of het systeem daarna werkt. Veel bedrijven ontdekken pas bij een echte crash dat een back-up onvolledig of onleesbaar was."
+          ],
+          "why": [
+            "Een kopie die nooit is teruggezet, kan onleesbaar of onvolledig zijn zonder dat iemand het weet. Alleen een echte terugzet laat zien of het systeem daarna werkt."
+          ],
+          "simpler": [
+            "Denk aan een reservesleutel in een la. Zolang je die nooit hebt geprobeerd, weet je niet of de sleutel in het slot past. Pas door te proberen weet je het zeker."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "rporto",
+          "title": "RPO en RTO",
+          "teach": [
+            "RPO (recovery point objective) is hoeveel data je maximaal mag verliezen, uitgedrukt in tijd terug vanaf de storing. Een back-up elke nacht geeft een RPO van tot 24 uur: crasht het systeem vlak voor de volgende back-up, dan is een hele dag weg.\n\nRTO (recovery time objective) is hoe lang het systeem maximaal mag uitliggen voordat het onacceptabele schade geeft. Een RTO van 4 uur betekent: binnen 4 uur moet het weer draaien, geteld vanaf de storing en niet vanaf de melding."
+          ],
+          "why": [
+            "Dataverlies hangt af van het moment van de laatste kopie, dus RPO kijkt terug in de tijd. Stilstand hangt af van hoe snel alles weer draait, dus RTO kijkt vooruit."
+          ],
+          "simpler": [
+            "Denk aan een tekstverwerker die regelmatig automatisch opslaat. Valt de computer uit, dan ben je alleen kwijt wat je sinds het opslaan typte. Hoe lang het duurt voordat je weer kunt typen, is een aparte vraag."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "Wat het kost",
+          "teach": [
+            "De twee kijken verschillende kanten op. RPO kijkt terug: hoeveel werk is weg. RTO kijkt vooruit: hoe lang staan we stil. Allebei kosten ze geld: een RPO van 15 minuten vraagt veel vaker back-ups of een live kopie; een RTO van 1 uur vraagt een reservesysteem dat klaarstaat.\n\nDe norm komt uit de business, niet uit IT: wat kost een uur verloren data, en wat kost een uur stilstand?"
+          ],
+          "why": [
+            "Een korter RPO vraagt vaker kopiëren, een korter RTO vraagt een klaarstaand reservesysteem. Beide kosten geld, en alleen de business weet wat een uur verlies waard is."
+          ],
+          "simpler": [
+            "Denk aan een noodstroomaggregaat bij een evenement. Een aggregaat dat meteen overneemt kost meer dan een aggregaat dat je pas na een tijdje kunt starten. Wat het waard is, hangt af van wat een stroomstoring op dat evenement kost."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rule",
+          "title": "De 3-2-1-regel",
+          "teach": [
+            "Een veelgebruikte vuistregel is de 3-2-1-regel: 3 kopieën van je data, op 2 verschillende soorten opslag, waarvan 1 buiten het gebouw. Omdat ransomware ook back-ups versleutelt, voegen veel organisaties een kopie toe die niet aan te passen is: een immutable back-up, die zelfs een beheerder een tijd lang niet kan wissen of wijzigen.\n\nVoor OT geldt nog iets: ook de PLC-programma’s (de programma’s in de machinebesturing) en de instellingen van machines horen in de back-up."
+          ],
+          "why": [
+            "Elke kopie kan om een andere reden verdwijnen: een kapotte schijf, brand of ransomware. Andere opslag, een andere plek en een kopie die niet te wijzigen is, laten minstens een kopie overleven."
+          ],
+          "simpler": [
+            "Denk aan familiefoto’s die je op je telefoon, op een schijf en bij een familielid bewaart. Gaat het toestel stuk of is er brand in je woning, dan bestaat er nog altijd een kopie."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Niet alles even kritisch",
+          "teach": [
+            "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte RTO."
+          ],
+          "why": [
+            "Systemen verschillen in wat verlies kost: een MES dat orders naar de lijn stuurt kost direct productie, een archief niet. Een norm voor alles is dus voor het ene te streng en voor het andere te los."
+          ],
+          "simpler": [
+            "Denk aan de beveiliging in een museum. De beroemdste schilderijen hangen achter extra glas en alarm, de gewone posters in de gang niet. Voor alles dezelfde beveiliging is te duur of te los."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een historian maakt elke 6 uur een back-up: om 00:00, 06:00, 12:00 en 18:00. Terugzetten op een reserveserver duurt bij de laatste test 3 uur, en het opnieuw koppelen aan de lijnen nog 1 uur.\n\nRPO in het slechtste geval: crash vlak voor de volgende back-up, dus bijna 6 uur data weg.",
+            "ask": "Wat is de RTO die je in de praktijk haalt, en past die als productie zegt: “Na 2 uur zonder historian missen we onze kwaliteitsregistratie”?",
+            "reveal": "Werkelijke hersteltijd: 3 + 1 = 4 uur. Dat is 2 uur meer dan productie accepteert.\n\nOpties: een tweede historian die live meeloopt (duurder, RTO in minuten), of tijdens een storing de kwaliteitsmetingen tijdelijk op papier of lokaal op de machine vastleggen. Het besluit hoort bij productie en IT samen, met de kosten van elke optie op tafel."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een historian maakt elke 6 uur een back-up: om 00:00, 06:00, 12:00 en 18:00. Terugzetten op een reserveserver duurt bij de laatste test 3 uur, en het opnieuw koppelen aan de lijnen nog 1 uur.\n\nRPO in het slechtste geval: crash vlak voor de volgende back-up, dus bijna 6 uur data weg.",
-        "ask": "Wat is de RTO die je in de praktijk haalt, en past die als productie zegt: “Na 2 uur zonder historian missen we onze kwaliteitsregistratie”?",
-        "reveal": "Werkelijke hersteltijd: 3 + 1 = 4 uur. Dat is 2 uur meer dan productie accepteert.\n\nOpties: een tweede historian die live meeloopt (duurder, RTO in minuten), of tijdens een storing de kwaliteitsmetingen tijdelijk op papier of lokaal op de machine vastleggen. Het besluit hoort bij productie en IT samen, met de kosten van elke optie op tafel."
-      },
       "said": "Wat IT zegt: “Onze RPO voor het MES is een kwartier, de RTO vier uur. Dat hebben we vorige maand met een restoretest ook echt gehaald.”",
       "recall": [
         {
@@ -1155,12 +1469,15 @@ export default {
           "why": "RPO kijkt terug: hoeveel werk is weg. RTO kijkt vooruit: hoe lang staat het stil."
         },
         {
-          "q": "Het MES crasht om 02:00 ’s nachts. De engineer met storingsdienst (on-call) krijgt pas om 03:30 de melding. Terugzetten van de back-up duurt daarna 2,5 uur, testen en vrijgeven nog 1 uur. Hoeveel uur ligt het MES in totaal plat, gerekend vanaf de crash?",
-          "number": 5,
-          "tolerance": 0.1,
-          "unit": "uur",
-          "hint": "De klok loopt vanaf de crash, niet vanaf het moment dat IT begint.",
-          "why": "Plat = opmerken + terugzetten + testen = 1,5 + 2,5 + 1 = 5 uur. Met een RTO van 4 uur haal je de norm niet, en de verloren tijd zit in het opmerken, niet in het terugzetten."
+          "q": "Het MES crasht om 02:00. De storingsdienst krijgt pas om 03:30 de melding, terugzetten duurt daarna 2,5 uur en testen een uur. Vanaf welk moment telt de hersteltijd (RTO) van dit MES?",
+          "options": [
+            "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
+            "Vanaf de melding om 03:30, want dan weet IT ervan",
+            "Vanaf het begin van het terugzetten, want dan begint het echte herstel",
+            "Vanaf het testen, want pas dan komt het systeem terug"
+          ],
+          "answer": "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
+          "why": "De klok loopt vanaf de storing: het MES ligt vanaf 02:00 plat, ook als niemand het weet. De verloren tijd zit hier in het opmerken, niet in het terugzetten."
         },
         {
           "q": "Een fabriek wil dat een back-up een brand, een kapotte schijf en ransomware overleeft. Welke vuistregel past daarbij?",
@@ -1183,6 +1500,48 @@ export default {
           ],
           "answer": "Wanneer is er voor het laatst een back-up teruggezet, en hoe snel?",
           "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd."
+        },
+        {
+          "q": "Welke uitspraken over RPO en RTO per systeem kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Een RPO van een kwartier haal je met een nachtelijke back-up",
+            "Het MES vraagt strengere doelen dan een archief met oude rapporten",
+            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
+            "Een gedeelde RPO en RTO voor het hele bedrijf houdt het simpel en werkt goed",
+            "De echte hersteltijd weet je pas na een restoretest"
+          ],
+          "answers": [
+            "Het MES vraagt strengere doelen dan een archief met oude rapporten",
+            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
+            "De echte hersteltijd weet je pas na een restoretest"
+          ],
+          "why": "Het MES kost direct productie en een archief niet, dus de doelen verschillen per systeem. De business bepaalt de norm en een restoretest geeft de echte hersteltijd. Een nachtelijke back-up geeft een RPO van een dag."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke maatregel of situatie aan wat die oplost of betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Restoretest",
+              "Laat zien dat de back-up echt werkt"
+            ],
+            [
+              "Kopie buiten het gebouw",
+              "Overleeft een brand in de serverruimte"
+            ],
+            [
+              "Immutable back-up",
+              "Overleeft ransomware die back-ups versleutelt"
+            ],
+            [
+              "Een back-up elke nacht",
+              "Tot een dag aan data kan weg zijn"
+            ]
+          ],
+          "why": "Elke maatregel dekt een eigen risico. Een kopie die niet te wijzigen is, helpt tegen ransomware die ook back-ups versleutelt."
         }
       ],
       "situation": {
@@ -1240,28 +1599,96 @@ export default {
           "why": "Een jaar heeft 8.760 uur; 0,1% daarvan is 8,76 uur."
         }
       ],
-      "teach": [
-        "Beschikbaarheid is het deel van de tijd dat een systeem werkt, in procenten. Een jaar heeft 8.760 uur. 99% beschikbaar betekent tot 87,6 uur uitval per jaar; 99,9% tot 8,76 uur; 99,99% tot ongeveer 53 minuten.\n\nElke extra 9 kost flink meer: dubbele servers, een tweede datacenter, mensen die ’s nachts opstaan. De vraag is dus nooit “hoe hoog kan het”, maar “wat kost een uur uitval ons, en wanneer valt het?”",
-        "Een SLA (service level agreement) is de afspraak met een leverancier over beschikbaarheid, reactietijd en wat er gebeurt als hij die niet haalt. Lees hem goed: vaak telt gepland onderhoud niet mee, wordt beschikbaarheid per maand gemeten, en is de vergoeding bij overschrijding meestal een korting op de maandprijs (servicecredits).\n\nDie korting dekt zelden de echte schade. Een SLA van 99,9% voor een MES dat de lijn stuurt beschermt je dus niet tegen 8 uur stilstand op een drukke dag.",
-        "Hoge beschikbaarheid (high availability) bereik je met dubbel uitgevoerde systemen. Failover is het automatisch overschakelen naar een reservesysteem als het hoofdsysteem uitvalt, binnen seconden tot minuten.\n\nVoor de vloer telt ook wat er gebeurt als alles toch uitvalt. Store-and-forward betekent dat een machine of edge-computer zijn data lokaal bewaart en doorstuurt zodra de verbinding terug is. Zo raak je bij een korte storing geen data kwijt.",
-        "Een terugvalprocedure is het vooraf afgesproken alternatief als een systeem uitvalt: orders op papier, etiketten van een lokale printer, tellingen op een formulier dat later wordt ingevoerd. Hij werkt alleen als mensen hem kennen en hij af en toe geoefend wordt.\n\nDe beste beschikbaarheid voor de lijn komt vaak uit de combinatie: een redelijk betrouwbaar systeem, lokale buffering en een terugvalprocedure die iedereen kent, niet uit de hoogste SLA.",
-        "Wat experts bespreken: of je beschikbaarheid meet als “de server draait” of als “de operator kan zijn werk doen”. Een server kan 100% draaien terwijl de koppeling met het ERP al uren hapert.\n\nTypische fout: een hoge SLA inkopen, terwijl de netwerkverbinding naar de cloud één kabel is. In een keten vermenigvuldig je de beschikbaarheden: 99,9% × 99,5% is zo’n 99,4%, lager dan elke schakel apart. Scherpe vraag: “Wat is de beschikbaarheid van de hele keten, van de operator tot het datacenter?”"
+      "parts": [
+        {
+          "id": "sla",
+          "title": "Procenten, uren en de SLA",
+          "teach": [
+            "Beschikbaarheid is het deel van de tijd dat een systeem werkt, in procenten. Een jaar heeft 8.760 uur. 99% beschikbaar betekent tot 87,6 uur uitval per jaar; 99,9% tot 8,76 uur; 99,99% tot ongeveer 53 minuten.\n\nElke extra 9 kost flink meer: dubbele servers, een tweede datacenter, mensen die ’s nachts opstaan. De vraag is dus nooit “hoe hoog kan het”, maar “wat kost een uur uitval ons, en wanneer valt het?”",
+            "Een SLA (service level agreement) is de afspraak met een leverancier over beschikbaarheid, reactietijd en wat er gebeurt als de leverancier die niet haalt. Lees de SLA goed: vaak telt gepland onderhoud niet mee, wordt beschikbaarheid per maand gemeten, en is de vergoeding bij overschrijding meestal een korting op de maandprijs (servicecredits).\n\nDie korting dekt zelden de echte schade. Een SLA van 99,9% voor een MES dat de lijn stuurt beschermt je dus niet tegen 8 uur stilstand op een drukke dag."
+          ],
+          "why": [
+            "Elke extra negen maakt het toegestane aantal uren uitval ongeveer tien keer kleiner. Om dat vol te houden heb je steeds meer reserve nodig, en reserve kost geld.",
+            "Een SLA legt vast wat de leverancier belooft en wat die terugbetaalt als het misgaat. De vergoeding staat los van jouw schade, dus een SLA beloont slechte service, maar verzekert niet tegen stilstand."
+          ],
+          "simpler": [
+            "Denk aan een lift die bijna altijd werkt. Wil je dat die ook in het weekend en bij storm blijft rijden, dan heb je reserveonderdelen en monteurs op afroep nodig. Elke extra eis kost meer.",
+            "Denk aan een bezorgdienst voor bruidstaarten die belooft op tijd te zijn. Komt de taart te laat, dan krijg je je geld terug. Maar de bruiloft is intussen verpest en daarvoor krijg je niets."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "failover",
+          "title": "Failover en store-and-forward",
+          "teach": [
+            "Hoge beschikbaarheid (high availability) bereik je met dubbel uitgevoerde systemen. Failover is het automatisch overschakelen naar een reservesysteem als het hoofdsysteem uitvalt, binnen seconden tot minuten.\n\nVoor de vloer telt ook wat er gebeurt als alles toch uitvalt. Store-and-forward betekent dat een machine of edge-computer zijn data lokaal bewaart en doorstuurt zodra de verbinding terug is. Zo raak je bij een korte storing geen data kwijt."
+          ],
+          "why": [
+            "Met een tweede systeem dat meedraait, kan het werk binnen seconden verhuizen als het eerste uitvalt. Lokale opslag vangt data op zolang de verbinding weg is en stuurt die daarna door."
+          ],
+          "simpler": [
+            "Denk aan een vliegtuig. De copiloot zit er al en neemt meteen over als de gezagvoerder uitvalt. De zwarte doos bewaart ondertussen alles tot het later kan worden uitgelezen."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "fallback",
+          "title": "De terugvalprocedure",
+          "teach": [
+            "Een terugvalprocedure is het vooraf afgesproken alternatief als een systeem uitvalt: orders op papier, etiketten van een lokale printer, tellingen op een formulier dat later wordt ingevoerd. Dat werkt alleen als mensen de procedure kennen en die af en toe geoefend wordt.\n\nDe beste beschikbaarheid voor de lijn komt vaak uit de combinatie: een redelijk betrouwbaar systeem, lokale buffering en een terugvalprocedure die iedereen kent, niet uit de hoogste SLA."
+          ],
+          "why": [
+            "Een systeem dat uitvalt, stopt de lijn alleen als er geen ander pad is. Een vooraf afgesproken alternatief laat het werk doorgaan, maar werkt alleen als mensen het kennen en geoefend hebben."
+          ],
+          "simpler": [
+            "Denk aan een buitenfeest met een plan voor regen. Een tent staat klaar en iedereen weet waar de tafels heen gaan. Zonder afspraak raakt iedereen in de war zodra het begint te druppelen."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "chain",
+          "title": "De hele keten telt",
+          "teach": [
+            "Wat experts bespreken: of je beschikbaarheid meet als “de server draait” of als “de operator kan werken”. Een server kan 100% draaien terwijl de koppeling met het ERP al uren hapert.\n\nTypische fout: een hoge SLA inkopen, terwijl de netwerkverbinding naar de cloud één kabel is. In een keten vermenigvuldig je de beschikbaarheden: 99,9% × 99,5% is zo’n 99,4%, lager dan elke schakel apart. Scherpe vraag: “Wat is de beschikbaarheid van de hele keten, van de operator tot het datacenter?”"
+          ],
+          "why": [
+            "Alleen als alle schakels tegelijk werken, werkt het geheel. Daarom ligt de beschikbaarheid van de keten onder die van elke schakel apart."
+          ],
+          "simpler": [
+            "Denk aan een ouderwets lichtsnoer waarin alle lampjes in een rij zijn geschakeld. Valt een lampje uit, dan gaat de hele rij uit. Hoe meer lampjes, hoe groter de kans dat de rij ergens stuk is."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Het MES stuurt de orders naar vier lijnen. Als het uitvalt, stoppen de lijnen na een kwartier, omdat ze geen nieuwe orders en etiketten krijgen. Eén uur stilstand van alle vier lijnen kost samen €12.000 aan gemiste dekking.\n\nOptie A: één server, verwacht zo’n 99,5% beschikbaar: ongeveer 44 uur uitval per jaar.",
+            "ask": "Optie B is een cluster met failover, zo’n 99,95% beschikbaar, dus ongeveer 4 uur uitval per jaar, voor €40.000 per jaar extra. Wat is dat verschil per jaar waard, en is het de moeite?",
+            "reveal": "Zo’n 40 uur minder uitval per jaar. Bij €12.000 per uur is dat ongeveer een half miljoen euro per jaar, tegen €40.000 extra kosten.\n\nOp papier ruim de moeite. Twee kanttekeningen: niet elke uitval valt in productietijd, en een terugvalprocedure met lokale etiketten kan een deel van de schade ook al voorkomen. Reken beide door voordat je beslist."
+          },
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Het MES stuurt de orders naar vier lijnen. Als het uitvalt, stoppen de lijnen na een kwartier, omdat ze geen nieuwe orders en etiketten krijgen. Eén uur stilstand van alle vier lijnen kost samen €12.000 aan gemiste dekking.\n\nOptie A: één server, verwacht zo’n 99,5% beschikbaar: 0,5% van 8.760 = 43,8 uur uitval per jaar.",
-        "ask": "Optie B is een cluster met failover, zo’n 99,95% beschikbaar, voor €40.000 per jaar extra. Hoeveel uur uitval scheelt dat per jaar, wat is dat waard, en is het de moeite?",
-        "reveal": "Optie B: 0,05% van 8.760 = 4,4 uur. Verschil: 43,8 − 4,4 = 39,4 uur per jaar. Waarde: 39,4 × €12.000 = ongeveer €473.000 per jaar, tegen €40.000 extra kosten.\n\nOp papier ruim de moeite. Twee kanttekeningen: niet elke uitval valt in productietijd, en een terugvalprocedure met lokale etiketten kan een deel van de schade ook al voorkomen. Reken beide door voordat je beslist."
-      },
       "said": "Wat IT zegt: “De SLA is 99,9% per maand, exclusief gepland onderhoud. Dat zegt nog niets over jullie lijnen op maandagochtend.”",
       "recall": [
         {
-          "q": "Een operator heeft zowel het cloud-MES (99,9% beschikbaar) als de enige internetlijn van de fabriek (99,5% beschikbaar) nodig om te werken. Ze vallen onafhankelijk van elkaar uit. Hoeveel uur per jaar kan hij ongeveer niet werken? Een jaar heeft 8.760 uur.",
-          "number": 52.5,
-          "tolerance": 0.5,
-          "unit": "uur",
-          "hint": "Vermenigvuldig eerst de twee beschikbaarheden, en reken wat er dan aan 100% ontbreekt om naar uren.",
-          "why": "Keten = 0,999 × 0,995 ≈ 0,994, dus 99,4% beschikbaar; uitval ≈ 0,006 × 8.760 ≈ 52,5 uur, meer dan elke schakel alleen (8,8 en 43,8 uur)."
+          "q": "Een operator heeft het cloud-MES (99,95% beschikbaar) en de internetlijn van de fabriek (99,0% beschikbaar) nodig om te werken. Ze vallen onafhankelijk van elkaar uit. Hoe beschikbaar is die keten ongeveer?",
+          "options": [
+            "Zo’n 99,95%: de beste schakel bepaalt de keten",
+            "Iets lager dan de slechtste schakel, dus net onder 99,0%",
+            "Gelijk aan 99,0%: de slechtste schakel bepaalt de keten",
+            "Zo’n 99,5%: het gemiddelde van de twee schakels in de keten"
+          ],
+          "answer": "Iets lager dan de slechtste schakel, dus net onder 99,0%",
+          "hint": "Beide schakels moeten werken: de kans dat dat gebeurt is lager dan elke kans apart.",
+          "why": "Je vermenigvuldigt de beschikbaarheden: 0,9995 × 0,99 is ruim 0,989. Dat ligt iets onder de slechtste schakel, want elke schakel kan de keten stilleggen."
         },
         {
           "q": "Een sensor stuurt tijdens een korte netwerkstoring metingen naar de server. Wat doet store-and-forward dan met die metingen?",
@@ -1294,12 +1721,42 @@ export default {
             "Meet beschikbaarheid over de hele keten, niet alleen de server"
           ],
           "answer": "Meet beschikbaarheid over de hele keten, niet alleen de server",
-          "why": "Voor de lijn telt of de operator zijn werk kan doen. Netwerk, koppelingen en ERP horen in die meting."
+          "why": "Voor de lijn telt of de operator kan werken. Netwerk, koppelingen en ERP horen in die meting."
+        },
+        {
+          "q": "Welke dingen horen bij een goede terugvalprocedure? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Orders op papier als het MES uitvalt",
+            "Wachten tot IT de storing heeft verholpen",
+            "Etiketten printen op een lokale printer",
+            "Tellingen op een formulier dat later wordt ingevoerd",
+            "De procedure oefenen met de mensen die ermee werken"
+          ],
+          "answers": [
+            "Orders op papier als het MES uitvalt",
+            "Etiketten printen op een lokale printer",
+            "Tellingen op een formulier dat later wordt ingevoerd",
+            "De procedure oefenen met de mensen die ermee werken"
+          ],
+          "why": "Een terugvalprocedure is een vooraf afgesproken alternatief, zoals orders op papier, etiketten van een lokale printer of tellingen op een formulier, dat de mensen kennen en oefenen. Wachten is geen alternatief."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet deze beschikbaarheidsniveaus op volgorde, van de meeste naar de minste uitval per jaar.",
+          "kind": "order",
+          "items": [
+            "99% beschikbaar",
+            "99,9% beschikbaar",
+            "99,99% beschikbaar"
+          ],
+          "why": "99% geeft tot zo’n 88 uur uitval per jaar, 99,9% tot zo’n 9 uur en 99,99% tot zo’n 53 minuten."
         }
       ],
       "situation": {
         "scene": "Bij een zuivelfabriek wil IT een duur cluster met failover voor het MES. De financieel directeur vindt het te duur en vraagt jou: “Is dat nou echt nodig?”",
-        "ask": "Hoe help je hem beslissen?",
+        "ask": "Hoe help je de financieel directeur beslissen?",
         "model": "Laten we het uitrekenen. Wat kost een uur stilstand van de lijnen als het MES uitvalt, en hoeveel uur uitval per jaar verwachten we met en zonder cluster? Het verschil maal de kosten per uur zet je tegen de extra kosten. Daarnaast kijken we wat een terugvalprocedure met lokale etiketten al oplevert. Dan beslis je op cijfers, niet op gevoel van IT of van financiën.",
         "rubric": [
           "Vraagt de kosten van een uur stilstand",
