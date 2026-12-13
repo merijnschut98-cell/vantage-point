@@ -259,13 +259,8 @@ export default {
         },
         {
           q: 'What is the main downside of large buffers between stations?',
-          options: [
-            'They make stations run slower',
-            'They add stock and waiting time, and hide problems',
-            'They make the line paced',
-            'They prevent inspection',
-          ],
-          answer: 'They add stock and waiting time, and hide problems',
+          options: ['They make the stations run slower', 'They add stock and waiting, and hide problems', 'They make the line paced and rigid', 'They make inspection impossible'],
+          answer: 'They add stock and waiting, and hide problems',
           why: 'A buffer absorbs stops, but products wait longer (more lead time, the time from start to finish) and stops become less visible.',
         },
         {
@@ -442,14 +437,14 @@ export default {
         },
         {
           q: 'A line has one bottleneck. Which state of the buffers before and after it protects it best?',
-          options: ['Empty in front of it and full after it', 'Both full', 'Both empty', 'Full in front of it and nearly empty after it'],
+          options: ['Empty in front of it and full after it', 'Both buffers full', 'Both buffers empty', 'Full in front of it and nearly empty after it'],
           answer: 'Full in front of it and nearly empty after it',
           why: 'A full buffer in front keeps it from starving; room after it keeps it from being blocked.',
         },
         {
           q: 'One station has breakdowns of about 2 hours. What do you do?',
-          options: ['Attack the breakdowns, because a buffer cannot sensibly cover them', 'Add a buffer that holds 2 hours of products', 'Slow the whole line down', 'Take the buffers out of the line'],
-          answer: 'Attack the breakdowns, because a buffer cannot sensibly cover them',
+          options: ['Attack the breakdowns, because a buffer cannot cover them', 'Add a buffer that holds 2 hours of products', 'Slow the whole line down to match it', 'Take the buffers out of the line altogether'],
+          answer: 'Attack the breakdowns, because a buffer cannot cover them',
           why: 'Buffers are for short, frequent stops. Long breakdowns need repair and maintenance, not hours of stock.',
         },
         {
@@ -612,10 +607,10 @@ export default {
       said: 'What engineers say: “Garbage in, garbage out: with average stop times every simulation looks great.” They mean the stop data decide the answer.',
       recall: [
         {
-          q: 'A team doubles the buffers of a stable line. Output hardly rises, but the number of products inside the line roughly doubles. What does Little’s law say about the time a product spends in the line?',
-          options: ['It roughly doubles, because the products inside divided by the output went up', 'It stays the same, because the output did not change', 'It halves, because the products have more room', 'It cannot be told without a simulation'],
-          answer: 'It roughly doubles, because the products inside divided by the output went up',
-          why: 'Lead time is the products inside divided by the output. With the same output and twice the products inside, the time in the line roughly doubles.',
+          q: 'Which three measures does Little’s law connect on a stable line?',
+          options: ['The products inside the line, the output and the time a product spends in the line', 'The takt, the cycle time and the number of stations', 'The buffer size, the stop length and the output', 'The output, the availability and the quality of the line'],
+          answer: 'The products inside the line, the output and the time a product spends in the line',
+          why: 'Little’s law says the products inside the line equal the output times the time a product spends in the line, so any two of them fix the third.',
         },
         {
           q: 'A new line is planned with weekly targets for output and for OEE during its ramp-up. What does OEE show in that plan?',
@@ -989,12 +984,7 @@ export default {
         },
         {
           q: 'Why is a real robot cycle usually longer than the motion time in the datasheet?',
-          options: [
-            'Robots slow down with age',
-            'Gripper actions, accurate placing and waiting add time',
-            'The datasheet uses a heavier part',
-            'Robots run at half speed',
-          ],
+          options: ['Robots slow down with age', 'Gripper actions, accurate placing and waiting add time', 'The datasheet uses a heavier part', 'Robots run at half speed in practice'],
           answer: 'Gripper actions, accurate placing and waiting add time',
           why: 'Motion is only part of the cycle; gripper actions, slow placing and waiting fill the rest.',
         },
@@ -1133,10 +1123,10 @@ export default {
       said: 'What engineers say: “The robot is waiting on the door, so a faster robot buys you nothing. Put a double gripper on it.” A double gripper swaps the parts in one visit.',
       recall: [
         {
-          q: 'A 30 mm light curtain and a stopping time of 0.15 s give a safety distance S of 428 mm. A finer curtain sees smaller objects. What does that mean for C, the allowance for reaching fingers?',
-          options: ['C stays the same, because T decides the distance', 'C gets larger, because more beams are needed for smaller objects', 'C is replaced by the stopping time T', 'C gets smaller and drops out for fine curtains'],
-          answer: 'C gets smaller and drops out for fine curtains',
-          why: 'C = 8 × (d − 14): the finer the curtain, the smaller C, and at 14 mm or finer C is zero.',
+          q: 'A light curtain stands at a safety distance of 428 mm, calculated with a stopping time of 0.15 s. After a heavier gripper is fitted, the measured stopping time T goes up. The curtain stays where it is. What does that mean for the safety distance?',
+          options: ['It stays the same, because the curtain resolution sets the distance', 'It gets smaller, because a heavier gripper brakes the arm harder', 'The distance applies to presses, not to robots', 'It is too small now: a hand moves further while the robot is still stopping'],
+          answer: 'It is too small now: a hand moves further while the robot is still stopping',
+          why: 'S = K × T + C: a longer stopping time lets a hand cover more distance before the robot stands still, so the curtain must sit further away.',
         },
         {
           q: 'What belongs in the cycle breakdown of a robot cell, when you design the cell around its cycle?',
@@ -1152,7 +1142,7 @@ export default {
         },
         {
           q: 'Small parts arrive loose in a box. What is the usual way to present them to a robot without a camera?',
-          options: ['A faster robot', 'A heavier gripper', 'A vibratory bowl feeder that orients them', 'A light curtain in front of them'],
+          options: ['A faster robot with a longer reach', 'A heavier gripper with more fingers', 'A vibratory bowl feeder that orients them', 'A light curtain in front of the box'],
           answer: 'A vibratory bowl feeder that orients them',
           why: 'The bowl feeder shakes the parts into one orientation, so the robot finds each in a known position.',
         },
@@ -1763,7 +1753,7 @@ export default {
       pre: [
         {
           q: 'A sensor must check that a plastic cap sits on a glass bottle. Which sensor is the wrong choice?',
-          options: ['A camera', 'A photoelectric sensor that ignores the background', 'An inductive sensor', 'A capacitive sensor'],
+          options: ['A camera that looks at the cap', 'A photoelectric sensor that ignores the background', 'An inductive sensor', 'A capacitive sensor'],
           answer: 'An inductive sensor',
           why: 'An inductive sensor sees only metal, so it is blind to both a plastic cap and a glass bottle.',
         },
@@ -1859,7 +1849,7 @@ export default {
         },
         {
           q: 'Which sensor can detect a liquid through the wall of a plastic bottle?',
-          options: ['A capacitive sensor', 'An inductive sensor', 'A photoelectric sensor aimed at the bottle', 'A torque sensor'],
+          options: ['A capacitive sensor', 'An inductive sensor', 'A photoelectric sensor aimed at the bottle', 'A torque sensor on the robot'],
           answer: 'A capacitive sensor',
           why: 'A capacitive sensor reacts to non-metals too, also through a plastic wall.',
         },
@@ -2402,8 +2392,8 @@ export default {
         },
         {
           q: 'Which of these is external work?',
-          options: ['Unbolting a gripper', 'Adjusting a guide rail on the stopped line', 'Bringing the change parts cart to the line before the stop', 'Running trial products'],
-          answer: 'Bringing the change parts cart to the line before the stop',
+          options: ['Unbolting the old gripper', 'Adjusting a guide rail on the stopped line', 'Bringing the change parts cart over before the stop', 'Running trial products on the line'],
+          answer: 'Bringing the change parts cart over before the stop',
           why: 'It can be done while the line still runs the previous variant.',
         },
         {
@@ -2944,14 +2934,14 @@ export default {
         },
         {
           q: 'Which of these is an input of the PLC?',
-          options: ['A valve', 'A motor', 'A sensor that sees the part', 'A stack light lamp'],
+          options: ['A valve that opens or closes', 'A motor that drives a belt', 'A sensor that sees the part', 'A lamp in the stack light'],
           answer: 'A sensor that sees the part',
           why: 'Sensors bring information in; valves, motors and lamps are outputs.',
         },
         {
           q: 'What does the HMI let an operator do?',
-          options: ['Rewire the sensors', 'Replace the PLC', 'Measure the parts', 'See the machine state and alarms, and choose recipes'],
-          answer: 'See the machine state and alarms, and choose recipes',
+          options: ['Rewire the sensors of the machine', 'Replace the PLC when it fails', 'Measure the parts that pass', 'See the machine state and alarms, and pick recipes'],
+          answer: 'See the machine state and alarms, and pick recipes',
           why: 'The HMI is the touch screen between the operator and the PLC.',
         },
         {
@@ -3032,8 +3022,8 @@ export default {
       pre: [
         {
           q: 'An operator presses an emergency stop and then pulls the button out again. What should the machine do?',
-          options: ['Restart where it stopped', 'Restart after 10 seconds', 'Stay stopped until someone deliberately resets and starts it', 'Run on at low speed'],
-          answer: 'Stay stopped until someone deliberately resets and starts it',
+          options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds', 'Stay stopped until someone resets and starts it', 'Run on at low speed until released'],
+          answer: 'Stay stopped until someone resets and starts it',
           why: 'Releasing or resetting an emergency stop must never restart the machine by itself.',
         },
       ],
@@ -3301,18 +3291,13 @@ export default {
         },
         {
           q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
-          options: [
-            'It is broken',
-            'It cannot pass its parts downstream',
-            'It is waiting for parts from upstream',
-            'It is being changed over to another product',
-          ],
+          options: ['It is broken down', 'It cannot pass its parts downstream', 'It is waiting for parts from upstream', 'It is being changed over to another product'],
           answer: 'It cannot pass its parts downstream',
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
         {
           q: 'Which pattern in the machine state data points to the hidden bottleneck?',
-          options: ['Highest running time, rarely starved or blocked', 'Most starved time', 'Lowest speed on the datasheet', 'Most planned maintenance'],
+          options: ['Highest running time, rarely starved or blocked', 'A lot of starved time', 'The lowest speed on the datasheet', 'The most planned maintenance'],
           answer: 'Highest running time, rarely starved or blocked',
           why: 'The bottleneck is always working; the others wait on it.',
         },
@@ -3489,14 +3474,14 @@ export default {
         },
         {
           q: 'Why make a Pareto of stops both by count and by lost minutes?',
-          options: ['Count is wrong without minutes', 'Count shows the frequent short stops, minutes shows where most time goes', 'Minutes include quality losses', 'The MES requires both'],
-          answer: 'Count shows the frequent short stops, minutes shows where most time goes',
+          options: ['Count alone is misleading without minutes', 'Count shows the frequent short stops, minutes where the time goes', 'Minutes also include the quality losses', 'The MES system requires both views'],
+          answer: 'Count shows the frequent short stops, minutes where the time goes',
           why: 'Micro-stops and breakdowns need different fixes, and each shows in a different chart.',
         },
         {
           q: 'What happens when operators must enter a reason for every short stop?',
-          options: ['The OEE rises', 'The PLC slows down', 'They pick any reason to get going, so the data becomes unreliable', 'The stops disappear'],
-          answer: 'They pick any reason to get going, so the data becomes unreliable',
+          options: ['The OEE rises because stops are registered', 'The PLC slows down under the extra input', 'They pick any reason to get going, so the data turns unreliable', 'The stops disappear once they are registered'],
+          answer: 'They pick any reason to get going, so the data turns unreliable',
           why: 'Short stops are better classified automatically from the alarm code.',
         },
         {
@@ -3652,7 +3637,7 @@ export default {
         },
         {
           q: 'Which makes a task the hardest to automate?',
-          options: ['Many variants and soft, bendable parts', 'High volume', 'A heavy, repetitive task', 'Two-shift operation'],
+          options: ['Many variants and soft, bendable parts', 'A high production volume', 'A heavy but repetitive task', 'Running in two shifts'],
           answer: 'Many variants and soft, bendable parts',
           why: 'Variation and soft parts make gripping and positioning hard for a machine.',
         },
@@ -3796,14 +3781,14 @@ export default {
         },
         {
           q: 'Which of these belongs in the capex of a robot cell?',
-          options: ['Yearly maintenance', 'Energy', 'The gripper and the guarding', 'The operator’s wage'],
+          options: ['The yearly maintenance', 'The energy it uses', 'The gripper and the guarding', 'The wage of the operator'],
           answer: 'The gripper and the guarding',
           why: 'Capex is the one-off investment; the others are yearly costs.',
         },
         {
           q: 'When does “it frees half an operator” become a real saving?',
-          options: ['As soon as the investment is made', 'When the robot is new', 'When payback is under 2 years', 'When someone leaves, a vacancy stays unfilled or overtime stops'],
-          answer: 'When someone leaves, a vacancy stays unfilled or overtime stops',
+          options: ['As soon as the investment is made', 'When the robot is brand new', 'When the payback is under 2 years', 'When a vacancy stays open or overtime stops'],
+          answer: 'When a vacancy stays open or overtime stops',
           why: 'Only then does money really stop going out.',
         },
       ],
@@ -3960,18 +3945,13 @@ export default {
         },
         {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: [
-            'Robots need to be run in slowly',
-            'Ramp-up takes months, and the operators are still needed',
-            'Energy prices rise',
-            'Payback is calculated wrongly',
-          ],
-          answer: 'Ramp-up takes months, and the operators are still needed',
+          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'Energy prices rise after start-up', 'The payback is calculated with the wrong formula'],
+          answer: 'Ramp-up takes months and operators are still needed',
           why: 'A new cell often needs a few months to reach its target output.',
         },
         {
           q: 'The product’s remaining life is shorter than the payback time of the cell. Which question matters most?',
-          options: ['Can the cell be reused for the next product?', 'Is the robot the newest model?', 'Can the line run faster?', 'Can we lease the robot?'],
+          options: ['Can the cell be reused for the next product?', 'Is the robot the newest model on the market?', 'Can the line run at a faster pace?', 'Can we lease the robot instead of buying it?'],
           answer: 'Can the cell be reused for the next product?',
           why: 'Reuse extends the period over which the investment earns itself back.',
         },
@@ -4032,8 +4012,8 @@ export default {
       pre: [
         {
           q: 'Why can a cell with a 3-year payback still be a bad investment?',
-          options: ['Because it runs on three shifts', 'Because its NPV is positive', 'Because the product ends after 2 years and the cell cannot be reused', 'Because the robot is a cobot'],
-          answer: 'Because the product ends after 2 years and the cell cannot be reused',
+          options: ['Because the cell runs on three shifts', 'Because its NPV comes out positive', 'Because the product ends before the cell has paid back', 'Because the robot in it is a cobot'],
+          answer: 'Because the product ends before the cell has paid back',
           why: 'Payback says nothing about whether the savings last long enough.',
         },
       ],
@@ -4117,14 +4097,14 @@ export default {
         },
         {
           q: 'What is the residual value of a cell?',
-          options: ['The yearly saving', 'What it is still worth at the end of the project', 'The ramp-up loss', 'The discount rate'],
-          answer: 'What it is still worth at the end of the project',
+          options: ['The saving the cell makes per year', 'What it is still worth at the project end', 'The output lost while the cell starts up', 'The rate used to discount future cash'],
+          answer: 'What it is still worth at the project end',
           why: 'Reusable robots keep value; product-specific tooling usually does not.',
         },
         {
           q: 'What does a sensitivity analysis show?',
-          options: ['The exact NPV', 'The robot’s payload', 'How the NPV changes when one key assumption changes', 'The cheapest integrator'],
-          answer: 'How the NPV changes when one key assumption changes',
+          options: ['The exact NPV of the cell', 'The payload the robot can carry', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price'],
+          answer: 'How the NPV changes when one assumption changes',
           why: 'It shows which assumption the case really rests on.',
         },
         {
