@@ -32,7 +32,7 @@ export default {
             'Preventive maintenance is time- or usage-based: you service or replace at a fixed interval, whatever the condition. Gearbox oil every 4,000 running hours, filters every month, V-belts (rubber drive belts) every year.\n\nIt works for parts that clearly wear out with use. It wastes money when good parts are thrown away, and it carries a risk: every time you open a machine you can bring in a fault, such as dirt or a badly fitted seal.',
           ],
           why: ['A fixed interval does not look at the machine, so you replace on a guess about wear. That works for parts that wear at a steady pace, but it also means opening machines that did not need it.'],
-          simpler: ['Think of descaling a kettle on the calendar. You do it at set times without measuring the scale. The kettle stays healthy, but sometimes you clean a kettle that was still fine, and you take it apart without any need.'],
+          simpler: ['Think of descaling a kettle on a set date, whatever its state. The kettle stays healthy, but sometimes there was no scale to remove, and every time you take it apart you risk a seal that does not sit right afterwards.'],
           ask: ['r1', 'c0'],
         },
         {
@@ -48,7 +48,7 @@ export default {
           ],
           simpler: [
             'Think of a car tyre. You do not swap it on a fixed date. You look at the tread from time to time and replace the tyre when it is worn past the mark. The measurement decides, not the calendar.',
-            'Think of the range display in a car. It sees how fast the tank empties and tells you where you can still fill up. So you plan a stop at a petrol station in time, instead of running dry on the road.',
+            'Think of a rain forecast on a weather app. It sees where the rain cloud is heading and tells you when it will reach you, so you leave early or take a coat instead of getting soaked on the road.',
           ],
           pictures: [
             {
@@ -62,10 +62,10 @@ export default {
           id: 'choose',
           title: 'Choose per asset',
           teach: [
-            'You choose a strategy per asset and per failure mode, the specific way something fails (a worn bearing, a burnt motor winding), based on what that failure costs. This logic is called RCM (reliability-centred maintenance); it grew out of aviation in the 1960s and 1970s: for each failure mode you ask what the failure costs and which task, if any, is worth doing.\n\nGood plants are often quoted at 85% or more of their maintenance hours as planned work. A sharp question: what share of last month’s hours was planned?',
+            'You choose a strategy per asset and per failure mode, the specific way something fails (a worn bearing, a burnt winding). This logic is called RCM (reliability-centred maintenance); it grew out of aviation in the 1960s and 1970s: for each failure mode you ask what the failure costs and which task, if any, is worth doing.\n\nGood plants are often quoted at 85% or more of their maintenance hours as planned work. A sharp question: what share of last month’s hours was planned, and which assets ate the unplanned hours?',
           ],
           why: ['Failures differ in cost and in warning signs, so no single strategy fits every machine. Matching the effort to each asset and failure mode spends money where a failure hurts.'],
-          simpler: ['Think of the upkeep of a house. The smoke detector gets a push on its test button, the roof gets a look after a storm, and a light bulb is simply replaced when it burns out. Each part gets the care that fits what its failure would cost.'],
+          simpler: ['Think of the upkeep of a house. The smoke detector gets a push on its test button, the roof gets a look after a storm, and a chipped tile is simply replaced when someone notices. Each part gets the care that fits what its failure would cost.'],
           example: {
             kind: 'worked',
             text: 'A stamping plant has two candidates. First, the main gearbox of the bottleneck press: €60,000 new, 10 weeks delivery. Running it to failure would stop the plant for weeks: unacceptable.\n\nA preventive overhaul (taking it apart and rebuilding it) every 2 years costs €25,000 and opens a healthy gearbox. A monthly vibration route (a technician measuring each machine on a fixed round, €3,000 a year) plus quarterly oil analysis (€400 a year) spots bearing damage months early; a bearing swap in a planned weekend costs €4,000. Choice: condition-based.\n\nSecond, the conveyor motors on the packing line: €400, spares in stock, 15 minutes to swap. Choice: run to failure.',
@@ -206,7 +206,7 @@ export default {
             'Engineers check the pattern with a Weibull analysis: a statistical fit on the ages at which parts failed. The key output is the Weibull β (beta), the shape factor.\n\nβ below 1: early failures; fix installation and quality. β around 1: random; use condition monitoring or design it out. β above 1, and especially above 3: wear-out; time-based replacement makes sense, with the interval taken from the data.',
           ],
           why: ['Weibull fits a curve to the ages at which parts failed. Its shape factor tells you whether the failure chance falls, stays level or rises with age, and so whether age is of any use for planning.'],
-          simpler: ['Think of the pencil marks on a doorframe that record a child’s height over the years. The marks show whether the child grows quickly, slowly or evenly. The shape factor reads the pattern in the ages at failure in the same way.'],
+          simpler: ['Think of when people walk out of a cinema during a film. If many leave in the first minutes, something was wrong from the start. A steady trickle all through has no particular cause. A rush near the end is the natural finish. The shape factor reads failure ages in the same way.'],
           pictures: [
             {
               id: 'eng.maintenance.failure.beta',
@@ -332,7 +332,7 @@ export default {
             'A failing bearing changes in turn: first sound above hearing, then vibration, then wear particles in the oil, then heat. Each method sees its own change, so each sees the defect at another distance from failure.',
           ],
           simpler: [
-            'Think of a roof leak that first shows as a small damp patch. From that patch until the ceiling comes down there is time to call the roofer. If you look more often than that time lasts, you catch it in time.',
+            'Think of a river rising after heavy rain. From the moment the water starts to climb until it floods the road there is a window of hours. If you look at the water level less often than that window lasts, you can miss it.',
             'Think of a bad tooth. An X-ray at the dentist sees the problem long before it hurts, a cold drink warns you later, and heavy pain comes at the end. Each way of checking notices the same problem at its own moment.',
           ],
           film: true,
@@ -351,7 +351,7 @@ export default {
           ],
           simpler: [
             'Think of an orchestra. When an instrument plays out of tune, you can pick out its note among all the others. Splitting vibration by frequency lets you pick out the note of the part that is failing.',
-            'Think of a plug that fits badly in a socket. It gets warm where the contact is poor, and a heat camera shows that. Oil works like the water left after washing up: what floats in it tells you what has been scraping.',
+            'Think of a plug that fits badly in a socket. It gets warm where the contact is poor, and a heat camera shows that. Oil works like the dust in a vacuum cleaner bag: what you find in it tells you what has been wearing away.',
           ],
           ask: ['r1'],
         },
@@ -475,7 +475,7 @@ export default {
             'PM optimisation (PMO) reviews the PM plan you already have, task by task. The first question per task: which failure mode does this prevent or detect?\n\nMost plans grew from the OEM manuals (OEM: original equipment manufacturer, the machine builder) plus a task added after every incident. OEM intervals are written for an average customer and protect the builder too. Reviews often find tasks that address no credible failure mode, or that duplicate another task.',
           ],
           why: ['Most PM plans grow by addition: a task from the manual, a task after each incident, and nobody asks what it prevents. Asking which failure mode a task addresses exposes tasks that prevent nothing or repeat another.'],
-          simpler: ['Think of a fridge full of jars. Many were bought for a particular recipe and then forgotten. When you pick up each jar and ask what it is for, you see which ones can go.'],
+          simpler: ['Think of a drawer full of old cables and chargers. Many were bought for a particular device and then forgotten. If you pick up each cable and ask which device it belongs to, you see which ones can go.'],
           ask: ['r0'],
         },
         {
@@ -484,7 +484,7 @@ export default {
           teach: [
             'Each task gets one of four outcomes: keep, delete, change the interval, or convert. Converting means a time-based replacement becomes a condition check, or a simple check moves to the operators’ CILT round.\n\nThe interval follows from how the part fails: a condition check at about half the P-F interval (the time from a detectable fault to failure), a fixed replacement only for wear-out. Protective devices that fail unseen need a test, not an inspection: a failure-finding task.',
           ],
-          why: ['A task can only be dropped, kept, run at another interval or replaced by a better kind of check. The interval comes from how the part fails, not from habit.'],
+          why: ['How a part fails decides which check can catch it: wear shows up over time, a hidden fault needs a test. So the right interval follows the failure, not the habit.'],
           simpler: ['Think of the subscriptions on your phone. You look at each and keep some, cancel others, move some to a cheaper plan, or swap them for an app that does the job better.'],
           ask: ['r1'],
         },
@@ -505,7 +505,7 @@ export default {
             'PMO and full RCM differ in where they start. RCM starts from the functions of the asset and works down to failure modes, the route the standard SAE JA1011 sets out; thorough but slow. PMO starts from the tasks you have: faster, but it can miss failure modes nobody ever wrote a task for.\n\nMany plants use RCM for the few class A assets, or for a new line, and PMO for the rest.',
           ],
           why: ['RCM works top-down from what the asset must do, so it finds failure modes nobody thought of, but it takes long. PMO works bottom-up from existing tasks, so it is quick but can miss what no task covers.'],
-          simpler: ['Think of cleaning a house. You can plan every room from attic to cellar, which takes long but misses nothing, or you can clear the rooms you already know are messy, which is quick but may leave a hidden mess.'],
+          simpler: ['Think of proofreading a long report. You can read every page word by word, which takes long but misses nothing, or you can reread only the chapters you already know are weak, which is quick but may leave a typo in a chapter you trusted.'],
           ask: ['r3'],
         },
         {
@@ -515,7 +515,7 @@ export default {
             'Some tasks can never go: a statutory inspection, a check the law requires, such as on lifting gear or pressure vessels. Warranty conditions can also bind you for a while.\n\nDeleting tasks feels risky, and nobody gets blamed for doing too much PM. So write down per task why it changed, and watch breakdowns on those assets for a few months. A sharp question: which failure mode does this task address, and what did its last ten executions find?',
           ],
           why: ['Some tasks exist because of the law or a warranty, so a low find rate says nothing about their value. Writing down why each task changed makes a mistake visible before it gets expensive.'],
-          simpler: ['Think of the seat belt in a car. It may go for years without being needed in a crash, yet the law requires it, and nobody removes it because it never found anything.'],
+          simpler: ['Think of the fire extinguisher on a corridor wall. It may hang for years without being used, yet the rules require it, and nobody takes it down because it has never put out a fire.'],
           ask: ['r2', 'c0'],
         },
         {
@@ -639,7 +639,7 @@ export default {
             'TPM (Total Productive Maintenance) came from Japan in the 1970s (Seiichi Nakajima, Japan Institute of Plant Maintenance). The goal: zero breakdowns, zero defects, zero accidents, by making equipment care everyone’s job and not only maintenance’s.\n\nProgress is measured with OEE (overall equipment effectiveness): availability × performance × quality, roughly the share of planned time that makes good product at full speed. 85% is the famous world-class figure, and honest measurement often lands far lower.',
           ],
           why: ['Breakdowns, defects and accidents all start at the machine, so the people who work at it every day see the first signs. Making care everyone’s job moves the effort to where problems begin.'],
-          simpler: ['Think of a shared kitchen. If somebody else has to keep the whole kitchen clean, the dishes pile up. When everybody clears their own plate, the kitchen stays in order with far less effort.'],
+          simpler: ['Think of a campsite where every camper keeps their own pitch tidy. The warden does not have to chase after everybody, and the site stays in order with far less effort.'],
           ask: ['r4'],
         },
         {
@@ -649,8 +649,8 @@ export default {
             'Most plants use eight pillars, including autonomous maintenance, planned maintenance, focused improvement, quality maintenance and training.\n\nAutonomous maintenance (AM): operators own basic care. They clean, inspect, lubricate and tighten (CILT), and spot and tag abnormalities. Cleaning is inspection: on a clean machine you see the oil leak, the loose bolt, the crack.',
           ],
           why: ['An operator is at the machine all day and notices what changes, while a technician only visits now and then. Cleaning, inspecting, lubricating and tightening are simple enough to hand over, and cleaning forces a close look at every surface.'],
-          simpler: ['Think of a driver who checks the tyres, the lights and the washer water before a long trip. The garage sees the car only at the service. The driver notices the loose or leaking part in time.'],
-          ask: ['r1', 'r2'],
+          simpler: ['Think of a pilot who walks around the aeroplane before every flight, looking at the wheels, the wings and the fuel. The workshop sees the plane only at the big check. The pilot notices a loose or leaking part in time.'],
+          ask: ['r2'],
         },
         {
           id: 'clean',
@@ -659,8 +659,8 @@ export default {
             'It starts with an initial clean: the team cleans the machine top to bottom, and every abnormality gets a tag, a coloured label that says what is wrong and who fixes it.\n\nPlanned maintenance is the other half: with routine work moved to operators, technicians spend time on skilled work: condition monitoring, root cause of repeat failures, improving MTBF. A typical split: operators do 5 to 10 minutes of checks per shift; technicians fix what they find.',
           ],
           why: ['Dirt hides leaks, cracks and loose parts, so a thorough clean reveals many small faults together. A tag turns each into a job with an owner. With routine work gone from their day, technicians keep time for harder problems.'],
-          simpler: ['Think of moving a sofa in the living room. Behind it you find lost coins, dust and a crack in the skirting board. Writing each find on a list with a name next to it turns the mess into jobs that get done.'],
-          ask: ['r0', 'c0'],
+          simpler: ['Think of wiping the dust off a piano. Under it you find a loose key and a crack in the lid. Writing each find on a list with a name next to it turns the mess into jobs that get done.'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'people',
@@ -679,12 +679,12 @@ export default {
             'AM is usually rolled out in seven steps, from initial clean to operators managing their own standards. Many plants stall at step 2 or 3, after the cleaning, when the sources of dirt and leaks must actually be fixed.\n\nExperts argue whether TPM is a programme or just good habits; a programme with banners and no fixed tags fails either way. A sharp question: how many tags were hung last quarter, and what share is closed?',
           ],
           why: ['Fixing the sources of dirt and leaks needs engineering and money, not just cloths, so the rollout slows right after the clean. A route in steps keeps the effort going until the habit belongs to the team.'],
-          simpler: ['Think of piano lessons. You begin with scales, then simple songs, and only after many weeks a concert piece. Skipping ahead does not work, and stopping early leaves you with nothing.'],
+          simpler: ['Think of learning a language. You begin with single words, then short sentences, and only after many months a real conversation. Skipping ahead does not work, and stopping early leaves you with little.'],
           example: {
             kind: 'worked',
             text: 'Pilot on one injection moulding machine (a machine that shoots molten plastic into a mould). The initial clean takes one shift and the team hangs 37 tags: 12 oil leaks, 9 loose bolts, 6 missing guards, 10 other. Operators fix 21 themselves in the first week; 16 go to maintenance, with a promise to close them within 4 weeks.\n\nA daily CILT checklist of 8 points takes 7 minutes at shift start. After three months, breakdowns drop from 9 to 4 a month, and hydraulic oil top-ups fall from 60 litres to 15 litres a month.',
           },
-          ask: ['r5'],
+          ask: ['r5', 'r0'],
         },
       ],
       said: 'What engineers say: “If the operators clean it every day, they see the leak in week one. We find it when the pump runs dry.”',
@@ -782,7 +782,7 @@ export default {
             'A CILT standard is the one-page sheet at the machine that turns “take care of it” into concrete checks. Per point: what to check, where (a photo with a number), the method and tool, what good looks like, how often, how long, and who.\n\nOperators write it with the technicians who know the machine. A standard written in the office and stuck on the guard is rarely read.',
           ],
           why: ['A vague instruction like “take care of it” leaves each person to decide what it means. A sheet that names the check, the place, the method and the limit makes the result the same for everyone.'],
-          simpler: ['Think of a recipe card inside the cupboard door, with amounts, steps and a picture of the finished dish. Anyone can make the dish the same way, instead of guessing from a vague “make a nice stew”.'],
+          simpler: ['Think of a knitting pattern with the number of stitches, the steps and a photo of the finished jumper. Anyone can knit the same jumper, instead of guessing from a vague “make something warm”.'],
           ask: ['r4'],
         },
         {
@@ -812,7 +812,7 @@ export default {
             'Teach each check with a one-point lesson: one sheet on one topic, mostly photos, taught in 5 to 10 minutes at the machine. “How to read the hydraulic filter indicator” is one lesson.\n\nKeep the total small. Spread weekly and monthly points over the shifts and add them to the daily ones; many plants aim for about 10 minutes per shift. A longer round gets skipped when the line is behind.',
           ],
           why: ['A lesson with a picture, practised at the machine, sticks far better than a document handed over. A short round survives a busy shift, while a long one is dropped when the line falls behind.'],
-          simpler: ['Think of the safety card in an aeroplane seat pocket: pictures, a single topic, a minute to read. A card like that gets used, while a thick manual stays in the drawer.'],
+          simpler: ['Think of the single-page map handed out at a museum: mostly pictures, readable in a minute. People use it, while a thick guidebook stays in the bag.'],
           ask: ['r0'],
         },
         {
@@ -822,7 +822,7 @@ export default {
             'The typical failure is pencil whipping: ticking the checklist without looking. You see it when every box says OK for months while technicians keep finding leaks.\n\nAnother is points that are hard to reach: behind a guard, under the machine. Operators skip them, and they should; the fix is a longer grease line or an inspection window, not more pressure. A sharp question: show me the last abnormality this checklist found.',
           ],
           why: ['Ticking a box is easier than checking, and nothing on paper shows the difference until a leak turns up that the list called fine. Points that are hard to reach make skipping reasonable, so the fix is access, not pressure.'],
-          simpler: ['Think of signing a school diary without reading it. The signature looks fine every day, yet nobody learns anything. A point behind a guard gets skipped, and making it reachable helps more than scolding.'],
+          simpler: ['Think of a manager who signs expense forms without reading them. The signature looks fine every day, yet nobody learns anything. A form that needs a long walk to a back office gets skipped, and a closer drop box helps more than scolding.'],
           example: {
             kind: 'worked',
             text: 'CILT standard for an injection moulding machine, three shifts, five days: 15 shifts a week. Daily points: 8 checks, 7 minutes per shift. Weekly points: 4 checks taking 20 minutes in total, done once a week.\n\nSpread over the week: 20 / 15 = 1.3 minutes per shift. Total: 7 + 1.3 = 8.3 minutes per shift, under the 10-minute aim.\n\nGrease: the clamp unit’s bearing needs 6 grams a month. The team weighs ten strokes of the gun: 15 grams, so 1.5 grams per stroke. 6 / 1.5 = 4 strokes a month, written on the colour tag at the nipple.',
@@ -840,8 +840,8 @@ export default {
         },
         {
           q: 'Grease guns differ from gun to gun. How do you write down the right amount for a bearing?',
-          options: ['As a feeling: until grease pushes out of the seal', 'As strokes, after weighing what one stroke of that gun gives', 'As the volume of the nipple on the bearing', 'As the same number of strokes for any gun'],
-          answer: 'As strokes, after weighing what one stroke of that gun gives',
+          options: ['As a feeling: until grease pushes out of the seal', 'As strokes, after weighing one stroke of that gun', 'As the volume of the nipple on the bearing', 'As the same number of strokes whatever the gun is'],
+          answer: 'As strokes, after weighing one stroke of that gun',
           why: 'Too much grease is as bad as too little, and guns differ, so you weigh what one stroke gives and write the amount in strokes.',
         },
         {
@@ -944,7 +944,7 @@ export default {
             'A team moves to the next step only after a step audit: a check against written criteria by the supervisor, then a manager or the TPM office. Typical criteria: tags closed, cleaning time down, the standard in use, operators able to explain their checks.\n\nThe audit stops progress by calendar. It also shows management what is blocking the team.',
           ],
           why: ['Without written criteria, progress follows the calendar and a team can move on with work undone. An audit by someone outside the team turns each step into a result that can be checked.'],
-          simpler: ['Think of a driving test. You do not get the licence because months have passed, but because an examiner checks your driving against a list.'],
+          simpler: ['Think of a judo belt exam. You do not get the next belt because months have passed, but because an examiner checks your technique against a list.'],
           ask: ['r3'],
         },
         {
@@ -978,13 +978,13 @@ export default {
       recall: [
         {
           q: 'The tag closure rate looks fine at 90%, but the oldest open tag is 14 weeks old. What does that show?',
-          options: ['The tag system is broken and should be replaced', 'Operators close tags too fast to be checked', 'The rate hides old tags, so the age of the oldest open tag needs a look too', 'The rate has to be recalculated per shift'],
-          answer: 'The rate hides old tags, so the age of the oldest open tag needs a look too',
+          options: ['The tag system is broken and has to be replaced', 'Operators close their tags too fast for anyone to check them', 'The rate hides old tags; check the oldest open tag too', 'The rate has to be recalculated per shift to be reliable'],
+          answer: 'The rate hides old tags; check the oldest open tag too',
           why: 'A rate counts how many tags are closed, not how long the open ones wait. The age of the oldest open tag shows which promises are being avoided.',
         },
         {
           q: 'After step 2, cleaning takes much less time per shift than in step 1. What does that show?',
-          options: ['The operators now clean less carefully', 'The sources of dirt and leaks have been dealt with', 'The machine runs fewer shifts', 'The step audit was skipped'],
+          options: ['The operators now clean less carefully than before', 'The sources of dirt and leaks have been dealt with', 'The machine now runs fewer shifts per week', 'The step audit was skipped without anyone noticing'],
           answer: 'The sources of dirt and leaks have been dealt with',
           why: 'If cleaning still took as long as in step 1, the sources would still be there. A big drop means guards, seals and shields are doing their job.',
         },
@@ -1073,7 +1073,7 @@ export default {
           id: 'pillars',
           title: 'Eight pillars',
           teach: [
-            'JIPM lists eight pillars: autonomous maintenance, focused improvement, planned maintenance, quality maintenance, education and training, early equipment management, office TPM and safety, health and environment. 5S, a tidy and ordered workplace, is often drawn as the foundation.\n\nNakajima’s books in the 1980s spread TPM outside Japan. Nippondenso, a Toyota supplier, is often named as the first plant to win the Japanese PM Prize for TPM, in 1971; JIPM still runs TPM awards.',
+            'JIPM lists eight pillars: autonomous maintenance, focused improvement, planned maintenance, quality maintenance, education and training, early equipment management, office TPM and safety, health and environment. 5S, a tidy and ordered workplace, is often drawn as the foundation.\n\nNakajima’s books in the 1980s spread TPM outside Japan. Nippondenso, a Toyota supplier, is often named among the first plants to win the Japanese PM Prize for TPM, around 1971; JIPM still runs TPM awards.',
           ],
           why: ['Each pillar covers a different side of the machine’s life, from daily care to design and training. A tidy workplace beneath them makes problems visible, so every pillar has something solid to build on.'],
           simpler: ['Think of a table. The tabletop only stays level when all the legs are there and stand on a flat floor, so the legs and the floor under them matter more than the top.'],
@@ -1107,7 +1107,7 @@ export default {
           ],
           why: ['Pillars rely on changed habits, not on a purchase, and habits change slowly. A master plan, an owner per pillar and a model line give the programme direction, while a monthly review keeps the losses in sight.'],
           simpler: ['Think of building up to a long-distance run. The distance grows over many months, with a rest and a check on progress each week, and the full distance is never run in the opening week.'],
-          ask: ['r5', 'c1'],
+          ask: ['r5'],
         },
         {
           id: 'pitfalls',
@@ -1123,21 +1123,21 @@ export default {
             ask: 'What share of planned time is lost in total, and which pillar should lead on each loss?',
             reveal: 'Total: 420 + 510 + 600 + 150 = 1,680 hours, 1,680 / 6,000 = 28% of planned time.\n\nSmall stops and slow running (600 h): focused improvement, with AM for the jams that dirt and wear cause. Changeovers (510 h): focused improvement with a quick-changeover team (SMED, a method to shorten changeovers). Breakdowns (420 h): planned maintenance with AM. Quality (150 h): quality maintenance. Each loss then gets an owner.',
           },
-          ask: ['r3', 'r6'],
+          ask: ['r3', 'r6', 'c1'],
         },
       ],
       said: 'What a plant manager says: “We had eight pillar boards and nobody could tell me which loss had gone down.”',
       recall: [
         {
-          q: 'A pillar team asks for a loss tree of its line. What does the tree give the pillar to aim at?',
-          options: ['A list of meetings the pillar must hold', 'A training course for the pillar team', 'A loss with hours or euros on it to aim at', 'A budget for the pillar’s new equipment'],
-          answer: 'A loss with hours or euros on it to aim at',
+          q: 'A pillar team asks for a loss tree of its line. What does the tree give the team?',
+          options: ['A list of meetings the pillar must hold', 'A training course for the pillar team', 'A specific loss with hours or euros on it', 'A budget for the pillar’s new equipment'],
+          answer: 'A specific loss with hours or euros on it',
           why: 'A loss tree breaks the total loss down by line, machine and loss type. That gives a pillar a loss with hours or euros on it, so it has something to aim at.',
         },
         {
           q: 'JIPM later widened the six big losses to 16 major losses. What do the extra losses cover?',
-          options: ['Losses in the sales forecast and the order book', 'People’s time and resources such as energy, tooling and material yield', 'Losses of the machine’s warranty and resale value', 'Losses of paperwork in the quality department'],
-          answer: 'People’s time and resources such as energy, tooling and material yield',
+          options: ['Losses in the sales forecast and the order book of the plant', 'Losses of people’s time and of resources such as energy', 'Losses in the warranty and the resale value of the machine', 'Losses from paperwork in the quality department’s files'],
+          answer: 'Losses of people’s time and of resources such as energy',
           why: 'The 16 major losses add losses of people’s time and of resources to the equipment losses.',
         },
         {
@@ -1160,8 +1160,8 @@ export default {
         },
         {
           q: 'A plant manager plans a TPM programme and wants a model line. What is that line for?',
-          options: ['It is the line with the lowest losses, kept as a showpiece', 'It is the line where the pillar boards are stored', 'It is the line that audits the other lines', 'The pillars work together there first, so the plant sees what works'],
-          answer: 'The pillars work together there first, so the plant sees what works',
+          options: ['It is the line with the lowest losses, kept as a showpiece', 'It is the line where the pillar boards are stored', 'It is the line that audits the other lines', 'The pillars work together there first, to see what works'],
+          answer: 'The pillars work together there first, to see what works',
           why: 'A model line lets the pillars work together on a small part of the plant, and the plant copies what proved to work.',
         },
         {
@@ -1406,7 +1406,7 @@ export default {
           id: 'wrench',
           title: 'Wrench time and the planner',
           teach: [
-            'Without a plan a technician walks to the store, waits for a permit, finds the wrong part and walks back. That is where wrench time, the hands-on share of a shift, leaks away.\n\nDoc Palmer’s Maintenance Planning and Scheduling Handbook is often quoted for about one planner per 20 to 25 technicians, a rule of thumb that assumes many simple jobs. Pull the planner into today’s breakdowns and nobody prepares next week.',
+            'Without a plan a technician walks to the store, waits for a permit, finds the wrong part and walks back. That is where wrench time, the hands-on share of a shift, leaks away.\n\nDoc Palmer’s Maintenance Planning and Scheduling Handbook is often quoted for about one planner per 20 to 30 technicians, a rule of thumb that assumes many simple jobs. Pull the planner into today’s breakdowns and nobody prepares next week.',
           ],
           why: ['Time spent fetching, waiting and searching is not time on the machine. A planner who removes those gaps raises wrench time, but only if the planner stays away from the day’s breakdowns.'],
           simpler: ['Think of a trip to the DIY store halfway through a repair. Each missing screw means a drive there and back, and the repair itself only moves forward while your hands are on it.'],
@@ -1420,7 +1420,7 @@ export default {
           ],
           why: ['Starting from the hours people can really work, not the contract hours, keeps the schedule honest. Loading to that number and letting urgent work displace some jobs keeps the crew busy without hiding the overflow.'],
           simpler: ['Think of a train timetable. The railway company knows how many trains and drivers there are, fills the slots with planned services, and expects some delays to push trains into later slots.'],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'compliance',
@@ -1439,12 +1439,12 @@ export default {
             'Day to day, the supervisor turns the week into daily assignments, and urgent work enters through a short list of priority codes, such as “now”, “within 24 hours” and “this week”.\n\nThe failure modes: everything is priority 1, the planner spends the day chasing parts, a schedule is made and then ignored. A sharp question: what share of last week’s scheduled hours was done, and what broke in?',
           ],
           why: ['Priority codes only help when they separate urgent from routine, and they can only do that when few jobs get the top code. A schedule that is ignored, or a planner who chases parts, undoes the preparation.'],
-          simpler: ['Think of boarding groups at an airport. If all passengers are allowed to board at the same time, the groups mean nothing and the gate jams.'],
+          simpler: ['Think of a highlighter pen. If you mark every line on a page, the colour no longer tells you what matters, and you must read everything again.'],
           example: {
             kind: 'worked',
             text: 'Six technicians × 40 hours = 240 hours. Next week: leave 16 hours, training 8 hours, the daily meeting 2 hours per technician (12 hours). Forecast hours: 240 − 16 − 8 − 12 = 204 hours.\n\nThe planner loads 204 hours of planned jobs, most urgent first. During the week 38 hours of break-in work arrive, so some low-priority jobs roll over. On Friday, 160 of the 204 scheduled hours are done as scheduled.\n\nSchedule compliance: 160 / 204 = 78%. For a fully loaded week with that much break-in work, a reasonable result; the rolled-over jobs head next week’s schedule.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c1', 'c0'],
         },
       ],
       said: 'What a planner says: “If I’m in the plant chasing a breakdown, nobody is preparing next week. Then next week is all breakdowns too.”',
@@ -1463,8 +1463,8 @@ export default {
         },
         {
           q: 'A plant with mostly complex, long jobs asks whether the usual planner ratio fits it. What is the best answer?',
-          options: ['It needs fewer planners, as long jobs are planned once', 'It probably needs more planners per technician, as complex jobs take longer to prepare', 'Plant size alone sets the ratio, whatever the jobs are', 'Planners help mainly with breakdown work'],
-          answer: 'It probably needs more planners per technician, as complex jobs take longer to prepare',
+          options: ['It needs fewer planners, as long jobs are prepared a single time', 'More planners per technician, as complex jobs take longer to prepare', 'Plant size alone sets the ratio, whatever the jobs are', 'Planners help mainly with the day’s breakdown work'],
+          answer: 'More planners per technician, as complex jobs take longer to prepare',
           why: 'The common ratio assumes many simple jobs. Complex work takes longer to prepare, so each planner can serve fewer technicians.',
         },
         {
@@ -1481,8 +1481,8 @@ export default {
         },
         {
           q: 'In a plant the people who send in requests mark each request priority 1. What is the effect on the urgent work?',
-          options: ['The planner can load more hours in the week', 'Break-in work disappears from the schedule', 'Schedule compliance rises without extra work', 'The top code no longer separates real emergencies from routine jobs'],
-          answer: 'The top code no longer separates real emergencies from routine jobs',
+          options: ['The planner gets room to load more hours in the week', 'Break-in work disappears from the weekly schedule', 'Schedule compliance rises without any extra work', 'The top code stops separating real emergencies from routine'],
+          answer: 'The top code stops separating real emergencies from routine',
           why: 'Priority codes only help when few jobs get the top code. If all requests carry it, the code no longer separates urgent from routine.',
         },
       ],
@@ -1615,8 +1615,8 @@ export default {
         },
         {
           q: 'Parts leave the store without being booked out in the system. What happens to the reorder?',
-          options: ['The reorder fires too early and the shelf overflows', 'The system thinks the parts are still there, so no reorder is placed', 'The store manager receives a warning about the booking', 'Cycle counting becomes unnecessary'],
-          answer: 'The system thinks the parts are still there, so no reorder is placed',
+          options: ['The reorder fires too early and the shelf overflows', 'The system still counts the parts, so no reorder is placed', 'The store manager receives a warning about the booking', 'Cycle counting becomes unnecessary for the store'],
+          answer: 'The system still counts the parts, so no reorder is placed',
           why: 'The system orders from what it believes is on the shelf. Unbooked parts leave a gap between the system and the shelf, and the shelf runs empty when it matters.',
         },
         {
@@ -1694,7 +1694,7 @@ export default {
       pre: [
         {
           q: 'Why do shutdown planners freeze the scope (the list of jobs) weeks or months before the shutdown?',
-          options: ['So parts, permits and contractors suit a fixed job list', 'So no technician can take leave during the shutdown', 'So the maintenance budget for the year cannot be raised', 'So production knows exactly when to restart the line'],
+          options: ['So parts, permits and contractors suit a fixed job list', 'So no technician can take leave during the shutdown', 'So the maintenance budget for the year cannot be raised', 'So production knows when to restart the line'],
           answer: 'So parts, permits and contractors suit a fixed job list',
           why: 'Long-lead parts, contractors and the detailed schedule all need a stable job list; late jobs go through a change procedure.',
         },
@@ -1727,7 +1727,7 @@ export default {
             'Two kinds of growth. Emergent work: equipment that breaks between the freeze and the stop. Discovery work: what you only find once equipment is opened, such as a cracked shaft. You cannot freeze discovery away, so you plan a contingency for it.\n\nThe duration follows the critical path: the longest chain of dependent work, which sets the end date. A delay on a critical path job delays the restart; elsewhere it may not.',
           ],
           why: ['Some growth cannot be frozen away: emergent work breaks beforehand and discovery work hides until equipment is opened. A contingency covers it, and the longest chain of dependent jobs sets the end date.'],
-          simpler: ['Think of a garage opening up an engine for a service. Some faults only show once the engine is open, so the quote leaves room for surprises.'],
+          simpler: ['Think of a tailor altering an old coat. Some moth holes only show once the lining is opened, so the quote leaves room for surprises.'],
           ask: ['r1', 'r2'],
         },
         {
@@ -1737,7 +1737,7 @@ export default {
             'Execution is dense: shifts around the clock, many contractors, many permits and lockouts (isolating the energy sources before work). Daily progress meetings track critical path jobs.\n\nStart-up is a risk of its own: after so much opening and refitting, infant mortality shows up as leaks and misalignment. A punch list, the open points still to finish or check, is walked before the restart.',
           ],
           why: ['Many crews, permits and isolations run at the same time, so daily tracking of critical path jobs keeps delays visible. Opening and refitting also brings faults of its own, which a punch list catches before full load.'],
-          simpler: ['Think of the opening night of a play after the set was rebuilt. A large crew works around the clock, and before the doors open someone walks through with a list of what is still to be checked.'],
+          simpler: ['Think of the opening night of a play after the set was rebuilt. A large crew works around the clock, and before the curtain goes up someone walks through with a list of what is still to be checked.'],
           ask: ['r3'],
         },
         {
@@ -1747,7 +1747,7 @@ export default {
             'Experts argue about frequency: fewer, longer stops against more, shorter ones. Inspection based on risk can stretch intervals, but stretching them blindly moves failures into production time.\n\nThe usual failure modes: late materials, scope growth through the back door, contractors waiting for permits, and a rough start-up. A sharp question: what was frozen when, and what was added after?',
           ],
           why: ['Each failure mode weakens the link between plan and result: late materials and late jobs break the preparation, and a stretched interval hides risk. Asking what was frozen when, and what came later, shows which link broke.'],
-          simpler: ['Think of a school trip where more and more activities are added after the programme was fixed. The bus times and the tickets no longer fit, and nobody can say which change caused the delay.'],
+          simpler: ['Think of a conference where more and more sessions are added after the programme was fixed. The room bookings and the catering no longer fit, and nobody can say which change caused the delay.'],
           example: {
             kind: 'faded',
             text: 'A five-day line shutdown has a frozen scope of 2,400 job hours and a contingency for discovery work of 10% (240 hours). After the freeze, 300 hours of jobs are added: some breakdowns before the stop, some “while we’re at it” requests. During the stop, opened equipment shows 240 hours of discovery work.',
@@ -1791,8 +1791,8 @@ export default {
         },
         {
           q: 'A plant stretches its inspection intervals to cut the number of stops, without checking the risk. What is the likely effect?',
-          options: ['Start-up leaks and misalignment disappear', 'The critical path becomes shorter', 'Failures move out of the stop and into production time', 'The scope freeze can be dropped'],
-          answer: 'Failures move out of the stop and into production time',
+          options: ['Start-up leaks and misalignment disappear', 'The critical path of the stop becomes shorter', 'Failures shift from the stop into production time', 'The scope freeze is no longer needed for the stop'],
+          answer: 'Failures shift from the stop into production time',
           why: 'Stretching intervals blindly moves failures from the planned stop into production time, where they cost more.',
         },
       ],
@@ -1886,7 +1886,7 @@ export default {
             'Availability follows from the two: MTBF / (MTBF + MTTR), the share of time the machine can run. With an MTBF of 40 hours and an MTTR of 2 hours, availability is 40 / 42 = 95.2%.\n\nYou raise it by making breakdowns rarer (MTBF up) or shorter (MTTR down). Note: the availability inside OEE (a measure of lost line time) also counts changeovers and waiting for material, so it is usually lower.',
           ],
           why: ['A machine loses availability both by failing often and by taking long to recover. The formula compares running time with running time plus repair time, and OEE adds more kinds of lost time.'],
-          simpler: ['Think of a shop that is open on paper all day but closes now and then for restocking and a broken till. The share of the day the doors are really open is its availability.'],
+          simpler: ['Think of a swimming pool that is open on paper all day but closes now and then for cleaning and a broken pump. The share of the day that people can really swim is its availability.'],
           ask: ['r1'],
         },
         {
@@ -1896,7 +1896,7 @@ export default {
             'Everything starts from the stop list: the log of every stop with start time, duration and reason, from the machine’s control system or written by operators.\n\nAlways ask for the definitions. Does a 3-minute jam count as a failure, or only stops over 10 minutes? Is running time counted in production hours or calendar hours? Including micro-stops, short jams of seconds to minutes, can turn an MTBF of 40 hours into one of 2.',
           ],
           why: ['Without a log of stops there is nothing to divide. The numbers swing with the definition of a failure, so the definitions decide what the result means and must be asked for.'],
-          simpler: ['Think of a ship’s logbook. Every event is written down with a time and a reason, so later you can count and compare, but only if everyone writes down the same kind of event.'],
+          simpler: ['Think of a lab notebook in which every experiment is written down with a time and a reason, so later you can count and compare, but only if everyone writes down the same kind of event.'],
           ask: ['r4'],
         },
         {
@@ -1906,7 +1906,7 @@ export default {
             'MTBF is not a lifetime: an MTBF of 10,000 hours does not mean each part lasts 10,000 hours. It is an average across many parts and failures. For parts you throw away rather than repair, engineers say MTTF (mean time to failure).\n\nA common failure mode is gaming: a long breakdown booked as “planned”, or one stop split in two. A sharp question: show me the five longest stops last month, and how the clock was run for each.',
           ],
           why: ['An average hides the spread: some parts fail early and others last far longer. Numbers also invite gaming, so checking how the longest stops were booked shows whether the figures can be trusted.'],
-          simpler: ['Think of the average temperature of a whole year. It says nothing about a particular day, which can be freezing or hot.'],
+          simpler: ['Think of the average age of the people in a town. It says nothing about the person you meet next: some are children, some are very old.'],
           example: {
             kind: 'worked',
             text: 'A filling machine, four weeks, two shifts of 8 hours, five days a week: 4 × 5 × 16 = 320 planned hours. The stop list shows 8 breakdowns over 10 minutes: 0.5, 1.5, 3, 0.75, 2, 0.25, 4 and 0.5 hours, total 12.5 hours.\n\nRunning time 320 − 12.5 = 307.5 hours. MTBF = 307.5 / 8 = 38.4 hours. MTTR = 12.5 / 8 = 1.56 hours. Availability = 38.4 / (38.4 + 1.56) = 96.1%.\n\nThe two longest stops, 3 and 4 hours, were both waiting for a spare part: 7 of the 12.5 hours, 56% of the downtime.',
@@ -1917,12 +1917,12 @@ export default {
       said: 'What engineers say: “The MTTR looks bad, but the repair itself is twenty minutes. The rest is waiting for the part from the stores on the other site.”',
       recall: [
         {
-          q: 'A press runs 600 hours and has 12 breakdowns in that time. What is the MTBF, in hours?',
+          q: 'A press runs 750 hours and has 15 breakdowns in that time. What is the MTBF, in hours?',
           number: 50,
           tolerance: 0.5,
           unit: 'hours',
           hint: 'MTBF is running hours divided by the number of breakdowns.',
-          why: 'MTBF = running time / failures = 600 / 12 = 50 hours.',
+          why: 'MTBF = running time / failures = 750 / 15 = 50 hours.',
         },
         {
           q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',
@@ -2018,7 +2018,7 @@ export default {
             'EN 13306, the European standard for maintenance terms, splits all work into preventive maintenance, done before a failure to lower its chance, and corrective maintenance, done after a fault has been recognised.\n\nCorrective work comes in two kinds. Immediate corrective maintenance is done straight away, because the fault cannot wait. Deferred corrective maintenance is postponed to a later moment: the guard noticed on Monday and fixed on Thursday.',
           ],
           why: ['The standard splits work by when it is done relative to a fault, so everyone uses the same words. Splitting corrective work by urgency separates the repair that cannot wait from the one that can.'],
-          simpler: ['Think of a car. A service before it breaks is a kind of work, and a repair after it stops at the roadside is another. The roadside repair is either done straight away or the car is towed home and fixed on Saturday.'],
+          simpler: ['Think of a lift in an office building. A service visit before it breaks is a kind of work, and a repair after it gets stuck is another. After it gets stuck, the engineer fixes it at once, or it stays out of order until the weekend.'],
           ask: ['r6'],
         },
         {
@@ -2028,7 +2028,7 @@ export default {
             'Planned work is a different axis: work prepared by a planner before it starts, with a job plan and parts. A deferred corrective repair can be planned work; a preventive job started without preparation is not.\n\nSo “reactive” is not the same as “corrective”. The useful split for a consultant is planned against unplanned hours, and within that, how much was immediate.',
           ],
           why: ['Preparation is a separate question from timing. Work can be corrective and still prepared, or preventive and still not prepared, so planned against unplanned hours shows how much firefighting is hidden.'],
-          simpler: ['Think of a fitted kitchen. It is measured, ordered and fitted on a booked day, which is a very different job from a plumber rushing in for a leak, although the work is on the same house.'],
+          simpler: ['Think of a cracked window. You can book a glazier for next week, who measures the pane and brings it on the day, or you can tape a plastic sheet over it in a hurry tonight. Both are repairs, but only the first is prepared work.'],
           ask: ['r2', 'r4'],
         },
         {
@@ -2048,7 +2048,7 @@ export default {
             'Hours in the CMMS show what work was done, not how the time went. For that, plants run a work sampling study: an observer notes at random moments what each technician is doing: hands-on work, travel, waiting for parts, waiting for a permit, instructions, breaks.\n\nThe hands-on share is the wrench time. Announce the study beforehand and keep names out: it measures the system, not the people.',
           ],
           why: ['Booked hours say what work was done, not what the day looked like. Random observations catch waiting, travel and searching in proportion to how long they take, which a work order never records.'],
-          simpler: ['Think of snapshots of a street taken at random moments. The share of photos with a car in them shows how busy the road is, without anyone watching it all day.'],
+          simpler: ['Think of a camera that photographs a park bench at random moments. The share of photos with somebody sitting on it shows how much the bench is used, without anyone watching it all day.'],
           ask: ['r1', 'r3'],
         },
         {
@@ -2100,13 +2100,13 @@ export default {
         },
         {
           q: 'An emergency repair is booked as PM. What does that do to the numbers?',
-          options: ['The reactive share looks better than it really is', 'The planned share looks worse than it really is', 'The wrench time rises by the same amount', 'The numbers stay true, as the work was done'],
+          options: ['The planned share looks worse than it really is', 'The wrench time rises by the same amount', 'The numbers stay true, as the work was done', 'The reactive share looks better than it really is'],
           answer: 'The reactive share looks better than it really is',
           why: 'The repair was immediate corrective work, but booked as PM it leaves the reactive share, so the team looks less reactive than it is.',
         },
         {
           q: 'A conveyor stops because of a broken chain and the crew repairs it straight away. Which kind of maintenance is this under EN 13306?',
-          options: ['Immediate corrective maintenance', 'Deferred corrective maintenance', 'Condition-based maintenance', 'Preventive maintenance'],
+          options: ['Deferred corrective maintenance', 'Preventive maintenance', 'Immediate corrective maintenance', 'Condition-based maintenance'],
           answer: 'Immediate corrective maintenance',
           why: 'The fault cannot wait and is repaired at once, so it is immediate corrective maintenance. Deferred corrective maintenance is postponed to a later moment.',
         },
@@ -2187,7 +2187,7 @@ export default {
             'You don’t have to invent maintenance KPIs. EN 15341 is the European standard for maintenance key performance indicators; its 2007 edition grouped them as economic, technical and organisational; the current edition (2019, amended in 2022) groups them by maintenance sub-function, such as maintenance management, maintenance engineering, and health, safety and environment. SMRP, the US maintenance professionals’ society, publishes its own metrics with formulas.\n\nThe two have been aligned for many indicators. Copy their definitions and note which you used.',
           ],
           why: ['Two plants can only be compared if they count the same way. Ready-made definitions from a standard remove the argument about how to calculate, and noting the source tells readers which rules were used.'],
-          simpler: ['Think of a measuring jug shared by many kitchens. Everyone measures with the same jug, so the results can be compared.'],
+          simpler: ['Think of the standard paper size of offices. Every folder and envelope is made for the same sheet, so a document fits anywhere without anyone measuring it. Shared definitions do the same for numbers.'],
           ask: ['r4'],
         },
         {
@@ -2197,7 +2197,7 @@ export default {
             'Keep the set small and balanced. Leading indicators that move first: PM compliance, schedule compliance, planned work share, backlog in weeks. Lagging indicators that show the result: MTBF on the critical assets, downtime, maintenance cost.\n\nEach KPI needs a definition card that writes down the formula, window, source, owner and trigger.',
           ],
           why: ['Measures that move first let a team steer, while measures that show the result prove whether steering worked. A small set of both, each with a card, keeps attention on what matters.'],
-          simpler: ['Think of driving a car. The steering wheel position tells you where you are heading now, while the distance driven shows where you ended up. A dashboard needs the steering wheel and the odometer.'],
+          simpler: ['Think of a hiker. The compass shows which way you are heading now, while the step counter shows how far you have come. A good set of measures needs both kinds.'],
           ask: ['r2', 'c1'],
         },
         {
@@ -2207,7 +2207,7 @@ export default {
             'The window shows why. SMRP’s PM compliance metric, as secondary sources describe it, lets a plant choose: done by the due date, or by the due date plus 20% of the interval, capped at 28 days. SMRP material also mentions a stricter “10% rule”: within 10% of the interval. That allowed lateness is the grace period.\n\nFor a monthly PM of 30 days that is 3 days against 6. Pick one, write it on the card, and don’t change it quietly.',
           ],
           why: ['Allowed lateness decides which jobs count as on time, so the same work gives a different score. That is why the window belongs on the card and a change must be marked.'],
-          simpler: ['Think of a school bell with a grace minute. If pupils may come in a minute after the bell and still count as on time, the register looks better without anyone arriving earlier.'],
+          simpler: ['Think of a restaurant that counts a guest as on time even when the guest arrives a little late. If it widens that allowance, the share of guests on time rises, and nobody has arrived any earlier.'],
           ask: ['r0', 'r1'],
         },
         {
@@ -2227,7 +2227,7 @@ export default {
             'Experts argue about plant-wide MTBF. Averaging a pump, a robot and a conveyor hides the bad actors, the few assets that cause most of the downtime; per critical asset it says much more.\n\nThe usual failure: a board of 15 KPIs nobody acts on. A sharp question for every number on the board: what decision does it drive, and who changes what when it turns red?',
           ],
           why: ['An average across unlike assets hides the few that cause most downtime. A board of many numbers dilutes attention, so every KPI must answer which decision it drives.'],
-          simpler: ['Think of a hospital ward average body temperature. It can look normal while a patient has a high fever, and only the single chart shows who needs care.'],
+          simpler: ['Think of the average grade of a class. It can look fine while a pupil is failing, and only the individual report shows who needs help.'],
           example: {
             kind: 'faded',
             text: 'At a client 200 monthly PMs (interval 30 days) were due last month. 150 were done within 3 days of their due date, 20 more between 4 and 6 days late, and 30 later or not at all.',
@@ -2247,7 +2247,7 @@ export default {
         },
         {
           q: 'Under the rule “due date plus 20% of the interval, capped at 28 days”, what does the cap do for a yearly PM?',
-          options: ['It stops a long interval from getting a very long grace period', 'It makes the yearly PM count as late after one day', 'It switches the rule over to the 10% window', 'It removes the yearly PM from the compliance figure'],
+          options: ['It stops a long interval from getting a very long grace period', 'It makes the yearly PM count as late after a single day', 'It switches the rule over to the stricter 10% window', 'It removes the yearly PM from the compliance figure that year'],
           answer: 'It stops a long interval from getting a very long grace period',
           why: 'Twenty percent of a long interval would be a very long wait. The cap keeps the allowed lateness at 28 days.',
         },
@@ -2271,7 +2271,7 @@ export default {
         },
         {
           q: 'PM compliance has risen this quarter, but MTBF on the critical assets has not moved. What is the likely reading?',
-          options: ['The PM compliance figure must be wrong', 'The effect lags, and MTBF may follow months later', 'MTBF has stopped being a useful measure', 'The PMs prevent nothing on those assets'],
+          options: ['The PM compliance figure itself must be wrong', 'The effect lags, and MTBF may follow months later', 'MTBF has stopped being a useful measure here', 'The PMs are preventing nothing on those assets'],
           answer: 'The effect lags, and MTBF may follow months later',
           why: 'PM compliance leads and MTBF lags. The failures the PMs prevent stop coming only over time, so the MTBF follows months later.',
         },
@@ -2342,7 +2342,7 @@ export default {
             'Maintenance cost is usually own labour, materials and spares, and contractors. To compare plants, divide it by the replacement asset value (RAV): what it would cost today to replace the plant’s assets with new ones.\n\nSMRP defines this metric. Best-in-class is often quoted below about 3% a year, and many plants spend more; it differs by industry, and you can only compare when RAV and cost are defined the same way.',
           ],
           why: ['Plants of different size cannot be compared on cost alone. Dividing by what it would cost to replace the assets makes the amount to maintain the common base, but only when both figures are defined the same way.'],
-          simpler: ['Think of a house insurance sum. It is the cost of rebuilding the house today, not what you paid for it or what it would sell for.'],
+          simpler: ['Think of insuring a laptop on a new-for-old policy. The sum covered is what a new one costs today, not what you paid years ago and not what the old one would sell for.'],
           ask: ['r0'],
         },
         {
@@ -2372,7 +2372,7 @@ export default {
             'Where the money is booked matters too. Capex is capital expenditure: money for assets used for years, written off over time. Opex is operating expenditure: day-to-day costs in the year they occur.\n\nBooking a motor replacement as capex makes the maintenance budget look smaller, without anything getting better. Check the rules before comparing plants.',
           ],
           why: ['The same repair can land in different books, and the maintenance budget changes with it. Without the booking rules, two plants that do identical work can show very different cost figures.'],
-          simpler: ['Think of buying a washing machine against paying the laundrette every week. The machine is spread over its years of use, while the laundrette bill falls in the week you pay it.'],
+          simpler: ['Think of buying a coffee machine against buying coffee out every day. The machine is spread over its years of use, while the café bill falls on the day you pay it.'],
           ask: ['r4'],
         },
         {
@@ -2382,7 +2382,7 @@ export default {
             'Experts argue about benchmarks: plants differ in age, product and how hard they run, so a cost percentage is a starting question, not a verdict.\n\nThe usual failure: a cost cut with no view of what stops. A sharp question: if we cut 10% of the maintenance budget, which tasks stop, and what happens to downtime a year later?',
           ],
           why: ['Age, product and running hours differ between plants, so a percentage cannot say who is doing well. A cost cut without a view of what stops only moves the bill to a later year.'],
-          simpler: ['Think of comparing the heating bills of neighbouring houses. Age, size and how warm people keep the rooms differ, so the bill is a starting question, not a verdict.'],
+          simpler: ['Think of comparing the water bills of farms. Size, the animals kept and rainfall differ, so a bill is a starting question, not a verdict.'],
           example: {
             kind: 'faded',
             text: 'A plant has an RAV of €80 million and spends €3.2 million a year on maintenance: labour €1.4 million, materials €1.1 million, contractors €0.7 million. The bottleneck loses 220 hours a year to breakdowns, at €1,500 margin per hour; the plant sells everything it makes. A reliability programme would cost €250,000 a year, cut bottleneck breakdowns by 40% and save €60,000 a year in rush orders.',
@@ -2402,14 +2402,14 @@ export default {
         },
         {
           q: 'A business case for a reliability programme lists gains and costs. Which of these is a cost, not a gain?',
-          options: ['Less overtime', 'Fewer rush orders', 'Fewer bottleneck hours lost', 'Sensors and training for the team'],
+          options: ['Less overtime for the crew', 'Fewer rush orders for parts', 'Fewer bottleneck hours lost', 'Sensors and training for the team'],
           answer: 'Sensors and training for the team',
           why: 'Gains are fewer bottleneck hours lost times the margin, less overtime and fewer rush orders. Costs are people, sensors, training and contractor support.',
         },
         {
           q: 'A breakdown stops a machine that has a spare machine beside it. How is lost margin treated in the business case?',
-          options: ['Counted for the lost hours at the full margin', 'Counted once the breakdown lasts a full shift', 'Not counted: the output is made up, so the real cost is overtime', 'Replaced by the repair cost alone'],
-          answer: 'Not counted: the output is made up, so the real cost is overtime',
+          options: ['Counted for the lost hours at the full margin per hour', 'Counted once the breakdown lasts a full shift or longer', 'Not counted: the output is made up, costing overtime', 'Replaced by the repair cost and nothing else'],
+          answer: 'Not counted: the output is made up, costing overtime',
           why: 'If the output can be made up elsewhere or later, the real cost is overtime, not margin. Margin counts only where output is truly lost.',
         },
         {
@@ -2420,13 +2420,13 @@ export default {
         },
         {
           q: 'A motor replacement that used to be booked as opex is now booked as capex. What does that do to the maintenance budget?',
-          options: ['The budget looks smaller although nothing gets better', 'It lowers the number of breakdowns on the line', 'It raises the replacement asset value of the plant', 'It makes the bottleneck run faster'],
+          options: ['It lowers the number of breakdowns on the line', 'It raises the replacement asset value of the plant', 'It makes the bottleneck run faster', 'The budget looks smaller although nothing gets better'],
           answer: 'The budget looks smaller although nothing gets better',
           why: 'Capex is written off over the years, so the maintenance budget shows less while the same work is done. Check the booking rules before comparing plants.',
         },
         {
           q: 'To save money, a plant skips a year of PMs. What usually follows?',
-          options: ['Breakdowns come next year, at a price above the saving', 'Maintenance cost stays low for good', 'The cost of unreliability drops straight away', 'The replacement asset value falls'],
+          options: ['Maintenance cost stays low over the next years', 'Breakdowns come next year, at a price above the saving', 'The cost of unreliability drops straight away', 'The replacement asset value of the plant falls'],
           answer: 'Breakdowns come next year, at a price above the saving',
           why: 'Skipped PMs show up as breakdowns later, with lost margin, rush parts, overtime and scrap on top of the repair.',
         },

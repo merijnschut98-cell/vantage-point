@@ -32,7 +32,7 @@ export default {
             'Preventief onderhoud gaat op tijd of gebruik: je onderhoudt of vervangt met een vast interval, hoe de conditie ook is. Tandwielkastolie elke 4.000 draaiuren, filters elke maand, V-snaren (rubberen aandrijfriemen) elk jaar.\n\nHet werkt voor onderdelen die duidelijk slijten door gebruik. Het is zonde als je goede onderdelen weggooit, en het heeft een risico: elke keer dat je een machine openmaakt, kun je er een fout in brengen, zoals vuil of een slecht gemonteerde afdichting.',
           ],
           why: ['Een vast interval kijkt niet naar de machine, dus je vervangt op een inschatting van de slijtage. Dat werkt bij onderdelen die gelijkmatig slijten, maar je opent ook machines die dat niet nodig hadden.'],
-          simpler: ['Denk aan het ontkalken van een waterkoker volgens de kalender. Je doet het op vaste tijden zonder de kalk te meten. De waterkoker blijft gezond, maar soms maak je er een schoon die nog prima was, en haal je de waterkoker zonder reden uit elkaar.'],
+          simpler: ['Denk aan het ontkalken van een waterkoker op een vaste datum, wat de toestand ook is. De waterkoker blijft gezond, maar soms zat er nog geen kalk in, en bij elke demontage riskeer je een afdichting die daarna niet goed zit.'],
           ask: ['r1', 'c0'],
         },
         {
@@ -48,7 +48,7 @@ export default {
           ],
           simpler: [
             'Denk aan een autoband. Je wisselt de band niet op een vaste datum. Je kijkt af en toe naar het profiel en vervangt de band als het profiel onder het streepje is gesleten. De meting beslist, niet de kalender.',
-            'Denk aan de actieradius op het dashboard van een auto. De computer ziet hoe snel de tank leegloopt en zegt tot waar je nog komt. Zo plan je op tijd een tankstop, in plaats van op de weg droog te vallen.',
+            'Denk aan de regenvoorspelling in een weerapp. De app ziet waar de regenwolk heen trekt en zegt wanneer die bij je is, zodat je op tijd vertrekt of een jas meeneemt in plaats van onderweg nat te worden.',
           ],
           pictures: [
             {
@@ -62,10 +62,10 @@ export default {
           id: 'choose',
           title: 'Kies per asset',
           teach: [
-            'Je kiest een strategie per asset en per faalwijze (failure mode), de specifieke manier waarop iets kapotgaat (een versleten lager, een doorgebrande motorwikkeling), op basis van wat die storing kost. Die denkwijze heet RCM (reliability-centred maintenance); ze is ontstaan in de luchtvaart in de jaren zestig en zeventig: per faalwijze vraag je wat de storing kost en welke taak de moeite waard is.\n\nBij goede fabrieken is vaak 85% of meer van de uren gepland werk. Een scherpe vraag: welk deel van de uren van vorige maand was gepland?',
+            'Je kiest een strategie per asset en per faalwijze (failure mode), de specifieke manier waarop iets kapotgaat (een versleten lager, een doorgebrande motorwikkeling). Die denkwijze heet RCM (reliability-centred maintenance); ze is ontstaan in de luchtvaart in de jaren zestig en zeventig: per faalwijze vraag je wat de storing kost en welke taak de moeite waard is.\n\nBij goede fabrieken is vaak 85% of meer van de uren gepland werk. Een scherpe vraag: welk deel van de uren van vorige maand was gepland, en welke assets slokten de ongeplande uren op?',
           ],
           why: ['Storingen verschillen in kosten en in waarschuwingssignalen, dus geen enkele strategie past bij elke machine. Je inspanning afstemmen per asset en faalwijze besteedt geld waar een storing pijn doet.'],
-          simpler: ['Denk aan het onderhoud van een huis. De rookmelder krijgt regelmatig een druk op de testknop, het dak een blik na een storm en een gloeilamp vervang je gewoon als die doorbrandt. Elk onderdeel krijgt de zorg die past bij wat een uitval kost.'],
+          simpler: ['Denk aan het onderhoud van een huis. De rookmelder krijgt regelmatig een druk op de testknop, het dak een blik na een storm en een gebarsten tegel vervang je gewoon als iemand het ziet. Elk onderdeel krijgt de zorg die past bij wat een uitval kost.'],
           example: {
             kind: 'worked',
             text: 'Een stansbedrijf heeft twee kandidaten. Eerst de hoofdtandwielkast van de bottleneckpers: €60.000 nieuw, 10 weken levertijd. Laten draaien tot hij stuk gaat legt de fabriek wekenlang stil: geen optie.\n\nPreventief reviseren (helemaal uit elkaar halen en opnieuw opbouwen) elke 2 jaar kost €25.000 en maakt een gezonde kast open. Een maandelijkse trillingsronde (een monteur die elke machine op een vaste ronde meet, €3.000 per jaar) plus elk kwartaal olieanalyse (€400 per jaar) ziet lagerschade maanden van tevoren; een lager wisselen in een gepland weekend kost €4.000. Keuze: toestandsafhankelijk.\n\nDan de transportbandmotoren op de inpaklijn: €400, reserves op voorraad, 15 minuten wisselen. Keuze: laten draaien tot hij stuk gaat.',
@@ -211,7 +211,7 @@ export default {
             'Engineers checken het patroon met een Weibull-analyse: een statistische fit op de leeftijden waarop onderdelen faalden. De belangrijkste uitkomst is de Weibull β (bèta), de vormfactor (shape factor).\n\nβ onder de 1: vroege uitval; pak montage en kwaliteit aan. β rond de 1: willekeurig; gebruik conditiemonitoring of ontwerp het eruit. β boven de 1, en zeker boven de 3: slijtage; vervangen op tijd heeft zin, met een interval uit de data.',
           ],
           why: ['Weibull legt een curve door de leeftijden waarop onderdelen faalden. De vormfactor laat zien of de faalkans daalt, gelijk blijft of stijgt met de leeftijd, en dus of leeftijd bruikbaar is voor de planning.'],
-          simpler: ['Denk aan de streepjes op een deurpost waarmee de lengte van een kind wordt bijgehouden. Aan de streepjes zie je of het kind snel, langzaam of gelijkmatig groeit. De vormfactor leest het patroon in de leeftijden bij uitval op dezelfde manier.'],
+          simpler: ['Denk aan wanneer mensen tijdens een film de bioscoopzaal verlaten. Lopen er veel weg in de eerste minuten, dan was er van het begin af iets mis. Een gestage stroom de hele film door heeft geen bijzondere oorzaak. Een stroom vlak voor het einde is het natuurlijke slot. De vormfactor leest de leeftijden bij uitval op dezelfde manier.'],
           pictures: [
             {
               id: 'eng.maintenance.failure.beta',
@@ -340,7 +340,7 @@ export default {
             'Een lager dat kapotgaat verandert na elkaar: eerst geluid boven het gehoor, dan trilling, dan slijtagedeeltjes in de olie, dan warmte. Elke methode ziet haar eigen verandering, dus op een andere afstand van de storing.',
           ],
           simpler: [
-            'Denk aan een lek in het dak dat je pas merkt als een vochtvlekje. Vanaf dat vlekje tot het plafond naar beneden komt is er tijd om de dakdekker te bellen. Kijk je vaker dan die tijd duurt, dan vang je het op tijd op.',
+            'Denk aan een rivier die stijgt na hevige regen. Vanaf het moment dat het water begint te stijgen tot het de weg overspoelt, zit er een venster van uren. Kijk je minder vaak naar de waterstand dan dat venster duurt, dan kun je het missen.',
             'Denk aan een slechte kies. Een röntgenfoto bij de tandarts ziet het probleem lang voordat het pijn doet, een koude drank waarschuwt later, en hevige pijn komt pas op het eind. Elke manier van controleren merkt hetzelfde probleem op een eigen moment.',
           ],
           film: true,
@@ -359,7 +359,7 @@ export default {
           ],
           simpler: [
             'Denk aan een orkest. Speelt een instrument vals, dan hoor je tussen alle andere de toon van dat instrument. Splits je trilling naar frequentie, dan hoor je de toon van het onderdeel dat het begeeft.',
-            'Denk aan een stekker die slecht in het stopcontact zit. De stekker wordt warm waar het contact slecht is, en een warmtecamera laat dat zien. Olie werkt als het water na het afwassen: wat erin drijft vertelt wat er heeft geschuurd.',
+            'Denk aan een stekker die slecht in het stopcontact zit. De stekker wordt warm waar het contact slecht is, en een warmtecamera laat dat zien. Olie werkt als het stof in een stofzuigerzak: wat je erin vindt, vertelt wat er is weggesleten.',
           ],
           ask: ['r1'],
         },
@@ -483,7 +483,7 @@ export default {
             'PM-optimalisatie (PM optimisation, PMO) licht het PM-plan dat je al hebt taak voor taak door. De eerste vraag per taak: welke faalwijze (failure mode) voorkomt of ontdekt deze taak?\n\nDe meeste plannen zijn gegroeid uit de handleidingen van de OEM (original equipment manufacturer, de machinebouwer) plus een taak na elk incident. OEM-intervallen zijn geschreven voor een gemiddelde klant en beschermen ook de bouwer. Een doorlichting vindt vaak taken zonder geloofwaardige faalwijze, of dubbel met een andere taak.',
           ],
           why: ['De meeste PM-plannen groeien door erbij te zetten: een taak uit de handleiding, een taak na elk incident. Niemand vraagt wat die voorkomt. De vraag welke faalwijze een taak aanpakt legt taken bloot die niets voorkomen of dubbel zijn.'],
-          simpler: ['Denk aan een koelkast vol potjes. Veel zijn gekocht voor een bepaald recept en daarna vergeten. Pak je elk potje op en vraag je waarvoor het dient, dan zie je welke weg kunnen.'],
+          simpler: ['Denk aan een la vol oude kabels en opladers. Veel zijn gekocht voor een bepaald apparaat en daarna vergeten. Pak je elke kabel op en vraag je bij welk apparaat die hoort, dan zie je welke weg kunnen.'],
           ask: ['r0'],
         },
         {
@@ -492,7 +492,7 @@ export default {
           teach: [
             'Elke taak krijgt een van vier uitkomsten: houden, schrappen, interval aanpassen of omzetten. Omzetten betekent dat een vervanging op tijd een conditiecheck wordt, of dat een eenvoudige controle naar de CILT-ronde van de operators gaat.\n\nHet interval volgt uit hoe het onderdeel faalt: een conditiecheck op ongeveer de helft van het P-F-interval (de tijd van een meetbare fout tot de storing), vast vervangen alleen bij slijtage. Beveiligingen die onzichtbaar falen hebben een test nodig, geen inspectie: een failure-finding-taak.',
           ],
-          why: ['Een taak kan alleen worden geschrapt, gehouden, op een ander interval gezet of vervangen door een betere soort check. Het interval volgt uit hoe het onderdeel faalt, niet uit gewoonte.'],
+          why: ['Hoe een onderdeel faalt bepaalt welke check het kan vangen: slijtage zie je na verloop van tijd, een verborgen fout vraagt een test. Het juiste interval volgt dus uit de storing, niet uit gewoonte.'],
           simpler: ['Denk aan de abonnementen op je telefoon. Je bekijkt ze stuk voor stuk en houdt sommige, zegt andere op, zet een deel op een goedkoper pakket, of ruilt ze in voor een app die het beter doet.'],
           ask: ['r1'],
         },
@@ -513,7 +513,7 @@ export default {
             'PMO en een volledige RCM verschillen in waar ze beginnen. RCM begint bij de functies van de asset en werkt naar de faalwijzen, de route die de norm SAE JA1011 vastlegt; grondig maar traag. PMO begint bij de taken die je hebt: sneller, maar het kan faalwijzen missen waarvoor nooit iemand een taak schreef.\n\nVeel fabrieken gebruiken RCM voor de paar A-assets of voor een nieuwe lijn, en PMO voor de rest.',
           ],
           why: ['RCM werkt van boven naar beneden vanuit wat de asset moet doen, en vindt dus faalwijzen waar niemand aan dacht, maar kost veel tijd. PMO start bij bestaande taken: snel, maar het kan missen wat geen taak dekt.'],
-          simpler: ['Denk aan het schoonmaken van een huis. Je kunt elke kamer van zolder tot kelder plannen, dat kost veel tijd maar mist niets, of je ruimt de kamers op waarvan je al weet dat ze een rommel zijn, dat gaat snel maar kan een verborgen rommel laten liggen.'],
+          simpler: ['Denk aan het nalezen van een lang rapport. Je kunt elke pagina woord voor woord lezen, dat kost veel tijd maar mist niets, of je leest alleen de hoofdstukken opnieuw waarvan je al weet dat ze zwak zijn, dat gaat snel maar kan een tikfout laten staan in een hoofdstuk dat je vertrouwde.'],
           ask: ['r3'],
         },
         {
@@ -523,7 +523,7 @@ export default {
             'Sommige taken mogen nooit weg: een wettelijke keuring, een controle die de wet verplicht, zoals op hijsmiddelen of drukvaten. Ook garantievoorwaarden kunnen je een tijd binden.\n\nTaken schrappen voelt riskant, en niemand krijgt de schuld van te veel PM. Leg dus per taak vast waarom hij veranderde, en volg de storingen op die assets een paar maanden. Een scherpe vraag: welke faalwijze pakt deze taak aan, en wat vonden de laatste tien uitvoeringen?',
           ],
           why: ['Sommige taken bestaan door de wet of een garantie, dus een laag bevindingspercentage zegt niets over hun waarde. Vastleggen waarom een taak veranderde maakt een fout zichtbaar voordat die duur wordt.'],
-          simpler: ['Denk aan de veiligheidsgordel in een auto. Een gordel kan jaren meegaan zonder dat een botsing erom vraagt, toch eist de wet de gordel en haalt niemand die eruit omdat die nooit iets vond.'],
+          simpler: ['Denk aan de brandblusser aan de muur van een gang. Die kan jaren hangen zonder gebruikt te worden. De regels eisen dat de blusser er hangt, en niemand haalt de blusser weg omdat er nog nooit een brand mee is geblust.'],
           ask: ['r2', 'c0'],
         },
         {
@@ -647,7 +647,7 @@ export default {
             'TPM (Total Productive Maintenance) komt uit Japan, uit de jaren zeventig (Seiichi Nakajima, Japan Institute of Plant Maintenance). Het doel: nul storingen, nul defecten, nul ongevallen, door zorg voor de machines van iedereen te maken en niet alleen van onderhoud.\n\nJe meet de voortgang met OEE (overall equipment effectiveness): beschikbaarheid × performance × kwaliteit, grofweg het deel van de geplande tijd dat goed product op volle snelheid maakt. 85% is het bekende wereldklassegetal, en eerlijk meten komt vaak veel lager uit.',
           ],
           why: ['Storingen, defecten en ongevallen beginnen bij de machine, dus de mensen die er elke dag werken zien de eerste signalen. Zorg tot ieders taak maken verlegt de inspanning naar waar problemen ontstaan.'],
-          simpler: ['Denk aan een gedeelde keuken. Als iemand anders de hele keuken moet schoonhouden, stapelt de afwas zich op. Ruimt iedereen het eigen bord op, dan blijft de keuken met veel minder moeite netjes.'],
+          simpler: ['Denk aan een camping waar elke kampeerder het eigen plekje netjes houdt. De beheerder hoeft niet achter iedereen aan te lopen en de camping blijft met veel minder moeite op orde.'],
           ask: ['r4'],
         },
         {
@@ -657,8 +657,8 @@ export default {
             'De meeste fabrieken werken met acht pijlers, waaronder autonoom onderhoud, gepland onderhoud, gericht verbeteren, kwaliteitsonderhoud en training.\n\nAutonoom onderhoud (AM): operators zijn eigenaar van de basiszorg. Ze maken schoon, inspecteren, smeren en draaien aan (CILT), en ze zien afwijkingen en hangen er een label aan. Schoonmaken is inspecteren: op een schone machine zie je het olielek, de losse bout, de scheur.',
           ],
           why: ['Een operator is de hele dag bij de machine en merkt wat verandert, terwijl een monteur af en toe langskomt. Schoonmaken, inspecteren, smeren en aandraaien zijn eenvoudig genoeg om over te dragen, en schoonmaken dwingt tot goed kijken.'],
-          simpler: ['Denk aan een bestuurder die voor een lange reis de banden, de lichten en het ruitensproeiwater nakijkt. De garage ziet de auto alleen bij de beurt. De bestuurder merkt het losse of lekkende onderdeel dus op tijd.'],
-          ask: ['r1', 'r2'],
+          simpler: ['Denk aan een piloot die voor elke vlucht rond het vliegtuig loopt en naar de wielen, de vleugels en de brandstof kijkt. De werkplaats ziet het vliegtuig alleen bij de grote controle. De piloot merkt het losse of lekkende onderdeel dus op tijd.'],
+          ask: ['r2'],
         },
         {
           id: 'clean',
@@ -667,8 +667,8 @@ export default {
             'Het begint met een eerste grote schoonmaak: het team maakt de machine van boven tot onder schoon, en elke afwijking krijgt een label (tag), een gekleurd kaartje dat zegt wat er mis is en wie het oplost.\n\nGepland onderhoud is de andere helft: nu het routinewerk bij operators ligt, besteden monteurs hun tijd aan vakwerk: conditiemonitoring, de oorzaak van terugkerende storingen, de MTBF omhoog krijgen. Een gangbare verdeling: operators doen 5 tot 10 minuten controles per ploeg; monteurs lossen op wat ze vinden.',
           ],
           why: ['Vuil verbergt lekken, scheuren en losse delen, dus een grondige schoonmaak brengt veel kleine fouten tegelijk aan het licht. Een label maakt van elke fout een klus met een eigenaar. Zonder routinewerk houden monteurs tijd over voor moeilijker problemen.'],
-          simpler: ['Denk aan het verschuiven van een bank in de woonkamer. Erachter vind je kwijtgeraakte munten, stof en een barst in de plint. Zet je elke vondst met een naam op een lijst, dan wordt de rommel een reeks klussen die echt gedaan worden.'],
-          ask: ['r0', 'c0'],
+          simpler: ['Denk aan het afstoffen van een piano. Eronder vind je een losse toets en een barst in het deksel. Zet je elke vondst met een naam op een lijst, dan wordt de rommel een reeks klussen die echt gedaan worden.'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'people',
@@ -687,12 +687,12 @@ export default {
             'AM wordt meestal in zeven stappen uitgerold, van de eerste schoonmaak tot operators die hun eigen standaarden beheren. Veel fabrieken blijven hangen bij stap 2 of 3, na het schoonmaken, als de bronnen van vuil en lekken echt opgelost moeten worden.\n\nExperts discussiëren of TPM een programma is of gewoon goede gewoontes; een programma met spandoeken en geen opgeloste labels mislukt hoe dan ook. Een scherpe vraag: hoeveel labels zijn er vorig kwartaal gehangen, en welk deel is gesloten?',
           ],
           why: ['Bronnen van vuil en lekken oplossen vraagt techniek en geld, niet alleen doeken, dus de uitrol vertraagt direct na de schoonmaak. Een stappenroute houdt de inspanning gaande tot de gewoonte van het team zelf is.'],
-          simpler: ['Denk aan pianoles. Je begint met toonladders, dan komen eenvoudige liedjes, en pas na veel weken een concertstuk. Overslaan werkt niet, en vroeg stoppen laat je met niets achter.'],
+          simpler: ['Denk aan het leren van een taal. Je begint met losse woorden, dan korte zinnen, en pas na vele maanden een echt gesprek. Overslaan werkt niet, en vroeg stoppen laat je met weinig achter.'],
           example: {
             kind: 'worked',
             text: 'Pilot op één spuitgietmachine (een machine die gesmolten kunststof in een matrijs spuit). De eerste schoonmaak kost één ploeg en het team hangt 37 labels: 12 olielekken, 9 losse bouten, 6 ontbrekende afschermingen, 10 overig. Operators lossen er in de eerste week 21 zelf op; 16 gaan naar onderhoud, met de afspraak ze binnen 4 weken te sluiten.\n\nEen dagelijkse CILT-checklist van 8 punten kost 7 minuten bij de start van de ploeg. Na drie maanden zakken de storingen van 9 naar 4 per maand, en het bijvullen van hydraulische olie van 60 naar 15 liter per maand.',
           },
-          ask: ['r5'],
+          ask: ['r5', 'r0'],
         },
       ],
       said: 'Wat engineers zeggen: “Als de operators hem elke dag schoonmaken, zien ze het lek in week één. Wij vinden het pas als de pomp drooggelopen is.”',
@@ -793,7 +793,7 @@ export default {
             'Een CILT-standaard is het blad van één pagina bij de machine dat “zorg er goed voor” omzet in concrete controles. Per punt: wat je controleert, waar (een foto met een nummer), de methode en het gereedschap, hoe goed eruitziet, hoe vaak, hoe lang, en wie.\n\nOperators schrijven hem samen met de monteurs die de machine kennen. Een standaard die op kantoor is geschreven en op de afscherming geplakt, wordt zelden gelezen.',
           ],
           why: ['Een vage opdracht als “zorg ervoor” laat iedereen zelf bepalen wat dat betekent. Een blad dat de controle, de plek, de methode en de grens noemt, maakt het resultaat voor iedereen gelijk.'],
-          simpler: ['Denk aan een receptkaart in de keukenkastdeur, met hoeveelheden, stappen en een foto van het gerecht. Iedereen maakt het gerecht op dezelfde manier, in plaats van te raden bij een vaag “maak een lekkere stoofpot”.'],
+          simpler: ['Denk aan een breipatroon met het aantal steken, de stappen en een foto van de afgewerkte trui. Iedereen breit dezelfde trui, in plaats van te raden bij een vaag “brei iets warms”.'],
           ask: ['r4'],
         },
         {
@@ -823,7 +823,7 @@ export default {
             'Leer elke controle aan met een one-point lesson (eenpuntsles): één blad over één onderwerp, vooral foto’s, in 5 tot 10 minuten bij de machine uitgelegd. “Zo lees je de verstoppingsindicator van het hydraulisch filter” is één les.\n\nHoud het totaal klein. Verdeel week- en maandpunten over de ploegen en tel ze bij de dagelijkse op; veel fabrieken mikken op zo’n 10 minuten per ploeg. Een langere ronde wordt overgeslagen als de lijn achterloopt.',
           ],
           why: ['Een les met een foto, geoefend aan de machine, beklijft veel beter dan een document dat je overhandigt. Een korte ronde overleeft een drukke ploeg, een lange wordt geschrapt als de lijn achterloopt.'],
-          simpler: ['Denk aan de veiligheidskaart in het zakje van een vliegtuigstoel: plaatjes, een onderwerp, een minuut lezen. Zo’n kaart wordt gebruikt, terwijl een dik handboek in de la blijft liggen.'],
+          simpler: ['Denk aan de plattegrond op een enkel blad die je bij een museum krijgt: vooral plaatjes, in een minuut te lezen. Zo’n plattegrond wordt gebruikt, terwijl een dikke gids in de tas blijft.'],
           ask: ['r0'],
         },
         {
@@ -833,7 +833,7 @@ export default {
             'De typische fout is blind afvinken (pencil whipping): de checklist aftekenen zonder te kijken. Je ziet het als elk vakje maandenlang OK zegt terwijl monteurs lekken blijven vinden.\n\nEen andere is punten die moeilijk bereikbaar zijn: achter een afscherming, onder de machine. Operators slaan ze over, en terecht; de oplossing is een verlengde smeerleiding of een inspectievenster, niet meer druk. Een scherpe vraag: laat me de laatste afwijking zien die deze checklist vond.',
           ],
           why: ['Een vakje afvinken is makkelijker dan controleren, en op papier is het verschil pas te zien als er een lek opduikt dat de lijst goed noemde. Slecht bereikbare punten maken overslaan begrijpelijk, dus de oplossing is toegang, niet druk.'],
-          simpler: ['Denk aan het tekenen van een schoolagenda zonder te lezen. De handtekening ziet er elke dag goed uit, maar niemand leert iets. Een punt achter een afscherming wordt overgeslagen, en bereikbaar maken helpt meer dan berispen.'],
+          simpler: ['Denk aan een manager die declaratieformulieren tekent zonder ze te lezen. De handtekening ziet er elke dag goed uit, maar niemand leert iets. Een formulier waarvoor je ver naar een achterkantoor moet lopen blijft liggen, en een dichterbij gelegen inleverbak helpt meer dan berispen.'],
           example: {
             kind: 'worked',
             text: 'CILT-standaard voor een spuitgietmachine, drie ploegen, vijf dagen: 15 ploegen per week. Dagelijkse punten: 8 controles, 7 minuten per ploeg. Weekpunten: 4 controles van samen 20 minuten, één keer per week.\n\nVerdeeld over de week: 20 / 15 = 1,3 minuut per ploeg. Totaal: 7 + 1,3 = 8,3 minuten per ploeg, onder de 10 minuten.\n\nVet: het lager van de sluiteenheid heeft 6 gram per maand nodig. Het team weegt tien slagen van het pistool: 15 gram, dus 1,5 gram per slag. 6 / 1,5 = 4 slagen per maand, op het kleurlabel bij de smeernippel geschreven.',
@@ -851,8 +851,8 @@ export default {
         },
         {
           q: 'Vetpistolen verschillen van pistool tot pistool. Hoe leg je de juiste hoeveelheid voor een lager vast?',
-          options: ['Als een gevoel: tot er vet uit de afdichting komt', 'Als slagen, nadat je gewogen hebt wat een slag van dat pistool geeft', 'Als het volume van de smeernippel op het lager', 'Als hetzelfde aantal slagen voor elk pistool'],
-          answer: 'Als slagen, nadat je gewogen hebt wat een slag van dat pistool geeft',
+          options: ['Als een gevoel: tot er vet uit de afdichting komt', 'Als slagen, nadat je een slag van dat pistool gewogen hebt', 'Als het volume van de smeernippel op het lager', 'Als een vast aantal slagen, welk pistool het ook is'],
+          answer: 'Als slagen, nadat je een slag van dat pistool gewogen hebt',
           why: 'Te veel vet is even slecht als te weinig, en pistolen verschillen, dus weeg je wat een slag geeft en schrijf je de hoeveelheid in slagen op.',
         },
         {
@@ -958,7 +958,7 @@ export default {
             'Een team gaat pas naar de volgende stap na een stapaudit: een controle tegen vastgelegde criteria door de leidinggevende, daarna een manager of het TPM-bureau. Typische criteria: labels gesloten, schoonmaaktijd omlaag, de standaard in gebruik, operators die hun controles kunnen uitleggen.\n\nDe audit stopt voortgang op de kalender. Hij laat het management ook zien wat het team tegenhoudt.',
           ],
           why: ['Zonder schriftelijke criteria volgt de voortgang de kalender en kan een team doorgaan met onaf werk. Een audit door iemand buiten het team maakt van elke stap een resultaat dat je kunt controleren.'],
-          simpler: ['Denk aan een rijexamen. Je krijgt je rijbewijs niet omdat er maanden voorbij zijn, maar omdat een examinator je rijden afzet tegen een lijst.'],
+          simpler: ['Denk aan een judo-examen voor een nieuwe band. Je krijgt de band niet omdat er maanden voorbij zijn, maar omdat een examinator je techniek afzet tegen een lijst.'],
           ask: ['r3'],
         },
         {
@@ -992,8 +992,8 @@ export default {
       recall: [
         {
           q: 'Het sluitingspercentage van labels ziet er goed uit op 90%, maar het oudste open label is 14 weken oud. Wat laat dat zien?',
-          options: ['Het labelsysteem is stuk en moet vervangen worden', 'Operators sluiten labels te snel om te kunnen controleren', 'Het percentage verbergt oude labels, dus ook de leeftijd van het oudste open label verdient een blik', 'Het percentage moet per ploeg opnieuw berekend worden'],
-          answer: 'Het percentage verbergt oude labels, dus ook de leeftijd van het oudste open label verdient een blik',
+          options: ['Het labelsysteem is stuk en moet door een nieuw systeem vervangen worden', 'Operators sluiten labels te snel om te kunnen controleren', 'Het percentage verbergt oude labels; kijk ook naar het oudste open label', 'Het percentage moet per ploeg opnieuw worden berekend om te kloppen'],
+          answer: 'Het percentage verbergt oude labels; kijk ook naar het oudste open label',
           why: 'Een percentage telt hoeveel labels gesloten zijn, niet hoe lang de open labels wachten. De leeftijd van het oudste open label laat zien welke beloftes worden ontweken.',
         },
         {
@@ -1087,7 +1087,7 @@ export default {
           id: 'pillars',
           title: 'Acht pijlers',
           teach: [
-            'JIPM noemt acht pijlers: autonoom onderhoud, gericht verbeteren, gepland onderhoud, kwaliteitsonderhoud, opleiding en training, early equipment management, office-TPM en veiligheid, gezondheid en milieu. 5S, een opgeruimde en geordende werkplek, wordt vaak als fundament getekend.\n\nNakajima’s boeken in de jaren tachtig brachten TPM buiten Japan. Nippondenso, een toeleverancier van Toyota, wordt vaak genoemd als eerste fabriek die in 1971 de Japanse PM-prijs voor TPM won; JIPM reikt nog steeds TPM-awards uit.',
+            'JIPM noemt acht pijlers: autonoom onderhoud, gericht verbeteren, gepland onderhoud, kwaliteitsonderhoud, opleiding en training, early equipment management, office-TPM en veiligheid, gezondheid en milieu. 5S, een opgeruimde en geordende werkplek, wordt vaak als fundament getekend.\n\nNakajima’s boeken in de jaren tachtig brachten TPM buiten Japan. Nippondenso, een toeleverancier van Toyota, wordt vaak genoemd onder de eerste fabrieken die rond 1971 de Japanse PM-prijs voor TPM wonnen; JIPM reikt nog steeds TPM-awards uit.',
           ],
           why: ['Elke pijler dekt een andere kant van het machineleven, van dagelijkse zorg tot ontwerp en training. Een nette werkplek eronder maakt problemen zichtbaar, zodat elke pijler iets stevigs heeft om op te bouwen.'],
           simpler: ['Denk aan een tafel. Het blad ligt alleen recht als alle poten er zijn en op een vlakke vloer staan, dus de poten en de vloer eronder tellen zwaarder dan het blad.'],
@@ -1121,7 +1121,7 @@ export default {
           ],
           why: ['Pijlers draaien op veranderde gewoonten, niet op een aankoop, en gewoonten veranderen langzaam. Een masterplan, een eigenaar per pijler en een modellijn geven richting, terwijl een maandelijkse bespreking de verliezen in beeld houdt.'],
           simpler: ['Denk aan toewerken naar een hardloopwedstrijd over lange afstand. De afstand groeit over vele maanden, met elke week rust en een check van de voortgang, en de volle afstand loop je niet in de openingsweek.'],
-          ask: ['r5', 'c1'],
+          ask: ['r5'],
         },
         {
           id: 'pitfalls',
@@ -1137,21 +1137,21 @@ export default {
             ask: 'Welk deel van de geplande tijd gaat in totaal verloren, en welke pijler trekt elk verlies?',
             reveal: 'Totaal: 420 + 510 + 600 + 150 = 1.680 uur, 1.680 / 6.000 = 28% van de geplande tijd.\n\nMicrostops en langzaam draaien (600 u): gericht verbeteren, met AM voor de vastlopers door vuil en slijtage. Omstellen (510 u): gericht verbeteren met een team voor snel omstellen (SMED, een methode om omstellen te verkorten). Storingen (420 u): gepland onderhoud met AM. Kwaliteit (150 u): kwaliteitsonderhoud. Elk verlies krijgt dan een eigenaar.',
           },
-          ask: ['r3', 'r6'],
+          ask: ['r3', 'r6', 'c1'],
         },
       ],
       said: 'Wat een plantmanager zegt: “We hadden acht pijlerborden en niemand kon me vertellen welk verlies omlaag was gegaan.”',
       recall: [
         {
-          q: 'Een pijlerteam vraagt om een verliesboom van de lijn. Wat geeft de boom de pijler om op te richten?',
-          options: ['Een lijst met vergaderingen die de pijler moet houden', 'Een trainingscursus voor het pijlerteam', 'Een verlies met uren of euro’s erop om op te richten', 'Een budget voor de nieuwe apparatuur van de pijler'],
-          answer: 'Een verlies met uren of euro’s erop om op te richten',
+          q: 'Een pijlerteam vraagt om een verliesboom van de lijn. Wat geeft de boom het team?',
+          options: ['Een lijst met vergaderingen die de pijler moet houden', 'Een trainingscursus voor het pijlerteam', 'Een specifiek verlies met uren of euro’s erop', 'Een budget voor de nieuwe apparatuur van de pijler'],
+          answer: 'Een specifiek verlies met uren of euro’s erop',
           why: 'Een verliesboom splitst het totale verlies uit naar lijn, machine en soort verlies. Zo krijgt een pijler een verlies met uren of euro’s erop om op te richten.',
         },
         {
           q: 'JIPM breidde de zes grote verliezen later uit tot 16 grote verliezen. Wat dekken de extra verliezen?',
-          options: ['Verliezen in de verkoopprognose en het orderboek', 'Mensuren en middelen zoals energie, gereedschap en materiaalrendement', 'Verliezen van de garantie en de restwaarde van de machine', 'Verliezen door papierwerk op de kwaliteitsafdeling'],
-          answer: 'Mensuren en middelen zoals energie, gereedschap en materiaalrendement',
+          options: ['Verliezen in de verkoopprognose en het orderboek', 'Mensuren en middelen zoals energie en gereedschap', 'Verliezen van de garantie en de restwaarde van de machine', 'Verliezen door papierwerk op de kwaliteitsafdeling'],
+          answer: 'Mensuren en middelen zoals energie en gereedschap',
           why: 'De 16 grote verliezen voegen verliezen van mensuren en van middelen toe aan de machineverliezen.',
         },
         {
@@ -1180,8 +1180,8 @@ export default {
         },
         {
           q: 'Operators in een AM-team vinden fouten en hangen labels, maar onderhoud maakt geen tijd om ze op te lossen. Wat is het waarschijnlijke gevolg?',
-          options: ['Operators gaan de fouten zelf repareren', 'De labels worden sneller gesloten dan eerst', 'Labels stapelen zich op, vertrouwen daalt en de inzet verdwijnt', 'Kwaliteitsonderhoud neemt de labels over'],
-          answer: 'Labels stapelen zich op, vertrouwen daalt en de inzet verdwijnt',
+          options: ['Operators gaan de fouten zelf repareren', 'De labels worden sneller gesloten dan eerst', 'Labels stapelen zich op en het vertrouwen daalt', 'Kwaliteitsonderhoud neemt de labels over'],
+          answer: 'Labels stapelen zich op en het vertrouwen daalt',
           why: 'Autonoom onderhoud zonder onderhoud erachter laat gevonden fouten onopgelost, en het team verliest het geloof erin.',
         },
       ],
@@ -1307,8 +1307,8 @@ export default {
       recall: [
         {
           q: 'De onderhoudsbacklog van een fabriek is gezakt tot ruim onder twee weken ploegtijd. Wat kan dat laten zien?',
-          options: ['Het werk stapelt zich op en preventieve taken schuiven', 'De machines in de fabriek zijn nu in goede conditie', 'De ploeg vindt misschien niet al het werk dat gedaan moet worden', 'Het CMMS telt goedgekeurd werk niet meer mee'],
-          answer: 'De ploeg vindt misschien niet al het werk dat gedaan moet worden',
+          options: ['Het werk stapelt zich op en preventieve taken schuiven', 'De machines in de fabriek zijn nu in goede conditie', 'De ploeg vindt misschien niet al het nodige werk', 'Het CMMS telt goedgekeurd werk niet meer mee'],
+          answer: 'De ploeg vindt misschien niet al het nodige werk',
           why: 'Een erg kleine backlog kan betekenen dat de ploeg geen bekend werk meer heeft, niet dat er niets hoeft. Werk dat niet gevonden wordt, wordt ook niet opgeschreven.',
         },
         {
@@ -1420,7 +1420,7 @@ export default {
           id: 'wrench',
           title: 'Sleuteltijd en de planner',
           teach: [
-            'Zonder plan loopt een monteur naar het magazijn, wacht op een vergunning, vindt het verkeerde onderdeel en loopt terug. Daar lekt de wrench time (sleuteltijd) weg, het deel van een dienst met echt handwerk.\n\nDoc Palmers Maintenance Planning and Scheduling Handbook wordt vaak aangehaald voor ongeveer één werkvoorbereider per 20 tot 25 monteurs, een vuistregel die uitgaat van veel eenvoudige klussen. Trek de werkvoorbereider in de storingen van vandaag, en niemand bereidt volgende week voor.',
+            'Zonder plan loopt een monteur naar het magazijn, wacht op een vergunning, vindt het verkeerde onderdeel en loopt terug. Daar lekt de wrench time (sleuteltijd) weg, het deel van een dienst met echt handwerk.\n\nDoc Palmers Maintenance Planning and Scheduling Handbook wordt vaak aangehaald voor ongeveer één werkvoorbereider per 20 tot 30 monteurs, een vuistregel die uitgaat van veel eenvoudige klussen. Trek de werkvoorbereider in de storingen van vandaag, en niemand bereidt volgende week voor.',
           ],
           why: ['Tijd die opgaat aan halen, wachten en zoeken is geen tijd aan de machine. Een werkvoorbereider die die gaten dicht raakt de sleuteltijd omhoog, maar alleen als die uit de storingen van de dag blijft.'],
           simpler: ['Denk aan een tocht naar de bouwmarkt halverwege een klus. Elke ontbrekende schroef betekent heen en weer rijden, en de klus zelf schiet alleen op zolang je handen eraan werken.'],
@@ -1434,7 +1434,7 @@ export default {
           ],
           why: ['Beginnen bij de uren die mensen echt kunnen werken, niet bij de contracturen, houdt de planning eerlijk. Tot dat aantal vullen en dringend werk een paar klussen laten verdringen houdt de ploeg bezig zonder de overloop te verbergen.'],
           simpler: ['Denk aan een dienstregeling van treinen. De vervoerder weet hoeveel treinen en machinisten er zijn, vult de plekken met geplande ritten en verwacht dat vertragingen sommige ritten naar latere plekken duwen.'],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'compliance',
@@ -1453,12 +1453,12 @@ export default {
             'Van dag tot dag maakt de leidinggevende van de week dagopdrachten, en dringend werk komt binnen via een korte lijst prioriteitscodes, zoals “nu”, “binnen 24 uur” en “deze week”.\n\nDe valkuilen: alles is prioriteit 1, de werkvoorbereider is de hele dag onderdelen aan het najagen, er wordt een planning gemaakt en dan genegeerd. Een scherpe vraag: welk deel van de ingeplande uren van vorige week is gedaan, en wat drong ertussen?',
           ],
           why: ['Prioriteitscodes helpen alleen als ze dringend van routine scheiden, en dat lukt alleen als weinig klussen de hoogste code krijgen. Een genegeerde planning, of een werkvoorbereider die onderdelen najaagt, maakt de voorbereiding ongedaan.'],
-          simpler: ['Denk aan instapgroepen op een luchthaven. Als alle passagiers tegelijk mogen instappen, betekenen de groepen niets en loopt de poort vast.'],
+          simpler: ['Denk aan een markeerstift. Markeer je elke regel op een pagina, dan zegt de kleur niet meer wat belangrijk is en moet je alles opnieuw lezen.'],
           example: {
             kind: 'worked',
             text: 'Zes monteurs × 40 uur = 240 uur. Volgende week: verlof 16 uur, training 8 uur, het dagelijkse overleg 2 uur per monteur (12 uur). Beschikbaar: 240 − 16 − 8 − 12 = 204 uur.\n\nDe werkvoorbereider vult 204 uur met voorbereide klussen, de dringendste eerst. In de loop van de week komt er 38 uur spoedwerk bij, dus wat klussen met lage prioriteit schuiven door. Op vrijdag is 160 van de 204 ingeplande uren volgens planning gedaan.\n\nSchedule compliance: 160 / 204 = 78%. Voor een volle week met zoveel spoedwerk een redelijk resultaat; de doorgeschoven klussen staan bovenaan de volgende weekplanning.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c1', 'c0'],
         },
       ],
       said: 'Wat een werkvoorbereider zegt: “Als ik in de fabriek achter een storing aan loop, bereidt niemand volgende week voor. Dan is volgende week ook weer alleen storingen.”',
@@ -1479,11 +1479,11 @@ export default {
           q: 'Een fabriek met vooral complexe, lange klussen vraagt of de gangbare verhouding voor werkvoorbereiders voor haar past. Wat is het beste antwoord?',
           options: [
             'Er zijn minder werkvoorbereiders nodig, want lange klussen bereid je één keer voor',
-            'Er zijn waarschijnlijk meer werkvoorbereiders per monteur nodig, want complexe klussen kosten meer voorbereidingstijd',
+            'Meer werkvoorbereiders per monteur, want complexe klussen kosten meer voorbereiding',
             'De grootte van de fabriek bepaalt de verhouding, wat de klussen ook zijn',
-            'Werkvoorbereiders helpen vooral bij storingswerk',
+            'Werkvoorbereiders zijn vooral nuttig bij het werk aan storingen',
           ],
-          answer: 'Er zijn waarschijnlijk meer werkvoorbereiders per monteur nodig, want complexe klussen kosten meer voorbereidingstijd',
+          answer: 'Meer werkvoorbereiders per monteur, want complexe klussen kosten meer voorbereiding',
           why: 'De gangbare verhouding gaat uit van veel eenvoudige klussen. Complex werk kost meer voorbereiding, dus een werkvoorbereider kan minder monteurs bedienen.',
         },
         {
@@ -1500,8 +1500,8 @@ export default {
         },
         {
           q: 'In een fabriek geven aanvragers hun aanvraag prioriteit 1. Wat is het effect op het dringende werk?',
-          options: ['De werkvoorbereider kan meer uren in de week plannen', 'Spoedwerk verdwijnt uit de planning', 'De schedule compliance stijgt zonder extra werk', 'De hoogste code scheidt echte noodgevallen niet meer van routineklussen'],
-          answer: 'De hoogste code scheidt echte noodgevallen niet meer van routineklussen',
+          options: ['De werkvoorbereider kan meer uren in de week plannen', 'Spoedwerk verdwijnt uit de weekplanning van het team', 'De schedule compliance stijgt zonder extra werk', 'De hoogste code scheidt noodgevallen niet meer van routine'],
+          answer: 'De hoogste code scheidt noodgevallen niet meer van routine',
           why: 'Prioriteitscodes helpen alleen als weinig klussen de hoogste code krijgen. Als alle aanvragen die dragen, scheidt de code dringend werk niet meer van routine.',
         },
       ],
@@ -1628,14 +1628,14 @@ export default {
       recall: [
         {
           q: 'Een monteur bij een storing vraagt het magazijn om een voorraaddeel en het schap is leeg. Wat veroorzaakt zo’n misser waarschijnlijk?',
-          options: ['Minder preventieve klussen', 'Wachten op het deel, een langere reparatietijd of een spoedbestelling', 'Een hogere voorraadtelling in het systeem', 'Een lagere prijs van het voorraaddeel bij de leverancier'],
-          answer: 'Wachten op het deel, een langere reparatietijd of een spoedbestelling',
+          options: ['Minder preventieve klussen in het jaarplan', 'Wachten op het deel, een langere reparatie of spoedbestelling', 'Een hogere voorraadtelling in het systeem', 'Een lagere prijs van het voorraaddeel bij de leverancier'],
+          answer: 'Wachten op het deel, een langere reparatie of spoedbestelling',
           why: 'Een misser betekent een wachtende monteur, een langere MTTR of een spoedbestelling. De servicegraad meet hoe vaak aanvragen direct uit het schap komen.',
         },
         {
           q: 'Onderdelen verlaten het magazijn zonder dat ze in het systeem worden afgeboekt. Wat gebeurt er met de bestelling?',
-          options: ['De bestelling gaat te vroeg uit en het schap loopt over', 'Het systeem denkt dat de delen er nog zijn, dus er komt geen bestelling', 'De magazijnchef krijgt een waarschuwing over de boeking', 'Cyclisch tellen wordt overbodig'],
-          answer: 'Het systeem denkt dat de delen er nog zijn, dus er komt geen bestelling',
+          options: ['De bestelling gaat te vroeg uit en het schap loopt over', 'Het systeem telt de delen nog mee, dus er komt geen bestelling', 'De magazijnchef krijgt een waarschuwing over de boeking', 'Cyclisch tellen wordt overbodig voor het magazijn'],
+          answer: 'Het systeem telt de delen nog mee, dus er komt geen bestelling',
           why: 'Het systeem bestelt op basis van wat het denkt dat er ligt. Niet-geboekte delen geven een verschil tussen systeem en schap, en het schap is leeg als het erop aankomt.',
         },
         {
@@ -1713,7 +1713,7 @@ export default {
       pre: [
         {
           q: 'Waarom bevriezen shutdownplanners de scope (de lijst met klussen) weken of maanden voor de stilstand?',
-          options: ['Zodat delen, vergunningen en aannemers bij een vaste lijst passen', 'Zodat geen enkele monteur verlof kan opnemen tijdens de stop', 'Zodat het onderhoudsbudget van dat jaar niet meer omhoog kan', 'Zodat productie al maanden vooraf precies weet wanneer de lijn herstart'],
+          options: ['Zodat delen, vergunningen en aannemers bij een vaste lijst passen', 'Zodat monteurs tijdens de stop geen verlof kunnen opnemen', 'Zodat het onderhoudsbudget van dat jaar niet meer omhoog kan', 'Zodat productie al maanden vooraf weet wanneer de lijn herstart'],
           answer: 'Zodat delen, vergunningen en aannemers bij een vaste lijst passen',
           why: 'Delen met lange levertijd, aannemers en de gedetailleerde planning hebben allemaal een stabiele klussenlijst nodig; late klussen gaan via een wijzigingsprocedure.',
         },
@@ -1746,7 +1746,7 @@ export default {
             'Twee soorten groei. Emergent work: installaties die stukgaan tussen de scope freeze en de stop. Discovery work (werk uit inspectiebevindingen): wat je pas vindt als je installaties openmaakt, zoals een gescheurde as. Discovery work kun je niet wegbevriezen, dus je plant er een reserve (contingency) voor.\n\nDe duur volgt het kritiek pad (critical path): de langste keten van afhankelijk werk, die de einddatum bepaalt. Vertraging op het kritiek pad vertraagt de herstart; elders misschien niet.',
           ],
           why: ['Een deel van de groei kun je niet wegbevriezen: emergent work gaat eerder stuk en discovery work blijft verborgen tot installaties open zijn. Een reserve dekt dat af, en de langste keten van afhankelijke klussen bepaalt de einddatum.'],
-          simpler: ['Denk aan een garage die een motor opent voor onderhoud. Sommige gebreken zie je pas als de motor open is, dus de offerte laat ruimte voor verrassingen.'],
+          simpler: ['Denk aan een kleermaker die een oude jas vermaakt. Sommige mottengaten zie je pas als de voering open is, dus de offerte laat ruimte voor verrassingen.'],
           ask: ['r1', 'r2'],
         },
         {
@@ -1756,7 +1756,7 @@ export default {
             'De uitvoering is druk: ploegen dag en nacht, veel aannemers, veel vergunningen en vergrendelingen (de energiebronnen afschakelen en afsluiten voor het werk). Dagelijks overleg volgt de klussen op het kritiek pad.\n\nOpstarten is een risico apart: na zoveel openmaken en monteren komt kindersterfte als lekken en uitlijnfouten. Een restpuntenlijst (punch list), de open punten die nog af of gecontroleerd moeten, wordt voor de herstart gelopen.',
           ],
           why: ['Veel ploegen, vergunningen en afsluitingen lopen tegelijk, dus dagelijks volgen van de klussen op het kritiek pad houdt vertraging zichtbaar. Openmaken en monteren brengt ook eigen fouten mee, die een restpuntenlijst vangt voor volle belasting.'],
-          simpler: ['Denk aan de première van een theaterstuk nadat het decor is verbouwd. Een grote ploeg werkt dag en nacht, en voordat de deuren opengaan loopt iemand met een lijst langs wat nog gecontroleerd moet worden.'],
+          simpler: ['Denk aan de première van een theaterstuk nadat het decor is verbouwd. Een grote ploeg werkt dag en nacht, en voordat het doek opgaat loopt iemand met een lijst langs wat nog gecontroleerd moet worden.'],
           ask: ['r3'],
         },
         {
@@ -1766,7 +1766,7 @@ export default {
             'Experts discussiëren over de frequentie: minder, langere stops tegen meer, kortere. Inspecteren op basis van risico kan intervallen oprekken, maar blind oprekken verschuift storingen naar productietijd.\n\nDe bekende valkuilen: late materialen, scopegroei via de achterdeur, aannemers die op vergunningen wachten, en een moeizame opstart. Een scherpe vraag: wat is wanneer bevroren, en wat is er daarna bijgekomen?',
           ],
           why: ['Elke valkuil verzwakt de band tussen plan en resultaat: late materialen en late klussen breken de voorbereiding, en een opgerekt interval verbergt risico. Vragen wat wanneer bevroren is, en wat later kwam, laat zien welke schakel brak.'],
-          simpler: ['Denk aan een schoolreisje waar steeds meer activiteiten bijkomen nadat het programma vaststond. De bustijden en de kaartjes passen niet meer, en niemand kan zeggen welke wijziging de vertraging veroorzaakte.'],
+          simpler: ['Denk aan een congres waar steeds meer sessies worden toegevoegd nadat het programma vaststond. De zaalreserveringen en de catering passen niet meer, en niemand kan zeggen welke wijziging de vertraging veroorzaakte.'],
           example: {
             kind: 'faded',
             text: 'Een lijnstop van vijf dagen heeft een bevroren scope van 2.400 klusuren en een reserve voor discovery work van 10% (240 uur). Na de bevriezing komen er 300 uur klussen bij: een paar storingen vóór de stop, en verzoeken van het type “nu we er toch zijn”. Tijdens de stop laten geopende installaties 240 uur discovery work zien.',
@@ -1905,7 +1905,7 @@ export default {
             'De beschikbaarheid volgt uit de twee: MTBF / (MTBF + MTTR), het deel van de tijd dat de machine kan draaien. Met een MTBF van 40 uur en een MTTR van 2 uur is de beschikbaarheid 40 / 42 = 95,2%.\n\nJe verhoogt hem door storingen zeldzamer (MTBF omhoog) of korter (MTTR omlaag) te maken. Let op: de beschikbaarheid in de OEE (een maat voor verloren lijntijd) telt ook omstellingen en wachten op materiaal mee, dus die is meestal lager.',
           ],
           why: ['Een machine verliest beschikbaarheid zowel door vaak falen als door lang herstellen. De formule vergelijkt draaitijd met draaitijd plus reparatietijd, en de OEE voegt meer soorten verloren tijd toe.'],
-          simpler: ['Denk aan een winkel die op papier de hele dag open is, maar af en toe dicht gaat voor bijvullen en een kapotte kassa. Het deel van de dag dat de deuren echt open zijn, is de beschikbaarheid.'],
+          simpler: ['Denk aan een zwembad dat op papier de hele dag open is, maar af en toe dicht gaat voor schoonmaak en een kapotte pomp. Het deel van de dag dat mensen echt kunnen zwemmen, is de beschikbaarheid.'],
           ask: ['r1'],
         },
         {
@@ -1915,7 +1915,7 @@ export default {
             'Alles begint bij de storingslijst: het overzicht van elke stop met begintijd, duur en oorzaak, uit de besturing van de machine of door operators genoteerd.\n\nVraag altijd naar de definities. Telt een vastloper van 3 minuten als storing, of alleen stops boven de 10 minuten? Tel je draaitijd in productie-uren of kalenderuren? Micro-stops meetellen, korte vastlopers van seconden tot minuten, kan een MTBF van 40 uur veranderen in een van 2.',
           ],
           why: ['Zonder logboek van stops valt er niets te delen. De cijfers schommelen met de definitie van een storing, dus de definities bepalen wat het resultaat betekent en moeten opgevraagd worden.'],
-          simpler: ['Denk aan het logboek van een schip. Elke gebeurtenis wordt met tijd en reden opgeschreven, zodat je later kunt tellen en vergelijken, maar alleen als iedereen dezelfde soort gebeurtenis opschrijft.'],
+          simpler: ['Denk aan een labjournaal waarin elk experiment met tijd en reden wordt opgeschreven, zodat je later kunt tellen en vergelijken, maar alleen als iedereen dezelfde soort gebeurtenis opschrijft.'],
           ask: ['r4'],
         },
         {
@@ -1925,7 +1925,7 @@ export default {
             'MTBF is geen levensduur: een MTBF van 10.000 uur betekent niet dat elk onderdeel 10.000 uur meegaat. Het is een gemiddelde over veel onderdelen en storingen. Voor onderdelen die je weggooit in plaats van repareert, zeggen engineers MTTF (mean time to failure).\n\nEen bekende valkuil is sjoemelen: een lange storing geboekt als “gepland”, of één stop in tweeën geknipt. Een scherpe vraag: laat me de vijf langste stops van vorige maand zien, en hoe de klok bij elk liep.',
           ],
           why: ['Een gemiddelde verbergt de spreiding: sommige onderdelen falen vroeg en andere gaan veel langer mee. Cijfers nodigen ook uit tot sjoemelen, dus nakijken hoe de langste stops zijn geboekt laat zien of de cijfers te vertrouwen zijn.'],
-          simpler: ['Denk aan de gemiddelde temperatuur over een heel jaar. Die zegt niets over een bepaalde dag, die kan vriezen of heet zijn.'],
+          simpler: ['Denk aan de gemiddelde leeftijd van de mensen in een stad. Die zegt niets over de persoon die je straks tegenkomt: sommigen zijn kinderen, anderen zijn heel oud.'],
           example: {
             kind: 'worked',
             text: 'Een vulmachine, vier weken, twee ploegen van 8 uur, vijf dagen per week: 4 × 5 × 16 = 320 geplande uren. De storingslijst toont 8 storingen boven de 10 minuten: 0,5, 1,5, 3, 0,75, 2, 0,25, 4 en 0,5 uur, samen 12,5 uur.\n\nDraaitijd 320 − 12,5 = 307,5 uur. MTBF = 307,5 / 8 = 38,4 uur. MTTR = 12,5 / 8 = 1,56 uur. Beschikbaarheid = 38,4 / (38,4 + 1,56) = 96,1%.\n\nDe twee langste stops, 3 en 4 uur, waren allebei wachten op een onderdeel: 7 van de 12,5 uur, 56% van de stilstand (downtime).',
@@ -1936,12 +1936,12 @@ export default {
       said: 'Wat engineers zeggen: “De MTTR ziet er slecht uit, maar de reparatie zelf is twintig minuten. De rest is wachten op het onderdeel uit het magazijn op de andere locatie.”',
       recall: [
         {
-          q: 'Een pers draait 600 uur en heeft in die tijd 12 storingen. Wat is de MTBF, in uren?',
+          q: 'Een pers draait 750 uur en heeft in die tijd 15 storingen. Wat is de MTBF, in uren?',
           number: 50,
           tolerance: 0.5,
           unit: 'uur',
           hint: 'MTBF is draaiuren gedeeld door het aantal storingen.',
-          why: 'MTBF = draaitijd / storingen = 600 / 12 = 50 uur.',
+          why: 'MTBF = draaitijd / storingen = 750 / 15 = 50 uur.',
         },
         {
           q: 'Waarom is de beschikbaarheid in de OEE meestal lager dan de beschikbaarheid uit MTBF / (MTBF + MTTR)?',
@@ -2037,7 +2037,7 @@ export default {
             'EN 13306, de Europese norm voor onderhoudstermen, splitst al het werk in preventief onderhoud, gedaan voor een storing om de kans erop te verkleinen, en correctief onderhoud, gedaan nadat een fout is ontdekt.\n\nCorrectief werk is er in twee soorten. Direct correctief onderhoud (immediate) gebeurt meteen, omdat de fout niet kan wachten. Uitgesteld correctief onderhoud (deferred) wordt naar een later moment geschoven: de afscherming die maandag opvalt en donderdag gerepareerd wordt.',
           ],
           why: ['De norm splitst werk naar het moment ten opzichte van een fout, zodat iedereen dezelfde woorden gebruikt. Correctief werk splitsen naar urgentie scheidt de reparatie die niet kan wachten van die welke wel kan.'],
-          simpler: ['Denk aan een auto. Een beurt voordat de auto kapotgaat is de ene soort werk, en een reparatie nadat de auto langs de weg stilvalt is een andere. Die reparatie langs de weg gebeurt meteen, of de auto wordt naar huis gesleept en zaterdag gemaakt.'],
+          simpler: ['Denk aan een lift in een kantoorgebouw. Een onderhoudsbeurt voordat de lift stukgaat is de ene soort werk, en een reparatie nadat de lift vastzit is een andere. Als de lift vastzit, repareert de monteur meteen, of blijft de lift tot het weekend buiten gebruik.'],
           ask: ['r6'],
         },
         {
@@ -2047,7 +2047,7 @@ export default {
             'Gepland werk (planned work) is een andere as: werk dat een werkvoorbereider heeft klaargemaakt voordat het begint, met een werkpakket en onderdelen. Een uitgestelde correctieve reparatie kan gepland werk zijn; een preventieve klus die zonder voorbereiding begint, niet.\n\nDus “reactief” is niet hetzelfde als “correctief”. De nuttige splitsing voor een consultant is geplande tegen ongeplande uren, en daarbinnen hoeveel direct was.',
           ],
           why: ['Voorbereiding is een andere vraag dan timing. Werk kan correctief en toch voorbereid zijn, of preventief en toch niet voorbereid, dus geplande tegen ongeplande uren laten zien hoeveel brandjes blussen verborgen zit.'],
-          simpler: ['Denk aan een keuken die wordt geplaatst. Die wordt opgemeten, besteld en op een afgesproken dag geplaatst, een heel andere klus dan een loodgieter die er snel bij moet voor een lek, al gaat het om werk aan hetzelfde huis.'],
+          simpler: ['Denk aan een gebarsten raam. Je kunt volgende week een glaszetter inplannen, die het glas opmeet en op de dag zelf meebrengt, of je plakt vanavond in de haast een plastic folie voor het raam. Beide zijn reparaties, maar alleen de eerste is voorbereid werk.'],
           ask: ['r2', 'r4'],
         },
         {
@@ -2067,7 +2067,7 @@ export default {
             'Uren in het CMMS laten zien welk werk gedaan is, niet hoe de tijd verliep. Daarvoor doen fabrieken een multimomentopname (work sampling): een waarnemer noteert op willekeurige momenten wat elke monteur doet: handwerk, lopen, wachten op onderdelen, wachten op een vergunning, instructie, pauze.\n\nHet aandeel handwerk is de wrench time. Kondig de studie vooraf aan en laat namen weg: hij meet het systeem, niet de mensen.',
           ],
           why: ['Geboekte uren zeggen welk werk gedaan is, niet hoe de dag eruitzag. Willekeurige waarnemingen vangen wachten, reizen en zoeken in verhouding tot hoe lang ze duren, wat een werkorder nooit vastlegt.'],
-          simpler: ['Denk aan foto’s van een straat die op willekeurige momenten worden genomen. Het deel van de foto’s waarop een auto staat laat zien hoe druk de weg is, zonder dat iemand de hele dag kijkt.'],
+          simpler: ['Denk aan een camera die op willekeurige momenten een parkbank fotografeert. Het deel van de foto’s waarop iemand op de bank zit laat zien hoeveel de bank wordt gebruikt, zonder dat iemand de hele dag kijkt.'],
           ask: ['r1', 'r3'],
         },
         {
@@ -2119,13 +2119,13 @@ export default {
         },
         {
           q: 'Een noodreparatie wordt als PM geboekt. Wat doet dat met de cijfers?',
-          options: ['Het reactieve aandeel ziet er beter uit dan het is', 'Het geplande aandeel ziet er slechter uit dan het is', 'De wrench time stijgt met hetzelfde bedrag', 'De cijfers blijven kloppen, want het werk is gedaan'],
+          options: ['Het geplande aandeel ziet er slechter uit dan het is', 'De wrench time stijgt met hetzelfde bedrag', 'De cijfers blijven kloppen, want het werk is gedaan', 'Het reactieve aandeel ziet er beter uit dan het is'],
           answer: 'Het reactieve aandeel ziet er beter uit dan het is',
           why: 'De reparatie was direct correctief werk, maar als PM geboekt valt ze uit het reactieve aandeel, dus het team lijkt minder reactief dan het is.',
         },
         {
           q: 'Een transportband staat stil door een gebroken ketting en de ploeg repareert hem meteen. Welke soort onderhoud is dit volgens EN 13306?',
-          options: ['Direct correctief onderhoud', 'Uitgesteld correctief onderhoud', 'Toestandsafhankelijk onderhoud', 'Preventief onderhoud'],
+          options: ['Uitgesteld correctief onderhoud', 'Preventief onderhoud', 'Direct correctief onderhoud', 'Toestandsafhankelijk onderhoud'],
           answer: 'Direct correctief onderhoud',
           why: 'De fout kan niet wachten en wordt meteen hersteld, dus het is direct correctief onderhoud. Uitgesteld correctief onderhoud wordt naar een later moment geschoven.',
         },
@@ -2206,7 +2206,7 @@ export default {
             'Onderhouds-KPI’s hoef je niet te verzinnen. EN 15341 is de Europese norm voor kritieke prestatie-indicatoren van onderhoud; de editie van 2007 groepeerde ze als economisch, technisch en organisatorisch; de huidige editie (2019, aangepast in 2022) deelt ze in naar deelfunctie van onderhoud, zoals onderhoudsmanagement, onderhoudsengineering, en veiligheid, gezondheid en milieu. SMRP, de Amerikaanse vereniging van onderhoudsprofessionals, publiceert eigen metrics met formules.\n\nDe twee zijn voor veel indicatoren op elkaar afgestemd. Neem hun definities over en noteer welke je gebruikt.',
           ],
           why: ['Twee fabrieken zijn alleen te vergelijken als ze op dezelfde manier tellen. Kant-en-klare definities uit een norm halen de discussie over de berekening weg, en de bron noteren vertelt lezers welke regels zijn gebruikt.'],
-          simpler: ['Denk aan een maatbeker die veel keukens delen. Iedereen meet met dezelfde beker, dus de hoeveelheden uit al die keukens zijn goed met elkaar te vergelijken.'],
+          simpler: ['Denk aan het standaard papierformaat van kantoren. Elke map en enveloppe is gemaakt voor hetzelfde vel, dus een document past overal zonder dat iemand meet. Gedeelde definities doen hetzelfde voor cijfers.'],
           ask: ['r4'],
         },
         {
@@ -2216,7 +2216,7 @@ export default {
             'Houd de set klein en in balans. Voorlopende indicatoren (leading) die eerst bewegen: PM-compliance, schedule compliance, aandeel gepland werk, backlog in weken. Achterlopende indicatoren (lagging) die het resultaat tonen: MTBF op de kritische assets, stilstand, onderhoudskosten.\n\nElke KPI heeft een definitiekaart nodig waarop formule, venster, bron, eigenaar en trigger staan.',
           ],
           why: ['Maten die eerst bewegen laten een team bijsturen, terwijl maten die het resultaat tonen bewijzen of het sturen werkte. Een kleine set van beide, elk met een kaart, houdt de aandacht bij wat telt.'],
-          simpler: ['Denk aan autorijden. De stand van het stuur zegt waar je nu heen gaat, terwijl de gereden afstand laat zien waar je uitkomt. Een dashboard heeft het stuur en de kilometerteller nodig.'],
+          simpler: ['Denk aan een wandelaar. Het kompas laat zien welke kant je nu op gaat, terwijl de stappenteller laat zien hoe ver je gekomen bent. Een goede set maten heeft beide soorten nodig.'],
           ask: ['r2', 'c1'],
         },
         {
@@ -2226,7 +2226,7 @@ export default {
             'Het venster laat zien waarom. De SMRP-metric voor PM-compliance laat, zoals secundaire bronnen die beschrijven, de fabriek kiezen: gedaan op de vervaldatum, of op de vervaldatum plus 20% van het interval, met een maximum van 28 dagen. SMRP-materiaal noemt ook een strengere “10%-regel”: binnen 10% van het interval. Die toegestane vertraging heet de tolerantie (grace period).\n\nVoor een maandelijkse PM van 30 dagen is dat 3 dagen tegen 6. Kies er één, zet hem op de kaart, en verander hem niet stilletjes.',
           ],
           why: ['De toegestane vertraging bepaalt welke klussen als op tijd tellen, dus hetzelfde werk geeft een andere score. Daarom hoort het venster op de kaart en moet een wijziging gemarkeerd worden.'],
-          simpler: ['Denk aan een schoolbel met een tolerantieminuut. Als leerlingen een minuut na de bel nog als op tijd tellen, ziet het register er beter uit zonder dat iemand eerder komt.'],
+          simpler: ['Denk aan een restaurant dat een gast nog op tijd noemt als de gast een beetje te laat komt. Wordt die marge ruimer, dan stijgt het aandeel gasten dat op tijd is, terwijl niemand eerder is gekomen.'],
           ask: ['r0', 'r1'],
         },
         {
@@ -2246,7 +2246,7 @@ export default {
             'Experts discussiëren over een MTBF voor de hele fabriek. Een pomp, een robot en een transportband middelen verbergt de bad actors, de paar assets die de meeste stilstand veroorzaken; per kritische asset zegt het veel meer.\n\nDe bekende valkuil: een bord met 15 KPI’s waar niemand op handelt. Een scherpe vraag bij elk getal op het bord: welke beslissing hangt eraan, en wie verandert wat als het rood wordt?',
           ],
           why: ['Een gemiddelde over ongelijke assets verbergt de paar die de meeste stilstand veroorzaken. Een bord met veel getallen verdunt de aandacht, dus elke KPI moet beantwoorden welke beslissing ze stuurt.'],
-          simpler: ['Denk aan de gemiddelde lichaamstemperatuur van een ziekenhuisafdeling. Die kan er normaal uitzien terwijl een patiënt hoge koorts heeft, en alleen de eigen kaart laat zien wie zorg nodig heeft.'],
+          simpler: ['Denk aan het gemiddelde cijfer van een klas. Dat kan er prima uitzien terwijl een leerling zakt, en alleen het eigen rapport laat zien wie hulp nodig heeft.'],
           example: {
             kind: 'faded',
             text: 'Bij een klant waren vorige maand 200 maandelijkse PM’s (interval 30 dagen) aan de beurt. Er werden 150 gedaan binnen 3 dagen na de vervaldatum, nog 20 tussen 4 en 6 dagen te laat, en 30 later of helemaal niet.',
@@ -2266,7 +2266,7 @@ export default {
         },
         {
           q: 'Een jaarlijkse PM valt onder de regel “vervaldatum plus 20% van het interval, maximaal 28 dagen”. Welk effect heeft het maximum?',
-          options: ['Het voorkomt dat een lang interval een heel lange tolerantie krijgt', 'Het laat de jaarlijkse PM al na een dag te laat zijn', 'Het schakelt de regel over op het 10%-venster', 'Het haalt de jaarlijkse PM uit het compliancecijfer'],
+          options: ['Het voorkomt dat een lang interval een heel lange tolerantie krijgt', 'Het laat de jaarlijkse PM al na een enkele dag te laat zijn', 'Het schakelt de regel over op het strengere 10%-venster', 'Het haalt de jaarlijkse PM dat jaar uit het compliancecijfer'],
           answer: 'Het voorkomt dat een lang interval een heel lange tolerantie krijgt',
           why: 'Twintig procent van een lang interval zou een erg lange wachttijd zijn. Het maximum houdt de toegestane vertraging op 28 dagen.',
         },
@@ -2290,8 +2290,8 @@ export default {
         },
         {
           q: 'De PM-compliance is dit kwartaal gestegen, maar de MTBF van de kritische assets is niet bewogen. Wat is de waarschijnlijke lezing?',
-          options: ['De PM-compliance moet fout zijn', 'Het effect loopt achter, en de MTBF volgt misschien maanden later', 'MTBF is geen bruikbare maat meer', 'De PM’s voorkomen niets op die assets'],
-          answer: 'Het effect loopt achter, en de MTBF volgt misschien maanden later',
+          options: ['De PM-compliance moet fout berekend zijn', 'Het effect loopt achter; de MTBF volgt later', 'MTBF is hier geen bruikbare maat meer', 'De PM’s voorkomen niets op die kritische assets'],
+          answer: 'Het effect loopt achter; de MTBF volgt later',
           why: 'PM-compliance loopt voor en MTBF loopt achter. De storingen die de PM’s voorkomen blijven pas na verloop van tijd weg, dus de MTBF volgt maanden later.',
         },
       ],
@@ -2361,7 +2361,7 @@ export default {
             'Onderhoudskosten zijn meestal eigen arbeid, materialen en reservedelen, en aannemers. Om fabrieken te vergelijken deel je ze door de vervangingswaarde (RAV): wat het vandaag kost om de assets van de fabriek door nieuwe te vervangen.\n\nSMRP definieert deze metric. Best-in-class wordt vaak genoemd onder zo’n 3% per jaar, en veel fabrieken geven meer uit; het verschilt per branche, en je kunt alleen vergelijken als RAV en kosten op dezelfde manier zijn bepaald.',
           ],
           why: ['Fabrieken van verschillende omvang zijn niet op kosten alleen te vergelijken. Delen door wat vervanging van de assets kost maakt de hoeveelheid om te onderhouden de gemeenschappelijke basis, maar alleen als beide cijfers gelijk gedefinieerd zijn.'],
-          simpler: ['Denk aan de verzekerde som van een huis. Dat is wat het vandaag kost om het huis opnieuw te bouwen, niet wat je ervoor betaalde of wat het zou opbrengen.'],
+          simpler: ['Denk aan het verzekeren van een laptop met een nieuwwaardedekking. De verzekerde som is wat een nieuwe vandaag kost, niet wat je jaren geleden betaalde en niet wat de oude zou opbrengen.'],
           ask: ['r0'],
         },
         {
@@ -2391,7 +2391,7 @@ export default {
             'Waar het geld geboekt wordt, telt ook. Capex (capital expenditure) zijn investeringsuitgaven: geld voor bezittingen die jaren meegaan, over de tijd afgeschreven. Opex (operating expenditure) zijn de lopende kosten, in het jaar waarin ze vallen.\n\nEen motorvervanging als capex boeken maakt het onderhoudsbudget kleiner, zonder dat er iets beter wordt. Check de regels voordat je fabrieken vergelijkt.',
           ],
           why: ['Dezelfde reparatie kan in verschillende boeken landen, en het onderhoudsbudget verandert mee. Zonder de boekingsregels kunnen twee fabrieken met identiek werk heel verschillende kostencijfers tonen.'],
-          simpler: ['Denk aan een wasmachine kopen tegenover elke week de wasserette betalen. De machine wordt over de jaren van gebruik uitgesmeerd, terwijl de rekening van de wasserette valt in de week dat je betaalt.'],
+          simpler: ['Denk aan het kopen van een koffiemachine tegenover elke dag koffie halen in een café. De machine wordt over de jaren van gebruik uitgesmeerd, terwijl de rekening van het café valt op de dag dat je betaalt.'],
           ask: ['r4'],
         },
         {
@@ -2401,7 +2401,7 @@ export default {
             'Experts discussiëren over benchmarks: fabrieken verschillen in leeftijd, product en hoe hard ze draaien, dus een kostenpercentage is een beginvraag, geen oordeel.\n\nDe bekende valkuil: een bezuiniging zonder zicht op wat er stopt. Een scherpe vraag: als we 10% van het onderhoudsbudget schrappen, welke taken stoppen dan, en wat gebeurt er een jaar later met de stilstand?',
           ],
           why: ['Leeftijd, product en draaiuren verschillen tussen fabrieken, dus een percentage kan niet zeggen wie het goed doet. Een kostenbesparing zonder zicht op wat stopt schuift de rekening alleen naar een later jaar.'],
-          simpler: ['Denk aan het vergelijken van de stookrekening van huizen in een straat. Leeftijd, grootte en hoe warm mensen de kamers houden verschillen, dus de rekening is een beginvraag, geen oordeel.'],
+          simpler: ['Denk aan het vergelijken van de waterrekeningen van boerderijen. Grootte, het vee dat er staat en de regenval verschillen, dus een rekening is een beginvraag, geen oordeel.'],
           example: {
             kind: 'faded',
             text: 'Een fabriek heeft een RAV van €80 miljoen en geeft €3,2 miljoen per jaar uit aan onderhoud: arbeid €1,4 miljoen, materialen €1,1 miljoen, aannemers €0,7 miljoen. De bottleneck verliest 220 uur per jaar aan storingen, tegen €1.500 marge per uur; de fabriek verkoopt alles wat ze maakt. Een betrouwbaarheidsprogramma zou €250.000 per jaar kosten, de bottleneckstoringen met 40% verminderen en €60.000 per jaar aan spoedbestellingen besparen.',
@@ -2421,14 +2421,14 @@ export default {
         },
         {
           q: 'Een businesscase voor een betrouwbaarheidsprogramma noemt baten en kosten. Welke van deze is een kostenpost, geen baat?',
-          options: ['Minder overwerk', 'Minder spoedbestellingen', 'Minder verloren bottleneckuren', 'Sensoren en training voor het team'],
+          options: ['Minder overwerk voor de ploeg', 'Minder spoedbestellingen van delen', 'Minder verloren bottleneckuren', 'Sensoren en training voor het team'],
           answer: 'Sensoren en training voor het team',
           why: 'Baten zijn minder verloren bottleneckuren maal de marge, minder overwerk en minder spoedbestellingen. Kosten zijn mensen, sensoren, training en hulp van aannemers.',
         },
         {
           q: 'Een storing legt een machine stil waar een reservemachine naast staat. Hoe behandel je de gemiste marge in de businesscase?',
-          options: ['Meegeteld voor de verloren uren tegen de volle marge', 'Meegeteld zodra de storing een hele ploeg duurt', 'Niet meegeteld: de output wordt ingehaald, dus de echte kosten zijn overwerk', 'Vervangen door de reparatiekosten'],
-          answer: 'Niet meegeteld: de output wordt ingehaald, dus de echte kosten zijn overwerk',
+          options: ['Meegeteld voor de verloren uren tegen de volle marge per uur', 'Meegeteld zodra de storing een hele ploeg of langer duurt', 'Niet meegeteld: de output wordt ingehaald, wat overwerk kost', 'Vervangen door de kosten van de reparatie zelf'],
+          answer: 'Niet meegeteld: de output wordt ingehaald, wat overwerk kost',
           why: 'Kan de output elders of later worden ingehaald, dan zijn de echte kosten overwerk, geen marge. Marge telt alleen waar output echt verloren gaat.',
         },
         {
@@ -2439,14 +2439,14 @@ export default {
         },
         {
           q: 'Een motorvervanging die vroeger als opex werd geboekt, wordt nu als capex geboekt. Wat doet dat met het onderhoudsbudget?',
-          options: ['Het budget lijkt kleiner terwijl er niets beter wordt', 'Het verlaagt het aantal storingen op de lijn', 'Het verhoogt de vervangingswaarde van de fabriek', 'Het laat de bottleneck sneller draaien'],
+          options: ['Het verlaagt het aantal storingen op de lijn', 'Het verhoogt de vervangingswaarde van de fabriek', 'Het laat de bottleneck sneller draaien', 'Het budget lijkt kleiner terwijl er niets beter wordt'],
           answer: 'Het budget lijkt kleiner terwijl er niets beter wordt',
           why: 'Capex wordt over de jaren afgeschreven, dus het onderhoudsbudget toont minder terwijl hetzelfde werk wordt gedaan. Check de boekingsregels voordat je fabrieken vergelijkt.',
         },
         {
           q: 'Om te besparen slaat een fabriek een jaar PM’s over. Wat volgt er meestal?',
-          options: ['Storingen komen volgend jaar, tegen een prijs boven de besparing', 'De onderhoudskosten blijven laag', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde daalt'],
-          answer: 'Storingen komen volgend jaar, tegen een prijs boven de besparing',
+          options: ['De onderhoudskosten blijven de komende jaren laag', 'Storingen komen volgend jaar, tegen meer dan de besparing', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde van de fabriek daalt'],
+          answer: 'Storingen komen volgend jaar, tegen meer dan de besparing',
           why: 'Geschrapte PM’s komen later terug als storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie.',
         },
       ],
