@@ -2439,22 +2439,105 @@ export default {
           why: 'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt.',
         },
       ],
+      parts: [
+        {
+        id: 'what',
+        title: 'Wat een variant is',
+        teach: [
+          'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt: een andere kleur, een grotere motor, een andere stekker voor Engeland. Klanten willen die keuze.\n\nAlle varianten op één lijn bouwen scheelt vloerruimte en investering tegenover een lijn per variant. Een mixed-model lijn gaat een stap verder: die bouwt de varianten in een gemengde volgorde, product voor product.',
+        ],
+        why: [
+          'Varianten delen de meeste onderdelen en stappen, dus op één lijn passen ze allemaal en bespaar je vloeroppervlak en investering. De prijs is dat elk verschil ergens op de lijn afgehandeld moet worden.',
+        ],
+        simpler: [
+          'Denk aan ijskramen met veel smaken. Alle smaken gebruiken dezelfde hoorntjes, scheppen en vriezers, dus kramen hoeven niet per smaak gebouwd te worden. Alleen de bak waaruit geschept wordt verschilt.',
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'ways',
+        title: 'Series, gemengd en omstellen',
+        teach: [
+          'Er zijn twee manieren om varianten te draaien. In series (batches): een tijd lang één variant, dan omschakelen naar de volgende. Of gemengd, zonder omschakelen, en dat kan alleen als de stations per variant geen andere onderdelen of instellingen nodig hebben.\n\nOmstellen is het wisselen tussen twee varianten: van het laatste goede product van de ene tot het eerste goede product van de volgende op volle snelheid. Onderdelen, gereedschap en instellingen wisselen valt er allemaal onder, en ondertussen maakt de lijn niks.',
+        ],
+        why: [
+          'Series beperken het wisselen maar laten producten wachten; mengen voorkomt wisselen maar vraagt stations die zich vanzelf aanpassen. Omstellen telt tot producten op volle snelheid goed draaien, niet tot de machine opnieuw start.',
+        ],
+        simpler: [
+          'Denk aan wasdag. Je kunt de witte was in series wassen en daarna de bonte, met korte omschakeling tussen de beurten, of alles mengen als geen kleur uitloopt. Omstellen kost tijd, mengen kost risico.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.variants.ways',
+            alt: 'In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten.',
+          },
+        ],
+        ask: ['r1', 'r0', 'c0'],
+      },
+        {
+        id: 'batch',
+        title: 'Seriegrootte',
+        teach: [
+          'De seriegrootte is het aantal producten van één variant tussen twee keer omstellen. Grote series kosten minder omsteltijd, maar ze bouwen voorraad op, en een klant die een andere variant wil, wacht langer.\n\nDie afweging staat centraal bij het plannen van een lijn: elke omstelling kost output en elke extra voorraad kost geld.',
+        ],
+        why: [
+          'Elke omstelling verspilt evenveel tijd, wat de serie ook is, dus grotere series spreiden die over meer producten. Grotere series leggen ook geld vast in voorraad en laten klanten van andere varianten wachten.',
+        ],
+        simpler: [
+          'Denk aan grootverpakkingen kopen bij groothandels. Minder ritten betekent minder tijd kwijt aan rijden en wachten, maar de kasten raken vol met jaarvoorraad en het geld ligt op de plank. Grote series ruilen tijd voor voorraad op dezelfde manier.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'cost',
+        title: 'Wat varianten kosten',
+        teach: [
+          'Varianten kosten meer dan omsteltijd. Meer verschillende onderdelen aan de lijn, meer kans dat er een verkeerde in gaat, meer werkinstructies, en stations met per variant ander werk, die je daardoor lastiger balanceert.\n\nVraag op een gemba walk drie dingen: hoeveel varianten lopen hier, hoe vaak stellen jullie om, en wat verandert er bij omstellen? Schermen met de volgende variant en bakken met kleurcodes vertellen je dat de lijn met veel varianten leeft.',
+        ],
+        why: [
+          'Elke extra variant voegt onderdeelnummers, instructies en stations met ander werk toe. Elk daarvan geeft extra kans op fouten en maakt balanceren lastiger, ook als omstellen goedkoop is.',
+        ],
+        simpler: [
+          'Denk aan restaurantmenu’s met veel gerechten. Meer gerechten betekent meer ingrediënten in voorraad, meer recepten om te onthouden en meer bestellingen die door elkaar raken. De extra keuze bevalt gasten, maar maakt het werk zwaarder.',
+        ],
+        ask: ['r5'],
+      },
+        {
+        id: 'coffee',
+        title: 'De kleurwissels',
+        pictures: [
+          {
+            id: 'eng.lines.variants.batches',
+            alt: 'Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over.',
+          },
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten, dus 80 minuten zonder output. De lijn maakt 340 machines in plaats van 420, ruim een vijfde minder.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'Wat operators zeggen: “Zes keer omgebouwd vandaag, daar gaat onze output.” Ombouwen is vloertaal voor omstellen naar een andere variant.',
       recall: [
         {
-          q: 'Een lijn heeft 480 minuten werktijd per dienst en maakt één product per minuut als hij draait. Hij stelt 3 keer om, elke keer 25 minuten. Hoeveel producten maakt hij die dienst?',
-          number: 405,
-          tolerance: 1,
-          unit: 'producten',
-          why: '3 × 25 = 75 minuten kwijt; 480 − 75 = 405 minuten draaien, dus 405 producten.',
+          q: 'Een lijn maakt één product per minuut en staat in totaal 75 minuten stil voor omstellen. Wat betekent dat voor de output van de dienst?',
+          options: [
+            'Die daalt met ongeveer 75 producten, want tijdens omstellen maakt de lijn niets',
+            'Die blijft gelijk, want de buffers vangen de omstelminuten op',
+            'Die stijgt, want de stations rusten uit',
+            'Die daalt door het aantal wissels, niet door de duur',
+          ],
+          answer: 'Die daalt met ongeveer 75 producten, want tijdens omstellen maakt de lijn niets',
+          why: 'Elke minuut omstellen is een minuut zonder output: bij een product per minuut zijn dat ongeveer 75 producten minder.',
         },
         {
           q: 'Waar begint en eindigt omstellen?',
           options: [
-            'Van de lijn stilzetten tot weer op start drukken',
-            'Alleen de tijd om gereedschap te wisselen',
+            'Van de lijn stilzetten tot weer op start drukken op het paneel',
+            'De tijd die het kost om het gereedschap te wisselen op de stilstaande lijn',
             'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid',
-            'Van het vrijgeven van de order tot de verzending',
+            'Van het vrijgeven van de order tot de verzending van het product',
           ],
           answer: 'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid',
           why: 'Proefproducten en bijstellen na het wisselen horen ook bij omstellen.',
@@ -2465,17 +2548,64 @@ export default {
             'Meer keer omstellen per week',
             'Minder tijd kwijt aan omstellen, maar meer voorraad',
             'Minder voorraad en minder keer omstellen',
-            'Elke variant is sneller leverbaar',
+            'Varianten zijn sneller leverbaar',
           ],
           answer: 'Minder tijd kwijt aan omstellen, maar meer voorraad',
           why: 'Minder wissels kosten minder tijd, maar elke variant wordt verder vooruit gebouwd.',
         },
         {
-          q: 'Een lijn heeft 420 minuten werktijd per dienst en stelt 4 keer om, elke keer 15 minuten. Welk deel van de werktijd gaat op aan omstellen, in procent?',
-          number: 14.3,
-          tolerance: 0.3,
-          unit: '%',
-          why: '4 × 15 = 60 minuten; 60 / 420 = 0,143, dus 14,3%.',
+          q: 'Omstellen kost 60 van de 420 minuten van een dienst, ongeveer 14%. Wat zegt dat getal over de lijn?',
+          options: [
+            'De lijn staat ongeveer een op de zeven minuten stil zonder output',
+            'De lijn draait na een wissel 14% sneller',
+            'Een product duurt 14% langer',
+            'De varianten verschillen 14% in minuten werkinhoud',
+          ],
+          answer: 'De lijn staat ongeveer een op de zeven minuten stil zonder output',
+          why: '14% is ongeveer een zevende: de lijn maakt dat deel van de dienst niets door het omstellen.',
+        },
+        {
+          q: 'Waarom bouw je alle varianten op één lijn in plaats van een lijn per variant?',
+          options: [
+            'Het scheelt vloeroppervlak en investering',
+            'Het maakt omstellen overbodig',
+            'Het verlaagt het aantal onderdelen aan de lijn',
+            'Het maakt de takt korter',
+          ],
+          answer: 'Het scheelt vloeroppervlak en investering',
+          why: 'Een gedeelde lijn bespaart vloeroppervlak en investering, maar elk verschil moet ergens op de lijn worden opgevangen.',
+        },
+        {
+          q: 'Je loopt langs de lijn en ziet schermen met de volgende variant en kleurgecodeerde bakken. Wat zegt dat?',
+          options: ['De lijn werkt met weinig varianten', 'De lijn leeft met veel varianten', 'De lijn draait series', 'De lijn heeft geen operators nodig'],
+          answer: 'De lijn leeft met veel varianten',
+          why: 'Schermen met de volgende variant en kleurgecodeerde bakken horen bij een lijn die veel varianten aankan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Variant', 'Een versie van hetzelfde product die in een paar onderdelen of stappen verschilt'],
+            ['Mixed-model lijn', 'Bouwt varianten in gemengde volgorde, product voor product'],
+            ['Omstellen', 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende'],
+            ['Seriegrootte', 'Aantal producten van één variant tussen twee keer omstellen'],
+          ],
+          why: 'Een variant is een versie, de mixed-model lijn bouwt ze gemengd, omstellen is de wissel en de seriegrootte bepaalt hoe vaak je wisselt.',
+        },
+        {
+          q: 'Wat hoort bij omstellen op een lijn? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'De orderverzending naar de klant',
+            'Gereedschap en onderdelen wisselen',
+            'Instellingen aanpassen na de wissel',
+            'Proefproducten draaien tot het eerste goede product',
+            'Het plannen van de varianten voor volgende week',
+          ],
+          answers: ['Gereedschap en onderdelen wisselen', 'Instellingen aanpassen na de wissel', 'Proefproducten draaien tot het eerste goede product'],
+          why: 'Omstellen loopt van het laatste goede product van de ene variant tot het eerste goede van de volgende: wisselen, bijstellen en proefproducten horen erbij.',
         },
       ],
       situation: {
@@ -2507,28 +2637,6 @@ export default {
           def: 'Het aantal producten van één variant tussen twee keer omstellen.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.variants.ways',
-          after: 1,
-          alt: 'In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten.',
-        },
-        {
-          id: 'eng.lines.variants.batches',
-          after: 'example',
-          alt: 'Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over.',
-        },
-      ],
-      teach: [
-        'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt: een andere kleur, een grotere motor, een andere stekker voor Engeland. Klanten willen die keuze.\n\nAlle varianten op één lijn bouwen scheelt vloerruimte en investering tegenover een lijn per variant. Een mixed-model lijn gaat een stap verder: die bouwt de varianten in een gemengde volgorde, product voor product.',
-        'Er zijn twee manieren om varianten te draaien. In series (batches): een tijd lang één variant, dan omschakelen naar de volgende. Of gemengd, zonder omschakelen, en dat kan alleen als de stations per variant geen andere onderdelen of instellingen nodig hebben.\n\nOmstellen is het wisselen tussen twee varianten: van het laatste goede product van de ene tot het eerste goede product van de volgende op volle snelheid. Onderdelen, gereedschap en instellingen wisselen valt er allemaal onder, en ondertussen maakt de lijn niks.',
-        'De seriegrootte is het aantal producten van één variant tussen twee keer omstellen. Grote series kosten minder omsteltijd, maar ze bouwen voorraad op, en een klant die een andere variant wil, wacht langer.\n\nDe module eng.flow gaat dieper op die afweging in; hier is genoeg om te weten dat elke keer omstellen output kost.',
-        'Varianten kosten meer dan omsteltijd. Meer verschillende onderdelen aan de lijn, meer kans dat er een verkeerde in gaat, meer werkinstructies, en stations met per variant ander werk, die je daardoor lastiger balanceert.\n\nVraag op een gemba walk drie dingen: hoeveel varianten lopen hier, hoe vaak stellen jullie om, en wat verandert er bij omstellen? Schermen met de volgende variant en bakken met kleurcodes vertellen je dat de lijn met veel varianten leeft.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten: 4 × 20 = 80 minuten zonder output. De lijn maakt 420 − 80 = 340 machines in plaats van 420, een verlies van 80 / 420 = 19%.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
-      },
     },
     {
       id: 'eng.lines.linechange',
@@ -2541,7 +2649,7 @@ export default {
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
           options: [
             'De nieuwe variant kiezen op het scherm',
-            'De vloer schoonmaken',
+            'Met de orderlijst naar de lijn lopen',
             'Bijstellen en proefproducten draaien tot het eerste goede product',
             'Nieuwe etiketten printen',
           ],
@@ -2549,25 +2657,97 @@ export default {
           why: 'Proberen en bijstellen is vaak zo’n helft van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
       ],
+      parts: [
+        {
+        id: 'recipe',
+        title: 'Het recept',
+        teach: [
+          'Omstellen op een geautomatiseerde lijn heeft een softwarehelft en een hardwarehelft. De softwarehelft is het recept: een opgeslagen set instellingen per variant in de PLC, de besturingscomputer van de machine. Snelheden, posities, robotprogramma’s en camerachecks zitten er allemaal in.\n\nDe operator kiest de variant en de machine laadt het recept. Een verkeerd recept is een klassieke fout, dus goede lijnen koppelen het recept aan de order, bijvoorbeeld door de barcode van de order te scannen.',
+        ],
+        why: [
+          'Een recept slaat alle instellingen per variant op, dus wisselen is een set laden in plaats van alles met de hand bijstellen. Het risico is het verkeerde recept laden, dus koppel het aan de order.',
+        ],
+        simpler: [
+          'Denk aan thermostaten met opgeslagen programma’s voor werkdagen en weekenden. Het gekozen programma zet alle temperaturen tegelijk, maar het verkeerde dagprogramma verwarmt lege kamers. De keuze aan de agenda koppelen voorkomt dat.',
+        ],
+        film: true,
+        ask: ['r1', 'r4'],
+      },
+        {
+        id: 'parts',
+        title: 'Formaatdelen',
+        teach: [
+          'De hardwarehelft zijn de formaatdelen. Een formaatdeel is een onderdeel dat per variant verschilt, zoals grijpervingers, geleiders, nesten in een mal of de sterwielen (star wheels) van een bottellijn. Elk deel wordt losgeschroefd, gewisseld en bijgesteld.\n\nGoede formaatdelen zijn per variant genummerd of met een kleur gemerkt, zitten op vaste paspennen (locating pins) zodat ze zonder bijstellen goed zitten, gebruiken snelspanners in plaats van bouten, en staan klaar op een kar naast de lijn.',
+        ],
+        why: [
+          'Onderdelen die per variant verschillen moeten gewisseld worden, en elke wissel geeft kans op fouten en bijstellen. Markering, vaste pennen en snelspanners maken de wissel snel en de positie meteen goed.',
+        ],
+        simpler: [
+          'Denk aan elektrische tandenborstels met verwisselbare opzetborstels. Elke borstel klikt op de juiste plek, heeft kleuren per gebruiker en hoeft niet bijgesteld te worden. Formaatdelen op lijnen horen zo te werken.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'smed',
+        title: 'SMED',
+        teach: [
+          'SMED, single-minute exchange of die, is de methode om omstellen onder de 10 minuten te krijgen (Shingo). Splits eerst intern werk, dat alleen kan als de lijn stilstaat, van extern werk, dat kan terwijl hij nog draait: de kar met formaatdelen halen, gereedschap klaarleggen, het materiaal voor de volgende order checken.\n\nHaal het externe werk uit de stilstand, maak intern werk waar het kan extern, en stroomlijn de rest. De module eng.flow leert de methode zelf.',
+        ],
+        why: [
+          'Werk dat gedaan wordt terwijl de lijn draait kost geen output, dus elke minuut die uit de stop naar buiten gaat is gewonnen. Dat doen vóór het stroomlijnen levert de grootste winst voor het minste geld.',
+        ],
+        simpler: [
+          'Denk aan toneelwisselingen tussen bedrijven van stukken. Het nieuwe decor wordt achter de coulissen gebouwd en de rekwisieten liggen klaar terwijl de acteurs nog spelen, zodat het doek alleen voor de eigenlijke wissel dicht blijft. SMED doet hetzelfde voor lijnen.',
+        ],
+        ask: ['r0', 'r2', 'c1'],
+      },
+        {
+        id: 'servo',
+        title: 'Servo-assen',
+        teach: [
+          'Automatisering kan formaatdelen helemaal overbodig maken. Een servo-as (servo axis), een as met een motor die naar een positie uit het recept rijdt, zet zelf een geleiderbreedte of een grijperslag.\n\nDat kost vooraf meer en loont als er vaak omgesteld wordt. Omstellen is dan een recept laden plus een check op het eerste product: een paar minuten in plaats van een uur.',
+        ],
+        why: [
+          'Een servo-as beweegt naar een opgeslagen positie, dus het recept vervangt het handmatig bijstellen van een formaatdeel. Het kost meer om te bouwen, dus het verdient zich terug waar vaak wordt omgesteld.',
+        ],
+        simpler: [
+          'Denk aan elektrische zit-sta-bureaus met geheugenknoppen. Op de knop drukken brengt het bureau naar de opgeslagen hoogte en niemand draait aan slingers. Bureaus die zelden van hoogte wisselen rechtvaardigen de motoren niet, gedeelde bureaus wel.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Omstellen op een verpakkingslijn duurt 50 minuten. Je filmt het en splitst het op: 15 minuten zoeken naar formaatdelen en gereedschap, 20 minuten 6 formaatdelen met bouten wisselen, en 15 minuten bijstellen en proefdozen draaien.\n\nStap 1: zoeken naar delen is extern werk. Zet de delen vóór de stop op een kar: 50 − 15 = 35 minuten.\n\nStap 2: paspennen en snelspanners brengen het wisselen terug van 20 naar 10 minuten, en omdat de delen nu in één keer goed zitten, zakt het bijstellen van 15 naar 5. Omstellen duurt nu 10 + 5 = 15 minuten.\n\nBij 2 keer omstellen per dienst wint de lijn 2 × 35 = 70 minuten draaitijd per dienst.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'Wat instellers zeggen: “Recept erin, formaatdelen erin, eerste doos goed, we draaien.” Zo hoort omstellen te gaan.',
       recall: [
         {
-          q: 'Omstellen duurt 40 minuten met de lijn stil. 12 van die minuten zijn extern werk, zoals onderdelen halen. Hoe lang duurt het als al het externe werk vóór de stop gebeurt, in minuten?',
-          number: 28,
-          tolerance: 0.5,
-          unit: 'min',
-          why: '40 − 12 = 28 minuten intern werk blijft over.',
+          q: 'Wat is het doel van SMED als je een gefilmde omstelling van een verpakkingslijn bekijkt?',
+          options: [
+            'Een kortere stop, door extern werk uit de stop te halen',
+            'Grotere series zodat er minder wordt omgesteld',
+            'Minder varianten op de lijn',
+            'Meer varianten op de lijn',
+          ],
+          answer: 'Een kortere stop, door extern werk uit de stop te halen',
+          why: 'SMED verkort de stop door werk dat bij een draaiende lijn kan, vooraf te doen.',
         },
         {
           q: 'Wat is een recept op een geautomatiseerde lijn?',
-          options: ['Een werkinstructie op papier', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst', 'De orderlijst van de dag'],
+          options: [
+            'Een werkinstructie op papier bij de machine',
+            'Een opgeslagen set machine-instellingen per variant',
+            'De stuklijst met de onderdelen van de variant',
+            'De orderlijst van de dag voor de lijn',
+          ],
           answer: 'Een opgeslagen set machine-instellingen per variant',
           why: 'De PLC laadt snelheden, posities, programma’s en checks voor de gekozen variant.',
         },
         {
           q: 'Welke van deze is extern werk?',
           options: [
-            'Een grijper losschroeven',
+            'Een formaatdeel losschroeven',
             'Een geleider bijstellen op de stilstaande lijn',
             'Proefproducten draaien',
             'De kar met formaatdelen vóór de stop naar de lijn brengen',
@@ -2585,6 +2765,52 @@ export default {
           ],
           answer: 'Ze zitten in één keer goed, dus minder bijstellen',
           why: 'Bijstellen is vaak het grootste deel van het omstellen; paspennen halen er het meeste van weg.',
+        },
+        {
+          q: 'Een verkeerd recept is een klassieke fout. Hoe voorkomen goede lijnen dat?',
+          options: [
+            'Door het recept aan de order te koppelen, bijvoorbeeld met het scannen van de orderbarcode',
+            'Door het recept op papier naast de machine te hangen',
+            'Door de operators het recept te laten onthouden',
+            'Door het recept pas na de proefproducten te kiezen',
+          ],
+          answer: 'Door het recept aan de order te koppelen, bijvoorbeeld met het scannen van de orderbarcode',
+          why: 'Als het recept aan de order hangt, kiest de machine vanzelf het goede en valt de menselijke keuze weg.',
+        },
+        {
+          q: 'Wanneer lonen servo-assen die een geleiderbreedte uit het recept instellen zich terug?',
+          options: [
+            'Als er vaak wordt omgesteld, ondanks de hogere kosten vooraf',
+            'Als er zelden wordt omgesteld',
+            'Als de formaatdelen toch al aan paspennen zitten',
+            'Als de lijn maar een variant draait',
+          ],
+          answer: 'Als er vaak wordt omgesteld, ondanks de hogere kosten vooraf',
+          why: 'Servo-assen kosten meer vooraf en lonen bij frequente omstellingen: dan is omstellen een recept laden plus een eerste-productcheck.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Recept', 'Opgeslagen set instellingen per variant in de PLC'],
+            ['Formaatdelen', 'Delen die per variant verschillen, zoals grijpervingers'],
+            ['Intern werk', 'Kan alleen met de lijn stil'],
+            ['Extern werk', 'Kan terwijl de lijn nog draait'],
+          ],
+          why: 'Het recept is de softwarekant, de formaatdelen de hardwarekant, en SMED draait om intern en extern werk.',
+        },
+        {
+          q: 'Zet de stappen van SMED in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Scheid intern werk van extern werk',
+            'Haal het externe werk uit de stop',
+            'Maak intern werk waar mogelijk extern',
+            'Stroomlijn wat overblijft',
+          ],
+          why: 'Eerst scheiden, dan extern werk naar buiten, dan intern werk extern maken waar het kan, en pas daarna stroomlijnen.',
         },
       ],
       situation: {
@@ -2620,16 +2846,6 @@ export default {
           def: 'Omstelwerk dat kan terwijl de lijn nog draait.',
         },
       ],
-      teach: [
-        'Omstellen op een geautomatiseerde lijn heeft een softwarehelft en een hardwarehelft. De softwarehelft is het recept: een opgeslagen set instellingen per variant in de PLC, de besturingscomputer van de machine. Snelheden, posities, robotprogramma’s en camerachecks zitten er allemaal in.\n\nDe operator kiest de variant en de machine laadt het recept. Een verkeerd recept is een klassieke fout, dus goede lijnen koppelen het recept aan de order, bijvoorbeeld door de barcode van de order te scannen.',
-        'De hardwarehelft zijn de formaatdelen. Een formaatdeel is een onderdeel dat per variant verschilt, zoals grijpervingers, geleiders, nesten in een mal of de sterwielen (star wheels) van een bottellijn. Elk deel wordt losgeschroefd, gewisseld en bijgesteld.\n\nGoede formaatdelen zijn per variant genummerd of met een kleur gemerkt, zitten op vaste paspennen (locating pins) zodat ze zonder bijstellen goed zitten, gebruiken snelspanners in plaats van bouten, en staan klaar op een kar naast de lijn.',
-        'SMED, single-minute exchange of die, is de methode om omstellen onder de 10 minuten te krijgen (Shingo). Splits eerst intern werk, dat alleen kan als de lijn stilstaat, van extern werk, dat kan terwijl hij nog draait: de kar met formaatdelen halen, gereedschap klaarleggen, het materiaal voor de volgende order checken.\n\nHaal het externe werk uit de stilstand, maak intern werk waar het kan extern, en stroomlijn de rest. De module eng.flow leert de methode zelf.',
-        'Automatisering kan formaatdelen helemaal overbodig maken. Een servo-as (servo axis), een as met een motor die naar een positie uit het recept rijdt, zet zelf een geleiderbreedte of een grijperslag.\n\nDat kost vooraf meer en loont als er vaak omgesteld wordt. Omstellen is dan een recept laden plus een check op het eerste product: een paar minuten in plaats van een uur.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Omstellen op een verpakkingslijn duurt 50 minuten. Je filmt het en splitst het op: 15 minuten zoeken naar formaatdelen en gereedschap, 20 minuten 6 formaatdelen met bouten wisselen, en 15 minuten bijstellen en proefdozen draaien.\n\nStap 1: zoeken naar delen is extern werk. Zet de delen vóór de stop op een kar: 50 − 15 = 35 minuten.\n\nStap 2: paspennen en snelspanners brengen het wisselen terug van 20 naar 10 minuten, en omdat de delen nu in één keer goed zitten, zakt het bijstellen van 15 naar 5. Omstellen duurt nu 10 + 5 = 15 minuten.\n\nBij 2 keer omstellen per dienst wint de lijn 2 × 35 = 70 minuten draaitijd per dienst.',
-      },
     },
     {
       id: 'eng.lines.mixed',
@@ -2650,33 +2866,116 @@ export default {
           why: 'Gemiddeld is het 60 seconden, maar twee B’s achter elkaar zetten de operator 20 seconden achter, zonder A ertussen om dat terug te winnen.',
         },
       ],
+      parts: [
+        {
+        id: 'what',
+        title: 'Varianten op één takt',
+        teach: [
+          'Een mixed-model lijn bouwt meerdere varianten, versies van het product zoals een warmtepomp met of zonder extra module, op één lijn in een gemengde volgorde.\n\nElke variant heeft per station een andere werkinhoud: de seconden werk die dat station aan dat product heeft. De lijn draait op één takt, dus sommige cycli lopen uit en andere houden tijd over.',
+        ],
+        why: [
+          'Varianten verschillen in het werk dat ze per station vragen, maar de lijn beweegt voor alle in hetzelfde tempo. Sommige cycli lopen dus over de takt en andere houden tijd over.',
+        ],
+        simpler: [
+          'Denk aan lunchbalies waar gewone en rijk belegde broodjes in hetzelfde tempo bediend worden. Gewone broodjes laten tijd over, rijk belegde lopen uit, en de rij toont het verschil.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'balance',
+        title: 'Balanceren op het gemiddelde',
+        teach: [
+          'Balanceren is het werk zo over de stations verdelen dat elk ongeveer evenveel heeft, net onder de takt. Op een gemengde lijn balanceer je op het gewogen gemiddelde, waarin elke variant meetelt naar zijn aandeel in de mix. Dat is niet genoeg: kijk per station ook naar de zwaarste variant.\n\nZit die ver boven de takt, dan schuift de operator op een getakte lijn het stuk lijn van het volgende station in. Een oplossing: variantwerk naar een voormontage, een zijstation dat een module bouwt die in één keer erin gaat.',
+        ],
+        why: [
+          'Het gewogen gemiddelde zegt of het station op papier past, maar de operator maakt elke cyclus afzonderlijk mee. Een zware variant kan boven de takt komen terwijl het gemiddelde past.',
+        ],
+        simpler: [
+          'Denk aan wandelingen met gemiddeld tempo dat prima lijkt. De vlakke stukken gaan snel, maar steile klimmen kunnen je toch te laat bij de berghut brengen. Het gemiddelde verbergt de stukken die pijn doen.',
+        ],
+        ask: ['r0', 'r1', 'c1'],
+      },
+        {
+        id: 'sums',
+        title: 'Rekenen per cyclus',
+        teach: [
+          'Reken per cyclus. Een variant die 40 seconden boven de takt zit, zet de operator 40 seconden achter; een die 20 seconden onder de takt zit, geeft er 20 terug. Twee zware achter elkaar zetten je 80 seconden achter, en dan heb je vier lichte nodig om bij te komen.\n\nDaarom telt de volgorde net zo zwaar als de mix. Een vliegende kracht, een extra operator die bijspringt waar een zware cyclus uitloopt, vangt de pieken op.',
+        ],
+        why: [
+          'Tijd boven de takt telt op en tijd eronder verdient terug, dus zware cycli achter elkaar graven een kuil die lichte langzaam vullen. Een floater vult de kuil direct.',
+        ],
+        simpler: [
+          'Denk aan spaarrekeningen met opnames en stortingen. Grote opnames kort na elkaar legen de rekening sneller dan kleine stortingen kunnen aanvullen, dus er is hulp van buiten nodig. Floaters vormen die storting van buiten.',
+        ],
+        ask: ['r5'],
+      },
+        {
+        id: 'rules',
+        title: 'Volgorderegels',
+        teach: [
+          'Een volgorderegel spreidt zware varianten: “nooit twee B’s achter elkaar” of “hooguit 1 op 3 met optie X”. De planner maakt de volgorde met die regels, zodat de lijn elk uur een voorspelbare mix ziet.\n\nHier botsen engineers en planners: planning wil dezelfde varianten achter elkaar bouwen, voor materiaal of testen, de lijn wil ze gespreid. Een veranderde klantmix kan een mooi gebalanceerde lijn veranderen in een lijn die altijd achterloopt.',
+        ],
+        why: [
+          'Een regel die zware varianten spreidt geeft de operator lichte cycli om bij te komen. Planning en lijn willen vaak andere volgordes, dus de regel is waar ze elkaar ontmoeten.',
+        ],
+        simpler: [
+          'Denk aan tafelschikkingen bij bruiloften. Gasten die moeilijk samen kunnen zitten worden over de tafels verdeeld, zodat geen tafel alle lastige gesprekken krijgt. Volgorderegels verspreiden zware varianten op dezelfde manier over de dag.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'supply',
+        title: 'Aanvoer van onderdelen',
+        teach: [
+          'Meer varianten betekent ook meer onderdelen aan de lijn. Met tien varianten van één onderdeel is er geen plek voor tien bakken, dus werken lijnen met kits (een bak met precies de onderdelen voor één product) of met aanvoer in volgorde (sequenced supply): onderdelen komen in dezelfde volgorde als de producten op de lijn.\n\nOp de vloer zie je bij elk station een scherm met de volgende variant. De scherpe vraag: “gebalanceerd bij welke mix?”',
+        ],
+        why: [
+          'Een lijn kan geen bakken voor elke variant van elk onderdeel vasthouden, dus onderdelen moeten in bouwvolgorde aankomen. Kits en aanvoer in volgorde brengen alleen wat het volgende product nodig heeft.',
+        ],
+        simpler: [
+          'Denk aan maaltijdboxen. Ze bevatten precies wat het gerecht nodig heeft, niets meer, dus het aanrecht blijft leeg, hoeveel recepten je ook afwisselt. Kits aan lijnen werken op dezelfde manier.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een lijn voor warmtepompen (een warmtepomp verwarmt een huis met warmte uit de buitenlucht) heeft een takt van 120 seconden. Op station 5 kost variant S 100 seconden, M 120 en L 160. De mix is 50% S, 30% M en 20% L.\n\nHet gewogen gemiddelde is 0,5 × 100 + 0,3 × 120 + 0,2 × 160 = 118 seconden, dus op papier past het. In de praktijk roept de operator een paar keer per dienst om hulp, meestal als planning de L’s in groepjes vrijgeeft.',
+          ask: 'Wat zou jij nu doen?',
+          reveal: 'Het gemiddelde past, maar L zit 40 seconden boven de takt. Twee L’s achter elkaar zetten de operator 80 seconden achter, en één S haalt dat niet in: die geeft maar 20 terug.\n\nEerst een volgorderegel: na elke L minstens twee S’en, die samen 40 seconden terugwinnen. Vraag daarna aan planning waarom ze L in groepjes vrijgeven; misschien zit er een materiaal- of testreden achter. Op langere termijn: haal een deel van het L-werk naar een voormontage, zodat L dichter bij de takt komt.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Gemiddeld klopt de balans prima. Het zijn die L’s achter elkaar die ons de kop kosten.” Achter elkaar betekent: twee zware varianten direct na elkaar.',
       recall: [
         {
-          q: 'Op één station kost model A 48 seconden werk per product en model B 75 seconden. De mix is 70% A en 30% B. Wat is de gewogen gemiddelde werkinhoud per product op dat station, in seconden?',
-          number: 56.1,
-          tolerance: 0.3,
-          unit: 's',
-          why: '0,7 × 48 + 0,3 × 75 = 33,6 + 22,5 = 56,1 seconden.',
+          q: 'Op een station kost model A weinig werk en model B veel, en de mix is vooral A. Waar ligt het gewogen gemiddelde van de werkinhoud?',
+          why: 'Het gewogen gemiddelde laat elk model meetellen naar zijn aandeel in de mix, dus het ligt tussen de twee en dichter bij het grootste aandeel.',
+          options: [
+            'Tussen de twee, dichter bij A omdat A het grootste deel van de mix is',
+            'Bij B, want het zwaarste model beslist',
+            'In het midden van de twee, omdat er twee modellen zijn',
+            'Boven B, want de modellen tellen op',
+          ],
+          answer: 'Tussen de twee, dichter bij A omdat A het grootste deel van de mix is',
         },
         {
           q: 'Waarom is balanceren van een mixed-model lijn op alleen het gewogen gemiddelde niet genoeg?',
           options: [
-            'Het gemiddelde verandert elke dag',
-            'Het gemiddelde vergeet de operator',
+            'Het gemiddelde verandert met de dag van de week',
+            'Het gemiddelde vergeet de operator bij het station',
             'Een zware variant kan op een station nog steeds boven de takt zitten',
-            'Het gemiddelde is altijd te hoog',
+            'Het gemiddelde ligt te hoog voor de lijn',
           ],
           answer: 'Een zware variant kan op een station nog steeds boven de takt zitten',
           why: 'De operator moet elke cyclus afhandelen zoals hij komt, niet het gemiddelde.',
         },
         {
-          q: 'Wat beschermt een volgorderegel als “hooguit 1 op 3 met optie X”?',
+          q: 'Welk probleem helpt een volgorderegel als “hooguit 1 op 3 met optie X” voorkomen bij de stations?',
           options: [
             'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
-            'Hij vermindert het aantal varianten',
-            'Hij maakt de takt korter',
-            'Hij maakt balanceren overbodig',
+            'Hij vermindert het aantal varianten op de lijn',
+            'Hij maakt de takt korter voor de stations',
+            'Hij maakt het balanceren van het werk overbodig',
           ],
           answer: 'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
           why: 'Lichte cycli na een zware geven de operator tijd om bij te komen.',
@@ -2684,13 +2983,65 @@ export default {
         {
           q: 'Een lijn bouwt tien varianten van één onderdeel. Hoe worden die onderdelen meestal aangevoerd?',
           options: [
-            'Alle tien in grote bakken aan de lijn',
-            'Op aanvraag uit een centraal magazijn',
+            'Tien grote bakken aan de lijn, een per variant',
+            'Op aanvraag van de variant uit een centraal magazijn',
             'De operator loopt zelf naar het magazijn',
             'In kits of in dezelfde volgorde als de producten',
           ],
           answer: 'In kits of in dezelfde volgorde als de producten',
           why: 'Er is geen plek voor alle varianten aan de lijn, dus de aanvoer volgt de bouwvolgorde.',
+        },
+        {
+          q: 'Een mixed-model lijn werkt op één takt, terwijl de varianten verschillen in werkinhoud. Wat volgt daaruit?',
+          options: [
+            'De cycli duren even lang op het station',
+            'Sommige cycli lopen over de takt en andere houden tijd over',
+            'De takt verandert met de variant op de lijn',
+            'Het gemiddelde bepaalt de werkinhoud van de cyclus',
+          ],
+          answer: 'Sommige cycli lopen over de takt en andere houden tijd over',
+          why: 'Een vaste takt met verschillende werkinhoud laat sommige cycli uitlopen en andere ruim zijn.',
+        },
+        {
+          q: 'Twee zware varianten komen achter elkaar en zetten de operator ver achter. Wat vangt zulke pieken op?',
+          options: [
+            'Een extra operator die bijspringt waar een zware cyclus uitloopt',
+            'Een kortere takt voor de lijn en de stations',
+            'Meer varianten in de mix van de lijn',
+            'Een scherm met de volgende variant bij het station',
+          ],
+          answer: 'Een extra operator die bijspringt waar een zware cyclus uitloopt',
+          why: 'Een floater springt bij waar een zware cyclus uitloopt en vangt zo de pieken op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Gewogen gemiddelde', 'Elke variant telt mee naar zijn aandeel in de mix'],
+            ['Floater', 'Extra operator die bijspringt bij zware cycli'],
+            ['Volgorderegel', 'Spreidt zware varianten, zoals nooit twee B’s achter elkaar'],
+            ['Kit', 'Bak met precies de onderdelen voor een product'],
+          ],
+          why: 'Het gewogen gemiddelde telt de mix, de floater vangt pieken, de volgorderegel spreidt zwaar werk en de kit brengt alleen wat nodig is.',
+        },
+        {
+          q: 'Welke uitspraken over balanceren van een mixed-model lijn kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Het gewogen gemiddelde zegt op zich genoeg over of de lijn het bijhoudt',
+            'Varianten tellen mee naar hun aandeel in het gewogen gemiddelde',
+            'De langste variant kan op een station nog boven de takt uitkomen',
+            'Een goed gemiddelde maakt de volgorde van producten onbelangrijk',
+            'Variantwerk naar een sub-assembly verplaatsen brengt een zware variant dichter bij de takt',
+          ],
+          answers: [
+            'Varianten tellen mee naar hun aandeel in het gewogen gemiddelde',
+            'De langste variant kan op een station nog boven de takt uitkomen',
+            'Variantwerk naar een sub-assembly verplaatsen brengt een zware variant dichter bij de takt',
+          ],
+          why: 'Het gemiddelde laat zien of het past op papier, maar de langste variant en de volgorde bepalen of het station het echt bijhoudt; een sub-assembly helpt.',
         },
       ],
       situation: {
@@ -2726,19 +3077,6 @@ export default {
           def: 'Onderdelen die in dezelfde volgorde aankomen als de producten op de lijn.',
         },
       ],
-      teach: [
-        'Een mixed-model lijn bouwt meerdere varianten, versies van het product zoals een warmtepomp met of zonder extra module, op één lijn in een gemengde volgorde.\n\nElke variant heeft per station een andere werkinhoud: de seconden werk die dat station aan dat product heeft. De lijn draait op één takt, dus sommige cycli lopen uit en andere houden tijd over.',
-        'Balanceren is het werk zo over de stations verdelen dat elk ongeveer evenveel heeft, net onder de takt. Op een gemengde lijn balanceer je op het gewogen gemiddelde, waarin elke variant meetelt naar zijn aandeel in de mix. Dat is niet genoeg: kijk per station ook naar de zwaarste variant.\n\nZit die ver boven de takt, dan schuift de operator op een getakte lijn het stuk lijn van het volgende station in. Een oplossing: variantwerk naar een voormontage, een zijstation dat een module bouwt die in één keer erin gaat.',
-        'Reken per cyclus. Een variant die 40 seconden boven de takt zit, zet de operator 40 seconden achter; een die 20 seconden onder de takt zit, geeft er 20 terug. Twee zware achter elkaar zetten je 80 seconden achter, en dan heb je vier lichte nodig om bij te komen.\n\nDaarom telt de volgorde net zo zwaar als de mix. Een vliegende kracht, een extra operator die bijspringt waar een zware cyclus uitloopt, vangt de pieken op.',
-        'Een volgorderegel spreidt zware varianten: “nooit twee B’s achter elkaar” of “hooguit 1 op 3 met optie X”. De planner maakt de volgorde met die regels, zodat de lijn elk uur een voorspelbare mix ziet.\n\nHier botsen engineers en planners: planning wil dezelfde varianten achter elkaar bouwen, voor materiaal of testen, de lijn wil ze gespreid. Een veranderde klantmix kan een mooi gebalanceerde lijn veranderen in een lijn die altijd achterloopt.',
-        'Meer varianten betekent ook meer onderdelen aan de lijn. Met tien varianten van één onderdeel is er geen plek voor tien bakken, dus werken lijnen met kits (een bak met precies de onderdelen voor één product) of met aanvoer in volgorde (sequenced supply): onderdelen komen in dezelfde volgorde als de producten op de lijn.\n\nOp de vloer zie je bij elk station een scherm met de volgende variant. De scherpe vraag: “gebalanceerd bij welke mix?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn voor warmtepompen (een warmtepomp verwarmt een huis met warmte uit de buitenlucht) heeft een takt van 120 seconden. Op station 5 kost variant S 100 seconden, M 120 en L 160. De mix is 50% S, 30% M en 20% L.\n\nHet gewogen gemiddelde is 0,5 × 100 + 0,3 × 120 + 0,2 × 160 = 118 seconden, dus op papier past het. In de praktijk roept de operator een paar keer per dienst om hulp, meestal als planning de L’s in groepjes vrijgeeft.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Het gemiddelde past, maar L zit 40 seconden boven de takt. Twee L’s achter elkaar zetten de operator 80 seconden achter, en één S haalt dat niet in: die geeft maar 20 terug.\n\nEerst een volgorderegel: na elke L minstens twee S’en, die samen 40 seconden terugwinnen. Vraag daarna aan planning waarom ze L in groepjes vrijgeven; misschien zit er een materiaal- of testreden achter. Op langere termijn: haal een deel van het L-werk naar een voormontage, zodat L dichter bij de takt komt.',
-      },
     },
     {
       id: 'eng.lines.sequencing',
@@ -2749,38 +3087,178 @@ export default {
       pre: [
         {
           q: 'Een fabriek bouwt per dag 200 van variant A en 100 van variant B op één lijn. Welke bouwvolgorde is het meest egaal?',
-          options: ['’s Ochtends alle A, ’s middags alle B', 'Eerst B, dan A', 'A, A, B, de hele dag herhaald', 'Elke dag een nieuwe willekeurige volgorde'],
+          options: [
+            'In de ochtend de A’s, in de middag de B’s',
+            'Eerst B, dan A',
+            'A, A, B, de hele dag herhaald',
+            'Dagelijks een nieuwe willekeurige volgorde',
+          ],
           answer: 'A, A, B, de hele dag herhaald',
           why: 'Een klein, herhalend patroon spreidt beide varianten gelijkmatig over de dag.',
         },
       ],
+      parts: [
+        {
+        id: 'level',
+        title: 'Wat heijunka is',
+        teach: [
+          'Heijunka is egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon, in plaats van in grote blokken per variant. Het hoort bij het fundament van het Toyota Production System.\n\nDe winst: stations krijgen een rustige mix van zwaar en licht werk, voormontage en leveranciers zien een gelijkmatige vraag, en de voorraad van elke eindvariant blijft klein. De prijs: veel meer wissels tussen varianten, dus heijunka werkt alleen als wisselen weinig of geen omsteltijd kost.',
+        ],
+        why: [
+          'Bouwen in blokken stapelt voorraad op en laat zwaar werk in één keer komen. Een klein herhalend patroon geeft elk station en elke leverancier een gelijkmatig ritme, tegen de prijs van veel meer wissels.',
+        ],
+        simpler: [
+          'Denk aan playlists voor feesten. Hele albums rustige nummers gevolgd door albums snelle nummers maken de dansvloer leeg en putten daarna iedereen uit. Afwisselen met korte stukken van elk houdt de avond gelijkmatig.',
+        ],
+        film: true,
+        ask: ['r2', 'r5'],
+      },
+        {
+        id: 'pattern',
+        title: 'Het patroon vinden',
+        teach: [
+          'Het patroon maken is rekenwerk. Een dagvraag van 240 A, 120 B en 60 C is een verhouding van 4 : 2 : 1, een patroon van 7 producten zoals A B A C A B A, 60 keer per dag herhaald.\n\nEen heijunka box is een bord met een vakje per tijdsblok; kanbankaarten in de vakjes, die elk een kleine portie werk vrijgeven, leggen het patroon vast. Op een lijn met een volgordesysteem maakt software de volgorde uit het patroon plus stationsregels zoals “nooit twee zware achter elkaar”.',
+        ],
+        why: [
+          'De verhouding van de dagvraag, teruggebracht tot de kleinste hele getallen, geeft het kortste patroon dat de mix klopt houdt. Het bord of de software herhaalt dat, met stationsregels waar nodig.',
+        ],
+        simpler: [
+          'Denk aan drummers die tijdens nummers korte maten herhalen. Niemand telt honderden tellen: de maat is het kleinste patroon met de juiste mix van harde en zachte tellen, en herhalen geeft de groove.',
+        ],
+        ask: ['r0', 'r3', 'c0'],
+      },
+        {
+        id: 'frozen',
+        title: 'De bevroren volgorde',
+        teach: [
+          'Ligt de volgorde vast, dan kunnen leveranciers erin leveren. Dat vraagt een bevroren volgorde: het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert, vaak een aantal uren dat met de leveranciers is afgesproken. Een spoedorder die in dat venster wordt geduwd, breekt de aanvoer in volgorde en geeft ontbrekende onderdelen.\n\nEgaliseren heeft grenzen. Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij, groeperen fabrieken varianten in kleine blokken in plaats van elk product te mengen.',
+        ],
+        why: [
+          'Leveranciers kunnen alleen in volgorde leveren als de volgorde tijdig ophoudt te veranderen. Een spoedorder binnen dat venster breekt de keten van leveringen die al lopen.',
+        ],
+        simpler: [
+          'Denk aan setlists die aan de lichtploeg worden gegeven. Die kan de effecten per nummer alleen voorbereiden als de lijst voor de show niet meer verandert. Nummers die tijdens de show worden toegevoegd overvallen de ploeg.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'flex',
+        title: 'Flexibele automatisering',
+        teach: [
+          'Flexibele automatisering is automatisering die elke variant aankan zonder om te stellen: servo-assen die het recept volgen, grijpers die op alle varianten passen, camera’s die het onderdeel zelf vinden. Het kost vooraf meer, en het maakt een volledig gemengde volgorde mogelijk.\n\nVragen die een operations manager serieus neemt: “Kan elk station elke variant in elke volgorde bouwen, en wat kost dat?”, “Hoe lang is de bevroren volgorde, en hoe vaak wordt hij gebroken?” en “Is het weekplan geëgaliseerd, of in blokken gebouwd?”',
+        ],
+        why: [
+          'Als elk station elke variant kan bouwen zonder iets te veranderen, kost een wissel niets en wordt het gemengde patroon mogelijk. Die flexibiliteit moet vooraf betaald worden.',
+        ],
+        simpler: [
+          'Denk aan multitools met tang, mes en schroevendraaier. Je wisselt tussen klussen door andere onderdelen uit te klappen, zonder iets te halen of bij te stellen. Flexibele automatisering geeft stations zulke snelle wissels.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een lijn last frames voor e-bikes in één dienst van 420 minuten. Dagvraag: 180 van A, 120 van B en 60 van C, samen 360, dus de takt is 25.200 / 360 = 70 seconden. Op het lasstation kost A 60 seconden, B 70 en C 100. Het gewogen gemiddelde is precies 70 seconden. Nu bouwt planning ’s ochtends A, dan B, en aan het eind van de dag alle C-frames, en de lasser maakt elke dag overuren.\n\nStap 1: de verhouding is 180 : 120 : 60 = 3 : 2 : 1, een patroon van 6 frames.',
+          ask: 'Welk patroon stel je voor, en waarom houden de overuren daarmee op?',
+          reveal: 'Patroon A B A C A B, 60 keer herhaald. Elke ronde bevat 3 × 60 + 2 × 70 + 100 = 420 seconden laswerk, precies 6 × 70, dus elke ronde eindigt in balans. C loopt 30 seconden uit, en de drie A-frames vóór de volgende C winnen er elk 10 terug.\n\nIn een blok van 60 C-frames raakt de lasser 60 × 30 = 1.800 seconden, 30 minuten, achter: de dagelijkse overuren. Het patroon werkt alleen als wisselen tussen A, B en C geen omsteltijd kost, dus check dat eerst.',
+        },
+        ask: ['r4', 'c1'],
+      },
+      ],
       said: 'Wat planners zeggen: “We bevriezen de volgorde vier uur vooruit; daarna komt niemand er meer aan.” Bevriezen betekent: de volgorde verandert niet meer, zodat leveranciers erin kunnen leveren.',
       recall: [
         {
-          q: 'De dagvraag is 200 van A, 100 van B en 100 van C. Hoeveel producten lang is het kleinste herhalende patroon met deze mix?',
-          number: 4,
-          tolerance: 0.5,
-          unit: 'producten',
-          why: 'De verhouding is 2 : 1 : 1, dus een patroon van 4, zoals A B A C.',
+          q: 'De dagvraag is 200 van A, 100 van B en 100 van C. Wat houdt het kleinste herhalende patroon vast?',
+          options: [
+            'De productie van A in de ochtend',
+            'De verhouding van de mix, in een kort patroon zoals A B A C',
+            'De takt van het station afzonderlijk',
+            'Evenveel van A, B en C',
+          ],
+          answer: 'De verhouding van de mix, in een kort patroon zoals A B A C',
+          why: 'De verhouding is 2 : 1 : 1, dus een kort patroon zoals A B A C houdt de mix vast en wordt de hele dag herhaald.',
         },
         {
-          q: 'Wat beschermt een bevroren volgorde?',
-          options: ['De takt', 'Aanvoer in volgorde: leveranciers die in bouwvolgorde leveren', 'De robotprogramma’s', 'De kwaliteitschecks'],
+          q: 'Welk deel van het proces beschermt een bevroren volgorde vóór de lijn?',
+          options: [
+            'De takt van de lijn in de volgorde van de stations',
+            'Aanvoer in volgorde: leveranciers die in bouwvolgorde leveren',
+            'De robotprogramma’s van de stations',
+            'De kwaliteitschecks bij de lijn',
+          ],
           answer: 'Aanvoer in volgorde: leveranciers die in bouwvolgorde leveren',
           why: 'De onderdelen zijn al in die volgorde onderweg; de volgorde wijzigen geeft ontbrekende onderdelen.',
         },
         {
-          q: 'Wat is de prijs van heijunka?',
-          options: ['Meer voorraad eindproduct', 'Grotere series', 'Een langere takt', 'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn'],
+          q: 'Welke prijs betaalt een fabriek voor heijunka als varianten in een klein patroon worden gemengd?',
+          options: [
+            'Meer voorraad eindproduct van de varianten in het magazijn',
+            'Grotere series van de varianten op de lijn',
+            'Een langere takt voor de stations van de lijn',
+            'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn',
+          ],
           answer: 'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn',
           why: 'Een klein gemengd patroon wisselt bijna bij elk product van variant.',
         },
         {
-          q: 'Op een station loopt een zware variant 30 seconden boven de takt uit en houdt een lichte 10 seconden over. Hoeveel lichte producten moeten er na elke zware komen om de tijd terug te winnen?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'producten',
-          why: '30 / 10 = 3 lichte producten.',
+          q: 'Op een station loopt een zware variant boven de takt uit en houdt een lichte tijd over. Wat volgt daaruit voor de volgorde?',
+          options: [
+            'Na elke zware moeten genoeg lichte volgen om de tijd terug te winnen',
+            'Zware varianten komen het best achter elkaar',
+            'Lichte varianten horen in het eerste deel van de dag',
+            'De volgorde maakt dan niets meer uit',
+          ],
+          answer: 'Na elke zware moeten genoeg lichte volgen om de tijd terug te winnen',
+          why: 'Een zware cyclus geeft tijd weg die lichte cycli terugverdienen, dus er moeten genoeg lichte op volgen.',
+        },
+        {
+          q: 'Welke volgorde maakt flexibele automatisering mogelijk op een lijn met veel varianten?',
+          options: [
+            'Een volledig gemengde volgorde zonder omstellen',
+            'Grotere series per variant',
+            'Een langere bevroren volgorde',
+            'Minder varianten in de mix',
+          ],
+          answer: 'Een volledig gemengde volgorde zonder omstellen',
+          why: 'Als elk station elke variant zonder omstellen aankan, kan de volgorde volledig gemengd zijn.',
+        },
+        {
+          q: 'Welke winst levert heijunka bij de stations en bij de leveranciers van de lijn?',
+          options: [
+            'Meer voorraad eindproduct per variant',
+            'Een gelijkmatige mix van zwaar en licht werk bij de stations',
+            'Een langere takt voor de stations',
+            'Grotere series van de varianten',
+          ],
+          answer: 'Een gelijkmatige mix van zwaar en licht werk bij de stations',
+          why: 'Stations zien een steady mix van zwaar en licht werk en leveranciers gelijkmatige vraag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Heijunka', 'Mix en volume gelijkmatig spreiden in een klein herhalend patroon'],
+            ['Heijunka-box', 'Bord met een vak per tijdsinterval en kanbankaarten'],
+            ['Bevroren volgorde', 'Stuk voor de lijn waarin de bouwvolgorde niet meer verandert'],
+            ['Flexibele automatisering', 'Bouwt elke variant zonder omstellen'],
+          ],
+          why: 'Heijunka is het principe, de box het hulpmiddel, de bevroren volgorde beschermt de aanvoer en flexibele automatisering maakt het mogelijk.',
+        },
+        {
+          q: 'Welke winsten levert heijunka voor de stations en leveranciers van een lijn? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Minder wissels tussen varianten',
+            'Een gelijkmatige mix van zwaar en licht werk bij de stations',
+            'Gelijkmatige vraag voor sub-assembly en leveranciers',
+            'Grotere series per variant',
+            'Kleine voorraden eindproduct per variant',
+          ],
+          answers: [
+            'Een gelijkmatige mix van zwaar en licht werk bij de stations',
+            'Gelijkmatige vraag voor sub-assembly en leveranciers',
+            'Kleine voorraden eindproduct per variant',
+          ],
+          why: 'Heijunka geeft gelijkmatigheid en weinig voorraad; de prijs is juist meer wissels, niet minder.',
         },
       ],
       situation: {
@@ -2812,18 +3290,6 @@ export default {
           def: 'Automatisering die elke variant aankan zonder om te stellen.',
         },
       ],
-      teach: [
-        'Heijunka is egaliseren: mix en volume gelijkmatig over de dag bouwen in een klein, herhalend patroon, in plaats van in grote blokken per variant. Het hoort bij het fundament van het Toyota Production System.\n\nDe winst: stations krijgen een rustige mix van zwaar en licht werk, voormontage en leveranciers zien een gelijkmatige vraag, en de voorraad van elke eindvariant blijft klein. De prijs: veel meer wissels tussen varianten, dus heijunka werkt alleen als wisselen weinig of geen omsteltijd kost.',
-        'Het patroon maken is rekenwerk. Een dagvraag van 240 A, 120 B en 60 C is een verhouding van 4 : 2 : 1, een patroon van 7 producten zoals A B A C A B A, 60 keer per dag herhaald.\n\nEen heijunka box is een bord met een vakje per tijdsblok; kanbankaarten in de vakjes, die elk een kleine portie werk vrijgeven, leggen het patroon vast. Op een lijn met een volgordesysteem maakt software de volgorde uit het patroon plus stationsregels zoals “nooit twee zware achter elkaar”.',
-        'Ligt de volgorde vast, dan kunnen leveranciers erin leveren. Dat vraagt een bevroren volgorde: het laatste stuk vóór de lijn waarin de bouwvolgorde niet meer verandert, vaak een aantal uren dat met de leveranciers is afgesproken. Een spoedorder die in dat venster wordt geduwd, breekt de aanvoer in volgorde en geeft ontbrekende onderdelen.\n\nEgaliseren heeft grenzen. Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij, groeperen fabrieken varianten in kleine blokken in plaats van elk product te mengen.',
-        'Flexibele automatisering is automatisering die elke variant aankan zonder om te stellen: servo-assen die het recept volgen, grijpers die op alle varianten passen, camera’s die het onderdeel zelf vinden. Het kost vooraf meer, en het maakt een volledig gemengde volgorde mogelijk.\n\nVragen die een operations manager serieus neemt: “Kan elk station elke variant in elke volgorde bouwen, en wat kost dat?”, “Hoe lang is de bevroren volgorde, en hoe vaak wordt hij gebroken?” en “Is het weekplan geëgaliseerd, of in blokken gebouwd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijn last frames voor e-bikes in één dienst van 420 minuten. Dagvraag: 180 van A, 120 van B en 60 van C, samen 360, dus de takt is 25.200 / 360 = 70 seconden. Op het lasstation kost A 60 seconden, B 70 en C 100. Het gewogen gemiddelde is precies 70 seconden. Nu bouwt planning ’s ochtends A, dan B, en aan het eind van de dag alle C-frames, en de lasser maakt elke dag overuren.\n\nStap 1: de verhouding is 180 : 120 : 60 = 3 : 2 : 1, een patroon van 6 frames.',
-        ask: 'Welk patroon stel je voor, en waarom houden de overuren daarmee op?',
-        reveal: 'Patroon A B A C A B, 60 keer herhaald. Elke ronde bevat 3 × 60 + 2 × 70 + 100 = 420 seconden laswerk, precies 6 × 70, dus elke ronde eindigt in balans. C loopt 30 seconden uit, en de drie A-frames vóór de volgende C winnen er elk 10 terug.\n\nIn een blok van 60 C-frames raakt de lasser 60 × 30 = 1.800 seconden, 30 minuten, achter: de dagelijkse overuren. Het patroon werkt alleen als wisselen tussen A, B en C geen omsteltijd kost, dus check dat eerst.',
-      },
     },
     {
       id: 'eng.lines.plc',

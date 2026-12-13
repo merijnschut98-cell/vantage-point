@@ -81,6 +81,7 @@
     "eng.maintenance.tpm#r0": "12.5-hour sum ((9 - 4) x 2.5, downtime saved when breakdowns fall), now: how to estimate the downtime saved (fewer breakdowns times the average hours per breakdown)",
     "eng.maintenance.cmms#r0": "960-hour backlog / 240 = 4 weeks, now: what a backlog of under two weeks of crew time may show (the crew may not be finding the work)",
     "eng.maintenance.metrics#r1": "50 / (50 + 2.5) = 95.2% sum, now: why the availability inside OEE is usually lower than MTBF / (MTBF + MTTR)",
-    "eng.lines.robots#r0": "(7 + 5) / 0.8 = 15 kg two-step sum (part plus gripper on the flange, then the 80% margin), now: which rating fits a 7 kg part with a 5 kg gripper (clearly above the 12 kg on the flange, so margin remains)"
+    "eng.lines.robots#r0": "(7 + 5) / 0.8 = 15 kg two-step sum (part plus gripper on the flange, then the 80% margin), now: which rating fits a 7 kg part with a 5 kg gripper (clearly above the 12 kg on the flange, so margin remains)",
+    "eng.lines.mixed#r0": "0.7 x 48 + 0.3 x 75 = 56.1 s weighted-average sum, now: where the weighted average work content lies for a mix that is mostly the light model (between the two, closer to the larger share)"
   }
 }

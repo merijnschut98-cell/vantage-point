@@ -4165,6 +4165,32 @@
       "escapes",
       "reaction",
       "rabbit"
+    ],
+    "eng.lines.variants": [
+      "what",
+      "ways",
+      "batch",
+      "cost",
+      "coffee"
+    ],
+    "eng.lines.linechange": [
+      "recipe",
+      "parts",
+      "smed",
+      "servo"
+    ],
+    "eng.lines.mixed": [
+      "what",
+      "balance",
+      "sums",
+      "rules",
+      "supply"
+    ],
+    "eng.lines.sequencing": [
+      "level",
+      "pattern",
+      "frozen",
+      "flex"
     ]
   }
 }

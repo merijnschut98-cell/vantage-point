@@ -2436,22 +2436,105 @@ export default {
           why: 'A variant is a version of the same product that differs in a few parts or steps.',
         },
       ],
+      parts: [
+        {
+        id: 'what',
+        title: 'What a variant is',
+        teach: [
+          'A variant is a version of the same product that differs in a few parts or steps: another colour, a bigger motor, a different plug for the UK. Customers want that choice.\n\nBuilding all variants on one line saves floor space and investment compared with a line per variant. A mixed-model line goes one step further: it builds the variants in a mixed order, product by product.',
+        ],
+        why: [
+          'Variants share most parts and steps, so one line can serve them all and save floor space and investment. The price is that every difference has to be handled somewhere on the line.',
+        ],
+        simpler: [
+          'Think of an ice cream stand with many flavours. All of them use the same cones, scoops and freezer, so nobody builds a separate stand per flavour. Only the tub that gets scooped differs.',
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'ways',
+        title: 'Batches, mixed and changeover',
+        teach: [
+          'There are two ways to run variants. In batches: a run of one variant, then a switch to the next. Or mixed, with no switch at all, which only works when the stations need no new parts or settings per variant.\n\nA changeover is the switch between two variants: from the last good product of one to the first good product of the next at full speed. Swapping parts, tools and settings all fall inside it, and the line makes nothing meanwhile.',
+        ],
+        why: [
+          'Batches limit switching but make products wait; mixing avoids switching but needs stations that adapt by themselves. A changeover counts until products are good at full speed, not until the machine restarts.',
+        ],
+        simpler: [
+          'Think of laundry day. You can wash the whites in a batch and then the colours, with a short switch between loads, or mix everything together if no dye runs. Switching costs time, mixing costs risk.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.variants.ways',
+            alt: 'In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it.',
+          },
+        ],
+        ask: ['r1', 'r0', 'c0'],
+      },
+        {
+        id: 'batch',
+        title: 'Batch size',
+        teach: [
+          'The batch size is the number of products of one variant made between two changeovers. Big batches lose less time to changeovers, but they build up stock, and a customer who wants another variant waits longer.\n\nThat trade-off sits at the centre of line planning: every changeover costs output and every extra batch of stock costs money.',
+        ],
+        why: [
+          'Each changeover wastes the same time whatever the batch, so bigger batches spread it over more products. Larger batches also tie up money in stock and keep customers waiting for other variants.',
+        ],
+        simpler: [
+          'Think of bulk buying at a wholesale club. Fewer trips mean less time driving and queueing, but the cupboards fill with a year’s supply and your money sits on the shelf. Big batches trade time for stock in the same way.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'cost',
+        title: 'What variants cost',
+        teach: [
+          'Variants cost more than changeovers. More different parts at the line, more chances to fit the wrong one, more work instructions, and stations whose work differs per variant, so they are harder to balance.\n\nOn a gemba walk, ask three things: how many variants run here, how often do you switch, and what changes at a switch? Screens showing the next variant and colour-coded bins tell you the line lives with many variants.',
+        ],
+        why: [
+          'Every extra variant adds part numbers, instructions and stations whose work differs. Each of these adds a chance of error and makes balancing harder, even when changeovers are cheap.',
+        ],
+        simpler: [
+          'Think of a restaurant menu with many dishes. More dishes mean more ingredients in stock, more recipes to remember and more orders that get mixed up at the pass. The extra choice pleases guests but makes the work harder.',
+        ],
+        ask: ['r5'],
+      },
+        {
+        id: 'coffee',
+        title: 'The colour changes',
+        pictures: [
+          {
+            id: 'eng.lines.variants.batches',
+            alt: 'Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380.',
+          },
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes, so 80 minutes without output. The line makes 340 machines instead of 420, more than a fifth fewer.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'What operators say: “Six changeovers today, there goes our output.” A changeover, in this sense, is any switch to another variant.',
       recall: [
         {
-          q: 'A line has 480 minutes of working time per shift and makes one product per minute when it runs. It does 3 changeovers of 25 minutes each. How many products does it make that shift?',
-          number: 405,
-          tolerance: 1,
-          unit: 'products',
-          why: '3 × 25 = 75 minutes lost; 480 − 75 = 405 minutes of running, so 405 products.',
+          q: 'A line makes one product per minute and stands still for 75 minutes in total on changeovers. What does that mean for the output of the shift?',
+          options: [
+            'It falls by about 75 products, because the line makes nothing during a changeover',
+            'It stays the same, because buffers cover the minutes of changeover',
+            'It rises, because the stations rest',
+            'It falls through the number of switches, not their length',
+          ],
+          answer: 'It falls by about 75 products, because the line makes nothing during a changeover',
+          why: 'Each minute of changeover is a minute without output: at one product per minute that is about 75 products fewer.',
         },
         {
           q: 'Where does a changeover start and end?',
           options: [
-            'From stopping the line to pressing start again',
-            'Only the time to swap the tools',
+            'From stopping the line until you press start again at the panel',
+            'The time it takes to swap the tools on the stopped line',
             'From the last good product of one variant to the first good product of the next at full speed',
-            'From the order release to the shipment',
+            'From the release of the order to the shipment of the product',
           ],
           answer: 'From the last good product of one variant to the first good product of the next at full speed',
           why: 'Trial products and adjusting after the swap are part of the changeover too.',
@@ -2462,17 +2545,64 @@ export default {
             'More changeovers per week',
             'Less time lost to changeovers, but more stock',
             'Less stock and fewer changeovers',
-            'Every variant is available sooner',
+            'Variants are available sooner',
           ],
           answer: 'Less time lost to changeovers, but more stock',
           why: 'Fewer switches cost less time, but each variant is built further ahead of demand.',
         },
         {
-          q: 'A line has 420 minutes of working time per shift and does 4 changeovers of 15 minutes each. What share of the working time is lost to changeovers, in percent?',
-          number: 14.3,
-          tolerance: 0.3,
-          unit: '%',
-          why: '4 × 15 = 60 minutes; 60 / 420 = 0.143, so 14.3%.',
+          q: 'Changeovers cost 60 of the 420 minutes of a shift, about 14%. What does that figure say about the line?',
+          options: [
+            'The line stands still about one minute in seven without output',
+            'The line runs 14% faster after a switch',
+            'A product takes 14% longer',
+            'The variants differ by 14% in minutes of work content',
+          ],
+          answer: 'The line stands still about one minute in seven without output',
+          why: '14% is about a seventh: the line makes nothing for that share of the shift because of changeovers.',
+        },
+        {
+          q: 'Why build all variants on one line instead of a line per variant?',
+          options: [
+            'It saves floor space and investment',
+            'It makes changeovers unnecessary',
+            'It lowers the number of parts at the line',
+            'It cuts the work content at the stations',
+          ],
+          answer: 'It saves floor space and investment',
+          why: 'A shared line saves floor space and investment, but every difference must be absorbed somewhere on the line.',
+        },
+        {
+          q: 'On a walk along the line you see screens with the next variant and colour-coded bins. What does that tell you?',
+          options: ['The line runs few variants', 'The line lives with many variants', 'The line runs batches', 'The line needs no operators'],
+          answer: 'The line lives with many variants',
+          why: 'Screens with the next variant and colour-coded bins belong to a line that handles many variants.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Variant', 'A version of the same product that differs in a few parts or steps'],
+            ['Mixed-model line', 'Builds variants in a mixed order, product by product'],
+            ['Changeover', 'From the last good product of one variant to the first good one of the next'],
+            ['Batch size', 'Number of products of one variant between two changeovers'],
+          ],
+          why: 'A variant is a version, the mixed-model line builds them mixed, a changeover is the switch and batch size sets how often you switch.',
+        },
+        {
+          q: 'Which of these belong to a changeover on a line? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Shipping the order to the customer',
+            'Swapping tools and parts',
+            'Adjusting settings after the swap',
+            'Running trial products until the first good product',
+            'Drawing up the plan for the variants next week',
+          ],
+          answers: ['Swapping tools and parts', 'Adjusting settings after the swap', 'Running trial products until the first good product'],
+          why: 'A changeover runs from the last good product of one variant to the first good one of the next: swapping, adjusting and trial products all belong to it.',
         },
       ],
       situation: {
@@ -2504,28 +2634,6 @@ export default {
           def: 'The number of products of one variant made between two changeovers.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.variants.ways',
-          after: 1,
-          alt: 'In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it.',
-        },
-        {
-          id: 'eng.lines.variants.batches',
-          after: 'example',
-          alt: 'Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380.',
-        },
-      ],
-      teach: [
-        'A variant is a version of the same product that differs in a few parts or steps: another colour, a bigger motor, a different plug for the UK. Customers want that choice.\n\nBuilding all variants on one line saves floor space and investment compared with a line per variant. A mixed-model line goes one step further: it builds the variants in a mixed order, product by product.',
-        'There are two ways to run variants. In batches: a run of one variant, then a switch to the next. Or mixed, with no switch at all, which only works when the stations need no new parts or settings per variant.\n\nA changeover is the switch between two variants: from the last good product of one to the first good product of the next at full speed. Swapping parts, tools and settings all fall inside it, and the line makes nothing meanwhile.',
-        'The batch size is the number of products of one variant made between two changeovers. Big batches lose less time to changeovers, but they build up stock, and a customer who wants another variant waits longer.\n\nThe module eng.flow covers that trade-off in depth; here it is enough to know that every changeover costs output.',
-        'Variants cost more than changeovers. More different parts at the line, more chances to fit the wrong one, more work instructions, and stations whose work differs per variant, so they are harder to balance.\n\nOn a gemba walk, ask three things: how many variants run here, how often do you switch, and what changes at a switch? Screens showing the next variant and colour-coded bins tell you the line lives with many variants.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes: 4 × 20 = 80 minutes without output. The line makes 420 − 80 = 340 machines instead of 420, a loss of 80 / 420 = 19%.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
-      },
     },
     {
       id: 'eng.lines.linechange',
@@ -2538,7 +2646,7 @@ export default {
           q: 'On an automated line, which part of a changeover often takes the longest?',
           options: [
             'Selecting the new variant on the screen',
-            'Cleaning the floor',
+            'Walking to the line with the order list',
             'Adjusting and running trial products until the first good one',
             'Printing new labels',
           ],
@@ -2546,14 +2654,81 @@ export default {
           why: 'Trial and tweak is often about half of a changeover, because the settings are not right first time.',
         },
       ],
+      parts: [
+        {
+        id: 'recipe',
+        title: 'The recipe',
+        teach: [
+          'A changeover on an automated line has a software half and a hardware half. The software half is the recipe: a stored set of settings per variant in the PLC, the machine’s control computer. Speeds, positions, robot programs and camera checks all sit in it.\n\nThe operator picks the variant and the machine loads it. A wrong recipe is a classic error, so good lines tie the recipe to the order, for example by scanning the order barcode.',
+        ],
+        why: [
+          'A recipe stores all settings per variant, so changing variants is loading a set instead of adjusting each setting by hand. The risk moves to loading the wrong one, so tying it to the order makes it safe.',
+        ],
+        simpler: [
+          'Think of a thermostat with stored programs for weekdays and weekends. Choosing the program sets all the temperatures together, but the wrong day’s program heats an empty room. Linking the choice to the calendar prevents that.',
+        ],
+        film: true,
+        ask: ['r1', 'r4'],
+      },
+        {
+        id: 'parts',
+        title: 'Change parts',
+        teach: [
+          'The hardware half is the change parts: parts that differ per variant, such as gripper fingers, guide rails, nests in a fixture or the star wheels of a bottling line. Each one is unbolted, swapped and adjusted.\n\nGood change parts are numbered or colour-coded per variant, sit on fixed locating pins so they are right without adjusting, use quick-release clamps instead of bolts, and wait on a cart next to the line.',
+        ],
+        why: [
+          'Parts that differ per variant must be swapped, and each swap risks mistakes and adjusting. Marking, fixed pins and quick clamps make the swap quick and the position right without trial and error.',
+        ],
+        simpler: [
+          'Think of an electric toothbrush with swappable heads. Each head clicks on in the right place, has a colour per user and needs no adjusting. Change parts on a line should work like those heads.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'smed',
+        title: 'SMED',
+        teach: [
+          'SMED, single-minute exchange of die, is the method to shorten changeovers to under 10 minutes (Shingo). First separate internal work, which can only be done with the line stopped, from external work, which can be done while it still runs: fetching the change parts cart, presetting, checking the next order’s material.\n\nMove the external work out of the stop, turn internal work into external where you can, then streamline what is left. The module eng.flow teaches the method itself.',
+        ],
+        why: [
+          'Work done while the line runs costs no output, so every minute moved from inside the stop to outside it is saved. Doing that before streamlining gives the biggest gain for the least money.',
+        ],
+        simpler: [
+          'Think of a stage change between acts of a play. The new set is built and the props laid out in the wings while the actors still play, so the curtain stays down only for the final switch. SMED does the same for a line.',
+        ],
+        ask: ['r0', 'r2', 'c1'],
+      },
+        {
+        id: 'servo',
+        title: 'Servo axes',
+        teach: [
+          'Automation can remove change parts altogether. A servo axis, a motor-driven axis that moves to a position stored in the recipe, sets a guide width or a gripper stroke by itself.\n\nThat costs more up front and pays off when changeovers are frequent. Then a changeover becomes loading a recipe plus a first-product check, a few minutes instead of an hour.',
+        ],
+        why: [
+          'A servo axis moves to a stored position, so the recipe replaces the manual adjustment of a change part. It costs more to build, so it pays back where changeovers happen often.',
+        ],
+        simpler: [
+          'Think of an electric standing desk with memory buttons. A press of a button moves the desk to the stored height and nobody turns a crank. Desks that rarely change height would not justify the motors, but shared desks do.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 20 minutes swapping 6 change parts held by bolts, and 15 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 20 to 10 minutes, and because the parts now sit right first time, adjusting drops from 15 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'What setters say: “Recipe loaded, change parts in, first box good, we’re running.” That is a changeover done right.',
       recall: [
         {
-          q: 'A changeover takes 40 minutes with the line stopped. 12 of those minutes are external work, such as fetching parts. How long does it take once all external work is done before the stop, in minutes?',
-          number: 28,
-          tolerance: 0.5,
-          unit: 'min',
-          why: '40 − 12 = 28 minutes of internal work remain.',
+          q: 'What is the aim of SMED when you look at a filmed changeover of a packaging line?',
+          options: [
+            'A shorter stop, by moving external work out of the stop',
+            'Bigger batches so there are fewer changeovers',
+            'Fewer variants on the line',
+            'More variants on the line',
+          ],
+          answer: 'A shorter stop, by moving external work out of the stop',
+          why: 'SMED shortens the stop by doing in advance whatever can be done while the line runs.',
         },
         {
           q: 'What is a recipe on an automated line?',
@@ -2577,6 +2752,52 @@ export default {
           options: ['They are cheaper', 'They sit right first time, so less adjusting', 'They make the recipe unnecessary', 'They let the line run faster'],
           answer: 'They sit right first time, so less adjusting',
           why: 'Adjusting is often the biggest part of a changeover; pins cut most of it.',
+        },
+        {
+          q: 'A wrong recipe is a classic mistake. How do good lines prevent it?',
+          options: [
+            'By tying the recipe to the order, for example by scanning the order barcode',
+            'By hanging the recipe on paper next to the machine',
+            'By having the operators remember the recipe',
+            'By choosing the recipe after the trial products',
+          ],
+          answer: 'By tying the recipe to the order, for example by scanning the order barcode',
+          why: 'When the recipe hangs on the order, the machine picks the right one itself and the human choice drops out.',
+        },
+        {
+          q: 'When do servo axes that set a guide width from the recipe pay back?',
+          options: [
+            'When changeovers are frequent, despite the higher cost up front',
+            'When changeovers are rare',
+            'When the change parts already sit on locating pins',
+            'When the line runs a single variant',
+          ],
+          answer: 'When changeovers are frequent, despite the higher cost up front',
+          why: 'Servo axes cost more up front and pay off with frequent changeovers: a changeover becomes loading a recipe plus a first-product check.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Recipe', 'A stored set of settings per variant in the PLC'],
+            ['Change parts', 'Parts that differ per variant, such as gripper fingers'],
+            ['Internal work', 'Can only be done with the line stopped'],
+            ['External work', 'Can be done while the line still runs'],
+          ],
+          why: 'The recipe is the software half, the change parts the hardware half, and SMED turns on internal and external work.',
+        },
+        {
+          q: 'Put the steps of SMED in the right order.',
+          kind: 'order',
+          items: [
+            'Separate internal work from external work',
+            'Move the external work out of the stop',
+            'Turn internal work into external where you can',
+            'Streamline what is left',
+          ],
+          why: 'Separate first, then move external work out, then turn internal work into external where possible, and only then streamline.',
         },
       ],
       situation: {
@@ -2612,16 +2833,6 @@ export default {
           def: 'Changeover work that can be done while the line still runs.',
         },
       ],
-      teach: [
-        'A changeover on an automated line has a software half and a hardware half. The software half is the recipe: a stored set of settings per variant in the PLC, the machine’s control computer. Speeds, positions, robot programs and camera checks all sit in it.\n\nThe operator picks the variant and the machine loads it. A wrong recipe is a classic error, so good lines tie the recipe to the order, for example by scanning the order barcode.',
-        'The hardware half is the change parts: parts that differ per variant, such as gripper fingers, guide rails, nests in a fixture or the star wheels of a bottling line. Each one is unbolted, swapped and adjusted.\n\nGood change parts are numbered or colour-coded per variant, sit on fixed locating pins so they are right without adjusting, use quick-release clamps instead of bolts, and wait on a cart next to the line.',
-        'SMED, single-minute exchange of die, is the method to shorten changeovers to under 10 minutes (Shingo). First separate internal work, which can only be done with the line stopped, from external work, which can be done while it still runs: fetching the change parts cart, presetting, checking the next order’s material.\n\nMove the external work out of the stop, turn internal work into external where you can, then streamline what is left. The module eng.flow teaches the method itself.',
-        'Automation can remove change parts altogether. A servo axis, a motor-driven axis that moves to a position stored in the recipe, sets a guide width or a gripper stroke by itself.\n\nThat costs more up front and pays off when changeovers are frequent. Then a changeover becomes loading a recipe plus a first-product check, a few minutes instead of an hour.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging line changeover takes 50 minutes. You film one and split it: 15 minutes looking for change parts and tools, 20 minutes swapping 6 change parts held by bolts, and 15 minutes adjusting and running trial boxes.\n\nStep 1: looking for parts is external work. Put the parts on a cart before the stop: 50 − 15 = 35 minutes.\n\nStep 2: locating pins and quick-release clamps cut the swap from 20 to 10 minutes, and because the parts now sit right first time, adjusting drops from 15 to 5. The changeover is 10 + 5 = 15 minutes.\n\nWith 2 changeovers per shift, the line gains 2 × 35 = 70 minutes of running time per shift.',
-      },
     },
     {
       id: 'eng.lines.mixed',
@@ -2637,33 +2848,116 @@ export default {
           why: 'On average it is 60 seconds, but two Bs in a row put the operator 20 seconds behind, and no A comes in between to win it back.',
         },
       ],
+      parts: [
+        {
+        id: 'what',
+        title: 'Variants on one takt',
+        teach: [
+          'A mixed-model line builds several variants, versions of the product such as a heat pump with or without an extra module, on one line in a mixed order.\n\nEach variant has a different work content per station: the seconds of work that station does on that product. The line runs on one takt, so some cycles run over and some under.',
+        ],
+        why: [
+          'Variants differ in the work they need at each station, but the line moves at the same pace for all. So some cycles overrun the takt and others have time to spare.',
+        ],
+        simpler: [
+          'Think of lunch counters where plain and richly filled rolls are served at the same pace. Plain rolls leave time over, rich ones run late, and the queue shows the difference.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'balance',
+        title: 'Balancing on the average',
+        teach: [
+          'Balancing means dividing the work over the stations so each has about the same amount, just under takt. On a mixed line you balance on the weighted average, where each variant counts by its share of the mix. That is not enough: check the longest variant at each station too.\n\nIf it is far over takt, the operator on a paced line drifts into the next station’s stretch of line. One fix: move variant work to a sub-assembly, a side station that builds a module to fit in one go.',
+        ],
+        why: [
+          'The weighted average tells you whether the station fits on paper, but the operator lives through separate cycles. A heavy variant can exceed takt even when the average fits.',
+        ],
+        simpler: [
+          'Think of a hike with an average pace that looks fine. The flat stretches go quickly, but a steep climb can still make you late at the hut. The average hides the stretches that hurt.',
+        ],
+        ask: ['r0', 'r1', 'c1'],
+      },
+        {
+        id: 'sums',
+        title: 'Sums per cycle',
+        teach: [
+          'Do the sums per cycle. A variant 40 seconds over takt puts the operator 40 seconds behind; one 20 seconds under gives 20 back. Two heavy ones in a row put you 80 seconds behind and need four light ones to recover.\n\nThat is why the order matters as much as the mix. A floater, an extra operator who jumps in wherever a heavy cycle runs over, absorbs the peaks.',
+        ],
+        why: [
+          'Time over takt adds up and time under takt pays back, so heavy cycles in a row dig a hole that light ones fill slowly. A floater fills the hole directly.',
+        ],
+        simpler: [
+          'Think of a savings account with withdrawals and deposits. Large withdrawals in a row empty it faster than small deposits can refill it, so help from outside is needed. A floater is that deposit from outside.',
+        ],
+        ask: ['r5'],
+      },
+        {
+        id: 'rules',
+        title: 'Sequencing rules',
+        teach: [
+          'Sequencing rules spread heavy variants: “never two Bs in a row” or “at most 1 in 3 with option X”. The planner builds the order with these rules, so the line sees a predictable mix every hour.\n\nEngineers and planners argue here: planning wants to batch variants, building the same ones together, for material or testing reasons, the line wants them spread. A changed customer mix can turn a well-balanced line into one that is always behind.',
+        ],
+        why: [
+          'A rule that spreads heavy variants gives the operator light cycles to recover in. Planning and the line often want different orders, so the rule is where they meet.',
+        ],
+        simpler: [
+          'Think of a wedding seating plan. Guests who are hard to seat near each other get spread over the tables, so no table ends up with all the difficult chats. Sequencing rules spread heavy variants through the day the same way.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'supply',
+        title: 'Parts supply',
+        teach: [
+          'More variants also means more parts at the line. With ten variants of one component there is no room for ten boxes, so lines use kits (a tray with exactly the parts for one product) or sequenced supply: parts arrive in the same order as the products on the line.\n\nOn the floor you see a screen at each station showing the next variant. The sharp question: “balanced at which mix?”',
+        ],
+        why: [
+          'A line cannot hold boxes for every variant of every component, so parts have to arrive in the build order. Kits and sequenced supply bring only what the next product needs.',
+        ],
+        simpler: [
+          'Think of a meal kit box. It holds exactly what the dish needs, nothing more, so the counter stays clear however many recipes you rotate through. Kits at a line work the same way.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A heat pump line (a heat pump heats a house with warmth taken from outside air) has a takt of 120 seconds. At station 5, variant S takes 100 seconds, M 120 and L 160. The mix is 50% S, 30% M and 20% L.\n\nThe weighted average is 0.5 × 100 + 0.3 × 120 + 0.2 × 160 = 118 seconds, so on paper the station fits. In practice the operator calls for help several times per shift, usually when planning releases L units in batches.',
+          ask: 'What would you do next?',
+          reveal: 'The average fits, but L is 40 seconds over takt. Two Ls in a row put the operator 80 seconds behind, which one S cannot recover: it gives back only 20.\n\nFirst, a sequencing rule: every L is followed by at least two S units, which win back 40 seconds. Then ask planning why they release L in batches; maybe a material or test reason. Longer term, move part of the L-only work to a sub-assembly, so L comes closer to takt.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'What engineers say: “The balance is fine on average. It’s the back-to-back L’s that kill us.” Back-to-back means two heavy variants directly after each other.',
       recall: [
         {
-          q: 'At one station, model A takes 48 seconds of work per product and model B 75 seconds. The mix is 70% A and 30% B. What is the weighted average work content per product at that station, in seconds?',
-          number: 56.1,
-          tolerance: 0.3,
-          unit: 's',
-          why: '0.7 × 48 + 0.3 × 75 = 33.6 + 22.5 = 56.1 seconds.',
+          q: 'At a station model A takes little work and model B a lot, and the mix is mostly A. Where does the weighted average work content lie?',
+          why: 'The weighted average counts each model by its share of the mix, so it lies between the two, closer to the larger share.',
+          options: [
+            'Between the two, closer to A because A is the larger share of the mix',
+            'At B, because the heaviest model decides',
+            'In the middle of the two, because there are two models',
+            'Above B, because the models add up',
+          ],
+          answer: 'Between the two, closer to A because A is the larger share of the mix',
         },
         {
           q: 'Why is balancing a mixed-model line on the weighted average alone not enough?',
           options: [
-            'The average changes every day',
-            'The average ignores the operator',
+            'The average changes with the day of the week',
+            'The average ignores the operator at the station',
             'A heavy variant can still exceed takt at a station',
-            'The average is always too high',
+            'The average is too high for the line',
           ],
           answer: 'A heavy variant can still exceed takt at a station',
           why: 'The operator has to handle each cycle as it comes, not the average.',
         },
         {
-          q: 'What does a sequencing rule like “at most 1 in 3 with option X” protect?',
+          q: 'Which problem does a sequencing rule like “at most 1 in 3 with option X” help to prevent at the stations?',
           options: [
             'It spreads heavy work so stations can recover between heavy cycles',
-            'It reduces the number of variants',
-            'It makes the takt shorter',
-            'It removes the need for balancing',
+            'It reduces the number of variants on the line',
+            'It makes the takt shorter for the stations',
+            'It removes the need for balancing the work',
           ],
           answer: 'It spreads heavy work so stations can recover between heavy cycles',
           why: 'Light cycles after a heavy one give the operator time to catch up.',
@@ -2671,13 +2965,65 @@ export default {
         {
           q: 'A line builds ten variants of one component. How are those parts usually supplied to the line?',
           options: [
-            'All ten in big boxes at the line',
-            'From a central store on request',
+            'Ten big boxes at the line, a box per variant',
+            'From the stock of the variants in a central store',
             'By the operator walking to the warehouse',
             'In kits or in the same order as the products',
           ],
           answer: 'In kits or in the same order as the products',
           why: 'There is no room for all variants at the line, so supply follows the build order.',
+        },
+        {
+          q: 'A mixed-model line runs on one takt while the variants differ in work content. What follows?',
+          options: [
+            'The cycles take equally long at the station',
+            'Some cycles run over takt and others have time to spare',
+            'The takt changes with the variant on the line',
+            'The average decides the work content of the cycle',
+          ],
+          answer: 'Some cycles run over takt and others have time to spare',
+          why: 'A fixed takt with different work content lets some cycles overrun and others run loose.',
+        },
+        {
+          q: 'Two heavy variants arrive in a row and put the operator far behind. What absorbs such peaks?',
+          options: [
+            'An extra operator who jumps in where a heavy cycle runs over',
+            'A shorter takt for the line and the stations',
+            'More variants in the mix of the line',
+            'A screen showing the next variant at the station',
+          ],
+          answer: 'An extra operator who jumps in where a heavy cycle runs over',
+          why: 'A floater jumps in where a heavy cycle overruns and so absorbs the peaks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Weighted average', 'Each variant counts by its share of the mix'],
+            ['Floater', 'An extra operator who jumps in on heavy cycles'],
+            ['Sequencing rule', 'Spreads heavy variants, such as never two Bs in a row'],
+            ['Kit', 'A tray with exactly the parts for one product'],
+          ],
+          why: 'The weighted average counts the mix, the floater absorbs peaks, the sequencing rule spreads heavy work and the kit brings only what is needed.',
+        },
+        {
+          q: 'Which statements about balancing a mixed-model line are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The weighted average alone tells you enough about whether the line keeps up',
+            'Variants count by their share in the weighted average',
+            'The longest variant can still exceed takt at a station',
+            'A good average makes the order of the products unimportant',
+            'Moving variant work to a sub-assembly brings a heavy variant closer to takt',
+          ],
+          answers: [
+            'Variants count by their share in the weighted average',
+            'The longest variant can still exceed takt at a station',
+            'Moving variant work to a sub-assembly brings a heavy variant closer to takt',
+          ],
+          why: 'The average shows whether it fits on paper, but the longest variant and the order decide whether the station really keeps up; a sub-assembly helps.',
         },
       ],
       situation: {
@@ -2713,19 +3059,6 @@ export default {
           def: 'Parts delivered in the same order as the products on the line.',
         },
       ],
-      teach: [
-        'A mixed-model line builds several variants, versions of the product such as a heat pump with or without an extra module, on one line in a mixed order.\n\nEach variant has a different work content per station: the seconds of work that station does on that product. The line runs on one takt, so some cycles run over and some under.',
-        'Balancing means dividing the work over the stations so each has about the same amount, just under takt. On a mixed line you balance on the weighted average, where each variant counts by its share of the mix. That is not enough: check the longest variant at each station too.\n\nIf it is far over takt, the operator on a paced line drifts into the next station’s stretch of line. One fix: move variant work to a sub-assembly, a side station that builds a module to fit in one go.',
-        'Do the sums per cycle. A variant 40 seconds over takt puts the operator 40 seconds behind; one 20 seconds under gives 20 back. Two heavy ones in a row put you 80 seconds behind and need four light ones to recover.\n\nThat is why the order matters as much as the mix. A floater, an extra operator who jumps in wherever a heavy cycle runs over, absorbs the peaks.',
-        'Sequencing rules spread heavy variants: “never two Bs in a row” or “at most 1 in 3 with option X”. The planner builds the order with these rules, so the line sees a predictable mix every hour.\n\nEngineers and planners argue here: planning wants to batch variants, building the same ones together, for material or testing reasons, the line wants them spread. A changed customer mix can turn a well-balanced line into one that is always behind.',
-        'More variants also means more parts at the line. With ten variants of one component there is no room for ten boxes, so lines use kits (a tray with exactly the parts for one product) or sequenced supply: parts arrive in the same order as the products on the line.\n\nOn the floor you see a screen at each station showing the next variant. The sharp question: “balanced at which mix?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A heat pump line (a heat pump heats a house with warmth taken from outside air) has a takt of 120 seconds. At station 5, variant S takes 100 seconds, M 120 and L 160. The mix is 50% S, 30% M and 20% L.\n\nThe weighted average is 0.5 × 100 + 0.3 × 120 + 0.2 × 160 = 118 seconds, so on paper the station fits. In practice the operator calls for help several times per shift, usually when planning releases L units in batches.',
-        ask: 'What would you do next?',
-        reveal: 'The average fits, but L is 40 seconds over takt. Two Ls in a row put the operator 80 seconds behind, which one S cannot recover: it gives back only 20.\n\nFirst, a sequencing rule: every L is followed by at least two S units, which win back 40 seconds. Then ask planning why they release L in batches; maybe a material or test reason. Longer term, move part of the L-only work to a sub-assembly, so L comes closer to takt.',
-      },
     },
     {
       id: 'eng.lines.sequencing',
@@ -2741,33 +3074,163 @@ export default {
           why: 'A small repeating pattern spreads both variants evenly over the day.',
         },
       ],
+      parts: [
+        {
+        id: 'level',
+        title: 'What heijunka is',
+        teach: [
+          'Heijunka is levelling: building the mix and volume evenly over the day in a small repeating pattern, instead of in big blocks per variant. It is part of the foundation of the Toyota Production System.\n\nThe gains: stations see a steady mix of heavy and light work, sub-assembly and suppliers see steady demand, and the stock of each finished variant stays small. The price: many more switches between variants, so heijunka only works when a switch costs little or no changeover time.',
+        ],
+        why: [
+          'Building in blocks piles up stock and makes heavy work arrive all at once. A small repeating pattern gives every station and supplier a steady rhythm, at the price of many more switches.',
+        ],
+        simpler: [
+          'Think of party playlists. Whole albums of slow songs followed by albums of fast ones empty the floor and then wear everybody out. Alternating short stretches of each keeps the evening level.',
+        ],
+        film: true,
+        ask: ['r2', 'r5'],
+      },
+        {
+        id: 'pattern',
+        title: 'Finding the pattern',
+        teach: [
+          'The pattern is arithmetic: daily demand of 240 A, 120 B and 60 C is a ratio of 4 : 2 : 1, so 7 products such as A B A C A B A, repeated 60 times.\n\nA heijunka box is a board with a slot per time interval; kanban cards in the slots, each releasing one small batch of work, set the pattern. With a sequencing system, software builds the order from the pattern plus station rules such as “never two heavy ones in a row”.',
+        ],
+        why: [
+          'The ratio of daily demand, reduced to the smallest whole numbers, gives the shortest pattern that keeps the mix right. The box or software then repeats it, adding station rules where needed.',
+        ],
+        simpler: [
+          'Think of drummers who repeat short bars during a song. Nobody counts hundreds of beats: the bar is the smallest pattern with the right mix of loud and soft beats, and repeating it gives the groove.',
+        ],
+        ask: ['r0', 'r3', 'c0'],
+      },
+        {
+        id: 'frozen',
+        title: 'The frozen sequence',
+        teach: [
+          'Once the order is fixed, suppliers can deliver in it. That needs a frozen sequence: the last stretch before the line in which the build order no longer changes, often a number of hours set with the suppliers. A rush order pushed into that window breaks sequenced supply and causes missing parts.\n\nLevelling has limits. Where a switch really costs time, such as a colour change in a paint shop, plants group variants into small blocks instead of mixing every product.',
+        ],
+        why: [
+          'Suppliers can deliver in order only if the order stops changing early enough for them to act. A rush order inside that window breaks the chain of parts already on their way.',
+        ],
+        simpler: [
+          'Think of a concert set list handed to the lighting crew. They can prepare the effects per song only if the list stops changing before the show. A song added during the show catches them unprepared.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'flex',
+        title: 'Flexible automation',
+        teach: [
+          'Flexible automation is automation that handles every variant without a changeover: servo axes set from the recipe, grippers that fit all variants, cameras that find the part. It costs more up front and is what makes a fully mixed sequence possible.\n\nQuestions an operations manager respects: “Can every station build any variant in any order, and at what cost?”, “How long is the frozen sequence, and how often is it broken?” and “Is the weekly plan levelled, or built in blocks?”',
+        ],
+        why: [
+          'If every station can build any variant without changing anything, a switch costs nothing and the mixed pattern becomes possible. That flexibility has to be paid for up front.',
+        ],
+        simpler: [
+          'Think of a multi-tool with pliers, a knife and a screwdriver. You switch between jobs by flipping out other parts, without fetching or adjusting anything. Flexible automation gives stations that kind of quick switching.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A line welds e-bike frames in one shift of 420 minutes. Daily demand: 180 of A, 120 of B and 60 of C, 360 in total, so the takt is 25,200 / 360 = 70 seconds. At the welding station A takes 60 seconds, B 70 and C 100. The weighted average is exactly 70 seconds. Today planning builds A in the morning, then B, then all the C frames at the end of the day, and the welder works overtime every day.\n\nStep 1: the ratio is 180 : 120 : 60 = 3 : 2 : 1, a pattern of 6 frames.',
+          ask: 'Which pattern would you propose, and why does it end the overtime?',
+          reveal: 'Pattern A B A C A B, repeated 60 times. Each round holds 3 × 60 + 2 × 70 + 100 = 420 seconds of welding, exactly 6 × 70, so every round ends level. C runs 30 seconds over, and the three A frames before the next C win back 10 seconds each.\n\nIn a block of 60 C frames, the welder falls 60 × 30 = 1,800 seconds, 30 minutes, behind: the daily overtime. The pattern only works if switching between A, B and C needs no changeover, so check that first.',
+        },
+        ask: ['r4', 'c1'],
+      },
+      ],
       said: 'What planners say: “We freeze the sequence four hours out; after that, nobody touches it.” Freezing means the order can no longer change, so suppliers can deliver in it.',
       recall: [
         {
-          q: 'Daily demand is 200 of A, 100 of B and 100 of C. How many products long is the smallest repeating pattern that keeps this mix?',
-          number: 4,
-          tolerance: 0.5,
-          unit: 'products',
-          why: 'The ratio is 2 : 1 : 1, so a pattern of 4, such as A B A C.',
+          q: 'Daily demand is 200 of A, 100 of B and 100 of C. What does the smallest repeating pattern keep?',
+          options: [
+            'The A production of the morning hours',
+            'The ratio of the mix, in a short pattern such as A B A C',
+            'The takt of the station separately',
+            'Equal numbers of A, B and C',
+          ],
+          answer: 'The ratio of the mix, in a short pattern such as A B A C',
+          why: 'The ratio is 2 : 1 : 1, so a short pattern such as A B A C keeps the mix and is repeated all day.',
         },
         {
-          q: 'What does a frozen sequence protect?',
-          options: ['The takt', 'Sequenced supply: suppliers delivering in build order', 'The robot programs', 'The quality checks'],
+          q: 'Which part of the process does a frozen sequence protect before the line?',
+          options: [
+            'The takt of the line and the stations',
+            'Sequenced supply: suppliers delivering in build order',
+            'The robot programs of the stations',
+            'The quality checks at the line',
+          ],
           answer: 'Sequenced supply: suppliers delivering in build order',
           why: 'Parts are already on their way in that order; changing it causes missing parts.',
         },
         {
-          q: 'What is the price of heijunka?',
-          options: ['More finished stock', 'Larger batches', 'A longer takt', 'Many more switches between variants, so changeovers must be near zero'],
+          q: 'Which price does a plant pay for heijunka when it mixes the variants in a small pattern?',
+          options: [
+            'More finished stock of the variants in the warehouse',
+            'Larger batches of the variants on the line',
+            'A longer takt for the stations of the line',
+            'Many more switches between variants, so changeovers must be near zero',
+          ],
           answer: 'Many more switches between variants, so changeovers must be near zero',
           why: 'A small mixed pattern switches variant almost every product.',
         },
         {
-          q: 'At one station a heavy variant runs 30 seconds over takt and a light one 10 seconds under. How many light products must follow each heavy one to win the time back?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'products',
-          why: '30 / 10 = 3 light products.',
+          q: 'At a station a heavy variant runs over takt and a light one has time to spare. What follows for the sequence?',
+          options: [
+            'Enough light products must follow each heavy one to win the time back',
+            'Heavy variants are best built in a row',
+            'Light variants belong in the early part of the day',
+            'The order no longer matters then',
+          ],
+          answer: 'Enough light products must follow each heavy one to win the time back',
+          why: 'A heavy cycle gives away time that light cycles win back, so enough light ones have to follow.',
+        },
+        {
+          q: 'Which sequence does flexible automation make possible on a line with many variants?',
+          options: ['A fully mixed sequence without changeovers', 'Bigger batches per variant', 'A longer frozen sequence', 'Fewer variants in the mix'],
+          answer: 'A fully mixed sequence without changeovers',
+          why: 'When every station builds any variant without a changeover, the sequence can be fully mixed.',
+        },
+        {
+          q: 'Which gain does heijunka bring at the stations and at the suppliers of the line?',
+          options: [
+            'More finished stock per variant',
+            'A steady mix of heavy and light work at the stations',
+            'A longer takt for the stations',
+            'Bigger batches of the variants',
+          ],
+          answer: 'A steady mix of heavy and light work at the stations',
+          why: 'Stations see a steady mix of heavy and light work and suppliers see steady demand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Heijunka', 'Spreading mix and volume evenly in a small repeating pattern'],
+            ['Heijunka box', 'A board with a slot per time interval and kanban cards'],
+            ['Frozen sequence', 'The stretch before the line where the build order no longer changes'],
+            ['Flexible automation', 'Builds every variant without a changeover'],
+          ],
+          why: 'Heijunka is the principle, the box the tool, the frozen sequence protects supply, and flexible automation makes it possible.',
+        },
+        {
+          q: 'Which gains does heijunka bring at the stations and suppliers of a line? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Fewer switches between variants',
+            'A steady mix of heavy and light work at the stations',
+            'Steady demand for sub-assembly and suppliers',
+            'Larger batches per variant',
+            'Small stocks of finished variants',
+          ],
+          answers: [
+            'A steady mix of heavy and light work at the stations',
+            'Steady demand for sub-assembly and suppliers',
+            'Small stocks of finished variants',
+          ],
+          why: 'Heijunka brings evenness and low stock; its price is more switches, not fewer.',
         },
       ],
       situation: {
@@ -2799,18 +3262,6 @@ export default {
           def: 'Automation that handles every variant without a changeover.',
         },
       ],
-      teach: [
-        'Heijunka is levelling: building the mix and volume evenly over the day in a small repeating pattern, instead of in big blocks per variant. It is part of the foundation of the Toyota Production System.\n\nThe gains: stations see a steady mix of heavy and light work, sub-assembly and suppliers see steady demand, and the stock of each finished variant stays small. The price: many more switches between variants, so heijunka only works when a switch costs little or no changeover time.',
-        'The pattern is arithmetic: daily demand of 240 A, 120 B and 60 C is a ratio of 4 : 2 : 1, so 7 products such as A B A C A B A, repeated 60 times.\n\nA heijunka box is a board with a slot per time interval; kanban cards in the slots, each releasing one small batch of work, set the pattern. With a sequencing system, software builds the order from the pattern plus station rules such as “never two heavy ones in a row”.',
-        'Once the order is fixed, suppliers can deliver in it. That needs a frozen sequence: the last stretch before the line in which the build order no longer changes, often a number of hours set with the suppliers. A rush order pushed into that window breaks sequenced supply and causes missing parts.\n\nLevelling has limits. Where a switch really costs time, such as a colour change in a paint shop, plants group variants into small blocks instead of mixing every product.',
-        'Flexible automation is automation that handles every variant without a changeover: servo axes set from the recipe, grippers that fit all variants, cameras that find the part. It costs more up front and is what makes a fully mixed sequence possible.\n\nQuestions an operations manager respects: “Can every station build any variant in any order, and at what cost?”, “How long is the frozen sequence, and how often is it broken?” and “Is the weekly plan levelled, or built in blocks?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A line welds e-bike frames in one shift of 420 minutes. Daily demand: 180 of A, 120 of B and 60 of C, 360 in total, so the takt is 25,200 / 360 = 70 seconds. At the welding station A takes 60 seconds, B 70 and C 100. The weighted average is exactly 70 seconds. Today planning builds A in the morning, then B, then all the C frames at the end of the day, and the welder works overtime every day.\n\nStep 1: the ratio is 180 : 120 : 60 = 3 : 2 : 1, a pattern of 6 frames.',
-        ask: 'Which pattern would you propose, and why does it end the overtime?',
-        reveal: 'Pattern A B A C A B, repeated 60 times. Each round holds 3 × 60 + 2 × 70 + 100 = 420 seconds of welding, exactly 6 × 70, so every round ends level. C runs 30 seconds over, and the three A frames before the next C win back 10 seconds each.\n\nIn a block of 60 C frames, the welder falls 60 × 30 = 1,800 seconds, 30 minutes, behind: the daily overtime. The pattern only works if switching between A, B and C needs no changeover, so check that first.',
-      },
     },
     {
       id: 'eng.lines.plc',
