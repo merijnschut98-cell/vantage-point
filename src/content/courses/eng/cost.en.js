@@ -45,7 +45,7 @@ export default {
             "A setup costs the same whether you make few parts or many. The more parts share it, the less each part has to carry.",
           ],
           simpler: [
-            "Think of heating the sauna for the evening. The wood and the waiting are the same whether few people come or many. With a crowd, each person carries a tiny part of the effort; with a single visitor, that person carries it all.",
+            "Think of heating the sauna for the evening. The wood and the waiting are the same whether few people come or many. With a crowd, each person carries a tiny part of the effort; when hardly anybody comes, the visitor carries it all.",
           ],
           ask: [
             "r0",
@@ -71,13 +71,13 @@ export default {
           id: "overhead",
           title: "Overhead and its key",
           teach: [
-            "Overhead, the indirect costs (support staff, building, IT, quality), is spread with a key: an overhead surcharge on labour or machine hours, or on material.\n\nThe key decides which products look profitable. A product with many machine hours carries a lot of overhead, even if it causes little of it. Activity-based costing (Kaplan and Cooper, late 1980s) spreads overhead on what drives it: setups, orders, inspections.",
+            "Overhead, the indirect costs (support staff, building, IT, quality), is spread with a key: an overhead surcharge on labour or machine hours, or on material.\n\nThe key decides which products look profitable. A product with many machine hours carries a lot of overhead, even if it causes little of it. Activity-based costing (Kaplan and Cooper, late 1980s) spreads overhead on what drives it: setups, orders, inspections. Only when all lines are in do you set the cost price against the price the customer wants to pay.",
           ],
           why: [
             "Overhead has no machine or product it belongs to, so a rule has to share it out. Whatever the rule counts gets the bill, whether or not it caused the cost.",
           ],
           simpler: [
-            "Think of the shared heating bill in an apartment block, split by floor area. The tenant who is away all winter pays as much as the tenant with the radiators blazing, because the rule counts square metres, not use.",
+            "Think of an apartment block where the cost of the lift is split by floor area. The tenant on the ground floor who never uses the lift pays as much as the tenant of an equally large flat who rides it all day, because the rule counts square metres, not use.",
           ],
           ask: [
             "r2",
@@ -141,15 +141,15 @@ export default {
           why: "A product with many machine hours may cause little overhead, but the key loads it heavily.",
         },
         {
-          q: "A changeover is cut from 2 hours to 30 minutes. The batch size stays the same. What happens to the setup cost per part?",
+          q: "A changeover gets much shorter thanks to a smarter clamping system. The batch size stays the same. What happens to the setup cost per part?",
           options: [
-            "It halves",
-            "It drops to a quarter",
-            "It stays the same per part",
-            "It rises, as setups get more frequent",
+            "They fall once the batch size grows as well",
+            "They fall along with the changeover time, as rate and batch size stay the same",
+            "They stay the same per part, as the machine stands still anyway",
+            "They rise, as a faster changeover invites more setups",
           ],
-          answer: "It drops to a quarter",
-          why: "30 minutes is a quarter of 2 hours; same rate and batch size, so a quarter of the cost per part.",
+          answer: "They fall along with the changeover time, as rate and batch size stay the same",
+          why: "A shorter changeover means less changeover time at the same rate, shared over the same batch, so less cost per part.",
         },
         {
           q: "Which of these lines does the bottom-up cost price of a part contain? Select all that apply.",
@@ -265,7 +265,7 @@ export default {
             "The yearly costs stay the same however much the machine runs. With fewer hours the same bill is shared over less output, so every hour costs more.",
           ],
           simpler: [
-            "Think of the chair you rent at a hairdresser’s salon. The monthly rent is fixed. On slow weeks the few clients you have must pay for the whole chair, so each haircut has to earn more than you had planned.",
+            "Think of the chair you rent at a hairdresser’s salon. The monthly rent is fixed. On slow weeks the clients you do have must pay for the whole chair, so each haircut has to earn more than you had planned.",
           ],
           ask: [
             "r3",
@@ -350,10 +350,10 @@ export default {
           options: [
             "Banks finance about half of the price of a machine",
             "Half of the purchase price counts as residual value",
-            "The capital tied up shrinks with depreciation, so on average about half is tied up",
+            "The tied-up capital shrinks, so on average half is tied up",
             "The tax authority allows interest on half of the price",
           ],
-          answer: "The capital tied up shrinks with depreciation, so on average about half is tied up",
+          answer: "The tied-up capital shrinks, so on average half is tied up",
           why: "With straight-line depreciation the capital tied up falls from the full price to nothing, so the average over the life is about half.",
         },
         {
@@ -474,7 +474,7 @@ export default {
             "A key counts only what it can see. When automation shrinks the labour hours, the same overhead sits on fewer hours, so the rate balloons and the products with the most hours pay for everything.",
           ],
           simpler: [
-            "Think of a group dinner where the bill is split evenly per person. The guest who had only water pays as much as the guest with starter, steak and dessert. A single simple key hides who really used what.",
+            "Think of a group dinner where the bill is split evenly per person. The guest who had only water pays as much as the guest with starter, steak and dessert. Such a simple key hides who really used what.",
           ],
           ask: [
             "r3",
@@ -484,7 +484,7 @@ export default {
           id: "steps",
           title: "Pools, drivers and rates",
           teach: [
-            "Activity-based costing works in three steps. Group overhead into cost pools, one per activity: setups, purchasing, inspection, engineering changes. Pick a cost driver per pool, the event that causes the work: the number of setups, orders or inspections.\n\nThe rate is the pool’s cost divided by the volume of its driver. A setup pool of €240,000 with 1,200 setups a year gives €200 per setup. A part made in batches of 10 then carries €20 of setup overhead; one made in batches of 500 carries €0.40.",
+            "Activity-based costing works in three steps. Group overhead into cost pools, one per activity: setups, purchasing, inspection, engineering changes. Pick a cost driver per pool, the event that causes the work: the number of setups, orders or inspections.\n\nThe rate is the pool’s cost divided by the volume of its driver. A setup pool of €240,000 with 1,200 setups a year gives €200 per setup. A part from batches of 10 carries €20 of setup overhead; from batches of 500, €0.40. Per product: rate times events used.",
           ],
           why: [
             "Activities cost different amounts per event. Giving each its own pool and driver puts every cost on the products that cause the events.",
@@ -523,7 +523,7 @@ export default {
             "Nobody works every paid minute, because breaks, training and meetings are normal. Using practical capacity gives a fair price per working minute and makes the leftover minutes visible.",
           ],
           simpler: [
-            "Think of a bookshelf. You cannot fill it to the very edge, so the usable room is smaller than the board length. The gap that stays free is not hidden among the books; you simply see it as a gap.",
+            "Think of a bookshelf. You never fill it to the very edge, because you must still be able to pull a book out. The usable room is smaller than the board is long, and the room that stays free is not hidden among the books: you simply see it as free room.",
           ],
           ask: [
             "r2",
@@ -672,12 +672,12 @@ export default {
         {
           q: "Steel prices go up and a supplier asks for a price increase on the whole part. Which question shows best whether the increase is fair?",
           options: [
-            "How long the supplier has made this part",
-            "Which share of the part price is steel, and on which weight",
-            "Whether the supplier made a profit last year",
-            "Whether other customers pay the same price",
+            "How long the supplier has already made this part",
+            "Which share of the part price is steel, at which weight",
+            "Whether the supplier made a profit last year overall",
+            "Whether other customers pay the same price for it",
           ],
-          answer: "Which share of the part price is steel, and on which weight",
+          answer: "Which share of the part price is steel, at which weight",
           why: "An increase only applies to the material part of the price, and it depends on whether the weight is finished or gross, including offcuts.",
         },
       ],
@@ -737,7 +737,7 @@ export default {
             "The learning curve: in labour-intensive work, every doubling of cumulative volume, all units made so far, cuts the time per unit to a fixed percentage, often 80 to 90%. With an 85% curve, unit 200 takes 85% of the time of unit 100.\n\nWright (1936) described it for aircraft building, using the average time over all units; the per-unit version used here is usually credited to Crawford. Use it with new products: a price that stays flat over years of rising volume suggests the savings stay with the supplier.",
           ],
           why: [
-            "People get faster at repeated work, so the time per unit falls as the total made grows. A price that stays flat over years of growing volume means the gain goes to the supplier.",
+            "People get faster at repeated work, so the time per unit falls as the total made grows.",
           ],
           simpler: [
             "Think of solving the same jigsaw puzzle again and again. Early on you improve fast, later in small steps, and the time per puzzle falls by a steady share as your total experience grows.",
@@ -757,7 +757,7 @@ export default {
             "A blanket cut ignores where the cost really sits, and squeezing the margin tempts a supplier to cut corners. Looking at the supplier’s own steps shows where a change helps both sides.",
           ],
           simpler: [
-            "Think of a crash diet that cuts the same share from all meals, including the vegetables you need. The scale goes down, but you lose strength. A blanket cut on suppliers works the same way: it can squeeze out what the part needs.",
+            "Think of a crash diet that cuts the same share from all meals, including the vegetables you need. The weight goes down, but you lose strength. A blanket cut on suppliers works the same way: it can squeeze out what the part needs.",
           ],
           example: {
             kind: "faded",
@@ -777,10 +777,10 @@ export default {
           options: [
             "That 85% of the units come out without defects",
             "That the time per unit falls by 85% in the first year",
-            "That each doubling of cumulative volume cuts the time per unit to 85%",
+            "That each doubling of volume cuts the time per unit to 85%",
             "That the price falls to 85% when the volume doubles",
           ],
-          answer: "That each doubling of cumulative volume cuts the time per unit to 85%",
+          answer: "That each doubling of volume cuts the time per unit to 85%",
           why: "The percentage is applied to the time per unit at each doubling of the total volume made so far.",
         },
         {
@@ -820,11 +820,11 @@ export default {
           q: "You have a should-cost for a part in a price talk. Which of these can you do with it? Select all that apply.",
           kind: "all",
           options: [
-            "Demand your own number without showing how you built it",
             "Ask why a quote implies more machining minutes than you see",
+            "Demand your own number without showing how you built it",
             "Talk about facts line by line instead of haggling over the total",
-            "Replace the quote with last year’s price",
             "Test a quote against what an efficient supplier should need",
+            "Replace the quote with last year’s price",
           ],
           answers: [
             "Ask why a quote implies more machining minutes than you see",
@@ -988,7 +988,7 @@ export default {
             "The two numbers answer different questions: what one order adds, and what all orders together must cover. Mixing them up leads to wrong prices in either direction.",
           ],
           simpler: [
-            "Think of a tape measure and a thermometer. Each gives a correct answer, but to a different question. Sales and finance work the same way: the lowest price and the full cost price answer different questions.",
+            "Think of a thermometer and a rain gauge in the garden. Each measures something different and gives a correct answer to its own question. Sales and finance work the same way: the lowest price and the full cost price answer different questions.",
           ],
           example: {
             kind: "worked",
@@ -1021,15 +1021,15 @@ export default {
           why: "A higher price gives each unit a bigger contribution, so fewer units are needed to cover the same fixed costs.",
         },
         {
-          q: "A bottleneck is fully booked. Product A has a contribution of €30 per unit and needs 12 bottleneck minutes per unit. Product B has €18 per unit and needs 4 bottleneck minutes. Demand for both exceeds what the bottleneck can make. Which gets priority?",
+          q: "A bottleneck is fully booked, and demand for both products exceeds what the bottleneck can make. Product A earns a lot per unit but occupies the bottleneck for a long time. Product B earns less per unit and occupies it briefly. What do you rank on to decide which gets priority?",
           options: [
-            "A, because €30 per unit beats €18 per unit, whatever the minutes it takes",
-            "B, because it earns €4.50 per bottleneck minute against €2.50 for A",
-            "Both equally, as the bottleneck is full either way",
-            "Neither; the bottleneck should be idle part of the time",
+            "Contribution per unit, as the customer pays per unit and not per minute",
+            "Contribution per bottleneck minute, as the minute is what is scarce",
+            "Lowest cost price per unit, as making things cheaply is sensible",
+            "The product that occupies the bottleneck shortest, as that gives the most units",
           ],
-          answer: "B, because it earns €4.50 per bottleneck minute against €2.50 for A",
-          why: "A: 30 / 12 = €2.50 per minute. B: 18 / 4 = €4.50 per minute. The scarce resource is the minute.",
+          answer: "Contribution per bottleneck minute, as the minute is what is scarce",
+          why: "On a full bottleneck the minute there is the scarce thing. So rank on contribution per bottleneck minute: what a minute there earns, not what a unit earns.",
         },
         {
           q: "You judge a one-off extra order on spare capacity. Which costs belong in its variable cost per unit?",
@@ -1126,15 +1126,15 @@ export default {
       title: "Make or buy",
       pre: [
         {
-          q: "A part costs €12 to make in-house. Of that, €4 is allocated overhead that stays even if you stop making it. A supplier offers it at €10, delivered. The in-house capacity has nothing else to do. Which is cheaper for the company?",
+          q: "A supplier offers a part for less than your own cost price. Part of that cost price is allocated overhead that stays if you buy, and your own capacity has nothing else to do. What do you compare with the supplier’s price?",
           options: [
-            "Buying, because €10 is less than €12",
-            "They are equal once you add the freight",
-            "Making: buying only saves €8 a part",
-            "There is no way to compare a cost price with a price",
+            "The full own cost price, as that shows what the part costs",
+            "The material cost of the part, as the rest is paid anyway",
+            "The own cost price without the allocated overhead that stays anyway",
+            "The price the part is sold at to the customer, minus the margin",
           ],
-          answer: "Making: buying only saves €8 a part",
-          why: "Only the costs that change count: €12 − €4 = €8 in-house against €10 bought.",
+          answer: "The own cost price without the allocated overhead that stays anyway",
+          why: "Only the costs that disappear if you buy are relevant: the own cost price without the overhead that stays, against the supplier’s price.",
         },
       ],
       parts: [
@@ -1441,7 +1441,7 @@ export default {
             "A fixed mark-up on a cost that includes waste passes the waste on in the price. When sales then cuts the price to win, the cut comes out of the margin.",
           ],
           simpler: [
-            "Think of a builder who bills cost plus a percentage, where the cost includes the tiles they had to lay again. The customer pays for the mistakes, and the builder has no reason to avoid them.",
+            "Think of a garage that bills cost plus a percentage, where the cost includes a part that had to be reordered after a fitting mistake. The customer pays for the error, and the garage has no reason to avoid it.",
           ],
           example: {
             kind: "faded",
@@ -1457,15 +1457,15 @@ export default {
       said: "What engineers say: “Our mark-up says a hundred and three. The market says ninety-five. Find me seventy-four cents, not a new price list.”",
       recall: [
         {
-          q: "A part costs €60 to make. Sales says: “We want 25% margin, so add 25% and quote €75.” What is wrong with that?",
+          q: "Sales says: “We want a 25% margin, so we add 25% to the cost price.” What is wrong with that?",
           options: [
             "Nothing is wrong, as 25% on top of the cost is a 25% margin",
-            "That is a 20% margin on price; a 25% margin needs a higher quote",
+            "That is a mark-up on cost; the margin on the price comes out below 25%",
             "The quote is too high, as margin is counted on cost and not on price",
             "It is a 25% margin on cost, so the margin on price is even higher",
           ],
-          answer: "That is a 20% margin on price; a 25% margin needs a higher quote",
-          why: "The €15 profit on €75 is 20% of the price. A 25% margin on price needs a higher quote, about €80. Mark-up on cost and margin on price are different numbers.",
+          answer: "That is a mark-up on cost; the margin on the price comes out below 25%",
+          why: "A mark-up on cost and a margin on price are different numbers: the same profit is a smaller percentage of the price than of the cost.",
         },
         {
           q: "A product’s cost estimate is above its allowable cost. What does that gap become?",
@@ -1481,12 +1481,12 @@ export default {
         {
           q: "The bottleneck is full with orders that earn good throughput per bottleneck minute. A new order needs 4 bottleneck minutes per part and has its own variable cost. What does its price floor have to cover?",
           options: [
-            "Its variable cost plus the throughput those minutes would earn elsewhere",
+            "Its variable cost plus the throughput those minutes earn elsewhere",
             "Its variable cost, as the fixed costs are there anyway",
-            "The market price of the part, whatever it costs",
-            "The full cost price plus the standard mark-up",
+            "The market price of the part, whatever the part costs",
+            "The full cost price plus the standard mark-up of the company",
           ],
-          answer: "Its variable cost plus the throughput those minutes would earn elsewhere",
+          answer: "Its variable cost plus the throughput those minutes earn elsewhere",
           why: "On a full bottleneck every minute used by this order is taken from work that would have earned throughput, so that lost throughput is part of the floor.",
         },
         {
@@ -1680,15 +1680,15 @@ export default {
       said: "What engineers say: “K isn’t losing us money, it’s costing us setups. Fix the order pattern before anyone talks about dropping the customer.”",
       recall: [
         {
-          q: "A customer shows a contribution of €90,000 a year, and the time-driven ABC study puts its cost-to-serve at €54,000. What does the customer earn after cost-to-serve?",
+          q: "A customer brings in €90,000 contribution a year, and the time-driven ABC study counts €54,000 cost-to-serve for that customer. What do you set that cost-to-serve against, and what does it tell you?",
           options: [
-            "€90,000, since cost-to-serve is allocated overhead and stays",
-            "It loses €54,000, as cost-to-serve counts in full against it",
-            "€144,000, since cost-to-serve is added to the contribution",
-            "€36,000, so it still pays to serve this customer",
+            "Against nothing: cost-to-serve is allocated overhead and stays anyway",
+            "Against the revenue: then the customer seems to earn almost nothing",
+            "On top of the contribution: extra work for a customer is extra income",
+            "Against the contribution: profit is left, so serving the customer still pays",
           ],
-          answer: "€36,000, so it still pays to serve this customer",
-          why: "Cost-to-serve comes off the contribution: €90,000 less €54,000 leaves €36,000 a year, so the customer still pays to serve.",
+          answer: "Against the contribution: profit is left, so serving the customer still pays",
+          why: "Cost-to-serve comes off the contribution. The contribution is larger here, so the customer still earns and serving pays.",
         },
         {
           q: "A product line has €120,000 of contribution, €70,000 of direct fixed costs (a dedicated tool and a planner) and €90,000 of allocated overhead. Management wants to know what stopping the line does to profit. Which conclusion is wrong?",
@@ -1748,12 +1748,12 @@ export default {
           q: "Which costs really disappear if you stop a product? Select all that apply.",
           kind: "all",
           options: [
-            "The plant manager’s salary, allocated to the products",
             "Material and process energy of the product",
-            "Overhead allocated to the product in the ranking",
+            "The plant manager’s salary, allocated to the products",
             "A machine leased for this product alone",
-            "A planner dedicated to this product",
+            "Overhead allocated to the product in the ranking",
             "Overhead of shared departments, spread by a key",
+            "A planner dedicated to this product",
           ],
           answers: [
             "Material and process energy of the product",
@@ -1764,7 +1764,7 @@ export default {
         },
       ],
       situation: {
-        scene: "You’re at an electronics assembly plant. A board member has seen an ABC ranking and wants to drop the 15 “loss-making” customers, about 12% of revenue. The controller made the ranking and is unsure herself.",
+        scene: "You’re at an electronics assembly plant. A board member has seen an ABC ranking and wants to drop the 15 “loss-making” customers, about 12% of revenue. The controller made the ranking and has doubts about it.",
         ask: "What do you ask before anyone sends a letter?",
         model: "What does each of these customers earn on contribution, before allocated costs? Which costs would really disappear if they left: direct fixed costs, setups that cut overtime, or only allocated overhead that moves to the others? What drives their cost-to-serve, such as small orders, rush and changes, and can we change that pattern with order sizes or surcharges first? And which of them are growing or strategic? Then we decide per customer.",
         rubric: [
@@ -2113,7 +2113,7 @@ export default {
             "A case rests on a few uncertain assumptions. Recalculating with those changed shows which ones decide the outcome.",
           ],
           simpler: [
-            "Think of a forecast for a picnic. You do not rely on the sunniest prediction; you check what happens with rain, or with guests arriving late. Such a small table of outcomes says more than a single confident forecast.",
+            "Think of a forecast for a picnic. You do not rely on the sunniest prediction; you check what happens with rain, or with guests arriving late. Such a small table of outcomes says more than a confident forecast.",
           ],
           ask: [
             "r5",
@@ -2129,7 +2129,7 @@ export default {
             "Optimistic requests leave out costs and ramp-up, so a few direct questions expose the weakest line before the money is spent.",
           ],
           simpler: [
-            "Think of a bank loan application with a business plan built on the best season ever. The banker asks what happens in a normal season, and which costs are missing. The same honest questions protect a capex request.",
+            "Think of a business plan for a new restaurant built on the busiest summer ever. The investor asks what happens in a normal season and which costs are missing. The same honest questions protect a capex request.",
           ],
           example: {
             kind: "worked",
@@ -2153,13 +2153,13 @@ export default {
         {
           q: "You will receive €10,000 two years from now. The required rate is 10% a year. What is that worth today?",
           options: [
-            "About €8,000, as 10% a year is simply taken off twice",
-            "About €9,000, as 10% is taken off once for the whole wait",
-            "About €8,300, as the amount is divided by 1.10 for the years of waiting",
-            "About €12,100, as it grows 10% a year while you wait",
+            "More than €10,000, as it grows 10% a year while you wait",
+            "About 80% of the amount, as 10% a year is simply taken off twice",
+            "About 83% of the amount, as it is divided by 1.10 for each year of waiting",
+            "The full amount, as you know it will arrive",
           ],
-          answer: "About €8,300, as the amount is divided by 1.10 for the years of waiting",
-          why: "Discounting divides by 1.10 for the years of waiting: €10,000 two years out is worth about €8,264 today. The rate shrinks money received later; it does not grow it.",
+          answer: "About 83% of the amount, as it is divided by 1.10 for each year of waiting",
+          why: "Discounting divides by 1.10 for each year of waiting: two years out is about 83% of the amount today. The rate shrinks money received later; it does not grow it.",
         },
         {
           q: "A case claims “half a person freed per shift”. When is that a real cash saving?",
@@ -2404,11 +2404,11 @@ export default {
           q: "Which of these are failure modes in a finance template? Select all that apply.",
           kind: "all",
           options: [
-            "Counting interest as a cost and again in the discount rate",
             "Asking which rate finance uses and what is in it",
+            "Counting interest as a cost and again in the discount rate",
+            "Testing the biggest assumption in the cash flows",
             "Counting the full saving from month one, with no ramp-up",
             "Using a residual value that nobody has checked",
-            "Testing the biggest assumption in the cash flows",
             "Discounting real savings at a nominal rate that includes inflation",
           ],
           answers: [
@@ -2497,7 +2497,7 @@ export default {
             "A board compares cases for the same money, so it asks whether the case clears the hurdle, what happens if it is wrong and whether the team is believable. A slide that answers only the first leaves the others open.",
           ],
           simpler: [
-            "Think of a sports club committee with money to spend this year. Members with different wishes ask for the same funds, and the committee wants to see the numbers, the risks and whether it trusts the people asking.",
+            "Think of the parents’ council of a school with money to spend this year. Parents with different wishes ask for the same funds, and the council wants to see the numbers, the risks and whether it can trust the people asking.",
           ],
           ask: [
             "r6",
@@ -2563,7 +2563,7 @@ export default {
             "A single NPV on a payback slide hides the risks. Base case, low case, break-even saving and track record together show how much room the case has.",
           ],
           simpler: [
-            "Think of a hiking group that always plans to be back at dusk. The logbook of past walks shows they usually arrive much later, so the honest plan counts on the real times, not the hopeful ones.",
+            "Think of a plumber who always promises the job will be done before lunch. The log of earlier jobs shows they usually finish much later, so an honest plan counts on the real times, not the hoped-for ones.",
           ],
           example: {
             kind: "faded",
@@ -2627,11 +2627,11 @@ export default {
           kind: "all",
           options: [
             "Raising the hurdle rate across the board",
-            "A pilot cell",
             "Approving the full plan at once",
+            "A pilot cell",
             "A lease instead of buying",
-            "A first phase of a larger plan",
             "Resubmitting the case with a longer life",
+            "A first phase of a larger plan",
           ],
           answers: [
             "A pilot cell",
@@ -2660,15 +2660,15 @@ export default {
           why: "Optimism bias is the habit, reference class forecasting is the cure, and a real option is the value of being able to decide later.",
         },
         {
-          q: "A board member asks: “What happens if we are wrong?” What does that question go after?",
+          q: "A slide only shows that the case clears the hurdle rate. What does that leave unanswered for the board?",
           options: [
-            "Whether the case clears the hurdle rate",
-            "Whether the team can be trusted",
-            "How the case holds up in a low case",
-            "Whether the hurdle rate will fall",
+            "Whether the case clears the company’s hurdle rate",
+            "Whether the board may approve the case without questions",
+            "What happens if the case is wrong, and whether the team is credible",
+            "Whether the company’s hurdle rate will fall next year",
           ],
-          answer: "How the case holds up in a low case",
-          why: "That question is about the downside: how the case holds up when assumptions fail, which a low case and the break-even saving show.",
+          answer: "What happens if the case is wrong, and whether the team is credible",
+          why: "The board asks three things: does the case clear the hurdle, what happens if we are wrong, and do we believe the team? A slide with only the first leaves the other two open.",
         },
       ],
       situation: {
@@ -2737,7 +2737,7 @@ export default {
             "Stock is an asset on the balance sheet, bought and already paid for. Cutting it turns it back into cash instead of lowering a cost.",
           ],
           simpler: [
-            "Think of a freezer full of food. The food in the drawers is money already spent. Eating it down does not make food cheaper, but it frees the money that was tied up.",
+            "Think of a freezer full of food. The food in the drawers is money already spent. If you eat from the freezer for a while and buy less, that money is left over for something else, though the food itself did not get cheaper.",
           ],
           ask: [
             "r0",
@@ -2980,7 +2980,7 @@ export default {
             "A scrapped part loses what was really spent on it, which is the variable cost already put in. Fixed costs are paid anyway, so counting them overstates the cash loss.",
           ],
           simpler: [
-            "Think of printing invitations with typos. The paper and ink are lost, but the printer’s rent is paid anyway. If the typos come at the end of the process, all the earlier work is lost as well.",
+            "Think of a print shop that prints invitations with typos. The paper and ink are lost, but the shop’s rent is paid anyway. If the typos only come to light at the end of the process, all the earlier work is lost as well.",
           ],
           ask: [
             "r0",
@@ -3090,10 +3090,10 @@ export default {
           q: "Which of these are cash wastes, where money really goes out? Select all that apply.",
           kind: "all",
           options: [
-            "Waiting for material",
             "Express freight to meet a delivery date",
-            "Walking between stations",
             "Overtime to catch up",
+            "Waiting for material",
+            "Walking between stations",
             "Scrapped material",
             "Searching for tools",
           ],
@@ -3195,13 +3195,13 @@ export default {
           id: "abs",
           title: "Standard costs and overhead absorption",
           teach: [
-            "Most plants run standard costing: each product has a standard cost price (standard material, standard hours × rate, overhead), and variances explain the gap with actual costs. For the annual accounts, fixed production overhead goes into the stock value, based on normal capacity: IFRS requires it (IAS 2), and most Dutch plants reporting under Dutch rules (RJ 220) do the same. That is overhead absorption.\n\nBrian Maskell and Bruce Baggaley (Practical Lean Accounting) argue that this rewards the wrong things: big batches, high utilisation and stock.",
+            "Most plants run standard costing: each product has a standard cost price (standard material, standard hours × rate, overhead), and variances explain the gap with actual costs. For the annual accounts, fixed production overhead goes into the stock value, based on normal capacity: IFRS requires it (IAS 2), and under Dutch rules plants usually do the same. That is overhead absorption.\n\nBrian Maskell and Bruce Baggaley (Practical Lean Accounting) argue that this rewards the wrong things: big batches, high utilisation and stock.",
           ],
           why: [
             "Fixed overhead is put into the stock value, so overhead of the period sits on the shelf with the goods until they are sold. Profit then depends on how much you produce, not only on how much you sell.",
           ],
           simpler: [
-            "Think of a pantry with jars of homemade jam. The gas for making the jam is counted into the price of each jar, so jars on the shelf carry some of the gas bill with them. The more jars you make, the more of that bill hides on the shelf.",
+            "Think of a pantry with jars of homemade jam. The gas for cooking the jam is counted into the price of each jar, so jars on the shelf carry part of the gas bill with them. The more jars stay unsold, the more of that bill is not yet in this year’s costs.",
           ],
           ask: [
             "r2",
@@ -3217,7 +3217,7 @@ export default {
             "Overhead that stock carries comes back out when the stock is sold, so reported profit follows stock changes. That makes cutting stock look bad even though cash improves.",
           ],
           simpler: [
-            "Think of clearing out a toy collection. While the toys sit in boxes, the money behind them hides in the books. When you sell them off, that money suddenly shows up, even though you spent nothing new.",
+            "Think of a furniture maker who builds more chairs this year than are sold. Part of the workshop rent sits in the value of each chair in the warehouse, so that rent only counts as a cost in the year the chair is sold. This year the profit looks good; a later year gets the bill.",
           ],
           ask: [
             "r0",
@@ -3250,7 +3250,7 @@ export default {
             "A page with flow, capacity and money lets a team see a Lean gain each week without pretending the freed capacity is already cash.",
           ],
           simpler: [
-            "Think of the instrument panel of a cockpit. Speed, fuel and altitude sit side by side, so the pilot reads the whole flight in short time. A box score does that for a value stream.",
+            "Think of the dashboard of a car. Speed, fuel and temperature sit side by side, so you read the whole trip at a glance. A box score does that for a value stream.",
           ],
           ask: [
             "r3",
@@ -3330,11 +3330,11 @@ export default {
           kind: "all",
           options: [
             "A standard cost price per part number",
-            "Costs collected per week for the whole stream",
             "Overhead absorbed into the stock value at normal volume",
+            "A volume variance against normal capacity",
+            "Costs collected per week for the whole stream",
             "As few allocations as possible",
             "Average cost per unit shipped",
-            "A volume variance against normal capacity",
           ],
           answers: [
             "Costs collected per week for the whole stream",
@@ -3381,7 +3381,7 @@ export default {
         },
         {
           term: "Overhead absorption",
-          def: "Putting fixed production overhead into the stock value, as IFRS requires and most Dutch plants do.",
+          def: "Putting fixed production overhead into the stock value, as IFRS requires (IAS 2).",
         },
         {
           term: "Volume variance",
@@ -3406,11 +3406,11 @@ export default {
           q: "Your project saves operator time. At which hourly rate should that saving be valued?",
           options: [
             "Your own, better estimate of what an hour costs",
-            "The controller’s rate, with the premiums the accounts use",
+            "The controller’s rate, premiums included",
             "The average hourly wage paid by other plants",
             "The lowest hourly wage paid in the plant",
           ],
-          answer: "The controller’s rate, with the premiums the accounts use",
+          answer: "The controller’s rate, premiums included",
           why: "The saving must be checkable in the controller’s own accounts, so it is valued at the rates those accounts use.",
         },
       ],
@@ -3444,7 +3444,7 @@ export default {
             "Costs move for many reasons, so only the part caused by your change counts. Valuing the rate change at actual volume and today’s price leaves price and volume effects to purchasing and sales.",
           ],
           simpler: [
-            "Think of a market gardener whose water bill falls because it rained, not because the new tap saves water. Only the part you caused counts as your saving.",
+            "Think of a baker who buys a more efficient oven in the same month that the flour price falls. The total bill goes down, but only part of it is thanks to the oven. Only that part counts as your saving.",
           ],
           ask: [
             "r0",
@@ -3461,7 +3461,7 @@ export default {
             "A saving that is taken out of the budget shows up in the numbers the plant is judged on. Counting stock cash or shared overtime twice only inflates the total.",
           ],
           simpler: [
-            "Think of a student who says they will save on commuting. The claim is believed when the monthly transport allowance is actually lowered.",
+            "Think of a colleague who says they will save on travel costs. It is only believed when the monthly travel allowance is actually lowered. A good plan on paper convinces nobody.",
           ],
           ask: [
             "r1",
@@ -3559,9 +3559,9 @@ export default {
           q: "Put the links of a savings bridge in order, from the operational change to the saving.",
           kind: "order",
           items: [
-            "The KPI changes, such as the scrap rate",
-            "The physical change, such as fewer scrapped castings",
-            "The cost line that moves, such as aluminium",
+            "The KPI changes, such as the rework rate",
+            "The physical change, such as fewer rework hours a week",
+            "The cost line that moves, such as overtime",
             "The controller’s rate for that cost line",
             "The saving in euros a year",
           ],

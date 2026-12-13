@@ -29,7 +29,7 @@ export default {
             "Een prijs is zo goed als de onderdelen waaruit de prijs bestaat. Door te splitsen in hoeveelheid en tarief zie je welk getal gemeten is en welk aangenomen.",
           ],
           simpler: [
-            "Denk aan de offerte van de aannemer voor het tuinhuisje. Elke regel zegt hoeveel nodig is, zoals planken of uren werk, en wat elke eenheid kost. Tel de regels op en je hebt de prijs, en je kunt elke hoeveelheid en elk tarief in twijfel trekken.",
+            "Denk aan een offerte van een aannemer voor een tuinhuisje. Elke regel zegt hoeveel er nodig is, zoals planken of uren werk, en wat elke eenheid kost. Tel je de regels op, dan heb je de prijs, en kun je elke hoeveelheid en elk tarief ter discussie stellen.",
           ],
           ask: [
             "r4",
@@ -45,7 +45,7 @@ export default {
             "Een omstelling kost evenveel als je weinig of veel stuks maakt. Hoe meer stuks de kosten delen, hoe minder elk stuk draagt.",
           ],
           simpler: [
-            "Denk aan het opstoken van de sauna voor vanavond. Het hout en het wachten zijn hetzelfde, of er weinig mensen komen of veel. Bij drukte draagt iedereen maar weinig van de moeite; komt er slechts één bezoeker, dan draagt die alles.",
+            "Denk aan het opstoken van een sauna voor vanavond. Het hout en het wachten kosten hetzelfde, of er nu weinig mensen komen of veel. Komt er een grote groep, dan draagt iedereen maar een klein deel van de moeite. Komt er bijna niemand, dan draagt de bezoeker die er is alles.",
           ],
           ask: [
             "r0",
@@ -61,7 +61,7 @@ export default {
             "De kosten van een weggegooid stuk verdwijnen niet. Ze komen bij de goede stuks terecht, en hoe later het stuk wordt afgekeurd, hoe meer werk verspild is.",
           ],
           simpler: [
-            "Denk aan de kraam op de markt met aardbeien. Sommige aardbeien gaan schimmelen voordat ze verkocht zijn, maar de kraamhouder betaalde alles, dus de prijs van de goede aardbeien moet de verloren aardbeien meedekken. Fruit dat laat bederft, heeft meer gekost.",
+            "Denk aan een kraam met aardbeien op de markt. Een deel van het fruit gaat schimmelen voordat het verkocht is, maar de kraamhouder heeft alles betaald. De prijs van de goede aardbeien moet dus ook de verloren aardbeien dekken, en fruit dat laat bederft, heeft al meer gekost.",
           ],
           ask: [
             "r1",
@@ -71,13 +71,13 @@ export default {
           id: "overhead",
           title: "Overhead en de sleutel",
           teach: [
-            "Overhead, de indirecte kosten (ondersteunend personeel, gebouw, IT, kwaliteit), wordt verdeeld met een sleutel: een overheadopslag op arbeids- of machine-uren, of op materiaal.\n\nDie sleutel bepaalt welke producten winstgevend lijken. Een product met veel machine-uren krijgt veel overhead mee, ook als het daar weinig van veroorzaakt. Activity-based costing (Kaplan en Cooper, eind jaren tachtig) verdeelt overhead naar wat die veroorzaakt: omstellingen, orders, inspecties.",
+            "Overhead, de indirecte kosten (ondersteunend personeel, gebouw, IT, kwaliteit), wordt verdeeld met een sleutel: een overheadopslag op arbeids- of machine-uren, of op materiaal.\n\nDie sleutel bepaalt welke producten winstgevend lijken. Een product met veel machine-uren krijgt veel overhead mee, ook als het daar weinig van veroorzaakt. Activity-based costing (Kaplan en Cooper, eind jaren tachtig) verdeelt overhead naar wat die veroorzaakt: omstellingen, orders, inspecties. Pas als alle regels erin zitten, zet je de kostprijs naast de prijs die de klant wil betalen.",
           ],
           why: [
             "Overhead hoort bij geen enkele machine of product, dus een regel moet het verdelen. Wat de regel telt krijgt de rekening, ook als het de kosten niet veroorzaakte.",
           ],
           simpler: [
-            "Denk aan de gezamenlijke stookkosten van het appartementengebouw, verdeeld naar vloeroppervlak. De bewoner die de hele winter weg is, betaalt evenveel als de bewoner met de radiatoren op volle kracht, want de regel telt vierkante meters, geen verbruik.",
+            "Denk aan een appartementengebouw waar de kosten van de lift per vierkante meter worden verdeeld. De bewoner op de begane grond die nooit met de lift gaat, betaalt evenveel als de bewoner van een even groot appartement die er de hele dag in zit. De regel telt vierkante meters en kijkt niet naar gebruik.",
           ],
           ask: [
             "r2",
@@ -94,7 +94,7 @@ export default {
             "Een gecalculeerde tijd is een gok die in de offertes blijft staan tot iemand die naast de echte tijd legt. Oude gokken kunnen jaren in het blad blijven staan.",
           ],
           simpler: [
-            "Denk aan de weegschaal in de badkamer die al jaren niemand heeft gecontroleerd. Die toont nog elke ochtend het getal en je vertrouwt het, maar het getal is langzaam van de waarheid af gedreven. Normtijden in het calculatieblad doen hetzelfde.",
+            "Denk aan een weegschaal in de badkamer die al jaren niemand heeft nagekeken. Elke ochtend geeft ze een getal en je vertrouwt het, maar het is langzaam van de waarheid afgedreven. De normtijden in een calculatieblad doen hetzelfde als niemand ze naast de echte tijden legt.",
           ],
           example: {
             kind: "worked",
@@ -141,15 +141,15 @@ export default {
           why: "Een product met veel machine-uren veroorzaakt misschien weinig overhead, maar de sleutel belast het zwaar.",
         },
         {
-          q: "Een omstelling gaat van 2 uur naar 30 minuten. De seriegrootte blijft gelijk. Wat gebeurt er met de omstelkosten per stuk?",
+          q: "Een omstelling wordt door een slimmer opspansysteem veel korter. De seriegrootte blijft gelijk. Wat gebeurt er met de omstelkosten per stuk?",
           options: [
-            "Die halveren",
-            "Die zakken naar een kwart",
-            "Die blijven per stuk gelijk",
-            "Die stijgen, want de serie wisselt vaker",
+            "Ze dalen pas als de seriegrootte ook groter wordt",
+            "Ze dalen mee met de omsteltijd, want tarief en serie blijven gelijk",
+            "Ze blijven per stuk gelijk, want de machine staat toch stil",
+            "Ze stijgen, want een snellere omstelling vraagt meer wisselingen",
           ],
-          answer: "Die zakken naar een kwart",
-          why: "30 minuten is een kwart van 2 uur; zelfde tarief en serie, dus een kwart van de kosten per stuk.",
+          answer: "Ze dalen mee met de omsteltijd, want tarief en serie blijven gelijk",
+          why: "Een kortere omstelling betekent minder omsteltijd tegen hetzelfde tarief, gedeeld over dezelfde serie, dus minder kosten per stuk.",
         },
         {
           q: "Welke van deze regels bevat de kostprijs van een onderdeel die je van onderop opbouwt? Selecteer alles wat past.",
@@ -248,7 +248,7 @@ export default {
             "Elk uur dat de machine draait, moet meebetalen aan kosten die het hele jaar doorlopen. Het tarief is dus een jaarrekening, verdeeld over de uren dat de machine echt werkt.",
           ],
           simpler: [
-            "Denk aan het seizoenskaartje voor het zwembad. De prijs voor het hele jaar ligt vast, en elk bezoek maakt het per baantje goedkoper. De jaarrekening van de machine wordt op dezelfde manier verdeeld over de werkuren.",
+            "Denk aan een jaarkaart voor het zwembad. De prijs voor het hele jaar staat vast, en elk bezoek maakt de prijs per bezoek lager. Zo wordt ook de jaarrekening van een machine verdeeld over de uren dat de machine werkt.",
           ],
           ask: [
             "r0",
@@ -265,7 +265,7 @@ export default {
             "De jaarkosten blijven gelijk, hoeveel de machine ook draait. Bij minder uren wordt dezelfde rekening over minder productie verdeeld, dus elk uur kost meer.",
           ],
           simpler: [
-            "Denk aan de stoel die je huurt in de kapsalon. De huur per maand ligt vast. In rustige weken moeten de weinige klanten die je hebt de hele stoel betalen, dus elke knipbeurt moet meer opbrengen dan je had gepland.",
+            "Denk aan een stoel die je huurt in een kapsalon. De huur per maand staat vast. In rustige weken moeten de klanten die je hebt de hele stoel betalen, dus elke knipbeurt moet meer opbrengen dan je had gepland.",
           ],
           ask: [
             "r3",
@@ -281,7 +281,7 @@ export default {
             "Afschrijving, rente en ruimte moet je betalen, of de machine nu draait of stilstaat. Alleen energie en slijtage groeien met de draaitijd, dus extra uren verdunnen het vaste deel.",
           ],
           simpler: [
-            "Denk aan de bioscoopzaal. De huur en de projector moet je betalen, of er veel films draaien of nauwelijks. Alleen de stroom en de slijtage van de stoelen groeien mee met de voorstellingen, dus drukke dagen verdunnen de huur.",
+            "Denk aan een bioscoopzaal. De huur en de projector betaal je, of er nu veel films draaien of bijna geen. Alleen de stroom en de slijtage van de stoelen groeien mee met het aantal voorstellingen, dus op drukke dagen wordt de huur over meer voorstellingen verdeeld.",
           ],
           ask: [
             "r4",
@@ -297,7 +297,7 @@ export default {
             "Geld dat in een machine zit, kan nergens anders iets opbrengen. Bij lineaire afschrijving krimpt het vastgezette bedrag van de volle prijs tot niets, dus gemiddeld zit er ongeveer de helft vast.",
           ],
           simpler: [
-            "Denk aan de kaars die gelijkmatig opbrandt. Die begint hoog en eindigt als niets, dus over de hele levensduur zit de gemiddelde hoogte ergens in het midden. Het geld dat in de machine zit, krimpt op dezelfde manier, en de rente reken je over dat middelste bedrag.",
+            "Denk aan een kaars die gelijkmatig opbrandt. Ze begint hoog en eindigt als niets, dus over de hele levensduur ligt de gemiddelde hoogte ergens in het midden. Het geld dat in een machine zit krimpt op dezelfde manier, en de rente reken je over het gemiddelde bedrag in het midden.",
           ],
           ask: [
             "r2",
@@ -313,7 +313,7 @@ export default {
             "Een tarief wordt eenmaal bij aanschaf vastgesteld en dan in offertes overgenomen. Niemand ziet de echte uren, dus een offerte tegen het eindtarief verbergt de trage start van een nieuwe machine.",
           ],
           simpler: [
-            "Denk aan de pas aangeplante boomgaard. De beginjaren geven de bomen weinig fruit, dus elke appel kost veel meer dan in de volgroeide boomgaard. Offreren tegen de volgroeide oogst vanaf het begin is te optimistisch.",
+            "Denk aan een boomgaard die net is aangeplant. In de beginjaren geven de bomen weinig fruit, dus elke appel kost veel meer dan in een volgroeide boomgaard. Rekenen met de opbrengst van volgroeide bomen vanaf het begin is te optimistisch.",
           ],
           example: {
             kind: "worked",
@@ -350,10 +350,10 @@ export default {
           options: [
             "Banken financieren ongeveer de helft van de prijs van een machine",
             "De helft van de aanschafprijs geldt als restwaarde",
-            "Het vastgezette vermogen krimpt met de afschrijving, dus gemiddeld zit ongeveer de helft vast",
+            "Het vastgezette vermogen krimpt, dus gemiddeld zit de helft vast",
             "De Belastingdienst staat rente toe over de helft van de prijs",
           ],
-          answer: "Het vastgezette vermogen krimpt met de afschrijving, dus gemiddeld zit ongeveer de helft vast",
+          answer: "Het vastgezette vermogen krimpt, dus gemiddeld zit de helft vast",
           why: "Bij lineaire afschrijving daalt het vastgezette vermogen van de volle prijs naar niets, dus het gemiddelde over de levensduur is ongeveer de helft.",
         },
         {
@@ -474,7 +474,7 @@ export default {
             "Een sleutel telt alleen wat die kan zien. Als automatisering de arbeidsuren laat krimpen, ligt dezelfde overhead op minder uren, dus het tarief zwelt op en de producten met de meeste uren betalen alles.",
           ],
           simpler: [
-            "Denk aan het etentje met de hele groep waarbij de rekening gelijk over de gasten wordt verdeeld. De gast die alleen water dronk, betaalt evenveel als de gast met voorgerecht, biefstuk en dessert. Zo'n simpele sleutel verbergt wie echt wat gebruikte.",
+            "Denk aan een etentje met een grote groep, waarbij de rekening gelijk over alle gasten wordt verdeeld. De gast die alleen water dronk, betaalt evenveel als de gast met voorgerecht, biefstuk en dessert. Zo’n simpele verdeling verbergt wie echt wat gebruikte.",
           ],
           ask: [
             "r3",
@@ -484,13 +484,13 @@ export default {
           id: "steps",
           title: "Pools, drijvers en tarieven",
           teach: [
-            "Activity-based costing gaat in drie stappen. Groepeer overhead in kostenpools (cost pools), één per activiteit: omstellen, inkoop, inspectie, engineeringwijzigingen. Kies per pool een kostendrijver (cost driver), de gebeurtenis die het werk veroorzaakt: het aantal omstellingen, orders of inspecties.\n\nHet tarief is de kosten van de pool gedeeld door het volume van de drijver. Een omstelpool van €240.000 met 1.200 omstellingen per jaar geeft €200 per omstelling. Een stuk uit series van 10 draagt dan €20 omsteloverhead; een stuk uit series van 500 €0,40.",
+            "Activity-based costing gaat in drie stappen. Groepeer overhead in kostenpools (cost pools), één per activiteit: omstellen, inkoop, inspectie, engineeringwijzigingen. Kies per pool een kostendrijver (cost driver), de gebeurtenis die het werk veroorzaakt: het aantal omstellingen, orders of inspecties.\n\nHet tarief is de kosten van de pool gedeeld door het volume van de drijver. Een omstelpool van €240.000 met 1.200 omstellingen per jaar geeft €200 per omstelling. Een stuk uit series van 10 draagt dan €20 omsteloverhead; uit series van 500 €0,40. Per product: tarief maal gebruikte gebeurtenissen.",
           ],
           why: [
             "Activiteiten kosten per gebeurtenis verschillende bedragen. Met een eigen pool en drijver per activiteit komt elke kost terecht bij de producten die de gebeurtenissen veroorzaken.",
           ],
           simpler: [
-            "Denk aan de wasserij die per stuk rekent in plaats van per kilo. Overhemden kosten weinig en dekbedden meer, dus elk soort werk heeft de eigen prijs per gebeurtenis. Zwaar werk zit niet meer verstopt in het gemiddelde.",
+            "Denk aan een wasserij die per stuk rekent in plaats van per kilo. Een overhemd kost weinig en een dekbed meer, dus elke soort wasgoed heeft een eigen prijs. Zwaar werk verdwijnt zo niet meer in een gemiddelde.",
           ],
           ask: [
             "r0",
@@ -507,7 +507,7 @@ export default {
             "Gevraagd waaraan ze hun tijd besteden, melden mensen nooit lege minuten, dus alle kosten belanden op producten. Delen door de minuten die echt gewerkt kunnen worden, laat het lege deel zichtbaar.",
           ],
           simpler: [
-            "Denk aan de tennisbaan die de club per minuut verhuurt. De prijs per minuut is de jaarkosten gedeeld door de minuten dat de baan realistisch bruikbaar is, niet door de minuten die spelers opgeven. Dan blijft de lege baan gewoon zichtbaar als lege baan.",
+            "Denk aan een tennisbaan die de club per minuut verhuurt. De prijs per minuut is de jaarkosten gedeeld door de minuten dat de baan realistisch te gebruiken is, niet door de minuten die spelers opgeven. Een lege baan blijft dan gewoon zichtbaar als een lege baan.",
           ],
           ask: [
             "r1",
@@ -523,7 +523,7 @@ export default {
             "Niemand werkt alle betaalde minuten, want pauzes, training en overleg horen erbij. Met praktische capaciteit krijg je een eerlijke prijs per werkminuut en blijven de overgebleven minuten zichtbaar.",
           ],
           simpler: [
-            "Denk aan de boekenplank. Je kunt de plank niet tot de rand vullen, dus de bruikbare ruimte is kleiner dan de plank lang is. De open ruimte verstop je niet tussen de boeken; je ziet die gewoon als ruimte.",
+            "Denk aan een boekenplank. Je zet er nooit boeken tot aan de rand op, want je moet een boek er nog uit kunnen trekken. De bruikbare ruimte is dus kleiner dan de plank lang is, en de ruimte die overblijft verberg je niet tussen de boeken: die zie je gewoon als lege ruimte.",
           ],
           ask: [
             "r2",
@@ -539,7 +539,7 @@ export default {
             "Een model dat niemand bijwerkt, drijft weg van de fabriek, en een model dat te gedetailleerd is, kost meer moeite dan het oplevert. Beide eindigen met discussie over het model in plaats van over het werk.",
           ],
           simpler: [
-            "Denk aan de wegenatlas die elk karrenspoor toont. Die klopt, maar het plannen van de reis verdwijnt in de details en niemand werkt de atlas bij. Zo'n grovere kaart die mensen echt gebruiken, is meer waard.",
+            "Denk aan een wegenatlas die elk karrenspoor laat zien. Zo’n atlas klopt, maar het plannen van een reis verdwijnt in de details en niemand houdt de atlas bij. Een grovere kaart die mensen echt gebruiken, is meer waard.",
           ],
           example: {
             kind: "faded",
@@ -557,12 +557,12 @@ export default {
         {
           q: "Een omstelpool kost volgend jaar evenveel, maar de fabriek heeft twee keer zoveel omstellingen nodig. Wat gebeurt er met het ABC-tarief per omstelling?",
           options: [
-            "Het halveert, want dezelfde pool wordt over twee keer zoveel omstellingen verdeeld",
+            "Het halveert, want dezelfde pool wordt over meer omstellingen verdeeld",
             "Het verdubbelt, want twee keer zoveel werk kost twee keer zoveel",
-            "Het blijft gelijk, want de pool zelf is niet veranderd",
+            "Het blijft gelijk, want de omstelpool zelf is niet veranderd",
             "Het stijgt een beetje, want de instellers moeten sneller werken",
           ],
-          answer: "Het halveert, want dezelfde pool wordt over twee keer zoveel omstellingen verdeeld",
+          answer: "Het halveert, want dezelfde pool wordt over meer omstellingen verdeeld",
           why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
         },
         {
@@ -581,10 +581,10 @@ export default {
           options: [
             "Omdat praktische capaciteit de wettelijke norm is voor de kostprijs",
             "Omdat dan de kostprijs van de producten lager uitvalt",
-            "Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen",
+            "Zodat de kosten van onbenutte capaciteit zichtbaar blijven",
             "Omdat de uren die mensen noteren niet in het ERP staan",
           ],
-          answer: "Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen",
+          answer: "Zodat de kosten van onbenutte capaciteit zichtbaar blijven",
           why: "Enquêtes naar bezette tijd komen op 100% uit, dus leegloop belandt op de producten. Praktische capaciteit laat zien wat onbenut is, en die kosten rapporteer je apart.",
         },
         {
@@ -692,7 +692,7 @@ export default {
             "Afdingen heeft geen feiten om over te praten. Een schatting van onderop geeft beide kanten getallen, zodat het gesprek over een bepaalde regel kan gaan in plaats van over het totaal.",
           ],
           simpler: [
-            "Denk aan de offerte van de schilder voor de woonkamer. Als je ongeveer weet hoeveel liter verf en uren werk de kamer vraagt, kun je vragen waar hun getal van het jouwe afwijkt, in plaats van alleen te zeggen dat het te hoog is.",
+            "Denk aan een offerte van een schilder voor een woonkamer. Als je ongeveer weet hoeveel liter verf en hoeveel uren werk de kamer vraagt, kun je vragen waar het bedrag van de schilder afwijkt van het jouwe, in plaats van alleen te zeggen dat het te hoog is.",
           ],
           ask: [
             "r4",
@@ -708,7 +708,7 @@ export default {
             "Eén prijs verbergt waar het geld naartoe gaat. Gesplitst in regels zie je welke regel afwijkt, en worden eenmalige kosten niet steeds opnieuw in de stukprijs betaald.",
           ],
           simpler: [
-            "Denk aan de gespecificeerde hotelrekening. De kamer, het ontbijt en de schoonmaakkosten staan elk op hun eigen regel. Je ziet wat je elke nacht betaalt en wat alleen aan het begin, in plaats van het totaalbedrag waar je geen vragen over kunt stellen.",
+            "Denk aan een gespecificeerde hotelrekening. De kamer, het ontbijt en de schoonmaakkosten staan elk op een eigen regel. Je ziet wat je elke nacht betaalt en wat alleen bij aankomst, in plaats van een totaalbedrag waar je geen vragen over kunt stellen.",
           ],
           ask: [
             "r2",
@@ -724,7 +724,7 @@ export default {
             "Een leverancier die de toekomst moet raden, rekent een veiligheidsmarge op de materiaalprijs. Een openbare index maakt het risico gedeeld en zichtbaar, en beide kanten kunnen het nalopen.",
           ],
           simpler: [
-            "Denk aan de visboer die de dagprijs bepaalt uit de openbare veilingprijs plus vaste marge. Niemand hoeft de markt te raden: de prijs volgt het openbare getal, en koper en verkoper kunnen het opzoeken.",
+            "Denk aan een visboer die de dagprijs baseert op de openbare veilingprijs plus een vaste marge. Niemand hoeft de markt te raden: de prijs volgt een openbaar getal, en dat kan iedereen opzoeken, koper en verkoper.",
           ],
           ask: [
             "r3",
@@ -737,10 +737,10 @@ export default {
             "De leercurve (learning curve): bij arbeidsintensief werk zakt de tijd per stuk bij elke verdubbeling van het cumulatieve volume (alle stuks tot nu toe) naar een vast percentage, vaak 80 tot 90%. Bij een curve van 85% kost stuk 200 85% van de tijd van stuk 100.\n\nWright (1936) beschreef het voor de vliegtuigbouw, met de gemiddelde tijd over alle stuks; de versie per stuk wordt meestal aan Crawford toegeschreven. Een prijs die jaren gelijk blijft terwijl het volume groeit, suggereert dat de besparing bij de leverancier blijft.",
           ],
           why: [
-            "Mensen worden sneller in herhaald werk, dus de tijd per stuk daalt naarmate het totaal groeit. Een prijs die jaren gelijk blijft terwijl het volume groeit, betekent dat de winst naar de leverancier gaat.",
+            "Mensen worden sneller in herhaald werk, dus de tijd per stuk daalt naarmate het totaal dat is gemaakt groeit.",
           ],
           simpler: [
-            "Denk aan het steeds opnieuw maken van dezelfde legpuzzel. In het begin word je snel beter, later in kleine stapjes, en de tijd per puzzel daalt met vast aandeel naarmate je totale ervaring groeit.",
+            "Denk aan een legpuzzel die je steeds opnieuw maakt. In het begin word je snel beter, later gaat het in kleine stapjes, en de tijd per puzzel daalt met een vast percentage naarmate je totale ervaring groeit.",
           ],
           ask: [
             "r0",
@@ -757,7 +757,7 @@ export default {
             "Een botte korting negeert waar de kosten echt zitten, en margeknijpen verleidt een leverancier tot hoeken afsnijden. Kijken naar de eigen stappen van de leverancier laat zien waar een wijziging beide kanten helpt.",
           ],
           simpler: [
-            "Denk aan het crashdieet dat van alle maaltijden hetzelfde deel afsnijdt, ook van de groenten die je nodig hebt. De weegschaal gaat omlaag, maar je verliest kracht. Zo'n botte korting bij leveranciers werkt hetzelfde: ze kan eruit knijpen wat het onderdeel nodig heeft.",
+            "Denk aan een crashdieet dat van alle maaltijden hetzelfde deel afsnijdt, ook van de groenten die je nodig hebt. Het gewicht gaat omlaag, maar je verliest kracht. Een botte korting bij leveranciers werkt zo ook: ze kan eruit knijpen wat het onderdeel nodig heeft.",
           ],
           example: {
             kind: "faded",
@@ -777,10 +777,10 @@ export default {
           options: [
             "Dat 85% van de stuks zonder fouten uit het proces komt",
             "Dat de tijd per stuk in het eerste jaar met 85% daalt",
-            "Dat de tijd per stuk bij elke verdubbeling van het volume naar 85% zakt",
+            "Dat de tijd per stuk bij elke verdubbeling naar 85% zakt",
             "Dat de prijs naar 85% daalt als het volume verdubbelt",
           ],
-          answer: "Dat de tijd per stuk bij elke verdubbeling van het volume naar 85% zakt",
+          answer: "Dat de tijd per stuk bij elke verdubbeling naar 85% zakt",
           why: "Het percentage wordt toegepast op de tijd per stuk bij elke verdubbeling van het totale volume dat tot nu toe is gemaakt.",
         },
         {
@@ -820,11 +820,11 @@ export default {
           q: "In een prijsgesprek heb je een should-cost van een onderdeel. Welke dingen kun je daarmee doen? Selecteer alles wat past.",
           kind: "all",
           options: [
-            "Je eigen getal eisen zonder te laten zien hoe je het opbouwde",
             "Vragen waarom een offerte meer verspaanminuten veronderstelt dan jij ziet",
+            "Je eigen getal eisen zonder te laten zien hoe je het opbouwde",
             "Regel voor regel over feiten praten in plaats van over het totaal af te dingen",
-            "De offerte vervangen door de prijs van vorig jaar",
             "Een offerte toetsen aan wat een efficiënte leverancier nodig zou moeten hebben",
+            "De offerte vervangen door de prijs van vorig jaar",
           ],
           answers: [
             "Vragen waarom een offerte meer verspaanminuten veronderstelt dan jij ziet",
@@ -923,7 +923,7 @@ export default {
             "Vaste kosten moet je betalen, hoeveel je ook maakt, terwijl variabele kosten pas ontstaan als een stuk wordt gemaakt. Wat een stuk toevoegt is dus de prijs min alleen de kosten die het veroorzaakt.",
           ],
           simpler: [
-            "Denk aan het limonadekraampje op de kermis. De citroenen en bekers gaan op met elk glas, terwijl de huur van de standplaats moet worden betaald, wat je ook verkoopt. Elk glas levert de prijs min de citroenen en beker die erin zaten.",
+            "Denk aan een limonadekraam op de kermis. De citroenen en bekers gaan op met elk glas, terwijl de huur van de standplaats moet worden betaald, wat je ook verkoopt. Elk glas levert de prijs min de citroenen en de beker die erin zaten.",
           ],
           ask: [
             "r0",
@@ -939,7 +939,7 @@ export default {
             "Bij vrije capaciteit zijn de vaste kosten er, of je de order nu neemt of niet. Alleen de kosten die de order zelf veroorzaakt veranderen, dus elke prijs erboven voegt winst toe.",
           ],
           simpler: [
-            "Denk aan de lege stoel in het vliegtuig dat bijna vertrekt. De vlucht kost bijna hetzelfde met of zonder die passagier, dus verkopen boven de extra kosten, zelfs ver onder het normale tarief, levert toch geld op. Het risico is dat mensen gaan wachten op goedkope stoelen.",
+            "Denk aan een lege stoel in een vliegtuig dat bijna vertrekt. De vlucht kost bijna hetzelfde met of zonder die passagier, dus een ticket dat boven de extra kosten wordt verkocht, zelfs ver onder het normale tarief, levert nog geld op. Het risico is dat mensen gaan wachten op goedkope stoelen.",
           ],
           ask: [
             "r3",
@@ -956,7 +956,7 @@ export default {
             "Als de bottleneck vol zit, kan extra output elders niet worden geleverd. Het schaarse is de bottleneckminuut, dus rangschik je producten op wat een minuut daar oplevert.",
           ],
           simpler: [
-            "Denk aan de zandloper. De smalle hals bepaalt hoe snel het zand valt, hoeveel zand er ook boven zit. Elke minuut bij de hals is meer waard dan de minuten ergens anders, dus besteed die aan wat het best betaalt.",
+            "Denk aan een zandloper. De smalle hals bepaalt hoe snel het zand valt, hoeveel zand er ook boven zit. Een minuut bij de hals is meer waard dan een minuut ergens anders, dus besteed die minuut aan wat het best betaalt.",
           ],
           ask: [
             "r2",
@@ -972,7 +972,7 @@ export default {
             "Elk verkocht stuk dekt via de eigen dekkingsbijdrage een plak van de vaste kosten. Break-even is het punt waar de gedekte plakken samen de hele vaste kosten vormen.",
           ],
           simpler: [
-            "Denk aan de koffiemachine die je voor het kantoor koopt. De prijs betaal je vooraf, en elke verkochte kop levert wat marge op. Het aantal koppen tot de machine zichzelf heeft terugverdiend, is het break-evenvolume.",
+            "Denk aan een koffiemachine die je voor het kantoor koopt. De prijs betaal je vooraf, en elke verkochte kop levert wat marge op. Het aantal koppen tot de machine zichzelf heeft terugverdiend, is het break-evenvolume.",
           ],
           ask: [
             "r1",
@@ -988,7 +988,7 @@ export default {
             "De twee getallen beantwoorden verschillende vragen: wat één order toevoegt, en wat alle orders samen moeten dekken. Ze door elkaar halen leidt tot verkeerde prijzen, naar beide kanten.",
           ],
           simpler: [
-            "Denk aan het meetlint en de thermometer. Elk geeft het juiste antwoord, maar op de eigen vraag. Verkoop en financiën werken hetzelfde: de laagste prijs en de integrale kostprijs beantwoorden verschillende vragen.",
+            "Denk aan een thermometer en een regenmeter in de tuin. Elk meet iets anders en geeft een goed antwoord op een eigen vraag. Verkoop en financiën werken zo: de laagste prijs en de integrale kostprijs beantwoorden verschillende vragen.",
           ],
           example: {
             kind: "worked",
@@ -1021,15 +1021,15 @@ export default {
           why: "Een hogere prijs geeft elk stuk een grotere dekkingsbijdrage, dus er zijn minder stuks nodig om dezelfde vaste kosten te dekken.",
         },
         {
-          q: "Een bottleneck zit helemaal vol. Product A heeft een dekkingsbijdrage van €30 per stuk en vraagt 12 bottleneckminuten per stuk. Product B heeft €18 per stuk en vraagt 4 bottleneckminuten. De vraag naar allebei is groter dan wat de bottleneck kan maken. Welk product krijgt voorrang?",
+          q: "Een bottleneck zit helemaal vol, en de vraag naar beide producten is groter dan de bottleneck kan maken. Product A levert veel per stuk maar bezet de bottleneck lang. Product B levert minder per stuk en bezet de bottleneck kort. Waarop bepaal je welk product voorrang krijgt?",
           options: [
-            "A, want €30 per stuk is meer dan €18 per stuk, hoeveel minuten het ook kost",
-            "B, want dat levert €4,50 per bottleneckminuut tegen €2,50 voor A",
-            "Allebei evenveel, want de bottleneck zit hoe dan ook vol",
-            "Geen van beide; de bottleneck moet een deel van de tijd stilstaan",
+            "Op dekkingsbijdrage per stuk, want de klant betaalt per stuk en niet per minuut",
+            "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
+            "Op de laagste kostprijs per stuk, want goedkoop maken is verstandig",
+            "Op het product dat de bottleneck het kortst bezet, want dat levert de meeste stuks",
           ],
-          answer: "B, want dat levert €4,50 per bottleneckminuut tegen €2,50 voor A",
-          why: "A: 30 / 12 = €2,50 per minuut. B: 18 / 4 = €4,50 per minuut. De schaarste zit in de minuut.",
+          answer: "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
+          why: "Bij een volle bottleneck is de minuut daar het schaarse. Rangschik dus op dekkingsbijdrage per bottleneckminuut: wat een minuut daar oplevert, niet wat een stuk oplevert.",
         },
         {
           q: "Je beoordeelt een eenmalige extra order op vrije capaciteit. Welke kosten horen bij de variabele kosten per stuk?",
@@ -1126,15 +1126,15 @@ export default {
       title: "Zelf maken of kopen",
       pre: [
         {
-          q: "Een onderdeel kost €12 om zelf te maken. Daarvan is €4 toegerekende overhead die blijft als je ermee stopt. Een leverancier biedt het aan voor €10, franco geleverd. De eigen capaciteit heeft verder niks te doen. Wat is goedkoper voor het bedrijf?",
+          q: "Een leverancier biedt een onderdeel aan voor minder dan de eigen kostprijs. Een deel van die kostprijs is toegerekende overhead die blijft als je gaat kopen, en de eigen capaciteit heeft verder niets te doen. Wat vergelijk je met de prijs van de leverancier?",
           options: [
-            "Kopen, want €10 is minder dan €12",
-            "Ze zijn gelijk zodra je de vracht meetelt",
-            "Zelf maken: kopen bespaart maar €8 per stuk",
-            "Een kostprijs en een prijs kun je niet vergelijken",
+            "De volledige eigen kostprijs, want die laat zien wat het onderdeel kost",
+            "De materiaalkosten van het onderdeel, want de rest is toch betaald",
+            "De eigen kostprijs zonder de toegerekende overhead die toch blijft",
+            "De verkoopprijs van het onderdeel aan de klant, min de marge",
           ],
-          answer: "Zelf maken: kopen bespaart maar €8 per stuk",
-          why: "Alleen de kosten die veranderen tellen: €12 − €4 = €8 zelf maken tegen €10 kopen.",
+          answer: "De eigen kostprijs zonder de toegerekende overhead die toch blijft",
+          why: "Alleen de kosten die verdwijnen als je koopt zijn relevant: de eigen kostprijs zonder de overhead die blijft, tegenover de prijs van de leverancier.",
         },
       ],
       parts: [
@@ -1148,7 +1148,7 @@ export default {
             "Kosten die blijven, welke optie je ook kiest, kunnen de uitkomst niet veranderen. Alleen de kosten die tussen de opties verschillen bepalen welke goedkoper is.",
           ],
           simpler: [
-            "Denk aan het opzeggen van het krantenabonnement. De abonnementskosten stoppen, maar de leesstoel en de huur blijven zoals ze zijn. Alleen de abonnementskosten zijn relevant voor het besluit, want alleen die veranderen.",
+            "Denk aan het opzeggen van een krantenabonnement. De abonnementskosten stoppen, maar de leesstoel en de huur blijven zoals ze zijn. Alleen de abonnementskosten zijn relevant voor het besluit, want alleen die veranderen.",
           ],
           ask: [
             "r0",
@@ -1165,7 +1165,7 @@ export default {
             "De prijs op de offerte is pas het begin van wat een ingekocht onderdeel kost. Vervoeren, controleren en opslaan, en de risico’s van een verre leverancier, komen daarna.",
           ],
           simpler: [
-            "Denk aan de printer die er goedkoop uitziet op het prijskaartje. De inktpatronen, het papier en de reparaties komen erbovenop, en na verloop van tijd is de goedkope printer niet meer goedkoop.",
+            "Denk aan een printer die er goedkoop uitziet op het prijskaartje. De inktpatronen, het papier en de reparaties komen erbovenop, en na verloop van tijd is de goedkope printer niet meer goedkoop.",
           ],
           ask: [
             "r4",
@@ -1181,7 +1181,7 @@ export default {
             "Stilstaande capaciteit betaal je toch, dus gebruiken voegt geen kosten toe. Als de capaciteit vol zit, gaat elk uur dat hier wordt gebruikt af van ander werk dat geld had opgeleverd.",
           ],
           simpler: [
-            "Denk aan de avond dat je naar het concert kunt. Neem je die avond extra werk aan, dan is het loon niet het hele verhaal: het concert dat je mist, kost ook iets. Zo is het ook met de volle machine: wat die nu maakt, duwt ander werk weg.",
+            "Denk aan een avond waarop je naar een concert kunt. Neem je die avond extra werk aan, dan is het loon niet het hele verhaal: het concert dat je mist, kost ook iets. Zo is het met een volle machine: wat die nu maakt, duwt ander werk weg.",
           ],
           ask: [
             "r1",
@@ -1197,7 +1197,7 @@ export default {
             "Een kostenvergelijking laat zien wat vandaag goedkoop is, niet wat je moet houden. Kennis en onderhandelingspositie zijn moeilijk terug te krijgen als het werk eenmaal weg is.",
           ],
           simpler: [
-            "Denk aan de vioolbouwer die hout inkoopt maar de geheime lak in de eigen werkplaats houdt. Hout is bij veel verkopers te krijgen, terwijl de lak het instrument eigen maakt. Is het recept eenmaal kwijt, dan komt het niet terug.",
+            "Denk aan een vioolbouwer die hout inkoopt maar het geheime recept voor de lak in de eigen werkplaats houdt. Hout is bij veel verkopers te krijgen, terwijl de lak de viool uniek maakt. Is het recept eenmaal kwijt, dan komt het niet meer terug.",
           ],
           ask: [
             "r3",
@@ -1213,7 +1213,7 @@ export default {
             "Toegerekende kosten gaan niet weg met het onderdeel, dus de overgebleven onderdelen dragen meer en lijken duurder. Dat nodigt uit tot de volgende uitbesteding, en de spiraal gaat door.",
           ],
           simpler: [
-            "Denk aan het onderhoud van het dorpshuis. Als verenigingen vertrekken, worden de kosten van het dak en de verwarming door minder verenigingen gedeeld, betaalt elke vereniging meer, en besluit de volgende ook te vertrekken. Elk vertrek maakt het volgende waarschijnlijker.",
+            "Denk aan het onderhoud van een dorpshuis. Als verenigingen vertrekken, worden de kosten van het dak en de verwarming door minder verenigingen gedeeld. Dan betaalt elke vereniging meer en overweegt de volgende ook te vertrekken. Elk vertrek maakt het volgende waarschijnlijker.",
           ],
           example: {
             kind: "worked",
@@ -1376,7 +1376,7 @@ export default {
             "Winstopslag en winstmarge gebruiken andere grondslagen: de kosten voor de één en de prijs voor de ander. Dezelfde winst geeft daarom een groter percentage op de kosten dan op de prijs.",
           ],
           simpler: [
-            "Denk aan de liniaal met inches langs de bovenrand en centimeters langs de onderrand. De lengte is hetzelfde, maar het getal dat je afleest hangt af van de schaal die je kiest. Dezelfde winst geeft op kosten ander percentage dan op de prijs.",
+            "Denk aan een liniaal met inches langs de bovenkant en centimeters langs de onderkant. De lengte is dezelfde, maar het getal dat je afleest hangt af van de schaal die je kiest. Zo geeft dezelfde winst een ander percentage op de kosten dan op de prijs.",
           ],
           ask: [
             "r0",
@@ -1392,7 +1392,7 @@ export default {
             "De laagste verstandige prijs is die waarmee de fabriek nog beter af is dan zonder de order. Dat hangt af van wat de order echt veroorzaakt en van wat de capaciteit anders zou opleveren.",
           ],
           simpler: [
-            "Denk aan het verhuren van ski’s. In de rustige week is lage prijs beter dan stilstaande ski’s, in het hoogseizoen kunnen dezelfde ski’s veel meer opbrengen, en voor de vaste klant die het hele jaar komt moet je toch de vaste lasten dekken. De ondergrens hangt van de situatie af.",
+            "Denk aan het verhuren van ski’s. In een rustige week is een lage prijs beter dan stilstaande ski’s, in het hoogseizoen kunnen dezelfde ski’s veel meer opbrengen, en voor een vaste klant die het hele jaar komt moet je toch de vaste lasten dekken. De ondergrens hangt dus van de situatie af.",
           ],
           ask: [
             "r2",
@@ -1409,7 +1409,7 @@ export default {
             "De klant bepaalt de prijs, niet de kosten. Beginnen bij wat de markt betaalt en de marge eraf halen maakt van kosten een doel in plaats van een uitkomst.",
           ],
           simpler: [
-            "Denk aan het plannen van de vakantie. Je begint bij het budget dat je kunt uitgeven en kiest de reis daarbij, in plaats van de reis te kiezen en dan te hopen dat de rekening betaalbaar is.",
+            "Denk aan het plannen van een vakantie. Je begint bij het budget dat je kunt uitgeven en kiest daar de reis bij, in plaats van een reis te kiezen en daarna te hopen dat de rekening betaalbaar is.",
           ],
           ask: [
             "r3",
@@ -1425,7 +1425,7 @@ export default {
             "Een gat dat vroeg bekend is, kan in het ontwerp worden gedicht, voordat gereedschap en leveranciers vastliggen. Laat in het proces is hetzelfde gat duur of niet meer te dichten.",
           ],
           simpler: [
-            "Denk aan het inpakken van de koffer die net te zwaar is voor de limiet van de luchtvaartmaatschappij. Thuis het gat dichten gaat gemakkelijk: boek en sandalen eruit. Bij de incheckbalie is hetzelfde gat kostbaar.",
+            "Denk aan een koffer die net te zwaar is voor de limiet van de luchtvaartmaatschappij. Thuis is het gat gemakkelijk te dichten: een boek en sandalen eruit. Bij de incheckbalie wordt hetzelfde gat een kostbaar probleem.",
           ],
           ask: [
             "r1",
@@ -1441,7 +1441,7 @@ export default {
             "Een vaste opslag op kosten waar verspilling in zit, geeft de verspilling door in de prijs. Als verkoop de prijs dan afknijpt om te winnen, gaat de korting van de marge af.",
           ],
           simpler: [
-            "Denk aan de aannemer die kosten plus percentage rekent, waarbij in de kosten de tegels zitten die opnieuw gelegd moesten worden. De klant betaalt de fouten, en de aannemer heeft geen reden om ze te voorkomen.",
+            "Denk aan een garage die kosten plus een percentage rekent, waarbij in de kosten een onderdeel zit dat opnieuw besteld moest worden door een montagefout. De klant betaalt de fout, en de garage heeft geen reden om fouten te voorkomen.",
           ],
           example: {
             kind: "faded",
@@ -1457,15 +1457,15 @@ export default {
       said: "Wat engineers zeggen: “Onze opslag zegt honderddrie. De markt zegt vijfennegentig. Zoek vierenzeventig cent voor me, geen nieuwe prijslijst.”",
       recall: [
         {
-          q: "Een onderdeel kost €60 om te maken. Verkoop zegt: “We willen 25% marge, dus tel er 25% bij op en bied €75.” Wat is daar mis mee?",
+          q: "Verkoop zegt: “We willen 25% marge, dus we tellen 25% bij de kostprijs op.” Wat is daar mis mee?",
           options: [
             "Niets, want 25% bovenop de kostprijs is hetzelfde als 25% marge",
-            "Dat is 20% marge op de prijs; voor 25% marge is een hogere offerte nodig",
+            "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
             "De offerte is te hoog, want marge wordt over de kostprijs gerekend en niet over de prijs",
             "Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger",
           ],
-          answer: "Dat is 20% marge op de prijs; voor 25% marge is een hogere offerte nodig",
-          why: "De €15 winst op €75 is 20% van de prijs. Voor 25% marge op de prijs is een hogere offerte nodig, zo’n €80. Opslag op kosten en marge op prijs zijn verschillende getallen.",
+          answer: "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
+          why: "Een opslag op de kosten en een marge op de prijs zijn verschillende getallen: dezelfde winst is een kleiner percentage van de prijs dan van de kosten.",
         },
         {
           q: "De kostenschatting van een product ligt boven de toegestane kostprijs. Wat wordt dat gat?",
@@ -1481,12 +1481,12 @@ export default {
         {
           q: "De bottleneck zit vol met orders die goede throughput per bottleneckminuut opleveren. Een nieuwe order vraagt 4 bottleneckminuten per stuk en heeft eigen variabele kosten. Wat moet de prijsondergrens dekken?",
           options: [
-            "De variabele kosten plus de throughput die die minuten elders zouden opleveren",
+            "De variabele kosten plus de throughput die de minuten elders opleveren",
             "De variabele kosten, want de vaste kosten zijn er toch",
-            "De marktprijs van het onderdeel, wat het ook kost",
-            "De integrale kostprijs plus de standaardopslag",
+            "De marktprijs van het onderdeel, wat het onderdeel ook kost",
+            "De integrale kostprijs plus de standaardopslag van het bedrijf",
           ],
-          answer: "De variabele kosten plus de throughput die die minuten elders zouden opleveren",
+          answer: "De variabele kosten plus de throughput die de minuten elders opleveren",
           why: "Op een volle bottleneck gaat elke minuut die deze order gebruikt af van werk dat throughput had opgeleverd, dus die gemiste throughput hoort bij de ondergrens.",
         },
         {
@@ -1599,7 +1599,7 @@ export default {
             "Een walviscurve telt de winst op vanaf de beste klant naar beneden, dus de beste klanten duwen het totaal boven 100% en de verlieslatende trekken het terug naar het echte totaal.",
           ],
           simpler: [
-            "Denk aan het bankafschrift van de afgelopen maand. Het salaris tilt het saldo ver boven het beginbedrag, en daarna trekken de rekeningen het weer omlaag. Het hoogste punt ligt boven de eindstand, en dat is de vorm van de curve.",
+            "Denk aan het bankafschrift van een maand. Het salaris tilt het saldo ver boven het beginbedrag, en daarna trekken de rekeningen het weer omlaag. Het hoogste punt ligt boven de eindstand, en dat is de vorm van de curve.",
           ],
           ask: [
             "r2",
@@ -1615,7 +1615,7 @@ export default {
             "Klanten verschillen in wat ze je laten doen, niet alleen in wat ze kopen. Cost-to-serve maakt die extra inspanning zichtbaar, zodat gelijke prijzen heel verschillende winsten kunnen verbergen.",
           ],
           simpler: [
-            "Denk aan de bloemist die boeketten bezorgt. De bloemen kosten voor elke klant evenveel, maar de klant die cadeauverpakking, handgeschreven kaartje en avondbezorging wil, kost veel meer om te bedienen.",
+            "Denk aan een bloemist die boeketten bezorgt. De bloemen kosten voor elke klant evenveel, maar de klant die cadeauverpakking, een handgeschreven kaartje en bezorging in de avond wil, kost veel meer om te bedienen.",
           ],
           ask: [
             "r0",
@@ -1631,7 +1631,7 @@ export default {
             "Alleen kosten die echt stoppen als het product stopt, zijn een besparing. Toegerekende overhead wordt met een sleutel verdeeld, dus die blijft en komt op de andere producten terecht.",
           ],
           simpler: [
-            "Denk aan het verlaten van de gedeelde studentenflat. Jouw eigen eten wordt niet meer gekocht, maar de huur blijft en de huisgenoten moeten jouw deel dragen. Alleen wat echt verdwijnt telt als besparing.",
+            "Denk aan het verlaten van een gedeelde studentenflat. Jouw eten wordt niet meer gekocht, maar de huur blijft en de huisgenoten moeten jouw deel dragen. Alleen wat echt verdwijnt, telt als besparing.",
           ],
           ask: [
             "r1",
@@ -1648,7 +1648,7 @@ export default {
             "Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage, terwijl de klant laten gaan die bijdrage opgeeft.",
           ],
           simpler: [
-            "Denk aan de online bestelling met drempelbedrag voor gratis bezorging. Mensen voegen kleine producten toe om die drempel te halen, dus de pakketten worden groter en het aantal bezorgingen daalt. De manier van bedienen veranderde, en niemand werd weggestuurd.",
+            "Denk aan een online bestelling met een drempelbedrag voor gratis bezorging. Mensen voegen kleine producten toe om die drempel te halen, dus de pakketten worden groter en het aantal bezorgingen daalt. De manier van bedienen veranderde, en niemand werd weggestuurd.",
           ],
           ask: [
             "r4",
@@ -1664,7 +1664,7 @@ export default {
             "Toerekeningen kunnen besluiten misleiden, dus een ranglijst helpt pas als verkoop en financiën samen naar die lijst kijken en vragen welke kosten echt verdwijnen.",
           ],
           simpler: [
-            "Denk aan de penningmeester van de schaakclub die ziet dat sommige leden nooit op tijd betalen. Elk lid verdedigen in de vergadering helpt niet, en het maandelijks aanwijzen van schuldigen ook niet. Rustig jaarlijks kijken wat leden werkelijk kosten, werkt beter.",
+            "Denk aan de penningmeester van een schaakclub die ziet dat sommige leden nooit op tijd betalen. Elk lid verdedigen in de vergadering helpt niet, en elke maand schuldigen aanwijzen ook niet. Een rustige terugblik per jaar op wat leden werkelijk kosten, werkt beter.",
           ],
           example: {
             kind: "faded",
@@ -1680,15 +1680,15 @@ export default {
       said: "Wat engineers zeggen: “K kost ons geen geld, K kost ons omstellingen. Repareer het bestelpatroon voordat iemand over afscheid nemen begint.”",
       recall: [
         {
-          q: "Een klant laat €90.000 dekkingsbijdrage per jaar zien, en de time-driven ABC-studie schat de cost-to-serve op €54.000. Wat verdient de klant na cost-to-serve?",
+          q: "Een klant levert €90.000 dekkingsbijdrage per jaar op, en de time-driven ABC-studie telt een cost-to-serve van €54.000 voor die klant. Waar zet je die cost-to-serve tegenover, en wat zegt dat?",
           options: [
-            "€90.000, want cost-to-serve is toegerekende overhead en blijft",
-            "Verlies van €54.000, want cost-to-serve telt volledig tegen de klant",
-            "€144.000, want cost-to-serve komt bij de dekkingsbijdrage op",
-            "€36.000, dus het loont nog om deze klant te bedienen",
+            "Tegen niets: cost-to-serve is toegerekende overhead en blijft toch",
+            "Tegen de omzet: dan lijkt de klant bijna niets op te leveren",
+            "Bij de dekkingsbijdrage op: extra werk voor een klant is extra opbrengst",
+            "Tegen de dekkingsbijdrage: er blijft winst over, dus bedienen loont nog",
           ],
-          answer: "€36.000, dus het loont nog om deze klant te bedienen",
-          why: "Cost-to-serve gaat van de dekkingsbijdrage af: €90.000 min €54.000 laat €36.000 per jaar over, dus de klant loont nog.",
+          answer: "Tegen de dekkingsbijdrage: er blijft winst over, dus bedienen loont nog",
+          why: "Cost-to-serve gaat van de dekkingsbijdrage af. Die is hier groter dan de cost-to-serve, dus de klant verdient nog en bedienen loont.",
         },
         {
           q: "Een productlijn heeft €120.000 dekkingsbijdrage, €70.000 directe vaste kosten (een eigen matrijs en een planner) en €90.000 toegerekende overhead. De directie wil weten wat stoppen met de lijn met de winst doet. Welke conclusie klopt niet?",
@@ -1748,12 +1748,12 @@ export default {
           q: "Welke kosten verdwijnen echt als je met een product stopt? Selecteer alles wat past.",
           kind: "all",
           options: [
-            "Het salaris van de fabrieksdirecteur, toegerekend aan de producten",
             "Materiaal en procesenergie van het product",
-            "Overhead die in de ranglijst aan het product is toegerekend",
+            "Het salaris van de fabrieksdirecteur, toegerekend aan de producten",
             "Een voor dit product geleasde machine",
-            "Een planner die voor dit product is aangesteld",
+            "Overhead die in de ranglijst aan het product is toegerekend",
             "Overhead van gedeelde afdelingen, verdeeld met een sleutel",
+            "Een planner die voor dit product is aangesteld",
           ],
           answers: [
             "Materiaal en procesenergie van het product",
@@ -1825,7 +1825,7 @@ export default {
             "De boekhouding boekt een kost in de periode waar die kost bij hoort, terwijl de bank beweegt als er betaald wordt. De twee lopen op verschillende klokken, dus winst en kasgeld verschillen in timing.",
           ],
           simpler: [
-            "Denk aan de freelancer die in maart de factuur verstuurt en in mei betaald wordt. Het werk is geboekt als het klaar is, maar het geld komt later. De boeken en de bankrekening vertellen hetzelfde verhaal op andere momenten.",
+            "Denk aan een freelancer die in maart de factuur verstuurt en in mei betaald wordt. In de boeken staat het werk als het klaar is, maar het geld komt later. De boeken en de bankrekening vertellen hetzelfde verhaal op andere momenten.",
           ],
           ask: [
             "r1",
@@ -1841,7 +1841,7 @@ export default {
             "Uitgaven aan dingen die blijven worden als kosten over de jaren verdeeld, terwijl lopende kosten meteen in de P&L komen. Daarom worden capex en opex op verschillende manieren behandeld.",
           ],
           simpler: [
-            "Denk aan de naaimachine en de klos garen. De machine betaal je meteen helemaal en gaat jaren mee, terwijl het garen opraakt en steeds weer vervangen wordt. De machine telt als bezit, het garen als lopende kosten.",
+            "Denk aan een naaimachine en een klos garen. De machine betaal je meteen helemaal en gaat jaren mee, terwijl het garen opraakt en steeds weer vervangen wordt. De machine telt als bezit, het garen als lopende kosten.",
           ],
           ask: [
             "r2",
@@ -1873,7 +1873,7 @@ export default {
             "Al uitgegeven geld is hetzelfde wat je nu ook besluit, dus het kan de keuze niet doen kantelen. Alleen het kasgeld vanaf nu verschilt tussen de opties.",
           ],
           simpler: [
-            "Denk aan de roman die je hebt gekocht maar niet leuk vindt. Het geld is weg, of je nu doorleest of niet. Beter bepaal je of de komende avonden het waard zijn.",
+            "Denk aan een roman die je hebt gekocht maar niet leuk vindt. Het geld is weg, of je nu doorleest of niet. Je kunt beter bepalen of de komende avonden het waard zijn om aan dit boek te besteden.",
           ],
           ask: [
             "r3",
@@ -1890,7 +1890,7 @@ export default {
             "Een budgetlabel bepaalt of geld mag worden uitgegeven, wat het project ook waard is. Vragen welk budget voorkomt dat de discussie op de verkeerde plek wordt gevoerd.",
           ],
           simpler: [
-            "Denk aan de enveloppen met contant geld voor het huishoudbudget. Als de envelop voor eten leeg is zegt men dat er geen budget meer is, terwijl de envelop voor reparaties nog geld kan bevatten. De goede vraag is uit welke envelop het geld komt.",
+            "Denk aan enveloppen met contant geld voor het huishoudbudget. Is de envelop voor eten leeg, dan zeggen mensen dat er geen budget meer is, terwijl de envelop voor reparaties nog geld kan bevatten. De goede vraag is uit welke envelop het geld komt.",
           ],
           example: {
             kind: "worked",
@@ -2064,7 +2064,7 @@ export default {
             "Terugverdientijd deelt de investering door de jaarlijkse besparing, dus het zegt alleen hoe snel het geld terugkomt. Wat daarna komt wordt genegeerd, dus snelle winst wint het van bezittingen die lang meegaan.",
           ],
           simpler: [
-            "Denk aan het kopen van de grasmaaier in plaats van het inhuren van de tuinman. De maaier betaalt zich terug zodra het niet betaalde geld aan de tuinman de prijs heeft ingehaald. Wat daarna gebeurt, zegt die maat niet.",
+            "Denk aan het kopen van een grasmaaier in plaats van het inhuren van een tuinman. De maaier heeft zich terugverdiend zodra het geld dat je niet aan de tuinman betaalt, de prijs van de maaier heeft ingehaald. Hoe lang de maaier daarna nog draait, zegt die maat niet.",
           ],
           ask: [
             "r0",
@@ -2080,7 +2080,7 @@ export default {
             "Geld later is minder waard dan geld nu, omdat geld nu rendement kan opleveren. Disconteren tegen het vereiste rendement maakt kasgeld uit verschillende jaren vergelijkbaar.",
           ],
           simpler: [
-            "Denk aan de spaarrekening die rente geeft. Geld dat je volgend jaar krijgt is minder waard dan geld in je hand nu, omdat het geld in je hand al rente kan opleveren. Disconteren maakt van toekomstig geld het geld van vandaag.",
+            "Denk aan een spaarrekening die rente geeft. Geld dat je volgend jaar krijgt, is minder waard dan geld in je hand nu, omdat het geld in je hand al rente kan opleveren. Disconteren maakt van toekomstig geld het bedrag van vandaag.",
           ],
           ask: [
             "r1",
@@ -2097,7 +2097,7 @@ export default {
             "Een besparing is pas echt als er minder geld uitgaat of nieuw geld binnenkomt. Vrijgespeelde tijd waarvoor niemand minder wordt betaald, verandert niets bij de bank.",
           ],
           simpler: [
-            "Denk aan de vaatwasser die thuis wat minuten bespaart. Niemand betaalt je voor die minuten, dus de rekeningen thuis blijven gelijk. Besparing bestaat pas als de rekeningen echt kleiner worden.",
+            "Denk aan een vaatwasser die thuis tijd bespaart. Niemand betaalt je voor die tijd, dus de rekeningen thuis blijven gelijk. Een besparing bestaat pas als de rekeningen echt kleiner worden.",
           ],
           ask: [
             "r2",
@@ -2113,7 +2113,7 @@ export default {
             "Een case rust op enkele onzekere aannames. Doorrekenen met die aannames veranderd laat zien welke de uitkomst bepalen.",
           ],
           simpler: [
-            "Denk aan de weersverwachting voor de picknick. Je vertrouwt niet op de zonnigste voorspelling; je kijkt wat er gebeurt bij regen, of als gasten later komen. Zo’n tabelletje met uitkomsten zegt meer dan de zekerste voorspelling.",
+            "Denk aan de weersverwachting voor een picknick. Je vertrouwt niet alleen op de zonnigste voorspelling; je kijkt wat er gebeurt bij regen, of als gasten later komen. Zo’n tabel met uitkomsten zegt meer dan een zekere voorspelling.",
           ],
           ask: [
             "r5",
@@ -2129,7 +2129,7 @@ export default {
             "Optimistische aanvragen laten kosten en aanloop weg, dus enkele directe vragen leggen de zwakste regel bloot voordat het geld is uitgegeven.",
           ],
           simpler: [
-            "Denk aan de lening bij de bank met het ondernemingsplan dat op het beste seizoen ooit is gebouwd. De bankier vraagt wat er in het gewone seizoen gebeurt en welke kosten ontbreken. Dezelfde eerlijke vragen beschermen de investeringsaanvraag.",
+            "Denk aan een ondernemingsplan voor een nieuw restaurant, gebouwd op de drukste zomer ooit. De investeerder vraagt wat er in een gewoon seizoen gebeurt en welke kosten ontbreken. Dezelfde eerlijke vragen beschermen een investeringsaanvraag.",
           ],
           example: {
             kind: "worked",
@@ -2153,13 +2153,13 @@ export default {
         {
           q: "Je ontvangt over twee jaar €10.000. Het vereiste rendement is 10% per jaar. Wat is dat vandaag waard?",
           options: [
-            "Zo’n €8.000, want 10% per jaar wordt gewoon twee keer afgetrokken",
-            "Zo’n €9.000, want het vereiste rendement wordt één keer afgetrokken voor de hele wachttijd",
-            "Zo’n €8.300, want het bedrag wordt gedeeld door 1,10 voor de jaren van wachten",
-            "Zo’n €12.100, want het groeit 10% per jaar terwijl je wacht",
+            "Meer dan €10.000, want het groeit 10% per jaar terwijl je wacht",
+            "Zo’n 80% van het bedrag, want 10% per jaar wordt gewoon twee keer afgetrokken",
+            "Zo’n 83% van het bedrag, want het wordt gedeeld door 1,10 voor elk jaar wachten",
+            "Het volle bedrag, want je weet zeker dat het komt",
           ],
-          answer: "Zo’n €8.300, want het bedrag wordt gedeeld door 1,10 voor de jaren van wachten",
-          why: "Disconteren deelt door 1,10 voor de jaren van wachten: €10.000 over twee jaar is vandaag zo’n €8.264 waard. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
+          answer: "Zo’n 83% van het bedrag, want het wordt gedeeld door 1,10 voor elk jaar wachten",
+          why: "Disconteren deelt door 1,10 voor elk jaar wachten: over twee jaar is dat vandaag zo’n 83% van het bedrag. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
         },
         {
           q: "Een case claimt “een halve fte vrijgespeeld per ploeg”. Wanneer is dat een echte kasbesparing?",
@@ -2288,7 +2288,7 @@ export default {
             "Gelijke jaarlijkse besparingen kun je in één stap optellen met een factor uit een tabel. Ongelijke stromen moet je jaar voor jaar disconteren, omdat elk jaar de eigen wachttijd heeft.",
           ],
           simpler: [
-            "Denk aan de loterijprijs die in jaarlijkse termijnen wordt uitgekeerd. Elke prijs die over vele jaren wordt betaald is vandaag minder waard dan hetzelfde bedrag dat direct wordt uitgekeerd, en met de tabel of rekenmachine zet je de reeks om in het bedrag van vandaag.",
+            "Denk aan een loterijprijs die in jaarlijkse termijnen wordt uitgekeerd. Elk bedrag dat pas over vele jaren komt, is vandaag minder waard dan hetzelfde bedrag direct. Met een tabel of rekenmachine zet je de hele reeks om in het bedrag van vandaag.",
           ],
           ask: [
             "r0",
@@ -2307,8 +2307,8 @@ export default {
             "De IRR is een percentage en negeert omvang, dus een klein project kan een groot verslaan op percentage en toch minder euro’s waarde toevoegen.",
           ],
           simpler: [
-            "Denk aan het slaagcijfer voor het examen. Dat cijfer ligt boven de kale ondergrens aan kennis, om ruimte te laten voor de slechte dag. Het drempelrendement is het slaagcijfer voor projecten.",
-            "Denk aan de zakgeldbaan en de zomerbaan. De zakgeldbaan betaalt het beste per uur, maar de zomerbaan laat je aan het eind met veel meer geld achter.",
+            "Denk aan het slaagcijfer voor een examen. Dat cijfer ligt boven de kale ondergrens aan kennis, om ruimte te laten voor een slechte dag. Het drempelrendement is het slaagcijfer voor projecten.",
+            "Denk aan een zakgeldbaantje en een zomerbaan. Het zakgeldbaantje betaalt het best per uur, maar de zomerbaan laat je aan het eind met veel meer geld achter.",
           ],
           ask: [
             "r2",
@@ -2325,7 +2325,7 @@ export default {
             "Alleen kasgeld dat door het besluit ontstaat hoort in de kasstromen. Verzonken kosten en toegerekende overhead veranderen niet met het besluit, en rente zit al in de discontovoet.",
           ],
           simpler: [
-            "Denk aan het uitzoeken van de kledingkast in stapels om te houden en stapels om weg te geven. Alleen wat je echt gaat gebruiken gaat mee naar de nieuwe plek; de oude bonnetjes en het pluis blijven buiten.",
+            "Denk aan het uitzoeken van een kledingkast in stapels om te houden en stapels om weg te geven. Alleen wat je echt gaat gebruiken gaat mee naar het nieuwe huis; de oude bonnetjes en het pluis blijven buiten.",
           ],
           ask: [
             "r3",
@@ -2341,7 +2341,7 @@ export default {
             "Sjablonen met vaste regels nodigen uit om elke regel in te vullen, of die nu past of niet. Dubbel getelde rente en te vroeg beginnende besparingen komen vaak voor, dus vraag wat het percentage al bevat.",
           ],
           simpler: [
-            "Denk aan het belastingformulier met vaste regels. Mensen vullen elke regel in, ook als die niet past, en hetzelfde bedrag glipt op verschillende plekken binnen. Vraag wat die regel al bevat.",
+            "Denk aan een belastingformulier met vaste regels. Mensen vullen elke regel in, ook als die niet past, en hetzelfde bedrag komt zo op verschillende plekken terecht. Vraag dus wat een regel al bevat.",
           ],
           example: {
             kind: "faded",
@@ -2404,11 +2404,11 @@ export default {
           q: "Welke van deze zijn valkuilen in een financieel sjabloon? Selecteer alles wat past.",
           kind: "all",
           options: [
-            "Rente als kosten tellen en nogmaals in de discontovoet",
             "Vragen welk percentage financiën gebruikt en wat erin zit",
+            "Rente als kosten tellen en nogmaals in de discontovoet",
+            "De grootste aanname in de kasstromen toetsen",
             "De volle besparing vanaf maand één tellen, zonder aanloop",
             "Een restwaarde gebruiken die niemand heeft gecheckt",
-            "De grootste aanname in de kasstromen toetsen",
             "Reële besparingen disconteren met een nominaal percentage inclusief inflatie",
           ],
           answers: [
@@ -2497,7 +2497,7 @@ export default {
             "Een commissie vergelijkt cases voor hetzelfde geld, dus ze vraagt of de case de drempel haalt, wat er gebeurt als die ernaast zit en of het team geloofwaardig is. Een slide die alleen de eerste beantwoordt, laat de andere open.",
           ],
           simpler: [
-            "Denk aan het bestuur van de sportclub dat dit jaar geld te besteden heeft. Leden met verschillende wensen vragen om hetzelfde geld, en het bestuur wil de getallen zien, de risico’s en of het de aanvragers vertrouwt.",
+            "Denk aan de ouderraad van een school die dit jaar geld te besteden heeft. Ouders met verschillende wensen vragen om hetzelfde geld, en de raad wil de getallen zien, de risico’s en of ze de aanvragers kan vertrouwen.",
           ],
           ask: [
             "r6",
@@ -2513,7 +2513,7 @@ export default {
             "In een slecht jaar gaan meerdere aannames vaak samen mis, dus een scenario beweegt ze tegelijk. De break-evenbesparing laat zien hoeveel van de belofte de case kan verliezen.",
           ],
           simpler: [
-            "Denk aan de boer die plant voor het goede jaar en het slechte jaar. In het slechte jaar komen droogte en lage prijzen tegelijk, niet los van elkaar. Dus de planning wordt getoetst aan het hele slechte beeld, plus de oogst die nodig is om quitte te spelen.",
+            "Denk aan een boer die plant voor een goed jaar en voor een slecht jaar. In een slecht jaar komen droogte en lage prijzen tegelijk, niet los van elkaar. De planning wordt dus getoetst aan het hele slechte beeld, plus de oogst die nodig is om quitte te spelen.",
           ],
           ask: [
             "r0",
@@ -2530,7 +2530,7 @@ export default {
             "Mensen plannen van binnenuit en zien het beste pad. Vergelijken met hoe vergelijkbare eerdere cases afliepen, en achteraf nacontroleren, corrigeert dat optimisme.",
           ],
           simpler: [
-            "Denk aan het bruiloftsbudget dat altijd overschrijdt. Plannen gaan uit van de perfecte dag en vergeten wat eerdere bruiloften echt kostten. Kijken naar wat vergelijkbare bruiloften werkelijk kostten, levert het eerlijkste bedrag op.",
+            "Denk aan een bruiloftsbudget dat altijd wordt overschreden. Het plan gaat uit van de perfecte dag en vergeet wat eerdere bruiloften echt kostten. Kijken naar wat vergelijkbare bruiloften werkelijk kostten, geeft het eerlijkste bedrag.",
           ],
           ask: [
             "r2",
@@ -2546,7 +2546,7 @@ export default {
             "Als de levensduur van een product op een vaste datum eindigt, haalt elke maand vertraging een maand besparing weg. Faseren koopt informatie voor de grote uitgave, dus een misser is kleiner.",
           ],
           simpler: [
-            "Denk aan de ijsverkoper wiens seizoen vastligt. Later openen verliest verkopen die nooit terugkomen, en met het kleine karretje beginnen leert je over het publiek voordat je het grote busje koopt.",
+            "Denk aan een ijsverkoper met een vast seizoen. Later openen kost verkopen die nooit terugkomen, en met een klein karretje beginnen leert je over het publiek voordat je een grote bus koopt.",
           ],
           ask: [
             "r1",
@@ -2563,7 +2563,7 @@ export default {
             "Eén NCW op een terugverdienslide verbergt de risico’s. Basisscenario, laag scenario, break-evenbesparing en trackrecord samen laten zien hoeveel ruimte de case heeft.",
           ],
           simpler: [
-            "Denk aan de wandelgroep die altijd voor het donker terug wil zijn. Het logboek van eerdere wandelingen laat zien dat ze meestal veel later aankomen, dus het eerlijke plan rekent op de echte tijden, niet op de gehoopte.",
+            "Denk aan een loodgieter die altijd belooft dat de klus voor de lunch klaar is. Het logboek van eerdere klussen laat zien dat ze meestal veel later klaar zijn, dus een eerlijk plan rekent op de echte tijden, niet op de gehoopte.",
           ],
           example: {
             kind: "faded",
@@ -2627,11 +2627,11 @@ export default {
           kind: "all",
           options: [
             "De drempel voor het hele pakket verhogen",
-            "Een pilotcel",
             "Het volledige plan in één keer goedkeuren",
+            "Een pilotcel",
             "Een lease in plaats van kopen",
-            "Een eerste fase van een groter plan",
             "De case opnieuw indienen met een langere levensduur",
+            "Een eerste fase van een groter plan",
           ],
           answers: [
             "Een pilotcel",
@@ -2660,15 +2660,15 @@ export default {
           why: "Optimisme-bias is de gewoonte, reference class forecasting is de remedie, en een reële optie is de waarde van later kunnen beslissen.",
         },
         {
-          q: "Een commissielid vraagt: “Wat gebeurt er als we ernaast zitten?” Waar gaat die vraag over?",
+          q: "Een slide laat alleen zien dat de case het drempelrendement haalt. Wat laat de commissie dan nog onbeantwoord?",
           options: [
-            "Of de case het drempelrendement haalt",
-            "Of het team te vertrouwen is",
-            "Hoe de case standhoudt in een laag scenario",
-            "Of het drempelrendement gaat dalen",
+            "Of de case het drempelrendement van het bedrijf haalt",
+            "Of de commissie de case zonder vragen mag goedkeuren",
+            "Wat er gebeurt als de case ernaast zit, en of het team te geloven is",
+            "Of het drempelrendement van het bedrijf volgend jaar gaat dalen",
           ],
-          answer: "Hoe de case standhoudt in een laag scenario",
-          why: "Die vraag gaat over het neerwaartse risico: hoe de case standhoudt als aannames niet kloppen, wat een laag scenario en de break-evenbesparing laten zien.",
+          answer: "Wat er gebeurt als de case ernaast zit, en of het team te geloven is",
+          why: "De commissie vraagt drie dingen: haalt de case de drempel, wat gebeurt er als we ernaast zitten, en geloven we het team? Een slide met alleen de eerste laat de andere twee open.",
         },
       ],
       situation: {
@@ -2737,7 +2737,7 @@ export default {
             "Voorraad is een bezitting op de balans, gekocht en al betaald. Verlagen zet het terug in kasgeld in plaats van een kostenpost te verlagen.",
           ],
           simpler: [
-            "Denk aan de vriezer vol eten. Het eten in de laden is geld dat al is uitgegeven. Als je het opeet, wordt het eten niet goedkoper, maar komt het vastgezette geld weer vrij.",
+            "Denk aan een vriezer vol eten. Het eten in de laden is geld dat al is uitgegeven. Eet je een tijd uit de vriezer en koop je minder, dan blijft dat geld over voor iets anders, terwijl het eten zelf niet goedkoper werd.",
           ],
           ask: [
             "r0",
@@ -2753,7 +2753,7 @@ export default {
             "Voorraad aanhouden kost elk jaar geld: vastgezet geld, ruimte, handling, schade en incourantheid. De vermogenskosten zijn meestal het grootste deel, omdat het vastgezette geld rendement had kunnen opleveren.",
           ],
           simpler: [
-            "Denk aan het huren van de opslagbox voor oude meubels. Je betaalt huur, de bank kan beschadigd raken of uit de mode raken, en het geld dat je eraan uitgaf levert niks op. Dingen bewaren kost jaarlijks geld.",
+            "Denk aan een opslagbox die je huurt voor oude meubels. Je betaalt huur, de bank kan beschadigd raken of uit de mode raken, en het geld dat je eraan uitgaf levert niets op. Spullen bewaren kost jaarlijks geld.",
           ],
           ask: [
             "r2",
@@ -2769,7 +2769,7 @@ export default {
             "Een voorraadverlaging zet een bezitting eenmalig om in kasgeld, en bespaart jaarlijks alleen de voorraadkosten die echt stoppen. Lege ruimte die je bezit kost hetzelfde tot je die gebruikt.",
           ],
           simpler: [
-            "Denk aan het verkopen van de oude piano. Je krijgt eenmalig geld in handen, en je betaalt niet meer voor het jaarlijkse stemmen. De lege hoek van de kamer is geen geld, tot je die verhuurt.",
+            "Denk aan het verkopen van een oude piano. Je krijgt eenmalig geld in handen en je betaalt niet meer voor het jaarlijkse stemmen. De lege hoek van de kamer is nog geen geld, tot je die verhuurt.",
           ],
           ask: [
             "r3",
@@ -2785,7 +2785,7 @@ export default {
             "Voorraaddagen leggen voorraad naast het verkooptempo, dus dezelfde voorraad kan weinig of veel dagen betekenen. Minder onderhanden werk verkort ook de doorlooptijd bij dezelfde output.",
           ],
           simpler: [
-            "Denk aan de stapel brandhout voor de winter. Hoeveel dagen die meegaat hangt af van de grootte van de stapel en van hoeveel je per dag stookt. Meer stoken of minder hout verkort de tijd.",
+            "Denk aan een stapel brandhout voor de winter. Hoeveel dagen die meegaat, hangt af van de grootte van de stapel en van hoeveel je per dag stookt. Meer stoken of minder hout maakt de tijd korter.",
           ],
           ask: [
             "r1",
@@ -2802,7 +2802,7 @@ export default {
             "Doelen in dagen nodigen uit om voorraad aan het jaareinde weg te duwen, en een volledig percentage als bespaard tellen overdrijft de winst. Vragen welke kosten uit de P&L verdwijnen houdt de claim eerlijk.",
           ],
           simpler: [
-            "Denk aan het opruimen van de zolder. De planken worden leeg en de stapel ongewenste spullen blijft op de lijst staan, terwijl de vrijgekomen ruimte nergens voor wordt gebruikt. Echte winst vraagt dat je weet waar de ruimte voor dient.",
+            "Denk aan het opruimen van een zolder. De planken worden leeg, terwijl de stapel ongewenste spullen op de lijst blijft staan en de vrijgekomen ruimte nergens voor wordt gebruikt. Echte winst vraagt dat je weet waar de ruimte voor dient.",
           ],
           example: {
             kind: "worked",
@@ -2963,7 +2963,7 @@ export default {
             "Kwaliteit kost aan twee kanten: wat je uitgeeft om fouten te voorkomen en te controleren, en wat fouten kosten als ze gebeuren. Het totaal zien laat zien waar een beetje uitgeven veel bespaart.",
           ],
           simpler: [
-            "Denk aan de zorg voor je gebit. Poetsen en controles kosten jaarlijks wat, en voorkomen de grote rekeningen voor vullingen en spoedbezoeken. Kwaliteit kost vooraf en achteraf geld: wat je betaalt om problemen te voorkomen, en wat je betaalt als ze zich voordoen.",
+            "Denk aan de zorg voor je gebit. Poetsen en controles kosten jaarlijks wat, en voorkomen de grote rekeningen voor vullingen en spoedbezoeken. Kwaliteit kost dus vooraf en achteraf geld: wat je betaalt om problemen te voorkomen, en wat je betaalt als ze zich voordoen.",
           ],
           ask: [
             "r2",
@@ -2980,7 +2980,7 @@ export default {
             "Een afgekeurd stuk verliest wat er echt aan is uitgegeven, de variabele kosten die er al in zitten. Vaste kosten worden toch betaald, dus ze meetellen overdrijft het geldverlies.",
           ],
           simpler: [
-            "Denk aan het drukken van uitnodigingen met tikfouten. Het papier en de inkt zijn verloren, maar de huur van de drukker moet toch betaald worden. Komen de fouten aan het eind van het proces, dan ben je ook al het eerdere werk kwijt.",
+            "Denk aan een drukkerij die uitnodigingen drukt met tikfouten. Het papier en de inkt zijn verloren, maar de huur van de drukkerij moet toch betaald worden. Komen de fouten pas aan het eind van het proces aan het licht, dan is ook al het eerdere werk verloren.",
           ],
           ask: [
             "r0",
@@ -2997,7 +2997,7 @@ export default {
             "Herbewerkingstijd is alleen geld als die overwerk, uitzendkrachten of een extra ploeg veroorzaakt. Anders maakt stoppen capaciteit vrij, geen geld.",
           ],
           simpler: [
-            "Denk aan het opnieuw schuren van de tafel na de mislukte vernislaag. De extra vernis is echt geld, maar je eigen uren zijn alleen geld als je anders hulp had ingehuurd of door had moeten werken.",
+            "Denk aan het opnieuw schuren van een tafel na een mislukte vernislaag. De extra vernis is echt geld, maar je eigen uren zijn alleen geld als je anders hulp had ingehuurd of had moeten doorwerken.",
           ],
           ask: [
             "r1",
@@ -3013,7 +3013,7 @@ export default {
             "Sommige verspilling laat geld uitgaan, andere verspilling verspilt alleen tijd. Op een besparingsslide horen ze op andere regels, want alleen geldverspilling verandert een rekening.",
           ],
           simpler: [
-            "Denk aan het licht laten branden en teruglopen voor je sleutels. Het licht zie je terug op de energierekening, terwijl het extra lopen alleen tijd kost. Elk is verspilling, maar alleen het licht verandert de rekening.",
+            "Denk aan het licht laten branden en teruglopen voor je sleutels. Het licht zie je terug op de energierekening, terwijl het extra lopen alleen tijd kost. Elk van de twee is verspilling, maar alleen het licht verandert de rekening.",
           ],
           ask: [
             "r4",
@@ -3029,7 +3029,7 @@ export default {
             "Een faalkostencijfer van uitval maal kostprijs is niet in de boeken terug te vinden. Vragen welke factuur kleiner wordt wijst naar de besparingen die echt bestaan.",
           ],
           simpler: [
-            "Denk aan de stapel facturen op je bureau. Je wilt weten welke factuur kleiner wordt als je iets verandert, niet hoe groot de hele stapel eruitziet.",
+            "Denk aan een stapel facturen op je bureau. Je wilt weten welke factuur kleiner wordt als je iets verandert, niet hoe groot de hele stapel eruitziet.",
           ],
           example: {
             kind: "worked",
@@ -3090,10 +3090,10 @@ export default {
           q: "Welke van deze zijn geldverspillingen, waarbij echt geld uitgaat? Selecteer alles wat past.",
           kind: "all",
           options: [
-            "Wachten op materiaal",
             "Spoedvracht om een leverdatum te halen",
-            "Lopen tussen werkplekken",
             "Overwerk om bij te komen",
+            "Wachten op materiaal",
+            "Lopen tussen werkplekken",
             "Afgekeurd materiaal",
             "Zoeken naar gereedschap",
           ],
@@ -3128,10 +3128,10 @@ export default {
           options: [
             "De integrale kostprijs van het stuk, inclusief vaste kosten",
             "Niets meer, want de bottleneck heeft capaciteit over",
-            "De throughput van het stuk dat in plaats daarvan gemaakt had kunnen worden",
+            "De throughput van het stuk dat anders gemaakt had kunnen worden",
             "Het loon van de operators, want dat wordt opnieuw betaald",
           ],
-          answer: "De throughput van het stuk dat in plaats daarvan gemaakt had kunnen worden",
+          answer: "De throughput van het stuk dat anders gemaakt had kunnen worden",
           why: "De bottleneck bepaalt de output, dus elke minuut aan een afgekeurd stuk is een minuut niet voor een goed stuk. Die gemiste throughput komt bovenop de variabele kosten.",
         },
       ],
@@ -3182,9 +3182,9 @@ export default {
           q: "Een fabriek werkt met standaardkostprijzen: elk product heeft een standaardkostprijs. Wat verklaart het verschil tussen die standaard en de kosten die werkelijk zijn gemaakt?",
           options: [
             "Afwijkingen, uitgesplitst in prijs-, verbruiks- en volume-effecten",
-            "De overhead die per maand opnieuw wordt vastgesteld",
-            "De box score van de waardestroom, week voor week",
-            "De afschrijving van de machines in de kostprijs",
+            "De overhead die maandelijks opnieuw wordt vastgesteld in het ERP",
+            "De box score van de waardestroom, die wekelijks wordt gemaakt",
+            "De afschrijving van de machines die in de kostprijs zit",
           ],
           answer: "Afwijkingen, uitgesplitst in prijs-, verbruiks- en volume-effecten",
           why: "Een standaard is een geplande kost per eenheid. Afwijkingen laten zien waar de werkelijke kosten ervan verschillen, bijvoorbeeld in prijs, materiaalgebruik of volume.",
@@ -3195,13 +3195,13 @@ export default {
           id: "abs",
           title: "Standaardkosten en overheadabsorptie",
           teach: [
-            "De meeste fabrieken werken met standaardkostprijzen (standard costing): elk product heeft een standaardkostprijs (standaard materiaal, standaarduren × tarief, overhead), en afwijkingen verklaren het verschil met de werkelijke kosten. Voor de jaarrekening gaat vaste productieoverhead in de voorraadwaarde, op basis van de normale bezetting: IFRS eist het (IAS 2), en de meeste fabrieken onder de Nederlandse regels (RJ 220) doen hetzelfde. Dat is overheadabsorptie (overhead absorption).\n\nBrian Maskell en Bruce Baggaley (Practical Lean Accounting) vinden dat dit de verkeerde dingen beloont: grote series, hoge bezetting en voorraad.",
+            "De meeste fabrieken werken met standaardkostprijzen (standard costing): elk product heeft een standaardkostprijs (standaard materiaal, standaarduren × tarief, overhead), en afwijkingen verklaren het verschil met de werkelijke kosten. Voor de jaarrekening gaat vaste productieoverhead in de voorraadwaarde, op basis van de normale bezetting: IFRS eist het (IAS 2), en ook onder de Nederlandse regels rekenen fabrieken het meestal zo. Dat is overheadabsorptie (overhead absorption).\n\nBrian Maskell en Bruce Baggaley (Practical Lean Accounting) vinden dat dit de verkeerde dingen beloont: grote series, hoge bezetting en voorraad.",
           ],
           why: [
             "Vaste overhead gaat in de voorraadwaarde, dus overhead van de periode staat met de goederen op de plank tot ze verkocht zijn. De winst hangt dan af van hoeveel je produceert, niet alleen van hoeveel je verkoopt.",
           ],
           simpler: [
-            "Denk aan de voorraadkast met potten zelfgemaakte jam. Het gas om de jam te maken wordt in de prijs van elke pot gerekend, dus potten op de plank nemen stukjes van de gasrekening mee. Hoe meer potten je maakt, hoe meer van die rekening op de plank verdwijnt.",
+            "Denk aan een voorraadkast met potten zelfgemaakte jam. Het gas om de jam te koken wordt in de prijs van elke pot gerekend, dus potten op de plank nemen een stuk van de gasrekening mee. Hoe meer potten onverkocht blijven staan, hoe meer van die rekening nog niet in de kosten van dit jaar zit.",
           ],
           ask: [
             "r2",
@@ -3217,7 +3217,7 @@ export default {
             "Overhead die voorraad meedraagt komt eruit als de voorraad wordt verkocht, dus gerapporteerde winst volgt voorraadveranderingen. Daardoor ziet voorraad afbouwen er slecht uit, terwijl het kasgeld verbetert.",
           ],
           simpler: [
-            "Denk aan het opruimen van de speelgoedcollectie. Zolang het speelgoed in dozen zit, verdwijnt het geld erachter in de boeken. Verkoop je het, dan komt dat geld ineens tevoorschijn, terwijl je niks nieuws hebt uitgegeven.",
+            "Denk aan een meubelmaker die dit jaar meer stoelen maakt dan er worden verkocht. Een deel van de werkplaatshuur zit in de waarde van elke stoel in het magazijn, dus die huur telt pas als kosten mee in het jaar waarin de stoel wordt verkocht. Dit jaar ziet de winst er mooi uit, een later jaar krijgt de rekening.",
           ],
           ask: [
             "r0",
@@ -3233,7 +3233,7 @@ export default {
             "De eigen kosten van de waardestroom delen door de verzonden eenheden vraagt weinig toerekening, en het daalt als er meer wordt verzonden tegen dezelfde kosten. Dat beloont flow in plaats van voorraad.",
           ],
           simpler: [
-            "Denk aan het budget voor de theaterproductie. Alles voor die voorstelling staat op hetzelfde blad: de acteurs, het podium, de lampen. De kosten per verkocht kaartje dalen als er meer mensen komen, bij dezelfde kosten.",
+            "Denk aan het budget voor een theaterproductie. Alles voor die voorstelling staat op hetzelfde blad: de acteurs, het podium, de lampen. De kosten per verkocht kaartje dalen als er meer mensen komen, bij dezelfde kosten.",
           ],
           ask: [
             "r1",
@@ -3250,7 +3250,7 @@ export default {
             "Een pagina met flow, capaciteit en geld laat een team elke week een Lean-winst zien zonder te doen alsof de vrijgekomen capaciteit al geld is.",
           ],
           simpler: [
-            "Denk aan het instrumentenpaneel van de cockpit. Snelheid, brandstof en hoogte staan naast elkaar, dus de piloot leest de hele vlucht in korte tijd af. Zo’n box score doet dat voor de waardestroom.",
+            "Denk aan het dashboard van een auto. Snelheid, brandstof en temperatuur staan naast elkaar, dus je leest de hele rit in een oogopslag af. Zo’n box score doet dat voor een waardestroom.",
           ],
           ask: [
             "r3",
@@ -3266,7 +3266,7 @@ export default {
             "Controllers hebben standaardkosten nodig om voorraad te waarderen, dus beide beelden lopen naast elkaar. De directie vroeg waarschuwen voorkomt een verrassing als de gerapporteerde winst na een goed Lean-project zakt.",
           ],
           simpler: [
-            "Denk aan het waarderen van de wijnkelder. De flessen in het rek nemen stukjes van het onderhoud van de kelder mee in hun waarde, dus flessen verkopen schuift dat onderhoud naar de boeken van dit jaar. Waarschuw de eigenaar voordat de cijfers zakken.",
+            "Denk aan het waarderen van een wijnkelder. De flessen in het rek nemen een stuk van het onderhoud van de kelder mee in hun waarde, dus flessen verkopen schuift dat onderhoud naar de boeken van dit jaar. Waarschuw de eigenaar voordat de cijfers zakken.",
           ],
           example: {
             kind: "faded",
@@ -3330,11 +3330,11 @@ export default {
           kind: "all",
           options: [
             "Een standaardkostprijs per artikelnummer",
-            "Kosten per week verzameld voor de hele stroom",
             "Overhead die in de voorraadwaarde wordt geabsorbeerd bij normaal volume",
+            "Een bezettingsresultaat tegenover de normale capaciteit",
+            "Kosten per week verzameld voor de hele stroom",
             "Zo min mogelijk toerekening",
             "Gemiddelde kosten per verzonden eenheid",
-            "Een bezettingsresultaat tegenover de normale capaciteit",
           ],
           answers: [
             "Kosten per week verzameld voor de hele stroom",
@@ -3381,7 +3381,7 @@ export default {
         },
         {
           term: "Overheadabsorptie",
-          def: "Vaste productieoverhead in de voorraadwaarde opnemen, zoals IFRS eist en de meeste Nederlandse fabrieken doen.",
+          def: "Vaste productieoverhead in de voorraadwaarde opnemen, zoals IFRS eist (IAS 2).",
         },
         {
           term: "Bezettingsresultaat",
@@ -3406,11 +3406,11 @@ export default {
           q: "Je project bespaart operatortijd. Tegen welk uurtarief moet die besparing worden gewaardeerd?",
           options: [
             "Jouw eigen, betere schatting van wat een uur kost",
-            "Het tarief van de controller, met de toeslagen die de boekhouding gebruikt",
+            "Het tarief van de controller, toeslagen inbegrepen",
             "Het gemiddelde uurloon dat andere fabrieken betalen",
             "Het laagste uurloon dat in de fabriek wordt betaald",
           ],
-          answer: "Het tarief van de controller, met de toeslagen die de boekhouding gebruikt",
+          answer: "Het tarief van de controller, toeslagen inbegrepen",
           why: "De besparing moet in de eigen boekhouding van de controller te controleren zijn, dus ze wordt gewaardeerd tegen de tarieven die die boekhouding gebruikt.",
         },
       ],
@@ -3427,8 +3427,8 @@ export default {
             "De boekhouding gebruikt de tarieven en splitsingen van de controller, dus een besparing in andere tarieven is er niet in terug te vinden. Een stilletjes gebruikt gunstiger tarief maakt de hele claim verdacht.",
           ],
           simpler: [
-            "Denk aan de estafette van lopers die het stokje doorgeven. Elke besparing telt pas als het stokje schoon langs alle lopers gaat, van de verandering op de werkvloer tot de euro’s in de boeken.",
-            "Denk aan het wisselen van geld in het buitenland. Je moet de koers van de bank van die dag gebruiken, niet de koers waar je op hoopte, anders klopt het overzicht niet.",
+            "Denk aan een estafette waarbij lopers het stokje doorgeven. Een besparing telt pas als het stokje schoon langs alle lopers gaat, van de verandering op de werkvloer tot de euro’s in de boeken.",
+            "Denk aan geld wisselen in het buitenland. Je moet de koers van de bank van die dag gebruiken, niet de koers waarop je hoopte, anders klopt het overzicht niet.",
           ],
           ask: [
             "r5",
@@ -3444,7 +3444,7 @@ export default {
             "Kosten bewegen om veel redenen, dus alleen het deel dat door je verandering komt telt. De tariefverandering waarderen tegen werkelijk volume en de prijs van nu laat prijs- en volume-effecten aan inkoop en verkoop.",
           ],
           simpler: [
-            "Denk aan de tuinder wiens waterrekening daalt omdat het regende, niet omdat de nieuwe kraan water bespaart. Alleen het deel dat je zelf veroorzaakte telt als jouw besparing.",
+            "Denk aan een bakker die een zuinigere oven koopt, terwijl de bloemprijs in dezelfde maand daalt. De totale rekening wordt lager, maar alleen een deel komt door de oven. Alleen dat deel telt als jouw besparing.",
           ],
           ask: [
             "r0",
@@ -3461,7 +3461,7 @@ export default {
             "Een besparing die uit het budget wordt gehaald komt terug in de cijfers waarop de fabriek wordt afgerekend. Voorraadkasgeld of gedeeld overwerk dubbel tellen blaast het totaal alleen op.",
           ],
           simpler: [
-            "Denk aan de student die zegt te gaan besparen op reiskosten. Het wordt pas geloofd als de maandelijkse reisvergoeding echt wordt verlaagd.",
+            "Denk aan een collega die zegt te gaan besparen op reiskosten. Dat wordt pas geloofd als de maandelijkse reisvergoeding echt wordt verlaagd. Een mooi plan op papier overtuigt niemand.",
           ],
           ask: [
             "r1",
@@ -3478,7 +3478,7 @@ export default {
             "Een register met statussen laat zien hoe ver elke besparing van de boekhouding af staat. De nulmeting en het netto beeld vroeg afspreken voorkomt ruzie over wat telt.",
           ],
           simpler: [
-            "Denk aan het scorebord van de wedstrijd waarop elk punt is gemarkeerd als gescoord, gecontroleerd door de scheidsrechter of alleen geclaimd. Alleen gecontroleerde punten tellen in de einduitslag.",
+            "Denk aan het scorebord van een wedstrijd waarop elk punt is gemarkeerd als gescoord, gecontroleerd door de scheidsrechter of alleen geclaimd. Alleen gecontroleerde punten tellen mee in de einduitslag.",
           ],
           example: {
             kind: "faded",
@@ -3559,9 +3559,9 @@ export default {
           q: "Zet de schakels van een besparingsbrug in volgorde, van de operationele verandering tot de besparing.",
           kind: "order",
           items: [
-            "De KPI verandert, zoals het uitvalpercentage",
-            "De fysieke verandering, zoals minder afgekeurde gietstukken",
-            "De kostenregel die beweegt, zoals aluminium",
+            "De KPI verandert, zoals het herwerkpercentage",
+            "De fysieke verandering, zoals minder uren herwerk per week",
+            "De kostenregel die beweegt, zoals overwerk",
             "Het tarief van de controller voor die kostenregel",
             "De besparing in euro’s per jaar",
           ],
