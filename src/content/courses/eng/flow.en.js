@@ -691,30 +691,95 @@ export default {
       id: 'eng.flow.bottleneck',
       gist: 'The slowest step sets the output of the whole line; you spot it by the work in progress piling up in front of it.',
       figure: 'eng.flow.line',
-      title: 'The bottleneck sets output',
+      title: 'The bottleneck sets the output',
       pre: [
         {
-          q: 'A product passes four stations in a row. Each station takes, per product: 40, 55, 45 and 50 seconds. You speed up the first station from 40 to 30 seconds. What happens to output (good products per hour)?',
-          options: ['It rises by about 25%', 'No change', 'It rises by 10 seconds per part', 'It falls'],
-          answer: 'No change',
-          why: 'The 55-second station still limits the line to one part every 55 seconds.',
+          q: 'A product passes four stations in a row. Each station takes, per product: 40, 55, 45 and 50 seconds. You speed up the first station from 40 to 30 seconds. What happens to the output (good products per hour)?',
+          options: ['It rises by about 25%', 'Nothing', 'It rises by 10 seconds per product', 'It falls'],
+          answer: 'Nothing',
+          why: 'The 55-second station still limits the line to one product per 55 seconds.',
         },
       ],
-      teach: [
-        'A line produces no faster than its slowest step: the bottleneck, also called the constraint. Think of the neck of a bottle: however wide the bottle, the liquid leaves at the pace of the neck.\n\nStations of 40, 55 and 45 seconds per part give one part every 55 seconds, about 65 per hour. Making the 40-second station faster gains nothing; it just waits more.',
-        'How to spot it: WIP (work in progress: parts started but not finished) piles up in front of it. The station after it is starved: waiting for input. A station before it may be blocked: finished, but with nowhere to put the part. The bottleneck itself almost never stops.\n\nCareful: a big pile can be left over from yesterday’s breakdown. The real tell is which machine runs all the time.',
-        'An hour lost at the bottleneck is an hour lost for the whole plant. An hour saved anywhere else is a mirage.\n\nSo protect it: a small buffer of parts in front of it, staggered breaks so it runs through lunch, a quality check before it so it never works on scrap, and maintenance planned around it. This is the heart of the Theory of Constraints, from Eli Goldratt’s 1984 business novel The Goal.',
-        'Little’s law links stock and time: lead time = WIP / throughput. Throughput is good output per hour: the rate at which finished parts leave.\n\nWith 300 parts in the system and an output of 60 per hour, lead time is 5 hours. Cut WIP to 120 and lead time drops to 2 hours, without any machine going faster. The law holds on average, for a process that is not growing or shrinking its stock.',
-        'Bottlenecks move. Fix one and the next-slowest takes over. A change in product mix moves it too, because some products take much longer on one machine than on another.\n\nExperts argue about the cure: Theory of Constraints says manage the one bottleneck; lean (the Toyota way of removing waste) says level the flow so no step dominates. Either way, find it first. Ask the shift lead: “Which machine may never stand still?”',
+      parts: [
+        {
+          id: 'neck',
+          title: 'The slowest step',
+          teach: [
+            'A line never produces faster than its slowest step: the bottleneck, also called the constraint. Think of the neck of a bottle: however wide the bottle, the flow out runs at the pace of the neck.\n\nStations of 40, 55 and 45 seconds per product give one product per 55 seconds, about 65 per hour. Making the 40-second station faster gains nothing; it just waits more.',
+          ],
+          why: [
+            'Every product has to pass all the steps, and each step hands it on only as fast as it works itself. The slowest step therefore sets how many get through per hour.',
+          ],
+          simpler: [
+            'Think of the lock in a canal. However many boats are waiting, and however fast they sail afterwards, the lock lets them through in turn. The lock decides how many boats pass per hour.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'spot',
+          title: 'How to spot it',
+          teach: [
+            'How to spot it: WIP (work in progress: parts started but not finished) piles up in front of it. The station after it is starved: waiting for input. A station before it may be blocked: finished, but with nowhere to put the part. The bottleneck itself almost never stops.\n\nCareful: a big pile can be left over from yesterday’s breakdown. The real tell is which machine runs all the time.',
+          ],
+          why: [
+            'More arrives in front of the bottleneck than it can handle, so a queue grows there. Behind it, less arrives than the next step could handle, so that step waits. The bottleneck itself always has work and keeps running.',
+          ],
+          simpler: [
+            'Think of the roller coaster at the theme park. There is a long queue at the entrance and a quiet path behind it. The cars themselves run all day. That is how you see where the limit sits.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'protect',
+          title: 'Protect the bottleneck',
+          teach: [
+            'An hour lost on the bottleneck is an hour lost for the whole plant. An hour gained anywhere else is a mirage.\n\nSo protect it: a small buffer in front, breaks covered so it keeps running, a quality check before it so it never works on scrap, and maintenance planned around it. This is the core of the Theory of Constraints, from Eliyahu Goldratt’s business novel The Goal (1984).',
+          ],
+          why: [
+            'Every minute the bottleneck stands still is a minute of output that nobody can win back. Other steps have spare capacity and make up a lost minute later.',
+          ],
+          simpler: [
+            'Think of the card reader at the market stall. When it stops, the whole queue stops and buyers walk away. So you keep it free of unnecessary use and make sure it never runs out of receipt paper.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'little',
+          title: 'Little’s law',
+          teach: [
+            'Little’s law links stock and time: lead time = WIP / throughput. Throughput is good output per hour: the rate at which finished parts leave.\n\nWith 300 parts in the system and an output of 60 per hour, lead time is 5 hours. Cut WIP to 120 and lead time drops to 2 hours, without any machine going faster. The law holds on average, for a process that is not growing or shrinking its stock.',
+          ],
+          why: [
+            'In a stable process, as much leaves per hour as enters. With the same outflow, a part takes longer to reach its turn when more parts are in the process.',
+          ],
+          simpler: [
+            'Think of the rain barrel with the tap open. When the barrel holds a lot of water, a drop stays in it for a long time. When it holds little, the water is out quickly. At the same flow, the amount decides how long it stays.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'shift',
+          title: 'The bottleneck moves',
+          teach: [
+            'Bottlenecks move. Fix one and the second slowest takes over. A different product mix can also move it, because some products take much longer on one machine than on another.\n\nExperts differ on the remedy: Theory of Constraints says steer on that one bottleneck; lean (the Toyota way of removing waste) says make the flow even. Either way: find it first. Ask the shift leader: “Which machine must never stand still?”',
+          ],
+          why: [
+            'Remove the narrowest step and the next narrowest becomes the new limit. Output only rises up to the pace of that new step, and with a different mix the limit can sit somewhere else again.',
+          ],
+          simpler: [
+            'Think of the drain of the sink with narrow stretches. Clear the worst blockage and the next narrow stretch turns out to be the new brake. The water runs faster, but never faster than that stretch allows.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A machining cell: saw 30 seconds, CNC (a computer-controlled milling machine) 90 seconds, deburring (removing sharp edges) 45 seconds, washing 40 seconds per part. Output = 3,600 / 90 = 40 parts per hour, set by the CNC.\n\nThere are 480 parts in the cell, 360 of them waiting before the CNC. Little’s law: 480 / 40 = 12 hours lead time.\n\nBuying a faster deburring station: zero gain. Adding a second CNC: the CNC step now delivers a part every 45 seconds, deburring becomes the bottleneck at 45 seconds, and output goes to 80 per hour, exactly double.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A machining cell: saw 30 seconds, CNC (a computer-controlled milling machine) 90 seconds, deburring (removing sharp edges) 45 seconds, washing 40 seconds per part. Output = 3,600 / 90 = 40 parts per hour, set by the CNC.\n\nThere are 480 parts in the cell, 360 of them waiting before the CNC. Little’s law: 480 / 40 = 12 hours lead time.\n\nBuying a faster deburring station: zero gain. Adding a second CNC: the CNC step now delivers a part every 45 seconds, deburring becomes the bottleneck at 45 seconds, and output goes to 80 per hour, exactly double.',
-      },
-      said: 'What engineers say: “Forget the washer, the CNC is the constraint. Every minute it stands still is gone for good.”',
+      said: 'What engineers say: “Leave the washer alone, the CNC is the bottleneck. Every minute it stands still is lost for good.”',
       recall: [
         {
-          q: 'A product passes four stations in a row. Each station takes, per product: 35, 48, 60 and 42 seconds. How many parts per hour does the line make, assuming no stops?',
+          q: 'A product passes four stations in a row. Each station takes, per product: 35, 48, 60 and 42 seconds. How many parts per hour does the line make, if there are no stops?',
           number: 60,
           tolerance: 1,
           unit: 'parts/hour',
@@ -722,43 +787,62 @@ export default {
           why: 'The 60-second station is the bottleneck: 3,600 / 60 = 60 parts per hour.',
         },
         {
-          q: 'There are 600 parts of WIP in a process with a throughput of 50 good parts per hour. What is the average lead time, in hours?',
-          number: 12,
-          tolerance: 0.5,
-          unit: 'hours',
-          why: 'Little’s law: lead time = WIP / throughput = 600 / 50 = 12 hours.',
+          q: 'A process makes 50 good parts per hour. It holds a lot of WIP and you take half of it away, with no change in output. What does that do to the average lead time?',
+          options: ['It stays the same, because lead time depends on the machine speed', 'It doubles, because there is more room in the process', 'It roughly halves, because there is less waiting', 'It drops to zero, because the process is almost empty'],
+          answer: 'It roughly halves, because there is less waiting',
+          why: 'Lead time = WIP / throughput. With the same throughput, half the WIP means about half the lead time.',
         },
         {
           q: 'Which sign points most reliably to the bottleneck?',
-          options: ['The most expensive machine', 'The station with the most operators', 'The station with the most breakdown reports in the maintenance system', 'The station that never waits for parts, with a queue in front of it'],
-          answer: 'The station that never waits for parts, with a queue in front of it',
-          why: 'The constraint runs all the time; the stations around it wait (starved) or are stuck (blocked).',
+          options: ['The most expensive machine', 'The station with the most operators', 'The station with the most breakdown reports in the maintenance system', 'The station that never waits for input, with a queue in front of it'],
+          answer: 'The station that never waits for input, with a queue in front of it',
+          why: 'The bottleneck runs all the time; the stations around it wait (starved) or are stuck (blocked).',
         },
         {
-          q: 'You add a second CNC next to the bottleneck CNC. Will output double?',
-          options: ['Yes, always', 'Only if the rest keeps up; otherwise the next-slowest takes over', 'No, output stays the same, because the bottleneck simply moves elsewhere', 'Only if WIP goes up'],
-          answer: 'Only if the rest keeps up; otherwise the next-slowest takes over',
-          why: 'The bottleneck moves; output rises to the pace of the new slowest step.',
+          q: 'You put a second CNC next to the CNC that is the bottleneck. Does the output double?',
+          options: ['Yes, always', 'Only if the rest keeps up; otherwise the second slowest takes over', 'No, output stays the same, because the bottleneck then just moves', 'Only if WIP goes up'],
+          answer: 'Only if the rest keeps up; otherwise the second slowest takes over',
+          why: 'The bottleneck moves; output rises up to the pace of the new slowest step.',
+        },
+        {
+          q: 'An hour on the bottleneck is an hour for the whole plant. Which measures protect it? Select all that apply.',
+          kind: 'all',
+          options: ['A small buffer right in front', 'Making the station before it run faster', 'Covering breaks so it keeps running', 'A quality check before it', 'Planning maintenance around it'],
+          answers: ['A small buffer right in front', 'Covering breaks so it keeps running', 'A quality check before it', 'Planning maintenance around it'],
+          why: 'A buffer, covered breaks, a check before it and planned maintenance keep the bottleneck running on good work. Making the station before it faster only builds more WIP.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Bottleneck', 'The slowest step, which sets the output'],
+            ['WIP', 'Products that are started but not finished'],
+            ['Starved', 'A station waiting for input'],
+            ['Blocked', 'A station that has nowhere to put its product'],
+          ],
+          why: 'The bottleneck sets the output, WIP piles up in front of it, the station after it is starved and a station before it can be blocked.',
         },
       ],
       situation: {
-        scene: 'You’re at a food client. The team wants to buy a faster labelling machine for €80,000 “because that’s where it always goes wrong”.',
+        scene: 'You are at a food-industry client. The team wants to buy a faster labelling machine for €80,000, “because that is where it always goes wrong”.',
         ask: 'What do you ask before they sign the order?',
-        model: 'Which station runs nonstop and has a queue in front of it? If the labeller waits for product half the time, a faster one won’t add a single unit. Can we pull a week of output and stop data per station, and calculate how many extra units per hour this €80,000 actually buys?',
+        model: 'Which station runs all the time and has a queue in front of it? If the labeller waits for product half the time, a faster one adds not a single part. Can we pull a week of output and downtime data per station, and work out how many extra parts per hour the €80,000 really delivers?',
         rubric: [
-          'Asks where WIP piles up and which station is never starved',
-          'Links the investment to extra throughput, not to local speed',
-          'Asks for data: stop logs and cycle times per station',
+          'Asks where the WIP piles up and which station is never starved',
+          'Ties the investment to extra throughput, not to local speed',
+          'Asks for data: downtime logging and cycle times per station',
         ],
       },
-      sayIt: 'Explain to a plant manager in 60 seconds why speeding up a non-bottleneck doesn’t raise output.',
+      sayIt: 'Explain to a plant manager in 60 seconds why speeding up a non-bottleneck does not raise the output.',
       terms: [
-        { term: 'Bottleneck', def: 'The slowest step, which sets the output of the whole line. Also called the constraint.' },
-        { term: 'WIP', def: 'Work in progress: parts started but not finished.' },
+        { term: 'Bottleneck', def: 'The slowest step, which sets the output of the whole line. Also called constraint.' },
+        { term: 'WIP', def: 'Work in progress: products that are started but not finished.' },
         { term: 'Throughput', def: 'Good output per unit of time, for example parts per hour leaving the line.' },
         { term: 'Little’s law', def: 'Lead time = WIP / throughput, on average.' },
         { term: 'Starved', def: 'A station that stands still because no input arrives.' },
-        { term: 'Blocked', def: 'A station that stands still because it can’t pass its finished part on.' },
+        { term: 'Blocked', def: 'A station that stands still because it cannot get rid of its finished product.' },
       ],
     },
     {
@@ -773,25 +857,92 @@ export default {
           why: 'Queue time grows with u / (1 − u): 4 at 80%, 19 at 95%, almost 5 times as much.',
         },
       ],
-      teach: [
-        'Capacity is what a machine or line can make in a period, after losses: available time / cycle time, corrected for OEE (the share of planned time that really yields good parts at full speed).\n\nOne shift of 7.5 net hours at a 60-second cycle is 450 parts on paper; at 75% OEE it is about 340. Plan on the realistic number, not on nameplate capacity: the maker’s rated figure, as printed on the plate on the machine.',
-        'The shift model sets the hours: 1, 2 or 3 shifts a day, 5 or 7 days a week. Going from two to three shifts adds 50% hours, but costs night premiums (extra pay for night work), is harder to staff and leaves less time for maintenance.\n\nA plant running 24/7 has no quiet moment left to repair or improve anything.',
-        'Utilisation = busy time / available time. Load = demand in hours / effective capacity in hours. Managers love 100% on both.\n\nBut arrivals and process times vary, and queue time grows roughly with u / (1 − u), where u is utilisation. At 50% that factor is 1, at 80% it is 4, at 90% it is 9, at 95% it is 19. Queues explode in the last 10 to 15%.',
-        'That factor comes from queueing theory (Kingman’s formula), which adds that waiting also grows with how much arrivals and process times vary.\n\nSo plan the bottleneck at around 80 to 85% load after OEE, with room for breakdowns and rush orders. Non-bottlenecks need even more spare capacity, so they can catch up after a disruption and keep the bottleneck fed. A plant planned to 100% has long lead times and permanent firefighting.',
-        'Reducing variation (fewer breakdowns, steadier arrivals) is what lets you run a higher load safely.\n\nFinance often sees spare capacity as waste; flow experts see it as the price of short lead times. Both sides need the same numbers. The question that gets you taken seriously: what is the planned load on the bottleneck, in hours, after OEE, and not against nameplate hours?',
+      parts: [
+        {
+          id: 'paper',
+          title: 'Paper and practice',
+          teach: [
+            'Capacity is what a machine or line can make in a period, after losses: available time / cycle time, corrected for OEE (the share of planned time that really yields good parts at full speed).\n\nOne shift of 7.5 net hours at a 60-second cycle is 450 parts on paper; at 75% OEE it is about 340. Plan on the realistic number, not on nameplate capacity: the maker’s rated figure, as printed on the plate on the machine.',
+          ],
+          why: [
+            'Stops, slow running and scrap take part of the paper hours away. What remains is the part that really yields good parts, and that is all you can promise.',
+          ],
+          simpler: [
+            'Think of the fuel use a car brochure promises. In real traffic, with red lights and rain, you rarely reach it. Whoever plans refuelling on the brochure figure ends up stranded at the roadside sooner or later.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'shifts',
+          title: 'The shift model',
+          teach: [
+            'The shift model sets the hours: 1, 2 or 3 shifts a day, 5 or 7 days a week. Going from two to three shifts adds 50% hours, but costs night premiums (extra pay for night work), is harder to staff and leaves less time for maintenance.\n\nA plant running 24/7 has no quiet moment left to repair or improve anything.',
+          ],
+          why: [
+            'More running hours mean fewer hours when the machine is free for maintenance and improvement. Part of the gain in hours is eaten by extra cost and wear.',
+          ],
+          simpler: [
+            'Think of hiking all day without stopping. You get further, but shoes, legs and mood wear out. Only when you plan the rest can you walk the same route again tomorrow.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'load',
+          title: 'Load and queues',
+          teach: [
+            'Utilisation = busy time / available time. Load = demand in hours / effective capacity in hours. Managers love 100% on both.\n\nBut arrivals and process times vary, and queue time grows roughly with u / (1 − u), where u is utilisation. At 50% that factor is 1, at 80% it is 4, at 90% it is 9, at 95% it is 19. Queues explode in the last 10 to 15%.',
+            'That factor comes from queueing theory (Kingman’s formula, an approximation for a single server with fluctuating arrivals), which adds that waiting also grows with how much arrivals and process times vary.',
+          ],
+          why: [
+            'A nearly full machine has no spare room to clear a chance rush. Every peak in arrivals stays behind as a queue, and it grows faster and faster as the machine fills up.',
+            'Fluctuations make rushes pile up suddenly. The fuller the machine, the longer each pile-up lingers before it is cleared.',
+          ],
+          simpler: [
+            'Think of the motorway in rush hour. When it is nearly full, a car that brakes briefly causes a jam that lasts. When it is quiet, the same braking dissolves quickly.',
+            null,
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'reserve',
+          title: 'Plan with spare capacity',
+          teach: [
+            'So plan the bottleneck at around 80 to 85% load after OEE, with room for breakdowns and rush orders. Non-bottlenecks need even more spare capacity, so they can catch up after a disruption and keep the bottleneck fed. A plant planned to 100% has long lead times and permanent firefighting.',
+          ],
+          why: [
+            'Spare capacity is the room to make up for a disruption without the bottleneck stopping. Without it, every delay stays and keeps adding up.',
+          ],
+          simpler: [
+            'Think of a train timetable with some slack. After a short delay the driver makes up the time at the next station. When everything is planned tight, the whole day runs behind.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'variation',
+          title: 'Variation and finance',
+          teach: [
+            'Reducing variation (fewer breakdowns, steadier arrivals) is what lets you run a higher load safely.\n\nFinance often sees spare capacity as waste; flow experts see it as the price of short lead times. Both sides need the same numbers. The question that gets you taken seriously: what is the planned load on the bottleneck, in hours, after OEE, and not against nameplate hours?',
+          ],
+          why: [
+            'A queue comes from fluctuation, not from the average busyness. Less fluctuation means less spare capacity needed for the same waiting time.',
+          ],
+          simpler: [
+            'Think of the library desk. When borrowers arrive evenly, a small staff copes. When the whole school class walks in together, a queue forms immediately, even if the rest of the day is quiet.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A CNC bottleneck must make 1,200 parts a week at 4 minutes each: 80 hours of demand. Two shifts × 5 days × 7.5 net hours = 75 hours.\n\nAt 70% OEE that is just over 50 effective hours: the load is about 150%. Not feasible.\n\nThree shifts give over 110 hours; at 70% OEE about 79 hours, still above 100%. Three shifts and OEE raised to 80% give 90 hours: load 89%. Workable, but only just, so lead times will still be long.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A CNC bottleneck must make 1,200 parts a week at 4 minutes each: 4,800 minutes, or 80 hours of demand. Two shifts × 5 days × 7.5 net hours = 75 hours.\n\nAt 70% OEE that is 52.5 effective hours: load = 80 / 52.5 = 152%. Not feasible.\n\nThree shifts give 112.5 hours; at 70% OEE that is 78.75 hours, still 102%. Three shifts plus OEE raised to 80% gives 90 hours: load 89%. Workable, but only just, so lead times will still be long.',
-      },
       said: 'What engineers say: “The planner shows 98% load on the five-axis mill. That’s not efficiency, that’s a queue waiting to happen.”',
       recall: [
         {
-          q: 'A machine runs two shifts a day, 5 days a week, 7.5 net hours per shift, at an OEE of 80%. This week’s orders need 54 hours of pure machine time (parts × ideal cycle time). What is the load, in percent?',
-          number: 90,
-          tolerance: 1,
-          unit: '%',
-          why: '2 × 5 × 7.5 = 75 hours; × 0.8 = 60 effective hours; 54 / 60 = 90%.',
+          q: 'On which capacity do you plan a machine?',
+          options: ['On the nameplate figure from the maker', 'On the best day the machine ever had', 'On what the machine really delivers in good parts after losses', 'On the average of the nameplate and the demand'],
+          answer: 'On what the machine really delivers in good parts after losses',
+          why: 'Nameplate capacity ignores stops, slow running and scrap. You plan on what remains after those losses (OEE).',
         },
         {
           q: 'Utilisation goes from 80% to 90%. What happens to waiting time in the queue?',
@@ -800,17 +951,41 @@ export default {
           why: 'u / (1 − u) goes from 4 to 9: more than double.',
         },
         {
-          q: 'A shift has 7.5 net hours, the cycle time is 90 seconds per part and OEE is 80%. How many parts per shift can you plan on?',
-          number: 240,
-          tolerance: 2,
-          unit: 'parts',
-          why: '7.5 × 3,600 = 27,000 seconds; 27,000 / 90 = 300 parts on paper; × 0.8 = 240.',
+          q: 'A bottleneck runs at a high load and the queue keeps growing. Which measure makes it safer to stay that high?',
+          options: ['Changing the nameplate of the machine', 'Accepting more rush orders to be safe', 'Shortening the breaks in the plan', 'Fewer breakdowns and steadier arrivals'],
+          answer: 'Fewer breakdowns and steadier arrivals',
+          why: 'The queue comes from fluctuation. Less variation in breakdowns and arrivals means a smaller queue at the same load.',
         },
         {
           q: 'Why should non-bottlenecks have spare capacity?',
           options: ['To catch up after a disruption and keep feeding the bottleneck', 'Running them slowly is cheaper in energy and wear than running fast', 'Because idle time on them lowers the cost per part', 'Because the takt prescribes it for non-bottlenecks'],
           answer: 'To catch up after a disruption and keep feeding the bottleneck',
           why: 'Without spare capacity a non-bottleneck can never recover lost time, and starves the constraint.',
+        },
+        {
+          q: 'What does the step from two to three shifts cost, besides the night premium?',
+          options: ['A lower OEE on the other shifts', 'Less time for maintenance and a harder-to-staff roster', 'A longer cycle time per part', 'A bottleneck that moves to the night shift'],
+          answer: 'Less time for maintenance and a harder-to-staff roster',
+          why: 'More running hours leave fewer quiet moments for maintenance, and night shifts are harder to fill.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps in the order you use to find the realistic capacity of a machine.',
+          kind: 'order',
+          items: ['Take the available time of the shift model', 'Divide by the cycle time', 'Correct for OEE', 'Plan on that realistic number'],
+          why: 'You start from available time, divide by cycle time for the paper capacity, correct for OEE and plan on what remains.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Utilisation', 'Busy time divided by available time'],
+            ['Load', 'Demand in hours divided by effective capacity'],
+            ['Nameplate', 'The maker’s figure, before losses'],
+            ['Shift model', 'How the hours are spread over shifts and days'],
+          ],
+          why: 'Utilisation measures busy time, load compares demand with effective capacity, the nameplate gives the paper capacity and the shift model sets the hours.',
         },
       ],
       situation: {
@@ -844,19 +1019,84 @@ export default {
           why: 'First you get everything out of the bottleneck that needs no investment. That is called exploiting it.',
         },
       ],
-      teach: [
-        'Eli Goldratt’s Theory of Constraints (TOC) gives a fixed approach: the five focusing steps, from The Goal (1984).\n\n1. Identify the bottleneck (the slowest step). 2. Exploit it: get the most out of it. 3. Subordinate everything else to that decision. 4. Elevate its capacity, with investment. 5. If it is no longer the bottleneck, start again, and don’t let old rules hold you back.',
-        'To exploit is to get more good output from the bottleneck without spending money. Cover breaks so it keeps running. Put a quality check before it, so it never works on a part that is scrapped later. Prepare changeovers while it is still running.\n\nWorked figure: a bottleneck of 40 parts per hour that stands still for an hour a day in breaks. Covering the breaks yields 40 parts a day, free.',
-        'To subordinate means: the rest of the plant works for the bottleneck. So don’t send more work onto the floor than it can handle.\n\nDrum-buffer-rope (DBR) arranges that. The drum is the pace of the bottleneck. The time buffer is work that is ready a few hours ahead of the bottleneck, so a breakdown upstream doesn’t starve it. The rope is the signal that releases new work at the start only when the bottleneck has room for it.',
-        'Only at step 4, elevate, do you spend money: an extra shift, a second machine, subcontracting. After that the bottleneck often moves, and you start again at step 1.\n\nThe bottleneck is not always a machine. It can be the market (you can make more than you sell), or a rule: “we always run full batches” or “every machine must be busy”. Such a policy constraint costs nothing to lift, except a discussion.',
-        'The best-known mistake: each department is judged on its own utilisation. Then everyone releases as much work as possible, WIP (work in progress) piles up and lead time grows, while nothing more goes out of the door.\n\nLean and TOC differ in emphasis, not in goal: lean evens out flow everywhere, TOC starts at that one step. Sharp question: “How do we decide when an order may go onto the floor?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'The five focusing steps',
+          teach: [
+            'Eli Goldratt’s Theory of Constraints (TOC) gives a fixed approach: the five focusing steps, from The Goal (1984).\n\n1. Identify the bottleneck (the slowest step). 2. Exploit it: get the most out of it. 3. Subordinate everything else to that decision. 4. Elevate its capacity, with investment. 5. If it is no longer the bottleneck, start again, and don’t let old rules hold you back.',
+          ],
+          why: [
+            'Each step builds on the previous one. Only when you know where the constraint is does exploiting make sense, and only when that is used up does it pay to spend money.',
+          ],
+          simpler: [
+            'Think of the bicycle chain and its weakest link. That is where the chain breaks, so that is where you begin. You clean and tighten that link, and only if that is not enough do you buy new parts.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'exploit',
+          title: 'Exploit without money',
+          teach: [
+            'To exploit is to get more good output from the bottleneck without spending money. Cover breaks so it keeps running. Put a quality check before it, so it never works on a part that is scrapped later. Prepare changeovers while it is still running.\n\nWorked figure: a bottleneck of 40 parts per hour that stands still for an hour a day in breaks. Covering the breaks yields 40 parts a day, free.',
+          ],
+          why: [
+            'The bottleneck sets the output of the whole plant, so every minute gained there counts in full. A gain that costs nothing, like covering breaks, is extra output straight away.',
+          ],
+          simpler: [
+            'Think of the garden hose with kinks. Before you buy a new pump, you take the kinks out. That costs nothing and gives more water straight away.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'subordinate',
+          title: 'Drum, buffer and rope',
+          teach: [
+            'To subordinate means: the rest of the plant works for the bottleneck. So don’t send more work onto the floor than it can handle.\n\nDrum-buffer-rope (DBR) arranges that. The drum is the pace of the bottleneck. The time buffer is work that is ready a few hours ahead of the bottleneck, so a breakdown upstream doesn’t starve it. The rope is the signal that releases new work at the start only when the bottleneck has room for it.',
+          ],
+          why: [
+            'If the rest works faster than the bottleneck, work only piles up in front of it. The rope keeps that pile small and the buffer absorbs disturbances earlier in the line.',
+          ],
+          simpler: [
+            'Think of the carnival parade. The float at the front sets the pace and the rest walks behind it at the same speed. New groups join only when there is room in the parade.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'elevate',
+          title: 'Elevate and policy',
+          teach: [
+            'Only at step 4, elevate, do you spend money: an extra shift, a second machine, subcontracting. After that the bottleneck often moves, and you start again at step 1.\n\nThe bottleneck is not always a machine. It can be the market (you can make more than you sell), or a rule: “we always run full batches” or “every machine must be busy”. Such a policy constraint costs nothing to lift, except a discussion.',
+          ],
+          why: [
+            'After elevating, the old bottleneck is faster, so the next step sets the output. A rule can also cap the output without any machine being at fault, and lifting it takes mostly persuasion.',
+          ],
+          simpler: [
+            'Think of the sign that has stood on the grass for years though the reason is long gone. Taking the sign away costs nothing, but it only happens when someone raises it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fault',
+          title: 'The best-known mistake',
+          teach: [
+            'The best-known mistake: each department is judged on its own utilisation. Then everyone releases as much work as possible, WIP (work in progress) piles up and lead time grows, while nothing more goes out of the door.\n\nLean and TOC differ in emphasis, not in goal: lean evens out flow everywhere, TOC starts at that one step. Sharp question: “How do we decide when an order may go onto the floor?”',
+          ],
+          why: [
+            'Anyone judged on their own utilisation releases work even when the bottleneck cannot take it. That work waits on the floor, so lead time rises while the output stays the same.',
+          ],
+          simpler: [
+            'Think of the delivery services that are rewarded for the number of trips. They all drive rounds with nearly empty vans, and the parcels arrive later than before.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A welding robot is the bottleneck: 30 parts per hour, two shifts of 7.5 net hours. Each shift it stands still for 30 minutes during the break, and it also loses 20 minutes waiting for parts.\n\nCovering breaks together yields 1 extra hour a day: 30 parts.',
+            ask: 'How many parts a day does it yield if it never waits for parts again, for example with a time buffer in front of it? And how many together with covering the breaks?',
+            reveal: 'Waiting: 40 minutes a day, which is two thirds of an hour; two thirds × 30 = 20 parts. Together 30 + 20 = 50 extra parts a day, without a single euro of investment.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A welding robot is the bottleneck: 30 parts per hour, two shifts of 7.5 net hours. Each shift it stands still for 30 minutes during the break (outside those 7.5 hours), and it also loses 20 minutes waiting for parts (inside those 7.5 hours).\n\nCovering breaks: 2 × 30 minutes = 1 extra hour a day = 30 parts.',
-        ask: 'How many parts a day does it yield if it never waits for parts again, for example with a time buffer in front of it? And how many together with covering the breaks?',
-        reveal: 'Waiting: 2 × 20 = 40 minutes a day; 40 / 60 × 30 = 20 parts. Together 30 + 20 = 50 extra parts a day.\n\nNow it makes (15 hours − 40 minutes) × 30 = 430 parts a day; afterwards 16 hours × 30 = 480. Over 11% more output for the whole plant, without a single euro of investment.',
-      },
       said: 'What engineers say: “As long as the welding robot stands still during the break, there’s no point talking about a second robot.”',
       recall: [
         {
@@ -883,6 +1123,31 @@ export default {
           options: ['After the bottleneck, where the part is worth more and the check pays off', 'At the end of the line, where the whole output is inspected anyway', 'Wherever it is cheapest to inspect, as scrap costs the same at any step', 'Before the bottleneck, so its time goes to parts that become good products'],
           answer: 'Before the bottleneck, so its time goes to parts that become good products',
           why: 'An hour lost at the bottleneck is an hour lost for the whole plant. Sorting out the defect before it means the bottleneck only works on parts that will sell.',
+        },
+        {
+          q: 'A plant runs full batches, even when customers want smaller orders, and output falls behind. What kind of constraint is that?',
+          options: ['A machine constraint: a second machine is needed', 'A market constraint: there is too little demand', 'A policy constraint: a rule, which costs little to lift', 'A people constraint: there are too few operators for the orders'],
+          answer: 'A policy constraint: a rule, which costs little to lift',
+          why: 'A rule that caps output is a policy constraint. Lifting it costs mostly discussion, not investment.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the five focusing steps in the right order.',
+          kind: 'order',
+          items: ['Identify the bottleneck', 'Exploit it', 'Subordinate the rest to it', 'Elevate its capacity', 'Start again'],
+          why: 'Find it, exploit it without money, subordinate the rest, only then elevate with investment, and then start again.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Drum', 'The pace of the bottleneck'],
+            ['Time buffer', 'Work that is ready in front of the bottleneck'],
+            ['Rope', 'The signal that releases new work'],
+            ['Exploit', 'More output without investing'],
+          ],
+          why: 'The drum sets the pace, the buffer protects the bottleneck from upstream breakdowns, the rope controls release and exploiting costs no money.',
         },
       ],
       situation: {
@@ -916,19 +1181,73 @@ export default {
           why: 'A: €50 / 5 = €10 per minute. B: €30 / 2 = €15 per minute. When the bottleneck is full, money per bottleneck minute is what counts.',
         },
       ],
-      teach: [
-        'Throughput accounting, from the Theory of Constraints, works with three figures. Throughput (T) here is money: sales minus totally variable costs, the costs that go with each part sold, such as material, bought-in parts and freight.\n\nOperating expense is everything you pay anyway: wages, rent, depreciation. Investment is the money tied up in stock and machines. Profit = T minus operating expense.',
-        'With that you see what an hour on the bottleneck is worth. If it makes 20 parts per hour and each part brings €45 of throughput, an hour of downtime costs the whole plant €900, if you can’t make it up.\n\nAn hour of downtime on a machine with plenty of spare capacity costs almost nothing, as long as the bottleneck keeps running. That difference decides where maintenance, overtime and the best people should go.',
-        'Product mix: if the bottleneck is full of sold orders, rank products by throughput per constraint minute, not by margin per part.\n\nA product with €60 of throughput that needs 6 minutes on the bottleneck yields €10 per minute. A product with €40 and 2 minutes yields €20. The second one deserves the bottleneck time, even though the first looks more profitable per part.',
-        'For an investment in bottleneck capacity you calculate: extra throughput per year minus extra operating expense, against the amount you invest. A classic cost price, in which fixed costs are spread over all machine hours, weighs every hour the same and can mislead.\n\nControllers and TOC people differ on this. The cost price is still needed for the annual accounts; throughput accounting is a tool for short-term decisions.',
-        'It only works if the bottleneck really is full of work that has been sold. If the market is the constraint, an extra bottleneck hour yields nothing; then it is about selling.\n\nTypical mistake: turning down an order because the cost price is above the price, while it runs on machines with spare capacity and does bring in throughput. Sharp question: “Is the bottleneck full of sold orders, and what does an extra hour there bring in?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three figures',
+          teach: [
+            'Throughput accounting, from the Theory of Constraints, works with three figures. Throughput (T) here is money: sales minus totally variable costs, the costs that go with each part sold, such as material, bought-in parts and freight.\n\nOperating expense is everything you pay anyway: wages, rent, depreciation. Investment is the money tied up in stock and machines. Profit = T minus operating expense.',
+          ],
+          why: [
+            'Only costs that grow with each part sold belong to that part. You pay the rest anyway, so it does not change with one order more or less.',
+          ],
+          simpler: [
+            'Think of the stall at the market. What you keep after paying for the crates of fruit you sold is what the sale earns. You pay the rent of the pitch anyway, even if you sell nothing.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'value',
+          title: 'Worth per hour',
+          teach: [
+            'With that you see what an hour on the bottleneck is worth. If it makes 20 parts per hour and each part brings €45 of throughput, an hour of downtime costs the whole plant €900, if you can’t make it up.\n\nAn hour of downtime on a machine with plenty of spare capacity costs almost nothing, as long as the bottleneck keeps running. That difference decides where maintenance, overtime and the best people should go.',
+          ],
+          why: [
+            'The bottleneck decides what the plant sells. Every hour it stands still is output truly lost, while a machine with spare capacity makes up the loss itself later.',
+          ],
+          simpler: [
+            'Think of the bridge to the island. When the bridge is closed, the whole island stands still. When the cycle path in the village is closed, hardly anyone notices.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'mix',
+          title: 'Product mix',
+          teach: [
+            'Product mix: if the bottleneck is full of sold orders, rank products by throughput per constraint minute, not by margin per part.\n\nA product with €60 of throughput that needs 6 minutes on the bottleneck yields €10 per minute. A product with €40 and 2 minutes yields €20. The second one deserves the bottleneck time, even though the first looks more profitable per part.',
+          ],
+          why: [
+            'Bottleneck time is scarce, so what counts is what each minute of it earns. A product that earns a lot per part but needs many minutes leaves less in total.',
+          ],
+          simpler: [
+            'Think of the suitcase for the holiday. The space is full, so you pack what you need most per spot, not what is the most expensive.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'limit',
+          title: 'When it works',
+          teach: [
+            'For an investment in bottleneck capacity you calculate: extra throughput per year minus extra operating expense, against the amount you invest. A classic cost price, in which fixed costs are spread over all machine hours, weighs every hour the same and can mislead.\n\nControllers and TOC people differ on this. The cost price is still needed for the annual accounts; throughput accounting is a tool for short-term decisions.',
+            'It only works if the bottleneck really is full of work that has been sold. If the market is the constraint, an extra bottleneck hour yields nothing; then it is about selling.\n\nTypical mistake: turning down an order because the cost price is above the price, while it runs on machines with spare capacity and does bring in throughput. Sharp question: “Is the bottleneck full of sold orders, and what does an extra hour there bring in?”',
+          ],
+          why: [
+            'The cost price spreads fixed costs over all hours, including hours that are paid for anyway. For choosing between orders only what an order adds or costs extra counts.',
+            'Extra bottleneck time only pays if customers exist who buy the extra output. With too little demand, extra capacity changes nothing about sales.',
+          ],
+          simpler: [
+            'Think of the household budget. You spread the fixed costs over the months, but when you ask whether to eat out this weekend, you look at what it costs extra now.',
+            'Think of the ice cream seller on the beach in rainy weather. A faster ice cream machine does not help when there are no customers.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A laser cutter is the bottleneck at a sheet metal shop. Product A: price €120, material €70, so T = €50, and 5 minutes on the laser: €10 per laser minute. Product B: price €90, material €60, so T = €30, and 2 minutes on the laser.\n\nThe laser is full for the coming month with orders for both, more than it can handle.',
+            ask: 'What does B yield per laser minute, which product gets priority, and what is a laser hour worth then?',
+            reveal: 'B: €30 / 2 = €15 per laser minute, so B goes first. An hour full of B is 60 × €15 = €900 of throughput; with A it is 60 × €10 = €600.\n\nThat €900 an hour is also what an hour of breakdown on the laser costs the plant.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A laser cutter is the bottleneck at a sheet metal shop. Product A: price €120, material €70, so T = €50, and 5 minutes on the laser: €10 per laser minute. Product B: price €90, material €60, so T = €30, and 2 minutes on the laser.\n\nThe laser is full for the coming month with orders for both, more than it can handle.',
-        ask: 'What does B yield per laser minute, which product gets priority, and what is a laser hour worth then?',
-        reveal: 'B: €30 / 2 = €15 per laser minute, so B goes first. An hour full of B is 60 × €15 = €900 of throughput; with A it is 60 × €10 = €600.\n\nThat €900 an hour is also what an hour of breakdown on the laser costs the plant, and the yardstick for overtime: if an extra hour costs €150 in wages and premium, it pays off handsomely.',
-      },
       said: 'What engineers say: “On cost price that order looks loss-making, but it doesn’t touch the laser. It runs on the press brake, and that has room.”',
       recall: [
         {
@@ -938,23 +1257,48 @@ export default {
           why: 'With a full bottleneck you rank by throughput (price minus material) per constraint minute. A product with less throughput per part but far fewer minutes can earn more per bottleneck hour; the cost price weighs every hour the same.',
         },
         {
-          q: 'The bottleneck makes 30 parts per hour, with €40 of throughput per part. A breakdown costs 2 hours that you cannot make up. How much throughput does the plant lose, in euros?',
-          number: 2400,
+          q: 'The bottleneck makes 30 parts per hour, with €40 of throughput per part. A breakdown stops it for an hour. How much throughput does the plant lose, in euros?',
+          number: 1200,
           tolerance: 1,
           unit: '€',
-          why: '30 × €40 = €1,200 per hour; that for 2 hours = €2,400.',
+          why: '30 × €40 = €1,200 for that hour.',
         },
         {
-          q: 'The bottleneck is full of sold orders. Which product gets priority?',
-          options: ['The product with the highest throughput per constraint minute', 'The product with the highest margin per part on the cost price', 'The product with the lowest cost price', 'The product of the biggest customer'],
-          answer: 'The product with the highest throughput per constraint minute',
-          why: 'Bottleneck time is the scarce resource. What each minute of it brings in sets the plant’s profit.',
+          q: 'An order looks loss-making because the cost price is above the price. It runs on machines with plenty of spare capacity. What do you do?',
+          options: ['Turn it down, because the price does not cover the cost price', 'Accept it if the price covers the full cost price', 'Accept it if it brings in throughput without loading the bottleneck', 'Leave it until the cost price has come down'],
+          answer: 'Accept it if it brings in throughput without loading the bottleneck',
+          why: 'On machines with spare capacity the order costs no extra bottleneck time. The throughput it brings in is profit you would otherwise miss.',
         },
         {
           q: 'A machine that is not the bottleneck and has plenty of spare capacity stands still for an hour. What does that cost the plant in throughput?',
           options: ['The same as an hour on the bottleneck', 'The full hourly rate the controller charges for that machine', 'About half of a bottleneck hour', 'Almost nothing, as long as the bottleneck keeps running'],
           answer: 'Almost nothing, as long as the bottleneck keeps running',
           why: 'That machine can make up the hour with its spare capacity. Something is only lost if the bottleneck starves because of it.',
+        },
+        {
+          q: 'A product sells for €200 and costs €140 in material and freight. What is the throughput per part?',
+          options: ['€200 throughput, the full selling price', '€60, what remains after the variable costs', '€140, the material and freight', 'Less than €60, after deducting part of the wages'],
+          answer: '€60, what remains after the variable costs',
+          why: 'Throughput is sales minus totally variable costs: €200 minus €140 is €60. Wages belong to operating expense.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Throughput', 'Sales minus totally variable costs'],
+            ['Operating expense', 'What you pay anyway, such as wages and rent'],
+            ['Investment', 'Money tied up in stock and machines'],
+            ['Cost price', 'Material plus a share of the fixed costs'],
+          ],
+          why: 'Throughput is what a sold part earns after variable costs, operating expense is paid anyway, investment is tied up in stock and machines, and the cost price spreads the fixed costs.',
+        },
+        {
+          q: 'Put the steps in the order you use to fill a full bottleneck with products.',
+          kind: 'order',
+          items: ['Work out the throughput per product', 'Divide by the minutes on the bottleneck', 'Rank from high to low', 'Give the top products priority'],
+          why: 'First the throughput per product, then per bottleneck minute, then rank and give the best priority.',
         },
       ],
       situation: {

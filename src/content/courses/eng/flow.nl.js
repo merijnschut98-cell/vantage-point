@@ -700,17 +700,82 @@ export default {
           why: 'Het station van 55 seconden beperkt de lijn nog steeds tot één product per 55 seconden.',
         },
       ],
-      teach: [
-        'Een lijn produceert nooit sneller dan zijn langzaamste stap: de bottleneck, ook wel de constraint of het knelpunt. Denk aan de hals van een fles: hoe breed de fles ook is, het loopt eruit op het tempo van de hals.\n\nStations van 40, 55 en 45 seconden per product geven één product per 55 seconden, zo’n 65 per uur. Het station van 40 seconden sneller maken levert niks op; dat staat alleen nog meer te wachten.',
-        'Hoe herken je hem: WIP (work in progress, onderhanden werk: producten die gestart maar nog niet af zijn) stapelt zich op vóór hem. Het station erna valt droog (starved): het wacht op aanvoer. Een station ervoor staat soms vast (blocked): klaar, maar het kan zijn product nergens kwijt. De bottleneck zelf staat bijna nooit stil.\n\nLet op: een grote stapel kan ook nog van de storing van gisteren zijn. Het echte teken is welke machine continu draait.',
-        'Een uur verloren op de bottleneck is een uur verloren voor de hele fabriek. Een uur gewonnen ergens anders is een luchtspiegeling.\n\nDus bescherm hem: een kleine buffer ervoor, pauzes laten aflossen zodat hij doordraait, een kwaliteitscheck ervoor zodat hij nooit afkeur bewerkt, en onderhoud eromheen plannen. Dat is de kern van de Theory of Constraints, uit Eli Goldratts managementroman The Goal (1984).',
-        'De wet van Little koppelt voorraad aan tijd: doorlooptijd = WIP / throughput. Throughput is de goede output per uur: het tempo waarin afgewerkte producten de deur uitgaan.\n\nMet 300 stuks in het systeem en een output van 60 per uur is de doorlooptijd 5 uur. Breng de WIP terug naar 120 en de doorlooptijd zakt naar 2 uur, zonder dat er één machine sneller gaat. De wet geldt gemiddeld, voor een proces waarvan de voorraad niet groeit of krimpt.',
-        'Bottlenecks verschuiven. Los je er één op, dan neemt de op-één-na-langzaamste het over. Een andere productmix kan hem ook verplaatsen, omdat sommige producten op de ene machine veel langer duren dan op de andere.\n\nExperts verschillen over de remedie: Theory of Constraints zegt: stuur op die ene bottleneck; lean (de Toyota-manier van verspilling weghalen) zegt: maak de flow gelijkmatig. Hoe dan ook: eerst vinden. Vraag de ploegleider: “Welke machine mag nooit stilstaan?”',
+      parts: [
+        {
+          id: 'neck',
+          title: 'De langzaamste stap',
+          teach: [
+            'Een lijn produceert nooit sneller dan zijn langzaamste stap: de bottleneck, ook wel de constraint of het knelpunt. Denk aan de hals van een fles: hoe breed de fles ook is, het loopt eruit op het tempo van de hals.\n\nStations van 40, 55 en 45 seconden per product geven één product per 55 seconden, zo’n 65 per uur. Het station van 40 seconden sneller maken levert niks op; dat staat alleen nog meer te wachten.',
+          ],
+          why: [
+            'Elk product moet alle stappen langs en elke stap geeft het product door op het eigen werktempo. De langzaamste stap bepaalt daarom hoeveel er per uur doorheen komt.',
+          ],
+          simpler: [
+            'Denk aan de sluis in het kanaal. Hoeveel boten er ook wachten, en hoe snel ze erna varen, de sluis laat ze stuk voor stuk door. De sluis bepaalt hoeveel boten per uur voorbijkomen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'spot',
+          title: 'Zo herken je hem',
+          teach: [
+            'Hoe herken je hem: WIP (work in progress, onderhanden werk: producten die gestart maar nog niet af zijn) stapelt zich op vóór hem. Het station erna valt droog (starved): het wacht op aanvoer. Een station ervoor staat soms vast (blocked): klaar, maar het kan zijn product nergens kwijt. De bottleneck zelf staat bijna nooit stil.\n\nLet op: een grote stapel kan ook nog van de storing van gisteren zijn. Het echte teken is welke machine continu draait.',
+          ],
+          why: [
+            'Vóór de bottleneck komt meer aan dan er verwerkt kan worden, dus daar groeit een rij. Erna komt minder aan dan de volgende stap aankan, dus die wacht. Op de bottleneck zelf ligt altijd werk, dus die draait door.',
+          ],
+          simpler: [
+            'Denk aan de achtbaan in het pretpark. Bij de ingang staat de lange rij, op het pad erachter is het rustig. De karretjes zelf draaien de hele dag door. Zo zie je waar de beperking zit.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'protect',
+          title: 'Bescherm de bottleneck',
+          teach: [
+            'Een uur verloren op de bottleneck is een uur verloren voor de hele fabriek. Een uur gewonnen ergens anders is een luchtspiegeling.\n\nDus bescherm hem: een kleine buffer ervoor, pauzes laten aflossen zodat hij doordraait, een kwaliteitscheck ervoor zodat hij nooit afkeur bewerkt, en onderhoud eromheen plannen. Dat is de kern van de Theory of Constraints, uit Eli Goldratts managementroman The Goal (1984).',
+          ],
+          why: [
+            'Elke minuut dat de bottleneck stilstaat, gaat er een minuut output verloren die niemand kan inhalen. Andere stappen hebben reserve en halen een verloren minuut later weer in.',
+          ],
+          simpler: [
+            'Denk aan de pinautomaat op de markt. Staat die stil, dan staat de hele rij stil en lopen kopers weg. Daarom houd je dat apparaat vrij van onnodig gebruik en zorg je dat het nooit zonder briefjes zit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'little',
+          title: 'De wet van Little',
+          teach: [
+            'De wet van Little koppelt voorraad aan tijd: doorlooptijd = WIP / throughput. Throughput is de goede output per uur: het tempo waarin afgewerkte producten de deur uitgaan.\n\nMet 300 stuks in het systeem en een output van 60 per uur is de doorlooptijd 5 uur. Breng de WIP terug naar 120 en de doorlooptijd zakt naar 2 uur, zonder dat er één machine sneller gaat. De wet geldt gemiddeld, voor een proces waarvan de voorraad niet groeit of krimpt.',
+          ],
+          why: [
+            'In een stabiel proces gaat er per uur evenveel uit als erin. Bij dezelfde uitstroom duurt het langer voordat een product aan de beurt is als er meer producten in het proces zitten.',
+          ],
+          simpler: [
+            'Denk aan de regenton met de kraan open. Staat er veel water in, dan blijft elke druppel er lang in. Staat er weinig in, dan is het water er snel uit. Bij dezelfde stroom bepaalt de hoeveelheid hoe lang het blijft.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'shift',
+          title: 'De bottleneck verschuift',
+          teach: [
+            'Bottlenecks verschuiven. Los je er één op, dan neemt de op-één-na-langzaamste het over. Een andere productmix kan hem ook verplaatsen, omdat sommige producten op de ene machine veel langer duren dan op de andere.\n\nExperts verschillen over de remedie: Theory of Constraints zegt: stuur op die ene bottleneck; lean (de Toyota-manier van verspilling weghalen) zegt: maak de flow gelijkmatig. Hoe dan ook: eerst vinden. Vraag de ploegleider: “Welke machine mag nooit stilstaan?”',
+          ],
+          why: [
+            'Haal je de smalste stap weg, dan is de volgende smalste de nieuwe beperking. De output stijgt maar tot het tempo van die nieuwe stap, en bij een andere mix kan die plek weer anders liggen.',
+          ],
+          simpler: [
+            'Denk aan de afvoer van de wasbak met nauwe stukken. Haal je de ergste verstopping weg, dan blijkt het volgende nauwe stuk de nieuwe rem. Het water stroomt sneller, maar nooit sneller dan dat stuk toelaat.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een bewerkingscel: zagen 30 seconden, CNC (een computergestuurde freesmachine) 90 seconden, ontbramen (scherpe randjes weghalen) 45 seconden, wassen 40 seconden per stuk. Output = 3.600 / 90 = 40 stuks per uur, bepaald door de CNC.\n\nEr zitten 480 stuks in de cel, waarvan 360 wachten vóór de CNC. Wet van Little: 480 / 40 = 12 uur doorlooptijd.\n\nEen snellere ontbraammachine kopen: nul winst. Een tweede CNC erbij: de CNC-stap levert nu elke 45 seconden een product, ontbramen wordt de bottleneck op 45 seconden, en de output gaat naar 80 per uur, precies het dubbele.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een bewerkingscel: zagen 30 seconden, CNC (een computergestuurde freesmachine) 90 seconden, ontbramen (scherpe randjes weghalen) 45 seconden, wassen 40 seconden per stuk. Output = 3.600 / 90 = 40 stuks per uur, bepaald door de CNC.\n\nEr zitten 480 stuks in de cel, waarvan 360 wachten vóór de CNC. Wet van Little: 480 / 40 = 12 uur doorlooptijd.\n\nEen snellere ontbraammachine kopen: nul winst. Een tweede CNC erbij: de CNC-stap levert nu elke 45 seconden een product, ontbramen wordt de bottleneck op 45 seconden, en de output gaat naar 80 per uur, precies het dubbele.',
-      },
       said: 'Wat engineers zeggen: “Laat die wasser maar, de CNC is de bottleneck. Elke minuut dat die stilstaat ben je kwijt.”',
       recall: [
         {
@@ -722,11 +787,10 @@ export default {
           why: 'Het station van 60 seconden is de bottleneck: 3.600 / 60 = 60 stuks per uur.',
         },
         {
-          q: 'Er zit 600 stuks WIP in een proces met een throughput van 50 goede stuks per uur. Wat is de gemiddelde doorlooptijd, in uren?',
-          number: 12,
-          tolerance: 0.5,
-          unit: 'uur',
-          why: 'Wet van Little: doorlooptijd = WIP / throughput = 600 / 50 = 12 uur.',
+          q: 'Een proces maakt 50 goede stuks per uur. Er zit veel WIP in en je haalt de helft weg, zonder dat de output verandert. Wat doet dat met de gemiddelde doorlooptijd?',
+          options: ['Die blijft gelijk, want doorlooptijd hangt van het machinetempo af', 'Die verdubbelt, want er is meer ruimte in het proces', 'Die halveert ongeveer, want er is minder wachten', 'Die wordt nul, want het proces is bijna leeg'],
+          answer: 'Die halveert ongeveer, want er is minder wachten',
+          why: 'Doorlooptijd = WIP / throughput. Bij gelijke throughput betekent de helft van de WIP ongeveer de helft van de doorlooptijd.',
         },
         {
           q: 'Welk teken wijst het betrouwbaarst naar de bottleneck?',
@@ -739,6 +803,26 @@ export default {
           options: ['Ja, altijd', 'Alleen als de rest meekomt; anders neemt de op-één-na-langzaamste het over', 'Nee, de output blijft gelijk, want de bottleneck verschuift dan alleen maar', 'Alleen als de WIP stijgt'],
           answer: 'Alleen als de rest meekomt; anders neemt de op-één-na-langzaamste het over',
           why: 'De bottleneck verschuift; de output stijgt tot het tempo van de nieuwe langzaamste stap.',
+        },
+        {
+          q: 'Een uur op de bottleneck is een uur voor de hele fabriek. Welke maatregelen beschermen hem? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een kleine buffer vlak ervoor', 'Het station ervoor sneller laten draaien', 'Pauzes laten aflossen zodat hij doordraait', 'Een kwaliteitscheck ervoor', 'Onderhoud eromheen plannen'],
+          answers: ['Een kleine buffer vlak ervoor', 'Pauzes laten aflossen zodat hij doordraait', 'Een kwaliteitscheck ervoor', 'Onderhoud eromheen plannen'],
+          why: 'Een buffer, doorlopende pauzes, een check ervoor en gepland onderhoud houden de bottleneck draaiend op goed werk. Het station ervoor sneller laten draaien bouwt alleen meer WIP op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Bottleneck', 'De langzaamste stap, die de output bepaalt'],
+            ['WIP', 'Producten die gestart maar nog niet af zijn'],
+            ['Starved', 'Een station dat wacht op aanvoer'],
+            ['Blocked', 'Een station dat zijn product nergens kwijt kan'],
+          ],
+          why: 'De bottleneck bepaalt de output, WIP stapelt zich voor hem op, het station erna valt droog (starved) en een station ervoor kan vastzitten (blocked).',
         },
       ],
       situation: {
@@ -773,25 +857,92 @@ export default {
           why: 'Wachttijd groeit met u / (1 − u): 4 bij 80%, 19 bij 95%, bijna 5 keer zoveel.',
         },
       ],
-      teach: [
-        'Capaciteit (capacity) is wat een machine of lijn in een periode kan maken, na verliezen: beschikbare tijd / cyclustijd, gecorrigeerd voor OEE (het deel van de geplande tijd dat echt goede stuks op volle snelheid oplevert).\n\nEén dienst van 7,5 netto uur bij een cyclus van 60 seconden is op papier 450 stuks; bij 75% OEE zo’n 340. Plan op het realistische getal, niet op de papieren capaciteit: het getal van de fabrikant, zoals op het typeplaatje (nameplate) van de machine.',
-        'Het ploegenrooster (shift model) bepaalt de uren: 1, 2 of 3 ploegen per dag, 5 of 7 dagen per week. Van twee- naar drieploegendienst geeft 50% meer uren, maar kost ploegentoeslag voor de nacht, is lastiger te bemensen en laat minder tijd over voor onderhoud.\n\nEen fabriek die 24/7 draait, heeft geen rustig moment meer om iets te repareren of te verbeteren.',
-        'Bezettingsgraad (utilisation) = bezette tijd / beschikbare tijd. Belasting (load) = vraag in uren / effectieve capaciteit in uren. Managers willen op allebei 100%.\n\nMaar aanvoer en bewerkingstijden variëren, en de wachttijd groeit ongeveer met u / (1 − u), waarbij u de bezettingsgraad is. Bij 50% is die factor 1, bij 80% is het 4, bij 90% is het 9, bij 95% is het 19. In de laatste 10 tot 15% exploderen de wachtrijen.',
-        'Die factor komt uit de wachtrijtheorie (de formule van Kingman), die erbij zegt dat de wachttijd ook groeit met hoeveel aanvoer en bewerkingstijden schommelen.\n\nPlan de bottleneck dus op zo’n 80 tot 85% belasting na OEE, met ruimte voor storingen en spoedorders. Niet-bottlenecks hebben nog meer reserve nodig, zodat ze na een verstoring kunnen inhalen en de bottleneck blijven voeden. Een fabriek die op 100% is ingepland, heeft lange doorlooptijden en blust permanent brandjes.',
-        'Variatie verminderen (minder storingen, gelijkmatiger aanvoer) is wat je in staat stelt veilig op een hogere belasting te draaien.\n\nFinance ziet reservecapaciteit vaak als verspilling; flow-experts zien het als de prijs van korte doorlooptijden. Allebei hebben ze dezelfde getallen nodig. De vraag waarmee je serieus genomen wordt: wat is de geplande belasting van de bottleneck, in uren, na OEE, en niet tegen papieren uren?',
+      parts: [
+        {
+          id: 'paper',
+          title: 'Papier en praktijk',
+          teach: [
+            'Capaciteit (capacity) is wat een machine of lijn in een periode kan maken, na verliezen: beschikbare tijd / cyclustijd, gecorrigeerd voor OEE (het deel van de geplande tijd dat echt goede stuks op volle snelheid oplevert).\n\nEén dienst van 7,5 netto uur bij een cyclus van 60 seconden is op papier 450 stuks; bij 75% OEE zo’n 340. Plan op het realistische getal, niet op de papieren capaciteit: het getal van de fabrikant, zoals op het typeplaatje (nameplate) van de machine.',
+          ],
+          why: [
+            'Stilstand, langzaam draaien en afkeur halen een deel van de papieren uren weg. Wat overblijft is het deel dat echt goede stuks oplevert, en alleen dat kun je beloven.',
+          ],
+          simpler: [
+            'Denk aan het verbruik dat de autofolder belooft. In het verkeer, met stoplichten en regen, haal je dat zelden. Wie de tankbeurten plant op het foldercijfer, staat vroeg of laat langs de weg.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'shifts',
+          title: 'Het ploegenrooster',
+          teach: [
+            'Het ploegenrooster (shift model) bepaalt de uren: 1, 2 of 3 ploegen per dag, 5 of 7 dagen per week. Van twee- naar drieploegendienst geeft 50% meer uren, maar kost ploegentoeslag voor de nacht, is lastiger te bemensen en laat minder tijd over voor onderhoud.\n\nEen fabriek die 24/7 draait, heeft geen rustig moment meer om iets te repareren of te verbeteren.',
+          ],
+          why: [
+            'Meer uren draaien betekent minder uren waarin de machine vrij is voor onderhoud en verbetering. De winst in uren wordt deels opgegeten door extra kosten en slijtage.',
+          ],
+          simpler: [
+            'Denk aan de hele dag wandelen zonder in te houden. Je komt verder, maar schoenen, benen en humeur raken uitgeput. Pas als je de rust inplant, kun je morgen dezelfde route weer lopen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'load',
+          title: 'Bezetting en wachtrij',
+          teach: [
+            'Bezettingsgraad (utilisation) = bezette tijd / beschikbare tijd. Belasting (load) = vraag in uren / effectieve capaciteit in uren. Managers willen op allebei 100%.\n\nMaar aanvoer en bewerkingstijden variëren, en de wachttijd groeit ongeveer met u / (1 − u), waarbij u de bezettingsgraad is. Bij 50% is die factor 1, bij 80% is het 4, bij 90% is het 9, bij 95% is het 19. In de laatste 10 tot 15% exploderen de wachtrijen.',
+            'Die factor komt uit de wachtrijtheorie (de formule van Kingman, een benadering voor een enkele bediende met schommelende aanvoer), die erbij zegt dat de wachttijd ook groeit met hoeveel aanvoer en bewerkingstijden schommelen.',
+          ],
+          why: [
+            'Bij een bijna volle machine is er geen reserve om een toevallige drukte weg te werken. Elke piek in aanvoer blijft dan hangen als wachtrij, en die groeit steeds sneller naarmate de machine voller zit.',
+            'Schommelingen zorgen dat drukte zich plots ophoopt. Hoe voller de machine, hoe langer elke ophoping blijft hangen voordat ze is weggewerkt.',
+          ],
+          simpler: [
+            'Denk aan de snelweg in de spits. Is het bijna vol, dan veroorzaakt elke auto die even remt direct file die lang blijft staan. Is het rustig, dan lost hetzelfde remmen zich snel op.',
+            null,
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'reserve',
+          title: 'Plan met reserve',
+          teach: [
+            'Plan de bottleneck dus op zo’n 80 tot 85% belasting na OEE, met ruimte voor storingen en spoedorders. Niet-bottlenecks hebben nog meer reserve nodig, zodat ze na een verstoring kunnen inhalen en de bottleneck blijven voeden. Een fabriek die op 100% is ingepland, heeft lange doorlooptijden en blust permanent brandjes.',
+          ],
+          why: [
+            'Reserve is de ruimte waarmee een verstoring wordt ingehaald zonder dat de bottleneck stilvalt. Zonder die ruimte blijft elke achterstand bestaan en loopt die verder op.',
+          ],
+          simpler: [
+            'Denk aan de dienstregeling waarin de trein wat speling heeft. Bij korte vertraging haalt de machinist de tijd bij het volgende station weer in. Staat alles strak ingepland, dan raakt de hele dag achterop.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'variation',
+          title: 'Variatie en finance',
+          teach: [
+            'Variatie verminderen (minder storingen, gelijkmatiger aanvoer) is wat je in staat stelt veilig op een hogere belasting te draaien.\n\nFinance ziet reservecapaciteit vaak als verspilling; flow-experts zien het als de prijs van korte doorlooptijden. Allebei hebben ze dezelfde getallen nodig. De vraag waarmee je serieus genomen wordt: wat is de geplande belasting van de bottleneck, in uren, na OEE, en niet tegen papieren uren?',
+          ],
+          why: [
+            'Een wachtrij ontstaat uit schommelingen, niet uit de gemiddelde drukte. Minder schommeling betekent minder reserve nodig voor dezelfde wachttijd.',
+          ],
+          simpler: [
+            'Denk aan de balie van de bibliotheek. Komen de leners gelijkmatig binnen, dan lukt het met weinig personeel. Komt de hele schoolklas tegelijk, dan groeit de rij meteen, ook als de dag verder rustig is.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een CNC-bottleneck moet 1.200 stuks per week maken van 4 minuten per stuk: 80 uur vraag. Twee ploegen × 5 dagen × 7,5 netto uur = 75 uur.\n\nBij 70% OEE zijn dat ruim 50 effectieve uren: de belasting is zo’n 150%. Gaat niet.\n\nDrie ploegen geven ruim 110 uur; bij 70% OEE zo’n 79 uur, nog steeds boven de 100%. Drie ploegen en OEE naar 80% geven 90 uur: belasting 89%. Haalbaar, maar krap, dus de doorlooptijden blijven lang.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een CNC-bottleneck moet 1.200 stuks per week maken van 4 minuten per stuk: 4.800 minuten, oftewel 80 uur vraag. Twee ploegen × 5 dagen × 7,5 netto uur = 75 uur.\n\nBij 70% OEE is dat 52,5 effectieve uren: belasting = 80 / 52,5 = 152%. Gaat niet.\n\nDrie ploegen geven 112,5 uur; bij 70% OEE is dat 78,75 uur, nog steeds 102%. Drie ploegen plus OEE naar 80% geeft 90 uur: belasting 89%. Haalbaar, maar krap, dus de doorlooptijden blijven lang.',
-      },
       said: 'Wat engineers zeggen: “De planner laat 98% belasting zien op de vijfassige freesmachine. Dat is geen efficiëntie, dat is een wachtrij in wording.”',
       recall: [
         {
-          q: 'Een machine draait twee ploegen per dag, 5 dagen per week, 7,5 netto uur per ploeg, bij een OEE van 80%. De orders van deze week vragen 54 uur zuivere machinetijd (stuks × ideale cyclustijd). Wat is de belasting, in procent?',
-          number: 90,
-          tolerance: 1,
-          unit: '%',
-          why: '2 × 5 × 7,5 = 75 uur; × 0,8 = 60 effectieve uren; 54 / 60 = 90%.',
+          q: 'Op welke capaciteit plan je een machine?',
+          options: ['Op het getal van het typeplaatje van de fabrikant', 'Op de beste dag die de machine ooit heeft gehad', 'Op wat de machine na verliezen echt aan goede stuks haalt', 'Op het gemiddelde van het typeplaatje en de vraag'],
+          answer: 'Op wat de machine na verliezen echt aan goede stuks haalt',
+          why: 'Papieren capaciteit negeert stilstand, langzaam draaien en afkeur. Je plant op wat er na die verliezen (OEE) overblijft.',
         },
         {
           q: 'De bezettingsgraad gaat van 80% naar 90%. Wat gebeurt er met de wachttijd in de rij?',
@@ -800,17 +951,41 @@ export default {
           why: 'u / (1 − u) gaat van 4 naar 9: meer dan het dubbele.',
         },
         {
-          q: 'Een dienst heeft 7,5 netto uur, de cyclustijd is 90 seconden per stuk en de OEE is 80%. Op hoeveel stuks per dienst kun je plannen?',
-          number: 240,
-          tolerance: 2,
-          unit: 'stuks',
-          why: '7,5 × 3.600 = 27.000 seconden; 27.000 / 90 = 300 stuks op papier; × 0,8 = 240.',
+          q: 'Een bottleneck staat op hoge belasting en de wachtrij groeit. Welke maatregel maakt het veiliger om zo hoog te blijven?',
+          options: ['Het typeplaatje van de machine aanpassen', 'Meer spoedorders aannemen voor de zekerheid', 'De pauzes in de planning korter maken', 'Minder storingen en gelijkmatiger aanvoer'],
+          answer: 'Minder storingen en gelijkmatiger aanvoer',
+          why: 'De wachtrij komt uit schommelingen. Minder variatie in storingen en aanvoer betekent een kleinere rij bij dezelfde belasting.',
         },
         {
           q: 'Waarom moeten niet-bottlenecks reservecapaciteit hebben?',
           options: ['Om na een verstoring in te halen en de bottleneck te blijven voeden', 'Langzaam draaien is goedkoper in energie en slijtage dan snel draaien', 'Omdat stilstand op die machines de kostprijs per stuk verlaagt', 'Omdat de takt dat voor niet-bottlenecks voorschrijft'],
           answer: 'Om na een verstoring in te halen en de bottleneck te blijven voeden',
           why: 'Zonder reserve haalt een niet-bottleneck verloren tijd nooit in, en valt de bottleneck droog.',
+        },
+        {
+          q: 'Wat kost de stap van twee naar drie ploegen, naast de toeslag voor de nacht?',
+          options: ['Een lagere OEE op de rest van de ploegen', 'Minder tijd voor onderhoud en een lastiger te bemensen rooster', 'Een langere cyclustijd per stuk', 'Een bottleneck die naar de nachtploeg verschuift'],
+          answer: 'Minder tijd voor onderhoud en een lastiger te bemensen rooster',
+          why: 'Meer draaiuren betekenen minder rustige momenten voor onderhoud, en nachtdiensten zijn moeilijker te bezetten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen in de volgorde waarin je de realistische capaciteit van een machine bepaalt.',
+          kind: 'order',
+          items: ['Neem de beschikbare tijd van het rooster', 'Deel door de cyclustijd', 'Corrigeer voor OEE', 'Plan op dat realistische getal'],
+          why: 'Je begint bij de beschikbare tijd, deelt door de cyclustijd voor de papieren capaciteit, corrigeert voor OEE en plant op wat overblijft.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Bezettingsgraad', 'Bezette tijd gedeeld door beschikbare tijd'],
+            ['Belasting', 'Vraag in uren gedeeld door effectieve capaciteit'],
+            ['Typeplaatje', 'Het getal van de fabrikant, vóór verliezen'],
+            ['Ploegenrooster', 'Hoe de uren over ploegen en dagen zijn verdeeld'],
+          ],
+          why: 'Bezettingsgraad meet bezette tijd, belasting vergelijkt vraag met effectieve capaciteit, het typeplaatje geeft de papieren capaciteit en het rooster bepaalt de uren.',
         },
       ],
       situation: {
@@ -844,19 +1019,84 @@ export default {
           why: 'Eerst haal je alles uit de bottleneck wat zonder investering kan. Dat heet benutten.',
         },
       ],
-      teach: [
-        'De Theory of Constraints (TOC) van Eli Goldratt geeft een vaste aanpak: de vijf focusstappen (five focusing steps), uit The Goal (1984).\n\n1. Vind de bottleneck (de langzaamste stap). 2. Benut hem: haal er het maximale uit. 3. Onderschik de rest aan dat besluit. 4. Verhoog zijn capaciteit, met investering. 5. Is hij geen bottleneck meer, begin dan opnieuw, en laat oude regels je niet tegenhouden.',
-        'Benutten (exploit) is meer goede output uit de bottleneck zonder geld uit te geven. Pauzes aflossen, zodat hij doordraait. Een kwaliteitscheck vóór hem, zodat hij nooit een stuk bewerkt dat later toch wordt afgekeurd. Omstellen voorbereiden terwijl hij nog draait.\n\nRekenvoorbeeld: een bottleneck van 40 stuks per uur die dagelijks een uur stilstaat in pauzes. Aflossen levert 40 stuks per dag op, gratis.',
-        'Onderschikken (subordinate) betekent: de rest van de fabriek werkt voor de bottleneck. Dus niet meer werk de vloer op sturen dan hij aankan.\n\nDrum-buffer-rope (DBR) regelt dat. De drum (trommel) is het tempo van de bottleneck. De tijdbuffer (time buffer) is werk dat een paar uur vóór de bottleneck klaarligt, zodat een storing ervoor hem niet droog laat vallen. De rope (touw) is het signaal dat nieuw werk pas aan het begin vrijgeeft als de bottleneck er ruimte voor heeft.',
-        'Pas bij stap 4, verhogen (elevate), geef je geld uit: een extra ploeg, een tweede machine, werk uitbesteden. Daarna verschuift de bottleneck vaak, en begin je bij stap 1.\n\nDe bottleneck is niet altijd een machine. Het kan de markt zijn (je kunt meer maken dan je verkoopt), of een regel: “we draaien altijd volle series” of “elke machine moet vol”. Zo’n beleidsbeperking (policy constraint) kost niets om op te heffen, behalve discussie.',
-        'De bekendste fout: iedere afdeling wordt afgerekend op zijn eigen bezettingsgraad. Dan geeft iedereen maximaal werk vrij, stapelt de WIP (onderhanden werk) zich op en wordt de doorlooptijd langer, terwijl er niets meer de deur uitgaat.\n\nLean en TOC verschillen in nadruk, niet in doel: lean maakt de flow overal gelijkmatig, TOC begint bij die ene stap. Scherpe vraag: “Hoe bepalen we wanneer een order de vloer op mag?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'De vijf focusstappen',
+          teach: [
+            'De Theory of Constraints (TOC) van Eli Goldratt geeft een vaste aanpak: de vijf focusstappen (five focusing steps), uit The Goal (1984).\n\n1. Vind de bottleneck (de langzaamste stap). 2. Benut hem: haal er het maximale uit. 3. Onderschik de rest aan dat besluit. 4. Verhoog zijn capaciteit, met investering. 5. Is hij geen bottleneck meer, begin dan opnieuw, en laat oude regels je niet tegenhouden.',
+          ],
+          why: [
+            'Elke stap bouwt voort op de vorige. Pas als je weet waar de beperking zit, heeft benutten zin, en pas als dat is uitgeput, loont het geld uit te geven.',
+          ],
+          simpler: [
+            'Denk aan de fietsketting met de zwakste schakel. Daar breekt de ketting, dus daar begin je. Je maakt die schakel schoon en strak, en pas als dat niet genoeg is, koop je nieuwe onderdelen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'exploit',
+          title: 'Benutten zonder geld',
+          teach: [
+            'Benutten (exploit) is meer goede output uit de bottleneck zonder geld uit te geven. Pauzes aflossen, zodat hij doordraait. Een kwaliteitscheck vóór hem, zodat hij nooit een stuk bewerkt dat later toch wordt afgekeurd. Omstellen voorbereiden terwijl hij nog draait.\n\nRekenvoorbeeld: een bottleneck van 40 stuks per uur die dagelijks een uur stilstaat in pauzes. Aflossen levert 40 stuks per dag op, gratis.',
+          ],
+          why: [
+            'De bottleneck bepaalt de output van de hele fabriek, dus elke minuut winst daar telt volledig mee. Winst die niets kost, zoals aflossen in pauzes, is direct extra output.',
+          ],
+          simpler: [
+            'Denk aan de tuinslang met knikken. Voor je nieuwe pomp koopt, haal je de knikken eruit. Dat kost niets en geeft direct meer water.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'subordinate',
+          title: 'Drum, buffer en rope',
+          teach: [
+            'Onderschikken (subordinate) betekent: de rest van de fabriek werkt voor de bottleneck. Dus niet meer werk de vloer op sturen dan hij aankan.\n\nDrum-buffer-rope (DBR) regelt dat. De drum (trommel) is het tempo van de bottleneck. De tijdbuffer (time buffer) is werk dat een paar uur vóór de bottleneck klaarligt, zodat een storing ervoor hem niet droog laat vallen. De rope (touw) is het signaal dat nieuw werk pas aan het begin vrijgeeft als de bottleneck er ruimte voor heeft.',
+          ],
+          why: [
+            'Werkt de rest sneller dan de bottleneck, dan hoopt het werk zich alleen op vóór de bottleneck. De rope houdt die stapel klein en de buffer vangt storingen eerder in de lijn op.',
+          ],
+          simpler: [
+            'Denk aan de stoet van de carnavalsoptocht. De wagen vooraan bepaalt het tempo, de rest loopt erachter op dezelfde snelheid. Nieuwe groepen sluiten pas aan als er ruimte in de stoet is.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'elevate',
+          title: 'Verhogen en beleid',
+          teach: [
+            'Pas bij stap 4, verhogen (elevate), geef je geld uit: een extra ploeg, een tweede machine, werk uitbesteden. Daarna verschuift de bottleneck vaak, en begin je bij stap 1.\n\nDe bottleneck is niet altijd een machine. Het kan de markt zijn (je kunt meer maken dan je verkoopt), of een regel: “we draaien altijd volle series” of “elke machine moet vol”. Zo’n beleidsbeperking (policy constraint) kost niets om op te heffen, behalve discussie.',
+          ],
+          why: [
+            'Na verhogen is de oude bottleneck sneller, dus de volgende stap bepaalt de output. Een regel kan de output ook begrenzen zonder dat een machine iets mankeert, en die opheffen kost vooral overtuigingskracht.',
+          ],
+          simpler: [
+            'Denk aan het bordje dat al jaren op het gras staat terwijl de reden allang weg is. Het bordje weghalen kost niets, maar het gebeurt pas als iemand erover begint.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fault',
+          title: 'De bekendste fout',
+          teach: [
+            'De bekendste fout: iedere afdeling wordt afgerekend op zijn eigen bezettingsgraad. Dan geeft iedereen maximaal werk vrij, stapelt de WIP (onderhanden werk) zich op en wordt de doorlooptijd langer, terwijl er niets meer de deur uitgaat.\n\nLean en TOC verschillen in nadruk, niet in doel: lean maakt de flow overal gelijkmatig, TOC begint bij die ene stap. Scherpe vraag: “Hoe bepalen we wanneer een order de vloer op mag?”',
+          ],
+          why: [
+            'Wie op eigen bezetting wordt beoordeeld, geeft werk vrij ook als de bottleneck het niet aankan. Dat werk blijft op de vloer wachten, dus de doorlooptijd stijgt terwijl de uitvoer gelijk blijft.',
+          ],
+          simpler: [
+            'Denk aan de bezorgdiensten die worden beloond voor het aantal ritten. Ze rijden allemaal rondjes met bijna lege auto’s, en de pakketten komen later aan dan voorheen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een lasrobot is de bottleneck: 30 stuks per uur, twee ploegen van 7,5 netto uur. Per ploeg staat hij 30 minuten stil in de pauze, en verliest hij ook nog 20 minuten met wachten op aanvoer.\n\nPauzes aflossen levert samen 1 uur per dag op: 30 stuks extra.',
+            ask: 'Hoeveel stuks per dag levert het op als hij nooit meer op aanvoer wacht, bijvoorbeeld met een tijdbuffer ervoor? En hoeveel samen met het aflossen?',
+            reveal: 'Wachten: 40 minuten per dag, dat is twee derde uur; twee derde × 30 = 20 stuks. Samen 30 + 20 = 50 stuks per dag erbij, zonder één euro investering.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een lasrobot is de bottleneck: 30 stuks per uur, twee ploegen van 7,5 netto uur. Per ploeg staat hij 30 minuten stil in de pauze (buiten die 7,5 uur), en verliest hij ook nog 20 minuten met wachten op aanvoer (binnen die 7,5 uur).\n\nPauzes aflossen: 2 × 30 minuten = 1 uur extra per dag = 30 stuks.',
-        ask: 'Hoeveel stuks per dag levert het op als hij nooit meer op aanvoer wacht, bijvoorbeeld met een tijdbuffer ervoor? En hoeveel samen met het aflossen?',
-        reveal: 'Wachten: 2 × 20 = 40 minuten per dag; 40 / 60 × 30 = 20 stuks. Samen 30 + 20 = 50 stuks per dag erbij.\n\nNu maakt hij (15 uur − 40 minuten) × 30 = 430 stuks per dag; straks 16 uur × 30 = 480. Ruim 11% meer output van de hele fabriek, zonder één euro investering.',
-      },
       said: 'Wat engineers zeggen: “Zolang de lasrobot in de pauze stilstaat, hoeven we het over een tweede robot niet te hebben.”',
       recall: [
         {
@@ -883,6 +1123,31 @@ export default {
           options: ['Na de bottleneck, waar het stuk meer waard is en de controle het meest oplevert', 'Aan het eind van de lijn, waar toch de hele output wordt gecontroleerd', 'Waar controleren het goedkoopst is, want uitval kost op een willekeurige stap evenveel', 'Vóór de bottleneck, zodat zijn tijd naar stukken gaat die goede producten worden'],
           answer: 'Vóór de bottleneck, zodat zijn tijd naar stukken gaat die goede producten worden',
           why: 'Een uur dat de bottleneck verliest, verliest de hele fabriek. Als je de fout er vóór uithaalt, werkt de bottleneck alleen aan stukken die verkocht worden.',
+        },
+        {
+          q: 'Een fabriek draait volle series, ook als de klant kleinere orders wil, en de output blijft achter. Wat voor beperking is dat?',
+          options: ['Een machinebeperking: er moet een tweede machine bij', 'Een marktbeperking: er is te weinig vraag', 'Een beleidsbeperking: een regel, die weinig kost om op te heffen', 'Een personeelsbeperking: er zijn te weinig operators voor de orders'],
+          answer: 'Een beleidsbeperking: een regel, die weinig kost om op te heffen',
+          why: 'Een regel die de output begrenst is een beleidsbeperking. Opheffen kost vooral discussie, geen investering.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de vijf focusstappen in de juiste volgorde.',
+          kind: 'order',
+          items: ['Vind de bottleneck', 'Benut hem', 'Onderschik de rest eraan', 'Verhoog zijn capaciteit', 'Begin opnieuw'],
+          why: 'Eerst vinden, dan benutten zonder geld, dan de rest onderschikken, pas daarna verhogen met investering, en daarna weer opnieuw beginnen.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Drum', 'Het tempo van de bottleneck'],
+            ['Tijdbuffer', 'Werk dat vóór de bottleneck klaarligt'],
+            ['Rope', 'Het signaal dat nieuw werk vrijgeeft'],
+            ['Benutten', 'Meer output zonder te investeren'],
+          ],
+          why: 'De drum zet het tempo, de buffer beschermt de bottleneck tegen storingen ervoor, de rope regelt de vrijgave en benutten kost geen geld.',
         },
       ],
       situation: {
@@ -916,19 +1181,73 @@ export default {
           why: 'A: €50 / 5 = €10 per minuut. B: €30 / 2 = €15 per minuut. Als de bottleneck vol zit, telt het geld per bottleneckminuut.',
         },
       ],
-      teach: [
-        'Throughput accounting, uit de Theory of Constraints, rekent met drie getallen. Throughput (T) is hier geld: omzet min de totaal variabele kosten (totally variable costs), de kosten die met elk verkocht stuk meegaan, zoals materiaal, inkoopdelen en vracht.\n\nDe operationele kosten (operating expense) zijn alles wat je hoe dan ook betaalt: lonen, huur, afschrijving. Investering is het geld dat vastzit in voorraad en machines. Winst = T min operationele kosten.',
-        'Daarmee zie je wat een uur op de bottleneck waard is. Maakt hij 20 stuks per uur en brengt elk stuk €45 throughput op, dan kost een uur stilstand de hele fabriek €900, als je het niet inhaalt.\n\nEen uur stilstand op een machine met ruim reserve kost bijna niets, zolang de bottleneck doordraait. Dat verschil bepaalt waar onderhoud, overwerk en de beste mensen naartoe moeten.',
-        'Productmix: zit de bottleneck vol met verkochte orders, dan rangschik je producten op throughput per bottleneckminuut (throughput per constraint minute), niet op marge per stuk.\n\nEen product met €60 throughput dat 6 minuten op de bottleneck vraagt, levert €10 per minuut. Een product met €40 en 2 minuten levert €20. Het tweede verdient de bottlenecktijd, ook al lijkt het eerste per stuk winstgevender.',
-        'Bij een investering in bottleneckcapaciteit reken je: extra throughput per jaar min extra operationele kosten, tegen het bedrag dat je investeert. Een klassieke kostprijs (cost price), waarin vaste kosten over alle machine-uren zijn verdeeld, telt elk uur even zwaar en kan dan misleiden.\n\nControllers en TOC-mensen verschillen hierover. Voor de jaarrekening blijft de kostprijs nodig; throughput accounting is een hulpmiddel voor beslissingen op korte termijn.',
-        'Het werkt alleen als de bottleneck echt vol zit met werk dat verkocht is. Is de markt de beperking, dan levert een extra bottleneckuur niets op; dan gaat het om verkopen.\n\nTypische fout: een order weigeren omdat de kostprijs boven de prijs ligt, terwijl hij op machines met reserve draait en wel throughput oplevert. Scherpe vraag: “Zit de bottleneck vol met verkochte orders, en wat levert een extra uur daar op?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie getallen',
+          teach: [
+            'Throughput accounting, uit de Theory of Constraints, rekent met drie getallen. Throughput (T) is hier geld: omzet min de totaal variabele kosten (totally variable costs), de kosten die met elk verkocht stuk meegaan, zoals materiaal, inkoopdelen en vracht.\n\nDe operationele kosten (operating expense) zijn alles wat je hoe dan ook betaalt: lonen, huur, afschrijving. Investering is het geld dat vastzit in voorraad en machines. Winst = T min operationele kosten.',
+          ],
+          why: [
+            'Alleen kosten die met elk verkocht stuk meegroeien, horen bij dat stuk. De rest betaal je toch, dus die verandert niet door één order meer of minder.',
+          ],
+          simpler: [
+            'Denk aan de kraam op de markt. Wat je overhoudt na het betalen van de kratten fruit die je verkocht, is wat de verkoop oplevert. De huur van de standplaats betaal je toch, ook als je niets verkoopt.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'value',
+          title: 'Waard per uur',
+          teach: [
+            'Daarmee zie je wat een uur op de bottleneck waard is. Maakt hij 20 stuks per uur en brengt elk stuk €45 throughput op, dan kost een uur stilstand de hele fabriek €900, als je het niet inhaalt.\n\nEen uur stilstand op een machine met ruim reserve kost bijna niets, zolang de bottleneck doordraait. Dat verschil bepaalt waar onderhoud, overwerk en de beste mensen naartoe moeten.',
+          ],
+          why: [
+            'De bottleneck bepaalt wat de fabriek verkoopt. Elk uur stilstand van de bottleneck is dus echt verloren output, terwijl een machine met reserve het verlies later zelf inhaalt.',
+          ],
+          simpler: [
+            'Denk aan de brug naar het eiland. Is de brug dicht, dan staat het hele eiland stil. Is het fietspad in het dorp dicht, dan merkt bijna niemand het.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'mix',
+          title: 'Productmix',
+          teach: [
+            'Productmix: zit de bottleneck vol met verkochte orders, dan rangschik je producten op throughput per bottleneckminuut (throughput per constraint minute), niet op marge per stuk.\n\nEen product met €60 throughput dat 6 minuten op de bottleneck vraagt, levert €10 per minuut. Een product met €40 en 2 minuten levert €20. Het tweede verdient de bottlenecktijd, ook al lijkt het eerste per stuk winstgevender.',
+          ],
+          why: [
+            'De bottlenecktijd is schaars, dus wat telt is wat elke minuut ervan oplevert. Een product dat per stuk veel verdient maar veel minuten vraagt, laat in totaal minder over.',
+          ],
+          simpler: [
+            'Denk aan de koffer voor de vakantie. De ruimte is vol, dus je neemt mee wat per plekje het meest nodig is, niet wat het duurste is.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'limit',
+          title: 'Wanneer het werkt',
+          teach: [
+            'Bij een investering in bottleneckcapaciteit reken je: extra throughput per jaar min extra operationele kosten, tegen het bedrag dat je investeert. Een klassieke kostprijs (cost price), waarin vaste kosten over alle machine-uren zijn verdeeld, telt elk uur even zwaar en kan dan misleiden.\n\nControllers en TOC-mensen verschillen hierover. Voor de jaarrekening blijft de kostprijs nodig; throughput accounting is een hulpmiddel voor beslissingen op korte termijn.',
+            'Het werkt alleen als de bottleneck echt vol zit met werk dat verkocht is. Is de markt de beperking, dan levert een extra bottleneckuur niets op; dan gaat het om verkopen.\n\nTypische fout: een order weigeren omdat de kostprijs boven de prijs ligt, terwijl hij op machines met reserve draait en wel throughput oplevert. Scherpe vraag: “Zit de bottleneck vol met verkochte orders, en wat levert een extra uur daar op?”',
+          ],
+          why: [
+            'De kostprijs verdeelt vaste kosten over alle uren, ook uren die toch al betaald worden. Voor de keuze tussen orders telt alleen wat een order extra oplevert of kost.',
+            'Extra bottlenecktijd levert alleen iets op als er klanten zijn die de extra output kopen. Bij te weinig vraag verandert extra capaciteit niets aan de omzet.',
+          ],
+          simpler: [
+            'Denk aan het gezinsbudget. De vaste lasten verdeel je over de maanden, maar bij de vraag of je dit weekend uit eten gaat, kijk je naar wat het nu extra kost.',
+            'Denk aan de ijsverkoper op het strand bij regenweer. Zijn er snellere machines, dan helpt dat niets zolang er geen klanten langskomen en niemand ijs wil kopen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een lasersnijder is de bottleneck bij een plaatwerker. Product A: prijs €120, materiaal €70, dus T = €50, en 5 minuten op de laser: €10 per laserminuut. Product B: prijs €90, materiaal €60, dus T = €30, en 2 minuten op de laser.\n\nDe laser zit de komende maand vol met orders voor allebei, meer dan hij aankan.',
+            ask: 'Wat levert B per laserminuut op, welk product geef je voorrang, en wat is een laseruur dan waard?',
+            reveal: 'B: €30 / 2 = €15 per laserminuut, dus B gaat voor. Een uur vol met B is 60 × €15 = €900 throughput; met A is het 60 × €10 = €600.\n\nDie €900 per uur is ook wat een uur storing op de laser de fabriek kost.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een lasersnijder is de bottleneck bij een plaatwerker. Product A: prijs €120, materiaal €70, dus T = €50, en 5 minuten op de laser: €10 per laserminuut. Product B: prijs €90, materiaal €60, dus T = €30, en 2 minuten op de laser.\n\nDe laser zit de komende maand vol met orders voor allebei, meer dan hij aankan.',
-        ask: 'Wat levert B per laserminuut op, welk product geef je voorrang, en wat is een laseruur dan waard?',
-        reveal: 'B: €30 / 2 = €15 per laserminuut, dus B gaat voor. Een uur vol met B is 60 × €15 = €900 throughput; met A is het 60 × €10 = €600.\n\nDie €900 per uur is ook wat een uur storing op de laser de fabriek kost, en de meetlat voor overwerk: kost een extra uur €150 aan loon en toeslag, dan loont het ruim.',
-      },
       said: 'Wat engineers zeggen: “Op kostprijs lijkt die order verliesgevend, maar hij komt niet op de laser. Hij draait op de kantbank, en die heeft ruimte.”',
       recall: [
         {
@@ -938,23 +1257,48 @@ export default {
           why: 'Bij een volle bottleneck rangschik je op throughput (prijs min materiaal) per knelpuntminuut. Een product met minder throughput per stuk maar veel minder minuten kan per bottleneckuur meer opleveren; de kostprijs weegt elk uur even zwaar.',
         },
         {
-          q: 'De bottleneck maakt 30 stuks per uur, met €40 throughput per stuk. Een storing kost 2 uur die je niet kunt inhalen. Hoeveel throughput is de fabriek kwijt, in euro?',
-          number: 2400,
+          q: 'De bottleneck maakt 30 stuks per uur, met €40 throughput per stuk. Een storing legt hem een uur stil. Hoeveel throughput is de fabriek kwijt, in euro?',
+          number: 1200,
           tolerance: 1,
           unit: '€',
-          why: '30 × €40 = €1.200 per uur; dat 2 uur lang = €2.400.',
+          why: '30 × €40 = €1.200 voor dat uur.',
         },
         {
-          q: 'De bottleneck zit vol met verkochte orders. Welk product geef je voorrang?',
-          options: ['Het product met de hoogste throughput per bottleneckminuut', 'Het product met de hoogste marge per stuk volgens de kostprijs', 'Het product met de laagste kostprijs', 'Het product van de grootste klant'],
-          answer: 'Het product met de hoogste throughput per bottleneckminuut',
-          why: 'De bottlenecktijd is het schaarse goed. Wat elke minuut daarvan oplevert, bepaalt de winst van de fabriek.',
+          q: 'Een order lijkt verliesgevend omdat de kostprijs boven de prijs ligt. Hij draait op machines met ruime reserve. Wat doe je?',
+          options: ['Weigeren, want de prijs dekt de kostprijs niet', 'Aannemen als de prijs de volledige kostprijs dekt', 'Aannemen als hij throughput oplevert zonder de bottleneck te belasten', 'Laten liggen tot de kostprijs omlaag is gegaan'],
+          answer: 'Aannemen als hij throughput oplevert zonder de bottleneck te belasten',
+          why: 'Op machines met reserve kost de order geen extra bottlenecktijd. De throughput die hij oplevert is winst die je anders misloopt.',
         },
         {
           q: 'Een machine die geen bottleneck is en ruim reserve heeft, staat een uur stil. Wat kost dat de fabriek aan throughput?',
           options: ['Evenveel als een uur op de bottleneck', 'Het volle uurtarief dat de controller rekent', 'Ongeveer de helft van een bottleneckuur', 'Bijna niets, zolang de bottleneck doordraait'],
           answer: 'Bijna niets, zolang de bottleneck doordraait',
           why: 'Die machine kan het uur inhalen met zijn reserve. Er gaat pas iets verloren als de bottleneck erdoor droog valt.',
+        },
+        {
+          q: 'Een product wordt voor €200 verkocht en kost €140 aan materiaal en vracht. Wat is de throughput per stuk?',
+          options: ['€200 throughput, de volledige verkoopprijs', '€60, wat overblijft na de variabele kosten', '€140, het materiaal en de vracht', 'Minder dan €60, na aftrek van een deel van de lonen'],
+          answer: '€60, wat overblijft na de variabele kosten',
+          why: 'Throughput is omzet min totaal variabele kosten: €200 min €140 is €60. Lonen horen bij de operationele kosten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Throughput', 'Omzet min totaal variabele kosten'],
+            ['Operationele kosten', 'Wat je hoe dan ook betaalt, zoals lonen en huur'],
+            ['Investering', 'Geld dat vastzit in voorraad en machines'],
+            ['Kostprijs', 'Materiaal plus een deel van de vaste kosten'],
+          ],
+          why: 'Throughput is wat een verkocht stuk oplevert na variabele kosten, operationele kosten betaal je toch, investering zit vast in voorraad en machines, en de kostprijs verdeelt de vaste kosten.',
+        },
+        {
+          q: 'Zet de stappen in de volgorde waarin je een volle bottleneck met producten vult.',
+          kind: 'order',
+          items: ['Bepaal per product de throughput', 'Deel door de minuten op de bottleneck', 'Rangschik van hoog naar laag', 'Geef de bovenste producten voorrang'],
+          why: 'Eerst de throughput per product, dan per bottleneckminuut, dan rangschikken en de beste voorrang geven.',
         },
       ],
       situation: {
