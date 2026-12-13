@@ -4243,6 +4243,33 @@
       "avoid",
       "change",
       "practice"
+    ],
+    "eng.cost.cashflow": [
+      "plvscash",
+      "capexopex",
+      "depr",
+      "sunk",
+      "practice"
+    ],
+    "eng.cost.capex": [
+      "payback",
+      "npv",
+      "cash",
+      "test",
+      "practice"
+    ],
+    "eng.cost.appraisal": [
+      "discount",
+      "irr",
+      "flows",
+      "practice"
+    ],
+    "eng.cost.capexboard": [
+      "board",
+      "scenarios",
+      "bias",
+      "delay",
+      "practice"
     ]
   }
 }

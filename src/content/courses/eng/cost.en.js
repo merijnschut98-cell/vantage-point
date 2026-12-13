@@ -1814,37 +1814,117 @@ export default {
           why: "The whole price is paid at once. Depreciation spreads the cost in the profit and loss account over ten years, but the cash is gone on day one.",
         },
       ],
-      teach: [
-        "Profit and cash are not the same. The profit and loss account (P&L) shows revenue minus costs for a period, as the accountants book them. Cash flow is the money that actually goes in and out of the bank.\n\nThey differ mainly in timing. A machine is paid at once but booked as cost over years; material is paid when it is bought but booked as cost when the product is sold.",
-        "Capex, capital expenditure, is money spent once on assets used for years: machines, buildings, a robot cell. It goes onto the balance sheet, the overview of what the company owns and owes, and is then depreciated: written off as cost, year by year, over its life.\n\nOpex, operating expenditure, is running cost in the P&L straight away: wages, energy, maintenance, rent, software subscriptions. Capex approval runs through gates (see the Programmes and governance module).",
-        "Depreciation is a cost, not cash: the cash left on the day you paid. A €500,000 machine with a 10-year life and no residual value costs €50,000 a year in the P&L, and €500,000 in cash in year zero.\n\nSo an investment case counts cash: the purchase when you pay it, then the yearly cash savings. Depreciation only matters for cash through tax, because it lowers taxable profit.",
-        "Sunk cost is money already spent that no decision can bring back: last year’s study, a machine bought three years ago. It does not count in a decision about the future.\n\nThe same holds for book value, what an old machine is still worth in the accounts. Scrapping it gives a one-off loss on paper, but no cash goes out; if anything, the loss lowers taxable profit. What counts is the cash from now on, and what the old machine could still be sold for.",
-        "What you hear: “it’s not in the budget”, often meaning the capex budget is used up, while an opex route such as leasing might still be possible, or the other way round. Ask which budget.\n\nFailure modes: counting the depreciation of a machine you stop using as a saving; arguing that money already spent must not be “wasted”. A sharp question: “Is this cash leaving the bank, or a cost in the P&L, and in which year?”",
+      parts: [
+        {
+          id: "plvscash",
+          title: "Profit versus cash",
+          teach: [
+            "Profit and cash are not the same. The profit and loss account (P&L) shows revenue minus costs for a period, as the accountants book them. Cash flow is the money that actually goes in and out of the bank.\n\nThey differ mainly in timing. A machine is paid at once but booked as cost over years; material is paid when it is bought but booked as cost when the product is sold.",
+          ],
+          why: [
+            "Accounting books a cost when it belongs to a period, while the bank moves when money is paid. The two follow different clocks, so profit and cash differ in timing.",
+          ],
+          simpler: [
+            "Think of a freelancer who sends the invoice in March and is paid in May. The work is booked when it is done, but the money arrives later. The books and the bank account tell the same story at different moments.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "capexopex",
+          title: "Capex and opex",
+          teach: [
+            "Capex, capital expenditure, is money spent once on assets used for years: machines, buildings, a robot cell. It goes onto the balance sheet, the overview of what the company owns and owes, and is then depreciated: written off as cost, year by year, over its life.\n\nOpex, operating expenditure, is running cost in the P&L straight away: wages, energy, maintenance, rent, software subscriptions. Capex approval runs through gates, decision points where a proposal must be approved before money is released.",
+          ],
+          why: [
+            "Spending on things that last is spread as cost over the years, while running costs hit the P&L at once. That is why capex and opex are handled in different ways.",
+          ],
+          simpler: [
+            "Think of a sewing machine and a spool of thread. The machine is paid in full and serves for years, while the thread runs out and is replaced again and again. The machine counts as something you own, the thread as a running expense.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "depr",
+          title: "Depreciation is a cost, not cash",
+          teach: [
+            "Depreciation is a cost, not cash: the cash left on the day you paid. A €500,000 machine with a 10-year life and no residual value costs €50,000 a year in the P&L, and €500,000 in cash in year zero.\n\nSo an investment case counts cash: the purchase when you pay it, then the yearly cash savings. Depreciation only matters for cash through tax, because it lowers taxable profit.",
+          ],
+          why: [
+            "Depreciation only spreads a payment that has already left the bank, so it is a cost without new cash. An investment case therefore follows cash, with depreciation entering only through tax.",
+          ],
+          simpler: [
+            "Think of hiking boots. You pay the full price on the day you buy them, but they wear out slowly over many trips. The cost per trip describes the wear, while the money already left your wallet long ago.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "sunk",
+          title: "Sunk cost and book value",
+          teach: [
+            "Sunk cost is money already spent that no decision can bring back: last year’s study, a machine bought three years ago. It does not count in a decision about the future.\n\nThe same holds for book value, what an old machine is still worth in the accounts. Scrapping it gives a one-off loss on paper, but no cash goes out; if anything, the loss lowers taxable profit. What counts is the cash from now on, and what the old machine could still be sold for.",
+          ],
+          why: [
+            "Money already spent is the same whatever you now decide, so it cannot tip the choice. Only the cash from now on differs between the options.",
+          ],
+          simpler: [
+            "Think of a novel that you paid for and do not enjoy. The money is gone whether you keep reading or not. Better to decide whether the coming evenings are worth spending on it.",
+          ],
+          ask: [
+            "r3",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: whose budget is it",
+          teach: [
+            "What you hear: “it’s not in the budget”, often meaning the capex budget is used up, while an opex route such as leasing might still be possible, or the other way round. Ask which budget.\n\nFailure modes: counting the depreciation of a machine you stop using as a saving; arguing that money already spent must not be “wasted”. A sharp question: “Is this cash leaving the bank, or a cost in the P&L, and in which year?”",
+          ],
+          why: [
+            "A budget label decides whether money may be spent, whatever the project is worth. Asking which budget keeps the argument from happening in the wrong place.",
+          ],
+          simpler: [
+            "Think of cash envelopes for the household budget. When the envelope for food is empty, people say there is no budget, yet the envelope for repairs may still hold money. The right question is which envelope the money comes from.",
+          ],
+          example: {
+            kind: "worked",
+            text: "A food plant replaces an old air compressor with an efficient one: €120,000, a life of 10 years, no residual value. It saves €30,000 a year on electricity.\n\nP&L, each year: €30,000 lower energy cost and €12,000 of depreciation, so profit rises by €18,000 a year.\n\nCash: −€120,000 in year zero, then +€30,000 each year. After four years the cash is back.\n\nOver the full 10 years both views add up to the same €180,000. Only the timing differs: the cash goes out first and comes back over four years, while profit rises evenly from year one. The old compressor’s remaining book value is sunk cost: it doesn’t change the decision.",
+          },
+          ask: [
+            "r4",
+            "r6",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A food plant replaces an old air compressor with an efficient one: €120,000, a life of 10 years, no residual value. It saves €30,000 a year on electricity.\n\nP&L, each year: €30,000 lower energy cost and €12,000 of depreciation (120,000 / 10), so profit rises by €18,000 a year.\n\nCash: −€120,000 in year zero, then +€30,000 each year. After four years the cash is back (4 × 30,000 = 120,000).\n\nOver the full 10 years both views add up to the same €180,000 (10 × 30,000 − 120,000 = 10 × 18,000). Only the timing differs: the cash goes out first and comes back over four years, while profit rises evenly from year one. The old compressor’s remaining book value is sunk cost: it doesn’t change the decision.",
-      },
       said: "What a controller says: “Depreciation isn’t money going out. Show me the cash, year by year, and when it starts.”",
       recall: [
         {
-          q: "A €80,000 compressor with a 10-year life and no residual value saves €20,000 a year in cash. The controller says it raises yearly profit before tax by less than €20,000. Why?",
+          q: "A new machine will be depreciated over ten years. In the investment case, how do you handle that depreciation?",
           options: [
-            "The saving becomes profit when the machine has been paid off",
-            "Cash savings become profit after tax, which takes a large part",
-            "Depreciation counts as a cost against the saving, though no cash leaves",
-            "The saving is booked once, at the start, not in the later years",
+            "As cash going out yearly during the machine’s life",
+            "As a saving the machine brings, next to the energy saved",
+            "As the machine’s price spread out, with cash in the later years",
+            "Not as cash: it matters only through the tax it lowers",
           ],
-          answer: "Depreciation counts as a cost against the saving, though no cash leaves",
-          why: "The €80,000 was paid in year zero. Accounting spreads it as €8,000 depreciation a year, so profit rises by €20,000 − €8,000 = €12,000, while the cash effect is €20,000 a year.",
+          answer: "Not as cash: it matters only through the tax it lowers",
+          why: "Depreciation is a cost, not cash; the cash left when you paid. It touches the cash case only through the tax it lowers.",
         },
         {
-          q: "Same compressor: €80,000 paid in year zero, then a €20,000 cash saving a year for 10 years. What is the total net cash effect over its life, without discounting, in euros?",
-          number: 120000,
-          tolerance: 10,
-          unit: "€",
-          hint: "Add up the yearly savings over the life, then subtract the purchase price once.",
-          why: "10 × €20,000 = €200,000; €200,000 − €80,000 = €120,000, the same total as ten years of extra profit.",
+          q: "A plant buys material in March for a product it will sell in June. What happens in March?",
+          options: [
+            "Cash goes out in March, but the cost shows in the P&L when the product is sold",
+            "The material cost is booked in the P&L and the cash goes out in the same month",
+            "The cost is booked in March, and the cash goes out when the product is sold",
+            "Neither the cost nor the cash shows up until the product has been delivered",
+          ],
+          answer: "Cash goes out in March, but the cost shows in the P&L when the product is sold",
+          why: "Material is paid when bought but booked as cost when the product is sold, so cash and the P&L move in different months.",
         },
         {
           q: "Which of these is capex?",
@@ -1867,6 +1947,55 @@ export default {
           ],
           answer: "Not at all: it is spent whatever you decide now",
           why: "It is sunk cost: no decision can bring it back, so only future cash counts.",
+        },
+        {
+          q: "Which of these are failure modes in an investment discussion? Select all that apply.",
+          kind: "all",
+          options: [
+            "Asking whether it is cash leaving the bank or a cost in the P&L",
+            "Counting the depreciation of a machine you stop using as a saving",
+            "Arguing that spent money must not be “wasted”",
+            "Looking at what the old machine could still be sold for",
+            "Treating a scrapping loss on paper as cash that goes out",
+            "Accepting “not in the budget” without asking which budget",
+          ],
+          answers: [
+            "Counting the depreciation of a machine you stop using as a saving",
+            "Arguing that spent money must not be “wasted”",
+            "Treating a scrapping loss on paper as cash that goes out",
+            "Accepting “not in the budget” without asking which budget",
+          ],
+          why: "The first and fourth options are good habits. The others each mix up cost and cash, or treat spent money as part of the choice.",
+        },
+        {
+          q: "Match each item to how it counts in the investment decision.",
+          kind: "match",
+          pairs: [
+            [
+              "A machine paid on delivery",
+              "Cash leaves the bank at once",
+            ],
+            [
+              "Depreciation of that machine",
+              "A yearly cost in the P&L, with no new cash",
+            ],
+            [
+              "A study paid for last year",
+              "Sunk cost, no part of the decision",
+            ],
+          ],
+          why: "Cash moves when you pay, depreciation spreads a payment over years, and spent money cannot be brought back.",
+        },
+        {
+          q: "The capex budget is used up, and a supplier offers to lease the machine for a yearly fee. What does the lease change?",
+          options: [
+            "Nothing: the machine is still paid from the capex budget",
+            "The machine leaves the balance sheet and its cash cost disappears",
+            "The fee is a running cost, so it uses the opex budget instead",
+            "The fee counts as capex, as the machine lasts for years",
+          ],
+          answer: "The fee is a running cost, so it uses the opex budget instead",
+          why: "A yearly fee is a running cost, so it is paid from the opex budget; the money still has to be earned by savings, only the budget label differs.",
         },
       ],
       situation: {
@@ -1913,28 +2042,104 @@ export default {
       title: "Payback, NPV and the investment case",
       pre: [
         {
-          q: "An investment of €100,000 saves €25,000 in cash every year. What is the simple payback time?",
+          q: "Two projects both pay back in three years. Project A keeps saving for ten years, project B stops saving after the three years. What does the payback time tell you about this difference?",
           options: [
-            "2.5 years",
-            "25 years",
-            "0.25 years",
-            "4 years",
+            "That project A is better, as it keeps on saving for longer",
+            "Nothing about it: payback time ignores what happens afterwards",
+            "That project B is better, as it carries less risk afterwards",
+            "That the two earn the same total over their whole life",
           ],
-          answer: "4 years",
-          why: "€100,000 / €25,000 per year = 4 years.",
+          answer: "Nothing about it: payback time ignores what happens afterwards",
+          why: "Payback time counts only the years until the money is back. What happens after that, where the two projects differ, does not enter the figure.",
         },
       ],
-      teach: [
-        "Payback time = investment / yearly cash saving.\n\nIt is simple and widely used: many plants want improvement projects to pay back within roughly 2 to 3 years. It ignores what happens after payback and when the money comes, so it favours quick wins over long-lived assets.",
-        "Net present value (NPV) brings every future cash flow back to today with a discount rate r, the company’s required rate of return (often somewhere between 6 and 12% a year), and subtracts the investment. €1 in year n is worth 1 / (1 + r) to the power n today. An NPV above zero means the project earns more than the required rate.\n\nThe internal rate of return (IRR) is the rate at which the NPV is exactly zero.",
-        "Count cash, not accounting cost (see Cash, profit and capex). A saving only counts if money actually stops going out or new money comes in: fewer temporary staff, less overtime, less material or energy, extra sales. “We free up half a person” saves nothing unless someone leaves, fills a vacancy or stops working overtime.\n\nInclude new costs too: maintenance, software licences, training, energy for the new equipment.",
-        "Questions that test a case: where does each saving land in the accounts? What volume is it based on? What happens if savings come in at 70%, or six months late? What is the life of the asset, and is there a residual value?\n\nA sensitivity analysis, a small table that recalculates the case when the two or three biggest assumptions change, says more than one precise NPV.",
-        "What you see: a capex request, a request for money to spend once on equipment, with a payback slide on top. Failure modes: freed hours counted as cash, no ramp-up, the best year’s volume, and new running costs left out.\n\nExperts argue: finance prefers NPV; payback is crude but robust when forecasts are shaky; IRR can mislead when projects differ much in size or timing. A sharp question: “Which line, coming in at half, would kill this case?”",
+      parts: [
+        {
+          id: "payback",
+          title: "Payback time and the blind spot",
+          teach: [
+            "Payback time = investment / yearly cash saving.\n\nIt is simple and widely used: plants often want improvement projects to pay back within roughly 2 to 3 years. It ignores what happens after payback and when the money comes, so it favours quick wins over long-lived assets.",
+          ],
+          why: [
+            "Payback divides the investment by the yearly saving, so it only says how fast the money returns. It ignores what comes after, so it favours quick wins over long-lived assets.",
+          ],
+          simpler: [
+            "Think of buying a lawnmower instead of hiring a gardener. The mower pays for itself when the money not paid to the gardener has added up to its price. The measure says nothing about how long the mower still runs after that.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "npv",
+          title: "Net present value and IRR",
+          teach: [
+            "Net present value (NPV) brings every future cash flow back to today with a discount rate r, the company’s required rate of return (often somewhere between 6 and 12% a year), and subtracts the investment. Money due in two years at 10% is worth about 83% of its face value today. An NPV above zero means the project earns more than the required rate.\n\nThe internal rate of return (IRR) is the rate at which the NPV is exactly zero.",
+          ],
+          why: [
+            "Money later is worth less than money now, because money now can earn a return. Discounting at the required rate makes cash from different years comparable.",
+          ],
+          simpler: [
+            "Think of a savings account that pays interest. Money you get next year is worth less than money in your hand now, because the money in your hand could already be earning interest. Discounting turns future money into today’s money.",
+          ],
+          ask: [
+            "r1",
+            "r3",
+          ],
+        },
+        {
+          id: "cash",
+          title: "Count cash, not accounting cost",
+          teach: [
+            "Count cash, not accounting cost: depreciation only spreads a payment that is already made. A saving only counts if money actually stops going out or new money comes in: fewer temporary staff, less overtime, less material or energy, extra sales. “We free up half a person” saves nothing unless someone leaves, fills a vacancy or stops working overtime.\n\nInclude new costs too: maintenance, software licences, training, energy for the new equipment.",
+          ],
+          why: [
+            "A saving is real only when money stops going out or new money comes in. Freed time that nobody is paid less for changes nothing at the bank.",
+          ],
+          simpler: [
+            "Think of a dishwasher that saves some minutes at home. Nobody pays you for those minutes, so the household bills stay the same. A saving only exists when the bills really shrink.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "test",
+          title: "Test questions and sensitivity",
+          teach: [
+            "Questions that test a case: where does each saving land in the accounts? What volume is it based on? What happens if savings come in at 70%, or six months late? What is the life of the asset, and is there a residual value?\n\nA sensitivity analysis, a small table that recalculates the case when the two or three biggest assumptions change, says more than one precise NPV.",
+          ],
+          why: [
+            "A case rests on a few uncertain assumptions. Recalculating with those changed shows which ones decide the outcome.",
+          ],
+          simpler: [
+            "Think of a forecast for a picnic. You do not rely on the sunniest prediction; you check what happens with rain, or with guests arriving late. Such a small table of outcomes says more than a single confident forecast.",
+          ],
+          ask: [
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: the payback slide",
+          teach: [
+            "What you see: a capex request, a request for money to spend once on equipment, with a payback slide on top. Failure modes: freed hours counted as cash, no ramp-up, the best year’s volume, and new running costs left out.\n\nExperts argue: finance prefers NPV; payback is crude but robust when forecasts are shaky; IRR can mislead when projects differ much in size or timing. A sharp question: “Which line, coming in at half, would kill this case?”",
+          ],
+          why: [
+            "Optimistic requests leave out costs and ramp-up, so a few direct questions expose the weakest line before the money is spent.",
+          ],
+          simpler: [
+            "Think of a bank loan application with a business plan built on the best season ever. The banker asks what happens in a normal season, and which costs are missing. The same honest questions protect a capex request.",
+          ],
+          example: {
+            kind: "worked",
+            text: "A camera inspection system costs €240,000 installed. The case claims it replaces 2 visual inspectors per shift on 2 shifts: 4 people at €55,000 = €220,000 a year, minus €20,000 a year for maintenance and software, so a payback of 1.2 years. Life 8 years, required rate 8%.\n\nTest the saving first. Will four people actually leave or fill vacancies, or be “redeployed” and stay on the payroll?\n\nIf only two leave, the saving is €90,000 a year after maintenance and software: payback 2.7 years. Discounted at 8% over 8 years, that is worth about €517,000 today against €240,000 paid, so the NPV is about €277,000: still clearly positive.\n\nAdd the ramp-up: camera systems rarely catch every defect type in the first months, so inspectors stay longer. Present the case at both levels, so the decision doesn’t hang on one optimistic line.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A camera inspection system costs €240,000 installed. The case claims it replaces 2 visual inspectors per shift on 2 shifts: 4 people at €55,000 = €220,000 a year, minus €20,000 a year for maintenance and software, so a payback of 1.2 years. Life 8 years, required rate 8%.\n\nTest the saving first. Will four people actually leave or fill vacancies, or be “redeployed” and stay on the payroll?\n\nIf only two leave, the saving is €110,000 − €20,000 = €90,000 a year: payback 2.7 years. NPV at 8% over 8 years: the annuity factor, the sum of the eight yearly discount factors 1 / 1.08 to the power n, is 5.747, so €90,000 × 5.747 − €240,000 = about €277,000: still clearly positive.\n\nAdd the ramp-up: camera systems rarely catch every defect type in the first months, so inspectors stay longer. Present the case at both levels, so the decision doesn’t hang on one optimistic line.",
-      },
       said: "What engineers say: “It pays back in one point two years if four people leave. Who’s leaving? Name them, or we halve the saving.”",
       recall: [
         {
@@ -1946,12 +2151,15 @@ export default {
           why: "€150,000 / €50,000 per year = 3 years.",
         },
         {
-          q: "You will receive €10,000 two years from now. The required rate is 10% a year. What is that worth today, in euros?",
-          number: 8264,
-          tolerance: 10,
-          unit: "€",
-          hint: "Divide by 1.10 once for every year you have to wait.",
-          why: "€10,000 / 1.10² = €10,000 / 1.21 = €8,264.",
+          q: "You will receive €10,000 two years from now. The required rate is 10% a year. What is that worth today?",
+          options: [
+            "About €8,000, as 10% a year is simply taken off twice",
+            "About €9,000, as 10% is taken off once for the whole wait",
+            "About €8,300, as the amount is divided by 1.10 for the years of waiting",
+            "About €12,100, as it grows 10% a year while you wait",
+          ],
+          answer: "About €8,300, as the amount is divided by 1.10 for the years of waiting",
+          why: "Discounting divides by 1.10 for the years of waiting: €10,000 two years out is worth about €8,264 today. The rate shrinks money received later; it does not grow it.",
         },
         {
           q: "A case claims “half a person freed per shift”. When is that a real cash saving?",
@@ -1974,6 +2182,44 @@ export default {
           ],
           answer: "The project earns more than the 8% required rate",
           why: "A positive NPV at 8% means the discounted cash flows exceed the investment at that rate.",
+        },
+        {
+          q: "Which of these are failure modes in a capex request? Select all that apply.",
+          kind: "all",
+          options: [
+            "Freed hours counted as a cash saving",
+            "Listing maintenance and licences of the new equipment",
+            "Using the best year’s volume for the whole life",
+            "Starting at full savings, with no ramp-up",
+            "Showing a sensitivity table next to the NPV",
+            "Leaving new running costs out of the case",
+          ],
+          answers: [
+            "Freed hours counted as a cash saving",
+            "Using the best year’s volume for the whole life",
+            "Starting at full savings, with no ramp-up",
+            "Leaving new running costs out of the case",
+          ],
+          why: "Freed hours as cash, the best year’s volume, no ramp-up and missing running costs flatter the case. Listing running costs and showing a sensitivity table make it honest.",
+        },
+        {
+          q: "Match each measure to what it does.",
+          kind: "match",
+          pairs: [
+            [
+              "Payback time",
+              "Investment divided by the yearly saving; ignores what comes after",
+            ],
+            [
+              "NPV",
+              "Future cash brought back to today, minus the investment",
+            ],
+            [
+              "IRR",
+              "The rate at which the NPV is zero",
+            ],
+          ],
+          why: "Payback measures speed, NPV measures value at the required rate, and IRR is the rate at which that value is zero.",
         },
       ],
       situation: {
@@ -2031,47 +2277,114 @@ export default {
           why: "At the IRR the NPV is zero; at a lower rate, such as 10%, the same cash flows are worth more today, so the NPV is positive.",
         },
       ],
-      teach: [
-        "The capex lesson gave the NPV idea; here is how to do it. With equal yearly savings, multiply the saving by the annuity factor: the sum of the discount factors over the life. At 8% it is 3.993 for 5 years and 5.747 for 8 years.\n\nWith unequal cash flows, discount each year separately: a ramp-up year at half the saving, a residual value at the end. A spreadsheet does it with NPV(), but check that the investment in year zero is not discounted too.",
-        "The IRR is the rate at which the NPV is exactly zero; a spreadsheet finds it with IRR(). Accept if the IRR is above the hurdle rate, the minimum return the company asks.\n\nThe hurdle rate starts from the WACC, the weighted average cost of capital: what lenders and shareholders together expect. Many firms add a margin for risk and optimism, so hurdles of 10 to 15% are common even when the WACC is lower. Ask finance for the number.",
-        "IRR misleads when you choose between projects that exclude each other. A small project with a 40% IRR can add less value than a large one with 20%. With capital available, take the higher NPV.\n\nIRR also struggles when cash flows change sign more than once, such as a big overhaul halfway: there can be two IRRs. Standard finance texts, such as Brealey, Myers and Allen, warn about both.",
-        "What goes into the cash flows: the investment including installation, training and ramp-up losses; extra stock or spare parts you must hold; the residual value at the end; and tax, since depreciation lowers taxable profit, a tax shield: depreciation × tax rate, such as €50,000 × 25.8% (the Dutch top rate) = €12,900 a year.\n\nWhat stays out: sunk costs, allocated overhead and interest. The machine hour rate counted imputed interest; in an NPV the cost of money is already in the discount rate, so adding interest counts it twice.",
-        "What you see: a finance template with fixed rows, filled in by engineering. Failure modes: interest counted twice, the full saving from month one, a residual value nobody checked, real savings discounted at a nominal rate that includes inflation.\n\nExperts argue about hurdle rates far above the WACC: they guard against optimism but kill long-lived projects. A survey of CFOs (Graham and Harvey, 2001) found most use NPV and IRR, and still use payback. A sharp question: “Which rate does finance use, and is interest already in it?”",
+      parts: [
+        {
+          id: "discount",
+          title: "Discounting equal and unequal savings",
+          teach: [
+            "The NPV (net present value) brings future cash back to today at the required rate. With equal yearly savings, multiply the saving by the annuity factor: the sum of the discount factors over the life. At 8% it is 3.993 for 5 years and 5.747 for 8 years.\n\nWith unequal cash flows, discount each year separately: a ramp-up year at half the saving, a residual value at the end. A spreadsheet does it with NPV(), but check that the investment in year zero is not discounted too.",
+          ],
+          why: [
+            "Equal yearly savings can be summed in a single step with a factor from a table. Unequal flows need each year discounted separately, as every year has its own waiting time.",
+          ],
+          simpler: [
+            "Think of a lottery prize paid out in yearly instalments. A prize paid over many years is worth less today than the same sum paid out immediately, and a table or calculator turns the stream into a value of today.",
+          ],
+          ask: [
+            "r0",
+            "r1",
+          ],
+        },
+        {
+          id: "irr",
+          title: "IRR, hurdle rates and choosing",
+          teach: [
+            "The IRR is the rate at which the NPV is exactly zero; a spreadsheet finds it with IRR(). Accept if the IRR is above the hurdle rate, the minimum return the company asks.\n\nThe hurdle rate starts from the WACC, the weighted average cost of capital: what lenders and shareholders together expect. Many firms add a margin for risk and optimism, so hurdles of 10 to 15% are common even when the WACC is lower. Ask finance for the number.",
+            "IRR misleads when you choose between projects that exclude each other. A small project with a 40% IRR can add less value than a large one with 20%. With capital available, take the higher NPV.\n\nIRR also struggles when cash flows change sign more than once, such as a big overhaul halfway: there can be two IRRs. Standard finance texts, such as Brealey, Myers and Allen, warn about both.",
+          ],
+          why: [
+            "A project is accepted when it earns more than the minimum return, the hurdle rate. That minimum starts from what capital costs and is raised for risk and optimism.",
+            "IRR is a percentage and ignores size, so a small project can beat a big one on rate while adding less value in euros.",
+          ],
+          simpler: [
+            "Think of the pass mark for an exam. The mark is set above the bare minimum knowledge, to leave room for a bad day. A hurdle rate is the pass mark for projects.",
+            "Think of a pocket-money job and a summer job. The pocket-money job pays the better rate per hour, yet the summer job leaves you with far more money in the end.",
+          ],
+          ask: [
+            "r2",
+            "r5",
+          ],
+        },
+        {
+          id: "flows",
+          title: "What goes into the cash flows",
+          teach: [
+            "What goes into the cash flows: the investment including installation, training and ramp-up losses; extra stock or spare parts you must hold; the residual value at the end; and tax, since depreciation lowers taxable profit, a tax shield: depreciation × tax rate. At a 25% rate, €50,000 of depreciation saves €12,500 of tax a year.\n\nWhat stays out: sunk costs, allocated overhead and interest. The machine hour rate counted imputed interest; in an NPV the cost of money is already in the discount rate, so adding interest counts it twice.",
+          ],
+          why: [
+            "Only cash caused by the decision belongs in the cash flows. Sunk costs and allocated overhead do not change with the decision, and interest is already in the discount rate.",
+          ],
+          simpler: [
+            "Think of sorting a wardrobe into piles for keeping and piles for giving away. Only the things you will really use go into the new place; the old receipts and the lint stay out.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: the finance template",
+          teach: [
+            "What you see: a finance template with fixed rows, filled in by engineering. Failure modes: interest counted twice, the full saving from month one, a residual value nobody checked, real savings discounted at a nominal rate that includes inflation.\n\nExperts argue about hurdle rates far above the WACC: they guard against optimism but kill long-lived projects. A survey of CFOs (Graham and Harvey, 2001) found most use NPV and IRR, and still use payback. A sharp question: “Which rate does finance use, and is interest already in it?”",
+          ],
+          why: [
+            "Templates with fixed rows invite filling every row, whether it fits or not. Double-counted interest and savings that start too early are common, so ask what the rate already contains.",
+          ],
+          simpler: [
+            "Think of a tax form with fixed rows. People fill every row, even when a row does not apply, and the same item can slip in at different places. Ask what a row already contains.",
+          ],
+          example: {
+            kind: "faded",
+            text: "The welding cell is the bottleneck at a trailer builder. Option A: a second fixture plus a SMED workshop for quicker changeovers, €60,000, saving €30,000 a year for 5 years. Option B: a new robot welding cell, €400,000, saving €110,000 a year for 8 years. The plant has room and people for only one of them. Finance uses 8%; annuity factors 3.993 (5 years) and 5.747 (8 years). IRRs: A about 41%, B about 22%.",
+            ask: "Compare the NPVs of both options. Which do you recommend, and what do you check first?",
+            reveal: "The NPV of A is about €59,800 and that of B about €232,200.\n\nA has the higher IRR, but B adds about four times the value: if they truly exclude each other, B wins on NPV. B’s case rests on a bigger, longer saving, so test it first: does €110,000 a year hold at the volume the trailer market will bring, and how long is the ramp-up?\n\nIf B can follow later, A is still a quick first step: cheap, fast, and it shows whether the bottleneck really limits sales.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "The welding cell is the bottleneck at a trailer builder. Option A: a second fixture plus a SMED workshop for quicker changeovers, €60,000, saving €30,000 a year for 5 years. Option B: a new robot welding cell, €400,000, saving €110,000 a year for 8 years. The plant has room and people for only one of them. Finance uses 8%; annuity factors 3.993 (5 years) and 5.747 (8 years). IRRs: A about 41%, B about 22%.",
-        ask: "Work out both NPVs. Which do you recommend, and what do you check first?",
-        reveal: "A: 30,000 × 3.993 − 60,000 = about €59,800. B: 110,000 × 5.747 − 400,000 = about €232,200.\n\nA has the higher IRR, but B adds about four times the value: if they truly exclude each other, B wins on NPV. B’s case rests on a bigger, longer saving, so test it first: does €110,000 a year hold at the volume the trailer market will bring, and how long is the ramp-up?\n\nIf B can follow later, A is still a quick first step: cheap, fast, and it shows whether the bottleneck really limits sales.",
-      },
       said: "What engineers say: “Forty-one percent looks great on a slide, but the robot cell adds four times the value. Pick on NPV, then test the robot’s saving hard.”",
       recall: [
         {
-          q: "A project costs €150,000 and saves €50,000 a year for 5 years. The discount rate is 8%; the 5-year annuity factor is 3.993. What is the NPV, in euros?",
-          number: 49650,
-          tolerance: 50,
-          unit: "€",
-          hint: "Multiply the yearly saving by the annuity factor, then subtract the investment.",
-          why: "€50,000 × 3.993 = €199,650; €199,650 − €150,000 = €49,650.",
+          q: "A project saves the same amount every year over its life. How do you get its NPV?",
+          options: [
+            "Yearly saving × number of years, minus the investment",
+            "The investment divided by the yearly saving",
+            "Yearly saving × annuity factor, plus the investment",
+            "Yearly saving × annuity factor, minus the investment",
+          ],
+          answer: "Yearly saving × annuity factor, minus the investment",
+          why: "The annuity factor turns equal yearly savings into today’s value, and subtracting the investment gives the NPV. Multiplying by the number of years forgets discounting.",
         },
         {
           q: "A project brings €40,000 in year 1 and €60,000 in year 2, discounted at 10%. A colleague adds the two and says the project is worth €100,000 today. What is wrong?",
           options: [
             "Nothing, as both amounts are certain and need no discounting",
             "The year 1 cash is discounted; the year 2 cash counts in full",
+            "Later cash is worth less today, so the total is below €100,000",
             "The total should be higher, as money grows over the years",
-            "Cash that comes later is worth less today, so the total is below €100,000",
           ],
-          answer: "Cash that comes later is worth less today, so the total is below €100,000",
-          why: "Each cash flow is divided by 1.1 for every year of waiting. The two together are worth about €85,950 today. Adding them up undiscounted overstates the project.",
+          answer: "Later cash is worth less today, so the total is below €100,000",
+          why: "Cash that comes later is worth less today. The two amounts together are worth about €85,950 today, so adding them up undiscounted overstates the project.",
         },
         {
           q: "Two projects exclude each other. A: IRR 35%, NPV €80,000. B: IRR 18%, NPV €250,000. The hurdle rate is 8% and the capital is there. Which adds most value?",
           options: [
-            "A, because a higher IRR means a better project",
             "B, because its NPV at the company’s rate is higher",
+            "A, because a higher IRR means a better project",
             "Neither, because their IRRs are too far apart",
-            "Both equally, since both of them clear the 8% hurdle rate",
+            "Both equally, since both clear the 8% hurdle rate",
           ],
           answer: "B, because its NPV at the company’s rate is higher",
           why: "Both clear 8%, but B adds €250,000 of value against €80,000. IRR ranks rates, not euros.",
@@ -2079,13 +2392,51 @@ export default {
         {
           q: "The machine hour rate of a new machine includes imputed interest. How do you treat interest in the NPV for that machine?",
           options: [
-            "Leave it out: the discount rate already covers it",
             "Add it as a yearly cost, the same as in the hour rate",
             "Add it once, in year zero, on top of the investment",
             "Use it as the discount rate instead of the hurdle rate",
+            "Leave it out: the discount rate already covers it",
           ],
           answer: "Leave it out: the discount rate already covers it",
           why: "The discount rate is the cost of money; interest in the cash flows would count it twice.",
+        },
+        {
+          q: "Which of these are failure modes in a finance template? Select all that apply.",
+          kind: "all",
+          options: [
+            "Counting interest as a cost and again in the discount rate",
+            "Asking which rate finance uses and what is in it",
+            "Counting the full saving from month one, with no ramp-up",
+            "Using a residual value that nobody has checked",
+            "Testing the biggest assumption in the cash flows",
+            "Discounting real savings at a nominal rate that includes inflation",
+          ],
+          answers: [
+            "Counting interest as a cost and again in the discount rate",
+            "Counting the full saving from month one, with no ramp-up",
+            "Using a residual value that nobody has checked",
+            "Discounting real savings at a nominal rate that includes inflation",
+          ],
+          why: "Double-counted interest, savings without ramp-up, an unchecked residual value and a mismatched rate flatter or distort the case. Asking about the rate and testing assumptions are good habits.",
+        },
+        {
+          q: "Match each term to its meaning.",
+          kind: "match",
+          pairs: [
+            [
+              "WACC",
+              "What lenders and shareholders together expect",
+            ],
+            [
+              "Hurdle rate",
+              "The minimum return the company asks, often the WACC plus a margin",
+            ],
+            [
+              "IRR",
+              "The rate at which the NPV is zero",
+            ],
+          ],
+          why: "The WACC is what capital costs, the hurdle rate adds a margin for risk and optimism, and the IRR is the rate at which a project’s NPV is zero.",
         },
       ],
       situation: {
@@ -2135,61 +2486,189 @@ export default {
           why: "The track record is the best evidence of realism. If the case still clears the hurdle at 65%, it is robust.",
         },
       ],
-      teach: [
-        "At the board your case competes with others for the same money. Gates, approval limits and the cost of delay are covered in the Programmes and governance module; this lesson is about the numbers behind your slide.\n\nThe board asks three things: does it clear the hurdle rate, what happens if we are wrong, and do we believe this team? Prepare for all three, not just the first.",
-        "Sensitivity analysis changes one assumption at a time. Scenario analysis changes several together, as they would move in a bad or good year: a low case with volume 20% down, savings at 70% and six months of delay; a high case the other way.\n\nAlso give the break-even saving: the yearly saving at which the NPV is zero, investment / annuity factor. For €400,000 over 8 years at 8%, that is €400,000 / 5.747 = about €69,600 a year.",
-        "Optimism bias (see the Intake module) is the tendency to estimate benefits too high and costs and time too low. Kahneman and Lovallo (1993) traced it to the inside view: reasoning from your own plan. Bent Flyvbjerg promoted reference class forecasting: compare with how similar past projects actually turned out.\n\nFor a plant, the reference class is its own past cases. That needs a post-investment review: 12 months after start-up, did the savings arrive? For projects, the Close module calls it a benefits review.",
-        "Waiting has a price too: if a product’s life is fixed, six months of delay simply removes six months of savings (the cost of delay, in the Programmes and governance module).\n\nStaging lowers risk: a pilot cell, a lease or a first phase buys information before the big spend. Finance calls the right to stop or expand later a real option; it has value, even if few plants calculate it.",
-        "What you see: a payback slide, a single NPV and a team that defends every number. What works better: the base case, a low case, the break-even saving and the track record on one page.\n\nExperts argue: some boards simply raise the hurdle for every case to cover optimism; others prefer honest scenarios and reviews. A sharp question to ask before the board does: “How did our last three capex cases do against their promised savings?”",
+      parts: [
+        {
+          id: "board",
+          title: "What the board asks",
+          teach: [
+            "At the board your case competes with others for the same money, under gates and approval limits: decision points where a larger spend needs a higher level of sign-off. This lesson is about the numbers behind your slide.\n\nThe board asks three things: does it clear the hurdle rate, what happens if we are wrong, and do we believe this team? Prepare for all three, not just the first.",
+          ],
+          why: [
+            "A board compares cases for the same money, so it asks whether the case clears the hurdle, what happens if it is wrong and whether the team is believable. A slide that answers only the first leaves the others open.",
+          ],
+          simpler: [
+            "Think of a sports club committee with money to spend this year. Members with different wishes ask for the same funds, and the committee wants to see the numbers, the risks and whether it trusts the people asking.",
+          ],
+          ask: [
+            "r6",
+          ],
+        },
+        {
+          id: "scenarios",
+          title: "Scenarios and the break-even saving",
+          teach: [
+            "Sensitivity analysis changes one assumption at a time. Scenario analysis changes several together, as they would move in a bad or good year: a low case with volume 20% down, savings at 70% and six months of delay; a high case the other way.\n\nAlso give the break-even saving: the yearly saving at which the NPV is zero, the investment divided by the annuity factor. For a €400,000 investment over 8 years at 8%, that is about €69,600 a year.",
+          ],
+          why: [
+            "In a bad year several assumptions tend to go wrong together, so a scenario moves them at once. The break-even saving shows how much of the promise the case can lose.",
+          ],
+          simpler: [
+            "Think of a farmer planning for a good year and a bad year. A bad year brings drought and low prices together, not separately. So the plan is tested against the whole bad picture, plus the yield needed just to break even.",
+          ],
+          ask: [
+            "r0",
+            "r3",
+          ],
+        },
+        {
+          id: "bias",
+          title: "Optimism bias and track records",
+          teach: [
+            "Optimism bias is the tendency to estimate benefits too high and costs and time too low. Kahneman and Lovallo (1993) traced it to the inside view: reasoning from your own plan. Bent Flyvbjerg promoted reference class forecasting: compare with how similar past projects actually turned out.\n\nFor a plant, the reference class is its own past cases. That needs a post-investment review: 12 months after start-up, did the savings arrive? In project work the same check is called a benefits review.",
+          ],
+          why: [
+            "People plan from the inside and see the best path. Comparing with how similar past cases ended, and checking afterwards, corrects that optimism.",
+          ],
+          simpler: [
+            "Think of a wedding budget that always runs over. Planners picture the perfect day and forget what past weddings really cost. Looking at what similar weddings ended up costing gives a more honest figure.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "delay",
+          title: "The price of waiting and staging",
+          teach: [
+            "Waiting has a price too: if a product’s life is fixed, six months of delay simply removes six months of savings (the cost of delay).\n\nStaging lowers risk: a pilot cell, a lease or a first phase buys information before the big spend. Finance calls the right to stop or expand later a real option; it has value, even if few plants calculate it.",
+          ],
+          why: [
+            "When a product’s life ends on a fixed date, every month of delay removes a month of savings. Staging buys information before the big spend, so a wrong bet is smaller.",
+          ],
+          simpler: [
+            "Think of an ice cream seller whose season is fixed. Opening late loses sales that never come back, and starting with a small cart teaches you about the crowd before you buy the big van.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: the board page",
+          teach: [
+            "What you see: a payback slide, a single NPV and a team that defends every number. What works better: the base case, a low case, the break-even saving and the track record on one page.\n\nExperts argue: some boards simply raise the hurdle for every case to cover optimism; others prefer honest scenarios and reviews. A sharp question to ask before the board does: “How did our last three capex cases do against their promised savings?”",
+          ],
+          why: [
+            "A single NPV on a payback slide hides the risks. Base case, low case, break-even saving and track record together show how much room the case has.",
+          ],
+          simpler: [
+            "Think of a hiking group that always plans to be back at dusk. The logbook of past walks shows they usually arrive much later, so the honest plan counts on the real times, not the hopeful ones.",
+          ],
+          example: {
+            kind: "faded",
+            text: "A trailer builder asks €400,000 for a robot welding cell: saving €110,000 a year for 8 years, discount rate 8%, annuity factor 5.747, base NPV about €232,000. The controller adds two facts: the last two automation cases delivered 60% and 75% of their promised savings, and the trailer model this cell is built for ends in 8 years, whenever the cell starts.",
+            ask: "What do you put in front of the board: the break-even saving, a low case at 70% of the saving, and what else?",
+            reveal: "The break-even saving is about €69,600 a year, 63% of the promised €110,000. The low case at 70% of the saving gives an NPV of about €42,500: still positive, but thin.\n\nThe track record of 60% and 75% sits right around break-even, so this is a real risk, not a formality. Put base, low and break-even on one page, name the two earlier cases openly, and propose a review 12 months after start-up. Because the model ends on a fixed date, each month of delay also costs about €9,200 of saving.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A trailer builder asks €400,000 for a robot welding cell: saving €110,000 a year for 8 years, discount rate 8%, annuity factor 5.747, base NPV about €232,000. The controller adds two facts: the last two automation cases delivered 60% and 75% of their promised savings, and the trailer model this cell is built for ends in 8 years, whenever the cell starts.",
-        ask: "Work out the break-even saving and the NPV of a low case at 70% of the saving. What do you put in front of the board?",
-        reveal: "Break-even: €400,000 / 5.747 = about €69,600 a year, 63% of the promised €110,000. Low case: €77,000 × 5.747 − €400,000 = about €42,500: still positive, but thin.\n\nThe track record of 60% and 75% sits right around break-even, so this is a real risk, not a formality. Put base, low and break-even on one page, name the two earlier cases openly, and propose a review 12 months after start-up. Because the model ends on a fixed date, each month of delay also costs about €9,200 of saving.",
-      },
       said: "What engineers say: “Our break-even is sixty-three percent and our last two cases came in at sixty and seventy-five. Let’s show that before finance does.”",
       recall: [
         {
-          q: "An investment of €300,000 runs 8 years at a discount rate of 8% (annuity factor 5.747). What yearly saving gives an NPV of exactly zero, in euros?",
-          number: 52201,
-          tolerance: 20,
-          unit: "€/year",
-          hint: "At break-even the discounted savings exactly equal the investment.",
-          why: "€300,000 / 5.747 = about €52,201 a year.",
+          q: "An investment runs 8 years at a discount rate of 8%. How do you find the break-even saving, the yearly saving at which the NPV is exactly zero?",
+          options: [
+            "The investment divided by the annuity factor",
+            "The investment divided by the number of years",
+            "The investment multiplied by the annuity factor",
+            "The investment minus the residual value, per year of life",
+          ],
+          answer: "The investment divided by the annuity factor",
+          why: "At break-even the discounted savings equal the investment, so the saving is the investment divided by the annuity factor. Dividing by the years ignores discounting.",
         },
         {
-          q: "A case promises €80,000 a year for 8 years on an investment of €250,000, with a hurdle rate of 8%. The last four cases delivered 70% of their promised savings. What does a sharp board do with this case?",
+          q: "A cell is built for a product with a fixed end date. The start slips by six months. What does the delay do to the case?",
           options: [
-            "Approve it at the promised savings, as the NPV looks positive",
-            "Test the NPV at the 70% track record and decide on that figure",
-            "Reject it, as earlier cases fell short of their promise",
-            "Send it back to be resubmitted with a longer life, so the NPV looks safer",
+            "Nothing, since the NPV is calculated over the whole life anyway",
+            "It adds the lost six months to the investment as extra cost",
+            "It lowers the discount rate, since the money is waiting",
+            "Six months of savings fall away, as the end date does not move",
           ],
-          answer: "Test the NPV at the 70% track record and decide on that figure",
-          why: "70% of €80,000 is €56,000 a year. At the 8-year annuity factor that gives an NPV of about €72,000: still positive. The case holds up under the haircut, so it is a decision on evidence, not on the promise.",
+          answer: "Six months of savings fall away, as the end date does not move",
+          why: "The product ends on the same date, so a later start removes six months of savings. That is the price of waiting.",
         },
         {
           q: "A committee approves dozens of capex cases a year and wants to know how reliable the applicants are. What is a post-investment review for?",
           options: [
-            "Checking whether the promised savings really arrived",
             "Finding out who is to blame when a case falls short",
             "Drawing up the budget for the next investment",
+            "Checking whether the promised savings really arrived",
             "Approving the machine supplier’s invoice for the investment",
           ],
           answer: "Checking whether the promised savings really arrived",
           why: "Past cases are the reference class for the next ones; without reviews the board can only guess how optimistic a team is.",
         },
         {
-          q: "A controller is testing a capex case and considers a sensitivity analysis or a scenario analysis. How does a scenario analysis differ from a sensitivity analysis?",
+          q: "A controller tests a capex case against a bad year in which volume, savings and timing all go wrong at once. Which analysis is that?",
           options: [
-            "It uses a higher discount rate to cover the risk in the case",
-            "It leaves out the investment and looks at the yearly savings",
-            "It looks at the applicant’s past instead of the case",
-            "It moves several assumptions together, like one bad year",
+            "A scenario analysis, which moves several assumptions together",
+            "A sensitivity analysis, which moves one assumption at a time",
+            "A post-investment review of earlier cases",
+            "A break-even analysis of the discount rate",
           ],
-          answer: "It moves several assumptions together, like one bad year",
+          answer: "A scenario analysis, which moves several assumptions together",
           why: "Sensitivity moves one assumption at a time; scenarios combine moves that tend to happen together.",
+        },
+        {
+          q: "Which of these buy information before the big spend? Select all that apply.",
+          kind: "all",
+          options: [
+            "Raising the hurdle rate across the board",
+            "A pilot cell",
+            "Approving the full plan at once",
+            "A lease instead of buying",
+            "A first phase of a larger plan",
+            "Resubmitting the case with a longer life",
+          ],
+          answers: [
+            "A pilot cell",
+            "A lease instead of buying",
+            "A first phase of a larger plan",
+          ],
+          why: "A pilot cell, a lease and a first phase let you learn before committing. A higher hurdle, approval at once or a longer life add no information.",
+        },
+        {
+          q: "Match each term to its meaning.",
+          kind: "match",
+          pairs: [
+            [
+              "Optimism bias",
+              "Estimating benefits too high and costs and time too low",
+            ],
+            [
+              "Reference class forecasting",
+              "Comparing with how similar past projects turned out",
+            ],
+            [
+              "Real option",
+              "The right to stop or expand later",
+            ],
+          ],
+          why: "Optimism bias is the habit, reference class forecasting is the cure, and a real option is the value of being able to decide later.",
+        },
+        {
+          q: "A board member asks: “What happens if we are wrong?” What does that question go after?",
+          options: [
+            "Whether the case clears the hurdle rate",
+            "Whether the team can be trusted",
+            "How the case holds up in a low case",
+            "Whether the hurdle rate will fall",
+          ],
+          answer: "How the case holds up in a low case",
+          why: "That question is about the downside: how the case holds up when assumptions fail, which a low case and the break-even saving show.",
         },
       ],
       situation: {

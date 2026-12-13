@@ -1814,37 +1814,117 @@ export default {
           why: "De hele prijs wordt in één keer betaald. Afschrijving verdeelt de kosten in de winst-en-verliesrekening over tien jaar, maar het geld is op dag één weg.",
         },
       ],
-      teach: [
-        "Winst en kasgeld zijn niet hetzelfde. De winst-en-verliesrekening (profit and loss account, P&L) laat omzet min kosten over een periode zien, zoals de boekhouding ze boekt. De kasstroom (cash flow) is het geld dat echt de bank in en uit gaat.\n\nHet verschil zit vooral in de timing. Een machine betaal je in één keer maar boek je over jaren als kosten; materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is.",
-        "Capex (capital expenditure), investeringsuitgaven, is geld dat je één keer uitgeeft aan bezittingen die jaren meegaan: machines, gebouwen, een robotcel. Het komt op de balans (balance sheet), het overzicht van wat het bedrijf bezit en schuldig is, en wordt daarna afgeschreven (depreciation): jaar voor jaar als kosten geboekt, over de levensduur.\n\nOpex (operating expenditure) zijn lopende kosten die meteen in de P&L komen: lonen, energie, onderhoud, huur, software-abonnementen. Capex gaat langs gates (zie de module Programma’s en governance).",
-        "Afschrijving is een kostenpost, geen kasgeld: het geld ging weg op de dag dat je betaalde. Een machine van €500.000 met 10 jaar levensduur en geen restwaarde kost €50.000 per jaar in de P&L, en €500.000 aan kasgeld in jaar nul.\n\nEen investeringscase telt dus kasgeld: de aankoop als je betaalt, daarna de jaarlijkse kasbesparingen. Afschrijving telt voor het kasgeld alleen via de belasting, omdat ze de belastbare winst verlaagt.",
-        "Verzonken kosten (sunk cost) zijn geld dat al is uitgegeven en dat geen besluit terugbrengt: de studie van vorig jaar, een machine van drie jaar geleden. Ze tellen niet mee in een besluit over de toekomst.\n\nHetzelfde geldt voor de boekwaarde (book value), wat een oude machine nog waard is in de boeken. Sloop geeft een eenmalig verlies op papier, maar er gaat geen geld uit; hooguit verlaagt dat verlies de belastbare winst. Wat telt is het kasgeld vanaf nu, en wat de oude machine nog opbrengt.",
-        "Wat je hoort: “het zit niet in het budget”, vaak met de bedoeling dat het capexbudget op is, terwijl een opex-route zoals leasen nog kan, of andersom. Vraag welk budget.\n\nValkuilen: de afschrijving van een machine die je niet meer gebruikt als besparing tellen; vinden dat al uitgegeven geld niet “weggegooid” mag worden. Scherpe vraag: “Gaat hier geld van de bank af, of is het een kostenpost in de P&L, en in welk jaar?”",
+      parts: [
+        {
+          id: "plvscash",
+          title: "Winst is niet kasgeld",
+          teach: [
+            "Winst en kasgeld zijn niet hetzelfde. De winst-en-verliesrekening (profit and loss account, P&L) laat omzet min kosten over een periode zien, zoals de boekhouding ze boekt. De kasstroom (cash flow) is het geld dat echt de bank in en uit gaat.\n\nHet verschil zit vooral in de timing. Een machine betaal je in één keer maar boek je over jaren als kosten; materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is.",
+          ],
+          why: [
+            "De boekhouding boekt een kost in de periode waar die kost bij hoort, terwijl de bank beweegt als er betaald wordt. De twee lopen op verschillende klokken, dus winst en kasgeld verschillen in timing.",
+          ],
+          simpler: [
+            "Denk aan de freelancer die in maart de factuur verstuurt en in mei betaald wordt. Het werk is geboekt als het klaar is, maar het geld komt later. De boeken en de bankrekening vertellen hetzelfde verhaal op andere momenten.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "capexopex",
+          title: "Capex en opex",
+          teach: [
+            "Capex (capital expenditure), investeringsuitgaven, is geld dat je één keer uitgeeft aan bezittingen die jaren meegaan: machines, gebouwen, een robotcel. Het komt op de balans (balance sheet), het overzicht van wat het bedrijf bezit en schuldig is, en wordt daarna afgeschreven (depreciation): jaar voor jaar als kosten geboekt, over de levensduur.\n\nOpex (operating expenditure) zijn lopende kosten die meteen in de P&L komen: lonen, energie, onderhoud, huur, software-abonnementen. Capex gaat langs gates, beslismomenten waarop een voorstel goedgekeurd moet zijn voordat er geld vrijkomt.",
+          ],
+          why: [
+            "Uitgaven aan dingen die blijven worden als kosten over de jaren verdeeld, terwijl lopende kosten meteen in de P&L komen. Daarom worden capex en opex op verschillende manieren behandeld.",
+          ],
+          simpler: [
+            "Denk aan de naaimachine en de klos garen. De machine betaal je meteen helemaal en gaat jaren mee, terwijl het garen opraakt en steeds weer vervangen wordt. De machine telt als bezit, het garen als lopende kosten.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "depr",
+          title: "Afschrijving is kosten, geen kasgeld",
+          teach: [
+            "Afschrijving is een kostenpost, geen kasgeld: het geld ging weg op de dag dat je betaalde. Een machine van €500.000 met 10 jaar levensduur en geen restwaarde kost €50.000 per jaar in de P&L, en €500.000 aan kasgeld in jaar nul.\n\nEen investeringscase telt dus kasgeld: de aankoop als je betaalt, daarna de jaarlijkse kasbesparingen. Afschrijving telt voor het kasgeld alleen via de belasting, omdat ze de belastbare winst verlaagt.",
+          ],
+          why: [
+            "Afschrijving verdeelt alleen een betaling die de bank al verlaten heeft, dus het is een kostenpost zonder nieuw geld. Een investeringscase volgt daarom het kasgeld, en afschrijving komt alleen via de belasting binnen.",
+          ],
+          simpler: [
+            "Denk aan wandelschoenen. Je betaalt de volle prijs op de dag dat je ze koopt, maar ze slijten langzaam over veel tochten. De kosten per tocht beschrijven de slijtage, terwijl het geld allang uit je portemonnee is.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "sunk",
+          title: "Verzonken kosten en boekwaarde",
+          teach: [
+            "Verzonken kosten (sunk cost) zijn geld dat al is uitgegeven en dat geen besluit terugbrengt: de studie van vorig jaar, een machine van drie jaar geleden. Ze tellen niet mee in een besluit over de toekomst.\n\nHetzelfde geldt voor de boekwaarde (book value), wat een oude machine nog waard is in de boeken. Sloop geeft een eenmalig verlies op papier, maar er gaat geen geld uit; hooguit verlaagt dat verlies de belastbare winst. Wat telt is het kasgeld vanaf nu, en wat de oude machine nog opbrengt.",
+          ],
+          why: [
+            "Al uitgegeven geld is hetzelfde wat je nu ook besluit, dus het kan de keuze niet doen kantelen. Alleen het kasgeld vanaf nu verschilt tussen de opties.",
+          ],
+          simpler: [
+            "Denk aan de roman die je hebt gekocht maar niet leuk vindt. Het geld is weg, of je nu doorleest of niet. Beter bepaal je of de komende avonden het waard zijn.",
+          ],
+          ask: [
+            "r3",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: welk budget",
+          teach: [
+            "Wat je hoort: “het zit niet in het budget”, vaak met de bedoeling dat het capexbudget op is, terwijl een opex-route zoals leasen nog kan, of andersom. Vraag welk budget.\n\nValkuilen: de afschrijving van een machine die je niet meer gebruikt als besparing tellen; vinden dat al uitgegeven geld niet “weggegooid” mag worden. Scherpe vraag: “Gaat hier geld van de bank af, of is het een kostenpost in de P&L, en in welk jaar?”",
+          ],
+          why: [
+            "Een budgetlabel bepaalt of geld mag worden uitgegeven, wat het project ook waard is. Vragen welk budget voorkomt dat de discussie op de verkeerde plek wordt gevoerd.",
+          ],
+          simpler: [
+            "Denk aan de enveloppen met contant geld voor het huishoudbudget. Als de envelop voor eten leeg is zegt men dat er geen budget meer is, terwijl de envelop voor reparaties nog geld kan bevatten. De goede vraag is uit welke envelop het geld komt.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een voedingsfabriek vervangt een oude persluchtcompressor door een zuinige: €120.000, levensduur 10 jaar, geen restwaarde. De nieuwe bespaart €30.000 per jaar aan stroom.\n\nP&L, elk jaar: €30.000 lagere energiekosten en €12.000 afschrijving, dus de winst stijgt met €18.000 per jaar.\n\nKasgeld: −€120.000 in jaar nul, daarna +€30.000 per jaar. Na vier jaar is het geld terug.\n\nOver de hele 10 jaar komen beide op dezelfde €180.000 uit. Alleen de timing verschilt: het geld gaat eerst weg en komt in vier jaar terug, terwijl de winst vanaf jaar één gelijkmatig stijgt. De resterende boekwaarde van de oude compressor is verzonken kosten: die verandert het besluit niet.",
+          },
+          ask: [
+            "r4",
+            "r6",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een voedingsfabriek vervangt een oude persluchtcompressor door een zuinige: €120.000, levensduur 10 jaar, geen restwaarde. Hij bespaart €30.000 per jaar aan stroom.\n\nP&L, elk jaar: €30.000 lagere energiekosten en €12.000 afschrijving (120.000 / 10), dus de winst stijgt met €18.000 per jaar.\n\nKasgeld: −€120.000 in jaar nul, daarna +€30.000 per jaar. Na vier jaar is het geld terug (4 × 30.000 = 120.000).\n\nOver de hele 10 jaar komen beide op dezelfde €180.000 uit (10 × 30.000 − 120.000 = 10 × 18.000). Alleen de timing verschilt: het geld gaat eerst weg en komt in vier jaar terug, terwijl de winst vanaf jaar één gelijkmatig stijgt. De resterende boekwaarde van de oude compressor is verzonken kosten: die verandert het besluit niet.",
-      },
       said: "Wat een controller zegt: “Afschrijving is geen geld dat de deur uit gaat. Laat me het kasgeld zien, jaar voor jaar, en wanneer het begint.”",
       recall: [
         {
-          q: "Een compressor van €80.000 met 10 jaar levensduur en geen restwaarde bespaart €20.000 per jaar aan kasgeld. De controller zegt dat hij de winst vóór belasting per jaar met minder dan €20.000 verhoogt. Waarom?",
+          q: "Een nieuwe machine wordt in tien jaar afgeschreven. Hoe ga je in de investeringscase met die afschrijving om?",
           options: [
-            "De besparing telt als winst zodra de machine is afbetaald",
-            "Kasbesparingen worden winst na belasting, en die neemt een groot deel",
-            "Afschrijving telt als kost tegen de besparing, terwijl er geen geld meer uitgaat",
-            "De besparing wordt één keer geboekt, aan het begin, niet in de latere jaren",
+            "Als geld dat jaarlijks uitgaat gedurende de levensduur van de machine",
+            "Als een besparing die de machine oplevert, naast de bespaarde energie",
+            "Als de prijs van de machine verspreid, met kasgeld in de latere jaren",
+            "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
           ],
-          answer: "Afschrijving telt als kost tegen de besparing, terwijl er geen geld meer uitgaat",
-          why: "De €80.000 is in jaar nul betaald. De boekhouding spreidt dat als €8.000 afschrijving per jaar, dus de winst stijgt met €20.000 − €8.000 = €12.000, terwijl het kaseffect €20.000 per jaar is.",
+          answer: "Niet als kasgeld: het telt alleen mee via de belasting die het verlaagt",
+          why: "Afschrijving is een kostenpost, geen kasgeld; het geld ging weg toen je betaalde. Het raakt de kasgeldcase alleen via de belasting die het verlaagt.",
         },
         {
-          q: "Dezelfde compressor: €80.000 betaald in jaar nul, daarna €20.000 kasbesparing per jaar, 10 jaar lang. Wat is het totale netto kaseffect over de levensduur, zonder disconteren, in euro?",
-          number: 120000,
-          tolerance: 10,
-          unit: "€",
-          hint: "Tel de jaarlijkse besparingen over de levensduur op, en trek de aankoopprijs er één keer af.",
-          why: "10 × €20.000 = €200.000; €200.000 − €80.000 = €120.000, hetzelfde totaal als tien jaar extra winst.",
+          q: "Een fabriek koopt in maart materiaal voor een product dat ze in juni verkoopt. Wat gebeurt er in maart?",
+          options: [
+            "Er gaat in maart geld uit, maar de kosten verschijnen pas in de P&L als het product verkocht is",
+            "De materiaalkosten worden in de P&L geboekt en het geld gaat in dezelfde maand uit",
+            "De kosten worden in maart geboekt, en het geld gaat uit als het product verkocht is",
+            "Noch de kosten noch het geld verschijnt voordat het product is geleverd",
+          ],
+          answer: "Er gaat in maart geld uit, maar de kosten verschijnen pas in de P&L als het product verkocht is",
+          why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden.",
         },
         {
           q: "Welke hiervan is capex?",
@@ -1867,6 +1947,55 @@ export default {
           ],
           answer: "Helemaal niet: het is uitgegeven, wat je nu ook besluit",
           why: "Het zijn verzonken kosten: geen besluit brengt ze terug, dus alleen het toekomstige kasgeld telt.",
+        },
+        {
+          q: "Welke van deze zijn valkuilen in een investeringsgesprek? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Vragen of het geld is dat de bank verlaat of een kostenpost in de P&L",
+            "De afschrijving van een machine die je niet meer gebruikt als besparing tellen",
+            "Vinden dat uitgegeven geld niet “weggegooid” mag worden",
+            "Kijken wat de oude machine nog zou kunnen opbrengen",
+            "Een sloopverlies op papier zien als geld dat uitgaat",
+            "“Zit niet in het budget” accepteren zonder te vragen welk budget",
+          ],
+          answers: [
+            "De afschrijving van een machine die je niet meer gebruikt als besparing tellen",
+            "Vinden dat uitgegeven geld niet “weggegooid” mag worden",
+            "Een sloopverlies op papier zien als geld dat uitgaat",
+            "“Zit niet in het budget” accepteren zonder te vragen welk budget",
+          ],
+          why: "De eerste en vierde optie zijn goede gewoontes. De andere halen kosten en kasgeld door elkaar, of laten uitgegeven geld meewegen in de keuze.",
+        },
+        {
+          q: "Koppel elk onderdeel aan hoe het meetelt in het investeringsbesluit.",
+          kind: "match",
+          pairs: [
+            [
+              "Een machine die bij levering wordt betaald",
+              "Het geld gaat meteen van de bank af",
+            ],
+            [
+              "Afschrijving van die machine",
+              "Een jaarlijkse kostenpost in de P&L, zonder nieuw geld",
+            ],
+            [
+              "Een studie die vorig jaar is betaald",
+              "Verzonken kosten, geen onderdeel van het besluit",
+            ],
+          ],
+          why: "Kasgeld beweegt als je betaalt, afschrijving verdeelt een betaling over jaren, en uitgegeven geld komt niet terug.",
+        },
+        {
+          q: "Het capexbudget is op, en een leverancier biedt aan de machine te leasen voor een jaarlijkse vergoeding. Wat verandert de lease?",
+          options: [
+            "Niets: de machine wordt nog uit het capexbudget betaald",
+            "De machine verdwijnt van de balans en de kasgeldkosten verdwijnen",
+            "De vergoeding is een lopende kost, dus het gebruikt het opexbudget",
+            "De vergoeding telt als capex, want de machine gaat jaren mee",
+          ],
+          answer: "De vergoeding is een lopende kost, dus het gebruikt het opexbudget",
+          why: "Een jaarlijkse vergoeding is een lopende kost en komt dus uit het opexbudget; het geld moet nog steeds door besparingen worden verdiend, alleen het budgetlabel verschilt.",
         },
       ],
       situation: {
@@ -1913,28 +2042,104 @@ export default {
       title: "Terugverdientijd, NCW en de investeringscase",
       pre: [
         {
-          q: "Een investering van €100.000 bespaart elk jaar €25.000 aan kasgeld. Wat is de eenvoudige terugverdientijd?",
+          q: "Twee projecten verdienen zich allebei in drie jaar terug. Project A blijft tien jaar besparen, project B stopt met besparen na die drie jaar. Wat zegt de terugverdientijd over dit verschil?",
           options: [
-            "2,5 jaar",
-            "25 jaar",
-            "0,25 jaar",
-            "4 jaar",
+            "Dat project A beter is, omdat het langer blijft besparen",
+            "Niets daarover: de terugverdientijd negeert wat daarna gebeurt",
+            "Dat project B beter is, omdat het daarna minder risico draagt",
+            "Dat de twee over hun hele leven hetzelfde totaal opleveren",
           ],
-          answer: "4 jaar",
-          why: "€100.000 / €25.000 per jaar = 4 jaar.",
+          answer: "Niets daarover: de terugverdientijd negeert wat daarna gebeurt",
+          why: "De terugverdientijd telt alleen de jaren tot het geld terug is. Wat daarna gebeurt, waar de twee projecten verschillen, komt niet in het getal.",
         },
       ],
-      teach: [
-        "Terugverdientijd = investering / jaarlijkse kasbesparing.\n\nSimpel en veel gebruikt: veel fabrieken willen dat verbeterprojecten zich binnen ruwweg 2 tot 3 jaar terugverdienen. Het negeert wat er na de terugverdientijd gebeurt en wanneer het geld binnenkomt, dus het bevoordeelt snelle winst boven bezittingen die lang meegaan.",
-        "De netto contante waarde (NCW, NPV) rekent elke toekomstige kasstroom terug naar vandaag met een discontovoet r, het vereiste rendement van het bedrijf (vaak ergens tussen 6 en 12% per jaar), en trekt de investering eraf. €1 in jaar n is vandaag 1 / (1 + r) tot de macht n waard. Een NCW boven nul betekent dat het project meer oplevert dan het vereiste rendement.\n\nDe interne rentevoet (IRR) is het percentage waarbij de NCW precies nul is.",
-        "Tel kasgeld, geen boekhoudkosten (zie Kasgeld, winst en capex). Een besparing telt alleen als er echt minder geld uitgaat of meer binnenkomt: minder uitzendkrachten, minder overwerk, minder materiaal of energie, extra omzet. “We maken een halve fte vrij” bespaart niks, tenzij iemand vertrekt, een vacature vult of stopt met overwerken.\n\nTel ook nieuwe kosten mee: onderhoud, softwarelicenties, training, energie van de nieuwe installatie.",
-        "Vragen die een case toetsen: waar komt elke besparing in de boeken terecht? Op welk volume is hij gebaseerd? Wat als de besparing op 70% uitkomt, of een half jaar later? Wat is de levensduur, en is er een restwaarde?\n\nEen gevoeligheidsanalyse, een tabelletje dat de case doorrekent als de twee of drie grootste aannames veranderen, zegt meer dan één precieze NCW.",
-        "Wat je ziet: een investeringsaanvraag (capex request), een verzoek om eenmalig geld voor een installatie, met bovenaan een slide met de terugverdientijd. Valkuilen: vrijgespeelde uren als kasgeld tellen, geen aanloop, het volume van het beste jaar, nieuwe lopende kosten vergeten.\n\nDeskundigen verschillen: financiën rekent liever met NCW; terugverdientijd is grof maar robuust als prognoses wankel zijn; de IRR kan misleiden als projecten sterk verschillen in omvang of timing. Scherpe vraag: “Welke regel, als die op de helft uitkomt, maakt deze case kapot?”",
+      parts: [
+        {
+          id: "payback",
+          title: "Terugverdientijd en de blinde vlek",
+          teach: [
+            "Terugverdientijd = investering / jaarlijkse kasbesparing.\n\nSimpel en veel gebruikt: fabrieken willen vaak dat verbeterprojecten zich binnen ruwweg 2 tot 3 jaar terugverdienen. Het negeert wat er na de terugverdientijd gebeurt en wanneer het geld binnenkomt, dus het bevoordeelt snelle winst boven bezittingen die lang meegaan.",
+          ],
+          why: [
+            "Terugverdientijd deelt de investering door de jaarlijkse besparing, dus het zegt alleen hoe snel het geld terugkomt. Wat daarna komt wordt genegeerd, dus snelle winst wint het van bezittingen die lang meegaan.",
+          ],
+          simpler: [
+            "Denk aan het kopen van de grasmaaier in plaats van het inhuren van de tuinman. De maaier betaalt zich terug zodra het niet betaalde geld aan de tuinman de prijs heeft ingehaald. Wat daarna gebeurt, zegt die maat niet.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "npv",
+          title: "Netto contante waarde en IRR",
+          teach: [
+            "De netto contante waarde (NCW, NPV) rekent elke toekomstige kasstroom terug naar vandaag met een discontovoet r, het vereiste rendement van het bedrijf (vaak ergens tussen 6 en 12% per jaar), en trekt de investering eraf. Geld dat over twee jaar binnenkomt is bij 10% vandaag zo’n 83% van de nominale waarde waard. Een NCW boven nul betekent dat het project meer oplevert dan het vereiste rendement.\n\nDe interne rentevoet (IRR) is het percentage waarbij de NCW precies nul is.",
+          ],
+          why: [
+            "Geld later is minder waard dan geld nu, omdat geld nu rendement kan opleveren. Disconteren tegen het vereiste rendement maakt kasgeld uit verschillende jaren vergelijkbaar.",
+          ],
+          simpler: [
+            "Denk aan de spaarrekening die rente geeft. Geld dat je volgend jaar krijgt is minder waard dan geld in je hand nu, omdat het geld in je hand al rente kan opleveren. Disconteren maakt van toekomstig geld het geld van vandaag.",
+          ],
+          ask: [
+            "r1",
+            "r3",
+          ],
+        },
+        {
+          id: "cash",
+          title: "Tel kasgeld, geen boekhoudkosten",
+          teach: [
+            "Tel kasgeld, geen boekhoudkosten: afschrijving verdeelt alleen een betaling die al gedaan is. Een besparing telt alleen als er echt minder geld uitgaat of meer binnenkomt: minder uitzendkrachten, minder overwerk, minder materiaal of energie, extra omzet. “We maken een halve fte vrij” bespaart niks, tenzij iemand vertrekt, een vacature vult of stopt met overwerken.\n\nTel ook nieuwe kosten mee: onderhoud, softwarelicenties, training, energie van de nieuwe installatie.",
+          ],
+          why: [
+            "Een besparing is pas echt als er minder geld uitgaat of nieuw geld binnenkomt. Vrijgespeelde tijd waarvoor niemand minder wordt betaald, verandert niets bij de bank.",
+          ],
+          simpler: [
+            "Denk aan de vaatwasser die thuis wat minuten bespaart. Niemand betaalt je voor die minuten, dus de rekeningen thuis blijven gelijk. Besparing bestaat pas als de rekeningen echt kleiner worden.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "test",
+          title: "Testvragen en gevoeligheid",
+          teach: [
+            "Vragen die een case toetsen: waar komt elke besparing in de boeken terecht? Op welk volume is die gebaseerd? Wat als de besparing op 70% uitkomt, of een half jaar later? Wat is de levensduur, en is er een restwaarde?\n\nEen gevoeligheidsanalyse, een tabelletje dat de case doorrekent als de twee of drie grootste aannames veranderen, zegt meer dan één precieze NCW.",
+          ],
+          why: [
+            "Een case rust op enkele onzekere aannames. Doorrekenen met die aannames veranderd laat zien welke de uitkomst bepalen.",
+          ],
+          simpler: [
+            "Denk aan de weersverwachting voor de picknick. Je vertrouwt niet op de zonnigste voorspelling; je kijkt wat er gebeurt bij regen, of als gasten later komen. Zo’n tabelletje met uitkomsten zegt meer dan de zekerste voorspelling.",
+          ],
+          ask: [
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: de terugverdienslide",
+          teach: [
+            "Wat je ziet: een investeringsaanvraag (capex request), een verzoek om eenmalig geld voor een installatie, met bovenaan een slide met de terugverdientijd. Valkuilen: vrijgespeelde uren als kasgeld tellen, geen aanloop, het volume van het beste jaar, nieuwe lopende kosten vergeten.\n\nDeskundigen verschillen: financiën rekent liever met NCW; terugverdientijd is grof maar robuust als prognoses wankel zijn; de IRR kan misleiden als projecten sterk verschillen in omvang of timing. Scherpe vraag: “Welke regel, als die op de helft uitkomt, maakt deze case kapot?”",
+          ],
+          why: [
+            "Optimistische aanvragen laten kosten en aanloop weg, dus enkele directe vragen leggen de zwakste regel bloot voordat het geld is uitgegeven.",
+          ],
+          simpler: [
+            "Denk aan de lening bij de bank met het ondernemingsplan dat op het beste seizoen ooit is gebouwd. De bankier vraagt wat er in het gewone seizoen gebeurt en welke kosten ontbreken. Dezelfde eerlijke vragen beschermen de investeringsaanvraag.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een camera-inspectiesysteem kost €240.000 inclusief installatie. De case claimt dat het 2 visuele inspecteurs per ploeg vervangt op 2 ploegen: 4 mensen à €55.000 = €220.000 per jaar, min €20.000 per jaar voor onderhoud en software, dus een terugverdientijd van 1,2 jaar. Levensduur 8 jaar, vereist rendement 8%.\n\nToets eerst de besparing. Vertrekken die vier mensen echt of vullen ze vacatures, of worden ze “herplaatst” en blijven ze op de loonlijst?\n\nAls er maar twee weggaan, is de besparing €90.000 per jaar na onderhoud en software: terugverdientijd 2,7 jaar. Bij 8% over 8 jaar is dat vandaag zo’n €517.000 waard, tegen €240.000 betaald, dus de NCW is zo’n €277.000: nog steeds duidelijk positief.\n\nTel de aanloop mee: camerasystemen vangen in de eerste maanden zelden elk defecttype, dus inspecteurs blijven langer. Presenteer de case op beide niveaus, zodat het besluit niet aan één optimistische regel hangt.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een camera-inspectiesysteem kost €240.000 inclusief installatie. De case claimt dat het 2 visuele inspecteurs per ploeg vervangt op 2 ploegen: 4 mensen à €55.000 = €220.000 per jaar, min €20.000 per jaar voor onderhoud en software, dus een terugverdientijd van 1,2 jaar. Levensduur 8 jaar, vereist rendement 8%.\n\nToets eerst de besparing. Vertrekken die vier mensen echt of vullen ze vacatures, of worden ze “herplaatst” en blijven ze op de loonlijst?\n\nAls er maar twee weggaan, is de besparing €110.000 − €20.000 = €90.000 per jaar: terugverdientijd 2,7 jaar. NCW bij 8% over 8 jaar: de annuïteitsfactor, de som van de acht jaarlijkse disconteringsfactoren 1 / 1,08 tot de macht n, is 5,747, dus €90.000 × 5,747 − €240.000 = zo’n €277.000: nog steeds duidelijk positief.\n\nTel de aanloop mee: camerasystemen vangen in de eerste maanden zelden elk defecttype, dus inspecteurs blijven langer. Presenteer de case op beide niveaus, zodat het besluit niet aan één optimistische regel hangt.",
-      },
       said: "Wat engineers zeggen: “Hij verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
       recall: [
         {
@@ -1946,17 +2151,20 @@ export default {
           why: "€150.000 / €50.000 per jaar = 3 jaar.",
         },
         {
-          q: "Je ontvangt over twee jaar €10.000. Het vereiste rendement is 10% per jaar. Wat is dat vandaag waard, in euro?",
-          number: 8264,
-          tolerance: 10,
-          unit: "€",
-          hint: "Deel door 1,10 voor elk jaar dat je moet wachten.",
-          why: "€10.000 / 1,10² = €10.000 / 1,21 = €8.264.",
+          q: "Je ontvangt over twee jaar €10.000. Het vereiste rendement is 10% per jaar. Wat is dat vandaag waard?",
+          options: [
+            "Zo’n €8.000, want 10% per jaar wordt gewoon twee keer afgetrokken",
+            "Zo’n €9.000, want het vereiste rendement wordt één keer afgetrokken voor de hele wachttijd",
+            "Zo’n €8.300, want het bedrag wordt gedeeld door 1,10 voor de jaren van wachten",
+            "Zo’n €12.100, want het groeit 10% per jaar terwijl je wacht",
+          ],
+          answer: "Zo’n €8.300, want het bedrag wordt gedeeld door 1,10 voor de jaren van wachten",
+          why: "Disconteren deelt door 1,10 voor de jaren van wachten: €10.000 over twee jaar is vandaag zo’n €8.264 waard. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
         },
         {
           q: "Een case claimt “een halve fte vrijgespeeld per ploeg”. Wanneer is dat een echte kasbesparing?",
           options: [
-            "Altijd: vrijgespeelde tijd is zijn uurtarief in geld waard",
+            "Altijd: vrijgespeelde tijd is het uurtarief in geld waard",
             "Alleen als betaalde uren dalen: iemand vertrekt of overwerk stopt",
             "Alleen als het iemand in productie is, niet iemand met een kantoorbaan",
             "Pas als het project door de directie is goedgekeurd",
@@ -1967,13 +2175,51 @@ export default {
         {
           q: "Een project heeft een positieve NCW bij het vereiste rendement van het bedrijf van 8%. Wat zegt dat?",
           options: [
-            "De terugverdientijd is korter dan 8 jaar, dus hij is goedgekeurd",
+            "De terugverdientijd is korter dan 8 jaar, dus het is goedgekeurd",
             "Het project levert meer op dan het vereiste rendement van 8%",
             "Het project is bij dat rendement risicovrij",
             "De besparingen beginnen in jaar één en duren acht jaar",
           ],
           answer: "Het project levert meer op dan het vereiste rendement van 8%",
           why: "Een positieve NCW bij 8% betekent dat de contante kasstromen bij dat percentage groter zijn dan de investering.",
+        },
+        {
+          q: "Welke van deze zijn valkuilen in een investeringsaanvraag? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Vrijgespeelde uren als kasbesparing tellen",
+            "Onderhoud en licenties van de nieuwe installatie opnemen",
+            "Het volume van het beste jaar voor de hele levensduur gebruiken",
+            "Meteen starten op volle besparing, zonder aanloop",
+            "Een gevoeligheidstabel naast de NCW laten zien",
+            "Nieuwe lopende kosten uit de case laten",
+          ],
+          answers: [
+            "Vrijgespeelde uren als kasbesparing tellen",
+            "Het volume van het beste jaar voor de hele levensduur gebruiken",
+            "Meteen starten op volle besparing, zonder aanloop",
+            "Nieuwe lopende kosten uit de case laten",
+          ],
+          why: "Vrijgespeelde uren als kasgeld, het volume van het beste jaar, geen aanloop en ontbrekende lopende kosten maken de case mooier. Lopende kosten opnemen en een gevoeligheidstabel tonen maken de case eerlijk.",
+        },
+        {
+          q: "Koppel elke maat aan wat die maat doet.",
+          kind: "match",
+          pairs: [
+            [
+              "Terugverdientijd",
+              "Investering gedeeld door de jaarlijkse besparing; negeert wat daarna komt",
+            ],
+            [
+              "NCW",
+              "Toekomstig kasgeld teruggebracht naar vandaag, min de investering",
+            ],
+            [
+              "IRR",
+              "Het percentage waarbij de NCW nul is",
+            ],
+          ],
+          why: "Terugverdientijd meet snelheid, NCW meet waarde bij het vereiste rendement, en IRR is het percentage waarbij die waarde nul is.",
         },
       ],
       situation: {
@@ -2031,45 +2277,112 @@ export default {
           why: "Bij de IRR is de NCW nul; bij een lager percentage, zoals 10%, zijn dezelfde kasstromen vandaag meer waard, dus is de NCW positief.",
         },
       ],
-      teach: [
-        "De capexles gaf het idee van de NCW; hier zie je hoe je hem uitrekent. Bij gelijke jaarlijkse besparingen vermenigvuldig je de besparing met de annuïteitsfactor (annuity factor): de som van de disconteringsfactoren over de levensduur. Bij 8% is die 3,993 voor 5 jaar en 5,747 voor 8 jaar.\n\nBij ongelijke kasstromen disconteer je elk jaar apart: een aanloopjaar op de helft, een restwaarde aan het eind. Een spreadsheet doet het met NHW(), maar check dat de investering in jaar nul niet ook wordt gedisconteerd.",
-        "De IRR is het percentage waarbij de NCW precies nul is; een spreadsheet vindt hem met IR(). Neem aan als de IRR boven het drempelrendement (hurdle rate) ligt, het minimale rendement dat het bedrijf vraagt.\n\nHet drempelrendement begint bij de WACC, de gewogen gemiddelde vermogenskostenvoet: wat geldschieters en aandeelhouders samen verwachten. Veel bedrijven tellen er een marge voor risico en optimisme bij, dus drempels van 10 tot 15% zijn gewoon, ook als de WACC lager is. Vraag financiën om het getal.",
-        "De IRR misleidt als je kiest tussen projecten die elkaar uitsluiten. Een klein project met 40% IRR kan minder waarde toevoegen dan een groot met 20%. Is het geld er, neem dan de hoogste NCW.\n\nDe IRR loopt ook vast als kasstromen meer dan één keer van teken wisselen, zoals bij een grote revisie halverwege: dan kunnen er twee IRR’s zijn. Standaard financieringsboeken, zoals die van Brealey, Myers en Allen, waarschuwen voor allebei.",
-        "Wat er in de kasstromen hoort: de investering inclusief installatie, training en aanloopverliezen; extra voorraad of reservedelen die je moet aanhouden; de restwaarde aan het eind; en belasting, want afschrijving verlaagt de belastbare winst, een belastingschild (tax shield): afschrijving × belastingtarief, zoals €50.000 × 25,8% (het hoogste Vpb-tarief) = €12.900 per jaar.\n\nWat eruit blijft: verzonken kosten, toegerekende overhead en rente. Het machine-uurtarief rekende calculatorische rente; in een NCW zit de prijs van geld al in de discontovoet, dus rente erbij tellen telt hem dubbel.",
-        "Wat je ziet: een sjabloon van financiën met vaste regels, ingevuld door engineering. Valkuilen: rente dubbel geteld, de volle besparing vanaf maand één, een restwaarde die niemand heeft gecheckt, reële besparingen gedisconteerd met een nominaal percentage inclusief inflatie.\n\nDeskundigen verschillen over drempels ver boven de WACC: ze beschermen tegen optimisme maar doden projecten die lang meegaan. Een enquête onder CFO’s (Graham en Harvey, 2001) vond dat de meesten NCW en IRR gebruiken, en ook nog steeds terugverdientijd. Scherpe vraag: “Welk percentage gebruikt financiën, en zit de rente er al in?”",
+      parts: [
+        {
+          id: "discount",
+          title: "Disconteren bij gelijke en ongelijke besparingen",
+          teach: [
+            "De NCW (netto contante waarde) brengt toekomstig kasgeld terug naar vandaag tegen het vereiste rendement. Bij gelijke jaarlijkse besparingen vermenigvuldig je de besparing met de annuïteitsfactor (annuity factor): de som van de disconteringsfactoren over de levensduur. Bij 8% is die 3,993 voor 5 jaar en 5,747 voor 8 jaar.\n\nBij ongelijke kasstromen disconteer je elk jaar apart: een aanloopjaar op de helft, een restwaarde aan het eind. Een spreadsheet doet het met NHW(), maar check dat de investering in jaar nul niet ook wordt gedisconteerd.",
+          ],
+          why: [
+            "Gelijke jaarlijkse besparingen kun je in één stap optellen met een factor uit een tabel. Ongelijke stromen moet je jaar voor jaar disconteren, omdat elk jaar zijn eigen wachttijd heeft.",
+          ],
+          simpler: [
+            "Denk aan de loterijprijs die in jaarlijkse termijnen wordt uitgekeerd. Elke prijs die over vele jaren wordt betaald is vandaag minder waard dan hetzelfde bedrag dat direct wordt uitgekeerd, en met de tabel of rekenmachine zet je de reeks om in het bedrag van vandaag.",
+          ],
+          ask: [
+            "r0",
+            "r1",
+          ],
+        },
+        {
+          id: "irr",
+          title: "IRR, drempelrendement en kiezen",
+          teach: [
+            "De IRR is het percentage waarbij de NCW precies nul is; een spreadsheet vindt dat met IR(). Neem aan als de IRR boven het drempelrendement (hurdle rate) ligt, het minimale rendement dat het bedrijf vraagt.\n\nHet drempelrendement begint bij de WACC, de gewogen gemiddelde vermogenskostenvoet: wat geldschieters en aandeelhouders samen verwachten. Veel bedrijven tellen er een marge voor risico en optimisme bij, dus drempels van 10 tot 15% zijn gewoon, ook als de WACC lager is. Vraag financiën om het getal.",
+            "De IRR misleidt als je kiest tussen projecten die elkaar uitsluiten. Een klein project met 40% IRR kan minder waarde toevoegen dan een groot met 20%. Is het geld er, neem dan de hoogste NCW.\n\nDe IRR loopt ook vast als kasstromen meer dan één keer van teken wisselen, zoals bij een grote revisie halverwege: dan kunnen er twee IRR’s zijn. Standaard financieringsboeken, zoals die van Brealey, Myers en Allen, waarschuwen voor allebei.",
+          ],
+          why: [
+            "Een project wordt aangenomen als het meer oplevert dan het minimale rendement, het drempelrendement. Dat minimum begint bij wat kapitaal kost en wordt verhoogd voor risico en optimisme.",
+            "De IRR is een percentage en negeert omvang, dus een klein project kan een groot verslaan op percentage en toch minder euro’s waarde toevoegen.",
+          ],
+          simpler: [
+            "Denk aan het slaagcijfer voor het examen. Dat cijfer ligt boven de kale ondergrens aan kennis, om ruimte te laten voor de slechte dag. Het drempelrendement is het slaagcijfer voor projecten.",
+            "Denk aan de zakgeldbaan en de zomerbaan. De zakgeldbaan betaalt het beste per uur, maar de zomerbaan laat je aan het eind met veel meer geld achter.",
+          ],
+          ask: [
+            "r2",
+            "r5",
+          ],
+        },
+        {
+          id: "flows",
+          title: "Wat in de kasstromen hoort",
+          teach: [
+            "Wat er in de kasstromen hoort: de investering inclusief installatie, training en aanloopverliezen; extra voorraad of reservedelen die je moet aanhouden; de restwaarde aan het eind; en belasting, want afschrijving verlaagt de belastbare winst, een belastingschild (tax shield): afschrijving × belastingtarief. Bij een tarief van 25% scheelt €50.000 afschrijving €12.500 belasting per jaar.\n\nWat eruit blijft: verzonken kosten, toegerekende overhead en rente. Het machine-uurtarief rekende calculatorische rente; in een NCW zit de prijs van geld al in de discontovoet, dus rente erbij tellen telt die dubbel.",
+          ],
+          why: [
+            "Alleen kasgeld dat door het besluit ontstaat hoort in de kasstromen. Verzonken kosten en toegerekende overhead veranderen niet met het besluit, en rente zit al in de discontovoet.",
+          ],
+          simpler: [
+            "Denk aan het uitzoeken van de kledingkast in stapels om te houden en stapels om weg te geven. Alleen wat je echt gaat gebruiken gaat mee naar de nieuwe plek; de oude bonnetjes en het pluis blijven buiten.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: het sjabloon",
+          teach: [
+            "Wat je ziet: een sjabloon van financiën met vaste regels, ingevuld door engineering. Valkuilen: rente dubbel geteld, de volle besparing vanaf maand één, een restwaarde die niemand heeft gecheckt, reële besparingen gedisconteerd met een nominaal percentage inclusief inflatie.\n\nDeskundigen verschillen over drempels ver boven de WACC: ze beschermen tegen optimisme maar doden projecten die lang meegaan. Een enquête onder CFO’s (Graham en Harvey, 2001) vond dat de meesten NCW en IRR gebruiken, en ook nog steeds terugverdientijd. Scherpe vraag: “Welk percentage gebruikt financiën, en zit de rente er al in?”",
+          ],
+          why: [
+            "Sjablonen met vaste regels nodigen uit om elke regel in te vullen, of die nu past of niet. Dubbel getelde rente en te vroeg beginnende besparingen komen vaak voor, dus vraag wat het percentage al bevat.",
+          ],
+          simpler: [
+            "Denk aan het belastingformulier met vaste regels. Mensen vullen elke regel in, ook als die niet past, en hetzelfde bedrag glipt op verschillende plekken binnen. Vraag wat die regel al bevat.",
+          ],
+          example: {
+            kind: "faded",
+            text: "De lascel is de bottleneck bij een aanhangwagenbouwer. Optie A: een tweede lasmal plus een SMED-workshop voor snellere omstellingen, €60.000, besparing €30.000 per jaar gedurende 5 jaar. Optie B: een nieuwe robotlascel, €400.000, besparing €110.000 per jaar gedurende 8 jaar. De fabriek heeft ruimte en mensen voor maar één van de twee. Financiën rekent met 8%; annuïteitsfactoren 3,993 (5 jaar) en 5,747 (8 jaar). IRR’s: A zo’n 41%, B zo’n 22%.",
+            ask: "Vergelijk de NCW’s van beide opties. Wat adviseer je, en wat check je eerst?",
+            reveal: "De NCW van A is zo’n €59.800 en die van B zo’n €232.200.\n\nA heeft de hoogste IRR, maar B voegt ongeveer vier keer zoveel waarde toe: sluiten ze elkaar echt uit, dan wint B op NCW. De case van B rust op een grotere, langere besparing, dus toets die eerst: houdt €110.000 per jaar stand bij het volume dat de aanhangwagenmarkt brengt, en hoe lang duurt de aanloop?\n\nKan B later volgen, dan is A nog steeds een snelle eerste stap: goedkoop, snel, en het laat zien of de bottleneck de verkoop echt begrenst.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "De lascel is de bottleneck bij een aanhangwagenbouwer. Optie A: een tweede lasmal plus een SMED-workshop voor snellere omstellingen, €60.000, besparing €30.000 per jaar gedurende 5 jaar. Optie B: een nieuwe robotlascel, €400.000, besparing €110.000 per jaar gedurende 8 jaar. De fabriek heeft ruimte en mensen voor maar één van de twee. Financiën rekent met 8%; annuïteitsfactoren 3,993 (5 jaar) en 5,747 (8 jaar). IRR’s: A zo’n 41%, B zo’n 22%.",
-        ask: "Reken beide NCW’s uit. Wat adviseer je, en wat check je eerst?",
-        reveal: "A: 30.000 × 3,993 − 60.000 = zo’n €59.800. B: 110.000 × 5,747 − 400.000 = zo’n €232.200.\n\nA heeft de hoogste IRR, maar B voegt ongeveer vier keer zoveel waarde toe: sluiten ze elkaar echt uit, dan wint B op NCW. De case van B rust op een grotere, langere besparing, dus toets die eerst: houdt €110.000 per jaar stand bij het volume dat de aanhangwagenmarkt brengt, en hoe lang duurt de aanloop?\n\nKan B later volgen, dan is A nog steeds een snelle eerste stap: goedkoop, snel, en het laat zien of de bottleneck de verkoop echt begrenst.",
-      },
       said: "Wat engineers zeggen: “Eenenveertig procent staat mooi op een slide, maar de robotcel voegt vier keer zoveel waarde toe. Kies op NCW, en toets dan de besparing van de robot keihard.”",
       recall: [
         {
-          q: "Een project kost €150.000 en bespaart €50.000 per jaar gedurende 5 jaar. De discontovoet is 8%; de annuïteitsfactor voor 5 jaar is 3,993. Wat is de NCW, in euro?",
-          number: 49650,
-          tolerance: 50,
-          unit: "€",
-          hint: "Vermenigvuldig de jaarlijkse besparing met de annuïteitsfactor en trek de investering eraf.",
-          why: "€50.000 × 3,993 = €199.650; €199.650 − €150.000 = €49.650.",
+          q: "Een project bespaart elk jaar hetzelfde bedrag over de levensduur. Hoe kom je aan de NCW?",
+          options: [
+            "Jaarlijkse besparing × aantal jaren, min de investering",
+            "De investering gedeeld door de jaarlijkse besparing",
+            "Jaarlijkse besparing × annuïteitsfactor, plus de investering",
+            "Jaarlijkse besparing × annuïteitsfactor, min de investering",
+          ],
+          answer: "Jaarlijkse besparing × annuïteitsfactor, min de investering",
+          why: "De annuïteitsfactor zet gelijke jaarlijkse besparingen om in waarde van vandaag, en de investering eraf geeft de NCW. Vermenigvuldigen met het aantal jaren vergeet het disconteren.",
         },
         {
           q: "Een project brengt €40.000 op in jaar 1 en €60.000 in jaar 2, verdisconteerd tegen 10%. Een collega telt ze op en zegt dat het project vandaag €100.000 waard is. Wat klopt er niet?",
           options: [
             "Niets, want beide bedragen zijn zeker en hoeven niet te worden verdisconteerd",
             "Het geld van jaar 1 wordt verdisconteerd; dat van jaar 2 telt vol mee",
+            "Later geld is vandaag minder waard, dus het totaal ligt onder €100.000",
             "Het totaal moet hoger zijn, want geld groeit met de jaren",
-            "Geld dat later komt is vandaag minder waard, dus het totaal ligt onder €100.000",
           ],
-          answer: "Geld dat later komt is vandaag minder waard, dus het totaal ligt onder €100.000",
-          why: "Elke kasstroom wordt voor elk jaar wachten door 1,1 gedeeld. Samen zijn ze vandaag ongeveer €85.950 waard. Onverdisconteerd optellen overschat het project.",
+          answer: "Later geld is vandaag minder waard, dus het totaal ligt onder €100.000",
+          why: "Geld dat later komt is vandaag minder waard. De twee bedragen samen zijn vandaag ongeveer €85.950 waard, dus onverdisconteerd optellen overschat het project.",
         },
         {
           q: "Twee projecten sluiten elkaar uit. A: IRR 35%, NCW €80.000. B: IRR 18%, NCW €250.000. Het drempelrendement is 8% en het geld is er. Welk project voegt de meeste waarde toe?",
           options: [
-            "A, want een hogere IRR betekent een beter project",
             "B, want de NCW bij het percentage van het bedrijf is hoger",
+            "A, want een hogere IRR betekent een beter project",
             "Geen van beide, want hun IRR’s liggen te ver uit elkaar",
             "Allebei evenveel, want ze halen allebei het drempelrendement van 8%",
           ],
@@ -2079,13 +2392,51 @@ export default {
         {
           q: "Het machine-uurtarief van een nieuwe machine bevat calculatorische rente. Hoe behandel je rente in de NCW voor die machine?",
           options: [
-            "Laat hem weg: de discontovoet dekt hem al",
-            "Tel hem als jaarlijkse kosten mee, net als in het uurtarief",
-            "Tel hem één keer mee in jaar nul, bovenop de investering",
-            "Gebruik hem als discontovoet in plaats van het drempelrendement",
+            "Tel de rente als jaarlijkse kosten mee, net als in het uurtarief",
+            "Tel de rente één keer mee in jaar nul, bovenop de investering",
+            "Gebruik de rente als discontovoet in plaats van het drempelrendement",
+            "Laat de rente weg: de discontovoet dekt die al",
           ],
-          answer: "Laat hem weg: de discontovoet dekt hem al",
-          why: "De discontovoet is de prijs van geld; rente in de kasstromen zou hem dubbel tellen.",
+          answer: "Laat de rente weg: de discontovoet dekt die al",
+          why: "De discontovoet is de prijs van geld; rente in de kasstromen zou die dubbel tellen.",
+        },
+        {
+          q: "Welke van deze zijn valkuilen in een financieel sjabloon? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Rente als kosten tellen en nogmaals in de discontovoet",
+            "Vragen welk percentage financiën gebruikt en wat erin zit",
+            "De volle besparing vanaf maand één tellen, zonder aanloop",
+            "Een restwaarde gebruiken die niemand heeft gecheckt",
+            "De grootste aanname in de kasstromen toetsen",
+            "Reële besparingen disconteren met een nominaal percentage inclusief inflatie",
+          ],
+          answers: [
+            "Rente als kosten tellen en nogmaals in de discontovoet",
+            "De volle besparing vanaf maand één tellen, zonder aanloop",
+            "Een restwaarde gebruiken die niemand heeft gecheckt",
+            "Reële besparingen disconteren met een nominaal percentage inclusief inflatie",
+          ],
+          why: "Dubbel getelde rente, besparingen zonder aanloop, een niet gecheckte restwaarde en een niet passend percentage maken de case mooier of vertekenen die. Naar het percentage vragen en aannames toetsen zijn goede gewoontes.",
+        },
+        {
+          q: "Koppel elke term aan de betekenis.",
+          kind: "match",
+          pairs: [
+            [
+              "WACC",
+              "Wat geldschieters en aandeelhouders samen verwachten",
+            ],
+            [
+              "Drempelrendement",
+              "Het minimale rendement dat het bedrijf vraagt, vaak de WACC plus een marge",
+            ],
+            [
+              "IRR",
+              "Het percentage waarbij de NCW nul is",
+            ],
+          ],
+          why: "De WACC is wat kapitaal kost, het drempelrendement voegt een marge voor risico en optimisme toe, en de IRR is het percentage waarbij de NCW van een project nul is.",
         },
       ],
       situation: {
@@ -2135,61 +2486,189 @@ export default {
           why: "Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is hij robuust.",
         },
       ],
-      teach: [
-        "Bij de commissie concurreert je case met andere om hetzelfde geld. Gates, goedkeuringsgrenzen en de kosten van vertraging staan in de module Programma’s en governance; deze les gaat over de getallen achter je slide.\n\nDe commissie vraagt drie dingen: haalt hij het drempelrendement, wat gebeurt er als we ernaast zitten, en geloven we dit team? Bereid ze alle drie voor, niet alleen de eerste.",
-        "Een gevoeligheidsanalyse verandert één aanname tegelijk. Een scenarioanalyse (scenario analysis) verandert er meerdere samen, zoals ze in een slecht of goed jaar zouden bewegen: een laag scenario met 20% minder volume, besparing op 70% en een half jaar vertraging; een hoog scenario de andere kant op.\n\nGeef ook de break-evenbesparing (break-even saving): de jaarlijkse besparing waarbij de NCW nul is, investering / annuïteitsfactor. Voor €400.000 over 8 jaar tegen 8% is dat €400.000 / 5,747 = zo’n €69.600 per jaar.",
-        "Optimisme-bias (optimism bias; zie de module Intake) is de neiging baten te hoog en kosten en tijd te laag te schatten. Kahneman en Lovallo (1993) zagen de oorzaak in het binnenperspectief (inside view): redeneren vanuit je eigen plan. Bent Flyvbjerg pleitte voor reference class forecasting: vergelijk met hoe vergelijkbare projecten echt uitpakten.\n\nVoor een fabriek is de referentieklasse haar eigen eerdere cases. Daarvoor is een investeringsevaluatie (post-investment review) nodig: 12 maanden na de start, zijn de besparingen er gekomen? Voor projecten heet dat in de module Afsluiten een batenreview.",
-        "Wachten heeft ook een prijs: is de levensduur van een product vast, dan haalt een half jaar vertraging gewoon een half jaar besparing weg (de kosten van vertraging, in de module Programma’s en governance).\n\nFaseren verlaagt het risico: een pilotcel, een lease of een eerste fase koopt informatie voor de grote uitgave. Financiën noemt het recht om later te stoppen of uit te breiden een reële optie (real option); die heeft waarde, ook al rekenen weinig fabrieken hem uit.",
-        "Wat je ziet: een slide met de terugverdientijd, één NCW en een team dat elk getal verdedigt. Wat beter werkt: het basisscenario, een laag scenario, de break-evenbesparing en het trackrecord op één pagina.\n\nDeskundigen verschillen: sommige commissies verhogen gewoon de drempel voor elke case om optimisme af te dekken; andere willen eerlijke scenario’s en investeringsevaluaties. Scherpe vraag om te stellen voordat de commissie het doet: “Hoe deden onze laatste drie capexcases het tegenover hun beloofde besparing?”",
+      parts: [
+        {
+          id: "board",
+          title: "Wat de commissie vraagt",
+          teach: [
+            "Bij de commissie concurreert je case met andere om hetzelfde geld, onder gates en goedkeuringsgrenzen: beslismomenten waarop een grotere uitgave een hogere handtekening nodig heeft. Deze les gaat over de getallen achter je slide.\n\nDe commissie vraagt drie dingen: haalt de case het drempelrendement, wat gebeurt er als we ernaast zitten, en geloven we dit team? Bereid ze alle drie voor, niet alleen de eerste.",
+          ],
+          why: [
+            "Een commissie vergelijkt cases voor hetzelfde geld, dus ze vraagt of de case de drempel haalt, wat er gebeurt als die ernaast zit en of het team geloofwaardig is. Een slide die alleen de eerste beantwoordt, laat de andere open.",
+          ],
+          simpler: [
+            "Denk aan het bestuur van de sportclub dat dit jaar geld te besteden heeft. Leden met verschillende wensen vragen om hetzelfde geld, en het bestuur wil de getallen zien, de risico’s en of het de aanvragers vertrouwt.",
+          ],
+          ask: [
+            "r6",
+          ],
+        },
+        {
+          id: "scenarios",
+          title: "Scenario’s en de break-evenbesparing",
+          teach: [
+            "Een gevoeligheidsanalyse verandert één aanname tegelijk. Een scenarioanalyse (scenario analysis) verandert er meerdere samen, zoals ze in een slecht of goed jaar zouden bewegen: een laag scenario met 20% minder volume, besparing op 70% en een half jaar vertraging; een hoog scenario de andere kant op.\n\nGeef ook de break-evenbesparing (break-even saving): de jaarlijkse besparing waarbij de NCW nul is, de investering gedeeld door de annuïteitsfactor. Voor €400.000 over 8 jaar tegen 8% is dat zo’n €69.600 per jaar.",
+          ],
+          why: [
+            "In een slecht jaar gaan meerdere aannames vaak samen mis, dus een scenario beweegt ze tegelijk. De break-evenbesparing laat zien hoeveel van de belofte de case kan verliezen.",
+          ],
+          simpler: [
+            "Denk aan de boer die plant voor het goede jaar en het slechte jaar. In het slechte jaar komen droogte en lage prijzen tegelijk, niet los van elkaar. Dus de planning wordt getoetst aan het hele slechte beeld, plus de oogst die nodig is om quitte te spelen.",
+          ],
+          ask: [
+            "r0",
+            "r3",
+          ],
+        },
+        {
+          id: "bias",
+          title: "Optimisme-bias en trackrecords",
+          teach: [
+            "Optimisme-bias (optimism bias) is de neiging baten te hoog en kosten en tijd te laag te schatten. Kahneman en Lovallo (1993) zagen de oorzaak in het binnenperspectief (inside view): redeneren vanuit je eigen plan. Bent Flyvbjerg pleitte voor reference class forecasting: vergelijk met hoe vergelijkbare projecten echt uitpakten.\n\nVoor een fabriek is de referentieklasse haar eigen eerdere cases. Daarvoor is een investeringsevaluatie (post-investment review) nodig: 12 maanden na de start, zijn de besparingen er gekomen? In projectwerk heet dezelfde check een batenreview.",
+          ],
+          why: [
+            "Mensen plannen van binnenuit en zien het beste pad. Vergelijken met hoe vergelijkbare eerdere cases afliepen, en achteraf nacontroleren, corrigeert dat optimisme.",
+          ],
+          simpler: [
+            "Denk aan het bruiloftsbudget dat altijd overschrijdt. Plannen gaan uit van de perfecte dag en vergeten wat eerdere bruiloften echt kostten. Kijken naar wat vergelijkbare bruiloften werkelijk kostten, levert het eerlijkste bedrag op.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "delay",
+          title: "De prijs van wachten en faseren",
+          teach: [
+            "Wachten heeft ook een prijs: is de levensduur van een product vast, dan haalt een half jaar vertraging gewoon een half jaar besparing weg (de kosten van vertraging).\n\nFaseren verlaagt het risico: een pilotcel, een lease of een eerste fase koopt informatie voor de grote uitgave. Financiën noemt het recht om later te stoppen of uit te breiden een reële optie (real option); die heeft waarde, ook al rekenen weinig fabrieken die uit.",
+          ],
+          why: [
+            "Als de levensduur van een product op een vaste datum eindigt, haalt elke maand vertraging een maand besparing weg. Faseren koopt informatie voor de grote uitgave, dus een misser is kleiner.",
+          ],
+          simpler: [
+            "Denk aan de ijsverkoper wiens seizoen vastligt. Later openen verliest verkopen die nooit terugkomen, en met het kleine karretje beginnen leert je over het publiek voordat je het grote busje koopt.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: de commissiepagina",
+          teach: [
+            "Wat je ziet: een slide met de terugverdientijd, één NCW en een team dat elk getal verdedigt. Wat beter werkt: het basisscenario, een laag scenario, de break-evenbesparing en het trackrecord op één pagina.\n\nDeskundigen verschillen: sommige commissies verhogen gewoon de drempel voor elke case om optimisme af te dekken; andere willen eerlijke scenario’s en investeringsevaluaties. Scherpe vraag om te stellen voordat de commissie het doet: “Hoe deden onze laatste drie capexcases het tegenover hun beloofde besparing?”",
+          ],
+          why: [
+            "Eén NCW op een terugverdienslide verbergt de risico’s. Basisscenario, laag scenario, break-evenbesparing en trackrecord samen laten zien hoeveel ruimte de case heeft.",
+          ],
+          simpler: [
+            "Denk aan de wandelgroep die altijd voor het donker terug wil zijn. Het logboek van eerdere wandelingen laat zien dat ze meestal veel later aankomen, dus het eerlijke plan rekent op de echte tijden, niet op de gehoopte.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een aanhangwagenbouwer vraagt €400.000 voor een robotlascel: besparing €110.000 per jaar gedurende 8 jaar, discontovoet 8%, annuïteitsfactor 5,747, NCW in het basisscenario zo’n €232.000. De controller voegt twee feiten toe: de laatste twee automatiseringscases leverden 60% en 75% van hun beloofde besparing, en het aanhangwagenmodel waarvoor de cel bedoeld is, stopt over 8 jaar, wanneer de cel ook start.",
+            ask: "Wat leg je de commissie voor: de break-evenbesparing, een laag scenario op 70% van de besparing, en wat nog meer?",
+            reveal: "De break-evenbesparing is zo’n €69.600 per jaar, 63% van de beloofde €110.000. Het lage scenario op 70% van de besparing geeft een NCW van zo’n €42.500: nog positief, maar krap.\n\nHet trackrecord van 60% en 75% ligt precies rond break-even, dus dit is een echt risico, geen formaliteit. Zet basis, laag en break-even op één pagina, noem de twee eerdere cases open, en stel een investeringsevaluatie 12 maanden na de start voor. Omdat het model op een vaste datum stopt, kost elke maand vertraging ook zo’n €9.200 besparing.",
+          },
+          ask: [
+            "r4",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een aanhangwagenbouwer vraagt €400.000 voor een robotlascel: besparing €110.000 per jaar gedurende 8 jaar, discontovoet 8%, annuïteitsfactor 5,747, NCW in het basisscenario zo’n €232.000. De controller voegt twee feiten toe: de laatste twee automatiseringscases leverden 60% en 75% van hun beloofde besparing, en het aanhangwagenmodel waarvoor de cel bedoeld is, stopt over 8 jaar, wanneer de cel ook start.",
-        ask: "Reken de break-evenbesparing uit en de NCW van een laag scenario op 70% van de besparing. Wat leg je de commissie voor?",
-        reveal: "Break-even: €400.000 / 5,747 = zo’n €69.600 per jaar, 63% van de beloofde €110.000. Laag scenario: €77.000 × 5,747 − €400.000 = zo’n €42.500: nog positief, maar krap.\n\nHet trackrecord van 60% en 75% ligt precies rond break-even, dus dit is een echt risico, geen formaliteit. Zet basis, laag en break-even op één pagina, noem de twee eerdere cases open, en stel een investeringsevaluatie 12 maanden na de start voor. Omdat het model op een vaste datum stopt, kost elke maand vertraging ook zo’n €9.200 besparing.",
-      },
       said: "Wat engineers zeggen: “Onze break-even ligt op drieënzestig procent en onze laatste twee cases kwamen uit op zestig en vijfenzeventig. Laten we dat laten zien voordat financiën het doet.”",
       recall: [
         {
-          q: "Een investering van €300.000 loopt 8 jaar tegen een discontovoet van 8% (annuïteitsfactor 5,747). Bij welke jaarlijkse besparing is de NCW precies nul, in euro?",
-          number: 52201,
-          tolerance: 20,
-          unit: "€/jaar",
-          hint: "Bij break-even zijn de contante besparingen precies gelijk aan de investering.",
-          why: "€300.000 / 5,747 = zo’n €52.201 per jaar.",
+          q: "Een investering loopt 8 jaar tegen een discontovoet van 8%. Hoe vind je de break-evenbesparing, de jaarlijkse besparing waarbij de NCW precies nul is?",
+          options: [
+            "De investering gedeeld door de annuïteitsfactor",
+            "De investering gedeeld door het aantal jaren",
+            "De investering vermenigvuldigd met de annuïteitsfactor",
+            "De investering min de restwaarde, per jaar levensduur",
+          ],
+          answer: "De investering gedeeld door de annuïteitsfactor",
+          why: "Bij break-even zijn de gedisconteerde besparingen gelijk aan de investering, dus de besparing is de investering gedeeld door de annuïteitsfactor. Delen door het aantal jaren vergeet het disconteren.",
         },
         {
-          q: "Een case belooft €80.000 per jaar gedurende 8 jaar op een investering van €250.000, met een drempelrendement van 8%. De laatste vier cases leverden 70% van hun beloofde besparing. Wat doet een scherp bestuur met deze case?",
+          q: "Een cel wordt gebouwd voor een product dat op vaste datum uit productie gaat. De start loopt een half jaar uit. Wat doet de vertraging met de case?",
           options: [
-            "Goedkeuren op de beloofde besparing, want de NCW ziet er positief uit",
-            "De NCW toetsen op het trackrecord van 70% en op dat cijfer beslissen",
-            "Afwijzen, want eerdere cases bleven achter bij hun belofte",
-            "Terugsturen om opnieuw in te dienen met een langere levensduur, zodat de NCW veiliger lijkt",
+            "Niets, want de NCW wordt toch over de hele levensduur berekend",
+            "Het telt het verloren halve jaar als extra kosten bij de investering op",
+            "Het verlaagt de discontovoet, want het geld staat te wachten",
+            "Een half jaar besparing valt weg, want het productieeinde schuift niet mee",
           ],
-          answer: "De NCW toetsen op het trackrecord van 70% en op dat cijfer beslissen",
-          why: "70% van €80.000 is €56.000 per jaar. Met de annuïteitsfactor voor 8 jaar geeft dat een NCW van ongeveer €72.000: nog steeds positief. De case houdt stand onder de korting, dus je besluit op bewijs, niet op de belofte.",
+          answer: "Een half jaar besparing valt weg, want het productieeinde schuift niet mee",
+          why: "Het product stopt op dezelfde datum, dus een latere start haalt een half jaar besparing weg. Dat is de prijs van wachten.",
         },
         {
           q: "Een commissie keurt jaarlijks tientallen capexcases goed en wil weten hoe betrouwbaar de aanvragers zijn. Waar dient een investeringsevaluatie dan voor?",
           options: [
-            "Checken of de beloofde besparingen echt binnenkwamen",
             "Uitzoeken wie de schuld krijgt als een case tegenvalt",
             "De begroting voor de volgende investering opstellen",
+            "Checken of de beloofde besparingen echt binnenkwamen",
             "De factuur van de machineleverancier voor de investering goedkeuren",
           ],
           answer: "Checken of de beloofde besparingen echt binnenkwamen",
           why: "Eerdere cases zijn de referentieklasse voor de volgende; zonder investeringsevaluaties kan de commissie alleen raden hoe optimistisch een team is.",
         },
         {
-          q: "Een controller toetst een capexcase en overweegt een gevoeligheidsanalyse of een scenarioanalyse. Hoe verschilt een scenarioanalyse van een gevoeligheidsanalyse?",
+          q: "Een controller toetst een capexcase aan een slecht jaar waarin volume, besparing en timing tegelijk tegenvallen. Welke analyse is dat?",
           options: [
-            "Hij gebruikt een hoger percentage om het risico in de case af te dekken",
-            "Hij laat de investering weg en kijkt naar de jaarlijkse besparingen",
-            "Hij kijkt naar het verleden van de aanvrager, niet naar de case",
-            "Hij verandert meerdere aannames samen, zoals in één slecht jaar",
+            "Een scenarioanalyse, die meerdere aannames samen verandert",
+            "Een gevoeligheidsanalyse, die één aanname tegelijk verandert",
+            "Een investeringsevaluatie van eerdere cases",
+            "Een break-evenanalyse van de discontovoet",
           ],
-          answer: "Hij verandert meerdere aannames samen, zoals in één slecht jaar",
+          answer: "Een scenarioanalyse, die meerdere aannames samen verandert",
           why: "Een gevoeligheidsanalyse verandert één aanname tegelijk; scenario’s combineren veranderingen die vaak samen optreden.",
+        },
+        {
+          q: "Welke van deze dingen kopen informatie voordat de grote uitgave komt? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "De drempel voor het hele pakket verhogen",
+            "Een pilotcel",
+            "Het volledige plan in één keer goedkeuren",
+            "Een lease in plaats van kopen",
+            "Een eerste fase van een groter plan",
+            "De case opnieuw indienen met een langere levensduur",
+          ],
+          answers: [
+            "Een pilotcel",
+            "Een lease in plaats van kopen",
+            "Een eerste fase van een groter plan",
+          ],
+          why: "Een pilotcel, een lease en een eerste fase laten je leren voordat je je vastlegt. Een hogere drempel, goedkeuring in één keer of een langere levensduur voegen geen informatie toe.",
+        },
+        {
+          q: "Koppel elke term aan de betekenis.",
+          kind: "match",
+          pairs: [
+            [
+              "Optimisme-bias",
+              "Baten te hoog en kosten en tijd te laag schatten",
+            ],
+            [
+              "Reference class forecasting",
+              "Vergelijken met hoe vergelijkbare eerdere projecten uitpakten",
+            ],
+            [
+              "Reële optie",
+              "Het recht om later te stoppen of uit te breiden",
+            ],
+          ],
+          why: "Optimisme-bias is de gewoonte, reference class forecasting is de remedie, en een reële optie is de waarde van later kunnen beslissen.",
+        },
+        {
+          q: "Een commissielid vraagt: “Wat gebeurt er als we ernaast zitten?” Waar gaat die vraag over?",
+          options: [
+            "Of de case het drempelrendement haalt",
+            "Of het team te vertrouwen is",
+            "Hoe de case standhoudt in een laag scenario",
+            "Of het drempelrendement gaat dalen",
+          ],
+          answer: "Hoe de case standhoudt in een laag scenario",
+          why: "Die vraag gaat over het neerwaartse risico: hoe de case standhoudt als aannames niet kloppen, wat een laag scenario en de break-evenbesparing laten zien.",
         },
       ],
       situation: {
