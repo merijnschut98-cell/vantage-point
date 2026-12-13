@@ -4370,6 +4370,34 @@
       "star",
       "owner",
       "practice"
+    ],
+    "eng.itbasics.clientserver": [
+      "client",
+      "web",
+      "layers",
+      "account",
+      "practice"
+    ],
+    "eng.itbasics.api": [
+      "api",
+      "rest",
+      "status",
+      "pattern",
+      "practice"
+    ],
+    "eng.itbasics.integration": [
+      "queue",
+      "retry",
+      "errorq",
+      "mapping",
+      "practice"
+    ],
+    "eng.itbasics.releases": [
+      "version",
+      "notes",
+      "otap",
+      "support",
+      "rollback"
     ]
   }
 }

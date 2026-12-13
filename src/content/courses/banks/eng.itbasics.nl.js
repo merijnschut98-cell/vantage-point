@@ -448,7 +448,7 @@ export default {
       id: "b40",
       topic: "software",
       level: 4,
-      source: { lesson: "eng.itbasics.releases", quote: "Plan hem voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist?" },
+      source: { lesson: "eng.itbasics.releases", quote: "Plan de rollback voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist?" },
       kind: "all",
       q: "Welke van deze updateplannen zou je aan het twijfelen moeten brengen? Selecteer alles wat klopt.",
       options: ["De update draait zondagnacht, en de enige engineer die de koppeling kent zit tot maandagmiddag in een vliegtuig, terwijl de lijnen om 06:00 herstarten","Een patchrelease waarvan de notes niets anders noemen dan verbeterde typefouten in schermen, eerst in acceptatie getest","Een update die de database naar een nieuw formaat omzet, zonder dat vooraf een kopie van de oude database is gemaakt","Een minor release die eerst in acceptatie wordt geïnstalleerd met het ERP-testsysteem eraan gekoppeld, en met een rollback waarvan de duur is gemeten","Een major versie waarbij de oude versie nog twee jaar wordt ondersteund en de release notes door IT en productie zijn gelezen"],

@@ -1248,15 +1248,15 @@ export default {
           "why": "Toegang en gegevens blijven bij de klant, in elk model van gedeelde verantwoordelijkheid."
         },
         {
-          "q": "Een machine moet binnen 5 ms op een meting reageren. De cloud antwoordt meestal na 10 tot 50 ms. Wat is het verstandigst?",
+          "q": "Een kantoorscherm laadt in een clouddienst elke vijf seconden nieuwe rapportcijfers. De latentie naar de cloud is 40 ms. Wat concludeer je?",
           "options": [
-            "Een snellere internetlijn nemen, dan haalt de cloud ook 5 ms",
-            "De meting naar de cloud sturen en de machine laten wachten op het antwoord",
-            "De reactie lokaal doen, op een edge-computer bij de machine, en alleen samenvattingen naar de cloud sturen",
-            "Een groter clouddatacenter kiezen, want rekenkracht bepaalt de reactietijd"
+            "Het rapport moet naar een edge-computer, want 40 ms is te traag voor een scherm",
+            "De lijn naar de cloud is defect, want latentie hoort onder 1 ms te liggen",
+            "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
+            "Rapporten kunnen niet in de cloud, want de latentie is dan te hoog"
           ],
-          "answer": "De reactie lokaal doen, op een edge-computer bij de machine, en alleen samenvattingen naar de cloud sturen",
-          "why": "Een heen-en-weer naar de cloud kost al gauw 10 tot 50 ms. Voor een reactie binnen enkele milliseconden hoort het werk lokaal, op een edge-computer bij de machine."
+          "answer": "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
+          "why": "Latentie van 10 tot 50 ms is gewoon voor de cloud. Voor een rapport dat om de paar seconden ververst, maakt dat niets uit. Alleen werk dat binnen enkele milliseconden moet reageren, hoort op een edge-computer."
         },
         {
           "q": "Wat is een nadeel van SaaS dat vaak vergeten wordt?",
@@ -1288,27 +1288,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk model aan wat de aanbieder ervoor beheert.",
+          "q": "Koppel elke situatie aan wie het regelt.",
           "kind": "match",
           "pairs": [
             [
-              "On-premises",
-              "Niets: het bedrijf doet alles zelf"
+              "Het besturingssysteem bij IaaS",
+              "Jij installeert en beheert het"
             ],
             [
-              "IaaS",
-              "Virtuele machines, opslag en netwerk"
+              "Het besturingssysteem bij PaaS",
+              "De aanbieder regelt het"
             ],
             [
-              "PaaS",
-              "Het platform met het besturingssysteem"
+              "Servers, updates en back-ups van het platform bij SaaS",
+              "De aanbieder doet alles"
             ],
             [
-              "SaaS",
-              "De complete software, de servers en de updates"
+              "De eigen applicatie en data bij PaaS",
+              "Jij beheert ze"
             ]
           ],
-          "why": "Hoe verder naar SaaS, hoe meer de aanbieder beheert. Bij on-prem doet het bedrijf alles zelf."
+          "why": "Hoe verder naar SaaS, hoe meer de aanbieder beheert. Bij IaaS begint jouw werk bij het besturingssysteem, bij PaaS bij de eigen applicatie en data."
         }
       ],
       "situation": {
@@ -2689,39 +2689,116 @@ export default {
       "title": "Client, server en de lagen van een applicatie",
       "pre": [
         {
-          "q": "Een operator ziet op zijn terminal “Verbinding met server verbroken”. De terminal zelf werkt nog. Waar zit het probleem waarschijnlijk?",
+          "q": "Een operator ziet op de terminal “Verbinding met server verbroken”. De terminal zelf werkt nog. Waar zit het probleem waarschijnlijk?",
           "options": [
             "Tussen de terminal en de server, of in de server zelf",
             "In het scherm of de grafische kaart van de terminal",
-            "In de PLC van de machine waar de terminal naast staat op de lijn",
+            "In de PLC (de besturing) van de machine waar de terminal naast staat op de lijn",
             "In het toetsenbord of de scanner van de operator"
           ],
           "answer": "Tussen de terminal en de server, of in de server zelf",
           "why": "De terminal is alleen het venster. Het echte werk gebeurt op de server, en die is niet bereikbaar."
         }
       ],
-      "teach": [
-        "Bijna alle bedrijfssoftware werkt volgens het client-servermodel. De client is het programma of apparaat waar de gebruiker mee werkt: een browser, een terminal bij de lijn, een app op een tablet. De client stuurt een verzoek; de server doet het werk en stuurt een antwoord terug.\n\nValt de server weg, dan werken alle clients niet meer, ook al staan ze zelf nog aan. Daarom is één MES-server een kwetsbaar punt voor de hele fabriek.",
-        "Een webapplicatie is software die je via de browser gebruikt: je installeert niets op de pc, je opent een adres. De meeste moderne MES- en kwaliteitssystemen werken zo. Voordeel: een update op de server is meteen voor iedereen. Nadeel: zonder verbinding met de server kun je niets.\n\nOudere systemen hebben een “dikke” client: een programma dat op elke pc geïnstalleerd moet worden, en dat bij elke update op elke pc vervangen moet worden.",
-        "Een applicatie bestaat meestal uit lagen. De presentatielaag is wat de gebruiker ziet: schermen en knoppen. De applicatielaag bevat de regels: “een order mag pas starten als het materiaal is gescand”. De databaselaag bewaart de gegevens.\n\nDie lagen draaien vaak op verschillende servers. Een traag scherm kan dus aan het netwerk liggen, aan de applicatieserver die de regels uitvoert, of aan een database die op een zware query wacht.",
-        "Elke gebruiker logt in met een gebruikersaccount: een naam en wachtwoord, vaak gekoppeld aan het centrale bedrijfsaccount (Active Directory of Microsoft Entra ID). Aan het account hangen rechten: een operator mag melden, een ploegleider mag corrigeren, een beheerder mag instellingen wijzigen.\n\nOp de vloer zie je vaak een gedeeld account, zoals “lijn2” met het wachtwoord op een sticker. Dan weet niemand meer wie wat heeft gedaan, en dat raakt kwaliteit en beveiliging.",
-        "Wat experts bespreken: dikke client of webapplicatie op de vloer. De webapplicatie is makkelijker te beheren, maar een dikke client kan soms lokaal doorwerken als het netwerk hapert.\n\nTypische fout: klachten over “het systeem is traag” zonder te weten welke laag. Scherpe vraag aan IT: “Is het traag in het scherm, op de applicatieserver of in de database, en hebben jullie daar metingen van?”"
+      "parts": [
+        {
+          "id": "client",
+          "title": "Client en server",
+          "teach": [
+            "Bijna alle bedrijfssoftware werkt volgens het client-servermodel. De client is het programma of apparaat waar de gebruiker mee werkt: een browser, een terminal bij de lijn, een app op een tablet. De client stuurt een verzoek; de server doet het werk en stuurt een antwoord terug.\n\nValt de server weg, dan werken alle clients niet meer, ook al staan ze zelf nog aan. Daarom is één MES-server (de server van het productiesysteem) een kwetsbaar punt voor de hele fabriek."
+          ],
+          "why": [
+            "De client toont en vraagt, de server rekent en bewaart. Valt de server weg, dan heeft de client niets om op te wachten, ook al staat het scherm nog aan."
+          ],
+          "simpler": [
+            "Denk aan een afstandsbediening en een televisie. De afstandsbediening stuurt alleen opdrachten, de televisie doet het werk. Staat de televisie uit, dan helpt de afstandsbediening niet, hoe vol de batterij ook is."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "web",
+          "title": "Webapplicatie of dikke client",
+          "teach": [
+            "Een webapplicatie is software die je via de browser gebruikt: je installeert niets op de pc, je opent een adres. De meeste moderne MES- en kwaliteitssystemen werken zo. Voordeel: een update op de server is meteen voor iedereen. Nadeel: zonder verbinding met de server kun je niets.\n\nOudere systemen hebben een “dikke” client: een programma dat op elke pc geïnstalleerd moet worden, en dat bij elke update op elke pc vervangen moet worden."
+          ],
+          "why": [
+            "Bij een webapplicatie staat de software op de server, dus een update hoeft maar op die plek. Een dikke client staat op elke pc, dus elke pc moet bijgewerkt worden."
+          ],
+          "simpler": [
+            "Denk aan een woordenboek op een plank en een online woordenboek. Het online woordenboek wordt op een plek bijgewerkt en iedereen ziet het meteen. Het boek op de plank moet je telkens vervangen, maar het werkt wel zonder internet."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "layers",
+          "title": "De lagen van een applicatie",
+          "teach": [
+            "Een applicatie bestaat meestal uit lagen. De presentatielaag is wat de gebruiker ziet: schermen en knoppen. De applicatielaag bevat de regels: “een order mag pas starten als het materiaal is gescand”. De databaselaag bewaart de gegevens.\n\nDie lagen draaien vaak op verschillende servers. Een traag scherm kan dus aan het netwerk liggen, aan de applicatieserver die de regels uitvoert, of aan een database die op een zware query wacht."
+          ],
+          "why": [
+            "Elke laag doet een eigen taak: tonen, regels toepassen, bewaren. Ze draaien vaak op andere servers, dus een trage reactie kan op elke laag of in het netwerk ertussen ontstaan."
+          ],
+          "simpler": [
+            "Denk aan een toneelvoorstelling. Het podium is wat het publiek ziet, de regisseur bewaakt hoe het stuk loopt en het magazijn bewaart de rekwisieten. Vertraging kan op elk van die plekken ontstaan."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "account",
+          "title": "Accounts en rechten",
+          "teach": [
+            "Elke gebruiker logt in met een gebruikersaccount: een naam en wachtwoord, vaak gekoppeld aan het centrale bedrijfsaccount (Active Directory of Microsoft Entra ID). Aan het account hangen rechten: een operator mag melden, een ploegleider mag corrigeren, een beheerder mag instellingen wijzigen.\n\nOp de vloer zie je vaak een gedeeld account, zoals “lijn2” met het wachtwoord op een sticker. Dan weet niemand meer wie wat heeft gedaan, en dat raakt kwaliteit en beveiliging."
+          ],
+          "why": [
+            "Een eigen account koppelt elke handeling aan een persoon, en de rechten bepalen wat die persoon mag. Bij een gedeeld account verdwijnt die koppeling, dus ook de herleidbaarheid."
+          ],
+          "simpler": [
+            "Denk aan een sleutelpas voor een kantoorgebouw. Elke pas hoort bij een persoon en opent alleen de deuren waar die toegang tot heeft. Delen medewerkers een pas, dan weet niemand wie er binnenkwam."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Waar zit de vertraging?",
+          "teach": [
+            "Wat experts bespreken: dikke client of webapplicatie op de vloer. De webapplicatie is makkelijker te beheren, maar een dikke client kan soms lokaal doorwerken als het netwerk hapert.\n\nTypische fout: klachten over “het systeem is traag” zonder te weten welke laag. Scherpe vraag aan IT: “Is het traag in het scherm, op de applicatieserver of in de database, en hebben jullie daar metingen van?”"
+          ],
+          "why": [
+            "Een klacht dat het systeem traag is, zegt nog niet welke laag de oorzaak is. Pas meten waar de tijd blijft, laat zien waar je de oplossing moet zoeken."
+          ],
+          "simpler": [
+            "Denk aan een pakket dat te laat aankomt. Het kan bij het afhaalpunt blijven liggen, in het sorteercentrum vastzitten of bij de bezorger achterblijven. Pas als je de tracking bekijkt, weet je waar de vertraging zit."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een operator scant een materiaalbon op de terminal. Wat gebeurt er?\n\nStap 1, presentatielaag: de browser op de terminal stuurt de gescande code naar de MES-server. Stap 2, applicatielaag: de server controleert de regel “past dit materiaal bij de order op deze lijn?” Stap 3, databaselaag: de server zoekt order en materiaal op in de database en legt de scan vast. Stap 4: het antwoord “OK, order gestart” gaat terug naar het scherm.\n\nDuurt het 8 seconden in plaats van 1, dan kan elk van die stappen de oorzaak zijn. Meten welke, is werk voor IT."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een operator scant een materiaalbon op zijn terminal. Wat gebeurt er?\n\nStap 1, presentatielaag: de browser op de terminal stuurt de gescande code naar de MES-server. Stap 2, applicatielaag: de server controleert de regel “past dit materiaal bij de order op deze lijn?” Stap 3, databaselaag: de server zoekt order en materiaal op in de database en legt de scan vast. Stap 4: het antwoord “OK, order gestart” gaat terug naar het scherm.\n\nDuurt het 8 seconden in plaats van 1, dan kan elk van die stappen de oorzaak zijn. Meten welke, is werk voor IT."
-      },
       "said": "Wat IT zegt: “Het scherm is snel, de applicatieserver ook; de vertraging zit in de database, die wacht op een rapport dat iemand op dezelfde server draait.”",
       "recall": [
         {
           "q": "Wat doet de client in het client-servermodel?",
           "options": [
-            "Hij bewaart de gegevens van het bedrijf op één centrale plek",
-            "Hij stuurt verzoeken en toont de antwoorden",
-            "Hij verdeelt het verkeer tussen de verschillende servers",
-            "Hij maakt ’s nachts de back-ups van de server"
+            "Bewaart de gegevens van het bedrijf op één centrale plek",
+            "Stuurt verzoeken en toont de antwoorden",
+            "Verdeelt het verkeer tussen de verschillende servers",
+            "Maakt ’s nachts de back-ups van de server"
           ],
-          "answer": "Hij stuurt verzoeken en toont de antwoorden",
+          "answer": "Stuurt verzoeken en toont de antwoorden",
           "why": "De client is het venster; de server doet het werk en bewaart de gegevens."
         },
         {
@@ -2753,6 +2830,59 @@ export default {
           ],
           "answer": "Niemand kan nagaan wie wat meldde of corrigeerde",
           "why": "Een gedeeld account wist de herleidbaarheid uit. Dat raakt kwaliteit en beveiliging."
+        },
+        {
+          "q": "Welke uitspraken over webapplicaties en dikke clients kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Een webapplicatie gebruik je via de browser zonder iets te installeren",
+            "Een dikke client open je via de browser, zonder installatie",
+            "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
+            "Een webapplicatie werkt ook zonder verbinding met de server",
+            "Bij een dikke client installeer je een programma op de pc"
+          ],
+          "answers": [
+            "Een webapplicatie gebruik je via de browser zonder iets te installeren",
+            "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
+            "Bij een dikke client installeer je een programma op de pc"
+          ],
+          "why": "Een webapplicatie open je in de browser en een update op de server is meteen bij de gebruikers. Een dikke client is een programma dat je op de pc installeert. Zonder verbinding met de server werkt een webapplicatie niet."
+        },
+        {
+          "q": "Operators klagen dat het systeem de hele dag traag is. Wat vraag je IT als eerste?",
+          "options": [
+            "Of de operators een nieuwere terminal kunnen krijgen met een snellere processor",
+            "Of het traag is in het scherm, op de applicatieserver of in de database, en of daar metingen van zijn",
+            "Of de server vervangen kan worden door een duurdere met meer geheugen",
+            "Of de operators hun wachtwoord kunnen wijzigen en opnieuw inloggen"
+          ],
+          "answer": "Of het traag is in het scherm, op de applicatieserver of in de database, en of daar metingen van zijn",
+          "why": "“Traag” zegt niet in welke laag het probleem zit. Eerst meten waar de tijd blijft: in het scherm, op de applicatieserver of in de database."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk onderdeel aan wat het bevat of doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Presentatielaag",
+              "Schermen en knoppen"
+            ],
+            [
+              "Applicatielaag",
+              "De regels van het bedrijf"
+            ],
+            [
+              "Databaselaag",
+              "De opgeslagen gegevens"
+            ],
+            [
+              "Gebruikersaccount",
+              "Naam en wachtwoord, met rechten eraan"
+            ]
+          ],
+          "why": "Elke laag heeft een eigen taak: tonen, regels, bewaren. Een account hoort bij een persoon en bepaalt wat die mag."
         }
       ],
       "situation": {
@@ -2765,7 +2895,7 @@ export default {
           "Stelt een eenvoudige meting voor"
         ]
       },
-      "sayIt": "Leg een operator in 60 seconden uit wat er gebeurt tussen zijn scan en het “OK” op het scherm.",
+      "sayIt": "Leg een operator in 60 seconden uit wat er gebeurt tussen de scan en het “OK” op het scherm.",
       "terms": [
         {
           "term": "Client",
@@ -2789,7 +2919,7 @@ export default {
         },
         {
           "term": "Gebruikersaccount",
-          "def": "Naam en wachtwoord van één persoon, met de rechten die bij zijn rol horen."
+          "def": "Naam en wachtwoord van één persoon, met de rechten die bij de rol horen."
         }
       ]
     },
@@ -2799,7 +2929,7 @@ export default {
       "title": "API’s en koppelingen",
       "pre": [
         {
-          "q": "Het ERP moet elke ochtend de productieorders naar het MES sturen. Hoe gebeurt dat meestal in een moderne fabriek?",
+          "q": "Het ERP (het bedrijfssysteem) moet elke ochtend de productieorders naar het MES (het productiesysteem) sturen. Hoe gebeurt dat meestal in een moderne fabriek?",
           "options": [
             "Een planner typt ze ’s ochtends over uit het ERP",
             "Via een Excel-lijst met productieorders die de ploegleider in het MES laadt",
@@ -2810,23 +2940,99 @@ export default {
           "why": "Overtypen kost tijd en geeft fouten. Systemen praten met elkaar via koppelingen, meestal via een API."
         }
       ],
-      "teach": [
-        "Een API (application programming interface) is de afgesproken manier waarop een programma met een ander programma praat: welke vragen je mag stellen, in welke vorm, en wat je terugkrijgt. Vergelijk het met het loket van een gemeente: je hoeft niet te weten hoe het achter het loket werkt, als je het formulier maar goed invult.\n\nEen koppeling (interface) is de werkende verbinding tussen twee systemen, bijvoorbeeld ERP en MES, gebouwd op hun API’s.",
-        "De meest gebruikte vorm is REST: de ene kant stuurt een verzoek via het webprotocol HTTP, naar een adres zoals https://mes.fabriek.local/api/orders, en krijgt een antwoord terug. Met GET vraag je iets op, met POST stuur je iets nieuws.\n\nDe inhoud is meestal JSON: leesbare tekst met namen en waarden, zoals { \"order\": \"50021\", \"aantal\": 1200 }. Wie een JSON-bericht kan lezen, ziet direct welke gegevens er over de koppeling gaan.",
-        "Elk antwoord krijgt een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat het verzoek niet klopte, bijvoorbeeld een ontbrekend veld. 401 betekent: niet ingelogd of geen geldige sleutel. 404: niet gevonden. 500: fout aan de kant van de server.\n\nAan de statuscode zie je meteen wiens probleem het is: een 4xx-code (alles van 400 tot 499) ligt meestal bij de verzender, een 5xx-code bij de ontvanger.",
-        "In een fabriek zie je een vast patroon. ERP naar MES: productieorders, stuklijsten, routings. MES naar ERP: gereedmeldingen, verbruikt materiaal, afkeur. Dat heen-en-weer bepaalt of voorraad en kostprijs in het ERP kloppen.\n\nTussen veel systemen zit vaak middleware: software die berichten tussen systemen ontvangt, vertaalt en doorstuurt, zodat niet elk systeem met elk ander apart gekoppeld hoeft te worden. Bekende namen zijn SAP Integration Suite, MuleSoft en Boomi.",
-        "Wat experts bespreken: realtime koppelen of in batches. Realtime is elk bericht direct; batch is bijvoorbeeld één keer per uur een bestand met alle meldingen. Realtime geeft actuele voorraad, maar elke storing is meteen voelbaar; batch is eenvoudiger, maar het ERP loopt altijd achter.\n\nTypische fout: niemand is eigenaar van de koppeling. Scherpe vraag: “Wie ziet het als de koppeling tussen MES en ERP een bericht weigert, en hoe snel?”"
+      "parts": [
+        {
+          "id": "api",
+          "title": "Wat een API is",
+          "teach": [
+            "Een API (application programming interface) is de afgesproken manier waarop een programma met een ander programma praat: welke vragen je mag stellen, in welke vorm, en wat je terugkrijgt. Vergelijk het met het loket van een gemeente: je hoeft niet te weten hoe het achter het loket werkt, als je het formulier maar goed invult.\n\nEen koppeling (interface) is de werkende verbinding tussen twee systemen, bijvoorbeeld ERP en MES, gebouwd op hun API’s."
+          ],
+          "why": [
+            "Twee programma’s kunnen alleen samenwerken als beide weten welke vragen mogen en hoe het antwoord eruitziet. De API legt dat vast, zodat de binnenkant van het andere systeem niet bekend hoeft te zijn."
+          ],
+          "simpler": [
+            "Denk aan een USB-poort. De vorm van de stekker en de afspraken over stroom en data liggen vast. Elk apparaat dat zich daaraan houdt, past erin, zonder dat je weet hoe de computer binnenin werkt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "rest",
+          "title": "REST, HTTP en JSON",
+          "teach": [
+            "De meest gebruikte vorm is REST: de ene kant stuurt een verzoek via het webprotocol HTTP, naar een adres zoals https://mes.fabriek.local/api/orders, en krijgt een antwoord terug. Met GET vraag je iets op, met POST stuur je iets nieuws.\n\nDe inhoud is meestal JSON: leesbare tekst met namen en waarden, zoals { \"order\": \"50021\", \"aantal\": 1200 }. Wie een JSON-bericht kan lezen, ziet direct welke gegevens er over de koppeling gaan."
+          ],
+          "why": [
+            "Een verzoek over HTTP heeft een adres en een soort handeling, en het antwoord komt als leesbare tekst terug. Omdat iedereen dat formaat kent, kunnen systemen van verschillende leveranciers elkaar begrijpen."
+          ],
+          "simpler": [
+            "Denk aan een slimme luidspreker. Je stelt een vraag in een vaste vorm en krijgt een antwoord in gewone woorden terug. Wie de vraag en het antwoord leest, ziet meteen waar het over gaat."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "status",
+          "title": "Statuscodes",
+          "teach": [
+            "Elk antwoord krijgt een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat het verzoek niet klopte, bijvoorbeeld een ontbrekend veld. 401 betekent: niet ingelogd of geen geldige sleutel. 404: niet gevonden. 500: fout aan de kant van de server.\n\nAan de statuscode zie je meteen wiens probleem het is: een 4xx-code (alles van 400 tot 499) ligt meestal bij de verzender, een 5xx-code bij de ontvanger."
+          ],
+          "why": [
+            "Het eerste cijfer van een statuscode zegt aan welke kant het misging. Bij 4xx klopte het verzoek niet, bij 5xx kon de ontvanger het niet uitvoeren, dus je weet meteen wie moet zoeken."
+          ],
+          "simpler": [
+            "Denk aan een stoplicht. Groen zegt dat je door kunt, rood dat je moet stoppen, en de kleur laat zien dat het niet aan de weg zelf ligt. Een code geeft ook meteen aan wat er aan de hand is."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "pattern",
+          "title": "Wat er heen en weer gaat",
+          "teach": [
+            "In een fabriek zie je een vast patroon. ERP naar MES: productieorders, stuklijsten, routings. MES naar ERP: gereedmeldingen, verbruikt materiaal, afkeur. Dat heen-en-weer bepaalt of voorraad en kostprijs in het ERP kloppen.\n\nTussen veel systemen zit vaak middleware: software die berichten tussen systemen ontvangt, vertaalt en doorstuurt, zodat niet elk systeem met elk ander apart gekoppeld hoeft te worden. Bekende namen zijn SAP Integration Suite, MuleSoft en Boomi."
+          ],
+          "why": [
+            "Het ERP weet wat er gepland is, het MES wat er echt gebeurde. Beide richtingen zijn nodig om voorraad en kostprijs te laten kloppen. Middleware vertaalt, zodat niet elk paar systemen een eigen verbinding nodig heeft."
+          ],
+          "simpler": [
+            "Denk aan een tolk bij een vergadering met gasten uit verschillende landen. Iedereen praat met de tolk in plaats van met elke gast apart. Komt er een gast bij, dan is er maar een nieuwe verbinding nodig."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Realtime, batch en eigenaarschap",
+          "teach": [
+            "Wat experts bespreken: realtime koppelen of in batches. Realtime is elk bericht direct; batch is bijvoorbeeld één keer per uur een bestand met alle meldingen. Realtime geeft actuele voorraad, maar elke storing is meteen voelbaar; batch is eenvoudiger, maar het ERP loopt altijd achter.\n\nTypische fout: niemand is eigenaar van de koppeling. Scherpe vraag: “Wie ziet het als de koppeling tussen MES en ERP een bericht weigert, en hoe snel?”"
+          ],
+          "why": [
+            "Realtime geeft actuele cijfers, maar elke storing werkt meteen door. Batch is rustiger, maar loopt achter. Zonder eigenaar ziet niemand een geweigerd bericht, en de fout groeit ongemerkt."
+          ],
+          "simpler": [
+            "Denk aan een live uitzending en een opname. Bij live zie je alles direct, maar een storing is meteen zichtbaar. Een opname is rustiger, maar je kijkt naar iets van eerder."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Het MES meldt een order gereed bij het ERP.\n\nStap 1: het MES stuurt een POST naar de API van het ERP, met JSON: order 50021, 1.180 goed, 20 afkeur, operator 4412. Stap 2: het ERP controleert of de order bestaat en openstaat. Stap 3: het ERP boekt de 1.180 stuks op voorraad, het verbruikte materiaal af en antwoordt met statuscode 200. Stap 4: krijgt het MES een 400 terug, met de tekst “order gesloten”, dan zet het het bericht in een lijst met fouten en moet iemand het oplossen.\n\nWie kijkt naar die lijst? Als het antwoord “niemand” is, klopt de voorraad over een maand niet meer."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Het MES meldt een order gereed bij het ERP.\n\nStap 1: het MES stuurt een POST naar de API van het ERP, met JSON: order 50021, 1.180 goed, 20 afkeur, operator 4412. Stap 2: het ERP controleert of de order bestaat en openstaat. Stap 3: het ERP boekt de 1.180 stuks op voorraad, het verbruikte materiaal af en antwoordt met statuscode 200. Stap 4: krijgt het MES een 400 terug, met de tekst “order gesloten”, dan zet het het bericht in een lijst met fouten en moet iemand het oplossen.\n\nWie kijkt naar die lijst? Als het antwoord “niemand” is, klopt de voorraad over een maand niet meer."
-      },
       "said": "Wat de integratiespecialist zegt: “De MES-call krijgt een 400 terug: het ERP vindt de order gesloten. Dat is geen bug in de koppeling, dat is een proces.”",
       "recall": [
         {
           "q": "Wat is een API?",
           "options": [
-            "Een database waarin het ERP zijn orders en gegevens opslaat",
+            "Een database waarin het ERP de orders en gegevens opslaat",
             "Een scherm waarin operators storingen invoeren",
             "De afgesproken manier waarop programma’s met elkaar praten",
             "Een beveiligingsprogramma dat virussen tegenhoudt op servers"
@@ -2857,12 +3063,57 @@ export default {
           "why": "Orders en stuklijsten gaan van ERP naar MES; wat er echt gemaakt en verbruikt is gaat terug."
         },
         {
-          "q": "Zes systemen moeten allemaal gegevens uitwisselen. Met een directe koppeling per paar heb je er een bepaald aantal nodig; met middleware heeft elk systeem er maar één, naar de middleware. Hoeveel koppelingen bespaart middleware?",
-          "number": 9,
-          "tolerance": 0.1,
-          "unit": "koppelingen",
-          "hint": "Tel de paren: elk systeem koppelt met elk ander, en elke koppeling telt één keer.",
-          "why": "Direct: 6 × 5 / 2 = 15 paren. Met middleware: 6. Besparing: 15 − 6 = 9, en elk nieuw systeem kost dan één koppeling in plaats van zes."
+          "q": "Zes systemen moeten gegevens uitwisselen. Waarom heb je met middleware minder koppelingen nodig dan met een directe koppeling per paar?",
+          "options": [
+            "De middleware maakt de berichten korter, dus er zijn minder verbindingen nodig",
+            "De systemen delen een database, dus ze hoeven niets naar elkaar te sturen",
+            "De middleware bewaart de gegevens, zodat de systemen geen berichten meer sturen",
+            "Elk systeem koppelt alleen met de middleware, niet met elk ander systeem apart"
+          ],
+          "answer": "Elk systeem koppelt alleen met de middleware, niet met elk ander systeem apart",
+          "why": "Met middleware heeft elk systeem een koppeling, naar de middleware. Een nieuw systeem kost dan een koppeling in plaats van een per bestaand systeem."
+        },
+        {
+          "q": "Welke uitspraken over REST, HTTP en JSON kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Met GET vraag je iets op",
+            "Met POST vraag je iets op zonder iets te veranderen",
+            "JSON is leesbare tekst met namen en waarden",
+            "Een REST-verzoek gaat naar een adres, zoals een webadres",
+            "JSON is een versleutelde vorm die je niet kunt lezen"
+          ],
+          "answers": [
+            "Met GET vraag je iets op",
+            "JSON is leesbare tekst met namen en waarden",
+            "Een REST-verzoek gaat naar een adres, zoals een webadres"
+          ],
+          "why": "GET vraagt iets op en POST stuurt iets nieuws. JSON is leesbare tekst met namen en waarden, en een verzoek gaat naar een adres. JSON is dus niet versleuteld."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke code aan wat die betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "200",
+              "Gelukt"
+            ],
+            [
+              "400",
+              "Het verzoek klopte niet, bijvoorbeeld door een ontbrekend veld"
+            ],
+            [
+              "Een 4xx-code",
+              "Ligt meestal bij de verzender"
+            ],
+            [
+              "Een 5xx-code",
+              "Ligt meestal bij de ontvanger"
+            ]
+          ],
+          "why": "200 is gelukt. Een 400 betekent dat het verzoek niet klopte. Een 4xx-code ligt meestal bij de verzender, een 5xx-code bij de ontvanger."
         }
       ],
       "situation": {
@@ -2909,7 +3160,7 @@ export default {
       "title": "Koppelingen die breken",
       "pre": [
         {
-          "q": "Het MES stuurt een gereedmelding naar het ERP. Het ERP verwerkt hem, maar het antwoord komt niet aan door een netwerkhaper. Het MES probeert het opnieuw. Wat kan er gebeuren?",
+          "q": "Het MES (het productiesysteem) stuurt een gereedmelding (het bericht dat een order klaar is) naar het ERP (het bedrijfssysteem). Het ERP verwerkt die, maar het antwoord komt niet aan door een netwerkhaper. Het MES probeert het opnieuw. Wat kan er gebeuren?",
           "options": [
             "De melding wordt dubbel geboekt en de voorraad is te hoog",
             "Niets, want het ERP herkent een dubbele melding vanzelf",
@@ -2920,19 +3171,95 @@ export default {
           "why": "Zonder bescherming tegen dubbele berichten boekt het ERP de tweede poging als nieuwe melding."
         }
       ],
-      "teach": [
-        "Een synchrone koppeling wacht op antwoord: het MES stuurt een melding en wacht tot het ERP “gelukt” zegt. Simpel, maar als het ERP traag of plat is, wacht het MES ook, en soms de operator.\n\nEen asynchrone koppeling wacht niet: het MES zet het bericht in een wachtrij (queue), een tussenopslag waar berichten op volgorde klaarstaan, en gaat door. De ontvanger haalt de berichten op als hij kan. Ligt het ERP een uur plat, dan lopen de berichten daarna alsnog door.",
-        "Netwerken haperen. Daarom proberen koppelingen een mislukt bericht opnieuw te sturen (retry). Dat is gevaarlijk als het eerste bericht wél is aangekomen en alleen het antwoord verloren ging: dan boekt het ERP de melding twee keer.\n\nDe oplossing is een idempotente verwerking: hetzelfde bericht twee keer verwerken geeft hetzelfde resultaat als één keer. Meestal krijgt elk bericht een uniek nummer, en het ERP negeert een nummer dat het al kent.",
-        "Berichten die na een paar pogingen nog steeds niet lukken, komen in een foutwachtrij (error queue of dead-letter queue). Daar wachten ze op een mens.\n\nDe foutwachtrij is het eerlijkste getal over een koppeling. Staan er 300 berichten in van de afgelopen maand, dan klopt er iets niet: met de voorraad, de orders of de stamgegevens. Een koppeling zonder iemand die dagelijks naar die wachtrij kijkt, rot langzaam weg.",
-        "Mapping is het vertalen van velden van het ene systeem naar het andere: “qty_good” in het MES wordt “Gereed aantal” in het ERP. Daar zitten de verraderlijke fouten: eenheden (stuks tegen dozen van 10, kilo tegen gram), afronding, of een veld dat in het ene systeem verplicht is en in het andere niet.\n\nEen mappingfout geeft geen foutmelding. Hij geeft gewoon verkeerde getallen, wekenlang.",
-        "Wat experts bespreken: hoeveel logica in de koppeling mag. Een koppeling die alleen doorgeeft is makkelijk te beheren; een koppeling die ook rekent en beslist wordt een verborgen systeem dat niemand kent.\n\nTypische fout: testen met tien nette berichten en dan live gaan. Scherpe vraag: “Wat gebeurt er als het ERP een uur plat ligt, als hetzelfde bericht twee keer komt, en als een order al gesloten is? Hebben we dat getest?”"
+      "parts": [
+        {
+          "id": "queue",
+          "title": "Synchroon, asynchroon en wachtrij",
+          "teach": [
+            "Een synchrone koppeling wacht op antwoord: het MES stuurt een melding en wacht tot het ERP “gelukt” zegt. Simpel, maar als het ERP traag of plat is, wacht het MES ook, en soms de operator.\n\nEen asynchrone koppeling wacht niet: het MES zet het bericht in een wachtrij (queue), een tussenopslag waar berichten op volgorde klaarstaan, en gaat door. De ontvanger haalt de berichten op zodra die weer kan. Ligt het ERP een uur plat, dan lopen de berichten daarna alsnog door."
+          ],
+          "why": [
+            "Bij een synchrone koppeling hangt de verzender aan het tempo van de ontvanger. Een wachtrij ontkoppelt die twee: de verzender zet het bericht neer en gaat door."
+          ],
+          "simpler": [
+            "Denk aan een telefoongesprek en een voicemail. Bij bellen moet de ander opnemen, anders sta je te wachten. Bij voicemail spreek je je bericht in en ga je door, en de ander luistert het later af."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "retry",
+          "title": "Opnieuw proberen en idempotent",
+          "teach": [
+            "Netwerken haperen. Daarom proberen koppelingen een mislukt bericht opnieuw te sturen (retry). Dat is gevaarlijk als het eerste bericht wél is aangekomen en alleen het antwoord verloren ging: dan boekt het ERP de melding twee keer.\n\nDe oplossing is een idempotente verwerking: hetzelfde bericht twee keer verwerken geeft hetzelfde resultaat als één keer. Meestal krijgt elk bericht een uniek nummer, en het ERP negeert een nummer dat het al kent."
+          ],
+          "why": [
+            "Als het antwoord verloren gaat, weet de verzender niet of het bericht aankwam, dus stuurt die opnieuw. Alleen een ontvanger die een bekend nummer negeert, voorkomt dat de herhaling dubbel telt."
+          ],
+          "simpler": [
+            "Denk aan de aan-knop van een lamp. Druk je er nog eens op, dan blijft de lamp aan en gebeurt er niets extra. Zo hoort een bericht dat opnieuw komt ook te werken."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "errorq",
+          "title": "De foutwachtrij",
+          "teach": [
+            "Berichten die na een paar pogingen nog steeds niet lukken, komen in een foutwachtrij (error queue of dead-letter queue). Daar wachten ze op een mens.\n\nDe foutwachtrij is het eerlijkste getal over een koppeling. Staan er 300 berichten in van de afgelopen maand, dan klopt er iets niet: met de voorraad, de orders of de stamgegevens. Een koppeling zonder iemand die dagelijks naar die wachtrij kijkt, rot langzaam weg."
+          ],
+          "why": [
+            "Een bericht in de foutwachtrij is een melding die de ontvanger niet bereikte. Zonder iemand die erin kijkt, groeit de rij en wordt het verschil met de werkelijkheid steeds groter."
+          ],
+          "simpler": [
+            "Denk aan een balie voor gevonden voorwerpen. Wat niemand kon afleveren, ligt daar en wacht op een mens die het uitzoekt. Kijkt niemand erin, dan stapelt het zich op en raakt alles kwijt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mapping",
+          "title": "Mapping en eenheden",
+          "teach": [
+            "Mapping is het vertalen van velden van het ene systeem naar het andere: “qty_good” in het MES wordt “Gereed aantal” in het ERP. Daar zitten de verraderlijke fouten: eenheden (stuks tegen dozen van 10, kilo tegen gram), afronding, of een veld dat in het ene systeem verplicht is en in het andere niet.\n\nEen mappingfout geeft geen foutmelding. Die geeft gewoon verkeerde getallen, wekenlang."
+          ],
+          "why": [
+            "Twee systemen noemen en tellen dingen vaak anders. Een vertaling met een verkeerde eenheid geeft toch een geldig getal, dus het systeem merkt niets en de fout blijft onzichtbaar."
+          ],
+          "simpler": [
+            "Denk aan geld wisselen in het buitenland. Reken je met de verkeerde koers, dan krijg je netjes een bedrag terug, maar het is niet wat je moest hebben. Niemand merkt het op het moment zelf."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Testen voordat je live gaat",
+          "teach": [
+            "Wat experts bespreken: hoeveel logica in de koppeling mag. Een koppeling die alleen doorgeeft is makkelijk te beheren; een koppeling die ook rekent en beslist wordt een verborgen systeem dat niemand kent.\n\nTypische fout: testen met tien nette berichten en dan live gaan. Scherpe vraag: “Wat gebeurt er als het ERP een uur plat ligt, als hetzelfde bericht twee keer komt, en als een order al gesloten is? Hebben we dat getest?”"
+          ],
+          "why": [
+            "Nette berichten laten alleen zien dat het werkt als alles goed gaat. De fouten zitten in uitzonderingen, dus die moet je met opzet veroorzaken voordat de lijn ervan afhangt."
+          ],
+          "simpler": [
+            "Denk aan een generale repetitie. Een toneelstuk dat alleen is geoefend zolang alles meezit, loopt vast bij een echte misser. Daarom oefent het gezelschap ook wat er gebeurt als iets misgaat."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Het MES stuurt per afgeronde pallet een gereedmelding van 40 dozen naar het ERP. Op een drukke dag gaan er 150 meldingen over. Door netwerkhapers komt bij 4% van de meldingen het antwoord niet aan, en het MES probeert die opnieuw. Het ERP verwerkt geen unieke berichtnummers, dus elke herhaling wordt opnieuw geboekt.\n\nHerhaalde meldingen: zo’n zes per dag.",
+            "ask": "Wat gebeurt er met de voorraad in het ERP, en wat zijn twee maatregelen?",
+            "reveal": "Zes dubbele meldingen van 40 dozen: zo’n 240 dozen te veel op één dag. Na een maand zijn dat duizenden dozen voorraad die niet bestaat.\n\nMaatregelen: geef elke melding een uniek berichtnummer en laat het ERP bekende nummers negeren, zodat de verwerking idempotent wordt. En vergelijk dagelijks het aantal gereedmeldingen in het MES met het aantal boekingen in het ERP, zodat een verschil binnen een dag opvalt."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Het MES stuurt per afgeronde pallet een gereedmelding van 40 dozen naar het ERP. Op een drukke dag gaan er 150 meldingen over. Door netwerkhapers komt bij 4% van de meldingen het antwoord niet aan, en het MES probeert die opnieuw. Het ERP verwerkt geen unieke berichtnummers, dus elke herhaling wordt opnieuw geboekt.\n\nHerhaalde meldingen: 4% van 150 = 6.",
-        "ask": "Hoeveel dozen staan er na die dag te veel in het ERP, en wat zijn twee maatregelen?",
-        "reveal": "6 dubbele meldingen × 40 dozen = 240 dozen te veel, op één dag. Na een maand van 20 van zulke dagen: 4.800 dozen voorraad die niet bestaat.\n\nMaatregelen: geef elke melding een uniek berichtnummer en laat het ERP bekende nummers negeren, zodat de verwerking idempotent wordt. En vergelijk dagelijks het aantal gereedmeldingen in het MES met het aantal boekingen in het ERP, zodat een verschil binnen een dag opvalt."
-      },
       "said": "Wat de integratiespecialist zegt: “De retry is goed, maar de verwerking is niet idempotent. Elke haper is een dubbele boeking.”",
       "recall": [
         {
@@ -2944,7 +3271,7 @@ export default {
             "De koppeling hoeft niet meer door IT te worden beheerd"
           ],
           "answer": "Het MES kan doorwerken als het ERP even plat ligt",
-          "why": "De wachtrij vangt berichten op; de ontvanger haalt ze op als hij weer kan."
+          "why": "De wachtrij vangt berichten op; de ontvanger haalt ze op zodra die weer kan."
         },
         {
           "q": "Een leverancier zegt dat de MES-ERP-koppeling idempotent is. Wat mag je daarvan verwachten bij een herhaald bericht?",
@@ -2958,22 +3285,69 @@ export default {
           "why": "Zo is een retry veilig: een dubbel bericht leidt niet tot een dubbele boeking."
         },
         {
-          "q": "Het MES meldt in stuks, het ERP verwacht dozen van 12 stuks. Door een mappingfout wordt 600 stuks geboekt als 600 dozen. Hoeveel stuks staan er dan te veel in het ERP?",
-          "number": 6600,
-          "tolerance": 1,
-          "unit": "stuks",
-          "why": "Geboekt = 600 × 12 = 7.200 stuks; echt gemaakt 600 stuks; het verschil staat te veel op voorraad."
+          "q": "Het MES meldt in stuks, het ERP verwacht dozen van 12 stuks. Door een mappingfout wordt 600 stuks geboekt als 600 dozen. Wat is het gevolg?",
+          "options": [
+            "Het ERP weigert de melding met een foutmelding",
+            "Er staan te weinig stuks op voorraad in het ERP",
+            "Er staan veel te veel stuks op voorraad in het ERP, zonder foutmelding",
+            "Het ERP corrigeert de eenheid vanzelf en niets gaat mis"
+          ],
+          "answer": "Er staan veel te veel stuks op voorraad in het ERP, zonder foutmelding",
+          "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
         },
         {
           "q": "In de foutwachtrij van de koppeling MES-ERP staan 300 berichten van de afgelopen maand. Wat zegt dat?",
           "options": [
             "Niets bijzonders: een foutwachtrij is een archief van oude meldingen",
             "Er gaat iets mis en niemand lost het op",
-            "De koppeling werkt goed, want hij vangt fouten netjes op",
+            "De koppeling werkt goed, want die vangt fouten netjes op",
             "De server van de koppeling heeft meer geheugen nodig"
           ],
           "answer": "Er gaat iets mis en niemand lost het op",
           "why": "Elk bericht in de foutwachtrij is een melding die het ERP niet bereikte. Zonder eigenaar groeit het verschil."
+        },
+        {
+          "q": "Welke dingen test je voordat een koppeling tussen MES en ERP live gaat? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Tien nette berichten zonder fouten",
+            "Wat er gebeurt als het ERP een uur plat ligt",
+            "Wat er gebeurt als hetzelfde bericht twee keer komt",
+            "Wat er gebeurt als een order al gesloten is",
+            "Wat er met een mislukt bericht in de foutwachtrij gebeurt"
+          ],
+          "answers": [
+            "Wat er gebeurt als het ERP een uur plat ligt",
+            "Wat er gebeurt als hetzelfde bericht twee keer komt",
+            "Wat er gebeurt als een order al gesloten is",
+            "Wat er met een mislukt bericht in de foutwachtrij gebeurt"
+          ],
+          "why": "Nette berichten tonen alleen het goede pad. Je test ook een ERP dat plat ligt, een bericht dat twee keer komt, een gesloten order en wat er met een mislukt bericht gebeurt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Synchrone koppeling",
+              "Wacht op antwoord van de ontvanger"
+            ],
+            [
+              "Wachtrij",
+              "Tussenopslag waar berichten op volgorde klaarstaan"
+            ],
+            [
+              "Foutwachtrij",
+              "Mislukte berichten die op een mens wachten"
+            ],
+            [
+              "Mapping",
+              "Velden van het ene systeem naar het andere vertalen"
+            ]
+          ],
+          "why": "Een synchrone koppeling wacht, een wachtrij vangt berichten op, de foutwachtrij houdt mislukte berichten vast en mapping vertaalt de velden."
         }
       ],
       "situation": {
@@ -2990,7 +3364,7 @@ export default {
       "terms": [
         {
           "term": "Synchrone koppeling",
-          "def": "Een koppeling die op antwoord wacht voordat hij verdergaat."
+          "def": "Een koppeling die op antwoord wacht voordat die verdergaat."
         },
         {
           "term": "Asynchrone koppeling",
@@ -3031,19 +3405,95 @@ export default {
           "why": "Volgens semantische versienummering betekent een nieuw eerste getal: niet meer compatibel met de vorige versie."
         }
       ],
-      "teach": [
-        "Een release is een nieuwe versie van software die wordt uitgebracht. Veel leveranciers nummeren volgens semantische versienummering (Semantic Versioning, semver.org): MAJOR.MINOR.PATCH, zoals 4.7.2.\n\nPATCH (de 2) gaat omhoog bij foutherstel. MINOR (de 7) bij nieuwe functies die het bestaande niet breken. MAJOR (de 4) bij wijzigingen die niet meer compatibel zijn: een koppeling of rapport kan dan stoppen. Niet elke leverancier houdt zich er strikt aan; lees altijd de release notes.",
-        "Release notes zijn de lijst met wat er in een nieuwe versie veranderd is: nieuwe functies, opgeloste fouten, en vooral bekende problemen en wijzigingen die je moet aanpassen. Daar staat bijvoorbeeld: “het veld qty_good heet voortaan quantity_good”. Mist iemand die regel, dan breekt de koppeling met het ERP.\n\nGoede vraag bij elke update: wie leest de release notes, en wie beslist wat er getest moet worden?",
-        "In Nederland heet de gangbare opzet OTAP: ontwikkeling, test, acceptatie, productie (in het Engels DTAP). Ontwikkeling is waar de software gebouwd wordt, test waar IT hem test, acceptatie waar gebruikers hem controleren in een omgeving die op productie lijkt, en productie is waar de lijn op draait.\n\nVoor een MES betekent dat: een update gaat nooit rechtstreeks naar productie. Een acceptatieomgeving met echte orders en een gekoppelde test-ERP is geen luxe.",
-        "End of support is de datum waarop een leverancier geen updates meer levert, ook geen beveiligingsupdates. Microsoft stopte met de gewone ondersteuning van Windows 10 op 14 oktober 2025; bedrijven kunnen nog maximaal drie jaar betaalde beveiligingsupdates kopen (Extended Security Updates, ESU), tot oktober 2028. Industriële versies, zoals Windows 10 IoT Enterprise LTSC 2021, lopen door tot 2032.\n\nIn fabrieken staan nog veel pc’s met verlopen versies, omdat de software van de machine niet op een nieuwere draait. Die horen extra afgeschermd in het OT-netwerk.",
-        "Een rollback is het terugzetten van de vorige versie als een update misgaat. Plan hem voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist?\n\nWat experts bespreken: elke update meteen, of bewust een paar versies achterlopen. Typische fout: een MES-update in de week van een grote klantlevering. Scherpe vraag: “Wat is het rollbackplan, en wanneer is het laatste moment om te beslissen?”"
+      "parts": [
+        {
+          "id": "version",
+          "title": "Versienummers",
+          "teach": [
+            "Een release is een nieuwe versie van software die wordt uitgebracht. Veel leveranciers nummeren volgens semantische versienummering (Semantic Versioning, semver.org): MAJOR.MINOR.PATCH, zoals 4.7.2.\n\nPATCH (de 2) gaat omhoog bij foutherstel. MINOR (de 7) bij nieuwe functies die het bestaande niet breken. MAJOR (de 4) bij wijzigingen die niet meer compatibel zijn: een koppeling of rapport kan dan stoppen. Niet elke leverancier houdt zich er strikt aan; lees altijd de release notes."
+          ],
+          "why": [
+            "Elk getal in MAJOR.MINOR.PATCH hoort bij een andere soort wijziging. Hoe verder naar links het getal omhoog gaat, hoe groter het risico dat iets wat eerst werkte, niet meer werkt."
+          ],
+          "simpler": [
+            "Denk aan de edities van een boek. Een gecorrigeerde drukfout verandert niets aan de inhoud. Een geheel herschreven editie kan hoofdstukken anders ordenen, en verwijzingen naar oude pagina’s kloppen dan niet meer."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "notes",
+          "title": "Release notes",
+          "teach": [
+            "Release notes zijn de lijst met wat er in een nieuwe versie veranderd is: nieuwe functies, opgeloste fouten, en vooral bekende problemen en wijzigingen die je moet aanpassen. Daar staat bijvoorbeeld: “het veld qty_good heet voortaan quantity_good”. Mist iemand die regel, dan breekt de koppeling met het ERP.\n\nGoede vraag bij elke update: wie leest de release notes, en wie beslist wat er getest moet worden?"
+          ],
+          "why": [
+            "Het versienummer geeft alleen een verwachting, de release notes zeggen wat er echt veranderd is. Een hernoemd veld breekt een koppeling, ook bij een kleine versiesprong."
+          ],
+          "simpler": [
+            "Denk aan de bijsluiter van een medicijn. De doos zegt waar het voor dient, maar in de bijsluiter staat wat er verandert en waar je op moet letten. Wie die overslaat, wordt later verrast."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "otap",
+          "title": "OTAP: vier omgevingen",
+          "teach": [
+            "In Nederland heet de gangbare opzet OTAP: ontwikkeling, test, acceptatie, productie (in het Engels DTAP). Ontwikkeling is waar de software gebouwd wordt, test waar IT de software test, acceptatie waar gebruikers die controleren in een omgeving die op productie lijkt, en productie is waar de lijn op draait.\n\nVoor een MES betekent dat: een update gaat nooit rechtstreeks naar productie. Een acceptatieomgeving met echte orders en een gekoppelde test-ERP is geen luxe."
+          ],
+          "why": [
+            "Elke omgeving vangt een andere soort fout af voordat die de lijn bereikt. In acceptatie zien gebruikers met echte orders of de update werkt, zonder dat productie risico loopt."
+          ],
+          "simpler": [
+            "Denk aan een maquette van een gebouw. Op het model zie je dat een trap niet past, voordat er iets gebouwd is. Fouten oplossen op papier kost weinig, op de bouwplaats kost het veel."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "support",
+          "title": "End of support",
+          "teach": [
+            "End of support is de datum waarop een leverancier geen updates meer levert, ook geen beveiligingsupdates. Microsoft stopte met de gewone ondersteuning van Windows 10 op 14 oktober 2025; bedrijven kunnen nog maximaal drie jaar betaalde beveiligingsupdates kopen (Extended Security Updates, ESU), tot oktober 2028. Industriële versies, zoals Windows 10 IoT Enterprise LTSC 2021, lopen door tot 2032.\n\nIn fabrieken staan nog veel pc’s met verlopen versies, omdat de software van de machine niet op een nieuwere draait. Die horen extra afgeschermd in het OT-netwerk (het machinenetwerk)."
+          ],
+          "why": [
+            "Na de einddatum levert de leverancier geen beveiligingsupdates meer, dus nieuwe zwakke plekken blijven open. Betaalde updates of afscherming overbruggen die periode tot de machine vervangen wordt."
+          ],
+          "simpler": [
+            "Denk aan een oude smartphone die geen updates meer krijgt. De telefoon werkt nog, maar nieuwe lekken worden niet meer gedicht. Gebruik je de telefoon toch, dan houd je die uit de buurt van gevoelige zaken."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "rollback",
+          "title": "Het rollbackplan",
+          "teach": [
+            "Een rollback is het terugzetten van de vorige versie als een update misgaat. Plan de rollback voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist? Reken terug vanaf de start van de lijnen.\n\nWat experts bespreken: elke update meteen, of bewust een paar versies achterlopen. Typische fout: een MES-update in de week van een grote klantlevering. Scherpe vraag: “Wat is het rollbackplan, en wanneer is het laatste moment om te beslissen?”"
+          ],
+          "why": [
+            "Terugzetten kost tijd, en die tijd moet voor de start van de lijn passen. Het laatste beslismoment ligt dus vóór dat tijdstip, niet erna, en het besluit moet dan al een eigenaar hebben."
+          ],
+          "simpler": [
+            "Denk aan een bergwandeling met een omkeertijd. Je spreekt vooraf af dat je om een bepaalde tijd moet terugkeren, omdat de weg terug uren kost en het daarna donker wordt. Wacht je langer, dan haal je het niet."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Jullie MES draait op 4.7.2. De leverancier biedt 4.7.3, 4.8.0 en 5.0.0 aan. In de release notes van 5.0.0 staat: “API voor gereedmeldingen vernieuwd; oude API vervalt.” De koppeling met het ERP gebruikt die API. Over vier weken begint het hoogseizoen.\n\n4.7.3 is een patch: alleen foutherstel, laag risico, test de belangrijkste schermen en zet de patch in productie.",
+            "ask": "Wat doe je met 4.8.0 en met 5.0.0, en wanneer?",
+            "reveal": "4.8.0 is een minor-update: nieuwe functies die niets zouden moeten breken. Test in acceptatie met de koppeling erbij en neem die mee als er tijd is vóór het hoogseizoen.\n\n5.0.0 is een major-update die de koppeling breekt: de koppeling moet worden aangepast en in acceptatie getest met een test-ERP. Dat past niet in vier weken vóór het hoogseizoen. Plan die erna, met een rollbackplan, en vraag de leverancier tot wanneer 4.x ondersteund wordt."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Jullie MES draait op 4.7.2. De leverancier biedt 4.7.3, 4.8.0 en 5.0.0 aan. In de release notes van 5.0.0 staat: “API voor gereedmeldingen vernieuwd; oude API vervalt.” De koppeling met het ERP gebruikt die API. Over vier weken begint het hoogseizoen.\n\n4.7.3 is een patch: alleen foutherstel, laag risico, test de belangrijkste schermen en zet hem in productie.",
-        "ask": "Wat doe je met 4.8.0 en met 5.0.0, en wanneer?",
-        "reveal": "4.8.0 is een minor-update: nieuwe functies die niets zouden moeten breken. Test in acceptatie met de koppeling erbij en neem hem mee als er tijd is vóór het hoogseizoen.\n\n5.0.0 is een major-update die de koppeling breekt: de koppeling moet worden aangepast en in acceptatie getest met een test-ERP. Dat past niet in vier weken vóór het hoogseizoen. Plan hem erna, met een rollbackplan, en vraag de leverancier tot wanneer 4.x ondersteund wordt."
-      },
       "said": "Wat IT zegt: “Vijf-nul is een major. De API voor gereedmeldingen verandert, dus eerst de koppeling ombouwen in acceptatie. Niet vóór het hoogseizoen.”",
       "recall": [
         {
@@ -3060,10 +3510,10 @@ export default {
         {
           "q": "In de release notes van MES 4.8.0 staat: “Het veld qty_good heet voortaan quantity_good.” De koppeling met het ERP leest dat veld. Wat doe je voordat 4.8.0 naar productie gaat?",
           "options": [
-            "Niets: een minor-versie breekt niets, dus hij kan zo door naar productie",
+            "Niets: een minor-versie breekt niets, dus die kan zo door naar productie",
             "De leverancier vragen het veld voor jouw fabriek terug te hernoemen",
             "Eerst de mapping van de koppeling laten aanpassen en in acceptatie testen",
-            "Hem installeren en kijken of het ERP de gereedmeldingen nog binnenkrijgt"
+            "De update installeren en kijken of het ERP de gereedmeldingen nog binnenkrijgt"
           ],
           "answer": "Eerst de mapping van de koppeling laten aanpassen en in acceptatie testen",
           "why": "Volgens semver breekt een minor-versie niets, maar de release notes zeggen hier iets anders, en die winnen. Afwachten in productie betekent gereedmeldingen die het ERP nooit bereiken."
@@ -3071,21 +3521,67 @@ export default {
         {
           "q": "Een besturings-pc draait gewone Windows 10 Enterprise, geen IoT LTSC-versie. De machinesoftware draait niet op Windows 11, en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",
           "options": [
-            "ESU-beveiligingsupdates kopen tot oktober 2028 en hem afgeschermd houden in het OT-netwerk",
+            "ESU-beveiligingsupdates kopen tot oktober 2028 en de pc afgeschermd houden in het OT-netwerk",
             "Laten zoals het is: een pc die al jaren goed draait, blijft dat ook gewoon doen",
             "Toch naar Windows 11 upgraden en de machinebouwer laten repareren wat er dan breekt",
-            "Hem aan internet hangen, zodat hij zelf nog de laatste gratis updates van Microsoft ophaalt"
+            "De pc aan internet hangen, zodat die zelf nog de laatste gratis updates van Microsoft ophaalt"
           ],
-          "answer": "ESU-beveiligingsupdates kopen tot oktober 2028 en hem afgeschermd houden in het OT-netwerk",
+          "answer": "ESU-beveiligingsupdates kopen tot oktober 2028 en de pc afgeschermd houden in het OT-netwerk",
           "why": "Betaalde Extended Security Updates lopen tot oktober 2028 en dekken de pc dus tot de machine weggaat. Afschermen beperkt de schade als er toch iets binnenkomt. Een upgrade die de machinesoftware niet ondersteunt, kan de lijn stilleggen."
         },
         {
-          "q": "Een MES-update begint zaterdag om 06:00; de lijnen starten maandag om 06:00. Gaat het mis, dan duurt het terugzetten van de oude versie 5 uur en het controleren met een paar testorders nog 3 uur. Wat is op zondag het laatste tijdstip om tot een rollback te besluiten? Antwoord in uren als decimaal getal, bijvoorbeeld 14,5 voor half drie ’s middags.",
-          "number": 22,
-          "tolerance": 0.05,
-          "unit": "uur",
-          "hint": "Reken terug vanaf maandag 06:00: alles wat een rollback nog nodig heeft, moet daarvoor passen.",
-          "why": "Rollback plus controle = 5 + 3 = 8 uur. Maandag 06:00 min 8 uur is zondag 22:00. Besluit je later, dan staat zelfs de oude versie niet klaar als de lijnen starten."
+          "q": "Een MES-update begint op zaterdag, de lijnen starten maandag om 06:00. Terugzetten en controleren van de oude versie kost uren. Hoe bepaal je het laatste moment om tot een rollback te besluiten?",
+          "options": [
+            "Terugrekenen vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten",
+            "Rekenen vanaf het begin van de update en na de helft van de tijd beslissen",
+            "Besluiten zodra de eerste klacht van een operator binnenkomt",
+            "Wachten tot maandag 06:00 en dan pas kijken of de lijnen kunnen starten"
+          ],
+          "answer": "Terugrekenen vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten",
+          "hint": "Reken terug vanaf het moment waarop alles weer moet draaien.",
+          "why": "Een rollback moet klaar zijn voordat de lijnen starten. Je rekent dus terug vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten."
+        },
+        {
+          "q": "Welke uitspraken over de omgevingen van OTAP kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "In ontwikkeling wordt de software gebouwd",
+            "In test draait de lijn op de nieuwe versie",
+            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
+            "Een kleine update gaat rechtstreeks naar productie",
+            "Productie is waar de lijn op draait"
+          ],
+          "answers": [
+            "In ontwikkeling wordt de software gebouwd",
+            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
+            "Productie is waar de lijn op draait"
+          ],
+          "why": "Ontwikkeling bouwt, test is voor IT, acceptatie is voor gebruikers in een omgeving die op productie lijkt, en productie is waar de lijn op draait. Een update gaat nooit rechtstreeks naar productie."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk onderdeel van het versienummer of de documentatie aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "PATCH",
+              "Foutherstel"
+            ],
+            [
+              "MINOR",
+              "Nieuwe functies die het bestaande niet breken"
+            ],
+            [
+              "MAJOR",
+              "Wijzigingen die niet meer compatibel zijn"
+            ],
+            [
+              "Release notes",
+              "De lijst met wat er veranderd is"
+            ]
+          ],
+          "why": "PATCH is foutherstel, MINOR nieuwe functies en MAJOR brekende wijzigingen. De release notes zeggen wat er echt veranderd is."
         }
       ],
       "situation": {

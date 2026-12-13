@@ -1248,15 +1248,15 @@ export default {
           "why": "Access and data stay with the customer, in every model of shared responsibility."
         },
         {
-          "q": "A machine must react to a reading within 5 ms. The cloud usually answers after 10 to 50 ms. What is the wisest approach?",
+          "q": "An office screen loads new report figures from a cloud service every five seconds. The latency to the cloud is 40 ms. What do you conclude?",
           "options": [
-            "Take a faster internet line, then the cloud will manage 5 ms too",
-            "Send the reading to the cloud and make the machine wait for the answer",
-            "Do the reaction locally, on an edge computer at the machine, and send only summaries to the cloud",
-            "Choose a bigger cloud data centre, because computing power sets the reaction time"
+            "The report must move to an edge computer, because 40 ms is too slow for a screen",
+            "The line to the cloud is faulty, because latency should be under 1 ms",
+            "That is no problem: for a report 40 ms makes no difference",
+            "Reports cannot be in the cloud, because the latency is then too high"
           ],
-          "answer": "Do the reaction locally, on an edge computer at the machine, and send only summaries to the cloud",
-          "why": "A round trip to the cloud easily costs 10 to 50 ms. For a reaction within a few milliseconds the work belongs on the spot, on an edge computer at the machine."
+          "answer": "That is no problem: for a report 40 ms makes no difference",
+          "why": "Latency of 10 to 50 ms is normal for the cloud. For a report that refreshes every few seconds it makes no difference. Only work that must react within a few milliseconds belongs on an edge computer."
         },
         {
           "q": "What is a drawback of SaaS that is often forgotten?",
@@ -1288,27 +1288,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each model to what the provider manages for it.",
+          "q": "Match each situation to who takes care of it.",
           "kind": "match",
           "pairs": [
             [
-              "On-premises",
-              "Nothing: the company does everything itself"
+              "The operating system with IaaS",
+              "You install and run it"
             ],
             [
-              "IaaS",
-              "Virtual machines, storage and network"
+              "The operating system with PaaS",
+              "The provider takes care of it"
             ],
             [
-              "PaaS",
-              "The platform with the operating system"
+              "Servers, updates and platform backups with SaaS",
+              "The provider does everything"
             ],
             [
-              "SaaS",
-              "The complete software, the servers and the updates"
+              "Your own application and data with PaaS",
+              "You run them"
             ]
           ],
-          "why": "The further towards SaaS, the more the provider manages. With on-prem the company does everything itself."
+          "why": "The further towards SaaS, the more the provider manages. With IaaS your work starts at the operating system, with PaaS at your own application and data."
         }
       ],
       "situation": {
@@ -2689,28 +2689,105 @@ export default {
       "title": "Client, server and the layers of an application",
       "pre": [
         {
-          "q": "An operator sees “Connection to server lost” on his terminal. The terminal itself still works. Where is the problem most likely?",
+          "q": "An operator sees “Connection to server lost” on the terminal. The terminal itself still works. Where is the problem most likely?",
           "options": [
             "Between the terminal and the server, or in the server itself",
             "In the screen or graphics card of the terminal",
-            "In the PLC of the machine the terminal stands next to on the line",
+            "In the PLC (the controller) of the machine the terminal stands next to on the line",
             "In the operator’s keyboard or scanner"
           ],
           "answer": "Between the terminal and the server, or in the server itself",
           "why": "The terminal is only the window. The real work happens on the server, and that can’t be reached."
         }
       ],
-      "teach": [
-        "Almost all business software works on the client-server model. The client is the program or device the user works with: a browser, a terminal at the line, an app on a tablet. The client sends a request; the server does the work and sends an answer back.\n\nIf the server drops out, none of the clients work any more, even though they are still switched on. That is why a single MES server is a weak spot for the whole plant.",
-        "A web application is software you use through the browser: you install nothing on the PC, you open an address. Most modern MES and quality systems work like that. Advantage: an update on the server reaches everyone at once. Drawback: without a connection to the server you can do nothing.\n\nOlder systems have a “thick” client: a program that has to be installed on every PC, and replaced on every PC with every update.",
-        "An application usually consists of layers. The presentation layer is what the user sees: screens and buttons. The application layer holds the rules: “an order may only start once the material has been scanned”. The database layer stores the data.\n\nThose layers often run on different servers. So a slow screen can be down to the network, to the application server that runs the rules, or to a database waiting on a heavy query.",
-        "Every user logs in with a user account: a name and password, often tied to the central company account (Active Directory or Microsoft Entra ID). Rights hang off the account: an operator may report, a shift leader may correct, an administrator may change settings.\n\nOn the floor you often see a shared account, such as “line2” with the password on a sticker. Then nobody knows who did what any more, and that hurts quality and security.",
-        "What experts discuss: thick client or web application on the floor. The web application is easier to manage, but a thick client can sometimes keep working locally when the network stutters.\n\nTypical failure: complaints that “the system is slow” without knowing which layer. Sharp question for IT: “Is it slow in the screen, on the application server or in the database, and do you have measurements of that?”"
+      "parts": [
+        {
+          "id": "client",
+          "title": "Client and server",
+          "teach": [
+            "Almost all business software works on the client-server model. The client is the program or device the user works with: a browser, a terminal at the line, an app on a tablet. The client sends a request; the server does the work and sends an answer back.\n\nIf the server drops out, none of the clients work any more, even though they are still switched on. That is why a single MES server (the server of the production system) is a weak spot for the whole plant."
+          ],
+          "why": [
+            "The client shows and asks, the server calculates and stores. If the server drops out, the client has nothing to wait for, even though the screen is still on."
+          ],
+          "simpler": [
+            "Think of a remote control and a television. The remote only sends commands, the television does the work. If the television is off, the remote does not help, however full the battery is."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "web",
+          "title": "Web application or thick client",
+          "teach": [
+            "A web application is software you use through the browser: you install nothing on the PC, you open an address. Most modern MES and quality systems work like that. Advantage: an update on the server reaches everyone at once. Drawback: without a connection to the server you can do nothing.\n\nOlder systems have a “thick” client: a program that has to be installed on every PC, and replaced on every PC with every update."
+          ],
+          "why": [
+            "With a web application the software sits on the server, so an update is needed in that place only. A thick client sits on each PC, so each PC has to be updated."
+          ],
+          "simpler": [
+            "Think of a dictionary on a shelf and an online dictionary. The online dictionary is updated at the source and everybody sees it right away. The book on the shelf has to be replaced each time, but it does work without internet."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "layers",
+          "title": "The layers of an application",
+          "teach": [
+            "An application usually consists of layers. The presentation layer is what the user sees: screens and buttons. The application layer holds the rules: “an order may only start once the material has been scanned”. The database layer stores the data.\n\nThose layers often run on different servers. So a slow screen can be down to the network, to the application server that runs the rules, or to a database waiting on a heavy query."
+          ],
+          "why": [
+            "Each layer does a task of its own: showing, applying rules, storing. They often run on other servers, so a slow response can arise at any layer or in the network between them."
+          ],
+          "simpler": [
+            "Think of a stage play. The stage is what the audience sees, the director watches over how the play runs and the storeroom keeps the props. Delay can arise in any of those places."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "account",
+          "title": "Accounts and rights",
+          "teach": [
+            "Every user logs in with a user account: a name and password, often tied to the central company account (Active Directory or Microsoft Entra ID). Rights hang off the account: an operator may report, a shift leader may correct, an administrator may change settings.\n\nOn the floor you often see a shared account, such as “line2” with the password on a sticker. Then nobody knows who did what any more, and that hurts quality and security."
+          ],
+          "why": [
+            "A personal account ties every action to a person, and the rights decide what that person may do. With a shared account that link disappears, and so does traceability."
+          ],
+          "simpler": [
+            "Think of a key card for an office building. Each card belongs to a person and opens only the doors that person may enter. If staff share a card, nobody knows who came in."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Where is the delay?",
+          "teach": [
+            "What experts discuss: thick client or web application on the floor. The web application is easier to manage, but a thick client can sometimes keep working locally when the network stutters.\n\nTypical failure: complaints that “the system is slow” without knowing which layer. Sharp question for IT: “Is it slow in the screen, on the application server or in the database, and do you have measurements of that?”"
+          ],
+          "why": [
+            "A complaint that the system is slow does not yet say which layer is the cause. Only measuring where the time goes shows where to look for the solution."
+          ],
+          "simpler": [
+            "Think of a parcel that arrives late. It may sit at the pick-up point, get stuck at the sorting centre or stay behind with the courier. Only when you check the tracking do you know where the delay is."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "An operator scans a material slip on the terminal. What happens?\n\nStep 1, presentation layer: the browser on the terminal sends the scanned code to the MES server. Step 2, application layer: the server checks the rule “does this material fit the order on this line?” Step 3, database layer: the server looks up order and material in the database and records the scan. Step 4: the answer “OK, order started” goes back to the screen.\n\nIf it takes 8 seconds instead of 1, any of those steps can be the cause. Measuring which one is work for IT."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "An operator scans a material slip on his terminal. What happens?\n\nStep 1, presentation layer: the browser on the terminal sends the scanned code to the MES server. Step 2, application layer: the server checks the rule “does this material fit the order on this line?” Step 3, database layer: the server looks up order and material in the database and records the scan. Step 4: the answer “OK, order started” goes back to the screen.\n\nIf it takes 8 seconds instead of 1, any of those steps can be the cause. Measuring which one is work for IT."
-      },
       "said": "What IT says: “The screen is fast, the application server too; the delay is in the database, which is waiting on a report someone is running on the same server.”",
       "recall": [
         {
@@ -2753,6 +2830,59 @@ export default {
           ],
           "answer": "Nobody can trace who reported or corrected what",
           "why": "A shared account wipes out traceability. That hurts quality and security."
+        },
+        {
+          "q": "Which statements about web applications and thick clients are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "You use a web application through the browser without installing anything",
+            "You open a thick client through the browser, without installing",
+            "With a web application an update on the server reaches the users at once",
+            "A web application also works without a connection to the server",
+            "With a thick client you install a program on the PC"
+          ],
+          "answers": [
+            "You use a web application through the browser without installing anything",
+            "With a web application an update on the server reaches the users at once",
+            "With a thick client you install a program on the PC"
+          ],
+          "why": "You open a web application in the browser and an update on the server reaches the users at once. A thick client is a program you install on the PC. Without a connection to the server a web application does not work."
+        },
+        {
+          "q": "Operators complain that the system is slow all day. What do you ask IT first?",
+          "options": [
+            "Whether the operators can get a newer terminal with a faster processor",
+            "Whether it is slow in the screen, on the application server or in the database, and whether there are measurements of that",
+            "Whether the server can be replaced by a pricier one with more memory",
+            "Whether the operators can change their password and log in again"
+          ],
+          "answer": "Whether it is slow in the screen, on the application server or in the database, and whether there are measurements of that",
+          "why": "“Slow” does not say in which layer the problem sits. First measure where the time goes: in the screen, on the application server or in the database."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each part to what it holds or does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Presentation layer",
+              "Screens and buttons"
+            ],
+            [
+              "Application layer",
+              "The rules of the business"
+            ],
+            [
+              "Database layer",
+              "The stored data"
+            ],
+            [
+              "User account",
+              "Name and password, with rights attached"
+            ]
+          ],
+          "why": "Each layer has a task of its own: showing, rules, storing. An account belongs to a person and decides what that person may do."
         }
       ],
       "situation": {
@@ -2765,7 +2895,7 @@ export default {
           "Proposes a simple measurement"
         ]
       },
-      "sayIt": "Explain to an operator in 60 seconds what happens between his scan and the “OK” on the screen.",
+      "sayIt": "Explain to an operator in 60 seconds what happens between the scan and the “OK” on the screen.",
       "terms": [
         {
           "term": "Client",
@@ -2789,7 +2919,7 @@ export default {
         },
         {
           "term": "User account",
-          "def": "Name and password of one person, with the rights that go with his role."
+          "def": "Name and password of one person, with the rights that go with their role."
         }
       ]
     },
@@ -2799,7 +2929,7 @@ export default {
       "title": "APIs and interfaces",
       "pre": [
         {
-          "q": "Every morning the ERP must send the production orders to the MES. How does that usually happen in a modern plant?",
+          "q": "Every morning the ERP (the business system) must send the production orders to the MES (the production system). How does that usually happen in a modern plant?",
           "options": [
             "A planner retypes them from the ERP in the morning",
             "Through an Excel list of production orders that the shift leader loads into the MES",
@@ -2810,17 +2940,93 @@ export default {
           "why": "Retyping costs time and causes errors. Systems talk to each other through interfaces, usually through an API."
         }
       ],
-      "teach": [
-        "An API (application programming interface) is the agreed way one program talks to another: which questions you may ask, in what form, and what you get back. Compare it with a counter at the town hall: you don’t need to know how it works behind the counter, as long as you fill in the form correctly.\n\nAn interface, in plant talk, is the working connection between two systems, for example ERP and MES, built on their APIs.",
-        "The most common style is REST: one side sends a request over the web protocol HTTP, to an address such as https://mes.plant.local/api/orders, and gets an answer back. GET asks for something, POST sends something new.\n\nThe content is usually JSON: readable text with names and values, such as { \"order\": \"50021\", \"quantity\": 1200 }. Anyone who can read a JSON message sees straight away which data goes over the interface.",
-        "Every answer carries a status code: a number that says how it went. 200 means success. 400 means the request was wrong, for example a missing field. 401 means: not logged in or no valid key. 404: not found. 500: an error on the server’s side.\n\nThe status code tells you at once whose problem it is: a 4xx code (anything from 400 to 499) usually lies with the sender, a 5xx code with the receiver.",
-        "In a plant you see a fixed pattern. ERP to MES: production orders, bills of materials, routings. MES to ERP: completion reports, material used, rejects. That back-and-forth decides whether stock and cost price in the ERP are right.\n\nBetween many systems there is often middleware: software that receives, translates and forwards messages between systems, so that not every system needs a separate link to every other. Well-known names are SAP Integration Suite, MuleSoft and Boomi.",
-        "What experts discuss: real-time interfaces or batches. Real-time is every message straight away; batch is, for example, one file an hour with all reports. Real-time gives current stock, but every outage is felt at once; batch is simpler, but the ERP is always behind.\n\nTypical failure: nobody owns the interface. Sharp question: “Who notices when the interface between MES and ERP rejects a message, and how fast?”"
+      "parts": [
+        {
+          "id": "api",
+          "title": "What an API is",
+          "teach": [
+            "An API (application programming interface) is the agreed way one program talks to another: which questions you may ask, in what form, and what you get back. Compare it with a counter at the town hall: you don’t need to know how it works behind the counter, as long as you fill in the form correctly.\n\nAn interface, in plant talk, is the working connection between two systems, for example ERP and MES, built on their APIs."
+          ],
+          "why": [
+            "Two programs can only cooperate if both know which questions are allowed and what the answer looks like. The API fixes that, so the inside of the other system does not need to be known."
+          ],
+          "simpler": [
+            "Think of a USB port. The shape of the plug and the agreements about power and data are fixed. Any device that follows them fits, without you knowing how the computer works inside."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "rest",
+          "title": "REST, HTTP and JSON",
+          "teach": [
+            "The most common style is REST: one side sends a request over the web protocol HTTP, to an address such as https://mes.plant.local/api/orders, and gets an answer back. GET asks for something, POST sends something new.\n\nThe content is usually JSON: readable text with names and values, such as { \"order\": \"50021\", \"quantity\": 1200 }. Anyone who can read a JSON message sees straight away which data goes over the interface."
+          ],
+          "why": [
+            "A request over HTTP has an address and a type of action, and the answer comes back as readable text. Because everybody knows that format, systems from different suppliers can understand each other."
+          ],
+          "simpler": [
+            "Think of a smart speaker. You ask a question in a fixed form and get an answer in plain words. Whoever reads the question and the answer sees straight away what it is about."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "status",
+          "title": "Status codes",
+          "teach": [
+            "Every answer carries a status code: a number that says how it went. 200 means success. 400 means the request was wrong, for example a missing field. 401 means: not logged in or no valid key. 404: not found. 500: an error on the server’s side.\n\nThe status code tells you at once whose problem it is: a 4xx code (anything from 400 to 499) usually lies with the sender, a 5xx code with the receiver."
+          ],
+          "why": [
+            "The first digit of a status code says on which side it went wrong. With 4xx the request was wrong, with 5xx the receiver could not carry it out, so you know at once who has to look."
+          ],
+          "simpler": [
+            "Think of a traffic light. Green says you can go, red that you must stop, and the colour tells you straight away what is going on. A code too shows what is the matter immediately."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "pattern",
+          "title": "What goes back and forth",
+          "teach": [
+            "In a plant you see a fixed pattern. ERP to MES: production orders, bills of materials, routings. MES to ERP: completion reports, material used, rejects. That back-and-forth decides whether stock and cost price in the ERP are right.\n\nBetween many systems there is often middleware: software that receives, translates and forwards messages between systems, so that not every system needs a separate link to every other. Well-known names are SAP Integration Suite, MuleSoft and Boomi."
+          ],
+          "why": [
+            "The ERP knows what was planned, the MES what really happened. Both directions are needed for stock and cost price to be right. Middleware translates, so not every pair of systems needs a connection of its own."
+          ],
+          "simpler": [
+            "Think of an interpreter at a meeting with guests from different countries. Everybody talks to the interpreter instead of to each guest separately. When a guest joins, only a new link is needed."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Real-time, batch and ownership",
+          "teach": [
+            "What experts discuss: real-time interfaces or batches. Real-time is every message straight away; batch is, for example, one file an hour with all reports. Real-time gives current stock, but every outage is felt at once; batch is simpler, but the ERP is always behind.\n\nTypical failure: nobody owns the interface. Sharp question: “Who notices when the interface between MES and ERP rejects a message, and how fast?”"
+          ],
+          "why": [
+            "Real-time gives current numbers, but every failure passes straight through. Batch is calmer, but lags behind. Without an owner nobody sees a rejected message, and the error grows unnoticed."
+          ],
+          "simpler": [
+            "Think of a live broadcast and a recording. With live you see everything immediately, but a glitch is visible immediately. A recording is calmer, but you watch something from earlier."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "The MES reports an order complete to the ERP.\n\nStep 1: the MES sends a POST to the ERP’s API, with JSON: order 50021, 1,180 good, 20 rejects, operator 4412. Step 2: the ERP checks that the order exists and is open. Step 3: the ERP books the 1,180 parts into stock, books off the material used and answers with status code 200. Step 4: if the MES gets a 400 back, with the text “order closed”, it puts the message on a list of errors and someone has to sort it out.\n\nWho looks at that list? If the answer is “nobody”, in a month the stock is no longer right."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "The MES reports an order complete to the ERP.\n\nStep 1: the MES sends a POST to the ERP’s API, with JSON: order 50021, 1,180 good, 20 rejects, operator 4412. Step 2: the ERP checks that the order exists and is open. Step 3: the ERP books the 1,180 parts into stock, books off the material used and answers with status code 200. Step 4: if the MES gets a 400 back, with the text “order closed”, it puts the message on a list of errors and someone has to sort it out.\n\nWho looks at that list? If the answer is “nobody”, in a month the stock is no longer right."
-      },
       "said": "What the integration specialist says: “The MES call gets a 400 back: the ERP thinks the order is closed. That’s not a bug in the interface, that’s a process.”",
       "recall": [
         {
@@ -2857,12 +3063,57 @@ export default {
           "why": "Orders and bills of materials go from ERP to MES; what was really made and used goes back."
         },
         {
-          "q": "Six systems must all exchange data. With a direct interface for each pair you need a certain number; with middleware each system needs just one, to the middleware. How many interfaces does middleware save?",
-          "number": 9,
-          "tolerance": 0.1,
-          "unit": "interfaces",
-          "hint": "Count the pairs: each system links to every other one, and each link counts once.",
-          "why": "Direct: 6 × 5 / 2 = 15 pairs. With middleware: 6. Saving: 15 − 6 = 9, and each new system then costs one interface instead of six."
+          "q": "Six systems must exchange data. Why do you need fewer interfaces with middleware than with a direct interface per pair?",
+          "options": [
+            "The middleware makes the messages shorter, so fewer connections are needed",
+            "The systems share a database, so they do not need to send anything to each other",
+            "The middleware stores the data, so the systems no longer send messages",
+            "Each system links only to the middleware, not to every other system separately"
+          ],
+          "answer": "Each system links only to the middleware, not to every other system separately",
+          "why": "With middleware each system has one interface, to the middleware. A new system then costs one interface instead of one per existing system."
+        },
+        {
+          "q": "Which statements about REST, HTTP and JSON are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "With GET you ask for something",
+            "With POST you ask for something without changing anything",
+            "JSON is readable text with names and values",
+            "A REST request goes to an address, such as a web address",
+            "JSON is an encrypted form that you cannot read"
+          ],
+          "answers": [
+            "With GET you ask for something",
+            "JSON is readable text with names and values",
+            "A REST request goes to an address, such as a web address"
+          ],
+          "why": "GET asks for something and POST sends something new. JSON is readable text with names and values, and a request goes to an address. So JSON is not encrypted."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each code to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "200",
+              "Success"
+            ],
+            [
+              "400",
+              "The request was wrong, for example because of a missing field"
+            ],
+            [
+              "A 4xx code",
+              "Usually lies with the sender"
+            ],
+            [
+              "A 5xx code",
+              "Usually lies with the receiver"
+            ]
+          ],
+          "why": "200 is success. A 400 means the request was wrong. A 4xx code usually lies with the sender, a 5xx code with the receiver."
         }
       ],
       "situation": {
@@ -2909,7 +3160,7 @@ export default {
       "title": "Interfaces that break",
       "pre": [
         {
-          "q": "The MES sends a completion report to the ERP. The ERP processes it, but the answer is lost in a network glitch. The MES tries again. What can happen?",
+          "q": "The MES (the production system) sends a completion report to the ERP (the business system). The ERP processes it, but the answer is lost in a network glitch. The MES tries again. What can happen?",
           "options": [
             "The report is booked twice and the stock is too high",
             "Nothing, because the ERP spots a duplicate report by itself",
@@ -2920,19 +3171,95 @@ export default {
           "why": "Without protection against duplicate messages the ERP books the second attempt as a new report."
         }
       ],
-      "teach": [
-        "A synchronous interface waits for an answer: the MES sends a report and waits until the ERP says “done”. Simple, but if the ERP is slow or down, the MES waits too, and sometimes so does the operator.\n\nAn asynchronous interface doesn’t wait: the MES puts the message in a queue, an in-between store where messages wait in order, and carries on. The receiver picks up the messages when it can. If the ERP is down for an hour, the messages still go through afterwards.",
-        "Networks glitch. That is why interfaces resend a failed message (retry). That is dangerous if the first message did arrive and only the answer was lost: then the ERP books the report twice.\n\nThe solution is idempotent processing: processing the same message twice gives the same result as once. Usually each message gets a unique number, and the ERP ignores a number it already knows.",
-        "Messages that still fail after a few attempts go into an error queue (also called a dead-letter queue). There they wait for a human.\n\nThe error queue is the most honest number about an interface. If it holds 300 messages from the past month, something is wrong: with stock, orders or master data. An interface without someone who looks at that queue daily slowly rots.",
-        "Mapping is translating fields from one system to the other: “qty_good” in the MES becomes “Completed quantity” in the ERP. That is where the treacherous errors sit: units (pieces against boxes of 10, kilos against grams), rounding, or a field that is mandatory in one system and not in the other.\n\nA mapping error gives no error message. It just gives wrong numbers, for weeks.",
-        "What experts discuss: how much logic an interface may hold. An interface that only passes things on is easy to manage; one that also calculates and decides becomes a hidden system nobody knows.\n\nTypical failure: testing with ten tidy messages and then going live. Sharp question: “What happens if the ERP is down for an hour, if the same message arrives twice, and if an order is already closed? Have we tested that?”"
+      "parts": [
+        {
+          "id": "queue",
+          "title": "Synchronous, asynchronous and queue",
+          "teach": [
+            "A synchronous interface waits for an answer: the MES sends a report and waits until the ERP says “done”. Simple, but if the ERP is slow or down, the MES waits too, and sometimes so does the operator.\n\nAn asynchronous interface doesn’t wait: the MES puts the message in a queue, an in-between store where messages wait in order, and carries on. The receiver picks up the messages when it can. If the ERP is down for an hour, the messages still go through afterwards."
+          ],
+          "why": [
+            "With a synchronous interface the sender depends on the pace of the receiver. A queue decouples the two: the sender drops off the message and carries on."
+          ],
+          "simpler": [
+            "Think of a phone call and a voicemail. With a call the other person has to pick up, or you stand waiting. With voicemail you leave your message and carry on, and the other person listens later."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "retry",
+          "title": "Retry and idempotent",
+          "teach": [
+            "Networks glitch. That is why interfaces resend a failed message (retry). That is dangerous if the first message did arrive and only the answer was lost: then the ERP books the report twice.\n\nThe solution is idempotent processing: processing the same message twice gives the same result as once. Usually each message gets a unique number, and the ERP ignores a number it already knows."
+          ],
+          "why": [
+            "If the answer is lost, the sender does not know whether the message arrived, so it sends again. Only a receiver that ignores a known number prevents the repeat from counting twice."
+          ],
+          "simpler": [
+            "Think of the on button of a lamp. Press it again and the lamp stays on, nothing extra happens. A message that arrives again should work the same way."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "errorq",
+          "title": "The error queue",
+          "teach": [
+            "Messages that still fail after a few attempts go into an error queue (also called a dead-letter queue). There they wait for a human.\n\nThe error queue is the most honest number about an interface. If it holds 300 messages from the past month, something is wrong: with stock, orders or master data. An interface without someone who looks at that queue daily slowly rots."
+          ],
+          "why": [
+            "A message in the error queue is a report that did not reach the receiver. Without someone looking into it, the queue grows and the gap with reality gets ever larger."
+          ],
+          "simpler": [
+            "Think of a lost property office. What nobody could deliver is kept there waiting for a person to sort it out. If nobody looks, it piles up and everything gets lost."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "mapping",
+          "title": "Mapping and units",
+          "teach": [
+            "Mapping is translating fields from one system to the other: “qty_good” in the MES becomes “Completed quantity” in the ERP. That is where the treacherous errors sit: units (pieces against boxes of 10, kilos against grams), rounding, or a field that is mandatory in one system and not in the other.\n\nA mapping error gives no error message. It just gives wrong numbers, for weeks."
+          ],
+          "why": [
+            "Two systems often name and count things differently. A translation with a wrong unit still gives a valid number, so the system notices nothing and the error stays invisible."
+          ],
+          "simpler": [
+            "Think of exchanging money abroad. Use the wrong rate and you get a neat amount back, but it is not what you should have got. Nobody notices at the moment itself."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Testing before going live",
+          "teach": [
+            "What experts discuss: how much logic an interface may hold. An interface that only passes things on is easy to manage; one that also calculates and decides becomes a hidden system nobody knows.\n\nTypical failure: testing with ten tidy messages and then going live. Sharp question: “What happens if the ERP is down for an hour, if the same message arrives twice, and if an order is already closed? Have we tested that?”"
+          ],
+          "why": [
+            "Tidy messages only show that it works when everything goes well. Faults sit in the exceptions, so you have to cause them on purpose before the line depends on it."
+          ],
+          "simpler": [
+            "Think of a dress rehearsal. A play practised only while everything goes well gets stuck at a real slip. That is why the company also rehearses what happens when something goes wrong."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "For each finished pallet the MES sends a completion report of 40 boxes to the ERP. On a busy day 150 reports go across. Because of network glitches, the answer to 4% of the reports doesn’t arrive, and the MES resends those. The ERP doesn’t handle unique message numbers, so every resend is booked again.\n\nResent reports: about six a day.",
+            "ask": "What happens to the stock in the ERP, and what are two measures?",
+            "reveal": "Six duplicate reports of 40 boxes: about 240 boxes too many in one day. After a month that is thousands of boxes of stock that does not exist.\n\nMeasures: give each report a unique message number and let the ERP ignore known numbers, so processing becomes idempotent. And compare daily the number of completion reports in the MES with the number of bookings in the ERP, so a gap shows up within a day."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "For each finished pallet the MES sends a completion report of 40 boxes to the ERP. On a busy day 150 reports go across. Because of network glitches, the answer to 4% of the reports doesn’t arrive, and the MES resends those. The ERP doesn’t handle unique message numbers, so every resend is booked again.\n\nResent reports: 4% of 150 = 6.",
-        "ask": "How many boxes too many are in the ERP after that day, and what are two measures?",
-        "reveal": "6 duplicate reports × 40 boxes = 240 boxes too many, in one day. After a month of 20 such days: 4,800 boxes of stock that doesn’t exist.\n\nMeasures: give each report a unique message number and let the ERP ignore known numbers, so processing becomes idempotent. And compare daily the number of completion reports in the MES with the number of bookings in the ERP, so a gap shows up within a day."
-      },
       "said": "What the integration specialist says: “The retry is fine, but the processing isn’t idempotent. Every glitch is a double booking.”",
       "recall": [
         {
@@ -2958,11 +3285,15 @@ export default {
           "why": "That makes a retry safe: a duplicate message doesn’t lead to a double booking."
         },
         {
-          "q": "The MES reports in pieces, the ERP expects boxes of 12 pieces. Because of a mapping error, 600 pieces are booked as 600 boxes. How many pieces too many are then in the ERP?",
-          "number": 6600,
-          "tolerance": 1,
-          "unit": "pieces",
-          "why": "Booked = 600 × 12 = 7,200 pieces; really made 600 pieces; the difference sits in stock as too much."
+          "q": "The MES reports in pieces, the ERP expects boxes of 12 pieces. Because of a mapping error, 600 pieces are booked as 600 boxes. What is the result?",
+          "options": [
+            "The ERP refuses the report with an error message",
+            "Too few pieces are in stock in the ERP",
+            "Far too many pieces are in stock in the ERP, with no error message",
+            "The ERP corrects the unit by itself and nothing goes wrong"
+          ],
+          "answer": "Far too many pieces are in stock in the ERP, with no error message",
+          "why": "A mapping error gives no error message, only wrong numbers. Booking boxes as pieces gives far too many pieces in stock."
         },
         {
           "q": "The error queue of the MES-ERP interface holds 300 messages from the past month. What does that tell you?",
@@ -2974,6 +3305,49 @@ export default {
           ],
           "answer": "Something is going wrong and nobody fixes it",
           "why": "Every message in the error queue is a report that never reached the ERP. Without an owner the gap grows."
+        },
+        {
+          "q": "Which things do you test before an interface between MES and ERP goes live? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Ten tidy messages without errors",
+            "What happens if the ERP is down for an hour",
+            "What happens if the same message arrives twice",
+            "What happens if an order is already closed",
+            "What happens to a failed message in the error queue"
+          ],
+          "answers": [
+            "What happens if the ERP is down for an hour",
+            "What happens if the same message arrives twice",
+            "What happens if an order is already closed",
+            "What happens to a failed message in the error queue"
+          ],
+          "why": "Tidy messages only show the happy path. You also test an ERP that is down, a message that arrives twice, a closed order and what happens to a failed message."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Synchronous interface",
+              "Waits for the answer of the receiver"
+            ],
+            [
+              "Queue",
+              "In-between store where messages wait in order"
+            ],
+            [
+              "Error queue",
+              "Failed messages waiting for a human"
+            ],
+            [
+              "Mapping",
+              "Translating fields from one system to the other"
+            ]
+          ],
+          "why": "A synchronous interface waits, a queue catches messages, the error queue holds failed messages and mapping translates the fields."
         }
       ],
       "situation": {
@@ -3031,19 +3405,95 @@ export default {
           "why": "Under semantic versioning a new first number means: no longer compatible with the previous version."
         }
       ],
-      "teach": [
-        "A release is a new version of software that is put out. Many suppliers number under semantic versioning (semver.org): MAJOR.MINOR.PATCH, such as 4.7.2.\n\nPATCH (the 2) goes up for bug fixes. MINOR (the 7) for new features that don’t break what exists. MAJOR (the 4) for changes that are no longer compatible: an interface or report can then stop. Not every supplier sticks to it strictly; always read the release notes.",
-        "Release notes are the list of what changed in a new version: new features, fixed bugs, and above all known issues and changes you have to adapt to. That is where it says, for example: “the field qty_good is now called quantity_good”. If someone misses that line, the interface with the ERP breaks.\n\nGood question at every update: who reads the release notes, and who decides what has to be tested?",
-        "The usual setup is DTAP: development, test, acceptance, production. Development is where the software is built, test where IT tests it, acceptance where users check it in an environment that resembles production, and production is what the line runs on.\n\nFor an MES that means: an update never goes straight to production. An acceptance environment with real orders and a connected test ERP is not a luxury.",
-        "End of support is the date after which a supplier delivers no more updates, not even security updates. Microsoft ended regular support for Windows 10 on 14 October 2025; companies can buy paid Extended Security Updates (ESU) for at most three more years, to October 2028. Industrial editions, such as Windows 10 IoT Enterprise LTSC 2021, run on to 2032.\n\nPlants still have many PCs on expired versions, because the machine’s software doesn’t run on a newer one. Those belong extra shielded in the OT network.",
-        "A rollback is putting the previous version back when an update goes wrong. Plan it before you start: how long does it take, what happens to the data entered in the new version, and who decides?\n\nWhat experts discuss: every update straight away, or deliberately staying a few versions behind. Typical failure: an MES update in the week of a big customer delivery. Sharp question: “What is the rollback plan, and when is the last moment to decide?”"
+      "parts": [
+        {
+          "id": "version",
+          "title": "Version numbers",
+          "teach": [
+            "A release is a new version of software that is put out. Many suppliers number under semantic versioning (semver.org): MAJOR.MINOR.PATCH, such as 4.7.2.\n\nPATCH (the 2) goes up for bug fixes. MINOR (the 7) for new features that don’t break what exists. MAJOR (the 4) for changes that are no longer compatible: an interface or report can then stop. Not every supplier sticks to it strictly; always read the release notes."
+          ],
+          "why": [
+            "Each number in MAJOR.MINOR.PATCH goes with a different kind of change. The further left the number goes up, the greater the risk that something that used to work stops working."
+          ],
+          "simpler": [
+            "Think of the editions of a book. A corrected misprint changes nothing in the content. A completely rewritten edition may reorder chapters, and references to old pages no longer fit."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "notes",
+          "title": "Release notes",
+          "teach": [
+            "Release notes are the list of what changed in a new version: new features, fixed bugs, and above all known issues and changes you have to adapt to. That is where it says, for example: “the field qty_good is now called quantity_good”. If someone misses that line, the interface with the ERP breaks.\n\nGood question at every update: who reads the release notes, and who decides what has to be tested?"
+          ],
+          "why": [
+            "The version number only gives an expectation, the release notes say what really changed. A renamed field breaks an interface, even with a small version step."
+          ],
+          "simpler": [
+            "Think of the leaflet in a medicine box. The box says what it is for, but the leaflet says what changes and what to watch for. Whoever skips it is surprised later."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "otap",
+          "title": "DTAP: four environments",
+          "teach": [
+            "The usual setup is DTAP: development, test, acceptance, production. Development is where the software is built, test where IT tests it, acceptance where users check it in an environment that resembles production, and production is what the line runs on.\n\nFor an MES that means: an update never goes straight to production. An acceptance environment with real orders and a connected test ERP is not a luxury."
+          ],
+          "why": [
+            "Each environment catches a different kind of fault before it reaches the line. In acceptance users see with real orders whether the update works, without production taking a risk."
+          ],
+          "simpler": [
+            "Think of a scale model of a building. On the model you see that a staircase does not fit, before anything is built. Fixing errors on paper costs little, on the building site it costs a lot."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "support",
+          "title": "End of support",
+          "teach": [
+            "End of support is the date after which a supplier delivers no more updates, not even security updates. Microsoft ended regular support for Windows 10 on 14 October 2025; companies can buy paid Extended Security Updates (ESU) for at most three more years, to October 2028. Industrial editions, such as Windows 10 IoT Enterprise LTSC 2021, run on to 2032.\n\nPlants still have many PCs on expired versions, because the machine’s software doesn’t run on a newer one. Those belong extra shielded in the OT network (the machine network)."
+          ],
+          "why": [
+            "After the end date the supplier no longer provides security updates, so new weak spots stay open. Paid updates or shielding bridge that period until the machine is replaced."
+          ],
+          "simpler": [
+            "Think of an old smartphone that gets no more updates. It still works, but new leaks are no longer fixed. If you keep using it, you keep it away from anything sensitive."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "rollback",
+          "title": "The rollback plan",
+          "teach": [
+            "A rollback is putting the previous version back when an update goes wrong. Plan it before you start: how long does it take, what happens to the data entered in the new version, and who decides? Count back from the restart of the lines.\n\nWhat experts discuss: every update straight away, or deliberately staying a few versions behind. Typical failure: an MES update in the week of a big customer delivery. Sharp question: “What is the rollback plan, and when is the last moment to decide?”"
+          ],
+          "why": [
+            "Restoring takes time, and that time has to fit before the line starts. The last moment to decide therefore lies before that time, not after it, and the decision must already have an owner."
+          ],
+          "simpler": [
+            "Think of a mountain hike with a turn-around time. You agree beforehand that you must turn back at a set hour, because the way back takes hours and it gets dark afterwards. Wait longer and you will not make it."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Your MES runs 4.7.2. The supplier offers 4.7.3, 4.8.0 and 5.0.0. The release notes of 5.0.0 say: “API for completion reports renewed; old API discontinued.” The interface with the ERP uses that API. Peak season starts in four weeks.\n\n4.7.3 is a patch: bug fixes only, low risk; test the main screens and put it into production.",
+            "ask": "What do you do with 4.8.0 and with 5.0.0, and when?",
+            "reveal": "4.8.0 is a minor update: new features that shouldn’t break anything. Test it in acceptance with the interface included and take it along if there is time before peak season.\n\n5.0.0 is a major update that breaks the interface: the interface must be adapted and tested in acceptance with a test ERP. That doesn’t fit in four weeks before peak season. Plan it after, with a rollback plan, and ask the supplier until when 4.x will be supported."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Your MES runs 4.7.2. The supplier offers 4.7.3, 4.8.0 and 5.0.0. The release notes of 5.0.0 say: “API for completion reports renewed; old API discontinued.” The interface with the ERP uses that API. Peak season starts in four weeks.\n\n4.7.3 is a patch: bug fixes only, low risk; test the main screens and put it into production.",
-        "ask": "What do you do with 4.8.0 and with 5.0.0, and when?",
-        "reveal": "4.8.0 is a minor update: new features that shouldn’t break anything. Test it in acceptance with the interface included and take it along if there is time before peak season.\n\n5.0.0 is a major update that breaks the interface: the interface must be adapted and tested in acceptance with a test ERP. That doesn’t fit in four weeks before peak season. Plan it after, with a rollback plan, and ask the supplier until when 4.x will be supported."
-      },
       "said": "What IT says: “Five-oh is a major. The completion API changes, so first rebuild the interface in acceptance. Not before peak season.”",
       "recall": [
         {
@@ -3080,12 +3530,58 @@ export default {
           "why": "Paid Extended Security Updates run to October 2028, so they cover the PC until the machine goes. Shielding limits the damage if something gets through anyway. An upgrade the machine software doesn’t support can stop the line."
         },
         {
-          "q": "An MES update starts on Saturday at 06:00; the lines restart on Monday at 06:00. If it goes wrong, restoring the old version takes 5 hours and checking it with a few test orders another 3 hours. What is the latest time on Sunday to decide on a rollback? Answer in hours as a decimal, for example 14.5 for half past two in the afternoon.",
-          "number": 22,
-          "tolerance": 0.05,
-          "unit": "hours",
-          "hint": "Count back from Monday 06:00: everything a rollback still needs must fit before it.",
-          "why": "Rollback plus check = 5 + 3 = 8 hours. Monday 06:00 minus 8 hours is Sunday 22:00. Decide later, and even the old version won’t be ready when the lines start."
+          "q": "An MES update starts on Saturday, the lines restart on Monday at 06:00. Restoring and checking the old version takes hours. How do you determine the last moment to decide on a rollback?",
+          "options": [
+            "Count back from Monday 06:00, minus the time that restoring and checking take",
+            "Count from the start of the update and decide after half the time",
+            "Decide as soon as the first complaint from an operator comes in",
+            "Wait until Monday 06:00 and then see whether the lines can start"
+          ],
+          "answer": "Count back from Monday 06:00, minus the time that restoring and checking take",
+          "hint": "Count back from the moment everything has to run again.",
+          "why": "A rollback must be done before the lines start. So you count back from Monday 06:00, minus the time that restoring and checking take."
+        },
+        {
+          "q": "Which statements about the environments of DTAP are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "In development the software is built",
+            "In test the line runs on the new version",
+            "In acceptance users check in an environment that resembles production",
+            "A small update goes straight to production",
+            "Production is what the line runs on"
+          ],
+          "answers": [
+            "In development the software is built",
+            "In acceptance users check in an environment that resembles production",
+            "Production is what the line runs on"
+          ],
+          "why": "Development builds, test is for IT, acceptance is for users in an environment that resembles production, and production is what the line runs on. An update never goes straight to production."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each part of the version number or documentation to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "PATCH",
+              "Bug fixes"
+            ],
+            [
+              "MINOR",
+              "New features that do not break what exists"
+            ],
+            [
+              "MAJOR",
+              "Changes that are no longer compatible"
+            ],
+            [
+              "Release notes",
+              "The list of what changed"
+            ]
+          ],
+          "why": "PATCH is bug fixes, MINOR new features and MAJOR breaking changes. The release notes say what really changed."
         }
       ],
       "situation": {
