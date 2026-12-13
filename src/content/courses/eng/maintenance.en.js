@@ -22,7 +22,7 @@ export default {
             'Reactive maintenance, also called run-to-failure or breakdown maintenance: you fix a machine only when it breaks. That is fine when failure is cheap, safe and not on the bottleneck, the slowest step that sets the output of the whole line. Think of a light fitting, or a small motor with a spare on the shelf.\n\nAs a default it’s expensive: an unplanned repair is often quoted at three to five times the cost of the same repair planned, through rush parts, overtime and lost output.',
           ],
           why: ['An unplanned repair costs extra because everything is done in a rush: parts are bought at once, people work overtime, and output is lost while the machine stands. When a failure is cheap and harmless, those extras stay small.'],
-          simpler: ['Think of the bulb in a torch you rarely use. You do not check it every week. When it fails you put in a new one, which costs little and bothers nobody. Waiting for failure makes sense when failing costs almost nothing.'],
+          simpler: ['Think of the bulb in a torch you rarely use. You do not check it every week. When it fails you put in a new bulb, which costs little and bothers nobody. Waiting for failure makes sense when failing costs almost nothing.'],
           ask: ['r2'],
         },
         {
@@ -32,7 +32,7 @@ export default {
             'Preventive maintenance is time- or usage-based: you service or replace at a fixed interval, whatever the condition. Gearbox oil every 4,000 running hours, filters every month, V-belts (rubber drive belts) every year.\n\nIt works for parts that clearly wear out with use. It wastes money when good parts are thrown away, and it carries a risk: every time you open a machine you can bring in a fault, such as dirt or a badly fitted seal.',
           ],
           why: ['A fixed interval does not look at the machine, so you replace on a guess about wear. That works for parts that wear at a steady pace, but it also means opening machines that did not need it.'],
-          simpler: ['Think of descaling a kettle on the calendar. You do it at set times without measuring the scale. The kettle stays healthy, but sometimes you clean one that was still fine, and you take it apart without any need.'],
+          simpler: ['Think of descaling a kettle on the calendar. You do it at set times without measuring the scale. The kettle stays healthy, but sometimes you clean a kettle that was still fine, and you take it apart without any need.'],
           ask: ['r1', 'c0'],
         },
         {
@@ -62,7 +62,7 @@ export default {
           id: 'choose',
           title: 'Choose per asset',
           teach: [
-            'You choose a strategy per asset and per failure mode, the specific way something fails (a worn bearing, a burnt motor winding), based on what that failure costs. This logic is called RCM (reliability-centred maintenance); it grew out of aviation in the 1960s and 1970s: for each failure mode you ask what the failure costs and which task, if any, is worth doing.\n\nGood plants do 85% or more of their maintenance hours as planned work. A sharp question: what share of last month’s hours was planned?',
+            'You choose a strategy per asset and per failure mode, the specific way something fails (a worn bearing, a burnt motor winding), based on what that failure costs. This logic is called RCM (reliability-centred maintenance); it grew out of aviation in the 1960s and 1970s: for each failure mode you ask what the failure costs and which task, if any, is worth doing.\n\nGood plants are often quoted at 85% or more of their maintenance hours as planned work. A sharp question: what share of last month’s hours was planned?',
           ],
           why: ['Failures differ in cost and in warning signs, so no single strategy fits every machine. Matching the effort to each asset and failure mode spends money where a failure hurts.'],
           simpler: ['Think of the upkeep of a house. The smoke detector gets a push on its test button, the roof gets a look after a storm, and a light bulb is simply replaced when it burns out. Each part gets the care that fits what its failure would cost.'],
@@ -76,10 +76,10 @@ export default {
       said: 'What engineers say: “That gearbox is on the bottleneck with ten weeks delivery. We’re not running that to failure, put it on the vibration route.”',
       recall: [
         {
-          q: 'Last month a team worked 1,200 hours, of which 300 were unplanned breakdown work. How does its planned share compare with the 85% that good plants reach?',
+          q: 'Last month a team worked 1,200 hours, of which 300 were unplanned breakdown work. How does its planned share compare with the 85% often quoted for good plants?',
           options: ['Higher: about 95% of the hours were planned', 'Lower: about 75% of the hours were planned', 'The same: about 85% of the hours were planned', 'It cannot be compared without the cost of the jobs'],
           answer: 'Lower: about 75% of the hours were planned',
-          why: '(1,200 − 300) / 1,200 = 75% planned, ten points under the 85% that good plants reach.',
+          why: '(1,200 − 300) / 1,200 = 75% planned, ten points under the 85% often quoted for good plants.',
         },
         {
           q: 'Which part suits time-based preventive replacement best?',
@@ -170,7 +170,7 @@ export default {
             'The textbook picture is the bathtub curve: a graph of failure rate against age. First many failures (infant mortality: failures soon after installation, from assembly errors or bad parts), then a long flat period of random failures, then rising wear-out as the part gets old.\n\nThe textbook suggests all equipment looks like this. It doesn’t.',
           ],
           why: ['A new part can hide defects or be fitted badly, so early failures are common; after that, chance and wear take over. Plotting the failure rate against age shows these three phases as a bath-shaped curve.'],
-          simpler: ['Think of a new pair of shoes. In the first days a bad seam or a loose sole shows up. Then they last a long time without trouble, until the soles finally wear thin. A life has early trouble, a calm stretch and a worn-out end.'],
+          simpler: ['Think of a new pair of shoes. In the early days a bad seam or a loose sole shows up. Then they last a long time without trouble, until the soles finally wear thin. A life has early trouble, a calm stretch and a worn-out end.'],
           pictures: [
             {
               id: 'eng.maintenance.failure.bathtub',
@@ -222,7 +222,7 @@ export default {
             'Experts argue whether airline results hold in a factory; later studies in navies and industry found a similar picture.\n\nThe practical trap is thin data: a Weibull fit needs failure ages, and many CMMS histories (the maintenance database) don’t record them. With fewer than about 5 to 10 failures the β is shaky. A sharp question: when did each failure happen, counted from the last time the part was replaced?',
           ],
           why: ['The fit needs failure ages, and each failure counted from the last replacement is one data point. With little data the curve can swing from one extreme to another.'],
-          simpler: ['Think of tossing a coin. With little data you cannot tell a fair coin from a trick one, because the result swings from run to run. Only with many tosses does a steady picture appear.'],
+          simpler: ['Think of tossing a coin. With little data you cannot tell a fair coin from a rigged coin, because the result swings from run to run. Only with many tosses does a steady picture appear.'],
           example: {
             kind: 'worked',
             text: 'A packaging plant replaces the bearings in all 24 servo axes (the motor-driven moving parts of its machines) every 12 months: 24 × €750 = €18,000 a year. Before the programme there were 6 bearing failures a year. After it there were 9, and 5 of those happened within two weeks after a replacement.\n\nA Weibull fit on the old data gives β = 1.0: random failure, not wear-out. The plant stops the yearly swap, puts the 6 critical axes on a monthly vibration check, and trains the technicians on bearing fitting. Next year: 3 failures.',
@@ -485,7 +485,7 @@ export default {
             'Each task gets one of four outcomes: keep, delete, change the interval, or convert. Converting means a time-based replacement becomes a condition check, or a simple check moves to the operators’ CILT round.\n\nThe interval follows from how the part fails: a condition check at about half the P-F interval (the time from a detectable fault to failure), a fixed replacement only for wear-out. Protective devices that fail unseen need a test, not an inspection: a failure-finding task.',
           ],
           why: ['A task can only be dropped, kept, run at another interval or replaced by a better kind of check. The interval comes from how the part fails, not from habit.'],
-          simpler: ['Think of the subscriptions on your phone. You look at each and keep some, cancel others, move a few to a cheaper plan, or swap them for an app that does the job better.'],
+          simpler: ['Think of the subscriptions on your phone. You look at each and keep some, cancel others, move some to a cheaper plan, or swap them for an app that does the job better.'],
           ask: ['r1'],
         },
         {
@@ -1399,7 +1399,7 @@ export default {
             'Planning prepares a job before anyone picks up a spanner. The result is a job plan: the steps, the parts and their numbers, special tools, permits and safety steps, the crafts needed and the estimated hours.\n\nThe planner, a dedicated person in the maintenance team, builds job plans and reuses them: a pump seal swap done every year should not be prepared from scratch every year.',
           ],
           why: ['A job without preparation stops the moment a part, permit or tool turns out to be missing. Preparing it once, and keeping the plan for next time, moves that searching out of the technician’s working hours.'],
-          simpler: ['Think of a packing list for a holiday. Writing down what you need before you leave means you do not stand at the suitcase hunting for a passport. A list from last year can be reused.'],
+          simpler: ['Think of a packing list for a holiday. Writing down what you need before you leave means you do not stand at the suitcase hunting for a passport. A list from the previous holiday can be reused.'],
           ask: ['r4'],
         },
         {
@@ -1555,7 +1555,7 @@ export default {
             'Which parts to stock, and how many, is a risk decision: stock what costs most when it is missing, and little of the rest. This lesson is the maintenance side: finding, issuing and trusting the parts.\n\nIt starts with a spare parts list per asset in the CMMS, also called the asset BOM (bill of materials): every spare that fits this machine, with its part number. Without one, the planner searches catalogues, and the same part ends up under three numbers.',
           ],
           why: ['A machine has many parts that look alike, so a part number is only reliable when it is linked to the asset. The list ends catalogue searches and stops the same part from being created under several numbers.'],
-          simpler: ['Think of a key rack with a labelled hook for every key. Without labels you try keys until one fits, and two copies end up with different names.'],
+          simpler: ['Think of a key rack with a labelled hook for every key. Without labels you try keys until a key fits, and copies end up with different names.'],
           ask: ['r2'],
         },
         {
@@ -1858,6 +1858,62 @@ export default {
           why: 'MTBF = running time / number of failures = 500 / 5 = 100 hours. The repair hours give the MTTR instead: 10 / 5 = 2 hours.',
         },
       ],
+      parts: [
+        {
+          id: 'defs',
+          title: 'MTBF and MTTR',
+          teach: [
+            'MTBF (mean time between failures) = total running time / number of failures. It measures reliability: how often the machine breaks. A press that runs 480 hours with 12 breakdowns has an MTBF of 40 hours.\n\nMTTR (mean time to repair) = total repair time / number of failures. It measures maintainability: how fast you get the machine running again.',
+          ],
+          why: ['Dividing time by the number of failures turns a long log into a typical gap between failures or a typical repair. Reliability and maintainability become separate numbers, so a team sees which of the two to improve.'],
+          simpler: ['Think of an office printer that jams now and then. The printing time divided by the jams says how long it usually runs between jams, and the average time to clear a jam is the other measure.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'repair',
+          title: 'What MTTR contains',
+          teach: [
+            'MTTR covers everything from stop to restart: noticing, calling the technician, walking there, diagnosis, finding the part, the repair itself, testing and restarting.\n\nWrench time, the minutes a technician actually works on the machine with tools, is often the smallest piece; commonly quoted figures put it at about 25 to 35% of a crew’s day, and plants differ widely. Waiting for people, permits and parts is the biggest piece. That’s where the quick wins are.',
+          ],
+          why: ['Repair time is more than the repair itself: the clock runs while people notice, call, walk, wait and test. Most of it is usually waiting, so shortening the wait often beats working faster.'],
+          simpler: ['Think of an ambulance call. Of the whole time from the call until the patient is treated, only a small part is the treatment itself; the rest is driving, finding the address and getting in.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'avail',
+          title: 'Availability',
+          teach: [
+            'Availability follows from the two: MTBF / (MTBF + MTTR), the share of time the machine can run. With an MTBF of 40 hours and an MTTR of 2 hours, availability is 40 / 42 = 95.2%.\n\nYou raise it by making breakdowns rarer (MTBF up) or shorter (MTTR down). Note: the availability inside OEE (a measure of lost line time) also counts changeovers and waiting for material, so it is usually lower.',
+          ],
+          why: ['A machine loses availability both by failing often and by taking long to recover. The formula compares running time with running time plus repair time, and OEE adds more kinds of lost time.'],
+          simpler: ['Think of a shop that is open on paper all day but closes now and then for restocking and a broken till. The share of the day the doors are really open is its availability.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'stoplist',
+          title: 'The stop list',
+          teach: [
+            'Everything starts from the stop list: the log of every stop with start time, duration and reason, from the machine’s control system or written by operators.\n\nAlways ask for the definitions. Does a 3-minute jam count as a failure, or only stops over 10 minutes? Is running time counted in production hours or calendar hours? Including micro-stops, short jams of seconds to minutes, can turn an MTBF of 40 hours into one of 2.',
+          ],
+          why: ['Without a log of stops there is nothing to divide. The numbers swing with the definition of a failure, so the definitions decide what the result means and must be asked for.'],
+          simpler: ['Think of a ship’s logbook. Every event is written down with a time and a reason, so later you can count and compare, but only if everyone writes down the same kind of event.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'caveats',
+          title: 'Averages and gaming',
+          teach: [
+            'MTBF is not a lifetime: an MTBF of 10,000 hours does not mean each part lasts 10,000 hours. It is an average across many parts and failures. For parts you throw away rather than repair, engineers say MTTF (mean time to failure).\n\nA common failure mode is gaming: a long breakdown booked as “planned”, or one stop split in two. A sharp question: show me the five longest stops last month, and how the clock was run for each.',
+          ],
+          why: ['An average hides the spread: some parts fail early and others last far longer. Numbers also invite gaming, so checking how the longest stops were booked shows whether the figures can be trusted.'],
+          simpler: ['Think of the average temperature of a whole year. It says nothing about a particular day, which can be freezing or hot.'],
+          example: {
+            kind: 'worked',
+            text: 'A filling machine, four weeks, two shifts of 8 hours, five days a week: 4 × 5 × 16 = 320 planned hours. The stop list shows 8 breakdowns over 10 minutes: 0.5, 1.5, 3, 0.75, 2, 0.25, 4 and 0.5 hours, total 12.5 hours.\n\nRunning time 320 − 12.5 = 307.5 hours. MTBF = 307.5 / 8 = 38.4 hours. MTTR = 12.5 / 8 = 1.56 hours. Availability = 38.4 / (38.4 + 1.56) = 96.1%.\n\nThe two longest stops, 3 and 4 hours, were both waiting for a spare part: 7 of the 12.5 hours, 56% of the downtime.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
       said: 'What engineers say: “The MTTR looks bad, but the repair itself is twenty minutes. The rest is waiting for the part from the stores on the other site.”',
       recall: [
         {
@@ -1869,15 +1925,13 @@ export default {
           why: 'MTBF = running time / failures = 600 / 12 = 50 hours.',
         },
         {
-          q: 'MTBF is 50 hours and MTTR is 2.5 hours. What is the availability, in %, using MTBF / (MTBF + MTTR)?',
-          number: 95.2,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Add the MTTR to the MTBF, then divide the MTBF by that sum.',
-          why: '50 / (50 + 2.5) = 50 / 52.5 = 0.952, so 95.2%.',
+          q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',
+          options: ['OEE uses a shorter MTTR than the stop list shows', 'OEE also counts changeovers and waiting for material', 'OEE leaves out the breakdowns that last under an hour', 'OEE counts calendar hours instead of running hours'],
+          answer: 'OEE also counts changeovers and waiting for material',
+          why: 'MTBF and MTTR only cover breakdowns. The availability in OEE also counts changeovers and waiting for material, so it is usually lower.',
         },
         {
-          q: 'Which action most directly lowers MTTR?',
+          q: 'A plant wants shorter repairs on a critical machine. Which action most directly lowers the MTTR?',
           options: ['A longer warranty from the machine builder', 'Running the machine slower than its rated speed', 'A kit of critical spares at the machine', 'Replacing the wearing parts more often'],
           answer: 'A kit of critical spares at the machine',
           why: 'Waiting for parts is often the largest part of repair time; a spares kit at the machine removes that wait.',
@@ -1887,6 +1941,31 @@ export default {
           options: ['On average there are 10,000 running hours between failures', 'It is a measure of how reliable the bearing is', 'It depends on how a failure is defined', 'Every bearing will last at least 10,000 hours'],
           answer: 'Every bearing will last at least 10,000 hours',
           why: 'MTBF is an average across failures, not a guaranteed lifetime: some bearings fail after 500 hours, others run 30,000.',
+        },
+        {
+          q: 'Two plants report an MTBF for the same type of machine, but only one of them counts micro-stops. What follows?',
+          options: ['The plant that counts micro-stops has the more reliable machine', 'The figures cannot be compared until the definitions are aligned', 'The two MTBF figures must be averaged to get the truth', 'The plant without micro-stops should lower its MTTR'],
+          answer: 'The figures cannot be compared until the definitions are aligned',
+          why: 'Counting short jams as failures can turn an MTBF of 40 hours into 2. Without the same definition the numbers say nothing about the machines.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these parts of a repair in the order they happen, from stop to repair.',
+          kind: 'order',
+          items: ['Noticing the stop', 'Calling the technician', 'Diagnosis', 'Finding the part', 'The repair itself'],
+          why: 'MTTR runs from the stop: noticing it, calling the technician, diagnosis, finding the part and then the repair itself.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['MTBF', 'Running time divided by the number of failures'],
+            ['MTTR', 'Repair time divided by the number of failures'],
+            ['MTTF', 'Used for parts that are thrown away, not repaired'],
+            ['Stop list', 'The log of every stop with start, duration and reason'],
+          ],
+          why: 'MTBF counts running time per failure, MTTR repair time per failure, MTTF is the term for parts that are thrown away, and the stop list is the log everything starts from.',
         },
       ],
       situation: {
@@ -1918,17 +1997,6 @@ export default {
           def: 'Share of a technician’s shift spent on actual hands-on work.',
         },
       ],
-      teach: [
-        'MTBF (mean time between failures) = total running time / number of failures. It measures reliability: how often the machine breaks. A press that runs 600 hours with 12 breakdowns has an MTBF of 50 hours.\n\nMTTR (mean time to repair) = total repair time / number of failures. It measures maintainability: how fast you get the machine running again.',
-        'MTTR covers everything from stop to restart: noticing, calling the technician, walking there, diagnosis, finding the part, the repair itself, testing and restarting.\n\nWrench time, the minutes a technician actually works on the machine with tools, is often the smallest piece; studies of maintenance crews often put it at 25 to 35% of their day. Waiting for people, permits and parts is the biggest piece. That’s where the quick wins are.',
-        'Availability follows from the two: MTBF / (MTBF + MTTR), the share of time the machine can run. With an MTBF of 40 hours and an MTTR of 2 hours, availability is 40 / 42 = 95.2%.\n\nYou raise it by making breakdowns rarer (MTBF up) or shorter (MTTR down). Note: the availability inside OEE (see Capacity and flow) also counts changeovers and waiting for material, so it is usually lower.',
-        'Everything starts from the stop list: the log of every stop with start time, duration and reason, from the machine’s control system or written by operators.\n\nAlways ask for the definitions. Does a 3-minute jam count as a failure, or only stops over 10 minutes? Is running time counted in production hours or calendar hours? Including micro-stops, short jams of seconds to minutes, can turn an MTBF of 40 hours into one of 2.',
-        'MTBF is not a lifetime: an MTBF of 10,000 hours does not mean each part lasts 10,000 hours. It is an average across many parts and failures. For parts you throw away rather than repair, engineers say MTTF (mean time to failure).\n\nA common failure mode is gaming: a long breakdown booked as “planned”, or one stop split in two. A sharp question: show me the five longest stops last month, and how the clock was run for each.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A filling machine, four weeks, two shifts of 8 hours, five days a week: 4 × 5 × 16 = 320 planned hours. The stop list shows 8 breakdowns over 10 minutes: 0.5, 1.5, 3, 0.75, 2, 0.25, 4 and 0.5 hours, total 12.5 hours.\n\nRunning time 320 − 12.5 = 307.5 hours. MTBF = 307.5 / 8 = 38.4 hours. MTTR = 12.5 / 8 = 1.56 hours. Availability = 38.4 / (38.4 + 1.56) = 96.1%.\n\nThe two longest stops, 3 and 4 hours, were both waiting for a spare part: 7 of the 12.5 hours, 56% of the downtime.',
-      },
     },
     {
       id: 'eng.maintenance.workmix',
@@ -1942,23 +2010,75 @@ export default {
           why: 'EN 13306 splits maintenance into preventive (before failure) and corrective (after a fault is recognised).',
         },
       ],
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Preventive and corrective',
+          teach: [
+            'EN 13306, the European standard for maintenance terms, splits all work into preventive maintenance, done before a failure to lower its chance, and corrective maintenance, done after a fault has been recognised.\n\nCorrective work comes in two kinds. Immediate corrective maintenance is done straight away, because the fault cannot wait. Deferred corrective maintenance is postponed to a later moment: the guard noticed on Monday and fixed on Thursday.',
+          ],
+          why: ['The standard splits work by when it is done relative to a fault, so everyone uses the same words. Splitting corrective work by urgency separates the repair that cannot wait from the one that can.'],
+          simpler: ['Think of a car. A service before it breaks is a kind of work, and a repair after it stops at the roadside is another. The roadside repair is either done straight away or the car is towed home and fixed on Saturday.'],
+          ask: ['r6'],
+        },
+        {
+          id: 'planned',
+          title: 'Planned against unplanned',
+          teach: [
+            'Planned work is a different axis: work prepared by a planner before it starts, with a job plan and parts. A deferred corrective repair can be planned work; a preventive job started without preparation is not.\n\nSo “reactive” is not the same as “corrective”. The useful split for a consultant is planned against unplanned hours, and within that, how much was immediate.',
+          ],
+          why: ['Preparation is a separate question from timing. Work can be corrective and still prepared, or preventive and still not prepared, so planned against unplanned hours shows how much firefighting is hidden.'],
+          simpler: ['Think of a fitted kitchen. It is measured, ordered and fitted on a booked day, which is a very different job from a plumber rushing in for a leak, although the work is on the same house.'],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'reactive',
+          title: 'The reactive share',
+          teach: [
+            'In the CMMS each work order type, the category on the work order such as PM, condition-based, corrective or project, makes this visible.\n\nThe reactive share, here immediate corrective hours divided by all maintenance hours, is the warning light; some plants count the work that breaks into the weekly schedule instead. Practitioners often call under about 10 to 15% strong; above 30%, as in a struggling plant, the team is firefighting. Overtime rises with it.',
+          ],
+          why: ['Work order types make the split visible in the CMMS. A large reactive share means hours go to whatever breaks, so preventive jobs slip and overtime climbs, which is why it works as a warning light.'],
+          simpler: ['Think of a fire station. If the crew is out on callouts most of the day, there is no time for the fire-safety visits that would prevent fires.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'sampling',
+          title: 'Work sampling',
+          teach: [
+            'Hours in the CMMS show what work was done, not how the time went. For that, plants run a work sampling study: an observer notes at random moments what each technician is doing: hands-on work, travel, waiting for parts, waiting for a permit, instructions, breaks.\n\nThe hands-on share is the wrench time. Announce the study beforehand and keep names out: it measures the system, not the people.',
+          ],
+          why: ['Booked hours say what work was done, not what the day looked like. Random observations catch waiting, travel and searching in proportion to how long they take, which a work order never records.'],
+          simpler: ['Think of snapshots of a street taken at random moments. The share of photos with a car in them shows how busy the road is, without anyone watching it all day.'],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'gaming',
+          title: 'When numbers mislead',
+          teach: [
+            'The common failure modes: an emergency booked as PM, so the reactive share looks better; small jobs done without a work order, so they vanish; and “planned” that only means someone typed a date.\n\nA sharp question: if I take 20 work orders marked as planned, how many had a job plan and kitted parts before the start?',
+          ],
+          why: ['Each trick moves hours into a more flattering box: an emergency booked as PM, a small job with no order, a date typed to count as planned. Checking a sample against real preparation shows how much the number is worth.'],
+          simpler: ['Think of a football league table. If a goal is booked for the wrong team, the table looks different from reality although the match was the same.'],
+          example: {
+            kind: 'worked',
+            text: 'A month of maintenance hours at a food plant, 1,600 hours in total: PM 480, condition-based tasks 160, deferred corrective 400 (of which 360 with a job plan and parts), immediate corrective 520, improvement projects 40.\n\nPlanned work: 480 + 160 + 360 + 40 = 1,040 hours, 1,040 / 1,600 = 65%. Reactive share: 520 / 1,600 = 32.5%. Preventive and condition-based together: 640 / 1,600 = 40%.\n\nReading: well short of the 85% planned that is often quoted for good plants, and a third of all hours is firefighting.',
+          },
+          ask: ['r5', 'c1'],
+        },
+      ],
       said: 'What a maintenance supervisor says: “On paper half our work is planned. In reality planned means somebody put a date on it.”',
       recall: [
         {
-          q: 'Last month maintenance booked 2,000 hours in total, of which 560 hours were immediate corrective work. What is the reactive share, in %?',
-          number: 28,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Immediate corrective hours divided by all maintenance hours, as a percentage.',
-          why: '560 / 2,000 = 28%.',
+          q: 'A plant manager wants one number that shows whether the maintenance team is firefighting. Which number is it?',
+          options: ['Preventive hours divided by condition-based hours', 'Immediate corrective hours divided by all maintenance hours', 'The number of work orders closed in a month', 'Planned hours divided by contractor hours'],
+          answer: 'Immediate corrective hours divided by all maintenance hours',
+          why: 'The reactive share, immediate corrective hours over all maintenance hours, is the warning light. Above about 30% the team is firefighting.',
         },
         {
-          q: 'A work sampling study made 400 observations of technicians; in 140 of them the technician was working hands-on. What is the wrench time, in %?',
-          number: 35,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Observations of hands-on work divided by all observations.',
-          why: '140 / 400 = 35%.',
+          q: 'In a work sampling study, which figure gives the wrench time of the technicians?',
+          options: ['The hands-on observations out of all observations', 'The observations of waiting out of the hands-on ones', 'The hours booked on work orders out of the paid hours', 'The number of technicians seen working at once'],
+          answer: 'The hands-on observations out of all observations',
+          why: 'Work sampling notes at random moments what each technician is doing. The hands-on share of all observations is the wrench time.',
         },
         {
           q: 'A damaged guard is noticed on Monday and fixed on Thursday, with a job plan and parts ready. How do you book it?',
@@ -1971,6 +2091,50 @@ export default {
           options: ['The law forbids naming anyone in a study', 'Technicians would not be paid during the study', 'It measures the system, so people should not act differently', 'The CMMS cannot store technicians’ names next to the observations'],
           answer: 'It measures the system, so people should not act differently',
           why: 'The aim is to see waiting for parts, permits and travel; fear of judgement changes behaviour and kills trust.',
+        },
+        {
+          q: 'A preventive job is started without a job plan or kitted parts. How does it count in the planned against unplanned split?',
+          options: ['As planned work, because it is in the PM plan', 'As unplanned work, because nobody prepared it', 'As immediate corrective maintenance', 'As deferred corrective maintenance'],
+          answer: 'As unplanned work, because nobody prepared it',
+          why: 'Planned work is prepared before it starts, with a job plan and parts. A preventive job without preparation is preventive, but not planned.',
+        },
+        {
+          q: 'An emergency repair is booked as PM. What does that do to the numbers?',
+          options: ['The reactive share looks better than it really is', 'The planned share looks worse than it really is', 'The wrench time rises by the same amount', 'The numbers stay true, as the work was done'],
+          answer: 'The reactive share looks better than it really is',
+          why: 'The repair was immediate corrective work, but booked as PM it leaves the reactive share, so the team looks less reactive than it is.',
+        },
+        {
+          q: 'A conveyor stops because of a broken chain and the crew repairs it straight away. Which kind of maintenance is this under EN 13306?',
+          options: ['Immediate corrective maintenance', 'Deferred corrective maintenance', 'Condition-based maintenance', 'Preventive maintenance'],
+          answer: 'Immediate corrective maintenance',
+          why: 'The fault cannot wait and is repaired at once, so it is immediate corrective maintenance. Deferred corrective maintenance is postponed to a later moment.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A supervisor asks which of these are warning signs that the team is firefighting. What do you answer?',
+          kind: 'all',
+          options: [
+            'Immediate corrective hours above 30% of the maintenance hours',
+            'Preventive maintenance jobs that are done on time',
+            'Overtime that keeps rising along with the reactive share',
+            'Improvement projects that take more maintenance hours',
+            'A planner with time to prepare next week’s maintenance work',
+          ],
+          answers: ['Immediate corrective hours above 30% of the maintenance hours', 'Overtime that keeps rising along with the reactive share'],
+          why: 'A reactive share above 30% and rising overtime are the signs of firefighting. On-time preventive jobs, projects and a planner with time are signs of the opposite.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Immediate corrective', 'Repair done straight away because the fault cannot wait'],
+            ['Deferred corrective', 'Repair of a recognised fault, postponed to a later moment'],
+            ['Planned work', 'Work prepared with a job plan and parts before it starts'],
+            ['Work sampling', 'Observing technicians at random moments'],
+          ],
+          why: 'EN 13306 separates immediate and deferred corrective work; planned work is a different axis, and work sampling shows how technicians spend their time.',
         },
       ],
       situation: {
@@ -2002,17 +2166,6 @@ export default {
           def: 'Observing technicians at random moments to see how their time is spent.',
         },
       ],
-      teach: [
-        'EN 13306, the European standard for maintenance terms, splits all work into preventive maintenance, done before a failure to lower its chance, and corrective maintenance, done after a fault has been recognised.\n\nCorrective work comes in two kinds. Immediate corrective maintenance is done straight away, because the fault cannot wait. Deferred corrective maintenance is postponed to a later moment: the guard noticed on Monday and fixed on Thursday.',
-        'Planned work is a different axis: work prepared by a planner before it starts, with a job plan and parts. A deferred corrective repair can be planned work; a preventive job started without preparation is not.\n\nSo “reactive” is not the same as “corrective”. The useful split for a consultant is planned against unplanned hours, and within that, how much was immediate.',
-        'In the CMMS each work order type, the category on the work order such as PM, condition-based, corrective or project, makes this visible.\n\nThe reactive share, here immediate corrective hours divided by all maintenance hours, is the warning light; SMRP counts work that breaks into the weekly schedule instead. Practitioners often call under about 10 to 15% strong; above 30%, as in the struggling plant of the CMMS lesson, the team is firefighting. Overtime rises with it.',
-        'Hours in the CMMS show what work was done, not how the time went. For that, plants run a work sampling study: an observer notes at random moments what each technician is doing: hands-on work, travel, waiting for parts, waiting for a permit, instructions, breaks.\n\nThe hands-on share is the wrench time. Announce the study beforehand and keep names out: it measures the system, not the people.',
-        'The common failure modes: an emergency booked as PM, so the reactive share looks better; small jobs done without a work order, so they vanish; and “planned” that only means someone typed a date.\n\nA sharp question: if I take 20 work orders marked as planned, how many had a job plan and kitted parts before the start?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A month of maintenance hours at a food plant, 1,600 hours in total: PM 480, condition-based tasks 160, deferred corrective 400 (of which 360 with a job plan and parts), immediate corrective 520, improvement projects 40.\n\nPlanned work: 480 + 160 + 360 + 40 = 1,040 hours, 1,040 / 1,600 = 65%. Reactive share: 520 / 1,600 = 32.5%. Preventive and condition-based together: 640 / 1,600 = 40%.\n\nReading: well short of the 85% planned that good plants reach, and a third of all hours is firefighting.',
-      },
     },
     {
       id: 'eng.maintenance.kpiset',
@@ -2021,40 +2174,126 @@ export default {
       pre: [
         {
           q: 'Before you put PM compliance on a board, what must you agree first?',
-          options: ['Which colour the PM compliance chart gets', 'Which technician gets the blame for each late PM job', 'How late a PM may be and still count as on time', 'Whether PM compliance should replace the OEE figure'],
+          options: ['Which colour the PM compliance chart gets', 'Which technician gets the blame for a low PM compliance', 'How late a PM may be and still count as on time', 'Whether PM compliance should replace the OEE figure'],
           answer: 'How late a PM may be and still count as on time',
           why: 'The window changes the number a lot, for the same work.',
+        },
+      ],
+      parts: [
+        {
+          id: 'standards',
+          title: 'Do not invent KPIs',
+          teach: [
+            'You don’t have to invent maintenance KPIs. EN 15341 is the European standard for maintenance key performance indicators; its 2007 edition grouped them as economic, technical and organisational; the current edition (2019, amended in 2022) groups them by maintenance sub-function, such as maintenance management, maintenance engineering, and health, safety and environment. SMRP, the US maintenance professionals’ society, publishes its own metrics with formulas.\n\nThe two have been aligned for many indicators. Copy their definitions and note which you used.',
+          ],
+          why: ['Two plants can only be compared if they count the same way. Ready-made definitions from a standard remove the argument about how to calculate, and noting the source tells readers which rules were used.'],
+          simpler: ['Think of a measuring jug shared by many kitchens. Everyone measures with the same jug, so the results can be compared.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'set',
+          title: 'A small, balanced set',
+          teach: [
+            'Keep the set small and balanced. Leading indicators that move first: PM compliance, schedule compliance, planned work share, backlog in weeks. Lagging indicators that show the result: MTBF on the critical assets, downtime, maintenance cost.\n\nEach KPI needs a definition card that writes down the formula, window, source, owner and trigger.',
+          ],
+          why: ['Measures that move first let a team steer, while measures that show the result prove whether steering worked. A small set of both, each with a card, keeps attention on what matters.'],
+          simpler: ['Think of driving a car. The steering wheel position tells you where you are heading now, while the distance driven shows where you ended up. A dashboard needs the steering wheel and the odometer.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'window',
+          title: 'The window decides',
+          teach: [
+            'The window shows why. SMRP’s PM compliance metric, as secondary sources describe it, lets a plant choose: done by the due date, or by the due date plus 20% of the interval, capped at 28 days. SMRP material also mentions a stricter “10% rule”: within 10% of the interval. That allowed lateness is the grace period.\n\nFor a monthly PM of 30 days that is 3 days against 6. Pick one, write it on the card, and don’t change it quietly.',
+          ],
+          why: ['Allowed lateness decides which jobs count as on time, so the same work gives a different score. That is why the window belongs on the card and a change must be marked.'],
+          simpler: ['Think of a school bell with a grace minute. If pupils may come in a minute after the bell and still count as on time, the register looks better without anyone arriving earlier.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'lag',
+          title: 'Time lag and guard pairs',
+          teach: [
+            'Expect a time lag: PM compliance can rise this quarter while MTBF only follows months later, as the failures the PMs prevent stop coming.\n\nPair numbers that guard each other. PM compliance with the find rate of the PMs, so PMs are not closed unread. Planned work share with the reactive share, so emergencies are not booked as planned.',
+          ],
+          why: ['Prevention shows up as failures that never happen, which takes time to notice. Pairing numbers stops one from being improved at the cost of the other, such as PMs closed unread.'],
+          simpler: ['Think of starting a gym routine. The effort is felt straight away, while the change in the body only shows after weeks.'],
+          ask: ['r5'],
+        },
+        {
+          id: 'badactors',
+          title: 'Averages and too many KPIs',
+          teach: [
+            'Experts argue about plant-wide MTBF. Averaging a pump, a robot and a conveyor hides the bad actors, the few assets that cause most of the downtime; per critical asset it says much more.\n\nThe usual failure: a board of 15 KPIs nobody acts on. A sharp question for every number on the board: what decision does it drive, and who changes what when it turns red?',
+          ],
+          why: ['An average across unlike assets hides the few that cause most downtime. A board of many numbers dilutes attention, so every KPI must answer which decision it drives.'],
+          simpler: ['Think of a hospital ward average body temperature. It can look normal while a patient has a high fever, and only the single chart shows who needs care.'],
+          example: {
+            kind: 'faded',
+            text: 'At a client 200 monthly PMs (interval 30 days) were due last month. 150 were done within 3 days of their due date, 20 more between 4 and 6 days late, and 30 later or not at all.',
+            ask: 'What is the PM compliance under the 10% window, and under the 20% window with its 28-day cap?',
+            reveal: '10% of 30 days = 3 days: 150 / 200 = 75%. 20% of 30 = 6 days, well under the cap: (150 + 20) / 200 = 85%.\n\nThe same work scores 10 points apart. Choose one window, write it on the KPI definition card, and if the plant switches, mark the break on the chart so nobody reads it as improvement.',
+          },
+          ask: ['r3', 'c0'],
         },
       ],
       said: 'What a reliability engineer says: “Our PM compliance went from 72 to 91 percent in a month. Then I found out they had changed the window.”',
       recall: [
         {
-          q: 'A quarterly PM has an interval of 90 days. Under the rule “on time if done within 10% of the interval”, how many days late can it be and still count as on time?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'days',
-          hint: 'Take the stated share of the PM interval, in days.',
-          why: '10% of 90 days = 9 days.',
+          q: 'A plant moves from the 10% window to the 20% window and its PM compliance jumps. What should it do with its chart?',
+          options: ['Keep the old line so the jump looks like improvement', 'Mark the break so nobody reads the jump as improvement', 'Drop the KPI because the window changed', 'Send the new PM compliance figure to the plant manager'],
+          answer: 'Mark the break so nobody reads the jump as improvement',
+          why: 'The same work scores higher under a wider window. Marking the break on the chart keeps a change of definition from being read as better performance.',
         },
         {
-          q: 'A half-yearly PM has an interval of 180 days. Under the rule “due date plus 20% of the interval, capped at 28 days”, how many days late can it be?',
-          number: 28,
-          tolerance: 0.1,
-          unit: 'days',
-          hint: 'Work out the share of the interval first, then compare it with the cap.',
-          why: '20% of 180 = 36 days, above the cap, so the cap applies: 28 days.',
+          q: 'Under the rule “due date plus 20% of the interval, capped at 28 days”, what does the cap do for a yearly PM?',
+          options: ['It stops a long interval from getting a very long grace period', 'It makes the yearly PM count as late after one day', 'It switches the rule over to the 10% window', 'It removes the yearly PM from the compliance figure'],
+          answer: 'It stops a long interval from getting a very long grace period',
+          why: 'Twenty percent of a long interval would be a very long wait. The cap keeps the allowed lateness at 28 days.',
         },
         {
-          q: 'Which of these is a leading indicator for maintenance results?',
+          q: 'A manager wants one leading indicator for maintenance results on the board. Which of these fits?',
           options: ['MTBF of the critical assets', 'Schedule compliance', 'Hours of unplanned downtime', 'Yearly maintenance cost'],
           answer: 'Schedule compliance',
           why: 'It shows whether the planned work happens, before the effect shows in MTBF, downtime or cost.',
         },
         {
-          q: 'Why is one MTBF for the whole plant a weak KPI?',
-          options: ['It averages unlike assets and hides bad actors', 'MTBF can only be measured for electrical equipment', 'EN 15341 does not allow MTBF to be reported', 'Plant-wide MTBF is always higher than the asset MTBF'],
+          q: 'A client reports one MTBF for the whole plant. Why is that a weak KPI?',
+          options: ['It averages unlike assets and hides bad actors', 'MTBF is measured for electrical equipment', 'EN 15341 does not allow MTBF to be reported', 'Plant-wide MTBF is higher than the asset MTBF'],
           answer: 'It averages unlike assets and hides bad actors',
           why: 'A few bad actors cause most of the downtime; a plant average blurs them into one number nobody can act on.',
+        },
+        {
+          q: 'A group wants to compare the maintenance KPIs of its plants. Where can it find ready-made definitions?',
+          options: ['In the CMMS of the largest plant', 'In a new set the group director writes alone', 'In EN 15341 or SMRP, noting which one it used', 'In the manuals of the machines, as maintenance KPIs'],
+          answer: 'In EN 15341 or SMRP, noting which one it used',
+          why: 'You do not have to invent maintenance KPIs. EN 15341 and SMRP publish definitions, and noting which you used keeps plants comparable.',
+        },
+        {
+          q: 'PM compliance has risen this quarter, but MTBF on the critical assets has not moved. What is the likely reading?',
+          options: ['The PM compliance figure must be wrong', 'The effect lags, and MTBF may follow months later', 'MTBF has stopped being a useful measure', 'The PMs prevent nothing on those assets'],
+          answer: 'The effect lags, and MTBF may follow months later',
+          why: 'PM compliance leads and MTBF lags. The failures the PMs prevent stop coming only over time, so the MTBF follows months later.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['EN 15341', 'The European standard for maintenance KPIs'],
+            ['SMRP', 'A US body that publishes maintenance metrics with formulas'],
+            ['Grace period', 'How late a PM may be and still count as on time'],
+            ['Time lag', 'The delay between a leading measure and its effect on a lagging one'],
+          ],
+          why: 'EN 15341 and SMRP supply definitions, the grace period sets how late counts as on time, and the time lag is the delay before a leading measure shows in a lagging one.',
+        },
+        {
+          q: 'A client lists several maintenance KPIs. Which of these are lagging indicators that show the result?',
+          kind: 'all',
+          options: ['MTBF on the critical assets', 'PM compliance', 'Hours of downtime', 'Backlog in weeks', 'Maintenance cost'],
+          answers: ['MTBF on the critical assets', 'Hours of downtime', 'Maintenance cost'],
+          why: 'Lagging indicators show the result: MTBF, downtime and cost. PM compliance and backlog in weeks move first.',
         },
       ],
       situation: {
@@ -2082,19 +2321,6 @@ export default {
           def: 'The delay between a change in a leading measure and its effect on a lagging one.',
         },
       ],
-      teach: [
-        'You don’t have to invent maintenance KPIs. EN 15341 is the European standard for maintenance key performance indicators; its 2007 edition grouped them as economic, technical and organisational; the current edition (2019, amended in 2022) groups them by maintenance sub-function, such as maintenance management, maintenance engineering, and health, safety and environment. SMRP, the US maintenance professionals’ society, publishes its own metrics with formulas.\n\nThe two have been aligned for many indicators. Copy their definitions and note which you used.',
-        'Keep the set small and balanced. Leading indicators that move first: PM compliance, schedule compliance, planned work share, backlog in weeks. Lagging indicators that show the result: MTBF on the critical assets, downtime, maintenance cost.\n\nThe module Performance management explains leading and lagging indicators and the KPI definition card; maintenance KPIs need exactly that card: formula, window, source, owner, trigger.',
-        'The window shows why. SMRP’s PM compliance metric lets a plant choose: done by the due date, or by the due date plus 20% of the interval, capped at 28 days. A related SMRP metric on PM timing recommends a stricter “10% rule”: within 10% of the interval. That allowed lateness is the grace period.\n\nFor a monthly PM of 30 days that is 3 days against 6. Pick one, write it on the card, and don’t change it quietly.',
-        'Expect a time lag: PM compliance can rise this quarter while MTBF only follows months later, as the failures the PMs prevent stop coming.\n\nPair numbers that guard each other. PM compliance with the find rate of the PMs, so PMs are not closed unread. Planned work share with the reactive share, so emergencies are not booked as planned.',
-        'Experts argue about plant-wide MTBF. Averaging a pump, a robot and a conveyor hides the bad actors, the few assets that cause most of the downtime; per critical asset it says much more.\n\nThe usual failure: a board of 15 KPIs nobody acts on. A sharp question for every number on the board: what decision does it drive, and who changes what when it turns red?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'At a client 200 monthly PMs (interval 30 days) were due last month. 150 were done within 3 days of their due date, 20 more between 4 and 6 days late, and 30 later or not at all.',
-        ask: 'What is the PM compliance under the 10% window, and under the 20% window with its 28-day cap?',
-        reveal: '10% of 30 days = 3 days: 150 / 200 = 75%. 20% of 30 = 6 days, well under the cap: (150 + 20) / 200 = 85%.\n\nThe same work scores 10 points apart. Choose one window, write it on the KPI definition card, and if the plant switches, mark the break on the chart so nobody reads it as improvement.',
-      },
     },
     {
       id: 'eng.maintenance.cost',
@@ -2108,39 +2334,125 @@ export default {
           why: 'RAV is the base for comparing maintenance cost between plants; book value and sale price say little about how much there is to maintain.',
         },
       ],
+      parts: [
+        {
+          id: 'rav',
+          title: 'Cost against RAV',
+          teach: [
+            'Maintenance cost is usually own labour, materials and spares, and contractors. To compare plants, divide it by the replacement asset value (RAV): what it would cost today to replace the plant’s assets with new ones.\n\nSMRP defines this metric. Best-in-class is often quoted below about 3% a year, and many plants spend more; it differs by industry, and you can only compare when RAV and cost are defined the same way.',
+          ],
+          why: ['Plants of different size cannot be compared on cost alone. Dividing by what it would cost to replace the assets makes the amount to maintain the common base, but only when both figures are defined the same way.'],
+          simpler: ['Think of a house insurance sum. It is the cost of rebuilding the house today, not what you paid for it or what it would sell for.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'unreliability',
+          title: 'Cost of unreliability',
+          teach: [
+            'Low maintenance cost is not a goal in itself. Cut PMs this year and the breakdowns come next year, at the price gap between planned and unplanned work.\n\nThe other side is the cost of unreliability: lost margin when the bottleneck stops, plus rush parts, overtime and scrap. Lost bottleneck hours times the margin per hour turn OEE points into money; life-cycle cost adds up what an asset costs over its whole life.',
+          ],
+          why: ['Cutting preventive work saves money now and moves the cost to later breakdowns, which come with lost margin, rush parts and overtime. Looking at maintenance cost alone hides that trade.'],
+          simpler: ['Think of skipping the service on a boiler to save money, then paying for an emergency repair in the middle of winter.'],
+          ask: ['r5', 'c1'],
+        },
+        {
+          id: 'business',
+          title: 'The business case',
+          teach: [
+            'A business case for a maintenance improvement lists the yearly gains against the yearly cost. Gains: fewer bottleneck hours lost times the margin per hour, less overtime, fewer rush orders. Cost: people, sensors, training, contractor support.\n\nLost margin only counts if the output is really lost: on the bottleneck of a plant that sells everything it makes. Elsewhere the real saving may only be overtime.',
+          ],
+          why: ['A case compares yearly gains with yearly costs, so only gains that truly arrive may count. Margin is only a gain where output is really lost, otherwise the real saving is smaller.'],
+          simpler: ['Think of buying solar panels. The yearly savings count against the yearly cost, but they are savings only if that electricity would really have been bought.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'capex',
+          title: 'Capex and opex',
+          teach: [
+            'Where the money is booked matters too. Capex is capital expenditure: money for assets used for years, written off over time. Opex is operating expenditure: day-to-day costs in the year they occur.\n\nBooking a motor replacement as capex makes the maintenance budget look smaller, without anything getting better. Check the rules before comparing plants.',
+          ],
+          why: ['The same repair can land in different books, and the maintenance budget changes with it. Without the booking rules, two plants that do identical work can show very different cost figures.'],
+          simpler: ['Think of buying a washing machine against paying the laundrette every week. The machine is spread over its years of use, while the laundrette bill falls in the week you pay it.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'benchmarks',
+          title: 'Benchmarks as a question',
+          teach: [
+            'Experts argue about benchmarks: plants differ in age, product and how hard they run, so a cost percentage is a starting question, not a verdict.\n\nThe usual failure: a cost cut with no view of what stops. A sharp question: if we cut 10% of the maintenance budget, which tasks stop, and what happens to downtime a year later?',
+          ],
+          why: ['Age, product and running hours differ between plants, so a percentage cannot say who is doing well. A cost cut without a view of what stops only moves the bill to a later year.'],
+          simpler: ['Think of comparing the heating bills of neighbouring houses. Age, size and how warm people keep the rooms differ, so the bill is a starting question, not a verdict.'],
+          example: {
+            kind: 'faded',
+            text: 'A plant has an RAV of €80 million and spends €3.2 million a year on maintenance: labour €1.4 million, materials €1.1 million, contractors €0.7 million. The bottleneck loses 220 hours a year to breakdowns, at €1,500 margin per hour; the plant sells everything it makes. A reliability programme would cost €250,000 a year, cut bottleneck breakdowns by 40% and save €60,000 a year in rush orders.',
+            ask: 'What is maintenance cost as a share of RAV, and what is the programme’s yearly net benefit?',
+            reveal: 'Cost: 3.2 / 80 = 4% of RAV, above the often-quoted best-in-class level, but plants differ.\n\nProgramme: 40% × 220 = 88 hours × €1,500 = €132,000, plus €60,000 = €192,000 a year, against €250,000. Net: minus €58,000. On these numbers it does not pay. Look for gains left out (overtime, scrap) or a smaller first scope on the worst assets, and say so honestly.',
+          },
+          ask: ['r3', 'c0'],
+        },
+      ],
       said: 'What a finance controller says: “Every year maintenance asks for more. Show me which downtime goes away, in hours, and what an hour is worth.”',
       recall: [
         {
-          q: 'A plant spends €2.4 million a year on maintenance and has a replacement asset value of €96 million. What is maintenance cost as a share of RAV, in %?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '%',
-          hint: 'Divide the yearly maintenance cost by the replacement asset value, as a percentage.',
-          why: '2.4 / 96 = 0.025 = 2.5%.',
+          q: 'Two plants spend the same on maintenance, but one has twice the replacement asset value of the other. How do their cost shares of RAV compare?',
+          options: ['The plant with the higher RAV shows the lower share', 'The plant with the higher RAV shows the higher share', 'The two shares are the same', 'The shares cannot be compared'],
+          answer: 'The plant with the higher RAV shows the lower share',
+          why: 'The share is maintenance cost divided by RAV. With the same cost, a larger RAV gives a smaller share, which is why RAV is the base for comparison.',
         },
         {
-          q: 'A programme cuts bottleneck breakdowns from 150 to 100 hours a year. Each bottleneck hour is worth €1,200 of margin, and the programme costs €40,000 a year. What is the net yearly benefit, in euros?',
-          number: 20000,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Hours saved times the margin per hour, minus what the programme costs each year.',
-          why: '(150 − 100) × €1,200 = €60,000; €60,000 − €40,000 = €20,000.',
+          q: 'A business case for a reliability programme lists gains and costs. Which of these is a cost, not a gain?',
+          options: ['Less overtime', 'Fewer rush orders', 'Fewer bottleneck hours lost', 'Sensors and training for the team'],
+          answer: 'Sensors and training for the team',
+          why: 'Gains are fewer bottleneck hours lost times the margin, less overtime and fewer rush orders. Costs are people, sensors, training and contractor support.',
         },
         {
-          q: 'When may you count lost margin in the cost of a breakdown?',
-          options: ['Always: every lost hour on any machine counts as lost margin', 'Only for breakdowns that last longer than one full production shift', 'Only when output is truly lost, as on a sold-out bottleneck', 'Never: only repair cost belongs in the business case'],
-          answer: 'Only when output is truly lost, as on a sold-out bottleneck',
-          why: 'If the output can be made up elsewhere or later, the real cost is overtime, not margin.',
+          q: 'A breakdown stops a machine that has a spare machine beside it. How is lost margin treated in the business case?',
+          options: ['Counted for the lost hours at the full margin', 'Counted once the breakdown lasts a full shift', 'Not counted: the output is made up, so the real cost is overtime', 'Replaced by the repair cost alone'],
+          answer: 'Not counted: the output is made up, so the real cost is overtime',
+          why: 'If the output can be made up elsewhere or later, the real cost is overtime, not margin. Margin counts only where output is truly lost.',
         },
         {
           q: 'A plant cuts its maintenance budget by 15% and costs drop at once. What do you watch over the next year?',
-          options: ['Only whether costs stay at the lower level', 'PM compliance and breakdown hours', 'Whether the spare parts stock value also falls', 'Whether the CMMS licence can be cut as well'],
+          options: ['Whether costs stay at the lower level', 'PM compliance and breakdown hours', 'Whether the spare parts stock value also falls', 'Whether the maintenance budget can be cut by another 15%'],
           answer: 'PM compliance and breakdown hours',
           why: 'The effect of skipped PMs shows months later as breakdowns, often at a higher price than the saving.',
         },
+        {
+          q: 'A motor replacement that used to be booked as opex is now booked as capex. What does that do to the maintenance budget?',
+          options: ['The budget looks smaller although nothing gets better', 'It lowers the number of breakdowns on the line', 'It raises the replacement asset value of the plant', 'It makes the bottleneck run faster'],
+          answer: 'The budget looks smaller although nothing gets better',
+          why: 'Capex is written off over the years, so the maintenance budget shows less while the same work is done. Check the booking rules before comparing plants.',
+        },
+        {
+          q: 'To save money, a plant skips a year of PMs. What usually follows?',
+          options: ['Breakdowns come next year, at a price above the saving', 'Maintenance cost stays low for good', 'The cost of unreliability drops straight away', 'The replacement asset value falls'],
+          answer: 'Breakdowns come next year, at a price above the saving',
+          why: 'Skipped PMs show up as breakdowns later, with lost margin, rush parts, overtime and scrap on top of the repair.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['RAV', 'What it would cost today to replace the assets with new ones'],
+            ['Cost of unreliability', 'Lost margin, rush parts, overtime and scrap'],
+            ['Capex', 'Money for assets used for years, written off over time'],
+            ['Opex', 'Day-to-day costs, booked in the year they occur'],
+          ],
+          why: 'RAV is the base for comparison, unreliability costs more than the repair, capex is written off over years, and opex is booked in the year it occurs.',
+        },
+        {
+          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list?',
+          kind: 'all',
+          options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly cost of the maintenance system licence'],
+          answers: ['Lost margin when the bottleneck stops', 'Rush parts and overtime'],
+          why: 'The cost of unreliability is what failures cost beyond the repair: lost margin on the bottleneck, rush parts, overtime and scrap.',
+        },
       ],
       situation: {
-        scene: 'At a packaging group, finance wants each plant at “2% of RAV” next year, because a benchmark report said so. One plant manager tells you that means cutting a third of his maintenance budget.',
+        scene: 'At a packaging group, finance wants each plant at “2% of RAV” next year, because a benchmark report said so. One plant manager tells you that means cutting a third of the maintenance budget.',
         ask: 'How do you advise the group?',
         model: 'I’d first check that the benchmark uses the same RAV and cost definition, including how replacements are split between capex and opex. Then per plant: what would stop if we cut, and what would that cost in bottleneck hours a year later? I’d rather set targets on the causes, such as planned work and the bad actors, and let cost follow, with the percentage as a question rather than a verdict.',
         rubric: ['Checks that RAV, cost and capex/opex are defined the same way', 'Asks what stops and what it costs in downtime later', 'Proposes targets on the drivers, with the benchmark as a starting question'],
@@ -2164,19 +2476,6 @@ export default {
           def: 'Operating expenditure: day-to-day costs, booked in the year they occur.',
         },
       ],
-      teach: [
-        'Maintenance cost is usually own labour, materials and spares, and contractors. To compare plants, divide it by the replacement asset value (RAV): what it would cost today to replace the plant’s assets with new ones.\n\nSMRP defines this metric. Best-in-class is often quoted below about 3% a year, and many plants spend more; it differs by industry, and you can only compare when RAV and cost are defined the same way.',
-        'Low maintenance cost is not a goal in itself. Cut PMs this year and the breakdowns come next year, at the planned-versus-unplanned price gap from the first lesson.\n\nThe other side is the cost of unreliability: lost margin when the bottleneck stops, plus rush parts, overtime and scrap. The module Capacity and flow turns OEE points into money; Reliability and asset strategy covers life-cycle cost.',
-        'A business case for a maintenance improvement lists the yearly gains against the yearly cost. Gains: fewer bottleneck hours lost times the margin per hour, less overtime, fewer rush orders. Cost: people, sensors, training, contractor support.\n\nLost margin only counts if the output is really lost: on the bottleneck of a plant that sells everything it makes. Elsewhere the real saving may only be overtime.',
-        'Where the money is booked matters too. Capex is capital expenditure: money for assets used for years, written off over time. Opex is operating expenditure: day-to-day costs in the year they occur.\n\nBooking a motor replacement as capex makes the maintenance budget look smaller, without anything getting better. Check the rules before comparing plants.',
-        'Experts argue about benchmarks: plants differ in age, product and how hard they run, so a cost percentage is a starting question, not a verdict.\n\nThe usual failure: a cost cut with no view of what stops. A sharp question: if we cut 10% of the maintenance budget, which tasks stop, and what happens to downtime a year later?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A plant has an RAV of €80 million and spends €3.2 million a year on maintenance: labour €1.4 million, materials €1.1 million, contractors €0.7 million. The bottleneck loses 220 hours a year to breakdowns, at €1,500 margin per hour; the plant sells everything it makes. A reliability programme would cost €250,000 a year, cut bottleneck breakdowns by 40% and save €60,000 a year in rush orders.',
-        ask: 'What is maintenance cost as a share of RAV, and what is the programme’s yearly net benefit?',
-        reveal: 'Cost: 3.2 / 80 = 4% of RAV, above the often-quoted best-in-class level, but plants differ.\n\nProgramme: 40% × 220 = 88 hours × €1,500 = €132,000, plus €60,000 = €192,000 a year, against €250,000. Net: minus €58,000. On these numbers it does not pay. Look for gains left out (overtime, scrap) or a smaller first scope on the worst assets, and say so honestly.',
-      },
     },
   ],
 };

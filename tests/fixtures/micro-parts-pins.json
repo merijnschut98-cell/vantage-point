@@ -3600,6 +3600,34 @@
       "growth",
       "execution",
       "failures"
+    ],
+    "eng.maintenance.metrics": [
+      "defs",
+      "repair",
+      "avail",
+      "stoplist",
+      "caveats"
+    ],
+    "eng.maintenance.workmix": [
+      "kinds",
+      "planned",
+      "reactive",
+      "sampling",
+      "gaming"
+    ],
+    "eng.maintenance.kpiset": [
+      "standards",
+      "set",
+      "window",
+      "lag",
+      "badactors"
+    ],
+    "eng.maintenance.cost": [
+      "rav",
+      "unreliability",
+      "business",
+      "capex",
+      "benchmarks"
     ]
   }
 }
