@@ -618,4 +618,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-13 | eng.safety as micro lessons | sonnet | 81 | 39 min | 175k | DONE: 16 lessons split (5 parts), whys and simpler per block, 2 numeric items left, pointers glossed, NEN 3140 / arc flash / Hudson claims softened |
 | 2026-12-13 | Review eng.safety micro lessons | sonnet | 45 | 17 min | 284k | FIXED: 10 safety issues (false proof-of-dead picture, lawn-path shortcut, guard pictures, arc-flash zones, bridging wording), 5 asks moved after their teaching, key lengths, bank near-copy; art. 29 and HVBG softened |
 | 2026-12-13 | eng.improve micro lessons (16 lessons) | sonnet | 110 | 45 min | 206k | DONE: 16 lessons split, 4 calcs kept, lint 0, kaizen claim softened |
-| 2026-12-13 | Review eng.improve micro lessons | sonnet | ? | ? | ? | DONE: ~40 generic he fixed, 2 rule-9 moves, 1 bank near-copy, 5 picture repeats, 7 key lengths, 4 facts softened |
+| 2026-12-13 | Review eng.improve micro lessons | sonnet | 74 | 14 min | 352k | DONE: ~40 generic he fixed, 2 rule-9 moves, 1 bank near-copy, 5 picture repeats, 7 key lengths, 4 facts softened |
