@@ -246,11 +246,11 @@ export default {
       id: "b23",
       topic: "oee",
       level: 1,
-      source: { lesson: "eng.flow.oee", quote: "Honest measurement in discrete manufacturing (making separate items, not liquids) typically gives 40 to 60%." },
+      source: { lesson: "eng.flow.oee", quote: "Honest measurement in discrete manufacturing (making separate items, not liquids) usually lands well below it: around 60% is common, and lower is no exception." },
       q: "A team measures OEE honestly on a machining line for the first time and gets 52 percent. The plant manager is shocked and suspects an error. How should the planner respond?",
       options: ["52 percent proves the line is badly run, as the benchmark for plants is 85 percent and this is far below","Re-measure with a slower ideal cycle time until the figure looks closer to the 85 percent benchmark","Report the availability figure alone, since that is the part people on the floor can influence directly","52 percent is normal when measured honestly in discrete manufacturing; use it as a map for improvement"],
       answer: "52 percent is normal when measured honestly in discrete manufacturing; use it as a map for improvement",
-      why: "Honest measurement in discrete manufacturing typically lands at 40 to 60 percent. The 85 percent world-class figure is a reference from the TPM literature, and plants that report 90 percent are usually flattering the sum. Changing the ideal cycle time or dropping two of the three factors would hide the picture instead of using it.",
+      why: "Honest measurement in discrete manufacturing often lands around 60 percent or lower. The 85 percent world-class figure is a reference from the TPM literature, and plants that report 90 percent are usually flattering the sum. Changing the ideal cycle time or dropping two of the three factors would hide the picture instead of using it.",
     },
     {
       id: "b24",

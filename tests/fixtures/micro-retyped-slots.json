@@ -64,12 +64,12 @@
     "eng.moulding.cycle#r1": "4x cooling-time factor sum (square rule from 2 to 4 mm), now: which part of a product sets the cooling time (the thickest section, such as a solid boss)",
     "eng.moulding.defects#r0": "400 x 0.5 = 200 t needed minus 160 t = 40 t clamp shortfall sum, now: what too little clamp force for the projected area does (flash on the parting line)",
     "eng.moulding.process#r0": "96% of a 100 cm3 shot filled on speed = 96 cm3 sum, now: what holding pressure does after switchover (it packs in the last few percent and takes up the shrinkage)",
-    "eng.flow.balance#r1": "40, 55, 50 and 35 s balance loss sum (4 x 55 - 180 = 40 s, 40 / 220 = 18.2%), now: which station sets the pace of a four-station line and why the others wait (the 55 s station, because a product moves on only when the slowest station is done)",
-    "eng.flow.bottleneck#r1": "Little 12 h division now a conceptual question: halving WIP at equal output roughly halves lead time",
-    "eng.flow.capacity#r0": "90% load sum now a conceptual question: plan on capacity after losses, not the nameplate",
-    "eng.flow.capacity#r2": "240 parts per shift calculation now a conceptual question on which measure makes a high load safer",
-    "eng.flow.oee#r1": "75% sum from 400 minutes and 600 parts now a conceptual question on the quick check formula",
-    "eng.flow.changeover#r2": "3 changeovers per day budget calculation now a conceptual question on what counts as changeover time",
-    "eng.flow.balance#r0": "420 s / 50 s station count sum now a conceptual question on how the minimum number of stations follows from work content and takt (module may keep at most 4 calculation items)"
+    "eng.flow.balance#r1": "40, 55, 50 and 35 s balance loss sum (4 x 55 - 180 = 40 s, 40 / 220 = 18.2%), now: what happens at the three faster stations of that line (they wait every cycle for the 55 s station: paid time without output, the balance loss)",
+    "eng.flow.bottleneck#r1": "Little's law 12 h lead time division (WIP / throughput), now: what Little's law points to for a shorter lead time without faster machines (hold less work in progress at the same output)",
+    "eng.flow.capacity#r0": "90% load sum against effective capacity, now: on which capacity you plan a machine (its real output in good parts after losses, not the nameplate)",
+    "eng.flow.capacity#r2": "240 parts per shift capacity sum, now: which measure makes a high load on a bottleneck safer (fewer breakdowns and steadier arrivals)",
+    "eng.flow.oee#r1": "75% OEE sum from 400 minutes and 600 parts, now: which quick check gives OEE without the three parts (good parts x ideal cycle time / planned time)",
+    "eng.flow.changeover#r2": "3 changeovers per day time budget sum, now: what counts in changeover time (from the last good part of A to the first good part of B at full speed)",
+    "eng.flow.balance#r0": "420 s / 50 s station count sum (the module keeps at most 4 calculation items), now: what decides the minimum number of stations (work content divided by takt, rounded up)"
   }
 }

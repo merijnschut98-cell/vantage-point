@@ -54,7 +54,7 @@ export default {
             'On paper a line never stops. Planning exactly at takt leaves no room to absorb a breakdown or a rejected part.',
           ],
           simpler: [
-            'Think of lap times on the running track. A runner who is slower than the pace on the board lap after lap drifts further behind the group. The gap grows with every lap. Only running harder or adding runners closes it.',
+            'Think of bailing out a leaking rowing boat. If you scoop out the water more slowly than it comes in, the water in the boat rises with every minute. It never drains by itself: only a faster scoop or a second pair of hands catches up.',
             'Think of the trip to the station. Leaving exactly on time means missing the train at the slightest hiccup: a red light, a flat tyre. Leaving with some margin still gets you onto the platform.',
           ],
           ask: ['r3'],
@@ -129,15 +129,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it is.',
+          q: 'Lead time is mostly waiting. Match each place to what happens there.',
           kind: 'match',
-          pairs: [
-            ['Takt time', 'The pace the customer asks for'],
-            ['Cycle time', 'The time between two good parts'],
-            ['Lead time', 'The calendar time from raw material to shipping'],
-            ['Buffer', 'A small stock between two steps'],
-          ],
-          why: 'Takt comes from the customer, cycle time from the line, lead time counts the waiting and a buffer is a small stock between two steps.',
+          pairs: [['Machine', 'The few minutes the part is actually worked on'], ['Buffer', 'A small stock between two steps'], ['Queue', 'Parts waiting in front of a busy machine'], ['Warehouse', 'Finished parts waiting to be shipped']],
+          why: 'Only the minutes on the machine are work. Buffers, queues and the warehouse are waiting, and together they make lead time days long.',
         },
         {
           q: 'You need to know whether a station keeps up with demand. Put the steps in a sensible order.',
@@ -201,7 +196,7 @@ export default {
           id: 'slowest',
           title: 'The slowest station counts',
           teach: [
-            'A line runs at the pace of its slowest station. Stations of 50, 30, 45 and 40 seconds give a line cycle of 50 seconds.\n\nThe others wait every cycle. That waiting is called balance loss: the share of paid time in which operators cannot do anything. Here the other stations wait 35 of the 200 seconds together: well over a sixth of your operators’ time.',
+            'A line runs at the pace of its slowest station. Stations of 50, 30, 45 and 40 seconds give a line cycle of 50 seconds.\n\nThe others wait every cycle. That waiting is called balance loss: the share of paid time in which operators cannot do anything. Here the other stations wait 35 of the 200 seconds together: just over a sixth of your operators’ time.',
           ],
           why: [
             'A product can only move to the next station when the current one is done. The slowest station therefore sets how fast products flow, and the faster stations wait for it.',
@@ -267,14 +262,14 @@ export default {
           why: 'The work content per product has to be spread over the stations, and each station may use at most the takt. Dividing by the takt and rounding up gives the minimum.',
         },
         {
-          q: 'A line has four stations. They do 40, 55, 50 and 35 seconds of work per product. Which station decides how many products the line delivers per hour?',
-          options: ['The 40-second station', 'The 55-second station', 'The 50-second station', 'The 35-second station'],
-          answer: 'The 55-second station',
-          why: 'A product can only move on when the slowest station is done. The other stations wait, and that waiting is called balance loss.',
+          q: 'A line has four stations. They do 40, 55, 50 and 35 seconds of work per product. What happens at the three faster stations?',
+          options: ['They run at their own pace, so the line averages 45 seconds a product', 'They wait every cycle for the 55-second station: paid time without output', 'They pass their spare seconds on, so the 55-second station catches up', 'They build a stock of finished products that the line ships at the end'],
+          answer: 'They wait every cycle for the 55-second station: paid time without output',
+          why: 'A product can only move on when the slowest station is done. The faster stations wait every cycle, and that paid waiting is called balance loss.',
         },
         {
-          q: 'A station averages 55 seconds against a takt of 60, but swings between 45 and 75 seconds. What follows?',
-          options: ['Fine, since the average is 5 seconds under takt and that is what counts', 'Lengthen takt to 75 seconds so this particular station makes it', 'It often holds up the line; reduce the spread or add a buffer', 'That is a matter of the operator paying better attention'],
+          q: 'A station averages 50 seconds against a takt of 60, but swings between 35 and 80 seconds. What follows?',
+          options: ['Fine, since the average is 10 seconds under takt and that is what counts', 'Lengthen takt to 80 seconds so this particular station makes it', 'It often holds up the line; reduce the spread or add a buffer', 'That is a matter of the operator paying better attention'],
           answer: 'It often holds up the line; reduce the spread or add a buffer',
           why: 'Every slow cycle holds up the stations after it; an average hides that.',
         },
@@ -314,10 +309,10 @@ export default {
           pairs: [
             ['Line balancing', 'Dividing work so every station is under takt'],
             ['Work content', 'The total time of all tasks for one product'],
-            ['Balance loss', 'The time operators wait on the slowest station'],
+            ['Work element', 'A small, separate task that can move between stations'],
             ['Yamazumi', 'Stacked bars per station with the takt line'],
           ],
-          why: 'Balancing divides the work, work content is the sum of task times, balance loss is the waiting and the Yamazumi shows it in a picture.',
+          why: 'Balancing divides the work, work content is the sum of task times, work elements are the pieces you move and the Yamazumi shows it in a picture.',
         },
       ],
       situation: {
@@ -384,7 +379,7 @@ export default {
           id: 'planned',
           title: 'Planning with margin',
           teach: [
-            '“Full” is not the takt itself. You plan on a planned cycle time of about 85 to 90% of takt (the pace the customer asks for), so there is room for small stops.\n\nVariation counts too: a task that sometimes takes 10 and sometimes 25 seconds does not go on a station that is already at its limit. Such a station gets more margin, or a small buffer after it.',
+            '“Full” is not the takt itself. You plan on a planned cycle time of about 85 to 90% of takt (the pace the customer asks for), so there is room for small stops.\n\nVariation counts too: a task that sometimes takes 10 and sometimes 25 seconds does not go on a station that is already at its limit. Such a station gets more margin, or a small buffer after it. The minimum number of stations is then the work content divided by the planned cycle time, still rounded up.',
           ],
           why: [
             'Every station sometimes has a longer cycle because of a stop or a slow task. If it is always filled to the brim, it cannot absorb those swings and the whole line jams.',
@@ -433,7 +428,7 @@ export default {
       recall: [
         {
           q: 'How do you work out the positional weight of a task in the RPW method?',
-          options: ['The time of the longest task that follows', 'The number of tasks that must come before', 'Its own time divided by the takt', 'Its own time plus the times of all tasks that must follow'],
+          options: ['The time of the longest single task that must follow it', 'The number of tasks that must come before it on the line', 'Its own time divided by the takt of the whole line', 'Its own time plus the times of all tasks that must follow'],
           answer: 'Its own time plus the times of all tasks that must follow',
           why: 'The weight counts how much work still hangs behind a task, including the task itself. A high weight means a lot of work is waiting on it.',
         },
@@ -445,7 +440,7 @@ export default {
         },
         {
           q: 'The work content divided by the planned cycle time per station comes to 5.6. What is the minimum number of stations?',
-          options: ['5 stations: 5.6 is closer to 5, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned cycle time', '7 stations: a calculated minimum needs a safety station on top'],
+          options: ['5 stations: round 5.6 down, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned cycle time', '7 stations: a calculated minimum needs a safety station on top'],
           answer: '6 stations: with 5 the work does not fit in the planned cycle time',
           why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned cycle time. In practice a line may still need one more, because tasks do not divide neatly.',
         },
@@ -563,7 +558,7 @@ export default {
             'A heavy variant takes longer at every station. A light variant after it gives room to catch up, but several heavy ones in a row leave no room, so the backlog grows.',
           ],
           simpler: [
-            'Think of cycling through hilly country. If steep climbs come back to back, your legs are empty and you drop away. If steep and flat stretches alternate, you recover in between and keep going.',
+            'Think of cycling through hilly country. If steep climbs come back to back, your legs are empty and you fall behind. If steep and flat stretches alternate, you recover in between and keep going.',
           ],
           ask: ['r1', 'r2'],
         },
@@ -606,8 +601,8 @@ export default {
       recall: [
         {
           q: 'Work content is 330 seconds per product and takt is 60 seconds. You fill each station to 90% of takt. Why do you need more operators than 330 divided by 60 suggests?',
-          options: ['Operators work more slowly as the shift goes on', 'Work content grows as soon as you build in margin', 'Each station takes less than takt, so the work spreads over more stations', 'Takt gets shorter as soon as you start filling the stations'],
-          answer: 'Each station takes less than takt, so the work spreads over more stations',
+          options: ['Operators work more slowly as the shift goes on', 'Work content grows as soon as you build in margin', 'Each station gets less work, so more stations are needed', 'Takt gets shorter as soon as you start filling the stations'],
+          answer: 'Each station gets less work, so more stations are needed',
           why: 'At 90% of takt each station holds less work. The same work therefore spreads over more stations, and each station needs an operator.',
         },
         {
@@ -629,10 +624,10 @@ export default {
           why: 'A longer takt needs fewer people. With a balance and standard work ready, that is quick and clean.',
         },
         {
-          q: 'A calculation gives 5.2 operators for a line. What choice does the manager have in practice?',
-          options: ['Six people with waiting time, or five with overtime and a better balance', 'Five people and let the backlog grow without any measure', 'Five and a bit people, because operators can be shared', 'Six people with a new takt of 52 seconds'],
-          answer: 'Six people with waiting time, or five with overtime and a better balance',
-          why: 'You cannot hire part of an operator. Six gives waiting time, five needs overtime or a better balance, and you weigh those two against each other.',
+          q: 'A calculation gives 4.3 operators for a line. What choice does the manager have in practice?',
+          options: ['Five with waiting time, or four with overtime and a better balance', 'Four people, and let the backlog grow with no measure taken', 'Four and a bit people, because operators can be shared out', 'Five people, with takt shortened so that the fifth is fully busy'],
+          answer: 'Five with waiting time, or four with overtime and a better balance',
+          why: 'You cannot hire part of an operator. Five gives waiting time, four needs overtime or a better balance, and you weigh those two against each other. Takt comes from demand, so you cannot shorten it to fill a person.',
         },
         {
           q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
@@ -784,10 +779,10 @@ export default {
           why: 'The 60-second station is the bottleneck: 3,600 / 60 = 60 parts per hour.',
         },
         {
-          q: 'A process makes 50 good parts per hour. It holds a lot of WIP and you take half of it away, with no change in output. What does that do to the average lead time?',
-          options: ['It stays the same, because lead time depends on the machine speed', 'It doubles, because there is more room in the process', 'It roughly halves, because there is less waiting', 'It drops to zero, because the process is almost empty'],
-          answer: 'It roughly halves, because there is less waiting',
-          why: 'Lead time = WIP / throughput. With the same throughput, half the WIP means about half the lead time.',
+          q: 'A plant wants a shorter lead time but has no money for faster machines. Output is fine. What does Little’s law point to?',
+          options: ['Run the bottleneck at a higher utilisation', 'Release work earlier, so it leaves the line sooner', 'Hold less work in progress at the same output', 'Add a buffer of parts in front of the stations'],
+          answer: 'Hold less work in progress at the same output',
+          why: 'Lead time = WIP / throughput. With the same output, less WIP means a shorter lead time, without any machine going faster. Starting earlier or adding buffers only adds WIP.',
         },
         {
           q: 'Which sign points most reliably to the bottleneck?',
@@ -887,7 +882,7 @@ export default {
           id: 'load',
           title: 'Load and queues',
           teach: [
-            'Utilisation = busy time / available time. Load = demand in hours / effective capacity in hours. Managers love 100% on both.\n\nBut arrivals and process times vary, and queue time grows roughly with u / (1 − u), where u is utilisation. At 50% that factor is 1, at 80% it is 4, at 90% it is 9, at 95% it is 19. Queues explode in the last 10 to 15%.',
+            'Utilisation = busy time / available time. Load = demand in hours / effective capacity in hours. Managers love 100% on both.\n\nBut arrivals and process times vary, and queue time grows roughly with u / (1 − u), where u is utilisation. At 50% that factor is 1, at 75% it is 3, at 95% it is 19. Queues explode in the last 10 to 15%.',
             'That factor comes from queueing theory (Kingman’s formula, an approximation for a single server with fluctuating arrivals), which adds that waiting also grows with how much arrivals and process times vary.',
           ],
           why: [
@@ -937,8 +932,8 @@ export default {
       recall: [
         {
           q: 'On which capacity do you plan a machine?',
-          options: ['On the nameplate figure from the maker', 'On the best day the machine ever had', 'On what the machine really delivers in good parts after losses', 'On the average of the nameplate and the demand'],
-          answer: 'On what the machine really delivers in good parts after losses',
+          options: ['On the nameplate figure from the maker', 'On the best day the machine ever had', 'On its real output in good parts, after losses', 'On the average of the nameplate and the demand'],
+          answer: 'On its real output in good parts, after losses',
           why: 'Nameplate capacity ignores stops, slow running and scrap. You plan on what remains after those losses (OEE).',
         },
         {
@@ -949,7 +944,7 @@ export default {
         },
         {
           q: 'A bottleneck runs at a high load and the queue keeps growing. Which measure makes it safer to stay that high?',
-          options: ['Changing the nameplate of the machine', 'Accepting more rush orders to be safe', 'Shortening the breaks in the plan', 'Fewer breakdowns and steadier arrivals'],
+          options: ['Releasing work earlier, so the queue does not run empty', 'Planning against the nameplate hours instead', 'Taking on rush orders to fill the quiet gaps', 'Fewer breakdowns and steadier arrivals'],
           answer: 'Fewer breakdowns and steadier arrivals',
           why: 'The queue comes from fluctuation. Less variation in breakdowns and arrivals means a smaller queue at the same load.',
         },
@@ -960,10 +955,10 @@ export default {
           why: 'Without spare capacity a non-bottleneck can never recover lost time, and starves the constraint.',
         },
         {
-          q: 'What does the step from two to three shifts cost, besides the night premium?',
-          options: ['A lower OEE on the other shifts', 'Less time for maintenance and a harder-to-staff roster', 'A longer cycle time per part', 'A bottleneck that moves to the night shift'],
-          answer: 'Less time for maintenance and a harder-to-staff roster',
-          why: 'More running hours leave fewer quiet moments for maintenance, and night shifts are harder to fill.',
+          q: 'A plant moves its lines from five to seven days a week to gain hours. A year later the breakdowns have risen. What is the most likely link?',
+          options: ['Weekend operators make more mistakes than weekday operators', 'No quiet moment is left to maintain and improve the machines', 'The extra hours lower the ideal cycle time of the machines', 'More shifts make the OEE definition stricter on breakdowns'],
+          answer: 'No quiet moment is left to maintain and improve the machines',
+          why: 'More running hours leave fewer quiet moments for maintenance. A plant that runs around the clock has no time left to repair or improve, so wear catches up.',
         },
       ],
       practice: [
@@ -1083,7 +1078,7 @@ export default {
             'Anyone judged on their own utilisation releases work even when the bottleneck cannot take it. That work waits on the floor, so lead time rises while the output stays the same.',
           ],
           simpler: [
-            'Think of the delivery services that are rewarded for the number of trips. They all drive rounds with nearly empty vans, and the parcels arrive later than before.',
+            'Think of the town hall where every clerk is praised for the number of files passed on. The pile in front of the official who signs grows every day, and residents wait longer for an answer than before.',
           ],
           example: {
             kind: 'faded',
@@ -1110,8 +1105,8 @@ export default {
         },
         {
           q: 'A plant releases new work every morning, however full it already is in front of the bottleneck. That queue keeps growing. What is missing in their drum-buffer-rope?',
-          options: ['A second machine next to the bottleneck', 'A signal that releases work only when the bottleneck has room', 'A bigger stock just before the bottleneck', 'A pace that follows from the customer’s orders'],
-          answer: 'A signal that releases work only when the bottleneck has room',
+          options: ['A second machine placed right next to the bottleneck', 'A signal that releases work when the bottleneck has room', 'A bigger stock of parts just before the bottleneck', 'A pace that follows from the customer’s order book'],
+          answer: 'A signal that releases work when the bottleneck has room',
           why: 'The rope ties release at the start to the pace of the drum. The stock before the bottleneck is the buffer.',
         },
         {
@@ -1216,7 +1211,7 @@ export default {
             'Bottleneck time is scarce, so what counts is what each minute of it earns. A product that earns a lot per part but needs many minutes leaves less in total.',
           ],
           simpler: [
-            'Think of the suitcase for the holiday. The space is full, so you pack what you need most per spot, not what is the most expensive.',
+            'Think of a small vegetable garden with full beds. A pumpkin fetches the most per piece, but a single plant fills a whole bed. Herbs fetch less per bunch, yet a bed holds many of them. Counted per bed, the herbs earn more.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -1254,13 +1249,13 @@ export default {
         },
         {
           q: 'How do you work out what an hour of breakdown on the bottleneck costs the plant?',
-          options: ['The machine’s hourly rate times the length of the breakdown', 'The cost price per part times the number of parts per hour', 'Throughput per part times the parts per hour the bottleneck would otherwise have made', 'The margin per part times the parts of that day'],
-          answer: 'Throughput per part times the parts per hour the bottleneck would otherwise have made',
+          options: ['The machine’s hourly rate times the length of the breakdown', 'The cost price per part times the number of parts per hour', 'Throughput per part times the parts per hour it would have made', 'The margin per part times the parts made on that day'],
+          answer: 'Throughput per part times the parts per hour it would have made',
           why: 'What the plant loses is the throughput of the parts the bottleneck would have made in that hour, not an hourly rate or cost price.',
         },
         {
           q: 'An order looks loss-making because the cost price is above the price. It runs on machines with plenty of spare capacity. What do you do?',
-          options: ['Turn it down, because the price does not cover the cost price', 'Accept it if the price covers the full cost price', 'Accept it if it brings in throughput without loading the bottleneck', 'Leave it until the cost price has come down'],
+          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it, provided the price covers the full cost price', 'Accept it if it brings in throughput without loading the bottleneck', 'Leave it until the cost price of the product has come down'],
           answer: 'Accept it if it brings in throughput without loading the bottleneck',
           why: 'On machines with spare capacity the order costs no extra bottleneck time. The throughput it brings in is profit you would otherwise miss.',
         },
@@ -1374,7 +1369,7 @@ export default {
           id: 'good',
           title: 'What is a good OEE?',
           teach: [
-            'What is good? You often hear 85% called “world class”. That figure comes from Nakajima’s TPM literature and fits roughly 90% × 95% × 99%. Treat it as a reference point, not a norm: there is no fixed specification of what world class means. Honest measurement in discrete manufacturing (making separate items, not liquids) typically gives 40 to 60%.',
+            'What is good? You often hear 85% called “world class”. That figure comes from Nakajima’s TPM literature and fits roughly 90% × 95% × 99%. Treat it as a reference point, not a norm: there is no fixed specification of what world class means. Honest measurement in discrete manufacturing (making separate items, not liquids) usually lands well below it: around 60% is common, and lower is no exception.',
             'A plant reporting 90% is usually flattering the sum: leaving changeovers out of planned time, or using a slow “ideal” cycle time. And 100% would mean no stop, every part at ideal speed, zero scrap. It never happens.',
           ],
           why: [
@@ -1418,8 +1413,8 @@ export default {
         },
         {
           q: 'Which quick check gives the OEE without working out the three parts separately?',
-          options: ['Parts made × actual cycle time, divided by run time', 'Run time divided by planned production time', 'Good parts × ideal cycle time, divided by planned production time', 'Good parts divided by parts made'],
-          answer: 'Good parts × ideal cycle time, divided by planned production time',
+          options: ['Parts made × actual cycle time / run time', 'Run time / planned production time', 'Good parts × ideal cycle time / planned time', 'Good parts / parts made, per shift'],
+          answer: 'Good parts × ideal cycle time / planned time',
           why: 'Good parts at ideal speed, set against planned time, captures all three losses at once. The other fractions are only performance, availability or quality.',
         },
         {
@@ -1538,7 +1533,7 @@ export default {
             'What costs output is lost time, not the number of times. So the sum of minutes per cause decides what you tackle first.',
           ],
           simpler: [
-            'Think of the roof with several leaks. The biggest leaks let in the most water, so you seal those right away. If you only count the drops per spot, you sometimes pick the wrong spot.',
+            'Think of the roof with several leaks. You fix first the leak that lets in the most water, not the leak that drips most often. A leak that pours in during every shower can let in far more than a frequent drip.',
           ],
           ask: ['r0', 'r1', 'c0'],
         },
@@ -1609,17 +1604,17 @@ export default {
         },
         {
           q: 'What belongs on an hourly board next to the line?',
-          options: ['The OEE of the whole month per machine', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little', 'The maintenance schedule for the line next year'],
+          options: ['The OEE of the whole month, per machine and per shift', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little that hour', 'The maintenance schedule for the line for the coming year'],
           answer: 'Per hour the plan, the actual count and a short reason when behind',
           why: 'The hourly board shows in the same shift where it goes wrong, so you can still correct.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps in the order that takes you from downtime logging to action.',
+          q: 'Put the steps of drawing a Pareto chart of downtime in the right order.',
           kind: 'order',
-          items: ['Log every stop with a reason code', 'Add up the minutes lost per cause', 'Make a Pareto, biggest on the left', 'Discuss the biggest causes with an owner per action'],
-          why: 'Logging gives the data, adding up gives minutes per cause, the Pareto shows the biggest, and then an owner per action follows.',
+          items: ['Add up the minutes lost per cause', 'Sort the causes from most to fewest minutes', 'Draw the bars, the biggest on the left', 'Draw the line of the cumulative percentage'],
+          why: 'First the minutes per cause, then sort them, then the bars with the biggest on the left, and the cumulative line on top shows how few causes hold most of the time.',
         },
         {
           q: 'Match each term to what it is.',
@@ -1746,8 +1741,8 @@ export default {
       recall: [
         {
           q: 'TEEP and OEE both measure a machine. What does TEEP show that OEE leaves out?',
-          options: ['How many parts per hour the machine scraps in its planned time', 'How much capacity is still in hours outside the plan, such as nights and weekends', 'How fast the machine runs during its planned time', 'How long a changeover takes inside the planned time'],
-          answer: 'How much capacity is still in hours outside the plan, such as nights and weekends',
+          options: ['How many parts per hour the machine scraps in its planned time', 'The capacity still in hours outside the plan, such as nights', 'How fast the machine runs compared with its ideal speed', 'How long a changeover takes inside the planned time'],
+          answer: 'The capacity still in hours outside the plan, such as nights',
           why: 'OEE looks at the planned hours. TEEP sets all the hours of the calendar next to it, so nights and weekends too.',
         },
         {
@@ -1758,7 +1753,7 @@ export default {
         },
         {
           q: 'The standard sheet says 12 seconds per part. The line made 1,650 parts in 300 minutes of run time, so performance comes out above 100%. What does that tell you?',
-          options: ['The line is outstanding, so the figure stands and other lines should copy it', 'The counter double counted, so the parts must be recounted before anything else', 'The operators run beyond the safe speed of the machine, which is a risk', 'The ideal time on the sheet is too slow, so the standard needs checking first'],
+          options: ['The line is outstanding, so the figure stands and other lines should copy it', 'The parts ran at the line’s true limit, so takt can be shortened', 'The operators run beyond the safe speed of the machine, which is a risk', 'The ideal time on the sheet is too slow, so the standard needs checking first'],
           answer: 'The ideal time on the sheet is too slow, so the standard needs checking first',
           why: 'Performance above 100% means the line beats its ideal cycle time, which cannot be: the ideal time on the sheet is wrong or outdated. Fix the standard before you trust any OEE.',
         },
@@ -1864,7 +1859,7 @@ export default {
             'Extra sales need the plant to sell more, and that is only possible when the bottleneck makes more. Elsewhere a faster machine just stands idle sooner.',
           ],
           simpler: [
-            'Think of dental practices. When the diary is full, working faster brings extra patients. When the diary is empty, it only means finishing earlier.',
+            'Think of dental practices. When the waiting room is full, working faster brings extra patients. When the waiting room is empty, it only means finishing earlier.',
           ],
           ask: ['r0', 'r2'],
         },
@@ -1938,10 +1933,11 @@ export default {
           why: 'An OEE point is a percentage point, hidden capacity is paid-for output you do not get, the loss tree splits the lost time and the baseline is your starting point.',
         },
         {
-          q: 'Put the steps in the order you tackle an OEE improvement.',
-          kind: 'order',
-          items: ['Measure the baseline with a fixed definition', 'Split the lost time in a loss tree', 'Tackle the biggest branch'],
-          why: 'First fix the starting point, then see where the time goes, then tackle the biggest branch.',
+          q: 'A loss tree shows the biggest branches. Which are paired with the usual way to tackle them? Select all that apply.',
+          kind: 'all',
+          options: ['Changeovers: SMED', 'Breakdowns: a stricter OEE definition', 'Breakdowns: maintenance', 'Changeovers: a second machine', 'Micro-stops: small technical fixes'],
+          answers: ['Changeovers: SMED', 'Breakdowns: maintenance', 'Micro-stops: small technical fixes'],
+          why: 'Changeovers go down with SMED, breakdowns with maintenance and micro-stops with small technical fixes. A new definition only moves the figure, and a second machine buys capacity before the hidden capacity is used.',
         },
       ],
       situation: {
@@ -2007,7 +2003,7 @@ export default {
           id: 'smed',
           title: 'SMED in steps',
           teach: [
-            'SMED (single-minute exchange of die) aims for changeovers under 10 minutes, a single digit of minutes. Shigeo Shingo gave the approach its name and worked it out, building on faster die changes at Toyota.\n\nThe steps: film a changeover and list every step; mark each step internal or external; move external work out of the stop; convert internal to external (preheat moulds, preset tools away from the machine); then streamline what is left, for example quick clamps instead of bolts.',
+            'SMED (single-minute exchange of die) aims for changeovers under 10 minutes, a single digit of minutes. Shigeo Shingo worked out the approach from the 1950s on, in plants such as Mazda and Toyota.\n\nThe steps: film a changeover and list every step; mark each step internal or external; move external work out of the stop; convert internal to external (preheat moulds, preset tools away from the machine); then streamline what is left, for example quick clamps instead of bolts.',
           ],
           why: [
             'Each step removes a different kind of time from the standstill. First make visible what happens, then move work to before the stop, and only then make the remaining work faster.',
@@ -2067,8 +2063,8 @@ export default {
         },
         {
           q: 'What counts in the changeover time?',
-          options: ['Swapping the tooling itself', 'From the last good part of A to the first good part of B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
-          answer: 'From the last good part of A to the first good part of B at full speed',
+          options: ['Swapping the tooling itself', 'From last good A to first good B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
+          answer: 'From last good A to first good B at full speed',
           why: 'Trial runs and adjusting at the end are included, because only after them does the machine make good parts at full speed again.',
         },
         {
@@ -2086,10 +2082,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the SMED steps in the right order.',
-          kind: 'order',
-          items: ['Film a changeover and list every step', 'Mark each step internal or external', 'Move external work out of the stop', 'Convert internal work to external', 'Streamline what is left'],
-          why: 'First make visible and sort, then move external work out of the stop, convert internal to external and finally streamline the rest.',
+          q: 'Which of these are SMED steps to shorten the stop itself? Select all that apply.',
+          kind: 'all',
+          options: ['Move external work out of the stop', 'Run bigger batches, so changeovers come less often', 'Convert internal work to external work', 'Add an extra trial run at the end to be safe', 'Streamline what is left, for example with quick clamps'],
+          answers: ['Move external work out of the stop', 'Convert internal work to external work', 'Streamline what is left, for example with quick clamps'],
+          why: 'SMED moves external work out, converts internal to external and streamlines the rest. Bigger batches avoid changeovers instead of shortening them, and an extra trial run only lengthens the stop.',
         },
         {
           q: 'Match each term to what it means.',
@@ -2140,13 +2137,13 @@ export default {
           id: 'pick',
           title: 'Choose and film',
           teach: [
-            'A SMED workshop starts with a choice: the machine where changeovers cost most, usually the bottleneck or the machine with the most changeovers. The team: the operator, the setter (who rebuilds the machine), someone from maintenance and a facilitator.\n\nYou film one whole changeover, from the last good product to the first good product of the next order. Film the process, not the person, and say so out loud beforehand.',
+            'A SMED workshop starts with a choice: the machine where changeovers cost most, usually the bottleneck or the machine with the most changeovers. The team: the operator, the setter (who rebuilds the machine), someone from maintenance and a facilitator.\n\nYou film one whole changeover, from the last good product to the first good product of the next order. Film the process, not the person, and say so out loud beforehand. People underestimate their own searching and walking; the video shows every step.',
           ],
           why: [
             'On the bottleneck or the machine with the most changeovers, every minute gained pays most. Film the process and not the person, and the talk is about the method, not about blame.',
           ],
           simpler: [
-            'Think of the ring road with traffic problems. You start at the busiest junction and film the traffic, so you see the pattern. You do not film the driver who happened to be late.',
+            'Think of the football coach who replays the match video. The coach starts with the phase where most goals were conceded, and looks at how the team played, not at who was to blame.',
           ],
           ask: ['r3'],
         },
@@ -2154,7 +2151,7 @@ export default {
           id: 'analyse',
           title: 'Watch together and draw',
           teach: [
-            'Then you watch the video together. In a changeover analysis you write down every step with its start and end time, and whether it is internal (machine must stop) or external (can happen while it runs).\n\nAlso draw the walking route on a floor plan: a spaghetti diagram. A setter who walks 400 metres for one changeover is no exception; every line on the drawing is time without the machine running.',
+            'Then you watch the video together. In a changeover analysis you write down every step with its start and end time, and whether it is internal (machine must stop) or external (can happen while it runs). The external steps are the ones you can move to before the stop.\n\nAlso draw the walking route on a floor plan: a spaghetti diagram. A setter who walks 400 metres for one changeover is no exception; every line on the drawing is time without the machine running.',
           ],
           why: [
             'Whoever does the work barely notices their own searching and walking time. Putting every step with its time and every route on paper makes visible what stays invisible otherwise.',
@@ -2196,13 +2193,13 @@ export default {
           id: 'trap',
           title: 'Trap and resistance',
           teach: [
-            'The best-known trap: the workshop gain fades within a few months, because nobody owns the standard and the changeover cart goes empty.\n\nResistance is normal too. A setter with twenty years of changeovers behind him can feel the camera is there to prove he is too slow. Let him point out the waste in the video himself. Sharp question: “Who owns the standard changeover sheet, and when do we measure the next five changeovers?”',
+            'The best-known trap: the workshop gain fades within a few months, because nobody owns the standard and the changeover cart goes empty.\n\nResistance is normal too. A setter with twenty years of changeovers can feel the camera is there to prove they are too slow. Let the setter point out the waste in the video. Sharp question: “Who owns the standard changeover sheet, and when do we measure the next five changeovers?”',
           ],
           why: [
             'A new way of working only survives if someone guards and maintains it. Whoever spots the waste themselves does not feel judged and so helps with the improvement.',
           ],
           simpler: [
-            'Think of the new sports routine. Without a fixed appointment and someone to check, it is forgotten by March. As soon as someone guards the fixed moment, it stays alive.',
+            'Think of the shared fridge at work. After a big clean-up it stays tidy for a while, but without someone who owns it the old mess is back within weeks. With a fixed person and a fixed day, it stays clean.',
           ],
           example: {
             kind: 'worked',
@@ -2221,8 +2218,8 @@ export default {
         },
         {
           q: 'A changeover analysis shows that a large part of the changeover is external work. What do you do with it?',
-          options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move that part to before the stop, so the machine stands still for less time', 'Do that part after the stop'],
-          answer: 'Move that part to before the stop, so the machine stands still for less time',
+          options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move it to before the stop, so the machine stands still less', 'Do that part after the stop, once the machine runs again'],
+          answer: 'Move it to before the stop, so the machine stands still less',
           why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill.',
         },
         {
@@ -2235,21 +2232,22 @@ export default {
           q: 'Why do you film the changeover instead of asking the setter how it goes?',
           options: ['So you can assess the setter later', 'People underestimate searching and walking; the video shows every step', 'The customer requires a video of every changeover at every single audit', 'A video is quicker than a conversation'],
           answer: 'People underestimate searching and walking; the video shows every step',
-          why: 'Whoever does the work barely sees his own searching and walking time. The video with times makes it visible.',
+          why: 'Whoever does the work barely sees their own searching and walking time. The video with times makes it visible.',
         },
         {
-          q: 'The setter finds the camera threatening. What is the best response?',
-          options: ['Take the camera away and estimate by feel', 'Let the setter point out the waste in the video himself', 'Keep the video for the manager', 'Tell the setter that the filming is compulsory'],
-          answer: 'Let the setter point out the waste in the video himself',
-          why: 'Whoever spots the waste themselves does not feel judged and helps with the improvement.',
+          q: 'A SMED workshop cut a changeover from 48 to 28 minutes. Which signs show the gain is about to fade? Select all that apply.',
+          kind: 'all',
+          options: ['Nobody is named as owner of the standard sheet', 'The setter suggests a next improvement', 'Tools go missing from the changeover cart', 'The next die waits at the machine before the stop', 'Changeover times no longer go on the board'],
+          answers: ['Nobody is named as owner of the standard sheet', 'Tools go missing from the changeover cart', 'Changeover times no longer go on the board'],
+          why: 'A gain fades when nobody owns the standard, the cart empties and nobody measures any more. A setter with new ideas and a die ready before the stop are signs the method lives.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps of a SMED workshop in the right order.',
-          kind: 'order',
-          items: ['Choose the machine where changeovers cost most', 'Film one whole changeover', 'Watch the video together and mark internal and external', 'Move external work to before the stop', 'Fix the standard changeover sheet and measure'],
-          why: 'First choose and film, then analyse together, move external work to before the stop and finally fix the standard and measure.',
+          q: 'A first SMED round, with no investment, made a changeover 40% shorter. What usually comes next to shorten it further?',
+          options: ['A second filming of the same changeover by a new team', 'Technical steps such as quick clamps, fixed stops and presetting', 'A bonus for the setter per changeover under target', 'Longer batches, so that the changeover comes round less often'],
+          answer: 'Technical steps such as quick clamps, fixed stops and presetting',
+          why: 'After the organisational gains of the first round it gets more technical: quick clamps, fixed stops and presetting away from the machine. Longer batches avoid changeovers instead of shortening them.',
         },
         {
           q: 'Match each term to what it is.',
@@ -2514,7 +2512,7 @@ export default {
             'The time for changeovers says how many turns you can run. The stock you may hold says how long a turn may last. Together they fix the length.',
           ],
           simpler: [
-            'Think of playtime at primary school. Each class gets the playground in a fixed order. The round lasts as long as all classes need, and each class has to bridge the break until its next turn.',
+            'Think of the baker with a single oven who bakes several kinds of bread in turn. Every switch costs heating time, which caps how many rounds fit in a day. Every loaf on the shelf has to last until its next bake, and the shelf space caps how long a round may last.',
           ],
           ask: ['r1', 'r0'],
         },
@@ -2528,7 +2526,7 @@ export default {
             'A wheel only works if the sequence holds. If every rush order breaks the sequence, the long cleanings and varying batches come back.',
           ],
           simpler: [
-            'Think of the bus timetable. When the drivers deviate at will, nothing is left of the schedule. Agreements on when deviating is allowed keep the schedule standing.',
+            'Think of the cleaning rota in a student house. When anyone may swap at will, nothing is left of it within weeks. A clear rule on when a swap is allowed keeps the rota standing.',
           ],
           example: {
             kind: 'faded',
@@ -2567,15 +2565,15 @@ export default {
         },
         {
           q: 'What happens to batch size and stock when you shorten a machine’s EPEI?',
-          options: ['Batches get bigger and stock rises', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same', 'The changeovers disappear, so the stock does too'],
+          options: ['Batches get bigger and stock rises, with fewer changeovers', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same, just the order changes', 'The changeovers disappear, so the stock disappears too'],
           answer: 'Batches get smaller and stock falls, with more changeovers',
           why: 'Coming round more often means each batch has to cover less time. That costs more changeovers.',
         },
         {
-          q: 'A rush order arrives while the wheel is running. What is sensible?',
-          options: ['Schedule it straight away, because the customer comes first', 'Agree when a rush may break the wheel, and measure it', 'Refuse it as long as there is a wheel', 'Drop the wheel’s sequence'],
-          answer: 'Agree when a rush may break the wheel, and measure it',
-          why: 'Without an agreement every rush order breaks the wheel until nothing is left of it. With a rule the wheel stays usable.',
+          q: 'A planner wants to drop the product wheel and plan straight from customer due dates in the ERP system, for flexibility. What does the plant usually get?',
+          options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter EPEI, because orders run on their due dates'],
+          answer: 'Random sequences, with more long cleanings between products',
+          why: 'Due dates do not follow the short route through the changeover matrix, so dark comes before light and the long cleanings come back. A fixed wheel keeps the short sequence.',
         },
       ],
       practice: [

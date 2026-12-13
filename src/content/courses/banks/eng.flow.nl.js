@@ -246,11 +246,11 @@ export default {
       id: "b23",
       topic: "oee",
       level: 1,
-      source: { lesson: "eng.flow.oee", quote: "Eerlijk gemeten zit je in de discrete maakindustrie (losse producten maken, geen vloeistoffen) meestal op 40 tot 60%." },
+      source: { lesson: "eng.flow.oee", quote: "Eerlijk gemeten zit je in de discrete maakindustrie (losse producten maken, geen vloeistoffen) meestal ruim daaronder: rond de 60% is gangbaar, en lager is geen uitzondering." },
       q: "Een team meet voor het eerst eerlijk de OEE op een bewerkingslijn en komt op 52 procent. De fabrieksdirecteur schrikt en vermoedt een fout. Hoe reageert de planner?",
       options: ["52 procent bewijst dat de lijn slecht draait, want de maatstaf voor fabrieken is 85 procent en dit zit er ver onder","Meet opnieuw met een tragere ideale cyclustijd tot het getal dichter bij de maatstaf van 85 procent komt","Rapporteer de beschikbaarheid los van de rest, want dat is het deel dat mensen op de vloer direct kunnen beïnvloeden","52 procent is normaal bij eerlijk meten in de discrete maakindustrie; gebruik het als kaart voor verbetering"],
       answer: "52 procent is normaal bij eerlijk meten in de discrete maakindustrie; gebruik het als kaart voor verbetering",
-      why: "Eerlijk gemeten zit de discrete maakindustrie meestal op 40 tot 60 procent. De 85 procent world class is een richtpunt uit de TPM-literatuur, en fabrieken die 90 procent melden rekenen zich meestal rijk. De ideale cyclustijd aanpassen of twee van de drie factoren weglaten verbergt het beeld in plaats van het te gebruiken.",
+      why: "Eerlijk gemeten zit de discrete maakindustrie vaak rond de 60 procent of lager. De 85 procent world class is een richtpunt uit de TPM-literatuur, en fabrieken die 90 procent melden rekenen zich meestal rijk. De ideale cyclustijd aanpassen of twee van de drie factoren weglaten verbergt het beeld in plaats van het te gebruiken.",
     },
     {
       id: "b24",
