@@ -266,7 +266,7 @@ export default {
             "You cannot measure a hole with ordinary jaws, and a gauge answers just one question. Good or bad is fast and hard to get wrong; a number or a shape takes more time and equipment.",
           ],
           simpler: [
-            "Think of the key in the front door. If the key fits the lock and turns, it works. You do not know how big the play is, but you know at once that it is right. A go/no-go gauge works like such a key.",
+            "Think of the shape sorter of a toddler. A block either goes through its hole or it does not. You do not know how much play there is, but you know at once that it fits. A go/no-go gauge works like such a hole.",
           ],
           ask: ["r1"],
         },
@@ -331,15 +331,15 @@ export default {
           why: "A micrometer reads to 0.001 mm. The caliper reads 0.01 mm, the go/no-go gauge gives no number and the CMM is for shape and position.",
         },
         {
-          q: "Match each gauge to what it is good for.",
+          q: "Match each gauge to what it gives you.",
           kind: "match",
           pairs: [
-            ["Caliper", "Outside, inside and depth sizes, for the quick job"],
-            ["Micrometer", "An outside size to thousandths, over a small range"],
-            ["Go/no-go gauge", "Saying only whether the hole fits or not"],
-            ["Coordinate measuring machine", "Shape and position of holes in 3D, in the measuring room"],
+            ["Caliper", "A reading to 0.01 mm"],
+            ["Micrometer", "A reading to 0.001 mm"],
+            ["Go/no-go gauge", "A verdict, with no number"],
+            ["Coordinate measuring machine", "Points touched and a shape calculated in 3D"],
           ],
-          why: "Each gauge has its own job: quick, fine, good or bad, or shape in 3D.",
+          why: "A caliper and a micrometer give readings of different fineness, a go/no-go gauge only a verdict, and a CMM a calculated shape.",
         },
         {
           q: "A digital gauge shows four decimals, yet is 0.02 mm off. What is that?",
@@ -463,7 +463,7 @@ export default {
           id: "beyond",
           title: "Why ± is not enough",
           teach: [
-            "A ± dimension doesn’t say everything. A shaft can measure Ø20.00 everywhere and still be bent; a hole can have the right size and be in the wrong place. That is why there is GD&T (geometric dimensioning and tolerancing): symbols for form (flatness, roundness), orientation (perpendicularity, parallelism) and location (position).\n\nThere are two families of standards: ASME Y14.5 (latest edition 2018) in America, and ISO 1101 with the ISO GPS standards in Europe. They look alike but differ in the details.",
+            "A ± dimension doesn’t say everything. A shaft can measure Ø20.00 everywhere and still be bent; a hole can have the right size and be in the wrong place. That is why there is GD&T (geometric dimensioning and tolerancing): symbols for form (flatness, roundness), orientation (perpendicularity, parallelism) and location (position).\n\nThere are two families of standards: ASME Y14.5 (edition of 2018) in America, and ISO 1101 with the ISO GPS standards in Europe. They look alike but differ in the details.",
           ],
           why: [
             "A size only says something about the diameter or length, not about the shape or the place. A shaft can be equally thick everywhere and still bent, so shape and position need rules of their own.",
@@ -483,7 +483,7 @@ export default {
             "A part has no fixed place to measure from unless the drawing points one out. By fixing the order of the datums, every party lays the part down the same way and reaches the same result.",
           ],
           simpler: [
-            "Think of loading the car for the holiday. The big suitcase goes against the back seat and the bags are put against it. Change the order and everything lies differently. Datums work like that: the order decides how the part lies on the table.",
+            "Think of laying a tile floor. You push the tiles against the back wall and then against the side wall. Start from another wall and every tile ends up in a different place. Datums work like that: the order decides how the part lies.",
           ],
           ask: ["r1", "c0"],
         },
@@ -525,7 +525,7 @@ export default {
             "Both standards aim at the same thing, but differ in their default assumption about size and form. Whoever does not know which standard applies measures the same part another way and reaches another result.",
           ],
           simpler: [
-            "Think of traffic rules: in the Netherlands you drive on the right, in England on the left. Same road, another reading of what is right. In the same way you judge the same drawing differently if you use the wrong standard.",
+            "Think of a date written with slashes. In America the month comes before the day, in Europe the other way round. The same writing gets another meaning, so you must know which standard the writer used.",
           ],
           ask: ["r4"],
         },
@@ -557,23 +557,23 @@ export default {
         {
           q: "Why are the datums A, B and C in a fixed order in the feature control frame of a position tolerance?",
           options: [
-            "The part rests on A, then against B, then against C, and the order decides the result",
+            "The part rests on A, then B, then C, so order changes the result",
             "A is the most expensive surface to make and C the cheapest",
             "It is alphabetical, so the order makes no difference to measuring",
             "The machinist has to mill the surfaces in that order",
           ],
-          answer: "The part rests on A, then against B, then against C, and the order decides the result",
+          answer: "The part rests on A, then B, then C, so order changes the result",
           why: "The order decides how the part is aligned during measuring. A different order can give a different result.",
         },
         {
           q: "A surface has a flatness tolerance of 0.05 mm. What does that say about the points of that surface?",
           options: [
-            "They lie between two parallel planes 0.05 mm apart",
+            "The part may be 0.05 mm thinner at that spot",
             "They may be 0.05 mm out of square relative to datum A",
             "The roughness of the surface is at most 0.05 mm anywhere",
-            "The part may be 0.05 mm thinner at that spot",
+            "They lie between two parallel planes 0.05 mm apart",
           ],
-          answer: "The part may be 0.05 mm thinner at that spot",
+          answer: "They lie between two parallel planes 0.05 mm apart",
           why: "Flatness is a form tolerance without a datum: how much the surface may undulate, not how it is oriented.",
         },
         {
@@ -590,8 +590,8 @@ export default {
         {
           q: "An American customer supplies the drawing, but the European measuring room checks size and form separately. What can that hinge on?",
           options: [
-            "ASME assumes the envelope rule, ISO 8015 assumes independence of size and form",
             "ASME has no datums and ISO does, so a position cannot be measured",
+            "ASME assumes the envelope rule, ISO 8015 assumes independence of size and form",
             "ISO relies on ± sizes and ASME on position tolerances, so they cannot be compared",
             "The two standards use a different symbol for flatness, nothing else",
           ],
@@ -601,8 +601,8 @@ export default {
         {
           q: "A hole of Ø8.0 to 8.2 mm has position Ø0.2 at MMC. It measures 8.05 mm with a position deviation of Ø0.22. What is the verdict?",
           options: [
-            "Reject: 0.22 is more than 0.2",
             "Good: the bonus of 0.05 gives Ø0.25, and 0.22 fits inside it",
+            "Reject: 0.22 is more than 0.2",
             "Reject: the hole is larger than the smallest hole",
             "Good: a position tolerance applies above Ø0.5",
           ],
@@ -730,7 +730,7 @@ export default {
           id: "bender",
           title: "The 1.5 correction factor",
           teach: [
-            "What experts argue about: real processes are rarely exactly centred. So many engineers multiply the RSS result by a correction factor, often 1.5. It is often credited to Arthur Bender, in the early 1960s, who found pure RSS too optimistic in practice: a factor from experience, not from theory. Four parts then give ±0.3: between RSS and worst case.\n\nA rule of thumb, not a law: worst case with few parts or for safety; RSS only when you know and monitor the suppliers’ process capability.",
+            "What experts argue about: real processes are rarely exactly centred. So many engineers multiply the RSS result by a correction factor, often 1.5. It is often credited to Arthur Bender, in the 1960s, who found pure RSS too optimistic in practice: a factor from experience, not from theory. Four parts then give ±0.3: between RSS and worst case.\n\nA rule of thumb, not a law: worst case with few parts or for safety; RSS only when you know and monitor the suppliers’ process capability.",
           ],
           why: [
             "The calculation assumes every process sits exactly in the middle, and that is rarely so. The factor is a rule of experience that covers that gap without calculating it.",
@@ -802,15 +802,15 @@ export default {
           why: "RSS assumes the parts are centred and normally distributed. If that fails, the result is too optimistic.",
         },
         {
-          q: "Many engineers multiply the RSS result by 1.5. What is the reason for that correction factor?",
+          q: "A designer applies the 1.5 correction factor to an RSS result. Where does the corrected tolerance land?",
           options: [
-            "The standard prescribes that factor for any stack-up",
-            "Real processes are rarely exactly centred, so RSS is too optimistic",
-            "Worst case comes out too tight and has to be corrected",
-            "The customer demands a correction on the supplier’s tolerance",
+            "Between the RSS result and the worst-case result",
+            "Below the RSS result, since the factor corrects for centring",
+            "Above the worst-case result, to be extra safe",
+            "At the worst-case result",
           ],
-          answer: "Real processes are rarely exactly centred, so RSS is too optimistic",
-          why: "The factor is a rule of experience, not a law: it covers a process mean that shifts. It is not in a standard.",
+          answer: "Between the RSS result and the worst-case result",
+          why: "The factor widens the RSS result but stays under worst case: four parts of ±0.1 mm give ±0.2 mm by RSS, ±0.3 mm corrected and ±0.4 mm by worst case.",
         },
         {
           q: "What often goes wrong in a tolerance stack-up? Select all that apply.",
@@ -836,11 +836,11 @@ export default {
           options: [
             "Fine: RSS comes close to the 0.2 mm of play and that is enough",
             "Fine: worst case does not count here",
-            "Reject: with worst case and with RSS the requirement is not met",
             "Fine, once the correction factor is put on RSS",
+            "Reject: with worst case and with RSS the requirement is not met",
           ],
           answer: "Reject: with worst case and with RSS the requirement is not met",
-          why: "Neither method reaches 0.2 mm; and the factor 1.5 only makes the RSS result smaller. The housing must be tighter or the requirement lower.",
+          why: "Neither method reaches 0.2 mm, and the 1.5 factor widens the RSS spread, so the play gets even smaller. The housing must be tighter or the requirement lower.",
         },
       ],
       practice: [
@@ -998,7 +998,7 @@ export default {
             "The typical distance of a part from the mean",
             "The number of parts that fall outside the spec limits",
             "How far the mean is from the nominal size",
-            "The distance from the mean to the nominal size",
+            "How many parts the process makes per minute",
           ],
           answer: "The typical distance of a part from the mean",
           why: "σ says how widely the process spreads around the mean. The mean itself says where the process sits; σ says nothing about the limits on the drawing.",
@@ -1419,9 +1419,9 @@ export default {
         {
           q: "A supplier measures 50 parts one after another, with one operator, one batch of material and one tool. What does that study mainly show?",
           options: [
-            "What the machine itself can do, with as few changes as possible",
-            "How the process runs over weeks, with the shifts",
             "Whether the gauge is good enough for the tolerance",
+            "How the process runs over weeks, with the shifts",
+            "What the machine itself can do, with as few changes as possible",
             "How well the operator is trained for the machine",
           ],
           answer: "What the machine itself can do, with as few changes as possible",
@@ -1441,10 +1441,10 @@ export default {
         {
           q: "A supplier measures many more parts for the same machine and again arrives at a Cpk of 1.33. What changes in the confidence interval?",
           options: [
-            "The band gets narrower and the lower end moves up",
+            "The band stays the same because the Cpk stays the same",
             "The band gets wider because more noise enters the data",
             "The Cpk itself rises because the mean improves",
-            "The band stays the same because the Cpk stays the same",
+            "The band gets narrower and the lower end moves up",
           ],
           answer: "The band gets narrower and the lower end moves up",
           why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks.",
@@ -1472,17 +1472,15 @@ export default {
           why: "If even the constant machine study is low, it is the machine or fixture; changes are then not the main cause.",
         },
         {
-          q: "A machine study gives a Cmk of 2.1, but a process study over two weeks gives a Ppk of 1.1. What is the best first step?",
-          kind: "best",
+          q: "A supplier proves a new press is capable with a machine study: a Cmk of 1.9 from 50 consecutive parts. What does that evidence not show yet?",
           options: [
-            "Split the readings by shift, lot and tool change",
-            "Order a more accurate machine",
-            "Challenge the tolerance with the customer",
-            "Repeat the machine study with more parts",
+            "What the press itself can do when conditions stay the same",
+            "How the process behaves over weeks, with shifts, lots and tool changes",
+            "How close the mean sits to the nearest spec limit",
+            "How many standard deviations fit between mean and limit",
           ],
-          answer: "Split the readings by shift, lot and tool change",
-          close: "Repeat the machine study with more parts",
-          why: "The machine can do it, so the extra spread comes from what changes between hours and days. Splitting shows which factor it is.",
+          answer: "How the process behaves over weeks, with shifts, lots and tool changes",
+          why: "A machine study keeps conditions constant on purpose, so it shows the machine at its best. What changes between shifts, lots and tool changes only shows in a process study over days or weeks.",
         },
       ],
       practice: [
@@ -1584,7 +1582,7 @@ export default {
             "In the long run the mean of a process drifts. Motorola therefore counted with a limit that comes closer, which is why six sigma in the table stands for far more defects than a centred process would give.",
           ],
           simpler: [
-            "Think of the sailing boat that slowly drifts off course in the current. Whoever expects the ship to drift far plans a wider margin. The assumption about the drifting decides how much room you allow.",
+            "Think of the hot-air balloon that slowly drifts off course in the wind. Whoever expects the balloon to drift far plans a wider landing field. The assumption about the drifting decides how much room you allow.",
           ],
           ask: ["r2"],
         },
@@ -1633,9 +1631,9 @@ export default {
         {
           q: "A manager asks what the sigma level of a line actually measures. Which answer fits best?",
           options: [
-            "The number of standard deviations between the mean and the nearest spec limit",
-            "The number of defects the process makes per million parts",
             "The number of steps into which the process is divided",
+            "The number of defects the process makes per million parts",
+            "The number of standard deviations between the mean and the nearest spec limit",
             "The number of readings used to determine the standard deviation",
           ],
           answer: "The number of standard deviations between the mean and the nearest spec limit",
@@ -1644,10 +1642,10 @@ export default {
         {
           q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO handy for that?",
           options: [
-            "Defects are counted per opportunity, so the products can be compared more fairly",
+            "DPMO shows which machine makes the defects",
             "DPMO counts the defects the customer sees",
             "DPMO divides the defects by the number of employees",
-            "DPMO shows which machine makes the defects",
+            "Defects are counted per opportunity, so the products can be compared more fairly",
           ],
           answer: "Defects are counted per opportunity, so the products can be compared more fairly",
           why: "Counting per opportunity makes unequal products comparable. It says nothing about who or what causes the defects.",
@@ -1666,8 +1664,8 @@ export default {
         {
           q: "A trainer says the 1.5σ shift is a law of nature. What is the best thing to say against that?",
           options: [
-            "It is an empirical figure: stable processes drift less, uncontrolled ones more",
             "It is right, since Motorola measured it in the factories’ processes",
+            "It is an empirical figure: stable processes drift less, uncontrolled ones more",
             "It is right for a process with many steps, but not with few steps",
             "The number is too small, it should be 3σ",
           ],
@@ -1679,14 +1677,14 @@ export default {
           kind: "all",
           options: [
             "It is lower than the first pass yield of the separate steps",
-            "Repair that counts as good does not disappear from the rolled throughput yield",
+            "A product that was repaired along the way still lowers it",
             "It equals the first pass yield of the last step",
             "It is the average of the first pass yield per step",
             "It makes the hidden factory visible",
           ],
           answers: [
             "It is lower than the first pass yield of the separate steps",
-            "Repair that counts as good does not disappear from the rolled throughput yield",
+            "A product that was repaired along the way still lowers it",
             "It makes the hidden factory visible",
           ],
           why: "The rolled throughput yield multiplies all steps and is therefore lower than each step. It counts repair and shows the hidden factory. It is not the last step and not an average.",
@@ -1784,7 +1782,7 @@ export default {
             "What you do not count you do not see. A check sheet captures the defects the moment they occur, with fixed names, so the tally marks of different people can be added up.",
           ],
           simpler: [
-            "Think of the shopping list on the fridge where you keep track with tally marks of what has run out. It only works if the words mean the same: if a person writes milk and the next writes dairy, you cannot add anything up.",
+            "Think of the shopping list in the pantry where you keep track with tally marks of what has run out. It only works if the words mean the same: if a person writes milk and the next writes dairy, you cannot add anything up.",
           ],
           ask: ["r0"],
         },
@@ -1917,26 +1915,26 @@ export default {
         {
           q: "The rejects per day stay low for days and jump up halfway through the week and stay there. Where do you look for the cause?",
           options: [
-            "In an event around that jump, such as missed maintenance",
-            "In the system, since the average is fine",
             "In the check sheet, which was filled in wrongly",
+            "In the system, since the average is fine",
+            "In an event around that jump, such as a tool change",
             "In the median, which was calculated wrongly",
           ],
-          answer: "In an event around that jump, such as missed maintenance",
+          answer: "In an event around that jump, such as a tool change",
           why: "A jump at a certain moment points to an event, not to the usual noise of the system.",
         },
       ],
       practice: [
         {
-          q: "Match each tool to what it shows.",
+          q: "Match each tool to how it is drawn.",
           kind: "match",
           pairs: [
-            ["Check sheet", "Which defect occurs when"],
-            ["Histogram", "The shape of the spread"],
-            ["Pareto chart", "Which defect types matter most"],
-            ["Run chart", "How a measurement behaves over time"],
+            ["Check sheet", "A form with a tally mark per defect"],
+            ["Histogram", "Bars of how often each size occurs"],
+            ["Pareto chart", "Defect types from large to small, with a cumulative line"],
+            ["Run chart", "Readings in time order around the median"],
           ],
-          why: "Each tool answers its own question: what and when, which shape, where the most gain is and what happens over time.",
+          why: "Each tool has its own picture: tally marks, bars per class, ranked defect types with a cumulative line, and readings over time.",
         },
       ],
       situation: {
@@ -2004,7 +2002,7 @@ export default {
           simpler: [
             "Think of the heart-rate monitor on the watch that follows your run. The line through time and the usual band show that your heart rate is changing before you are out of breath. That way you step in before it goes wrong.",
           ],
-          ask: ["r0"],
+          ask: ["r7"],
         },
         {
           id: "xbar",
@@ -2018,7 +2016,7 @@ export default {
           simpler: [
             "Think of the section speed check along the motorway. The average speed of the cars that passed says whether the traffic is moving up, the difference between fastest and slowest whether it drives calmly or erratically.",
           ],
-          ask: ["r4"],
+          ask: ["r0", "r4"],
         },
         {
           id: "limits",
@@ -2076,15 +2074,15 @@ export default {
       said: "What engineers say: “It’s still in spec, but that’s seven up in a row. That’s the insert going, change it now and we never make a bad part.”",
       recall: [
         {
-          q: "Why do you monitor a process with a control chart instead of inspecting the parts afterwards?",
+          q: "A process becomes less steady and its spread grows. What happens to the control limits calculated from its own data?",
           options: [
-            "You see a change before it makes bad parts",
-            "Inspecting afterwards is forbidden by law",
-            "The chart replaces the tolerance on the drawing",
-            "A chart makes the operator redundant",
+            "They stay equal to the spec limits",
+            "They stay where the customer put them",
+            "They move further apart",
+            "They move closer together",
           ],
-          answer: "You see a change before it makes bad parts",
-          why: "SPC follows the process while it runs, so you step in before scrap arises.",
+          answer: "They move further apart",
+          why: "Control limits are ±3σ of what the process itself does. A wider spread gives wider limits; they do not follow the customer’s wishes.",
         },
         {
           q: "A point falls outside the control limit, but the part is still within spec. What do you do?",
@@ -2122,10 +2120,10 @@ export default {
         {
           q: "Every hour parts are measured straight after one another. Which two figures do you plot per subgroup on an X-bar/R chart?",
           options: [
-            "The average and the range",
+            "The number of parts and the percentage defective",
             "The highest and the lowest subgroup",
             "The average and the tolerance",
-            "The number of parts and the percentage defective",
+            "The average and the range",
           ],
           answer: "The average and the range",
           why: "X-bar is the average of the subgroup, R the range: largest minus smallest.",
@@ -2151,12 +2149,23 @@ export default {
           q: "Seven averages rise in a row, all inside the control limits and far inside spec. What is a good reaction?",
           options: [
             "Wait until a point falls outside the control limit",
-            "Look for the cause of the trend, such as wear, before there is scrap",
             "Widen the control limits",
+            "Look for the cause of the trend, such as wear, before there is scrap",
             "Make the subgroup smaller",
           ],
           answer: "Look for the cause of the trend, such as wear, before there is scrap",
           why: "A trend points to a cause that continues, such as wear. Stepping in before there is scrap is the point of the chart.",
+        },
+        {
+          q: "Why do you monitor a process with a control chart instead of inspecting the parts afterwards?",
+          options: [
+            "Inspecting afterwards is forbidden by law",
+            "You see a change before it makes bad parts",
+            "The chart replaces the tolerance on the drawing",
+            "A chart makes the operator redundant",
+          ],
+          answer: "You see a change before it makes bad parts",
+          why: "SPC follows the process while it runs, so you step in before scrap arises.",
         },
       ],
       practice: [
@@ -2238,7 +2247,7 @@ export default {
             "A reading says how much, a count only whether something was good or bad. So a reading shows a small change with far fewer pieces than a count does.",
           ],
           simpler: [
-            "Think of the weight of the letters on the scale in the hall. If you weigh each letter, you see small differences at once. If you only count whether the post is too heavy, you only notice something once it really gets out of hand.",
+            "Think of the school exam. A mark on a fine scale shows small differences between students at once. If you only say pass or fail, you need many more students before a difference shows.",
           ],
           ask: ["r0"],
         },
@@ -2280,7 +2289,7 @@ export default {
             "A chart only works if the data fit its assumptions. With very few defects or made-up subgroups the limits give a wrong picture, and operators learn to ignore the chart.",
           ],
           simpler: [
-            "Think of the rain gauge in the garden that you empty only on some days. If it often holds nothing, a little bar says little. If you pool separate showers as if they were a day, the average is wrong too.",
+            "Think of the rain gauge in the garden that you empty only on some days. If it often holds nothing, its readings say little. If you pool separate showers as if they were a day, the average is wrong too.",
           ],
           ask: ["r3"],
         },
@@ -2358,15 +2367,15 @@ export default {
         },
         {
           q: "A plant counts the number of scratches per car roof, and the roofs differ in size per model. Which chart fits best?",
-          options: ["A u chart", "A p chart", "An I-MR chart", "An X-bar/R chart"],
+          options: ["An X-bar/R chart", "A p chart", "An I-MR chart", "A u chart"],
           answer: "A u chart",
           why: "Defects per unit belong on a c chart, and on a u chart if the units differ in size.",
         },
         {
           q: "On one day only 100 panels are inspected instead of the usual 400. What happens to the limits of the p chart?",
           options: [
-            "They lie further apart, because a smaller sample fluctuates more",
             "They stay the same, since the average is the same",
+            "They lie further apart, because a smaller sample fluctuates more",
             "They lie closer together, because there are fewer defects",
             "The chart may not be filled in that day",
           ],
@@ -2376,15 +2385,15 @@ export default {
       ],
       practice: [
         {
-          q: "Match each situation to the chart that fits.",
+          q: "Match each chart to what it plots.",
           kind: "match",
           pairs: [
-            ["Readings in subgroups", "X-bar/R chart"],
-            ["Individual readings", "I-MR chart"],
-            ["Percentage defective", "p chart"],
-            ["Defects per unit", "c chart"],
+            ["X-bar/R chart", "Subgroup averages and ranges"],
+            ["I-MR chart", "Each reading and its difference from the previous one"],
+            ["p chart", "The percentage defective per sample"],
+            ["c chart", "The number of defects per unit of fixed size"],
           ],
-          why: "Readings in subgroups go on X-bar/R, individual values on I-MR, a percentage on a p chart and defects per unit on a c chart.",
+          why: "Each chart plots its own kind of data: subgroup averages and ranges, individual readings and moving ranges, a percentage or a count per unit.",
         },
       ],
       situation: {
@@ -2449,7 +2458,7 @@ export default {
             "A rational subgroup contains only short-term noise, so the range stays small and the limits stay sharp. Fixed limits from Phase I let a shift show instead of absorbing it.",
           ],
           simpler: [
-            "Think of the pencil mark on the door frame that keeps track of the height of children. If you move the mark to the newest height at every measurement, you never see the growth. A fixed reference makes difference visible.",
+            "Think of the height marks on the wall that track how children grow. If you move the mark to the newest height at every measurement, you never see the growth. A fixed reference makes the difference visible.",
           ],
           ask: ["r0"],
         },
@@ -2463,7 +2472,7 @@ export default {
             "Every rule is sensitive to chance: sometimes a pattern looks like a signal while nothing changed. More rules catch small shifts sooner, but add up their chances of a false alarm.",
           ],
           simpler: [
-            "Think of the alarm system in the house. Set it more sensitive and it notices burglars sooner, but it also goes off more often for the cat. Sensitivity and false alarms go hand in hand.",
+            "Think of the baby monitor. Set it more sensitive and a whimper is picked up sooner, but the cat sets it off too. Sensitivity and false alarms go hand in hand.",
           ],
           ask: ["r1"],
         },
@@ -2564,9 +2573,9 @@ export default {
         {
           q: "With pre-control you measure a part and look at which zone of the tolerance it falls in. Which zone is green?",
           options: [
-            "The middle half of the tolerance",
-            "The zone within ±3σ of the mean",
             "The whole area within spec",
+            "The zone within ±3σ of the mean",
+            "The middle half of the tolerance",
             "The outer quarters of the tolerance",
           ],
           answer: "The middle half of the tolerance",
@@ -2586,8 +2595,8 @@ export default {
         {
           q: "Operators ignore the charts because they often give false alarms anyway. What is the danger of that?",
           options: [
-            "A real signal is then ignored too",
             "The limits automatically get wider",
+            "A real signal is then ignored too",
             "The ARL of the chart rises",
             "The rules switch themselves off",
           ],
@@ -2749,10 +2758,10 @@ export default {
         {
           q: "An operator finds a part that is out of spec. What do you do with that part right away?",
           options: [
-            "Set it aside and mark it clearly",
+            "Scrap the part at once without a report",
             "Send it on to the next step with a note on the part",
             "Leave it at the machine until the shift leader comes",
-            "Scrap the part at once without a report",
+            "Set it aside and mark it clearly",
           ],
           answer: "Set it aside and mark it clearly",
           why: "The part must stop moving: set aside and clearly marked, so nobody sends it on.",
@@ -2803,11 +2812,11 @@ export default {
           kind: "best",
           options: [
             "Who put the parts into the cage on the shop floor",
-            "How old is the oldest part, and who decides within how many days",
+            "How old the oldest part is, and who decides by when",
             "Whether the cage could be made bigger for these parts",
             "Which colour of label would be the best one to use",
           ],
-          answer: "How old is the oldest part, and who decides within how many days",
+          answer: "How old the oldest part is, and who decides by when",
           close: "Who put the parts into the cage on the shop floor",
           why: "Waiting parts cost money and space, and their information goes stale. A deadline and an owner make a decision enforceable.",
         },
@@ -2963,7 +2972,7 @@ export default {
           title: "Example: the wheel hub",
           example: {
             kind: "worked",
-            text: "Step: press a bearing into a wheel hub housing (the part the wheel turns in). Failure mode: bearing not fully seated. Effect: bearing walks out, noise, possible wheel damage: S = 8.\n\nCause: press force too low from worn tooling: O = 5. Current control: operator looks at it: D = 7. De RPN is dan 280.\n\nAction: force-displacement monitoring on the press (it records force against travel) rejecting every part whose curve leaves the allowed band: D = 2. The new RPN is 80. Severity stays 8, because only a design change can make the effect less bad.",
+            text: "Step: press a bearing into a wheel hub housing (the part the wheel turns in). Failure mode: bearing not fully seated. Effect: bearing walks out, noise, possible wheel damage: S = 8.\n\nCause: press force too low from worn tooling: O = 5. Current control: operator looks at it: D = 7. The RPN is then 280.\n\nAction: force-displacement monitoring on the press (it records force against travel) rejecting every part whose curve leaves the allowed band: D = 2. The new RPN is 80. Severity stays 8, because only a design change can make the effect less bad.",
           },
           ask: ["r6"],
         },
@@ -3014,8 +3023,8 @@ export default {
           q: "A team works out per process step how it goes wrong, what the effect is and what already happens to prevent it. Which session is this?",
           options: [
             "A gauge R&R study of the process step",
-            "A process FMEA",
             "A capability study of the process step",
+            "A process FMEA",
             "A control chart training",
           ],
           answer: "A process FMEA",
@@ -3042,10 +3051,10 @@ export default {
           q: "A failure mode scores severity 9, occurrence 3 and detection 8 and is now covered by a visual check. What is the best next step?",
           kind: "best",
           options: [
-            "Introduce automatic detection or a poka-yoke",
+            "Leave the failure mode, the chance is low",
             "Train the operators again",
             "Lower the severity score on paper",
-            "Leave the failure mode, the chance is low",
+            "Introduce automatic detection or a poka-yoke",
           ],
           answer: "Introduce automatic detection or a poka-yoke",
           close: "Train the operators again",
@@ -3144,7 +3153,7 @@ export default {
             "Every reading contains the spread of the gauge and the people. By having the same parts measured repeatedly and by different people, you separate that measurement noise from the real spread.",
           ],
           simpler: [
-            "Think of weighing the suitcase at the desk. Different staff weigh on the same scale and still write down other weights. Then the figure partly says something about the weighing itself and not only about the suitcase.",
+            "Think of the judges at a figure-skating contest. The same jump gets other scores from different judges, and even a single judge scores a replay differently. The score then says partly something about the judging, not only about the skater.",
           ],
           ask: ["r4", "c0"],
         },
@@ -3215,10 +3224,10 @@ export default {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
           kind: "best",
           options: [
-            "Acceptable, depending on use and cost",
+            "Useless for good/bad decisions",
             "Good, since it is under 30%",
             "Not acceptable, since it is above 10%",
-            "Useless for good/bad decisions",
+            "Acceptable, depending on use and cost",
           ],
           answer: "Acceptable, depending on use and cost",
           close: "Good, since it is under 30%",
@@ -3265,8 +3274,8 @@ export default {
           q: "A characteristic has a tolerance of 0.10 mm. The proposed gauge reads to 0.05 mm. What is the best response?",
           kind: "best",
           options: [
-            "Repeat the readings and average them",
             "Choose a finer gauge, since the resolution is too coarse",
+            "Repeat the readings and average them",
             "Widen the tolerance",
             "Accept the gauge, since it reads fine enough",
           ],
@@ -3354,7 +3363,7 @@ export default {
             "A fixed series of steps stops a team from jumping straight to a solution. First the problem and protecting the customer, then the cause, then the action and finally preventing a repeat.",
           ],
           simpler: [
-            "Think of the water pipe that leaks. You turn off the main tap, find the leak, repair it and check whether the rest of the house has weak spots too. Those steps belong in a fixed order.",
+            "Think of a fire in the kitchen. You put out the flames and keep people safe, find out how it started, remove that cause and check whether other kitchens in the building have the same fault. Those steps have a fixed order.",
           ],
           ask: ["r0"],
         },

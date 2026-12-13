@@ -68,7 +68,7 @@
     "eng.quality.variation#r0": "mean/sigma calculation, now: what sigma tells you about a process",
     "eng.quality.variation#r1": "sigma-band calculation, now: share of parts within 3 sigma (99.7%)",
     "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)",
-    "eng.quality.spc#r0": "control-limit calculation with A2, now: why a chart beats inspecting afterwards",
+    "eng.quality.spc#r0": "control-limit calculation with A2, now: what happens to the control limits when the process spread grows (they are ±3σ of its own data and move apart)",
     "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands"
   }
 }
