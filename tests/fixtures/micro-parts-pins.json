@@ -3572,6 +3572,34 @@
       "improve",
       "programme",
       "pitfalls"
+    ],
+    "eng.maintenance.cmms": [
+      "register",
+      "flow",
+      "criticality",
+      "backlog",
+      "struggling"
+    ],
+    "eng.maintenance.planning": [
+      "prepare",
+      "wrench",
+      "schedule",
+      "compliance",
+      "daily"
+    ],
+    "eng.maintenance.stores": [
+      "list",
+      "kitting",
+      "service",
+      "accuracy",
+      "trust"
+    ],
+    "eng.maintenance.shutdown": [
+      "scope",
+      "freeze",
+      "growth",
+      "execution",
+      "failures"
     ]
   }
 }

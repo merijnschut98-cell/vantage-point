@@ -65,6 +65,7 @@
     "eng.moulding.defects#r0": "400 x 0.5 = 200 t needed minus 160 t = 40 t clamp shortfall sum, now: what too little clamp force for the projected area does (flash on the parting line)",
     "eng.moulding.process#r0": "96% of a 100 cm3 shot filled on speed = 96 cm3 sum, now: what holding pressure does after switchover (it packs in the last few percent and takes up the shrinkage)",
     "eng.maintenance.strategies#r0": "75% planned-hours sum ((1,200 - 300) / 1,200), now: how a team with 300 of 1,200 hours unplanned compares with the 85% planned that good plants reach",
-    "eng.maintenance.tpm#r0": "12.5-hour sum ((9 - 4) x 2.5, downtime saved when breakdowns fall), now: how to estimate the downtime saved (fewer breakdowns times the average hours per breakdown)"
+    "eng.maintenance.tpm#r0": "12.5-hour sum ((9 - 4) x 2.5, downtime saved when breakdowns fall), now: how to estimate the downtime saved (fewer breakdowns times the average hours per breakdown)",
+    "eng.maintenance.cmms#r0": "960-hour backlog / 240 = 4 weeks, now: what a backlog of under two weeks of crew time may show (the crew may not be finding the work)"
   }
 }

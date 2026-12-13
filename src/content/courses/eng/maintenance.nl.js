@@ -1237,7 +1237,7 @@ export default {
     // Topic: Werkvoorbereiding, planning en reservedelen
     {
       id: 'eng.maintenance.cmms',
-      gist: 'Een backlog van twee tot vier weken is gezond, streef naar 90% PM-compliance of meer; zonder echte terugkoppeling is de storingshistorie bijna onbruikbaar.',
+      gist: 'Een backlog van twee tot vier weken is gezond en 90% PM-compliance is een gangbaar streven; zonder echte terugkoppeling is de storingshistorie bijna onbruikbaar.',
       title: 'Onderhoudssysteem, werkorders en backlog',
       pre: [
         {
@@ -1247,15 +1247,69 @@ export default {
           why: '3.200 / (8 × 40) = 10 weken. Twee tot vier weken is de gangbare gezonde bandbreedte.',
         },
       ],
+      parts: [
+        {
+          id: 'register',
+          title: 'Het CMMS en het register',
+          teach: [
+            'Een CMMS (computerised maintenance management system, een onderhoudsmanagementsysteem) is de onderhoudsdatabase: SAP PM, Maximo, en in Nederland vaak Ultimo.\n\nHet bevat het assetregister (elke machine in een boomstructuur: fabriek, lijn, machine, onderdeel), werkorders, preventieve plannen, reserveonderdelen en historie. De data is maar zo goed als wat monteurs erin typen.',
+          ],
+          why: ['Een systeem met opdrachten en historie is zo betrouwbaar als de invoer. De boomstructuur laat zien waar elk onderdeel in de fabriek zit, en de historie helpt alleen als monteurs die goed invullen.'],
+          simpler: ['Denk aan de catalogus van een bibliotheek. Elk boek heeft een eigen nummer en een plek op de plank, en de catalogus helpt alleen als elk nieuw boek goed wordt ingevoerd. Een slordige invoer maakt het boek moeilijk te vinden.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'flow',
+          title: 'De loop van een werkorder',
+          teach: [
+            'Zo loopt een werkorder: melding (iemand meldt een probleem), goedgekeurd, gepland (taken, onderdelen, uren), ingepland (een datum), uitgevoerd, afgemeld met terugkoppeling (wat gevonden, wat gedaan, hoeveel tijd), gesloten.\n\nStoringsorders worden vaak achteraf aangemaakt. Terugkoppeling als “gemaakt” of “opgelost” maakt oorzaakanalyse (root cause analysis) onmogelijk. Goede fabrieken gebruiken storingscodes (failure codes): wat faalde, waarom, en wat is er gedaan, gekozen uit een korte lijst.',
+          ],
+          why: ['Elke fase laat zien wie op wie wacht en waar klussen blijven hangen. Terugkoppeling en storingscodes maken van een gesloten klus data, zodat terugkerende storingen en hun oorzaken zichtbaar worden in plaats van te verdwijnen achter het woord gemaakt.'],
+          simpler: ['Denk aan het volgen van een pakket. Elke fase wordt vastgelegd, van afgegeven tot bezorgd, en een notitie aan het eind over wat er gebeurde laat zien waar pakketten steeds weer misgaan.'],
+          ask: ['r3', 'c0', 'c1'],
+        },
+        {
+          id: 'criticality',
+          title: 'Kritikaliteit rangschikken',
+          teach: [
+            'De kritikaliteit van elke asset scoor je op veiligheid, kwaliteit, impact op output (is het de bottleneck?), kosten en redundantie (is er een tweede machine?), meestal in A, B en C. A krijgt conditiemonitoring en kritische reservedelen; C draait tot hij stuk gaat. De score toont waar zorg en reservedelen het meest opleveren.\n\nEen tandwielkast van €12.000 met 14 weken levertijd leg je op voorraad als hij op de bottleneck zit. Veel magazijnen hebben miljoenen aan onderdelen liggen, waarvan vaak een groot deel al jaren niet bewogen heeft.',
+          ],
+          why: ['Zorg en reservedelen kosten geld, dus ze gaan naar waar uitval het zwaarst weegt: veiligheid, kwaliteit, output en geen tweede machine. Asset voor asset scoren vervangt de luidste stem door een rangorde die je kunt vergelijken.'],
+          simpler: ['Denk aan triage op een spoedeisende hulp. De verpleegkundige sorteert binnenkomers op hoe ernstig het is en hoe snel het erger wordt, zodat de schaarse artsen naar de gevallen gaan waar wachten de meeste schade doet.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'backlog',
+          title: 'Backlog en PM-compliance',
+          teach: [
+            'Backlog: goedgekeurd werk dat nog niet gedaan is, in uren. Deel door de uren van de ploeg per week en je hebt weken.\n\nTwee tot vier weken is gezond. Onder de twee: misschien vind je het werk niet. Boven de zes: het werk stapelt zich op en preventieve taken schuiven.\n\nZet er de PM-compliance naast: het deel van de PM-taken (preventive maintenance, preventief onderhoud) dat op tijd gedaan is. Fabrieken streven vaak naar 90% of meer.',
+          ],
+          why: ['Delen door de uren van de ploeg per week maakt van een stapel uren de tijd die de ploeg nodig heeft om die weg te werken. PM-compliance voegt de andere helft toe: worden de geplande preventieve taken ook echt gedaan.'],
+          simpler: ['Denk aan een wasmand. Een mand die altijd leeg is, betekent dat er kleren niet worden verzameld, en een mand die overloopt betekent dat het wassen het niet bijhoudt.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'struggling',
+          title: 'Een fabriek in nood',
+          teach: [
+            'Wat je ziet in een fabriek die het moeilijk heeft: een backlog die elke maand groeit, PM-compliance onder de 70%, en storingswerk boven de 30% van de uren.\n\nExperts discussiëren over de tolerantie: is een maandtaak die 10 dagen te laat is nog “op tijd”? Sommige fabrieken verruimen die tolerantie stilletjes, en de score springt omhoog. Een scherpe vraag: laat me de PM-taken zien die vorige maand geschrapt of uitgesteld zijn, en wie dat besloot.',
+          ],
+          why: ['Storingen eten de uren op die preventief werk nodig heeft, zodat er weer meer storingen komen in een kringloop. Een ruimere tolerantie verhoogt de score zonder meer werk, daarom zegt de vraag naar uitgestelde taken meer.'],
+          simpler: ['Denk aan het hozen van een roeiboot. Zolang er water blijft binnenkomen gaat al je tijd op aan scheppen en wordt het lek nooit gevonden. Pas als het lek gedicht is, stopt het hozen.'],
+          example: {
+            kind: 'worked',
+            text: 'CMMS-rapport van een bakkerij, afgelopen kwartaal. Zes monteurs × 40 uur = 240 uur per week. Backlog 1.150 uur, dus 1.150 / 240 = 4,8 weken. PM-compliance 68%.\n\nStoringswerk is 42% van alle uren. Eén asset, de oventransportband, neemt 31% van de storingsuren.\n\nLezing: het team is brandjes aan het blussen, preventieve taken schuiven omdat storingen de uren opeten, en de backlog groeit. Twee acties: een oorzaakteam op de oventransportband, en vier beschermde PM-uren per monteur per week.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'Wat engineers zeggen: “Onze backlog is acht weken en de PM-compliance zestig procent. We onderhouden niet, we repareren alleen nog.”',
       recall: [
         {
-          q: 'De backlog is 960 uur goedgekeurd werk. De ploeg is 6 monteurs met 40 uur per week. Hoeveel weken backlog is dat?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'weken',
-          hint: 'Deel de backloguren door de uren van de ploeg per week: monteurs maal uren per monteur.',
-          why: '960 / (6 × 40) = 960 / 240 = 4 weken, aan de bovenkant van gezond.',
+          q: 'De onderhoudsbacklog van een fabriek is gezakt tot ruim onder twee weken ploegtijd. Wat kan dat laten zien?',
+          options: ['Het werk stapelt zich op en preventieve taken schuiven', 'De machines in de fabriek zijn nu in goede conditie', 'De ploeg vindt misschien niet al het werk dat gedaan moet worden', 'Het CMMS telt goedgekeurd werk niet meer mee'],
+          answer: 'De ploeg vindt misschien niet al het werk dat gedaan moet worden',
+          why: 'Een erg kleine backlog kan betekenen dat de ploeg geen bekend werk meer heeft, niet dat er niets hoeft. Werk dat niet gevonden wordt, wordt ook niet opgeschreven.',
         },
         {
           q: 'Deze maand waren 120 preventieve taken gepland, en 84 zijn op tijd gedaan. Wat is de PM-compliance, in %?',
@@ -1266,16 +1320,43 @@ export default {
           why: '84 / 120 = 70%, ruim onder een doel van 90%.',
         },
         {
-          q: 'Welke asset krijgt waarschijnlijk kritikaliteit A?',
-          options: ['De koffieautomaat in de kantine beneden', 'Een transportband met twee reservemotoren op voorraad', 'De bottleneckpers, 14 weken levertijd', 'De reserveheftruck bij de expeditie'],
+          q: 'Een fabriek rangschikt haar assets op kritikaliteit. Welke van deze assets krijgt waarschijnlijk klasse A?',
+          options: ['De koffieautomaat in de kantine van de fabriek', 'Een transportband met twee reservemotoren op voorraad', 'De bottleneckpers, 14 weken levertijd', 'De reserveheftruck van de fabriek bij de expeditie'],
           answer: 'De bottleneckpers, 14 weken levertijd',
           why: 'Uitval legt de output lang stil: grote impact en geen redundantie.',
         },
         {
-          q: 'Wat maakt de storingshistorie in een CMMS bijna onbruikbaar?',
-          options: ['Terugkoppeling als “gemaakt” zonder oorzaak', 'Te veel werkorders in het onderhoudssysteem', 'Een assetboom gebruiken voor alle machines in de fabriek', 'Werkorders op hun datum inplannen'],
+          q: 'Maanden later bestudeert een betrouwbaarheidsteam de storingshistorie in het CMMS. Wat maakt die historie bijna onbruikbaar?',
+          options: ['Terugkoppeling als “gemaakt” zonder oorzaak', 'Te veel werkorders in het onderhoudssysteem', 'Een assetboom gebruiken voor de machines in de fabriek', 'Werkorders op hun datum inplannen'],
           answer: 'Terugkoppeling als “gemaakt” zonder oorzaak',
           why: 'Zonder wat er gevonden en gedaan is, vind je terugkerende storingen en hun oorzaken niet.',
+        },
+        {
+          q: 'Een fabriek richt het assetregister in van haar nieuwe CMMS. Hoe moeten de machines worden geordend?',
+          options: ['In een platte lijst van machines gesorteerd op aankoopdatum', 'In een boomstructuur van fabriek naar lijn, machine en onderdeel', 'Op de monteur die de machines het laatst repareerde', 'Op naam van de leverancier, met reservedelen en machines door elkaar'],
+          answer: 'In een boomstructuur van fabriek naar lijn, machine en onderdeel',
+          why: 'Een boomstructuur laat zien waar elk onderdeel in de fabriek zit, zodat werkorders en historie op de juiste plek komen.',
+        },
+        {
+          q: 'Een fabriek verruimt de tolerantie voor preventieve taken van 3 naar 10 dagen, en de PM-compliance springt omhoog. Wat laat dat zien?',
+          options: ['Monteurs doen de taken nu veel sneller', 'De backlog aan goedgekeurd werk is weggewerkt', 'De fabriek heeft minder preventieve taken in de plannen', 'De score steeg zonder dat er meer werk is gedaan'],
+          answer: 'De score steeg zonder dat er meer werk is gedaan',
+          why: 'Een ruimere tolerantie telt late taken als op tijd, dus de score verbetert terwijl hetzelfde werk wordt gedaan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet deze fasen van een werkorder op volgorde, van goedkeuring tot afmelding.',
+          kind: 'order',
+          items: ['Goedgekeurd', 'Gepland', 'Ingepland', 'Uitgevoerd', 'Afgemeld met terugkoppeling'],
+          why: 'Een werkorder wordt goedgekeurd, dan gepland met taken, onderdelen en uren, ingepland op een datum, uitgevoerd en afgemeld met terugkoppeling.',
+        },
+        {
+          q: 'Een monteur rondt een klus af en vult de terugkoppeling op de werkorder in. Welke dingen horen daarin?',
+          kind: 'all',
+          options: ['Hoe de monteur de werkvoorbereider beoordeelt', 'Wat er op de machine gevonden is', 'De nieuwprijs van de machine', 'Wat er gedaan is om het te herstellen', 'De naam van de leverancier van het CMMS'],
+          answers: ['Wat er op de machine gevonden is', 'Wat er gedaan is om het te herstellen'],
+          why: 'De terugkoppeling legt vast wat gevonden en wat gedaan is, zodat latere analyse terugkerende storingen en hun oorzaken kan vinden.',
         },
       ],
       situation: {
@@ -1284,7 +1365,7 @@ export default {
         model: 'Ik ga niet het hele jaar analyseren. Ik ga met de werkvoorbereider zitten, pak de drie assets met de meeste storingsuren, en loop die orders door met de monteurs die ze gedaan hebben, want die weten het meestal nog. Daarna stel ik een simpele set storingscodes voor: wat faalde, waarom, wat is er gedaan, zodat de data volgend kwartaal wél voor ons werkt.',
         rubric: ['Beperkt de scope tot de paar assets die het meest uitmaken', 'Gebruikt de kennis van monteurs om de gaten te vullen', 'Stelt een eenvoudige verbetering voor de datakwaliteit voor'],
       },
-      sayIt: 'Leg een plantmanager in 60 seconden uit wat de onderhoudsbacklog zegt en wanneer hij zich zorgen moet maken.',
+      sayIt: 'Leg een plantmanager in 60 seconden uit wat de onderhoudsbacklog zegt en wanneer die reden tot zorg is.',
       terms: [
         {
           term: 'CMMS',
@@ -1311,17 +1392,6 @@ export default {
           def: 'Het aandeel geplande preventieve onderhoudstaken dat op tijd is uitgevoerd.',
         },
       ],
-      teach: [
-        'Een CMMS (computerised maintenance management system, een onderhoudsmanagementsysteem) is de onderhoudsdatabase: SAP PM, Maximo, en in Nederland vaak Ultimo.\n\nHet bevat het assetregister (elke machine in een boomstructuur: fabriek, lijn, machine, onderdeel), werkorders, preventieve plannen, reserveonderdelen en historie. De data is maar zo goed als wat monteurs erin typen.',
-        'Zo loopt een werkorder: melding (iemand meldt een probleem), goedgekeurd, gepland (taken, onderdelen, uren), ingepland (een datum), uitgevoerd, afgemeld met terugkoppeling (wat gevonden, wat gedaan, hoeveel tijd), gesloten.\n\nStoringsorders worden vaak achteraf aangemaakt. Terugkoppeling als “gemaakt” of “opgelost” maakt oorzaakanalyse (root cause analysis) onmogelijk. Goede fabrieken gebruiken storingscodes (failure codes): wat faalde, waarom, en wat is er gedaan, gekozen uit een korte lijst.',
-        'De kritikaliteit van elke asset scoor je op veiligheid, kwaliteit, impact op output (is het de bottleneck?), kosten en redundantie (is er een tweede machine?), meestal in A, B en C. A krijgt conditiemonitoring en kritische reservedelen; C draait tot hij stuk gaat. De module Betrouwbaarheid en assetstrategie bouwt die rangorde verder uit.\n\nEen tandwielkast van €12.000 met 14 weken levertijd leg je op voorraad als hij op de bottleneck zit. Veel magazijnen hebben miljoenen aan onderdelen liggen, waarvan vaak een groot deel al jaren niet bewogen heeft.',
-        'Backlog: goedgekeurd werk dat nog niet gedaan is, in uren. Deel door de uren van de ploeg per week en je hebt weken.\n\nTwee tot vier weken is gezond. Onder de twee: misschien vind je het werk niet. Boven de zes: het werk stapelt zich op en preventieve taken schuiven.\n\nZet er de PM-compliance naast: het deel van de PM-taken (preventive maintenance, preventief onderhoud) dat op tijd gedaan is. Streef naar 90% of meer.',
-        'Wat je ziet in een fabriek die het moeilijk heeft: een backlog die elke maand groeit, PM-compliance onder de 70%, en storingswerk boven de 30% van de uren.\n\nExperts discussiëren over de tolerantie: is een maandtaak die 10 dagen te laat is nog “op tijd”? Sommige fabrieken verruimen die tolerantie stilletjes, en de score springt omhoog. Een scherpe vraag: laat me de PM-taken zien die vorige maand geschrapt of uitgesteld zijn, en wie dat besloot.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'CMMS-rapport van een bakkerij, afgelopen kwartaal. Zes monteurs × 40 uur = 240 uur per week. Backlog 1.150 uur, dus 1.150 / 240 = 4,8 weken. PM-compliance 68%.\n\nStoringswerk is 42% van alle uren. Eén asset, de oventransportband, neemt 31% van de storingsuren.\n\nLezing: het team is brandjes aan het blussen, preventieve taken schuiven omdat storingen de uren opeten, en de backlog groeit. Twee acties: een oorzaakteam op de oventransportband, en vier beschermde PM-uren per monteur per week.',
-      },
     },
     {
       id: 'eng.maintenance.planning',
@@ -1330,40 +1400,128 @@ export default {
       pre: [
         {
           q: 'Wat is in onderhoud het verschil tussen werkvoorbereiding (planning) en inplannen (scheduling)?',
-          options: ['Werkvoorbereiding is voor storingen, inplannen voor PM-taken', 'Het is hetzelfde; de woorden verschillen per land', 'Voorbereiden gebeurt wekelijks, inplannen jaarlijks', 'Voorbereiden regelt hoe; inplannen regelt wanneer en wie'],
+          options: ['Werkvoorbereiding is voor storingen, inplannen voor PM-taken', 'Werkvoorbereiding en inplannen zijn hetzelfde; de woorden verschillen per land', 'Voorbereiden gebeurt wekelijks, inplannen jaarlijks', 'Voorbereiden regelt hoe; inplannen regelt wanneer en wie'],
           answer: 'Voorbereiden regelt hoe; inplannen regelt wanneer en wie',
           why: 'Werkvoorbereiding maakt de klus klaar: stappen, onderdelen, gereedschap, vergunningen, uren. Inplannen zet voorbereide klussen in een week en bij mensen.',
+        },
+      ],
+      parts: [
+        {
+          id: 'prepare',
+          title: 'Voorbereiden van de klus',
+          teach: [
+            'Werkvoorbereiding (planning) maakt een klus klaar voordat iemand een sleutel pakt. Het resultaat is een werkpakket (job plan): de stappen, de onderdelen met hun nummers, speciaal gereedschap, vergunningen en veiligheidsstappen, de benodigde vakmensen en de geschatte uren.\n\nDe werkvoorbereider, een vaste persoon in het onderhoudsteam, maakt werkpakketten en gebruikt ze opnieuw: een afdichting van een pomp die elk jaar gewisseld wordt, bereid je niet elk jaar opnieuw voor.',
+          ],
+          why: ['Een klus zonder voorbereiding stopt zodra een onderdeel, vergunning of gereedschap ontbreekt. Eenmaal voorbereiden en het plan bewaren voor volgende keer haalt dat zoeken uit de werktijd van de monteur.'],
+          simpler: ['Denk aan een paklijst voor een vakantie. Als je vooraf opschrijft wat je nodig hebt, sta je niet bij de koffer te zoeken naar je paspoort. Een lijst van vorig jaar kun je hergebruiken.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'wrench',
+          title: 'Sleuteltijd en de planner',
+          teach: [
+            'Zonder plan loopt een monteur naar het magazijn, wacht op een vergunning, vindt het verkeerde onderdeel en loopt terug. Daar lekt de wrench time (sleuteltijd) weg, het deel van een dienst met echt handwerk.\n\nDoc Palmers Maintenance Planning and Scheduling Handbook wordt vaak aangehaald voor ongeveer één werkvoorbereider per 20 tot 25 monteurs, een vuistregel die uitgaat van veel eenvoudige klussen. Trek de werkvoorbereider in de storingen van vandaag, en niemand bereidt volgende week voor.',
+          ],
+          why: ['Tijd die opgaat aan halen, wachten en zoeken is geen tijd aan de machine. Een werkvoorbereider die die gaten dicht raakt de sleuteltijd omhoog, maar alleen als die uit de storingen van de dag blijft.'],
+          simpler: ['Denk aan een tocht naar de bouwmarkt halverwege een klus. Elke ontbrekende schroef betekent heen en weer rijden, en de klus zelf schiet alleen op zolang je handen eraan werken.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'schedule',
+          title: 'De weekplanning',
+          teach: [
+            'Inplannen bepaalt wanneer en wie. Begin elke week bij de beschikbare uren per vak: de uren van de ploeg min verlof, training en overleg. Vul ze met voorbereide klussen op volgorde van prioriteit: de weekplanning (weekly schedule).\n\nPalmer pleit ervoor de volle beschikbare uren te vullen. Spoedwerk (break-in work), dringend werk dat de planning binnendringt, verdringt dan wat klussen; dat is normaal, en die schuiven door naar volgende week.',
+          ],
+          why: ['Beginnen bij de uren die mensen echt kunnen werken, niet bij de contracturen, houdt de planning eerlijk. Tot dat aantal vullen en dringend werk een paar klussen laten verdringen houdt de ploeg bezig zonder de overloop te verbergen.'],
+          simpler: ['Denk aan een dienstregeling van treinen. De vervoerder weet hoeveel treinen en machinisten er zijn, vult de plekken met geplande ritten en verwacht dat vertragingen sommige ritten naar latere plekken duwen.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'compliance',
+          title: 'Schedule compliance',
+          teach: [
+            'Schedule compliance (planrealisatie) is het deel van de ingeplande uren, of klussen, dat echt volgens planning is gedaan. Een doel boven de 90% wordt vaak genoemd als best in class.\n\nPalmer ziet dat bij een volle planning anders: hij verwacht dat de meeste fabrieken tussen zo’n 40% en 90% uitkomen, en leest een score boven de 90% als teken dat de ploeg te weinig werk kreeg. Lees de score dus naast de uren die erin zaten.',
+          ],
+          why: ['Compliance betekent pas iets naast hoe vol de planning was. Een bijna perfecte score op een lichte planning zegt weinig, terwijl een lagere score op een volle planning met spoedwerk een gezond teken kan zijn.'],
+          simpler: ['Denk aan een leerplan voor een tentamen. In een plan vol sessies schuiven er sommige weg als er iets tussenkomt, terwijl een plan waarin elke sessie altijd lukt waarschijnlijk te licht was.'],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'daily',
+          title: 'Van dag tot dag',
+          teach: [
+            'Van dag tot dag maakt de leidinggevende van de week dagopdrachten, en dringend werk komt binnen via een korte lijst prioriteitscodes, zoals “nu”, “binnen 24 uur” en “deze week”.\n\nDe valkuilen: alles is prioriteit 1, de werkvoorbereider is de hele dag onderdelen aan het najagen, er wordt een planning gemaakt en dan genegeerd. Een scherpe vraag: welk deel van de ingeplande uren van vorige week is gedaan, en wat drong ertussen?',
+          ],
+          why: ['Prioriteitscodes helpen alleen als ze dringend van routine scheiden, en dat lukt alleen als weinig klussen de hoogste code krijgen. Een genegeerde planning, of een werkvoorbereider die onderdelen najaagt, maakt de voorbereiding ongedaan.'],
+          simpler: ['Denk aan instapgroepen op een luchthaven. Als alle passagiers tegelijk mogen instappen, betekenen de groepen niets en loopt de poort vast.'],
+          example: {
+            kind: 'worked',
+            text: 'Zes monteurs × 40 uur = 240 uur. Volgende week: verlof 16 uur, training 8 uur, het dagelijkse overleg 2 uur per monteur (12 uur). Beschikbaar: 240 − 16 − 8 − 12 = 204 uur.\n\nDe werkvoorbereider vult 204 uur met voorbereide klussen, de dringendste eerst. In de loop van de week komt er 38 uur spoedwerk bij, dus wat klussen met lage prioriteit schuiven door. Op vrijdag is 160 van de 204 ingeplande uren volgens planning gedaan.\n\nSchedule compliance: 160 / 204 = 78%. Voor een volle week met zoveel spoedwerk een redelijk resultaat; de doorgeschoven klussen staan bovenaan de volgende weekplanning.',
+          },
+          ask: ['r5', 'c1'],
         },
       ],
       said: 'Wat een werkvoorbereider zegt: “Als ik in de fabriek achter een storing aan loop, bereidt niemand volgende week voor. Dan is volgende week ook weer alleen storingen.”',
       recall: [
         {
-          q: '8 monteurs werken 40 uur per week. Volgende week is er 24 uur verlof, 16 uur training en 1,5 uur overleg per monteur. Hoeveel uur kan de werkvoorbereider inplannen?',
-          number: 268,
-          tolerance: 1,
-          unit: 'uur',
-          hint: 'Begin bij de bruto uren van de ploeg en trek verlof, training en het overleg van elke monteur af.',
-          why: '8 × 40 = 320; 8 × 1,5 = 12 uur overleg; 320 − 24 − 16 − 12 = 268 uur.',
+          q: 'Een werkvoorbereider begint de weekplanning bij de bruto uren van de ploeg. Welke uren gaan eraf om de beschikbare uren te krijgen?',
+          options: ['Spoedwerk en overwerk', 'Verlof, training en overleg', 'Uren van klussen die vorige week zijn gedaan', 'De uren van de werkvoorbereider en de leidinggevende'],
+          answer: 'Verlof, training en overleg',
+          why: 'Beschikbare uren zijn de uren van de ploeg min verlof, training en overleg. Spoedwerk gaat niet vooraf eraf; het verdringt klussen tijdens de week.',
         },
         {
-          q: 'De weekplanning bevatte 250 uur aan klussen; 195 van die uren zijn volgens planning gedaan. Wat is de schedule compliance, in %?',
-          number: 78,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Ingeplande uren die echt gedaan zijn, gedeeld door de uren die op de planning stonden.',
-          why: '195 / 250 = 78%.',
+          q: 'Een volle week met veel spoedwerk eindigt op 70% schedule compliance. Hoe lees je die score?',
+          options: ['De ploeg heeft niet hard genoeg gewerkt', 'Het CMMS heeft de score verkeerd berekend', 'Een planning die zo vol is hoort boven de 90% te scoren', 'Een normaal resultaat voor een volle planning met spoedwerk'],
+          answer: 'Een normaal resultaat voor een volle planning met spoedwerk',
+          why: 'Bij een volle planning met dringende klussen die binnenkomen is een score in het bereik dat Palmer verwacht normaal. Een score dicht bij 100% wijst op een planning die te weinig vroeg.',
         },
         {
-          q: 'De vuistregel van Doc Palmer voor werkvoorbereiders is ongeveer…',
-          options: ['één werkvoorbereider per 3 tot 5 monteurs', 'één werkvoorbereider per 20 tot 30 monteurs', 'één werkvoorbereider op elke 100 monteurs of meer', 'één werkvoorbereider voor elke ploeg op de site'],
-          answer: 'één werkvoorbereider per 20 tot 30 monteurs',
-          why: 'Die gaat uit van een mix met veel eenvoudige klussen; complex werk vraagt een lagere verhouding.',
+          q: 'Een fabriek met vooral complexe, lange klussen vraagt of de gangbare verhouding voor werkvoorbereiders voor haar past. Wat is het beste antwoord?',
+          options: [
+            'Er zijn minder werkvoorbereiders nodig, want lange klussen bereid je één keer voor',
+            'Er zijn waarschijnlijk meer werkvoorbereiders per monteur nodig, want complexe klussen kosten meer voorbereidingstijd',
+            'De grootte van de fabriek bepaalt de verhouding, wat de klussen ook zijn',
+            'Werkvoorbereiders helpen vooral bij storingswerk',
+          ],
+          answer: 'Er zijn waarschijnlijk meer werkvoorbereiders per monteur nodig, want complexe klussen kosten meer voorbereidingstijd',
+          why: 'De gangbare verhouding gaat uit van veel eenvoudige klussen. Complex werk kost meer voorbereiding, dus een werkvoorbereider kan minder monteurs bedienen.',
         },
         {
           q: 'Een team scoort elke week 98% schedule compliance, maar de backlog blijft groeien. Wat is de waarschijnlijkste verklaring?',
-          options: ['De planning vraagt te weinig van het team', 'De monteurs werken veel te langzaam', 'Het CMMS rekent de compliance verkeerd uit', 'Spoedwerk is helemaal verdwenen uit de fabriek'],
+          options: ['De monteurs werken veel te langzaam', 'Het CMMS rekent de compliance verkeerd uit', 'De planning vraagt te weinig van het team', 'Spoedwerk is helemaal verdwenen uit de fabriek'],
           answer: 'De planning vraagt te weinig van het team',
-          why: 'Een bijna perfecte score met een groeiende backlog betekent dat de planning weinig vraagt; vul hem tot de beschikbare uren.',
+          why: 'Een bijna perfecte score bij een groeiende backlog betekent dat de planning weinig vraagt; vul haar tot de beschikbare uren.',
+        },
+        {
+          q: 'Een afdichting van een pomp wordt elk jaar gewisseld, en elk jaar bereidt een monteur dat opnieuw voor. Wat moet de werkvoorbereider doen?',
+          options: ['Eenmaal een werkpakket maken en dat elk jaar hergebruiken', 'De voorbereiding elke keer aan de monteur overlaten', 'De klus als spoedwerk markeren', 'De klus naar de volgende shutdown schuiven'],
+          answer: 'Eenmaal een werkpakket maken en dat elk jaar hergebruiken',
+          why: 'Een werkpakket bevat de stappen, onderdelen, gereedschap en uren, dus een terugkerende klus heeft weinig nieuwe voorbereiding nodig.',
+        },
+        {
+          q: 'In een fabriek geven aanvragers hun aanvraag prioriteit 1. Wat is het effect op het dringende werk?',
+          options: ['De werkvoorbereider kan meer uren in de week plannen', 'Spoedwerk verdwijnt uit de planning', 'De schedule compliance stijgt zonder extra werk', 'De hoogste code scheidt echte noodgevallen niet meer van routineklussen'],
+          answer: 'De hoogste code scheidt echte noodgevallen niet meer van routineklussen',
+          why: 'Prioriteitscodes helpen alleen als weinig klussen de hoogste code krijgen. Als alle aanvragen die dragen, scheidt de code dringend werk niet meer van routine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet deze stappen op volgorde, van klus tot dagwerk.',
+          kind: 'order',
+          items: ['Het werkpakket maken', 'De beschikbare uren uitrekenen', 'Voorbereide klussen in de weekplanning zetten', 'De week omzetten in dagopdrachten'],
+          why: 'De klus wordt voorbereid, de beschikbare uren bepalen hoeveel er past, de voorbereide klussen vullen de weekplanning op prioriteit, en de leidinggevende zet de week om in dagopdrachten.',
+        },
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Werkpakket', 'De voorbereiding van een klus: stappen, onderdelen, gereedschap, uren'],
+            ['Weekplanning', 'Voorbereide klussen gevuld tot de beschikbare uren'],
+            ['Spoedwerk', 'Dringend werk dat geplande klussen verdringt'],
+            ['Schedule compliance', 'Het deel van de ingeplande uren dat volgens planning is gedaan'],
+          ],
+          why: 'Een werkpakket bereidt de klus voor, de weekplanning vult tot de beschikbare uren, spoedwerk dringt binnen en verdringt klussen, en compliance telt wat volgens planning is gedaan.',
         },
       ],
       situation: {
@@ -1395,17 +1553,6 @@ export default {
           def: 'Het deel van de ingeplande uren of klussen dat volgens planning is gedaan.',
         },
       ],
-      teach: [
-        'Werkvoorbereiding (planning) maakt een klus klaar voordat iemand een sleutel pakt. Het resultaat is een werkpakket (job plan): de stappen, de onderdelen met hun nummers, speciaal gereedschap, vergunningen en veiligheidsstappen, de benodigde vakmensen en de geschatte uren.\n\nDe werkvoorbereider, een vaste persoon in het onderhoudsteam, maakt werkpakketten en gebruikt ze opnieuw: een afdichting van een pomp die elk jaar gewisseld wordt, bereid je niet elk jaar opnieuw voor.',
-        'Zonder plan loopt een monteur naar het magazijn, wacht op een vergunning, vindt het verkeerde onderdeel en loopt terug. Daar lekt de wrench time (sleuteltijd) weg, het deel van een dienst met echt handwerk.\n\nDoc Palmers Maintenance Planning and Scheduling Handbook noemt één werkvoorbereider per zo’n 20 tot 30 monteurs, een vuistregel die uitgaat van veel eenvoudige klussen. Trek de werkvoorbereider in de storingen van vandaag, en niemand bereidt volgende week voor.',
-        'Inplannen bepaalt wanneer en wie. Begin elke week bij de beschikbare uren per vak: de uren van de ploeg min verlof, training en overleg. Vul ze met voorbereide klussen op volgorde van prioriteit: de weekplanning (weekly schedule).\n\nPalmer pleit ervoor de volle beschikbare uren te vullen. Spoedwerk (break-in work), dringend werk dat de planning binnendringt, verdringt dan wat klussen; dat is normaal, en die schuiven door naar volgende week.',
-        'Schedule compliance (planrealisatie) is het deel van de ingeplande uren, of klussen, dat echt volgens planning is gedaan. SMRP, de Amerikaanse vereniging van onderhoudsprofessionals, noemt boven de 90% als best-in-class-doel.\n\nPalmer is het daar bij een volle planning niet mee eens: hij verwacht dat de meeste fabrieken tussen zo’n 40% en 90% uitkomen, en leest een score boven de 90% als teken dat de ploeg te weinig werk kreeg. Lees de score dus naast de uren die erin zaten.',
-        'Van dag tot dag maakt de leidinggevende van de week dagopdrachten, en dringend werk komt binnen via een korte lijst prioriteitscodes, zoals “nu”, “binnen 24 uur” en “deze week”.\n\nDe valkuilen: alles is prioriteit 1, de werkvoorbereider is de hele dag onderdelen aan het najagen, er wordt een planning gemaakt en dan genegeerd. Een scherpe vraag: welk deel van de ingeplande uren van vorige week is gedaan, en wat drong ertussen?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Zes monteurs × 40 uur = 240 uur. Volgende week: verlof 16 uur, training 8 uur, het dagelijkse overleg 2 uur per monteur (12 uur). Beschikbaar: 240 − 16 − 8 − 12 = 204 uur.\n\nDe werkvoorbereider vult 204 uur met voorbereide klussen, de dringendste eerst. In de loop van de week komt er 38 uur spoedwerk bij, dus wat klussen met lage prioriteit schuiven door. Op vrijdag is 160 van de 204 ingeplande uren volgens planning gedaan.\n\nSchedule compliance: 160 / 204 = 78%. Voor een volle week met zoveel spoedwerk een redelijk resultaat; de doorgeschoven klussen staan bovenaan de volgende weekplanning.',
-      },
     },
     {
       id: 'eng.maintenance.stores',
@@ -1414,32 +1561,86 @@ export default {
       pre: [
         {
           q: 'Wat is kitting in onderhoud?',
-          options: ['Reservedelen in complete sets kopen bij de OEM', 'Elke monteur een eigen gereedschapskist geven', 'De reservedelen van een machine in één krat stoppen', 'De delen van een werkorder vooraf verzamelen'],
+          options: ['Reservedelen in complete sets kopen bij de OEM', 'Een monteur een eigen gereedschapskist geven', 'De reservedelen van een machine in één krat stoppen', 'De delen van een werkorder vooraf verzamelen'],
           answer: 'De delen van een werkorder vooraf verzamelen',
           why: 'Het magazijn pakt de gereserveerde onderdelen in een kit met een label, zodat de monteur begint met alles bij de hand.',
+        },
+      ],
+      parts: [
+        {
+          id: 'list',
+          title: 'Een delenlijst per asset',
+          teach: [
+            'Welke delen je op voorraad legt, en hoeveel, is een risicobeslissing: leg op voorraad wat het meest kost als het ontbreekt, en weinig van de rest. Deze les gaat over de onderhoudskant: delen vinden, uitgeven en erop kunnen vertrouwen.\n\nHet begint met een reservedelenlijst per asset in het CMMS, ook wel de asset-BOM (bill of materials): elk reservedeel dat in deze machine past, met zijn artikelnummer. Zonder die lijst zoekt de werkvoorbereider in catalogi, en staat hetzelfde deel onder drie nummers.',
+          ],
+          why: ['Een machine heeft veel delen die op elkaar lijken, dus een artikelnummer is pas betrouwbaar als het aan de asset gekoppeld is. De lijst maakt een eind aan zoeken in catalogi en voorkomt dat hetzelfde deel onder meerdere nummers ontstaat.'],
+          simpler: ['Denk aan een sleutelrekje met een gelabeld haakje voor elke sleutel. Zonder labels probeer je sleutels tot er een past, en twee kopieën krijgen verschillende namen.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'kitting',
+          title: 'Kitting',
+          teach: [
+            'Kitting: voor een voorbereide klus reserveert de werkvoorbereider de onderdelen, en het magazijn pakt ze in een kit, een doos of zak met het werkordernummer erop, voordat de klus begint. De kit staat op een vaste plek klaar of gaat naar de machine.\n\nKitting haalt de loop naar het magazijn en het zoeken uit de klus. Voor een shutdown is het onmisbaar, want honderden klussen beginnen op dezelfde ochtend.',
+          ],
+          why: ['Halen en zoeken eten de tijd van de monteur op. Dat werk naar het magazijn verplaatsen voordat de klus begint houdt de handen aan de machine, wat het meest telt als veel klussen op dezelfde ochtend beginnen.'],
+          simpler: ['Denk aan een doos met zelfbouwmeubel. Alle schroeven en panelen zitten bij elkaar in het pak, dus je bouwt zonder het huis af te zoeken naar ontbrekende delen.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'service',
+          title: 'Servicegraad',
+          teach: [
+            'De servicegraad (service level) van het magazijn is het deel van de aanvragen voor voorraadartikelen dat direct uit het schap geleverd wordt. Een misser betekent een wachtende monteur, een langere MTTR of een spoedbestelling. Veel fabrieken mikken op midden tot hoog in de 90% voor voorraadartikelen; dat is een vuistregel, per kritikaliteit bepaald.\n\nGoedkope verbruiksartikelen zoals tie-wraps en standaardbouten liggen vaak in vrije bakken op de werkplek, zonder boeking.',
+          ],
+          why: ['Een deel dat niet in het schap ligt kost wachttijd, een langere reparatie of een spoedbestelling. Het deel van de aanvragen dat direct gevuld wordt meet hoe vaak dat gebeurt, en goedkope artikelen kunnen zonder boeking.'],
+          simpler: ['Denk aan een snoepautomaat. Het gaat om het deel van de keuzes dat meteen uit de automaat komt, en een leeg vak stuurt de klant weg of laat de klant wachten op bijvullen.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'accuracy',
+          title: 'Voorraadnauwkeurigheid',
+          teach: [
+            'Dit alles vraagt voorraadnauwkeurigheid (inventory accuracy): het deel van de locaties waar de telling in het schap klopt met het systeem. Gaan delen weg zonder boeking, dan denkt het systeem dat ze er zijn, gaat de bestelling nooit uit, en is het schap leeg in de nacht dat het ertoe doet.\n\nCyclisch tellen (cycle counting) controleert elke dag een paar locaties in plaats van één grote telling per jaar, en lost de oorzaak van elk verschil op.',
+          ],
+          why: ['Het systeem bestelt op wat het denkt dat er ligt. Als boekingen gemist worden, wijkt dat af van de waarheid, en elke dag een paar locaties tellen vindt de afwijking en de oorzaak voordat een schap leeg raakt.'],
+          simpler: ['Denk aan je banksaldo. Als sommige betalingen nooit in de app worden ingevoerd, toont het scherm geld dat er niet is, en de rekening wordt geweigerd op de dag dat het ertoe doet.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'trust',
+          title: 'Vertrouwen in het magazijn',
+          teach: [
+            'Experts discussiëren over open magazijnen (snel, op vertrouwen) tegen gesloten magazijnen (met een magazijnmeester, nauwkeurig). Open werkt alleen met eenvoudig boeken, zoals scannen.\n\nEen veelzeggend teken zijn schaduwvoorraden (squirrel stores): privévoorraadjes in kluisjes en gereedschapskisten. Ze laten zien dat het magazijn niet vertrouwd wordt. Een scherpe vraag: als deze asset vannacht uitvalt, vindt de nachtploeg dan binnen 15 minuten het juiste deel, onder het juiste nummer?',
+          ],
+          why: ['Privévoorraadjes ontstaan als het magazijn leeg of traag was, en ze maken de telling onjuist. Vertrouwen komt terug als het juiste deel snel onder het juiste nummer te vinden is, wat de vraag over de nachtploeg toetst.'],
+          simpler: ['Denk aan een kantoorkast met schrijfwaren die vaak leeg is. Mensen gaan hun eigen pennen in hun la bewaren, wat laat zien dat ze de kast niet vertrouwen en de echte voorraad moeilijker te tellen maakt.'],
+          example: {
+            kind: 'faded',
+            text: 'Het magazijn van een fabriek kreeg afgelopen kwartaal 1.200 aanvragen voor voorraadartikelen; 1.104 werden direct uit het schap geleverd. Bij de 300 voorbereide klussen per maand besteden monteurs gemiddeld 25 minuten per klus aan onderdelen halen. Een kittingpilot moet dat terugbrengen naar 5 minuten per klus.',
+            ask: 'Wat is de servicegraad van het magazijn, en hoeveel monteursuren per maand maakt kitting vrij?',
+            reveal: 'Servicegraad: 1.104 / 1.200 = 92%, onder het midden van de 90% waar veel fabrieken op mikken; check welke delen misten en of ze kritisch zijn.\n\nKitting: (25 − 5) × 300 = 6.000 minuten = 100 uur per maand, meer dan een halve monteur. Die uren worden pas wrench time als de werkvoorbereider de klussen een dag vooraf laat kitten.',
+          },
+          ask: ['r3', 'c1'],
         },
       ],
       said: 'Wat een monteur zegt: “Het systeem zegt dat er twee afdichtingen zijn. Die zijn er niet. Die zijn er nooit.”',
       recall: [
         {
-          q: 'Het magazijn kreeg 800 aanvragen voor voorraadartikelen; 760 werden direct uit het schap geleverd. Wat is de servicegraad, in %?',
-          number: 95,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Aanvragen die direct uit het schap kwamen, gedeeld door alle aanvragen voor voorraadartikelen.',
-          why: '760 / 800 = 95%.',
+          q: 'Een monteur bij een storing vraagt het magazijn om een voorraaddeel en het schap is leeg. Wat veroorzaakt zo’n misser waarschijnlijk?',
+          options: ['Minder preventieve klussen', 'Wachten op het deel, een langere reparatietijd of een spoedbestelling', 'Een hogere voorraadtelling in het systeem', 'Een lagere prijs van het voorraaddeel bij de leverancier'],
+          answer: 'Wachten op het deel, een langere reparatietijd of een spoedbestelling',
+          why: 'Een misser betekent een wachtende monteur, een langere MTTR of een spoedbestelling. De servicegraad meet hoe vaak aanvragen direct uit het schap komen.',
         },
         {
-          q: 'Bij de cyclische tellingen van deze week zijn 200 locaties geteld en klopten er 184 met het systeem. Wat is de voorraadnauwkeurigheid, in %?',
-          number: 92,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Locaties waar de telling klopte, gedeeld door de getelde locaties.',
-          why: '184 / 200 = 92%.',
+          q: 'Onderdelen verlaten het magazijn zonder dat ze in het systeem worden afgeboekt. Wat gebeurt er met de bestelling?',
+          options: ['De bestelling gaat te vroeg uit en het schap loopt over', 'Het systeem denkt dat de delen er nog zijn, dus er komt geen bestelling', 'De magazijnchef krijgt een waarschuwing over de boeking', 'Cyclisch tellen wordt overbodig'],
+          answer: 'Het systeem denkt dat de delen er nog zijn, dus er komt geen bestelling',
+          why: 'Het systeem bestelt op basis van wat het denkt dat er ligt. Niet-geboekte delen geven een verschil tussen systeem en schap, en het schap is leeg als het erop aankomt.',
         },
         {
-          q: 'Wat levert een reservedelenlijst per asset in het CMMS de werkvoorbereider op?',
-          options: ['Een lagere prijs voor elk reservedeel', 'Een automatische inkooporder bij elke storing', 'Het bewijs dat de delen in het schap liggen', 'De juiste artikelnummers voor die machine'],
+          q: 'Een werkvoorbereider maakt een klus klaar en kijkt in het CMMS naar de reservedelenlijst van de asset. Wat levert die lijst de werkvoorbereider op?',
+          options: ['Een lagere prijs voor reservedelen', 'Een automatische inkooporder voor het reservedeel bij een storing', 'Het bewijs dat de delen in het schap liggen', 'De juiste artikelnummers voor die machine'],
           answer: 'De juiste artikelnummers voor die machine',
           why: 'Die koppelt elk passend reservedeel aan de asset, zodat niemand in catalogi zoekt of dubbele nummers aanmaakt.',
         },
@@ -1448,6 +1649,31 @@ export default {
           options: ['De monteurs stelen onderdelen', 'Ze vertrouwen het magazijn niet', 'Het magazijn heeft in totaal te veel voorraad', 'De kluisjes in de werkplaats zijn te groot'],
           answer: 'Ze vertrouwen het magazijn niet',
           why: 'Schaduwvoorraden groeien als het magazijn vaak leeg of traag is; ze maken de voorraad ook minder nauwkeurig.',
+        },
+        {
+          q: 'Voor een voorbereide klus reserveert de werkvoorbereider de onderdelen en pakt het magazijn ze in een zak met label voordat de klus begint. Wat haalt dit uit de klus?',
+          options: ['De loop naar het magazijn en het zoeken naar onderdelen', 'De vergunning en de veiligheidsstappen van de klus', 'De noodzaak om de onderdelen uit voorraad te boeken', 'De controles van de monteur aan het eind van de klus'],
+          answer: 'De loop naar het magazijn en het zoeken naar onderdelen',
+          why: 'Kitting haalt de loop naar het magazijn en het zoeken uit de klus, zodat de monteur begint met alles bij de hand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van kitting op volgorde, van werkvoorbereider tot monteur.',
+          kind: 'order',
+          items: ['De werkvoorbereider reserveert de onderdelen', 'Het magazijn pakt de onderdelen in een kit met het werkordernummer', 'De kit staat op een vaste plek of gaat naar de machine', 'De monteur begint aan de klus'],
+          why: 'De werkvoorbereider reserveert de onderdelen, het magazijn pakt ze in een kit met label, de kit wordt beschikbaar gemaakt, en dan begint de klus met alles bij de hand.',
+        },
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Reservedelenlijst', 'De reservedelen die in één asset passen, met artikelnummers'],
+            ['Servicegraad', 'Het deel van de aanvragen dat direct uit het schap komt'],
+            ['Voorraadnauwkeurigheid', 'Het deel van de locaties waar de telling met het systeem klopt'],
+            ['Cyclisch tellen', 'Elke dag een paar locaties tellen'],
+          ],
+          why: 'De delenlijst koppelt delen aan een asset, de servicegraad telt vullingen uit het schap, voorraadnauwkeurigheid vergelijkt schap en systeem, en cyclisch tellen controleert dagelijks een paar locaties.',
         },
       ],
       situation: {
@@ -1479,19 +1705,6 @@ export default {
           def: 'Elke dag een paar opslaglocaties tellen in plaats van één volledige telling per jaar.',
         },
       ],
-      teach: [
-        'Welke delen je op voorraad legt, en hoeveel, is een risicobeslissing; de module Betrouwbaarheid en assetstrategie behandelt verzekeringsdelen, bestelpunten en dode voorraad. Deze les gaat over de onderhoudskant: delen vinden, uitgeven en erop kunnen vertrouwen.\n\nHet begint met een reservedelenlijst per asset in het CMMS, ook wel de asset-BOM (bill of materials): elk reservedeel dat in deze machine past, met zijn artikelnummer. Zonder die lijst zoekt de werkvoorbereider in catalogi, en staat hetzelfde deel onder drie nummers.',
-        'Kitting: voor een voorbereide klus reserveert de werkvoorbereider de onderdelen, en het magazijn pakt ze in een kit, een doos of zak met het werkordernummer erop, voordat de klus begint. De kit staat op een vaste plek klaar of gaat naar de machine.\n\nKitting haalt de loop naar het magazijn en het zoeken uit de klus. Voor een shutdown is het onmisbaar, want honderden klussen beginnen op dezelfde ochtend.',
-        'De servicegraad (service level) van het magazijn is het deel van de aanvragen voor voorraadartikelen dat direct uit het schap geleverd wordt. Een misser betekent een wachtende monteur, een langere MTTR of een spoedbestelling. Veel fabrieken mikken op midden tot hoog in de 90% voor voorraadartikelen; dat is een vuistregel, per kritikaliteit bepaald.\n\nGoedkope verbruiksartikelen zoals tie-wraps en standaardbouten liggen vaak in vrije bakken op de werkplek, zonder boeking.',
-        'Dit alles vraagt voorraadnauwkeurigheid (inventory accuracy): het deel van de locaties waar de telling in het schap klopt met het systeem. Gaan delen weg zonder boeking, dan denkt het systeem dat ze er zijn, gaat de bestelling nooit uit, en is het schap leeg in de nacht dat het ertoe doet.\n\nCyclisch tellen (cycle counting) controleert elke dag een paar locaties in plaats van één grote telling per jaar, en lost de oorzaak van elk verschil op.',
-        'Experts discussiëren over open magazijnen (snel, op vertrouwen) tegen gesloten magazijnen (met een magazijnmeester, nauwkeurig). Open werkt alleen met eenvoudig boeken, zoals scannen.\n\nEen veelzeggend teken zijn schaduwvoorraden (squirrel stores): privévoorraadjes in kluisjes en gereedschapskisten. Ze laten zien dat het magazijn niet vertrouwd wordt. Een scherpe vraag: als deze asset vannacht uitvalt, vindt de nachtploeg dan binnen 15 minuten het juiste deel, onder het juiste nummer?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Het magazijn van een fabriek kreeg afgelopen kwartaal 1.200 aanvragen voor voorraadartikelen; 1.104 werden direct uit het schap geleverd. Bij de 300 voorbereide klussen per maand besteden monteurs gemiddeld 25 minuten per klus aan onderdelen halen. Een kittingpilot moet dat terugbrengen naar 5 minuten per klus.',
-        ask: 'Wat is de servicegraad van het magazijn, en hoeveel monteursuren per maand maakt kitting vrij?',
-        reveal: 'Servicegraad: 1.104 / 1.200 = 92%, onder het midden van de 90% waar veel fabrieken op mikken; check welke delen misten en of ze kritisch zijn.\n\nKitting: (25 − 5) × 300 = 6.000 minuten = 100 uur per maand, meer dan een halve monteur. Die uren worden pas wrench time als de werkvoorbereider de klussen een dag vooraf laat kitten.',
-      },
     },
     {
       id: 'eng.maintenance.shutdown',
@@ -1505,35 +1718,120 @@ export default {
           why: 'Delen met lange levertijd, aannemers en de gedetailleerde planning hebben allemaal een stabiele klussenlijst nodig; late klussen gaan via een wijzigingsprocedure.',
         },
       ],
+      parts: [
+        {
+          id: 'scope',
+          title: 'Wat een shutdown is',
+          teach: [
+            'Een shutdown, ook wel turnaround of revisiestop, legt een lijn of hele fabriek dagen tot weken stil voor werk dat niet kan terwijl hij draait: inwendige inspecties, grote revisies, wettelijke keuringen en aansluitingen van projecten (tie-ins).\n\nHij loopt in fasen: scope verzamelen en kritisch bekijken, plannen, voorbereiden, uitvoeren, opstarten en afsluiten met geleerde lessen. De kosten zijn gemiste output plus arbeid, aannemers en onderdelen, dus elk uur telt.',
+          ],
+          why: ['Output gaat verloren als een lijn stilstaat, dus werk dat alleen in een stop kan wordt in één geplande periode verzameld. Fasen dwingen af dat de klussenlijst kritisch bekeken en voorbereid wordt voordat de lijn stopt.'],
+          simpler: ['Denk aan een winkel die dicht is voor verbouwing. Elke dag dicht kost de omzet en het loon van de bouwers, dus het werk wordt tot op het uur gepland.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'freeze',
+          title: 'De scope freeze',
+          teach: [
+            'Elke klus op de lijst wordt kritisch bekeken: moet hij in de stop, of kan het tijdens bedrijf? Dan komt de scope freeze (het bevriezen van de scope), een vaste datum waarna de lijst dicht is en late klussen een wijzigingsprocedure met handtekening nodig hebben.\n\nScopegroei (scope growth) is het werk dat na de bevriezing bijkomt. AP-Networks, een benchmarkbureau, heeft een database van ruim 1.350 turnarounds, vooral in de procesindustrie; samenvattingen daarvan noemen een groei van scope freeze tot uitvoering van gemiddeld 19%, en 7% bij het beste kwart.',
+          ],
+          why: ['Onderdelen met lange levertijd, aannemers en vergunningen worden geregeld op basis van een klussenlijst. Verandert die lijst steeds, dan passen de afspraken niet meer bij het werk, dus late klussen hebben een handtekening nodig.'],
+          simpler: ['Denk aan de gastenlijst van een bruiloft die op een vaste datum dichtgaat. Het eten en de stoelen worden op die lijst besteld, en een gast die later wordt toegevoegd betekent haastwerk.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'growth',
+          title: 'Discovery en kritiek pad',
+          teach: [
+            'Twee soorten groei. Emergent work: installaties die stukgaan tussen de scope freeze en de stop. Discovery work (werk uit inspectiebevindingen): wat je pas vindt als je installaties openmaakt, zoals een gescheurde as. Discovery work kun je niet wegbevriezen, dus je plant er een reserve (contingency) voor.\n\nDe duur volgt het kritiek pad (critical path): de langste keten van afhankelijk werk, die de einddatum bepaalt. Vertraging op het kritiek pad vertraagt de herstart; elders misschien niet.',
+          ],
+          why: ['Een deel van de groei kun je niet wegbevriezen: emergent work gaat eerder stuk en discovery work blijft verborgen tot installaties open zijn. Een reserve dekt dat af, en de langste keten van afhankelijke klussen bepaalt de einddatum.'],
+          simpler: ['Denk aan een garage die een motor opent voor onderhoud. Sommige gebreken zie je pas als de motor open is, dus de offerte laat ruimte voor verrassingen.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'execution',
+          title: 'Uitvoering en opstart',
+          teach: [
+            'De uitvoering is druk: ploegen dag en nacht, veel aannemers, veel vergunningen en vergrendelingen (de energiebronnen afschakelen en afsluiten voor het werk). Dagelijks overleg volgt de klussen op het kritiek pad.\n\nOpstarten is een risico apart: na zoveel openmaken en monteren komt kindersterfte als lekken en uitlijnfouten. Een restpuntenlijst (punch list), de open punten die nog af of gecontroleerd moeten, wordt voor de herstart gelopen.',
+          ],
+          why: ['Veel ploegen, vergunningen en afsluitingen lopen tegelijk, dus dagelijks volgen van de klussen op het kritiek pad houdt vertraging zichtbaar. Openmaken en monteren brengt ook eigen fouten mee, die een restpuntenlijst vangt voor volle belasting.'],
+          simpler: ['Denk aan de première van een theaterstuk nadat het decor is verbouwd. Een grote ploeg werkt dag en nacht, en voordat de deuren opengaan loopt iemand met een lijst langs wat nog gecontroleerd moet worden.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'failures',
+          title: 'Waarom shutdowns misgaan',
+          teach: [
+            'Experts discussiëren over de frequentie: minder, langere stops tegen meer, kortere. Inspecteren op basis van risico kan intervallen oprekken, maar blind oprekken verschuift storingen naar productietijd.\n\nDe bekende valkuilen: late materialen, scopegroei via de achterdeur, aannemers die op vergunningen wachten, en een moeizame opstart. Een scherpe vraag: wat is wanneer bevroren, en wat is er daarna bijgekomen?',
+          ],
+          why: ['Elke valkuil verzwakt de band tussen plan en resultaat: late materialen en late klussen breken de voorbereiding, en een opgerekt interval verbergt risico. Vragen wat wanneer bevroren is, en wat later kwam, laat zien welke schakel brak.'],
+          simpler: ['Denk aan een schoolreisje waar steeds meer activiteiten bijkomen nadat het programma vaststond. De bustijden en de kaartjes passen niet meer, en niemand kan zeggen welke wijziging de vertraging veroorzaakte.'],
+          example: {
+            kind: 'faded',
+            text: 'Een lijnstop van vijf dagen heeft een bevroren scope van 2.400 klusuren en een reserve voor discovery work van 10% (240 uur). Na de bevriezing komen er 300 uur klussen bij: een paar storingen vóór de stop, en verzoeken van het type “nu we er toch zijn”. Tijdens de stop laten geopende installaties 240 uur discovery work zien.',
+            ask: 'Wat is de totale scopegroei, hoe verhoudt die zich tot de cijfers van AP-Networks, en welk deel had niet mogen gebeuren?',
+            reveal: 'Groei: (300 + 240) / 2.400 = 22,5%, boven het gemiddelde van 19% en ver boven de 7% van het beste kwart.\n\nDe 240 uur discovery work gebruikte precies de reserve van 10%; daar was die voor. De 300 toegevoegde uren zijn het probleem: de echte storingen waren onvermijdelijk, maar de “nu we er toch zijn”-klussen hadden door de wijzigingsprocedure gemoeten. Les: rapporteer groei per bron.',
+          },
+          ask: ['r5', 'c1'],
+        },
+      ],
       said: 'Wat een shutdownmanager zegt: “De bevriezing was in maart. Bij de stop hadden we tweehonderd klussen waar niemand onderdelen voor had geregeld.”',
       recall: [
         {
-          q: 'De bevroren scope van een shutdown is 1.800 klusuren; er kwam na de bevriezing 270 uur bij. Wat is de scopegroei, in %?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Uren die na de bevriezing bijkwamen, gedeeld door de bevroren uren.',
-          why: '270 / 1.800 = 15%.',
+          q: 'Bij een fabriek blijven “als we toch bezig zijn”-klussen binnenkomen na de scope freeze. Wat moet er met die klussen gebeuren?',
+          options: ['De aannemer op de locatie voegt ze toe aan de lijst', 'Ze gaan door een wijzigingsprocedure met handtekening', 'De klussen worden eerst gedaan, omdat productie erom vroeg', 'De klussen worden geschrapt zonder dat de aanvrager het hoort'],
+          answer: 'Ze gaan door een wijzigingsprocedure met handtekening',
+          why: 'Na de bevriezing is de lijst dicht, dus late klussen hebben een wijzigingsprocedure met handtekening nodig. Anders passen onderdelen, vergunningen en aannemers niet meer bij het werk.',
         },
         {
-          q: 'In een shutdown moeten klussen A (12 u), B (20 u) en C (8 u) na elkaar. Een aparte keten, D (16 u) en dan E (18 u), kan tegelijk lopen. Hoeveel uur duurt de shutdown minstens?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'uur',
-          hint: 'Tel per keten de klussen op die na elkaar moeten; de langste keten bepaalt de duur.',
-          why: 'A + B + C = 12 + 20 + 8 = 40 uur; D + E = 34 uur. De langste keten, 40 uur, is het kritiek pad.',
+          q: 'Tijdens een shutdown lopen twee ketens van klussen tegelijk, en een keten duurt langer. Welke keten bepaalt de einddatum van de shutdown?',
+          options: ['De keten met de meeste aannemers', 'De keten die als laatste is gepland', 'De kortere keten, want die moet op hetzelfde moment klaar zijn', 'De langere keten, het kritiek pad'],
+          answer: 'De langere keten, het kritiek pad',
+          why: 'De langste keten van afhankelijk werk is het kritiek pad. Vertraging daar vertraagt de herstart, terwijl de kortere keten ruimte heeft om te schuiven.',
         },
         {
-          q: 'Wat is discovery work in een shutdown?',
-          options: ['Klussen waar productie na de scope freeze nog om vraagt', 'Werk aan installaties die vlak voor de stop stukgingen', 'Werk dat je pas vindt als je de installatie openmaakt', 'Keuringen die de wet elk jaar verplicht'],
-          answer: 'Werk dat je pas vindt als je de installatie openmaakt',
-          why: 'Dat kun je vooraf niet weten, dus dat dek je af met een reserve, niet met de bevriezing.',
+          q: 'Een gescheurde as wordt pas gevonden als de installatie tijdens de stop wordt geopend. Wat voor werk is dit?',
+          options: ['Scopegroei door verzoeken na de bevriezing', 'Emergent work aan installaties die voor de stop stukgingen', 'Discovery work, afgedekt met een reserve', 'Een wettelijke keuring volgens een vaste cyclus'],
+          answer: 'Discovery work, afgedekt met een reserve',
+          why: 'Discovery work kun je vooraf niet weten, dus dat dek je af met een reserve, niet met de bevriezing.',
         },
         {
           q: 'In de eerste dagen na een grote shutdown heeft de lijn meerdere lekken en twee lagerstoringen. Wat is de waarschijnlijkste oorzaak?',
           options: ['De installatie was voor de stop gewoon versleten', 'Productie laat de lijn na de stop te snel draaien', 'De shutdown is te lang van tevoren gepland', 'Montagefouten uit de shutdown zelf'],
           answer: 'Montagefouten uit de shutdown zelf',
           why: 'Zware ingrepen geven storingen door onderhoud; een restpuntenlijst en een gefaseerde opstart vangen een deel daarvan.',
+        },
+        {
+          q: 'Een plantmanager vraagt waarom een uur van een shutdown zo duur is. Wat is het beste antwoord?',
+          options: ['De licentiekosten van de shutdown-planningssoftware', 'Gemiste output plus arbeid, aannemers en onderdelen', 'De extra bebording tijdens de shutdown', 'De jaarlijkse training van de shutdown-planner'],
+          answer: 'Gemiste output plus arbeid, aannemers en onderdelen',
+          why: 'Output gaat verloren terwijl de lijn stilstaat, en arbeid, aannemers en onderdelen worden tegelijk betaald, dus elk uur telt.',
+        },
+        {
+          q: 'Een fabriek rekt haar inspectie-intervallen op om minder stops te hebben, zonder het risico te toetsen. Wat is het waarschijnlijke effect?',
+          options: ['Lekken en uitlijnfouten bij de opstart verdwijnen', 'Het kritiek pad wordt korter', 'Storingen verschuiven van de stop naar productietijd', 'De scope freeze kan vervallen'],
+          answer: 'Storingen verschuiven van de stop naar productietijd',
+          why: 'Blind oprekken van intervallen verschuift storingen van de geplande stop naar productietijd, waar ze meer kosten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet deze fasen van een shutdown op volgorde.',
+          kind: 'order',
+          items: ['De scope verzamelen en kritisch bekijken', 'Plannen', 'Voorbereiden', 'Uitvoeren', 'Opstarten'],
+          why: 'Een shutdown loopt van de scope verzamelen en kritisch bekijken, via plannen en voorbereiden, naar uitvoeren en opstarten, en sluit af met lessons learned.',
+        },
+        {
+          q: 'Koppel elke term aan wat die betekent.',
+          kind: 'match',
+          pairs: [
+            ['Scope freeze', 'De datum waarna de klussenlijst dicht is'],
+            ['Scopegroei', 'Werk dat na de bevriezing bijkomt'],
+            ['Discovery work', 'Werk dat je pas vindt als je installaties openmaakt'],
+            ['Kritiek pad', 'De langste keten van afhankelijk werk'],
+          ],
+          why: 'De bevriezing sluit de lijst, groei is wat erna bijkomt, discovery work komt naar boven als je openmaakt, en het kritiek pad bepaalt de einddatum.',
         },
       ],
       situation: {
@@ -1565,19 +1863,6 @@ export default {
           def: 'De open punten die nog af of gecontroleerd moeten voor een herstart.',
         },
       ],
-      teach: [
-        'Een shutdown, ook wel turnaround of revisiestop, legt een lijn of hele fabriek dagen tot weken stil voor werk dat niet kan terwijl hij draait: inwendige inspecties, grote revisies, wettelijke keuringen en aansluitingen van projecten (tie-ins).\n\nHij loopt in fasen: scope verzamelen en kritisch bekijken, plannen, voorbereiden, uitvoeren, opstarten en afsluiten met geleerde lessen. De kosten zijn gemiste output plus arbeid, aannemers en onderdelen, dus elk uur telt.',
-        'Elke klus op de lijst wordt kritisch bekeken: moet hij in de stop, of kan het tijdens bedrijf? Dan komt de scope freeze (het bevriezen van de scope), een vaste datum waarna de lijst dicht is en late klussen een wijzigingsprocedure met handtekening nodig hebben.\n\nScopegroei (scope growth) is het werk dat na de bevriezing bijkomt. AP-Networks, een benchmarkbureau, heeft een database van ruim 1.350 turnarounds, vooral in de procesindustrie; samenvattingen daarvan noemen een groei van scope freeze tot uitvoering van gemiddeld 19%, en 7% bij het beste kwart.',
-        'Twee soorten groei. Emergent work: installaties die stukgaan tussen de scope freeze en de stop. Discovery work (werk uit inspectiebevindingen): wat je pas vindt als je installaties openmaakt, zoals een gescheurde as. Discovery work kun je niet wegbevriezen, dus je plant er een reserve (contingency) voor.\n\nDe duur volgt het kritiek pad (critical path): de langste keten van afhankelijk werk, die de einddatum bepaalt. Vertraging op het kritiek pad vertraagt de herstart; elders misschien niet.',
-        'De uitvoering is druk: ploegen dag en nacht, veel aannemers, veel vergunningen en vergrendelingen (energie afschakelen voor het werk; zie de module Veilig werken op de vloer en in het station). Dagelijks overleg volgt de klussen op het kritiek pad.\n\nOpstarten is een risico apart: na zoveel openmaken en monteren komt kindersterfte als lekken en uitlijnfouten. Een restpuntenlijst (punch list), de open punten die nog af of gecontroleerd moeten, wordt voor de herstart gelopen.',
-        'Experts discussiëren over de frequentie: minder, langere stops tegen meer, kortere. Inspecteren op basis van risico kan intervallen oprekken, maar blind oprekken verschuift storingen naar productietijd.\n\nDe bekende valkuilen: late materialen, scopegroei via de achterdeur, aannemers die op vergunningen wachten, en een moeizame opstart. Een scherpe vraag: wat is wanneer bevroren, en wat is er daarna bijgekomen?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een lijnstop van vijf dagen heeft een bevroren scope van 2.400 klusuren en een reserve voor discovery work van 10% (240 uur). Na de bevriezing komen er 300 uur klussen bij: een paar storingen vóór de stop, en verzoeken van het type “nu we er toch zijn”. Tijdens de stop laten geopende installaties 240 uur discovery work zien.',
-        ask: 'Wat is de totale scopegroei, hoe verhoudt die zich tot de cijfers van AP-Networks, en welk deel had niet mogen gebeuren?',
-        reveal: 'Groei: (300 + 240) / 2.400 = 22,5%, boven het gemiddelde van 19% en ver boven de 7% van het beste kwart.\n\nDe 240 uur discovery work gebruikte precies de reserve van 10%; daar was die voor. De 300 toegevoegde uren zijn het probleem: de echte storingen waren onvermijdelijk, maar de “nu we er toch zijn”-klussen hadden door de wijzigingsprocedure gemoeten. Les: rapporteer groei per bron.',
-      },
     },
     // Topic: Onderhoud meten
     {

@@ -1223,7 +1223,7 @@ export default {
     // Topic: Planning, scheduling and spare parts
     {
       id: 'eng.maintenance.cmms',
-      gist: 'A backlog of two to four weeks is healthy, aim for 90% PM compliance or more; without real feedback the failure history is nearly useless.',
+      gist: 'A backlog of two to four weeks is healthy and 90% PM compliance is a common aim; without real feedback failure history is nearly useless.',
       title: 'CMMS, work orders and backlog',
       pre: [
         {
@@ -1233,15 +1233,69 @@ export default {
           why: '3,200 / (8 × 40) = 10 weeks. Two to four weeks is the usual healthy range.',
         },
       ],
+      parts: [
+        {
+          id: 'register',
+          title: 'The CMMS and its register',
+          teach: [
+            'A CMMS (computerised maintenance management system) is the maintenance database: SAP PM, Maximo, and in the Netherlands often Ultimo.\n\nIt holds the asset register (every machine in a hierarchy: plant, line, machine, component), work orders, preventive plans, spare parts and history. The data is only as good as what technicians type in.',
+          ],
+          why: ['A system holding jobs and history is only as reliable as its entries. The hierarchy shows where each part sits in the plant, and the history helps only if technicians fill it in properly.'],
+          simpler: ['Think of a library catalogue. Every book has its own number and place on the shelf, and the catalogue only helps when each new book is entered correctly. A sloppy entry makes the book hard to find.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'flow',
+          title: 'The work order flow',
+          teach: [
+            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.',
+          ],
+          why: ['Each stage shows who is waiting on whom and where jobs get stuck. Feedback and failure codes turn a closed job into data, so repeat failures and their causes show up instead of vanishing behind the word fixed.'],
+          simpler: ['Think of tracking a parcel. Each stage is logged, from handed in to delivered, and a note at the end about what happened shows where parcels go astray again and again.'],
+          ask: ['r3', 'c0', 'c1'],
+        },
+        {
+          id: 'criticality',
+          title: 'Criticality ranking',
+          teach: [
+            'Criticality ranking scores each asset on safety, quality, output impact (is it the bottleneck?), cost and redundancy (is there a second machine?), usually into A, B and C. A gets condition monitoring and critical spares; C runs to failure. The score is a ranking tool: it shows where care and spares do the most good.\n\nStock a €12,000 gearbox with 14 weeks delivery if it sits on the bottleneck. Many stores hold millions in parts, and often a large share has not moved in years.',
+          ],
+          why: ['Care and spares cost money, so they go where a failure hurts most: safety, quality, output and no second machine. Scoring asset by asset replaces the loudest voice with a ranking that can be compared.'],
+          simpler: ['Think of triage in an emergency room. The nurse sorts arrivals by how serious the condition is and how fast it gets worse, so the scarce doctors go to the cases where waiting does the most harm.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'backlog',
+          title: 'Backlog and PM compliance',
+          teach: [
+            'Backlog: approved work not yet done, in hours. Divide by the crew’s hours per week to get weeks.\n\nTwo to four weeks is healthy. Under two: you may not be finding the work. Over six: work is piling up and preventive jobs are slipping.\n\nPair it with PM compliance: the share of PM (preventive maintenance) jobs done on time. Plants often aim for 90% or more.',
+          ],
+          why: ['Dividing by the crew’s weekly hours turns a pile of hours into the time the crew would need to clear it. PM compliance adds the other half: whether the planned preventive jobs are actually getting done.'],
+          simpler: ['Think of a laundry basket. A basket that is always empty means some clothes are not being collected, while a basket that overflows means the washing cannot keep up.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'struggling',
+          title: 'A struggling plant',
+          teach: [
+            'What you see in a struggling plant: a backlog that grows every month, PM compliance under 70%, and breakdown work above 30% of hours.\n\nExperts argue about tolerance windows: is a monthly job done 10 days late still “on time”? Some plants quietly widen the window and the score jumps. A sharp question: show me the PM jobs that were cancelled or postponed last month, and who decided.',
+          ],
+          why: ['Breakdowns eat the hours that preventive work needs, so more breakdowns follow in a loop. Widening the tolerance window raises the score without more work done, which is why asking for the postponed jobs tells more.'],
+          simpler: ['Think of bailing out a rowing boat. While water keeps coming in, all your time goes on scooping and the leak is never found. Only mending the leak ends the bailing.'],
+          example: {
+            kind: 'worked',
+            text: 'CMMS report for a bakery, last quarter. Six technicians × 40 hours = 240 hours a week. Backlog 1,150 hours, so 1,150 / 240 = 4.8 weeks. PM compliance 68%.\n\nBreakdown work is 42% of all hours. One asset, the oven conveyor, takes 31% of breakdown hours.\n\nReading: the team is firefighting, PMs slip because breakdowns eat the hours, and the backlog grows. Two actions: a root cause team on the oven conveyor, and four protected PM hours per technician per week.',
+          },
+          ask: ['r5'],
+        },
+      ],
       said: 'What engineers say: “Our backlog is eight weeks and PM compliance is sixty percent. We’re not maintaining, we’re just repairing.”',
       recall: [
         {
-          q: 'The backlog is 960 hours of approved work. The crew is 6 technicians at 40 hours a week. How many weeks of backlog is that?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'weeks',
-          hint: 'Divide the backlog hours by the crew’s hours per week: technicians times hours each.',
-          why: '960 / (6 × 40) = 960 / 240 = 4 weeks, at the top of the healthy range.',
+          q: 'A plant’s maintenance backlog has dropped to well under two weeks of crew time. What may that show?',
+          options: ['Work is piling up and preventive jobs are slipping', 'The machines in the plant are now in good health', 'The crew may not be finding all the work that needs doing', 'The CMMS has stopped counting approved work'],
+          answer: 'The crew may not be finding all the work that needs doing',
+          why: 'A very small backlog can mean the crew runs out of known work, not that nothing needs doing. Work that is never found is never written down.',
         },
         {
           q: '120 preventive jobs were planned this month, and 84 were done on time. What is the PM compliance, in %?',
@@ -1252,16 +1306,43 @@ export default {
           why: '84 / 120 = 70%, well under a target of 90%.',
         },
         {
-          q: 'Which asset most likely gets criticality A?',
+          q: 'A plant ranks its assets on criticality. Which of these assets most likely gets class A?',
           options: ['The canteen coffee machine on the ground floor', 'A conveyor with two spare motors in stock', 'The bottleneck press, 14 weeks for spares', 'The spare forklift in the despatch area'],
           answer: 'The bottleneck press, 14 weeks for spares',
           why: 'Its failure stops output for a long time: high impact and no redundancy.',
         },
         {
-          q: 'What makes the breakdown history in a CMMS nearly useless?',
+          q: 'Months later a reliability team studies the breakdown history in the CMMS. What makes that history nearly useless?',
           options: ['Feedback like “fixed” with no cause', 'Too many work orders in the system', 'Using an asset hierarchy for machines', 'Scheduling work orders by their date'],
           answer: 'Feedback like “fixed” with no cause',
           why: 'Without what was found and done, you can’t find repeat failures or their causes.',
+        },
+        {
+          q: 'A plant sets up the asset register in its new CMMS. How should the machines be organised?',
+          options: ['In one flat list of machines sorted by purchase date', 'In a hierarchy from plant to line, machine and component', 'By the technician who last repaired the machines', 'By supplier name, with spare parts and machines mixed'],
+          answer: 'In a hierarchy from plant to line, machine and component',
+          why: 'A hierarchy shows where each part sits in the plant, so work orders and history attach to the right place.',
+        },
+        {
+          q: 'A plant widens its tolerance window for preventive jobs from 3 days to 10 days, and its PM compliance jumps. What does that show?',
+          options: ['Technicians are now doing the jobs much faster', 'The backlog of approved work has been cleared', 'The plant has fewer preventive jobs in its plans', 'The score rose without any more work being done'],
+          answer: 'The score rose without any more work being done',
+          why: 'A wider window counts late jobs as on time, so the score improves while the same work is done.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these stages of a work order in order, from approval to completion.',
+          kind: 'order',
+          items: ['Approved', 'Planned', 'Scheduled', 'Executed', 'Completed with feedback'],
+          why: 'A work order is approved, then planned with tasks, parts and hours, scheduled for a date, executed, and completed with feedback.',
+        },
+        {
+          q: 'A technician finishes a job and fills in the feedback on the work order. Which of these belong in it?',
+          kind: 'all',
+          options: ['How the technician rates the planner', 'What was found on the machine', 'The price of the machine when new', 'What was done to fix it', 'The name of the CMMS supplier'],
+          answers: ['What was found on the machine', 'What was done to fix it'],
+          why: 'Feedback records what was found and what was done, so later analysis can find repeat failures and their causes.',
         },
       ],
       situation: {
@@ -1270,7 +1351,7 @@ export default {
         model: 'I won’t try to analyse the whole year. I’ll sit with the planner, take the three assets with the most breakdown hours, and walk through those orders with the technicians who did them, because they usually remember. Then I’d propose a simple set of failure codes: what failed, why, what was done, so next quarter the data works for us.',
         rubric: ['Narrows the scope to the few assets that matter most', 'Uses technicians’ knowledge to fill the gaps', 'Proposes a simple fix for future data quality'],
       },
-      sayIt: 'Explain to a plant manager in 60 seconds what the maintenance backlog says and when it should worry him.',
+      sayIt: 'Explain to a plant manager in 60 seconds what the maintenance backlog says and when it is a cause for worry.',
       terms: [
         {
           term: 'CMMS',
@@ -1297,17 +1378,6 @@ export default {
           def: 'Share of scheduled preventive maintenance tasks completed on time.',
         },
       ],
-      teach: [
-        'A CMMS (computerised maintenance management system) is the maintenance database: SAP PM, Maximo, and in the Netherlands often Ultimo.\n\nIt holds the asset register (every machine in a hierarchy: plant, line, machine, component), work orders, preventive plans, spare parts and history. The data is only as good as what technicians type in.',
-        'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.',
-        'Criticality ranking scores each asset on safety, quality, output impact (is it the bottleneck?), cost and redundancy (is there a second machine?), usually into A, B and C. A gets condition monitoring and critical spares; C runs to failure. The module Reliability and asset strategy builds the ranking in depth.\n\nStock a €12,000 gearbox with 14 weeks delivery if it sits on the bottleneck. Many stores hold millions in parts, and often a large share has not moved in years.',
-        'Backlog: approved work not yet done, in hours. Divide by the crew’s hours per week to get weeks.\n\nTwo to four weeks is healthy. Under two: you may not be finding the work. Over six: work is piling up and preventive jobs are slipping.\n\nPair it with PM compliance: the share of PM (preventive maintenance) jobs done on time. Aim for 90% or more.',
-        'What you see in a struggling plant: a backlog that grows every month, PM compliance under 70%, and breakdown work above 30% of hours.\n\nExperts argue about tolerance windows: is a monthly job done 10 days late still “on time”? Some plants quietly widen the window and the score jumps. A sharp question: show me the PM jobs that were cancelled or postponed last month, and who decided.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'CMMS report for a bakery, last quarter. Six technicians × 40 hours = 240 hours a week. Backlog 1,150 hours, so 1,150 / 240 = 4.8 weeks. PM compliance 68%.\n\nBreakdown work is 42% of all hours. One asset, the oven conveyor, takes 31% of breakdown hours.\n\nReading: the team is firefighting, PMs slip because breakdowns eat the hours, and the backlog grows. Two actions: a root cause team on the oven conveyor, and four protected PM hours per technician per week.',
-      },
     },
     {
       id: 'eng.maintenance.planning',
@@ -1316,40 +1386,123 @@ export default {
       pre: [
         {
           q: 'In maintenance, what is the difference between planning and scheduling?',
-          options: ['Planning is for breakdowns, scheduling is for PM jobs', 'They mean the same; the words differ by country', 'Planning is done weekly, scheduling once a year', 'Planning prepares how; scheduling sets when and who'],
+          options: ['Planning is for breakdowns, scheduling is for PM jobs', 'Planning and scheduling mean the same; the words differ by country', 'Planning is done weekly, scheduling once a year', 'Planning prepares how; scheduling sets when and who'],
           answer: 'Planning prepares how; scheduling sets when and who',
           why: 'Planning prepares the job: steps, parts, tools, permits, hours. Scheduling puts prepared jobs into a week and onto people.',
+        },
+      ],
+      parts: [
+        {
+          id: 'prepare',
+          title: 'Planning prepares the job',
+          teach: [
+            'Planning prepares a job before anyone picks up a spanner. The result is a job plan: the steps, the parts and their numbers, special tools, permits and safety steps, the crafts needed and the estimated hours.\n\nThe planner, a dedicated person in the maintenance team, builds job plans and reuses them: a pump seal swap done every year should not be prepared from scratch every year.',
+          ],
+          why: ['A job without preparation stops the moment a part, permit or tool turns out to be missing. Preparing it once, and keeping the plan for next time, moves that searching out of the technician’s working hours.'],
+          simpler: ['Think of a packing list for a holiday. Writing down what you need before you leave means you do not stand at the suitcase hunting for a passport. A list from last year can be reused.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'wrench',
+          title: 'Wrench time and the planner',
+          teach: [
+            'Without a plan a technician walks to the store, waits for a permit, finds the wrong part and walks back. That is where wrench time, the hands-on share of a shift, leaks away.\n\nDoc Palmer’s Maintenance Planning and Scheduling Handbook is often quoted for about one planner per 20 to 25 technicians, a rule of thumb that assumes many simple jobs. Pull the planner into today’s breakdowns and nobody prepares next week.',
+          ],
+          why: ['Time spent fetching, waiting and searching is not time on the machine. A planner who removes those gaps raises wrench time, but only if the planner stays away from the day’s breakdowns.'],
+          simpler: ['Think of a trip to the DIY store halfway through a repair. Each missing screw means a drive there and back, and the repair itself only moves forward while your hands are on it.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'schedule',
+          title: 'The weekly schedule',
+          teach: [
+            'Scheduling decides when and who. Each week, start from the forecast hours per craft: the crew’s hours minus leave, training and meetings. Fill them with planned jobs in order of priority: the weekly schedule.\n\nPalmer argues for loading the full forecast hours. Break-in work, an urgent job that pushes into the schedule, will displace some jobs; that is expected, and those jobs roll to next week.',
+          ],
+          why: ['Starting from the hours people can really work, not the contract hours, keeps the schedule honest. Loading to that number and letting urgent work displace some jobs keeps the crew busy without hiding the overflow.'],
+          simpler: ['Think of a train timetable. The railway company knows how many trains and drivers there are, fills the slots with planned services, and expects some delays to push trains into later slots.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'compliance',
+          title: 'Schedule compliance',
+          teach: [
+            'Schedule compliance is the share of scheduled hours, or jobs, actually done as scheduled. A target above 90% is often quoted as best in class.\n\nPalmer sees it differently for a fully loaded schedule: he expects most plants to land between about 40% and 90%, and reads a score above 90% as a sign the crew got too little work. So read the score next to the hours that were loaded.',
+          ],
+          why: ['Compliance only means something next to how full the schedule was. A near-perfect score on a light schedule says little, while a lower score on a full schedule with break-ins can be a healthy sign.'],
+          simpler: ['Think of a revision plan for an exam. A plan packed with sessions will see some slip when something comes up, while a plan where every session is always done was probably too light.'],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'daily',
+          title: 'Day to day',
+          teach: [
+            'Day to day, the supervisor turns the week into daily assignments, and urgent work enters through a short list of priority codes, such as “now”, “within 24 hours” and “this week”.\n\nThe failure modes: everything is priority 1, the planner spends the day chasing parts, a schedule is made and then ignored. A sharp question: what share of last week’s scheduled hours was done, and what broke in?',
+          ],
+          why: ['Priority codes only help when they separate urgent from routine, and they can only do that when few jobs get the top code. A schedule that is ignored, or a planner who chases parts, undoes the preparation.'],
+          simpler: ['Think of boarding groups at an airport. If all passengers are allowed to board at the same time, the groups mean nothing and the gate jams.'],
+          example: {
+            kind: 'worked',
+            text: 'Six technicians × 40 hours = 240 hours. Next week: leave 16 hours, training 8 hours, the daily meeting 2 hours per technician (12 hours). Forecast hours: 240 − 16 − 8 − 12 = 204 hours.\n\nThe planner loads 204 hours of planned jobs, most urgent first. During the week 38 hours of break-in work arrive, so some low-priority jobs roll over. On Friday, 160 of the 204 scheduled hours are done as scheduled.\n\nSchedule compliance: 160 / 204 = 78%. For a fully loaded week with that much break-in work, a reasonable result; the rolled-over jobs head next week’s schedule.',
+          },
+          ask: ['r5', 'c1'],
         },
       ],
       said: 'What a planner says: “If I’m in the plant chasing a breakdown, nobody is preparing next week. Then next week is all breakdowns too.”',
       recall: [
         {
-          q: '8 technicians work 40 hours a week. Next week there are 24 hours of leave, 16 hours of training and 1.5 hours of meetings per technician. How many hours can the planner schedule?',
-          number: 268,
-          tolerance: 1,
-          unit: 'hours',
-          hint: 'Start from the crew’s gross hours, then subtract leave, training and every technician’s meeting time.',
-          why: '8 × 40 = 320; 8 × 1.5 = 12 meeting hours; 320 − 24 − 16 − 12 = 268 hours.',
+          q: 'A planner starts next week’s schedule from the crew’s gross hours. Which hours are taken off to get the forecast hours?',
+          options: ['Break-in work and overtime', 'Leave, training and meetings', 'Hours of jobs that were done last week', 'The hours of the planner and the supervisor'],
+          answer: 'Leave, training and meetings',
+          why: 'Forecast hours are the crew’s hours minus leave, training and meetings. Break-in work is not taken off in advance; it displaces jobs during the week.',
         },
         {
-          q: 'The weekly schedule held 250 hours of jobs; 195 of those hours were done as scheduled. What is the schedule compliance, in %?',
-          number: 78,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Scheduled hours actually done, divided by the hours put on the schedule.',
-          why: '195 / 250 = 78%.',
+          q: 'A fully loaded week with plenty of break-in work ends at 70% schedule compliance. How should that score be read?',
+          options: ['The crew did not work hard enough', 'The CMMS has calculated the score wrongly', 'A schedule this full should have scored above 90%', 'A normal result for a full schedule with break-in work'],
+          answer: 'A normal result for a full schedule with break-in work',
+          why: 'With a fully loaded schedule and urgent jobs pushing in, a score in the range Palmer expects is normal. A score near 100% would suggest the schedule asked too little.',
         },
         {
-          q: 'Doc Palmer’s rule of thumb for planners is roughly…',
-          options: ['one planner per 3 to 5 technicians', 'one planner per 20 to 30 technicians', 'one planner for every 100 technicians', 'one planner for each shift on the site'],
-          answer: 'one planner per 20 to 30 technicians',
-          why: 'It assumes a mix with many simple jobs; complex work needs a lower ratio.',
+          q: 'A plant with mostly complex, long jobs asks whether the usual planner ratio fits it. What is the best answer?',
+          options: ['It needs fewer planners, as long jobs are planned once', 'It probably needs more planners per technician, as complex jobs take longer to prepare', 'Plant size alone sets the ratio, whatever the jobs are', 'Planners help mainly with breakdown work'],
+          answer: 'It probably needs more planners per technician, as complex jobs take longer to prepare',
+          why: 'The common ratio assumes many simple jobs. Complex work takes longer to prepare, so each planner can serve fewer technicians.',
         },
         {
           q: 'A team scores 98% schedule compliance every week, but the backlog keeps growing. What is the most likely explanation?',
-          options: ['The schedule asks too little of the team', 'The technicians are working far too slowly', 'The CMMS calculates the compliance wrongly', 'Break-in work has been removed completely'],
+          options: ['The technicians are working far too slowly', 'The CMMS calculates the compliance wrongly', 'The schedule asks too little of the team', 'Break-in work has been removed completely'],
           answer: 'The schedule asks too little of the team',
           why: 'A near-perfect score with a growing backlog means the schedule is not asking much; load it to the forecast hours.',
+        },
+        {
+          q: 'A pump seal swap is done every year, and each year a technician prepares it from scratch. What should the planner do?',
+          options: ['Build a job plan once and reuse it each year', 'Leave the preparation to the technician each time', 'Mark the job as break-in work', 'Move the job to the next shutdown'],
+          answer: 'Build a job plan once and reuse it each year',
+          why: 'A job plan holds the steps, parts, tools and hours, so a repeat job needs little new preparation.',
+        },
+        {
+          q: 'In a plant the people who send in requests mark each request priority 1. What is the effect on the urgent work?',
+          options: ['The planner can load more hours in the week', 'Break-in work disappears from the schedule', 'Schedule compliance rises without extra work', 'The top code no longer separates real emergencies from routine jobs'],
+          answer: 'The top code no longer separates real emergencies from routine jobs',
+          why: 'Priority codes only help when few jobs get the top code. If all requests carry it, the code no longer separates urgent from routine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these steps in order, from a job to the day’s work.',
+          kind: 'order',
+          items: ['Build the job plan', 'Work out the forecast hours', 'Load planned jobs into the weekly schedule', 'Turn the week into daily assignments'],
+          why: 'The job is prepared first, the forecast hours set how much fits, the planned jobs fill the weekly schedule in priority order, and the supervisor turns the week into daily assignments.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Job plan', 'The preparation of a job: steps, parts, tools, hours'],
+            ['Weekly schedule', 'Planned jobs loaded to the forecast hours'],
+            ['Break-in work', 'Urgent work that displaces planned jobs'],
+            ['Schedule compliance', 'The share of scheduled hours done as scheduled'],
+          ],
+          why: 'A job plan prepares the job, the weekly schedule loads it to the forecast hours, break-in work pushes in and displaces jobs, and compliance counts what was done as scheduled.',
         },
       ],
       situation: {
@@ -1381,17 +1534,6 @@ export default {
           def: 'The share of scheduled hours or jobs done as scheduled.',
         },
       ],
-      teach: [
-        'Planning prepares a job before anyone picks up a spanner. The result is a job plan: the steps, the parts and their numbers, special tools, permits and safety steps, the crafts needed and the estimated hours.\n\nThe planner, a dedicated person in the maintenance team, builds job plans and reuses them: a pump seal swap done every year should not be prepared from scratch every year.',
-        'Without a plan a technician walks to the store, waits for a permit, finds the wrong part and walks back. That is where wrench time, the hands-on share of a shift, leaks away.\n\nDoc Palmer’s Maintenance Planning and Scheduling Handbook puts one planner per about 20 to 30 technicians, a rule of thumb that assumes many simple jobs. Pull the planner into today’s breakdowns and nobody prepares next week.',
-        'Scheduling decides when and who. Each week, start from the forecast hours per craft: the crew’s hours minus leave, training and meetings. Fill them with planned jobs in order of priority: the weekly schedule.\n\nPalmer argues for loading the full forecast hours. Break-in work, an urgent job that pushes into the schedule, will displace some jobs; that is expected, and those jobs roll to next week.',
-        'Schedule compliance is the share of scheduled hours, or jobs, actually done as scheduled. SMRP, the US maintenance professionals’ society, gives above 90% as a best-in-class target.\n\nPalmer disagrees for a fully loaded schedule: he expects most plants to land between about 40% and 90%, and reads a score above 90% as a sign the crew got too little work. So read the score next to the hours that were loaded.',
-        'Day to day, the supervisor turns the week into daily assignments, and urgent work enters through a short list of priority codes, such as “now”, “within 24 hours” and “this week”.\n\nThe failure modes: everything is priority 1, the planner spends the day chasing parts, a schedule is made and then ignored. A sharp question: what share of last week’s scheduled hours was done, and what broke in?',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Six technicians × 40 hours = 240 hours. Next week: leave 16 hours, training 8 hours, the daily meeting 2 hours per technician (12 hours). Forecast hours: 240 − 16 − 8 − 12 = 204 hours.\n\nThe planner loads 204 hours of planned jobs, most urgent first. During the week 38 hours of break-in work arrive, so some low-priority jobs roll over. On Friday, 160 of the 204 scheduled hours are done as scheduled.\n\nSchedule compliance: 160 / 204 = 78%. For a fully loaded week with that much break-in work, a reasonable result; the rolled-over jobs head next week’s schedule.',
-      },
     },
     {
       id: 'eng.maintenance.stores',
@@ -1400,32 +1542,86 @@ export default {
       pre: [
         {
           q: 'What is kitting in maintenance?',
-          options: ['Buying spare parts in complete sets from the OEM', 'Giving each technician his own box of tools', 'Packing the spares for a machine into one crate', 'Collecting a work order’s parts before the job'],
+          options: ['Buying spare parts in complete sets from the OEM', 'Giving a technician a personal box of tools', 'Packing the spares for a machine into one crate', 'Collecting a work order’s parts before the job'],
           answer: 'Collecting a work order’s parts before the job',
           why: 'The store picks the reserved parts into a labelled kit, so the technician starts with everything at hand.',
+        },
+      ],
+      parts: [
+        {
+          id: 'list',
+          title: 'A parts list per asset',
+          teach: [
+            'Which parts to stock, and how many, is a risk decision: stock what costs most when it is missing, and little of the rest. This lesson is the maintenance side: finding, issuing and trusting the parts.\n\nIt starts with a spare parts list per asset in the CMMS, also called the asset BOM (bill of materials): every spare that fits this machine, with its part number. Without one, the planner searches catalogues, and the same part ends up under three numbers.',
+          ],
+          why: ['A machine has many parts that look alike, so a part number is only reliable when it is linked to the asset. The list ends catalogue searches and stops the same part from being created under several numbers.'],
+          simpler: ['Think of a key rack with a labelled hook for every key. Without labels you try keys until one fits, and two copies end up with different names.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'kitting',
+          title: 'Kitting',
+          teach: [
+            'Kitting: for a planned job the planner reserves the parts, and the store picks them into a kit, a box or bag labelled with the work order, before the job starts. The kit waits at a fixed spot or goes to the machine.\n\nKitting takes the walk to the store and the search out of the job. Before a shutdown it is essential, because hundreds of jobs start on the same morning.',
+          ],
+          why: ['Fetching and searching happen before the real work but eat the technician’s time. Moving that work to the store before the job starts keeps hands on the machine, which matters most when many jobs start on the same morning.'],
+          simpler: ['Think of a flat-pack furniture box. Every screw and panel is together in the pack, so you build without hunting around the house for the missing parts.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'service',
+          title: 'Service level',
+          teach: [
+            'The service level of the store is the share of requests for stocked parts filled straight from the shelf. A miss means a waiting technician, a longer MTTR or a rush order. Many plants aim for the mid to high 90s for stocked items; that is a rule of thumb, set per criticality.\n\nCheap consumables such as cable ties and standard bolts often sit in free-issue bins at the point of use, without booking.',
+          ],
+          why: ['A part missing from the shelf costs waiting time, a longer repair or a rush order. The share of requests filled straight away measures how often that happens, and cheap items can skip booking to stay quick.'],
+          simpler: ['Think of a vending machine. What counts is the share of choices that come out straight away, and an empty slot sends the customer away or waiting for a refill.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'accuracy',
+          title: 'Inventory accuracy',
+          teach: [
+            'All of this needs inventory accuracy: the share of locations where the count on the shelf matches the system. If parts leave without booking, the system thinks they are there, the reorder never fires, and the shelf is empty on the night it matters.\n\nCycle counting checks a few locations every day instead of one big count a year, and fixes the causes of each mismatch.',
+          ],
+          why: ['The system orders from what it believes is on the shelf. When bookings are missed, that belief drifts from the truth, and counting a few locations each day finds the drift and its cause before it empties a shelf.'],
+          simpler: ['Think of a bank balance. If some payments are never entered in the app, the screen shows money that is not there, and the bill bounces on the day it matters.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'trust',
+          title: 'Trust in the store',
+          teach: [
+            'Experts argue about open stores (fast, based on trust) against closed stores (a storekeeper, accurate). Open stores only work with simple booking, such as scanning.\n\nA telling sign is squirrel stores: private stashes of parts in lockers and toolboxes. They show the store is not trusted. A sharp question: if this asset fails tonight, can the night shift find the right part, under the right number, in 15 minutes?',
+          ],
+          why: ['Private stashes appear when the store has been empty or slow, and they spoil the stock counts in turn. Trust returns when the right part is found fast under the right number, which the night shift question tests.'],
+          simpler: ['Think of a stationery cupboard that is often empty. People start keeping their own pens in their drawers, which shows they do not trust the cupboard and makes the real stock harder to count.'],
+          example: {
+            kind: 'faded',
+            text: 'A plant’s store received 1,200 requests for stocked parts last quarter; 1,104 were filled straight from the shelf. On the 300 planned jobs a month, technicians spend on average 25 minutes per job fetching parts. A kitting pilot is expected to cut that to 5 minutes per job.',
+            ask: 'What is the store’s service level, and how many technician hours a month would kitting free?',
+            reveal: 'Service level: 1,104 / 1,200 = 92%, below the mid-90s many plants aim for; check which parts missed and whether they are critical.\n\nKitting: (25 − 5) × 300 = 6,000 minutes = 100 hours a month, more than half a technician. Those hours only turn into wrench time if the planner kits the jobs a day ahead.',
+          },
+          ask: ['r3', 'c1'],
         },
       ],
       said: 'What a technician says: “The system says there are two seals. There aren’t. There never are.”',
       recall: [
         {
-          q: 'The store received 800 requests for stocked parts; 760 were filled straight from the shelf. What is the service level, in %?',
-          number: 95,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Requests filled straight from the shelf, divided by all requests for stocked parts.',
-          why: '760 / 800 = 95%.',
+          q: 'A technician on a breakdown asks the store for a stocked part and the shelf is empty. What does this miss most likely cause?',
+          options: ['A drop in the number of preventive jobs', 'A wait for the part, a longer repair time or a rush order', 'A higher stock count in the system', 'A cheaper price for the stocked part from the supplier'],
+          answer: 'A wait for the part, a longer repair time or a rush order',
+          why: 'A miss means a waiting technician, a longer MTTR or a rush order. The service level measures how often requests are filled straight from the shelf.',
         },
         {
-          q: 'In this week’s cycle counts, 200 locations were counted and 184 matched the system. What is the inventory accuracy, in %?',
-          number: 92,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Locations where the count matched, divided by locations counted.',
-          why: '184 / 200 = 92%.',
+          q: 'Parts leave the store without being booked out in the system. What happens to the reorder?',
+          options: ['The reorder fires too early and the shelf overflows', 'The system thinks the parts are still there, so no reorder is placed', 'The store manager receives a warning about the booking', 'Cycle counting becomes unnecessary'],
+          answer: 'The system thinks the parts are still there, so no reorder is placed',
+          why: 'The system orders from what it believes is on the shelf. Unbooked parts leave a gap between the system and the shelf, and the shelf runs empty when it matters.',
         },
         {
-          q: 'What does a spare parts list per asset in the CMMS give the planner?',
-          options: ['A lower price for each spare part', 'An automatic purchase order for every breakdown', 'Proof that the parts are on the shelf', 'The right part numbers for that machine'],
+          q: 'A planner prepares a job and checks the spare parts list of the asset in the CMMS. What does that list give the planner?',
+          options: ['A lower price on spare parts', 'An automatic order for the part after a breakdown', 'Proof that the parts are on the shelf', 'The right part numbers for that machine'],
           answer: 'The right part numbers for that machine',
           why: 'It links every fitting spare to the asset, so nobody searches catalogues or creates duplicate numbers.',
         },
@@ -1434,6 +1630,31 @@ export default {
           options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'The lockers in the workshop are too big'],
           answer: 'They don’t trust the store',
           why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate.',
+        },
+        {
+          q: 'For a planned job the planner reserves the parts and the store packs them in a labelled bag before the job starts. What does this take out of the job?',
+          options: ['The walk to the store and the search for parts', 'The permit and the safety steps of the job', 'The need to book the parts out of stock', 'The technician’s checks at the end of the job'],
+          answer: 'The walk to the store and the search for parts',
+          why: 'Kitting removes the walk to the store and the search from the job, so the technician starts with everything at hand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of kitting in order, from the planner to the technician.',
+          kind: 'order',
+          items: ['The planner reserves the parts', 'The store picks the parts into a kit with the work order on it', 'The kit waits at a fixed spot or goes to the machine', 'The technician starts the job'],
+          why: 'The planner reserves the parts, the store packs them into a labelled kit, the kit is made available, and then the job starts with everything at hand.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Spare parts list', 'The spares that fit one asset, with part numbers'],
+            ['Service level', 'The share of requests filled straight from the shelf'],
+            ['Inventory accuracy', 'The share of locations where the count matches the system'],
+            ['Cycle counting', 'Counting a few locations every day'],
+          ],
+          why: 'The parts list ties spares to an asset, the service level counts shelf fills, inventory accuracy compares shelf and system, and cycle counting checks a few locations daily.',
         },
       ],
       situation: {
@@ -1465,19 +1686,6 @@ export default {
           def: 'Counting a few storage locations every day instead of one full count a year.',
         },
       ],
-      teach: [
-        'Which parts to stock, and how many, is a risk decision; the module Reliability and asset strategy covers insurance spares, reorder points and dead stock. This lesson is the maintenance side: finding, issuing and trusting the parts.\n\nIt starts with a spare parts list per asset in the CMMS, also called the asset BOM (bill of materials): every spare that fits this machine, with its part number. Without one, the planner searches catalogues, and the same part ends up under three numbers.',
-        'Kitting: for a planned job the planner reserves the parts, and the store picks them into a kit, a box or bag labelled with the work order, before the job starts. The kit waits at a fixed spot or goes to the machine.\n\nKitting takes the walk to the store and the search out of the job. Before a shutdown it is essential, because hundreds of jobs start on the same morning.',
-        'The service level of the store is the share of requests for stocked parts filled straight from the shelf. A miss means a waiting technician, a longer MTTR or a rush order. Many plants aim for the mid to high 90s for stocked items; that is a rule of thumb, set per criticality.\n\nCheap consumables such as cable ties and standard bolts often sit in free-issue bins at the point of use, without booking.',
-        'All of this needs inventory accuracy: the share of locations where the count on the shelf matches the system. If parts leave without booking, the system thinks they are there, the reorder never fires, and the shelf is empty on the night it matters.\n\nCycle counting checks a few locations every day instead of one big count a year, and fixes the causes of each mismatch.',
-        'Experts argue about open stores (fast, based on trust) against closed stores (a storekeeper, accurate). Open stores only work with simple booking, such as scanning.\n\nA telling sign is squirrel stores: private stashes of parts in lockers and toolboxes. They show the store is not trusted. A sharp question: if this asset fails tonight, can the night shift find the right part, under the right number, in 15 minutes?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A plant’s store received 1,200 requests for stocked parts last quarter; 1,104 were filled straight from the shelf. On the 300 planned jobs a month, technicians spend on average 25 minutes per job fetching parts. A kitting pilot is expected to cut that to 5 minutes per job.',
-        ask: 'What is the store’s service level, and how many technician hours a month would kitting free?',
-        reveal: 'Service level: 1,104 / 1,200 = 92%, below the mid-90s many plants aim for; check which parts missed and whether they are critical.\n\nKitting: (25 − 5) × 300 = 6,000 minutes = 100 hours a month, more than half a technician. Those hours only turn into wrench time if the planner kits the jobs a day ahead.',
-      },
     },
     {
       id: 'eng.maintenance.shutdown',
@@ -1491,35 +1699,120 @@ export default {
           why: 'Long-lead parts, contractors and the detailed schedule all need a stable job list; late jobs go through a change procedure.',
         },
       ],
+      parts: [
+        {
+          id: 'scope',
+          title: 'What a shutdown is',
+          teach: [
+            'A shutdown, also called a turnaround or outage, stops a line or a whole plant for days or weeks to do work that cannot be done while running: internal inspections, big overhauls, statutory inspections and project tie-ins.\n\nIt runs in phases: collect and challenge the scope, plan, prepare, execute, start up, and close out with lessons learned. The cost is lost output plus labour, contractors and parts, so every hour counts.',
+          ],
+          why: ['Output is lost while a line stands still, so work that can only be done in a stop is gathered into one planned window. Phases force the job list to be challenged and prepared before the line stops.'],
+          simpler: ['Think of a shop closed for refurbishment. Every day shut costs the takings and the builders’ wages, so the work is planned to the hour.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'freeze',
+          title: 'The scope freeze',
+          teach: [
+            'Every job on the list is challenged: must it be done during the stop, or can it be done running? Then comes the scope freeze, a fixed date after which the list is closed and late jobs need a change procedure with sign-off.\n\nScope growth is the work added after the freeze. AP-Networks, a benchmarking firm, keeps a database of over 1,350 turnarounds, mostly in process industry; summaries of it quote scope growth from freeze to execution of 19% on average and 7% for the best quarter.',
+          ],
+          why: ['Parts with long delivery times, contractors and permits are arranged against a job list. If that list keeps changing, the arrangements no longer match the work, so late jobs need a sign-off.'],
+          simpler: ['Think of the guest list of a wedding that closes on a set date. The food and chairs are ordered against that list, and a guest added later means scrambling.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'growth',
+          title: 'Discovery and critical path',
+          teach: [
+            'Two kinds of growth. Emergent work: equipment that breaks between the freeze and the stop. Discovery work: what you only find once equipment is opened, such as a cracked shaft. You cannot freeze discovery away, so you plan a contingency for it.\n\nThe duration follows the critical path: the longest chain of dependent work, which sets the end date. A delay on a critical path job delays the restart; elsewhere it may not.',
+          ],
+          why: ['Some growth cannot be frozen away: emergent work breaks beforehand and discovery work hides until equipment is opened. A contingency covers it, and the longest chain of dependent jobs sets the end date.'],
+          simpler: ['Think of a garage opening up an engine for a service. Some faults only show once the engine is open, so the quote leaves room for surprises.'],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'execution',
+          title: 'Execution and start-up',
+          teach: [
+            'Execution is dense: shifts around the clock, many contractors, many permits and lockouts (isolating the energy sources before work). Daily progress meetings track critical path jobs.\n\nStart-up is a risk of its own: after so much opening and refitting, infant mortality shows up as leaks and misalignment. A punch list, the open points still to finish or check, is walked before the restart.',
+          ],
+          why: ['Many crews, permits and isolations run at the same time, so daily tracking of critical path jobs keeps delays visible. Opening and refitting also brings faults of its own, which a punch list catches before full load.'],
+          simpler: ['Think of the opening night of a play after the set was rebuilt. A large crew works around the clock, and before the doors open someone walks through with a list of what is still to be checked.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'failures',
+          title: 'Why shutdowns go wrong',
+          teach: [
+            'Experts argue about frequency: fewer, longer stops against more, shorter ones. Inspection based on risk can stretch intervals, but stretching them blindly moves failures into production time.\n\nThe usual failure modes: late materials, scope growth through the back door, contractors waiting for permits, and a rough start-up. A sharp question: what was frozen when, and what was added after?',
+          ],
+          why: ['Each failure mode weakens the link between plan and result: late materials and late jobs break the preparation, and a stretched interval hides risk. Asking what was frozen when, and what came later, shows which link broke.'],
+          simpler: ['Think of a school trip where more and more activities are added after the programme was fixed. The bus times and the tickets no longer fit, and nobody can say which change caused the delay.'],
+          example: {
+            kind: 'faded',
+            text: 'A five-day line shutdown has a frozen scope of 2,400 job hours and a contingency for discovery work of 10% (240 hours). After the freeze, 300 hours of jobs are added: some breakdowns before the stop, some “while we’re at it” requests. During the stop, opened equipment shows 240 hours of discovery work.',
+            ask: 'What is the total scope growth, how does it compare with the AP-Networks figures, and which part should not have happened?',
+            reveal: 'Growth: (300 + 240) / 2,400 = 22.5%, above the 19% average and far above the best quarter’s 7%.\n\nThe 240 discovery hours exactly used the 10% contingency; that is what it was for. The 300 added hours are the problem: the real breakdowns were unavoidable, but the “while we’re at it” jobs should have gone through the change procedure. Lesson: report growth by source.',
+          },
+          ask: ['r5', 'c1'],
+        },
+      ],
       said: 'What a shutdown manager says: “The freeze was in March. By the stop we had two hundred jobs nobody had planned parts for.”',
       recall: [
         {
-          q: 'A shutdown’s frozen scope is 1,800 job hours; 270 hours were added after the freeze. What is the scope growth, in %?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Hours added after the freeze divided by the frozen hours.',
-          why: '270 / 1,800 = 15%.',
+          q: 'At a plant, “while we’re at it” jobs keep arriving after the scope freeze. What should happen to them?',
+          options: ['They are added to the list by the contractor on site', 'They go through a change procedure with sign-off', 'The jobs are done first, because production asked for them', 'The jobs are dropped without telling the requester'],
+          answer: 'They go through a change procedure with sign-off',
+          why: 'After the freeze the list is closed, so late jobs need a change procedure with sign-off. Otherwise parts, permits and contractors no longer match the work.',
         },
         {
-          q: 'In a shutdown, jobs A (12 h), B (20 h) and C (8 h) must happen one after another. A separate chain, D (16 h) then E (18 h), can run at the same time. How many hours does the shutdown take at least?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'hours',
-          hint: 'Add up each chain of jobs that must follow one another; the longest chain sets the duration.',
-          why: 'A + B + C = 12 + 20 + 8 = 40 hours; D + E = 34 hours. The longer chain, 40 hours, is the critical path.',
+          q: 'Two chains of jobs run at the same time during a shutdown, and one chain takes longer. Which chain sets the shutdown’s end date?',
+          options: ['The chain with the most contractors', 'The chain that was planned last', 'The shorter chain, since it must finish at the same moment', 'The longer chain, the critical path'],
+          answer: 'The longer chain, the critical path',
+          why: 'The longest chain of dependent work is the critical path. A delay there delays the restart, while the shorter chain has room to slip.',
         },
         {
-          q: 'What is discovery work in a shutdown?',
-          options: ['Jobs that production asks for after the freeze', 'Work on equipment that broke just before the stop', 'Work you only find once equipment is opened', 'Inspections that the law requires every year'],
-          answer: 'Work you only find once equipment is opened',
-          why: 'It cannot be known in advance, so it is covered by a contingency rather than by the freeze.',
+          q: 'A cracked shaft is found only once the equipment is opened during the stop. What kind of work is this?',
+          options: ['Scope growth from requests after the freeze', 'Emergent work on equipment that broke before the stop', 'Discovery work, covered by a contingency', 'A statutory inspection on a fixed cycle'],
+          answer: 'Discovery work, covered by a contingency',
+          why: 'Discovery work cannot be known in advance, so it is covered by a contingency rather than by the freeze.',
         },
         {
           q: 'In the first days after a big shutdown the line has several leaks and two bearing failures. What is the most likely cause?',
           options: ['The equipment was simply worn out before the stop', 'Production is running the line too fast after the stop', 'The shutdown was planned too long in advance', 'Faults brought in while refitting during the shutdown'],
           answer: 'Faults brought in while refitting during the shutdown',
           why: 'Heavy intervention brings maintenance-induced failure; a punch list and a staged start-up catch part of it.',
+        },
+        {
+          q: 'A plant manager asks what makes an hour of a shutdown so expensive. What is the best answer?',
+          options: ['The licence fee of the shutdown planning software', 'Lost output plus labour, contractors and parts', 'The extra signage needed during the shutdown', 'The yearly training of the shutdown planner'],
+          answer: 'Lost output plus labour, contractors and parts',
+          why: 'Output is lost while the line stands still, and labour, contractors and parts are paid at the same time, so every hour counts.',
+        },
+        {
+          q: 'A plant stretches its inspection intervals to cut the number of stops, without checking the risk. What is the likely effect?',
+          options: ['Start-up leaks and misalignment disappear', 'The critical path becomes shorter', 'Failures move out of the stop and into production time', 'The scope freeze can be dropped'],
+          answer: 'Failures move out of the stop and into production time',
+          why: 'Stretching intervals blindly moves failures from the planned stop into production time, where they cost more.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these phases of a shutdown in order.',
+          kind: 'order',
+          items: ['Collect and challenge the scope', 'Plan', 'Prepare', 'Execute', 'Start up'],
+          why: 'A shutdown runs from collecting and challenging the scope, through planning and preparing, to execution and start-up, and ends with lessons learned.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Scope freeze', 'The date after which the job list is closed'],
+            ['Scope growth', 'Work added after the freeze'],
+            ['Discovery work', 'Work found only once equipment is opened'],
+            ['Critical path', 'The longest chain of dependent work'],
+          ],
+          why: 'The freeze closes the list, growth is what is added after it, discovery work shows up when equipment is opened, and the critical path sets the end date.',
         },
       ],
       situation: {
@@ -1551,19 +1844,6 @@ export default {
           def: 'The open points still to finish or check before a restart.',
         },
       ],
-      teach: [
-        'A shutdown, also called a turnaround or outage, stops a line or a whole plant for days or weeks to do work that cannot be done while running: internal inspections, big overhauls, statutory inspections and project tie-ins.\n\nIt runs in phases: collect and challenge the scope, plan, prepare, execute, start up, and close out with lessons learned. The cost is lost output plus labour, contractors and parts, so every hour counts.',
-        'Every job on the list is challenged: must it be done during the stop, or can it be done running? Then comes the scope freeze, a fixed date after which the list is closed and late jobs need a change procedure with sign-off.\n\nScope growth is the work added after the freeze. AP-Networks, a benchmarking firm, keeps a database of over 1,350 turnarounds, mostly in process industry; summaries of it quote scope growth from freeze to execution of 19% on average and 7% for the best quarter.',
-        'Two kinds of growth. Emergent work: equipment that breaks between the freeze and the stop. Discovery work: what you only find once equipment is opened, such as a cracked shaft. You cannot freeze discovery away, so you plan a contingency for it.\n\nThe duration follows the critical path: the longest chain of dependent work, which sets the end date. A delay on a critical path job delays the restart; elsewhere it may not.',
-        'Execution is dense: shifts around the clock, many contractors, many permits and lockouts (isolating energy before work; see the module Safety on the floor and in the substation). Daily progress meetings track critical path jobs.\n\nStart-up is a risk of its own: after so much opening and refitting, infant mortality shows up as leaks and misalignment. A punch list, the open points still to finish or check, is walked before the restart.',
-        'Experts argue about frequency: fewer, longer stops against more, shorter ones. Inspection based on risk can stretch intervals, but stretching them blindly moves failures into production time.\n\nThe usual failure modes: late materials, scope growth through the back door, contractors waiting for permits, and a rough start-up. A sharp question: what was frozen when, and what was added after?',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A five-day line shutdown has a frozen scope of 2,400 job hours and a contingency for discovery work of 10% (240 hours). After the freeze, 300 hours of jobs are added: some breakdowns before the stop, some “while we’re at it” requests. During the stop, opened equipment shows 240 hours of discovery work.',
-        ask: 'What is the total scope growth, how does it compare with the AP-Networks figures, and which part should not have happened?',
-        reveal: 'Growth: (300 + 240) / 2,400 = 22.5%, above the 19% average and far above the best quarter’s 7%.\n\nThe 240 discovery hours exactly used the 10% contingency; that is what it was for. The 300 added hours are the problem: the real breakdowns were unavoidable, but the “while we’re at it” jobs should have gone through the change procedure. Lesson: report growth by source.',
-      },
     },
     // Topic: Measuring maintenance
     {
