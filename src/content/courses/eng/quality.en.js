@@ -1765,7 +1765,7 @@ export default {
           q: "A line has 200 rejected parts this month, spread over ten defect types. Where do you start?",
           options: [
             "With the defect type that happened most recently",
-            "With all ten at once, so it’s done quickly",
+            "At the ten defect types at once, so it’s done quickly",
             "With the defect type that is easiest to fix",
             "With the few defect types causing most rejects",
           ],
@@ -1773,54 +1773,170 @@ export default {
           why: "Usually a few defect types cause most of the rejects. That is where your time pays off most; a Pareto chart shows which ones they are.",
         },
       ],
-      teach: [
-        "Kaoru Ishikawa, a Japanese quality pioneer, named seven simple tools that he said could solve most quality problems. Three of them you use almost every week: the check sheet, the histogram and the Pareto chart.\n\nThe check sheet is the simplest: a form next to the machine on which the operator makes a tally mark for each defect he sees, and when. It only works if the defect types are clearly named in advance, otherwise everyone writes something different.",
-        "The histogram is a bar chart of how often each value occurs: the measured sizes in classes of, say, 0.005 mm, with a bar per class. It shows the shape of the spread at a glance: one neat bell, skewed, or two humps.\n\nDraw the spec limits in. Does the hump sit in the middle with room on both sides, or does it rub against a limit?",
-        "The Pareto chart puts the defect types in order from large to small, with a line for the cumulative percentage. Often a small number of causes gives most of the problems: the well-known 80/20 rule, which quality guru Joseph Juran named after economist Vilfredo Pareto.\n\nNote: 80/20 is a pattern, not a law; it can be 60/40. And count by cost if you can: lots of small scratches sometimes cost less than one customer complaint.",
-        "The run chart plots a measurement over time, with the median as the centre line: the middle value, with as many points above as below. It is the forerunner of the control chart, one of Ishikawa’s seven, but without control limits.\n\nCommonly used rules, among others from the American IHI (Institute for Healthcare Improvement): 6 or more points in a row on one side of the median is a shift; 5 or more in a row going up or down is a trend. Other sources use slightly different counts.",
-        "Why time has to be in it: a monthly average hides everything. A reject rate of about 3% a month can be 3% every day, or 1% on 27 days and 20% on three days. Those are two very different problems: the first lives in the system, the second in an event.\n\nSharp question for every monthly figure: “Can I see this by day, or by shift?”",
+      parts: [
+        {
+          id: "tally",
+          title: "Check sheet",
+          teach: [
+            "Kaoru Ishikawa, a Japanese quality pioneer, named seven simple tools that he said could solve most quality problems. Three of them you use almost every week: the check sheet, the histogram and the Pareto chart.\n\nThe check sheet is the simplest: a form next to the machine on which the operator makes a tally mark for each defect he sees, and when. It only works if the defect types are clearly named in advance, otherwise everyone writes something different.",
+          ],
+          why: [
+            "What you do not count you do not see. A check sheet captures the defects the moment they occur, with fixed names, so the tally marks of different people can be added up.",
+          ],
+          simpler: [
+            "Think of the shopping list on the fridge where you keep track with tally marks of what has run out. It only works if the words mean the same: if a person writes milk and the next writes dairy, you cannot add anything up.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "histogram",
+          title: "Histogram",
+          teach: [
+            "The histogram is a bar chart of how often each value occurs: the measured sizes in classes of, say, 0.005 mm, with a bar per class. It shows the shape of the spread at a glance: one neat bell, skewed, or two humps.\n\nDraw the spec limits in. Does the hump sit in the middle with room on both sides, or does it rub against a limit?",
+          ],
+          why: [
+            "An average squeezes all readings into a number and hides the shape. A histogram shows where the readings pile up, and so whether they sit together, lean to one side or fall apart in two groups.",
+          ],
+          simpler: [
+            "Think of the jar of small change that you sort into piles per coin type. The height of the piles shows at once where most coins are and whether there are separate heaps.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pareto",
+          title: "Pareto chart",
+          teach: [
+            "The Pareto chart puts the defect types in order from large to small, with a line for the cumulative percentage. Often a small number of causes gives most of the problems: the well-known 80/20 rule, which quality guru Joseph Juran named after economist Vilfredo Pareto.\n\nNote: 80/20 is a pattern, not a law; it can be 60/40. And count by cost if you can: lots of small scratches sometimes cost less than one customer complaint.",
+          ],
+          why: [
+            "Problems are seldom spread evenly: few causes usually cause most of the damage. By ranking from large to small you point your limited time at what pays off most.",
+          ],
+          simpler: [
+            "Think of the clear-out day in the garage. If nearly all the clutter comes from few boxes, you clear those boxes out and not each nail on its own. Ranking shows where the most gain is.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "runchart",
+          title: "Run chart",
+          teach: [
+            "The run chart plots a measurement over time, with the median as the centre line: the middle value, with as many points above as below. It is the forerunner of the control chart, one of Ishikawa’s seven, but without control limits.\n\nCommonly used rules, among others from the American IHI (Institute for Healthcare Improvement): 6 or more points in a row on one side of the median is a shift; 5 or more in a row going up or down is a trend. Other sources use slightly different counts.",
+          ],
+          why: [
+            "Once readings are in time order you see patterns that vanish in a pile of numbers. The median as centre line makes runs on one side visible, without having to work out limits.",
+          ],
+          simpler: [
+            "Think of the step counter on the phone that shows your steps every day. The line through the days shows whether you slowly walk less, or whether there is a jump after the move.",
+          ],
+          ask: ["r3", "r4"],
+        },
+        {
+          id: "month",
+          title: "Why time must be in it",
+          teach: [
+            "Why time has to be in it: a monthly average hides everything. A reject rate of about 3% a month can be 3% every day, or 1% on 27 days and 20% on three days. Those are two very different problems: the first lives in the system, the second in an event.\n\nSharp question for every monthly figure: “Can I see this by day, or by shift?”",
+          ],
+          why: [
+            "An average over the month mixes calm and restless days into one figure. The same 3% can be a system problem or an event, and those call for a different approach.",
+          ],
+          simpler: [
+            "Think of the average monthly temperature of the swimming pool. It can be lukewarm because the water was lukewarm every day, or because it was mostly cold and hot on some days. The average hides which explanation is true.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "stamping",
+          title: "Example: the stamping company",
+          example: {
+            kind: "worked",
+            text: "At a stamping company (a company that punches sheet-metal parts), the operator tallies the rejects for a week: burr (a sharp edge) 62, dimension out of spec 25, scratch 14, wrong material 6, other 13. Total 120.\n\nIn the Pareto chart burr is 52% of all rejects, burr and dimension together 73%. That is where the team starts. The run chart of burr per day: Monday to Wednesday 7, 8 and 8, Thursday 18, Friday 21. On Wednesday evening the punch (the cutting tool in the press) was not sharpened, although the plan said it should be. Not a machine problem, but a maintenance agreement.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "At a stamping company (a company that punches sheet-metal parts), the operator tallies the rejects for a week: burr (a sharp edge) 62, dimension out of spec 25, scratch 14, wrong material 6, other 13. Total 120.\n\nIn the Pareto chart burr is 62 / 120 = 52%, burr and dimension together 87 / 120 = 73%. That is where the team starts. The run chart of burr per day: Monday to Wednesday 7, 8 and 8, Thursday 18, Friday 21. On Wednesday evening the punch (the cutting tool in the press) was not sharpened, although the plan said it should be. Not a machine problem, but a maintenance agreement.",
-      },
       said: "What engineers say: “First tally, then a Pareto. Burr is half of everything, and it peaks at the end of the week: when does that punch get sharpened?”",
       recall: [
         {
-          q: "A check sheet counts 80 defects: scratch 36, dent 20, dimension 12, other 12. What percentage of all defects are scratches and dents together?",
-          number: 70,
-          tolerance: 0.5,
-          unit: "%",
-          hint: "Add the two largest defect types and divide by the total number of defects.",
-          why: "(36 + 20) / 80 = 56 / 80 = 0.70, so 70%: two defect types give most of it.",
-        },
-        {
-          q: "Five days of rejects, in pieces: 4, 9, 2, 7 and 5. What is the median?",
-          options: ["5.4", "7", "5", "9"],
-          answer: "5",
-          why: "In order: 2, 4, 5, 7, 9; the middle one is 5. The mean is 5.4, which is something else.",
-        },
-        {
-          q: "A run chart shows 7 points in a row above the median. What does that say by the common rules?",
+          q: "An operator tallies the rejects at the machine with tally marks. What belongs on the check sheet besides the defect type?",
           options: [
-            "The process has probably shifted",
-            "Nothing, because there are no control limits",
+            "When the defect occurred",
+            "What the defect has cost",
+            "How the defect is best solved",
+            "Who caused the defect",
+          ],
+          answer: "When the defect occurred",
+          why: "The check sheet counts which defect and when. The time makes a run chart possible later.",
+        },
+        {
+          q: "What does a histogram show that an average does not?",
+          options: [
+            "The order of the readings in time",
+            "The shape of the spread, such as two humps",
+            "Which operator made the part",
+            "The cause of the rejects",
+          ],
+          answer: "The shape of the spread, such as two humps",
+          why: "A histogram shows the distribution. You do not see the order in time: for that you need a run chart.",
+        },
+        {
+          q: "Put these defect types in the order of a Pareto chart, from large to small.",
+          kind: "order",
+          items: ["Scratch (36)", "Dent (20)", "Size out of spec (12)", "Wrong label (7)"],
+          why: "The Pareto chart puts the defect types from large to small.",
+        },
+        {
+          q: "A run chart shows 7 points in a row above the median. What does that say according to the usual rules?",
+          options: [
             "The median was calculated wrongly",
-            "The process is capable",
+            "The points in a row are just chance",
+            "That says nothing, since there are no control limits on it",
+            "The process has probably shifted",
           ],
           answer: "The process has probably shifted",
           why: "6 or more points on one side of the median is unlikely by chance; it points to a shift.",
         },
         {
-          q: "What does a histogram show that an average doesn’t?",
+          q: "Five days of rejects in pieces: 4, 9, 2, 7 and 5. What is the median?",
+          options: ["5.4", "7", "5", "9"],
+          answer: "5",
+          why: "In order: 2, 4, 5, 7, 9; the middle one is 5. The average is 5.4, and that is something else.",
+        },
+        {
+          q: "A monthly report shows 3% rejects for the whole plant. What is the best response?",
+          kind: "best",
           options: [
-            "The order of the measurements over time",
-            "The shape of the spread, such as two humps",
-            "Which operator made each part",
-            "The cause of the rejects",
+            "Ask for the figures per day or per shift",
+            "Ask everyone to pay more attention",
+            "Compare the rejects in the next report with the month before",
+            "Tighten the target for the whole plant",
           ],
-          answer: "The shape of the spread, such as two humps",
-          why: "A histogram shows the distribution. It does not show the order over time: for that you need a run chart.",
+          answer: "Ask for the figures per day or per shift",
+          close: "Compare the rejects in the next report with the month before",
+          why: "A monthly average hides whether it is in the system or in an event. Per day or shift you see that.",
+        },
+        {
+          q: "The rejects per day stay low for days and jump up halfway through the week and stay there. Where do you look for the cause?",
+          options: [
+            "In an event around that jump, such as missed maintenance",
+            "In the system, since the average is fine",
+            "In the check sheet, which was filled in wrongly",
+            "In the median, which was calculated wrongly",
+          ],
+          answer: "In an event around that jump, such as missed maintenance",
+          why: "A jump at a certain moment points to an event, not to the usual noise of the system.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each tool to what it shows.",
+          kind: "match",
+          pairs: [
+            ["Check sheet", "Which defect occurs when"],
+            ["Histogram", "The shape of the spread"],
+            ["Pareto chart", "Which defect types matter most"],
+            ["Run chart", "How a measurement behaves over time"],
+          ],
+          why: "Each tool answers its own question: what and when, which shape, where the most gain is and what happens over time.",
         },
       ],
       situation: {
@@ -1866,7 +1982,7 @@ export default {
         {
           q: "An X-bar chart plots the average of a few parts measured every hour, with two control limits. Where do those control limits come from?",
           options: [
-            "The tolerance on the drawing",
+            "The control limits of another chart",
             "The customer’s requirements",
             "The machine manual",
             "The process’s own measured data",
@@ -1875,58 +1991,185 @@ export default {
           why: "Control limits are ±3σ of what the process itself does: the voice of the process, not of the customer.",
         },
       ],
-      teach: [
-        "SPC (statistical process control) means watching a process with simple statistics while it runs, so you see a change before it makes bad parts. Its main tool is the control chart: a measurement plotted over time, with a centre line and two control limits.\n\nWalter Shewhart invented it at Bell Labs in the 1920s. It still hangs on boards next to machines today.",
-        "The classic is the X-bar/R chart. Every hour you measure a subgroup, a small sample of say 5 parts made one after another, and plot their average (X-bar) and their range (R, largest minus smallest). X-bar shows whether the centre moves; R shows whether the spread changes.\n\nThe control limits sit at ±3σ of what is plotted: for X-bar, ±3σ of the averages, calculated from the process’s own data.",
-        "Control limits are not spec limits. Spec limits are what the customer needs; control limits are what the process normally does.\n\nA point can be in control but out of spec (the process isn’t capable), or out of control but still in spec (something changed: act before it becomes scrap). Spec limits don’t belong on an X-bar chart, because averages spread less than single parts.",
-        "The rules that signal a special cause: one point outside a control limit; a run of 7 points in a row on one side of the centre line (some plants use 8 or 9); 6 or more points in a row steadily rising or falling; 2 out of 3 points beyond 2σ on the same side. Any of these means stop and look.\n\nThe trade-off: more rules catch more changes, but also give more false alarms.",
-        "The weak spot in most plants: the charts are filled in, but nobody reacts. Every chart needs a reaction plan: what the operator does when a rule fires, who to call, and what happens to the parts made since the last good check.\n\nA chart without reaction is wallpaper. Sharp question at the board: “When did this chart last make someone stop the machine?”",
+      parts: [
+        {
+          id: "chart",
+          title: "The control chart",
+          teach: [
+            "SPC (statistical process control) means watching a process with simple statistics while it runs, so you see a change before it makes bad parts. Its main tool is the control chart: a measurement plotted over time, with a centre line and two control limits.\n\nWalter Shewhart invented it at Bell Labs in the 1920s. It still hangs on boards next to machines today.",
+          ],
+          why: [
+            "Whoever follows a process while it runs sees a change coming before there is scrap. A centre line and limits turn a series of readings into a picture where you see at once what is normal and what is not.",
+          ],
+          simpler: [
+            "Think of the heart-rate monitor on the watch that follows your run. The line through time and the usual band show that your heart rate is changing before you are out of breath. That way you step in before it goes wrong.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "xbar",
+          title: "X-bar/R chart",
+          teach: [
+            "The classic is the X-bar/R chart. Every hour you measure a subgroup, a small sample of say 5 parts made one after another, and plot their average (X-bar) and their range (R, largest minus smallest). X-bar shows whether the centre moves; R shows whether the spread changes.\n\nThe control limits sit at ±3σ of what is plotted: for X-bar, ±3σ of the averages, calculated from the process’s own data.",
+          ],
+          why: [
+            "The average of a subgroup shows whether the centre moves, the range whether the spread changes. Two charts side by side therefore catch two kinds of change.",
+          ],
+          simpler: [
+            "Think of the section speed check along the motorway. The average speed of the cars that passed says whether the traffic is moving up, the difference between fastest and slowest whether it drives calmly or erratically.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "limits",
+          title: "Control limits and spec limits",
+          teach: [
+            "Control limits are not spec limits. Spec limits are what the customer needs; control limits are what the process normally does.\n\nA point can be in control but out of spec (the process isn’t capable), or out of control but still in spec (something changed: act before it becomes scrap). Spec limits don’t belong on an X-bar chart, because averages spread less than single parts.",
+          ],
+          why: [
+            "Spec limits come from the need of the customer, control limits from the behaviour of the process. So a point can lie inside the control limits and still outside spec, and the other way round.",
+          ],
+          simpler: [
+            "Think of the fridge. The requirement for shelf life is on the packaging, but what the fridge normally does you only see if you keep track of the temperature. The requirement and the usual behaviour need not coincide.",
+          ],
+          ask: ["r1", "r3"],
+        },
+        {
+          id: "rules",
+          title: "Rules for a signal",
+          teach: [
+            "The rules that signal a special cause: one point outside a control limit; a run of 7 points in a row on one side of the centre line (some plants use 8 or 9); 6 or more points in a row steadily rising or falling; 2 out of 3 points beyond 2σ on the same side. Any of these means stop and look.\n\nThe trade-off: more rules catch more changes, but also give more false alarms.",
+          ],
+          why: [
+            "By chance points do not make long runs on one side or in the same direction. Such a run therefore points to a cause, even if no point falls outside the limits.",
+          ],
+          simpler: [
+            "Think of the flowers in the vase. No day stands out, but if they droop further day after day, you know the water is running out. Runs tell more than single points.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "reaction",
+          title: "The reaction plan",
+          teach: [
+            "The weak spot in most plants: the charts are filled in, but nobody reacts. Every chart needs a reaction plan: what the operator does when a rule fires, who to call, and what happens to the parts made since the last good check.\n\nA chart without reaction is wallpaper. Sharp question at the board: “When did this chart last make someone stop the machine?”",
+          ],
+          why: [
+            "A signal only yields something if someone knows what to do. Without an agreement about action and about the parts since the good check, the chart stays a filling-in ritual.",
+          ],
+          simpler: [
+            "Think of the smoke detector that beeps. Without an agreement about what you then do, the device hangs on the ceiling for nothing. Only with a plan for the alarm does the detector do its job.",
+          ],
+          ask: ["r5", "c0"],
+        },
+        {
+          id: "shafts",
+          title: "Example: the shafts",
+          example: {
+            kind: "worked",
+            text: "Shafts Ø20 ±0.05, subgroups of 5 every hour. Grand mean (average of all subgroup averages) 20.000, average range 0.020. For n = 5 the table constant A2 is 0.577, so the limits are 20.000 ± 0.577 × 0.020: 19.9885 to 20.0115.\n\nFrom 10:00 to 16:00 the averages are 20.002, 20.004, 20.005, 20.006, 20.008, 20.009, 20.011. All inside the limits, all far inside spec, but seven rising in a row: a trend.\n\nTool wear. The operator changes the insert (the replaceable cutting tip) at 16:10, before a single part is out of spec.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Shafts Ø20 ±0.05, subgroups of 5 every hour. Grand mean (average of all subgroup averages) 20.000, average range 0.020. For n = 5 the table constant A2 is 0.577, so the limits are 20.000 ± 0.577 × 0.020: 19.9885 to 20.0115.\n\nFrom 10:00 to 16:00 the averages are 20.002, 20.004, 20.005, 20.006, 20.008, 20.009, 20.011. All inside the limits, all far inside spec, but seven rising in a row: a trend.\n\nTool wear. The operator changes the insert (the replaceable cutting tip) at 16:10, before a single part is out of spec.",
-      },
       said: "What engineers say: “It’s still in spec, but that’s seven up in a row. That’s the insert going, change it now and we never make a bad part.”",
       recall: [
         {
-          q: "X-bar/R chart, subgroups of 5 parts (A2 = 0.577). Grand mean 50.00 mm, average range 0.10 mm. What is the upper control limit, in mm?",
-          number: 50.058,
-          tolerance: 0.002,
-          unit: "mm",
-          why: "UCL = grand mean + A2 × average range = 50.00 + 0.577 × 0.10 = 50.0577.",
+          q: "Why do you monitor a process with a control chart instead of inspecting the parts afterwards?",
+          options: [
+            "You see a change before it makes bad parts",
+            "Inspecting afterwards is forbidden by law",
+            "The chart replaces the tolerance on the drawing",
+            "A chart makes the operator redundant",
+          ],
+          answer: "You see a change before it makes bad parts",
+          why: "SPC follows the process while it runs, so you step in before scrap arises.",
         },
         {
           q: "A point falls outside the control limit, but the part is still within spec. What do you do?",
           options: [
-            "Nothing, the part is good",
+            "Nothing, the part is good enough",
             "Look for the special cause now",
             "Widen the control limits",
-            "Scrap the whole batch",
+            "Reject the parts from that subgroup",
           ],
           answer: "Look for the special cause now",
-          why: "Something changed in the process; finding it before parts go out of spec is the whole point.",
+          why: "Something has changed in the process; finding it before parts go out of spec is exactly the point.",
         },
         {
-          q: "Nine points in a row sit above the centre line, all inside the control limits. What does that signal?",
+          q: "Nine points in a row lie above the centre line, inside the control limits. What does that mean?",
           options: [
-            "Nothing, they are all inside the limits",
-            "The chart is drawn wrong",
-            "The process is very capable",
-            "The process mean has shifted",
+            "The chart is drawn wrongly",
+            "That is just noise inside the limits",
+            "The process is capable",
+            "The process average has shifted",
           ],
-          answer: "The process mean has shifted",
-          why: "A long run on one side is very unlikely by chance; it signals a shift.",
+          answer: "The process average has shifted",
+          why: "A long run on one side is unlikely by chance; it points to a shift.",
         },
         {
-          q: "Why don’t spec limits belong on an X-bar chart?",
+          q: "Why do spec limits not belong on an X-bar chart?",
           options: [
-            "Averages of 5 parts spread less than single parts",
-            "Customers don’t allow it",
-            "They are always the same as control limits",
+            "Averages of subgroups spread less than single parts",
+            "Customers do not allow it",
+            "They lie in the same place as the control limits",
             "Spec limits are confidential",
           ],
-          answer: "Averages of 5 parts spread less than single parts",
-          why: "An average can look fine while single parts in the subgroup are out of spec.",
+          answer: "Averages of subgroups spread less than single parts",
+          why: "An average can look fine while single parts from the subgroup are out of spec.",
+        },
+        {
+          q: "Every hour parts are measured straight after one another. Which two figures do you plot per subgroup on an X-bar/R chart?",
+          options: [
+            "The average and the range",
+            "The highest and the lowest subgroup",
+            "The average and the tolerance",
+            "The number of parts and the percentage defective",
+          ],
+          answer: "The average and the range",
+          why: "X-bar is the average of the subgroup, R the range: largest minus smallest.",
+        },
+        {
+          q: "What belongs in a reaction plan for a control chart? Select all that apply.",
+          kind: "all",
+          options: [
+            "Who the operator calls when a rule fires",
+            "The name of the supplier of the chart",
+            "What the operator does when a rule fires",
+            "Which picture hangs on the board",
+            "What happens to parts since the good check",
+          ],
+          answers: [
+            "Who the operator calls when a rule fires",
+            "What the operator does when a rule fires",
+            "What happens to parts since the good check",
+          ],
+          why: "A reaction plan says what the operator does, who to call and what happens to the parts since the last good check.",
+        },
+        {
+          q: "Seven averages rise in a row, all inside the control limits and far inside spec. What is a good reaction?",
+          options: [
+            "Wait until a point falls outside the control limit",
+            "Look for the cause of the trend, such as wear, before there is scrap",
+            "Widen the control limits",
+            "Make the subgroup smaller",
+          ],
+          answer: "Look for the cause of the trend, such as wear, before there is scrap",
+          why: "A trend points to a cause that continues, such as wear. Stepping in before there is scrap is the point of the chart.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Control limits", "What the process normally does"],
+            ["Spec limits", "What the customer needs"],
+            ["Range (R)", "Largest minus smallest in the subgroup"],
+            ["Reaction plan", "What you do and who you call at a signal"],
+          ],
+          why: "Control limits come from the process, spec limits from the customer, R from the subgroup and the reaction plan says what happens after a signal.",
         },
       ],
       situation: {
@@ -1984,58 +2227,164 @@ export default {
           why: "Judging good or bad and counting gives attribute data. Variables data are readings on a scale, such as millimetres or degrees; they say more per piece.",
         },
       ],
-      teach: [
-        "The X-bar/R chart doesn’t fit everywhere. The choice depends on two questions: what kind of data do you have, and how many readings per moment?\n\nVariables data are readings on a scale: millimetres, degrees, bar, seconds. Attribute data are counts: good or bad, number of scratches, number of errors on a form. Variables data say more per reading; with attribute data you need many more pieces to see the same change.",
-        "The I-MR chart (individuals and moving range) is for individual readings: one batch a day, one temperature an hour, one density per tank. You plot each reading (I) and its difference from the previous one (MR, moving range).\n\nThe limits: mean ± 2.66 × the average moving range. That 2.66 is 3 / 1.128, a table constant. An I-MR chart is sensitive to skewed data; look at the histogram first.",
-        "The p chart follows the percentage of defective pieces per sample, for example per day: 6 bad out of 300 is p = 2%. The limits are p̄ ± 3 × √(p̄ × (1 − p̄) / n), with p̄ the average percentage and n the number of pieces. If n changes by day, the limits move with it, as they should.\n\nThe c chart counts defects per unit of fixed size: scratches per car roof, leaks per 100 metres of weld. Limits: c̄ ± 3 × √c̄.",
-        "Pitfalls: a p chart with very few defects, such as 0.1% at 100 pieces a day, gives a chart full of zeros; then tracking the time between defects is more useful. An X-bar chart on individual readings, with a made-up subgroup of five consecutive batches, gives wrong limits and so false alarms or missed signals.\n\nAnd attribute charts see a change late. If you can measure instead of count, do it.",
-        "In good plants the decision tree hangs next to the SPC board. Readings in subgroups of 2 to 10: X-bar/R. Individual readings: I-MR. Percentage defective: p chart. Number of defects per unit: c chart, or the u chart if the units differ in size.\n\nThe module Measurement and SPC in depth adds the np and X-bar/S charts and how large a p chart sample must be. Sharp question for every chart: “Why this chart, and what happens when it raises an alarm?”",
+      parts: [
+        {
+          id: "data",
+          title: "Measuring or counting",
+          teach: [
+            "The X-bar/R chart doesn’t fit everywhere. The choice depends on two questions: what kind of data do you have, and how many readings per moment?\n\nVariables data are readings on a scale: millimetres, degrees, bar, seconds. Attribute data are counts: good or bad, number of scratches, number of errors on a form. Variables data say more per reading; with attribute data you need many more pieces to see the same change.",
+          ],
+          why: [
+            "A reading says how much, a count only whether something was good or bad. So a reading shows a small change with far fewer pieces than a count does.",
+          ],
+          simpler: [
+            "Think of the weight of the letters on the scale in the hall. If you weigh each letter, you see small differences at once. If you only count whether the post is too heavy, you only notice something once it really gets out of hand.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "imr",
+          title: "The I-MR chart",
+          teach: [
+            "The I-MR chart (individuals and moving range) is for individual readings: one batch a day, one temperature an hour, one density per tank. You plot each reading (I) and its difference from the previous one (MR, moving range).\n\nThe limits come from the mean and the average moving range, with a fixed table constant. An I-MR chart is sensitive to skewed data; look at the histogram first.",
+          ],
+          why: [
+            "Without a subgroup there is no spread within a group to base limits on. The I-MR chart therefore uses the difference between consecutive readings as the measure of ordinary noise.",
+          ],
+          simpler: [
+            "Think of the monthly reading of the gas meter. You have just a single value each month. How much the reading jumps from month to month tells you how restless the use normally is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pc",
+          title: "p chart and c chart",
+          teach: [
+            "The p chart follows the percentage of defective pieces per sample, for example per day: 6 bad out of 300 is p = 2%. The limits lie three standard deviations from the average percentage and depend on n, the number of pieces. If n changes by day, the limits move with it, as they should.\n\nThe c chart counts defects per unit of fixed size: scratches per car roof, leaks per 100 metres of weld. The limits follow from the average number of defects.",
+          ],
+          why: [
+            "With counts the noise depends on how many pieces or how much space you look at. A p chart therefore works per sample with a percentage, a c chart with defects per unit of equal size.",
+          ],
+          simpler: [
+            "Think of the potholes in the road surface. You can count the share of streets that have potholes, or the number of potholes per kilometre. What you count and how much road you look at decides which measure is fair.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "pitfalls",
+          title: "Pitfalls",
+          teach: [
+            "Pitfalls: a p chart with very few defects, such as 0.1% at 100 pieces a day, gives a chart full of zeros; then tracking the time between defects is more useful. An X-bar chart on individual readings, with a made-up subgroup of five consecutive batches, gives wrong limits and so false alarms or missed signals.\n\nAnd attribute charts see a change late. If you can measure instead of count, do it.",
+          ],
+          why: [
+            "A chart only works if the data fit its assumptions. With very few defects or made-up subgroups the limits give a wrong picture, and operators learn to ignore the chart.",
+          ],
+          simpler: [
+            "Think of the rain gauge in the garden that you empty only on some days. If it often holds nothing, a little bar says little. If you pool separate showers as if they were a day, the average is wrong too.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tree",
+          title: "The decision tree",
+          teach: [
+            "In good plants the decision tree hangs next to the SPC board. Readings in subgroups of 2 to 10: X-bar/R. Individual readings: I-MR. Percentage defective: p chart. Number of defects per unit: c chart, or the u chart if the units differ in size.\n\nThe module Measurement and SPC in depth adds the np and X-bar/S charts and how large a p chart sample must be. Sharp question for every chart: “Why this chart, and what happens when it raises an alarm?”",
+          ],
+          why: [
+            "The right chart follows from the kind of data and from how the readings are grouped. With those two questions as a tree nobody has to reinvent the choice for each new chart.",
+          ],
+          simpler: [
+            "Think of the signpost at the fork in the forest. You do not walk blind: each sign asks where you want to go and points to the path. In the same way the decision tree points from data and grouping to the chart that fits.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "paint",
+          title: "Example: the paint line",
+          example: {
+            kind: "faded",
+            text: "A paint line at a metal goods factory. Every day all painted panels are inspected, about 400 a day. Over 20 days the average defect rate is 3.0% (spots, runs, coating too thin). The p chart for it has limits of about 0.4% and 5.6%.",
+            ask: "On Tuesday there are 26 bad panels out of 400, on Friday 1 out of 400. Which days give a signal, and what do you do with each?",
+            reveal: "Tuesday: 26 out of 400 is 6.5%, above 5.6%: a special cause. Find what was different that day: a new paint batch, the humidity, a clogged spray gun.\n\nFriday: 1 out of 400 is 0.25%, below 0.4%: also a signal, but in the good direction. Either something really went better (learn from it), or the inspection was less strict that day. Both are worth finding out.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A paint line at a metal goods factory. Every day all painted panels are inspected, about 400 a day. Over 20 days the average defect rate is p̄ = 3.0% (spots, runs, coating too thin).\n\nThe limits: σp = √(0.03 × 0.97 / 400) = √0.0000728 = 0.0085, so 0.85 percentage points. Upper limit 3.0 + 3 × 0.85 = 5.56%; lower limit 3.0 − 2.56 = 0.44%.",
-        ask: "On Tuesday there are 26 bad panels out of 400, on Friday 1 out of 400. Which days give a signal, and what do you do with each?",
-        reveal: "Tuesday: 26 / 400 = 6.5%, above 5.56%: a special cause. Find what was different that day: a new paint batch, the humidity, a clogged spray gun.\n\nFriday: 1 / 400 = 0.25%, below 0.44%: also a signal, but in the good direction. Either something really went better (learn from it), or the inspection was less strict that day. Both are worth finding out.",
-      },
       said: "What engineers say: “You’ve got one reading per batch, so no X-bar chart. Put it on an I-MR. And that daily reject count goes on a p chart, with limits that move with the count.”",
       recall: [
         {
-          q: "I-MR chart for a pressure: mean 8.50 bar, average moving range 0.12 bar. What is the upper control limit of the I chart, in bar?",
-          number: 8.82,
-          tolerance: 0.005,
-          unit: "bar",
-          hint: "Mean plus 2.66 times the average moving range.",
-          why: "8.50 + 2.66 × 0.12 = 8.50 + 0.319 = 8.819 bar.",
-        },
-        {
-          q: "p chart: on average 2% defective pieces, a sample of 200 pieces a day. What is the upper control limit, in %?",
-          number: 4.97,
-          tolerance: 0.03,
-          unit: "%",
-          hint: "σ = square root of p̄ × (1 − p̄) / n, with p̄ as a fraction. Then add 3σ to p̄.",
-          why: "√(0.02 × 0.98 / 200) = √0.000098 = 0.0099; 0.02 + 3 × 0.0099 = 0.0497, so 4.97%.",
-        },
-        {
-          q: "What does the MR in an I-MR chart show?",
+          q: "You want to detect a small shift in a process with as few pieces as possible. Which kind of data do you prefer?",
           options: [
-            "The mean range of a subgroup of five parts",
-            "The highest reading of the day",
-            "The resolution of the gauge used",
-            "The difference between a reading and the one before",
+            "Readings on a scale, rather than good or bad",
+            "Counts of rejected pieces per day",
+            "The percentage of complaints per month",
+            "The number of scratches per panel in the plant",
           ],
-          answer: "The difference between a reading and the one before",
-          why: "MR is the moving range: how much each reading differs from the previous one. Its average sets the limits of the I chart.",
-        },
-        {
-          q: "Why measure rather than count, when you can?",
-          options: [
-            "Readings show a change with far fewer pieces",
-            "Counting is not allowed under ISO 9001",
-            "Attribute charts have no control limits",
-            "Gauges are cheaper than inspectors",
-          ],
-          answer: "Readings show a change with far fewer pieces",
+          answer: "Readings on a scale, rather than good or bad",
           why: "A reading says how much, a count only good or bad. So with measuring you see a shift sooner.",
+        },
+        {
+          q: "An operator plots the density of each delivered batch, plus the difference from the previous batch. Which chart is that?",
+          options: ["An X-bar/R chart", "An I-MR chart", "A p chart", "A c chart"],
+          answer: "An I-MR chart",
+          why: "One reading at a time and the difference from the previous one is the I-MR chart.",
+        },
+        {
+          q: "A printer counts per day the percentage of faulty sheets out of those inspected, and the stains per 100 metres of a paper roll. Which charts fit?",
+          options: [
+            "I-MR for the sheets, X-bar/R for the stains",
+            "X-bar/R for the sheets, p chart for the stains",
+            "p chart for the sheets, c chart for the stains",
+            "c chart for the sheets, I-MR for the stains",
+          ],
+          answer: "p chart for the sheets, c chart for the stains",
+          why: "A percentage of defective pieces belongs on a p chart, defects per unit of fixed size on a c chart.",
+        },
+        {
+          q: "Which practices are pitfalls in choosing and using charts? Select all that apply.",
+          kind: "all",
+          options: [
+            "A p chart with almost no defects, full of zeros",
+            "Limits that move with the number of pieces per day",
+            "A c chart for scratches per car roof",
+            "An I-MR chart on skewed data without looking at the histogram",
+            "An X-bar/R chart for readings in subgroups",
+          ],
+          answers: [
+            "A p chart with almost no defects, full of zeros",
+            "An I-MR chart on skewed data without looking at the histogram",
+          ],
+          why: "A p chart full of zeros and an I-MR chart on skewed data without a histogram give a wrong picture. Limits that move, a c chart for scratches per roof and X-bar/R for subgroups are correct use.",
+        },
+        {
+          q: "A plant counts the number of scratches per car roof, and the roofs differ in size per model. Which chart fits best?",
+          options: ["A u chart", "A p chart", "An I-MR chart", "An X-bar/R chart"],
+          answer: "A u chart",
+          why: "Defects per unit belong on a c chart, and on a u chart if the units differ in size.",
+        },
+        {
+          q: "On one day only 100 panels are inspected instead of the usual 400. What happens to the limits of the p chart?",
+          options: [
+            "They lie further apart, because a smaller sample fluctuates more",
+            "They stay the same, since the average is the same",
+            "They lie closer together, because there are fewer defects",
+            "The chart may not be filled in that day",
+          ],
+          answer: "They lie further apart, because a smaller sample fluctuates more",
+          why: "The limits move with the number of pieces: with fewer pieces the percentage fluctuates more, so they lie further apart.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each situation to the chart that fits.",
+          kind: "match",
+          pairs: [
+            ["Readings in subgroups", "X-bar/R chart"],
+            ["Individual readings", "I-MR chart"],
+            ["Percentage defective", "p chart"],
+            ["Defects per unit", "c chart"],
+          ],
+          why: "Readings in subgroups go on X-bar/R, individual values on I-MR, a percentage on a p chart and defects per unit on a c chart.",
         },
       ],
       situation: {
@@ -2060,7 +2409,7 @@ export default {
         },
         {
           term: "I-MR chart",
-          def: "Chart for individual readings: each reading and its difference from the previous one; limits mean ± 2.66 × average MR.",
+          def: "Chart for individual readings: each reading and its difference from the previous one; the limits come from the mean and the average MR.",
         },
         {
           term: "p chart",
@@ -2068,7 +2417,7 @@ export default {
         },
         {
           term: "c chart",
-          def: "Chart for the number of defects per unit of fixed size; limits c̄ ± 3√c̄.",
+          def: "Chart for the number of defects per unit of fixed size; the limits follow from the average number of defects.",
         },
       ],
     },
@@ -2083,67 +2432,180 @@ export default {
             "Once every 370 points",
             "Once every 20 points",
             "Once every 100 points",
-            "Never, if the process is stable",
+            "Not at all, if the process is stable",
           ],
           answer: "Once every 370 points",
           why: "By chance 0.27% of points fall outside ±3σ: 1 / 0.0027 ≈ 370.",
         },
       ],
-      teach: [
-        "Two set-up choices make or break a chart; the module Measurement and SPC in depth covers them in detail. A rational subgroup holds parts made under conditions as alike as possible, such as five in a row from one cavity. The limits come from a Phase I study: 20 to 25 subgroups, points with a known special cause removed, then frozen. In Phase II you monitor with those fixed limits.\n\nLimits recalculated every week drift along with the problem.",
-        "Every rule sometimes gives a false alarm: a signal while nothing has changed. The ARL (average run length) says after how many points that happens on average. With only the rule “one point outside 3σ” it is 1 / 0.0027, about 370 points.\n\nThe four Western Electric rules (1956) add patterns: 2 of 3 points beyond 2σ, 4 of 5 beyond 1σ, 8 in a row on one side. With all four on, the ARL drops to about 92 points (Champ and Woodall, 1987).",
-        "False alarms add up across charts. Ten charts with 8 points a day each and all four rules on: 80 points a day / 92 ≈ almost one false alarm a day somewhere in the plant. Operators soon learn to ignore the charts.\n\nThe other side: the extra rules see a small shift much sooner than the 3σ rule alone. So switch them on where a small shift matters, such as a safety characteristic, and keep the single rule elsewhere.",
-        "Pre-control is a simple alternative: green is the middle half of the tolerance, yellow the outer quarters, red out of spec. Two yellows in a row, or one red: stop and adjust. It was devised in 1954 at the consultancy Rath & Strong and later promoted by Dorian Shainin.\n\nCritics, including Ledolter and Swersey (1997), find it mainly useful for very capable processes; with a mediocre Cpk it leads to adjusting on noise.",
-        "In an SPC roll-out an expert first asks: which characteristics? Not everything on a chart, only characteristics from the control plan that affect the customer or show a process change first, such as a press force or a temperature.\n\nAutomatic measurement changes the game. With a reading every second, consecutive points hang together (autocorrelation), and ordinary limits raise alarms all the time. Then other methods are needed, and a statistician.",
+      parts: [
+        {
+          id: "setup",
+          title: "Subgroup and fixed limits",
+          teach: [
+            "Two set-up choices make or break a chart. A rational subgroup holds parts made under conditions as alike as possible, such as five in a row from one cavity. The limits come from a Phase I study: 20 to 25 subgroups, points with a known special cause removed, then frozen. In Phase II you monitor with those fixed limits.\n\nLimits recalculated every week drift along with the problem.",
+          ],
+          why: [
+            "A rational subgroup contains only short-term noise, so the range stays small and the limits stay sharp. Fixed limits from Phase I let a shift show instead of absorbing it.",
+          ],
+          simpler: [
+            "Think of the pencil mark on the door frame that keeps track of the height of children. If you move the mark to the newest height at every measurement, you never see the growth. A fixed reference makes difference visible.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "arl",
+          title: "False alarm and ARL",
+          teach: [
+            "Every rule sometimes gives a false alarm: a signal while nothing has changed. The ARL (average run length) says after how many points that happens on average. With only the rule “one point outside 3σ” it is about 370 points.\n\nThe four Western Electric rules (1956) add patterns: 2 of 3 points beyond 2σ, 4 of 5 beyond 1σ, 8 in a row on one side. With all four on, the ARL drops to about 92 points (Champ and Woodall, 1987).",
+          ],
+          why: [
+            "Every rule is sensitive to chance: sometimes a pattern looks like a signal while nothing changed. More rules catch small shifts sooner, but add up their chances of a false alarm.",
+          ],
+          simpler: [
+            "Think of the alarm system in the house. Set it more sensitive and it notices burglars sooner, but it also goes off more often for the cat. Sensitivity and false alarms go hand in hand.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "falsealarm",
+          title: "Keeping false alarms down",
+          teach: [
+            "False alarms add up across charts. Ten charts with 8 points a day each and all four rules on give almost one false alarm a day somewhere in the plant. Operators soon learn to ignore the charts.\n\nThe other side: the extra rules see a small shift much sooner than the 3σ rule alone. So switch them on where a small shift matters, such as a safety characteristic, and keep the single rule elsewhere.",
+          ],
+          why: [
+            "False alarms add up over all charts and rules. If operators notice that most alarms yield nothing, they ignore the real alarm too, so the number of rules and charts must fit the importance.",
+          ],
+          simpler: [
+            "Think of the shepherd who keeps crying wolf. After many false reports nobody comes to look any more, not even when the wolf is really there. An alarm that goes off too often loses its value.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "precontrol",
+          title: "Pre-control",
+          teach: [
+            "Pre-control is a simple alternative: green is the middle half of the tolerance, yellow the outer quarters, red out of spec. Two yellows in a row, or one red: stop and adjust. It was devised in 1954 at the consultancy Rath & Strong and later promoted by Dorian Shainin.\n\nCritics, including Ledolter and Swersey (1997), find it mainly useful for very capable processes; with a mediocre Cpk it leads to adjusting on noise.",
+          ],
+          why: [
+            "Pre-control only looks at the place within the tolerance, not at the spread of the process. That works if the process stays well inside the tolerance; with a tight process it reacts to noise and adjusts needlessly.",
+          ],
+          simpler: [
+            "Think of the traffic light. Green means drive on, amber pay attention, red stop. The light only looks at the state of the traffic, not at how busy the junction normally is.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rollout",
+          title: "Roll-out and automatic measuring",
+          teach: [
+            "In an SPC roll-out an expert first asks: which characteristics? Not everything on a chart, only characteristics from the control plan (the document that sets out per characteristic how it is monitored) that affect the customer or show a process change first, such as a press force or a temperature.\n\nAutomatic measurement changes the game. With a reading every second, consecutive points hang together (autocorrelation), and ordinary limits raise alarms all the time. Then other methods are needed, and a statistician.",
+          ],
+          why: [
+            "Not every characteristic deserves a chart, since each chart costs attention. With very frequent measuring consecutive values resemble each other, so ordinary limits become too tight and give alarm for no reason.",
+          ],
+          simpler: [
+            "Think of the webcam in the garden that takes photos nonstop. Consecutive photos look much alike. If you treat them as separate observations, the smallest change looks like an event every time.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "castings",
+          title: "Example: the die-caster",
+          example: {
+            kind: "faded",
+            text: "An aluminium die-caster (a plant that casts molten aluminium in steel moulds) has 15 X-bar/R charts, each with 8 subgroups a day and all four Western Electric rules on. That gives about 1.3 false alarms a day for a stable process.\n\nThe team leaders say “the charts always cry wolf” and have stopped reacting.",
+            ask: "What changes in the number of false alarms if you use only the 3σ rule, and what do you advise?",
+            reveal: "Then it is about 0.3 a day: roughly one every three days. Few enough that every alarm gets a real look.\n\nAdvice: keep all four rules only on the two or three characteristics where a small shift matters, such as the wall thickness of a pressure-tight housing; use the single 3σ rule on the rest. Check against the control plan whether all 15 charts are needed. And make every alarm end in a note: found what, did what.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "An aluminium die-caster (a plant that casts molten aluminium in steel moulds) has 15 X-bar/R charts, each with 8 subgroups a day and all four Western Electric rules on. That is 15 × 8 = 120 points a day. With an ARL of about 92 for a stable process: 120 / 92 ≈ 1.3 false alarms a day.\n\nThe team leaders say “the charts always cry wolf” and have stopped reacting.",
-        ask: "How many false alarms a day would there be with only the 3σ rule, and what do you advise?",
-        reveal: "120 / 370 ≈ 0.3 a day: about one every three days. Few enough that every alarm gets a real look.\n\nAdvice: keep all four rules only on the two or three characteristics where a small shift matters, such as the wall thickness of a pressure-tight housing; use the single 3σ rule on the rest. Check against the control plan whether all 15 charts are needed. And make every alarm end in a note: found what, did what.",
-      },
       said: "What engineers say: “Fifteen charts with all the rules on, that’s a false alarm every day. No wonder nobody looks any more. All four rules only where a small shift hurts.”",
       recall: [
         {
-          q: "A chart uses only the rule “one point outside 3σ”: the chance of a false alarm is 0.27% per point. 10 points are added per day. After how many days do you get a false alarm on average?",
-          number: 37,
-          tolerance: 0.5,
-          unit: "days",
-          hint: "ARL = 1 divided by the chance per point (as a fraction); divide that by the number of points per day.",
-          why: "1 / 0.0027 = 370 points; 370 / 10 per day = 37 days.",
-        },
-        {
-          q: "A team leader recalculates the control limits every Monday from the previous week’s data. What is the result?",
+          q: "A team leader recalculates the control limits every Monday with the data from the previous week. What is the consequence?",
           options: [
-            "The chart gets more accurate every week",
+            "The chart becomes more accurate by the week",
             "Slow shifts are no longer seen",
-            "There are many more false alarms",
-            "Nothing, as long as he uses the right formula",
+            "Many more false alarms appear",
+            "Nothing, as long as the formula is right",
           ],
           answer: "Slow shifts are no longer seen",
-          why: "The limits move with the process, so a drift always stays inside the limits.",
+          why: "The limits move with the process, so a drift stays inside the limits.",
         },
         {
-          q: "A sensor logs a temperature every second. A chart with ordinary limits raises alarms all day, while the product is fine. What is the likely reason?",
+          q: "A plant switches on all rules for every chart instead of only the 3σ rule. Why do false alarms then appear more often?",
           options: [
-            "The sensor needs calibrating every day",
-            "The limits were calculated with the wrong A2",
-            "The process is unstable and must be stopped",
-            "Consecutive readings hang together",
+            "Each rule has its own chance of a false alarm, and those add up",
+            "The rules re-measure the spread of the process",
+            "The limits become narrower because of the extra rules",
+            "Operators pay better attention because of the rules",
           ],
-          answer: "Consecutive readings hang together",
-          why: "At one reading a second each point is close to the one before (autocorrelation), so the ordinary limits come out too narrow. Such data need other methods.",
+          answer: "Each rule has its own chance of a false alarm, and those add up",
+          why: "Each extra rule adds its own chance of a false alarm, so the total rises.",
         },
         {
-          q: "In pre-control, what is the green zone?",
+          q: "Which measures reduce false alarms on the shop floor without missing real signals? Select all that apply.",
+          kind: "all",
+          options: [
+            "Switch on the strictest rules on the charts",
+            "Switch on extra rules where a small shift matters",
+            "Widen the limits to the spec limits",
+            "Keep charts for characteristics that affect the customer",
+            "Recalculate the limits weekly",
+          ],
+          answers: [
+            "Switch on extra rules where a small shift matters",
+            "Keep charts for characteristics that affect the customer",
+          ],
+          why: "Extra rules only where a small shift matters and fewer charts, chosen on importance, reduce false alarms. Stricter rules everywhere, widened limits and weekly recalculation raise false alarms or miss real signals.",
+        },
+        {
+          q: "With pre-control you measure a part and look at which zone of the tolerance it falls in. Which zone is green?",
           options: [
             "The middle half of the tolerance",
-            "The area within ±3σ of the mean",
+            "The zone within ±3σ of the mean",
             "The whole area within spec",
             "The outer quarters of the tolerance",
           ],
           answer: "The middle half of the tolerance",
           why: "Green is the middle half, yellow the outer quarters and red out of spec. Pre-control works with the tolerance, not with the spread of the process.",
+        },
+        {
+          q: "A sensor logs a temperature every second. A chart with ordinary limits gives alarm all day, while the product is fine. What is the likely reason?",
+          options: [
+            "The sensor has to be calibrated",
+            "The limits were calculated with the wrong constant",
+            "The process is unstable and has to stop",
+            "Consecutive readings are related",
+          ],
+          answer: "Consecutive readings are related",
+          why: "With a reading per second each point lies close to the previous one (autocorrelation), so ordinary limits come out too narrow. Such data call for other methods.",
+        },
+        {
+          q: "Operators ignore the charts because they often give false alarms anyway. What is the danger of that?",
+          options: [
+            "A real signal is then ignored too",
+            "The limits automatically get wider",
+            "The ARL of the chart rises",
+            "The rules switch themselves off",
+          ],
+          answer: "A real signal is then ignored too",
+          why: "Whoever gets used to false alarms ignores the real alarm too.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Rational subgroup", "Parts made under conditions as alike as possible"],
+            ["Phase I study", "Subgroups to determine the control limits and freeze them"],
+            ["ARL", "After how many points a chart gives a signal on average"],
+            ["Autocorrelation", "Consecutive readings that are related"],
+          ],
+          why: "Each term belongs to its own part: the set-up of subgroups, freezing limits, the average time to a signal and related readings.",
         },
       ],
       situation: {

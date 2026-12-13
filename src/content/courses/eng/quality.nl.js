@@ -1760,7 +1760,7 @@ export default {
           q: "Een lijn heeft deze maand 200 afgekeurde delen, verdeeld over tien foutsoorten. Waar begin je?",
           options: [
             "Bij de foutsoort die het laatst voorkwam",
-            "Bij alle tien tegelijk, dan is het snel klaar",
+            "Bij de tien foutsoorten tegelijk, dan is het snel klaar",
             "Bij de foutsoort die het makkelijkst op te lossen is",
             "Bij de paar foutsoorten met de meeste afkeur",
           ],
@@ -1768,26 +1768,127 @@ export default {
           why: "Meestal geven een paar foutsoorten het grootste deel van de afkeur. Daar levert je tijd het meeste op; een pareto-diagram laat zien welke dat zijn.",
         },
       ],
-      teach: [
-        "Kaoru Ishikawa, een Japanse kwaliteitspionier, noemde zeven eenvoudige hulpmiddelen waarmee volgens hem de meeste kwaliteitsproblemen op te lossen zijn. Drie ervan gebruik je bijna elke week: de turflijst, het histogram en het pareto-diagram.\n\nDe turflijst (check sheet) is de eenvoudigste: een formulier naast de machine waarop de operator met een streepje noteert welke fout hij ziet, en wanneer. Het werkt alleen als de foutsoorten vooraf duidelijk benoemd zijn, anders schrijft iedereen iets anders op.",
-        "Het histogram is een staafdiagram van hoe vaak elke waarde voorkomt: de gemeten maten in klassen van bijvoorbeeld 0,005 mm, met per klasse een staaf. Zo zie je in één blik de vorm van de spreiding: één nette klok, scheef, of twee bulten.\n\nTeken de specgrenzen erbij. Ligt de bult in het midden met ruimte aan beide kanten, of schuurt hij tegen een grens?",
-        "Het pareto-diagram (Pareto chart) zet de foutsoorten op volgorde van groot naar klein, met een lijn voor het opgetelde percentage. Vaak geeft een klein aantal oorzaken het grootste deel van de problemen: de bekende 80/20-regel, die kwaliteitsgoeroe Joseph Juran naar econoom Vilfredo Pareto noemde.\n\nLet op: 80/20 is een patroon, geen wet; het kan ook 60/40 zijn. En tel op kosten als dat kan: veel kleine krasjes kosten soms minder dan één klantklacht.",
-        "De verloopgrafiek (run chart) zet een meting uit in de tijd, met de mediaan (median) als middellijn: de middelste waarde, met evenveel punten erboven als eronder. Het is de voorloper van de regelkaart, een van Ishikawa’s zeven, maar zonder regelgrenzen.\n\nVeelgebruikte regels, onder meer van het Amerikaanse IHI (Institute for Healthcare Improvement): 6 of meer punten op rij aan één kant van de mediaan is een verschuiving; 5 of meer op rij omhoog of omlaag is een trend. Andere bronnen gebruiken iets andere aantallen.",
-        "Waarom de tijd erbij moet: een maandgemiddelde verbergt alles. Een afkeur van zo’n 3% per maand kan elke dag 3% zijn, of 27 dagen 1% en drie dagen 20%. Dat zijn twee heel verschillende problemen: het eerste zit in het systeem, het tweede in een gebeurtenis.\n\nScherpe vraag bij elk maandcijfer: “Mag ik dit per dag zien, of per ploeg?”",
+      parts: [
+        {
+          id: "tally",
+          title: "Turflijst",
+          teach: [
+            "Kaoru Ishikawa, een Japanse kwaliteitspionier, noemde zeven eenvoudige hulpmiddelen waarmee volgens hem de meeste kwaliteitsproblemen op te lossen zijn. Drie ervan gebruik je bijna elke week: de turflijst, het histogram en het pareto-diagram.\n\nDe turflijst (check sheet) is de eenvoudigste: een formulier naast de machine waarop de operator met een streepje noteert welke fout er optreedt, en wanneer. Het werkt alleen als de foutsoorten vooraf duidelijk benoemd zijn, anders schrijft iedereen iets anders op.",
+          ],
+          why: [
+            "Wat je niet telt, zie je niet. Een turflijst vangt de fouten op het moment dat ze optreden, met vaste namen, zodat de streepjes van verschillende mensen bij elkaar passen.",
+          ],
+          simpler: [
+            "Denk aan de boodschappenlijst op de koelkast waar je met streepjes bijhoudt wat op is. Het werkt alleen als de woorden hetzelfde betekenen: staat bij de ene melk en bij de andere zuivel, dan kun je niets optellen.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "histogram",
+          title: "Histogram",
+          teach: [
+            "Het histogram is een staafdiagram van hoe vaak elke waarde voorkomt: de gemeten maten in klassen van bijvoorbeeld 0,005 mm, met per klasse een staaf. Zo zie je in één blik de vorm van de spreiding: één nette klok, scheef, of twee bulten.\n\nTeken de specgrenzen erbij. Ligt de bult in het midden met ruimte aan beide kanten, of schuurt hij tegen een grens?",
+          ],
+          why: [
+            "Een gemiddelde vat alle metingen in een getal samen en verbergt de vorm. Een histogram laat zien waar de metingen zich ophopen, en dus of ze bij elkaar zitten, scheef liggen of in twee groepen uiteenvallen.",
+          ],
+          simpler: [
+            "Denk aan het potje kleingeld dat je per muntsoort in stapeltjes legt. De hoogte van de stapeltjes laat meteen zien waar de meeste munten zitten en of er verschillende hoopjes liggen.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pareto",
+          title: "Pareto-diagram",
+          teach: [
+            "Het pareto-diagram (Pareto chart) zet de foutsoorten op volgorde van groot naar klein, met een lijn voor het opgetelde percentage. Vaak geeft een klein aantal oorzaken het grootste deel van de problemen: de bekende 80/20-regel, die kwaliteitsgoeroe Joseph Juran naar econoom Vilfredo Pareto noemde.\n\nLet op: 80/20 is een patroon, geen wet; het kan ook 60/40 zijn. En tel op kosten als dat kan: veel kleine krasjes kosten soms minder dan één klantklacht.",
+          ],
+          why: [
+            "Problemen komen zelden gelijk verdeeld voor: weinig oorzaken veroorzaken meestal het grootste deel van de schade. Door te rangschikken van groot naar klein richt je de beperkte tijd op wat het meeste oplevert.",
+          ],
+          simpler: [
+            "Denk aan de opruimdag in de garage. Komt bijna alle rommel uit maar weinig dozen, dan ruim je die dozen op en niet ieder spijkertje apart. Rangschikken laat zien waar de meeste winst zit.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "runchart",
+          title: "Verloopgrafiek",
+          teach: [
+            "De verloopgrafiek (run chart) zet een meting uit in de tijd, met de mediaan (median) als middellijn: de middelste waarde, met evenveel punten erboven als eronder. Het is de voorloper van de regelkaart, een van Ishikawa’s zeven, maar zonder regelgrenzen.\n\nVeelgebruikte regels, onder meer van het Amerikaanse IHI (Institute for Healthcare Improvement): 6 of meer punten op rij aan één kant van de mediaan is een verschuiving; 5 of meer op rij omhoog of omlaag is een trend. Andere bronnen gebruiken iets andere aantallen.",
+          ],
+          why: [
+            "Zodra metingen in tijdsvolgorde staan, zie je patronen die in een stapel getallen verdwijnen. De mediaan als middellijn maakt reeksen aan een kant zichtbaar, zonder dat je grenzen hoeft uit te rekenen.",
+          ],
+          simpler: [
+            "Denk aan de stappenteller op de telefoon die elke dag je stappen laat zien. De lijn door de dagen laat zien of je langzaam minder gaat lopen, of dat er na de verhuizing sprongen in zitten.",
+          ],
+          ask: ["r3", "r4"],
+        },
+        {
+          id: "month",
+          title: "Waarom de tijd erbij moet",
+          teach: [
+            "Waarom de tijd erbij moet: een maandgemiddelde verbergt alles. Een afkeur van zo’n 3% per maand kan elke dag 3% zijn, of 27 dagen 1% en drie dagen 20%. Dat zijn twee heel verschillende problemen: het eerste zit in het systeem, het tweede in een gebeurtenis.\n\nScherpe vraag bij elk maandcijfer: “Mag ik dit per dag zien, of per ploeg?”",
+          ],
+          why: [
+            "Een gemiddelde over de maand mengt rustige en onrustige dagen tot een getal. Dezelfde 3% kan uit het systeem komen of uit een gebeurtenis, en die vragen een andere aanpak.",
+          ],
+          simpler: [
+            "Denk aan de gemiddelde maandtemperatuur van het zwembad. Die kan lauw uitvallen omdat het water elke dag lauw was, of omdat het meestal koud was en op sommige dagen heet. Het gemiddelde verbergt welke verklaring klopt.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "stamping",
+          title: "Voorbeeld: het stansbedrijf",
+          example: {
+            kind: "worked",
+            text: "Bij een stansbedrijf (een bedrijf dat plaatdelen uit metaal ponst) turft de operator een week lang de afkeur: braam (een scherpe rand) 62, maat buiten spec 25, kras 14, verkeerd materiaal 6, overig 13. Samen 120.\n\nIn het pareto-diagram is braam 52% van alle afkeur, braam en maat samen 73%. Daar begint het team. De verloopgrafiek van braam per dag: maandag tot woensdag 7, 8 en 8, donderdag 18, vrijdag 21. Woensdagavond is de pons (het snijgereedschap in de pers, punch) niet geslepen, terwijl dat volgens plan wel moest. Geen machineprobleem, maar een onderhoudsafspraak.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Bij een stansbedrijf (een bedrijf dat plaatdelen uit metaal ponst) turft de operator een week lang de afkeur: braam (een scherpe rand) 62, maat buiten spec 25, kras 14, verkeerd materiaal 6, overig 13. Samen 120.\n\nIn het pareto-diagram is braam 62 / 120 = 52%, braam en maat samen 87 / 120 = 73%. Daar begint het team. De verloopgrafiek van braam per dag: maandag tot woensdag 7, 8 en 8, donderdag 18, vrijdag 21. Woensdagavond is de pons (het snijgereedschap in de pers, punch) niet geslepen, terwijl dat volgens plan wel moest. Geen machineprobleem, maar een onderhoudsafspraak.",
-      },
       said: "Wat engineers zeggen: “Eerst turven, dan een pareto. Braam is de helft van alles, en het piekt aan het eind van de week: wanneer wordt die pons geslepen?”",
       recall: [
         {
-          q: "Een turflijst telt 80 fouten: kras 36, deuk 20, maat 12, overig 12. Welk percentage van alle fouten zijn krassen en deuken samen?",
-          number: 70,
-          tolerance: 0.5,
-          unit: "%",
-          hint: "Tel de twee grootste foutsoorten op en deel door het totaal aantal fouten.",
-          why: "(36 + 20) / 80 = 56 / 80 = 0,70, dus 70%: twee foutsoorten geven het grootste deel.",
+          q: "Een operator turft bij de machine met streepjes de afkeur. Wat hoort er behalve de foutsoort ook op de turflijst?",
+          options: [
+            "Wanneer de fout optrad",
+            "Wat de fout heeft gekost",
+            "Hoe de fout het beste op te lossen is",
+            "Wie de fout heeft veroorzaakt",
+          ],
+          answer: "Wanneer de fout optrad",
+          why: "De turflijst telt welke fout en wanneer. Het tijdstip maakt later een verloopgrafiek mogelijk.",
+        },
+        {
+          q: "Wat laat een histogram wél zien en een gemiddelde niet?",
+          options: [
+            "De volgorde van de metingen in de tijd",
+            "De vorm van de spreiding, zoals twee bulten",
+            "Welke operator het deel maakte",
+            "De oorzaak van de afkeur",
+          ],
+          answer: "De vorm van de spreiding, zoals twee bulten",
+          why: "Een histogram toont de verdeling. De volgorde in de tijd zie je juist niet: daarvoor heb je een verloopgrafiek.",
+        },
+        {
+          q: "Zet deze foutsoorten in de volgorde van een pareto-diagram, van groot naar klein.",
+          kind: "order",
+          items: ["Kras (36)", "Deuk (20)", "Maat buiten spec (12)", "Verkeerd etiket (7)"],
+          why: "Het pareto-diagram zet de foutsoorten van groot naar klein.",
+        },
+        {
+          q: "Een verloopgrafiek toont 7 punten op rij boven de mediaan. Wat zegt dat volgens de gangbare regels?",
+          options: [
+            "De mediaan is verkeerd berekend",
+            "De punten op rij zijn gewoon toeval",
+            "Dat zegt niets, want er staan geen regelgrenzen op",
+            "Waarschijnlijk is het proces verschoven",
+          ],
+          answer: "Waarschijnlijk is het proces verschoven",
+          why: "6 of meer punten aan één kant van de mediaan is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
         },
         {
           q: "Vijf dagen afkeur in stuks: 4, 9, 2, 7 en 5. Wat is de mediaan?",
@@ -1796,26 +1897,41 @@ export default {
           why: "Op volgorde: 2, 4, 5, 7, 9; de middelste is 5. Het gemiddelde is 5,4, en dat is iets anders.",
         },
         {
-          q: "Een verloopgrafiek toont 7 punten op rij boven de mediaan. Wat zegt dat volgens de gangbare regels?",
+          q: "Een maandrapport toont 3% afkeur voor de hele fabriek. Wat is de beste reactie?",
+          kind: "best",
           options: [
-            "Waarschijnlijk is het proces verschoven",
-            "Niets, want er staan geen regelgrenzen op",
-            "De mediaan is verkeerd berekend",
-            "Het proces is capabel",
+            "Vragen om de cijfers per dag of per ploeg",
+            "Iedereen vragen beter op te letten",
+            "De afkeur in het volgende rapport vergelijken met de maand ervoor",
+            "Het doel voor de hele fabriek aanscherpen",
           ],
-          answer: "Waarschijnlijk is het proces verschoven",
-          why: "6 of meer punten aan één kant van de mediaan is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
+          answer: "Vragen om de cijfers per dag of per ploeg",
+          close: "De afkeur in het volgende rapport vergelijken met de maand ervoor",
+          why: "Een maandgemiddelde verbergt of het in het systeem zit of in een gebeurtenis. Per dag of ploeg zie je dat.",
         },
         {
-          q: "Wat laat een histogram wél zien en een gemiddelde niet?",
+          q: "De afkeur per dag blijft dagenlang laag en springt halverwege de week omhoog en blijft daar. Waar zoek je de oorzaak?",
           options: [
-            "De volgorde van de metingen in de tijd",
-            "De vorm van de spreiding, zoals twee bulten",
-            "Welke operator elk deel maakte",
-            "De oorzaak van de afkeur",
+            "In een gebeurtenis rond die sprong, zoals gemist onderhoud",
+            "In het systeem, want het gemiddelde klopt",
+            "In de turflijst, die verkeerd is ingevuld",
+            "In de mediaan, die verkeerd is berekend",
           ],
-          answer: "De vorm van de spreiding, zoals twee bulten",
-          why: "Een histogram toont de verdeling. De volgorde in de tijd zie je juist niet: daarvoor heb je een verloopgrafiek.",
+          answer: "In een gebeurtenis rond die sprong, zoals gemist onderhoud",
+          why: "Een sprong op een bepaald moment wijst op een gebeurtenis, niet op de gewone ruis van het systeem.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk hulpmiddel aan wat het laat zien.",
+          kind: "match",
+          pairs: [
+            ["Turflijst", "Welke fout wanneer voorkomt"],
+            ["Histogram", "De vorm van de spreiding"],
+            ["Pareto-diagram", "Welke foutsoorten het meeste uitmaken"],
+            ["Verloopgrafiek", "Hoe een meting zich in de tijd gedraagt"],
+          ],
+          why: "Elk hulpmiddel beantwoordt een eigen vraag: wat en wanneer, welke vorm, waar de meeste winst zit en wat er in de tijd gebeurt.",
         },
       ],
       situation: {
@@ -1861,7 +1977,7 @@ export default {
         {
           q: "Een X-bar-kaart zet elk uur het gemiddelde van een paar gemeten delen uit, met twee regelgrenzen. Waar komen die regelgrenzen vandaan?",
           options: [
-            "Uit de tolerantie op de tekening",
+            "Uit de regelgrenzen van een andere kaart",
             "Uit de eisen van de klant",
             "Uit de handleiding van de machine",
             "Uit de eigen meetdata van het proces",
@@ -1870,58 +1986,185 @@ export default {
           why: "Regelgrenzen liggen op ±3σ van wat het proces zelf doet: de stem van het proces, niet van de klant.",
         },
       ],
-      teach: [
-        "SPC (statistical process control, statistische procesbeheersing) betekent een proces met eenvoudige statistiek in de gaten houden terwijl het draait, zodat je een verandering ziet voordat er slechte delen van komen. Het belangrijkste hulpmiddel is de regelkaart (control chart): een meting uitgezet in de tijd, met een middellijn en twee regelgrenzen.\n\nWalter Shewhart bedacht hem in de jaren twintig bij Bell Labs. Hij hangt nog steeds op borden naast machines.",
-        "De klassieker is de X-bar/R-kaart. Elk uur meet je een steekproef (subgroup) van bijvoorbeeld 5 delen die direct na elkaar gemaakt zijn, en je zet het gemiddelde (X-bar) en de range (R, grootste min kleinste) uit. X-bar laat zien of het midden verschuift; R of de spreiding verandert.\n\nDe regelgrenzen liggen op ±3σ van wat je uitzet: bij X-bar ±3σ van de gemiddelden, berekend uit de eigen data van het proces.",
-        "Regelgrenzen zijn geen specgrenzen. Specgrenzen zijn wat de klant nodig heeft; regelgrenzen zijn wat het proces normaal doet.\n\nEen punt kan binnen de regelgrenzen liggen en toch buiten spec (het proces is niet capabel), of buiten de regelgrenzen en nog binnen spec (er is iets veranderd: grijp in voordat het afkeur wordt). Specgrenzen horen niet op een X-bar-kaart, want gemiddelden spreiden minder dan losse delen.",
-        "De regels die een speciale oorzaak signaleren: één punt buiten een regelgrens; 7 punten op rij aan één kant van de middellijn (sommige fabrieken gebruiken 8 of 9); 6 of meer punten op rij die steeds stijgen of dalen; 2 van de 3 punten voorbij 2σ aan dezelfde kant. Bij elk daarvan: stoppen en kijken.\n\nDe afweging: meer regels vangen meer veranderingen, maar geven ook meer loos alarm.",
-        "Het zwakke punt in de meeste fabrieken: de kaarten worden keurig ingevuld, maar niemand reageert. Elke kaart heeft een reactieplan nodig: wat doet de operator als een regel afgaat, wie belt hij, en wat gebeurt er met de delen sinds de laatste goede meting.\n\nEen kaart zonder reactie is behang. Scherpe vraag bij het bord: “Wanneer heeft deze kaart voor het laatst iemand de machine laten stilzetten?”",
+      parts: [
+        {
+          id: "chart",
+          title: "De regelkaart",
+          teach: [
+            "SPC (statistical process control, statistische procesbeheersing) betekent een proces met eenvoudige statistiek in de gaten houden terwijl het draait, zodat je een verandering ziet voordat er slechte delen van komen. Het belangrijkste hulpmiddel is de regelkaart (control chart): een meting uitgezet in de tijd, met een middellijn en twee regelgrenzen.\n\nWalter Shewhart bedacht hem in de jaren twintig bij Bell Labs. Hij hangt nog steeds op borden naast machines.",
+          ],
+          why: [
+            "Wie een proces tijdens het draaien volgt, ziet een verandering aankomen voordat er afkeur is. Een middellijn en grenzen maken van een rij metingen een beeld waarop je meteen ziet wat gewoon is en wat niet.",
+          ],
+          simpler: [
+            "Denk aan de hartslagmeter op het horloge die je rondje bijhoudt. De lijn door de tijd en de gewone band laten zien dat je hartslag verandert voordat je buiten adem bent. Zo grijp je in voordat het misgaat.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "xbar",
+          title: "X-bar/R-kaart",
+          teach: [
+            "De klassieker is de X-bar/R-kaart. Elk uur meet je een steekproef (subgroup) van bijvoorbeeld 5 delen die direct na elkaar gemaakt zijn, en je zet het gemiddelde (X-bar) en de range (R, grootste min kleinste) uit. X-bar laat zien of het midden verschuift; R of de spreiding verandert.\n\nDe regelgrenzen liggen op ±3σ van wat je uitzet: bij X-bar ±3σ van de gemiddelden, berekend uit de eigen data van het proces.",
+          ],
+          why: [
+            "Het gemiddelde van een steekproef laat zien of het midden verschuift, de range of de spreiding verandert. Twee kaarten naast elkaar vangen dus twee soorten verandering.",
+          ],
+          simpler: [
+            "Denk aan de trajectcontrole langs de snelweg. De gemiddelde snelheid van de voorbijgekomen auto’s zegt of het verkeer opschuift, het verschil tussen snelste en langzaamste of het rustig of grillig rijdt.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "limits",
+          title: "Regelgrenzen en specgrenzen",
+          teach: [
+            "Regelgrenzen zijn geen specgrenzen. Specgrenzen zijn wat de klant nodig heeft; regelgrenzen zijn wat het proces normaal doet.\n\nEen punt kan binnen de regelgrenzen liggen en toch buiten spec (het proces is niet capabel), of buiten de regelgrenzen en nog binnen spec (er is iets veranderd: grijp in voordat het afkeur wordt). Specgrenzen horen niet op een X-bar-kaart, want gemiddelden spreiden minder dan losse delen.",
+          ],
+          why: [
+            "Specgrenzen komen uit de behoefte van de klant, regelgrenzen uit het gedrag van het proces. Daardoor kan een punt binnen de regelgrenzen toch buiten spec liggen, en omgekeerd.",
+          ],
+          simpler: [
+            "Denk aan de koelkast. De eis voor houdbaarheid staat op de verpakking, maar wat de koelkast normaal doet zie je alleen als je de temperatuur bijhoudt. De eis en het gewone gedrag hoeven niet samen te vallen.",
+          ],
+          ask: ["r1", "r3"],
+        },
+        {
+          id: "rules",
+          title: "Regels voor een signaal",
+          teach: [
+            "De regels die een speciale oorzaak signaleren: één punt buiten een regelgrens; 7 punten op rij aan één kant van de middellijn (sommige fabrieken gebruiken 8 of 9); 6 of meer punten op rij die steeds stijgen of dalen; 2 van de 3 punten voorbij 2σ aan dezelfde kant. Bij elk daarvan: stoppen en kijken.\n\nDe afweging: meer regels vangen meer veranderingen, maar geven ook meer loos alarm.",
+          ],
+          why: [
+            "Bij toeval maken punten geen lange reeksen aan een kant of in dezelfde richting. Zo’n reeks wijst dus op een oorzaak, ook als geen punt buiten de grenzen valt.",
+          ],
+          simpler: [
+            "Denk aan de bloemen in de vaas. Geen dag springt eruit, maar als ze dagen achter elkaar verder doorbuigen, weet je dat het water op raakt. Reeksen vertellen meer dan losse punten.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "reaction",
+          title: "Het reactieplan",
+          teach: [
+            "Het zwakke punt in de meeste fabrieken: de kaarten worden keurig ingevuld, maar niemand reageert. Elke kaart heeft een reactieplan nodig: wat doet de operator als een regel afgaat, wie belt hij, en wat gebeurt er met de delen sinds de laatste goede meting.\n\nEen kaart zonder reactie is behang. Scherpe vraag bij het bord: “Wanneer heeft deze kaart voor het laatst iemand de machine laten stilzetten?”",
+          ],
+          why: [
+            "Een signaal levert alleen iets op als iemand weet wat te doen. Zonder afspraak over actie en over de delen sinds de goede meting, blijft de kaart een invulritueel.",
+          ],
+          simpler: [
+            "Denk aan de rookmelder die piept. Zonder afspraak over wat je dan doet, hangt het apparaat voor niets aan het plafond. Pas met afspraken over het alarm doet de melder wat nodig is.",
+          ],
+          ask: ["r5", "c0"],
+        },
+        {
+          id: "shafts",
+          title: "Voorbeeld: de assen",
+          example: {
+            kind: "worked",
+            text: "Assen Ø20 ±0,05, elk uur een steekproef van 5. Totaalgemiddelde (het gemiddelde van alle steekproefgemiddelden) 20,000, gemiddelde range 0,020. Bij n = 5 is de tabelconstante A2 0,577, dus de grenzen zijn 20,000 ± 0,577 × 0,020: 19,9885 tot 20,0115.\n\nVan 10:00 tot 16:00 zijn de gemiddelden 20,002, 20,004, 20,005, 20,006, 20,008, 20,009, 20,011. Allemaal binnen de grenzen, ver binnen spec, maar zeven keer op rij omhoog: een trend.\n\nSlijtage van de wisselplaat (het verwisselbare snijpuntje). De operator wisselt hem om 16:10, voordat er één deel buiten spec is.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Assen Ø20 ±0,05, elk uur een steekproef van 5. Totaalgemiddelde (het gemiddelde van alle steekproefgemiddelden) 20,000, gemiddelde range 0,020. Bij n = 5 is de tabelconstante A2 0,577, dus de grenzen zijn 20,000 ± 0,577 × 0,020: 19,9885 tot 20,0115.\n\nVan 10:00 tot 16:00 zijn de gemiddelden 20,002, 20,004, 20,005, 20,006, 20,008, 20,009, 20,011. Allemaal binnen de grenzen, ver binnen spec, maar zeven keer op rij omhoog: een trend.\n\nSlijtage van de wisselplaat (het verwisselbare snijpuntje). De operator wisselt hem om 16:10, voordat er één deel buiten spec is.",
-      },
       said: "Wat engineers zeggen: “Hij zit nog binnen spec, maar dat is zeven keer op rij omhoog. Dat is de wisselplaat, nu wisselen en we maken geen enkel slecht deel.”",
       recall: [
         {
-          q: "X-bar/R-kaart, steekproeven van 5 delen (A2 = 0,577). Totaalgemiddelde 50,00 mm, gemiddelde range 0,10 mm. Wat is de bovenste regelgrens, in mm?",
-          number: 50.058,
-          tolerance: 0.002,
-          unit: "mm",
-          why: "UCL = totaalgemiddelde + A2 × gemiddelde range = 50,00 + 0,577 × 0,10 = 50,0577.",
+          q: "Waarom bewaak je een proces met een regelkaart in plaats van de delen na afloop te keuren?",
+          options: [
+            "Je ziet een verandering voordat er slechte delen van komen",
+            "Keuren achteraf is wettelijk verboden",
+            "De kaart vervangt de tolerantie op de tekening",
+            "Een kaart maakt de operator overbodig",
+          ],
+          answer: "Je ziet een verandering voordat er slechte delen van komen",
+          why: "SPC volgt het proces terwijl het draait, zodat je ingrijpt voordat er afkeur ontstaat.",
         },
         {
           q: "Een punt valt buiten de regelgrens, maar het deel zit nog binnen spec. Wat doe je?",
           options: [
-            "Niets, het deel is goed",
+            "Niets, het deel is goed genoeg",
             "Nu de speciale oorzaak opzoeken",
             "De regelgrenzen ruimer maken",
-            "De hele serie afkeuren",
+            "De serie afkeuren",
           ],
           answer: "Nu de speciale oorzaak opzoeken",
           why: "Er is iets veranderd in het proces; het vinden voordat delen buiten spec gaan is precies de bedoeling.",
         },
         {
-          q: "Negen punten op rij liggen boven de middellijn, allemaal binnen de regelgrenzen. Wat betekent dat?",
+          q: "Negen punten liggen op rij boven de middellijn, binnen de regelgrenzen. Wat betekent dat?",
           options: [
-            "Niets, ze liggen allemaal binnen de grenzen",
             "De kaart is verkeerd getekend",
-            "Het proces is heel capabel",
+            "Dat is gewoon ruis binnen de grenzen",
+            "Het proces is capabel",
             "Het procesgemiddelde is verschoven",
           ],
           answer: "Het procesgemiddelde is verschoven",
-          why: "Een lange reeks aan één kant is heel onwaarschijnlijk bij toeval; het wijst op een verschuiving.",
+          why: "Een lange reeks aan één kant is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
         },
         {
           q: "Waarom horen specgrenzen niet op een X-bar-kaart?",
           options: [
-            "Gemiddelden van 5 delen spreiden minder dan losse delen",
+            "Gemiddelden van steekproeven spreiden minder dan losse delen",
             "Klanten staan het niet toe",
-            "Ze zijn altijd gelijk aan de regelgrenzen",
+            "Ze liggen op dezelfde plek als de regelgrenzen",
             "Specgrenzen zijn vertrouwelijk",
           ],
-          answer: "Gemiddelden van 5 delen spreiden minder dan losse delen",
+          answer: "Gemiddelden van steekproeven spreiden minder dan losse delen",
           why: "Een gemiddelde kan er prima uitzien terwijl losse delen uit de steekproef buiten spec zitten.",
+        },
+        {
+          q: "Elk uur worden delen direct na elkaar gemeten. Welke twee getallen zet je per steekproef uit op een X-bar/R-kaart?",
+          options: [
+            "Het gemiddelde en de range",
+            "De hoogste en de laagste steekproef",
+            "Het gemiddelde en de tolerantie",
+            "Het aantal delen en het percentage fout",
+          ],
+          answer: "Het gemiddelde en de range",
+          why: "X-bar is het gemiddelde van de steekproef, R de range: grootste min kleinste.",
+        },
+        {
+          q: "Wat hoort in een reactieplan bij een regelkaart? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Wie de operator belt als een regel afgaat",
+            "De naam van de leverancier van de kaart",
+            "Wat de operator doet als een regel afgaat",
+            "Welke afbeelding op het bord hangt",
+            "Wat er gebeurt met delen sinds de goede meting",
+          ],
+          answers: [
+            "Wie de operator belt als een regel afgaat",
+            "Wat de operator doet als een regel afgaat",
+            "Wat er gebeurt met delen sinds de goede meting",
+          ],
+          why: "Een reactieplan zegt wat de operator doet, wie hij belt en wat er met de delen sinds de laatste goede meting gebeurt.",
+        },
+        {
+          q: "Zeven gemiddelden stijgen op rij, alle binnen de regelgrenzen en ver binnen spec. Wat is een goede reactie?",
+          options: [
+            "Wachten tot een punt buiten de regelgrens valt",
+            "De oorzaak van de trend opzoeken, zoals slijtage, voordat er afkeur is",
+            "De regelgrenzen verbreden",
+            "De steekproef kleiner maken",
+          ],
+          answer: "De oorzaak van de trend opzoeken, zoals slijtage, voordat er afkeur is",
+          why: "Een trend wijst op een oorzaak die doorgaat, zoals slijtage. Ingrijpen voor er afkeur is, is het doel van de kaart.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Regelgrenzen", "Wat het proces normaal doet"],
+            ["Specgrenzen", "Wat de klant nodig heeft"],
+            ["Range (R)", "Grootste min kleinste in de steekproef"],
+            ["Reactieplan", "Wat je doet en wie je belt bij een signaal"],
+          ],
+          why: "Regelgrenzen komen uit het proces, specgrenzen uit de klant, R uit de steekproef en het reactieplan zegt wat er na een signaal gebeurt.",
         },
       ],
       situation: {
@@ -1979,58 +2222,164 @@ export default {
           why: "Goed of fout beoordelen en tellen geeft attributieve data. Continue data zijn meetwaarden op een schaal, zoals millimeters of graden; die zeggen meer per stuk.",
         },
       ],
-      teach: [
-        "De X-bar/R-kaart past niet overal. De keuze hangt af van twee vragen: wat voor data heb je, en hoeveel metingen per moment?\n\nContinue data (variables data) zijn meetwaarden op een schaal: millimeters, graden, bar, seconden. Attributieve data (attribute data) zijn tellingen: goed of fout, aantal krassen, aantal fouten op een formulier. Continue data zeggen meer per meting; met attributieve data heb je veel meer stuks nodig om dezelfde verandering te zien.",
-        "De I-MR-kaart (individuals and moving range) is voor losse metingen: één batch per dag, één temperatuur per uur, één dichtheid per tank. Je zet elke meting uit (I) en het verschil met de vorige meting (MR, moving range).\n\nDe grenzen: gemiddelde ± 2,66 × de gemiddelde moving range. Die 2,66 is 3 / 1,128, een tabelconstante. Een I-MR-kaart is gevoelig voor scheve data; kijk eerst naar het histogram.",
-        "De p-kaart volgt het percentage foute stuks per steekproef, bijvoorbeeld per dag: 6 fout op 300 is p = 2%. De grenzen zijn p̄ ± 3 × √(p̄ × (1 − p̄) / n), met p̄ het gemiddelde percentage en n het aantal stuks. Wisselt n per dag, dan bewegen de grenzen mee: dat hoort zo.\n\nDe c-kaart telt fouten per eenheid van vaste grootte: krassen per autodak, lekken per 100 meter las. Grenzen: c̄ ± 3 × √c̄.",
-        "Valkuilen: een p-kaart bij heel weinig fouten, zoals 0,1% bij 100 stuks per dag, geeft een kaart vol nullen; dan is de tijd tussen fouten bijhouden nuttiger. Een X-bar-kaart op losse metingen, met een verzonnen steekproef van vijf opeenvolgende batches, geeft verkeerde grenzen en dus loos alarm of gemiste signalen.\n\nEn attributieve kaarten zien een verandering pas laat. Kun je meten in plaats van tellen, doe dat.",
-        "In goede fabrieken hangt de keuzeboom naast het SPC-bord. Meetwaarden in steekproeven van 2 tot 10: X-bar/R. Losse meetwaarden: I-MR. Percentage fout: p-kaart. Aantal fouten per eenheid: c-kaart, of de u-kaart als de eenheden verschillen in grootte.\n\nDe module Meten en SPC verdiept voegt de np- en X-bar/S-kaart toe, en hoe groot de steekproef van een p-kaart moet zijn. Scherpe vraag bij elke kaart: “Waarom deze kaart, en wat gebeurt er als hij alarm geeft?”",
+      parts: [
+        {
+          id: "data",
+          title: "Meten of tellen",
+          teach: [
+            "De X-bar/R-kaart past niet overal. De keuze hangt af van twee vragen: wat voor data heb je, en hoeveel metingen per moment?\n\nContinue data (variables data) zijn meetwaarden op een schaal: millimeters, graden, bar, seconden. Attributieve data (attribute data) zijn tellingen: goed of fout, aantal krassen, aantal fouten op een formulier. Continue data zeggen meer per meting; met attributieve data heb je veel meer stuks nodig om dezelfde verandering te zien.",
+          ],
+          why: [
+            "Een meetwaarde zegt hoeveel, een telling alleen of iets goed of fout was. Daardoor laat een meetwaarde een kleine verandering met veel minder stuks zien dan een telling.",
+          ],
+          simpler: [
+            "Denk aan het gewicht van de brievenpost op de weegschaal in de hal. Weeg je elke brief, dan zie je het bij kleine verschillen meteen. Tel je alleen of de post te zwaar is, dan merk je pas iets als het echt uit de hand loopt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "imr",
+          title: "De I-MR-kaart",
+          teach: [
+            "De I-MR-kaart (individuals and moving range) is voor losse metingen: één batch per dag, één temperatuur per uur, één dichtheid per tank. Je zet elke meting uit (I) en het verschil met de vorige meting (MR, moving range).\n\nDe grenzen komen uit het gemiddelde en de gemiddelde moving range, met een vaste tabelconstante. Een I-MR-kaart is gevoelig voor scheve data; kijk eerst naar het histogram.",
+          ],
+          why: [
+            "Zonder steekproef is er geen spreiding binnen een groepje om grenzen op te baseren. De I-MR-kaart gebruikt daarom het verschil tussen opeenvolgende metingen als maat voor de gewone ruis.",
+          ],
+          simpler: [
+            "Denk aan de maandelijkse meterstand van de gasmeter. Je hebt elke maand maar één waarde. Hoeveel de stand van maand tot maand verspringt, vertelt hoe onrustig het verbruik gewoonlijk is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pc",
+          title: "p-kaart en c-kaart",
+          teach: [
+            "De p-kaart volgt het percentage foute stuks per steekproef, bijvoorbeeld per dag: 6 fout op 300 is p = 2%. De grenzen liggen op drie standaardafwijkingen van het gemiddelde percentage en hangen af van n, het aantal stuks. Wisselt n per dag, dan bewegen de grenzen mee: dat hoort zo.\n\nDe c-kaart telt fouten per eenheid van vaste grootte: krassen per autodak, lekken per 100 meter las. De grenzen volgen uit het gemiddelde aantal fouten.",
+          ],
+          why: [
+            "Bij tellingen hangt de ruis af van hoeveel stuks of hoeveel ruimte je bekijkt. Een p-kaart rekent daarom per steekproef met een percentage, een c-kaart met fouten per eenheid van gelijke grootte.",
+          ],
+          simpler: [
+            "Denk aan de gaten in het wegdek. Je kunt het deel van de straten tellen dat gaten heeft, of het aantal gaten per kilometer. Wat je telt en hoeveel weg je bekijkt, bepaalt welke maat eerlijk is.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "pitfalls",
+          title: "Valkuilen",
+          teach: [
+            "Valkuilen: een p-kaart bij heel weinig fouten, zoals 0,1% bij 100 stuks per dag, geeft een kaart vol nullen; dan is de tijd tussen fouten bijhouden nuttiger. Een X-bar-kaart op losse metingen, met een verzonnen steekproef van vijf opeenvolgende batches, geeft verkeerde grenzen en dus loos alarm of gemiste signalen.\n\nEn attributieve kaarten zien een verandering pas laat. Kun je meten in plaats van tellen, doe dat.",
+          ],
+          why: [
+            "Een kaart werkt alleen als de data bij de aannames passen. Bij heel weinig fouten of verzonnen steekproeven geven de grenzen een verkeerd beeld, en leren operators de kaart te negeren.",
+          ],
+          simpler: [
+            "Denk aan de regenmeter in de tuin die je maar op sommige dagen leegt. Staat er vaak niets in, dan zegt het staafje weinig. Zet je losse buien bij elkaar alsof ze bij elkaar horen, dan klopt het gemiddelde ook niet.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tree",
+          title: "De keuzeboom",
+          teach: [
+            "In goede fabrieken hangt de keuzeboom naast het SPC-bord. Meetwaarden in steekproeven van 2 tot 10: X-bar/R. Losse meetwaarden: I-MR. Percentage fout: p-kaart. Aantal fouten per eenheid: c-kaart, of de u-kaart als de eenheden verschillen in grootte.\n\nEr bestaan nog varianten: de np-kaart telt het aantal foute stuks in plaats van het percentage, en de X-bar/S-kaart gebruikt de standaardafwijking in plaats van de range bij grotere steekproeven. Scherpe vraag bij elke kaart: “Waarom deze kaart, en wat gebeurt er als hij alarm geeft?”",
+          ],
+          why: [
+            "De juiste kaart volgt uit het soort data en uit hoe de metingen worden gegroepeerd. Met die twee vragen als boom hoeft niemand de keuze opnieuw uit te vinden bij elke nieuwe kaart.",
+          ],
+          simpler: [
+            "Denk aan de wegwijzer bij de splitsing in het bos. Je loopt niet blind: elk bordje vraagt waar je heen wilt en wijst het pad. Zo wijst de keuzeboom van data en groepering naar de kaart die past.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "paint",
+          title: "Voorbeeld: de lakstraat",
+          example: {
+            kind: "faded",
+            text: "Een lakstraat bij een metaalwarenfabriek. Elke dag worden alle gelakte panelen gecontroleerd, zo’n 400 per dag. Over 20 dagen is het gemiddelde foutpercentage 3,0% (vlekken, druipers, te dunne laag). De p-kaart daarvoor heeft grenzen van ongeveer 0,4% en 5,6%.",
+            ask: "Dinsdag zijn er 26 foute panelen op 400, vrijdag 1 op 400. Welke dagen geven een signaal, en wat doe je met elk?",
+            reveal: "Dinsdag: 26 op 400 is 6,5%, boven de 5,6%: een speciale oorzaak. Zoek wat er die dag anders was: een nieuwe lakbatch, de luchtvochtigheid, een verstopt spuitpistool.\n\nVrijdag: 1 op 400 is 0,25%, onder de 0,4%: ook een signaal, maar de goede kant op. Of er ging echt iets beter (leer ervan), of er werd die dag minder streng gecontroleerd. Beide zijn het uitzoeken waard.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een lakstraat bij een metaalwarenfabriek. Elke dag worden alle gelakte panelen gecontroleerd, zo’n 400 per dag. Over 20 dagen is het gemiddelde foutpercentage p̄ = 3,0% (vlekken, druipers, te dunne laag).\n\nDe grenzen: σp = √(0,03 × 0,97 / 400) = √0,0000728 = 0,0085, dus 0,85 procentpunt. Bovengrens 3,0 + 3 × 0,85 = 5,56%; ondergrens 3,0 − 2,56 = 0,44%.",
-        ask: "Dinsdag zijn er 26 foute panelen op 400, vrijdag 1 op 400. Welke dagen geven een signaal, en wat doe je met elk?",
-        reveal: "Dinsdag: 26 / 400 = 6,5%, boven de 5,56%: een speciale oorzaak. Zoek wat er die dag anders was: een nieuwe lakbatch, de luchtvochtigheid, een verstopt spuitpistool.\n\nVrijdag: 1 / 400 = 0,25%, onder de 0,44%: ook een signaal, maar de goede kant op. Of er ging echt iets beter (leer ervan), of er werd die dag minder streng gecontroleerd. Beide zijn het uitzoeken waard.",
-      },
       said: "Wat engineers zeggen: “Je hebt één meting per batch, dus geen X-bar-kaart. Zet het op een I-MR. En die afkeurtelling per dag gaat op een p-kaart, met grenzen die meebewegen met het aantal.”",
       recall: [
         {
-          q: "I-MR-kaart voor een druk: gemiddelde 8,50 bar, gemiddelde moving range 0,12 bar. Wat is de bovenste regelgrens van de I-kaart, in bar?",
-          number: 8.82,
-          tolerance: 0.005,
-          unit: "bar",
-          hint: "Gemiddelde plus 2,66 keer de gemiddelde moving range.",
-          why: "8,50 + 2,66 × 0,12 = 8,50 + 0,319 = 8,819 bar.",
-        },
-        {
-          q: "p-kaart: gemiddeld 2% foute stuks, steekproef van 200 stuks per dag. Wat is de bovenste regelgrens, in %?",
-          number: 4.97,
-          tolerance: 0.03,
-          unit: "%",
-          hint: "σ = wortel van p̄ × (1 − p̄) / n, met p̄ als fractie. Tel daarna 3σ op bij p̄.",
-          why: "√(0,02 × 0,98 / 200) = √0,000098 = 0,0099; 0,02 + 3 × 0,0099 = 0,0497, dus 4,97%.",
-        },
-        {
-          q: "Wat laat de MR in een I-MR-kaart zien?",
+          q: "Je wilt een kleine verschuiving in een proces met zo weinig mogelijk stuks ontdekken. Welke soort data kies je bij voorkeur?",
           options: [
-            "De gemiddelde range van een steekproef van vijf delen",
-            "De hoogste meting van de dag",
-            "De resolutie van het gebruikte meetmiddel",
-            "Het verschil tussen een meting en de vorige",
+            "Meetwaarden op een schaal, in plaats van goed of fout",
+            "Tellingen van afgekeurde stuks per dag",
+            "Het percentage klachten per maand",
+            "Het aantal krassen per paneel in de fabriek",
           ],
-          answer: "Het verschil tussen een meting en de vorige",
-          why: "MR is de moving range: hoeveel elke meting verschilt van de vorige. Het gemiddelde daarvan bepaalt de grenzen van de I-kaart.",
+          answer: "Meetwaarden op een schaal, in plaats van goed of fout",
+          why: "Een meetwaarde zegt hoeveel, een telling alleen goed of fout. Zo zie je met meten een verschuiving eerder.",
         },
         {
-          q: "Waarom liever meten dan tellen, als het kan?",
+          q: "Een operator zet van elke geleverde batch de dichtheid uit, plus het verschil met de vorige batch. Welke kaart is dat?",
+          options: ["Een X-bar/R-kaart", "Een I-MR-kaart", "Een p-kaart", "Een c-kaart"],
+          answer: "Een I-MR-kaart",
+          why: "Eén meting per keer en het verschil met de vorige is de I-MR-kaart.",
+        },
+        {
+          q: "Een drukkerij telt per dag het percentage foute vellen van de gecontroleerde vellen, en de vlekken per 100 meter van een papierrol. Welke kaarten horen daarbij?",
           options: [
-            "Meetwaarden tonen een verandering met veel minder stuks",
-            "Tellen is onder ISO 9001 niet toegestaan",
-            "Attributieve kaarten hebben geen regelgrenzen",
-            "Meetmiddelen zijn goedkoper dan controleurs",
+            "I-MR voor de vellen, X-bar/R voor de vlekken",
+            "X-bar/R voor de vellen, p-kaart voor de vlekken",
+            "p-kaart voor de vellen, c-kaart voor de vlekken",
+            "c-kaart voor de vellen, I-MR voor de vlekken",
           ],
-          answer: "Meetwaarden tonen een verandering met veel minder stuks",
-          why: "Een meetwaarde zegt hoeveel, een telling alleen goed of fout. Daardoor zie je met meten een verschuiving eerder.",
+          answer: "p-kaart voor de vellen, c-kaart voor de vlekken",
+          why: "Een percentage foute stuks hoort op een p-kaart, fouten per eenheid van vaste grootte op een c-kaart.",
+        },
+        {
+          q: "Welke werkwijzen zijn valkuilen bij het kiezen en gebruiken van kaarten? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Een p-kaart bij bijna geen fouten, met veel nullen",
+            "Grenzen die meebewegen met het aantal stuks per dag",
+            "Een c-kaart voor krassen per autodak",
+            "Een I-MR-kaart op scheve data zonder naar het histogram te kijken",
+            "Een X-bar/R-kaart voor metingen in steekproeven",
+          ],
+          answers: [
+            "Een p-kaart bij bijna geen fouten, met veel nullen",
+            "Een I-MR-kaart op scheve data zonder naar het histogram te kijken",
+          ],
+          why: "Een p-kaart vol nullen en een I-MR-kaart op scheve data zonder histogram geven een verkeerd beeld. Meebewegende grenzen, een c-kaart voor krassen per dak en X-bar/R voor steekproeven zijn juist goed gebruik.",
+        },
+        {
+          q: "Een fabriek telt het aantal krassen per autodak, en de daken verschillen per model in grootte. Welke kaart past het best?",
+          options: ["Een u-kaart", "Een p-kaart", "Een I-MR-kaart", "Een X-bar/R-kaart"],
+          answer: "Een u-kaart",
+          why: "Fouten per eenheid horen op een c-kaart, en als de eenheden verschillen in grootte op een u-kaart.",
+        },
+        {
+          q: "Op een dag worden maar 100 panelen gecontroleerd in plaats van de gebruikelijke 400. Wat gebeurt er met de grenzen van de p-kaart?",
+          options: [
+            "Ze liggen verder uit elkaar, omdat een kleinere steekproef meer schommelt",
+            "Ze blijven gelijk, want het gemiddelde is gelijk",
+            "Ze liggen dichter bij elkaar, omdat er minder fouten zijn",
+            "De kaart mag die dag niet worden ingevuld",
+          ],
+          answer: "Ze liggen verder uit elkaar, omdat een kleinere steekproef meer schommelt",
+          why: "De grenzen bewegen mee met het aantal stuks: bij minder stuks schommelt het percentage meer, dus liggen ze verder uit elkaar.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elke situatie aan de kaart die erbij past.",
+          kind: "match",
+          pairs: [
+            ["Meetwaarden in steekproeven", "X-bar/R-kaart"],
+            ["Losse meetwaarden", "I-MR-kaart"],
+            ["Percentage fout", "p-kaart"],
+            ["Fouten per eenheid", "c-kaart"],
+          ],
+          why: "Meetwaarden in steekproeven gaan op X-bar/R, losse waarden op I-MR, een percentage op een p-kaart en fouten per eenheid op een c-kaart.",
         },
       ],
       situation: {
@@ -2055,7 +2404,7 @@ export default {
         },
         {
           term: "I-MR-kaart",
-          def: "Kaart voor losse metingen: elke meting en het verschil met de vorige; grenzen gemiddelde ± 2,66 × gemiddelde MR.",
+          def: "Kaart voor losse metingen: elke meting en het verschil met de vorige; de grenzen komen uit het gemiddelde en de gemiddelde MR.",
         },
         {
           term: "p-kaart",
@@ -2063,7 +2412,7 @@ export default {
         },
         {
           term: "c-kaart",
-          def: "Kaart voor het aantal fouten per eenheid van vaste grootte; grenzen c̄ ± 3√c̄.",
+          def: "Kaart voor het aantal fouten per eenheid van vaste grootte; de grenzen volgen uit het gemiddelde aantal fouten.",
         },
       ],
     },
@@ -2078,59 +2427,137 @@ export default {
             "Eens per 370 punten",
             "Eens per 20 punten",
             "Eens per 100 punten",
-            "Nooit, als het proces stabiel is",
+            "Niet, als het proces stabiel is",
           ],
           answer: "Eens per 370 punten",
           why: "Buiten ±3σ valt bij toeval 0,27% van de punten: 1 / 0,0027 ≈ 370.",
         },
       ],
-      teach: [
-        "Twee keuzes bij het opzetten maken of breken een kaart; de module Meten en SPC verdiept behandelt ze uitgebreid. Een rationele steekproef (rational subgroup) bevat delen die onder zo gelijk mogelijke omstandigheden zijn gemaakt, zoals vijf op rij uit één holte. De grenzen komen uit een fase 1-studie (Phase I study): 20 tot 25 steekproeven, punten met een bekende speciale oorzaak eruit, en dan vastzetten. In fase 2 bewaak je met die vaste grenzen.\n\nGrenzen die je elke week herberekent, schuiven mee met het probleem.",
-        "Elke regel geeft soms loos alarm (false alarm): een signaal terwijl er niets veranderd is. De ARL (average run length, gemiddelde runlengte) zegt na hoeveel punten dat gemiddeld gebeurt. Met alleen de regel “één punt buiten 3σ” is dat 1 / 0,0027, zo’n 370 punten.\n\nDe vier Western Electric-regels (1956) voegen patronen toe: 2 van 3 punten voorbij 2σ, 4 van 5 voorbij 1σ, 8 op rij aan één kant. Met alle vier aan daalt de ARL naar zo’n 92 punten (Champ en Woodall, 1987).",
-        "Loze alarmen tellen op over de kaarten. Tien kaarten met elk 8 punten per dag en alle vier de regels aan: 80 punten per dag / 92 ≈ bijna één loos alarm per dag, ergens in de fabriek. Operators leren dan snel de kaarten te negeren.\n\nDe andere kant: de extra regels zien een kleine verschuiving veel eerder dan de 3σ-regel alleen. Zet ze dus aan waar een kleine verschuiving telt, zoals bij een veiligheidskenmerk, en houd elders de ene regel.",
-        "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen en bijstellen. Het werd in 1954 bedacht bij adviesbureau Rath & Strong en later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
-        "Bij een SPC-uitrol vraagt een expert eerst: welke kenmerken? Niet alles op een kaart, alleen kenmerken uit het control plan die de klant raken of die een procesverandering het eerst laten zien, zoals een perskracht of een temperatuur.\n\nAutomatisch meten verandert het spel. Met een meting per seconde hangen opeenvolgende punten aan elkaar (autocorrelatie, autocorrelation), en geven gewone grenzen steeds alarm. Dan zijn andere methodes nodig, en een statisticus.",
+      parts: [
+        {
+          id: "setup",
+          title: "Steekproef en vaste grenzen",
+          teach: [
+            "Twee keuzes bij het opzetten maken of breken een kaart. Een rationele steekproef (rational subgroup) bevat delen die onder zo gelijk mogelijke omstandigheden zijn gemaakt, zoals vijf op rij uit één holte. De grenzen komen uit een fase 1-studie (Phase I study): 20 tot 25 steekproeven, punten met een bekende speciale oorzaak eruit, en dan vastzetten. In fase 2 bewaak je met die vaste grenzen.\n\nGrenzen die je elke week herberekent, schuiven mee met het probleem.",
+          ],
+          why: [
+            "Een rationele steekproef bevat alleen korte-termijnruis, dus de range blijft klein en de grenzen blijven scherp. Vaste grenzen uit fase 1 laten een verschuiving zien in plaats van de verschuiving mee te nemen.",
+          ],
+          simpler: [
+            "Denk aan het potloodstreepje op de deurpost waarmee de lengte van kinderen wordt bijgehouden. Zet je het streepje bij elke meting op de nieuwste stand, dan zie je de groei nooit. Vaste referentiepunten maken verschil zichtbaar.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "arl",
+          title: "Loos alarm en ARL",
+          teach: [
+            "Elke regel geeft soms loos alarm (false alarm): een signaal terwijl er niets veranderd is. De ARL (average run length, gemiddelde runlengte) zegt na hoeveel punten dat gemiddeld gebeurt. Met alleen de regel “één punt buiten 3σ” is dat zo’n 370 punten.\n\nDe vier Western Electric-regels (1956) voegen patronen toe: 2 van 3 punten voorbij 2σ, 4 van 5 voorbij 1σ, 8 op rij aan één kant. Met alle vier aan daalt de ARL naar zo’n 92 punten (Champ en Woodall, 1987).",
+          ],
+          why: [
+            "Elke regel is gevoelig voor toeval: soms lijkt een patroon op een signaal terwijl er niets veranderde. Meer regels vangen kleine verschuivingen eerder, maar tellen hun kansen op loos alarm bij elkaar op.",
+          ],
+          simpler: [
+            "Denk aan de alarminstallatie in de woning. Stel je die gevoeliger in, dan merkt ze inbrekers sneller op, maar ze slaat ook vaker aan bij de kat. Gevoeligheid en loos alarm gaan hand in hand.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "falsealarm",
+          title: "Loos alarm tegengaan",
+          teach: [
+            "Loze alarmen tellen op over de kaarten. Tien kaarten met elk 8 punten per dag en alle vier de regels aan geven bijna één loos alarm per dag, ergens in de fabriek. Operators leren dan snel de kaarten te negeren.\n\nDe andere kant: de extra regels zien een kleine verschuiving veel eerder dan de 3σ-regel alleen. Zet ze dus aan waar een kleine verschuiving telt, zoals bij een veiligheidskenmerk, en houd elders de ene regel.",
+          ],
+          why: [
+            "Loze alarmen tellen op over alle kaarten en regels. Als operators merken dat de meeste alarmen niets opleveren, negeren ze ook het alarm dat echt is, dus het aantal regels en kaarten moet bij het belang passen.",
+          ],
+          simpler: [
+            "Denk aan de herder die telkens wolf roept. Na veel valse meldingen komt niemand meer kijken, ook niet als de wolf er echt is. Alarmen die te vaak afgaan, verliezen hun waarde.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "precontrol",
+          title: "Pre-control",
+          teach: [
+            "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen en bijstellen. Het werd in 1954 bedacht bij adviesbureau Rath & Strong en later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
+          ],
+          why: [
+            "Pre-control kijkt alleen naar de plek in de tolerantie, niet naar de spreiding van het proces. Dat werkt als het proces ruim binnen de tolerantie blijft; bij een krap proces reageert het op ruis en stuurt het onnodig bij.",
+          ],
+          simpler: [
+            "Denk aan het verkeerslicht. Groen betekent doorrijden, oranje opletten, rood stoppen. Het licht kijkt alleen naar de stand van het verkeer, niet naar hoe druk de kruising normaal is.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rollout",
+          title: "Uitrol en automatisch meten",
+          teach: [
+            "Bij een SPC-uitrol vraagt een expert eerst: welke kenmerken? Niet alles op een kaart, alleen kenmerken uit het control plan (het document dat per kenmerk vastlegt hoe het wordt bewaakt) die de klant raken of die een procesverandering het eerst laten zien, zoals een perskracht of een temperatuur.\n\nAutomatisch meten verandert het spel. Met een meting per seconde hangen opeenvolgende punten aan elkaar (autocorrelatie, autocorrelation), en geven gewone grenzen steeds alarm. Dan zijn andere methodes nodig, en een statisticus.",
+          ],
+          why: [
+            "Niet elk kenmerk verdient een kaart, want elke kaart kost aandacht. Bij heel vaak meten lijken opeenvolgende waarden op elkaar, waardoor gewone grenzen te nauw worden en alarm geven zonder reden.",
+          ],
+          simpler: [
+            "Denk aan de webcam in de tuin die elke seconde foto’s maakt. Opeenvolgende foto’s lijken sterk op elkaar. Behandel je ze als losse waarnemingen, dan lijkt de kleinste verandering telkens gewichtig.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "castings",
+          title: "Voorbeeld: de gieterij",
+          example: {
+            kind: "faded",
+            text: "Een aluminiumgieterij (een fabriek die gesmolten aluminium in stalen matrijzen giet) heeft 15 X-bar/R-kaarten, elk met 8 steekproeven per dag en alle vier de Western Electric-regels aan. Dat geeft zo’n 1,3 loze alarmen per dag bij een stabiel proces.\n\nDe teamleiders zeggen “die kaarten geven toch altijd loos alarm” en reageren niet meer.",
+            ask: "Wat verandert er in het aantal loze alarmen als je alleen de 3σ-regel gebruikt, en wat adviseer je?",
+            reveal: "Dan zijn het er zo’n 0,3 per dag: ongeveer eens per drie dagen. Weinig genoeg om elk alarm echt te bekijken.\n\nAdvies: alle vier de regels alleen op de twee of drie kenmerken waar een kleine verschuiving telt, zoals de wanddikte van een drukdicht huis; op de rest de ene 3σ-regel. Check met het control plan of alle 15 kaarten nodig zijn. En laat elk alarm eindigen in een notitie: wat gevonden, wat gedaan.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een aluminiumgieterij (een fabriek die gesmolten aluminium in stalen matrijzen giet) heeft 15 X-bar/R-kaarten, elk met 8 steekproeven per dag en alle vier de Western Electric-regels aan. Dat is 15 × 8 = 120 punten per dag. Met een ARL van zo’n 92 bij een stabiel proces: 120 / 92 ≈ 1,3 loze alarmen per dag.\n\nDe teamleiders zeggen “die kaarten geven toch altijd loos alarm” en reageren niet meer.",
-        ask: "Hoeveel loze alarmen per dag zou je hebben met alleen de 3σ-regel, en wat adviseer je?",
-        reveal: "120 / 370 ≈ 0,3 per dag: ongeveer eens per drie dagen. Weinig genoeg om elk alarm echt te bekijken.\n\nAdvies: alle vier de regels alleen op de twee of drie kenmerken waar een kleine verschuiving telt, zoals de wanddikte van een drukdicht huis; op de rest de ene 3σ-regel. Check met het control plan of alle 15 kaarten nodig zijn. En laat elk alarm eindigen in een notitie: wat gevonden, wat gedaan.",
-      },
       said: "Wat engineers zeggen: “Vijftien kaarten met alle regels aan, dat is elke dag een loos alarm. Geen wonder dat niemand meer kijkt. Alle vier de regels alleen waar een kleine verschuiving pijn doet.”",
       recall: [
         {
-          q: "Een kaart gebruikt alleen de regel “één punt buiten 3σ”: de kans op loos alarm is 0,27% per punt. Er komen 10 punten per dag bij. Na hoeveel dagen krijg je gemiddeld een loos alarm?",
-          number: 37,
-          tolerance: 0.5,
-          unit: "dagen",
-          hint: "ARL = 1 gedeeld door de kans per punt (als fractie); deel dat door het aantal punten per dag.",
-          why: "1 / 0,0027 = 370 punten; 370 / 10 per dag = 37 dagen.",
-        },
-        {
           q: "Een teamleider rekent elke maandag de regelgrenzen opnieuw uit met de data van de vorige week. Wat is het gevolg?",
           options: [
-            "De kaart wordt elke week nauwkeuriger",
+            "De kaart wordt met de week nauwkeuriger",
             "Langzame verschuivingen worden niet meer gezien",
             "Er komen veel meer loze alarmen",
-            "Niets, zolang hij de juiste formule gebruikt",
+            "Niets, als de formule goed is",
           ],
           answer: "Langzame verschuivingen worden niet meer gezien",
-          why: "De grenzen schuiven mee met het proces, dus een verloop blijft altijd binnen de grenzen.",
+          why: "De grenzen schuiven mee met het proces, dus een verloop blijft binnen de grenzen.",
         },
         {
-          q: "Een sensor logt elke seconde een temperatuur. Een kaart met gewone grenzen geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
+          q: "Een fabriek zet bij elke kaart alle regels aan in plaats van alleen de 3σ-regel. Waarom komen er dan vaker loze alarmen?",
           options: [
-            "De sensor moet elke dag gekalibreerd worden",
-            "De grenzen zijn met de verkeerde A2 berekend",
-            "Het proces is instabiel en moet stoppen",
-            "Opeenvolgende metingen hangen samen",
+            "Elke regel heeft een eigen kans op loos alarm, en die tellen op",
+            "De regels meten de spreiding van het proces opnieuw",
+            "De grenzen worden smaller van de extra regels",
+            "Operators letten door de regels beter op",
           ],
-          answer: "Opeenvolgende metingen hangen samen",
-          why: "Bij één meting per seconde ligt elk punt dicht bij het vorige (autocorrelatie), dus komen de gewone grenzen te smal uit. Zulke data vragen andere methodes.",
+          answer: "Elke regel heeft een eigen kans op loos alarm, en die tellen op",
+          why: "Elke extra regel voegt een eigen kans op loos alarm toe, zodat het totaal stijgt.",
         },
         {
-          q: "Wat is bij pre-control het groene veld?",
+          q: "Welke maatregelen verminderen loos alarm op de werkvloer zonder echte signalen te missen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Op de kaarten de strengste regels aanzetten",
+            "Extra regels aanzetten waar een kleine verschuiving telt",
+            "De grenzen verruimen tot de specgrenzen",
+            "Kaarten houden voor kenmerken die de klant raken",
+            "De grenzen wekelijks opnieuw berekenen",
+          ],
+          answers: [
+            "Extra regels aanzetten waar een kleine verschuiving telt",
+            "Kaarten houden voor kenmerken die de klant raken",
+          ],
+          why: "Extra regels alleen waar een kleine verschuiving telt en minder kaarten, gekozen op het belang, verminderen loos alarm. Strengere regels overal, verruimde grenzen en wekelijks herberekenen verhogen de kans op loos alarm of missen echte signalen.",
+        },
+        {
+          q: "Bij pre-control meet je een deel en kijkt in welke zone van de tolerantie het valt. Welke zone is groen?",
           options: [
             "De middelste helft van de tolerantie",
             "Het gebied binnen ±3σ van het gemiddelde",
@@ -2139,6 +2566,41 @@ export default {
           ],
           answer: "De middelste helft van de tolerantie",
           why: "Groen is de middelste helft, geel de buitenste kwarten en rood buiten spec. Pre-control werkt met de tolerantie, niet met de spreiding van het proces.",
+        },
+        {
+          q: "Een sensor logt elke seconde een temperatuur. Een kaart met gewone grenzen geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
+          options: [
+            "De sensor moet gekalibreerd worden",
+            "De grenzen zijn met de verkeerde constante berekend",
+            "Het proces is instabiel en moet stoppen",
+            "Opeenvolgende metingen hangen samen",
+          ],
+          answer: "Opeenvolgende metingen hangen samen",
+          why: "Bij een meting per seconde ligt elk punt dicht bij het vorige (autocorrelatie), dus komen de gewone grenzen te smal uit. Zulke data vragen andere methodes.",
+        },
+        {
+          q: "Operators negeren de kaarten omdat die toch vaak loos alarm geven. Wat is daarvan het gevaar?",
+          options: [
+            "Een echt signaal wordt dan ook genegeerd",
+            "De grenzen worden automatisch ruimer",
+            "De ARL van de kaart stijgt",
+            "De regels gaan vanzelf uit",
+          ],
+          answer: "Een echt signaal wordt dan ook genegeerd",
+          why: "Wie gewend raakt aan loos alarm, negeert ook het alarm dat echt is.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Rationele steekproef", "Delen gemaakt onder zo gelijk mogelijke omstandigheden"],
+            ["Fase 1-studie", "Steekproeven om de regelgrenzen te bepalen en vast te zetten"],
+            ["ARL", "Na hoeveel punten een kaart gemiddeld een signaal geeft"],
+            ["Autocorrelatie", "Opeenvolgende metingen die samenhangen"],
+          ],
+          why: "Elk begrip hoort bij een eigen onderdeel: de opzet van steekproeven, het vastzetten van grenzen, de gemiddelde tijd tot signaal en samenhangende metingen.",
         },
       ],
       situation: {

@@ -3472,6 +3472,38 @@
       "debate",
       "rty",
       "line"
+    ],
+    "eng.quality.datatools": [
+      "tally",
+      "histogram",
+      "pareto",
+      "runchart",
+      "month",
+      "stamping"
+    ],
+    "eng.quality.spc": [
+      "chart",
+      "xbar",
+      "limits",
+      "rules",
+      "reaction",
+      "shafts"
+    ],
+    "eng.quality.chartchoice": [
+      "data",
+      "imr",
+      "pc",
+      "pitfalls",
+      "tree",
+      "paint"
+    ],
+    "eng.quality.spcpractice": [
+      "setup",
+      "arl",
+      "falsealarm",
+      "precontrol",
+      "rollout",
+      "castings"
     ]
   }
 }

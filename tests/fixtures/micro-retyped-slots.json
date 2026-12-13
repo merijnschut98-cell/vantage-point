@@ -67,6 +67,7 @@
     "eng.quality.tolerance#r1": "24.98 lower limit sum (25 - 0.02), now: which of four values is the lower limit of 25 +0.05/-0.02 (24.98; 25.05 is the upper limit)",
     "eng.quality.variation#r0": "mean/sigma calculation, now: what sigma tells you about a process",
     "eng.quality.variation#r1": "sigma-band calculation, now: share of parts within 3 sigma (99.7%)",
-    "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)"
+    "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)",
+    "eng.quality.spc#r0": "control-limit calculation with A2, now: why a chart beats inspecting afterwards"
   }
 }
