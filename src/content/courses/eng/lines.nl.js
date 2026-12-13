@@ -1442,7 +1442,7 @@ export default {
         id: 'collab',
         title: 'Collaboratieve modi',
         teach: [
-          'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, nu opgenomen in ISO 10218-2:2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
+          'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, grotendeels overgenomen in de herziening van ISO 10218 uit 2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
         ],
         why: [
           'Ruimte delen met mensen betekent beperken wat de robot een lichaam kan aandoen, door afstand te houden of door kracht te begrenzen. De vier modi verschillen in hoe ze die bescherming regelen.',

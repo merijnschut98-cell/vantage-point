@@ -1444,7 +1444,7 @@ export default {
         id: 'collab',
         title: 'Collaborative modes',
         teach: [
-          'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, now taken into ISO 10218-2:2025.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
+          'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, much of which is carried into the 2025 revision of ISO 10218.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
         ],
         why: [
           'Sharing space with people means limiting what the robot can do to a body, either by keeping it away or by limiting force. The four modes differ in how they get that protection.',
