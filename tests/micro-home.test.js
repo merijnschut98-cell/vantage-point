@@ -12,9 +12,11 @@ const { pickWhy } = await import('../src/ui/coursehome.js');
 const { courseTodayPick } = await import('../src/core/course.js');
 
 const t = translator('nl');
-// eng.flow is split now, so the tests that need an unsplit module use it without its parts
-const FLOW = (({ parts, ...rest }) => rest)(MODULES.find((m) => m.id === 'eng.flow'));
-const UNSPLIT = MODULES.map((m) => (m.id === 'eng.flow' ? FLOW : m));
+// Synthetic fixtures, so no test depends on which live modules are split:
+// UNSPLIT is the course with every module's parts stripped, FLOW is eng.flow from it.
+const stripParts = ({ parts, ...rest }) => rest;
+const UNSPLIT = MODULES.map(stripParts);
+const FLOW = UNSPLIT.find((m) => m.id === 'eng.flow');
 const IDS = ['a', 'b', 'c', 'd', 'e', 'f'];
 // the real module with its first lesson split into six
 const META = { ...FLOW, parts: { 'eng.flow.takt': IDS } };
@@ -51,7 +53,7 @@ test('a stop with no part done, or an unsplit lesson, looks as today', () => {
 });
 
 test('the Today card names the part to resume, and a fresh split lesson says how many parts it has', () => {
-  const modules = MODULES.map((m) => (m.id === 'eng.flow' ? META : m));
+  const modules = UNSPLIT.map((m) => (m.id === 'eng.flow' ? META : m));
   const resume = courseTodayPick(stateWith({ opened: 1, parts: parts(3) }), 'eng', 'nl', '2026-12-10', modules);
   assert.equal(resume.reason, 'lesson');
   assert.equal(resume.why, 'resume');
@@ -64,6 +66,7 @@ test('the Today card names the part to resume, and a fresh split lesson says how
   assert.match(pickWhy(t, 'nl', fresh, META, modules), /6 microlessen/);
   // a pick with no part reads as before
   const plain = courseTodayPick(stateWith({}), 'eng', 'nl', '2026-12-10', UNSPLIT);
+  assert.equal(plain.lessonId, 'eng.flow.takt', 'the same lesson as the split picks above');
   assert.equal(plain.part, undefined);
   assert.ok(!/microles/i.test(pickWhy(t, 'nl', plain, FLOW, UNSPLIT)));
 });

@@ -236,13 +236,39 @@ test('quiz flow: the new kinds go through answerQuiz and the retry pass', () => 
   assert.deepEqual(st.misses, [0, 4]);
 });
 
+// Content written before the kinds engine has no kind field. A synthetic legacy
+// lesson pins that path, so it never depends on a live module staying unsplit.
+const LEGACY = {
+  id: 'eng.legacy.a',
+  recall: [
+    { q: 'Which station sets the pace?', options: ['The slowest', 'The first', 'The last', 'The fastest'], answer: 'The slowest', why: 'w' },
+    { q: 'How many seconds?', number: 60, tolerance: 0.5, unit: 's', why: 'w' },
+  ],
+};
+
 test('existing content has no kind and judges as before', async () => {
-  const meta = MODULES.find((m) => m.id === 'eng.quality');
-  const mod = await loadModule(meta.subject, meta.id, 'en');
-  for (const l of mod.lessons.filter((x) => !x.parts)) for (const q of l.recall) {
-    assert.ok(!('kind' in q));
-    if (!('number' in q)) { assert.equal(judge(q, q.answer), true); assert.equal(judge(q, 'zzz'), false); }
+  const [mc0, num0] = LEGACY.recall;
+  for (const q of LEGACY.recall) assert.ok(!('kind' in q));
+  assert.equal(kindOf(mc0), 'mc');
+  assert.equal(judge(mc0, mc0.answer), true);
+  assert.equal(judge(mc0, 'The first'), false);
+  assert.equal(judge(mc0, 'zzz'), false);
+  assert.equal(kindOf(num0), 'num');
+  assert.equal(judge(num0, '60'), true);
+  assert.equal(judge(num0, '60,4'), true);
+  assert.equal(judge(num0, '61'), false);
+  // and every live question without a kind, split lesson or not, still judges as an mc or a num
+  let seen = 0;
+  for (const meta of MODULES) {
+    const mod = await loadModule(meta.subject, meta.id, 'en');
+    for (const l of mod.lessons) for (const q of l.recall || []) {
+      if ('kind' in q) continue;
+      seen++;
+      if ('number' in q) { assert.equal(judge(q, String(q.number)), true, `${l.id}: ${q.q}`); assert.equal(judge(q, 'zzz'), false); }
+      else { assert.equal(judge(q, q.answer), true, `${l.id}: ${q.q}`); assert.equal(judge(q, 'zzz'), false); }
+    }
   }
+  assert.ok(seen > 100, `the sweep saw ${seen} questions without a kind`);
 });
 
 test('the SHELL lists the new source file', () => {
