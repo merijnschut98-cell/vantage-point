@@ -4410,6 +4410,30 @@
       "replace",
       "downtime",
       "case"
+    ],
+    "eng.ot.levels": [
+      "five",
+      "top",
+      "scale",
+      "case"
+    ],
+    "eng.ot.purdue": [
+      "maps",
+      "layers",
+      "meaning",
+      "case"
+    ],
+    "eng.ot.hierarchy": [
+      "ladder",
+      "mom",
+      "names",
+      "case"
+    ],
+    "eng.ot.beyond": [
+      "drift",
+      "edge",
+      "place",
+      "case"
     ]
   }
 }

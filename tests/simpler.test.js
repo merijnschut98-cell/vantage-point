@@ -70,7 +70,7 @@ test('en/nl parity: where a simpler text is must match', () => {
 });
 
 // Modules reworked to the 12 Dec standard; a new module is added here in the commit that gives it simpler texts.
-const SIMPLER_MODULES = ['eng.gridbasics', 'eng.flow', 'pm.portfolio', 'pm.consult', 'pm.intake', 'pm.approach', 'pm.analyse', 'pm.measure', 'pm.run', 'pm.plan', 'pm.land', 'pm.close', 'pm.formats', 'eng.mechanics', 'eng.machining', 'eng.process', 'eng.drawings', 'eng.joining', 'eng.switchgear', 'eng.transformers', 'eng.power', 'eng.fluids', 'eng.moulding', 'eng.gridops', 'pm.stuck', 'eng.gridplanning', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.scaled', 'pm.agile', 'pm.devops', 'pm.itproject', 'eng.quality', 'eng.flow', 'eng.maintenance', 'eng.safety', 'eng.improve', 'eng.spc', 'eng.reliability'];
+const SIMPLER_MODULES = ['eng.gridbasics', 'eng.flow', 'pm.portfolio', 'pm.consult', 'pm.intake', 'pm.approach', 'pm.analyse', 'pm.measure', 'pm.run', 'pm.plan', 'pm.land', 'pm.close', 'pm.formats', 'eng.mechanics', 'eng.machining', 'eng.process', 'eng.drawings', 'eng.joining', 'eng.switchgear', 'eng.transformers', 'eng.power', 'eng.fluids', 'eng.moulding', 'eng.gridops', 'pm.stuck', 'eng.gridplanning', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.scaled', 'pm.agile', 'pm.devops', 'pm.itproject', 'eng.quality', 'eng.flow', 'eng.maintenance', 'eng.safety', 'eng.improve', 'eng.spc', 'eng.reliability', 'eng.ot'];
 
 test('the reworked modules (SIMPLER_MODULES) have simpler texts in nl and en, in the same places, and no other module has any', async () => {
   const { MODULES, loadModule } = await import('../src/content/courses/index.js');
