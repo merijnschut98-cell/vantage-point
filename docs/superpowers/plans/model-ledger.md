@@ -627,3 +627,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-13 | Review eng.cost micro lessons | sonnet | 82 | 21 min | 131k | DONE: 80 nl simplers natural, ~15 pictures, 6 arithmetic to concept, 3 order fixes, 15 key lengths, RJ 220 dropped |
 | 2026-12-13 | eng.itbasics micro lessons (16 lessons) | sonnet | 98 | 38 min | 317k | DONE: 16 lessons split, 4 calcs kept, 5 retyped to mc, Windows ESU claim open |
 | 2026-12-13 | Review eng.itbasics micro lessons | sonnet | 57 | 15 min | 305k | DONE: 3 calcs to concept, 3 leaks, 5 key lengths, 2 pronouns, 16 simpler rewrites, Windows ESU confirmed |
+| 2026-12-13 | eng.lines micro lessons (24 lessons) | sonnet | 188 | 71 min | 211k | DONE: 24 lessons split, 4 calcs (pinned), lint baseline lowered, ISO/TS 15066 claim softened |
+| 2026-12-13 | Review eng.lines micro lessons | sonnet | 94 | 40 min | 181k | DONE: 101 nl simplers natural, ~15 question moves, 7 arithmetic to concept, keys rebalanced, ~30 key lengths, 2 bank near-copies, 5 rules of thumb softened |
