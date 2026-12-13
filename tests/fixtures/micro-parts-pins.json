@@ -4086,6 +4086,107 @@
       "ladder",
       "repair",
       "example"
+    ],
+    "eng.improve.whys": [
+      "chain",
+      "rootcause",
+      "rules",
+      "practice"
+    ],
+    "eng.improve.fishbone": [
+      "bones",
+      "limits",
+      "combine",
+      "practice"
+    ],
+    "eng.improve.isisnot": [
+      "lines",
+      "distinction",
+      "strat",
+      "test",
+      "practice"
+    ],
+    "eng.improve.verify": [
+      "onoff",
+      "volume",
+      "escape",
+      "readacross",
+      "practice"
+    ],
+    "eng.improve.gemba": [
+      "see",
+      "observe",
+      "practice"
+    ],
+    "eng.improve.breakdown": [
+      "tbp",
+      "gap",
+      "target",
+      "practice"
+    ],
+    "eng.improve.data": [
+      "variation",
+      "rare",
+      "gauge",
+      "practice"
+    ],
+    "eng.improve.doe": [
+      "words",
+      "interaction",
+      "goodpractice",
+      "practice"
+    ],
+    "eng.improve.pdca": [
+      "cycle",
+      "trial",
+      "act",
+      "practice"
+    ],
+    "eng.improve.a3": [
+      "sheet",
+      "right",
+      "owner",
+      "practice"
+    ],
+    "eng.improve.8d": [
+      "steps",
+      "rootcause",
+      "permanent",
+      "practice"
+    ],
+    "eng.improve.a3review": [
+      "mentor",
+      "defects",
+      "authority",
+      "practice"
+    ],
+    "eng.improve.kaizen": [
+      "forms",
+      "shape",
+      "daily",
+      "choose",
+      "practice"
+    ],
+    "eng.improve.vsm": [
+      "stream",
+      "symbols",
+      "timeline",
+      "future",
+      "practice"
+    ],
+    "eng.improve.facilitate": [
+      "prepare",
+      "factual",
+      "expert",
+      "listen",
+      "practice"
+    ],
+    "eng.improve.system": [
+      "rules",
+      "builtin",
+      "routines",
+      "measure",
+      "practice"
     ]
   }
 }

@@ -368,7 +368,7 @@ export default {
       id: "b24",
       topic: "a3",
       level: 2,
-      source: { lesson: "eng.improve.a3", quote: "Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan." },
+      source: { lesson: "eng.improve.a3", quote: "Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan, waar het probleem voor het eerst optreedt." },
       kind: "best",
       q: "Een A3-eigenaar moet het vak huidige situatie invullen voor herhaalde stops van een bottelmachine. Welke inhoud is het beste?",
       options: [
@@ -385,7 +385,7 @@ export default {
       id: "b25",
       topic: "a3",
       level: 2,
-      source: { lesson: "eng.improve.a3", quote: "De A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft hem, vaak in potlood, omdat hij verandert naarmate hij leert." },
+      source: { lesson: "eng.improve.a3", quote: "De A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft de A3, vaak in potlood, omdat die verandert naarmate de eigenaar leert." },
       q: "Een fabriek toont trots 25 A3’s aan een muur. Elke is getypt en netjes, en elke is gedateerd binnen een week nadat het probleem was gesloten. Geen enkele toont potloodwijzigingen, een eerdere versie of de paraaf van een reviewer. Wat zegt dit je waarschijnlijk?",
       options: [
         "Ze zijn achteraf uitgeschreven, dus ze leggen resultaten vast maar deden weinig voor het denken van de eigenaren",
@@ -432,7 +432,7 @@ export default {
       id: "b28",
       topic: "a3",
       level: 3,
-      source: { lesson: "eng.improve.8d", quote: "Klanten willen D4 en D5 meestal binnen zo’n tien werkdagen en afsluiting binnen een paar maanden; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport." },
+      source: { lesson: "eng.improve.8d", quote: "Klanten stellen vaak een deadline voor D4 en D5, bijvoorbeeld tien werkdagen; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport." },
       kind: "best",
       q: "Een klant eist D4 en D5 binnen 10 werkdagen. Op dag 8 heeft het team een plausibele oorzaak, een versleten centreerpen, uit één meting, maar de test die dat bevestigt duurt nog twee weken. Wat is het beste antwoord aan de klant?",
       options: [
@@ -515,7 +515,7 @@ export default {
       id: "b33",
       topic: "kaizen",
       level: 2,
-      source: { lesson: "eng.improve.vsm", quote: "Produceer op takt (het tempo van de klantvraag; de module Capaciteit en flow legt het uit), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen." },
+      source: { lesson: "eng.improve.vsm", quote: "Produceer op takt (het tempo van de klantvraag: de beschikbare tijd gedeeld door het aantal delen dat de klant wil), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen." },
       kind: "best",
       q: "Op een kaart duwt een pers delen op een weekschema naar het lassen. Tussen beide ligt zo’n vijf dagen voorraad, en het lassen wordt soms leeggezogen en soms overspoeld. Welke richting is de beste voor de toekomstige situatie?",
       options: [
