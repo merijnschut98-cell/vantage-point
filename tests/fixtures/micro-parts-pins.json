@@ -3974,6 +3974,118 @@
       "business",
       "capex",
       "benchmarks"
+    ],
+    "eng.safety.risk": [
+      "hazard",
+      "strategy",
+      "ranking",
+      "floor",
+      "example"
+    ],
+    "eng.safety.lmra": [
+      "what",
+      "questions",
+      "stop",
+      "ritual",
+      "example"
+    ],
+    "eng.safety.bowtie": [
+      "bowtie",
+      "barrier",
+      "numbers",
+      "field",
+      "example"
+    ],
+    "eng.safety.change": [
+      "why",
+      "routine",
+      "temporary",
+      "people",
+      "example"
+    ],
+    "eng.safety.loto": [
+      "stop",
+      "sources",
+      "steps",
+      "owner",
+      "example"
+    ],
+    "eng.safety.nen3140": [
+      "norms",
+      "roles",
+      "appointment",
+      "layperson",
+      "example"
+    ],
+    "eng.safety.permit": [
+      "what",
+      "handover",
+      "watch",
+      "floor",
+      "example"
+    ],
+    "eng.safety.arcflash": [
+      "energy",
+      "clothing",
+      "zones",
+      "labels",
+      "example"
+    ],
+    "eng.safety.guarding": [
+      "guards",
+      "twohand",
+      "defeat",
+      "floor",
+      "example"
+    ],
+    "eng.safety.machinerisk": [
+      "steps",
+      "phases",
+      "stoptime",
+      "measure",
+      "example"
+    ],
+    "eng.safety.safetyfunction": [
+      "pl",
+      "four",
+      "cat3",
+      "validate",
+      "example"
+    ],
+    "eng.safety.modify": [
+      "regulation",
+      "oldmachines",
+      "substantial",
+      "assembly",
+      "example"
+    ],
+    "eng.safety.incidents": [
+      "nearmiss",
+      "sif",
+      "blame",
+      "duty",
+      "example"
+    ],
+    "eng.safety.investigate": [
+      "start",
+      "timeline",
+      "reason",
+      "actions",
+      "example"
+    ],
+    "eng.safety.indicators": [
+      "lagging",
+      "shaky",
+      "leading",
+      "gaming",
+      "example"
+    ],
+    "eng.safety.culture": [
+      "safety2",
+      "gap",
+      "ladder",
+      "repair",
+      "example"
     ]
   }
 }
