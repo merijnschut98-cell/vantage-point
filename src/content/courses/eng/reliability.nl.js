@@ -820,26 +820,85 @@ export default {
           why: 'Kritikaliteit gaat over het gevolg van een storing. De bottleneck is de traagste stap, die de output van de lijn bepaalt; zonder reserve en zonder buffer (voorraad die de volgende stap laat doorlopen) legt zijn uitval de hele site stil.',
         },
       ],
-      teach: [
-        'Een kritikaliteitsanalyse rangschikt assets naar wat er gebeurt als ze uitvallen, gecombineerd met hoe waarschijnlijk uitval is. Kritikaliteit is die combinatie: hoe zwaar de uitval van deze machine weegt. Gescoorde gevolgen zijn meestal veiligheid, milieu, productie, kwaliteit en kosten.\n\nHet doel is focus. De ranking bepaalt welke assets RCM, conditiebewaking, kritieke reservedelen en de snelste respons krijgen. Een bruikbare ranking zet maar een klein deel in de hoogste klasse, vaak A genoemd; 10 tot 20% is een gangbare vuistregel.',
-        'De meeste sites gebruiken een risicomatrix: een raster met het gevolg op de ene as en de kans op de andere. Scoor het gevolg per categorie van 1 tot 5, de kans van 1 tot 5, en vermenigvuldig: gevolg 5 en kans 2 geeft 10 van de 25.\n\nVeel sites nemen de hoogste categoriescore als gevolg, niet de som, zodat drie lichte effecten nooit boven één serieus veiligheidsrisico uitkomen. De praktijk verschilt, en risicospecialisten discussiëren of je scores überhaupt mag vermenigvuldigen; vraag hoe de site het doet.',
-        'Het productiegevolg hangt af van het proces, niet van de machine. Vraag drie dingen. Is er redundantie: een reserve- of parallelle unit die het overneemt? Is er een buffer, voorraad tussen twee stappen die de volgende stap laat doordraaien, en hoe lang houdt die het uit? Is het de bottleneck, de traagste stap die de output van de hele lijn bepaalt?\n\nEen menger met vier uur buffer erachter is minder kritiek dan een vuller zonder buffer. Een ranking vanuit de assetlijst, zonder procesblik, zit hier naast.',
-        'Redundantie is zelden compleet. Een gemeenschappelijke oorzaak (common cause), zoals één voeding of één koelcircuit voor beide units, kan de reserve tegelijk uitschakelen. En een reserve die niemand test, start misschien niet.\n\nTypische fouten in de analyse zelf: iedereen scoort zijn eigen machine als kritiek, een commissie gokt scores zonder data, en de ranking wordt nooit bijgewerkt als de lijn verandert. Kalibreer met een ankerasset: één machine die iedereen A vindt en één duidelijke C, als eerste gescoord, zodat de rest daartegen wordt beoordeeld.',
-        'De vraag die een zwakke ranking blootlegt: “Als dit vannacht uitvalt, wat gebeurt er dan precies, en hoe lang duurt het voordat het pijn doet?” Vraag daarna wie eigenaar is van de ranking en wanneer hij voor het laatst is bijgewerkt.\n\nEen ranking telt pas als hij verandert wat mensen doen. A-assets krijgen een reservedelencheck, een meetronde en een responstijd; C-assets mogen draaien tot ze stukgaan. Krijgen A en C hetzelfde preventieve onderhoud, dan was de ranking papierwerk.',
+      parts: [
+        {
+          id: 'ranking',
+          title: 'Wat is kritikaliteit',
+          teach: [
+            'Een kritikaliteitsanalyse rangschikt assets naar wat er gebeurt als ze uitvallen, gecombineerd met hoe waarschijnlijk uitval is. Kritikaliteit is die combinatie: hoe zwaar de uitval van deze machine weegt. Gescoorde gevolgen zijn meestal veiligheid, milieu, productie, kwaliteit en kosten.\n\nHet doel is focus. De ranking bepaalt welke assets RCM, conditiebewaking, kritieke reservedelen en de snelste respons krijgen. Een bruikbare ranking zet maar een klein deel in de hoogste klasse, vaak A genoemd; 10 tot 20% is een gangbare vuistregel.',
+          ],
+          why: [
+            'Zonder rangschikking krijgt elke machine dezelfde zorg, en dat spreidt tijd en geld te dun. Gevolg en kans combineren brengt de weinige machines bovenaan waar een storing echt pijn doet.',
+          ],
+          simpler: [
+            'Op de spoedeisende hulp krijgt niet iedereen tegelijk een arts. Wie de ergste gevolgen kan hebben, gaat voor, ook al zat die niet het langst in de wachtkamer. Zo komt schaarse aandacht waar het ertoe doet. Een ranking van machines doet hetzelfde.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'matrix',
+          title: 'De risicomatrix',
+          teach: [
+            'De meeste sites gebruiken een risicomatrix: een raster met het gevolg op de ene as en de kans op de andere. Scoor het gevolg per categorie van 1 tot 5, de kans van 1 tot 5, en vermenigvuldig: gevolg 5 en kans 2 geeft 10 van de 25.\n\nVeel sites nemen de hoogste categoriescore als gevolg, niet de som, zodat drie lichte effecten nooit boven één serieus veiligheidsrisico uitkomen. De praktijk verschilt, en risicospecialisten discussiëren of je scores überhaupt mag vermenigvuldigen; vraag hoe de site het doet.',
+          ],
+          why: [
+            'Gevolg en kans zeggen elk iets anders over risico, en vermenigvuldigen brengt ze op één schaal. De hoogste score als gevolg te nemen, voorkomt dat veel kleine effecten één groot gevolg overstemmen.',
+          ],
+          simpler: [
+            'Denk aan de kleurcode van een weerwaarschuwing. Een bui is bijna zeker maar onschuldig; een zware storm is zeldzaam maar gevaarlijk. De kleur combineert hoe waarschijnlijk en hoe erg, zodat je niet alleen naar een van de twee kijkt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'process',
+          title: 'Het gevolg voor de productie',
+          teach: [
+            'Het productiegevolg hangt af van het proces, niet van de machine. Vraag drie dingen. Is er redundantie: een reserve- of parallelle unit die het overneemt? Is er een buffer, voorraad tussen twee stappen die de volgende stap laat doordraaien, en hoe lang houdt die het uit? Is het de bottleneck, de traagste stap die de output van de hele lijn bepaalt?\n\nEen menger met vier uur buffer erachter is minder kritiek dan een vuller zonder buffer. Een ranking vanuit de assetlijst, zonder procesblik, zit hier naast.',
+            'Redundantie is zelden compleet. Een gemeenschappelijke oorzaak (common cause), zoals één voeding of één koelcircuit voor beide units, kan de reserve tegelijk uitschakelen. En een reserve die niemand test, start misschien niet.\n\nTypische fouten in de analyse zelf: iedereen scoort zijn eigen machine als kritiek, een commissie gokt scores zonder data, en de ranking wordt nooit bijgewerkt als de lijn verandert. Kalibreer met een ankerasset: één machine die iedereen A vindt en één duidelijke C, als eerste gescoord, zodat de rest daartegen wordt beoordeeld.',
+          ],
+          why: [
+            'Of een storing de output raakt, hangt af van wat eromheen staat. Een reserve, voorraad na de stap of een langzamere stap vangt het verlies op; zonder die vangnetten werkt de storing direct door.',
+            'Een reserve helpt alleen als ze onafhankelijk van de hoofdunit kan falen, en dat bepalen gedeelde onderdelen en testen. Een ankerasset geeft iedereen hetzelfde meetpunt, zodat scores vergelijkbaar worden.',
+          ],
+          simpler: [
+            'Een regenton achter de kraan laat het sproeien doorgaan als de kraan even dichtgaat. Een reserve-aansluiting kan het overnemen. Zonder die twee stopt het water meteen als de kraan stokt. Wat eromheen staat, bepaalt dus hoe erg een uitval is.',
+            'Lampen die aan dezelfde stekkerdoos hangen, lijken elkaars reserve. Valt de stekkerdoos uit, dan gaan ze samen uit. En een reservelamp die je nooit aanzet, brandt misschien niet als je haar nodig hebt.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'act',
+          title: 'De ranking in gebruik',
+          teach: [
+            'De vraag die een zwakke ranking blootlegt: “Als dit vannacht uitvalt, wat gebeurt er dan precies, en hoe lang duurt het voordat het pijn doet?” Vraag daarna wie eigenaar is van de ranking en wanneer hij voor het laatst is bijgewerkt.\n\nEen ranking telt pas als hij verandert wat mensen doen. A-assets krijgen een reservedelencheck, een meetronde en een responstijd; C-assets mogen draaien tot ze stukgaan. Krijgen A en C hetzelfde preventieve onderhoud, dan was de ranking papierwerk.',
+          ],
+          why: [
+            'Een ranking die niets verandert, kost tijd en levert niets op. Pas als de volgorde bepaalt wie reservedelen, metingen en snelle hulp krijgt, werkt ze door in het onderhoud.',
+          ],
+          simpler: [
+            'Een griepprik krijgen alleen mensen voor wie griep gevaarlijk is. Kreeg iedereen dezelfde zorg, dan was het onderscheid zinloos. Zo hoort een ranking de zorg te verdelen: wie bovenaan staat, krijgt extra, wie onderaan staat gewoon niets bijzonders.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'case',
+          title: 'De frisdrankfabriek',
+          example: {
+            kind: 'worked',
+            text: 'Een frisdrankfabriek hield een kritikaliteitsworkshop over 350 assets. Uitkomst: 210 in klasse A, “kritiek”. Dat is 60%, dus er is geen echte ranking, en het plan van de onderhoudsmanager om alle 210 maandelijks op trillingen te meten zou het budget veel te dun uitsmeren. De reliability engineer scoort opnieuw met een procesblik.\n\nDe vuller blijft A: dat is de bottleneck zonder reserve en hij legt de site stil. De parallelle etiketteermachines zakken, want één kan de volle lijnsnelheid aan. De persluchtcompressor zakt voor productie, want er staat een reserve-unit naast, maar het team voegt een test toe dat de reserve start. De palletwikkelaar (die folie om volle pallets wikkelt) heeft een handmatige noodoplossing en zakt naar C.\n\nDe vuller en de wikkelaar worden de ankerassets om de rest tegen te scoren. Na het herscoren zijn 42 assets A, 12%, en die krijgen maandelijkse trillingsmetingen; de C-assets draaien tot ze stukgaan.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een frisdrankfabriek hield een kritikaliteitsworkshop over 350 assets. Uitkomst: 210 in klasse A, “kritiek”. Dat is 60%, dus er is geen echte ranking, en het plan van de onderhoudsmanager om alle 210 maandelijks op trillingen te meten zou het budget veel te dun uitsmeren. De reliability engineer scoort opnieuw met een procesblik.\n\nDe vuller blijft A: dat is de bottleneck zonder reserve en hij legt de site stil. De twee parallelle etiketteermachines zakken, want één kan de volle lijnsnelheid aan. De persluchtcompressor zakt voor productie, want er staat een reserve-unit naast, maar het team voegt een test toe dat de reserve start. De palletwikkelaar (die folie om volle pallets wikkelt) heeft een handmatige noodoplossing en zakt naar C.\n\nDe vuller en de wikkelaar worden de ankerassets om de rest tegen te scoren. Na het herscoren zijn 42 assets A, 12%, en die krijgen maandelijkse trillingsmetingen; de C-assets draaien tot ze stukgaan.',
-      },
       said: 'Wat engineers zeggen: “Als alles kritiek is, is niets kritiek. Welke drie machines leggen de site stil?”',
       recall: [
         {
-          q: 'De vuller kost €4.000 marge per uur als hij stilstaat. Hij valt 3 keer per jaar uit en elke reparatie duurt 6 uur. Wat zijn de verwachte stilstandkosten per jaar?',
+          q: 'De vuller kost €4.000 marge per uur als hij stilstaat. Door storingen staat hij gemiddeld 18 uur per jaar stil. Wat zijn de verwachte stilstandkosten per jaar?',
           number: 72000,
           tolerance: 1000,
           unit: '€',
-          hint: 'Vermenigvuldig de storingen per jaar met de reparatie-uren en met de gemiste marge per uur.',
-          why: '3 storingen × 6 uur × €4.000 = €72.000 per jaar.',
+          hint: 'Vermenigvuldig de stilstaande uren per jaar met de gemiste marge per uur.',
+          why: '18 uur × €4.000 = €72.000 per jaar.',
         },
         {
           q: 'Waarom nemen veel sites de hoogste gevolgscore en niet de som over de categorieën?',
@@ -873,6 +932,42 @@ export default {
           ],
           answer: 'Hij laat niet meer zien waar je op richt',
           why: 'Een ranking werkt alleen als hij onderscheid maakt; met 60% bovenaan stuurt hij niets.',
+        },
+        {
+          q: 'Wat verandert er voor assets in klasse A als de ranking echt gebruikt wordt? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'Ze draaien tot ze stukgaan',
+            'Ze krijgen een controle op reservedelen',
+            'Ze krijgen een vaste meetronde',
+            'Ze krijgen een snelle responstijd bij storing',
+          ],
+          answers: ['Ze krijgen een controle op reservedelen', 'Ze krijgen een vaste meetronde', 'Ze krijgen een snelle responstijd bij storing'],
+          why: 'A-assets krijgen een reservedelencheck, een meetronde en een responstijd. Laten draaien tot ze stukgaan hoort bij C-assets.',
+        },
+        {
+          q: 'Een ranking noemt een compressor “kritiek”, zonder uitleg. Welke vraag legt bloot of dat klopt?',
+          options: [
+            'Hoe oud is de compressor, en wanneer is hij gekocht?',
+            'Wat gebeurt er als hij vannacht uitvalt, en hoe lang duurt het voor het pijn doet?',
+            'Hoeveel kost een nieuwe compressor van dit type?',
+            'Welke afdeling heeft de compressor aangevraagd?',
+          ],
+          answer: 'Wat gebeurt er als hij vannacht uitvalt, en hoe lang duurt het voor het pijn doet?',
+          why: 'Kritikaliteit gaat over het gevolg van uitval. De vraag naar vannacht dwingt tot een antwoord over reserve, buffer en bottleneck, in plaats van leeftijd of prijs.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Redundantie', 'Een reserve- of parallelle unit die het overneemt'],
+            ['Buffer', 'Voorraad tussen twee stappen die de volgende laat doorlopen'],
+            ['Bottleneck', 'De traagste stap, die de output van de lijn bepaalt'],
+            ['Ankerasset', 'Een machine waar iedereen het over eens is, eerst gescoord'],
+          ],
+          why: 'Elk begrip beschermt tegen een ander deel van het productiegevolg, en de ankerasset geeft de scores een gedeeld ijkpunt.',
         },
       ],
       situation: {
@@ -930,17 +1025,76 @@ export default {
           why: '“Motor defect” kan een lager, een wikkeling, een aansluitkast of een ventilator zijn. Elk heeft een eigen oorzaak en een eigen taak, dus de regel moet worden opgesplitst tot er een taak uit volgt.',
         },
       ],
-      teach: [
-        'Een machine-FMEA (equipment FMEA, failure mode and effects analysis) deelt een asset op in onderdelen of functies en zet per onderdeel de faalwijzen, hun effecten, oorzaken en huidige beheersmaatregelen op een rij. Een FMECA voegt per faalwijze een kritikaliteitsscore toe, zodat het team ziet welke faalwijzen het zwaarst wegen.\n\nIEC 60812 (2018) is de internationale norm voor FMEA en FMECA. Een machine-FMEA is de kern van RCM. De module Kwaliteit: de basis leert de proces- en ontwerp-FMEA vóór een productlancering.',
-        'De kolommen: onderdeel of functie, faalwijze, faaleffect (failure effect), faaloorzaak (failure cause), hoe je het ontdekt en de huidige taak. Schrijf het faaleffect als een verhaal dat een operator herkent: “lijn stopt binnen twee minuten, alarm op het scherm, 40 flessen op de vloer.”\n\nSplits het effect in lokaal (wat er bij het onderdeel gebeurt) en eindeffect (wat er met de lijn, veiligheid en milieu gebeurt). Het effect bepaalt het gevolg; de faaloorzaak bepaalt de kans en wijst naar de taak.',
-        'Het scoren verschilt. Veel fabrieken scoren ernst, kans op optreden en detectie van 1 tot 10 en vermenigvuldigen die tot een RPN, het risicoprioriteitsgetal. Het automotive-handboek van AIAG-VDA (2019) verving de RPN door Action Priority, die eerst naar de ernst kijkt.\n\nVoor installaties scoren veel sites gevolg en kans liever op hun eigen kritikaliteitsmatrix, zodat de FMECA en de assetranking dezelfde taal spreken. Welke methode ook: controleer dat een faalwijze met hoge ernst nooit wegvalt achter een laag totaal.',
-        'Kies het juiste detailniveau. Te grof, “machine defect”, geeft geen taak; te fijn, elke bout, geeft 2.000 regels die niemand leest. Een gangbare regel: ga omlaag tot de onderhoudbare eenheid (maintainable item), het niveau waarop je een taak zou plannen of een reservedeel op voorraad zou leggen.\n\nEen centrifugaalpomp eindigt meestal met een paar dozijn faalwijzen. Gebruik de storingshistorie, de ervaring van de monteurs en de gegevens van de fabrikant; een sjabloon van een andere site is een begin, geen antwoord.',
-        'Typische fouten: de FMEA wordt één keer geschreven voor de inbedrijfname en dan opgeborgen; hij wordt gekopieerd voor een andere operationele context (operating context); niemand van onderhoud of productie zat erbij; bij de oorzaak staat “slijtage” zonder te zeggen wat er slijt en waarom.\n\nEen levende FMECA wordt bijgewerkt na elke belangrijke storing die er nog niet in stond. De scherpe vraag: “Welke regel in deze FMECA leidde tot welke taak in het onderhoudsplan, en welke storingen van vorig jaar staan er niet in?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'FMEA en FMECA',
+          teach: [
+            'Een machine-FMEA (equipment FMEA, failure mode and effects analysis) deelt een asset op in onderdelen of functies en zet per onderdeel de faalwijzen, hun effecten, oorzaken en huidige beheersmaatregelen op een rij. Een FMECA voegt per faalwijze een kritikaliteitsscore toe, zodat het team ziet welke faalwijzen het zwaarst wegen.\n\nIEC 60812 (2018) is de internationale norm voor FMEA en FMECA. Een machine-FMEA is de kern van RCM. Een proces- of ontwerp-FMEA kijkt naar een product of werkwijze vóór de lancering; deze les gaat over installaties die al draaien.',
+          ],
+          why: [
+            'Een tabel dwingt je per onderdeel te kijken hoe het kan falen, in plaats van over de machine in het algemeen te praten. De kritikaliteitsscore sorteert die lijst op wat het zwaarst weegt.',
+          ],
+          simpler: [
+            'Voor een kampeertocht loop je per onderdeel na wat kan misgaan: de tent lekt, het gasstel brandt niet. Bij elk punt schrijf je op wat dat betekent en hoe je het merkt. Daarna zie je welke punten de tocht echt zouden verpesten.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'columns',
+          title: 'De kolommen',
+          teach: [
+            'De kolommen: onderdeel of functie, faalwijze, faaleffect (failure effect), faaloorzaak (failure cause), hoe je het ontdekt en de huidige taak. Schrijf het faaleffect als een verhaal dat een operator herkent: “lijn stopt binnen twee minuten, alarm op het scherm, 40 flessen op de vloer.”\n\nSplits het effect in lokaal (wat er bij het onderdeel gebeurt) en eindeffect (wat er met de lijn, veiligheid en milieu gebeurt). Het effect bepaalt het gevolg; de faaloorzaak bepaalt de kans en wijst naar de taak.',
+          ],
+          why: [
+            'Elke kolom beantwoordt een andere vraag: wat faalt, wat merk je ervan, waarom, en wat doe je eraan. Een effect als herkenbaar verhaal maakt voor operators en managers meteen duidelijk hoe erg het is.',
+          ],
+          simpler: [
+            'Wie een lekkage meldt, zegt niet “leiding defect” maar: het water komt uit de muur bij de badkamer en het plafond beneden wordt nat. Zo’n verhaal laat meteen zien hoe ernstig het is en waar je moet zoeken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'scoring',
+          title: 'Scoren',
+          teach: [
+            'Het scoren verschilt. Veel fabrieken scoren ernst, kans op optreden en detectie van 1 tot 10 en vermenigvuldigen die tot een RPN, het risicoprioriteitsgetal. Het automotive-handboek van AIAG-VDA (2019) verving de RPN door Action Priority, die eerst naar de ernst kijkt.\n\nVoor installaties scoren veel sites gevolg en kans liever op hun eigen kritikaliteitsmatrix, zodat de FMECA en de assetranking dezelfde taal spreken. Welke methode ook: controleer dat een faalwijze met hoge ernst nooit wegvalt achter een laag totaal.',
+          ],
+          why: [
+            'Een score haalt de discussie weg over wat belangrijk voelt. Vermenigvuldigen kan een ernstige maar zeldzame faalwijze verbergen achter een laag product, daarom kijken nieuwere methoden eerst naar de ernst.',
+          ],
+          simpler: [
+            'Het jaargemiddelde van de temperatuur klinkt veilig, maar een nacht met strenge vorst kan de hele bloesem doden. Daarom kijk je naar het ergste moment apart en niet alleen naar het totaal.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'depth',
+          title: 'Detailniveau en onderhoud',
+          teach: [
+            'Kies het juiste detailniveau. Te grof, “machine defect”, geeft geen taak; te fijn, elke bout, geeft 2.000 regels die niemand leest. Een gangbare regel: ga omlaag tot de onderhoudbare eenheid (maintainable item), het niveau waarop je een taak zou plannen of een reservedeel op voorraad zou leggen.\n\nEen centrifugaalpomp eindigt meestal met een paar dozijn faalwijzen. Gebruik de storingshistorie, de ervaring van de monteurs en de gegevens van de fabrikant; een sjabloon van een andere site is een begin, geen antwoord.',
+            'Typische fouten: de FMEA wordt één keer geschreven voor de inbedrijfname en dan opgeborgen; hij wordt gekopieerd voor een andere operationele context (operating context); niemand van onderhoud of productie zat erbij; bij de oorzaak staat “slijtage” zonder te zeggen wat er slijt en waarom.\n\nEen levende FMECA wordt bijgewerkt na elke belangrijke storing die er nog niet in stond. De scherpe vraag: “Welke regel in deze FMECA leidde tot welke taak in het onderhoudsplan, en welke storingen van vorig jaar staan er niet in?”',
+          ],
+          why: [
+            'Een taak plan je op een onderdeel dat je kunt vervangen of controleren. Kijk je grover, dan is er geen taak; kijk je fijner, dan verdrinkt de lijst in regels die niets veranderen.',
+            'Installaties en gebruik veranderen, en onverwachte storingen laten zien wat het model miste. Een FMECA die niet wordt bijgewerkt, beschrijft een machine die er niet meer is.',
+          ],
+          simpler: [
+            'Op een wereldkaart vind je het station niet, en op een kaart met elke steen zie je de route niet. De schaal waarop je kunt besluiten waar je afslaat, is de goede.',
+            'Een oud telefoonboek bevat nog mensen die verhuisd zijn en mist alle nieuwe. Pas als je elk nieuw nummer bijschrijft, blijft het bruikbaar.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De vacuümpomp',
+          example: {
+            kind: 'worked',
+            text: 'Een verpakkingslijn gebruikt een schottenvacuümpomp (rotary vane pump) om folie vast te houden. Het team schrijft drie FMECA-regels en scoort elk op de 1-tot-5-matrix van de site, gevolg × kans.\n\nSchotten slijten: het vacuüm zakt langzaam, de lijn gaat trager; gevolg 3, kans 4 (zo’n elke 18 maanden): score 12. Taak: maandelijks vacuüm aflezen, schotten wisselen bij de afgesproken grens.\n\nUitlaatfilter raakt verstopt: de pomp wordt te heet en valt binnen uren uit; gevolg 4, kans 5: score 20. Taak: een drukmeter van €150 over het filter en een wekelijkse controle.\n\nMotorlager loopt vast: plotselinge stop; gevolg 5, kans 2: score 10. Taak: in de trillingsronde.\n\nHet filter krijgt de eerste actie; het had nog helemaal geen taak.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een verpakkingslijn gebruikt een schottenvacuümpomp (rotary vane pump) om folie vast te houden. Het team schrijft drie FMECA-regels en scoort elk op de 1-tot-5-matrix van de site, gevolg × kans.\n\nSchotten slijten: het vacuüm zakt langzaam, de lijn gaat trager; gevolg 3, kans 4 (zo’n elke 18 maanden): score 12. Taak: maandelijks vacuüm aflezen, schotten wisselen bij de afgesproken grens.\n\nUitlaatfilter raakt verstopt: de pomp wordt te heet en valt binnen uren uit; gevolg 4, kans 5: score 20. Taak: een drukmeter van €150 over het filter en een wekelijkse controle.\n\nMotorlager loopt vast: plotselinge stop; gevolg 5, kans 2: score 10. Taak: in de trillingsronde.\n\nHet filter krijgt de eerste actie; het had nog helemaal geen taak.',
-      },
       said: 'Wat engineers zeggen: “Als er bij oorzaak alleen ‘slijtage’ staat, zijn we nog niet klaar. Slijtage van wat, waardoor?”',
       recall: [
         {
@@ -977,12 +1131,55 @@ export default {
           why: 'Op dat niveau, de onderhoudbare eenheid, koppel je een faalwijze aan een taak of een reservedeel; fijner is ruis, grover geeft geen taak.',
         },
         {
-          q: 'Een pomp-FMECA noemt 32 faalwijzen, en 8 daarvan hebben een taak in het onderhoudsplan. Welk percentage van de faalwijzen heeft een taak?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de faalwijzen met een taak door alle genoemde faalwijzen en vermenigvuldig met 100.',
-          why: '8 ÷ 32 = 0,25, dus 25%. Dat is op zich niet fout: sommige faalwijzen mogen terecht doordraaien tot storing, maar elk hoort een bewuste keuze te zijn.',
+          q: 'Een pomp-FMECA noemt 32 faalwijzen, en maar een klein deel daarvan heeft een taak in het onderhoudsplan. Wat is een goede reactie?',
+          options: [
+            'Voor de hele lijst een preventieve taak schrijven, dan is niets onbeheerd',
+            'Per faalwijze bewust kiezen en vastleggen: sommige mogen doordraaien tot storing',
+            'De lege regels schrappen, want zonder taak horen ze niet in de FMECA',
+            'Wachten tot er storingen komen en daarna taken toevoegen',
+          ],
+          answer: 'Per faalwijze bewust kiezen en vastleggen: sommige mogen doordraaien tot storing',
+          why: 'Niet elke faalwijze verdient een taak, want sommige zijn goedkoop en veilig genoeg om te laten draaien. Het verschil moet wel een bewuste, vastgelegde keuze zijn.',
+        },
+        {
+          q: 'Koppel elke kolom van de FMECA aan wat erin staat.',
+          kind: 'match',
+          pairs: [
+            ['Faalwijze', 'Hoe het onderdeel faalt'],
+            ['Faaleffect', 'Wat er met de lijn, veiligheid en milieu gebeurt'],
+            ['Faaloorzaak', 'Waarom het gebeurt, en dat wijst naar de taak'],
+          ],
+          why: 'De faalwijze beschrijft wat faalt, het effect bepaalt het gevolg en de oorzaak bepaalt de kans en wijst naar de taak.',
+        },
+        {
+          q: 'Waarom scoren veel sites een installatie-FMECA op hun eigen kritikaliteitsmatrix?',
+          options: [
+            'Zodat de FMECA en de assetranking dezelfde taal spreken',
+            'Omdat IEC 60812 die matrix voorschrijft',
+            'Omdat een matrix nauwkeuriger is dan een RPN',
+            'Zodat de scores per machine gelijk uitvallen',
+          ],
+          answer: 'Zodat de FMECA en de assetranking dezelfde taal spreken',
+          why: 'Met dezelfde scores kun je FMECA-regels en assetranking naast elkaar leggen. De norm laat de methode vrij.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke van deze fouten komen vaak voor bij een FMEA? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'De FMEA wordt na een belangrijke storing bijgewerkt',
+            'De FMEA is gekopieerd voor een andere operationele context',
+            'Niemand van onderhoud of productie zat erbij',
+            'Bij de oorzaak staat “slijtage” zonder te zeggen wat er slijt',
+            'De regels gaan omlaag tot de onderhoudbare eenheid',
+          ],
+          answers: [
+            'De FMEA is gekopieerd voor een andere operationele context',
+            'Niemand van onderhoud of productie zat erbij',
+            'Bij de oorzaak staat “slijtage” zonder te zeggen wat er slijt',
+          ],
+          why: 'Gekopieerd voor een andere context, zonder mensen uit het veld en met een vage oorzaak zijn typische fouten. Bijwerken na een storing en afdalen tot de onderhoudbare eenheid zijn juist goed.',
         },
       ],
       situation: {
@@ -1035,28 +1232,90 @@ export default {
           why: 'Ze liggen alleen 5% × 5% = 0,25% van de tijd tegelijk stil, dus minstens één draait 99,75% van de tijd, zolang niets ze allebei tegelijk uitschakelt. De 90,25% is de kans dat ze allebei draaien.',
         },
       ],
-      teach: [
-        'Engineers tekenen een systeem als een betrouwbaarheidsblokschema (reliability block diagram): blokken in serie waar elk deel nodig is, naast elkaar waar één het kan overnemen. In een seriesysteem (series system) vermenigvuldigen de beschikbaarheden: drie machines achter elkaar, elk 95% beschikbaar, geven 0,95³ = 85,7%.\n\nDaarom verliezen lange lijnen zonder buffers zoveel tijd; de module Capaciteit en flow laat zien hoe buffers ze ontkoppelen. Elk extra blok in serie maakt het geheel minder beschikbaar dan zijn zwakste deel.',
-        'Parallelle redundantie (parallel redundancy): twee units waarvan één genoeg is, geschreven als 1-uit-2. Het systeem ligt alleen stil als beide stilliggen: beschikbaarheid = 1 − (1 − A)². Twee pompen van 95% geven 1 − 0,05² = 99,75%. Algemener is k-uit-n: bijvoorbeeld drie van de vier gelijkrichters nodig.\n\nNetbeheerders ontwerpen op N-1: het net blijft leveren als één willekeurig component uitvalt. In Nederlandse netten geldt dat vooral op de hogere spanningsniveaus; de module Netplanning en de energietransitie behandelt waar.',
-        'Een reserve-unit (standby) staat stil en moet starten als hij nodig is, dus zijn storing is verborgen tot dat moment. Faalt hij willekeurig en test je hem elke T, dan is zijn gemiddelde onbeschikbaarheid ongeveer T ÷ (2 × MTBF). Een reserve met een MTBF van 10 jaar, elk halfjaar getest: 0,5 ÷ 20 = 2,5%.\n\nDat is hetzelfde verband als achter het failure-finding-interval in de RCM-les. Vaker testen verlaagt het, maar elke test belast de installatie en kan een klep of instelling verkeerd achterlaten.',
-        'Een common-cause-storing (common-cause failure) is één gebeurtenis die beide units uitschakelt: een gedeelde voeding, één koelcircuit, dezelfde monteur die op dezelfde dag dezelfde fout maakt op beide pompen, een overstroomde pompput.\n\nHet model van de bètafactor (beta factor) zegt dat een deel bèta van de storingen van een unit alle redundante units tegelijk raakt. IEC 61508-6 geeft waarden van ongeveer 1% tot 10%. Zelfs 5% telt: twee pompen van 95% halen dan ongeveer 99,5% in plaats van 99,75%, omdat common causes de stilstand ruwweg verdubbelen.',
-        'In de praktijk: spreid het onderhoud van redundante units over verschillende dagen en verschillende mensen, geef ze aparte voedingen en kabelroutes, en test de reserve zoals hij straks moet werken, met een automatische start bij drukval, niet met een startknop.\n\nEen reserve die alleen ooit met de hand start, bewijst weinig. De scherpe vraag: “Welke ene gebeurtenis schakelt ze allebei uit, en wanneer hebben we voor het laatst bewezen dat de reserve vanzelf start?”',
+      parts: [
+        {
+          id: 'series',
+          title: 'In serie',
+          teach: [
+            'Engineers tekenen een systeem als een betrouwbaarheidsblokschema (reliability block diagram): blokken in serie waar elk deel nodig is, naast elkaar waar één het kan overnemen. In een seriesysteem (series system) vermenigvuldigen de beschikbaarheden: drie machines achter elkaar, elk 95% beschikbaar, halen samen maar zo’n 86%.\n\nDaarom verliezen lange lijnen zonder buffers zoveel tijd: een buffer (voorraad tussen twee stappen) ontkoppelt ze. Elk extra blok in serie maakt het geheel minder beschikbaar dan het zwakste deel.',
+          ],
+          why: [
+            'In serie heeft elk deel een eigen kans op stilstand, en een stilstaand deel stopt alles. Alle stilstanden tellen dus mee, en daarom ligt het geheel altijd onder het zwakste deel.',
+          ],
+          simpler: [
+            'Een slinger kerstverlichting waarin de lampjes in een rij hangen, gaat helemaal uit zodra ergens in de rij iets stukgaat. Hoe meer lampjes, hoe groter de kans dat de slinger ergens uitvalt. De slinger is dus minder betrouwbaar dan het zwakste lampje.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'parallel',
+          title: 'Parallel en N-1',
+          teach: [
+            'Parallelle redundantie (parallel redundancy): units waarvan er minder dan alle nodig zijn, zoals twee pompen waarvan één genoeg is (1-uit-2). Het systeem ligt alleen stil als beide stilliggen. Twee pompen van 95% zijn samen 99,75% beschikbaar, want ze liggen maar 5% van 5% van de tijd tegelijk stil. Algemener is k-uit-n: bijvoorbeeld drie van de vier gelijkrichters nodig.\n\nNetbeheerders ontwerpen op N-1: het net blijft leveren als één willekeurig component uitvalt. In Nederlandse netten geldt dat vooral op de hogere spanningsniveaus.',
+          ],
+          why: [
+            'Bij parallel werk moeten alle units tegelijk stilliggen om het systeem te stoppen. Die kans is veel kleiner dan de kans dat één unit stilligt, dus de beschikbaarheid stijgt flink.',
+          ],
+          simpler: [
+            'Als de lift uitvalt, neem je de trap. Pas als lift en trap tegelijk dicht zijn, kom je er niet. Die kans is veel kleiner dan de kans dat alleen de lift defect is. Zo maakt een alternatief route het geheel veel betrouwbaarder.',
+          ],
+          ask: ['r3', 'r4', 'c1'],
+        },
+        {
+          id: 'standby',
+          title: 'De reserve-unit',
+          teach: [
+            'Een reserve-unit (standby) staat stil en moet starten als hij nodig is, dus zijn storing is verborgen tot dat moment. Faalt hij willekeurig, dan staat hij gemiddeld de helft van het testinterval defect zonder dat iemand het weet. Een reserve met een MTBF van 10 jaar, elk halfjaar getest, is zo gemiddeld zo’n 2,5% van de tijd niet beschikbaar.\n\nVaker testen verlaagt dat evenredig, maar elke test belast de installatie en kan een klep of instelling verkeerd achterlaten.',
+          ],
+          why: [
+            'Een reserve staat stil, dus als hij stukgaat merkt niemand het tot hij moet starten. Hoe langer tussen twee tests, hoe langer een defecte reserve onopgemerkt blijft.',
+          ],
+          simpler: [
+            'Een rookmelder in de gang doet maanden niets, tot het ooit nodig is. Je weet pas dat de batterij leeg is als je hem test. Hoe langer je wacht met testen, hoe langer hij onopgemerkt stuk kan zijn.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'common',
+          title: 'Gedeelde oorzaken',
+          teach: [
+            'Een common-cause-storing (common-cause failure) is één gebeurtenis die beide units uitschakelt: een gedeelde voeding, één koelcircuit, dezelfde monteur die op dezelfde dag dezelfde fout maakt op beide pompen, een overstroomde pompput.\n\nHet model van de bètafactor (beta factor) zegt dat een deel bèta van de storingen van een unit alle redundante units tegelijk raakt. Zelfs 5% telt: twee pompen van 95% halen dan ongeveer 99,5% in plaats van 99,75%, omdat common causes de stilstand ruwweg verdubbelen.',
+            'In de praktijk: spreid het onderhoud van redundante units over verschillende dagen en verschillende mensen, geef ze aparte voedingen en kabelroutes, en test de reserve zoals hij straks moet werken, met een automatische start bij drukval, niet met een startknop.\n\nEen reserve die alleen ooit met de hand start, bewijst weinig. De scherpe vraag: “Welke ene gebeurtenis schakelt ze allebei uit, en wanneer hebben we voor het laatst bewezen dat de reserve vanzelf start?”',
+          ],
+          why: [
+            'Redundantie rekent met onafhankelijke storingen. Een gedeelde oorzaak breekt die aanname, want één gebeurtenis legt alle units tegelijk plat. Dat deel van de storingen telt dan als één geheel en houdt de beschikbaarheid laag.',
+            'Een reserve die nooit onder echte omstandigheden is getest, is een aanname. Spreiden van onderhoud en voeding haalt gedeelde oorzaken weg, en een echte test bewijst dat de reserve vanzelf start.',
+          ],
+          simpler: [
+            'Wie alle eieren in dezelfde mand draagt, verliest ze samen als de mand valt, hoe sterk elk ei ook is. Verdeel je ze over meerdere manden en draag je die op verschillende manieren, dan raakt één val niet alles.',
+            'Bij een ontruimingsoefening loop je de uitgang echt af, in plaats van alleen te kijken of het bord aan de muur hangt. Zo ontdek je of de route werkt zoals bedoeld, en niet alleen of hij op papier bestaat.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Twee pompen op één MCC',
+          example: {
+            kind: 'faded',
+            text: 'Het koelwatersysteem van een chemische fabriek heeft twee pompen, elk 98% van de tijd beschikbaar; één is genoeg. Beide worden gevoed uit één motor control centre (MCC: de kast met de motorstarters), dat 99,5% van de tijd beschikbaar is.\n\nHet veiligheidsrapport van de site claimt 99,96% beschikbaarheid voor de koeling, alleen op basis van de twee pompen. Vorig jaar zijn beide pompen door dezelfde aannemer op dezelfde zaterdag onderhouden.',
+            ask: 'Wat is de echte beschikbaarheid, wat bepaalt die vooral, en wat zou je veranderen?',
+            reveal: 'De pompen alleen halen inderdaad 99,96%. Met het MCC in serie ervoor zakt de koeling naar ongeveer 99,46%. De onbeschikbaarheid is zo’n 0,54%, ruim dertien keer de 0,04% uit het rapport, en bijna alles daarvan is dat ene MCC.\n\nVeranderingen: voed de tweede pomp uit een apart MCC of een aparte railsectie; test de automatische start van de reservepomp; onderhoud de twee pompen op verschillende dagen, met een controle na elke beurt. Zoek daarna naar andere gedeelde onderdelen, zoals één zuigleiding of één koeltorenbassin.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het koelwatersysteem van een chemische fabriek heeft twee pompen, elk 98% van de tijd beschikbaar; één is genoeg. Beide worden gevoed uit één motor control centre (MCC: de kast met de motorstarters), dat 99,5% van de tijd beschikbaar is.\n\nHet veiligheidsrapport van de site claimt 99,96% beschikbaarheid voor de koeling, alleen op basis van de twee pompen. Vorig jaar zijn beide pompen door dezelfde aannemer op dezelfde zaterdag onderhouden.',
-        ask: 'Wat is de echte beschikbaarheid, wat bepaalt die vooral, en wat zou je veranderen?',
-        reveal: 'Pompen parallel: 1 − 0,02² = 99,96%. In serie met het MCC: 0,9996 × 0,995 ≈ 99,46%. De onbeschikbaarheid is zo’n 0,54%, ruim dertien keer de 0,04% uit het rapport, en bijna alles daarvan is dat ene MCC.\n\nVeranderingen: voed de tweede pomp uit een apart MCC of een aparte railsectie; test de automatische start van de reservepomp; onderhoud de twee pompen op verschillende dagen, met een controle na elke beurt. Zoek daarna naar andere gedeelde onderdelen, zoals één zuigleiding of één koeltorenbassin.',
-      },
       said: 'Wat engineers zeggen: “Twee pompen op één MCC is geen redundantie, dat is één storing die zich als twee voordoet.”',
       recall: [
         {
-          q: 'Een vullijn heeft vier stations in serie, elk 97% van de tijd beschikbaar, zonder buffers ertussen. Wat is de beschikbaarheid van de lijn, in %?',
-          number: 88.5,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'In serie is elk station nodig, dus vermenigvuldig de vier beschikbaarheden.',
-          why: '0,97 × 0,97 × 0,97 × 0,97 = 0,885, dus ongeveer 88,5%.',
+          q: 'Een vullijn heeft vier stations achter elkaar, zonder buffers ertussen. Hoe verhoudt de beschikbaarheid van de lijn zich tot die van het slechtste station?',
+          options: [
+            'Gelijk: de lijn is zo goed als haar zwakste station',
+            'Lager: de stilstanden van alle stations tellen op',
+            'Hoger: vier stations vangen elkaar op',
+            'Gelijk aan het gemiddelde van de vier stations',
+          ],
+          answer: 'Lager: de stilstanden van alle stations tellen op',
+          why: 'In serie stopt elk stilstaand station de lijn, dus alle stilstanden tellen mee en de lijn ligt onder het slechtste station.',
         },
         {
           q: 'Een noodstroomaggregaat wordt eens per jaar getest. Het testinterval gaat naar eens per half jaar en verder verandert er niets. Wat gebeurt er met zijn gemiddelde onbeschikbaarheid?',
@@ -1067,7 +1326,7 @@ export default {
             'Ze daalt naar nul, omdat storingen dan op tijd worden gevonden',
           ],
           answer: 'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
-          why: 'De gemiddelde onbeschikbaarheid is ongeveer het testinterval ÷ (2 × MTBF), dus een half zo lang interval halveert haar. Vaker testen verlaagt haar, maar elke test slijt de installatie en kan een instelling verkeerd achterlaten.',
+          why: 'De gemiddelde onbeschikbaarheid gaat mee met het testinterval, dus een half zo lang interval halveert haar. Vaker testen verlaagt haar, maar elke test slijt de installatie en kan een instelling verkeerd achterlaten.',
         },
         {
           q: 'Twee pompen staan parallel, zodat er altijd één kan draaien. Welke van deze is de grootste bedreiging voor dat paar?',
@@ -1090,6 +1349,46 @@ export default {
           ],
           answer: 'Dat de levering doorgaat als één component uitvalt',
           why: 'N-1 betekent dat het net één willekeurig component kan missen, een kabel of een trafo, en toch iedereen blijft leveren.',
+        },
+        {
+          q: 'Een installatie heeft vier gelijkrichters, waarvan er drie nodig zijn voor de volle belasting. Wat voor opzet is dat?',
+          options: [
+            'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
+            'Een seriesysteem: de vier moeten tegelijk werken',
+            'Een 1-uit-2-opzet met extra reserve',
+            'Een opzet zonder redundantie, want drie zijn nodig',
+          ],
+          answer: 'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
+          why: 'Bij k-uit-n zijn er n units en zijn er k nodig. Bij drie van vier mag er één uitvallen, dus er is redundantie.',
+        },
+        {
+          q: 'Twee pompen krijgen stroom uit dezelfde kast en worden op dezelfde dag door dezelfde monteur onderhouden. Welke vraag legt de gedeelde oorzaken het scherpst bloot?',
+          options: [
+            'Hoe oud zijn de pompen?',
+            'Welke ene gebeurtenis schakelt ze allebei uit?',
+            'Wat kost een extra pomp?',
+            'Hoeveel uur per jaar draaien de pompen?',
+          ],
+          answer: 'Welke ene gebeurtenis schakelt ze allebei uit?',
+          why: 'De vraag naar de ene gebeurtenis zoekt direct naar gedeelde onderdelen en gedeelde fouten. Leeftijd, prijs en draaiuren zeggen niets over wat de units gemeen hebben.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet deze opstellingen van minst naar meest beschikbaar, als elke machine 95% beschikbaar is.',
+          kind: 'order',
+          items: ['Drie machines achter elkaar', 'Eén machine', 'Twee machines parallel, waarvan één genoeg is'],
+          why: 'In serie tellen de stilstanden op, dus drie machines halen samen zo’n 86%. Eén machine haalt 95%, en parallel met een reserve komt het op 99,75%.',
+        },
+        {
+          q: 'Koppel elke maatregel aan het probleem dat hij verkleint.',
+          kind: 'match',
+          pairs: [
+            ['Aparte voedingen en kabelroutes', 'Eén gebeurtenis die beide units uitschakelt'],
+            ['Onderhoud op verschillende dagen', 'Dezelfde fout op beide units'],
+            ['Een test met automatische start', 'Een reserve die niet blijkt te starten'],
+          ],
+          why: 'Aparte voedingen halen gedeelde oorzaken weg, gespreid onderhoud voorkomt gelijke fouten en een echte test laat zien of de reserve werkt.',
         },
       ],
       situation: {
@@ -1147,28 +1446,90 @@ export default {
           why: 'Risico per jaar = kans per jaar × gevolg: A is 0,01 × €2.000.000 = €20.000; B is 0,20 × €50.000 = €10.000. De zeldzame grote storing draagt twee keer zoveel risico.',
         },
       ],
-      teach: [
-        'Risico in euro’s (monetised risk) maakt van kritikaliteit geld: de kans op falen per jaar maal het gevolg in euro’s geeft een risico in euro’s per jaar. Zo vergelijk je een zeldzame, grote storing met een vaak voorkomende kleine, en het risico dat je wegneemt met wat de ingreep kost.\n\nGevolgen zijn ook veiligheid, milieu en klanten, niet alleen reparatiekosten. Om daar euro’s op te zetten heb je een waarderingskader (value framework) nodig: afgesproken bedragen per gevolg, zoals een prijs per verloren klantminuut. Daar begint de discussie.',
-        'De kans komt vaak uit een health index: een score van de conditie van een asset op basis van leeftijd, inspecties, testresultaten en storingshistorie, waarmee je de kans op falen schat. Bij een transformator is de olietest op opgeloste gassen een typische bron.\n\nIn Groot-Brittannië gebruiken de distributienetbeheerders één gezamenlijke methode, vastgesteld door toezichthouder Ofgem: CNAIM (Common Network Asset Indices Methodology), om per asset de conditie en het risico in euro’s, daar ponden, te berekenen. De module Netbedrijf en assetmanagement laat de Nederlandse praktijk zien.',
-        'De beslisregel: grijp in als het risico dat je per jaar wegneemt groter is dan de jaarlijkse kosten van de ingreep. Spreid de prijs over de levensduur als equivalente jaarkosten, zoals een hypotheeklast.\n\nVoorbeeld: een kabelstuk vervangen kost €300.000 en gaat 40 jaar mee; bij 4% per jaar is het jaarbedrag 5,05% van de prijs, dus zo’n €15.200 per jaar. Het gevolg van falen (consequence of failure) blijft gelijk, maar de vervanging verlaagt het risico van €40.000 naar €5.000 per jaar. €35.000 wegnemen voor €15.200 per jaar: doen.',
-        'Sommige risico’s ruil je niet tegen geld. Een veiligheidsrisico boven de grens van het bedrijf moet omlaag, wat de business case ook zegt. Het Britse principe ALARP, as low as reasonably practicable, vraagt een risico te blijven verlagen tot de kosten grof onevenredig zijn aan de winst.\n\nRisico in euro’s en de risicomatrix van de site horen dezelfde kant op te wijzen. Toets ze op ankergevallen die iedereen kent; zet het model een bekende bad actor laag, dan klopt het model niet.',
-        'Valkuilen: schijnprecisie, zoals een kans van 0,37% uit een health index vol gokwerk; gevolgbedragen waar niemand voor tekende; en een model dat simpelweg zegt “vervang alles wat oud is”.\n\nGebruik het om opties te rangschikken en om het budget te bepleiten in capexrondes (de module Programma’s en governance behandelt de portfoliokant), niet als machine die beslist. De scherpe vraag: “Welke getallen hier zijn gemeten, welke geschat, en verandert de ranking als de schattingen een factor twee naast zitten?”',
+      parts: [
+        {
+          id: 'money',
+          title: 'Risico in euro’s',
+          teach: [
+            'Risico in euro’s (monetised risk) maakt van kritikaliteit geld: de kans op falen per jaar maal het gevolg in euro’s geeft een risico in euro’s per jaar. Zo vergelijk je een zeldzame, grote storing met een vaak voorkomende kleine, en het risico dat je wegneemt met wat de ingreep kost.\n\nGevolgen zijn ook veiligheid, milieu en klanten, niet alleen reparatiekosten. Om daar euro’s op te zetten heb je een waarderingskader (value framework) nodig: afgesproken bedragen per gevolg, zoals een prijs per verloren klantminuut. Daar begint de discussie.',
+          ],
+          why: [
+            'Kans en gevolg zijn verschillende eenheden, dus je kunt ze alleen vergelijken door ze in dezelfde munt te zetten. Kans maal gevolg geeft per jaar wat een asset gemiddeld kost aan niet-opgeloste uitval.',
+          ],
+          simpler: [
+            'Een brandverzekering kost elk jaar iets en loont als kans maal schade hoog genoeg is. Een zeldzame grote brand en een vaak voorkomend klein lek zet je zo op dezelfde schaal. Je kunt ze dan met elkaar en met de premie vergelijken.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'health',
+          title: 'De kans uit de conditie',
+          teach: [
+            'De kans komt vaak uit een health index: een score van de conditie van een asset op basis van leeftijd, inspecties, testresultaten en storingshistorie, waarmee je de kans op falen schat. Bij een transformator is de olietest op opgeloste gassen een typische bron.\n\nIn Groot-Brittannië gebruiken de distributienetbeheerders één gezamenlijke methode, vastgesteld door toezichthouder Ofgem: CNAIM (Common Network Asset Indices Methodology), om per asset de conditie en het risico in euro’s, daar ponden, te berekenen.',
+          ],
+          why: [
+            'Een asset die slecht verouderd is of slechte testuitslagen heeft, valt vaker uit. Een score die die signalen bundelt, laat de kans op falen met de conditie meebewegen, in plaats van alleen met de leeftijd.',
+          ],
+          simpler: [
+            'Een arts weegt bij een gezondheidscheck de leeftijd, de bloeduitslag en eerdere klachten tot een risicoscore. Niemand weet precies wie ziek wordt, maar de score laat zien bij wie de kans groter is. Een health index doet dat voor machines.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'rule',
+          title: 'De beslisregel',
+          teach: [
+            'De beslisregel: grijp in als het risico dat je per jaar wegneemt groter is dan de jaarlijkse kosten van de ingreep. Spreid de prijs over de levensduur als equivalente jaarkosten, zoals een hypotheeklast.\n\nVoorbeeld: een kabelstuk vervangen kost €300.000 en gaat 40 jaar mee; bij 4% per jaar komt dat neer op zo’n €15.000 per jaar. Het gevolg van falen (consequence of failure) blijft gelijk, maar de vervanging verlaagt het risico van €40.000 naar €5.000 per jaar. €35.000 wegnemen voor €15.000 per jaar: doen.',
+          ],
+          why: [
+            'Een ingreep loont als hij per jaar meer risico wegneemt dan hij per jaar kost. Daarom reken je de prijs om naar een bedrag per jaar, zodat beide op dezelfde tijdschaal staan.',
+          ],
+          simpler: [
+            'Dakisolatie kost nu veel, maar bespaart elk jaar stookkosten. Om te weten of het loont, zet je de aanschaf om naar een bedrag per jaar en leg je dat naast de jaarlijkse besparing. Zo vergelijk je gelijksoortige dingen.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'limits',
+          title: 'Grenzen en valkuilen',
+          teach: [
+            'Sommige risico’s ruil je niet tegen geld. Een veiligheidsrisico boven de grens van het bedrijf moet omlaag, wat de business case ook zegt. Het Britse principe ALARP, as low as reasonably practicable, vraagt een risico te blijven verlagen tot de kosten grof onevenredig zijn aan de winst.\n\nRisico in euro’s en de risicomatrix van de site horen dezelfde kant op te wijzen. Toets ze op ankergevallen die iedereen kent; zet het model een bekende bad actor laag, dan klopt het model niet.',
+            'Valkuilen: schijnprecisie, zoals een kans van 0,37% uit een health index vol gokwerk; gevolgbedragen waar niemand voor tekende; en een model dat simpelweg zegt “vervang alles wat oud is”.\n\nGebruik het om opties te rangschikken en om het budget te bepleiten in capexrondes, de besluiten over grote investeringen, niet als machine die beslist. De scherpe vraag: “Welke getallen hier zijn gemeten, welke geschat, en verandert de ranking als de schattingen een factor twee naast zitten?”',
+          ],
+          why: [
+            'Een geldbedrag kan niet alles wegen: een veiligheidsrisico boven de grens moet omlaag, ook als de som anders zegt. ALARP zet de lat bij wat redelijkerwijs haalbaar is, niet bij nul risico.',
+            'Een model rekent alleen zo goed als zijn invoer. Geschatte getallen die er precies uitzien, wekken schijnzekerheid, dus zeg welke getallen gemeten zijn en wat er gebeurt als ze twee keer te hoog of laag zijn.',
+          ],
+          simpler: [
+            'Een helmplicht op de bouwplaats hangt niet af van een berekening of de kans op een val de kosten van de helm rechtvaardigt. Sommige risico’s gaan altijd voor, en een rekenmodel mag die grens niet wegpoetsen.',
+            'Een wijnproever die de jaargang tot op de dag claimt, wekt meer zekerheid dan de smaak kan geven. Zo doet een health index die een kans tot op de honderdste procent noemt, terwijl de invoer grotendeels geschat is.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Twee kabelstukken',
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder kan dit jaar één middenspanningskabelstuk vervangen. Stuk X: oude papiergeïsoleerde kabel, naar verwachting zo’n 1,2 storingen per jaar, elk €25.000 (€15.000 reparatie plus €10.000 voor verloren klantminuten tegen de afgesproken waarde). Stuk Y: vergelijkbare leeftijd, zo’n 0,2 storingen per jaar, €60.000 per storing omdat er een ziekenhuis aan hangt, al zit het in een ring die binnen een minuut automatisch omschakelt.\n\nX vervangen kost €500.000, Y €450.000; beide gaan 40 jaar mee en verminderen de storingen met zo’n 90%. Omgerekend naar jaarkosten is dat zo’n €25.000 voor X en €22.500 voor Y.',
+            ask: 'Welk stuk gaat op risico in euro’s eerst, en wat controleer je voordat je tekent?',
+            reveal: 'Het risico nu is voor X zo’n €30.000 per jaar en voor Y zo’n €12.000. Vervanging neemt van X ongeveer €27.000 per jaar weg, voor jaarkosten van ongeveer €25.000: dat verdient zich bijna terug. Bij Y is dat ongeveer €10.800 tegen €22.500: dat loont niet. X eerst.\n\nControleer: zitten de storingen van X in moffen, die veel goedkoper te vervangen zijn? Wordt de automatische omschakeling van Y echt getest, of is dat een verborgen storing? En blijft X eerst als de waarde per klantminuut halveert?',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder kan dit jaar één middenspanningskabelstuk vervangen. Stuk X: oude papiergeïsoleerde kabel, naar verwachting zo’n 1,2 storingen per jaar, elk €25.000 (€15.000 reparatie plus €10.000 voor verloren klantminuten tegen de afgesproken waarde). Stuk Y: vergelijkbare leeftijd, zo’n 0,2 storingen per jaar, €60.000 per storing omdat er een ziekenhuis aan hangt, al zit het in een ring die binnen een minuut automatisch omschakelt.\n\nX vervangen kost €500.000, Y €450.000; beide gaan 40 jaar mee en verminderen de storingen met zo’n 90%. Bij 4% over 40 jaar zijn de equivalente jaarkosten 5,05% van de prijs.',
-        ask: 'Welk stuk gaat op risico in euro’s eerst, en wat controleer je voordat je tekent?',
-        reveal: 'Risico nu: X 1,2 × €25.000 = €30.000 per jaar; Y 0,2 × €60.000 = €12.000 per jaar. Weggenomen: X zo’n €27.000, Y zo’n €10.800. Jaarkosten: X 500.000 × 0,0505 ≈ €25.300; Y 450.000 × 0,0505 ≈ €22.700. X verdient zichzelf ongeveer terug; Y niet. X eerst.\n\nControleer: zitten de storingen van X in moffen, die veel goedkoper te vervangen zijn? Wordt de automatische omschakeling van Y echt getest, of is dat een verborgen storing? En blijft X eerst als de waarde per klantminuut halveert?',
-      },
       said: 'Wat engineers zeggen: “Laat me niet de kleur van de health index zien. Laat me zien hoeveel euro per jaar het wegneemt, en welk getal erin een gok is.”',
       recall: [
         {
-          q: 'Een transformator heeft 0,5% kans per jaar op een zware storing, met een gevolg gewaardeerd op €4 miljoen. Wat is zijn risico in euro’s, per jaar?',
-          number: 20000,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Maak van de jaarkans een breuk en vermenigvuldig die met het gevolg in euro’s.',
-          why: '0,005 × €4.000.000 = €20.000 per jaar.',
+          q: 'Welke twee getallen vermenigvuldig je voor het risico in euro’s per jaar van een asset?',
+          options: [
+            'De kans op falen per jaar en het gevolg van een storing in euro’s',
+            'De leeftijd van de asset en de prijs van een nieuwe',
+            'Het aantal storingen en de kosten van de ingreep',
+            'De jaarkosten van de ingreep en de levensduur',
+          ],
+          answer: 'De kans op falen per jaar en het gevolg van een storing in euro’s',
+          why: 'Risico in euro’s per jaar is de kans op falen per jaar maal het gevolg in euro’s. Zo wordt een zeldzame grote storing vergelijkbaar met een vaak voorkomende kleine.',
         },
         {
           q: 'Een ingreep aan een kabelsectie wordt overwogen. Welke twee getallen vergelijk je volgens de beslisregel van risico in euro’s?',
@@ -1197,6 +1558,41 @@ export default {
           options: ['Het gevolg in euro’s van een storing', 'Het aantal klanten op de asset', 'De kans dat de asset uitvalt', 'De kosten van de ingreep'],
           answer: 'De kans dat de asset uitvalt',
           why: 'De health index scoort de conditie, en die stuurt de kans op falen; het gevolg komt uit wat de asset voedt en waar.',
+        },
+        {
+          q: 'Zet de stappen van een besluit op risico in euro’s in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Het risico per jaar vóór de ingreep schatten',
+            'Het risico per jaar na de ingreep schatten',
+            'De prijs omrekenen naar jaarkosten',
+            'Het weggenomen risico met de jaarkosten vergelijken',
+          ],
+          why: 'Eerst weet je hoeveel risico er nu is en hoeveel er overblijft, dan zet je de prijs om naar een bedrag per jaar, en pas dan vergelijk je wat je wegneemt met wat het kost.',
+        },
+        {
+          q: 'Een analist meldt een risico van €18.437 per jaar, afgeleid uit een health index vol schattingen. Wat is de eerlijkste manier om dat te zeggen?',
+          options: [
+            'Het risico is €18.437 per jaar, tot op de euro',
+            'Het is zeker meer dan €18.000 per jaar',
+            'Ongeveer €18.000, geschat; toets of de ranking standhoudt bij factor twee',
+            'Het risico is niet in euro’s uit te drukken',
+          ],
+          answer: 'Ongeveer €18.000, geschat; toets of de ranking standhoudt bij factor twee',
+          why: 'Een bedrag tot op de euro suggereert precisie die de invoer niet heeft. Noem het een schatting en toets of de volgorde verandert als de schattingen een factor twee naast zitten.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'Een conditiescore waarmee je de kans op falen schat'],
+            ['Waarderingskader', 'Afgesproken eurobedragen per gevolg, zoals een klantminuut'],
+            ['ALARP', 'Risico verlagen tot de kosten grof onevenredig zijn aan de winst'],
+            ['Gevolg van falen', 'Wat een storing aanricht aan veiligheid, milieu, klanten en geld'],
+          ],
+          why: 'Elk begrip is een onderdeel van de som: de score voor de kans, de bedragen voor het gevolg, en ALARP als grens voor veiligheidsrisico’s.',
         },
       ],
       situation: {

@@ -4002,6 +4002,34 @@
       "interval",
       "system",
       "case"
+    ],
+    "eng.reliability.criticality": [
+      "ranking",
+      "matrix",
+      "process",
+      "act",
+      "case"
+    ],
+    "eng.reliability.fmeca": [
+      "what",
+      "columns",
+      "scoring",
+      "depth",
+      "case"
+    ],
+    "eng.reliability.redundancy": [
+      "series",
+      "parallel",
+      "standby",
+      "common",
+      "case"
+    ],
+    "eng.reliability.riskbased": [
+      "money",
+      "health",
+      "rule",
+      "limits",
+      "case"
     ]
   }
 }

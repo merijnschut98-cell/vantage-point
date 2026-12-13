@@ -815,59 +815,154 @@ export default {
           why: 'Criticality is about the consequence of failure. The bottleneck is the slowest step that sets the output of the line; with no backup and no buffer (stock that keeps the next step going), its failure stops the whole site.',
         },
       ],
-      teach: [
-        'A criticality analysis ranks assets by what happens when they fail, combined with how likely failure is. Criticality is that combination: how much the failure of this machine matters. Scored consequences are usually safety, environment, production, quality and cost.\n\nThe purpose is focus. The ranking decides which assets get RCM, condition monitoring, critical spares and the fastest response. A useful ranking puts a small share in the top class, often called A; 10 to 20% is a common rule of thumb.',
-        'Most sites use a risk matrix: a grid with consequence on one axis and likelihood on the other. Score the consequence per category from 1 to 5, the likelihood from 1 to 5, and multiply: consequence 5 and likelihood 2 give 10 out of 25.\n\nMany sites take the highest category score as the consequence rather than the sum, so three mild impacts never outrank one serious safety risk. Practices vary, and risk specialists argue about multiplying scores at all; ask how the site does it.',
-        'Production consequence depends on the process, not the machine. Ask three things. Is there redundancy: a backup or parallel unit that takes over? Is there a buffer, stock between two steps that keeps the next step running, and how long does it last? Is it the bottleneck, the slowest step that sets the output of the whole line?\n\nA mixer with four hours of buffer behind it is less critical than a filler with none. A ranking done from the asset list, without a process view, gets this wrong.',
-        'Redundancy is rarely complete. A common cause, such as one power feed or one cooling circuit for both units, can take out the backup at the same moment. And a standby that nobody tests may not start.\n\nTypical failures of the analysis: everyone scores their own machine as critical, a committee guesses scores without data, and the ranking is never updated after the line changes. Calibrate with an anchor asset: one machine everyone agrees is A and one clearly C, scored first, so the rest are judged against them.',
-        'The question that exposes a weak ranking: “If this failed tonight, what exactly happens, and how long until it hurts?” Then ask who owns the ranking and when it was last updated.\n\nA ranking only counts if it changes what people do. Class A assets get a spare check, a monitoring route and a response target; class C assets may run to failure. If A and C get the same preventive maintenance, the ranking was paperwork.',
+      parts: [
+        {
+          id: 'ranking',
+          title: 'What criticality is',
+          teach: [
+            'A criticality analysis ranks assets by what happens when they fail, combined with how likely failure is. Criticality is that combination: how much the failure of this machine matters. Scored consequences are usually safety, environment, production, quality and cost.\n\nThe purpose is focus. The ranking decides which assets get RCM, condition monitoring, critical spares and the fastest response. A useful ranking puts a small share in the top class, often called A; 10 to 20% is a common rule of thumb.',
+          ],
+          why: [
+            'Without a ranking every machine gets the same care, which spreads time and money too thin. Combining consequence and likelihood puts the few machines whose failure really hurts at the top.',
+          ],
+          simpler: [
+            'In the emergency department not everybody sees a doctor at once. The patient who could suffer the worst outcome goes first, even if someone else has waited longer. That sends scarce attention where it matters. A ranking of machines does the same.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'matrix',
+          title: 'The risk matrix',
+          teach: [
+            'Most sites use a risk matrix: a grid with consequence on one axis and likelihood on the other. Score the consequence per category from 1 to 5, the likelihood from 1 to 5, and multiply: consequence 5 and likelihood 2 give 10 out of 25.\n\nMany sites take the highest category score as the consequence, not the sum, so that three light effects never outrank one serious safety risk. Practice varies, and risk specialists debate whether you may multiply scores at all; ask how the site does it.',
+          ],
+          why: [
+            'Consequence and likelihood each say something different about risk, and multiplying puts them on one scale. Taking the highest score as the consequence stops many small effects from drowning out one big one.',
+          ],
+          simpler: [
+            'Think of the colour code of a weather warning. A shower is almost certain but harmless; a severe storm is rare but dangerous. The colour combines how likely and how bad, so you do not look at just one of the two.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'process',
+          title: 'The production consequence',
+          teach: [
+            'Production consequence depends on the process, not the machine. Ask three things. Is there redundancy: a backup or parallel unit that takes over? Is there a buffer, stock between two steps that keeps the next step running, and how long does it last? Is it the bottleneck, the slowest step that sets the output of the whole line?\n\nA mixer with four hours of buffer behind it is less critical than a filler with none. A ranking done from the asset list, without a process view, gets this wrong.',
+            'Redundancy is rarely complete. A common cause, such as one power feed or one cooling circuit for both units, can take out the backup at the same moment. And a standby that nobody tests may not start.\n\nTypical failures of the analysis: everyone scores their own machine as critical, a committee guesses scores without data, and the ranking is never updated after the line changes. Calibrate with an anchor asset: one machine everyone agrees is A and one clearly C, scored first, so the rest are judged against them.',
+          ],
+          why: [
+            'Whether a failure hits the output depends on what stands around it. A backup, stock after the step or a slower step absorbs the loss; without those safety nets the failure passes straight through.',
+            'A backup only helps if it can fail independently of the main unit, and shared parts and testing decide that. An anchor asset gives everyone the same reference point, so scores become comparable.',
+          ],
+          simpler: [
+            'A rain barrel behind the tap keeps the sprinkler going when the tap is shut for a moment. A spare connection can take over. Without either, the water stops the instant the tap stalls. What stands around it decides how bad an outage is.',
+            'Lamps plugged into the same power strip look like each other’s backup. When the strip fails they go out together. And a spare lamp you never switch on may not light when you need it.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'act',
+          title: 'Using the ranking',
+          teach: [
+            'The question that exposes a weak ranking: “If this failed tonight, what exactly happens, and how long until it hurts?” Then ask who owns the ranking and when it was last updated.\n\nA ranking only counts when it changes what people do. A assets get a spares check, a measurement round and a response time; C assets may run to failure. If A and C get the same preventive maintenance, the ranking was paperwork.',
+          ],
+          why: [
+            'A ranking that changes nothing costs time and delivers nothing. Only when the order decides who gets spares, measurements and fast help does it reach the maintenance work.',
+          ],
+          simpler: [
+            'Flu jabs go only to people for whom flu is dangerous. If everyone got the same care, the distinction would be pointless. A ranking should divide care the same way: the top gets extra, the bottom gets nothing special.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'case',
+          title: 'The soft-drink plant',
+          example: {
+            kind: 'worked',
+            text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nThe filler stays A: it is the bottleneck with no backup and stops the site. The parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A beverage plant ran a criticality workshop on 350 assets. Result: 210 in class A, “critical”. That is 60%, so there is no real ranking, and the maintenance manager’s plan to put all 210 on monthly vibration monitoring would spread the budget far too thin. The reliability engineer re-scores with a process view.\n\nThe filler stays A: it is the bottleneck with no backup and stops the site. The two parallel labellers drop, because one can carry the full line speed. The air compressor drops for production, because a standby unit stands next to it, but the team adds a test that the standby starts. The pallet wrapper (it wraps film around finished pallets) has a manual workaround and drops to C.\n\nThe filler and the wrapper become the anchor assets for scoring the rest. After re-scoring, 42 assets are A, 12%, and those get monthly vibration monitoring; the C assets run to failure.',
-      },
       said: 'What engineers say: “If everything’s critical, nothing is. Which three machines stop the site?”',
       recall: [
         {
-          q: 'The filler loses €4,000 of margin per hour when it stops. It fails 3 times a year and each repair takes 6 hours. What is the expected downtime cost per year?',
+          q: 'The filler costs €4,000 of margin per hour when it stands still. Because of failures it stands still 18 hours a year on average. What is the expected downtime cost per year?',
           number: 72000,
           tolerance: 1000,
           unit: '€',
-          hint: 'Multiply the failures per year by the repair hours and by the margin lost per hour.',
-          why: '3 failures × 6 hours × €4,000 = €72,000 per year.',
+          hint: 'Multiply the hours of downtime per year by the lost margin per hour.',
+          why: '18 hours × €4,000 = €72,000 per year.',
         },
         {
-          q: 'Why do many sites take the highest consequence score rather than the sum across categories?',
+          q: 'Why do many sites take the highest consequence score and not the sum over the categories?',
           options: [
-            'So the scores are done faster, with less discussion',
-            'So mild impacts cannot outrank one serious safety risk',
-            'Because the risk matrix requires it',
-            'So that production scores count for more than safety ones',
+            'So the scores are finished sooner and cause less discussion',
+            'So light effects do not outrank one serious safety risk',
+            'Because the risk matrix prescribes it',
+            'So production scores weigh more than safety scores',
           ],
-          answer: 'So mild impacts cannot outrank one serious safety risk',
-          why: 'Summing lets many small scores beat one severe one; taking the maximum keeps the worst outcome in charge.',
+          answer: 'So light effects do not outrank one serious safety risk',
+          why: 'Adding lets many small scores beat one serious one; the maximum keeps the worst outcome in charge.',
         },
         {
-          q: 'Two identical machines run in parallel and one can carry full output. What happens to their production criticality?',
+          q: 'Two identical machines run in parallel and one can carry the full output. What happens to their production criticality?',
           options: [
-            'It doubles, because there are now two machines',
-            'It stays the same as for a single machine',
-            'It drops: one failure won’t stop output',
-            'It cannot be scored with a normal risk matrix',
+            'It doubles, as there are now two machines',
+            'It stays equal to that of one machine',
+            'It falls: one failure stops nothing',
+            'It cannot be scored with an ordinary risk matrix',
           ],
-          answer: 'It drops: one failure won’t stop output',
-          why: 'Redundancy lowers the consequence of a single failure, though a common cause can still take out both.',
+          answer: 'It falls: one failure stops nothing',
+          why: 'Redundancy lowers the consequence of one failure, although a common cause can hit them both.',
         },
         {
-          q: 'A workshop rates 60% of all assets as class A. What is the main problem?',
+          q: 'A workshop puts 60% of all assets in class A. What is the biggest problem?',
           options: [
             'It no longer shows where to focus',
-            'There are too few class C assets for run-to-failure',
+            'There are too few C assets for run-to-failure',
             'The likelihood and consequence scores are too low',
-            'The site needs more maintenance staff',
+            'The site needs more technicians',
           ],
           answer: 'It no longer shows where to focus',
-          why: 'A ranking only works if it separates; with 60% on top it cannot steer effort.',
+          why: 'A ranking works only if it separates things; with 60% at the top it steers nothing.',
+        },
+        {
+          q: 'What changes for class A assets when the ranking is really used? Select all that apply.',
+          kind: 'all',
+          options: [
+            'They run to failure',
+            'They get a check on spare parts',
+            'They get a fixed measurement round',
+            'They get a fast response time when they fail',
+          ],
+          answers: ['They get a check on spare parts', 'They get a fixed measurement round', 'They get a fast response time when they fail'],
+          why: 'A assets get a spares check, a measurement round and a response time. Running to failure belongs to C assets.',
+        },
+        {
+          q: 'A ranking calls a compressor “critical”, with no explanation. Which question shows whether that is right?',
+          options: [
+            'How old is the compressor, and when was it bought?',
+            'What happens if it fails tonight, and how long until it hurts?',
+            'How much does a new compressor of this type cost?',
+            'Which department asked for the compressor?',
+          ],
+          answer: 'What happens if it fails tonight, and how long until it hurts?',
+          why: 'Criticality is about the consequence of failure. The question about tonight forces an answer about backup, buffer and bottleneck, instead of age or price.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Redundancy', 'A backup or parallel unit that takes over'],
+            ['Buffer', 'Stock between two steps that keeps the next one running'],
+            ['Bottleneck', 'The slowest step, which sets the output of the line'],
+            ['Anchor asset', 'A machine everyone agrees on, scored first'],
+          ],
+          why: 'Each term protects against a different part of the production consequence, and the anchor asset gives the scores a shared reference point.',
         },
       ],
       situation: {
@@ -925,59 +1020,161 @@ export default {
           why: '“Motor fails” could be a bearing, a winding, a terminal box or a fan. Each has its own cause and its own task, so the line must be split until a task can follow from it.',
         },
       ],
-      teach: [
-        'An equipment FMEA (failure mode and effects analysis) breaks an asset into its parts or functions and lists, for each, the failure modes, their effects, their causes and the current controls. An FMECA adds a criticality rating per failure mode, so the team sees which modes matter most.\n\nIEC 60812 (2018) is the international standard for FMEA and FMECA. An equipment FMEA is the core of RCM. The module Quality basics teaches the process and design FMEA used before a product launch.',
-        'The columns: item or function, failure mode, failure effect, failure cause, how it is detected and the current task. Write the failure effect as a story an operator recognises: “line stops within two minutes, alarm on the screen, 40 bottles on the floor.”\n\nSplit the effect into local (what happens at the part) and end effect (what happens to the line, safety and environment). The effect sets the consequence; the failure cause sets the likelihood and points to the task.',
-        'Scoring varies. Many plants score severity, occurrence and detection from 1 to 10 and multiply them into an RPN, the risk priority number. The automotive AIAG-VDA handbook (2019) replaced the RPN with Action Priority, which weighs severity first.\n\nFor equipment, many sites score the consequence and likelihood on their own criticality matrix instead, so the FMECA and the asset ranking speak the same language. Whatever the method, check that a high-severity mode never hides behind a low total.',
-        'Choose the right level of detail. Too coarse, “machine fails”, gives no task; too fine, every bolt, gives 2,000 lines that nobody reads. A common rule: go down to the maintainable item, the level at which you would plan a task or stock a spare part.\n\nA centrifugal pump typically ends up with a few dozen failure modes. Use the failure history, the technicians’ experience and the maker’s data; a template from another site is a starting point, not an answer.',
-        'Typical failures: the FMEA is written once for commissioning and filed; it is copied for a different operating context; nobody from maintenance or operations was in the room; causes say “wear” without saying what wears and why.\n\nA living FMECA is updated after every significant failure that was not in it. The sharp question: “Which line in this FMECA led to which task in the maintenance plan, and which of last year’s failures are not in it?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'FMEA and FMECA',
+          teach: [
+            'An equipment FMEA (failure mode and effects analysis) breaks an asset into parts or functions and lists, for each part, the failure modes, their effects, causes and current controls. An FMECA adds a criticality score per failure mode, so the team sees which failure modes weigh most.\n\nIEC 60812 (2018) is the international standard for FMEA and FMECA. An equipment FMEA is the core of RCM. A process or design FMEA looks at a product or method before launch; this lesson is about installations that already run.',
+          ],
+          why: [
+            'A table makes you look at how each part can fail, instead of talking about the machine in general. The criticality score sorts that list by what weighs most.',
+          ],
+          simpler: [
+            'Before a camping trip you go through each item and ask what could go wrong: the tent leaks, the stove will not light. For each you note what it means and how you would notice. Then you see which items could really spoil the trip.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'columns',
+          title: 'The columns',
+          teach: [
+            'The columns: item or function, failure mode, failure effect, failure cause, how you detect it and the current task. Write the failure effect as a story an operator recognises: “line stops within two minutes, alarm on the screen, 40 bottles on the floor.”\n\nSplit the effect into local (what happens at the part) and end effect (what happens to the line, safety and environment). The effect sets the consequence; the failure cause sets the likelihood and points to the task.',
+          ],
+          why: [
+            'Each column answers a different question: what fails, what do you notice, why, and what do you do about it. An effect written as a recognisable story makes it clear to operators and managers at once how bad it is.',
+          ],
+          simpler: [
+            'Someone reporting a leak does not say “pipe defective” but: water is coming out of the wall near the bathroom and the ceiling below is getting wet. A story like that shows at once how serious it is and where to look.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'scoring',
+          title: 'Scoring',
+          teach: [
+            'Scoring varies. Many plants score severity, occurrence and detection from 1 to 10 and multiply them into an RPN, the risk priority number. The AIAG-VDA automotive handbook (2019) replaced the RPN with Action Priority, which looks at severity first.\n\nFor installations many sites prefer to score consequence and likelihood on their own criticality matrix, so the FMECA and the asset ranking speak the same language. Whatever the method, check that a high-severity mode never hides behind a low total.',
+          ],
+          why: [
+            'A score takes the argument out of what feels important. Multiplying can hide a severe but rare failure mode behind a low product, which is why newer methods look at severity first.',
+          ],
+          simpler: [
+            'The yearly average temperature sounds safe, but one night of hard frost can kill the whole blossom. That is why you look at the worst moment separately and not only at the total.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'depth',
+          title: 'Level of detail and upkeep',
+          teach: [
+            'Pick the right level of detail. Too coarse, “machine defective”, gives no task; too fine, every bolt, gives 2,000 lines nobody reads. A common rule: go down to the maintainable item, the level at which you would plan a task or stock a spare.\n\nA centrifugal pump usually ends up with a few dozen failure modes. Use the failure history, the technicians’ experience and the maker’s data; a template from another site is a start, not an answer.',
+            'Typical failures: the FMEA is written once before commissioning and then shelved; it is copied for a different operating context; nobody from maintenance or production was in the room; the cause says “wear” without saying what wears and why.\n\nA living FMECA is updated after every significant failure that was not in it. The sharp question: “Which line in this FMECA led to which task in the maintenance plan, and which of last year’s failures are not in it?”',
+          ],
+          why: [
+            'You plan a task on a part you can replace or check. Look coarser and there is no task; look finer and the list drowns in lines that change nothing.',
+            'Installations and use change, and unexpected failures show what the model missed. An FMECA that is never updated describes a machine that no longer exists.',
+          ],
+          simpler: [
+            'On a world map you cannot find the station, and on a map showing every stone you cannot see the route. The scale at which you can decide where to turn is the right one.',
+            'An old phone book still lists people who have moved and misses all the new ones. Only if you add each new number does it stay usable.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The vacuum pump',
+          example: {
+            kind: 'worked',
+            text: 'A packaging line uses a rotary vane vacuum pump to hold film in place. The team writes three FMECA lines and scores each on the site’s 1-to-5 matrix, consequence × likelihood.\n\nVanes wear: the vacuum drops slowly, the line slows; consequence 3, likelihood 4 (about every 18 months): score 12. Task: read the vacuum monthly, change vanes at the agreed limit.\n\nExhaust filter clogs: the pump overheats and fails within hours; consequence 4, likelihood 5: score 20. Task: a €150 pressure gauge across the filter and a weekly check.\n\nMotor bearing seizes: sudden stop; consequence 5, likelihood 2: score 10. Task: add to the vibration round.\n\nThe filter gets the first action; it had no task at all.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging line uses a rotary vane vacuum pump to hold film. The team writes three FMECA lines and scores each on the site’s 1-to-5 matrix, consequence × likelihood.\n\nVanes wear: vacuum drops slowly, the line slows down; consequence 3, likelihood 4 (about every 18 months): score 12. Task: monthly vacuum reading, change vanes at the agreed limit.\n\nExhaust filter clogs: the pump overheats and trips within hours; consequence 4, likelihood 5: score 20. Task: a €150 pressure gauge across the filter and a weekly check.\n\nMotor bearing seizes: sudden stop; consequence 5, likelihood 2: score 10. Task: on the vibration route.\n\nThe filter gets the first action; it had no task at all before.',
-      },
       said: 'What engineers say: “If the cause column just says ‘wear’, we haven’t finished. Wear of what, from what?”',
       recall: [
         {
-          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the mode is easy to catch. The team adds a sensor that catches one failure mode early. What happens to that line?',
+          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the failure mode is easy to catch. The team fits a sensor that catches one failure mode early. What happens to that line?',
           options: [
-            'The RPN falls, because the severity score falls with it',
-            'The RPN falls through the detection score; severity stays',
-            'The RPN stays, as a sensor changes the cause, not the score',
-            'The RPN rises, since the sensor adds one more part that can fail',
+            'The RPN falls, because the severity score of the failure mode falls too',
+            'The RPN falls through the detection score; severity stays the same',
+            'The RPN stays the same, because a sensor changes the cause, not the score',
+            'The RPN rises, because the sensor adds a part that can fail',
           ],
-          answer: 'The RPN falls through the detection score; severity stays',
-          why: 'A sensor makes the mode easier to detect, so the detection score drops and the RPN with it. What the failure does when it happens, the severity, does not change.',
+          answer: 'The RPN falls through the detection score; severity stays the same',
+          why: 'A sensor makes the failure mode easier to detect, so the detection score falls and the RPN with it. What the failure does when it happens, the severity, does not change.',
         },
         {
           q: 'What does an FMECA add to an FMEA?',
           options: [
-            'A criticality rating for each failure mode',
+            'A criticality score for each failure mode',
             'A cost estimate per repair of the asset',
-            'A list of all spare parts for the asset',
-            'A weekly schedule for the maintenance team',
+            'A list of all the spare parts of the asset',
+            'A weekly schedule for the technicians',
           ],
-          answer: 'A criticality rating for each failure mode',
-          why: 'The C stands for criticality: each mode is rated so the team can rank them and spend effort where it matters.',
+          answer: 'A criticality score for each failure mode',
+          why: 'The C stands for criticality: each failure mode gets a score, so the team can rank them and put effort where it counts.',
         },
         {
-          q: 'How far down should an equipment FMEA break an asset into parts?',
+          q: 'How far down should an equipment FMEA break an asset?',
           options: [
-            'To the individual bolt, washer and seal on the asset',
+            'To the single bolt, ring and seal on the asset',
             'To the machine as a whole, to keep it short',
             'To the parts that failed last year',
-            'To where you would plan a task or stock a part',
+            'To where you plan a task or stock a spare',
           ],
-          answer: 'To where you would plan a task or stock a part',
-          why: 'That level, the maintainable item, is where a failure mode can be linked to a task or a spare; finer is noise, coarser gives no task.',
+          answer: 'To where you plan a task or stock a spare',
+          why: 'At that level, the maintainable item, you can tie a failure mode to a task or a spare part; finer is noise, coarser gives no task.',
         },
         {
-          q: 'A pump FMECA lists 32 failure modes, and 8 of them have a task in the maintenance plan. What percentage of the modes has a task?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the modes that have a task by all the modes listed, then multiply by 100.',
-          why: '8 ÷ 32 = 0.25, so 25%. That is not wrong in itself: some modes rightly run to failure, but each should be a decision.',
+          q: 'A pump FMECA lists 32 failure modes, and only a small share of them has a task in the maintenance plan. What is a good reaction?',
+          options: [
+            'Write a preventive task for the whole list, then nothing is unmanaged',
+            'Choose per failure mode and record it: some may run to failure',
+            'Delete the empty lines, as lines without a task do not belong in an FMECA',
+            'Wait for failures and add tasks afterwards',
+          ],
+          answer: 'Choose per failure mode and record it: some may run to failure',
+          why: 'Not every failure mode deserves a task, since some are cheap and safe enough to run. But the difference should be a deliberate, recorded choice.',
+        },
+        {
+          q: 'Match each FMECA column to what it holds.',
+          kind: 'match',
+          pairs: [
+            ['Failure mode', 'How the part fails'],
+            ['Failure effect', 'What happens to the line, safety and environment'],
+            ['Failure cause', 'Why it happens, which points to the task'],
+          ],
+          why: 'The failure mode describes what fails, the effect sets the consequence, and the cause sets the likelihood and points to the task.',
+        },
+        {
+          q: 'Why do many sites score an equipment FMECA on their own criticality matrix?',
+          options: [
+            'So the FMECA and the asset ranking speak the same language',
+            'Because IEC 60812 prescribes that matrix',
+            'Because a matrix is more accurate than an RPN',
+            'So the scores come out equal on the machines',
+          ],
+          answer: 'So the FMECA and the asset ranking speak the same language',
+          why: 'With the same scores you can lay FMECA lines next to the asset ranking. The standard leaves the method open.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which of these are common mistakes with an FMEA? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The FMEA is updated after a significant failure',
+            'The FMEA was copied for a different operating context',
+            'Nobody from maintenance or production was in the room',
+            'The cause says “wear” without saying what wears',
+            'The lines go down to the maintainable item',
+          ],
+          answers: [
+            'The FMEA was copied for a different operating context',
+            'Nobody from maintenance or production was in the room',
+            'The cause says “wear” without saying what wears',
+          ],
+          why: 'Copying for another context, leaving out people from the floor and a vague cause are typical mistakes. Updating after a failure and going down to the maintainable item are good practice.',
         },
       ],
       situation: {
@@ -1030,61 +1227,163 @@ export default {
           why: 'Both are down at the same time only 5% × 5% = 0.25% of the time, so at least one runs 99.75% of the time, if nothing knocks out both at once. The 90.25% is the chance that both run.',
         },
       ],
-      teach: [
-        'Engineers draw a system as a reliability block diagram: boxes in series where every part is needed, side by side where one can take over. In a series system the availabilities multiply: three machines in a line, each 95% available, give 0.95³ = 85.7%.\n\nThat is why long lines without buffers lose so much time; the module Capacity and flow shows how buffers decouple them. Every extra box in series makes the whole less available than its weakest part.',
-        'Parallel redundancy: two units where one is enough, written 1-out-of-2. The system is down only when both are down: availability = 1 − (1 − A)². Two pumps at 95% give 1 − 0.05² = 99.75%. More general is k-out-of-n: three of four rectifiers needed, for example.\n\nGrid operators design to N-1: the grid keeps supplying when any single component fails. In Dutch networks it applies mainly to the higher voltage levels; the module Grid planning and the transition covers where.',
-        'A standby unit sits idle and must start on demand, so its failure is hidden until it is needed. If it fails at random and you test it every T, its average unavailability is about T ÷ (2 × MTBF). A standby with an MTBF of 10 years, tested every 6 months: 0.5 ÷ 20 = 2.5%.\n\nThat is the same relation behind the failure-finding interval in the RCM lesson. Testing more often lowers it, but every test wears the equipment and can leave a valve or setting wrong.',
-        'A common-cause failure is one event that takes out both units: a shared power feed, one cooling circuit, the same technician making the same mistake on both pumps on the same day, a flood in the pump pit.\n\nThe beta factor model says a share beta of a unit’s failures hit all redundant units at once. IEC 61508-6 gives values from about 1% to 10%. Even 5% matters: two pumps at 95% then reach about 99.5%, not 99.75%, because common causes roughly double the downtime.',
-        'In practice: stagger the maintenance of redundant units over different days and different people, give them separate power feeds and cable routes, and test the standby the way it will be called, by automatic start on a pressure drop, not by a manual start button.\n\nA standby that only ever starts by hand proves little. The sharp question: “What single event takes out both, and when did we last prove that the standby starts on its own?”',
+      parts: [
+        {
+          id: 'series',
+          title: 'In series',
+          teach: [
+            'Engineers draw a system as a reliability block diagram: blocks in series where every part is needed, side by side where one can take over. In a series system the availabilities multiply: three machines in a row, each 95% available, together manage only about 86%.\n\nThat is why long lines without buffers lose so much time: a buffer (stock between two steps) decouples them. Every extra block in series makes the whole less available than its weakest part.',
+          ],
+          why: [
+            'In series each part has its own chance of standing still, and one stopped part stops everything. All the downtime counts, which is why the whole always sits below the weakest part.',
+          ],
+          simpler: [
+            'A string of fairy lights with the bulbs in one row goes dark completely as soon as something in the row fails. The more bulbs, the greater the chance that the string fails somewhere. The string is therefore less dependable than its weakest bulb.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'parallel',
+          title: 'Parallel and N-1',
+          teach: [
+            'Parallel redundancy: units of which fewer than all are needed, such as two pumps of which one is enough (1-out-of-2). The system stands still only when all of them do. Two pumps of 95% are together 99.75% available, because they are both down at the same time only 5% of 5% of the time. More general is k-out-of-n: for example three of four rectifiers needed.\n\nGrid operators design to N-1: the grid keeps supplying if any one component fails. In Dutch grids that applies mainly at the higher voltage levels.',
+          ],
+          why: [
+            'With parallel units all of them must be down at once to stop the system. That chance is much smaller than the chance that one unit is down, so availability rises considerably.',
+          ],
+          simpler: [
+            'If the lift is out of order you take the stairs. Only when lift and stairs are blocked at the same moment can you not get up. That chance is far smaller than the chance of the lift alone being broken. An alternative route makes the whole far more dependable.',
+          ],
+          ask: ['r3', 'r4', 'c1'],
+        },
+        {
+          id: 'standby',
+          title: 'The standby unit',
+          teach: [
+            'A standby unit stands idle and must start when needed, so its failure stays hidden until that moment. If it fails at random, it sits defective for half of the test interval on average without anyone knowing. A standby with an MTBF of 10 years, tested every six months, is then unavailable about 2.5% of the time.\n\nTesting more often lowers that in proportion, but every test stresses the installation and can leave a valve or setting wrong.',
+          ],
+          why: [
+            'A standby stands idle, so if it breaks nobody notices until it has to start. The longer between two tests, the longer a defective standby stays unnoticed.',
+          ],
+          simpler: [
+            'A smoke alarm in the hallway does nothing for months, until the day it is needed. You only know the battery is flat if you test it. The longer you wait to test, the longer it can sit dead without anyone knowing.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'common',
+          title: 'Shared causes',
+          teach: [
+            'A common-cause failure is one event that takes out both units: a shared power supply, one cooling circuit, the same technician making the same mistake on both pumps on the same day, a flooded pump pit.\n\nThe beta factor model says a share beta of a unit’s failures hit all redundant units at once. Even 5% counts: two pumps of 95% then manage about 99.5% instead of 99.75%, because common causes roughly double the downtime.',
+            'In practice: spread the maintenance of redundant units over different days and different people, give them separate supplies and cable routes, and test the standby the way it must work later, with an automatic start on pressure drop, not with a start button.\n\nA standby that only ever starts by hand proves little. The sharp question: “Which single event takes them both out, and when did we last prove that the standby starts by itself?”',
+          ],
+          why: [
+            'Redundancy counts on independent failures. A shared cause breaks that assumption, because one event brings down all the units at once. That share of the failures then acts as one block and keeps the availability low.',
+            'A standby that was never tested under real conditions is an assumption. Spreading maintenance and supplies removes shared causes, and a real test proves that the standby starts by itself.',
+          ],
+          simpler: [
+            'If you carry all your eggs in the same basket, you lose them together when it drops, however strong each egg is. Spread them over several baskets and carry those in different ways, and a single fall does not take everything.',
+            'In an evacuation drill you really walk out of the exit, instead of just checking that the sign hangs on the wall. That is how you find out whether the route works as intended, and not only whether it exists on paper.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Two pumps on one MCC',
+          example: {
+            kind: 'faded',
+            text: 'The cooling-water system of a chemical plant has two pumps, each 98% available; one is enough. Both are fed from one motor control centre (MCC: the cabinet with the motor starters), which is 99.5% available.\n\nThe site’s safety report claims 99.96% availability for the cooling, based on the two pumps alone. Last year both pumps were serviced by the same contractor on the same Saturday.',
+            ask: 'What is the real availability, what drives it mainly, and what would you change?',
+            reveal: 'The pumps alone do reach 99.96%. With the MCC in series ahead of them the cooling drops to about 99.46%. The unavailability is about 0.54%, more than thirteen times the 0.04% in the report, and almost all of it is that one MCC.\n\nChanges: feed the second pump from a separate MCC or a separate busbar section; test the automatic start of the standby pump; service the two pumps on different days, with a check after each job. Then look for other shared parts, such as one suction line or one cooling-tower basin.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A chemical plant’s cooling-water system has two pumps, each available 98% of the time; one is enough. Both are fed from one motor control centre (MCC: the cabinet with the motor starters), which is available 99.5% of the time.\n\nThe site’s safety report claims 99.96% availability for cooling, from the two pumps alone. Last year both pumps were serviced by the same contractor on the same Saturday.',
-        ask: 'What is the real availability, what dominates it, and what would you change?',
-        reveal: 'Pumps in parallel: 1 − 0.02² = 99.96%. In series with the MCC: 0.9996 × 0.995 ≈ 99.46%. The unavailability is about 0.54%, more than thirteen times the 0.04% in the report, and almost all of it is the single MCC.\n\nChanges: feed the second pump from a separate MCC or busbar section; test the automatic start of the standby pump; service the two pumps on different days with a check after each. Then look for other shared items, such as one suction line or one cooling tower basin.',
-      },
       said: 'What engineers say: “Two pumps on one MCC isn’t redundancy, it’s one failure waiting to look like two.”',
       recall: [
         {
-          q: 'A filling line has four stations in series, each available 97% of the time, with no buffers between them. What is the availability of the line, in %?',
-          number: 88.5,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'In series every station is needed, so multiply the four availabilities.',
-          why: '0.97 × 0.97 × 0.97 × 0.97 = 0.885, so about 88.5%.',
+          q: 'A filling line has four stations in a row, with no buffers between them. How does the availability of the line compare with that of the worst station?',
+          options: [
+            'Equal: the line is only as good as its weakest station',
+            'Lower: the downtime of all the stations adds up',
+            'Higher: four stations cover for each other',
+            'Equal to the average of the four stations',
+          ],
+          answer: 'Lower: the downtime of all the stations adds up',
+          why: 'In series every stopped station stops the line, so all the downtime counts and the line sits below the worst station.',
         },
         {
-          q: 'A standby generator is tested once a year. Its test interval is cut to once every six months, and nothing else changes. What happens to its average unavailability?',
+          q: 'An emergency generator is tested once a year. The test interval goes to once every six months and nothing else changes. What happens to its average unavailability?',
           options: [
             'It halves: unavailability goes with the test interval',
             'It stays the same: the test interval does not matter, the MTBF decides',
             'It falls to a quarter: it goes with the interval squared',
-            'It drops to zero, since failures are then found in time',
+            'It falls to zero, because failures are then found in time',
           ],
           answer: 'It halves: unavailability goes with the test interval',
-          why: 'Average unavailability is about the test interval ÷ (2 × MTBF), so halving the interval halves it. Testing more often lowers it, but each test wears the equipment and can leave a setting wrong.',
+          why: 'The average unavailability goes with the test interval, so an interval half as long halves it. Testing more often lowers it, but every test wears the installation and can leave a setting wrong.',
         },
         {
-          q: 'Two pumps are in parallel, so that one can always run. Which of these is the biggest threat to that pair?',
+          q: 'Two pumps are in parallel, so one can always run. Which of these is the biggest threat to that pair?',
           options: [
             'Pumps from two different makers in the pair',
-            'Running the two pumps in turn, week by week',
-            'One shared power feed supplying both of the pumps',
-            'Separate power feeds and cable routes for both pumps',
+            'Running the two pumps in turns, week by week',
+            'One shared power supply feeding both pumps at once',
+            'Separate supplies and cable routes for both pumps',
           ],
-          answer: 'One shared power feed supplying both of the pumps',
-          why: 'A shared feed is a common cause: one fault stops both. Different makers and alternating duty actually reduce common causes.',
+          answer: 'One shared power supply feeding both pumps at once',
+          why: 'A shared supply is a common cause: one failure stops them both. Different makers and running in turns reduce common causes.',
         },
         {
           q: 'A grid operator says its high-voltage grid meets the N-1 criterion. What does that criterion ask of the grid?',
           options: [
-            'That at most one fault a year occurs',
-            'That supply continues when one component fails',
-            'That one in N customers may lose supply',
-            'That a failed cable is repaired within an hour',
+            'That one failure a year is the most allowed',
+            'That supply continues if one component fails',
+            'That one in N customers may lose power',
+            'That a cable is repaired within an hour after a fault',
           ],
-          answer: 'That supply continues when one component fails',
-          why: 'N-1 means the grid can lose any one component, a cable, a transformer, and still supply everyone.',
+          answer: 'That supply continues if one component fails',
+          why: 'N-1 means the grid can lose any one component, a cable or a transformer, and still supply everybody.',
+        },
+        {
+          q: 'An installation has four rectifiers, of which three are needed for the full load. What kind of set-up is that?',
+          options: [
+            'A 3-out-of-4 set-up: one rectifier may fail',
+            'A series system: the four must work together',
+            'A 1-out-of-2 set-up with an extra spare',
+            'A set-up with no redundancy, as three are needed',
+          ],
+          answer: 'A 3-out-of-4 set-up: one rectifier may fail',
+          why: 'With k-out-of-n there are n units and k are needed. With three of four, one may fail, so there is redundancy.',
+        },
+        {
+          q: 'Two pumps take power from the same cabinet and are serviced on the same day by the same technician. Which question exposes the shared causes most sharply?',
+          options: [
+            'How old are the pumps?',
+            'Which single event takes them both out?',
+            'What does an extra pump cost?',
+            'How many hours a year do the pumps run?',
+          ],
+          answer: 'Which single event takes them both out?',
+          why: 'The question about the single event goes straight to shared parts and shared mistakes. Age, price and running hours say nothing about what the units have in common.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put these set-ups in order from least to most available, if every machine is 95% available.',
+          kind: 'order',
+          items: ['Three machines in a row', 'One machine', 'Two machines in parallel, one of which is enough'],
+          why: 'In series the downtime adds up, so three machines together manage about 86%. One machine manages 95%, and in parallel with a standby it reaches 99.75%.',
+        },
+        {
+          q: 'Match each measure to the problem it reduces.',
+          kind: 'match',
+          pairs: [
+            ['Separate supplies and cable routes', 'One event that takes out both units'],
+            ['Maintenance on different days', 'The same mistake on both units'],
+            ['A test with an automatic start', 'A standby that turns out not to start'],
+          ],
+          why: 'Separate supplies remove shared causes, spread maintenance avoids identical mistakes, and a real test shows whether the standby works.',
         },
       ],
       situation: {
@@ -1142,53 +1441,115 @@ export default {
           why: 'Risk per year = chance per year × consequence: A is 0.01 × €2,000,000 = €20,000; B is 0.20 × €50,000 = €10,000. The rare big failure carries twice the risk.',
         },
       ],
-      teach: [
-        'Monetised risk turns criticality into money: the probability of failure per year times the consequence in euros gives a risk in euros per year. It lets you compare a rare, large failure with a frequent, small one, and compare the risk you remove with what the intervention costs.\n\nConsequences include safety, environment and customers, not only repair cost. Putting euros on those needs a value framework, agreed values per consequence, such as a price per customer minute lost. That is where the debate starts.',
-        'The probability side often comes from a health index: a score of an asset’s condition built from its age, inspections, test results and failure history, used to estimate its probability of failure. For a transformer, the oil test for dissolved gases is a typical input.\n\nIn Great Britain the distribution operators use one common method set by the regulator Ofgem, CNAIM (Common Network Asset Indices Methodology), to compute health and monetised risk per asset. The module Grid operations and assets shows the Dutch practice.',
-        'The decision rule: intervene when the risk you remove each year is larger than the yearly cost of the intervention. Spread the price over the life as an equivalent annual cost, like a mortgage payment.\n\nExample: a cable section costs €300,000 to replace and lasts 40 years; at 4% that is 5.05% of the price, about €15,200 a year. The consequence of failure stays the same, but the replacement cuts the risk from €40,000 to €5,000 a year. Removing €35,000 for €15,200 a year: do it.',
-        'Some risks are not traded for money. A safety risk above the company’s tolerance must come down whatever the business case. The UK principle ALARP, as low as reasonably practicable, asks you to keep reducing a risk until the cost is grossly out of proportion to the gain.\n\nRisk in euros and the site’s risk matrix should point the same way. Test them on anchor cases everyone knows; if the model ranks a known bad actor low, the model is wrong.',
-        'Pitfalls: false precision, such as a probability of 0.37% from a health index built on guesses; consequence values nobody signed off; and a model that simply says “replace everything old”.\n\nUse it to rank options and to argue the budget in capex rounds (the module Programmes and governance covers the portfolio side), not as a machine that decides. The sharp question: “Which numbers here are measured, which are estimates, and does the ranking change if the estimates are off by a factor of two?”',
+      parts: [
+        {
+          id: 'money',
+          title: 'Risk in euros',
+          teach: [
+            'Monetised risk turns criticality into money: the probability of failure per year times the consequence in euros gives a risk in euros per year. That lets you compare a rare big failure with a frequent small one, and the risk you remove with what the intervention costs.\n\nConsequences also include safety, environment and customers, not just repair costs. To put euros on those you need a value framework: agreed amounts per consequence, such as a price per lost customer minute. That is where the argument starts.',
+          ],
+          why: [
+            'Probability and consequence are different units, so you can compare them only by putting both into the same currency. Probability times consequence gives, per year, what an asset costs on average in unresolved failures.',
+          ],
+          simpler: [
+            'A fire insurance costs something every year and pays off when probability times damage is high enough. A rare big fire and a frequent small leak land on the same scale this way. You can then compare them with each other and with the premium.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'health',
+          title: 'Probability from condition',
+          teach: [
+            'The probability side often comes from a health index: a score of an asset’s condition built from its age, inspections, test results and failure history, used to estimate its probability of failure. For a transformer the oil test for dissolved gases is a typical source.\n\nIn Great Britain the distribution network operators use one shared method, set by the regulator Ofgem: CNAIM (Common Network Asset Indices Methodology), to work out each asset’s condition and its risk in euros, there in pounds.',
+          ],
+          why: [
+            'An asset that has aged badly or has poor test results fails more often. A score that bundles those signals lets the probability of failure move with the condition, instead of with age alone.',
+          ],
+          simpler: [
+            'At a health check a doctor weighs your age, your blood test and earlier complaints into one risk score. Nobody knows exactly who will fall ill, but the score shows for whom the chance is bigger. A health index does that for machines.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'rule',
+          title: 'The decision rule',
+          teach: [
+            'The decision rule: act if the risk you remove per year is larger than the yearly cost of the intervention. Spread the price over the life as an equivalent annual cost, like a mortgage payment.\n\nExample: replacing a cable section costs €300,000 and lasts 40 years; at 4% a year that comes to about €15,000 a year. The consequence of failure stays the same, but replacement lowers the risk from €40,000 to €5,000 a year. Removing €35,000 for €15,000 a year: do it.',
+          ],
+          why: [
+            'An intervention pays off if it removes more risk per year than it costs per year. That is why you convert the price to an amount per year, so both sit on the same time scale.',
+          ],
+          simpler: [
+            'Roof insulation costs a lot now but saves heating costs every year. To know whether it pays, you convert the purchase into an amount per year and set that beside the yearly saving. That way you compare like with like.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'limits',
+          title: 'Limits and traps',
+          teach: [
+            'Some risks you do not trade for money. A safety risk above the company’s tolerance must come down whatever the business case. The British principle ALARP, as low as reasonably practicable, asks you to keep lowering a risk until the cost is grossly disproportionate to the gain.\n\nRisk in euros and the site’s risk matrix should point the same way. Test them on anchor cases everyone knows; if the model ranks a known bad actor low, the model is wrong.',
+            'Traps: false precision, such as a probability of 0.37% from a health index full of guesswork; consequence amounts nobody signed for; and a model that simply says “replace everything that is old”.\n\nUse it to rank options and to argue for budget in capex rounds, the decisions on big investments, not as a machine that decides. The sharp question: “Which numbers here are measured, which are estimated, and does the ranking change if the estimates are out by a factor of two?”',
+          ],
+          why: [
+            'A sum of money cannot weigh everything: a safety risk above the limit must come down even if the sum says otherwise. ALARP puts the bar at what is reasonably practicable, not at zero risk.',
+            'A model calculates only as well as its input. Estimated numbers that look precise create false certainty, so say which numbers are measured and what happens if they are twice too high or too low.',
+          ],
+          simpler: [
+            'A hard-hat rule on a building site does not depend on a calculation of whether the chance of a fall justifies the cost of the helmet. Some risks always come first, and a calculation must not wipe out that limit.',
+            'A wine taster who claims the vintage to the day sounds more certain than the taste can support. A health index does the same when it quotes a probability to a hundredth of a percent while its input is mostly estimated.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Two cable sections',
+          example: {
+            kind: 'faded',
+            text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, expected about 1.2 failures a year, each €25,000 (€15,000 repair plus €10,000 for lost customer minutes at the agreed value). Section Y: similar age, about 0.2 failures a year, €60,000 per failure because a hospital hangs off it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut failures by about 90%. Converted to annual costs that is about €25,000 for X and €22,500 for Y.',
+            ask: 'Which section goes first on risk in euros, and what do you check before signing?',
+            reveal: 'The risk now is about €30,000 a year for X and €12,000 for Y. Replacing X removes about €27,000 a year, for annual costs of about €25,000: it nearly pays for itself. For Y it is about €10,800 against €22,500: it does not pay. X first.\n\nCheck: are the failures of X in joints, which are much cheaper to replace? Is the automatic switchover of Y really tested, or is it a hidden failure? And does X still come first if the value per customer minute halves?',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, about 1.2 faults a year expected, each costing €25,000 (€15,000 repair plus €10,000 for customer minutes lost at the agreed value). Section Y: similar age, about 0.2 faults a year, €60,000 per fault because a hospital hangs on it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut faults by about 90%. At 4% over 40 years, the equivalent annual cost is 5.05% of the price.',
-        ask: 'Which section goes first on risk in euros, and what would you check before signing?',
-        reveal: 'Risk now: X 1.2 × €25,000 = €30,000 a year; Y 0.2 × €60,000 = €12,000 a year. Removed: X about €27,000, Y about €10,800. Yearly cost: X 500,000 × 0.0505 ≈ €25,300; Y 450,000 × 0.0505 ≈ €22,700. X roughly pays for itself; Y does not. X first.\n\nCheck: are X’s faults in joints, which could be replaced far more cheaply? Is Y’s automatic switch-over actually tested, or a hidden failure? And does X stay first if the customer-minute value halves?',
-      },
       said: 'What engineers say: “Don’t show me the health index colour. Show me the euros per year it removes, and which number in there is a guess.”',
       recall: [
         {
-          q: 'A transformer has a 0.5% chance a year of a major failure, with a consequence valued at €4 million. What is its monetised risk, in € per year?',
-          number: 20000,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Turn the yearly chance into a fraction and multiply it by the consequence in euros.',
-          why: '0.005 × €4,000,000 = €20,000 a year.',
-        },
-        {
-          q: 'An intervention on a cable section is considered. By the decision rule of monetised risk, which two numbers are compared?',
+          q: 'Which two numbers do you multiply for the risk in euros per year of an asset?',
           options: [
-            'The risk before the intervention against the price of the intervention',
-            'The risk removed each year against the yearly cost of the intervention',
-            'The risk that remains afterwards against the repair cost of one failure',
-            'The consequence of one failure against the equivalent annual cost',
+            'The probability of failure per year and the consequence of a failure in euros',
+            'The age of the asset and the price of a new one',
+            'The number of failures and the cost of the intervention',
+            'The annual cost of the intervention and the life',
           ],
-          answer: 'The risk removed each year against the yearly cost of the intervention',
-          why: 'Intervene when the risk removed each year is larger than the yearly cost of the intervention, with the price spread over the life as an equivalent annual cost.',
+          answer: 'The probability of failure per year and the consequence of a failure in euros',
+          why: 'Risk in euros per year is the probability of failure per year times the consequence in euros. That makes a rare big failure comparable with a frequent small one.',
         },
         {
-          q: 'A safety risk on a plant is higher than the company wants. What does the ALARP principle ask the company to do?',
+          q: 'An intervention on a cable section is being considered. Which two numbers do you compare under the decision rule of risk in euros?',
           options: [
-            'Accept a risk that stays below €1 million a year in value',
-            'Reduce a risk to zero, whatever it costs',
-            'Leave safety risks to the normal business case like any other',
-            'Reduce a risk until the cost is grossly out of proportion to the gain',
+            'The risk before the intervention with the price of the intervention',
+            'The risk removed per year with the annual cost of the intervention',
+            'The remaining risk with the repair cost of one failure',
+            'The consequence of one failure with the equivalent annual cost',
           ],
-          answer: 'Reduce a risk until the cost is grossly out of proportion to the gain',
-          why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at a plain business case.',
+          answer: 'The risk removed per year with the annual cost of the intervention',
+          why: 'Act if the risk removed per year is larger than the annual cost of the intervention, with the price spread over the life as an equivalent annual cost.',
         },
         {
-          q: 'A transformer gets a health index from oil tests and age. In the risk model, what does that score mainly feed?',
+          q: 'A safety risk on an installation is higher than the company wants. What does the ALARP principle ask the company to do?',
+          options: [
+            'Accept a risk that stays below €1 million a year',
+            'Bring the risk down to zero, whatever it costs',
+            'Leave safety risks to the ordinary business case',
+            'Lower the risk until the cost is grossly disproportionate to the gain',
+          ],
+          answer: 'Lower the risk until the cost is grossly disproportionate to the gain',
+          why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at an ordinary business case.',
+        },
+        {
+          q: 'A transformer gets a health index based on oil tests and age. What does that score mainly feed in the risk model?',
           options: [
             'The consequence in euros of a failure',
             'The number of customers on the asset',
@@ -1196,7 +1557,42 @@ export default {
             'The cost of the intervention',
           ],
           answer: 'The probability that the asset fails',
-          why: 'The health index scores condition, which drives the probability of failure; the consequence comes from what the asset supplies and where.',
+          why: 'The health index scores the condition, and that drives the probability of failure; the consequence comes from what the asset feeds and where.',
+        },
+        {
+          q: 'Put the steps of a decision on risk in euros in the right order.',
+          kind: 'order',
+          items: [
+            'Estimate the risk per year before the intervention',
+            'Estimate the risk per year after the intervention',
+            'Convert the price to an annual cost',
+            'Compare the risk removed with the annual cost',
+          ],
+          why: 'First you know how much risk there is now and how much stays, then you convert the price to an amount per year, and only then you compare what you remove with what it costs.',
+        },
+        {
+          q: 'An analyst reports a risk of €18,437 a year, derived from a health index full of estimates. What is the most honest way to put that?',
+          options: [
+            'The risk is €18,437 a year, to the euro',
+            'It is certainly more than €18,000 a year',
+            'About €18,000, an estimate; test the ranking against a factor-two error',
+            'The risk cannot be expressed in euros',
+          ],
+          answer: 'About €18,000, an estimate; test the ranking against a factor-two error',
+          why: 'A figure to the euro suggests precision the input does not have. Call it an estimate and test whether the order changes if the estimates are out by a factor of two.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'A condition score used to estimate the probability of failure'],
+            ['Value framework', 'Agreed euro amounts per consequence, such as a customer minute'],
+            ['ALARP', 'Lower the risk until the cost is grossly disproportionate to the gain'],
+            ['Consequence of failure', 'What a failure does to safety, environment, customers and money'],
+          ],
+          why: 'Each term is part of the sum: the score for the probability, the amounts for the consequence, and ALARP as the limit for safety risks.',
         },
       ],
       situation: {
