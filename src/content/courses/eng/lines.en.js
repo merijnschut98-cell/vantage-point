@@ -807,37 +807,162 @@ export default {
           why: 'Each turning joint is an axis; six axes let the arm reach a point from almost any angle.',
         },
       ],
+      parts: [
+        {
+        id: 'axes',
+        title: 'Axes and controller',
+        teach: [
+          'An industrial robot is an arm on a fixed base, bolted to the floor. Its joints each turn, driven by an electric servo motor (a motor that moves to an exact position and holds it), and each joint is called an axis. Most robots on a line have six: the base turns, the shoulder and elbow lift, and three wrist axes turn and tilt the hand.\n\nNext to it stands the controller: a cabinet with the computer and the drives that move the arm.',
+        ],
+        why: [
+          'Each joint turns by its own motor, and the angles of all joints together decide where the hand ends up. More joints mean the hand can approach a point from more directions.',
+        ],
+        simpler: [
+          'Think of an adjustable desk lamp. Its joints at the base, the middle and the head turn independently, and together they let the light reach over the whole desk at any angle. The robot arm works like that lamp, with motors in the joints instead of springs.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'tool',
+        title: 'The tool makes the job',
+        teach: [
+          'The robot does nothing useful until a tool is mounted on its wrist. For handling that is a gripper: two or three fingers that close on the part, usually driven by compressed air, or suction cups that hold a flat part by vacuum. For welding it is a welding torch; for gluing, a glue nozzle.\n\nThe same robot can load a machine today and weld tomorrow: the tool makes the job.',
+        ],
+        why: [
+          'The arm only positions a point in space; what happens there depends on what is mounted on the wrist. Swapping the tool changes the job without changing the arm.',
+        ],
+        simpler: [
+          'Think of a power drill with a case of bits. The drill itself only spins, and the bit decides whether you drill, screw or sand. A robot wrist works like that: the arm moves, and the mounted tool does the real work.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'tcp',
+        title: 'The tool centre point',
+        teach: [
+          'A robot program is a list of positions of one point: the tool centre point, or TCP, the working tip of the tool. For a gripper that is the point between the fingers; for a welding torch, the tip of the wire.\n\nIf the tool gets bent in a collision, the real tip moves and every position is off by the same amount. That is why a setter checks the TCP after a crash.',
+        ],
+        why: [
+          'The program stores where the tip should be, not where the tool is mounted. If the tool bends, the tip sits somewhere else while the stored positions stay the same, so everything shifts alike.',
+        ],
+        simpler: [
+          'Think of writing with a pen whose tip got bent. Your hand follows the same lines, but the ink lands a little beside where you meant. Every letter is off in the same direction, until you correct for the new tip.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'pendant',
+        title: 'The teach pendant',
+        teach: [
+          'Positions are taught with the teach pendant: a heavy tablet on a cable with keys or a joystick, an emergency stop and an enabling switch on the back. The robot only moves while that switch is held in its middle position; let go or squeeze hard, and it stops.\n\nIn the usual manual mode, at reduced speed, the tool moves at most 250 mm per second. In automatic mode, with nobody inside the cell, the robot runs at full speed.',
+        ],
+        why: [
+          'The enabling switch needs a held, middle grip, so a person who lets go or panics stops the robot automatically. Reduced speed in manual mode gives a person next to the arm time to react.',
+        ],
+        simpler: [
+          'Think of a hedge trimmer with a safety trigger. It cuts only while the trigger is held at the right spot, and letting go stops the blades. The pendant switch gives the same protection to the setter standing next to the robot.',
+        ],
+        ask: ['r2', 'r0', 'c1'],
+      },
+        {
+        id: 'teach',
+        title: 'Teaching a new place',
+        example: {
+          kind: 'worked',
+          text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standard ISO 10218-1.\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
+        },
+        ask: ['r5', 'c0'],
+      },
+      ],
       said: 'What setters say: “Grab the pendant and touch up point 20, the TCP is a few millimetres off since the crash.” Touching up means correcting a taught position.',
       recall: [
         {
-          q: 'In manual mode the tool moves at most 250 mm per second. How many seconds does a move of 2 metres take at least?',
-          number: 8,
-          tolerance: 0.2,
-          unit: 's',
-          why: '2 metres = 2,000 mm; 2,000 / 250 = 8 seconds.',
+          q: 'Manual mode of the robot is slow and limited. What is the reason?',
+          options: [
+            'The motors deliver less power in manual mode',
+            'The program is longer and slower in manual mode',
+            'A setter stands close to the robot, so the movement stays slow',
+            'Manual mode saves energy in the cell',
+          ],
+          answer: 'A setter stands close to the robot, so the movement stays slow',
+          why: 'In manual mode a person stands next to the robot; a low speed gives time to react.',
         },
         {
           q: 'What is the tool centre point (TCP)?',
           options: [
             'The working tip of the tool, the point the program positions',
-            'The middle of the robot base',
-            'The controller cabinet',
-            'The emergency stop on the pendant',
+            'The middle of the robot base where the arm is bolted down',
+            'The controller cabinet next to the cell',
+            'The emergency stop on the pendant cable',
           ],
           answer: 'The working tip of the tool, the point the program positions',
           why: 'Every taught position is a position of the TCP.',
         },
         {
           q: 'A setter lets go of the enabling switch on the teach pendant. What does the robot do?',
-          options: ['It keeps moving slowly', 'It stops', 'It returns to its start position', 'It switches to automatic mode'],
-          answer: 'It stops',
+          options: [
+            'It keeps moving at the speed set on the pendant',
+            'It stops moving right away',
+            'It returns to its start position',
+            'It switches to automatic mode',
+          ],
+          answer: 'It stops moving right away',
           why: 'The robot only moves while the enabling switch is held in its middle position.',
         },
         {
           q: 'The same robot model welds in one cell and loads a machine in another. What makes the difference?',
-          options: ['The number of axes', 'The tool on the wrist', 'The colour of the fence', 'The controller cabinet'],
+          options: ['The number of axes', 'The tool on the wrist', 'The number of robots in the cell', 'The controller cabinet'],
           answer: 'The tool on the wrist',
           why: 'The tool, a gripper or a welding torch, decides the job.',
+        },
+        {
+          q: 'Where do the computer and the drives that move the arm sit?',
+          options: [
+            'In the gripper on the wrist',
+            'In the teach pendant on its cable',
+            'In the fence around the cell',
+            'In the controller cabinet next to the arm',
+          ],
+          answer: 'In the controller cabinet next to the arm',
+          why: 'The controller cabinet holds the computer and the drives that run the motors.',
+        },
+        {
+          q: 'A robot crashes and the tool gets bent. Every taught position is now a little off. What does the setter check?',
+          options: [
+            'The emergency stop on the pendant, which cuts power',
+            'The position of the robot base on the cell floor',
+            'The TCP, which moved along with the bent tool',
+            'The servo motor of the axis in the robot base',
+          ],
+          answer: 'The TCP, which moved along with the bent tool',
+          why: 'The working tip now sits somewhere else; every taught position is a position of the TCP, so everything shifts alike.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Axis', 'A turning joint of the robot'],
+            ['Gripper', 'The hand on the wrist that holds the product'],
+            ['TCP', 'The working tip of the tool'],
+            ['Teach pendant', 'The handheld tablet on a cable used to teach positions'],
+          ],
+          why: 'An axis is a joint, the gripper the hand on the wrist, the TCP the point the program refers to, and the pendant the device for teaching positions.',
+        },
+        {
+          q: 'Which statements about the teach pendant are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Squeezing the switch hard makes the robot move faster',
+            'In the middle position of the switch the robot moves, outside it the robot stops',
+            'The pendant works without a cable and has no emergency stop',
+            'In manual mode the tool moves at reduced speed',
+            'Letting go of the switch lets the robot finish its move first',
+          ],
+          answers: ['In the middle position of the switch the robot moves, outside it the robot stops', 'In manual mode the tool moves at reduced speed'],
+          why: 'The enabling switch has three positions: only the middle gives movement. Letting go or squeezing hard stops the robot, and manual mode is slow.',
         },
       ],
       situation: {
@@ -873,16 +998,6 @@ export default {
           def: 'A three-position switch on the pendant; the robot only moves while it is held in the middle.',
         },
       ],
-      teach: [
-        'An industrial robot is an arm on a fixed base, bolted to the floor. Its joints each turn, driven by an electric servo motor (a motor that moves to an exact position and holds it), and each joint is called an axis. Most robots on a line have six: the base turns, the shoulder and elbow lift, and three wrist axes turn and tilt the hand.\n\nNext to it stands the controller: a cabinet with the computer and the drives that move the arm.',
-        'The robot does nothing useful until a tool is mounted on its wrist. For handling that is a gripper: two or three fingers that close on the part, usually driven by compressed air, or suction cups that hold a flat part by vacuum. For welding it is a welding torch; for gluing, a glue nozzle.\n\nThe same robot can load a machine today and weld tomorrow: the tool makes the job.',
-        'A robot program is a list of positions of one point: the tool centre point, or TCP, the working tip of the tool. For a gripper that is the point between the fingers; for a welding torch, the tip of the wire.\n\nIf the tool gets bent in a collision, the real tip moves and every position is off by the same amount. That is why a setter checks the TCP after a crash.',
-        'Positions are taught with the teach pendant: a heavy tablet on a cable with keys or a joystick, an emergency stop and an enabling switch on the back. The robot only moves while that switch is held in its middle position; let go or squeeze hard, and it stops.\n\nIn the usual manual mode, at reduced speed, the tool moves at most 250 mm per second. In automatic mode, with nobody inside the cell, the robot runs at full speed.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standard ISO 10218-1.\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
-      },
     },
     {
       id: 'eng.lines.robots',
@@ -893,23 +1008,98 @@ export default {
       pre: [
         {
           q: 'A robot is rated for 10 kg payload (the weight it may carry at its wrist). Its gripper, the hand that holds the part, weighs 4 kg. What is the heaviest part it can handle at full speed?',
-          options: ['At most 6 kg, and less if the weight sits off-centre', '10 kg', '14 kg', 'Any weight, at lower speed'],
+          options: [
+            'At most 6 kg, and less if the weight sits off-centre',
+            '10 kg, the full rating of the robot',
+            '14 kg, because the gripper does not count',
+            'Heavier parts, at a lower speed',
+          ],
           answer: 'At most 6 kg, and less if the weight sits off-centre',
           why: 'Payload includes the gripper; a load whose weight sits further from the wrist lowers what the robot can carry.',
         },
       ],
+      parts: [
+        {
+        id: 'types',
+        title: 'Robot types',
+        teach: [
+          'An articulated robot has six axes: six joints that each turn, like a human arm with shoulder, elbow and wrist. It reaches almost any point at any angle within its range, typically 0.7 to 3 metres, and carries from a few kilos to over a tonne.\n\nTypical jobs: welding, palletising (stacking boxes on a pallet) and machine tending, which means loading and unloading a machine.',
+          'A SCARA robot has four axes and moves very fast in a horizontal plane, like an arm swinging over a table, with one up-and-down motion at the end: picking and placing or screwing small parts. A delta robot hangs above a conveyor on three thin arms and picks light products, such as biscuits, very fast.\n\nA cobot, a collaborative robot, is built to work next to people: it limits force and speed and stops on contact. Most carry 3 to 20 kg, a few about 30 kg.',
+        ],
+        why: [
+          'More turning joints give more ways to reach a point, so an articulated arm suits varied jobs such as welding and stacking. Reach and load rating show how big a job it can handle.',
+          'Each robot type trades freedom of movement for speed: fewer axes in a fixed plane move faster. A cobot gives up speed and force to be safe near people.',
+        ],
+        simpler: [
+          'Think of a harbour crane that swivels, lifts and extends its boom. A container can be placed almost anywhere within its reach, from nearly any side. An articulated robot arm does the same in a smaller space and with lighter loads.',
+          'Think of the arm of a record player. It swings over the record in a flat plane and only dips down at the end, which is quick and precise but cannot reach round corners. A SCARA robot moves like that arm.',
+        ],
+        film: true,
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'payload',
+        title: 'Payload',
+        teach: [
+          'Payload is everything hanging on the flange, the round mounting plate at the end of the wrist: the gripper, also called end-of-arm tooling, plus the part. The rating assumes the weight sits close to the flange. The payload diagram in the datasheet (the maker’s technical spec sheet) shows how the allowed weight drops as the load sits further out.\n\nA 4 kg gripper on a 10 kg robot leaves at most 6 kg for the part, and less if the part hangs off-centre.',
+        ],
+        why: [
+          'The rating assumes the load sits close to the flange. The further out the weight sits, the more it pulls at the arm, so the allowed weight drops.',
+        ],
+        simpler: [
+          'Think of holding a fishing rod. A small fish near your hand is easy to lift, but the same fish at the far end of a long line pulls much harder on your wrist. A robot load works the same: the further out, the less it can carry.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'cycle',
+        title: 'The real cycle',
+        teach: [
+          'Datasheet speeds are peak values. A real cycle adds speeding up and slowing down, a slow last approach to place accurately, typically 0.2 to 0.5 seconds each time the gripper opens or closes, and waiting for the machine or conveyor.\n\nOn the floor you hear it: a fast swoosh, a pause while it places, the click of the gripper. When engineers say the robot is “waiting on the door”, the machine, not the robot, sets the pace.',
+        ],
+        why: [
+          'The datasheet gives the pure motion time at peak speed. Real cycles add everything around it: accelerating, careful placing, gripper actions and waiting, so the total is clearly longer.',
+        ],
+        simpler: [
+          'Think of a sprinter with an impressive top speed. A race also includes the crouch at the start, the push off and the slowing down after the line, so the time on the clock is longer than top speed suggests.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'guard',
+        title: 'Guarding and cobots',
+        teach: [
+          'Industrial robots work behind guarding: fences with interlocked doors (opening one stops the robot), light curtains (beams that stop it when broken) or area scanners (a laser that slows or stops it when someone walks into a zone). Every cell needs a risk assessment, a written check of how it could hurt someone, and CE marking: the European declaration that it meets the safety rules.\n\n“Collaborative” describes the application, not the robot: a cobot holding a knife is not safe. Standards: ISO 10218-1 (robots) and -2 (cells).',
+        ],
+        why: [
+          'A robot can hurt someone before they notice it moving, so a guard must stop it or keep people away. A risk assessment is the written check that the chosen guard fits the actual job.',
+        ],
+        simpler: [
+          'Think of a zoo enclosure with a gate for the keeper. Whether it is safe depends on the animal, the fence and the way the keeper enters, not just on how tame the animal is. A robot cell is judged the same way, as a whole.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A team wants a robot to take 6 kg castings (metal parts made by pouring liquid metal into a mould) out of a machine. The integrator, the company that would build the whole cell, proposes a 10 kg robot.\n\nThe gripper with fingers and sensors weighs 4 kg, and because of the casting’s shape its weight sits 150 mm from the flange. The target cycle is 12 seconds; the datasheet says the motion takes 4 seconds.\n\nCheck the weight first. Gripper plus part is 10 kg: 100% of the rating, with the load off-centre, so the robot will have to slow down or be overloaded. Ask for the payload diagram, and consider a 20 kg class robot or a lighter gripper.\n\nThen build the real cycle: 4 seconds of motion plus two gripper actions, the approach, slow placing and waiting for the machine door, often 7 to 9 seconds in all. Check that against the 12 seconds, and against the machine cycle the robot really has to keep up with.',
+        },
+        ask: ['r2'],
+      },
+      ],
       said: 'What engineers say: “The robot can do it on paper, but with that gripper you’re at the edge of the payload curve.” The payload curve shows how much weight is allowed at each distance from the wrist.',
       recall: [
         {
-          q: 'A part weighs 7 kg and the gripper 5 kg. The team wants to use at most 80% of the robot’s rated payload. What payload rating is needed, in kg?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'kg',
-          why: '7 + 5 = 12 kg on the flange; 12 / 0.8 = 15 kg.',
+          q: 'A part weighs 7 kg and the gripper 5 kg. The team wants to stay well below the robot’s rated payload. Which rating fits?',
+          options: [
+            'A rating clearly above 12 kg, so some margin remains',
+            'A rating of 7 kg, since the part is what counts',
+            'A rating of 5 kg, since the gripper is what counts',
+            'A rating of 12 kg, right at the edge',
+          ],
+          answer: 'A rating clearly above 12 kg, so some margin remains',
+          why: 'The payload covers everything on the flange: gripper plus part, here 12 kg. The rating should be clearly above that.',
         },
         {
           q: 'Which robot type fits fast picking and placing of small parts in a horizontal plane?',
-          options: ['A 6-axis heavy-duty robot', 'An overhead crane', 'A cobot on a mobile cart', 'A SCARA robot'],
+          options: ['A 6-axis heavy-duty robot', 'A gantry robot hanging over the cell', 'A cobot on a mobile cart', 'A SCARA robot'],
           answer: 'A SCARA robot',
           why: 'A SCARA robot has four axes and is very fast in the horizontal plane.',
         },
@@ -930,10 +1120,40 @@ export default {
             'Robots slow down with age',
             'Gripper actions, accurate placing and waiting add time',
             'The datasheet uses a heavier part',
-            'Robots only run at half speed',
+            'Robots run at half speed',
           ],
           answer: 'Gripper actions, accurate placing and waiting add time',
           why: 'Motion is only part of the cycle; gripper actions, slow placing and waiting fill the rest.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each robot type to its feature.',
+          kind: 'match',
+          pairs: [
+            ['Six-axis robot', 'Reaches almost any point from any angle'],
+            ['SCARA robot', 'Very fast in a horizontal plane'],
+            ['Delta robot', 'Hangs above a belt and picks light products'],
+            ['Cobot', 'Built to work next to people, with limits on force and speed'],
+          ],
+          why: 'The six-axis arm is versatile, the SCARA is quick in the plane, the delta is light and fast above a belt, and the cobot limits itself for the safety of people.',
+        },
+        {
+          q: 'Which statements about payload are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The gripper does not count, just the part',
+            'Gripper and part hang together on the flange',
+            'A part hanging off-centre lowers what the robot can carry',
+            'The payload diagram in the datasheet shows the allowed weight per distance',
+            'A heavy gripper leaves more room for the part',
+          ],
+          answers: [
+            'Gripper and part hang together on the flange',
+            'A part hanging off-centre lowers what the robot can carry',
+            'The payload diagram in the datasheet shows the allowed weight per distance',
+          ],
+          why: 'Everything on the flange counts and weight further out lowers the capacity. The diagram shows that per distance; a heavy gripper leaves less room, not more.',
         },
       ],
       situation: {
@@ -973,17 +1193,6 @@ export default {
           def: 'A laser sensor that slows or stops the robot when someone enters a zone on the floor.',
         },
       ],
-      teach: [
-        'An articulated robot has six axes: six joints that each turn, like a human arm with shoulder, elbow and wrist. It reaches almost any point at any angle within its range, typically 0.7 to 3 metres, and carries from a few kilos to over a tonne.\n\nTypical jobs: welding, palletising (stacking boxes on a pallet) and machine tending, which means loading and unloading a machine.',
-        'A SCARA robot has four axes and moves very fast in a horizontal plane, like an arm swinging over a table, with one up-and-down motion at the end: picking and placing or screwing small parts. A delta robot hangs above a conveyor on three thin arms and picks light products, such as biscuits, very fast.\n\nA cobot, a collaborative robot, is built to work next to people: it limits force and speed and stops on contact. Most carry 3 to 20 kg, a few about 30 kg.',
-        'Payload is everything hanging on the flange, the round mounting plate at the end of the wrist: the gripper, also called end-of-arm tooling, plus the part. The rating assumes the weight sits close to the flange. The payload diagram in the datasheet (the maker’s technical spec sheet) shows how the allowed weight drops as the load sits further out.\n\nA 4 kg gripper on a 10 kg robot leaves at most 6 kg for the part, and less if the part hangs off-centre.',
-        'Datasheet speeds are peak values. A real cycle adds speeding up and slowing down, a slow last approach to place accurately, typically 0.2 to 0.5 seconds each time the gripper opens or closes, and waiting for the machine or conveyor.\n\nOn the floor you hear it: a fast swoosh, a pause while it places, the click of the gripper. When engineers say the robot is “waiting on the door”, the machine, not the robot, sets the pace.',
-        'Industrial robots work behind guarding: fences with interlocked doors (opening one stops the robot), light curtains (beams that stop it when broken) or area scanners (a laser that slows or stops it when someone walks into a zone). Every cell needs a risk assessment, a written check of how it could hurt someone, and CE marking: the European declaration that it meets the safety rules.\n\n“Collaborative” describes the application, not the robot: a cobot holding a knife is not safe. Standards: ISO 10218-1 (robots) and -2 (cells).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A team wants a robot to take 6 kg castings (metal parts made by pouring liquid metal into a mould) out of a machine. The integrator, the company that would build the whole cell, proposes a 10 kg robot.\n\nThe gripper with fingers and sensors weighs 4 kg, and because of the casting’s shape its weight sits 150 mm from the flange. The target cycle is 12 seconds; the datasheet says the motion takes 4 seconds.\n\nCheck the weight first. Gripper plus part is 10 kg: 100% of the rating, with the load off-centre, so the robot will have to slow down or be overloaded. Ask for the payload diagram, and consider a 20 kg class robot or a lighter gripper.\n\nThen build the real cycle: 4 seconds of motion plus two gripper actions, the approach, slow placing and waiting for the machine door, often 7 to 9 seconds in all. Check that against the 12 seconds, and against the machine cycle the robot really has to keep up with.',
-      },
     },
     {
       id: 'eng.lines.robotcell',
@@ -997,45 +1206,153 @@ export default {
           options: [
             'The robot needs time to stop, and the hand keeps moving meanwhile',
             'Light curtains do not work close to metal',
-            'The fence would have to be higher',
+            'The fence would have to be higher around the robot',
             'Light curtains are not allowed near robots',
           ],
           answer: 'The robot needs time to stop, and the hand keeps moving meanwhile',
           why: 'The distance must be large enough that the robot stands still before the hand arrives.',
         },
       ],
+      parts: [
+        {
+        id: 'cycle',
+        title: 'Design around the cycle',
+        teach: [
+          'A cell is designed around its cycle. List every move: pick, travel, place, gripper open and close, waiting for the machine door. Usually the machine, not the robot, sets the pace, so the question is how long the machine stands idle while the robot swaps parts.\n\nA double gripper, two grippers on one wrist, takes the finished part out and puts the new one in during a single visit. That can cut the machine’s idle time sharply.',
+        ],
+        why: [
+          'Every move and wait adds to the cycle, and the slowest part sets the pace. In many cells that is the machine, so time saved on the robot adds little unless the machine’s idle time shrinks.',
+        ],
+        simpler: [
+          'Think of a pit stop in motor racing. The race stays on hold until the wheels are changed, so a crew that works in parallel saves far more than a driver who accelerates a bit faster afterwards.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'swap',
+        title: 'Swapping at the machine',
+        example: {
+          kind: 'faded',
+          text: 'A robot loads and unloads a lathe whose cycle is 40 seconds. With a single gripper the robot opens the door, takes the finished part out, puts it on the outfeed, picks a raw part and loads it. The lathe stands idle for 20 seconds each time: 60 seconds in all, so the cell makes 3,600 / 60 = 60 parts per hour.\n\nWith a double gripper the robot arrives holding a raw part, swaps in one visit, and the lathe stands idle for 8 seconds.',
+          ask: 'What is the new cycle, and the output per hour?',
+          reveal: '40 + 8 = 48 seconds per part, so 3,600 / 48 = 75 parts per hour: 25% more from the same lathe.\n\nThe robot now does the outfeed and the next pick while the lathe cuts, so check that those moves fit in the 40 seconds. Then check the payload: two grippers plus a part on the flange weigh more than one gripper.',
+        },
+        ask: ['r1'],
+      },
+        {
+        id: 'feeding',
+        title: 'Feeding and gripper',
+        teach: [
+          'Part feeding is often harder than the robot. The robot must find each part in a known position: in trays or drawers, on a conveyor with a stop, or from a vibratory bowl feeder that shakes small parts into one orientation. Loose parts in a box need a camera, which costs time and money.\n\nThe gripper is designed per part: finger shape, grip force, a sensor that confirms the part is held. Ask how many finger sets the range needs.',
+        ],
+        why: [
+          'A robot cannot see where a part lies unless something presents it in a known place. Trays, stops and feeders do that cheaply, whereas a camera adds cost and time.',
+        ],
+        simpler: [
+          'Think of a coin counting machine. Loose coins drop in as a heap, but the machine shakes them onto a track where they roll out neatly in line. After that, counting is easy. A bowl feeder prepares parts for a robot in the same way.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'distance',
+        title: 'Safety distance',
+        teach: [
+          'Guarding needs a safety distance: a hand reaching through a light curtain keeps moving while the robot brakes. ISO 13855 gives the minimum: S = K × T + C.\n\nT is the total stopping time in seconds, from beam broken to robot standing still, measured. K is the approach speed of a hand: 2,000 mm per second. C adds a margin for fingers reaching through: 8 × (d − 14) mm, with d the resolution, the smallest object the curtain always sees (this C holds up to 40 mm).',
+          'If S comes out above 500 mm, calculate again with K = 1,600 mm per second, but never below 500 mm. A 14 mm curtain has C = 0; a 30 mm curtain adds 128 mm.\n\nThe stopping time grows with speed and payload, so measure it on the real robot with its real gripper. Robot controllers also offer safety-rated zones, limits on where the arm may go that are checked by certified safety software, which allows a smaller cell.',
+        ],
+        why: [
+          'A hand keeps moving while the robot brakes, so the guard must sit far enough away for the robot to stand still first. A longer stopping time and a coarser curtain push that distance up.',
+          'The calculation has a floor, so a short stopping time cannot shrink the cell without limit. Safety-rated zones restrict the arm in software, which lets a cell be smaller where distance is the problem.',
+        ],
+        simpler: [
+          'Think of a sled that slides on after you stop pushing. It cannot stop instantly, so anything on its path needs enough room, and a heavier or faster sled needs more. The same logic sets how far a light curtain hangs from the danger.',
+          'Think of cones marking road works. A minimum gap to the traffic stays in place however slowly it moves. Where space is short, a barrier that blocks part of the lane lets the cones stand closer, much like a software limit on the arm.',
+        ],
+        ask: ['r0', 'r2', 'c1'],
+      },
+      ],
       said: 'What engineers say: “The robot is waiting on the door, so a faster robot buys you nothing. Put a double gripper on it.” A double gripper swaps the parts in one visit.',
       recall: [
         {
-          q: 'A light curtain has a resolution of 30 mm and the total stopping time is 0.15 s. What safety distance S does ISO 13855 give, in mm? Use K = 2,000 mm/s.',
-          number: 428,
-          tolerance: 2,
-          unit: 'mm',
-          why: 'C = 8 × (30 − 14) = 128 mm; S = 2,000 × 0.15 + 128 = 300 + 128 = 428 mm, below 500, so K = 2,000 stands.',
+          q: 'A 30 mm light curtain and a stopping time of 0.15 s give a safety distance S of 428 mm. A finer curtain sees smaller objects. What does that mean for C, the allowance for reaching fingers?',
+          options: [
+            'C stays the same, because T decides the distance',
+            'C gets larger, because more beams are needed for smaller objects',
+            'C gets smaller and drops out for fine curtains',
+            'C is replaced by the stopping time T',
+          ],
+          answer: 'C gets smaller and drops out for fine curtains',
+          why: 'C = 8 × (d − 14): the finer the curtain, the smaller C, and at 14 mm or finer C is zero.',
         },
         {
-          q: 'A machine cycle is 50 seconds, and the machine stands idle for 10 seconds per cycle while the robot swaps parts. How many parts per hour does the cell make?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'parts',
-          why: '50 + 10 = 60 seconds per part; 3,600 / 60 = 60 parts per hour.',
+          q: 'What belongs in the cycle breakdown of a robot cell, when you design the cell around its cycle?',
+          options: [
+            'The travel time of the arm between points, from the datasheet',
+            'Every move, gripper action and the wait for the machine',
+            'The purchase price of the robot and the gripper',
+            'The number of axes and the colour of the robot',
+          ],
+          answer: 'Every move, gripper action and the wait for the machine',
+          why: 'Writing out the full cycle shows that waiting for the machine is often the biggest part.',
         },
         {
           q: 'Why should the stopping time T be measured on the real cell?',
           options: [
-            'It grows with the robot’s speed and payload, including the gripper',
-            'Datasheet values are always 50% too short',
-            'The standard forbids datasheet values',
-            'Light curtains slow down with age',
+            'It grows with speed and payload, also with the gripper included',
+            'Datasheet values often come out too short for robots',
+            'The standard sets a fixed stopping time for light curtains',
+            'Light curtains get slower at stopping with age',
           ],
-          answer: 'It grows with the robot’s speed and payload, including the gripper',
+          answer: 'It grows with speed and payload, also with the gripper included',
           why: 'A heavier, faster arm needs longer to brake, so the real set-up decides T.',
         },
         {
           q: 'Small parts arrive loose in a box. What is the usual way to present them to a robot without a camera?',
-          options: ['A vibratory bowl feeder that orients them', 'A faster robot', 'A heavier gripper', 'A light curtain'],
+          options: ['A faster robot', 'A heavier gripper', 'A light curtain in front of them', 'A vibratory bowl feeder that orients them'],
           answer: 'A vibratory bowl feeder that orients them',
           why: 'The bowl feeder shakes the parts into one orientation, so the robot finds each in a known position.',
+        },
+        {
+          q: 'The robot waits at the machine door every cycle. Why does a faster robot hardly raise the output?',
+          options: [
+            'The robot makes more mistakes at higher speed',
+            'The machine sets the pace, so the wait stays',
+            'The gripper gets heavier at higher speed',
+            'The light curtain would have to hang closer',
+          ],
+          answer: 'The machine sets the pace, so the wait stays',
+          why: 'When the machine sets the pace, a faster arm only shortens the motion, not the machine’s stand-still.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Double gripper', 'Two grippers on a wrist that swap in a visit'],
+            ['Bowl feeder', 'Shakes small parts into an orientation'],
+            ['Light curtain', 'A row of beams that stops the robot when broken'],
+            ['Stopping time', 'From trigger until the robot stands still'],
+          ],
+          why: 'The double gripper saves swap time, the bowl feeder orients parts, the light curtain stops the robot and the stopping time sets how far the curtain must hang.',
+        },
+        {
+          q: 'Which statements about the safety distance are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The datasheet stopping time is good enough without measuring',
+            'A longer stopping time needs a larger distance',
+            'The stopping time grows with speed and payload',
+            'The real gripper must be on the robot when T is measured',
+            'A finer curtain needs more distance for fingers',
+          ],
+          answers: [
+            'A longer stopping time needs a larger distance',
+            'The stopping time grows with speed and payload',
+            'The real gripper must be on the robot when T is measured',
+          ],
+          why: 'The distance follows from the measured stopping time of the real set-up: speed, payload and gripper count. A finer curtain shrinks the finger allowance instead.',
         },
       ],
       situation: {
@@ -1071,18 +1388,6 @@ export default {
           def: 'The time from a protective device being triggered to the robot standing still.',
         },
       ],
-      teach: [
-        'A cell is designed around its cycle. List every move: pick, travel, place, gripper open and close, waiting for the machine door. Usually the machine, not the robot, sets the pace, so the question is how long the machine stands idle while the robot swaps parts.\n\nA double gripper, two grippers on one wrist, takes the finished part out and puts the new one in during a single visit. That can cut the machine’s idle time sharply.',
-        'Part feeding is often harder than the robot. The robot must find each part in a known position: in trays or drawers, on a conveyor with a stop, or from a vibratory bowl feeder that shakes small parts into one orientation. Loose parts in a box need a camera, which costs time and money.\n\nThe gripper is designed per part: finger shape, grip force, a sensor that confirms the part is held. Ask how many finger sets the range needs.',
-        'Guarding needs a safety distance: a hand reaching through a light curtain keeps moving while the robot brakes. ISO 13855 gives the minimum: S = K × T + C.\n\nT is the total stopping time in seconds, from beam broken to robot standing still, measured. K is the approach speed of a hand: 2,000 mm per second. C adds a margin for fingers reaching through: 8 × (d − 14) mm, with d the resolution, the smallest object the curtain always sees (this C holds up to 40 mm).',
-        'If S comes out above 500 mm, calculate again with K = 1,600 mm per second, but never below 500 mm. A 14 mm curtain has C = 0; a 30 mm curtain adds 128 mm.\n\nThe stopping time grows with speed and payload, so measure it on the real robot with its real gripper. Robot controllers also offer safety-rated zones, limits on where the arm may go that are checked by certified safety software, which allows a smaller cell.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A robot loads and unloads a lathe whose cycle is 40 seconds. With a single gripper the robot opens the door, takes the finished part out, puts it on the outfeed, picks a raw part and loads it. The lathe stands idle for 20 seconds each time: 60 seconds in all, so the cell makes 3,600 / 60 = 60 parts per hour.\n\nWith a double gripper the robot arrives holding a raw part, swaps in one visit, and the lathe stands idle for 8 seconds.',
-        ask: 'What is the new cycle, and the output per hour?',
-        reveal: '40 + 8 = 48 seconds per part, so 3,600 / 48 = 75 parts per hour: 25% more from the same lathe.\n\nThe robot now does the outfeed and the next pick while the lathe cuts, so check that those moves fit in the 40 seconds. Then check the payload: two grippers plus a part on the flange weigh more than one gripper.',
-      },
     },
     {
       id: 'eng.lines.vision',
@@ -1094,22 +1399,107 @@ export default {
           q: 'A cobot works next to people without a fence. What usually limits its speed?',
           options: [
             'The force and pressure it may exert on a person in a collision',
-            'The length of its cable',
-            'The speed of the conveyor',
-            'The size of the teach pendant',
+            'The length of the cable between the robot and the cell',
+            'The speed of the conveyor that brings the parts',
+            'The size of the camera lens above the belt',
           ],
           answer: 'The force and pressure it may exert on a person in a collision',
           why: 'Contact is allowed only below limits per body region, and that usually means moving slowly.',
         },
       ],
+      parts: [
+        {
+        id: 'vision',
+        title: 'Vision and bin picking',
+        teach: [
+          'Vision lets a robot handle parts that are not in a fixed position. A 2D camera above a conveyor finds flat parts and tells the robot where to pick, even while the belt moves. 3D vision looks into a box of loose parts and picks one: bin picking.\n\nBin picking sounds like the end of all feeding problems, but parts tangle, lie in corners or hide under others. Ask for the pick success rate and cycle measured on your own parts, including the last ones.',
+        ],
+        why: [
+          'A camera tells the robot where the part really is, so the part need not sit in a fixed place. Parts that tangle or hide still cause misses, which is why results on your own parts matter.',
+        ],
+        simpler: [
+          'Think of a baggage belt at an airport. Cases arrive at random angles, and a camera must find each case before it can be handled. Some cases lie under others, which makes the stragglers the hardest to pick up.',
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'offline',
+        title: 'Offline programming',
+        teach: [
+          'Offline programming means writing and testing the robot program in a 3D model of the cell on a PC, with software such as ABB RobotStudio or FANUC ROBOGUIDE, while the real cell keeps producing. It checks reach, collisions and cycle time before anything is built.\n\nThe real cell never matches the model exactly, so the setter still touches up key points on site. Done well, it cuts the time the cell stands still for a new product a lot.',
+        ],
+        why: [
+          'Testing in a model finds reach problems and collisions before anything is built, while the real cell keeps producing. The model is never exact, so a short touch-up on site remains.',
+        ],
+        simpler: [
+          'Think of a flight simulator. Pilots practise routes and find mistakes on a screen long before sitting in a real aircraft, and the planes keep flying meanwhile. The simulator is not the real sky, so a short check on the real thing stays necessary.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'collab',
+        title: 'Collaborative modes',
+        teach: [
+          'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, now taken into ISO 10218-2:2025.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
+        ],
+        why: [
+          'Sharing space with people means limiting what the robot can do to a body, either by keeping it away or by limiting force. The four modes differ in how they get that protection.',
+        ],
+        simpler: [
+          'Think of partners sharing a dance floor. They can keep apart, slow down when close, lead each other by the hand or touch lightly where it causes no harm. Cobot modes are the same ideas, with sensors and limits instead of feeling.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.vision.modes',
+            alt: 'The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting.',
+          },
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'fit',
+        title: 'When a cobot fits',
+        teach: [
+          'A cobot fits light parts, moderate speed, frequent product changes and work beside a person: screwing, gluing, tending a machine on one or two shifts. It fits less when takt is short, loads are heavy or the tool is sharp; then an industrial robot with a fence or a scanner is often cheaper per part.\n\nCredible questions: “Which collaborative mode do you use? What speed did the risk assessment allow? What is the cycle at that speed?”',
+        ],
+        why: [
+          'A cobot’s limits on speed and force suit light, varied work next to a person. When takt is short or loads heavy, those limits cost more than a guarded robot does.',
+        ],
+        simpler: [
+          'Think of a hand screwdriver and a sledgehammer. The screwdriver is gentle and handy for small, changing jobs at the bench, while the sledgehammer is right where force and speed are needed. A cobot is the screwdriver of robots.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'takt',
+        title: 'A cobot against takt',
+        pictures: [
+          {
+            id: 'eng.lines.vision.takt',
+            alt: 'The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A packing station needs one box every 14 seconds (takt). An integrator proposes a cobot without guarding. At full speed the motion takes 6 seconds, and the rest of the cycle (gripping, placing, scanning the label) 4 seconds.\n\nAssume the risk assessment allows power and force limiting only at half speed here, because people pass within reach.\n\nStep 1: at half speed the motion takes 12 seconds, so the cycle is 12 + 4 = 16 seconds.',
+          ask: 'Does it meet takt, and what would you propose?',
+          reveal: 'No: 16 seconds against a takt of 14.\n\nTwo options. Speed and separation monitoring: a scanner lets the robot run at full speed, a 10-second cycle, while nobody is near, and slows it only when someone comes close. Or an industrial robot behind a fence, if people rarely need to be there. Ask how often people actually enter the zone; that decides which is cheaper.',
+        },
+        ask: ['r2'],
+      },
+      ],
       said: 'What engineers say: “A cobot is a robot with a speed limit. If you need the takt, scan the zone or fence it.”',
       recall: [
         {
-          q: 'A cobot’s motion takes 5 seconds at full speed and the rest of the cycle 3 seconds. The risk assessment allows only half speed. Assume half speed doubles the motion time. What is the cycle, in seconds?',
-          number: 13,
-          tolerance: 0.2,
-          unit: 's',
-          why: 'Half speed doubles the motion: 2 × 5 = 10 seconds; 10 + 3 = 13 seconds.',
+          q: 'The risk assessment allows a cobot next to people only at reduced speed. Which time do you compare with the takt?',
+          options: [
+            'The motion time from the datasheet at full speed',
+            'The time an operator needs to walk there',
+            'The cycle at that reduced speed, with the rest of the cycle added',
+            'The cycle of the slowest machine in the line',
+          ],
+          answer: 'The cycle at that reduced speed, with the rest of the cycle added',
+          why: 'Only the cycle at the allowed speed says whether the takt is met; the datasheet gives the fast value.',
         },
         {
           q: 'Which collaborative mode slows the robot as a person comes closer?',
@@ -1118,21 +1508,63 @@ export default {
           why: 'A scanner measures the distance and the robot slows or stops as people approach.',
         },
         {
-          q: 'What should you ask before believing a bin-picking demo?',
+          q: 'What should you ask a supplier before you believe a demo of bin picking?',
           options: [
-            'The pick success rate and cycle on your own parts, including the last ones in the box',
-            'The camera brand',
-            'The number of robot axes',
-            'Whether it has a teach pendant',
+            'The brand of the camera and the lens it is fitted with',
+            'Pick rate and cycle on your own parts, including the last ones in the box',
+            'The number of axes of the robot that picks the parts',
+            'Whether the cell comes with a teach pendant for setters',
           ],
-          answer: 'The pick success rate and cycle on your own parts, including the last ones in the box',
+          answer: 'Pick rate and cycle on your own parts, including the last ones in the box',
           why: 'Demos use friendly parts; tangled parts and the last ones in the corners decide the real result.',
         },
         {
-          q: 'What does offline programming mainly save?',
-          options: ['Most of the time the real cell stands still for programming', 'All touch-up work on site', 'The risk assessment', 'The gripper design'],
-          answer: 'Most of the time the real cell stands still for programming',
+          q: 'Which cost does building the program in a PC model of the cell mainly save?',
+          options: [
+            'The touch-up work that still remains on site after programming',
+            'The risk assessment of the application',
+            'The design of the cell enclosure',
+            'The time the real cell stands still for programming a new product',
+          ],
+          answer: 'The time the real cell stands still for programming a new product',
           why: 'The program is built and tested on a PC while the cell produces; only touch-up remains on site.',
+        },
+        {
+          q: 'Flat parts lie at random places on a moving belt. What do you add?',
+          options: [
+            'A second robot that picks from the belt',
+            'A 2D camera above the belt that tells the robot where to pick',
+            'A robot from a heavier payload class',
+            'A light curtain along the belt',
+          ],
+          answer: 'A 2D camera above the belt that tells the robot where to pick',
+          why: 'A 2D camera finds flat parts and passes on the pick position, even while the belt keeps moving.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Vision', 'Cameras and software that find parts'],
+            ['Bin picking', 'Picking loose parts from a box with 3D vision'],
+            ['Offline programming', 'Building the program in a model on a PC'],
+            ['Cobot', 'A robot for work next to people, with limits on force and speed'],
+          ],
+          why: 'Vision finds the parts, bin picking takes them from the box, offline programming builds the program in a model, and the cobot works near people within limits.',
+        },
+        {
+          q: 'Which situations at a packing station suit a cobot better than an industrial robot? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A short takt with heavy parts',
+            'Frequently changing products',
+            'Light parts at a moderate speed',
+            'A sharp tool right next to a person',
+            'Screwing or gluing next to a person',
+          ],
+          answers: ['Frequently changing products', 'Light parts at a moderate speed', 'Screwing or gluing next to a person'],
+          why: 'A cobot suits light work with changing products next to a person. A short takt, heavy loads and sharp tools call for a robot with a fence or scanner.',
         },
       ],
       situation: {
@@ -1168,30 +1600,6 @@ export default {
           def: 'A collaborative mode where contact is allowed but force and pressure stay below limits per body region (ISO/TS 15066).',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.vision.modes',
-          after: 2,
-          alt: 'The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting.',
-        },
-        {
-          id: 'eng.lines.vision.takt',
-          after: 'example',
-          alt: 'The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14.',
-        },
-      ],
-      teach: [
-        'Vision lets a robot handle parts that are not in a fixed position. A 2D camera above a conveyor finds flat parts and tells the robot where to pick, even while the belt moves. 3D vision looks into a box of loose parts and picks one: bin picking.\n\nBin picking sounds like the end of all feeding problems, but parts tangle, lie in corners or hide under others. Ask for the pick success rate and cycle measured on your own parts, including the last ones.',
-        'Offline programming means writing and testing the robot program in a 3D model of the cell on a PC, with software such as ABB RobotStudio or FANUC ROBOGUIDE, while the real cell keeps producing. It checks reach, collisions and cycle time before anything is built.\n\nThe real cell never matches the model exactly, so the setter still touches up key points on site. Done well, it cuts the time the cell stands still for a new product a lot.',
-        'Collaborative describes the application: people and robot share space. There are four ways: a monitored stop when someone enters; hand guiding; speed and separation monitoring, where a scanner slows the robot as people come closer; and power and force limiting, where contact is allowed but kept below limits per body region from ISO/TS 15066, now taken into ISO 10218-2:2025.\n\nStaying below those limits usually means slow moves and light, rounded tools.',
-        'A cobot fits light parts, moderate speed, frequent product changes and work beside a person: screwing, gluing, tending a machine on one or two shifts. It fits less when takt is short, loads are heavy or the tool is sharp; then an industrial robot with a fence or a scanner is often cheaper per part.\n\nCredible questions: “Which collaborative mode do you use? What speed did the risk assessment allow? What is the cycle at that speed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A packing station needs one box every 14 seconds (takt). An integrator proposes a cobot without guarding. At full speed the motion takes 6 seconds, and the rest of the cycle (gripping, placing, scanning the label) 4 seconds.\n\nAssume the risk assessment allows power and force limiting only at half speed here, because people pass within reach.\n\nStep 1: at half speed the motion takes 12 seconds, so the cycle is 12 + 4 = 16 seconds.',
-        ask: 'Does it meet takt, and what would you propose?',
-        reveal: 'No: 16 seconds against a takt of 14.\n\nTwo options. Speed and separation monitoring: a scanner lets the robot run at full speed, a 10-second cycle, while nobody is near, and slows it only when someone comes close. Or an industrial robot behind a fence, if people rarely need to be there. Ask how often people actually enter the zone; that decides which is cheaper.',
-      },
     },
     {
       id: 'eng.lines.errors',

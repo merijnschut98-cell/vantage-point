@@ -4112,6 +4112,32 @@
       "validate",
       "ramp",
       "check"
+    ],
+    "eng.lines.robotbasics": [
+      "axes",
+      "tool",
+      "tcp",
+      "pendant",
+      "teach"
+    ],
+    "eng.lines.robots": [
+      "types",
+      "payload",
+      "cycle",
+      "guard"
+    ],
+    "eng.lines.robotcell": [
+      "cycle",
+      "swap",
+      "feeding",
+      "distance"
+    ],
+    "eng.lines.vision": [
+      "vision",
+      "offline",
+      "collab",
+      "fit",
+      "takt"
     ]
   }
 }

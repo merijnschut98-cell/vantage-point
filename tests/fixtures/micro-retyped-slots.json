@@ -80,6 +80,7 @@
     "eng.maintenance.strategies#r0": "75% planned-hours sum ((1,200 - 300) / 1,200), now: how a team with 300 of 1,200 hours unplanned compares with the 85% planned that good plants reach",
     "eng.maintenance.tpm#r0": "12.5-hour sum ((9 - 4) x 2.5, downtime saved when breakdowns fall), now: how to estimate the downtime saved (fewer breakdowns times the average hours per breakdown)",
     "eng.maintenance.cmms#r0": "960-hour backlog / 240 = 4 weeks, now: what a backlog of under two weeks of crew time may show (the crew may not be finding the work)",
-    "eng.maintenance.metrics#r1": "50 / (50 + 2.5) = 95.2% sum, now: why the availability inside OEE is usually lower than MTBF / (MTBF + MTTR)"
+    "eng.maintenance.metrics#r1": "50 / (50 + 2.5) = 95.2% sum, now: why the availability inside OEE is usually lower than MTBF / (MTBF + MTTR)",
+    "eng.lines.robots#r0": "(7 + 5) / 0.8 = 15 kg two-step sum (part plus gripper on the flange, then the 80% margin), now: which rating fits a 7 kg part with a 5 kg gripper (clearly above the 12 kg on the flange, so margin remains)"
   }
 }

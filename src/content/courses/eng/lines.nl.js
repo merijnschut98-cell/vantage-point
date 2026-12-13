@@ -807,30 +807,107 @@ export default {
           why: 'Elk draaiend gewricht is een as; met zes assen komt de arm bij een punt onder bijna elke hoek.',
         },
       ],
+      parts: [
+        {
+        id: 'axes',
+        title: 'Assen en besturing',
+        teach: [
+          'Een industriële robot is een arm op een vaste voet, vastgeschroefd aan de vloer. Zijn gewrichten draaien elk, aangedreven door een elektrische servomotor (een motor die naar een exacte positie rijdt en die vasthoudt), en elk gewricht heet een as. De meeste robots op een lijn hebben er zes: de voet draait, schouder en elleboog tillen, en drie polsassen draaien en kantelen de hand.\n\nErnaast staat de besturing (controller): een kast met de computer en de aandrijvingen die de arm bewegen.',
+        ],
+        why: [
+          'Elk gewricht draait met een eigen motor, en de hoeken van alle gewrichten samen bepalen waar de hand uitkomt. Meer gewrichten betekent dat de hand een punt vanuit meer richtingen kan benaderen.',
+        ],
+        simpler: [
+          'Denk aan gelede bureaulampen. De gewrichten onderaan, in het midden en bij de kop draaien los van elkaar en laten het licht samen over het hele bureau schijnen, onder elke hoek. Robotarmen werken zo, met motoren in de gewrichten in plaats van veren.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'tool',
+        title: 'Het gereedschap maakt de klus',
+        teach: [
+          'De robot doet niks nuttigs tot er gereedschap op zijn pols zit. Voor hanteren is dat een grijper: twee of drie vingers die om het product sluiten, meestal op perslucht, of zuignappen die een plat product met vacuüm vasthouden. Voor lassen is het een lastoorts, voor lijmen een lijmpistool.\n\nDezelfde robot kan vandaag een machine beladen en morgen lassen: het gereedschap bepaalt de klus.',
+        ],
+        why: [
+          'De arm positioneert alleen een punt in de ruimte; wat daar gebeurt hangt af van wat op de pols zit. Een ander gereedschap geeft een andere klus zonder dat de arm verandert.',
+        ],
+        simpler: [
+          'Denk aan boormachines met koffers vol opzetstukken. De machine zelf draait alleen, en het opzetstuk bepaalt of je boort, schroeft of schuurt. Robotpolsen werken zo: de arm beweegt en het gemonteerde gereedschap doet het eigenlijke werk.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'tcp',
+        title: 'Het tool centre point',
+        teach: [
+          'Een robotprogramma is een lijst posities van één punt: het tool centre point, de TCP, de werkende punt van het gereedschap. Bij een grijper is dat het punt tussen de vingers, bij een lastoorts het puntje van de draad.\n\nRaakt het gereedschap verbogen bij een botsing, dan verschuift de echte punt en zit elke positie evenveel naast. Daarom controleert een insteller (setter) de TCP na een crash.',
+        ],
+        why: [
+          'Het programma slaat op waar de punt hoort te zitten, niet waar het gereedschap zit. Buigt het gereedschap, dan zit de punt ergens anders terwijl de opgeslagen posities gelijk blijven, dus alles verschuift evenveel.',
+        ],
+        simpler: [
+          'Denk aan schrijven met pennen waarvan de punt is verbogen. Je hand volgt dezelfde lijnen, maar de inkt komt iets naast waar je bedoelde. Elke letter staat op dezelfde manier scheef, tot je rekening houdt met de nieuwe punt.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'pendant',
+        title: 'De teach pendant',
+        teach: [
+          'Posities leer je in met de teach pendant: een zware tablet aan een kabel met toetsen of een joystick, een noodstop en achterop een vrijgaveknop. De robot beweegt alleen zolang je die knop in de middelste stand houdt; laat je los of knijp je hard, dan stopt hij.\n\nIn de gewone handbediening, op gereduceerde snelheid, beweegt het gereedschap hooguit 250 mm per seconde. In automatisch bedrijf, met niemand in de cel, draait de robot op volle snelheid.',
+        ],
+        why: [
+          'De vrijgaveknop werkt alleen in een vastgehouden middenstand, dus wie loslaat of schrikt zet de robot automatisch stil. De lage snelheid in handbediening geeft iemand naast de arm tijd om te reageren.',
+        ],
+        simpler: [
+          'Denk aan heggenscharen met veiligheidsknop. Zo’n schaar snijdt alleen zolang de knop op de juiste plek wordt ingehouden, en loslaten stopt de messen. De knop op de pendant beschermt de insteller naast de robot op dezelfde manier.',
+        ],
+        ask: ['r2', 'r0', 'c1'],
+      },
+        {
+        id: 'teach',
+        title: 'Een nieuwe plek inleren',
+        example: {
+          kind: 'worked',
+          text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnorm voor robots, ISO 10218-1.\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
+        },
+        ask: ['r5', 'c0'],
+      },
+      ],
       said: 'Wat instellers zeggen: “Pak de pendant en corrigeer punt 20 even, sinds de crash zit de TCP er een paar millimeter naast.” Corrigeren (touch up) betekent een ingeleerde positie bijstellen.',
       recall: [
         {
-          q: 'In handbediening beweegt het gereedschap hooguit 250 mm per seconde. Hoeveel seconden duurt een beweging van 2 meter minstens?',
-          number: 8,
-          tolerance: 0.2,
-          unit: 's',
-          why: '2 meter = 2.000 mm; 2.000 / 250 = 8 seconden.',
+          q: 'Handbediening van de robot is langzaam en begrensd. Wat is de reden?',
+          options: [
+            'De motoren leveren in handbediening minder vermogen',
+            'Het programma is in handbediening langer en trager',
+            'Een insteller staat dicht bij de robot, dus de beweging blijft langzaam',
+            'Handbediening bespaart energie in de cel',
+          ],
+          answer: 'Een insteller staat dicht bij de robot, dus de beweging blijft langzaam',
+          why: 'In handbediening staat een persoon naast de robot; een lage snelheid geeft tijd om te reageren.',
         },
         {
           q: 'Wat is het tool centre point (TCP)?',
           options: [
             'De werkende punt van het gereedschap, het punt dat het programma positioneert',
-            'Het midden van de robotvoet',
-            'De besturingskast',
-            'De noodstop op de pendant',
+            'Het midden van de robotvoet waar de arm op de vloer staat',
+            'De besturingskast naast de cel',
+            'De noodstop op de kabel van de pendant',
           ],
           answer: 'De werkende punt van het gereedschap, het punt dat het programma positioneert',
           why: 'Elke ingeleerde positie is een positie van de TCP.',
         },
         {
           q: 'Een insteller laat de vrijgaveknop op de teach pendant los. Wat doet de robot?',
-          options: ['Hij beweegt langzaam door', 'Hij stopt', 'Hij gaat terug naar zijn startpositie', 'Hij schakelt naar automatisch'],
-          answer: 'Hij stopt',
+          options: [
+            'De robot beweegt door op de snelheid van de pendant',
+            'De robot stopt direct',
+            'De robot gaat terug naar de startpositie',
+            'De robot schakelt over naar automatische bediening',
+          ],
+          answer: 'De robot stopt direct',
           why: 'De robot beweegt alleen zolang de vrijgaveknop in de middelste stand wordt gehouden.',
         },
         {
@@ -838,6 +915,52 @@ export default {
           options: ['Het aantal assen', 'Het gereedschap op de pols', 'De kleur van het hek', 'De besturingskast'],
           answer: 'Het gereedschap op de pols',
           why: 'Het gereedschap, een grijper of een lastoorts, bepaalt de klus.',
+        },
+        {
+          q: 'Waar zitten de computer en de aandrijvingen die de arm laten bewegen?',
+          options: ['In de grijper op de pols', 'In de teach pendant aan de kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
+          answer: 'In de besturingskast naast de arm',
+          why: 'De besturingskast bevat de computer en de drives die de motoren aansturen.',
+        },
+        {
+          q: 'Een robot botst en het gereedschap raakt verbogen. Alle ingeleerde posities zijn nu een beetje af. Wat controleert de insteller?',
+          options: [
+            'De noodstop op de pendant en de kabel van het gereedschap',
+            'De plek van de robotvoet op de vloer van de cel',
+            'De TCP, die met het verbogen gereedschap is meegeschoven',
+            'De servomotor van de as in de robotvoet',
+          ],
+          answer: 'De TCP, die met het verbogen gereedschap is meegeschoven',
+          why: 'De werkende punt zit nu ergens anders; elke ingeleerde positie is een positie van de TCP, dus alles schuift evenveel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['As', 'Een draaiend gewricht van de robot'],
+            ['Grijper', 'De hand op de pols die het product vasthoudt'],
+            ['TCP', 'De werkende punt van het gereedschap'],
+            ['Teach pendant', 'De handtablet aan een kabel waarmee je posities inleert'],
+          ],
+          why: 'Een as is een gewricht, de grijper de hand op de pols, de TCP de punt waar het programma naar verwijst, en de pendant het apparaat om posities in te leren.',
+        },
+        {
+          q: 'Welke uitspraken over de teach pendant kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Hard knijpen in de knop laat de robot sneller bewegen',
+            'In de middenstand van de knop beweegt de robot, erbuiten stopt de robot',
+            'De pendant werkt zonder kabel en heeft geen noodstop',
+            'In handbediening beweegt het gereedschap met verlaagde snelheid',
+            'Loslaten van de knop laat de robot eerst de beweging afmaken',
+          ],
+          answers: [
+            'In de middenstand van de knop beweegt de robot, erbuiten stopt de robot',
+            'In handbediening beweegt het gereedschap met verlaagde snelheid',
+          ],
+          why: 'De vrijgaveknop heeft drie standen: alleen het midden geeft beweging. Los of hard knijpen stopt de robot, en handbediening is langzaam.',
         },
       ],
       situation: {
@@ -873,16 +996,6 @@ export default {
           def: 'Een knop met drie standen op de pendant; de robot beweegt alleen als je hem in het midden houdt.',
         },
       ],
-      teach: [
-        'Een industriële robot is een arm op een vaste voet, vastgeschroefd aan de vloer. Zijn gewrichten draaien elk, aangedreven door een elektrische servomotor (een motor die naar een exacte positie rijdt en die vasthoudt), en elk gewricht heet een as. De meeste robots op een lijn hebben er zes: de voet draait, schouder en elleboog tillen, en drie polsassen draaien en kantelen de hand.\n\nErnaast staat de besturing (controller): een kast met de computer en de aandrijvingen die de arm bewegen.',
-        'De robot doet niks nuttigs tot er gereedschap op zijn pols zit. Voor hanteren is dat een grijper: twee of drie vingers die om het product sluiten, meestal op perslucht, of zuignappen die een plat product met vacuüm vasthouden. Voor lassen is het een lastoorts, voor lijmen een lijmpistool.\n\nDezelfde robot kan vandaag een machine beladen en morgen lassen: het gereedschap bepaalt de klus.',
-        'Een robotprogramma is een lijst posities van één punt: het tool centre point, de TCP, de werkende punt van het gereedschap. Bij een grijper is dat het punt tussen de vingers, bij een lastoorts het puntje van de draad.\n\nRaakt het gereedschap verbogen bij een botsing, dan verschuift de echte punt en zit elke positie evenveel naast. Daarom controleert een insteller (setter) de TCP na een crash.',
-        'Posities leer je in met de teach pendant: een zware tablet aan een kabel met toetsen of een joystick, een noodstop en achterop een vrijgaveknop. De robot beweegt alleen zolang je die knop in de middelste stand houdt; laat je los of knijp je hard, dan stopt hij.\n\nIn de gewone handbediening, op gereduceerde snelheid, beweegt het gereedschap hooguit 250 mm per seconde. In automatisch bedrijf, met niemand in de cel, draait de robot op volle snelheid.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnorm voor robots, ISO 10218-1.\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
-      },
     },
     {
       id: 'eng.lines.robots',
@@ -893,19 +1006,94 @@ export default {
       pre: [
         {
           q: 'Een robot heeft een payload van 10 kg (het gewicht dat hij aan zijn pols mag dragen). Zijn grijper, de hand die het product vasthoudt, weegt 4 kg. Wat is het zwaarste product dat hij op volle snelheid kan hanteren?',
-          options: ['Hooguit 6 kg, en minder als het gewicht uit het midden zit', '10 kg', '14 kg', 'Elk gewicht, op lagere snelheid'],
+          options: [
+            'Hooguit 6 kg, en minder als het gewicht uit het midden zit',
+            '10 kg, de volle rating van de robot',
+            '14 kg, want de grijper telt niet mee',
+            'Zwaardere producten, op lagere snelheid',
+          ],
           answer: 'Hooguit 6 kg, en minder als het gewicht uit het midden zit',
           why: 'De payload is inclusief grijper; een last waarvan het gewicht verder van de pols zit, verlaagt wat de robot kan dragen.',
         },
       ],
+      parts: [
+        {
+        id: 'types',
+        title: 'Robottypes',
+        teach: [
+          'Een knikarmrobot heeft zes assen: zes gewrichten die elk draaien, zoals een mensenarm met schouder, elleboog en pols. Hij komt bij bijna elk punt onder elke hoek binnen zijn bereik, meestal 0,7 tot 3 meter, en tilt van een paar kilo tot meer dan een ton.\n\nTypische klussen: lassen, palletiseren (dozen op een pallet stapelen) en machinebelading: een machine vullen en leeghalen.',
+          'Een SCARA-robot heeft vier assen en beweegt heel snel in een horizontaal vlak, als een arm die boven een tafel zwaait, met één op-en-neer beweging aan het eind: kleine onderdelen oppakken en neerzetten, of schroeven. Een deltarobot hangt boven een band aan drie dunne armen en pakt lichte producten, zoals koekjes, razendsnel.\n\nEen cobot, een collaboratieve robot, is gemaakt om naast mensen te werken: hij begrenst kracht en snelheid en stopt bij aanraking. De meeste tillen 3 tot 20 kg, een paar zo’n 30 kg.',
+        ],
+        why: [
+          'Meer draaiende gewrichten geven meer manieren om een punt te bereiken, dus een zesassige arm past bij gevarieerd werk als lassen en stapelen. Bereik en draagvermogen laten zien hoe groot de klus mag worden.',
+          'Elk robottype ruilt bewegingsvrijheid in voor snelheid: minder assen in een vast vlak bewegen sneller. Een cobot geeft snelheid en kracht op om veilig naast mensen te werken.',
+        ],
+        simpler: [
+          'Denk aan havenkranen die draaien, hijsen en de giek verlengen. Containers kunnen vrijwel overal binnen bereik worden neergezet, van bijna elke kant. Knikarmrobots doen hetzelfde in kleinere ruimtes en met lichtere lasten.',
+          'Denk aan de toonarm van platenspelers. Die zwaait vlak over de plaat en zakt alleen aan het eind omlaag, wat snel en precies is maar geen hoeken om kan. SCARA-robots bewegen als die arm.',
+        ],
+        film: true,
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'payload',
+        title: 'Payload',
+        teach: [
+          'Payload is alles wat aan de flens hangt, de ronde montageplaat aan het eind van de pols: de grijper, ook wel end-of-arm tooling, plus het product. Dat getal geldt voor gewicht dicht bij de flens. Het payloaddiagram in de datasheet (het technische blad van de fabrikant) laat zien hoe het toegestane gewicht daalt als de last verder naar buiten zit.\n\nEen grijper van 4 kg op een robot van 10 kg laat hooguit 6 kg over voor het product, en minder als het uit het midden hangt.',
+        ],
+        why: [
+          'De rating gaat ervan uit dat de last dicht bij de flens zit. Hoe verder het gewicht naar buiten zit, hoe harder het aan de arm trekt, dus het toegestane gewicht daalt.',
+        ],
+        simpler: [
+          'Denk aan het vasthouden van hengels. Vis vlak bij je hand is makkelijk op te tillen, maar dezelfde vis aan het uiteinde van lange lijnen trekt veel harder aan je pols. Robotlasten werken zo: hoe verder naar buiten, hoe minder de robot draagt.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'cycle',
+        title: 'De echte cyclus',
+        teach: [
+          'Snelheden in de datasheet zijn topwaarden. Een echte cyclus heeft ook optrekken en afremmen, een langzame laatste nadering om precies te plaatsen, meestal 0,2 tot 0,5 seconde voor elke keer dat de grijper opent of sluit, en wachten op de machine of de band.\n\nOp de vloer hoor je het: een snelle zwiep, een pauze tijdens het plaatsen, de klik van de grijper. Zegt een engineer dat de robot “op de deur wacht”, dan bepaalt de machine het tempo, niet de robot.',
+        ],
+        why: [
+          'De datasheet geeft alleen de bewegingstijd op topsnelheid. Echte cycli voegen alles eromheen toe: optrekken, nauwkeurig plaatsen, grijperacties en wachten, dus het totaal is duidelijk langer.',
+        ],
+        simpler: [
+          'Denk aan sprinters met indrukwekkende topsnelheid. Elke race bevat ook het afzetten bij de start en het uitlopen na de finish, dus de tijd op de klok is langer dan de topsnelheid doet vermoeden.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'guard',
+        title: 'Beveiliging en cobots',
+        teach: [
+          'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
+        ],
+        why: [
+          'Een robot kan iemand raken voordat die de beweging merkt, dus een beveiliging moet de robot stoppen of mensen op afstand houden. Een risicobeoordeling is de schriftelijke check dat de gekozen beveiliging bij de echte klus past.',
+        ],
+        simpler: [
+          'Denk aan dierenverblijven met poortjes voor de verzorger. Of dat veilig is, hangt af van het dier, het hek en de manier van binnenkomen, niet alleen van hoe tam het dier is. Robotcellen worden zo beoordeeld, als geheel.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
+        },
+        ask: ['r2'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Op papier kan die robot het, maar met die grijper zit je op de rand van de payloadcurve.” De payloadcurve laat zien hoeveel gewicht mag op elke afstand van de pols.',
       recall: [
         {
-          q: 'Een product weegt 7 kg en de grijper 5 kg. Het team wil hooguit 80% van de payload van de robot gebruiken. Welke payload is nodig, in kg?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'kg',
-          why: '7 + 5 = 12 kg aan de flens; 12 / 0,8 = 15 kg.',
+          q: 'Een product weegt 7 kg en de grijper 5 kg. Het team wil ruim onder de payload van de robot blijven. Welke rating past?',
+          options: [
+            'Een rating ruim boven 12 kg, zodat er marge overblijft',
+            'Een rating van 7 kg, want het product telt',
+            'Een rating van 5 kg, want de grijper telt',
+            'Een rating van 12 kg, op de rand',
+          ],
+          answer: 'Een rating ruim boven 12 kg, zodat er marge overblijft',
+          why: 'De payload geldt voor alles aan de flens: grijper plus product, hier 12 kg. De rating moet daar duidelijk boven liggen.',
         },
         {
           q: 'Welk type robot past bij snel oppakken en neerzetten van kleine onderdelen in een horizontaal vlak?',
@@ -917,9 +1105,9 @@ export default {
           q: 'Er wordt een cobot (een robot die gemaakt is om naast mensen te werken) ingezet. Wat is dan nog steeds nodig?',
           options: [
             'Niks, cobots zijn per definitie veilig',
-            'Een volledig hek eromheen',
+            'Een volledig hek met vergrendelde deuren eromheen',
             'Een risicobeoordeling van de hele toepassing',
-            'Een tweede operator die meekijkt',
+            'Een tweede operator die bij de robot meekijkt',
           ],
           answer: 'Een risicobeoordeling van de hele toepassing',
           why: 'Veiligheid hangt af van het gereedschap, het product, de snelheden en de taak, niet alleen van de robot.',
@@ -934,6 +1122,36 @@ export default {
           ],
           answer: 'Grijperacties, precies plaatsen en wachten kosten tijd',
           why: 'Bewegen is maar een deel van de cyclus; grijperacties, langzaam plaatsen en wachten vullen de rest.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk robottype aan zijn kenmerk.',
+          kind: 'match',
+          pairs: [
+            ['Zesassige robot', 'Bereikt bijna elk punt onder elke hoek'],
+            ['SCARA-robot', 'Heel snel in een horizontaal vlak'],
+            ['Deltarobot', 'Hangt boven een band en pakt lichte producten'],
+            ['Cobot', 'Gemaakt om naast mensen te werken, met grenzen aan kracht en snelheid'],
+          ],
+          why: 'De zesassige arm is veelzijdig, de SCARA snel in het vlak, de delta licht en snel boven de band, en de cobot beperkt zichzelf voor de veiligheid van mensen.',
+        },
+        {
+          q: 'Welke uitspraken over payload kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'De grijper telt niet mee, maar het product wel',
+            'Grijper en product hangen samen aan de flens',
+            'Een product dat uit het midden hangt verlaagt wat de robot draagt',
+            'Het payloaddiagram in de datasheet toont het toegestane gewicht per afstand',
+            'Een zware grijper laat meer ruimte voor het product',
+          ],
+          answers: [
+            'Grijper en product hangen samen aan de flens',
+            'Een product dat uit het midden hangt verlaagt wat de robot draagt',
+            'Het payloaddiagram in de datasheet toont het toegestane gewicht per afstand',
+          ],
+          why: 'Alles aan de flens telt mee en een gewicht verder naar buiten verlaagt de capaciteit. Het diagram toont dat per afstand; een zware grijper laat juist minder ruimte over.',
         },
       ],
       situation: {
@@ -973,17 +1191,6 @@ export default {
           def: 'Een lasersensor die de robot afremt of stopt als iemand een zone op de vloer in loopt.',
         },
       ],
-      teach: [
-        'Een knikarmrobot heeft zes assen: zes gewrichten die elk draaien, zoals een mensenarm met schouder, elleboog en pols. Hij komt bij bijna elk punt onder elke hoek binnen zijn bereik, meestal 0,7 tot 3 meter, en tilt van een paar kilo tot meer dan een ton.\n\nTypische klussen: lassen, palletiseren (dozen op een pallet stapelen) en machinebelading: een machine vullen en leeghalen.',
-        'Een SCARA-robot heeft vier assen en beweegt heel snel in een horizontaal vlak, als een arm die boven een tafel zwaait, met één op-en-neer beweging aan het eind: kleine onderdelen oppakken en neerzetten, of schroeven. Een deltarobot hangt boven een band aan drie dunne armen en pakt lichte producten, zoals koekjes, razendsnel.\n\nEen cobot, een collaboratieve robot, is gemaakt om naast mensen te werken: hij begrenst kracht en snelheid en stopt bij aanraking. De meeste tillen 3 tot 20 kg, een paar zo’n 30 kg.',
-        'Payload is alles wat aan de flens hangt, de ronde montageplaat aan het eind van de pols: de grijper, ook wel end-of-arm tooling, plus het product. Dat getal geldt voor gewicht dicht bij de flens. Het payloaddiagram in de datasheet (het technische blad van de fabrikant) laat zien hoe het toegestane gewicht daalt als de last verder naar buiten zit.\n\nEen grijper van 4 kg op een robot van 10 kg laat hooguit 6 kg over voor het product, en minder als het uit het midden hangt.',
-        'Snelheden in de datasheet zijn topwaarden. Een echte cyclus heeft ook optrekken en afremmen, een langzame laatste nadering om precies te plaatsen, meestal 0,2 tot 0,5 seconde voor elke keer dat de grijper opent of sluit, en wachten op de machine of de band.\n\nOp de vloer hoor je het: een snelle zwiep, een pauze tijdens het plaatsen, de klik van de grijper. Zegt een engineer dat de robot “op de deur wacht”, dan bepaalt de machine het tempo, niet de robot.',
-        'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
-      },
     },
     {
       id: 'eng.lines.robotcell',
@@ -1004,38 +1211,146 @@ export default {
           why: 'De afstand moet zo groot zijn dat de robot stilstaat voordat de hand er is.',
         },
       ],
+      parts: [
+        {
+        id: 'cycle',
+        title: 'Ontwerp rond de cyclus',
+        teach: [
+          'Een cel ontwerp je rond zijn cyclus. Zet elke beweging op een rij: pakken, verplaatsen, neerzetten, grijper open en dicht, wachten op de machinedeur. Meestal bepaalt de machine het tempo, niet de robot. De vraag is dus hoe lang de machine stilstaat terwijl de robot wisselt.\n\nEen dubbele grijper, twee grijpers op één pols, haalt het klare product eruit en zet het nieuwe erin in één bezoek. Dat kan de stilstand van de machine flink verkorten.',
+        ],
+        why: [
+          'Elke beweging en wachttijd telt mee in de cyclus, en het traagste deel bepaalt het tempo. In veel cellen is dat de machine, dus tijdwinst bij de robot levert weinig op tenzij de stilstand van de machine kleiner wordt.',
+        ],
+        simpler: [
+          'Denk aan pitstops in de racerij. De wedstrijd ligt stil tot de wielen verwisseld worden, dus ploegen die tegelijk werken winnen veel meer dan coureurs die daarna iets harder optrekken.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'swap',
+        title: 'Wisselen bij de machine',
+        example: {
+          kind: 'faded',
+          text: 'Een robot belaadt en ontlaadt een draaibank met een cyclus van 40 seconden. Met een enkele grijper opent de robot de deur, haalt het klare product eruit, zet het op de afvoer, pakt een ruw stuk en legt het in. De draaibank staat elke keer 20 seconden stil: samen 60 seconden, dus de cel maakt 3.600 / 60 = 60 stuks per uur.\n\nMet een dubbele grijper komt de robot aan met een ruw stuk in de hand, wisselt in één bezoek, en staat de draaibank 8 seconden stil.',
+          ask: 'Wat is de nieuwe cyclus, en de output per uur?',
+          reveal: '40 + 8 = 48 seconden per stuk, dus 3.600 / 48 = 75 stuks per uur: 25% meer uit dezelfde draaibank.\n\nDe robot doet de afvoer en het volgende ruwe stuk nu terwijl de draaibank draait, dus check of die bewegingen in de 40 seconden passen. Check daarna de payload: twee grijpers plus een product aan de flens wegen meer dan één grijper.',
+        },
+        ask: ['r1'],
+      },
+        {
+        id: 'feeding',
+        title: 'Aanvoer en grijper',
+        teach: [
+          'De aanvoer van onderdelen is vaak lastiger dan de robot. De robot moet elk onderdeel op een bekende plek vinden: in trays of laden, op een band met een stopper, of uit een trilpot die kleine onderdelen in één stand schudt. Losse onderdelen in een bak vragen een camera, en die kost tijd en geld.\n\nDe grijper ontwerp je per product: vingervorm, grijpkracht, een sensor die bevestigt dat hij het product vasthoudt. Vraag hoeveel vingersets het assortiment nodig heeft.',
+        ],
+        why: [
+          'Een robot weet niet waar een onderdeel ligt, tenzij iets het op een bekende plek aanbiedt. Trays, aanslagen en trilpotten doen dat goedkoop, terwijl een camera kosten en tijd toevoegt.',
+        ],
+        simpler: [
+          'Denk aan muntentelmachines. Losse munten vallen als hoop naar binnen, maar de machine schudt ze op baantjes waar ze netjes op rij naar buiten rollen. Daarna is tellen makkelijk. Trilpotten bereiden onderdelen zo voor op de robot.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'distance',
+        title: 'Veiligheidsafstand',
+        teach: [
+          'Afscherming vraagt een veiligheidsafstand. Wie door een lichtscherm reikt, beweegt door terwijl het systeem reageert en de robot remt. ISO 13855 geeft het minimum: S = K × T + C.\n\nT is de totale stoptijd in seconden, van straal onderbroken tot robot stil, gemeten. K is de naderingssnelheid van een hand: 2.000 mm per seconde. C is een toeslag voor vingers die erdoor reiken: 8 × (d − 14) mm, met d de resolutie: het kleinste voorwerp dat het scherm altijd ziet (deze C geldt tot 40 mm).',
+          'Komt S boven de 500 mm uit, reken dan opnieuw met K = 1.600 mm per seconde, maar nooit onder de 500 mm. Een scherm van 14 mm heeft C = 0; een scherm van 30 mm telt 128 mm op.\n\nDe stoptijd groeit met snelheid en payload, dus meet hem op de echte robot met de echte grijper. Robotbesturingen hebben ook veilige zones (safety-rated zones): grenzen voor waar de arm mag komen, bewaakt door gecertificeerde veiligheidssoftware, zodat de cel kleiner kan.',
+        ],
+        why: [
+          'Een hand beweegt door terwijl de robot remt, dus de beveiliging moet ver genoeg weg staan voor de robot stilstaat. Een langere stoptijd en een grovere resolutie vergroten die afstand.',
+          'De berekening heeft een ondergrens, dus een korte stoptijd maakt de cel niet onbeperkt kleiner. Veiligheidsgerichte zones beperken de arm in software, waardoor een cel kleiner kan worden waar afstand het probleem is.',
+        ],
+        simpler: [
+          'Denk aan sleeën die doorglijden als je stopt met duwen. Stilstaan lukt niet meteen, dus alles op de route heeft ruimte nodig, en zwaardere of snellere sleeën hebben meer nodig. Dezelfde logica bepaalt hoe ver lichtschermen van het gevaar hangen.',
+          'Denk aan kegels bij wegwerkzaamheden. Minimale ruimte tot het verkeer blijft gelden, hoe langzaam dat ook rijdt. Is er weinig plek, dan laten versperringen die delen van de weg afsluiten de kegels dichterbij staan, zoals softwaregrenzen bij de robotarm.',
+        ],
+        ask: ['r0', 'r2', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “De robot wacht op de deur, dus een snellere robot levert niks op. Zet er een dubbele grijper op.” Een dubbele grijper wisselt de producten in één bezoek.',
       recall: [
         {
-          q: 'Een lichtscherm heeft een resolutie van 30 mm en de totale stoptijd is 0,15 s. Welke veiligheidsafstand S geeft ISO 13855, in mm? Gebruik K = 2.000 mm/s.',
-          number: 428,
-          tolerance: 2,
-          unit: 'mm',
-          why: 'C = 8 × (30 − 14) = 128 mm; S = 2.000 × 0,15 + 128 = 300 + 128 = 428 mm, onder de 500, dus K = 2.000 blijft staan.',
+          q: 'Een lichtscherm van 30 mm en een stoptijd van 0,15 s geven een veiligheidsafstand S van 428 mm. Een fijner scherm ziet kleinere voorwerpen. Wat betekent dat voor C, de ruimte voor vingers die doorgrijpen?',
+          options: [
+            'C blijft gelijk, want T bepaalt de afstand',
+            'C wordt groter, want er zijn meer stralen nodig voor kleinere voorwerpen',
+            'C wordt kleiner en valt weg bij fijne schermen',
+            'C wordt vervangen door de stoptijd T',
+          ],
+          answer: 'C wordt kleiner en valt weg bij fijne schermen',
+          why: 'C = 8 × (d − 14): hoe fijner het scherm, hoe kleiner C, en bij 14 mm of fijner is C nul.',
         },
         {
-          q: 'Een machinecyclus is 50 seconden, en de machine staat per cyclus 10 seconden stil terwijl de robot wisselt. Hoeveel stuks per uur maakt de cel?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'stuks',
-          why: '50 + 10 = 60 seconden per stuk; 3.600 / 60 = 60 stuks per uur.',
+          q: 'Wat hoort in de cyclusopbouw van een robotcel als je de cel ontwerpt rond de cyclus?',
+          options: [
+            'De bewegingstijd van de arm tussen punten, uit de datasheet',
+            'Elke beweging, grijperactie en het wachten op de machine',
+            'De aanschafprijs van de robot en de grijper',
+            'Het aantal assen en de kleur van de robot',
+          ],
+          answer: 'Elke beweging, grijperactie en het wachten op de machine',
+          why: 'Wie de hele cyclus uitschrijft ziet dat wachten op de machine vaak het grootste deel is.',
         },
         {
           q: 'Waarom moet je de stoptijd T op de echte cel meten?',
           options: [
-            'Hij groeit met de snelheid en payload van de robot, inclusief grijper',
-            'Datasheetwaarden zijn altijd 50% te kort',
-            'De norm verbiedt datasheetwaarden',
-            'Lichtschermen worden met de jaren trager',
+            'Ze worden bij hogere snelheid en payload langer, ook met grijper',
+            'Datasheetwaarden komen bij robots vaak te kort uit',
+            'De norm schrijft een vaste stoptijd voor lichtschermen voor',
+            'Lichtschermen worden met de jaren trager bij het stoppen',
           ],
-          answer: 'Hij groeit met de snelheid en payload van de robot, inclusief grijper',
+          answer: 'Ze worden bij hogere snelheid en payload langer, ook met grijper',
           why: 'Een zwaardere, snellere arm heeft langer nodig om te remmen, dus de echte opstelling bepaalt T.',
         },
         {
           q: 'Kleine onderdelen komen los in een bak. Hoe bied je ze meestal zonder camera aan een robot aan?',
-          options: ['Met een trilpot die ze in één stand zet', 'Met een snellere robot', 'Met een zwaardere grijper', 'Met een lichtscherm'],
+          options: ['Met een snellere robot', 'Met een zwaardere grijper', 'Met een lichtscherm ervoor', 'Met een trilpot die ze in één stand zet'],
           answer: 'Met een trilpot die ze in één stand zet',
           why: 'De trilpot schudt de onderdelen in één stand, zodat de robot elk onderdeel op een bekende plek vindt.',
+        },
+        {
+          q: 'De robot wacht elke cyclus bij de machinedeur. Waarom levert een snellere robot nauwelijks meer output?',
+          options: [
+            'De robot maakt bij hogere snelheid meer fouten',
+            'De machine bepaalt het tempo, dus het wachten blijft',
+            'De grijper wordt zwaarder bij hogere snelheid',
+            'Het lichtscherm moet dan dichterbij hangen',
+          ],
+          answer: 'De machine bepaalt het tempo, dus het wachten blijft',
+          why: 'Als de machine het tempo zet, verkort een snellere arm alleen de beweging, niet de stilstand van de machine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Dubbele grijper', 'Twee grijpers op een pols die in een bezoek wisselen'],
+            ['Trilpot', 'Schudt kleine onderdelen in een stand'],
+            ['Lichtscherm', 'Rij lichtstralen die de robot stopt bij onderbreking'],
+            ['Stoptijd', 'Tijd van aanspreken tot de robot stilstaat'],
+          ],
+          why: 'De dubbele grijper bespaart wisseltijd, de trilpot oriënteert onderdelen, het lichtscherm stopt de robot en de stoptijd bepaalt hoe ver het scherm moet hangen.',
+        },
+        {
+          q: 'Welke uitspraken over de veiligheidsafstand van een lichtscherm bij een robot kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'De datasheet-stoptijd is goed genoeg zonder te meten',
+            'Een langere stoptijd vraagt een grotere afstand',
+            'De stoptijd groeit met snelheid en payload',
+            'Bij het meten moet de echte grijper op de robot zitten',
+            'Een fijner scherm vraagt meer afstand voor vingers',
+          ],
+          answers: [
+            'Een langere stoptijd vraagt een grotere afstand',
+            'De stoptijd groeit met snelheid en payload',
+            'Bij het meten moet de echte grijper op de robot zitten',
+          ],
+          why: 'De afstand volgt uit de gemeten stoptijd van de echte opstelling: snelheid, payload en grijper tellen mee. Een fijner scherm verkleint juist de vingermarge.',
         },
       ],
       situation: {
@@ -1071,18 +1386,6 @@ export default {
           def: 'De tijd van het aanspreken van een beveiliging tot de robot stilstaat.',
         },
       ],
-      teach: [
-        'Een cel ontwerp je rond zijn cyclus. Zet elke beweging op een rij: pakken, verplaatsen, neerzetten, grijper open en dicht, wachten op de machinedeur. Meestal bepaalt de machine het tempo, niet de robot. De vraag is dus hoe lang de machine stilstaat terwijl de robot wisselt.\n\nEen dubbele grijper, twee grijpers op één pols, haalt het klare product eruit en zet het nieuwe erin in één bezoek. Dat kan de stilstand van de machine flink verkorten.',
-        'De aanvoer van onderdelen is vaak lastiger dan de robot. De robot moet elk onderdeel op een bekende plek vinden: in trays of laden, op een band met een stopper, of uit een trilpot die kleine onderdelen in één stand schudt. Losse onderdelen in een bak vragen een camera, en die kost tijd en geld.\n\nDe grijper ontwerp je per product: vingervorm, grijpkracht, een sensor die bevestigt dat hij het product vasthoudt. Vraag hoeveel vingersets het assortiment nodig heeft.',
-        'Afscherming vraagt een veiligheidsafstand. Wie door een lichtscherm reikt, beweegt door terwijl het systeem reageert en de robot remt. ISO 13855 geeft het minimum: S = K × T + C.\n\nT is de totale stoptijd in seconden, van straal onderbroken tot robot stil, gemeten. K is de naderingssnelheid van een hand: 2.000 mm per seconde. C is een toeslag voor vingers die erdoor reiken: 8 × (d − 14) mm, met d de resolutie: het kleinste voorwerp dat het scherm altijd ziet (deze C geldt tot 40 mm).',
-        'Komt S boven de 500 mm uit, reken dan opnieuw met K = 1.600 mm per seconde, maar nooit onder de 500 mm. Een scherm van 14 mm heeft C = 0; een scherm van 30 mm telt 128 mm op.\n\nDe stoptijd groeit met snelheid en payload, dus meet hem op de echte robot met de echte grijper. Robotbesturingen hebben ook veilige zones (safety-rated zones): grenzen voor waar de arm mag komen, bewaakt door gecertificeerde veiligheidssoftware, zodat de cel kleiner kan.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een robot belaadt en ontlaadt een draaibank met een cyclus van 40 seconden. Met een enkele grijper opent de robot de deur, haalt het klare product eruit, zet het op de afvoer, pakt een ruw stuk en legt het in. De draaibank staat elke keer 20 seconden stil: samen 60 seconden, dus de cel maakt 3.600 / 60 = 60 stuks per uur.\n\nMet een dubbele grijper komt de robot aan met een ruw stuk in de hand, wisselt in één bezoek, en staat de draaibank 8 seconden stil.',
-        ask: 'Wat is de nieuwe cyclus, en de output per uur?',
-        reveal: '40 + 8 = 48 seconden per stuk, dus 3.600 / 48 = 75 stuks per uur: 25% meer uit dezelfde draaibank.\n\nDe robot doet de afvoer en het volgende ruwe stuk nu terwijl de draaibank draait, dus check of die bewegingen in de 40 seconden passen. Check daarna de payload: twee grijpers plus een product aan de flens wegen meer dan één grijper.',
-      },
     },
     {
       id: 'eng.lines.vision',
@@ -1093,23 +1396,108 @@ export default {
         {
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
           options: [
-            'De kracht en druk die hij bij een botsing op een mens mag uitoefenen',
-            'De lengte van zijn kabel',
-            'De snelheid van de band',
-            'De grootte van de teach pendant',
+            'De kracht en druk die de cobot bij een botsing op een mens mag uitoefenen',
+            'De lengte van de kabel tussen de robot en de cel',
+            'De snelheid van de band die de onderdelen aanvoert',
+            'De grootte van de lens van de camera boven de band',
           ],
-          answer: 'De kracht en druk die hij bij een botsing op een mens mag uitoefenen',
+          answer: 'De kracht en druk die de cobot bij een botsing op een mens mag uitoefenen',
           why: 'Contact mag alleen onder grenzen per lichaamsdeel blijven, en dat betekent meestal langzaam bewegen.',
         },
+      ],
+      parts: [
+        {
+        id: 'vision',
+        title: 'Vision en bin picking',
+        teach: [
+          'Met vision kan een robot onderdelen hanteren die niet op een vaste plek liggen. Een 2D-camera boven een band vindt platte producten en vertelt de robot waar hij moet pakken, ook terwijl de band loopt. 3D-vision kijkt in een bak met losse onderdelen en pakt er een: bin picking.\n\nBin picking klinkt als het einde van alle aanvoerproblemen, maar onderdelen haken in elkaar, liggen in hoeken of verstoppen zich. Vraag naar het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste.',
+        ],
+        why: [
+          'Een camera vertelt de robot waar het onderdeel echt ligt, dus het onderdeel hoeft niet op een vaste plek te liggen. Verhaakte of verborgen onderdelen leiden nog steeds tot missers, daarom tellen resultaten op je eigen onderdelen.',
+        ],
+        simpler: [
+          'Denk aan bagagebanden op luchthavens. Koffers komen onder willekeurige hoeken aan en camera’s moeten elke koffer vinden voordat die gepakt kan worden. Sommige koffers liggen onder andere, waardoor de achterblijvers het lastigst blijven.',
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'offline',
+        title: 'Offline programmeren',
+        teach: [
+          'Offline programmeren betekent het robotprogramma schrijven en testen in een 3D-model van de cel op een pc, met software als ABB RobotStudio of FANUC ROBOGUIDE, terwijl de echte cel doorproduceert. Je checkt bereik, botsingen en cyclustijd voordat er iets gebouwd is.\n\nDe echte cel wijkt altijd iets af van het model, dus de insteller corrigeert ter plekke nog een paar sleutelpunten. Goed gedaan scheelt het veel stilstand bij een nieuw product.',
+        ],
+        why: [
+          'Testen in een model vindt bereikproblemen en botsingen voordat er iets gebouwd is, terwijl de echte cel blijft produceren. Het model klopt nooit helemaal, dus blijft een korte correctie ter plekke nodig.',
+        ],
+        simpler: [
+          'Denk aan vluchtsimulatoren. Piloten oefenen routes en vinden fouten op schermen lang voordat ze in echte vliegtuigen zitten, en de toestellen blijven intussen vliegen. Simulatoren vormen niet de echte lucht, dus korte controles op het echte werk blijven nodig.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'collab',
+        title: 'Collaboratieve modi',
+        teach: [
+          'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, nu opgenomen in ISO 10218-2:2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
+        ],
+        why: [
+          'Ruimte delen met mensen betekent beperken wat de robot een lichaam kan aandoen, door afstand te houden of door kracht te begrenzen. De vier modi verschillen in hoe ze die bescherming regelen.',
+        ],
+        simpler: [
+          'Denk aan partners die samen de dansvloer delen. Ze kunnen uit elkaar blijven, afremmen als ze dichtbij komen, elkaar bij de hand leiden of licht aanraken waar dat geen kwaad doet. De cobotmodi volgen dezelfde ideeën, met sensoren en grenzen in plaats van gevoel.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.vision.modes',
+            alt: 'De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing.',
+          },
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'fit',
+        title: 'Wanneer een cobot past',
+        teach: [
+          'Een cobot past bij lichte onderdelen, gematigde snelheid, vaak wisselende producten en werk naast een mens: schroeven, lijmen, een machine beladen in één of twee ploegen. Hij past minder bij een korte takt, zware lasten of scherp gereedschap; dan is een industriële robot met hek of scanner vaak goedkoper per stuk.\n\nGeloofwaardige vragen: “Welke collaboratieve modus gebruiken jullie? Welke snelheid stond de risicobeoordeling toe? Wat is de cyclus op die snelheid?”',
+        ],
+        why: [
+          'De grenzen aan snelheid en kracht van een cobot passen bij licht, gevarieerd werk naast een persoon. Bij een korte takt of zware lasten kosten die grenzen meer dan een afgeschermde robot.',
+        ],
+        simpler: [
+          'Denk aan schroevendraaiers en voorhamers. De schroevendraaier is voorzichtig en handig voor kleine, wisselende klussen op de werkbank, terwijl de voorhamer past waar kracht en snelheid gevraagd worden. Cobots vormen de schroevendraaiers onder de robots.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'takt',
+        title: 'Een cobot tegen de takt',
+        pictures: [
+          {
+            id: 'eng.lines.vision.takt',
+            alt: 'De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een inpakstation moet elke 14 seconden een doos af hebben (takt). Een integrator stelt een cobot zonder afscherming voor. Op volle snelheid duurt de beweging 6 seconden, en de rest van de cyclus (pakken, neerzetten, etiket scannen) 4 seconden.\n\nGa ervan uit dat de risicobeoordeling kracht- en vermogensbegrenzing hier alleen op halve snelheid toestaat, omdat er mensen binnen bereik langslopen.\n\nStap 1: op halve snelheid duurt de beweging 12 seconden, dus de cyclus is 12 + 4 = 16 seconden.',
+          ask: 'Haalt hij de takt, en wat stel je voor?',
+          reveal: 'Nee: 16 seconden tegen een takt van 14.\n\nTwee opties. Snelheids- en afstandsbewaking: een scanner laat de robot op volle snelheid draaien, een cyclus van 10 seconden, zolang er niemand in de buurt is, en remt hem alleen af als iemand dichtbij komt. Of een industriële robot achter een hek, als er zelden iemand hoeft te komen. Vraag hoe vaak er echt iemand de zone in loopt; dat bepaalt wat goedkoper is.',
+        },
+        ask: ['r2'],
+      },
       ],
       said: 'Wat engineers zeggen: “Een cobot is een robot met een snelheidsbegrenzer. Heb je de takt nodig, scan de zone of zet er een hek om.”',
       recall: [
         {
-          q: 'De beweging van een cobot duurt op volle snelheid 5 seconden en de rest van de cyclus 3 seconden. De risicobeoordeling staat alleen halve snelheid toe. Ga ervan uit dat halve snelheid de bewegingstijd verdubbelt. Wat is de cyclus, in seconden?',
-          number: 13,
-          tolerance: 0.2,
-          unit: 's',
-          why: 'Halve snelheid verdubbelt de beweging: 2 × 5 = 10 seconden; 10 + 3 = 13 seconden.',
+          q: 'De risicobeoordeling staat een cobot naast mensen alleen verlaagde snelheid toe. Welke tijd vergelijk je met de takt?',
+          options: [
+            'De bewegingstijd uit de datasheet op volle snelheid',
+            'De tijd die een operator nodig heeft om erheen te lopen',
+            'De cyclus bij die verlaagde snelheid, met de rest van de cyclus erbij',
+            'De cyclus van de langzaamste machine in de lijn',
+          ],
+          answer: 'De cyclus bij die verlaagde snelheid, met de rest van de cyclus erbij',
+          why: 'Alleen de cyclus bij de toegestane snelheid zegt of de takt gehaald wordt; de datasheet geeft de snelle waarde.',
         },
         {
           q: 'Bij welke collaboratieve modus remt de robot af als een mens dichterbij komt?',
@@ -1118,26 +1506,63 @@ export default {
           why: 'Een scanner meet de afstand, en de robot remt af of stopt als mensen naderen.',
         },
         {
-          q: 'Wat vraag je voordat je een demo van bin picking gelooft?',
+          q: 'Wat vraag je aan een leverancier voordat je een demo van bin picking gelooft?',
           options: [
-            'Het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste in de bak',
-            'Het merk van de camera',
-            'Het aantal assen van de robot',
-            'Of er een teach pendant bij zit',
+            'Het merk van de camera en de lens die erop zit',
+            'Pakpercentage en cyclus op je eigen onderdelen, ook de laatste in de bak',
+            'Het aantal assen van de robot die de onderdelen pakt',
+            'Of de cel een teach pendant voor de insteller meekrijgt',
           ],
-          answer: 'Het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste in de bak',
+          answer: 'Pakpercentage en cyclus op je eigen onderdelen, ook de laatste in de bak',
           why: 'Demo’s gebruiken makkelijke onderdelen; verhaakte stukken en de laatste in de hoeken bepalen het echte resultaat.',
         },
         {
-          q: 'Wat bespaart offline programmeren vooral?',
+          q: 'Welke kosten bespaart het bouwen van het programma in een pc-model van de cel vooral?',
           options: [
-            'Het grootste deel van de tijd dat de echte cel stilstaat voor programmeren',
-            'Al het correctiewerk ter plekke',
-            'De risicobeoordeling',
-            'Het grijperontwerp',
+            'Het correctiewerk dat na het programmeren ter plekke overblijft',
+            'De risicobeoordeling van de toepassing',
+            'Het ontwerp van de behuizing rond de cel',
+            'De tijd dat de echte cel stilstaat voor het programmeren van een nieuw product',
           ],
-          answer: 'Het grootste deel van de tijd dat de echte cel stilstaat voor programmeren',
+          answer: 'De tijd dat de echte cel stilstaat voor het programmeren van een nieuw product',
           why: 'Het programma wordt op een pc gebouwd en getest terwijl de cel produceert; alleen het corrigeren blijft over.',
+        },
+        {
+          q: 'Platte onderdelen liggen op willekeurige plekken op een bewegende band. Wat voeg je toe?',
+          options: [
+            'Een tweede robot die van de band pakt',
+            'Een 2D-camera boven de band die zegt waar de robot moet pakken',
+            'Een robot uit een zwaardere payloadklasse',
+            'Een lichtscherm langs de band',
+          ],
+          answer: 'Een 2D-camera boven de band die zegt waar de robot moet pakken',
+          why: 'Een 2D-camera vindt platte onderdelen en geeft de pakplek door, ook terwijl de band doorloopt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Vision', 'Camera’s en software die onderdelen vinden'],
+            ['Bin picking', 'Losse onderdelen uit een bak pakken met 3D-vision'],
+            ['Offline programmeren', 'Het programma bouwen in een model op een pc'],
+            ['Cobot', 'Robot voor werk naast mensen, met grenzen aan kracht en snelheid'],
+          ],
+          why: 'Vision zoekt de onderdelen, bin picking pakt ze uit de bak, offline programmeren bouwt het programma in een model en de cobot werkt naast mensen met grenzen.',
+        },
+        {
+          q: 'Welke situaties op een inpakstation passen beter bij een cobot dan bij een industriële robot? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Een korte takt met zware onderdelen',
+            'Vaak wisselende producten',
+            'Lichte onderdelen op een gematigde snelheid',
+            'Een scherp gereedschap vlak naast een persoon',
+            'Schroeven of lijmen naast een persoon',
+          ],
+          answers: ['Vaak wisselende producten', 'Lichte onderdelen op een gematigde snelheid', 'Schroeven of lijmen naast een persoon'],
+          why: 'Een cobot past bij licht werk met wisselende producten naast een persoon. Korte takt, zware lasten en scherp gereedschap vragen om een robot met hek of scanner.',
         },
       ],
       situation: {
@@ -1173,30 +1598,6 @@ export default {
           def: 'Een collaboratieve modus waarin contact mag, maar kracht en druk onder grenzen per lichaamsdeel blijven (ISO/TS 15066).',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.vision.modes',
-          after: 2,
-          alt: 'De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing.',
-        },
-        {
-          id: 'eng.lines.vision.takt',
-          after: 'example',
-          alt: 'De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14.',
-        },
-      ],
-      teach: [
-        'Met vision kan een robot onderdelen hanteren die niet op een vaste plek liggen. Een 2D-camera boven een band vindt platte producten en vertelt de robot waar hij moet pakken, ook terwijl de band loopt. 3D-vision kijkt in een bak met losse onderdelen en pakt er een: bin picking.\n\nBin picking klinkt als het einde van alle aanvoerproblemen, maar onderdelen haken in elkaar, liggen in hoeken of verstoppen zich. Vraag naar het pakpercentage en de cyclus op je eigen onderdelen, ook de laatste.',
-        'Offline programmeren betekent het robotprogramma schrijven en testen in een 3D-model van de cel op een pc, met software als ABB RobotStudio of FANUC ROBOGUIDE, terwijl de echte cel doorproduceert. Je checkt bereik, botsingen en cyclustijd voordat er iets gebouwd is.\n\nDe echte cel wijkt altijd iets af van het model, dus de insteller corrigeert ter plekke nog een paar sleutelpunten. Goed gedaan scheelt het veel stilstand bij een nieuw product.',
-        'Collaboratief gaat over de toepassing: mens en robot delen de ruimte. Er zijn vier manieren: een bewaakte stop als iemand binnenkomt; handgeleiding; snelheids- en afstandsbewaking, waarbij een scanner de robot afremt als mensen dichterbij komen; en kracht- en vermogensbegrenzing, waarbij contact mag maar onder grenzen per lichaamsdeel uit ISO/TS 15066 blijft, nu opgenomen in ISO 10218-2:2025.\n\nOnder die grenzen blijven betekent meestal langzaam bewegen en licht, rond gereedschap.',
-        'Een cobot past bij lichte onderdelen, gematigde snelheid, vaak wisselende producten en werk naast een mens: schroeven, lijmen, een machine beladen in één of twee ploegen. Hij past minder bij een korte takt, zware lasten of scherp gereedschap; dan is een industriële robot met hek of scanner vaak goedkoper per stuk.\n\nGeloofwaardige vragen: “Welke collaboratieve modus gebruiken jullie? Welke snelheid stond de risicobeoordeling toe? Wat is de cyclus op die snelheid?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een inpakstation moet elke 14 seconden een doos af hebben (takt). Een integrator stelt een cobot zonder afscherming voor. Op volle snelheid duurt de beweging 6 seconden, en de rest van de cyclus (pakken, neerzetten, etiket scannen) 4 seconden.\n\nGa ervan uit dat de risicobeoordeling kracht- en vermogensbegrenzing hier alleen op halve snelheid toestaat, omdat er mensen binnen bereik langslopen.\n\nStap 1: op halve snelheid duurt de beweging 12 seconden, dus de cyclus is 12 + 4 = 16 seconden.',
-        ask: 'Haalt hij de takt, en wat stel je voor?',
-        reveal: 'Nee: 16 seconden tegen een takt van 14.\n\nTwee opties. Snelheids- en afstandsbewaking: een scanner laat de robot op volle snelheid draaien, een cyclus van 10 seconden, zolang er niemand in de buurt is, en remt hem alleen af als iemand dichtbij komt. Of een industriële robot achter een hek, als er zelden iemand hoeft te komen. Vraag hoe vaak er echt iemand de zone in loopt; dat bepaalt wat goedkoper is.',
-      },
     },
     {
       id: 'eng.lines.errors',
