@@ -484,7 +484,7 @@ export default {
           "id": "eighty",
           "title": "Even good inspectors miss defects",
           "teach": [
-            "Even good people miss defects. Studies of 100% visual inspection often report that about 80% of defects are found, with a wide range of roughly 70 to 90%, and less with fatigue, rare defects and fast lines (Sandia literature review, See, 2012).\n\nA second inspector helps but doesn’t make it perfect. That is why “we added 100% inspection” is containment: a temporary measure that protects the customer while you find the cause, not a fix."
+            "Even good people miss defects. Studies of 100% visual inspection often report that about 80% of defects are found, with a wide range of roughly 70 to 90%, and less with fatigue, rare defects and fast lines.\n\nA second inspector helps but doesn’t make it perfect. That is why “we added 100% inspection” is containment: a temporary measure that protects the customer while you find the cause, not a fix."
           ],
           "why": [
             "People tire, defects are rare, and rare things are easy to overlook while scanning. So even careful inspectors miss some, and a second inspector only catches part of what remains."
@@ -667,7 +667,7 @@ export default {
           "id": "type1",
           "title": "The type-1 study",
           "teach": [
-            "Before people and parts come in, many German customers ask for a type-1 study (Bosch booklet 10): one operator measures one master part 50 times (at least 25). It checks the gauge alone.\n\nTwo indices come out of it. Cg compares the scatter of the readings with a slice of the tolerance, so it says whether the gauge repeats well enough. Cgk also counts how far the average sits from the master, so it punishes a gauge that reads off. Bosch asks 1.33 or more for both; customers differ."
+            "Before people and parts come in, many German customers ask for a type-1 study (Bosch booklet 10): one operator measures one master part 50 times (at least 25). It checks the gauge alone.\n\nTwo indices come out of it. Cg compares the scatter of the readings with a slice of the tolerance, so it says whether the gauge repeats well enough. Cgk also counts how far the average sits from the master, so it punishes a gauge that reads off. Bosch is read as asking 1.33 or more for both."
           ],
           "why": [
             "The scatter of repeated readings of one master shows how well the gauge repeats, and their average shows where it sits. Cg uses the first, Cgk uses both, so a gauge can pass one and fail the other."
@@ -699,7 +699,7 @@ export default {
           "id": "wheeler",
           "title": "The %GRR debate",
           "teach": [
-            "Statistician Donald Wheeler criticises %GRR (“An Honest Gauge R&R Study”, 2006). It is a ratio of standard deviations, but standard deviations don’t add; variances do. At 30% GRR the gauge holds only about 9% of the variance; the parts still hold 91%.\n\nWheeler uses the intraclass correlation, the share of the variance that comes from the parts, and by his reading the AIAG bands are too strict. Most plants keep the AIAG numbers because the customer manual requires them."
+            "Statistician Donald Wheeler criticises %GRR (“An Honest Gauge R&R Study”). It is a ratio of standard deviations, but standard deviations don’t add; variances do. At 30% GRR the gauge holds only about 9% of the variance; the parts still hold 91%.\n\nWheeler uses the intraclass correlation, the share of the variance that comes from the parts, and by his reading the AIAG bands are too strict. Most plants keep the AIAG numbers because the customer manual requires them."
           ],
           "why": [
             "Spreads do not add, variances do, so the share of variance a gauge uses is its ratio squared. A gauge at 30% of the spread therefore claims well under a tenth of the variance."

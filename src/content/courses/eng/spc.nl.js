@@ -484,7 +484,7 @@ export default {
           "id": "eighty",
           "title": "Ook goede inspecteurs missen defecten",
           "teach": [
-            "Ook goede mensen missen defecten. Onderzoek naar 100% visuele inspectie meldt vaak dat zo’n 80% van de defecten wordt gevonden, met een brede spreiding van grofweg 70 tot 90%, en minder bij vermoeidheid, zeldzame defecten en snelle lijnen (literatuuroverzicht van Sandia, See, 2012).\n\nEen tweede inspecteur helpt, maar maakt het niet perfect. Daarom is “we hebben 100%-inspectie toegevoegd” een noodmaatregel (containment): een tijdelijke maatregel die de klant beschermt terwijl je de oorzaak zoekt, geen oplossing."
+            "Ook goede mensen missen defecten. Onderzoek naar 100% visuele inspectie meldt vaak dat zo’n 80% van de defecten wordt gevonden, met een brede spreiding van grofweg 70 tot 90%, en minder bij vermoeidheid, zeldzame defecten en snelle lijnen.\n\nEen tweede inspecteur helpt, maar maakt het niet perfect. Daarom is “we hebben 100%-inspectie toegevoegd” een noodmaatregel (containment): een tijdelijke maatregel die de klant beschermt terwijl je de oorzaak zoekt, geen oplossing."
           ],
           "why": [
             "Mensen raken moe, defecten zijn zeldzaam en zeldzame dingen zijn tijdens het scannen makkelijk te missen. Zelfs zorgvuldige inspecteurs missen er dus wat, en een tweede inspecteur vangt maar een deel van de rest."
@@ -667,7 +667,7 @@ export default {
           "id": "type1",
           "title": "De type-1-studie",
           "teach": [
-            "Vóór er mensen en onderdelen bij komen, vragen veel Duitse klanten een type-1-studie (Bosch-boekje 10): één operator meet één master 50 keer (minstens 25). Zo check je het meetmiddel alleen.\n\nDaar komen twee indexen uit. Cg vergelijkt de spreiding van de metingen met een deel van de tolerantie, en zegt dus of het meetmiddel goed genoeg herhaalt. Cgk telt ook hoe ver het gemiddelde van de master af zit, en bestraft dus een meetmiddel dat ernaast leest. Bosch vraagt voor allebei 1,33 of meer; klanten verschillen."
+            "Vóór er mensen en onderdelen bij komen, vragen veel Duitse klanten een type-1-studie (Bosch-boekje 10): één operator meet één master 50 keer (minstens 25). Zo check je het meetmiddel alleen.\n\nDaar komen twee indexen uit. Cg vergelijkt de spreiding van de metingen met een deel van de tolerantie, en zegt dus of het meetmiddel goed genoeg herhaalt. Cgk telt ook hoe ver het gemiddelde van de master af zit, en bestraft dus een meetmiddel dat ernaast leest. Bosch wordt meestal gelezen als 1,33 of meer voor allebei; klanten verschillen."
           ],
           "why": [
             "De spreiding van herhaalde metingen op de master laat zien hoe goed het meetmiddel herhaalt, en het gemiddelde waar het zit. Cg gebruikt het eerste, Cgk beide, dus een meetmiddel kan voor de ene slagen en voor de andere zakken."
@@ -699,7 +699,7 @@ export default {
           "id": "wheeler",
           "title": "De discussie over %GRR",
           "teach": [
-            "Statisticus Donald Wheeler bekritiseert %GRR (“An Honest Gauge R&R Study”, 2006). Het is een verhouding van standaardafwijkingen, maar standaardafwijkingen tellen niet op; varianties wel. Bij 30% GRR heeft het meetmiddel maar zo’n 9% van de variantie; de onderdelen nog 91%.\n\nWheeler gebruikt de intraclass-correlatie (intraclass correlation), het deel van de variantie dat van de onderdelen komt, en volgens hem zijn de AIAG-grenzen te streng. De meeste fabrieken houden de AIAG-getallen, omdat het klanthandboek ze eist."
+            "Statisticus Donald Wheeler bekritiseert %GRR (“An Honest Gauge R&R Study”). Het is een verhouding van standaardafwijkingen, maar standaardafwijkingen tellen niet op; varianties wel. Bij 30% GRR heeft het meetmiddel maar zo’n 9% van de variantie; de onderdelen nog 91%.\n\nWheeler gebruikt de intraclass-correlatie (intraclass correlation), het deel van de variantie dat van de onderdelen komt, en volgens hem zijn de AIAG-grenzen te streng. De meeste fabrieken houden de AIAG-getallen, omdat het klanthandboek ze eist."
           ],
           "why": [
             "Spreidingen tellen niet op, varianties wel, dus het aandeel variantie van een meetmiddel is de verhouding in het kwadraat. Een meetmiddel op 30% van de spreiding claimt dus ruim minder dan een tiende van de variantie."
