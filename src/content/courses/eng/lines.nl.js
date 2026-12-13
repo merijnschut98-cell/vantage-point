@@ -9,10 +9,10 @@ export default {
       title: 'Een lijn lezen: stations, cyclustijd en transport',
       pre: [
         {
-          q: 'Een assemblagelijn levert elke 45 seconden een product af. Hoeveel producten is dat per uur?',
-          options: ['45', '60', '80', '100'],
-          answer: '80',
-          why: 'Een uur heeft 3.600 seconden; 3.600 / 45 = 80 producten.',
+          q: 'Wat is een station op een assemblagelijn?',
+          options: ['Een werkplek waar één vast deel van het werk gebeurt', 'De band tussen twee stations van de lijn', 'De lampenkolom op een machine', 'De tijd die één product nodig heeft'],
+          answer: 'Een werkplek waar één vast deel van het werk gebeurt',
+          why: 'Een lijn is een rij stations, en elk station doet één vast deel van het werk aan het product dat langskomt.',
         },
       ],
       parts: [
@@ -26,7 +26,7 @@ export default {
           'Het werk is in vaste stappen verdeeld, zodat veel producten tegelijk in bewerking staan, elk op een eigen station. Wie één product volgt, ziet elke stap die iets toevoegt en wie of wat die uitvoert.',
         ],
         simpler: [
-          'Denk aan de estafetteloop. Elke loper legt het eigen stuk van de baan af en geeft de stok door. De stok bereikt de finish pas als elk stuk gelopen is. Op de lijn werkt het net zo: elk station doet het eigen deel van het werk.',
+          'Denk aan een estafetteloop. Elke loper legt een vast stuk van de baan af en geeft dan het stokje door. Pas als elk stuk gelopen is, bereikt het stokje de finish. Op een lijn werkt het net zo: elk station doet zijn eigen deel van het werk.',
         ],
         film: true,
         ask: ['r4'],
@@ -41,7 +41,7 @@ export default {
           'Een product kan een station pas verlaten als het werk daar klaar is, dus het langzaamste station bepaalt het tempo voor alle andere. Een stopwatch over meerdere producten geeft de gewone tijd, geen uitschieter.',
         ],
         simpler: [
-          'Denk aan het water in de tuinslang. Zit de slang ergens in de knoop, dan bepaalt dat nauwe punt hoeveel water eruit komt, hoe ver de kraan ook openstaat. Op de lijn is het langzaamste station dat nauwe punt: alles erachter wacht.',
+          'Denk aan een tuinslang. Zit er ergens een knik in, dan bepaalt die nauwe plek hoeveel water eruit komt, hoe ver de kraan ook openstaat. Op een lijn is het langzaamste station die nauwe plek: alles erachter moet wachten.',
         ],
         ask: ['r1', 'r2'],
       },
@@ -55,7 +55,7 @@ export default {
           'De takt volgt uit wat de klant vraagt en niet uit de lijn, dus dat is het tempo dat de lijn moet halen. Een station dat trager werkt, levert producten later dan de klant nodig heeft.',
         ],
         simpler: [
-          'Denk aan de dienstregeling op het perron. De treinen vertrekken in het tempo dat de reizigers vragen, niet in het tempo dat de machinist uitkomt. Duurt het instappen langer dan dat tempo, dan groeit de menigte op het perron.',
+          'Denk aan de dienstregeling van een treinstation. De treinen vertrekken in het tempo dat de reizigers nodig hebben, niet in het tempo dat de machinist uitkomt. Duurt het instappen langer dan dat tempo, dan blijft de menigte op het perron groeien.',
         ],
         ask: ['r0'],
       },
@@ -69,7 +69,7 @@ export default {
           'Hoeveel een mens doet, bepaalt wat je op de vloer ziet. Hekken, lichtschermen en signaalzuilen laten zien waar een machine alleen werkt, zodat je het soort station van een afstand herkent.',
         ],
         simpler: [
-          'Denk aan het gazon. Duwmaaiers vragen dat iemand de hele tijd zelf duwt. Bij zitmaaiers stuurt iemand terwijl de motor het werk doet. Maairobots knippen het gras terwijl niemand buiten staat. Stations vallen in dezelfde soorten uiteen.',
+          'Denk aan het maaien van een gazon. Met een duwmaaier moet iemand steeds zelf duwen. Op een zitmaaier stuurt iemand, terwijl de motor het werk doet. Een maairobot maait zonder dat er iemand bij staat. Stations kennen dezelfde soorten.',
         ],
         example: {
           kind: 'worked',
@@ -81,13 +81,8 @@ export default {
       said: 'Wat operators zeggen: “Het dekselstation trekt het niet, elke ochtend staan de pallets ervoor opgestapeld.” Producten die zich voor een station ophopen, zijn het eerste teken van een bottleneck.',
       recall: [
         {
-          q: 'Elk product moet de lijn elke 60 seconden verlaten om de vraag van de klant te halen (de takt). Het langzaamste station heeft 65 seconden nodig. Wat gebeurt er over een dienst?',
-          options: [
-            'Niets, 65 seconden zit dicht genoeg bij de takt',
-            'De snellere stations halen het verschil in',
-            'De lijn maakt minder producten dan de klant nodig heeft',
-            'De takt loopt vanzelf op naar 65 seconden',
-          ],
+          q: 'Elk product moet de lijn elke 45 seconden verlaten om de vraag van de klant te halen (de takt). Het langzaamste station heeft 50 seconden nodig. Wat gebeurt er over een dienst?',
+          options: ['Weinig, want 50 seconden zit dicht genoeg bij de takt', 'De snellere stations halen het verschil in', 'De lijn maakt minder producten dan de klant nodig heeft', 'De takt loopt vanzelf op naar 50 seconden'],
           answer: 'De lijn maakt minder producten dan de klant nodig heeft',
           why: 'De takt volgt uit de klant en de cyclustijd uit het station. Het langzaamste station zit boven de takt, dus de lijn raakt met elk product iets verder achter.',
         },
@@ -215,8 +210,8 @@ export default {
           'Zonder vast ritme kan elk station de tijd nemen die het werk vraagt, en kleine wachtrijen vangen de verschillen op. Een cel houdt het werk dicht bij elkaar, zodat operators met het product kunnen meelopen.',
         ],
         simpler: [
-          'Denk aan de roltrap. Iedereen stapt in hetzelfde ritme op en gaat even snel omhoog, dus treuzelen op de trede kan niet. Getakte lijnen voeren producten op dezelfde manier verder, en elk station moet het werk af hebben voordat het product voorbij is.',
-          'Denk aan de pottenbakkerij. Elke pottenbakker werkt in het eigen tempo en onafgewerkte potten wachten op de plank tussen draaischijf, glazuurtafel en oven. De cel lijkt meer op de pottenbakker die door het kleine atelier loopt en alle stappen zelf doet.',
+          'Denk aan een roltrap. Iedereen stapt in hetzelfde ritme op en gaat even snel omhoog, dus treuzelen op een trede kan niet. Een getakte lijn voert producten op dezelfde manier verder, en elk station moet klaar zijn voordat het product voorbij is.',
+          'Denk aan een pottenbakkerij. Het werk gaat in het tempo van de pot: onafgewerkte potten wachten op een plank tussen de draaischijf, de glazuurtafel en de oven. Een cel lijkt meer op een pottenbakker die door een klein atelier loopt en alle stappen na elkaar doet.',
         ],
         ask: ['r3'],
       },
@@ -230,7 +225,7 @@ export default {
           'Een buffer is een voorraad wachtende producten. Staat een station stil, dan kan het volgende alleen doorwerken tot die voorraad op is, dus de grootte volgt uit de stopduur en het tempo erna.',
         ],
         simpler: [
-          'Denk aan de watertoren. Valt de pomp uit, dan krijgt het dorp nog water zolang er water in de toren zit. Grotere torens dekken langere uitval, maar ze nemen grond in beslag en het water ligt er werkloos te wachten.',
+          'Denk aan een watertoren. Valt de pomp uit, dan krijgt het dorp nog water zolang er water in de toren zit. Een grotere toren overbrugt een langere uitval, maar hij neemt grond in beslag en het water staat er werkloos te wachten.',
         ],
         ask: ['r0', 'r1'],
       },
@@ -244,7 +239,7 @@ export default {
           'Een fout product wordt duurder met elke stap die er waarde aan toevoegt of het dichtmaakt, dus vroeg stoppen is goedkoop. Direct na de risicovolle stap controleren laat ook snel zien welke stap misging.',
         ],
         simpler: [
-          'Denk aan het nalezen van de brief voordat de envelop dichtgaat. Zodra de envelop in de brievenbus ligt, laten tikfouten zich niet meer herstellen. De controle hoort vlak vóór de stap die niet terug te draaien is.',
+          'Denk aan het nalezen van een brief voordat de envelop dichtgaat. Zodra de brief in de brievenbus ligt, valt een tikfout niet meer te herstellen. De controle hoort vlak vóór de stap die je niet kunt terugdraaien.',
         ],
         ask: ['r2'],
       },
@@ -258,7 +253,7 @@ export default {
           'Zonder buffers hangt elk station op elk moment van de buren af, dus een stop verspreidt zich meteen langs de lijn. De beschikbaarheden vermenigvuldigen dan, daarom blijft de lijn ver onder elk afzonderlijk station.',
         ],
         simpler: [
-          'Denk aan de kerstverlichting die in serie is geschakeld. Valt het lampje uit, dan is de hele slinger donker. Lijnen zonder buffers werken zo: de stations vormen de lampjes en elke stop zet de andere ook uit.',
+          'Denk aan kerstverlichting waarvan de lampjes in serie zijn geschakeld. Valt er een lampje uit, dan wordt de hele slinger donker. Een lijn zonder buffers werkt zo: elk station is een lampje en elke stop zet de andere ook uit.',
         ],
         example: {
           kind: 'worked',
@@ -271,7 +266,7 @@ export default {
       said: 'Wat engineers zeggen: “Hij is star gekoppeld, er zit geen buffer in. Elk hikje bij de pers legt de hele lijn plat.” Star gekoppeld betekent: geen plek voor producten tussen de stations.',
       recall: [
         {
-          q: 'Een lijn maakt elke 30 seconden een product. Een station verderop heeft stops die meestal 5 minuten duren. Voor hoeveel producten moet de buffer vóór dat station plek hebben, zodat de stations ervoor één zo’n stop kunnen doorwerken? Ga ervan uit dat die hun cyclus van 30 seconden houden.',
+          q: 'Een lijn maakt elke 30 seconden een product. Een station verderop heeft stops die meestal 5 minuten (300 seconden) duren. Voor hoeveel producten moet de buffer vóór dat station plek hebben, zodat de stations ervoor één zo’n stop kunnen doorwerken? Ga ervan uit dat die hun cyclus van 30 seconden houden.',
           number: 10,
           tolerance: 0.5,
           unit: 'producten',
@@ -402,7 +397,7 @@ export default {
           'Een station dat het product niet kwijt kan, moet stoppen, en een station dat niets krijgt heeft niets te doen. Een buffer ertussen laat elk station even doorwerken als het andere stilvalt.',
         ],
         simpler: [
-          'Denk aan de vaatwasser met rekken aan elke kant. Is het rek voor schone vaat vol, dan stopt het wassen, omdat er geen plek meer is. Komen er geen vuile borden aan, dan wacht de machine gewoon. Buffers zorgen voor extra ruimte die deze problemen uitstelt.',
+          'Denk aan een vaatwasser met een rek aan elke kant. Is het rek voor schone vaat vol, dan stopt het wassen, omdat er nergens plek is. Komen er geen vuile borden aan, dan wacht de machine gewoon. Een buffer is de extra ruimte die die problemen uitstelt.',
         ],
         film: true,
         ask: ['r4'],
@@ -417,7 +412,7 @@ export default {
           'Het volgende station werkt alleen door zolang de buffer producten bevat, per cyclus één. De benodigde plekken volgen dus uit de stopduur gedeeld door de cyclustijd van het station dat doorwerkt.',
         ],
         simpler: [
-          'Denk aan de powerbank voor je telefoon. Hoe lang de telefoon doorloopt als het stopcontact wegvalt, hangt af van wat de powerbank bevat en hoe snel de telefoon verbruikt. Langere uitval vraagt om grotere powerbanks.',
+          'Denk aan een powerbank voor je telefoon. Hoe lang de telefoon doorloopt als het stopcontact wegvalt, hangt af van wat de powerbank bevat en hoe snel de telefoon er stroom uit haalt. Een langere uitval vraagt om een grotere powerbank.',
         ],
         ask: ['r0', 'r3'],
       },
@@ -431,7 +426,7 @@ export default {
           'Een buffer wint alleen producten als het station ervoor meer maakt dan het station erna afneemt. Het verschil tussen die twee snelheden is de snelheid waarmee de buffer weer vol loopt.',
         ],
         simpler: [
-          'Denk aan het bad dat vol loopt terwijl de afvoer lekt. Stroomt de kraan maar iets harder dan de afvoer laat weglopen, dan stijgt het water heel langzaam. Zo herstellen buffers na stilstand met het verschil tussen aanvoer en afvoer.',
+          'Denk aan een bad dat vol loopt terwijl de afvoer lekt. Stroomt de kraan maar iets harder dan de afvoer weglaat, dan stijgt het water heel langzaam. Zo herstelt een buffer na een stop: met het verschil tussen aanvoer en afvoer.',
         ],
         ask: ['r1'],
       },
@@ -445,7 +440,7 @@ export default {
           'Tijd die de bottleneck verliest, is verloren voor de hele lijn, dus de bottleneck mag nooit wachten op een product of op ruimte. De eerste plekken van een buffer halen het meeste wachten weg; latere plekken voegen vooral voorraad toe.',
         ],
         simpler: [
-          'Denk aan de smalle poort bij de ingang van het stadion. Valt de rij voor de poort leeg, dan staat de poort stil, en elk stilstaand moment is verloren voor de menigte. Volle rijen ervoor en vrije ruimte erachter houden de poort bezig.',
+          'Denk aan de smalle poort bij de ingang van een stadion. Valt de rij voor de poort leeg, dan staat de poort stil, en elk moment stilstand is voor de hele menigte verloren. Een volle rij ervoor en vrije ruimte erachter houden de poort bezig.',
         ],
         ask: ['r2'],
       },
@@ -464,15 +459,10 @@ export default {
       said: 'Wat engineers zeggen: “De buffer is er wel, maar hij loopt nooit meer vol voor de volgende stop.” Dan heeft het station ervoor te weinig overcapaciteit.',
       recall: [
         {
-          q: 'Een station na een buffer doet 40 seconden over een product. Het station vóór de buffer heeft stops tot 4 minuten. Hoe bepaal je de buffer om het station erna te voeden?',
-          options: [
-            'De langste stop delen door de cyclustijd na de buffer: ongeveer 6 plaatsen',
-            'De cyclustijd vóór de buffer nemen en verdubbelen',
-            'De kortste stop gebruiken, want langere stops vragen andere maatregelen',
-            'De stations in de lijn tellen en per station een plaats toevoegen',
-          ],
-          answer: 'De langste stop delen door de cyclustijd na de buffer: ongeveer 6 plaatsen',
-          why: 'De buffer moet bevatten wat het station erna tijdens de langste stop verbruikt: 240 seconden bij 40 seconden per product is 6 plaatsen.',
+          q: 'Het station vóór een buffer staat soms stil. Wat bepaalt hoeveel plaatsen de buffer nodig heeft om het station erna door zo’n stop heen te laten werken?',
+          options: ['De duur van de stop gedeeld door de cyclustijd na de buffer', 'De cyclustijd vóór de buffer, verdubbeld', 'De kortste stop, want langere vragen andere maatregelen', 'Het aantal stations, een plaats per station'],
+          answer: 'De duur van de stop gedeeld door de cyclustijd na de buffer',
+          why: 'Het station na de buffer verbruikt één product per cyclus, dus de buffer moet de stopduur gedeeld door die cyclustijd bevatten.',
         },
         {
           q: 'Het station vóór een buffer is maar iets sneller dan het station erna. Wat betekent dat voor de buffer na een lange stop?',
@@ -587,10 +577,10 @@ export default {
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {
-          q: 'Een lijn bevat gemiddeld 60 producten en maakt er 120 per uur. Hoe lang zit één product in de lijn?',
-          options: ['2 uur', '30 minuten', '60 minuten', '12 minuten'],
-          answer: '30 minuten',
-          why: 'Doorlooptijd = producten in de lijn / output = 60 / 120 = 0,5 uur.',
+          q: 'Wat betekent WIP (work in progress) op een lijn?',
+          options: ['De producten in de lijn, in stations en buffers', 'De producten die vorige week zijn verzonden', 'De producten in het magazijn die op de klant wachten', 'De producten die aan het eind van de lijn zijn afgekeurd'],
+          answer: 'De producten in de lijn, in stations en buffers',
+          why: 'WIP is alles wat is begonnen maar nog niet af is, in de stations en de buffers.',
         },
       ],
       parts: [
@@ -604,7 +594,7 @@ export default {
           'Een stop op het ene station laat de buren droogvallen of verstoppen, en stops op verschillende stations kunnen overlappen. Gemiddelden strijken dat glad; een model dat elke gebeurtenis afspeelt laat zien wat een spreadsheet niet kan.',
         ],
         simpler: [
-          'Denk aan de rij bij de skilift. Valt iemand bij de ingang, dan moet iedereen erachter wachten, en de gemiddelde snelheid over de dag verbergt dat. Alleen door elke skiër te volgen zie je waar de rij vastloopt.',
+          'Denk aan de rij bij een skilift. Valt iemand bij de ingang, dan moet iedereen erachter wachten, en de gemiddelde snelheid over de dag verbergt dat. Pas als je elke skiër volgt, zie je waar de rij vastloopt.',
         ],
         ask: ['r4'],
       },
@@ -618,7 +608,7 @@ export default {
           'Een simulatie kost tijd en data, dus ze loont alleen waar stations elkaar beïnvloeden en de beslissing duur is. De uitkomst is zo goed als de stopdata die erin gaan, met hun spreiding.',
         ],
         simpler: [
-          'Denk aan het weermodel. Het loont voor de storm die over veel streken trekt, maar niemand draait het om te beslissen of de was buiten droog wordt. De moeite hoort daar waar veel dingen op elkaar werken.',
+          'Denk aan een weermodel. Het loont om het te draaien voor een storm die over veel streken trekt, maar niemand doet dat om te beslissen of de was buiten droog wordt. De moeite hoort daar waar veel dingen op elkaar inwerken.',
         ],
         ask: ['r2'],
       },
@@ -632,7 +622,7 @@ export default {
           'Een model dat een bekend verleden niet kan nabootsen, geeft geen reden om de voorspelling te vertrouwen. De wet van Little geldt voor elke stabiele lijn, dus de wet geeft een snelle check of de cijfers bij elkaar passen.',
         ],
         simpler: [
-          'Denk aan de navigatie-app die de route van gisteren juist moet tonen. Pas als die klopt met wat er gebeurde, geloof je het advies voor morgen. De wet van Little is de snelle som die routes ontmaskert die niet kunnen kloppen.',
+          'Denk aan een navigatie-app die de route van gisteren juist moet laten zien. Pas als die klopt met wat er gebeurde, geloof je het advies voor morgen. De wet van Little is de snelle som die een route ontmaskert die niet kan kloppen.',
         ],
         pictures: [
           {
@@ -652,7 +642,7 @@ export default {
           'Een nieuwe lijn moet worden afgesteld, gerepareerd en aangeleerd voordat ze op ontwerpsnelheid draait, dus de output klimt over weken tot maanden. Een curve met weekdoelen laat zien wanneer het geld binnenkomt.',
         ],
         simpler: [
-          'Denk aan het orkest dat de nieuwe symfonie instudeert. De vroege repetities klinken ruw en het concert bereikt pas na weken oefenen het beste niveau. Ook nieuwe lijnen hebben tijd nodig voordat ze op volle sterkte spelen.',
+          'Denk aan een trainingsschema voor een marathon. In de beginweken gaat het tempo traag en vermoeiend, en het wedstrijdtempo komt pas na een lange opbouw. Ook een nieuwe lijn heeft tijd nodig voordat hij op volle snelheid draait.',
         ],
         ask: ['r1'],
       },
@@ -822,7 +812,7 @@ export default {
           'Elk gewricht draait met een eigen motor, en de hoeken van alle gewrichten samen bepalen waar de hand uitkomt. Meer gewrichten betekent dat de hand een punt vanuit meer richtingen kan benaderen.',
         ],
         simpler: [
-          'Denk aan gelede bureaulampen. De gewrichten onderaan, in het midden en bij de kop draaien los van elkaar en laten het licht samen over het hele bureau schijnen, onder elke hoek. Robotarmen werken zo, met motoren in de gewrichten in plaats van veren.',
+          'Denk aan een bureaulamp met een knikarm. De gewrichten onderaan, in het midden en bij de kop draaien los van elkaar en laten het licht samen over het hele bureau schijnen, onder elke hoek. Een robotarm werkt zo, met motoren in de gewrichten in plaats van veren.',
         ],
         film: true,
         ask: ['r4'],
@@ -837,7 +827,7 @@ export default {
           'De arm positioneert alleen een punt in de ruimte; wat daar gebeurt hangt af van wat op de pols zit. Een ander gereedschap geeft een andere klus zonder dat de arm verandert.',
         ],
         simpler: [
-          'Denk aan boormachines met koffers vol opzetstukken. De machine zelf draait alleen, en het opzetstuk bepaalt of je boort, schroeft of schuurt. Robotpolsen werken zo: de arm beweegt en het gemonteerde gereedschap doet het eigenlijke werk.',
+          'Denk aan een boormachine met een koffer vol opzetstukken. De machine zelf draait alleen, en het opzetstuk bepaalt of je boort, schroeft of schuurt. Een robotpols werkt zo: de arm beweegt en het gereedschap doet het eigenlijke werk.',
         ],
         ask: ['r3'],
       },
@@ -851,7 +841,7 @@ export default {
           'Het programma slaat op waar de punt hoort te zitten, niet waar het gereedschap zit. Buigt het gereedschap, dan zit de punt ergens anders terwijl de opgeslagen posities gelijk blijven, dus alles verschuift evenveel.',
         ],
         simpler: [
-          'Denk aan schrijven met pennen waarvan de punt is verbogen. Je hand volgt dezelfde lijnen, maar de inkt komt iets naast waar je bedoelde. Elke letter staat op dezelfde manier scheef, tot je rekening houdt met de nieuwe punt.',
+          'Denk aan schrijven met een pen waarvan de punt is verbogen. Je hand volgt dezelfde lijnen, maar de inkt komt een stukje naast waar je bedoelde. Elke letter staat in dezelfde richting scheef, tot je rekening houdt met de nieuwe punt.',
         ],
         ask: ['r1'],
       },
@@ -865,7 +855,7 @@ export default {
           'De vrijgaveknop werkt alleen in een vastgehouden middenstand, dus wie loslaat of schrikt zet de robot automatisch stil. De lage snelheid in handbediening geeft iemand naast de arm tijd om te reageren.',
         ],
         simpler: [
-          'Denk aan heggenscharen met veiligheidsknop. Zo’n schaar snijdt alleen zolang de knop op de juiste plek wordt ingehouden, en loslaten stopt de messen. De knop op de pendant beschermt de insteller naast de robot op dezelfde manier.',
+          'Denk aan een heggenschaar met een veiligheidsknop. Die snijdt alleen zolang je de knop op de juiste plek ingedrukt houdt, en loslaten stopt de messen. De knop op de pendant beschermt de insteller naast de robot op dezelfde manier.',
         ],
         ask: ['r2', 'r0', 'c1'],
       },
@@ -1009,14 +999,9 @@ export default {
       title: 'Robots: types, bereik en veiligheid',
       pre: [
         {
-          q: 'Een robot heeft een payload van 10 kg (het gewicht dat hij aan zijn pols mag dragen). Zijn grijper, de hand die het product vasthoudt, weegt 4 kg. Wat is het zwaarste product dat hij op volle snelheid kan hanteren?',
-          options: [
-            'Hooguit 6 kg, en minder als het gewicht uit het midden zit',
-            '10 kg, de volle rating van de robot',
-            '14 kg, want de grijper telt niet mee',
-            'Zwaardere producten, op lagere snelheid',
-          ],
-          answer: 'Hooguit 6 kg, en minder als het gewicht uit het midden zit',
+          q: 'Een robot heeft een payload van 12 kg (het gewicht dat hij aan zijn pols mag dragen). Zijn grijper, de hand die het product vasthoudt, weegt 3 kg. Wat is het zwaarste product dat hij op volle snelheid kan hanteren?',
+          options: ['Hooguit 9 kg, en minder als het gewicht uit het midden zit', '12 kg, de volle rating van de robot', '15 kg, want de grijper telt niet mee', 'Zwaardere producten, op lagere snelheid'],
+          answer: 'Hooguit 9 kg, en minder als het gewicht uit het midden zit',
           why: 'De payload is inclusief grijper; een last waarvan het gewicht verder van de pols zit, verlaagt wat de robot kan dragen.',
         },
       ],
@@ -1033,8 +1018,8 @@ export default {
           'Elk robottype ruilt bewegingsvrijheid in voor snelheid: minder assen in een vast vlak bewegen sneller. Een cobot geeft snelheid en kracht op om veilig naast mensen te werken.',
         ],
         simpler: [
-          'Denk aan havenkranen die draaien, hijsen en de giek verlengen. Containers kunnen vrijwel overal binnen bereik worden neergezet, van bijna elke kant. Knikarmrobots doen hetzelfde in kleinere ruimtes en met lichtere lasten.',
-          'Denk aan de toonarm van platenspelers. Die zwaait vlak over de plaat en zakt alleen aan het eind omlaag, wat snel en precies is maar geen hoeken om kan. SCARA-robots bewegen als die arm.',
+          'Denk aan een havenkraan die draait, hijst en de giek uitschuift. Een container kan vrijwel overal binnen bereik worden neergezet, van bijna elke kant. Een knikarmrobot doet hetzelfde in een kleinere ruimte en met lichtere lasten.',
+          'Denk aan de arm van een platenspeler. Die zwaait vlak over de plaat en zakt alleen aan het eind omlaag: snel en precies, maar hij kan niet om hoeken heen. Een SCARA-robot beweegt als die arm.',
         ],
         film: true,
         ask: ['r1', 'c0'],
@@ -1049,7 +1034,7 @@ export default {
           'De rating gaat ervan uit dat de last dicht bij de flens zit. Hoe verder het gewicht naar buiten zit, hoe harder het aan de arm trekt, dus het toegestane gewicht daalt.',
         ],
         simpler: [
-          'Denk aan het vasthouden van hengels. Vis vlak bij je hand is makkelijk op te tillen, maar dezelfde vis aan het uiteinde van lange lijnen trekt veel harder aan je pols. Robotlasten werken zo: hoe verder naar buiten, hoe minder de robot draagt.',
+          'Denk aan het vasthouden van een hengel. Een visje vlak bij je hand til je makkelijk op, maar dezelfde vis aan het uiteinde van een lange lijn trekt veel harder aan je pols. Bij een robot is dat net zo: hoe verder naar buiten de last hangt, hoe minder hij kan dragen.',
         ],
         ask: ['r0', 'c1'],
       },
@@ -1063,7 +1048,7 @@ export default {
           'De datasheet geeft alleen de bewegingstijd op topsnelheid. Echte cycli voegen alles eromheen toe: optrekken, nauwkeurig plaatsen, grijperacties en wachten, dus het totaal is duidelijk langer.',
         ],
         simpler: [
-          'Denk aan sprinters met indrukwekkende topsnelheid. Elke race bevat ook het afzetten bij de start en het uitlopen na de finish, dus de tijd op de klok is langer dan de topsnelheid doet vermoeden.',
+          'Denk aan een sprinter met een indrukwekkende topsnelheid. Een race bestaat ook uit het afzetten bij de start en het uitlopen na de finish, dus de tijd op de klok is langer dan de topsnelheid doet vermoeden.',
         ],
         ask: ['r3'],
       },
@@ -1077,7 +1062,7 @@ export default {
           'Een robot kan iemand raken voordat die de beweging merkt, dus een beveiliging moet de robot stoppen of mensen op afstand houden. Een risicobeoordeling is de schriftelijke check dat de gekozen beveiliging bij de echte klus past.',
         ],
         simpler: [
-          'Denk aan dierenverblijven met poortjes voor de verzorger. Of dat veilig is, hangt af van het dier, het hek en de manier van binnenkomen, niet alleen van hoe tam het dier is. Robotcellen worden zo beoordeeld, als geheel.',
+          'Denk aan een dierenverblijf met een poortje voor de verzorger. Of dat veilig is, hangt af van het dier, het hek en de manier van binnenkomen, niet alleen van hoe tam het dier is. Een robotcel beoordeel je op dezelfde manier: als geheel.',
         ],
         example: {
           kind: 'worked',
@@ -1226,7 +1211,7 @@ export default {
           'Elke beweging en wachttijd telt mee in de cyclus, en het traagste deel bepaalt het tempo. In veel cellen is dat de machine, dus tijdwinst bij de robot levert weinig op tenzij de stilstand van de machine kleiner wordt.',
         ],
         simpler: [
-          'Denk aan pitstops in de racerij. De wedstrijd ligt stil tot de wielen verwisseld worden, dus ploegen die tegelijk werken winnen veel meer dan coureurs die daarna iets harder optrekken.',
+          'Denk aan een pitstop in de autoracerij. De race ligt stil tot de wielen zijn verwisseld, dus een ploeg die tegelijk werkt, wint veel meer dan een coureur die daarna iets harder optrekt.',
         ],
         film: true,
         ask: ['r4'],
@@ -1252,7 +1237,7 @@ export default {
           'Een robot weet niet waar een onderdeel ligt, tenzij iets het op een bekende plek aanbiedt. Trays, aanslagen en trilpotten doen dat goedkoop, terwijl een camera kosten en tijd toevoegt.',
         ],
         simpler: [
-          'Denk aan muntentelmachines. Losse munten vallen als hoop naar binnen, maar de machine schudt ze op baantjes waar ze netjes op rij naar buiten rollen. Daarna is tellen makkelijk. Trilpotten bereiden onderdelen zo voor op de robot.',
+          'Denk aan een muntentelmachine. De munten vallen als een hoop naar binnen, maar de machine schudt ze op een baantje waar ze netjes op een rij naar buiten rollen. Daarna is tellen makkelijk. Een trilbak maakt onderdelen op dezelfde manier klaar voor een robot.',
         ],
         ask: ['r3', 'c0'],
       },
@@ -1268,8 +1253,8 @@ export default {
           'De berekening heeft een ondergrens, dus een korte stoptijd maakt de cel niet onbeperkt kleiner. Veiligheidsgerichte zones beperken de arm in software, waardoor een cel kleiner kan worden waar afstand het probleem is.',
         ],
         simpler: [
-          'Denk aan sleeën die doorglijden als je stopt met duwen. Stilstaan lukt niet meteen, dus alles op de route heeft ruimte nodig, en zwaardere of snellere sleeën hebben meer nodig. Dezelfde logica bepaalt hoe ver lichtschermen van het gevaar hangen.',
-          'Denk aan kegels bij wegwerkzaamheden. Minimale ruimte tot het verkeer blijft gelden, hoe langzaam dat ook rijdt. Is er weinig plek, dan laten versperringen die delen van de weg afsluiten de kegels dichterbij staan, zoals softwaregrenzen bij de robotarm.',
+          'Denk aan een slee die doorglijdt als je stopt met duwen. Hij kan niet meteen stilstaan, dus alles op zijn route heeft ruimte nodig, en een zwaardere of snellere slee heeft meer nodig. Dezelfde logica bepaalt hoe ver een lichtscherm van het gevaar moet hangen.',
+          'Denk aan pionnen bij wegwerkzaamheden. Er blijft een minimale ruimte tot het verkeer, hoe langzaam dat ook rijdt. Is er weinig plek, dan mogen de pionnen dichterbij staan als een versperring een deel van de weg afsluit, zoals een softwaregrens bij een robotarm.',
         ],
         ask: ['r0', 'r2', 'c1'],
       },
@@ -1420,7 +1405,7 @@ export default {
           'Een camera vertelt de robot waar het onderdeel echt ligt, dus het onderdeel hoeft niet op een vaste plek te liggen. Verhaakte of verborgen onderdelen leiden nog steeds tot missers, daarom tellen resultaten op je eigen onderdelen.',
         ],
         simpler: [
-          'Denk aan bagagebanden op luchthavens. Koffers komen onder willekeurige hoeken aan en camera’s moeten elke koffer vinden voordat die gepakt kan worden. Sommige koffers liggen onder andere, waardoor de achterblijvers het lastigst blijven.',
+          'Denk aan een bagageband op een luchthaven. De koffers komen onder willekeurige hoeken aan, en een camera moet elke koffer vinden voordat die kan worden gepakt. Sommige koffers liggen onder andere koffers, en juist die zijn het moeilijkst te pakken.',
         ],
         ask: ['r4'],
       },
@@ -1434,7 +1419,7 @@ export default {
           'Testen in een model vindt bereikproblemen en botsingen voordat er iets gebouwd is, terwijl de echte cel blijft produceren. Het model klopt nooit helemaal, dus blijft een korte correctie ter plekke nodig.',
         ],
         simpler: [
-          'Denk aan vluchtsimulatoren. Piloten oefenen routes en vinden fouten op schermen lang voordat ze in echte vliegtuigen zitten, en de toestellen blijven intussen vliegen. Simulatoren vormen niet de echte lucht, dus korte controles op het echte werk blijven nodig.',
+          'Denk aan een vluchtsimulator. Piloten oefenen routes en vinden fouten op een scherm, lang voordat ze in een echt vliegtuig zitten, en de toestellen blijven intussen vliegen. Een simulator is niet de echte lucht, dus een korte controle op het echte werk blijft nodig.',
         ],
         ask: ['r3', 'c0'],
       },
@@ -1448,7 +1433,7 @@ export default {
           'Ruimte delen met mensen betekent beperken wat de robot een lichaam kan aandoen, door afstand te houden of door kracht te begrenzen. De vier modi verschillen in hoe ze die bescherming regelen.',
         ],
         simpler: [
-          'Denk aan partners die samen de dansvloer delen. Ze kunnen uit elkaar blijven, afremmen als ze dichtbij komen, elkaar bij de hand leiden of licht aanraken waar dat geen kwaad doet. De cobotmodi volgen dezelfde ideeën, met sensoren en grenzen in plaats van gevoel.',
+          'Denk aan dansers die samen een dansvloer delen. Ze kunnen uit elkaar blijven, afremmen als ze dichtbij komen, elkaar bij de hand leiden of elkaar licht aanraken waar dat geen kwaad doet. Cobotstanden volgen dezelfde ideeën, met sensoren en grenzen in plaats van gevoel.',
         ],
         pictures: [
           {
@@ -1468,7 +1453,7 @@ export default {
           'De grenzen aan snelheid en kracht van een cobot passen bij licht, gevarieerd werk naast een persoon. Bij een korte takt of zware lasten kosten die grenzen meer dan een afgeschermde robot.',
         ],
         simpler: [
-          'Denk aan schroevendraaiers en voorhamers. De schroevendraaier is voorzichtig en handig voor kleine, wisselende klussen op de werkbank, terwijl de voorhamer past waar kracht en snelheid gevraagd worden. Cobots vormen de schroevendraaiers onder de robots.',
+          'Denk aan een schroevendraaier en een voorhamer. De schroevendraaier is voorzichtig en handig voor kleine, wisselende klussen op de werkbank, terwijl de voorhamer past waar kracht en snelheid nodig zijn. Een cobot is de schroevendraaier onder de robots.',
         ],
         ask: ['r0', 'c1'],
       },
@@ -1633,7 +1618,7 @@ export default {
           'Een kleine kans per product wordt bij honderden herhalingen per dag een gestage stroom fouten. Omdat de oorzaak meestal in de situatie zit, helpt het proces verbeteren meer dan mensen de schuld geven.',
         ],
         simpler: [
-          'Denk aan het volgen van breipatronen. Na onderbrekingen raak je de plek kwijt en laat je steken vallen, hoe handig je ook bent. Patronen met afgevinkte rijen voorkomen die slip beter dan jezelf opdragen om op te letten.',
+          'Denk aan het volgen van een breipatroon. Na een onderbreking raak je de plek kwijt en laat je een steek vallen, hoe handig je ook bent. Een patroon waarop je de rijen afvinkt, voorkomt dat beter dan jezelf opdragen om op te letten.',
         ],
         film: true,
         ask: ['r0', 'r3'],
@@ -1648,7 +1633,7 @@ export default {
           'Een vergissing is een handeling en een defect het resultaat, dus ze kunnen in de tijd uit elkaar liggen. Wordt de vergissing gevangen voordat het product doorgaat, dan ontstaat er nooit een defect.',
         ],
         simpler: [
-          'Denk aan tikfouten in manuscripten. Zolang de tekst nog bij de redacteur ligt, herstel je de fout met potlood. Na het drukken staat dezelfde fout als defect in alle exemplaren.',
+          'Denk aan een tikfout in een manuscript. Zolang de tekst nog bij de redacteur ligt, verbeter je de fout met een potlood. Na het drukken staat dezelfde fout als defect in alle exemplaren.',
         ],
         ask: ['r1', 'c0'],
       },
@@ -1662,7 +1647,7 @@ export default {
           'Een waarschuwing hangt af van iemand die het merkt en handelt, wat faalt bij lawaai of na veel valse alarmen. Een stop hangt van niemand af, dus de vergissing haalt de volgende stap niet.',
         ],
         simpler: [
-          'Denk aan rookmelders en sprinklers. De melder helpt alleen als iemand het signaal hoort en ingrijpt, terwijl de sprinkler uit zichzelf aanspringt en de schade beperkt. Stops in het proces werken als de sprinkler.',
+          'Denk aan een rookmelder en een sprinklerinstallatie. De melder helpt alleen als iemand het signaal hoort en ingrijpt, terwijl de sprinkler uit zichzelf aanspringt en de schade beperkt. Een stop in het proces werkt als de sprinkler.',
         ],
         ask: ['r2', 'c1'],
       },
@@ -1676,7 +1661,7 @@ export default {
           'Een voorziening in het onderdeel of het station neemt de kans op een fout weg, zodat het resultaat niet meer van aandacht afhangt. Dezelfde vormen komen terug in alledaagse voorwerpen die verkeerd gebruik tegengaan.',
         ],
         simpler: [
-          'Denk aan geheugenkaartjes met afgeschuinde hoek. Ze passen alleen in de juiste richting in het slot, dus borden of training hoeven niet. De vorm doet de controle.',
+          'Denk aan een geheugenkaartje met een afgeschuinde hoek. Het past alleen in de juiste richting in het slot, dus borden of training zijn niet nodig. De vorm doet de controle.',
         ],
         example: {
           kind: 'worked',
@@ -1823,7 +1808,7 @@ export default {
           'Voorkomen haalt de oorzaak weg, detecteren reageert op de fout en eindcontrole reageert het laatst. Hoe eerder de stap, hoe minder werk en kosten de fout veroorzaakt.',
         ],
         simpler: [
-          'Denk aan traphekjes. Hekjes die peuters niet open krijgen voorkomen de val, terwijl bellen die rinkelen als het kind al op de trap staat alleen detecteren. Blauwe plekken achteraf tellen is de zwakste bescherming.',
+          'Denk aan een traphekje. Een hekje dat een peuter niet open krijgt, voorkomt de val, terwijl een bel die rinkelt als het kind al op de trap staat de val alleen opmerkt. Achteraf de blauwe plekken tellen is de zwakste bescherming.',
         ],
         film: true,
         ask: ['r1'],
@@ -1838,9 +1823,9 @@ export default {
           'Elke sensor leest een andere fysieke eigenschap, dus de juiste hangt af van wat goed en fout onderscheidt. Ze leveren alleen een signaal; de PLC beslist wat ermee gebeurt.',
         ],
         simpler: [
-          'Denk aan slimme horloges met sensoren voor hartslag, stappen en licht. Elke sensor leest andere eigenschappen van de pols en geeft signalen door aan de computer binnenin. De computer, niet de sensor, beslist wat er met de waarden gebeurt.',
+          'Denk aan een slim horloge met sensoren voor hartslag, stappen en licht. Elke sensor leest een andere eigenschap van je pols en geeft een signaal door aan de computer binnenin. De computer, niet de sensor, beslist wat er met de waarden gebeurt.',
         ],
-        ask: ['r4', 'c0'],
+        ask: ['r4'],
       },
         {
         id: 'interlock',
@@ -1852,9 +1837,9 @@ export default {
           'Een signaal dat niemand hoeft te volgen is alleen informatie. Een interlock laat de volgende stap echt wachten op de controles, dus een gemist signaal glipt er niet doorheen.',
         ],
         simpler: [
-          'Denk aan wasmachines met dekselvergrendeling. De trommel start pas als het deksel dicht is en de grendel dat meldt. Waarschuwingslampjes vragen alleen om het deksel te sluiten, de vergrendeling dwingt het af.',
+          'Denk aan een wasmachine met een vergrendeld deksel. De trommel start pas als het deksel dicht is en de grendel dat meldt. Een waarschuwingslampje zou je alleen vragen het deksel te sluiten, terwijl de vergrendeling het afdwingt.',
         ],
-        ask: ['r2'],
+        ask: ['r2', 'c0'],
       },
         {
         id: 'inspect',
@@ -1866,7 +1851,7 @@ export default {
           'Mensen die naar repetitief werk kijken verliezen aandacht, dus zeldzame defecten glippen in een echt deel van de gevallen langs. Wat de controle mist, groeit mee met hoeveel defecten er gemaakt werden.',
         ],
         simpler: [
-          'Denk aan zoek-de-verschillen-puzzels. Zelfs met alle tijd blijven kleine veranderingen in grote plaatjes makkelijk te missen, en moe kijken mist meer. Producten met het oog bekijken is dezelfde zoektocht, uur na uur.',
+          'Denk aan een zoek-de-verschillen-puzzel. Ook met alle tijd is een kleine verandering in een groot plaatje makkelijk te missen, en een moe oog mist meer. Producten met het oog bekijken is dezelfde zoektocht, uur na uur.',
         ],
         ask: ['r0', 'c1'],
       },
@@ -1880,7 +1865,7 @@ export default {
           'Een controle die goede producten afkeurt kost vertrouwen, en wie vertrouwen verliest zoekt een omweg. Het venster instellen betekent afwegen tussen gemiste defecten en valse alarmen.',
         ],
         simpler: [
-          'Denk aan scanners bij festivalingangen die piepen bij riemgespen. De rij groeit, personeel en bezoekers raken geïrriteerd en de gevoeligheid moet beter ingesteld worden, zodat gespen erdoor komen en messen niet.',
+          'Denk aan een scanner bij een festivalingang die piept bij riemgespen. De rij groeit, personeel en bezoekers raken geïrriteerd en de gevoeligheid moet beter worden ingesteld, zodat gespen erdoor komen en messen niet.',
         ],
         example: {
           kind: 'worked',
@@ -1892,7 +1877,7 @@ export default {
       said: 'Wat engineers zeggen: “Zet er geen controleur bij, interlock het. Geen acht keer OK, dan gaat hij niet door.” Interlocken betekent: de machine laat het product pas los als de check OK is.',
       recall: [
         {
-          q: 'Een proces maakt 600 foute producten per miljoen (ppm). De eindcontrole vangt er 90% van. Hoeveel foute producten per miljoen komen bij de klant?',
+          q: 'Een proces maakt 600 foute producten per miljoen (ppm). De eindcontrole laat er 10% van door. Hoeveel foute producten per miljoen komen bij de klant?',
           number: 60,
           tolerance: 1,
           unit: 'ppm',
@@ -2009,15 +1994,10 @@ export default {
       title: 'Sensoren kiezen en valideren voor foutvrij maken',
       pre: [
         {
-          q: 'Een sensor moet controleren of er een kunststof clip op een stalen beugel zit. Welke sensor is de verkeerde keuze?',
-          options: [
-            'Een inductieve sensor',
-            'Een camera',
-            'Een foto-elektrische sensor die de achtergrond negeert',
-            'Een kleine mechanische taster die de clip aanraakt',
-          ],
+          q: 'Een sensor moet controleren of er een kunststof dop op een glazen fles zit. Welke sensor is de verkeerde keuze?',
+          options: ['Een inductieve sensor', 'Een camera', 'Een foto-elektrische sensor die de achtergrond negeert', 'Een capacitieve sensor'],
           answer: 'Een inductieve sensor',
-          why: 'Een inductieve sensor ziet alleen metaal: hij ziet de stalen beugel en is blind voor de kunststof clip.',
+          why: 'Een inductieve sensor ziet alleen metaal, dus hij is blind voor een kunststof dop en een glazen fles.',
         },
       ],
       parts: [
@@ -2031,7 +2011,7 @@ export default {
           'Wat een sensor kan zien volgt uit de natuurkunde: inductief leest metaal, capacitief leest elk materiaal dat het elektrische veld verandert. Het fysieke verschil tussen goed en fout kiest dus het type.',
         ],
         simpler: [
-          'Denk aan metaaldetectors op het strand. Ze piepen bij munten of ringen, maar plastic speelgoed in het zand blijft stil, hoe dichtbij je ook komt. Wat je zoekt moet iets veranderen waar de detector gevoelig voor is.',
+          'Denk aan een metaaldetector op het strand. Die piept bij een munt of een ring, maar plastic speelgoed in het zand blijft stil, hoe dichtbij je ook komt. Wat je zoekt moet iets veranderen waar de detector gevoelig voor is.',
         ],
         ask: ['r0', 'r1'],
       },
@@ -2045,7 +2025,7 @@ export default {
           'Een lichtstraal tussen zender en ontvanger is moeilijk te misleiden, want het signaal is een zuivere aan-uit. Teruggekaatst licht en beelden hangen af van oppervlak, achtergrond en belichting, dus die vragen meer zorg.',
         ],
         simpler: [
-          'Denk aan tuinlampen met bewegingssensor. Ze reageren op alles wat warm is en beweegt, dus katten en inbrekers lijken op elkaar tenzij de sensor zorgvuldig is gericht en ingesteld. Sensoren die terugkaatsing lezen vragen dezelfde zorg.',
+          'Denk aan een tuinlamp met een bewegingssensor. Die reageert op alles wat warm is en beweegt, dus een kat en een inbreker lijken op elkaar, tenzij de sensor zorgvuldig is gericht en ingesteld. Sensoren die reflecties lezen vragen dezelfde zorg.',
         ],
         pictures: [
           {
@@ -2065,7 +2045,7 @@ export default {
           'De curve over de slag bevat meer dan aanwezigheid: ze laat zien hoe de verbinding is ontstaan. Een andere fout verandert de vorm, dus de bewaking beoordeelt de verbinding zelf.',
         ],
         simpler: [
-          'Denk aan het kloppen op watermeloenen op de markt. Het geluid vertelt over de binnenkant, niet alleen dat er meloenen liggen. Dof en hol geluid vormen verschillende curves, zoals verschillende fouten andere krachtcurves geven.',
+          'Denk aan het kloppen op een watermeloen op de markt. Het geluid vertelt iets over de binnenkant, niet alleen dat er een meloen ligt. Een dof en een hol geluid zijn verschillende curves, net zoals verschillende fouten andere krachtcurves geven.',
         ],
         ask: ['r2', 'c0'],
       },
@@ -2079,7 +2059,7 @@ export default {
           'Een sensor die op enkele producten lijkt te werken, kan toch een faalwijze missen of in een andere positie falen. Elk fout geval vaak laten draaien is de manier om de marge te kennen.',
         ],
         simpler: [
-          'Denk aan het controleren van personenweegschalen met bekende gewichten. Je vertrouwt de weegschaal niet na vluchtig kijken: je legt lichte, middelzware en zware gewichten op, plus gewicht vlak bij de grens. Pas dan weet je tot waar de uitslag te vertrouwen valt.',
+          'Denk aan het controleren van een personenweegschaal met bekende gewichten. Je vertrouwt de weegschaal niet na een vluchtige blik: je legt er licht, middelzwaar en zwaar gewicht op, en ook een gewicht vlak bij de grens. Pas dan weet je tot waar de uitslag te vertrouwen is.',
         ],
         ask: ['r3', 'c1'],
       },
@@ -2226,10 +2206,10 @@ export default {
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
-          q: 'Een proces maakt 1.000 foute delen per miljoen. Een automatische check vangt er 99,9% van. Hoeveel foute delen per miljoen bereiken de klant?',
-          options: ['1', '10', '0,1', '100'],
-          answer: '1',
-          why: '0,1% glipt erdoor: 1.000 × 0,001 = 1 ppm.',
+          q: 'Een fabriek meldt escapes van 5 ppm. Wat telt dat getal?',
+          options: ['Foute delen per miljoen die de klant bereiken', 'Foute delen per miljoen die in de fabriek worden gemaakt', 'Delen per miljoen die de inspectie afkeurt', 'Delen per miljoen die opnieuw worden bewerkt'],
+          answer: 'Foute delen per miljoen die de klant bereiken',
+          why: 'Escapes zijn de fouten die langs alle checks komen en de klant bereiken.',
         },
       ],
       parts: [
@@ -2243,7 +2223,7 @@ export default {
           'Ernst beslist eerst, want een veiligheids- of wetsfout is later niet terug te betalen. Optreden en detectie laten daarna zien waar een maatregel het meeste risico wegneemt.',
         ],
         simpler: [
-          'Denk aan triage op drukke spoedeisende hulpafdelingen. De ernstigste verwondingen gaan voor, hoe de rij er ook uitziet, en pas daarna telt hoe waarschijnlijk of makkelijk te zien de andere gevallen blijken. PFMEA’s sorteren vergissingen op dezelfde manier.',
+          'Denk aan de triage op een drukke spoedeisende hulp. De ernstigste verwondingen gaan voor, hoe de rij er ook uitziet, en pas daarna telt hoe waarschijnlijk of hoe makkelijk te zien de andere gevallen zijn. Een PFMEA sorteert vergissingen op dezelfde manier.',
         ],
         ask: ['r2'],
       },
@@ -2257,7 +2237,7 @@ export default {
           'Elke latere stap laat het defect verder reizen en meer kosten, terwijl het wegnemen van de oorzaak het voorgoed stopt. De volgorde loopt dus van onmogelijk, via gestopt bij het station, naar later gevonden, naar aan het eind gecontroleerd.',
         ],
         simpler: [
-          'Denk aan waterkeringen. De beste bescherming houdt de rivier met hoge dijken buiten, daarna volgen gemalen die het water direct afvoeren, en zandzakken als het water al in de straat staat vormen de zwakste verdediging.',
+          'Denk aan de bescherming tegen een overstroming. De beste bescherming houdt de rivier met een hoge dijk buiten, daarna volgt een gemaal dat het water direct afvoert, en zandzakken als het water al in de straat staat zijn de zwakste verdediging.',
         ],
         pictures: [
           {
@@ -2277,7 +2257,7 @@ export default {
           'Escapes groeien mee met wat er gemaakt wordt én met wat een check mist, dus een automatische check wint van een controle met het oog. Een check kan ongemerkt uitvallen, dus de werking moet elke dienst opnieuw bewezen worden.',
         ],
         simpler: [
-          'Denk aan brandoefeningen. Niemand neemt aan dat het alarm werkt omdat het vroeger werkte, dus op vaste momenten wordt de testknop ingedrukt en luistert iemand naar de bel. Red rabbits vormen die testknop voor checks.',
+          'Denk aan een brandoefening. Niemand neemt aan dat het alarm werkt omdat het vroeger werkte, dus op vaste momenten wordt de testknop ingedrukt en luistert iemand naar de bel. Een red rabbit is die testknop voor een check.',
         ],
         ask: ['r0', 'r3', 'c1'],
       },
@@ -2291,7 +2271,7 @@ export default {
           'Blijkt een check kapot, dan is alles sinds het laatste bewezen goede moment ongecontroleerd gemaakt. Het plan stopt dus de productie, herstelt de check, bewijst de werking opnieuw en zet af wat intussen gemaakt is.',
         ],
         simpler: [
-          'Denk aan voedselterugroepacties. Blijkt de ovenmeter fout, dan gaan alle partijen vanaf het moment dat de meter nog bewezen goed was uit de schappen, ook al waren de meeste in orde. De actie is zo groot als het stuk zonder bewijs.',
+          'Denk aan een terugroepactie in de voedselindustrie. Blijkt de oventhermometer fout, dan gaan alle partijen sinds het moment dat de thermometer nog bewezen goed was uit de schappen, ook al waren de meeste in orde. De actie is zo groot als de periode zonder bewijs.',
         ],
         pictures: [
           {
@@ -2454,7 +2434,7 @@ export default {
           'Varianten delen de meeste onderdelen en stappen, dus op één lijn passen ze allemaal en bespaar je vloeroppervlak en investering. De prijs is dat elk verschil ergens op de lijn afgehandeld moet worden.',
         ],
         simpler: [
-          'Denk aan ijskramen met veel smaken. Alle smaken gebruiken dezelfde hoorntjes, scheppen en vriezers, dus kramen hoeven niet per smaak gebouwd te worden. Alleen de bak waaruit geschept wordt verschilt.',
+          'Denk aan een ijskraam met veel smaken. Alle smaken gebruiken dezelfde hoorntjes, scheppen en vriezers, dus niemand bouwt een aparte kraam per smaak. Alleen de bak waaruit wordt geschept verschilt.',
         ],
         ask: ['r4'],
       },
@@ -2468,7 +2448,7 @@ export default {
           'Series beperken het wisselen maar laten producten wachten; mengen voorkomt wisselen maar vraagt stations die zich vanzelf aanpassen. Omstellen telt tot producten op volle snelheid goed draaien, niet tot de machine opnieuw start.',
         ],
         simpler: [
-          'Denk aan wasdag. Je kunt de witte was in series wassen en daarna de bonte, met korte omschakeling tussen de beurten, of alles mengen als geen kleur uitloopt. Omstellen kost tijd, mengen kost risico.',
+          'Denk aan wasdag. Je kunt de witte was in een partij wassen en daarna de bonte, met een korte wissel tussen de wasbeurten, of alles door elkaar doen als er geen kleur uitloopt. Wisselen kost tijd, mengen kost risico.',
         ],
         pictures: [
           {
@@ -2488,7 +2468,7 @@ export default {
           'Elke omstelling verspilt evenveel tijd, wat de serie ook is, dus grotere series spreiden die over meer producten. Grotere series leggen ook geld vast in voorraad en laten klanten van andere varianten wachten.',
         ],
         simpler: [
-          'Denk aan grootverpakkingen kopen bij groothandels. Minder ritten betekent minder tijd kwijt aan rijden en wachten, maar de kasten raken vol met jaarvoorraad en het geld ligt op de plank. Grote series ruilen tijd voor voorraad op dezelfde manier.',
+          'Denk aan boodschappen doen bij een groothandel. Minder ritten betekent minder tijd kwijt aan rijden en wachten, maar de kasten raken vol met een jaarvoorraad en je geld ligt op de plank. Grote series ruilen tijd voor voorraad op dezelfde manier.',
         ],
         ask: ['r2', 'c1'],
       },
@@ -2502,9 +2482,9 @@ export default {
           'Elke extra variant voegt onderdeelnummers, instructies en stations met ander werk toe. Elk daarvan geeft extra kans op fouten en maakt balanceren lastiger, ook als omstellen goedkoop is.',
         ],
         simpler: [
-          'Denk aan restaurantmenu’s met veel gerechten. Meer gerechten betekent meer ingrediënten in voorraad, meer recepten om te onthouden en meer bestellingen die door elkaar raken. De extra keuze bevalt gasten, maar maakt het werk zwaarder.',
+          'Denk aan een restaurantmenu met veel gerechten. Meer gerechten betekent meer ingrediënten in voorraad, meer recepten om te onthouden en meer bestellingen die door elkaar raken. De extra keuze bevalt gasten, maar maakt het werk zwaarder.',
         ],
-        ask: ['r5'],
+        ask: ['r3'],
       },
         {
         id: 'coffee',
@@ -2519,21 +2499,16 @@ export default {
           kind: 'worked',
           text: 'Een lijn monteert koffiemachines in vier kleuren. Ga uit van een dienst met 7 uur werktijd (420 minuten) en een cyclustijd van 60 seconden op de bottleneck, dus de lijn maakt één machine per minuut als hij draait.\n\nNu wisselt hij 4 keer per dienst van kleur, en elke keer omstellen duurt 20 minuten, dus 80 minuten zonder output. De lijn maakt 340 machines in plaats van 420, ruim een vijfde minder.\n\nMet 2 keer omstellen per dienst (grotere series) is het verlies 40 minuten en de output 380. De prijs: elke kleur wacht langer, dus er staat meer voorraad klaar.',
         },
-        ask: ['r3'],
+        ask: ['r5'],
       },
       ],
       said: 'Wat operators zeggen: “Zes keer omgebouwd vandaag, daar gaat onze output.” Ombouwen is vloertaal voor omstellen naar een andere variant.',
       recall: [
         {
-          q: 'Een lijn maakt één product per minuut en staat in totaal 75 minuten stil voor omstellen. Wat betekent dat voor de output van de dienst?',
-          options: [
-            'Die daalt met ongeveer 75 producten, want tijdens omstellen maakt de lijn niets',
-            'Die blijft gelijk, want de buffers vangen de omstelminuten op',
-            'Die stijgt, want de stations rusten uit',
-            'Die daalt door het aantal wissels, niet door de duur',
-          ],
-          answer: 'Die daalt met ongeveer 75 producten, want tijdens omstellen maakt de lijn niets',
-          why: 'Elke minuut omstellen is een minuut zonder output: bij een product per minuut zijn dat ongeveer 75 producten minder.',
+          q: 'Een lijn staat een deel van de dienst stil voor omstellen. Wat betekent dat voor de output van de dienst?',
+          options: ['Die daalt, want tijdens omstellen maakt de lijn niets', 'Die blijft gelijk, want de buffers vangen de omstelminuten op', 'Die stijgt, want de stations rusten uit', 'Die daalt door het aantal wissels, niet door de duur'],
+          answer: 'Die daalt, want tijdens omstellen maakt de lijn niets',
+          why: 'Elke minuut omstellen is een minuut zonder output, dus de dienst maakt minder producten.',
         },
         {
           q: 'Waar begint en eindigt omstellen?',
@@ -2558,15 +2533,10 @@ export default {
           why: 'Minder wissels kosten minder tijd, maar elke variant wordt verder vooruit gebouwd.',
         },
         {
-          q: 'Omstellen kost 60 van de 420 minuten van een dienst, ongeveer 14%. Wat zegt dat getal over de lijn?',
-          options: [
-            'De lijn staat ongeveer een op de zeven minuten stil zonder output',
-            'De lijn draait na een wissel 14% sneller',
-            'Een product duurt 14% langer',
-            'De varianten verschillen 14% in minuten werkinhoud',
-          ],
-          answer: 'De lijn staat ongeveer een op de zeven minuten stil zonder output',
-          why: '14% is ongeveer een zevende: de lijn maakt dat deel van de dienst niets door het omstellen.',
+          q: 'Wat bepaalt hoeveel output een lijn in een dienst aan omstellen verliest?',
+          options: ['Hoe vaak producten worden gewisseld en hoe lang elke wissel duurt', 'Uit hoeveel varianten de klant kan kiezen', 'De takt van de lijn en het aantal operators', 'De grootte van de buffers tussen de stations'],
+          answer: 'Hoe vaak producten worden gewisseld en hoe lang elke wissel duurt',
+          why: 'Elke omstelling kost haar hele duur aan output, dus het verlies groeit met het aantal omstellingen en met de duur van elke omstelling.',
         },
         {
           q: 'Waarom bouw je alle varianten op één lijn in plaats van een lijn per variant?',
@@ -2658,7 +2628,7 @@ export default {
             'Nieuwe etiketten printen',
           ],
           answer: 'Bijstellen en proefproducten draaien tot het eerste goede product',
-          why: 'Proberen en bijstellen is vaak zo’n helft van het omstellen, omdat de instellingen niet in één keer goed zijn.',
+          why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
       ],
       parts: [
@@ -2672,7 +2642,7 @@ export default {
           'Een recept slaat alle instellingen per variant op, dus wisselen is een set laden in plaats van alles met de hand bijstellen. Het risico is het verkeerde recept laden, dus koppel het aan de order.',
         ],
         simpler: [
-          'Denk aan thermostaten met opgeslagen programma’s voor werkdagen en weekenden. Het gekozen programma zet alle temperaturen tegelijk, maar het verkeerde dagprogramma verwarmt lege kamers. De keuze aan de agenda koppelen voorkomt dat.',
+          'Denk aan een thermostaat met opgeslagen programma’s voor werkdagen en weekenden. Met een programma zet je alle temperaturen tegelijk, maar het verkeerde dagprogramma verwarmt lege kamers. Het programma koppelen aan de agenda voorkomt dat.',
         ],
         film: true,
         ask: ['r1', 'r4'],
@@ -2687,7 +2657,7 @@ export default {
           'Onderdelen die per variant verschillen moeten gewisseld worden, en elke wissel geeft kans op fouten en bijstellen. Markering, vaste pennen en snelspanners maken de wissel snel en de positie meteen goed.',
         ],
         simpler: [
-          'Denk aan elektrische tandenborstels met verwisselbare opzetborstels. Elke borstel klikt op de juiste plek, heeft kleuren per gebruiker en hoeft niet bijgesteld te worden. Formaatdelen op lijnen horen zo te werken.',
+          'Denk aan een elektrische tandenborstel met losse opzetborstels. Elke borstel klikt op de juiste plek, heeft een kleur per gebruiker en hoeft niet te worden bijgesteld. Formaatdelen op een lijn horen zo te werken.',
         ],
         ask: ['r3', 'c0'],
       },
@@ -2701,7 +2671,7 @@ export default {
           'Werk dat gedaan wordt terwijl de lijn draait kost geen output, dus elke minuut die uit de stop naar buiten gaat is gewonnen. Dat doen vóór het stroomlijnen levert de grootste winst voor het minste geld.',
         ],
         simpler: [
-          'Denk aan toneelwisselingen tussen bedrijven van stukken. Het nieuwe decor wordt achter de coulissen gebouwd en de rekwisieten liggen klaar terwijl de acteurs nog spelen, zodat het doek alleen voor de eigenlijke wissel dicht blijft. SMED doet hetzelfde voor lijnen.',
+          'Denk aan een decorwissel tussen de bedrijven van een toneelstuk. Het nieuwe decor wordt achter de coulissen gebouwd en de rekwisieten liggen klaar terwijl de acteurs nog spelen, dus het doek blijft alleen dicht voor de uiteindelijke wissel. SMED doet hetzelfde voor een lijn.',
         ],
         ask: ['r0', 'r2', 'c1'],
       },
@@ -2715,7 +2685,7 @@ export default {
           'Een servo-as beweegt naar een opgeslagen positie, dus het recept vervangt het handmatig bijstellen van een formaatdeel. Het kost meer om te bouwen, dus het verdient zich terug waar vaak wordt omgesteld.',
         ],
         simpler: [
-          'Denk aan elektrische zit-sta-bureaus met geheugenknoppen. Op de knop drukken brengt het bureau naar de opgeslagen hoogte en niemand draait aan slingers. Bureaus die zelden van hoogte wisselen rechtvaardigen de motoren niet, gedeelde bureaus wel.',
+          'Denk aan een autostoel met geheugenknoppen. Een druk op de knop brengt de stoel naar de opgeslagen stand en niemand hoeft aan een hendel te draaien. Een stoel die nooit wordt versteld, rechtvaardigt de motoren niet, maar een stoel die door veel bestuurders wordt gedeeld wel.',
         ],
         example: {
           kind: 'worked',
@@ -2881,7 +2851,7 @@ export default {
           'Varianten verschillen in het werk dat ze per station vragen, maar de lijn beweegt voor alle in hetzelfde tempo. Sommige cycli lopen dus over de takt en andere houden tijd over.',
         ],
         simpler: [
-          'Denk aan lunchbalies waar gewone en rijk belegde broodjes in hetzelfde tempo bediend worden. Gewone broodjes laten tijd over, rijk belegde lopen uit, en de rij toont het verschil.',
+          'Denk aan een lunchbalie waar gewone en rijk belegde broodjes in hetzelfde tempo worden verkocht. Bij de gewone broodjes blijft tijd over, de rijk belegde lopen uit, en de rij laat het verschil zien.',
         ],
         film: true,
         ask: ['r4'],
@@ -2896,7 +2866,7 @@ export default {
           'Het gewogen gemiddelde zegt of het station op papier past, maar de operator maakt elke cyclus afzonderlijk mee. Een zware variant kan boven de takt komen terwijl het gemiddelde past.',
         ],
         simpler: [
-          'Denk aan wandelingen met gemiddeld tempo dat prima lijkt. De vlakke stukken gaan snel, maar steile klimmen kunnen je toch te laat bij de berghut brengen. Het gemiddelde verbergt de stukken die pijn doen.',
+          'Denk aan een wandeling met een gemiddeld tempo dat prima lijkt. De vlakke stukken gaan snel, maar een steile klim kan je toch te laat bij de berghut brengen. Het gemiddelde verbergt de stukken die pijn doen.',
         ],
         ask: ['r0', 'r1', 'c1'],
       },
@@ -2910,7 +2880,7 @@ export default {
           'Tijd boven de takt telt op en tijd eronder verdient terug, dus zware cycli achter elkaar graven een kuil die lichte langzaam vullen. Een floater vult de kuil direct.',
         ],
         simpler: [
-          'Denk aan spaarrekeningen met opnames en stortingen. Grote opnames kort na elkaar legen de rekening sneller dan kleine stortingen kunnen aanvullen, dus er is hulp van buiten nodig. Floaters vormen die storting van buiten.',
+          'Denk aan een spaarrekening met opnames en stortingen. Grote opnames kort na elkaar maken de rekening sneller leeg dan kleine stortingen hem kunnen aanvullen, dus er is hulp van buiten nodig. Een floater is die storting van buiten.',
         ],
         ask: ['r5'],
       },
@@ -2924,7 +2894,7 @@ export default {
           'Een regel die zware varianten spreidt geeft de operator lichte cycli om bij te komen. Planning en lijn willen vaak andere volgordes, dus de regel is waar ze elkaar ontmoeten.',
         ],
         simpler: [
-          'Denk aan tafelschikkingen bij bruiloften. Gasten die moeilijk samen kunnen zitten worden over de tafels verdeeld, zodat geen tafel alle lastige gesprekken krijgt. Volgorderegels verspreiden zware varianten op dezelfde manier over de dag.',
+          'Denk aan de tafelschikking bij een bruiloft. Gasten die moeilijk bij elkaar kunnen zitten, worden over de tafels verdeeld, zodat geen tafel alle lastige gesprekken krijgt. Volgorderegels spreiden zware varianten op dezelfde manier over de dag.',
         ],
         ask: ['r2', 'c0'],
       },
@@ -2938,7 +2908,7 @@ export default {
           'Een lijn kan geen bakken voor elke variant van elk onderdeel vasthouden, dus onderdelen moeten in bouwvolgorde aankomen. Kits en aanvoer in volgorde brengen alleen wat het volgende product nodig heeft.',
         ],
         simpler: [
-          'Denk aan maaltijdboxen. Ze bevatten precies wat het gerecht nodig heeft, niets meer, dus het aanrecht blijft leeg, hoeveel recepten je ook afwisselt. Kits aan lijnen werken op dezelfde manier.',
+          'Denk aan een maaltijdbox. Die bevat precies wat het gerecht nodig heeft, niets meer, dus het aanrecht blijft leeg, hoeveel recepten je ook afwisselt. Kits bij een lijn werken op dezelfde manier.',
         ],
         example: {
           kind: 'faded',
@@ -3112,7 +3082,7 @@ export default {
           'Bouwen in blokken stapelt voorraad op en laat zwaar werk in één keer komen. Een klein herhalend patroon geeft elk station en elke leverancier een gelijkmatig ritme, tegen de prijs van veel meer wissels.',
         ],
         simpler: [
-          'Denk aan playlists voor feesten. Hele albums rustige nummers gevolgd door albums snelle nummers maken de dansvloer leeg en putten daarna iedereen uit. Afwisselen met korte stukken van elk houdt de avond gelijkmatig.',
+          'Denk aan een playlist voor een feest. Hele albums rustige nummers, gevolgd door hele albums snelle nummers, maken de dansvloer leeg en putten daarna iedereen uit. Korte stukken van elk afwisselen houdt de avond gelijkmatig.',
         ],
         film: true,
         ask: ['r2', 'r5'],
@@ -3127,9 +3097,9 @@ export default {
           'De verhouding van de dagvraag, teruggebracht tot de kleinste hele getallen, geeft het kortste patroon dat de mix klopt houdt. Het bord of de software herhaalt dat, met stationsregels waar nodig.',
         ],
         simpler: [
-          'Denk aan drummers die tijdens nummers korte maten herhalen. Niemand telt honderden tellen: de maat is het kleinste patroon met de juiste mix van harde en zachte tellen, en herhalen geeft de groove.',
+          'Denk aan een drummer die tijdens een nummer een korte maat herhaalt. Niemand telt slag na slag: de maat is het kleinste patroon met de juiste mix van harde en zachte tellen, en door te herhalen ontstaat de groove.',
         ],
-        ask: ['r0', 'r3', 'c0'],
+        ask: ['r0', 'r3'],
       },
         {
         id: 'frozen',
@@ -3141,7 +3111,7 @@ export default {
           'Leveranciers kunnen alleen in volgorde leveren als de volgorde tijdig ophoudt te veranderen. Een spoedorder binnen dat venster breekt de keten van leveringen die al lopen.',
         ],
         simpler: [
-          'Denk aan setlists die aan de lichtploeg worden gegeven. Die kan de effecten per nummer alleen voorbereiden als de lijst voor de show niet meer verandert. Nummers die tijdens de show worden toegevoegd overvallen de ploeg.',
+          'Denk aan een lesrooster op school. Docenten en lokalen kunnen alleen worden ingepland als het rooster ruim voor het begin van de periode niet meer verandert. Een les die op de dag zelf wordt toegevoegd, overvalt iedereen.',
         ],
         ask: ['r1'],
       },
@@ -3155,7 +3125,7 @@ export default {
           'Als elk station elke variant kan bouwen zonder iets te veranderen, kost een wissel niets en wordt het gemengde patroon mogelijk. Die flexibiliteit moet vooraf betaald worden.',
         ],
         simpler: [
-          'Denk aan multitools met tang, mes en schroevendraaier. Je wisselt tussen klussen door andere onderdelen uit te klappen, zonder iets te halen of bij te stellen. Flexibele automatisering geeft stations zulke snelle wissels.',
+          'Denk aan een multitool met een tang, een mes en een schroevendraaier. Je wisselt tussen klussen door andere onderdelen uit te klappen, zonder iets te halen of bij te stellen. Flexibele automatisering geeft stations zo’n snelle wissel.',
         ],
         example: {
           kind: 'faded',
@@ -3163,7 +3133,7 @@ export default {
           ask: 'Welk patroon stel je voor, en waarom houden de overuren daarmee op?',
           reveal: 'Patroon A B A C A B, 60 keer herhaald. Elke ronde bevat 3 × 60 + 2 × 70 + 100 = 420 seconden laswerk, precies 6 × 70, dus elke ronde eindigt in balans. C loopt 30 seconden uit, en de drie A-frames vóór de volgende C winnen er elk 10 terug.\n\nIn een blok van 60 C-frames raakt de lasser 60 × 30 = 1.800 seconden, 30 minuten, achter: de dagelijkse overuren. Het patroon werkt alleen als wisselen tussen A, B en C geen omsteltijd kost, dus check dat eerst.',
         },
-        ask: ['r4', 'c1'],
+        ask: ['r4', 'c0', 'c1'],
       },
       ],
       said: 'Wat planners zeggen: “We bevriezen de volgorde vier uur vooruit; daarna komt niemand er meer aan.” Bevriezen betekent: de volgorde verandert niet meer, zodat leveranciers erin kunnen leveren.',
@@ -3320,7 +3290,7 @@ export default {
           'Een machine heeft iets nodig dat de situatie waarneemt, iets dat beslist en iets dat handelt, dus die rollen horen bij aparte onderdelen. De PLC zit ertussen en koppelt wat gezien wordt aan wat er gebeurt.',
         ],
         simpler: [
-          'Denk aan liften. De knoppen en vloersensoren zien waar mensen heen willen, de besturing beslist welke verdieping volgt, en de motor en remmen doen het verplaatsen. Geen van die onderdelen kan het werk van de andere doen.',
+          'Denk aan een lift. De knoppen en de vloersensoren zien waar mensen heen willen, de besturing beslist welke verdieping volgt, en de motor en de remmen doen het verplaatsen. Geen van die onderdelen kan het werk van de andere doen.',
         ],
         film: true,
         ask: ['r4'],
@@ -3335,9 +3305,9 @@ export default {
           'Elke sensor en actuator op een genummerde ingang of uitgang aansluiten maakt het programma een reeks vragen over benoemde signalen. Een stilstaande machine los je dan op door te vragen welke ingang nooit kwam.',
         ],
         simpler: [
-          'Denk aan lichtschakelaars en lampen. De schakelaar geeft aan of uit door, en de lamp reageert. Blijft de lamp donker, dan vraag je of het signaal van de schakelaar kwam, niet of de stroom overal fout is.',
+          'Denk aan een deurbel. De knop geeft ingedrukt of niet ingedrukt door, en de bel reageert. Blijft de bel stil, dan vraag je of de knop zijn signaal gaf, niet of de stroom overal uitgevallen is.',
         ],
-        ask: ['r1', 'c0'],
+        ask: ['r1', 'r3'],
       },
         {
         id: 'scan',
@@ -3349,7 +3319,7 @@ export default {
           'De PLC herhaalt dezelfde cyclus zo snel dat de machine direct lijkt te reageren. Standaardtalen zorgen dat technici van verschillende merken elkaars programma’s kunnen lezen.',
         ],
         simpler: [
-          'Denk aan vuurtorens waarvan de lichtbundel steeds rondgaat. Tussen de sweeps wordt niets gezien, maar de sweeps volgen elkaar zo snel op dat schepen altijd op tijd gewaarschuwd worden. De PLC-scan werkt als die sweep.',
+          'Denk aan de lichtbundel van een vuurtoren die steeds rondgaat. Tussen de passages wordt niets gezien, maar de bundels volgen elkaar zo snel op dat schepen altijd op tijd gewaarschuwd worden. Een PLC-scan werkt als die bundel.',
         ],
         ask: ['r0', 'c1'],
       },
@@ -3363,19 +3333,19 @@ export default {
           'Een programma in stappen gaat pas door als aan de voorwaarde van de stap voldaan is. Bevestigt een sensor nooit, dan wacht de machine eindeloos, daarom kan een vuile sensor een lijn stilzetten.',
         ],
         simpler: [
-          'Denk aan montagehandleidingen van kasten uit dozen. Je begint niet aan de volgende stap voordat het onderdeel van de huidige stap goed zit. Ontbreekt de schroef, dan wacht je, en niets in de handleiding gaat vanzelf verder.',
+          'Denk aan de montagehandleiding van een kast uit een doos. Je begint niet aan de volgende stap voordat het onderdeel van de huidige stap goed zit. Ontbreekt er een schroef, dan wacht je, en niets in de handleiding gaat vanzelf verder.',
         ],
         example: {
           kind: 'worked',
           text: 'Een persstation valt stil en de signaalzuil wordt geel. Op de HMI staat: “Stap 3: wacht op klem dicht”.\n\nLees het zoals de PLC. In stap 2 zette hij de uitgang “klem sluiten” aan; die opent een luchtventiel, zodat een cilinder de klem dichtduwt. Stap 3 wacht op de ingang “klem dicht”, een kleine sensor op de cilinder. Met een scancyclus van 10 milliseconden heeft de PLC die ingang 100 keer per seconde gecheckt; hij is niet traag, hij wacht.\n\nKijk dus naar de klem. Is hij dicht? Dan zit het probleem in de sensor: verschoven, vuil of een kapotte kabel. Staat hij open? Dan zit het in de lucht of het ventiel.',
         },
-        ask: ['r2', 'r3'],
+        ask: ['r2', 'c0'],
       },
       ],
       said: 'Wat monteurs zeggen: “Hij hangt in stap 3, hij krijgt klem-dicht niet binnen.” Ze lezen het stapnummer op de HMI voordat ze iets aanraken.',
       recall: [
         {
-          q: 'Een machine wacht in stap 3 op een ingang, terwijl de PLC-scan maar enkele milliseconden duurt. Wat zegt dat?',
+          q: 'Een machine staat stil en wacht op een ingang, terwijl de PLC-scan maar enkele milliseconden duurt. Wat zegt dat?',
           options: [
             'De PLC is te traag voor de machine',
             'De PLC is niet traag, maar wacht op de ingang',
@@ -3398,10 +3368,10 @@ export default {
           why: 'De HMI is het touchscreen tussen de operator en de PLC.',
         },
         {
-          q: 'Een machine wacht in een stap: de PLC gaf de uitgang, maar de bijbehorende ingang kwam nooit. Wat check je eerst?',
-          options: ['Of de PLC vervangen moet worden', 'Of de actuator echt bewogen heeft', 'Of het programma herschreven moet worden', 'Of de takt klopt'],
-          answer: 'Of de actuator echt bewogen heeft',
-          why: 'Bewoog hij wel, dan ligt het aan de sensor; zo niet, aan de lucht, het ventiel of de aandrijving.',
+          q: 'Een machine staat midden in de cyclus stil. Welke vraag is het nuttigst om mee te beginnen?',
+          options: ['Moet de PLC vervangen worden?', 'Op welke ingang wachtte de PLC, en kwam die?', 'Moet het programma herschreven worden?', 'Klopt de takt van de lijn?'],
+          answer: 'Op welke ingang wachtte de PLC, en kwam die?',
+          why: 'Een stilstaande machine is meestal een PLC die op een ingang wacht, dus de eerste vraag is op welke ingang hij wachtte en of die kwam.',
         },
         {
           q: 'Welk onderdeel van een machine speelt de rol van ogen, hersenen en handen?',
@@ -3496,7 +3466,7 @@ export default {
           'Het gevaar wegnemen werkt blijvend, een afscherming werkt zolang ze op de plek blijft, en een waarschuwing hangt van mensen af. De volgorde van maatregelen volgt dus hoeveel elke maatregel van gedrag afhangt.',
         ],
         simpler: [
-          'Denk aan zwembaden. Geen diepe kant aanleggen neemt het gevaar weg, hekken met zelfsluitende hekjes beschermen ertegen, en borden ‘niet rennen’ waarschuwen alleen. De borden leunen op mensen, de hekken niet.',
+          'Denk aan een laboratorium. Overstappen op een onschadelijke stof neemt het gevaar weg, een zuurkast schermt ertegen af, en een etiket met “pas op” waarschuwt alleen. Het etiket leunt op mensen die het lezen, de onschadelijke stof niet.',
         ],
         pictures: [
           {
@@ -3516,21 +3486,21 @@ export default {
           'Een noodstop wordt gebruikt als de normale bescherming heeft gefaald, dus de noodstop moet direct werken en blijven staan tot bewust resetten. Een machine die erop leunt als hoofdbescherming is al onveilig.',
         ],
         simpler: [
-          'Denk aan zwemvesten bij zeiltochten. Ze dienen voor het moment dat er iets misgaat, niet om het schip veilig te besturen. Plannen die op de vesten leunen in plaats van aan boord te blijven, deugen al niet.',
+          'Denk aan een airbag in een auto. Hij is er voor het moment dat er iets misgaat, niet om veilig te rijden. Een auto die alleen veilig is dankzij de airbag, is slecht ontworpen: goede remmen en een goede besturing gaan voor.',
         ],
-        ask: ['r2', 'c1'],
+        ask: ['r2'],
       },
         {
         id: 'pl',
         title: 'Performance levels',
         teach: [
-          'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
+          'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan diegene nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
         ],
         why: [
           'Hoe ernstiger, vaker en onvermijdelijker het gevaar, hoe betrouwbaarder de veiligheidsfunctie moet werken. Een performance level maakt van die antwoorden een eis aan hardware en ontwerp.',
         ],
         simpler: [
-          'Denk aan bouwvoorschriften voor aardbevingen. Ziekenhuizen in aardbevingsgebieden moeten veel meer weerstaan dan tuinhuisjes, omdat de schade groter is en mensen niet makkelijk weg kunnen. De vereiste sterkte volgt het risico.',
+          'Denk aan de bouwvoorschriften voor aardbevingen. Een ziekenhuis in een aardbevingsgebied moet veel meer weerstaan dan een tuinhuisje, omdat de schade groter is en mensen niet makkelijk weg kunnen. De vereiste sterkte volgt het risico.',
         ],
         pictures: [
           {
@@ -3542,7 +3512,7 @@ export default {
           kind: 'worked',
           text: 'Een operator opent de deur van een robotcel zo’n 10 keer per uur om klare onderdelen te pakken. De veiligheidsfunctie: “deur open, robot stopt”. Welk performance level is nodig?\n\nErnst: een robotarm kan ernstig, blijvend letsel geven, dus ernstig. Blootstelling: we gaan ervan uit dat 10 keer per uur als vaak telt; dat is onze lezing, geen getal uit de norm. Ontwijken: in deze zone beweegt de robot langzaam, dus wegkomen is mogelijk.\n\nIn de risicograaf van ISO 13849-1 geeft ernstig, vaak en ontwijken mogelijk PL d. Was de robot snel geweest, dus nauwelijks te ontwijken, dan werd het PL e. De deurschakelaar, het veiligheidsrelais en de stop van de robot moeten dat niveau samen halen.',
         },
-        ask: ['r0', 'r3'],
+        ask: ['r0', 'c1'],
       },
         {
         id: 'ce',
@@ -3554,9 +3524,9 @@ export default {
           'CE-markering is de eigen verklaring van de maker dat de machine aan de regels voldoet, dus de maker heeft de risicobeoordeling en het dossier nodig. Machines koppelen of er flink aan veranderen kan jou de maker maken.',
         ],
         simpler: [
-          'Denk aan het typeplaatje op huishoudapparaten. Daarop staat dat de maker verantwoordelijk is voor het voldoen aan de regels, en de maker moet de tests daarachter kunnen tonen. Wie het apparaat ombouwt neemt die verantwoordelijkheid over.',
+          'Denk aan het typeplaatje op een huishoudapparaat. Daarop staat dat de maker verantwoordelijk is voor het voldoen aan de regels, en de maker moet de tests daarachter kunnen laten zien. Wie het apparaat ombouwt, neemt die verantwoordelijkheid over.',
         ],
-        ask: ['r1'],
+        ask: ['r1', 'r3'],
       },
       ],
       said: 'Wat veiligheidskundigen zeggen: “Welk PL vroeg de risicobeoordeling, en wat hebben jullie gebouwd?” Vereist en gebouwd moeten kloppen.',
@@ -3575,31 +3545,26 @@ export default {
         },
         {
           q: 'Waarom is een noodstop alleen nooit genoeg?',
-          options: ['Hij is te duur', 'Hij werkt op robots', 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar', 'Hij heeft een PLC nodig'],
-          answer: 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar',
-          why: 'Het is een extra maatregel voor als het misgaat, niet de bescherming zelf.',
+          options: ['Een noodstop kost te veel om te plaatsen', 'Een noodstop zit op robots, niet op persen', 'Iemand moet de noodstop op tijd bereiken', 'Een noodstop werkt niet zonder PLC'],
+          answer: 'Iemand moet de noodstop op tijd bereiken',
+          why: 'Het is een extra maatregel voor als het misgaat; afscherming voorkomt het gevaar zelf.',
         },
         {
           q: 'Welke vragen bepalen samen het vereiste performance level in de risicograaf van ISO 13849-1?',
           options: [
             'Hoe duur de machine is, hoe oud en hoe groot',
-            'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of hij kan ontsnappen',
+            'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of diegene kan ontsnappen',
             'Hoeveel operators er zijn, hoe vaak ze trainen en hoe lang de dienst duurt',
             'Welke PLC er zit, welk merk de relais hebben en welke kleur de kast heeft',
           ],
-          answer: 'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of hij kan ontsnappen',
+          answer: 'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of diegene kan ontsnappen',
           why: 'Ernst, blootstelling en de mogelijkheid om te ontsnappen bepalen samen het vereiste niveau.',
         },
         {
-          q: 'In welke volgorde zet je maatregelen in voor een gevaar op een machine?',
-          options: [
-            'Eerst waarschuwen, dan afschermen, dan het gevaar wegontwerpen',
-            'Eerst het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren',
-            'Eerst afschermen, dan instrueren, dan een noodstop plaatsen',
-            'Eerst een noodstop plaatsen, dan pas de risicobeoordeling doen',
-          ],
-          answer: 'Eerst het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren',
-          why: 'Wat het gevaar wegneemt gaat voor, afscherming volgt, en waarschuwen en instrueren zijn de zwakste maatregelen.',
+          q: 'Een bedrijf wil een nieuwe pers veilig maken. Wat stel je als eerste vast?',
+          options: ['Welk merk veiligheidsrelais het goedkoopst is', 'Welke kleur de afscherming krijgt', 'Wie er gewond kan raken en hoe erg', 'Hoeveel operators er aan de pers werken'],
+          answer: 'Wie er gewond kan raken en hoe erg',
+          why: 'Machineveiligheid begint met een risicobeoordeling; de maatregelen volgen uit wat daaruit komt.',
         },
       ],
       practice: [
@@ -3680,10 +3645,10 @@ export default {
           'Korte stops worden snel gereset en zelden opgeschreven, dus ze ontsnappen aan handmatige registratie maar tellen op over een dienst. OEE vermenigvuldigt beschikbaarheid, prestatie en kwaliteit, dus elk verlies verlaagt het geheel.',
         ],
         simpler: [
-          'Denk aan druppelende kranen. Elke druppel is minuscuul en niemand houdt ze bij, toch loopt de emmer eronder in de loop van de dag vol. Microstops laten output op dezelfde stille manier weglekken.',
+          'Denk aan een druppelende kraan. Elke druppel is minuscuul en niemand houdt ze bij, toch loopt de emmer eronder in de loop van de dag vol. Microstops laten output op dezelfde stille manier weglekken.',
         ],
         film: true,
-        ask: ['r3', 'c1'],
+        ask: ['r3'],
       },
         {
         id: 'states',
@@ -3695,9 +3660,9 @@ export default {
           'Alleen een registratie van toestanden per station laat zien waar de tijd heen gaat, want ze scheidt een kapot station van een wachtend station. Starved wijst stroomopwaarts en blocked stroomafwaarts.',
         ],
         simpler: [
-          'Denk aan loketten met rijen wachtenden. De medewerker zit stil als er niemand komt, loopt vast als de printer uitvalt en kan niets doorgeven als het volgende loket vol zit. Elke toestand wijst naar andere oorzaken.',
+          'Denk aan een loket met een rij wachtenden. De medewerker zit stil als er niemand komt, loopt vast als de printer uitvalt en kan niets doorgeven als het volgende loket vol zit. Elke toestand wijst naar een andere oorzaak.',
         ],
-        ask: ['r1', 'c0'],
+        ask: ['r1', 'c0', 'c1'],
       },
         {
         id: 'bottleneck',
@@ -3709,7 +3674,7 @@ export default {
           'Het station dat altijd bezig is en nooit wacht, beperkt de hele lijn. De rest verbeteren levert niets op, en na elke verbetering kan een ander station de beperking worden.',
         ],
         simpler: [
-          'Denk aan rivieren met smalle bruggen. Verkeer voor de brug staat in de file, verkeer erna rijdt vrij, en wegen elders verbreden verandert niets. Alleen de brug verbreden helpt, en dan wordt het volgende knelpunt zichtbaar.',
+          'Denk aan een rivier met een smalle brug. Het verkeer voor de brug staat in de file, het verkeer erna rijdt vrij, en wegen elders verbreden verandert niets. Alleen de brug verbreden helpt, en dan wordt het volgende knelpunt zichtbaar.',
         ],
         ask: ['r2'],
       },
@@ -3723,7 +3688,7 @@ export default {
           'Zonder buffers legt een stop ergens alles stil, dus beschikbaarheden vermenigvuldigen en de lijn valt ver onder elke machine. Buffers laten machines doorlopen en winnen een deel terug.',
         ],
         simpler: [
-          'Denk aan kettingen waarvan elke schakel soms kan breken. De kans dat de hele ketting heel blijft ligt lager dan die van elke schakel, en lange kettingen houden minder. Buffers werken als extra lussen die de andere schakels sparen.',
+          'Denk aan een ketting waarvan elke schakel af en toe kan breken. De kans dat de hele ketting heel blijft, is lager dan die van elke schakel, en een lange ketting is zwakker. Buffers werken als extra lussen die de andere schakels sparen.',
         ],
         ask: ['r0'],
       },
@@ -3737,7 +3702,7 @@ export default {
           'Een cyclustijd op papier negeert stops, dus een snel station met veel korte stops kan minder maken dan een gestaag, langzamer station. Stops per uur en hun duur maken van het papieren getal het echte.',
         ],
         simpler: [
-          'Denk aan de schildpad en de haas. De haas is op papier veel sneller, maar de dutjes onderweg beslissen de race. Robots met veel korte stops verliezen zo van gestage werkers.',
+          'Denk aan de schildpad en de haas. De haas is op papier veel sneller, maar de dutjes onderweg beslissen de race. Een robot met veel korte stops verliest op dezelfde manier van een gestage werker.',
         ],
         example: {
           kind: 'faded',
@@ -3751,11 +3716,11 @@ export default {
       said: 'Wat engineers zeggen: “Kijk naar de statussen, niet naar de snelheden. De etiketteerder valt nooit droog, dat is je beperking.” Nooit droogvallen betekent: hij wacht nooit op flessen; de beperking is de machine die de lijn begrenst.',
       recall: [
         {
-          q: 'Vier machines zijn star gekoppeld, zonder buffers, dus als er één stopt, stoppen ze allemaal. Elke machine heeft 90% beschikbaarheid, en hun stops staan los van elkaar. Wat is de beschikbaarheid van de lijn, in procent?',
+          q: 'Vier machines zijn star gekoppeld, zonder buffers, dus als er één stopt, stoppen ze allemaal. Elke machine heeft 90% beschikbaarheid, en hun stops staan los van elkaar. Twee ervan samen draaien 81% van de tijd. Wat is de beschikbaarheid van alle vier, in procent?',
           number: 66,
           tolerance: 1,
           unit: '%',
-          why: '0,9 × 0,9 × 0,9 × 0,9 = 0,656, zo’n 66%.',
+          why: '0,81 × 0,81 = 0,656, zo’n 66%.',
         },
         {
           q: 'Een station op een geautomatiseerde lijn is het grootste deel van de tijd “blocked”. Wat betekent dat?',
@@ -3891,7 +3856,7 @@ export default {
           'Een storing kan een hele keten alarmen afvuren, dus de log toont veel regels voor één oorzaak. Het eerste alarm in de keten wijst naar de oorzaak; de rest klinkt na als echo’s.',
         ],
         simpler: [
-          'Denk aan rijen dominostenen. Valt de beginsteen om, dan volgen de rest binnen seconden, en camerabeelden laten tientallen stenen rammelen. Alleen die beginval vertelt wat het startte.',
+          'Denk aan een rij dominostenen. Valt de beginsteen om, dan volgen de andere binnen seconden, en een camera zou steen na steen zien kletteren. Alleen die beginval vertelt wat het in gang zette.',
         ],
         ask: ['r1', 'r4'],
       },
@@ -3905,7 +3870,7 @@ export default {
           'Sorteren op aantal en op minuten beantwoordt twee vragen: wat stopt het vaakst en wat kost de meeste tijd. Enkele oorzaken domineren meestal beide, dus de top van het diagram is waar inspanning loont.',
         ],
         simpler: [
-          'Denk aan huishoudboekjes. Uitgaven van groot naar klein ordenen toont snel dat de huur en andere grote posten het meeste geld opslokken, terwijl de vele kleine posten nauwelijks tellen. Stops zo ordenen laat zien waar besparen loont.',
+          'Denk aan een huishoudboekje. Uitgaven van groot naar klein ordenen laat snel zien dat de huur en andere grote posten het meeste geld opslokken, terwijl de vele kleine posten nauwelijks tellen. Stops zo ordenen laat zien waar bezuinigen loont.',
         ],
         pictures: [
           {
@@ -3925,7 +3890,7 @@ export default {
           'Statussen, alarmen, orders en diensten op één plek koppelen toont de hele lijn, niet één machine. Maar bij elke korte stop een reden eisen laat mensen klikken wat dan ook, dus korte stops moeten via de alarmcode worden ingedeeld.',
         ],
         simpler: [
-          'Denk aan luchtverkeersleidingstorens. Ze voegen de positie van elk vliegtuig samen tot live overzicht, maar vragen piloten niet om elke kleine koerswijziging uit te leggen. Automatische data dekt de kleine dingen, mensen leggen de grote uit.',
+          'Denk aan het vertrekbord op een busstation. Het voegt alle bussen samen tot een live overzicht, maar niemand vraagt de chauffeurs om elke kleine vertraging uit te leggen. Automatische data dekt de kleine dingen, mensen leggen de grote uit.',
         ],
         ask: ['r3', 'c0'],
       },
@@ -3939,7 +3904,7 @@ export default {
           'Een diagram zonder eigenaar verandert niets, want niemand wordt gevraagd te handelen. Dagelijks naar de topstops kijken, met een naam per stop en een controle na de verbetering, maakt van data verbetering.',
         ],
         simpler: [
-          'Denk aan korte teamoverleggen voor wedstrijden. Het team kijkt naar wat gisteren misging, geeft elk probleem aan iemand en controleert de volgende keer of het beter ging.',
+          'Denk aan een korte teambespreking voor een wedstrijd. Het team kijkt naar wat er gisteren misging, geeft elk probleem aan een speler en controleert de volgende keer of het beter ging.',
         ],
         pictures: [
           {
@@ -3959,7 +3924,7 @@ export default {
       said: 'Wat engineers zeggen: “Vertrouw niet op het topalarm, vertrouw op de first-out.” Het eerste alarm in een keten is meestal de oorzaak.',
       recall: [
         {
-          q: 'Een alarm komt in een week veel keer voor en elke stop duurt maar 20 seconden. Waarom kan het toch meer kosten dan een zeldzame storing van 25 minuten?',
+          q: 'Een alarm komt in een week veel keer voor en elke stop duurt maar 15 seconden. Waarom kan het toch meer kosten dan een zeldzame storing van 40 minuten?',
           options: [
             'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing',
             'Een korte stop kost per keer meer tijd dan een lange storing',
@@ -4085,11 +4050,11 @@ export default {
           options: [
             'Losse prototypes in elkaar zetten',
             'Kabelbomen op gevoel controleren voor 40 varianten',
-            'Dezelfde doos van 12 kg 400 keer per dienst op een pallet tillen',
+            'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag, elke dienst',
             'Retourproducten repareren',
           ],
-          answer: 'Dezelfde doos van 12 kg 400 keer per dienst op een pallet tillen',
-          why: 'Het is repeterend, zwaar, hoog in volume en altijd hetzelfde product.',
+          answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag, elke dienst',
+          why: 'Het is repeterend, hoog in volume en altijd hetzelfde product.',
         },
       ],
       parts: [
@@ -4103,7 +4068,7 @@ export default {
           'Vier vragen in vaste volgorde voorkomen dat een gesprek over robots meteen naar een machine springt voordat de zaak helder is. Beginnen bij arbeid houdt het gesprek bij geld en mensen, niet bij techniek.',
         ],
         simpler: [
-          'Denk aan het intakegesprek bij de huisarts. Voordat er behandeling gekozen wordt, loopt de arts de vragen steeds in dezelfde volgorde langs, zodat niets wordt overgeslagen omdat er al glimmend apparaat in de kamer staat.',
+          'Denk aan het intakegesprek bij de huisarts. Voordat er een behandeling wordt gekozen, loopt de arts steeds dezelfde vragen in dezelfde volgorde langs, zodat niets wordt overgeslagen omdat er al een glimmend apparaat in de kamer staat.',
         ],
         ask: ['r4', 'c0'],
       },
@@ -4111,13 +4076,13 @@ export default {
         id: 'labour',
         title: 'Arbeid',
         teach: [
-          'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
+          'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar, afhankelijk van sector en cao. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
         ],
         why: [
           'Arbeidsbesparing is in de meeste gevallen het grootste bedrag, en het groeit met het aantal diensten dat wordt vervangen. Zwaar, heet of saai werk en schaarse mensen voegen redenen toe die niet in het loon zitten.',
         ],
         simpler: [
-          'Denk aan foodtrucks. De wagen kost evenveel bij alleen lunch als bij lunch plus diner, maar verdient meer naarmate de luiken langer open staan.',
+          'Denk aan een foodtruck. De wagen kost evenveel of hij nu alleen lunch serveert of lunch en diner, maar hij verdient meer naarmate het luik langer openstaat.',
         ],
         ask: ['r0'],
       },
@@ -4131,7 +4096,7 @@ export default {
           'Veel gelijke producten verdelen de kosten van een machine over veel output, terwijl variatie van de machine vraagt verschillen aan te kunnen die ze niet opmerkt. Veel volume met weinig variatie is waar machines winnen.',
         ],
         simpler: [
-          'Denk aan drukpersen. Duizenden gelijke posters draaien is goedkoop per poster, maar persen die voor elke bestelling papier, inkt en formaat moeten wisselen verliezen het voordeel.',
+          'Denk aan een drukpers. Identieke posters in grote stapels drukken is goedkoop per poster, maar een pers die voor elke bestelling papier, inkt en formaat moet wisselen, verliest dat voordeel.',
         ],
         ask: ['r1', 'r2'],
       },
@@ -4145,7 +4110,7 @@ export default {
           'Een machine herhaalt de beweging precies, wat de kwaliteit alleen stabiel maakt als ook de aangeleverde onderdelen gelijkmatig blijven. De integrator maakt van losse onderdelen een werkende cel, dus vraag vroeg wie ze bouwt en onderhoudt.',
         ],
         simpler: [
-          'Denk aan rubberstempels. Ze drukken elke brief op dezelfde manier af, maar scheve enveloppen krijgen toch scheve afdrukken. Gelijkmatige aanvoer telt even zwaar als de stempel.',
+          'Denk aan een rubberstempel. Die drukt elke brief op dezelfde manier af, maar een scheve envelop krijgt toch een scheve afdruk. Gelijkmatige aanvoer telt even zwaar als de stempel.',
         ],
         example: {
           kind: 'worked',
@@ -4196,15 +4161,10 @@ export default {
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
         {
-          q: 'Iemand zegt tijdens een gemba walk: “we moeten dit automatiseren”. Welke vraag stel je eerst?',
-          options: [
-            'Hoeveel arbeid vervangt het?',
-            'Hoeveel varianten heeft het product?',
-            'Welke integrator bouwt de cel?',
-            'Welke machine van welk merk past het best?',
-          ],
-          answer: 'Hoeveel arbeid vervangt het?',
-          why: 'De volgorde is arbeid, volume, variatie en kwaliteit; de integrator komt daarna.',
+          q: 'Een fabriek vervangt het handmatig beladen van een pers door een automatische aanvoer. Is dat automatisering?',
+          options: ['Ja, een machine doet nu werk dat een persoon deed', 'Nee, automatisering vraagt een robotarm', 'Nee, een pers is al een machine', 'Dat hangt af van het merk van de pers'],
+          answer: 'Ja, een machine doet nu werk dat een persoon deed',
+          why: 'Automatisering betekent dat een machine werk doet dat een persoon deed, van een pers met automatische aanvoer tot een complete robotcel.',
         },
       ],
       practice: [
@@ -4259,10 +4219,10 @@ export default {
       title: 'Terugverdientijd: investering, jaarlijkse besparing en diensten',
       pre: [
         {
-          q: 'Een cel kost € 200.000 en bespaart € 50.000 per jaar. Wat is de terugverdientijd?',
-          options: ['2 jaar', '4 jaar', '5 jaar', '10 jaar'],
-          answer: '4 jaar',
-          why: '€ 200.000 / € 50.000 per jaar = 4 jaar.',
+          q: 'Wat zegt de terugverdientijd van een cel?',
+          options: ['Hoeveel de investering voor de cel bedraagt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt'],
+          answer: 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend',
+          why: 'De terugverdientijd is de tijd tot de besparingen de investering hebben terugbetaald.',
         },
       ],
       parts: [
@@ -4270,7 +4230,7 @@ export default {
         id: 'formula',
         title: 'De formule voor terugverdientijd',
         teach: [
-          'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
+          'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Fabrieken stellen vaak een grens van een paar jaar; 2 tot 3 is gebruikelijk.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
         ],
         why: [
           'Terugverdientijd maakt van een investering de vraag die een manager stelt: hoe lang duurt het voordat het geld terug is. Alle onderdelen van de kosten meetellen houdt het antwoord eerlijk.',
@@ -4278,7 +4238,7 @@ export default {
         simpler: [
           'Denk aan het kopen van naaimachines om gordijnen te verkopen. De vraag is hoeveel maanden verkoop het kost voordat de aanschafprijs is terugverdiend, inclusief garen en reparaties.',
         ],
-        ask: ['r2', 'c0'],
+        ask: ['r2'],
       },
         {
         id: 'net',
@@ -4290,9 +4250,9 @@ export default {
           'Besparingen tellen pas na aftrek van de nieuwe lopende kosten, omdat de cel zelf elk jaar geld kost. Ze vergeten laat de terugverdientijd mooier lijken dan het is.',
         ],
         simpler: [
-          'Denk aan zonnepanelen op daken. De stroomrekening daalt, maar de panelen moeten schoon blijven en de omvormer wordt vervangen, dus de echte jaaropbrengst is kleiner dan de rekening doet vermoeden.',
+          'Denk aan zonnepanelen op een dak. De stroomrekening daalt, maar de panelen moeten schoon blijven en de omvormer wordt af en toe vervangen, dus de echte jaaropbrengst is kleiner dan de rekening doet vermoeden.',
         ],
-        ask: ['r0', 'c1'],
+        ask: ['r0', 'c0', 'c1'],
       },
         {
         id: 'shifts',
@@ -4304,7 +4264,7 @@ export default {
           'Dezelfde machine is een goede of slechte investering naargelang de diensten die ze draait: de investering blijft bijna gelijk, de besparing groeit per dienst. Een besparing telt pas als er echt geen geld meer weggaat.',
         ],
         simpler: [
-          'Denk aan wasmachines in wasserettes. Alleen ’s ochtends gebruikt verdienen ze hun prijs amper terug, maar van zonsopgang tot middernacht draaiend betalen ze zich snel terug.',
+          'Denk aan een huurfiets. Alleen ’s ochtends verhuurd verdient hij zijn prijs amper terug, maar van zonsopgang tot middernacht verhuurd betaalt hij zich snel terug.',
         ],
         example: {
           kind: 'worked',
@@ -4327,14 +4287,9 @@ export default {
           why: 'De bruto arbeidsbesparing is operators per dienst maal diensten maal kosten per operator; daar gaan de lopende kosten af.',
         },
         {
-          q: 'Dezelfde cel draait in drie diensten in plaats van twee, met dezelfde lopende kosten. Wat gebeurt er met de terugverdientijd?',
-          options: [
-            'Hij wordt duidelijk korter, want de besparing groeit terwijl de investering gelijk blijft',
-            'Hij blijft gelijk, want de investering verandert niet door extra diensten',
-            'Hij wordt langer, want de cel moet in meer diensten werken',
-            'Hij wordt langer, want de operators in de nachtdiensten kosten extra',
-          ],
-          answer: 'Hij wordt duidelijk korter, want de besparing groeit terwijl de investering gelijk blijft',
+          q: 'Dezelfde cel draait in drie diensten in plaats van twee, met dezelfde lopende kosten. Waarom wordt de terugverdientijd korter?',
+          options: ['De besparing groeit met de diensten, terwijl de investering ongeveer gelijk blijft', 'De robot werkt sneller in de latere diensten', 'De lopende kosten dalen naarmate er diensten bijkomen', 'De integrator betaalt een deel van de investering terug'],
+          answer: 'De besparing groeit met de diensten, terwijl de investering ongeveer gelijk blijft',
           why: 'Meer diensten vervangen meer operators voor bijna dezelfde investering, dus de terugverdientijd wordt korter.',
         },
         {
@@ -4417,8 +4372,8 @@ export default {
       pre: [
         {
           q: 'Welk deel van de totale kosten van een typische robotcel (robot met grijper, afscherming en transportbanden) is de robot zelf?',
-          options: ['Zo’n 90%', 'Bijna alles', 'Zo’n kwart tot een derde', 'Niks, robots worden geleaset'],
-          answer: 'Zo’n kwart tot een derde',
+          options: ['Zo’n 90%', 'Bijna alles', 'Vaak ruim minder dan de helft, soms een kwart', 'Niks, robots worden geleaset'],
+          answer: 'Vaak ruim minder dan de helft, soms een kwart',
           why: 'Grijpers, afscherming, integratie, engineering en programmeren kosten meestal meer dan de robot.',
         },
       ],
@@ -4427,27 +4382,27 @@ export default {
         id: 'case',
         title: 'De besparingen in de case',
         teach: [
-          'Terugverdientijd = investering / jaarlijkse netto besparing. Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe besparing is vooral arbeid. Een operator kost in Nederland zo’n € 50.000 tot € 60.000 per jaar, loon plus werkgeverslasten, dus één operator per dienst vervangen in twee diensten scheelt zo’n € 110.000. Trek daar onderhoud, energie en ondersteuning voor de cel van af.',
+          'Een businesscase beantwoordt één vraag voor wie tekent: verdient deze cel zijn kosten terug voordat het product stopt? De eerste toets is de terugverdientijd = investering / jaarlijkse netto besparing; fabrieken willen vaak een paar jaar, meestal 2 tot 3.\n\nDe besparing is vooral arbeid: een operator in Nederland kost zo’n € 50.000 tot € 60.000 per jaar, afhankelijk van sector en cao. Trek onderhoud, energie en ondersteuning af en leg het resultaat naast de jaren die het product nog loopt.',
         ],
         why: [
           'Een businesscase zet de jaarlijkse besparing tegen de totale kosten van de cel, dus de eerste stap is uitzoeken welke arbeid echt vervangen wordt. Zonder die koppeling is de terugverdientijd alleen een gok.',
         ],
-        simpler: ['Denk aan boodschappenlijstjes voor feestjes. Het budget klopt pas als je weet hoeveel gasten echt komen, niet het aantal uitnodigingen.'],
+        simpler: ['Denk aan het kopen van een flat om te verhuren. De huur zegt pas iets als je hem afzet tegen de volledige prijs, de reparaties en de maanden dat de flat leegstaat.'],
         ask: ['r0'],
       },
         {
         id: 'cost',
         title: 'De hele kostprijs en de opstart',
         teach: [
-          'De robot is vaak maar een kwart tot een derde van de kosten van de cel. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
+          'De robot is vaak ruim minder dan de helft van de kosten van de cel, soms maar een kwart. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak een paar maanden nodig, soms een half jaar of meer, om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
         ],
         why: [
           'De robotarm is maar klein deel van de rekening: grijpers, afscherming, integratie en programmeren komen er het meest bij. Daarna vertragen de opstartmaanden, waarin de vervangen mensen nog nodig blijven, de besparingen.',
         ],
         simpler: [
-          'Denk aan het inrichten van nieuwe restaurants. De oven neemt beperkt deel van het budget in; afzuiging, leidingwerk, installatie en vergunningen kosten samen veel meer, en de eetzaal verdient weinig in de openingsweken.',
+          'Denk aan een nieuwe kas. Het glas en het frame zijn een beperkt deel van de rekening; de verwarming, de bewatering, de bekabeling en de vergunningen kosten samen veel meer, en in de beginweken levert de kas nauwelijks oogst op.',
         ],
-        ask: ['r2', 'c1'],
+        ask: ['r2'],
       },
         {
         id: 'flex',
@@ -4459,9 +4414,9 @@ export default {
           'Een cel die niet naar het volgende product kan, heeft alleen de resterende jaren van het huidige product om zich terug te verdienen. Hergebruik verlengt die jaren, daarom kan het een case beslissen.',
         ],
         simpler: [
-          'Denk aan gehuurde kraampjes op festivals. Eindigt het festival binnenkort, dan moet de kraam naar andere evenementen verder, anders gaat het geld voor de inrichting verloren.',
+          'Denk aan een pop-upwinkel in een gehuurd pand. Loopt de huur binnenkort af, dan moet de winkel naar een andere plek verhuizen, anders gaat het geld voor de inrichting verloren.',
         ],
-        ask: ['r3'],
+        ask: ['r3', 'c1'],
       },
         {
         id: 'notauto',
@@ -4473,7 +4428,7 @@ export default {
           'Een instabiel proces automatiseren vermenigvuldigt de problemen, omdat een machine een slecht onderdeel niet kan beoordelen zoals een operator. Een simpelere oplossing zoals een mal geeft vaak het meeste voordeel voor veel minder geld.',
         ],
         simpler: [
-          'Denk aan kopieerapparaten die steeds vastlopen. Sneller laten draaien brengt de storingen alleen eerder, en niemand staat erbij om ze te verhelpen.',
+          'Denk aan een kopieerapparaat dat steeds vastloopt en nu sneller wordt gezet. De storingen komen alleen eerder, en niemand staat erbij om ze te verhelpen.',
         ],
         ask: ['r1'],
       },
@@ -4487,7 +4442,7 @@ export default {
           'Voordelen zoals ergonomie, stabielere kwaliteit en minder afhankelijkheid van schaars personeel horen in de case, maar alleen wat in de cijfers terugkomt is harde euro. Zeg duidelijk welke welke is.',
         ],
         simpler: [
-          'Denk aan muurisolatie. Lagere stookkosten zie je terug in de boeken, terwijl meer comfort in de woonkamer echt is maar nergens als besparing verschijnt.',
+          'Denk aan muurisolatie. Lagere stookkosten zie je terug in de boeken, terwijl een prettigere woonkamer echt is maar nergens als besparing verschijnt.',
         ],
         example: {
           kind: 'faded',
@@ -4522,7 +4477,7 @@ export default {
             'De terugverdientijd is verkeerd berekend',
           ],
           answer: 'De opstartfase duurt maanden, en de operators zijn nog nodig',
-          why: 'Een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen.',
+          why: 'Een nieuwe cel heeft vaak een paar maanden nodig om zijn doeloutput te halen.',
         },
         {
           q: 'Het product heeft nog minder jaren te gaan dan de terugverdientijd van de cel. Welke vraag doet er dan het meest toe?',
@@ -4628,7 +4583,7 @@ export default {
           'Terugverdientijd negeert wanneer het geld komt en wat er na het terugverdienen gebeurt, terwijl de NPV beide meeweegt. Een positieve NPV betekent dat het project meer oplevert dan het rendement dat het bedrijf eist.',
         ],
         simpler: [
-          'Denk aan loterijprijzen die later worden uitgekeerd. Het bedrag dat volgende maand komt is beter dan hetzelfde bedrag na lange wachttijd, want geld in de hand kan meteen werken.',
+          'Denk aan een loterijprijs die later wordt uitgekeerd. Het bedrag dat volgende maand komt, is meer waard dan hetzelfde bedrag na een lange wachttijd, want geld in de hand kan meteen gaan werken.',
         ],
         ask: ['r0', 'r1'],
       },
@@ -4642,7 +4597,7 @@ export default {
           'Een nieuwe cel maakt in het begin minder dan gepland terwijl de vervangen mensen nog nodig blijven, en productspecifieke tooling is aan het eind vaak niets waard. Beide verschuiven de case sterk.',
         ],
         simpler: [
-          'Denk aan nieuwe tramlijnen. Bij de opening rijden de wagens bijna leeg terwijl de volledige bemanning betaald wordt, en na sluiting vinden de speciale rails geen koper.',
+          'Denk aan een nieuwe tramlijn. Bij de opening rijden de wagens bijna leeg terwijl het hele personeel betaald wordt, en na sluiting vinden de speciale rails geen koper.',
         ],
         ask: ['r2', 'r4'],
       },
@@ -4656,7 +4611,7 @@ export default {
           'De meeste mislukkingen komen voort uit aannames die niemand testte: een stabiel proces, gelijkmatige onderdelen, een echte cyclustijd, iemand die de cel onderhoudt. Flexibiliteit voegt jaren besparing toe, vaak meer dan elke andere aanname.',
         ],
         simpler: [
-          'Denk aan podiumdecors die naar tekening gebouwd worden. Is de vloer zwakker dan aangenomen of heeft niemand het goede gereedschap meegebracht, dan faalt het plan ruim voor de première.',
+          'Denk aan een tuinhuisje dat naar een tekening wordt gebouwd. Is de grond zachter dan aangenomen of heeft niemand het goede gereedschap meegebracht, dan faalt het plan ruim voordat het huisje af is.',
         ],
         ask: ['r5', 'c1'],
       },
@@ -4670,7 +4625,7 @@ export default {
           'Aannames afzonderlijk veranderen laat zien waarop de case echt rust, zodat het gesprek naar het getal gaat dat telt. Een directeur ziet dan hoe kwetsbaar of robuust het plan is.',
         ],
         simpler: [
-          'Denk aan wandelaars die hun rugzak inpakken. Lichter eten, minder water of minder kleding apart proberen laat zien waar het gewicht echt van afhangt.',
+          'Denk aan het inpakken van een rugzak voor een trektocht. Door lichter eten, minder water of minder kleding los van elkaar te proberen, zie je waar het gewicht echt van afhangt.',
         ],
         example: {
           kind: 'faded',
@@ -4726,9 +4681,9 @@ export default {
           q: 'Welke twee aannames kunnen een automatiseringscase in een echt project het sterkst verschuiven?',
           options: [
             'Het opstartverlies en de restwaarde',
-            'Het robotmerk en de kleur van de grijper',
-            'De lengte van de kabel en de kleur van de grijpers',
-            'Het aantal robotassen en de kleur van de grijpers',
+            'Het robotmerk en de garantie van de grijper',
+            'De lengte van de kabel en de afmetingen van de cel',
+            'Het aantal robotassen en de grootte van de kast',
           ],
           answer: 'Het opstartverlies en de restwaarde',
           why: 'Opstartverlies en restwaarde bepalen vaak of de case standhoudt.',
@@ -4761,7 +4716,7 @@ export default {
           q: 'Welke redenen kunnen een automatiseringsproject laten mislukken? Kies alles wat past.',
           kind: 'all',
           options: [
-            'De besparing werd te laag ingeschat',
+            'De cyclustijd werd getest voordat de cel werd gebouwd',
             'Het proces was niet stabiel',
             'De onderdelen varieerden meer dan aangenomen',
             'De cyclustijd kwam uit een datasheet in plaats van een test',

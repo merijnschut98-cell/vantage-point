@@ -125,7 +125,7 @@ const PICTURES = {
     steps: [
       { label: L('how severe is the injury', 'hoe ernstig is het letsel') },
       { label: L('how often is someone exposed', 'hoe vaak loopt iemand het risico') },
-      { label: L('can they get out of the way', 'kan hij nog wegkomen') },
+      { label: L('can they get out of the way', 'kan diegene nog wegkomen') },
       { label: L('performance level', 'performance level') },
     ],
   },

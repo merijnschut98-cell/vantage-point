@@ -9,10 +9,10 @@ export default {
       title: 'Reading a line: stations, cycle time and transport',
       pre: [
         {
-          q: 'An assembly line finishes one product every 45 seconds. How many products is that per hour?',
-          options: ['45', '60', '80', '100'],
-          answer: '80',
-          why: 'An hour has 3,600 seconds; 3,600 / 45 = 80 products.',
+          q: 'On an assembly line, what is a station?',
+          options: ['A workplace where one fixed part of the work is done', 'The belt between two stations of the line', 'The lamp column on a machine', 'The time one product needs'],
+          answer: 'A workplace where one fixed part of the work is done',
+          why: 'A line is a row of stations, and each one does one fixed part of the work on the product that passes.',
         },
       ],
       parts: [
@@ -81,13 +81,8 @@ export default {
       said: 'What operators say: “The cover station can’t keep up, the pallets pile up in front of it every morning.” Products piling up in front of a station are the first sign of a bottleneck.',
       recall: [
         {
-          q: 'A product must leave the line every 60 seconds to meet the customer’s demand (the takt). The slowest station needs 65 seconds. What happens over a shift?',
-          options: [
-            'Nothing, 65 seconds is close enough to the takt',
-            'The faster stations catch up the difference',
-            'The line makes fewer products than the customer needs',
-            'The takt rises to 65 seconds by itself',
-          ],
+          q: 'A product must leave the line every 45 seconds to meet the customer’s demand (the takt). The slowest station needs 50 seconds. What happens over a shift?',
+          options: ['Not much, because 50 seconds is close enough to the takt', 'The faster stations catch up the difference', 'The line makes fewer products than the customer needs', 'The takt rises to 50 seconds by itself'],
           answer: 'The line makes fewer products than the customer needs',
           why: 'The takt is set by the customer and the cycle time by the station. The slowest station is above takt, so the line falls a little further behind with every product.',
         },
@@ -271,7 +266,7 @@ export default {
       said: 'What engineers say: “It’s hard-linked, there’s no buffer. Every hiccup at the press stops the whole line.” Hard-linked means no room for products between the stations.',
       recall: [
         {
-          q: 'A line makes one product every 30 seconds. One station further down has stops that typically last 5 minutes. How many products must the buffer in front of that station have room for, so the stations before it keep working through one such stop? Assume they keep their 30-second cycle.',
+          q: 'A line makes one product every 30 seconds. One station further down has stops that typically last 5 minutes (300 seconds). How many products must the buffer in front of that station have room for, so the stations before it keep working through one such stop? Assume they keep their 30-second cycle.',
           number: 10,
           tolerance: 0.5,
           unit: 'products',
@@ -464,15 +459,10 @@ export default {
       said: 'What engineers say: “The buffer is there, but it never fills up again before the next stop.” That means the station in front of it has too little spare capacity.',
       recall: [
         {
-          q: 'A station after a buffer takes 40 seconds per product. The station before the buffer has stops of up to 4 minutes. How do you size the buffer to keep the station after it fed?',
-          options: [
-            'Divide the longest stop by the cycle time after the buffer: about 6 places',
-            'Take the cycle time before the buffer and double it',
-            'Use the shortest stop, because longer stops need other measures',
-            'Count the stations in the line and add a place for each',
-          ],
-          answer: 'Divide the longest stop by the cycle time after the buffer: about 6 places',
-          why: 'The buffer must hold what the station after it uses during the longest stop: 240 seconds at 40 seconds each is 6 places.',
+          q: 'The station before a buffer sometimes stops. What decides how many places the buffer needs to keep the station after it working through such a stop?',
+          options: ['The stop length divided by the cycle time after the buffer', 'The cycle time before the buffer, doubled', 'The shortest stop, because longer ones need other measures', 'The number of stations, one place for each'],
+          answer: 'The stop length divided by the cycle time after the buffer',
+          why: 'The station after the buffer uses one product per cycle, so the buffer must hold the stop length divided by that cycle time.',
         },
         {
           q: 'The station before a buffer is only slightly faster than the station after it. What does that mean for the buffer after a long stop?',
@@ -587,10 +577,10 @@ export default {
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
-          q: 'A line holds 60 products on average and makes 120 per hour. How long does one product spend in the line?',
-          options: ['2 hours', '30 minutes', '60 minutes', '12 minutes'],
-          answer: '30 minutes',
-          why: 'Lead time = products inside / output = 60 / 120 = 0.5 hour.',
+          q: 'What does WIP (work in progress) mean on a line?',
+          options: ['The products inside the line, in stations and buffers', 'The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line'],
+          answer: 'The products inside the line, in stations and buffers',
+          why: 'WIP is everything that has started but is not finished yet, inside the stations and the buffers.',
         },
       ],
       parts: [
@@ -652,7 +642,7 @@ export default {
           'A new line has to be tuned, repaired and learned before it runs at its design speed, so output climbs over weeks to months. A curve with weekly targets shows when the money comes in.',
         ],
         simpler: [
-          'Think of an orchestra learning a new symphony. The early rehearsals sound rough, and the concert only reaches its best after weeks of practice. A new line also needs time before it plays at full strength.',
+          'Think of a marathon training plan. In the early weeks the pace is slow and tiring, and race pace only comes after a long build-up. A new line also needs time before it runs at full pace.',
         ],
         ask: ['r1'],
       },
@@ -1011,14 +1001,9 @@ export default {
       title: 'Robots: types, reach and safety',
       pre: [
         {
-          q: 'A robot is rated for 10 kg payload (the weight it may carry at its wrist). Its gripper, the hand that holds the part, weighs 4 kg. What is the heaviest part it can handle at full speed?',
-          options: [
-            'At most 6 kg, and less if the weight sits off-centre',
-            '10 kg, the full rating of the robot',
-            '14 kg, because the gripper does not count',
-            'Heavier parts, at a lower speed',
-          ],
-          answer: 'At most 6 kg, and less if the weight sits off-centre',
+          q: 'A robot is rated for 12 kg payload (the weight it may carry at its wrist). Its gripper, the hand that holds the part, weighs 3 kg. What is the heaviest part it can handle at full speed?',
+          options: ['At most 9 kg, and less if the weight sits off-centre', '12 kg, the full rating of the robot', '15 kg, because the gripper does not count', 'Heavier parts, at a lower speed'],
+          answer: 'At most 9 kg, and less if the weight sits off-centre',
           why: 'Payload includes the gripper; a load whose weight sits further from the wrist lowers what the robot can carry.',
         },
       ],
@@ -1842,7 +1827,7 @@ export default {
         simpler: [
           'Think of a smartwatch with its sensors for heartbeat, steps and light. Each reads a different property of your wrist and passes a signal to the little computer inside. The computer, not the sensor, decides what to do with the values.',
         ],
-        ask: ['r4', 'c0'],
+        ask: ['r4'],
       },
         {
         id: 'interlock',
@@ -1856,7 +1841,7 @@ export default {
         simpler: [
           'Think of a washing machine with a lid lock. The drum cannot start until the lid is closed and the latch confirms it. A warning lamp would only ask you to close the lid, while the lock makes it happen.',
         ],
-        ask: ['r2'],
+        ask: ['r2', 'c0'],
       },
         {
         id: 'inspect',
@@ -1894,7 +1879,7 @@ export default {
       said: 'What engineers say: “Don’t add an inspector, interlock it. No eight OKs, no release.” Interlock it means: the machine will not let the part go until the check is OK.',
       recall: [
         {
-          q: 'A process makes 600 defective parts per million (ppm). The final check catches 90% of them. How many defective parts per million reach the customer?',
+          q: 'A process makes 600 defective parts per million (ppm). The final check lets 10% of them through. How many defective parts per million reach the customer?',
           number: 60,
           tolerance: 1,
           unit: 'ppm',
@@ -2011,10 +1996,10 @@ export default {
       title: 'Choosing and validating sensors for error-proofing',
       pre: [
         {
-          q: 'A sensor must check that a plastic clip is present on a steel bracket. Which sensor is the wrong choice?',
-          options: ['An inductive sensor', 'A camera', 'A photoelectric sensor that ignores the background', 'A small mechanical probe that touches the clip'],
+          q: 'A sensor must check that a plastic cap sits on a glass bottle. Which sensor is the wrong choice?',
+          options: ['An inductive sensor', 'A camera', 'A photoelectric sensor that ignores the background', 'A capacitive sensor'],
           answer: 'An inductive sensor',
-          why: 'An inductive sensor sees only metal: it sees the steel bracket and is blind to the plastic clip.',
+          why: 'An inductive sensor sees only metal, so it is blind to both a plastic cap and a glass bottle.',
         },
       ],
       parts: [
@@ -2223,10 +2208,10 @@ export default {
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {
-          q: 'A process makes 1,000 defective parts per million. An automatic check catches 99.9% of them. How many defective parts per million reach the customer?',
-          options: ['1', '10', '0.1', '100'],
-          answer: '1',
-          why: '0.1% is missed: 1,000 × 0.001 = 1 ppm.',
+          q: 'A plant reports escapes of 5 ppm. What does that figure count?',
+          options: ['Defective parts per million that reach the customer', 'Defective parts per million made in the plant', 'Parts per million that inspection rejects', 'Parts per million that are reworked'],
+          answer: 'Defective parts per million that reach the customer',
+          why: 'Escapes are the defects that get past every check and reach the customer.',
         },
       ],
       parts: [
@@ -2501,7 +2486,7 @@ export default {
         simpler: [
           'Think of a restaurant menu with many dishes. More dishes mean more ingredients in stock, more recipes to remember and more orders that get mixed up at the pass. The extra choice pleases guests but makes the work harder.',
         ],
-        ask: ['r5'],
+        ask: ['r3'],
       },
         {
         id: 'coffee',
@@ -2516,21 +2501,16 @@ export default {
           kind: 'worked',
           text: 'A line assembles coffee machines in four colours. Assume a shift of 7 hours of working time (420 minutes) and a bottleneck cycle time of 60 seconds, so the line makes one machine per minute when it runs.\n\nToday it switches colour 4 times per shift, and each changeover takes 20 minutes, so 80 minutes without output. The line makes 340 machines instead of 420, more than a fifth fewer.\n\nWith 2 switches per shift (bigger batches), the loss is 40 minutes and the output 380. The price: each colour waits longer, so there is more stock of finished machines.',
         },
-        ask: ['r3'],
+        ask: ['r5'],
       },
       ],
       said: 'What operators say: “Six changeovers today, there goes our output.” A changeover, in this sense, is any switch to another variant.',
       recall: [
         {
-          q: 'A line makes one product per minute and stands still for 75 minutes in total on changeovers. What does that mean for the output of the shift?',
-          options: [
-            'It falls by about 75 products, because the line makes nothing during a changeover',
-            'It stays the same, because buffers cover the minutes of changeover',
-            'It rises, because the stations rest',
-            'It falls through the number of switches, not their length',
-          ],
-          answer: 'It falls by about 75 products, because the line makes nothing during a changeover',
-          why: 'Each minute of changeover is a minute without output: at one product per minute that is about 75 products fewer.',
+          q: 'A line stands still for part of a shift because of changeovers. What does that mean for the output of the shift?',
+          options: ['It falls, because the line makes nothing during a changeover', 'It stays the same, because buffers cover the changeover minutes', 'It rises, because the stations rest', 'It falls through the number of switches, not their length'],
+          answer: 'It falls, because the line makes nothing during a changeover',
+          why: 'Every minute of changeover is a minute without output, so the shift makes fewer products.',
         },
         {
           q: 'Where does a changeover start and end?',
@@ -2555,15 +2535,10 @@ export default {
           why: 'Fewer switches cost less time, but each variant is built further ahead of demand.',
         },
         {
-          q: 'Changeovers cost 60 of the 420 minutes of a shift, about 14%. What does that figure say about the line?',
-          options: [
-            'The line stands still about one minute in seven without output',
-            'The line runs 14% faster after a switch',
-            'A product takes 14% longer',
-            'The variants differ by 14% in minutes of work content',
-          ],
-          answer: 'The line stands still about one minute in seven without output',
-          why: '14% is about a seventh: the line makes nothing for that share of the shift because of changeovers.',
+          q: 'What decides how much output a line loses to changeovers over a shift?',
+          options: ['How often products are switched and how long each switch takes', 'How many variants the customer can choose from', 'The takt of the line and the number of operators', 'The size of the buffers between the stations'],
+          answer: 'How often products are switched and how long each switch takes',
+          why: 'Each changeover costs its whole length in lost output, so the loss grows with the number of changeovers and with how long each one lasts.',
         },
         {
           q: 'Why build all variants on one line instead of a line per variant?',
@@ -2655,7 +2630,7 @@ export default {
             'Printing new labels',
           ],
           answer: 'Adjusting and running trial products until the first good one',
-          why: 'Trial and tweak is often about half of a changeover, because the settings are not right first time.',
+          why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
         },
       ],
       parts: [
@@ -2712,7 +2687,7 @@ export default {
           'A servo axis moves to a stored position, so the recipe replaces the manual adjustment of a change part. It costs more to build, so it pays back where changeovers happen often.',
         ],
         simpler: [
-          'Think of an electric standing desk with memory buttons. A press of a button moves the desk to the stored height and nobody turns a crank. Desks that rarely change height would not justify the motors, but shared desks do.',
+          'Think of a car seat with memory buttons. A press of a button moves the seat to the stored position and nobody turns a lever. A seat that is never adjusted would not justify the motors, but a seat shared by many drivers does.',
         ],
         example: {
           kind: 'worked',
@@ -3104,9 +3079,9 @@ export default {
           'The ratio of daily demand, reduced to the smallest whole numbers, gives the shortest pattern that keeps the mix right. The box or software then repeats it, adding station rules where needed.',
         ],
         simpler: [
-          'Think of drummers who repeat short bars during a song. Nobody counts hundreds of beats: the bar is the smallest pattern with the right mix of loud and soft beats, and repeating it gives the groove.',
+          'Think of drummers who repeat short bars during a song. Nobody counts beat after beat: the bar is the smallest pattern with the right mix of loud and soft beats, and repeating it gives the groove.',
         ],
-        ask: ['r0', 'r3', 'c0'],
+        ask: ['r0', 'r3'],
       },
         {
         id: 'frozen',
@@ -3118,7 +3093,7 @@ export default {
           'Suppliers can deliver in order only if the order stops changing early enough for them to act. A rush order inside that window breaks the chain of parts already on their way.',
         ],
         simpler: [
-          'Think of a concert set list handed to the lighting crew. They can prepare the effects per song only if the list stops changing before the show. A song added during the show catches them unprepared.',
+          'Think of a school timetable. Teachers and classrooms can be planned only if the timetable stops changing before the term starts. A lesson added on the day catches everybody unprepared.',
         ],
         ask: ['r1'],
       },
@@ -3140,7 +3115,7 @@ export default {
           ask: 'Which pattern would you propose, and why does it end the overtime?',
           reveal: 'Pattern A B A C A B, repeated 60 times. Each round holds 3 × 60 + 2 × 70 + 100 = 420 seconds of welding, exactly 6 × 70, so every round ends level. C runs 30 seconds over, and the three A frames before the next C win back 10 seconds each.\n\nIn a block of 60 C frames, the welder falls 60 × 30 = 1,800 seconds, 30 minutes, behind: the daily overtime. The pattern only works if switching between A, B and C needs no changeover, so check that first.',
         },
-        ask: ['r4', 'c1'],
+        ask: ['r4', 'c0', 'c1'],
       },
       ],
       said: 'What planners say: “We freeze the sequence four hours out; after that, nobody touches it.” Freezing means the order can no longer change, so suppliers can deliver in it.',
@@ -3307,9 +3282,9 @@ export default {
           'Wiring each sensor and actuator to a numbered input or output makes the program a set of questions about named signals. A stopped machine can then be debugged by asking which input never came.',
         ],
         simpler: [
-          'Think of a light switch and a bulb. The switch sends on or off, and the lamp reacts. If the lamp stays dark, you ask whether the switch sent its signal, not whether the electricity is wrong everywhere.',
+          'Think of a doorbell. The button sends press or no press, and the bell reacts. If the bell stays silent, you ask whether the button sent its signal, not whether the electricity is wrong everywhere.',
         ],
-        ask: ['r1', 'c0'],
+        ask: ['r1', 'r3'],
       },
         {
         id: 'scan',
@@ -3341,13 +3316,13 @@ export default {
           kind: 'worked',
           text: 'A press station stops and the stack light turns yellow. The HMI says: “Step 3: waiting for clamp closed”.\n\nRead it like the PLC. In step 2 it switched on the output “close clamp”, which opens an air valve so a cylinder pushes the clamp. Step 3 waits for the input “clamp closed”, a small sensor on the cylinder. With a scan cycle of 10 milliseconds, the PLC has checked that input 100 times per second; it is not slow, it is waiting.\n\nSo look at the clamp. Is it closed? Then the sensor is the problem: shifted, dirty or a broken cable. Is it open? Then the air or the valve is the problem.',
         },
-        ask: ['r2', 'r3'],
+        ask: ['r2', 'c0'],
       },
       ],
       said: 'What technicians say: “It’s hanging in step 3, it never gets clamp closed.” They read the step number on the HMI before they touch anything.',
       recall: [
         {
-          q: 'A machine waits in step 3 for an input, while the PLC scan takes only a few milliseconds. What does that tell you?',
+          q: 'A machine stands still and waits for an input, while the PLC scan takes only a few milliseconds. What does that tell you?',
           options: [
             'The PLC is too slow for the machine',
             'The PLC is not slow, it is waiting for the input',
@@ -3370,10 +3345,10 @@ export default {
           why: 'The HMI is the touch screen between the operator and the PLC.',
         },
         {
-          q: 'A machine waits in a step: the PLC gave the output, but the matching input never came. What do you check first?',
-          options: ['Whether the PLC needs replacing', 'Whether the actuator really moved', 'Whether the program needs rewriting', 'Whether the takt is right'],
-          answer: 'Whether the actuator really moved',
-          why: 'If it moved, the sensor is at fault; if not, the air, the valve or the drive.',
+          q: 'A machine stops in the middle of its cycle. What is the most useful question to start with?',
+          options: ['Does the PLC have to be replaced?', 'Which input was the PLC waiting for, and did it come?', 'Does the program have to be rewritten?', 'Is the takt of the line right?'],
+          answer: 'Which input was the PLC waiting for, and did it come?',
+          why: 'A stopped machine is usually a PLC waiting for an input, so the first question is which input it waited for and whether it came.',
         },
         {
           q: 'Which parts of a machine play the roles of eyes, brain and hands?',
@@ -3473,7 +3448,7 @@ export default {
           'Removing the hazard works for good, a guard works while it stays in place, and a warning depends on people. So the order of measures follows how much each one depends on behaviour.',
         ],
         simpler: [
-          'Think of a swimming pool. Not building a deep end removes the danger, a fence with a self-closing gate guards against it, and a sign saying no running only warns. The sign relies on people, the fence does not.',
+          'Think of a laboratory. Switching to a harmless chemical removes the hazard, a fume cupboard guards against it, and a label saying take care only warns. The label relies on people reading it, the harmless chemical does not.',
         ],
         pictures: [
           {
@@ -3493,9 +3468,9 @@ export default {
           'An emergency stop is used when the normal protection has failed, so it must work at once and stay put until deliberately reset. A machine that depends on it as its main protection is already unsafe.',
         ],
         simpler: [
-          'Think of life jackets on a sailing trip. They are there for the moment something goes wrong, not for steering the vessel safely. A plan that relies on them instead of staying on board is already a poor plan.',
+          'Think of an airbag in a car. It is there for the moment something goes wrong, not for driving safely. A car that is only safe because of its airbag has been badly designed; good brakes and steering come before it.',
         ],
-        ask: ['r2', 'c1'],
+        ask: ['r2'],
       },
         {
         id: 'pl',
@@ -3519,7 +3494,7 @@ export default {
           kind: 'worked',
           text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
         },
-        ask: ['r0', 'r3'],
+        ask: ['r0', 'c1'],
       },
         {
         id: 'ce',
@@ -3533,7 +3508,7 @@ export default {
         simpler: [
           'Think of the rating label on a household appliance. It says the maker takes responsibility for meeting the rules, and the maker must be able to show the tests behind it. Anyone who rebuilds the appliance takes over that responsibility.',
         ],
-        ask: ['r1'],
+        ask: ['r1', 'r3'],
       },
       ],
       said: 'What safety engineers say: “Which PL did the risk assessment ask for, and what did you build?” Required and built must match.',
@@ -3552,9 +3527,9 @@ export default {
         },
         {
           q: 'Why is an emergency stop never enough on its own?',
-          options: ['It is too expensive', 'It works on robots', 'Someone must reach it in time; guarding prevents the danger', 'It needs a PLC'],
-          answer: 'Someone must reach it in time; guarding prevents the danger',
-          why: 'It is an extra measure for when something goes wrong, not the protection itself.',
+          options: ['An emergency stop costs too much to fit', 'An emergency stop is fitted to robots, not to presses', 'Someone has to reach the emergency stop in time', 'An emergency stop cannot work without a PLC'],
+          answer: 'Someone has to reach the emergency stop in time',
+          why: 'It is an extra measure for when something goes wrong; guarding is what prevents the danger.',
         },
         {
           q: 'Which questions together set the required performance level in the risk graph of ISO 13849-1?',
@@ -3568,15 +3543,10 @@ export default {
           why: 'Severity, exposure and the chance to get away together set the required level.',
         },
         {
-          q: 'In which order do you apply measures against a hazard on a machine?',
-          options: [
-            'Warn first, then guard, then design the hazard away',
-            'Design the hazard away, then guard, then warn and instruct',
-            'Guard first, then instruct, then fit an emergency stop',
-            'Fit an emergency stop first, and do the risk assessment afterwards',
-          ],
-          answer: 'Design the hazard away, then guard, then warn and instruct',
-          why: 'Whatever removes the hazard goes first, guarding follows, and warning and instructing are the weakest measures.',
+          q: 'A company wants to make a new press safe. What do you establish first?',
+          options: ['Which brand of safety relay is cheapest', 'Which colour the guard gets', 'Who can get hurt, and how badly', 'How many operators work on the press'],
+          answer: 'Who can get hurt, and how badly',
+          why: 'Machine safety starts with a risk assessment; the measures follow from what it finds.',
         },
       ],
       practice: [
@@ -3660,7 +3630,7 @@ export default {
           'Think of a dripping tap. Each drop is tiny and nobody keeps count, yet the bucket underneath fills up over a day. Micro-stops drain output in the same quiet way.',
         ],
         film: true,
-        ask: ['r3', 'c1'],
+        ask: ['r3'],
       },
         {
         id: 'states',
@@ -3674,7 +3644,7 @@ export default {
         simpler: [
           'Think of a ticket counter with a queue. The clerk sits idle when nobody comes, is stuck when the printer fails, and cannot hand over when the next window is full. Each state points to a different cause.',
         ],
-        ask: ['r1', 'c0'],
+        ask: ['r1', 'c0', 'c1'],
       },
         {
         id: 'bottleneck',
@@ -3728,11 +3698,11 @@ export default {
       said: 'What engineers say: “Look at the states, not the speeds. The labeller never starves, that’s your constraint.” Never starves means it never waits for bottles; the constraint is the machine that limits the line.',
       recall: [
         {
-          q: 'Four machines are hard-linked, without buffers, so when one stops all stop. Each has 90% availability, and their stops happen independently. What is the line availability, in percent?',
+          q: 'Four machines are hard-linked, without buffers, so when one stops all stop. Each has 90% availability, and their stops happen independently. Two of them together run 81% of the time. What is the availability of all four, in percent?',
           number: 66,
           tolerance: 1,
           unit: '%',
-          why: '0.9 × 0.9 × 0.9 × 0.9 = 0.656, about 66%.',
+          why: '0.81 × 0.81 = 0.656, about 66%.',
         },
         {
           q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
@@ -3863,7 +3833,7 @@ export default {
           'One fault can set off a whole chain of alarms, so the log shows many entries for a single cause. The first alarm in the chain points at the cause; the rest are its echoes.',
         ],
         simpler: [
-          'Think of a row of dominoes. When the opening tile falls, the rest follow within seconds, and a camera would show tens of tiles clattering. Only that opening fall tells you what started it.',
+          'Think of a row of dominoes. When the opening tile falls, the rest follow within seconds, and a camera would show tile after tile clattering. Only that opening fall tells you what started it.',
         ],
         ask: ['r1', 'r4'],
       },
@@ -3897,7 +3867,7 @@ export default {
           'Linking states, alarms, orders and shifts in one place shows the whole line, not one machine. But forcing a reason for every short stop makes people click anything, so short stops should be classified by the alarm code.',
         ],
         simpler: [
-          'Think of an air traffic control tower. It combines the position of every aircraft into a live overview, but it does not ask pilots to explain each small course correction. Automatic data covers the small things, people explain the big ones.',
+          'Think of a departure board at a bus station. It combines every bus into a live overview, but nobody asks drivers to explain each small delay. Automatic data covers the small things, people explain the big ones.',
         ],
         ask: ['r3', 'c0'],
       },
@@ -3931,7 +3901,7 @@ export default {
       said: 'What engineers say: “Don’t trust the top alarm, trust the first-out.” The first alarm in a chain is usually the cause.',
       recall: [
         {
-          q: 'An alarm fires many times in a week and each stop lasts only 20 seconds. Why can it still cost more than a rare 25-minute breakdown?',
+          q: 'An alarm fires many times in a week and each stop lasts only 15 seconds. Why can it still cost more than a rare 40-minute breakdown?',
           options: [
             'Short stops add up to more lost time than a rare breakdown',
             'A short stop costs more time per occurrence than a long breakdown',
@@ -4052,11 +4022,11 @@ export default {
           options: [
             'Assembling one-off prototypes',
             'Checking cable harnesses by feel for 40 variants',
-            'Lifting the same 12 kg box onto a pallet 400 times per shift',
+            'Loading the same metal blank into a press, all day, every shift',
             'Repairing returned products',
           ],
-          answer: 'Lifting the same 12 kg box onto a pallet 400 times per shift',
-          why: 'It is repetitive, heavy, high in volume and always the same product.',
+          answer: 'Loading the same metal blank into a press, all day, every shift',
+          why: 'It is repetitive, high in volume and always the same product.',
         },
       ],
       parts: [
@@ -4078,7 +4048,7 @@ export default {
         id: 'labour',
         title: 'Labour',
         teach: [
-          'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
+          'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year, depending on the sector and the pay agreement. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
         ],
         why: [
           'Labour saving is the main money in most cases, and it grows with the number of shifts replaced. Heavy, hot or boring work and scarce staff add reasons that are not in the wage.',
@@ -4098,7 +4068,7 @@ export default {
           'Many identical products spread the cost of a machine over lots of output, while variation asks a machine to cope with differences it cannot notice. High volume with little variation is where machines win.',
         ],
         simpler: [
-          'Think of a printing press. Running thousands of identical posters is cheap per poster, but a press that must change paper, ink and format for every order loses its advantage.',
+          'Think of a printing press. Running off identical posters by the pile is cheap per poster, but a press that must change paper, ink and format for every order loses its advantage.',
         ],
         ask: ['r1', 'r2'],
       },
@@ -4158,15 +4128,10 @@ export default {
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
         },
         {
-          q: 'Someone says on a gemba walk: “we should automate this”. Which question do you ask first?',
-          options: [
-            'How much labour does it replace?',
-            'How many variants does the product have?',
-            'Which integrator builds the cell?',
-            'Which robot brand fits the cell best?',
-          ],
-          answer: 'How much labour does it replace?',
-          why: 'The order is labour, volume, variation and quality; the integrator comes later.',
+          q: 'A plant replaces the hand loading of a press with an automatic feed. Is that automation?',
+          options: ['Yes, a machine now does work a person did', 'No, automation needs a robot arm', 'No, a press is a machine already', 'It depends on the brand of the press'],
+          answer: 'Yes, a machine now does work a person did',
+          why: 'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell.',
         },
       ],
       practice: [
@@ -4226,10 +4191,10 @@ export default {
       title: 'Payback time: investment, yearly saving and shifts',
       pre: [
         {
-          q: 'A cell costs €200,000 and saves €50,000 a year. What is its payback time?',
-          options: ['2 years', '4 years', '5 years', '10 years'],
-          answer: '4 years',
-          why: '€200,000 / €50,000 per year = 4 years.',
+          q: 'What does the payback time of a cell tell you?',
+          options: ['How long the cell lasts before it is worn out', 'After how many years the cell has earned back its cost', 'How much the cell costs per year to run', 'How many operators the cell replaces'],
+          answer: 'After how many years the cell has earned back its cost',
+          why: 'Payback time is the time until the savings have repaid the investment.',
         },
       ],
       parts: [
@@ -4237,7 +4202,7 @@ export default {
         id: 'formula',
         title: 'The payback formula',
         teach: [
-          'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
+          'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Plants often set a hurdle of a few years; 2 to 3 is a common figure.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
         ],
         why: [
           'Payback turns an investment into the question a manager asks: how long until the money is back. Counting every part of the cost keeps the answer honest.',
@@ -4245,7 +4210,7 @@ export default {
         simpler: [
           'Think of buying sewing machines to make curtains for sale. The question is how many months of sales it takes before the purchase price is earned back, counting thread and repairs too.',
         ],
-        ask: ['r2', 'c0'],
+        ask: ['r2'],
       },
         {
         id: 'net',
@@ -4259,7 +4224,7 @@ export default {
         simpler: [
           'Think of solar panels on a roof. The electricity bill drops, but the panels need cleaning and the inverter gets replaced now and then, so the real yearly gain is smaller than the bill suggests.',
         ],
-        ask: ['r0', 'c1'],
+        ask: ['r0', 'c0', 'c1'],
       },
         {
         id: 'shifts',
@@ -4271,11 +4236,11 @@ export default {
           'The same machine is a good or a poor investment depending on the shifts it runs: capex barely changes while the saving grows with each shift. A saving also counts only when money really stops going out.',
         ],
         simpler: [
-          'Think of washing machines in a laundromat. Used only in the mornings they hardly repay their price, but running from dawn to midnight they pay for themselves quickly.',
+          'Think of a rental bike. Rented out only in the mornings it hardly repays its price, but rented from dawn to midnight it pays for itself quickly.',
         ],
         example: {
           kind: 'worked',
-          text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside the 2-to-3-year hurdle, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
+          text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside a typical hurdle of 2 to 3 years, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
         },
         ask: ['r1', 'r3'],
       },
@@ -4294,14 +4259,9 @@ export default {
           why: 'The gross labour saving is operators per shift times shifts times cost per operator; the running costs come off it.',
         },
         {
-          q: 'The same cell runs on three shifts instead of two, with the same running costs. What happens to the payback time?',
-          options: [
-            'It gets clearly shorter, since the saving grows while the investment stays the same',
-            'It stays the same, since extra shifts do not change the investment',
-            'It gets longer, since the cell has to work in more shifts',
-            'It gets longer, since extra wage costs appear on the night shift',
-          ],
-          answer: 'It gets clearly shorter, since the saving grows while the investment stays the same',
+          q: 'The same cell runs on three shifts instead of two, with the same running costs. Why does its payback time get shorter?',
+          options: ['The saving grows with the shifts, while the investment stays about the same', 'The robot works faster in the later shifts', 'The running costs fall as shifts are added', 'The integrator refunds part of the investment'],
+          answer: 'The saving grows with the shifts, while the investment stays about the same',
           why: 'More shifts replace more operators for nearly the same investment, so the payback time gets shorter.',
         },
         {
@@ -4379,8 +4339,8 @@ export default {
       pre: [
         {
           q: 'In a typical robot cell (a robot with its gripper, guarding and conveyors), what share of the total cost is the robot itself?',
-          options: ['Around 90%', 'Almost all of it', 'Around a quarter to a third', 'Nothing, robots are leased'],
-          answer: 'Around a quarter to a third',
+          options: ['Around 90%', 'Almost all of it', 'Often well under half, sometimes a quarter', 'Nothing, robots are leased'],
+          answer: 'Often well under half, sometimes a quarter',
           why: 'Grippers, guarding, integration, engineering and programming usually cost more than the robot.',
         },
       ],
@@ -4389,27 +4349,27 @@ export default {
         id: 'case',
         title: 'The savings in the case',
         teach: [
-          'Payback time = investment / yearly net savings. Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe savings are mostly labour. An operator in the Netherlands costs roughly €50,000 to €60,000 a year, wage plus employer costs, so replacing one operator per shift on two shifts saves around €110,000. Subtract maintenance, energy and support for the cell.',
+          'A business case answers one question for the people who sign: does this cell earn its cost back before the product ends? The first test is payback time = investment / yearly net savings; plants often want a few years, commonly 2 to 3.\n\nThe savings are mostly labour: an operator in the Netherlands costs roughly €50,000 to €60,000 a year, depending on sector and pay agreement. Subtract maintenance, energy and support, and compare with the years the product still runs.',
         ],
         why: [
           'A business case sets the yearly saving against the total cost of the cell, so the first step is finding which labour it really replaces. Without that link the payback is only a guess.',
         ],
-        simpler: ['Think of a shopping list for a party. The budget only makes sense after you know how many guests really come, not how many were invited.'],
+        simpler: ['Think of buying a flat to rent out. The rent only tells you something when you set it against the full price, the repairs and the empty months.'],
         ask: ['r0'],
       },
         {
         id: 'cost',
         title: 'The whole cost and the ramp-up',
         teach: [
-          'The robot is often only a quarter to a third of the cell cost. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs 3 to 6 months to reach its target output, and during that time the people it replaces are still needed.',
+          'The robot is often well under half of the cell cost, sometimes only a quarter. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs a few months, sometimes half a year or more, to reach its target output, and during that time the people it replaces are still needed.',
         ],
         why: [
           'The robot arm is a small part of the bill: grippers, guarding, integration and programming add the most. Then the start-up months, when the replaced people are still needed, delay the savings.',
         ],
         simpler: [
-          'Think of fitting out a new restaurant. The oven takes a limited part of the budget; ventilation, plumbing, installation and permits add up to far more, and the dining room earns little in the opening weeks.',
+          'Think of a new greenhouse. The glass and frame are a limited share of the bill; the heating, watering system, wiring and permits add up to far more, and the opening weeks give hardly any harvest.',
         ],
-        ask: ['r2', 'c1'],
+        ask: ['r2'],
       },
         {
         id: 'flex',
@@ -4421,9 +4381,9 @@ export default {
           'A cell that cannot move to the next product has only the years left on the current product to pay itself back. Reuse extends those years, which is why it can decide a case.',
         ],
         simpler: [
-          'Think of a rented stall at a festival. When the festival ends soon, the stall must move on to another event, or the money spent on its fit-out is lost.',
+          'Think of a pop-up shop in a rented unit. When the lease ends soon, the shop must move on to another spot, or the money spent on its fit-out is lost.',
         ],
-        ask: ['r3'],
+        ask: ['r3', 'c1'],
       },
         {
         id: 'notauto',
@@ -4482,7 +4442,7 @@ export default {
             'Payback is calculated wrongly',
           ],
           answer: 'Ramp-up takes months, and the operators are still needed',
-          why: 'A new cell often needs 3 to 6 months to reach its target output.',
+          why: 'A new cell often needs a few months to reach its target output.',
         },
         {
           q: 'The product’s remaining life is shorter than the payback time of the cell. Which question matters most?',
@@ -4577,7 +4537,7 @@ export default {
         id: 'npv',
         title: 'NPV instead of payback',
         teach: [
-          'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment. A euro in a later year is worth less today, and the later, the less.\n\nNPV above zero: the project earns more than required. Here we apply that to automation.',
+          'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often somewhere around 6 to 12%, set by finance), and subtracts the investment. A euro in a later year is worth less today, and the later, the less.\n\nNPV above zero: the project earns more than required. Here we apply that to automation.',
         ],
         why: [
           'Payback ignores when money comes and what happens after payback, while NPV weighs both. A positive NPV means the project earns more than the return the company requires.',
@@ -4611,7 +4571,7 @@ export default {
           'Most failures trace back to assumptions nobody tested: a stable process, steady parts, a real cycle time, someone to maintain the cell. Flexibility adds years of saving, often more than any other assumption.',
         ],
         simpler: [
-          'Think of a stage set built from a drawing. If the floor is weaker than assumed or nobody brought the right tools, the plan fails long before opening night.',
+          'Think of a garden shed built from a drawing. If the ground is softer than assumed or nobody brought the right tools, the plan fails long before the shed is finished.',
         ],
         ask: ['r5', 'c1'],
       },
@@ -4676,7 +4636,7 @@ export default {
           q: 'Which two assumptions can move an automation case the most in a real project?',
           options: [
             'The ramp-up loss and the residual value',
-            'The robot brand and the colour of the gripper',
+            'The robot brand and its warranty period',
             'The cable length and the size of the cell',
             'The number of robot axes and the size of the cabinet',
           ],
@@ -4711,7 +4671,7 @@ export default {
           q: 'Which reasons can make an automation project fail? Select all that apply.',
           kind: 'all',
           options: [
-            'The cell was bought too cheaply',
+            'The cycle time was tested before the cell was built',
             'The process was not stable',
             'The parts varied more than assumed',
             'The cycle time came from a datasheet instead of a test',
