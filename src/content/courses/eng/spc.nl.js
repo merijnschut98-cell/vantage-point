@@ -31,8 +31,8 @@ export default {
             "Een vaste afwijking komt voort uit de opstelling van het meetmiddel of de referentie, niet uit toeval. Elke meting gaat dezelfde kant op, dus meer metingen middelen dit nooit weg."
           ],
           "simpler": [
-            "Denk aan de weegschaal in de badkamer. Het getal dat je ziet is je echte gewicht plus wat de weegschaal erbij doet. Ze kan telkens te hoog aanwijzen, of van poging tot poging heen en weer springen. Het gaat om verschillende fouten van de weegschaal, niet om jou.",
-            "Denk aan het horloge dat de verkeerde tijd toont. Loopt het de hele dag evenveel voor, dan is dat vaste afwijking. Loopt het met de weken steeds verder voor, dan drijft de afwijking weg. Het gaat om waar de waarde zit, niet om hoeveel ze springt."
+            "Denk aan de weegschaal in de badkamer. Het getal dat je ziet is je echte gewicht plus wat de weegschaal er zelf bij doet. Ze kan steeds te hoog aanwijzen, of van keer tot keer heen en weer springen. Dat zijn verschillende fouten van de weegschaal, niet van jou.",
+            "Denk aan een horloge dat de verkeerde tijd aangeeft. Loopt het de hele dag evenveel voor, dan is dat een vaste afwijking. Loopt het met de weken steeds verder voor, dan drijft de afwijking weg. Het gaat om waar de waarde zit, niet om hoeveel ze springt."
           ],
           "ask": [
             "r1",
@@ -49,7 +49,7 @@ export default {
             "Spreiding heeft twee bronnen: het meetmiddel dat zichzelf niet precies herhaalt, en de mensen of opspanningen die er verschillend mee werken. Elke bron blijkt uit een andere vergelijking, dus je kunt ze scheiden."
           ],
           "simpler": [
-            "Denk aan boogschutters bij de schietschijf. Elke schutter schiet de pijlen in kleine of brede groepen: zo stabiel is die schutter. Liggen de groepen van verschillende schutters op verschillende plekken, dan verschillen de mensen onderling. Dat valt verschillend op en vraagt andere oplossingen."
+            "Denk aan boogschutters bij de schietschijf. Elke schutter schiet de pijlen in een kleine of brede groep: zo stabiel is die schutter. Liggen de groepen van verschillende schutters op andere plekken, dan verschillen de mensen onderling. Dat zie je aan iets anders en vraagt een andere oplossing."
           ],
           "ask": [
             "r4",
@@ -66,7 +66,7 @@ export default {
             "Toevallige fouten heffen elkaar niet op maar stapelen: onafhankelijke spreidingen tellen op via de kwadraten. Daarom maakt zelfs een meetmiddel dat duidelijk kleiner is dan het proces de metingen breder, en overstemt een groot meetmiddel alles."
           ],
           "simpler": [
-            "Denk aan foto’s van rennende honden, gemaakt met trillende handen. De wazigheid van de hond en die van de handen stapelen op, dus de foto ziet er slechter uit dan de hond is. Meetruis laat het proces op dezelfde manier breder lijken."
+            "Denk aan een foto van een rennende hond, gemaakt met trillende handen. De waas van de hond en die van de handen tellen bij elkaar op, dus de foto ziet er slechter uit dan de hond is. Meetruis laat het proces op dezelfde manier breder lijken."
           ],
           "ask": [
             "r0"
@@ -82,7 +82,7 @@ export default {
             "Ruis laat elke meting iets anders uitvallen. Wie blijft herhalen tot de uitkomst goed is, krijgt vroeg of laat een goed getal, ook bij een slecht onderdeel."
           ],
           "simpler": [
-            "Denk aan dobbelstenen gooien tot het getal dat je wilt boven komt. Blijf proberen en het komt, maar de dobbelstenen werden er niet beter van. Twijfelachtige onderdelen steeds opnieuw meten tot ze goed lezen, is hetzelfde: je verzamelt geluk, geen informatie."
+            "Denk aan dobbelstenen gooien tot het getal komt dat je wilt. Blijf proberen en het lukt, maar de dobbelstenen zijn er niet beter van geworden. Een twijfelachtig onderdeel steeds opnieuw meten tot het goed leest is hetzelfde: je verzamelt geluk, geen informatie."
           ],
           "example": {
             "kind": "worked",
@@ -132,7 +132,7 @@ export default {
           "q": "Een operator meet een twijfelachtig onderdeel steeds opnieuw tot de uitlezing binnen spec valt. Wat doet dat?",
           "options": [
             "Het maakt de meting nauwkeuriger, want meer metingen middelen de ruis weg",
-            "Niks, zolang de laatste uitlezing die hij noteert maar binnen de spec valt",
+            "Niks, zolang de laatste uitlezing maar binnen de spec valt",
             "Foute stuks komen door op een gelukstreffer",
             "Het kost vooral tijd, de beslissing blijft gelijk"
           ],
@@ -249,8 +249,8 @@ export default {
             "Goed van fout scheiden vraagt een meetmiddel dat klein is naast de tolerantie; onderdelen uit elkaar houden vraagt dat het klein is naast de onderdeelspreiding. Ander werk, andere maatstaf: het kan voor de eerste slagen en voor de tweede zakken."
           ],
           "simpler": [
-            "Denk aan de rondetijden van de hardloper. Dezelfde trilling van de stopwatch doet er bij de marathon nauwelijks toe, maar bij de sprint heel veel. Ook de spreiding van het meetmiddel beoordeel je tegen iets: de toegestane band, of de spreiding van de onderdelen.",
-            "Denk aan de duimstok en wat planken. Wil je weten of de plank in de sparing past, dan moet de duimstok fijn genoeg zijn voor die sparing. Wil je bijna gelijke planken uit elkaar houden, dan moet de maatverdeling fijn genoeg zijn voor die kleine verschillen. Ander werk, andere eis."
+            "Denk aan de rondetijden van een hardloper. Dezelfde trilling van de stopwatch doet er bij een marathon nauwelijks toe, maar bij een sprint heel veel. Ook de spreiding van een meetmiddel beoordeel je tegen iets: de toegestane band, of de spreiding van de onderdelen.",
+            "Denk aan een duimstok en wat planken. Wil je weten of een plank in de sparing past, dan moet de duimstok fijn genoeg zijn voor die sparing. Wil je planken die bijna gelijk zijn uit elkaar houden, dan moet de maatverdeling fijn genoeg zijn voor die kleine verschillen. Ander werk, andere eis."
           ],
           "ask": [
             "r4"
@@ -266,7 +266,7 @@ export default {
             "Studievariatie is een verhouding, dus ze hangt af van de noemer: de spreiding van de gekozen onderdelen. Gelijke onderdelen maken die noemer klein, waardoor elke meetruis groot lijkt; onderdelen over de echte spreiding maken de vergelijking eerlijk."
           ],
           "simpler": [
-            "Denk aan het testen van de thermometer op dagen die allemaal even warm zijn. Alle waarden lijken gelijk, dus elk wiebeltje van de thermometer valt op. Test je op koude ochtenden en hete middagen, dan is hetzelfde wiebeltje klein naast de echte verschillen."
+            "Denk aan het testen van een thermometer op dagen die allemaal even warm zijn. Alle waarden lijken gelijk, dus elk wiebeltje van de thermometer valt op. Test je op koude ochtenden en hete middagen, dan is hetzelfde wiebeltje klein naast de echte verschillen."
           ],
           "ask": [
             "r1",
@@ -283,7 +283,7 @@ export default {
             "De twee bronnen hebben verschillende oorzaken: herhaalbaarheid komt uit de apparatuur en de opspanning, reproduceerbaarheid uit hoe mensen de methode toepassen. Weten welke overheerst, zegt wat je moet aanpakken."
           ],
           "simpler": [
-            "Denk aan de wiebelende tafel. Wiebelt ze door ongelijke poten, dan repareer je de tafel. Wiebelt ze alleen als bepaalde mensen erop leunen, dan kijk je naar hoe ze ermee omgaan. Waar het wiebelen vandaan komt, bepaalt wat je aanpakt."
+            "Denk aan een wiebelende tafel. Wiebelt ze door ongelijke poten, dan repareer je de tafel. Wiebelt ze alleen als bepaalde mensen erop leunen, dan kijk je naar hoe zij ermee omgaan. Waar het wiebelen vandaan komt, bepaalt wat je aanpakt."
           ],
           "ask": [
             "r0"
@@ -299,7 +299,7 @@ export default {
             "R&R meet alleen hoe metingen rond het eigen gemiddelde spreiden, dus een afwijking van dat gemiddelde komt er nooit in naar voren. Een uitlezing met grove stappen verbergt bovendien kleine verschillen, wat de spreiding ook is."
           ],
           "simpler": [
-            "Denk aan de oven die de temperatuur perfect vasthoudt maar te heet staat, en aan de draaiknop met alleen grote stappen. De stabiliteit verbergt de afwijking en de grote stappen verbergen kleine veranderingen. Weinig spreiding bewijst dus niet dat het meetmiddel klopt."
+            "Denk aan een oven die de temperatuur perfect vasthoudt maar te heet staat, met een draaiknop die alleen grote stappen heeft. De stabiliteit verbergt de afwijking en de grote stappen verbergen kleine veranderingen. Weinig spreiding bewijst dus niet dat het meetmiddel klopt."
           ],
           "example": {
             "kind": "worked",
@@ -449,16 +449,16 @@ export default {
           "id": "study",
           "title": "De overeenstemmingsstudie",
           "teach": [
-            "Veel controles zijn goed of fout, geen getal: krassen, kleur, bramen (scherpe restrandjes), etiketten, het uiterlijk van een las. Dat zijn attributieve controles, en ook die hebben een meetstudie nodig: een overeenstemmingsanalyse (attribute agreement analysis).\n\nMeestal 30 tot 50 onderdelen, een mix van goede, foute en twijfelgevallen waarvan een expert de status heeft vastgesteld. Elke inspecteur beoordeelt elk onderdeel twee of drie keer, blind en in willekeurige volgorde, zodat niemand zijn eerdere antwoord onthoudt.",
-            "De studie stelt drie vragen. Is elke inspecteur het met zichzelf eens (zijn herhaalbaarheid)? Zijn de inspecteurs het met elkaar eens? Zijn ze het eens met de expertstandaard?\n\nOvereenstemming wordt vaak uitgedrukt in kappa, een score die corrigeert voor wat je met puur gokken ook zou halen: 1 is perfect, 0 is niet beter dan toeval. AIAG-richtlijn: boven 0,75 goed, onder 0,4 slecht. Negentig procent overeenstemming kan nog steeds een slechte kappa zijn als bijna elk onderdeel goed is."
+            "Veel controles zijn goed of fout, geen getal: krassen, kleur, bramen (scherpe restrandjes), etiketten, het uiterlijk van een las. Dat zijn attributieve controles, en ook die hebben een meetstudie nodig: een overeenstemmingsanalyse (attribute agreement analysis).\n\nMeestal 30 tot 50 onderdelen, een mix van goede, foute en twijfelgevallen waarvan een expert de status heeft vastgesteld. Elke inspecteur beoordeelt elk onderdeel twee of drie keer, blind en in willekeurige volgorde, zodat niemand een eerder antwoord onthoudt.",
+            "De studie stelt drie vragen. Is elke inspecteur het met zichzelf eens (de herhaalbaarheid van die inspecteur)? Zijn de inspecteurs het met elkaar eens? Zijn ze het eens met de expertstandaard?\n\nOvereenstemming wordt vaak uitgedrukt in kappa, een score die corrigeert voor wat je met puur gokken ook zou halen: 1 is perfect, 0 is niet beter dan toeval. AIAG-richtlijn: boven 0,75 goed, onder 0,4 slecht. Negentig procent overeenstemming kan nog steeds een slechte kappa zijn als bijna elk onderdeel goed is."
           ],
           "why": [
             "Oordelen zijn alleen onafhankelijk als de onderdelen blind en in willekeurige volgorde komen, zodat niemand leunt op een eerder antwoord. Onderdelen met een vaste status geven die oordelen iets om mee te vergelijken.",
             "Kappa trekt de overeenstemming af die puur toeval zou geven. Zijn bijna alle onderdelen goed, dan komt zelfs gokken op “goed” vaak overeen, dus een hoog ruw percentage kan slechte echte overeenstemming verbergen."
           ],
           "simpler": [
-            "Denk aan de wijnproeverij waar de glazen blind en in willekeurige volgorde worden ingeschonken. Niemand kan leunen op wat eerder werd gezegd. Alleen doordat de echte wijnen bekend zijn, zie je wie goed oordeelt.",
-            "Denk aan de quiz waarin bijna elk antwoord “ja” is. Wie altijd ja zegt, scoort hoog zonder iets te weten. Kappa haalt die gratis score eraf, zodat alleen echte overeenstemming overblijft."
+            "Denk aan een wijnproeverij waar de glazen blind en in willekeurige volgorde worden ingeschonken. Niemand kan terugvallen op een eerder antwoord. Alleen doordat de echte wijnen bekend zijn, zie je wie goed oordeelt.",
+            "Denk aan een quiz waarin bijna elk antwoord “ja” is. Wie altijd ja zegt, scoort hoog zonder iets te weten. Kappa haalt die gratis score eraf, zodat alleen echte overeenstemming overblijft."
           ],
           "ask": [
             "r1"
@@ -474,7 +474,7 @@ export default {
             "Een fout onderdeel dat erdoor komt en een goed onderdeel dat wordt afgekeurd zijn verschillende fouten, met verschillende kosten en andere gedupeerden. Eén nauwkeurigheidscijfer telt ze op en verbergt welke kant de fouten op gaan."
           ],
           "simpler": [
-            "Denk aan de beveiligingscontrole op het vliegveld. Gevaarlijke spullen doorlaten is slecht voor de passagiers; onschuldige tassen tegenhouden kost alleen tijd en ergernis. Alles samen “fouten” noemen verbergt welke soort je echt maakt."
+            "Denk aan de beveiligingscontrole op een vliegveld. Gevaarlijke spullen doorlaten is slecht voor de passagiers; onschuldige tassen tegenhouden kost alleen tijd en ergernis. Alles samen “fouten” noemen verbergt welke soort je echt maakt."
           ],
           "ask": [
             "r0"
@@ -490,7 +490,7 @@ export default {
             "Mensen raken moe, defecten zijn zeldzaam en zeldzame dingen zijn tijdens het scannen makkelijk te missen. Zelfs zorgvuldige inspecteurs missen er dus wat, en een tweede inspecteur vangt maar een deel van de rest."
           ],
           "simpler": [
-            "Denk aan het nalezen van de lange pagina, regel na regel. Hoe zorgvuldig je ook bent, typfouten glippen erdoor, en zeldzame typfouten lees je makkelijk voorbij. Opnieuw lezen helpt, maar vangt nooit alles."
+            "Denk aan het nalezen van een lange bladzijde, regel voor regel. Hoe zorgvuldig je ook bent, typfouten glippen erdoor, en een zeldzame typfout lees je makkelijk voorbij. Nog eens lezen helpt, maar vangt nooit alles."
           ],
           "ask": [
             "r2"
@@ -506,7 +506,7 @@ export default {
             "Slechte overeenstemming betekent meestal dat mensen verschillende beelden hebben van waar acceptabel ophoudt. Een fysiek monster en vaste kijkomstandigheden vervangen die eigen beelden door dezelfde referentie."
           ],
           "simpler": [
-            "Denk aan de lengtestreep op de muur bij de kermisattractie. Niemand discussieert op het oog over wie lang genoeg is: de streep beslist. Zo’n grensmonster doet dat voor de grens tussen goed en niet goed."
+            "Denk aan de lengtestreep op de muur bij een kermisattractie. Niemand discussieert op het oog over wie lang genoeg is: de streep beslist. Een grensmonster doet dat voor de grens tussen goed en niet goed."
           ],
           "ask": [
             "r3",
@@ -552,11 +552,11 @@ export default {
           "why": "Kappa corrigeert voor toeval; onder ongeveer 0,4 is de overeenstemming slecht."
         },
         {
-          "q": "Een 100% visuele inspectie vangt 80% van de foute onderdelen die erlangs komen. Per maand komen er 2.000 foute onderdelen langs. Neem aan dat dat percentage klopt. Hoeveel foute onderdelen per maand glippen erdoor?",
+          "q": "Een 100% visuele inspectie vangt 80% van de foute onderdelen die erlangs komen en mist dus 20%. Per maand komen er 2.000 foute onderdelen langs. Neem aan dat dat percentage klopt. Hoeveel foute onderdelen per maand glippen erdoor?",
           "number": 400,
           "tolerance": 1,
           "unit": "stuks/maand",
-          "hint": "Reken eerst uit welk deel niet wordt gevangen, en pas dat toe op het aantal per maand.",
+          "hint": "Pas het deel dat gemist wordt toe op het aantal per maand.",
           "why": "20% glipt erdoor: 0,20 × 2.000 = 400 stuks per maand."
         },
         {
@@ -673,7 +673,7 @@ export default {
             "De spreiding van herhaalde metingen op de master laat zien hoe goed het meetmiddel herhaalt, en het gemiddelde waar het zit. Cg gebruikt het eerste, Cgk beide, dus een meetmiddel kan voor de ene slagen en voor de andere zakken."
           ],
           "simpler": [
-            "Denk aan de dartspeler die de pijlen steeds op dezelfde kleine plek gooit, maar naast de roos. De kleine plek toont dat de worp stabiel is, de misser dat het richten niet klopt. Cg kijkt naar de stabiliteit, Cgk ook naar de misser."
+            "Denk aan een dartspeler die de pijlen steeds op dezelfde kleine plek gooit, maar naast de roos. Die kleine plek toont dat de worp stabiel is, de misser dat het richten niet klopt. Cg kijkt naar de stabiliteit, Cgk ook naar de misser."
           ],
           "ask": [
             "r0"
@@ -689,7 +689,7 @@ export default {
             "Een gebroken proefstuk kun je niet opnieuw meten, dus elke operator test andere proefstukken. Wat er echt verschilt tussen die proefstukken, belandt dan in de uitkomst alsof het meetmiddel het veroorzaakte."
           ],
           "simpler": [
-            "Denk aan het testen hoe hard eieren kraken: elk ei breekt, dus elke tester krijgt eigen eieren. Verschillen de eieren in schaal, dan lijkt dat verschil tussen de testers, terwijl niemand iets anders deed."
+            "Denk aan het testen hoe hard eieren kraken: elk ei breekt, dus elke tester krijgt eigen eieren. Verschillen de eieren in schaal, dan lijkt dat een verschil tussen de testers, terwijl niemand iets anders deed."
           ],
           "ask": [
             "r2"
@@ -705,7 +705,7 @@ export default {
             "Spreidingen tellen niet op, varianties wel, dus het aandeel variantie van een meetmiddel is de verhouding in het kwadraat. Een meetmiddel op 30% van de spreiding claimt dus ruim minder dan een tiende van de variantie."
           ],
           "simpler": [
-            "Denk aan het luide koor met zacht gesis op de achtergrond. Het gesis klinkt als flink deel van het koor, maar voegt weinig toe aan het totale geluid, omdat luidheid in kwadraten opstapelt. Zo werkt het meetmiddel naast de onderdelen."
+            "Denk aan een luid koor met zacht gesis op de achtergrond. Het gesis klinkt als een flink deel van het koor, maar voegt weinig toe aan het totale geluid, omdat luidheid in kwadraten opstapelt. Zo werkt een meetmiddel naast de onderdelen."
           ],
           "ask": [
             "r1"
@@ -721,7 +721,7 @@ export default {
             "Elke bron van twijfel telt mee in de totale onzekerheid. Om zeker te zijn dat een onderdeel goed is, moet de meting ver genoeg binnen de grens liggen dat de onzekerheid de echte waarde er niet overheen kan duwen."
           ],
           "simpler": [
-            "Denk aan de camera die beoordeelt of de bal over de doellijn ging, met licht wazig beeld. Is de waas zo breed als de hand, dan telt alleen de bal die duidelijk over de lijn is. De veiligheidsband schuift de lijn naar binnen met die waas."
+            "Denk aan een lift met een bordje voor de maximale belasting, terwijl de meter die de lading aangeeft een beetje kan afwijken. Om nooit te zwaar te beladen, stop je iets onder het bordje, ongeveer zoveel als die onzekerheid. Een veiligheidsband doet hetzelfde met een meetgrens."
           ],
           "ask": [
             "r3"
@@ -737,7 +737,7 @@ export default {
             "Het klanthandboek bepaalt welke methode telt, en een meting binnen de veiligheidsband is werkelijk onbeslist. De echte keuze is dus beter meten, afkeuren of een vooraf afgesproken regel."
           ],
           "simpler": [
-            "Denk aan de scheidsrechter die moet beslissen of de loper over de lijn ging, met de fotofinish als beter hulpmiddel. Beter bewijs is vaak goedkoper dan ruziën over de krappe gevallen, maar de regels van de wedstrijd bepalen wat telt."
+            "Denk aan buren die ruziën over waar het hek hoort te staan. Een landmeter kost minder dan jarenlang discussiëren, maar de getekende akte maakt de dienst uit. Zo is beter meten vaak goedkoper dan ruzie over grensgevallen, maar de afspraak met de klant bepaalt wat geldt."
           ],
           "example": {
             "kind": "faded",
@@ -787,15 +787,15 @@ export default {
           "why": "Elk proefstuk wordt één keer gemeten, dus echte verschillen tussen proefstukken zijn niet te scheiden van de meetspreiding."
         },
         {
-          "q": "Een spec is 10,00 ±0,02 mm en de uitgebreide meetonzekerheid is U = 0,003 mm. Welk meetbereik bewijst volgens ISO 14253-1 conformiteit voor de leverancier?",
+          "q": "Een spec is 10,00 ±0,04 mm en de uitgebreide meetonzekerheid is U = 0,005 mm. Welk meetbereik bewijst volgens ISO 14253-1 conformiteit voor de leverancier?",
           "options": [
-            "9,983 tot 10,017 mm",
-            "9,980 tot 10,020 mm",
-            "9,977 tot 10,023 mm",
-            "9,997 tot 10,003 mm"
+            "9,965 tot 10,035 mm",
+            "9,960 tot 10,040 mm",
+            "9,955 tot 10,045 mm",
+            "9,995 tot 10,005 mm"
           ],
-          "answer": "9,983 tot 10,017 mm",
-          "why": "Bewijs van conformiteit is de spec aan beide kanten versmald met U: 9,980 + 0,003 en 10,020 − 0,003."
+          "answer": "9,965 tot 10,035 mm",
+          "why": "Bewijs van conformiteit is de spec aan beide kanten versmald met U: 9,960 + 0,005 en 10,040 − 0,005."
         },
         {
           "q": "Een onderdeel meet net binnen de grens, binnen de veiligheidsband. Welke opties zijn legitiem? Selecteer alles wat past.",
@@ -908,8 +908,8 @@ export default {
             "Brede grenzen geven zelden toevallig alarm maar missen kleine veranderingen; smalle grenzen vangen meer maar roepen vaak wolf. Drie sigma is een werkbare balans waarbij een stabiel proces er zelden per ongeluk overheen gaat."
           ],
           "simpler": [
-            "Denk aan het normale weer van de stad. De lijst met temperaturen uit het verleden zegt wat daar gebruikelijk is, wat los staat van wat het schoolreisje nodig heeft. Koude dagen voor het reisje kunnen voor de stad heel normaal zijn.",
-            "Denk aan de rookmelder in de keuken. Te gevoelig en de melder piept bij brood in de broodrooster, te sloom en de melder slaapt door brand heen. De grens ligt waar valse alarmen zeldzaam zijn en echte branden toch worden opgemerkt."
+            "Denk aan het gewone weer in een stad. De lijst met temperaturen uit het verleden zegt wat daar gebruikelijk is, en dat staat los van wat het schoolreisje nodig heeft. Koude dagen voor het reisje kunnen voor de stad heel gewoon zijn.",
+            "Denk aan de rookmelder in de keuken. Te gevoelig en de melder piept bij brood in de broodrooster, te sloom en de melder slaapt door een brand heen. De grens ligt waar valse alarmen zeldzaam zijn en echte branden toch worden opgemerkt."
           ],
           "ask": [
             "r0",
@@ -926,7 +926,7 @@ export default {
             "Verschuivingen en verloop vergroten de totale spreiding, dus grenzen op alle data worden verbreed door precies de veranderingen die ze moeten tonen. Opeenvolgende waarden ontstaan onder bijna dezelfde omstandigheden, dus de verschillen tussen buren tonen alleen de gewone ruis."
           ],
           "simpler": [
-            "Denk aan de diepte van de rivier, elke dag gemeten. Wil je de gewone dagelijkse rimpeling kennen, vergelijk dan elke dag met de dag ervoor. Neem je het hele seizoen, dan blazen overstromingen en droogte de rimpeling op en verbergen ze echte veranderingen."
+            "Denk aan de diepte van een rivier, elke dag gemeten. Wil je de gewone dagelijkse rimpeling kennen, vergelijk dan elke dag met de dag ervoor. Neem je het hele seizoen, dan blazen overstromingen en droogte de rimpeling op en verbergen ze echte veranderingen."
           ],
           "ask": [
             "r2"
@@ -942,7 +942,7 @@ export default {
             "Een gemiddeld bewegend bereik valt kleiner uit dan de echte spreiding, met een vaste factor die statistici voor paren waarden hebben uitgerekend. De constanten rekenen het gewoon terug naar een driesigmabreedte."
           ],
           "simpler": [
-            "Denk aan de koers bij het wisselkantoor. Wat je ziet is de gemiddelde stap tussen buurwaarden; de vaste koers rekent die om naar de breedte die je zoekt. Niemand rekent de koers telkens opnieuw uit."
+            "Denk aan de koers bij een wisselkantoor. Wat je ziet is de gemiddelde stap tussen buurwaarden; een vaste koers rekent die om naar de breedte die je zoekt. Niemand rekent de koers elke keer opnieuw uit."
           ],
           "ask": [
             "r1",
@@ -959,7 +959,7 @@ export default {
             "Toeval zet zelden een lange reeks punten aan dezelfde kant van de middellijn, dus zo’n reeks toont dat het centrum verschoof, ook als geen punt een grens raakt. Grenzen op weinig waarden zijn onzeker en blijven daarom voorlopig."
           ],
           "simpler": [
-            "Denk aan het opgooien van de munt. Af en toe dezelfde kant is normaal, maar lange reeksen laten je aan de munt twijfelen. Lange reeksen aan dezelfde kant van de middellijn zijn daar het voorbeeld van."
+            "Denk aan het opgooien van een munt. Af en toe dezelfde kant is normaal, maar een lange reeks laat je aan de munt twijfelen. Een lange reeks aan dezelfde kant van de middellijn is zo’n reeks."
           ],
           "example": {
             "kind": "worked",
@@ -973,7 +973,7 @@ export default {
       "said": "Wat engineers zeggen: “Die grenzen komen uit het hele jaar, verschuiving en al. Geen wonder dat de kaart nooit iets zegt.”",
       "recall": [
         {
-          "q": "Op een I-MR-kaart van een aanhaalmoment valt een meting onder de onderste natuurlijke procesgrens, terwijl het onderdeel nog binnen de spec zit. Hoe lees je dat punt?",
+          "q": "Op een regelkaart van een aanhaalmoment valt een meting onder de onderste regelgrens, terwijl het onderdeel nog binnen de spec zit. Hoe lees je dat punt?",
           "options": [
             "Als ruis: het onderdeel zit binnen de spec, dus er hoeft niets te gebeuren",
             "Als signaal: het proces heeft iets gedaan, dus zoek de oorzaak",
@@ -1122,7 +1122,7 @@ export default {
             "Afgekeurde stuks tellen en defecten op een stuk tellen zijn verschillende dingen, en de steekproefgrootte kan wel of niet vast zijn. Elke combinatie verandert de rekensom van de grenzen, vandaar vier telkaarten."
           ],
           "simpler": [
-            "Denk aan de bibliotheek. Het gewicht van elk boek meet je met de weegschaal, het aantal uitgeleende boeken tel je. Soorten data toon je op verschillende manieren, en boek na boek bekijken vraagt zijn eigen aanpak.",
+            "Denk aan een bibliotheek. Het gewicht van elk boek meet je, het aantal uitgeleende boeken tel je. Soorten data toon je op een andere manier, en boek voor boek bekijken vraagt een eigen aanpak.",
             "Denk aan het nakijken van tentamens. Je kunt tellen hoeveel studenten zakten, of hoeveel fouten elk werk telt. Zijn de werken even lang, dan vergelijk je de aantallen direct; verschillen ze, dan vergelijk je per pagina."
           ],
           "pictures": [
@@ -1147,7 +1147,7 @@ export default {
             "Een fractie afkeur uit een kleine steekproef springt heen en weer, omdat elk stuk een groot deel uitmaakt. Bij weinig afkeur zakt de ondergrens onder nul, dus ligt ze op nul en valt één extra fout stuk nauwelijks op."
           ],
           "simpler": [
-            "Denk aan het aandeel winnende loten in de kleine doos met loten. Pak je maar wat loten, dan kunnen er geen of meerdere winnaars bij zitten, puur door geluk. Pas met grote trekkingen toont het aandeel de echte verhouding, daarom vragen zeldzame fouten grote steekproeven."
+            "Denk aan het aandeel winnende loten in een kleine doos met loten. Pak je maar een handvol, dan zit er misschien geen winnaar bij of juist veel, puur door geluk. Pas bij grote trekkingen toont het aandeel de echte verhouding, daarom vragen zeldzame fouten grote steekproeven."
           ],
           "ask": [
             "r2"
@@ -1163,7 +1163,7 @@ export default {
             "Binnen een subgroep hoort alleen gewone ruis te werken, zodat verschillen tussen subgroepen op echte veranderingen wijzen. Stromen mengen zet het verschil tussen stromen in de subgroep, wat de range en de grenzen opblaast."
           ],
           "simpler": [
-            "Denk aan appels van dezelfde boom samen wegen, tegenover manden uit verschillende boomgaarden mengen. Appels van dezelfde boom tonen de normale variatie; gemengde manden tonen verschillen tussen boomgaarden alsof het ruis is."
+            "Denk aan appels van dezelfde boom die je samen weegt, tegenover manden uit verschillende boomgaarden die je mengt. Appels van dezelfde boom tonen de normale variatie; gemengde manden tonen de verschillen tussen boomgaarden alsof het ruis is."
           ],
           "ask": [
             "r3"
@@ -1179,7 +1179,7 @@ export default {
             "Grenzen moeten een stabiel proces beschrijven, dus een signaal beoordeel je aan een vaste maatstaf. Herberekenen zodra er problemen zijn, verschuift de maatstaf mee met het probleem en het signaal verdwijnt."
           ],
           "simpler": [
-            "Denk aan de grenslijn op het sportveld. De lijn blijft liggen terwijl het spel beweegt. Verschuif je de lijn mee met de bal, dan is niets ooit uit. Regelgrenzen moeten op dezelfde manier blijven liggen."
+            "Denk aan de grenslijn op een sportveld. De lijn blijft liggen terwijl het spel beweegt. Verschuif je de lijn mee met de bal, dan is niets ooit uit. Regelgrenzen moeten op dezelfde manier blijven liggen."
           ],
           "example": {
             "kind": "worked",
@@ -1346,7 +1346,7 @@ export default {
             "Een Shewhart-kaart beoordeelt elk punt apart, dus een kleine verschuiving beweegt de punten maar weinig en duwt zelden een punt over een grens. Het duurt dan lang voor het toeval er een buiten brengt."
           ],
           "simpler": [
-            "Denk aan de langzaam druppelende kraan. Geen druppel valt op, en toch loopt de emmer vol. Kaarten die losse punten beoordelen zien elke druppel als onopvallend; kaarten met geheugen tellen de druppels op."
+            "Denk aan een langzaam druppelende kraan. Geen druppel valt op, en toch loopt de emmer vol. Een kaart die losse punten beoordeelt ziet elke druppel als onopvallend; een kaart met geheugen telt de druppels op."
           ],
           "ask": [
             "r2"
@@ -1362,7 +1362,7 @@ export default {
             "Kleine afwijkingen boven het doel zijn stuk voor stuk normaal, maar ze houden hetzelfde teken als het gemiddelde is verschoven. Optellen laat ze opstapelen terwijl toevallige ruis wegvalt, tot de som de beslisgrens passeert."
           ],
           "simpler": [
-            "Denk aan de spaarpot waarin je het kleine verschil tussen verdienen en budget stopt. Echt te veel uitgeven vult de pot langzaam, terwijl toevallige uitschieters tegen elkaar wegvallen. Is de pot vol genoeg, dan grijp je in."
+            "Denk aan een spaarpot waarin je het kleine verschil tussen wat je verdient en je budget stopt. Echt te veel uitgeven vult de pot langzaam, terwijl toevallige uitschieters tegen elkaar wegvallen. Is de pot vol genoeg, dan grijp je in."
           ],
           "ask": [
             "r0"
@@ -1378,7 +1378,7 @@ export default {
             "Elke uitgezette waarde mengt de nieuwste meting met wat eerder is uitgezet, dus een blijvende verschuiving trekt de lijn steeds dezelfde kant op terwijl losse ruis vervaagt. Het middelen maakt de lijn ook rustiger, dus de grenzen zijn smaller."
           ],
           "simpler": [
-            "Denk aan de aandelenkoers die als vloeiende lijn wordt getoond. De koers van gisteren telt nog mee, maar elke dag minder. Echte trends buigen de lijn; wilde dagen bewegen de lijn nauwelijks."
+            "Denk aan een aandelenkoers die als een vloeiende lijn wordt getoond. De koers van gisteren telt nog mee, maar elke dag minder. Een echte trend buigt de lijn; een wilde dag beweegt de lijn nauwelijks."
           ],
           "ask": [
             "r1",
@@ -1395,7 +1395,7 @@ export default {
             "Geheugen werkt twee kanten op: een grote losse sprong wordt over de volgende punten uitgesmeerd, dus je merkt de sprong later. Beide kaarten vragen ook een doelwaarde, een goede schatting van sigma en software voor de rekensom."
           ],
           "simpler": [
-            "Denk aan de thermostaat die de kamertemperatuur over het afgelopen uur middelt. Langzame opwarming merk je vroeg, maar het raam dat even wijd openstaat valt amper op. Geheugen helpt bij langzame veranderingen en vertraagt de reactie op plotselinge."
+            "Denk aan een thermostaat die de kamertemperatuur over het afgelopen uur middelt. Een langzame opwarming merk je vroeg, maar een raam dat even wijd openstaat valt amper op. Geheugen helpt bij langzame veranderingen en vertraagt de reactie op plotselinge."
           ],
           "ask": [
             "r3"
@@ -1411,7 +1411,7 @@ export default {
             "Hoe snel een kaart een signaal geeft hangt af van de grootte van de verschuiving, dus de keuze volgt uit de verschuiving die geld kost. De gemiddelde runlengtes van de opties vergelijken maakt van die keuze een getal."
           ],
           "simpler": [
-            "Denk aan het kiezen van het visnet. Fijn net vangt kleine vis maar is traag op te halen; wijd net is snel maar laat kleine vis door. Bepaal welke vis je nodig hebt voor je het net kiest."
+            "Denk aan het kiezen van een visnet. Een fijn net vangt kleine vis maar is traag op te halen; een wijd net is snel maar laat kleine vis door. Bepaal welke vis je nodig hebt voor je het net kiest."
           ],
           "example": {
             "kind": "faded",
@@ -1460,7 +1460,7 @@ export default {
           "why": "Hun geheugen telt kleine afwijkingen op; bij grote sprongen is een Shewhart-kaart even snel of sneller."
         },
         {
-          "q": "Een fabriek stapt voor kleine verschuivingen over van een Shewhart-kaart op CUSUM of EWMA. Welke zwakte moet hij in de gaten houden?",
+          "q": "Een fabriek stapt voor kleine verschuivingen over van een Shewhart-kaart op CUSUM of EWMA. Welke zwakte moet de fabriek in de gaten houden?",
           "options": [
             "Ze geven bij een stabiel proces veel meer loos alarm",
             "Ze werken niet met attributieve data zoals tellingen",
@@ -1478,7 +1478,7 @@ export default {
             "Ze vragen een doelwaarde en een goede schatting van sigma",
             "Ze reageren sneller dan een Shewhart-kaart op een grote plotselinge sprong",
             "Ze zijn gangbaar in de procesindustrie waar verloop langzaam is",
-            "Ze werken op tellingen"
+            "Ze werken niet meer als de data niet klokvormig is"
           ],
           "answers": [
             "Ze vragen een doelwaarde en een goede schatting van sigma",
@@ -1572,7 +1572,7 @@ export default {
             "Het eigen doel van elk artikel aftrekken brengt elke maat rond nul, dus verschillende artikelen delen één schaal. Dat werkt alleen als ze ongeveer even veel spreiden en het doel het midden is van de band waaromheen ze worden gemaakt."
           ],
           "simpler": [
-            "Denk aan het taxibedrijf dat de punctualiteit beoordeelt. De ritten van elke klant apart zeggen weinig, maar de ritten van de hele vloot vormen snel patronen. De machine volgen in plaats van het artikel verzamelt genoeg.",
+            "Denk aan een taxibedrijf dat de punctualiteit beoordeelt. De ritten van een klant op zichzelf zeggen weinig, maar de ritten van de hele vloot vormen snel een patroon. De machine volgen in plaats van het artikel verzamelt genoeg.",
             "Denk aan de waterstand in havens, gemeten tegen de eigen normaallijn van elke haven. Trek je die lijn af, dan staan alle havens op dezelfde schaal van boven of onder. Dat is alleen eerlijk als elke normaallijn op de juiste plek ligt."
           ],
           "ask": [
@@ -1590,11 +1590,10 @@ export default {
             "Delen door de eigen sigma van elk artikel haalt het verschil in spreiding weg, dus elk artikel krijgt dezelfde grenzen van drie. De prijs is dat je per artikel een betrouwbare sigma nodig hebt."
           ],
           "simpler": [
-            "Denk aan zwemmers die worden vergeleken op hoeveel ze de gebruikelijke tijd verbeteren, in eenheden van de gebruikelijke variatie van elke zwemmer. Sprinters met kleine variatie en afstandszwemmers met grote variatie worden vergelijkbaar als iedereen in eigen eenheden wordt gemeten."
+            "Denk aan zwemmers die worden vergeleken op hoeveel ze hun gebruikelijke tijd verbeteren, in eenheden van hun eigen gebruikelijke variatie. Een sprinter met kleine variatie en een afstandszwemmer met grote variatie worden vergelijkbaar zodra iedereen in eigen eenheden wordt gemeten."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -1607,10 +1606,11 @@ export default {
             "Als opeenvolgende metingen op elkaar lijken, is een punt niet onafhankelijk van het vorige, dus de kaart ziet patronen die alleen het geheugen van het proces zijn. Minder bemonsteren of een model dat het patroon weghaalt herstelt de onafhankelijkheid."
           ],
           "simpler": [
-            "Denk aan de wave in het stadion: elke toeschouwer kopieert de buurplaats, dus de golf lijkt nieuws maar is gewoon nadoen. Maak af en toe foto’s in plaats van elke seconde en je ziet de echte veranderingen."
+            "Denk aan de wave in een stadion: elke toeschouwer kopieert de buurman, dus de golf lijkt nieuws maar is gewoon nadoen. Kijk af en toe in plaats van elke seconde en je ziet de echte veranderingen."
           ],
           "ask": [
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -1623,13 +1623,13 @@ export default {
             "Een gedeelde kaart heeft alleen zin als artikelen zich gelijk gedragen op dezelfde machine en hetzelfde materiaal. Daarbuiten moet je de kosten van SPC afwegen tegen wat een zelden gemaakt artikel waard is."
           ],
           "simpler": [
-            "Denk aan het gedeelde moestuinbed. Groenten die dezelfde zon en hetzelfde water nodig hebben doen het goed naast elkaar. Meng je dorstige planten met droogteminnaars, dan past de verzorging van het bed bij geen plant."
+            "Denk aan een gedeeld moestuinbed. Groenten die dezelfde zon en hetzelfde water nodig hebben doen het goed naast elkaar. Meng je dorstige planten met droogteminnaars, dan past de verzorging van het bed bij geen plant."
           ],
           "example": {
             "kind": "faded",
-            "text": "Een CNC-draaibank (een computergestuurde draaibank) draait drie artikelen op één DNOM-kaart van de diameter, met de doelen in het midden van de tolerantie. Het gemiddelde bewegend bereik is voor alle drie 0,004 mm, dus de grenzen zijn ongeveer ±0,011 mm.\n\nAfwijkingen in recente series: artikel A +0,002, −0,001, +0,003; artikel B +0,006, +0,008, +0,007; artikel C +0,001, 0,000, +0,002 mm. Artikel B zat ook in zijn vorige vijf series steeds hoog.",
+            "text": "Een CNC-draaibank (een computergestuurde draaibank) draait drie artikelen op één DNOM-kaart van de diameter, met de doelen in het midden van de tolerantie. Het gemiddelde bewegend bereik is voor alle drie 0,004 mm, dus de grenzen zijn ongeveer ±0,011 mm.\n\nAfwijkingen in recente series: artikel A +0,002, −0,001, +0,003; artikel B +0,006, +0,008, +0,007; artikel C +0,001, 0,000, +0,002 mm. Artikel B zat ook in de vorige vijf series steeds hoog.",
             "ask": "Mogen deze drie één kaart delen, en wat vertelt artikel B je?",
-            "reveal": "Ja: vergelijkbare bewegende bereiken betekenen vergelijkbare spreidingen, dus DNOM is eerlijk. Geen punt valt buiten de grenzen, maar artikel B zit serie na serie zo’n +0,007 mm boven het doel: een reeks aan één kant.\n\nDat wijst op iets wat specifiek is voor B, zoals een gereedschapscorrectie in zijn programma of een andere wisselplaat (insert), niet op de machine. Corrigeer het in het programma van B. Had je nominaal als doel genomen in plaats van het midden van de tolerantie, dan had elk artikel met een asymmetrische tolerantie op B geleken."
+            "reveal": "Ja: vergelijkbare bewegende bereiken betekenen vergelijkbare spreidingen, dus DNOM is eerlijk. Geen punt valt buiten de grenzen, maar artikel B zit serie na serie zo’n +0,007 mm boven het doel: een reeks aan één kant.\n\nDat wijst op iets wat specifiek is voor B, zoals een gereedschapscorrectie in het programma van B of een andere wisselplaat (insert), niet op de machine. Corrigeer het in het programma van B. Had je nominaal als doel genomen in plaats van het midden van de tolerantie, dan had elk artikel met een asymmetrische tolerantie op B geleken."
           },
           "ask": [
             "r4"
@@ -1776,7 +1776,7 @@ export default {
           "id": "report",
           "title": "Het rapport en zijn ppm-getallen",
           "teach": [
-            "Procesgeschiktheid vergelijkt de processpreiding met de tolerantie. Een capability-rapport uit SPC-software toont een histogram, een staafdiagram van hoe vaak elke maat voorkomt, met de specgrenzen en het doel erin getekend.\n\nDaaroverheen liggen twee gefitte krommes: binnen (within, de kortetermijnspreiding binnen subgroepen) en totaal (overall, alle data). Ernaast: Cp en Cpk uit de spreiding binnen, Pp en Ppk uit de totale spreiding, en drie ppm-getallen.",
+            "Procesgeschiktheid vergelijkt de processpreiding met de tolerantie. Een capability-rapport uit SPC-software toont een histogram, een staafdiagram van hoe vaak elke maat voorkomt, met de specgrenzen en het doel erin getekend.\n\nDaaroverheen liggen twee gefitte krommes: binnen (within, de kortetermijnspreiding binnen subgroepen) en totaal (overall, alle data). Ernaast: Cp en Cpk (getallen die zeggen hoe goed de spreiding in de tolerantie past) uit de spreiding binnen, Pp en Ppk uit de totale spreiding, en drie ppm-getallen.",
             "Waargenomen ppm (observed) telt de onderdelen in de steekproef die echt buiten spec waren. Met 125 onderdelen bewijst nul buiten spec weinig. De regel van drie (rule of three): bij nul fouten in n onderdelen ligt het echte percentage met 95% betrouwbaarheid onder zo’n 3 / n (Hanley en Lippman-Hand, 1983). Voor 125 onderdelen is dat 2,4%, of 24.000 ppm.\n\nVerwachte ppm (expected) komt uit de gefitte kromme: wat de spreiding voorspelt voorbij de grenzen. Die is maar zo goed als de kromme en de stabiliteit."
           ],
           "why": [
@@ -1784,8 +1784,8 @@ export default {
             "Een kleine steekproef kan geen enkel fout stuk tonen terwijl het echte percentage nog flink is, omdat zeldzame gebeurtenissen nog niet zijn voorgekomen. De gefitte kromme voorspelt de staarten, maar alleen als het proces stabiel is en de kromme past."
           ],
           "simpler": [
-            "Denk aan de kaart aan het voeteneind van het ziekenhuisbed: curve voor de temperatuur, band voor wat normaal is en wat getallen. Je leest de curve, de band en de getallen samen, nooit alleen.",
-            "Denk aan de nachtwaker die in de rustige straat weken geen inbraak zag. Rustige weken bewijzen weinig over de volgende maand; het gebruikelijke misdaadcijfer van de buurt zegt meer."
+            "Denk aan de kaart aan het voeteneinde van een ziekenhuisbed: een curve voor de temperatuur, een band voor wat normaal is en wat getallen. Je leest de curve, de band en de getallen samen, nooit apart.",
+            "Denk aan een nachtwaker die in een rustige straat weken lang geen inbraak zag. Rustige weken bewijzen weinig over de volgende maand; het gebruikelijke misdaadcijfer van de buurt zegt meer."
           ],
           "ask": [
             "r0",
@@ -1802,7 +1802,7 @@ export default {
             "Echte procesdata laten kenmerkende vormen na. Een brede totale kromme, twee bulten, een klif of een kam volgen elk uit een specifieke oorzaak, dus de vorm wijst direct aan waar je moet zoeken."
           ],
           "simpler": [
-            "Denk aan sporen in het zand. Verschillende reeksen voetafdrukken betekenen verschillende lopers, de rand waar afdrukken abrupt stoppen betekent dat iemand de rest wegveegde, en afdrukken met gaten op vaste afstand wijzen op grove stempels."
+            "Denk aan sporen in het zand. Verschillende reeksen voetafdrukken betekenen verschillende lopers, een rand waar de afdrukken abrupt stoppen betekent dat iemand de rest wegveegde, en afdrukken met gaten op vaste afstand wijzen op grove stempels."
           ],
           "ask": [
             "r1",
@@ -1822,8 +1822,8 @@ export default {
             "Verwachte ppm leunt op de verre staarten, waar de minste data zijn om de kromme te dragen. Een kleine fout in de fit wordt dan een grote fout in ppm."
           ],
           "simpler": [
-            "Denk aan de checklist die piloten voor het opstijgen doorlopen. Voor je de vlucht beoordeelt controleer je het toestel, de route en de ingevoerde instellingen. Foute instellingen bederven alles wat volgt.",
-            "Denk aan het voorspellen van de hoogste golf uit dagen met kleine golven. Het midden van de zee ken je goed, de zeldzame reuzengolven nauwelijks, dus voorspellingen daar zijn wankel."
+            "Denk aan de checklist die piloten voor het opstijgen doorlopen. Voordat je de vlucht beoordeelt, controleer je het toestel, de route en de ingevoerde instellingen. Foute instellingen bederven alles wat volgt.",
+            "Denk aan het voorspellen van de hoogste golf aan de hand van dagen met kleine golven. Het midden van de zee ken je goed, de zeldzame reuzengolven nauwelijks, dus voorspellingen daar zijn wankel."
           ],
           "example": {
             "kind": "worked",
@@ -1881,10 +1881,10 @@ export default {
           "q": "Welke checks komen voordat je een getal op een capability-rapport vertrouwt? Selecteer alles wat past.",
           "kind": "all",
           "options": [
-            "Het kleurenschema van het rapport",
+            "Het kleurenschema en het logo van het rapport",
             "Welke spec en welk doel zijn ingevoerd",
             "Of de regelkaart ernaast stabiel is",
-            "Het merk van de software",
+            "Het merk van de software die het maakte",
             "Hoeveel onderdelen en subgroepen, over welke periode"
           ],
           "answers": [
@@ -1982,7 +1982,7 @@ export default {
             "Binnen één subgroep worden de onderdelen vrijwel tegelijk gemaakt, dus de spreiding ervan laat alles weg wat tussen subgroepen beweegt. Cpk daarop gebouwd toont het proces op zijn best, alsof het nooit bewoog."
           ],
           "simpler": [
-            "Denk aan de camera met superkorte sluitertijd op bewegende menigtes. Elk moment komt scherp uit, alsof niemand bewoog. Cpk bekijkt het proces op die bevroren manier."
+            "Denk aan het beoordelen van een danser op basis van een stilgehouden pose. Alles ziet er rustig en in balans uit, alsof de danser nooit bewoog. Cpk bekijkt het proces op die bevroren manier."
           ],
           "ask": [
             "r1"
@@ -1995,10 +1995,10 @@ export default {
             "Ppk gebruikt de totale sigma (overall sigma): de gewone standaardafwijking van alle data, dus verschuivingen, verloop, omstellingen en materiaalpartijen zitten erin.\n\nEen groot gat tussen Cpk en Ppk betekent dat het proces tussen subgroepen beweegt. Dat gat is zelf de bevinding: zoek naar wat er verandert tussen uren, ploegen of partijen, in plaats van de machine strakker te zetten."
           ],
           "why": [
-            "De totale sigma bevat elke verschuiving, omstelling en partij, dus ze is altijd minstens zo groot als de kortetermijnsigma. De omvang van het verschil laat zien hoeveel variatie tussen subgroepen ontstaat."
+            "De totale sigma bevat elke verschuiving, omstelling en partij, dus ze is normaal minstens zo groot als de kortetermijnsigma. De omvang van het verschil laat zien hoeveel variatie tussen subgroepen ontstaat."
           ],
           "simpler": [
-            "Denk aan de bezorgronde: de snelheid op vrije weg tegenover de gemiddelde snelheid inclusief files. Het verschil zegt dat de files, niet de bestelbus, de tijd kosten."
+            "Denk aan een bezorgronde: de snelheid op een vrije weg tegenover de gemiddelde snelheid inclusief files. Het verschil zegt dat de files, niet de bestelbus, de tijd kosten."
           ],
           "ask": [
             "r0"
@@ -2014,7 +2014,7 @@ export default {
             "Een capability-index voorspelt de toekomst uit het verleden, en dat werkt alleen als één stabiel proces het verleden maakte. Met speciale oorzaken aan het werk komt de volgende periode uit een ander proces."
           ],
           "simpler": [
-            "Denk aan het bepalen van de maximumsnelheid voor de weg die wordt herbouwd. De metingen van vorige maand beschrijven niet meer wat er rijdt. Laat de weg tot rust komen voor je meet."
+            "Denk aan een vers getapt glas bier. Zolang het schuim nog stijgt en inzakt, zegt kijken hoe vol het glas is weinig. Wacht tot het is bezonken en beoordeel dan pas."
           ],
           "ask": [
             "r2",
@@ -2031,7 +2031,7 @@ export default {
             "Bij een gecentreerde normale kromme legt de index vast hoeveel sigma er tussen gemiddelde en grens past, en de klokvorm maakt daar een aandeel buiten van. Daarom hoort bij elke indexwaarde een ppm-getal."
           ],
           "simpler": [
-            "Denk aan de tabel die voetlengte omzet in schoenmaat. Ruwe tabellen zetten de ene maat om in de andere waar het je om gaat. De ppm-richtlijn doet dat voor geschiktheid en het aandeel foute onderdelen."
+            "Denk aan de tabel die voetlengte omzet in schoenmaat. Zo’n grove tabel zet een maat om in een andere waar het je om gaat. De ppm-richtlijn doet dat voor capability en het aandeel foute onderdelen."
           ],
           "ask": [
             "r3",
@@ -2048,7 +2048,7 @@ export default {
             "Een kleine of uitgezochte steekproef verbergt de variatie die pas over tijd en partijen opduikt. Hoe kleiner de steekproef, hoe breder de onzekerheid van de index zelf."
           ],
           "simpler": [
-            "Denk aan het beoordelen van het restaurant op de beste avond, gefotografeerd in perfect licht. Rustige avonden in de keuken zeggen weinig over drukke zaterdagen. Beoordelingen over veel avonden zijn meer waard."
+            "Denk aan het beoordelen van een restaurant op de beste avond, bij perfect licht. Een rustige avond in de keuken zegt weinig over een drukke zaterdag. Een beoordeling over veel avonden is meer waard."
           ],
           "example": {
             "kind": "worked",
@@ -2108,10 +2108,10 @@ export default {
         {
           "q": "Er wordt een Cpk van 1,33 gemeld uit 30 onderdelen. Hoe onzeker is dat getal grofweg bij 95% betrouwbaarheid?",
           "options": [
+            "Binnen ongeveer ±1,00",
             "Binnen ongeveer ±0,01",
             "Binnen ongeveer ±0,05",
-            "Binnen ongeveer ±0,35",
-            "Binnen ongeveer ±1,00"
+            "Binnen ongeveer ±0,35"
           ],
           "answer": "Binnen ongeveer ±0,35",
           "why": "Statistici schatten de 95%-marge van een Cpk van 1,33 uit 30 onderdelen op grofweg ±0,35, een brede marge."
@@ -2218,7 +2218,7 @@ export default {
             "Een grootheid die niet onder nul kan heeft aan één kant een muur. Waarden stapelen zich tegen die muur op en de zeldzame grote rekken een lange staart uit, wat geen symmetrische klokvorm kan nabootsen."
           ],
           "simpler": [
-            "Denk aan wachttijden aan de balie. Ze kunnen nooit onder nul komen, de meesten wachten kort en af en toe wacht iemand heel lang. Zo’n symmetrische klokvorm is daar het verkeerde beeld van."
+            "Denk aan wachttijden aan een balie. Ze kunnen nooit onder nul komen, de meesten wachten kort en af en toe wacht iemand heel lang. Een symmetrische klokvorm is daar het verkeerde beeld van."
           ],
           "ask": [
             "r1"
@@ -2234,7 +2234,7 @@ export default {
             "Met alleen een bovengrens gaat er aan de lage kant niets verloren, dus telt alleen de afstand tot de bovengrens. Een normale kromme op scheve data zit fout in de staart, en de staart bepaalt de ppm."
           ],
           "simpler": [
-            "Denk aan de maximumsnelheid. Alleen te snel rijden geeft problemen; langzaam rijden overtreedt geen regel. Alleen de afstand tot de bovengrens zegt dus hoeveel ruimte je hebt."
+            "Denk aan een maximumsnelheid. Alleen te snel rijden geeft problemen; langzaam rijden overtreedt geen regel. Alleen de afstand tot de bovengrens zegt dus hoeveel ruimte je hebt."
           ],
           "ask": [
             "r0"
@@ -2250,7 +2250,7 @@ export default {
             "Een kansplot rekt de schaal zo uit dat data uit de gekozen verdeling op een rechte lijn vallen. Elke knik toont precies waar de data zich niet meer gedragen als het model, meestal in de staart."
           ],
           "simpler": [
-            "Denk aan de waterpas op de plank. Blijft de luchtbel in het midden dan ligt de plank recht; drijft de bel aan het eind weg, dan zie je waar ze doorzakt. De plot is de rechte liniaal voor je data."
+            "Denk aan een waterpas op een schap. Blijft de luchtbel in het midden, dan ligt het schap recht; drijft de bel naar een uiteinde, dan zie je welke kant laag zit. De plot is de rechte liniaal voor je data."
           ],
           "ask": [
             "r4"
@@ -2266,7 +2266,7 @@ export default {
             "Een gefitte verdeling met de juiste staartvorm voorspelt het aandeel voorbij de grens beter dan een normale. De percentielspreiding behoudt de betekenis van zes sigma zonder een klokvorm aan te nemen."
           ],
           "simpler": [
-            "Denk aan de kleermaker die het patroon op de klant afstemt in plaats van iedereen in de standaardmaat te persen. Zo’n kromme die bij de data past geeft eerlijker beeld dan de opgelegde klokvorm."
+            "Denk aan een kleermaker die het patroon op de klant afstemt in plaats van iedereen in de standaardmaat te persen. Een kromme die bij de data past geeft een eerlijker beeld dan de opgelegde klokvorm."
           ],
           "ask": [
             "r3",
@@ -2283,7 +2283,7 @@ export default {
             "Mengsels, verschuivingen, afgekapte data en grove afronding buigen een histogram weg van de klokvorm. Het zijn fouten in proces of meting, dus geen keuze van kromme kan ze herstellen."
           ],
           "simpler": [
-            "Denk aan radiozenders die dezelfde frequentie delen. Het gekraak is niet de aard van de muziek maar komt van gemengde bronnen. Voor je de ontvanger bijstelt, zoek je uit of je naar de ene bron luistert."
+            "Denk aan radiozenders die dezelfde frequentie delen. Het gekraak komt niet door de aard van de muziek maar door bronnen die door elkaar lopen. Voordat je de ontvanger bijstelt, zoek je uit of je naar gemengde bronnen luistert."
           ],
           "example": {
             "kind": "faded",
@@ -2346,8 +2346,8 @@ export default {
         {
           "q": "Op een kansplot volgen de punten de lijn in het midden maar buigen ze bovenaan af. Wat zegt dat?",
           "options": [
-            "De data passen perfect bij het model",
             "De bovenste staart is niet wat het model verwacht",
+            "De data passen perfect bij het model",
             "Het meetmiddel is te grof",
             "De steekproef is te klein om de data te plotten"
           ],
@@ -2384,17 +2384,17 @@ export default {
           "kind": "all",
           "options": [
             "Een krappe tolerantie op het proces",
-            "Twee machines of holtes door elkaar",
+            "Een verschuiving halverwege de data",
             "Een meetmiddel dat in grove stappen afrondt",
             "Data die is afgekapt doordat foute stuks eruit zijn gesorteerd",
-            "Een lange productierun"
+            "Een lange productierun zonder onderbreking"
           ],
           "answers": [
-            "Twee machines of holtes door elkaar",
+            "Een verschuiving halverwege de data",
             "Een meetmiddel dat in grove stappen afrondt",
             "Data die is afgekapt doordat foute stuks eruit zijn gesorteerd"
           ],
-          "why": "Gemengde stromen, grove afronding en uitgesorteerde data buigen het histogram. Een krappe tolerantie of een lange run verandert niets aan de vorm."
+          "why": "Een verschuiving, grove afronding en uitgesorteerde data buigen het histogram. Een krappe tolerantie of een lange run verandert niets aan de vorm."
         }
       ],
       "situation": {
@@ -2459,7 +2459,7 @@ export default {
             "Een index betekent alleen iets voor bepaalde kenmerken, uit een bepaalde steekproef, over een bepaalde periode. Laat je daar iets open, dan voldoet een flatterende studie aan het getal zonder aan de bedoeling te voldoen."
           ],
           "simpler": [
-            "Denk aan het huurcontract. Het noemt het object, de periode, de borg en wat er bij schade gebeurt. Vage contracten nodigen uit tot ruzie, en vage capability-eisen ook."
+            "Denk aan een huurcontract. Het noemt het object, de periode, de borg en wat er bij schade gebeurt. Vage contracten nodigen uit tot ruzie, en vage capability-eisen ook."
           ],
           "ask": [
             "r3"
@@ -2475,7 +2475,7 @@ export default {
             "Een sigmaniveau vertaalt pas naar ppm als je aanneemt hoe ver het gemiddelde verloopt. De aangenomen 1,5 sigma is een afspraak, geen meting, dus het label kan gemeten data niet vervangen."
           ],
           "simpler": [
-            "Denk aan maatlabels in kleding die per winkel verschillen. De letter verbergt afspraken. Vraag naar de gemeten borstbreedte in plaats van het label en de vergelijking wordt eerlijk."
+            "Denk aan maatlabels in kleding die per winkel verschillen. De letter verbergt een afspraak. Vraag naar de gemeten borstbreedte in plaats van het label en de vergelijking wordt eerlijk."
           ],
           "ask": [
             "r1"
@@ -2491,7 +2491,7 @@ export default {
             "Als het gemiddelde bewust beweegt en terugspringt, beschrijft geen enkele klokvorm het proces. Capability moet dan komen uit de percentielen van het hele patroon over complete standtijden."
           ],
           "simpler": [
-            "Denk aan de kaars die opbrandt. De vlamhoogte zakt langzaam, dan vervang je de kaars en ze springt terug. Momentopnamen verbergen die cyclus; je moet kijken over de hele levensduur van de kaars."
+            "Denk aan een kaars die opbrandt. De kaars wordt steeds korter, dan vervang je haar en de hoogte springt terug. Een momentopname verbergt die cyclus; je moet kijken over de hele levensduur van de kaars."
           ],
           "ask": [
             "r2"
@@ -2507,7 +2507,7 @@ export default {
             "Cpm telt de afstand tussen gemiddelde en doel bij de spreiding op. Een gemiddelde naast het midden verlaagt de index dan ook als elk onderdeel binnen spec is, wat past bij de kosten van slechte passingen."
           ],
           "simpler": [
-            "Denk aan de wip die iets uit het midden is gebalanceerd. Niemand valt eraf, maar de rit is ruwer. Cpm straft die scheve balans ook als alles binnen de spec blijft."
+            "Denk aan een wip die iets uit het midden is gebalanceerd. Niemand valt eraf, maar de rit is ruwer. Cpm straft die scheve balans ook als alles binnen de spec blijft."
           ],
           "ask": [
             "r0",
@@ -2524,7 +2524,7 @@ export default {
             "Capability kost geld om te halen en om aan te tonen. Bij zelden gemaakte onderdelen zijn de statistieken niet aan te tonen, dus de eis moet worden afgewogen tegen inspectie of een sterk control plan."
           ],
           "simpler": [
-            "Denk aan het afzetten van de zelden gebruikte vijver tegenover het betalen van vaste toezichthouders. Je weegt kosten tegen risico, en voor de rustige vijver kunnen hekken en duidelijke regels genoeg zijn."
+            "Denk aan het afzetten van een zelden gebruikte vijver tegenover het betalen van een vaste toezichthouder. Je weegt kosten tegen risico, en voor de rustige vijver kunnen hekken en duidelijke regels genoeg zijn."
           ],
           "example": {
             "kind": "faded",
@@ -2686,8 +2686,8 @@ export default {
             "Een productkenmerk toont wat de klant al kreeg, terwijl een procesparameter de omstandigheden toont die het onderdeel maken. Omstandigheden bewegen voordat het onderdeel beweegt, dus parameters waarschuwen eerder."
           ],
           "simpler": [
-            "Denk aan het boodschappenlijstje: met de hand schrijven of afvinken op de telefoon. Door elk ding op te schrijven kijk je er echt naar. Zo houdt het zelf zetten van punten je blik op het proces.",
-            "Denk aan de kamerplant. De kleur van de bladeren vertelt hoe het al ging, de droogte van de aarde vertelt vroeg wat eraan komt. Door op de aarde te letten geef je water op tijd."
+            "Denk aan een boodschappenlijstje: met de hand schrijven of afvinken op de telefoon. Door elk ding op te schrijven kijk je er echt naar. Zo houdt het zelf zetten van punten je blik op het proces.",
+            "Denk aan een kamerplant. De kleur van de bladeren vertelt hoe het al ging, de droogte van de aarde vertelt vroeg wat eraan komt. Door op de aarde te letten geef je water op tijd."
           ],
           "ask": [
             "r1"
@@ -2703,7 +2703,7 @@ export default {
             "Meten kost tijd, maar elk stuk sinds de laatste goede controle loopt risico als er een signaal komt. Meten na wijzigingen vangt verschuivingen voordat ze zich vermenigvuldigen."
           ],
           "simpler": [
-            "Denk aan de kopieermachine waarvan de toner opraakt vlak nadat je in de uitvoerbak keek. Alle vellen sindsdien komen vaal uit, en je merkt het pas bij de volgende blik. Vaker kijken, en na elke vulling, beperkt de schade."
+            "Denk aan een kopieermachine waarvan de toner opraakt vlak nadat je in de uitvoerbak keek. Alle vellen sindsdien komen vaal uit, en je merkt het pas bij de volgende blik. Vaker kijken, en na elke vulling, beperkt de schade."
           ],
           "ask": [
             "r0",
@@ -2720,7 +2720,7 @@ export default {
             "Kleine groepen die vaak worden genomen volgen het proces dicht en tonen een verschuiving snel. Een grote groep die zelden wordt genomen kost meer en laat lange gaten waarin een verschuiving ongezien doorloopt."
           ],
           "simpler": [
-            "Denk aan de herder die meermaals per dag even naar de kudde kijkt. Ontbrekende schapen vallen snel op. De hele kudde alleen bij schemer tellen kost meer tijd en de misser blijkt uren te laat."
+            "Denk aan een herder die vaak op een dag even naar de kudde kijkt. Een ontbrekend schaap valt snel op. De hele kudde alleen bij schemer tellen kost meer tijd en de misser blijkt uren te laat."
           ],
           "ask": [
             "r4"
@@ -2736,7 +2736,7 @@ export default {
             "Een kaart die achteraf zonder notities wordt ingevuld, toont dat niemand ermee stuurt. Een kaart in gebruik laat sporen van reacties na, omdat de operator het laatste signaal kan uitleggen."
           ],
           "simpler": [
-            "Denk aan het dagboek dat je pas zondagavond in bulk invult. De bladzijden zien er netjes uit maar bevatten geen echte details, want niets werd opgeschreven toen het gebeurde. Dagelijks bijgehouden dagboeken staan vol kleine notities."
+            "Denk aan een dagboek dat je pas zondagavond in bulk invult. De bladzijden zien er netjes uit maar bevatten geen echte details, want niets werd opgeschreven toen het gebeurde. Een dagelijks bijgehouden dagboek staat vol kleine notities."
           ],
           "example": {
             "kind": "worked",
@@ -2751,12 +2751,12 @@ export default {
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
-          "q": "Een lijn maakt 450 stuks per uur en de operator meet elke 90 minuten een subgroep. Een verschuiving begint vlak na een meting. Tot hoeveel stuks zijn verdacht als de volgende meting haar vangt?",
+          "q": "Een lijn maakt 450 stuks per uur en de operator meet elke 1,5 uur (90 minuten) een subgroep. Een verschuiving begint vlak na een meting. Tot hoeveel stuks zijn verdacht als de volgende meting haar vangt?",
           "number": 675,
           "tolerance": 1,
           "unit": "stuks",
-          "hint": "Vermenigvuldig de productie per uur met de tijd tussen twee metingen, uitgedrukt in uren.",
-          "why": "90 minuten = 1,5 uur; 450 × 1,5 = 675 stuks."
+          "hint": "Vermenigvuldig de productie per uur met het aantal uren tussen twee metingen.",
+          "why": "450 × 1,5 = 675 stuks."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",
@@ -2893,7 +2893,7 @@ export default {
             "De afwijking van elk onderdeel is vooral toevallige ruis, geen echte verschuiving. De instelling verzetten om die ruis te compenseren zet er een tweede portie ruis bovenop."
           ],
           "simpler": [
-            "Denk aan handschrift. Corrigeer je elk klein trilletje van de pen, dan voeg je nieuwe trillingen toe en wordt de lijn onrustiger. Kalme handen die de kleine trillingen negeren schrijven vloeiender lijnen."
+            "Denk aan handschrift. Corrigeer je elk klein trilletje van de pen, dan voeg je nieuwe trillingen toe en wordt de lijn onrustiger. Een kalme hand die de kleine trillingen negeert schrijft een vloeiender lijn."
           ],
           "ask": [
             "r4"
@@ -2909,7 +2909,7 @@ export default {
             "Elke nieuwe correctie vertrekt vanaf de vorige misser, die deels toeval was. De nieuwe plek draagt dus het oude toeval plus nieuw toeval, en de wolk van resultaten wordt breder."
           ],
           "simpler": [
-            "Denk aan bowlen. Verzet je je houding na elke toevallige goot, dan verspreiden je ballen zich breder dan wanneer je je houding houdt en kleine missers accepteert. Elke verzetting voegt eigen fouten toe."
+            "Denk aan bowlen. Verzet je je houding na elke toevallige goot, dan verspreiden je ballen zich breder dan wanneer je je houding houdt en kleine missers accepteert. Elke verzetting voegt een eigen fout toe."
           ],
           "film": true,
           "ask": [
@@ -2926,7 +2926,7 @@ export default {
             "Een signaal op de kaart betekent een echte verandering, dus een correctie lost iets op. Tussen signalen is de beweging alleen ruis, en bekende slijtage vang je met een plan op zonder op losse stuks te reageren."
           ],
           "simpler": [
-            "Denk aan de haag die gestaag groeit. Je knipt volgens vast schema, niet na elke windvlaag die twijgen buigt. Knip voor groei die zeker is, en laat de beweging door de wind met rust."
+            "Denk aan een haag die gestaag groeit. Je knipt volgens een vast schema, niet na elke windvlaag die de twijgen buigt. Knip voor de groei die zeker is, en laat de beweging door de wind met rust."
           ],
           "ask": [
             "r1"
@@ -2942,7 +2942,7 @@ export default {
             "Een signaal helpt alleen als iemand er snel en telkens op dezelfde manier op reageert. Stuks sinds de laatste goede controle kunnen dezelfde oorzaak delen, dus ze worden vastgehouden tot ze gecontroleerd zijn."
           ],
           "simpler": [
-            "Denk aan de EHBO-poster aan de muur. Die vertelt wie je belt en wat je doet, in duidelijke stappen, zodat niemand in paniek hoeft na te denken. Kaarten met zo’n poster leiden tot actie, zonder poster kijken mensen alleen toe."
+            "Denk aan een EHBO-poster aan de muur. Die vertelt wie je belt en wat je doet, in duidelijke stappen, zodat niemand in paniek hoeft na te denken. Een kaart met zo’n poster leidt tot actie, zonder poster kijken mensen alleen toe."
           ],
           "ask": [
             "r2"
@@ -2958,7 +2958,7 @@ export default {
             "Een machine kan sneller achter ruis aan jagen dan welke persoon ook, want ze meet en corrigeert elke cyclus. Filteren betekent reageren op een gemiddelde of trend, die de echte beweging bevatten en het meeste ruis weglaten."
           ],
           "simpler": [
-            "Denk aan het automatische raamscherm. Beweegt het bij elke wolk die voorbijtrekt, dan gaat het de hele dag op en neer. Reageert het alleen op blijvende verandering van het licht, dan blijft het rustig en doet toch wat het moet."
+            "Denk aan een automatisch raamscherm. Beweegt het bij elke wolk die voorbijtrekt, dan gaat het de hele dag op en neer. Reageert het alleen op een blijvende verandering van het licht, dan blijft het rustig en doet het toch wat het moet."
           ],
           "example": {
             "kind": "worked",
@@ -3021,16 +3021,16 @@ export default {
           "kind": "all",
           "options": [
             "De instelling verzetten met de afwijking van het onderdeel van nominaal",
-            "Een geplande correctie na een vast aantal stuks voor gereedschapsslijtage",
-            "Bijstellen als de kaart een signaal geeft",
+            "De instelling met rust laten terwijl de metingen een beetje variëren",
             "Een stabiel proces bijstellen na een enkele opvallende meting",
-            "De correctie veranderen als het gemiddelde van meerdere stuks een vooraf afgesproken lijn passeert"
+            "Het meetmiddel controleren aan de hand van de master",
+            "De onderdelen meten en de resultaten noteren zonder de machine aan te raken"
           ],
           "answers": [
             "De instelling verzetten met de afwijking van het onderdeel van nominaal",
             "Een stabiel proces bijstellen na een enkele opvallende meting"
           ],
-          "why": "Overbijsturen is een stabiel proces bijstellen op toevallige variatie. Signalen, geplande slijtagecorrecties en gemiddelden die een lijn passeren zijn dat niet."
+          "why": "Overbijsturen is een stabiel proces bijstellen op toevallige variatie. De instelling met rust laten, het meetmiddel controleren of alleen meten verandert niets aan het proces."
         }
       ],
       "practice": [
@@ -3120,7 +3120,7 @@ export default {
             "Een plotselinge verschuiving betekent dat er op één moment iets veranderde, een trend dat iets langzaam slijt of opwarmt. De vorm van het patroon in de tijd wijst naar het soort oorzaak."
           ],
           "simpler": [
-            "Denk aan de ballon. Bij speldenprikken knapt de ballon plotseling, bij langzaam lekken wordt de ballon steeds slapper. De vorm van de verandering vertelt wat er aan de hand was."
+            "Denk aan een ballon. Bij een speldenprik knapt de ballon plotseling, bij langzaam lekken wordt de ballon steeds slapper. De vorm van de verandering vertelt wat er aan de hand was."
           ],
           "ask": [
             "r1"
@@ -3136,7 +3136,7 @@ export default {
             "Cycli volgen iets wat zich herhaalt, zoals ploegen of de temperatuur over de dag. Stromen die om de beurt komen, of samen in een subgroep zitten, geven patronen die de middellijn mijden of eraan kleven."
           ],
           "simpler": [
-            "Denk aan de supermarktkassa waar kassières om de beurt zitten, snelle en trage afwisselend. Klanten worden snel geholpen, dan traag, dan weer snel. Het ritme verraadt dat verschillende stromen dezelfde rij delen."
+            "Denk aan een supermarktkassa waar kassières om de beurt zitten, snelle en trage afwisselend. Klanten worden snel geholpen, dan traag, dan weer snel. Het ritme verraadt dat verschillende stromen dezelfde rij delen."
           ],
           "ask": [
             "r0",
@@ -3153,7 +3153,7 @@ export default {
             "Elke machine, holte of partij apart uitzetten toont welke stroom het patroon draagt. Een logboek met tijden van wijzigingen laat je een punt lang daarna nog aan zijn oorzaak koppelen."
           ],
           "simpler": [
-            "Denk aan de zwarte doos van vliegtuigen. Die legt vast wat er gebeurde, met de tijd erbij, zodat onderzoekers storingen aan de gebeurtenis ervoor kunnen koppelen. Proceslogboeken doen hetzelfde voor kaarten."
+            "Denk aan de zwarte doos van een vliegtuig. Die legt vast wat er gebeurde, met de tijd erbij, zodat onderzoekers een storing aan de gebeurtenis ervoor kunnen koppelen. Een proceslogboek doet hetzelfde voor kaarten."
           ],
           "ask": [
             "r3"
@@ -3169,7 +3169,7 @@ export default {
             "Checks op volgorde van snelheid en waarschijnlijkheid vinden de gebruikelijke oorzaak snel. Een notitie bij elk signaal bouwt een overzicht op dat toont welke oorzaken blijven terugkomen."
           ],
           "simpler": [
-            "Denk aan de zaklamp die niet brandt. Je kijkt naar de schakelaar, dan de batterij, dan het lampje: snelle en waarschijnlijke oorzaken voor trage en zeldzame. Opschrijven wat hielp toont wat het vaakst misgaat."
+            "Denk aan een zaklamp die niet brandt. Je kijkt naar de schakelaar, dan de batterij, dan het lampje: snelle en waarschijnlijke oorzaken voor trage en zeldzame. Opschrijven wat hielp toont wat het vaakst misgaat."
           ],
           "ask": [
             "r2"
@@ -3185,7 +3185,7 @@ export default {
             "Stilzetten of doordraaien is een afweging tussen kosten en risico, en elke extra regel geeft meer loos alarm. De grenzen verschuiven om een signaal te verbergen haalt de waarschuwing weg, niet de oorzaak."
           ],
           "simpler": [
-            "Denk aan het overschilderen van de vochtvlek op de muur. De vlek verdwijnt uit het zicht maar het lek gaat door. Grenzen verschuiven om signalen te verbergen doet hetzelfde: het probleem blijft, alleen de waarschuwing verdwijnt."
+            "Denk aan het overschilderen van een vochtvlek op de muur. De vlek verdwijnt uit het zicht maar het lek gaat door. Grenzen verschuiven om signalen te verbergen doet hetzelfde: het probleem blijft, alleen de waarschuwing verdwijnt."
           ],
           "example": {
             "kind": "faded",
@@ -3212,7 +3212,7 @@ export default {
           "why": "Dat is het mengpatroon: afwisselende subgroepen van twee machines of instellingen zitten hoog en laag."
         },
         {
-          "q": "De gemiddelden stijgen urenlang gestaag en vallen terug bij elke wisselplaatwissel. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "De gemiddelden stijgen urenlang gestaag en vallen terug bij elke gereedschapswissel. Wat is de meest waarschijnlijke oorzaak?",
           "options": [
             "Gereedschapsslijtage",
             "Een verlopend meetmiddel",
@@ -3345,7 +3345,7 @@ export default {
             "Een norm kan niet in een kaart kijken, dus vraagt de norm om bewijs. Een kaart tonen bewijst dat ze bestaat; de reactie op elk signaal tonen bewijst dat ze gebruikt wordt."
           ],
           "simpler": [
-            "Denk aan de belastingaangifte. Alleen totalen opgeven is niet genoeg; de fiscus wil bonnetjes die de cijfers onderbouwen. Zo wil de auditor ook vastlegging van wat er gedaan is, niet alleen de kaart."
+            "Denk aan een belastingaangifte. Alleen totalen opgeven is niet genoeg; de fiscus wil bonnetjes die de cijfers onderbouwen. Zo wil een auditor ook de vastlegging van wat er gedaan is, niet alleen de kaart."
           ],
           "ask": [
             "r2"
@@ -3361,7 +3361,7 @@ export default {
             "Kaarten horen waar het risico het hoogst is. Een stabiel, zeer capabel kenmerk geeft zelden een signaal, en elke ongebruikte kaart laat mensen minder naar alle kaarten kijken."
           ],
           "simpler": [
-            "Denk aan het prikbord vol oude mededelingen. Mensen stoppen met het bord lezen, en de mededeling die telt wordt niet gezien. Verouderde weghalen maakt de rest weer de moeite waard."
+            "Denk aan een prikbord vol oude mededelingen. Mensen stoppen met het bord lezen, en de mededeling die telt wordt niet gezien. De verouderde weghalen maakt de rest weer de moeite waard."
           ],
           "ask": [
             "r1"
@@ -3371,13 +3371,13 @@ export default {
           "id": "measure",
           "title": "Het programma meten",
           "teach": [
-            "Meet het programma zelf. De reactiegraad (reaction rate) is het deel van de signalen met een vastgelegde reactie en oorzaak. Voeg toe: de tijd van signaal tot reactie, het verloop van de capability van sleutelkenmerken, en klachten op kenmerken met een kaart.\n\nEen reactiegraad van 9% betekent dat de kaarten decoratie zijn; boven 90% sturen ze. Bespreek signalen kort in het dagelijkse of wekelijkse werkvloeroverleg, zodat teamleiders zien dat reacties ertoe doen."
+            "Meet het programma zelf. De reactiegraad (reaction rate) is het deel van de signalen met een vastgelegde reactie en oorzaak. Voeg toe: de tijd van signaal tot reactie, het verloop van de capability van sleutelkenmerken, en klachten op kenmerken met een kaart.\n\nAls vuistregel betekent een reactiegraad rond 9% dat de kaarten decoratie zijn; boven 90% sturen ze. Bespreek signalen kort in het dagelijkse of wekelijkse werkvloeroverleg, zodat teamleiders zien dat reacties ertoe doen."
           ],
           "why": [
             "Een kaart is alleen nuttig als signalen tot actie leiden. Het deel signalen met een vastgelegde reactie toont of de kaarten sturen of alleen aan de muur hangen."
           ],
           "simpler": [
-            "Denk aan de postbak met klantbrieven. Tellen hoeveel brieven binnenkwamen zegt weinig; tellen hoeveel antwoord kregen toont of iemand erom geeft. De reactiegraad doet dat voor signalen."
+            "Denk aan een postbak met klantbrieven. Tellen hoeveel brieven binnenkwamen zegt weinig; tellen hoeveel een antwoord kregen toont of iemand erom geeft. De reactiegraad doet dat voor signalen."
           ],
           "ask": [
             "r0"
@@ -3393,7 +3393,7 @@ export default {
             "Software vermenigvuldigt kaarten en alarmen sneller dan mensen kunnen volgen. Als de meeste alarmen loos zijn, leren mensen ze allemaal te negeren, dus een persoon met bevoegdheid moet in de lus blijven."
           ],
           "simpler": [
-            "Denk aan de telefoon die de hele dag trilt van meldingen. Na verloop van tijd kijk je niet meer, en het bericht dat echt telt glipt voorbij. Alarmen werken alleen als er weinig zijn en iemand erop reageert."
+            "Denk aan een telefoon die de hele dag trilt van meldingen. Na verloop van tijd kijk je niet meer, en het bericht dat echt telt glipt voorbij. Alarmen werken alleen als er weinig zijn en iemand erop reageert."
           ],
           "ask": [
             "r3"
@@ -3409,7 +3409,7 @@ export default {
             "Het meeste variatie komt uit het systeem, dat alleen het management kan veranderen. Operators ruis laten verklaren verspilt de tijd van operators en verbergt de echte hefboom."
           ],
           "simpler": [
-            "Denk aan de zeilboot in de storm. De bemanning is niet te verwijten voor elke golf; als de boot te klein is voor de zee, moet de eigenaar voor groter materiaal betalen. Zo vraagt stabiel maar niet capabel om systeemwijzigingen."
+            "Denk aan een zeilboot in een storm. De bemanning valt niet te verwijten voor elke golf; als de boot te klein is voor de zee, moet de eigenaar voor groter materiaal betalen. Zo vraagt stabiel maar niet capabel om systeemwijzigingen."
           ],
           "example": {
             "kind": "faded",

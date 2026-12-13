@@ -552,11 +552,11 @@ export default {
           "why": "Kappa corrects for chance; below about 0.4 agreement is poor."
         },
         {
-          "q": "A 100% visual inspection catches 80% of the bad parts that pass through it. 2,000 bad parts reach the inspection each month. Assume that rate holds. How many bad parts per month slip through?",
+          "q": "A 100% visual inspection catches 80% of the bad parts that pass through it, so it misses 20%. 2,000 bad parts reach the inspection each month. Assume that rate holds. How many bad parts per month slip through?",
           "number": 400,
           "tolerance": 1,
           "unit": "parts/month",
-          "hint": "First work out the share that is not caught, then apply it to the monthly number.",
+          "hint": "Apply the share it misses to the monthly number.",
           "why": "20% slip through: 0.20 × 2,000 = 400 parts per month."
         },
         {
@@ -721,7 +721,7 @@ export default {
             "Every source of doubt adds to the total uncertainty. To be sure a part is good, the reading must lie far enough inside the limit that the uncertainty cannot push the true value across it."
           ],
           "simpler": [
-            "Think of the camera that judges whether a football crossed the goal line, with a slightly blurry picture. If the blur is the width of a hand, only a ball clearly over the line counts. A guard band moves the line inward by the blur."
+            "Think of a lift with a maximum-load sign, while the meter that shows the load may be slightly off. To be sure you never overload, you stop a little under the sign, by about the size of that doubt. A guard band does the same with a measurement limit."
           ],
           "ask": [
             "r3"
@@ -737,7 +737,7 @@ export default {
             "The customer manual decides which method counts, and a reading inside the guard band is genuinely undecided. So the real choice is between better measuring, scrapping, or a rule agreed in advance."
           ],
           "simpler": [
-            "Think of the referee who must decide whether the runner crossed the line, with the photo finish as the better tool. Better evidence is often cheaper than arguing about close calls, but the rules of the race decide what counts."
+            "Think of neighbours who dispute where the fence should stand. A surveyor costs less than years of arguing, but the signed deed settles it. Better measuring is often cheaper than quarrels over borderline parts, but the agreement with the customer decides what counts."
           ],
           "example": {
             "kind": "faded",
@@ -787,15 +787,15 @@ export default {
           "why": "Each sample is measured once, so real sample-to-sample differences cannot be separated from gauge spread."
         },
         {
-          "q": "A spec is 10.00 ±0.02 mm and the expanded measurement uncertainty is U = 0.003 mm. Under ISO 14253-1, which reading range proves conformity for the supplier?",
+          "q": "A spec is 10.00 ±0.04 mm and the expanded measurement uncertainty is U = 0.005 mm. Under ISO 14253-1, which reading range proves conformity for the supplier?",
           "options": [
-            "9.983 to 10.017 mm",
-            "9.980 to 10.020 mm",
-            "9.977 to 10.023 mm",
-            "9.997 to 10.003 mm"
+            "9.965 to 10.035 mm",
+            "9.960 to 10.040 mm",
+            "9.955 to 10.045 mm",
+            "9.995 to 10.005 mm"
           ],
-          "answer": "9.983 to 10.017 mm",
-          "why": "Proof of conformity is the spec narrowed by U at both ends: 9.980 + 0.003 and 10.020 − 0.003."
+          "answer": "9.965 to 10.035 mm",
+          "why": "Proof of conformity is the spec narrowed by U at both ends: 9.960 + 0.005 and 10.040 − 0.005."
         },
         {
           "q": "A part reads just inside the limit, within the guard band. Which options are legitimate? Select all that apply.",
@@ -973,7 +973,7 @@ export default {
       "said": "What engineers say: “Those limits are from the whole year, shift included. No wonder the chart never says anything.”",
       "recall": [
         {
-          "q": "On an I-MR chart of a tightening torque, a reading falls below the lower natural process limit while the part is still inside the spec. How do you read that point?",
+          "q": "On a control chart of a tightening torque, a reading falls below the lower control limit while the part is still inside the spec. How do you read that point?",
           "options": [
             "As noise: the part is inside the spec, so nothing needs doing",
             "As a signal: the process did something, so look for the cause",
@@ -1147,7 +1147,7 @@ export default {
             "A fraction defective from a small sample jumps around because each part is a large share of it. With few defects the lower limit drops below zero, so it sits at zero and one extra bad part barely stands out."
           ],
           "simpler": [
-            "Think of the share of winning tickets in a small box of raffle tickets. A handful drawn can show none or several, purely by luck. Only with big draws does the share show the real rate, which is why rare defects need large samples."
+            "Think of the share of winning tickets in a small box of raffle tickets. A handful drawn can show no winner or many, purely by luck. Only with big draws does the share show the real rate, which is why rare defects need large samples."
           ],
           "ask": [
             "r2"
@@ -1346,7 +1346,7 @@ export default {
             "A Shewhart chart judges each point alone, so a small shift moves the points only slightly and rarely pushes one across a limit. It then takes many points before chance delivers one outside."
           ],
           "simpler": [
-            "Think of a slowly dripping tap. No single drop gets your attention, yet the bucket fills. A chart that judges single points sees each drop as unremarkable; a chart with memory adds the drops up."
+            "Think of a slowly dripping tap. No drop gets your attention, yet the bucket fills. A chart that judges each point alone sees every drop as unremarkable; a chart with memory adds the drops up."
           ],
           "ask": [
             "r2"
@@ -1478,7 +1478,7 @@ export default {
             "They need a target and a good estimate of sigma",
             "They react faster than a Shewhart chart to a big sudden jump",
             "They are common in process industries where drift is slow",
-            "They work on counts"
+            "They stop working when the data is not bell-shaped"
           ],
           "answers": [
             "They need a target and a good estimate of sigma",
@@ -1572,7 +1572,7 @@ export default {
             "Subtracting each part’s own target puts every size around zero, so different parts can share one scale. That only works when the parts scatter about equally and the target is the middle of the band they are made around."
           ],
           "simpler": [
-            "Think of a taxi company judging its punctuality. The trips of a single customer say little, but the trips of the whole fleet form a pattern quickly. Following the machine instead of the part collects enough.",
+            "Think of a taxi company judging its punctuality. The trips of a customer on their own say little, but the trips of the whole fleet form a pattern quickly. Following the machine instead of the part collects enough.",
             "Think of the water level in harbours, measured against each harbour’s own normal line. Subtracting that line puts all harbours on the same scale of above or below. It is fair only if the normal line sits in the right place."
           ],
           "ask": [
@@ -1590,11 +1590,10 @@ export default {
             "Dividing by each part number’s own sigma removes the difference in spread, so every part gets the same limits of three. The price is that you need a reliable sigma for each part number."
           ],
           "simpler": [
-            "Think of swimmers compared by how far they beat their own usual time, in units of their own usual variation. A sprinter with tiny variation and a distance swimmer with big variation become comparable once each is measured in their own units."
+            "Think of swimmers compared by how far they beat their own usual time, in units of their own usual variation. A sprinter with tiny variation and a distance swimmer with big variation become comparable as soon as each is measured in their own units."
           ],
           "ask": [
-            "r1",
-            "c0"
+            "r1"
           ]
         },
         {
@@ -1607,10 +1606,11 @@ export default {
             "When consecutive readings resemble each other, a point is not independent of the one before, so the chart sees patterns that are only the memory of the process. Fewer samples or a model that removes the pattern restores independence."
           ],
           "simpler": [
-            "Think of the wave in a stadium crowd: each person copies the person alongside, so the wave looks like news but is just copying. Take a picture now and then, not every moment and you see the real changes."
+            "Think of the wave in a stadium crowd: each person copies the person alongside, so the wave looks like news but is just copying. Look now and then, not every moment, and you see the real changes."
           ],
           "ask": [
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -1776,7 +1776,7 @@ export default {
           "id": "report",
           "title": "The report and its ppm figures",
           "teach": [
-            "Capability compares the process spread with the tolerance. A capability report from SPC software shows a histogram, a bar chart of how often each size occurs, with the spec limits and target drawn in.\n\nOver it lie two fitted curves: within (short-term spread inside subgroups) and overall (all the data). Beside them: Cp and Cpk from the within spread, Pp and Ppk from the overall spread, and three ppm figures.",
+            "Capability compares the process spread with the tolerance. A capability report from SPC software shows a histogram, a bar chart of how often each size occurs, with the spec limits and target drawn in.\n\nOver it lie two fitted curves: within (short-term spread inside subgroups) and overall (all the data). Beside them: Cp and Cpk (numbers that say how well the spread fits inside the tolerance) from the within spread, Pp and Ppk from the overall spread, and three ppm figures.",
             "Observed ppm counts the parts in the sample that were really out of spec. With 125 parts, zero out of spec proves little. The rule of three: with zero failures in n parts, the true rate is below about 3 / n with 95% confidence (Hanley and Lippman-Hand, 1983). For 125 parts that is 2.4%, or 24,000 ppm.\n\nExpected ppm comes from the fitted curve: what the spread predicts beyond the limits. It is only as good as the curve and the stability."
           ],
           "why": [
@@ -1802,7 +1802,7 @@ export default {
             "Real process data leave tell-tale shapes. A wide overall curve, two humps, a cliff or a comb each follow from a specific cause, so the shape points straight at where to look."
           ],
           "simpler": [
-            "Think of tracks in the sand. Several sets of footprints mean several walkers, an edge where the prints stop dead means someone swept the rest away, and prints with gaps at regular steps point to a coarse stamp."
+            "Think of tracks in the sand. Different sets of footprints mean different walkers, an edge where the prints stop dead means someone swept the rest away, and prints with gaps at regular steps point to a coarse stamp."
           ],
           "ask": [
             "r1",
@@ -1881,10 +1881,10 @@ export default {
           "q": "Which checks come before you trust any number on a capability report? Select all that apply.",
           "kind": "all",
           "options": [
-            "The colour scheme of the report",
+            "The colour scheme and logo of the report",
             "Which spec and target were typed in",
             "Whether the control chart beside it is stable",
-            "The brand of the software",
+            "The brand of the software that made it",
             "How many parts and subgroups, over what period"
           ],
           "answers": [
@@ -1982,7 +1982,7 @@ export default {
             "Inside one subgroup the parts are made almost at the same moment, so their spread leaves out everything that moves between subgroups. Cpk built on it shows the process at its best behaviour, as if it never moved."
           ],
           "simpler": [
-            "Think of a camera with a very fast shutter pointed at a moving crowd. Every moment comes out sharp, as if nobody moved. Cpk looks at the process in that frozen way."
+            "Think of judging a dancer by a held pose. Everything looks steady and balanced, as if the dancer never moved. Cpk looks at the process in that frozen way."
           ],
           "ask": [
             "r1"
@@ -1995,7 +1995,7 @@ export default {
             "Ppk uses the overall sigma: the ordinary standard deviation of all the data, so shifts, drift, setups and material lots are included.\n\nA big gap between Cpk and Ppk means the process moves between subgroups. That gap is itself the finding: it tells you to hunt for what changes between hours, shifts or lots, not to tighten the machine."
           ],
           "why": [
-            "The overall sigma includes every shift, setup and lot, so it is always at least as large as the within sigma. The size of the difference tells how much of the variation arises between subgroups."
+            "The overall sigma includes every shift, setup and lot, so it is normally at least as large as the within sigma. The size of the difference tells how much of the variation arises between subgroups."
           ],
           "simpler": [
             "Think of a delivery round: the speed on a clear road against the average speed including traffic jams. The gap between them says the jams, not the van, cost the time."
@@ -2014,7 +2014,7 @@ export default {
             "A capability index predicts the future from the past, and that only works when one steady process produced the past. With special causes at work, the next period comes from a different process."
           ],
           "simpler": [
-            "Think of setting a speed limit for a road that is being rebuilt. Previous month’s measurements no longer describe what drives there. Let the road settle before you measure."
+            "Think of a freshly poured glass of beer. While the foam is still rising and sinking, looking at how full the glass is says little. Wait until it has settled, then judge."
           ],
           "ask": [
             "r2",
@@ -2048,7 +2048,7 @@ export default {
             "A small or hand-picked sample hides the variation that only appears over time and across lots. The smaller the sample, the wider the uncertainty of the index itself."
           ],
           "simpler": [
-            "Think of rating a restaurant by its best evening, photographed in perfect light. A quiet evening in the kitchen says little about a busy Saturday. A rating over many nights is worth more."
+            "Think of rating a restaurant by its best evening, in perfect light. A quiet evening in the kitchen says little about a busy Saturday. A rating over many nights is worth more."
           ],
           "example": {
             "kind": "worked",
@@ -2108,10 +2108,10 @@ export default {
         {
           "q": "A Cpk of 1.33 is quoted from 30 parts. Roughly how uncertain is that number at 95% confidence?",
           "options": [
+            "Within about ±1.00",
             "Within about ±0.01",
             "Within about ±0.05",
-            "Within about ±0.35",
-            "Within about ±1.00"
+            "Within about ±0.35"
           ],
           "answer": "Within about ±0.35",
           "why": "Statisticians put the 95% confidence range of a Cpk of 1.33 from 30 parts at roughly ±0.35, a wide margin."
@@ -2250,7 +2250,7 @@ export default {
             "A probability plot stretches the scale so that data from the chosen distribution fall on a straight line. Any bend shows exactly where the data stop behaving like the model, typically in the tail."
           ],
           "simpler": [
-            "Think of a spirit level on a shelf. If the bubble stays in the middle the shelf is level; if it drifts at the end you see where it sags. The plot is a straight-edge for your data."
+            "Think of a spirit level on a shelf. If the bubble stays in the middle the shelf is level; if it drifts to an end you see which side is low. The plot is a straight-edge for your data."
           ],
           "ask": [
             "r4"
@@ -2283,7 +2283,7 @@ export default {
             "Mixtures, shifts, cut-off data and coarse rounding all bend a histogram away from a bell. They are faults of the process or the measurement, so no choice of curve can repair them."
           ],
           "simpler": [
-            "Think of radio stations sharing a frequency. The crackle is not the nature of the music; it is a mix of sources. Before you tune the receiver, find out whether you are listening to a single source."
+            "Think of radio stations sharing a frequency. The crackle is not the nature of the music; it comes from sources mixed together. Before you tune the receiver, find out whether you are hearing mixed sources."
           ],
           "example": {
             "kind": "faded",
@@ -2346,8 +2346,8 @@ export default {
         {
           "q": "On a probability plot the points follow the line in the middle but bend away at the top. What does that say?",
           "options": [
-            "The data fit the model perfectly",
             "The upper tail is not what the model expects",
+            "The data fit the model perfectly",
             "The gauge is too coarse",
             "The sample is too small to plot the data"
           ],
@@ -2384,17 +2384,17 @@ export default {
           "kind": "all",
           "options": [
             "A tight tolerance on the process",
-            "Two machines or cavities mixed",
+            "A shift halfway through the data",
             "A gauge that rounds to coarse steps",
             "Data cut off by sorting out bad parts",
-            "A long production run"
+            "A long production run without a break"
           ],
           "answers": [
-            "Two machines or cavities mixed",
+            "A shift halfway through the data",
             "A gauge that rounds to coarse steps",
             "Data cut off by sorting out bad parts"
           ],
-          "why": "Mixed streams, coarse rounding and sorted-out data all bend the histogram. A tight tolerance or a long run changes nothing about the shape."
+          "why": "A shift, coarse rounding and sorted-out data all bend the histogram. A tight tolerance or a long run changes nothing about the shape."
         }
       ],
       "situation": {
@@ -2491,7 +2491,7 @@ export default {
             "When the mean moves on purpose and jumps back, no single bell curve describes the process. Capability then has to come from the percentiles of the whole pattern over complete tool lives."
           ],
           "simpler": [
-            "Think of a candle burning down. The flame height slowly drops, then you replace the candle and it jumps back. A snapshot of a short moment hides that cycle; you must look over the whole life of the candle."
+            "Think of a candle burning down. The candle gets shorter and shorter, then you replace it and the height jumps back. A snapshot of a short moment hides that cycle; you must look over the whole life of the candle."
           ],
           "ask": [
             "r2"
@@ -2720,7 +2720,7 @@ export default {
             "Small groups taken often follow the process closely and show a shift soon. A big group taken rarely costs more and leaves long gaps in which a shift can run unseen."
           ],
           "simpler": [
-            "Think of a shepherd who glances at the flock several times a day. A missing sheep shows up soon. Counting the whole flock only at dusk costs more time, and the loss is found hours late."
+            "Think of a shepherd who glances at the flock often during the day. A missing sheep shows up soon. Counting the whole flock only at dusk costs more time, and the loss is found hours late."
           ],
           "ask": [
             "r4"
@@ -2751,12 +2751,12 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A line makes 450 parts an hour and the operator checks a subgroup every 90 minutes. A shift starts right after a check. Up to how many parts are suspect when the next check catches it?",
+          "q": "A line makes 450 parts an hour and the operator checks a subgroup every 1.5 hours (90 minutes). A shift starts right after a check. Up to how many parts are suspect when the next check catches it?",
           "number": 675,
           "tolerance": 1,
           "unit": "parts",
-          "hint": "Multiply the hourly output by the time between checks, expressed in hours.",
-          "why": "90 minutes = 1.5 hours; 450 × 1.5 = 675 parts."
+          "hint": "Multiply the hourly output by the hours between checks.",
+          "why": "450 × 1.5 = 675 parts."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",
@@ -3021,16 +3021,16 @@ export default {
           "kind": "all",
           "options": [
             "Moving the setting by the deviation of the part from nominal",
-            "A planned offset after a set number of parts for tool wear",
-            "Adjusting when the chart gives a signal",
+            "Leaving the setting alone while the readings vary a little",
             "Adjusting a stable process after a single odd reading",
-            "Changing the offset when the average of several parts crosses a pre-set line"
+            "Checking the gauge against its master",
+            "Measuring the parts and writing the results down without touching the machine"
           ],
           "answers": [
             "Moving the setting by the deviation of the part from nominal",
             "Adjusting a stable process after a single odd reading"
           ],
-          "why": "Tampering is adjusting a stable process in response to random variation. Signals, planned wear offsets and averages crossing a line are not."
+          "why": "Tampering is adjusting a stable process in response to random variation. Leaving the setting alone, checking the gauge or only measuring does not change the process."
         }
       ],
       "practice": [
@@ -3212,7 +3212,7 @@ export default {
           "why": "That is the mixture pattern: alternating subgroups from two machines or settings sit high and low."
         },
         {
-          "q": "The averages climb steadily for hours, then drop at each insert change. What is the most likely cause?",
+          "q": "The averages climb steadily for hours, then drop at each tool change. What is the most likely cause?",
           "options": [
             "Tool wear",
             "A gauge that drifts",
@@ -3220,7 +3220,7 @@ export default {
             "Operator fatigue"
           ],
           "answer": "Tool wear",
-          "why": "A rising sawtooth that resets at each insert change is the classic wear pattern."
+          "why": "A rising sawtooth that resets at each tool change is the classic wear pattern."
         },
         {
           "q": "After a few months of notes on every signal, what do those notes give you?",
@@ -3371,7 +3371,7 @@ export default {
           "id": "measure",
           "title": "Measuring the programme",
           "teach": [
-            "Measure the programme itself. The reaction rate is the share of signals with a recorded reaction and cause. Add the time from signal to reaction, the capability trend of key characteristics, and complaints on charted characteristics.\n\nA reaction rate of 9% means the charts are decoration; above 90% they steer. Review signals briefly in the daily or weekly shop-floor meeting, so team leaders see that reactions matter."
+            "Measure the programme itself. The reaction rate is the share of signals with a recorded reaction and cause. Add the time from signal to reaction, the capability trend of key characteristics, and complaints on charted characteristics.\n\nAs a rough guide, a reaction rate near 9% means the charts are decoration; above 90% they steer. Review signals briefly in the daily or weekly shop-floor meeting, so team leaders see that reactions matter."
           ],
           "why": [
             "A chart is only useful if signals lead to action. The share of signals with a recorded reaction shows whether the charts steer or merely hang on the wall."
