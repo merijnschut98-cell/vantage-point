@@ -174,3 +174,8 @@ Also for Merijn: the pm.lead reviewer doubts the module's MORE PIES expansion (M
 
 13 Dec, early morning (integrator): eng.quality (v688) and eng.flow (v689) are live as micro lessons. The shared tests micro-home, questionkinds and pathmap no longer depend on a live module staying unsplit (synthetic fixtures; proven by mutation). For a later bank pass (queue item h): in eng.flow some pinned original recall slots overlap a bank item by meaning (throughput r2 / b19, downtime r2 / b26, teep r1 / b27, oeecase r3 / b30); the fix is to replace those bank items, not the pinned slots. For the film round: the eng.quality film captions (variation, spc, capability) still use a generic "he" and stated Cp/Cpk figures, and the variation film carries the Deming "over 90 percent" claim.
 - 13 Dec film-round note: eng.maintenance condition film covers the whole lesson but sits on the pf part, and its caption (8 weeks gives every 4 weeks) gives away condition r0.
+
+### Film-round follow-ups from the Engineering micro rework (13 Dec)
+- eng.spc tampering: the film-pinned sentence "funnel experiment devised by Lloyd Nelson" is unconfirmed (the Deming Institute credits Deming; Nelson may have inspired it). Soften to "popularised by W. Edwards Deming in Out of the Crisis (1986)" or confirm the source, in the next film round.
+- eng.spc: pre0 and r0 overlap in meaning in measerror and floor (both original, r0 pinned); rewrite the pre in a later pass.
+- eng.improve: original pre/recall overlaps in data, 8d, whys and gemba (against bank b12); bank files still hold a few generic "he".
